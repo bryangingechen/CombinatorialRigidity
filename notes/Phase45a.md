@@ -1,16 +1,18 @@
 # Phase 45a — PAPER: the pencil theorem in one readable chapter (work log)
 
 **Status:** in progress, opened 2026-11-15 with the PI, the first sub-phase of Phase 45
-(PENCIL-READ). No slice has landed. Next: slice 1, the two baseline cold reads and the figure
-spike. Plan, the PI's words and the outline: `notes/Phase45-design.md`.
+(PENCIL-READ). Slice 1 of 8 has landed: the baseline cold reads and the figure method. Next:
+slice 2, the outline and glossary, a stop with the PI. Plan, the PI's words and the outline: `notes/Phase45-design.md`.
 
 ## Current state
 
-**Next concrete step: slice 1, the baseline.** Two cold reads of the three pencil chapters as they
-stand, and a spike that puts one figure through the web and print builds. Nothing has changed yet:
-no chapter, no bibliography entry, no Lean file. The open commit wrote the plan
-(`notes/Phase45-design.md`), this log, the status surfaces and the new audience clause of
-`blueprint/AUTHORING.md`.
+**Next concrete step: slice 2, the outline, which goes to the PI before any section is written.**
+Slice 1 landed. Two cold readers confirmed the six findings of the open and added nine
+(`notes/pencil-read/baseline.md`, F1–F9); neither got through the text, and neither found a
+mathematical error. Figures work in both builds, and the blueprint has its first
+(`fig:pencil`, in `pencil.tex`). Two defects the readers found are fixed: `pencil.tex` no longer
+says the proof makes no use of the self-duality, and the last paragraph of the proof of
+`lem:pencil-insertion-two` is written out. No node, pin, edge or Lean file has changed.
 
 ## Architectural choices made up front
 
@@ -30,7 +32,7 @@ no chapter, no bibliography entry, no Lean file. The open commit wrote the plan
 
 One commit each. Slices 3 onward are provisional until slice 2's outline is approved.
 
-- [ ] **1. The baseline.** Two cold reads of `pencil.tex`, `main-component.tex` and `pencil-d.tex`
+- [x] **1. The baseline** (2026-11-15; *Decisions*). Two cold reads of `pencil.tex`, `main-component.tex` and `pencil-d.tex`
   as rendered, entering at `pencil.tex`, on the brief of design doc §4; the reports and a merged
   list of findings in `notes/pencil-read/`; design doc §2 corrected by them. The figure spike: one
   figure from a committed script, rendered by `inv web` and `inv bp`, and the method written into
@@ -53,18 +55,21 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
 
 ## Blockers / open questions
 
-- Whether plastex renders figures as the project's builds are set up is not known (slice 1).
-- The three questions of design doc §7: where the nodes live, figures, and how much is argued in
-  full. Slice 2 answers the first and third with the PI.
+- The open questions of design doc §7: where the nodes live, which form of the statement leads,
+  and how much is argued in full. Slice 2 answers them with the PI.
+- F5's statement for simple graphs and the candidates S1 and S2 (design doc §6) are unchecked.
 
 ## Hand-off / next phase
 
-The next commit is slice 1. Its cold readers get the rendered text of the three chapters (build
-the web blueprint first, `blueprint/RENDERING.md`) and the brief of design doc §4, and nothing
-else: not this note, not the design doc's §2. Two readers, sent together. The coordinator merges
-their reports against §2 after both return, not before. The figure spike is independent of the
-reads and can run while they do. Slice 2 is the first stop: the outline goes to the PI before any
-section is written.
+The next commit is slice 2, the outline. Read the three chapters whole first, with
+`notes/pencil-read/baseline.md` beside them; the provisional outline (design doc §5) was written
+from one partial read. For each section of the new chapter the outline gives: what it states, the
+node behind each statement, which steps it argues in full, its figures, and where each of the
+readers' questions is answered. It fixes one convention for point, panel and normal, and one
+symbol per object (F3, F4). It checks F5's statement against `def:pencil-d-distinct-motive`, and
+S1 and S2 against the dependency graph (`scripts/blueprint-deps.py --label`). It rewrites design
+doc §5 and §7 and stops: the outline, the glossary and §6's list go to the PI. No section is
+written before the PI's answer.
 
 ## Decisions made during this phase
 
@@ -73,3 +78,8 @@ section is written.
   change, simplifications reported; a self-contained text for a rigidity theorist.
 - **Codename and letters.** PENCIL-READ, Phase 45, layers PAPER and REBUILD; 45a is PAPER, and
   REBUILD gets its letter at its open.
+- **Slice 1.** The readers got the chapter source with the pins stripped
+  (`notes/pencil-read/reader_copy.py`), not rendered pages. Figures are TikZ, built to committed
+  PDF and SVG (`blueprint/RENDERING.md` *Figures*); `print.tex` loads `graphicx`. The spike's
+  figure stayed, at the definition of a pencil realization. The two defects were prose and were
+  fixed at once; the readers' other findings wait for the outline.

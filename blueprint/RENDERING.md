@@ -57,3 +57,35 @@ should be green (formalized) for completed phases, with edges showing
 the `\uses{}` dependencies. A missing or red node is the signal
 something's off — a typo in `\lean{...}`, a missing `\leanok`, or a
 broken `\uses{...}`.
+
+## Figures
+
+Since Phase 45 (2026-11-15) a chapter may carry figures. Each is one file
+`src/figures/NAME.tex` holding a single `tikzpicture`, and
+`src/figures/build.sh [NAME ...]` builds it to `NAME.pdf` (xelatex, cropped
+by `preview`) and `NAME.svg` (`pdftocairo`, labels as outlines). **All three
+files are committed**: the print build includes the PDF and the web build the
+SVG, so neither build, nor CI's, needs TikZ-to-SVG support. `blueprint/.gitignore`
+excepts `src/figures/*.pdf` from its `*.pdf` rule. Rebuild and commit the
+outputs whenever a figure's `.tex` changes; nothing gates a stale output.
+
+In a chapter:
+
+```latex
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=7cm]{figures/NAME}
+  \caption{…}
+  \label{fig:NAME}
+\end{figure}
+```
+
+- **No extension** in `\includegraphics`: `web.tex` prefers `.svg`
+  (`\DeclareGraphicsExtensions`), xelatex takes the `.pdf`.
+- **An absolute width** (`7cm`). plastex renders `0.5\textwidth` as the
+  invalid CSS `width:0.5`, which browsers ignore.
+- Draw in the picture what the caption and the text name, with the text's
+  own symbols; keep greys and black, so the SVG reads on any background.
+- The script needs `tikz` and `preview` (both in BasicTeX) and `pdftocairo`
+  (poppler). There is no `standalone` class in BasicTeX, hence `preview`.
+

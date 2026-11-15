@@ -1,4 +1,6 @@
 *.pdf
+# The figures' PDFs are committed: the print build reads them (src/figures/build.sh).
+!src/figures/*.pdf
 *.paux
 *.aux
 *.log

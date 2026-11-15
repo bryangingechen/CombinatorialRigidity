@@ -1422,8 +1422,10 @@ dimension, and a guide to the details. **REBUILD** (not open) rebuilds `pencil.t
 `main-component.tex` and `pencil-d.tex` against it, and is scoped with the PI once the new chapter
 has been read. The result is tested by cold reads: fresh readers given the rendered text and the
 reader's brief only, at the open as a baseline, during the writing and at each layer's close
-(design doc §4). **Next:** 45a's slice 1, the two baseline cold reads and a spike that puts one
-figure through both builds; slice 2, the outline, is the first stop with the PI. Detail →
+(design doc §4). 45a's slice 1 landed the same day: two baseline cold reads confirmed the
+diagnosis and added nine findings (`notes/pencil-read/baseline.md`), and the blueprint has a
+method for figures and its first one. **Next:** 45a's slice 2, the outline and glossary of the new
+chapter, the first stop with the PI. Detail →
 `notes/Phase45a.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)

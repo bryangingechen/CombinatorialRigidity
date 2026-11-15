@@ -39,12 +39,16 @@ of $G$ in the plane, as in scene analysis, and proves the theorem. The
 road map names the classical sources of this lifting, and the parts of
 the proof that are new.
 
-Two parts of the chapter are not used in the proof of
-\cref{thm:pencil-realization-theorem}. \Cref{sec:pencil-duality} shows that the
-polarity of \cref{lem:polarity-join} takes a pencil
-realization to one with the panel normals and the points exchanged.
-This chapter uses the polarity nowhere else. \Cref{sec:pencil-cycle}
-realizes the cycles on three and four bodies as pencil realizations.
+Two parts of the chapter stand apart from the induction.
+\Cref{sec:pencil-duality} shows that the polarity of
+\cref{lem:polarity-join} takes a pencil realization to one with the
+panel normals and the points exchanged. The proof of
+\cref{thm:pencil-realization-theorem} uses this once, to pass between
+the statement in dimension three, with distinct points at adjacent
+bodies, and the statement in every dimension, with independent normals
+there (\cref{lem:pencil-d-rank-agrees-three}). \Cref{sec:pencil-cycle}
+realizes the cycles on three and four bodies as pencil realizations,
+and the proof does not use it.
 
 \subsection{Road map of the proof}
 \label{sec:pencil-roadmap}
@@ -425,6 +429,14 @@ molecular reading
 (\cref{sec:molecule-modelling-defs}) the panel is the plane of an atom's
 bonds and the point is the atom's centre.
 
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=7cm]{figures/pencil}
+  \caption{The hinges at a body $v$ of a pencil realization in dimension
+    three: lines through the point $q_v$ in the panel $n_v^{\perp}$.}
+  \label{fig:pencil}
+\end{figure}
+
 \begin{definition}[Pencil realization]
   \label{def:pencil-panel-realization}
   \lean{CombinatorialRigidity.Molecular.HasPencilPanelRealization}
@@ -564,8 +576,10 @@ in that panel into passing through $q$.
   through $n_u$ and $n_w$ (\cref{lem:pencil-transport-in-to-through}).
 \end{proof}
 
-We record this symmetry for its own sake: the proof of
-\cref{thm:pencil-realization-theorem} does not use it. It is one reason why
+No step of the induction behind \cref{thm:pencil-realization-theorem}
+uses this symmetry. The proof uses it once, to compare the statement in
+dimension three with the statement in every dimension
+(\cref{lem:pencil-d-rank-agrees-three}). It is one reason why
 \cref{def:pencil-panel-realization} allows the points of a link's two
 endpoints to coincide: requiring them to be projectively distinct would
 break the symmetry. \cref{sec:pencil-nondegenerate} gives a second

@@ -3690,9 +3690,15 @@ lemma are the new points of the two interior bodies.
   $u \vee x_2 \notin W$. If $y \vee u_0 \notin W$, take $u = u_0$ and
   $\sigma = 0$. Otherwise, for $\sigma \notin \{0, 1\}$, the join
   $u \vee x_2$ is modulo $W$ a nonzero multiple of $u_0 \vee p_b$ when
-  $u = u_0$, and of $p_a \vee u_0$ for the same curve with the two planes
-  exchanged. For $u = p_a - y$ and $\sigma \notin \{0, 1\}$ it is modulo
-  $W$ a nonzero multiple of $p_a \vee p_b$.
+  $u = u_0$. So this choice serves if $u_0 \vee p_b \notin W$. If
+  $p_a \vee u_0 \notin W$, exchange the two ends: put
+  $x_2 = y + t u_0$ in $\pi_b$ and $x_1 = y + \sigma (p_a - y)$ on the
+  line through $y$ and $p_a$. The same computation, with $a$ and $b$
+  exchanged, shows that the span contains $x_1 \vee u_0$, which is modulo
+  $W$ a nonzero multiple of $p_a \vee u_0$. In the remaining case
+  $p_a \vee p_b \notin W$. Then take $u = p_a - y$ and
+  $\sigma \notin \{0, 1\}$, for which $u \vee x_2$ is modulo $W$ a nonzero
+  multiple of $p_a \vee p_b$.
 \end{proof}
 
 \begin{theorem}[An open ear with two interior bodies at non-adjacent ends]
