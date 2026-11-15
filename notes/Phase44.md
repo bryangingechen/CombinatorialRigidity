@@ -3,13 +3,13 @@
 **Status:** ✓ complete, opened 2026-11-12 with the PI and closed 2026-11-13. Exposition of the
 three pencil chapters against their classical sources; in the Lean, one rename, docstrings and
 the flat split in every dimension. No main result's statement changed. All ten slices landed.
-Next: ORIGAMI's open, with the PI (`notes/Origami.md`). Plan, the PI's words and the recon
+Next: Phase 45 (PENCIL-READ), opened 2026-11-15 (`notes/Phase45a.md`), then ORIGAMI. Plan, the PI's words and the recon
 record: `notes/PencilScenes.md`; summary: ROADMAP §44.
 
 ## Current state
 
-**Closed. Next concrete step: ORIGAMI's open, with the PI** (`notes/Origami.md`;
-`PHASE-BOUNDARIES.md` *When this commit opens a phase*). The phase's ten slices have landed. The
+**Closed. Phase 45 (PENCIL-READ) followed, opened 2026-11-15 with the PI**
+(`notes/Phase45a.md`; plan `notes/Phase45-design.md`); ORIGAMI's open comes after it. The phase's ten slices have landed. The
 flat split in every dimension is in `Grade/GluedEnds.lean`, the three chapters cite their
 sources, every dep-graph node is green, and the Lean's `liftSpace` is `baseLiftSpace`.
 `main-component.tex` has the second derivation (`rem:pencil-jj-count`), the Maxwell–Cremona
@@ -68,7 +68,8 @@ builder does not edit (`PHASE-BOUNDARIES.md` *When this commit closes a phase*).
 
 ## Hand-off / next phase
 
-The phase is closed. The next commit is ORIGAMI's open, with the PI: it mints the phase's number,
+The phase is closed. Phase 45 (PENCIL-READ) opened next, on 2026-11-15, at the PI's request
+(`notes/Phase45a.md`). After it comes ORIGAMI's open, with the PI: it mints the phase's number,
 with `notes/Origami.md` as its planning note (`PHASE-BOUNDARIES.md` *When this commit opens a
 phase*; ROADMAP *Queued post-program phases*). That note records a candidate first layer from
 this phase, unchecked: a placement with each block's boundary coplanar is a picture with a scene

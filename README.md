@@ -272,6 +272,13 @@ these sources, and its road map says which parts of the proof are
 classical and which, as far as we have found, are new: the class of
 pencil realizations, the theorem and its three inductions.
 
+Phase 45, in progress, rewrites that account so that a mathematician
+working in rigidity theory can follow it, again with no change to what is
+proved. It will add one chapter that is read from start to finish: the
+theorem in plain words, examples with figures, and the proof in dimension
+three with its main steps argued. The three detailed chapters will then
+be reorganized behind it.
+
 See `ROADMAP.md` for the canonical hand-off doc — directory layout, status,
 mathematical plan, and engineering conventions. `DESIGN.md` carries
 cross-cutting design rationale; `TACTICS-GOLF.md` carries idiom / golfing guidance and `TACTICS-QUIRKS.md` covers build-failure rescue.

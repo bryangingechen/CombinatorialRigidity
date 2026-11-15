@@ -325,7 +325,10 @@ status:
     are classical and which, as far as we have found, are new. In the Lean, the flat split is
     proved in every dimension, the three-dimensional flat rank follows from the every-dimension
     one, one definition is renamed and the docstrings cite their sources. The main results'
-    statements and axioms are unchanged.
+    statements and axioms are unchanged. Phase 45 (in progress) rewrites the blueprint's exposition
+    of the pencil proof for a reader from rigidity theory, first as one new chapter read from start
+    to finish and then by reorganizing the three pencil chapters behind it, with no main result's
+    statement to change; it has no Lean yet.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]          # only Lean/mathlib standard axioms; no project-specific axioms

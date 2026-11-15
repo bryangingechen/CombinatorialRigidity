@@ -186,6 +186,16 @@ note = "notes/Phase44.md"
 attended = true
 done = true
 
+# Attended throughout: the PI asked for it on 2026-11-15, ahead of ORIGAMI, and it opened the same
+# day as Phase 45. Sub-lettered; 45a (PAPER) is open, and its slices 2 and 8 are stops with the PI.
+# Plan: notes/Phase45-design.md.
+[[item]]
+id = "PENCIL-READ"
+title = "PENCIL-READ: the pencil proof made readable (Phase 45; 45a open)"
+note = "notes/Phase45a.md"
+attended = true
+done = false
+
 # Attended, so the driver stops before it. ORIGAMI opens with the PI, and takes its phase number
 # then; afterwards the PI may replace this row with the opened phase's id and set attended = false.
 [[item]]

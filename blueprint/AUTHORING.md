@@ -214,6 +214,20 @@ round after a survey found process vocabulary throughout the molecular
 chapters, including inside headline theorem statements; see
 `../notes/Phase23-cleanup.md`.)
 
+**The pencil chapters have a wider reader** (the PI, 2026-11-15, at Phase 45's
+open; `../notes/Phase45-design.md` §1, D4): a rigidity theorist who knows
+body-hinge and panel-hinge frameworks, Tay and Whiteley's theorem and the
+statement of the molecular conjecture, but has **not** studied Katoh and
+Tanigawa's proof or this blueprint's earlier chapters. So in the chapter
+Phase 45 writes, and in `pencil.tex`, `main-component.tex` and `pencil-d.tex`
+as it rebuilds them, the audience test is: *would a rigidity theorist who has
+not read KT's proof know this term?* What the text needs from earlier chapters
+(the deficiency, the rank count, hinges as lines) is stated in a preliminaries
+section and cited, not assumed. A comparison with KT's cases is a remark for
+the reader who knows them, never the explanation itself. Dimension three
+carries the story (D2). The text is tested by cold reads (the design doc's
+§4), not by the writer's re-read.
+
 **Six principles** govern the prose — when writing new text and when
 revising existing text alike; each carries one mechanical test. Above
 them all (the PI, 2026-10-07, at PROSE round 1's Stop 1): "more than

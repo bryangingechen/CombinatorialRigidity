@@ -1,0 +1,75 @@
+# Phase 45a — PAPER: the pencil theorem in one readable chapter (work log)
+
+**Status:** in progress, opened 2026-11-15 with the PI, the first sub-phase of Phase 45
+(PENCIL-READ). No slice has landed. Next: slice 1, the two baseline cold reads and the figure
+spike. Plan, the PI's words and the outline: `notes/Phase45-design.md`.
+
+## Current state
+
+**Next concrete step: slice 1, the baseline.** Two cold reads of the three pencil chapters as they
+stand, and a spike that puts one figure through the web and print builds. Nothing has changed yet:
+no chapter, no bibliography entry, no Lean file. The open commit wrote the plan
+(`notes/Phase45-design.md`), this log, the status surfaces and the new audience clause of
+`blueprint/AUTHORING.md`.
+
+## Architectural choices made up front
+
+- **No main result's statement changes, and no Lean proof.** Lean renames wait for REBUILD. A
+  simplification seen while writing goes to the design doc's §6 and to the PI at the next stop.
+- **The reader is D4's**: a rigidity theorist who has not studied Katoh and Tanigawa's proof or the
+  earlier chapters. Dimension three carries the story (D2).
+- **The writer does not test its own text.** Cold reads do (design doc §4), by fresh agents given
+  the rendered text and the reader's brief only. Their reports are banked in `notes/pencil-read/`.
+- **The road map is replaced, not kept beside the new chapter.** `sec:pencil-roadmap` goes in the
+  slice that completes the chapter; until then the new chapter is built beside it.
+- **Every figure comes from a committed script**, and both builds render it.
+- **The static gates hold per commit**: `blueprint/lint.sh`, and `blueprint/verify.sh` on any
+  commit that touches a label, a pin or an edge.
+
+## Lemma checklist
+
+One commit each. Slices 3 onward are provisional until slice 2's outline is approved.
+
+- [ ] **1. The baseline.** Two cold reads of `pencil.tex`, `main-component.tex` and `pencil-d.tex`
+  as rendered, entering at `pencil.tex`, on the brief of design doc §4; the reports and a merged
+  list of findings in `notes/pencil-read/`; design doc §2 corrected by them. The figure spike: one
+  figure from a committed script, rendered by `inv web` and `inv bp`, and the method written into
+  `blueprint/RENDERING.md`. The spike's figure need not stay.
+- [ ] **2. The outline, to the PI (a stop).** The three chapters read whole. The new chapter's
+  outline section by section: each statement it makes, the node behind it, which steps are argued
+  in full, the list of figures, and the glossary (each coined term replaced or kept, with its
+  definition's place). Design doc §5 and §7 rewritten. Simplifications seen so far reported (§6).
+- [ ] **3. The theorem, the preliminaries and the examples** (outline 1–3), with their figures.
+  The chapter joins `chapter/main.tex` before `pencil.tex`.
+- [ ] **4. Lifting pictures** (outline 4), with the worked example. A cold read of 1–4.
+- [ ] **5. The reduction and the induction on lifted pictures** (outline 5–6).
+- [ ] **6. Nondegenerate realizations and every dimension** (outline 7–8). A cold read of 5–8.
+- [ ] **7. Classical and new, and the guide to the details** (outline 9). The road map
+  `sec:pencil-roadmap` removed, every reference to it re-aimed, and the three chapters'
+  introductions and `intro.tex`'s reader path pointed at the new chapter.
+- [ ] **8. The close of 45a (a stop).** Two cold reads of the whole chapter by readers that saw no
+  draft; their findings fixed or recorded. The chapter and the reports to the PI, with §6's list.
+  REBUILD is scoped with the PI from them.
+
+## Blockers / open questions
+
+- Whether plastex renders figures as the project's builds are set up is not known (slice 1).
+- The three questions of design doc §7: where the nodes live, figures, and how much is argued in
+  full. Slice 2 answers the first and third with the PI.
+
+## Hand-off / next phase
+
+The next commit is slice 1. Its cold readers get the rendered text of the three chapters (build
+the web blueprint first, `blueprint/RENDERING.md`) and the brief of design doc §4, and nothing
+else: not this note, not the design doc's §2. Two readers, sent together. The coordinator merges
+their reports against §2 after both return, not before. The figure spike is independent of the
+reads and can run while they do. Slice 2 is the first stop: the outline goes to the PI before any
+section is written.
+
+## Decisions made during this phase
+
+- **The open (2026-11-15).** The PI's request and four answers are design doc §1, verbatim: both
+  the new chapter and the rebuild, in sequence; dimension three first; nodes and Lean names may
+  change, simplifications reported; a self-contained text for a rigidity theorist.
+- **Codename and letters.** PENCIL-READ, Phase 45, layers PAPER and REBUILD; 45a is PAPER, and
+  REBUILD gets its letter at its open.
