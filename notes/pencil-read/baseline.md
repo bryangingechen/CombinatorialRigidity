@@ -50,9 +50,9 @@ been read.
 - **F5. The statement a panel-hinge reader would quote is never made.** Both readers proposed it
   themselves, from the polar paragraph opening `pencil-d.tex`: a simple graph has a panel-hinge
   framework with adjacent panels distinct, each hinge the intersection of its two panels, at the
-  deficiency rank, in which the hinges on each panel are concurrent. *Unchecked by the
-  coordinator*; slice 2 checks it against `def:pencil-d-distinct-motive` before the new chapter
-  says it.
+  deficiency rank, in which the hinges on each panel are concurrent. *Checked at the definitions, 2026-11-15*: `def:pencil-d-distinct-motive` asks independent
+  normals at adjacent bodies, and at `d = 3` the polarity carries it to the form with distinct
+  points (`lem:pencil-d-rank-agrees-three`). Slice 2 words it for the new chapter.
 - **F6. No motivation.** Why hinges both coplanar and concurrent, what the theorem says about
   molecules, and what the third claim is for. (A Q1, Q5; B Q2, Q6.)
 - **F7. The input from dimension two is asserted, not located.** Part B rests on Katoh and

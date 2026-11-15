@@ -169,8 +169,11 @@ Each entry: what, where, how sure, and whether the PI has seen it. Reported at t
 
 - **S1. `thm:pencil-d-deficiency-two-le-three`** (`pencil-d.tex`, `sec:pencil-d-stable`): a
   theorem for graphs of small planar deficiency that the later coverage appears to supersede
-  (reader A, question 9; ROADMAP §42 says the coverage "subsumes Tier 0"). *Unchecked*: whether
-  any proof still uses it. Not yet seen by the PI in detail; named in slice 1's report.
+  (reader A, question 9; ROADMAP §42 says the coverage "subsumes Tier 0"). *Checked 2026-11-15*: no node's
+  `\uses` names it, its one `\cref` is its section's introduction, and its proof is the coverage at
+  `d = 3` plus the embedding, which `thm:pencil-d-coverage` contains. Its two Lean declarations
+  (`Grade/Stable.lean`) have no caller but each other. The node and the two declarations could go. Named to the PI in slice 1's report;
+  not acted on.
 - **S2. The ear step with three interior bodies in dimension `d`** is stated for `4 ≤ d ≤ 6`, and
   the coverage uses it only at `d = 4` (reader A, question 8). *Unchecked*: whether the statement
   and its proof shorten at `d = 4` alone. Named in slice 1's report.

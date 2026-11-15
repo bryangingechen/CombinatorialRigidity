@@ -57,7 +57,8 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
 
 - The open questions of design doc §7: where the nodes live, which form of the statement leads,
   and how much is argued in full. Slice 2 answers them with the PI.
-- F5's statement for simple graphs and the candidates S1 and S2 (design doc §6) are unchecked.
+- S2 (design doc §6) is unchecked. F5's statement and S1 were checked after slice 1; S1 waits
+  for the PI's word.
 
 ## Hand-off / next phase
 
