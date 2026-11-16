@@ -29,7 +29,9 @@ that the main induction of the proof establishes.
 theorem to that proposition, and \cref{sec:pencil-theorem-induction}
 sets out the induction that proves it.
 \Cref{sec:pencil-theorem-nondegenerate} proves the third claim by an
-induction of its own. The rest of the proof is carried out in
+induction of its own. \Cref{sec:pencil-theorem-every-dimension} states
+the theorem in every dimension $d \ge 3$, and says where the dimension
+enters its proof. The rest of the proof is carried out in
 \cref{sec:pencil}, \cref{sec:main-component} and \cref{sec:pencil-d},
 and \cref{sec:pencil-roadmap} gives a road map of it.
 
@@ -188,7 +190,8 @@ The third claim of the theorem uses one more definition
   (\cref{lem:pencil-d-agrees-three}). The theorem in every dimension
   (\cref{cor:pencil-d-conditioned-pair}) makes claims (a)--(c) with
   $\binom{d+1}{2}$ and $\operatorname{def}_d$ in place of $6$ and
-  $\operatorname{def}_3$ (\cref{sec:pencil-theorem-prelim}). Its claim
+  $\operatorname{def}_3$ (\cref{sec:pencil-theorem-prelim}), and
+  \cref{sec:pencil-theorem-every-dimension} states it in full. Its claim
   (b) is in the first form, with adjacent panels distinct: from $d = 4$
   on the polarity does not exchange points and panels, and in every
   dimension the lifted points of \cref{sec:pencil-theorem-lifting} serve
@@ -282,7 +285,9 @@ conditions suffice.
 \emph{The plan of the proof.} The later chapters write the proof in
 dimension three, and then in every dimension $d \ge 3$
 (\cref{sec:pencil-d}), which gives the theorem as above. This chapter
-follows it in dimension three. It has three parts. The first is an
+follows it in dimension three, and
+\cref{sec:pencil-theorem-every-dimension} says what changes in
+dimension $d$. It has three parts. The first is an
 induction over all multigraphs, which reduces claims (a) and (b) to
 simple two-edge-connected graphs on at least three bodies
 (\cref{sec:pencil-theorem-reduction}). It cannot follow Katoh and Tanigawa, who
@@ -2424,7 +2429,8 @@ $d = 3$ a lift is the realization itself (\cref{def:pencil-d-lift}), and
 at a graph $G$ that statement holds exactly when a general nondegenerate
 realization of $G$ has the deficiency rank
 (\cref{lem:pencil-d-lift-one-witness}). What the steps ask of the lifts
-is not needed at $d = 3$, and we leave it out.
+is not needed at $d = 3$, and we leave it to
+\cref{sec:pencil-theorem-every-dimension}.
 
 \emph{Few bodies, a triangle, two sides.} Every nondegenerate realization
 of a simple graph on at most two bodies, or of a triangle, has the
@@ -2569,10 +2575,15 @@ This lifted picture is nondegenerate
 $q$ is admissible. The plane $\zeta = \alpha\xi + \beta\eta + \gamma$ has
 the normal vector $(\alpha, \beta, -1, \gamma)$, so panels are independent
 when their affine functions are affinely independent. Two distinct
-panels are. Condition~(ii) at a body $v$ asks for at most three panels,
-and for three only when $v$ has degree at least three, as a body of
-degree two has two neighbours. They are those of $v$ and of two of its
-neighbours $w_1$ and $w_2$.
+panels are. By the hypothesis of
+\cref{rthm:pencil-theorem-nondegenerate}, $G$ has a nondegenerate
+realization. So at most three bodies of degree at least three are among
+a body $v$ and its neighbours
+(\cref{lem:pencil-feasible-hub-conditions}), and condition~(ii) at $v$
+asks for at most three panels. It asks for three only when $v$ has
+degree at least three, as a body of degree two has two neighbours, and
+they are then those of $v$ and of two of its neighbours $w_1$ and
+$w_2$.
 The difference $h_{w_i} - h_v$ is nonzero and vanishes at $q_v$ and
 $q_{w_i}$, where both functions take the height of the body, so only on
 the line through these two points, which does not contain the third
@@ -2681,7 +2692,8 @@ of $G$ is at most that of $H$ plus six. So $G$ has the deficiency rank
 uses at $d = 3$ only that removing $x$ does not raise the deficiency, as
 the remark after \cref{thm:pencil-d-generic} notes. The detail chapter
 takes $x$ in it also for a condition on lifts that it needs from $d = 4$
-on (\cref{lem:pencil-d-ear-free}).
+on (\cref{lem:pencil-d-ear-free}), which
+\cref{sec:pencil-theorem-every-dimension} describes.
 
 \emph{$K_{2,3}$.} The graph $K_{2,3}$ is two-edge-connected with five
 bodies, and its five bodies form a planar-rigid set. No smaller set is
@@ -2707,3 +2719,460 @@ bodies, with the same constructions at a pendant triangle and at a body
 of degree two, as the remark after \cref{thm:pencil-d-generic} notes,
 but the detail chapter proves it by the induction above, which is one
 induction for every dimension $d \ge 3$.
+
+\subsection{Every dimension}
+\label{sec:pencil-theorem-every-dimension}
+
+This subsection states the theorem in every dimension $d \ge 3$, and
+says where the dimension enters its proof. In dimension $d$ a lifted
+picture lifts each body by $d - 2$ heights to a point of affine
+$d$-space, and the lifted points of each closed neighbourhood lie in a
+plane. One convention changes. In dimension three this chapter reads
+the lifted point $p_v$ of a body $v$ as its point, and the plane through
+the lifted points of its closed neighbourhood as its panel. In
+dimension $d$ we read the lifted point as the normal vector of the
+panel of $v$, a hyperplane. The plane through the lifted points of the
+closed neighbourhood is then the polar of a $(d-3)$-flat of the panel,
+which every hinge at $v$ contains. At $d = 3$ the polarity exchanges the
+two readings and keeps the rank
+(\cref{lem:pencil-config-point-join-rank}). From $d = 4$ on only the
+second is available, as the polarity takes a hinge, a $(d-2)$-flat, to
+a line, which is not a hinge (\cref{sec:pencil-duality}).
+\Cref{sec:main-component} and \cref{sec:pencil-d} use the second
+reading in every dimension, $d = 3$ included.
+
+The proof of \cref{thm:pencil-realization-theorem} runs in every
+dimension at once, and so it stated the theorem in dimension $d$ in
+brief: a pencil realization gives each body a hyperplane and a
+$(d-3)$-flat in it, claim (b) comes with adjacent panels distinct, and
+at $d = 3$ nondegeneracy is conditions (i)--(iii) with the points and
+the panels exchanged. Below we state it in full. We then go through the
+three parts of the proof in dimension $d$: the reduction, the induction
+on lifted pictures, and the induction for claim (c). Throughout, $K$ is
+an infinite field, $d \ge 3$ and $D = \binom{d+1}{2}$.
+
+\emph{Pencil realizations in dimension $d$.} A point, a line, a plane
+and a hyperplane of projective $d$-space are subspaces of $K^{d+1}$ of
+dimension one, two, three and $d$. A body-hinge framework in dimension
+$d$ gives each edge a hinge, a $(d-2)$-flat, whose extensor lies in
+$\bigwedge^{d-1} K^{d+1}$, a space of dimension $D$. A motion gives each
+body a screw in this space, such that at each edge the screws of the two
+ends differ by a multiple of the extensor of its hinge. The rank is
+$D|V(G)|$ minus the dimension of the space of motions
+(\cref{def:rigidity-matrix}). By the argument of
+\cref{sec:pencil-theorem-statement}, with $D$ in place of six, the rank
+is at most $D(|V(G)| - 1) - \operatorname{def}_d(G)$
+(\cref{lem:deficiency-rank-bound}). We call this bound the
+\emph{deficiency rank} in dimension $d$.
+
+A \emph{pencil realization} in dimension $d$ gives each body $v$ a
+hyperplane, its panel, with a normal vector $b_v$, and a $(d-3)$-flat
+of the panel, such that the hinge of every edge at $v$ lies in the panel
+and contains the flat (\cref{def:pencil-d-realization}). We write the
+flat as $\Pi_v^{\perp}$, for a three-dimensional subspace $\Pi_v$ of
+$K^{d+1}$. As the flat lies in the panel, $\Pi_v$ contains $b_v$. At
+$d = 3$ the flat is a point, and this is a pencil realization as defined
+in \cref{sec:pencil-theorem-statement} (\cref{lem:pencil-d-agrees-three}).
+The hinges at $v$ lie between the flat and the panel, so their extensors
+span a space of dimension at most two, as the lines of a flat pencil do
+(\cref{rem:pencil-d-strongest}). The polarity takes the panel of $v$ to
+the point $b_v$, the flat to the plane $\Pi_v$, and each hinge at $v$ to
+a line through $b_v$ in $\Pi_v$. So in the polar form the hinges at each
+body form a pencil of lines through a point in a plane, in every
+dimension, although from $d = 4$ on these lines are not hinges. When
+adjacent bodies $u$ and $v$ have linearly independent normals, the hinge
+of $uv$ is the $(d-2)$-flat where their panels meet, the polar of the
+line through $b_u$ and $b_v$. The condition at $v$ then says that
+$b_w \in \Pi_v$ for every $w$ in the closed neighbourhood of $v$
+(\cref{lem:pencil-d-point-configuration}).
+
+\emph{Nondegeneracy in dimension $d$.} A pencil realization in
+dimension $d$ is \emph{nondegenerate} (\cref{def:pencil-d-nondegenerate})
+when
+\begin{enumerate}
+  \item[(i)] adjacent bodies have linearly independent normals;
+  \item[(ii)] at every body $v$, every set $S$ of at least two of the
+    bodies of degree at least three among $v$ and its neighbours has
+    $\dim \bigcap_{w \in S} \Pi_w \le 4 - |S|$;
+  \item[(iii)] at every body of degree at most two, the normals of it
+    and its neighbours are linearly independent.
+\end{enumerate}
+At $d = 3$ the space $\Pi_w$ is the polar plane of the point
+$\Pi_w^{\perp}$, and condition (ii) says that the points of the bodies of
+$S$ are linearly independent. So at $d = 3$ the three conditions are
+(i)--(iii) of \cref{sec:pencil-theorem-statement} with the points and
+the panels exchanged (\cref{lem:pencil-d-nondegenerate-three}). The
+bound $4 - |S|$ is the same in every dimension. Two adjacent bodies of
+degree at least three have both their normals in both of their
+subspaces, which therefore meet in dimension at least two, so a bound
+that fell with $d$ would exclude them.
+
+\begin{restatedtheorem}[The pencil realization theorem in every dimension]
+  \label{rthm:pencil-theorem-every-dimension}
+  Let $K$ be an infinite field, let $d \ge 3$ and $D = \binom{d+1}{2}$,
+  and let $G$ be a finite multigraph with at least one body.
+  \begin{enumerate}
+    \item[(a)] $G$ has a pencil realization in dimension $d$ of rank
+      $D(|V(G)| - 1) - \operatorname{def}_d(G)$.
+    \item[(b)] If $G$ is simple, it has a pencil realization in
+      dimension $d$ of this rank in which adjacent bodies have distinct
+      panels.
+    \item[(c)] If $G$ is simple and has a nondegenerate pencil
+      realization in dimension $d$, it has a nondegenerate pencil
+      realization in dimension $d$ of this rank.
+  \end{enumerate}
+\end{restatedtheorem}
+
+This is \cref{cor:pencil-d-conditioned-pair}, which states (b) through
+linearly independent normals at adjacent bodies, that is, distinct
+panels. At $d = 3$ it gives \cref{thm:pencil-realization-theorem}
+through the polarity, as the proof of that theorem shows. A multigraph
+has a nondegenerate pencil realization in dimension $d$ exactly when it
+has one in dimension three (\cref{lem:pencil-d-nondegenerate-feasible}).
+So the hypothesis of claim (c) does not depend on $d$.
+
+\emph{The deficiency in dimension $d$.} Let $G$ be connected. At least
+$|P| - 1$ edges of $G$ join different parts of a partition $P$ of
+$V(G)$. So the value of $P$ does not increase with $D$, and neither does
+the deficiency (\cref{lem:deficiency-antitone}). Once $D$ is large
+compared with the planar deficiency, the deficiency stops changing.
+
+\begin{restatedlemma}[The deficiency stops changing]
+  \label{rlem:pencil-theorem-stable}
+  Let $G$ be a connected multigraph, and let $d' \le d$ with
+  $\operatorname{def}_2(G) + 3 \le \binom{d'+1}{2}$. Then
+  $\operatorname{def}_{d'}(G) = \operatorname{def}_d(G)$.
+\end{restatedlemma}
+\begin{proof}
+  For a partition $P$ of $V(G)$ let $c(P) = d_G(P) - (|P| - 1)$, which is
+  at least zero as $G$ is connected. At the screw dimension $D$ the
+  value of $P$ is
+  \[
+    D(|P| - 1) - (D - 1)\, d_G(P) \;=\; |P| - 1 - (D - 1)\, c(P).
+  \]
+  At $D = 3$ it is at most $t = \operatorname{def}_2(G)$, so at every
+  $D \ge 3$ it is at most $t - (D - 3)\, c(P)$. Let
+  $D' = \binom{d'+1}{2}$, so that $D' \ge t + 3$, and let $D \ge D'$. If
+  $c(P) \ge 1$, the value of $P$ at $D$ is at most $t - (D' - 3) \le 0$.
+  If $c(P) = 0$, it is $|P| - 1$, whatever $D$. The partition with one
+  part has value zero. So the deficiency at $D$ is the largest $|P| - 1$
+  over the partitions with $c(P) = 0$, which does not depend on $D$. This
+  holds at $D'$, and at $\binom{d+1}{2}$, which is at least $D'$.
+\end{proof}
+
+This is \cref{lem:deficiency-stable}, which also notes that its
+hypothesis holds when $\operatorname{def}_2(G) + 2 \le d'$. So the
+deficiencies of a connected graph $G$ in the dimensions $d \ge 2$ take
+finitely many values. They are all equal from the least $d'$ with
+$\binom{d'+1}{2} \ge \operatorname{def}_2(G) + 3$ on. No step of the
+proof below uses the lemma.
+
+\emph{Lifted pictures in dimension $d$.} Let $G$ be simple. A lifted
+picture in dimension $d$ has a picture $q$ of $G$ and $d - 2$ heights
+$z^1, \dots, z^{d-2}$, each in the lifting space $L(q)$ of
+\cref{sec:pencil-theorem-lifting}. It lifts each body $v$ to the vector
+$b_v = (x_v, y_v, z^1_v, \dots, z^{d-2}_v, 1)$ of $K^{d+1}$. Its rank is
+the rank of the framework whose panel at $v$ has the normal vector
+$b_v$, and whose hinge at each edge is the $(d-2)$-flat where the panels
+of its ends meet (\cref{def:pencil-d-configuration}). The detail
+chapter calls it a configuration. Over an admissible picture, the
+vectors $b_w$ of the closed neighbourhood of a body span a
+three-dimensional subspace exactly when each height agrees on that
+neighbourhood with an affine function of the picture
+(\cref{lem:pencil-d-condition-linear}). So the heights of a lifted
+picture are cut out by the linear equations of
+\cref{sec:pencil-theorem-lifting}, one height at a time. With these
+subspaces as the planes $\Pi_v$, a lifted picture over an admissible
+picture is a pencil realization in dimension $d$ with adjacent panels
+distinct (\cref{lem:pencil-d-config-realization}). At $d = 3$ it is the
+lifted picture of \cref{sec:pencil-theorem-lifting}, in the polar form.
+
+The \emph{general lifted picture} of $G$ has rank $r$ in dimension $d$
+if a general picture $q$ of $G$ is admissible, and the lifted picture
+has rank $r$ at a general $z \in L(q)^{d-2}$, that is, at every $z$ off
+the zero set of a polynomial that does not vanish on all of
+$L(q)^{d-2}$ (\cref{def:pencil-d-x0-attains}). Let $G$ be connected,
+with every body of degree at least two. Over an admissible picture $q$
+the flat lifted picture, all of whose heights are zero, has rank
+$D(|V(G)| - 1) + 3 - \dim L(q)$ (\cref{thm:pencil-d-flat-rank}). Indeed,
+its vectors $b_v$ are the normal vectors $(x_v, y_v, 1)$ of the planar
+framework of $q$ (\cref{sec:pencil-theorem-lifting}) with $d - 2$ zero
+coordinates inserted before the last. Inserting them adds
+$(D - 3)(|V(G)| - 1)$ to the rank $3|V(G)| - \dim L(q)$ of that
+framework (\cref{lem:pencil-d-embed-config-rank}). At a general picture
+$\dim L(q) = 3 + \operatorname{def}_2(G)$, a statement about the plane
+alone (\cref{rthm:pencil-theorem-lifting-dim}). So the flat lifted
+picture falls short of the deficiency rank in dimension $d$ by
+$\operatorname{def}_2(G) - \operatorname{def}_d(G)$, and the heights
+must make up this gap. The second part of the proof shows that they do:
+if $G$ is a simple connected graph whose bodies all have degree at least
+two, the general lifted picture of $G$ has the deficiency rank in
+dimension $d$ (\cref{thm:pencil-d-coverage}). This is
+\cref{rprop:pencil-theorem-lifting} in dimension $d$, and we say that
+the proposition holds at $G$ in dimension $d$.
+
+\emph{The reduction.} The reduction of \cref{sec:pencil-theorem-reduction}
+runs in dimension $d$ with the same five cases, in the form with
+adjacent panels distinct (\cref{thm:pencil-d-realization-theorem}). Its
+counts close with $D$ in place of six. An edge between two parts of a
+partition asks $D - 1$ conditions, and a cut edge adds $D - 1$ to the
+rank (\cref{lem:block-rank-cut}). At a simple two-edge-connected graph on
+at least three bodies it uses the proposition in dimension $d$
+(\cref{lem:pencil-d-distinct-statement}). One construction changes. A
+hinge at an edge $uv$ lies in both panels and contains both flats, so
+its polar is a line through $b_u$ and $b_v$ in $\Pi_u \cap \Pi_v$. Such
+a hinge exists exactly when $b_u$ and $b_v$ lie in $\Pi_u \cap \Pi_v$
+and this intersection has dimension at least two
+(\cref{lem:pencil-d-two-pencil-extension}). At $d = 3$ two
+three-dimensional subspaces of $K^4$ meet in dimension at least two, and
+the condition is that of the cross-incidences
+(\cref{rlem:pencil-theorem-cross-incidences}). From $d = 4$ on they need
+not, and when $b_u$ and $b_v$ are linearly dependent the dimension of
+the intersection is a further condition. At a loop and at parallel
+edges the two ends have one normal and one plane, and the condition
+holds. At a cut edge an invertible linear map $g$ of $K^{d+1}$, applied
+to the normals and the planes of one side, takes the place of the
+projective transformation of \cref{rlem:pencil-theorem-move}. It makes
+$b_u$ and $g b_v$ linearly independent, with both in
+$\Pi_u \cap g\Pi_v$ (\cref{lem:pencil-d-cut-reposition}), and the hinge
+is the polar of the line through them (\cref{lem:pencil-d-cut-case}).
+
+\emph{The induction on lifted pictures.} The proposition in dimension
+$d$ is proved as in \cref{sec:pencil-theorem-induction}, by strong
+induction on the number of bodies at a fixed $d$, with the same steps
+(\cref{sec:pencil-d-induction}). In each step the heights form a tuple
+in $L(q)^{d-2}$. A tuple restricts to a subgraph, and extends from one,
+a height at a time (\cref{lem:pencil-d-lifting-restrict}). The
+polynomial conditions of the scheme are polynomials on the one linear
+space $L(q)^{d-2}$, so two of them that each have a non-root in it have
+a common one (\cref{lem:pencil-x0-fibre-intersection}). The rank facts of
+\cref{sec:pencil-theorem-prelim} hold for body-hinge frameworks at every
+$D$, and the counts close with $D$ in place of six. For instance, a
+bridge adds $D - 1$ to the rank and one to the deficiency
+(\cref{thm:pencil-d-bridge}). The ranks are computed with the
+Pl\"ucker vectors $b_u \wedge b_w$ of the lines through the lifted
+points, the polars of the hinges, as a linear isomorphism of
+$\bigwedge^2 K^{d+1}$ onto the screw space takes each of them to the
+extensor of its hinge (\cref{sec:pencil-d-short}). A lifted picture of
+a cycle on $m$ bodies has the deficiency rank when these vectors span a
+space of dimension $\min(m, D)$. In place of the explicit polygons of
+\cref{rlem:pencil-theorem-polygons}, closed polygons with up to $D$
+vertices, whose lines have linearly independent Pl\"ucker vectors, are
+built one vertex at a time
+(\cref{lem:pencil-d-polygons}). A longer cycle is placed on a closed
+polygon with $D$ vertices, with consecutive bodies at one vertex
+(\cref{thm:pencil-d-cycle}). The contraction
+(\cref{thm:pencil-d-contract-additive}) contracts a set $W$ that is
+rigid in dimension $d$, with $\operatorname{def}_d(G[W]) = 0$, and
+additive in the plane as before, with
+$\operatorname{def}_2(G[W]) + \operatorname{def}_2(G/W) \le
+\operatorname{def}_2(G)$. Each height moves along the curve with the
+picture, as a solution of the same system $M(t)$, and additivity is used
+only to bound the solutions of that system, which concern one height.
+
+The case analysis that shows that some step always applies takes the
+first five rows of the table of \cref{sec:pencil-theorem-induction} in
+the same order. The dimension enters it in three places
+(\cref{thm:pencil-d-coverage}).
+
+\emph{First}, the fourth row reads
+$\operatorname{def}_2(G) = \operatorname{def}_d(G)$, and there the flat
+lifted picture has the deficiency rank (\cref{cor:pencil-d-jj-flat}). For
+a connected $G$, if $\operatorname{def}_2(G) = \operatorname{def}_d(G)$
+for one $d \ge 3$,
+then $\operatorname{def}_{d'}(G) = \operatorname{def}_2(G)$ for every
+$d' \ge 2$, by the count of the proof of
+\cref{rlem:pencil-theorem-stable} (\cref{rem:pencil-d-flat-class}). So
+this row applies to the same graphs in every dimension. The steps above
+settle the other four of the first five rows, at the graphs at which
+the case analysis in dimension three uses them.
+
+\emph{Second}, when the first five rows fail, the case analysis in
+dimension three turns to the chains whose ends have degree at least
+three. In dimension $d \ge 4$ it first embeds dimension three. If
+$\operatorname{def}_3(G) = \operatorname{def}_d(G)$, the proposition at
+$G$ in dimension three, proved in \cref{sec:pencil-theorem-induction},
+gives it in dimension $d$. Indeed, appending $d - 3$ zero heights to a
+lifted picture in dimension three adds $(D - 6)(|V(G)| - 1)$ to its rank
+(\cref{lem:pencil-d-embed-config-rank}), and this is the difference of
+the two deficiency ranks (\cref{lem:pencil-d-x0-attains-of-le}).
+Otherwise the case analysis does not use the steps at chains with one
+and two interior bodies, which are not proved in dimension $d$. Both
+place the lifted point of $x_1$ in the planes $\Pi_a$ and $\Pi_b$ of the
+ends of the chain. Two three-dimensional subspaces of $K^4$ meet in
+dimension at least two, but from $d = 5$ on two three-dimensional
+subspaces of $K^{d+1}$ can meet only in zero
+(\cref{sec:pencil-d-chains}).
+
+A count of edges takes their place. Let $G$ be a simple connected graph
+whose bodies all have degree at least two, with $G - v$ connected for
+every body $v$, some body of degree other than two, and no planar-rigid
+set. Let every chain of $G$ whose ends have degree at least three have
+at most $\ell$ interior bodies, where $3(\ell + 1) \le D$. These chains,
+and the edges between two bodies of degree at least three, are the
+\emph{pieces} of $G$. Every body of degree two is an interior body of
+exactly one piece, and every edge lies on exactly one piece (the proof
+of \cref{lem:pencil-d-chain-count}). Let there be $m$ pieces and $n$
+bodies of degree at least three. Each piece has at most $\ell + 1$
+edges, and joins two distinct bodies of degree at least three. Each of
+these bodies is an end of as many pieces as its degree, at least three,
+so $3n \le 2m$. Let $a - x_1 - \cdots - x_k - b$ be a chain on $V_1$
+whose ends have degree at least three. Then $e(V_1)$, the number of
+edges with both ends in $V_1$, is the number of edges off the chain.
+Each piece with $j$ edges has $j - 1$ interior bodies, so
+$|V(G)| = n + |E(G)| - m$. As $|V_1| = |V(G)| - k$ and
+$|E(G)| = e(V_1) + k + 1$, this gives $|V_1| - 1 = n - m + e(V_1)$.
+Hence
+\[
+  D(|V_1| - 1) - (D - 1)\, e(V_1) \;=\; e(V_1) - D(m - n)
+  \;\le\; (\ell + 1)(m - 1) - \frac{Dm}{3} \;\le\; -(\ell + 1),
+\]
+as the edges off the chain lie on the other $m - 1$ pieces,
+$m - n \ge m/3$ and $3(\ell + 1) \le D$.
+The left side is the value in dimension $d$ of the partition of $V_1$
+into single bodies. So $V_1$ contains a set rigid in dimension $d$
+(\cref{lem:deficiency-sparse}), and when the
+chain has at least two interior bodies, $G$ has a set that is rigid in
+dimension $d$ and additive in the plane, as the contraction asks
+(\cref{lem:pencil-d-chain-core}). When every chain has one interior
+body, $G$ has such a set if $\operatorname{def}_3(G) > 0$
+(\cref{lem:pencil-d-core-positive-deficiency}). So $G$ has a chain with
+more than $\ell$ interior bodies, or such a set, or every chain has one
+interior body and $\operatorname{def}_3(G) = \operatorname{def}_d(G) = 0$
+(\cref{thm:pencil-d-chain-or-core}). The last is excluded once the
+embedding fails. The count allows $\ell = 2$ at $d = 4$, where $D = 10$,
+and $\ell = 3$ from $d = 5$ on, where $D \ge 15$. At $d = 3$, where
+$D = 6$, it allows only $\ell = 1$, and there the case analysis uses the
+steps at chains with one and two interior bodies. In dimension $d \ge 4$
+these steps enter only through the embedding of dimension three.
+
+\emph{Third}, the ranges of the chain steps depend on $d$. The
+Pl\"ucker vectors of the lines of a chain span $\bigwedge^2 K^{d+1}$
+only if there are at least $D$ of them, so the long chain has $k \ge D - 1$ interior bodies, which is
+five at $d = 3$ (\cref{thm:pencil-d-open-ear-long}). The step at four or
+more interior bodies holds in every dimension
+(\cref{thm:pencil-d-open-ear-four}), and the case analysis uses it for
+$4 \le k \le D - 2$. The step at three interior bodies is proved for
+$4 \le d \le 6$ (\cref{thm:pencil-d-open-ear-three}). The case analysis
+uses it only at $d = 4$, as from $d = 5$ on the count settles the chains
+with three interior bodies.
+
+These two steps follow those of \cref{sec:pencil-theorem-induction},
+with $\rho$ the relative screws of $a$ and $b$ in $G[V_1]$ and
+$\Lambda''$ the span of the lines of the chain of $G''$, both now in
+$\bigwedge^2 K^{d+1}$. They put $x_2$ back on a line through the lifted
+point of $x_1$ or of $x_3$, which gains a dimension unless
+$\rho + \Lambda''$ already contains every line through that point
+(\cref{sec:pencil-d-short}). What changes is the linear algebra that
+decides whether $\rho + \Lambda''$ is everything when it contains the
+lines through two points. At $d = 3$ these lines span a hyperplane of
+$\bigwedge^2 K^4$. In dimension $d$ they span a subspace of codimension
+$\binom{d-1}{2}$, which is three at $d = 4$
+(\cref{lem:pencil-d-two-stars}). With four or more interior bodies, at
+general points of the chain $\rho + \Lambda''$ is everything whenever it
+contains the lines through the points of $x_1$ and $x_3$, whatever the
+space $\rho$ (\cref{lem:pencil-d-stars-four}). With three, the points of
+$x_1$ and $x_3$ lie in the planes $\Pi_a$ and $\Pi_b$. The same then
+holds for every $\rho$ when $d + \kappa \le 6$, where $\kappa$ is the
+dimension of $\Pi_a \cap \Pi_b$ (\cref{lem:pencil-d-stars-three}). The
+proof of the step splits on the dimension $r \le 3$ of the space of the
+differences $h_b - h_a$ over the families $h \in F(q)$ of $G[V_1]$
+(\cref{sec:pencil-theorem-lifting}). If $r \le 2$, then $\rho$ has
+dimension at most two. As the chain of $G''$ has three lines,
+$\rho + \Lambda''$ has dimension at most five, and it contains the
+lines through no two linearly independent points, as these span
+$2d - 1 \ge 7$ dimensions. If $r = 3$, general heights make
+$\kappa = 3 - \min(d - 2, 3)$ (\cref{lem:pencil-d-planes-meet}). So
+$d + \kappa$ is $5$, $5$ and $6$ at $d = 4$, $5$ and $6$, and at least
+$7$ from $d = 7$ on, where the argument stops.
+
+\emph{Claim (c).} Claim (c) in dimension $d$ is proved by the induction
+of \cref{sec:pencil-theorem-nondegenerate}, with the same steps
+(\cref{thm:pencil-d-generic}). The parametrization of that subsection
+writes the point of each body as the vector orthogonal to three vectors
+of $K^4$, and the proof does not parametrize the nondegenerate
+realizations in dimension $d$. It keeps the parametrization in dimension three, and lifts
+(\cref{sec:pencil-d-lift}). Let a nondegenerate realization in dimension
+three be given, with points $p_v$ and panels $\pi_v$, which we take as
+three-dimensional subspaces of $K^4$. \Cref{sec:pencil-d-lift} writes
+them $b^0_v$ and $\Pi^0_v$. A \emph{lift} of the realization is a map
+$\zeta \colon V(G) \to K$ with a linear form $\varphi_v$ on $\pi_v$ at
+every body $v$, such that $\zeta_w = \varphi_v(p_w)$ for every $w$ in the
+closed neighbourhood of $v$ (\cref{def:pencil-d-lift}). The lift is
+\emph{trivial} if one linear form $\psi$ on $K^4$ has
+$\zeta_v = \psi(p_v)$ and $\varphi_v = \psi|_{\pi_v}$ at every body. The
+maps $\zeta$ are heights over the points $p$, as the heights of $L(q)$
+are over a picture. At a lifted picture over an admissible picture $q$,
+with the planes through the lifted points of the closed neighbourhoods
+as its panels, they are the heights of $L(q)$.
+
+Given $d - 3$ lifts, the realization in dimension $d$ gives each body
+$v$ the normal vector
+\[
+  b_v = (p_{v,1},\ p_{v,2},\ p_{v,3},\ \zeta^1_v, \dots, \zeta^{d-3}_v,\
+  p_{v,4}),
+\]
+the point $p_v$ with the values of the lifts inserted before its last
+coordinate, and the plane $\Pi_v$ of the vectors
+$(y_1, y_2, y_3, \varphi^1_v(y), \dots, \varphi^{d-3}_v(y), y_4)$ with
+$y \in \pi_v$. It is a nondegenerate pencil realization in dimension $d$
+(\cref{lem:pencil-d-lift-realization}). Here again the points of
+dimension three become normal vectors. At a lifted picture $(q, z)$ the
+lift by heights $z^2, \dots, z^{d-2}$ of $L(q)$ is the lifted picture in
+dimension $d$ with the heights $z, z^2, \dots, z^{d-2}$. The induction
+proves that a general lift of a general nondegenerate realization in
+dimension three has the deficiency rank in dimension $d$
+(\cref{def:pencil-d-lift-attains}). As in dimension three, one lift at
+that rank suffices, at a realization where the space of lifts is
+smallest (\cref{lem:pencil-d-lift-one-witness}). At $d = 3$ a lift
+inserts no coordinate, and this is the statement of
+\cref{rthm:pencil-theorem-nondegenerate}.
+
+A step passes from a smaller graph $H$ to $G$ by restricting the lifts
+of $G$ to $H$. Besides the condition of
+\cref{sec:pencil-theorem-nondegenerate} under which the missing bodies
+can be put back, it needs the lifts of $H$ to extend to $G$
+(\cref{lem:pencil-d-lift-transfer}). On at most two bodies and at a
+triangle every lift has the deficiency rank, and at two sides with no
+edge between them the lifts are the pairs of lifts of the sides
+(\cref{lem:pencil-d-lift-small}). At a cut edge, at a body of degree one
+and at a pendant triangle the lifts of the smaller graphs extend
+(\cref{lem:pencil-d-lift-cut-edge}, \cref{lem:pencil-d-lift-pendant},
+\cref{lem:pencil-d-lift-pendant-triangle}). Without a planar-rigid set,
+the proposition in dimension $d$ gives heights $z^1, \dots, z^{d-2}$ at
+which the lifted picture has the deficiency rank, with the panels of
+$z^1$ pairwise distinct. The first height then gives a nondegenerate
+realization in dimension three, as in
+\cref{sec:pencil-theorem-nondegenerate}, and the other $d - 3$ heights
+are a lift of it (\cref{lem:pencil-d-lift-no-rigid}).
+
+At a body $x$ of degree two whose neighbours $a$ and $b$ have degree at
+least three, the lifts of $H = G - x$ need not extend. A lift of $G$
+takes at $x$ the value of $\varphi_a$ and of $\varphi_b$ at $p_x$, as
+$x$ lies in the closed neighbourhoods of $a$ and of $b$. So a lift of
+$H$ extends only if $\varphi_a(p_x) = \varphi_b(p_x)$, one linear
+condition, and the step asks it of every lift of $H$
+(\cref{lem:pencil-d-lift-ear}). Here the proof uses that $x$ lies in a
+minimal planar-rigid set $W_0$, as in the proof of
+\cref{rlem:pencil-theorem-good-ear} (\cref{lem:pencil-d-good-ear}). The
+rest $X = W_0 \setminus \{x\}$ contains $a$ and $b$, and $G[X]$ has
+planar deficiency one. Over a general picture $q$ of $G[X]$, let $z$ be
+a height of $L(q)$ that is not globally affine. The maps of the lifts
+of the lifted picture $(q, z)$ are the heights of $L(q)$, a space of
+dimension $3 + 1 = 4$ (\cref{rthm:pencil-theorem-lifting-dim}). The maps
+$w \mapsto \psi(p_w)$ of the trivial lifts, for the linear forms $\psi$
+on $K^4$, form $\mathrm{Aff}(q) + Kz$, also of dimension four. The
+lifted points of each closed neighbourhood span its panel, so a lift is
+determined by its map, and every lift is trivial. The same holds at the
+restriction to $X$ of a general nondegenerate realization of $G$
+(\cref{lem:pencil-d-ear-free}). There $\varphi_a$ and $\varphi_b$ are
+restrictions of one linear form $\psi$, and agree at $p_x$. At $d = 3$
+no lift is taken, and \cref{sec:pencil-theorem-nondegenerate} used of
+$W_0$ only that removing $x$ does not raise the deficiency.
+
+\emph{No induction on $d$.} None of the three parts is an induction on
+$d$. Within each part the dimension is fixed, and in the second all
+$d - 2$ heights are chosen together. Dimension three enters dimension
+$d$ in two places. The second part embeds it where
+$\operatorname{def}_3(G) = \operatorname{def}_d(G)$, and the third lifts
+realizations from it.

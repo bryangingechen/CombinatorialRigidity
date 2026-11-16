@@ -600,6 +600,55 @@ for the PI at the next stop:
 - **Pointers re-aimed** at the new section: the chapter's opening, section 1's plan (was
   `thm:pencil-d-generic`), and section 3's last `K₂,₃` paragraph.
 
+### 5.12 As written: section 8 (45a slice 6, second commit, 2026-11-16)
+
+`sec:pencil-theorem-every-dimension`, no figure. Read first, proofs included: `pencil-d.tex`
+`sec:pencil-d-realization` through `sec:pencil-d-chains`, `sec:pencil-d-coverage`,
+`sec:pencil-d-reduction`, `sec:pencil-d-nondegenerate` and `sec:pencil-d-lift` whole; of
+`sec:pencil-d-short` and `sec:pencil-d-long` the openings, every statement, the proofs of
+`lem:pencil-d-planes-meet` and `thm:pencil-d-open-ear-three`, and each proof's paragraph on where
+`d` enters; of `sec:pencil-d-generic` the opening, the statements, and the proofs of
+`lem:pencil-d-lift-no-rigid`, `-lift-ear`, `-ear-free` and `thm:pencil-d-generic`; the road map's
+paragraphs on dimension `d`. *Not read*: the other proofs of `sec:pencil-d-short` and
+`sec:pencil-d-long` (the stars, the insertion, the ear data, the polygons), and those of the lift
+steps at a cut edge, a pendant body and a pendant triangle, of `lem:pencil-d-good-ear` and of
+`lem:pencil-d-ear-extend`. Outline 8 matched the sources; where the text departs from it, for the
+PI at the next stop:
+
+- **The first paragraph** says the convention change: in dimension `d` the lifted point is the
+  normal of the panel, and the plane through a closed neighbourhood's lifted points is the polar of
+  the `(d − 3)`-flat that the hinges contain; at `d = 3` the polarity exchanges the readings. The
+  second recalls section 1's brief statement in a sentence.
+- **The theorem** is a restated theorem (`rthm:pencil-theorem-every-dimension`) in the panel form,
+  after pencil realizations and nondegeneracy in dimension `d` are defined in plain words. The text
+  adds that claim (c)'s hypothesis does not depend on `d` (`lem:pencil-d-nondegenerate-feasible`)
+  and why the bound `4 − |S|` is the same in every dimension.
+- **`lem:deficiency-stable`** is a restated lemma with its proof, right after the theorem (Q7). The
+  text says that no step of the proof uses it.
+- **The reduction** gets a paragraph, which outline 8 lacked: from `d = 4` on a hinge at an edge
+  also needs the planes of its ends to meet in dimension two
+  (`lem:pencil-d-two-pencil-extension`), and the move at a cut edge is a linear map of `K^{d+1}`.
+- **The steps** get one paragraph on what changes in all of them (tuples of heights, the counts
+  with `D`, the polygons built vertex by vertex, the contraction rigid at `D` and additive in the
+  plane). Then the source's three places (`thm:pencil-d-coverage`): equal deficiencies, the same
+  graphs in every dimension (`rem:pencil-d-flat-class`); the embedding, why the steps at chains
+  of one and two are not extended, and the edge count **argued by hand** (the source's segments
+  named "pieces"; checked against `lem:pencil-d-chain-count`'s proof); the ranges, with the step at
+  three interior bodies stated for `4 ≤ d ≤ 6` and used at `d = 4` (S2, Q8), and why its argument
+  stops at `d ≥ 7` (the case `r = 3`, where `κ = 0`).
+- **Claim (c)**: the lifts in the chapter's form (`p_v`, `π_v` are `b^0_v`, `Π^0_v`), the trivial
+  lifts, and why `x` lies in a minimal planar-rigid set, argued at a lifted picture of `G[X]`
+  (`L(q)` and `Aff(q) + Kz` both of dimension four), with `lem:pencil-d-ear-free` for a general
+  realization. Then one paragraph: no part is an induction on `d` (the road map's).
+- **Q6** (§7): the text says only what the count shows (`ℓ = 1` alone at `d = 3`, and the chain
+  steps of one and two used from `d = 4` on only through the embedding).
+- **The coordinator's correction to section 7**, made: "condition (ii) asks for at most three
+  panels" now says it holds because `G` has a nondegenerate realization
+  (`lem:pencil-feasible-hub-conditions`).
+- **Pointers** to the new section: the chapter's opening, section 1's proof and plan, and section
+  7's two sentences on the lifts.
+- **No simplification found** (§6).
+
 ## 6. Simplifications found on the way
 
 Each entry: what, where, how sure, and whether the PI has seen it. Reported at the next stop (§1).

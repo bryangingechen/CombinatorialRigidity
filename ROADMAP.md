@@ -1442,8 +1442,10 @@ analysis with a graph that reaches its last case (§5.10). With it the new chapt
 first two claims in dimension three, citing the detail chapters for the steps it outlines.
 Slice 6's first commit landed the seventh section, on nondegenerate realizations: why the three
 conditions, and the third claim's own induction in dimension three, each step argued (§5.11).
-**Next:** the eighth section, on every dimension, then a cold read of sections 5–8. Detail →
-`notes/Phase45a.md` + `notes/Phase45-design.md`.
+Its second landed the eighth, on every dimension: the theorem in dimension `d`, when the
+deficiency stops changing, and where the dimension enters each part of the proof (§5.12).
+**Next:** a cold read of sections 5–8, then the ninth section, on what is classical and what is
+new, with the road map removed. Detail → `notes/Phase45a.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 
