@@ -33,6 +33,14 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+% Restated statements: a displayed statement whose node lives elsewhere (it
+% names that node). The dependency graph collects only the five node
+% environments above (plastexdepgraph's default `thms`), so these are not
+% nodes and carry no \lean, \leanok or \uses. They share the theorem counter;
+% the \crefname of each is set after cleveref loads (../web.tex, ../print.tex).
+\newtheorem{restatedtheorem}[theorem]{Theorem}
+\newtheorem{restatedlemma}[theorem]{Lemma}
+\newtheorem{restatedproposition}[theorem]{Proposition}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}

@@ -428,14 +428,8 @@ have rank two only if they lie in a flat pencil (p.~56). In the
 molecular reading
 (\cref{sec:molecule-modelling-defs}) the panel is the plane of an atom's
 bonds and the point is the atom's centre.
-
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=7cm]{figures/pencil}
-  \caption{The hinges at a body $v$ of a pencil realization in dimension
-    three: lines through the point $q_v$ in the panel $n_v^{\perp}$.}
-  \label{fig:pencil}
-\end{figure}
+\Cref{fig:pencil} draws the hinges at one body, with the point $q_v$
+written $p_v$ and the panel $n_v^{\perp}$ written $\pi_v$.
 
 \begin{definition}[Pencil realization]
   \label{def:pencil-panel-realization}
@@ -1112,9 +1106,9 @@ conditions.
 \subsection{Lifting planar pictures, and the theorem}
 \label{sec:pencil-main-component-route}
 
-This subsection sketches the idea of \cref{sec:main-component}. It then
-proves the pencil realization theorem, as the case $d = 3$ of the
-conditioned pair in every dimension
+This subsection sketches the idea of \cref{sec:main-component}. The
+pencil realization theorem (\cref{thm:pencil-realization-theorem}) is
+the case $d = 3$ of the conditioned pair in every dimension
 (\cref{cor:pencil-d-conditioned-pair}). The road map
 (\cref{sec:pencil-roadmap}) shows where the idea enters that proof.
 
@@ -1149,32 +1143,3 @@ on the number of bodies. A lifted configuration at the deficiency rank
 is an adjacent-distinct pencil realization, in every dimension
 (\cref{lem:pencil-d-config-realization}). Nondegenerate realizations do
 not follow in this way, as the road map explains at $K_{2,3}$.
-
-\begin{theorem}[The pencil realization theorem]
-  \label{thm:pencil-realization-theorem}
-  \lean{CombinatorialRigidity.Molecular.pencil_realization_theorem,
-        CombinatorialRigidity.Molecular.pencilPair_of_nonempty}
-  \leanok
-  \uses{def:pencil-conditioned-pair}
-  Let $K$ be an infinite field. Every multigraph on the whole ambient
-  body set satisfies the conditioned pair at $d = 3$
-  (\cref{def:pencil-conditioned-pair}): it has a pencil realization at
-  the deficiency rank, with adjacent concurrency points distinct when it
-  is simple, and a generic one when it is also nondegeneracy-feasible.
-  More generally, so does every multigraph with at least one body.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{cor:pencil-d-conditioned-pair, lem:pencil-d-rank-agrees-three,
-        lem:pencil-d-nondegenerate-three}
-  The second claim is the case $d = 3$ of
-  \cref{cor:pencil-d-conditioned-pair}. At $d = 3$, a pencil realization
-  at the deficiency rank and an adjacent-distinct one in the sense of
-  \cref{sec:pencil-d} are those of \cref{sec:pencil}
-  (\cref{lem:pencil-d-rank-agrees-three}), and so are
-  nondegeneracy-feasibility and a generic realization
-  (\cref{lem:pencil-d-nondegenerate-three}). So the three conjuncts of the
-  corollary at $d = 3$ are those of the conditioned pair. A multigraph on
-  the whole ambient body set has a body, as that set is nonempty, so the
-  first claim is a case of the second.
-\end{proof}

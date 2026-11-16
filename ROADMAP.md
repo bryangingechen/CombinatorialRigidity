@@ -1427,7 +1427,10 @@ diagnosis and added nine findings (`notes/pencil-read/baseline.md`), and the blu
 method for figures and its first one. Slice 2 landed a proposed outline and glossary of the new
 chapter (design doc §5), from a partial read of the sources, its unchecked entries then checked by a
 second reader (§5.4). The PI answered its questions the same day (design
-doc §1 and §7). **Next:** slice 3, the theorem, the preliminaries and the examples. Detail →
+doc §1 and §7). Slice 3 landed the chapter's first three sections, in
+`blueprint/src/chapter/pencil-theorem.tex`: the theorem in three plain claims, moved there from
+`pencil.tex`, the preliminaries and the examples, with figures (design doc §5.5). **Next:** slice
+4, lifting pictures, and a cold read of the chapter so far. Detail →
 `notes/Phase45a.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)

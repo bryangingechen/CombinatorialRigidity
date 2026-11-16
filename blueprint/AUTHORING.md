@@ -24,9 +24,19 @@ Use semantic prefixes consistently:
 - `cor:` for corollaries
 - `prop:` for propositions
 - `sec:` for sections
+- `rthm:`, `rlem:`, `rprop:` for restated statements, which are not nodes (below)
 
 This makes `\Cref{}` output read naturally
 ("Definition 1.2", "Lemma 3.4") thanks to `cleveref`.
+
+**Restated statements** (settled at Phase 45a slice 3, `../notes/Phase45-design.md` §7 Q1). A
+displayed statement whose node lives in another chapter, such as a result recalled in a
+preliminaries section or restated in plainer words, uses `restatedtheorem`, `restatedlemma` or
+`restatedproposition` (`preamble/common.tex`). The dependency graph collects only the five node
+environments (plastexdepgraph's default `thms`), so a restated statement is not a node: it carries
+no `\lean`, `\leanok` or `\uses`, and the sentence after it names its node with a `\cref`. Its
+`\label`, if any, takes the prefix `rthm:`, `rlem:` or `rprop:`. A statement is restated, not
+moved, unless the PI moves its node.
 
 ### Cross-references
 

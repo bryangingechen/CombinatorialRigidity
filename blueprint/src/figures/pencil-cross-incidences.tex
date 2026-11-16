@@ -1,0 +1,23 @@
+% An edge uv whose ends have distinct panels: the hinge is the line where
+% the panels meet, and both points lie on it. Built by figures/build.sh.
+\begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
+  % the panel of u, behind; the panel of v, in front; they meet in h
+  \fill[black!6] (0,0) -- (5.4,0) -- (6.4,2.3) -- (1.0,2.3) -- cycle;
+  \draw[black!55] (0,0) -- (1.0,2.3) -- (6.4,2.3) -- (5.4,0);
+  \fill[black!12] (0,0) -- (5.4,0) -- (4.6,-2.0) -- (-0.8,-2.0) -- cycle;
+  \draw[black!55] (0,0) -- (-0.8,-2.0) -- (4.6,-2.0) -- (5.4,0);
+  \node[black!70] at (5.75,1.95) {$\pi_u$};
+  \node[black!70] at (-0.05,-1.7) {$\pi_v$};
+  % the hinge h
+  \draw[very thick] (-0.3,0) -- (5.7,0);
+  \node at (6.0,0) {$h$};
+  % the two points, and another hinge at each body
+  \coordinate (pu) at (1.8,0);
+  \coordinate (pv) at (3.8,0);
+  \draw[dashed] (pu) -- (3.0,2.1);
+  \draw[dashed] (pv) -- (2.8,-1.85);
+  \fill (pu) circle (2pt);
+  \fill (pv) circle (2pt);
+  \node at (1.45,0.3) {$p_u$};
+  \node at (4.15,-0.3) {$p_v$};
+\end{tikzpicture}

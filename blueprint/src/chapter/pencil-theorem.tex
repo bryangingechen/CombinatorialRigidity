@@ -1,0 +1,603 @@
+\section{The pencil realization theorem}
+\label{sec:pencil-theorem}
+
+A body-hinge framework in $3$-space consists of rigid bodies joined in
+pairs by hinges. Each hinge is a line, about which its two bodies can
+rotate relative to each other. Katoh and Tanigawa proved that the hinges
+can be placed so that the hinges at each body lie in a common plane,
+without lowering the rank below that of a general
+framework~\cite{katohTanigawa2011}. By projective duality, they can
+instead be placed so that the hinges at each body pass through a common
+point. This chapter asks for both at once. A pencil realization gives
+each body a point and a plane through it, and every hinge at the body
+passes through the point and lies in the plane. We show that every
+multigraph has a pencil realization of the largest rank that a
+body-hinge framework on it can have.
+
+The chapter is written for a reader who knows body-hinge and panel-hinge
+frameworks, the theorem of Tay and Whiteley and the statement of the
+molecular conjecture. \Cref{sec:pencil-theorem-statement} states the
+theorem. \Cref{sec:pencil-theorem-prelim} recalls what its proof uses,
+each statement with a reference to the chapter where it is proved.
+\Cref{sec:pencil-theorem-examples} works through the smallest examples.
+They show what the pencil condition asks, and why the proof takes the
+shape it does. The proof itself is carried out in \cref{sec:pencil},
+\cref{sec:main-component} and \cref{sec:pencil-d}, and
+\cref{sec:pencil-roadmap} gives a road map of it.
+
+\subsection{The theorem}
+\label{sec:pencil-theorem-statement}
+
+We work in projective $3$-space over an infinite field $K$, in
+homogeneous coordinates: a point, a line and a plane are subspaces of
+$K^4$ of dimension one, two and three. Let $G$ be a finite multigraph,
+with parallel edges and loops allowed. We call its vertices bodies. A
+body-hinge framework on $G$ gives each edge a line, its hinge. An
+infinitesimal motion of the framework gives each body a screw, a vector
+of the six-dimensional space $\bigwedge^2 K^4$, such that at each edge
+the screws of the two ends differ by a multiple of the Pl\"ucker vector
+of the hinge (\cref{sec:pencil-theorem-prelim}). The rank of the
+framework is $6|V(G)|$ minus the dimension of its space of motions. The
+constant assignments are motions, so the rank is at most
+$6(|V(G)| - 1)$.
+
+The largest rank is given by a count over partitions. For a partition
+$P$ of $V(G)$, let $d_G(P)$ be the number of edges of $G$ that join
+different parts of $P$. The \emph{deficiency} of $G$ is
+\[
+  \operatorname{def}_3(G) \;=\; \max_P \bigl( 6(|P| - 1) - 5\, d_G(P) \bigr),
+\]
+the maximum over the partitions $P$ of $V(G)$ (\cref{def:D-deficiency}).
+It is at least zero, the value of the partition with one part. Every
+body-hinge framework on $G$ has rank at most
+$6(|V(G)| - 1) - \operatorname{def}_3(G)$
+(\cref{lem:deficiency-rank-bound}). Indeed, the motions that are
+constant on each part of a partition $P$ form a space of dimension at
+least $6|P| - 5\,d_G(P)$, since an edge between two parts asks five
+linear conditions of them. A framework whose hinges are in general
+position (\cref{sec:pencil-theorem-prelim}) has exactly this rank. This
+is the rank formula of Jackson and Jord\'an~\cite{jacksonJordan2009}
+(KT Proposition~2.3; \cref{prop:rigidity-matrix-prop11}). Its case of
+deficiency zero is the theorem of Tay and
+Whiteley~\cite{tay1989,whiteley1988}: $G$ has an infinitesimally rigid
+body-hinge framework exactly when five copies of each edge of $G$
+contain six edge-disjoint spanning trees (KT Proposition~1.1;
+\cref{thm:body-hinge-tay}). We call
+$6(|V(G)| - 1) - \operatorname{def}_3(G)$ the \emph{deficiency rank} of
+$G$.
+
+Katoh and Tanigawa showed that the deficiency rank is reached with the
+hinges at each body in a plane.
+
+\begin{restatedtheorem}[Katoh and Tanigawa; KT Theorem~5.6]
+  \label{rthm:pencil-theorem-kt}
+  Let $K$ be an infinite field, and let $G$ be a finite multigraph with
+  at least one body. Then $G$ has a body-hinge framework of rank
+  $6(|V(G)| - 1) - \operatorname{def}_3(G)$ with a plane at each body,
+  its panel, that contains the hinges at the body.
+\end{restatedtheorem}
+
+Such a framework is a panel-hinge framework. Katoh and Tanigawa work
+over the reals, and \cref{thm:theorem-55-6-multigraph} proves their
+theorem over every infinite field, following their proof (KT p.~670).
+When the panels of adjacent bodies are distinct, the hinge of each edge
+is the line where the panels of its ends meet. The polarity $x \mapsto
+x^{\perp}$ of projective space then takes the framework to one of the
+same rank in which the hinges at each body pass through a common point,
+the pole of its panel. The hinge of each edge becomes the line through
+the points of its ends (\cref{lem:panel-hinge-dual-molecular}; KT
+pp.~650 and~671). This is a molecular framework, in which the bodies are
+atoms, the points are their centres and the hinges are the lines of the
+bonds (KT \S1). For a simple graph the panels can be chosen with no two
+parallel (\cref{thm:theorem-55-6}), so molecular frameworks also reach
+the deficiency rank. So Katoh and Tanigawa's theorem proves the
+molecular conjecture of Tay and Whiteley~\cite{tayWhiteley1984} (KT
+Conjecture~1.2) in its panel form and in its molecular form (KT
+pp.~650 and~671).
+
+A pencil realization asks for both properties at once. It gives each
+body $v$ a point $p_v$ and a plane $\pi_v$ through $p_v$, its
+\emph{panel}, and each edge a line, its hinge, such that every hinge at
+$v$ passes through $p_v$ and lies in $\pi_v$
+(\cref{def:pencil-panel-realization}). Its rank is the rank of its
+body-hinge framework. The hinges at a body then lie in a flat pencil,
+Crapo and Whiteley's name for the lines through a point in a
+plane~\cite[\S3.5, p.~67]{crapoWhiteley1982}.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=7cm]{figures/pencil}
+  \caption{The hinges at a body $v$ of a pencil realization: lines
+    through the point $p_v$ in the panel $\pi_v$.}
+  \label{fig:pencil}
+\end{figure}
+
+The hinge of an edge $uv$ passes through $p_u$ and $p_v$ and lies in
+$\pi_u$ and $\pi_v$. If $p_u \neq p_v$, it is the line through $p_u$
+and $p_v$. If $\pi_u \neq \pi_v$, it is the line where $\pi_u$ and
+$\pi_v$ meet. At a body of degree at most two the point asks nothing
+that the panel does not, since two lines in a plane always meet
+(\cref{lem:coplanar-hinges-concurrent}). So the condition has content
+at the bodies of degree at least three.
+
+The third claim of the theorem uses one more definition
+(\cref{def:pencil-nondegenerate}). A pencil realization is
+\emph{nondegenerate} when
+\begin{enumerate}
+  \item[(i)] adjacent bodies have distinct points;
+  \item[(ii)] at every body $v$, the panels of the bodies of degree at
+    least three among $v$ and its neighbours are independent, that is,
+    their normal vectors are linearly independent: two panels are
+    independent when they are distinct, and three when they meet in a
+    single point;
+  \item[(iii)] at every body $v$ of degree at most two, the points of
+    $v$ and its neighbours are linearly independent: when $v$ has two
+    neighbours, the three points do not lie on a line.
+\end{enumerate}
+
+\begin{theorem}[The pencil realization theorem]
+  \label{thm:pencil-realization-theorem}
+  \lean{CombinatorialRigidity.Molecular.pencil_realization_theorem,
+        CombinatorialRigidity.Molecular.pencilPair_of_nonempty}
+  \leanok
+  \uses{def:pencil-conditioned-pair}
+  Let $K$ be an infinite field, and let $G$ be a finite multigraph with
+  at least one body.
+  \begin{enumerate}
+    \item[(a)] $G$ has a pencil realization of rank
+      $6(|V(G)| - 1) - \operatorname{def}_3(G)$.
+    \item[(b)] If $G$ is simple, it has a pencil realization of this
+      rank in which adjacent bodies have distinct panels. Equivalently,
+      it has one in which adjacent bodies have distinct points.
+    \item[(c)] If $G$ is simple and has a nondegenerate pencil
+      realization, it has a nondegenerate pencil realization of this
+      rank.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{cor:pencil-d-conditioned-pair, lem:pencil-d-rank-agrees-three,
+        lem:pencil-d-nondegenerate-three}
+  The theorem in every dimension at $d = 3$
+  (\cref{cor:pencil-d-conditioned-pair}) gives claim (a), the first form
+  of claim (b), and claim (c) with nondegeneracy in the sense of
+  dimension three. A pencil realization in dimension three is a pencil
+  realization as defined here, with each panel given by a normal vector
+  (\cref{lem:pencil-d-agrees-three}). The polarity exchanges the points
+  and the panels of a pencil realization and keeps its rank. So it makes
+  the two forms of (b) equivalent (\cref{lem:pencil-d-rank-agrees-three}),
+  and it takes the nondegenerate realizations in the sense of dimension
+  three to the nondegenerate realizations defined here
+  (\cref{lem:pencil-d-nondegenerate-three}).
+\end{proof}
+
+\begin{fmlnote}
+  The two pins state the theorem with the definition of
+  \cref{def:pencil-conditioned-pair}, whose three parts are claim (c),
+  the second form of claim (b), and claim (a). The first pin is the case
+  in which the bodies of $G$ are all the bodies of the ambient set.
+\end{fmlnote}
+
+\emph{The two forms of (b).} The polarity takes a pencil realization to
+a pencil realization with the points and the panels exchanged
+(\cref{lem:pencil-self-dual}), and it keeps the rank
+(\cref{lem:screw-map-rows}). In the form with distinct panels, the hinge
+of each edge is the line where the panels of its ends meet. So claim (b)
+gives a simple graph a panel-hinge framework at the deficiency rank,
+with the panels of adjacent bodies distinct, each hinge the meet of its
+two panels, and the hinges on each panel through one point. In the form
+with distinct points, the hinge of each edge is the line through the
+points of its ends. So claim (b) also gives a molecular framework at the
+deficiency rank in which the hinges at each body lie in one plane.
+\Cref{fig:pencil-triangle} shows the two forms at the triangle.
+
+\emph{Parallel edges.} Claim (b) fails for multigraphs with parallel
+edges. Two bodies
+joined by two edges have deficiency zero, and so deficiency rank six. If
+the two hinges are the same line, the motions $S$ are those with
+$S_u - S_v$ a multiple of its Pl\"ucker vector, and the rank is five. If
+the two bodies have distinct points, both hinges are the line through
+them. If they have distinct panels, both hinges are the line where the
+panels meet. So at rank six the two bodies have one point and one panel
+(\cref{sec:pencil-theorem-examples}).
+
+\emph{What the theorem gives.} A pencil realization has the hinges at
+each body in a plane, so claim (a) strengthens the theorem of Katoh and
+Tanigawa in dimension three (\cref{rthm:pencil-theorem-kt}). By claim
+(b), a simple graph has a molecular framework at the deficiency rank in
+which the bonds at each atom lie in one plane. So the deficiency rank is
+reached by the frameworks of molecules in which every atom has planar
+bonding.
+
+\emph{Why pencils.} The question arose in this project after Katoh and
+Tanigawa's theorem had been formalized, in a survey of other special
+positions of body-hinge frameworks at which the deficiency rank might
+still be reached. The panel-hinge frameworks are one special position, and the molecular
+frameworks, their polars, are another. A pencil realization with
+adjacent points distinct is both, and in the molecular reading it is the
+framework of a molecule whose atoms all have planar bonding. As far as
+we have found, no earlier source asks for hinges that are coplanar and
+concurrent at once (\cref{sec:pencil-roadmap}).
+
+\emph{Claim (c).} Claim (c) is the counterpart of a condition in Katoh
+and Tanigawa's induction: the realization of a simple graph must be
+nonparallel, with no two panels parallel (KT Theorem~5.5, p.~670).
+Neither hypothesis of (c) can be dropped. $K_4$ is simple and has no
+nondegenerate pencil realization. Two bodies joined by two edges have
+nondegenerate pencil realizations, but none of rank six
+(\cref{sec:pencil-theorem-examples}). Two conditions are necessary for a
+multigraph to have a nondegenerate pencil realization. At every body, at
+most three among the body and its neighbours have degree at least three,
+and no triangle contains two bodies of degree at least three
+(\cref{lem:pencil-feasible-hub-conditions}). Which multigraphs have a
+nondegenerate pencil realization is open. We do not know whether the two
+conditions suffice.
+
+\emph{The plan of the proof.} The proof has three parts. The first is an
+induction over all multigraphs, which reduces claims (a) and (b) to
+simple two-edge-connected graphs on at least three bodies
+(\cref{sec:pencil-reduction}). It cannot follow Katoh and Tanigawa, who
+realize a smaller spanning subgraph and add the remaining edges: an
+added edge asks two incidences of the realization it is added to, and
+at $K_4$ they cannot be met (\cref{sec:pencil-theorem-examples}). The
+second part places the bodies of such a graph at points of a plane, a
+picture, and lifts each point into $3$-space by a height, so that the
+points of every body and its neighbours lie in a plane. At a suitable
+picture the lifted points are the points of a pencil realization with
+adjacent points distinct. The second part shows, by induction on the
+number of bodies, that a general lifted picture has the deficiency rank
+(\cref{sec:pencil-main-component-route} and \cref{sec:main-component}).
+The third part proves claim (c), by an induction of its own, since a
+general lifted picture need not be nondegenerate
+(\cref{thm:pencil-d-generic}).
+
+\subsection{Preliminaries}
+\label{sec:pencil-theorem-prelim}
+
+This subsection recalls what the rest of the chapter uses from earlier
+chapters, without proofs. Each statement names the result where it is
+proved. Throughout, $K$ is an infinite field.
+
+\emph{Points, lines and planes.} A point of projective $3$-space is
+spanned by a nonzero vector of $K^4$, and we write $p$ both for the
+vector and for the point. A plane is the subspace
+$n^{\perp} = \{x : x \cdot n = 0\}$ of a nonzero vector $n \in K^4$, its
+normal vector, which the plane determines up to a scalar. The line
+through two distinct points $a$ and $b$ has the Pl\"ucker vector
+$a \wedge b$ in the six-dimensional space $\bigwedge^2 K^4$
+(\cref{def:extensor}). It is nonzero, and it determines the line, which
+determines it up to a scalar (\cref{lem:decomposable-extensor-span-unique}).
+The Pl\"ucker vectors of the lines through a point span a
+three-dimensional space, and so do those of the lines in a plane. Those
+of the lines through a point $p$ in a plane through $p$ span a
+two-dimensional space, the flat pencil~\cite[\S3.5, p.~67]{crapoWhiteley1982}.
+
+\emph{The polarity.} The map $x \mapsto x^{\perp}$ takes points to planes
+and planes to points, and it keeps incidence: $p$ lies in $n^{\perp}$
+exactly when $n$ lies in $p^{\perp}$. It takes the line through two
+points $a$ and $b$ to the line where the planes $a^{\perp}$ and
+$b^{\perp}$ meet. On Pl\"ucker vectors it is a linear automorphism of
+$\bigwedge^2 K^4$ (\cref{lem:polarity-join}). It keeps the rank of a
+body-hinge framework whose hinges it maps (\cref{lem:screw-map-rows}),
+as a correlation keeps the motions of a body-hinge
+framework~\cite[\S3.6, p.~68]{crapoWhiteley1982}. Tay and Whiteley note
+that it exchanges concurrent hinges and coplanar
+ones~\cite[p.~33]{tayWhiteley1984}.
+
+\emph{The rank.} Let a body-hinge framework on $G$ have, at each edge
+$e$, a hinge with Pl\"ucker vector $C_e$. An infinitesimal motion is a
+map $S$ from the bodies to $\bigwedge^2 K^4$ such that
+$S_u - S_v$ is a multiple of $C_e$ at each edge $e$ with ends $u$ and
+$v$. The rigidity matrix has, for each edge, five rows that express
+this condition, and its rank is $6|V(G)| - \dim Z$, where $Z$ is the
+space of motions (\cref{def:rigidity-matrix}; KT \S\S2.2--2.4). A loop
+asks nothing. For a set $W$ of bodies, $G[W]$ is the subgraph induced on
+$W$, and $\operatorname{rank} G[W]$ is the rank of the rows of its
+edges.
+
+\emph{The deficiency in every dimension.} The proof also uses the
+deficiency in dimension $d$, with $D = \binom{d+1}{2}$ in place of six:
+\[
+  \operatorname{def}_d(G) \;=\; \max_P \bigl( D(|P| - 1) - (D-1)\, d_G(P) \bigr)
+\]
+(\cref{def:D-deficiency}; the earlier chapters write
+$\operatorname{def}(\tilde G)$, where $\tilde G$ repeats each edge of $G$
+$D - 1$ times). We need $d = 3$, where $D = 6$, and $d = 2$, where
+$D = 3$ and $\operatorname{def}_2(G)$ is the \emph{planar deficiency}.
+If $G$ is connected, then
+$\operatorname{def}_3(G) \le \operatorname{def}_2(G)$
+(\cref{lem:deficiency-antitone}). Indeed, at least $|P| - 1$ edges of a
+connected graph join different parts of a partition $P$, so the value of
+$P$ does not increase with $D$. A set $W$ of at least two bodies is
+\emph{rigid} if $\operatorname{def}_3(G[W]) = 0$
+(\cref{def:rigid-subgraph}), and \emph{planar-rigid} if
+$\operatorname{def}_2(G[W]) = 0$. A planar-rigid set is rigid. Indeed,
+$G[W]$ is then connected, since a partition into two or more components
+would have positive value, and so
+$\operatorname{def}_3(G[W]) \le \operatorname{def}_2(G[W]) = 0$. The
+planar deficiency enters because the proof builds its realizations from
+pictures in the plane.
+
+\emph{Contraction and splitting off.} Contracting a set $W$ of bodies
+to one of its bodies deletes the edges of $G[W]$ and identifies every
+body of $W$ with that body (\cref{def:rigid-contraction}). We write
+$G/W$ for the contraction. Contracting a rigid set other than $V(G)$
+leaves $\operatorname{def}_3$ unchanged
+(\cref{lem:pencil-contraction-deficiency}). Splitting off at a body $x$
+of degree two, with neighbours $a$ and $b$, deletes $x$ and its two
+edges and adds an edge $ab$ (\cref{def:graph-operations}). Katoh and
+Tanigawa's induction contracts proper rigid subgraphs and splits off at
+bodies of degree two (KT \S4).
+
+\emph{Four rank facts.} The steps of the proof compute ranks from the
+ranks of pieces. Let a body-hinge framework on $G$ be given.
+
+\begin{restatedlemma}[Rank and deficiency at a cut vertex]
+  \label{rlem:pencil-theorem-cut-vertex}
+  Let $V_1$ and $V_2$ be sets of bodies with $V_1 \cup V_2 = V(G)$ and
+  $V_1 \cap V_2 = \{v\}$, such that every edge of $G$ lies inside $V_1$
+  or inside $V_2$. Then
+  $\operatorname{rank} G = \operatorname{rank} G[V_1] +
+  \operatorname{rank} G[V_2]$. If $G$ has no loop, then
+  $\operatorname{def}_d(G) = \operatorname{def}_d(G[V_1]) +
+  \operatorname{def}_d(G[V_2])$ for every $d$.
+\end{restatedlemma}
+
+The first part is \cref{lem:block-rank-cut-vertex} and the second
+\cref{lem:deficiency-cut-vertex}.
+
+\begin{restatedlemma}[Rank at a cut edge; from the proof of KT Lemma~6.1]
+  \label{rlem:pencil-theorem-cut-edge}
+  Let $V_1$ and $V_2$ be nonempty sets of bodies that partition $V(G)$,
+  and let an edge of $G$ join a body of $V_1$ to a body of $V_2$. Then
+  $\operatorname{rank} G \ge \operatorname{rank} G[V_1] + 5 +
+  \operatorname{rank} G[V_2]$.
+\end{restatedlemma}
+
+This is \cref{lem:block-rank-cut}. For the third fact, let $a$ and $b$
+be bodies of a subgraph $H$. The \emph{relative screws} of $a$ and $b$
+in $H$ form the space $\rho_{ab}(H)$ of the differences $S_b - S_a$
+over the motions $S$ of $H$ (\cref{def:relative-screws}).
+
+\begin{restatedlemma}[Rank along an ear]
+  \label{rlem:pencil-theorem-ear}
+  Let $V_1$ be a set of bodies, and let $a - x_1 - \cdots - x_k - b$,
+  with $k \ge 0$, be a path of $G$ with ends $a \neq b$ in $V_1$ and
+  distinct bodies $x_1, \dots, x_k$ outside $V_1$, such that every edge
+  of $G$ off the path lies inside $V_1$. Let $\Lambda$ be the span of
+  the Pl\"ucker vectors of the $k + 1$ hinges of the path, and let
+  $\rho = \rho_{ab}(G[V_1])$. Then
+  \[
+    \operatorname{rank} G = \operatorname{rank} G[V_1] + 5(k + 1)
+      + \dim(\rho + \Lambda) - 6.
+  \]
+\end{restatedlemma}
+
+This is \cref{lem:block-rank-ear}. The deficiency also has a bound along
+such a path. If $V(G)$ consists of $V_1$ and
+$x_1, \dots, x_k$, with $k \ge 1$ and possibly $a = b$, then
+$\operatorname{def}_d(G) \ge \operatorname{def}_d(G[V_1]) + k + 1 - D$
+(\cref{lem:deficiency-ear}).
+
+\begin{restatedlemma}[The block-triangular bound; KT eq.~(6.3)]
+  \label{rlem:pencil-theorem-contract}
+  Let the hinge of each edge be the line where the panels of its ends
+  meet, and let $W$ be a set of bodies. Let $R_W$ be the matrix of the
+  rows of the edges of $G$ not in $G[W]$, with the columns of the
+  bodies of $W$ deleted. Then
+  $\operatorname{rank} G \ge \operatorname{rank} G[W] +
+  \operatorname{rank} R_W$.
+\end{restatedlemma}
+
+This is \cref{lem:block-rank-contract}. Katoh and Tanigawa compare the
+rank of $R_W$ with that of a realization of the contraction $G/W$ (KT
+eqs.~(6.4) and~(6.5)).
+
+\emph{General position.} A property of the points of $K^N$ holds at a
+\emph{general} point if it holds off the zero set of a nonzero
+polynomial on $K^N$. As $K$ is infinite, a nonzero polynomial has a
+point where it does not vanish, and a product of nonzero polynomials is
+nonzero. So finitely many properties that each hold at a general point
+hold together at some point. The proof chooses its realizations in this
+way, which is why it asks $K$ to be infinite. We make no claim about
+finite fields.
+
+\emph{Notation.} In this chapter the body $v$ of a pencil realization
+has the point $p_v$ and the panel $\pi_v$. In \cref{sec:pencil} the
+point is written $q_v$, and the panel $n_v^{\perp}$, by a normal vector
+$n_v$.
+
+\subsection{Examples}
+\label{sec:pencil-theorem-examples}
+
+The smallest multigraphs show what the pencil condition asks. We use one
+count throughout. Let a cycle of $m \ge 3$ bodies $v_1, \dots, v_m$ have
+the hinge with Pl\"ucker vector $C_i$ at the edge $v_i v_{i+1}$, the
+indices taken modulo $m$, and let $s$ be the dimension of the span of
+$C_1, \dots, C_m$. A motion $S$ is given by $S_{v_1}$ and scalars
+$t_1, \dots, t_m$ with $S_{v_{i+1}} - S_{v_i} = t_i C_i$, subject to
+$t_1 C_1 + \cdots + t_m C_m = 0$. So the motions form a space of
+dimension $6 + m - s$, and the rank of the cycle is
+\[
+  6m - (6 + m - s) \;=\; 5m - 6 + s.
+\]
+This is \cref{rlem:pencil-theorem-ear}, with $V_1$ the two ends of one
+edge. A partition of the cycle into $p \ge 2$ parts has at least $p$
+edges between parts, so its value is at most $6(p - 1) - 5p = p - 6$.
+For $m \le 6$ the deficiency of the cycle is therefore zero. Its
+deficiency rank $6m - 6$ is then reached exactly when the $m$ hinges
+have linearly independent Pl\"ucker vectors.
+
+\emph{Two bodies joined by two edges.} A pencil realization at rank six
+needs two different hinges, as shown after
+\cref{thm:pencil-realization-theorem}. They are two lines in both panels
+through both points. So the two panels are one plane $\pi$, the two
+points are one point $p$, and the hinges are two distinct lines through
+$p$ in $\pi$. Conversely, these data are a pencil realization of rank
+six. A nondegenerate realization has distinct points, so both its
+hinges are the line through them, and its rank is five.
+
+\emph{The triangle.} By the count above, the triangle has deficiency
+rank twelve, reached when its three hinges are independent. In the form
+with distinct points, take three points $p_1$, $p_2$ and $p_3$ not on a
+line, and let the plane $\pi$ through them be the panel of every body.
+The hinges are the three lines through two of the points. As $p_1$,
+$p_2$ and $p_3$ span the plane $\pi$, their products in pairs form a
+basis of the Pl\"ucker vectors of the lines in $\pi$, so the hinges are
+independent. In the form with distinct panels, the polar of this
+realization, three panels $\pi_1$, $\pi_2$ and $\pi_3$ meet in a single
+point $p$, which is the point of every body. The hinge of the edge
+$v_i v_j$ is the line where $\pi_i$ and $\pi_j$ meet
+(\cref{fig:pencil-triangle}). The first realization is nondegenerate.
+The second is not, as its points coincide. \Cref{lem:cycle-pencil-realization}
+realizes the cycles on three and four bodies with adjacent panels
+distinct.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=12cm]{figures/pencil-triangle}
+  \caption{The triangle at its deficiency rank twelve, in the two forms
+    of claim (b) of \cref{thm:pencil-realization-theorem}. Left: three
+    points $p_1$, $p_2$ and $p_3$, the plane $\pi$ through them the
+    panel of every body, and each hinge the line through the points of
+    its ends. Right, its polar: three panels $\pi_1$, $\pi_2$ and
+    $\pi_3$ through one point $p$, the point of every body, and the
+    hinge of each edge $v_i v_j$ the line where $\pi_i$ and $\pi_j$
+    meet.}
+  \label{fig:pencil-triangle}
+\end{figure}
+
+\emph{The cross-incidences.} An edge asks two incidences of the points
+and panels of its ends.
+
+\begin{restatedlemma}[The cross-incidences]
+  \label{rlem:pencil-theorem-cross-incidences}
+  Let $p_u$ and $p_v$ be points, and let $\pi_u$ and $\pi_v$ be planes
+  with $p_u \in \pi_u$ and $p_v \in \pi_v$. There is a line through
+  $p_u$ and $p_v$ that lies in $\pi_u$ and in $\pi_v$ if and only if
+  $p_u \in \pi_v$ and $p_v \in \pi_u$.
+\end{restatedlemma}
+\begin{proof}
+  If such a line exists, it lies in $\pi_v$ and passes through $p_u$, so
+  $p_u \in \pi_v$. Likewise $p_v \in \pi_u$. Conversely, let
+  $p_u \in \pi_v$ and $p_v \in \pi_u$, so that both points lie in
+  $\pi_u$ and in $\pi_v$. If $\pi_u \neq \pi_v$, the two planes meet in
+  a line, which contains both points. If $\pi_u = \pi_v$ and
+  $p_u \neq p_v$, the line through $p_u$ and $p_v$ lies in that plane.
+  If $\pi_u = \pi_v$ and $p_u = p_v$, every line through $p_u$ in the
+  plane will do.
+\end{proof}
+
+This is \cref{lem:two-pencil-extension-iff}. So in a pencil realization
+the point of each body lies in the panel of each of its neighbours. When
+the panels of an edge are distinct, both points lie on the line where
+the panels meet, which is the hinge (\cref{fig:pencil-cross-incidences}).
+A panel-hinge framework asks no such thing of its hinges. Two panels
+always share a line, and Katoh and Tanigawa use this to add an edge to a
+realization (KT p.~670).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=7cm]{figures/pencil-cross-incidences}
+  \caption{An edge $uv$ whose ends have distinct panels. Its hinge $h$
+    is the line where $\pi_u$ and $\pi_v$ meet, and it passes through
+    $p_u$ and $p_v$ only if both points lie on $h$: each point lies in
+    the panel of the other body. The dashed lines are other hinges at
+    $u$ and at $v$.}
+  \label{fig:pencil-cross-incidences}
+\end{figure}
+
+One consequence bounds nondegenerate realizations. The panels of a body
+$v$ and of its neighbours all contain $p_v$, so their normal vectors lie
+in the three-dimensional space $p_v^{\perp}$. Hence at most three of
+these panels are independent. This is the first of the two necessary
+conditions of \cref{lem:pencil-feasible-hub-conditions}.
+
+\emph{$K_4$ and its $4$-cycles.} The complete graph $K_4$ has deficiency
+zero, and so deficiency rank $18$. Place its four bodies at four points
+$p_1, \dots, p_4$ of a plane $\pi$, no three on a line. Let $\pi$ be the
+panel of every body, and let the hinge of each edge be the line through
+the points of its ends (\cref{fig:pencil-k4}). This is a pencil
+realization of $K_4$ with adjacent points distinct, and its motions are
+the constant ones. Indeed, let $S$ be a motion, and subtract the
+constant motion with value $S_{v_1}$, so that $S_{v_1} = 0$. Then
+$S_{v_j} = t_j C_{1j}$ for $j = 2, 3, 4$, where $C_{ij}$ is the
+Pl\"ucker vector of the line through $p_i$ and $p_j$. At the edge
+$v_2 v_3$, the vector $t_2 C_{12} - t_3 C_{13}$ is a multiple of
+$C_{23}$. The vectors $C_{12}$, $C_{13}$ and $C_{23}$ are independent,
+as for the triangle, so $t_2 = t_3 = 0$. The edge $v_2 v_4$ gives
+$t_4 = 0$ in the same way. So the rank is $24 - 6 = 18$, and $K_4$
+satisfies claim (b).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=7cm]{figures/pencil-k4}
+  \caption{A pencil realization of $K_4$ at its deficiency rank $18$:
+    four points of a plane $\pi$, no three on a line, with $\pi$ the
+    panel of every body. The solid lines are the hinges of a $4$-cycle,
+    which has rank $17$ here. The dashed lines are the hinges of its two
+    diagonals.}
+  \label{fig:pencil-k4}
+\end{figure}
+
+The $4$-cycle $v_1 v_2 v_3 v_4$ in this realization does not reach its
+own deficiency rank. Its four hinges are lines of $\pi$, so their
+Pl\"ucker vectors span at most three dimensions. Three lines of a plane
+have independent Pl\"ucker vectors unless they pass through one point,
+and no three of the four do. So its rank is $14 + 3 = 17$, short of
+$18$. This
+is forced. No pencil realization of a $4$-cycle at rank $18$ extends to
+$K_4$. By the cross-incidences of the two diagonals, together with those
+of the edges of the cycle, every panel contains all four points. So the
+points span at most a plane. If they span a plane, every panel is that
+plane, and the hinges lie in the three-dimensional space of its lines.
+If they span a line, at least two edges of the cycle join bodies with
+different points, and both their hinges are that line. If the points
+coincide, all four hinges pass through one point, and their Pl\"ucker
+vectors span at most three dimensions. In each case the four hinges are
+dependent, so the rank of the cycle is at most $17$.
+
+This is why the proof cannot follow Katoh and Tanigawa. To realize a
+multigraph, they realize a minimal spanning subgraph of the same
+deficiency, and give each remaining edge a hinge in the panels of its
+ends (\cref{thm:theorem-55-6-multigraph}; KT p.~670). A $4$-cycle in
+$K_4$ is such a subgraph, as deleting one of its edges leaves a path of
+deficiency three. For pencil realizations the added edges ask their
+cross-incidences of the smaller realization, and here they cannot be
+met at its deficiency rank. So the proof runs its induction over all
+multigraphs (\cref{thm:pencil-reduction}).
+
+$K_4$ has no nondegenerate pencil realization. Every body has degree
+three, so condition (ii) at a body asks four panels that all contain its
+point to be independent, against the bound above. So claim (c) says
+nothing about $K_4$, and a simple graph need not have a nondegenerate
+pencil realization.
+
+\emph{$K_{2,3}$.} Let $a$ and $b$ be the bodies of degree three of
+$K_{2,3}$, and $x$, $y$ and $z$ those of degree two. Take two distinct
+planes $\pi_a$ and $\pi_b$, meeting in a line $\ell$. Put $p_x$, $p_y$
+and $p_z$ at three distinct points of $\ell$, $p_a$ in $\pi_a$ off
+$\ell$, and $p_b$ in $\pi_b$ off $\ell$. Let the panel of $x$ be the
+plane through $p_a$, $p_x$ and $p_b$, those of $y$ and $z$ likewise, and
+let the hinge of each edge be the line through the points of its ends
+(\cref{fig:pencil-k23}). The three points of each panel of $x$, $y$ and
+$z$ are not on a line, since a line through $p_x$ and $p_a$ lies in
+$\pi_a$ and meets $\pi_b$ only at $p_x$. So this is a nondegenerate
+pencil realization, and claim (c) gives $K_{2,3}$ one at its deficiency
+rank. Every nondegenerate pencil realization of $K_{2,3}$ has $p_x$,
+$p_y$ and $p_z$ on a line. Condition (ii) at $x$ makes $\pi_a$ and
+$\pi_b$ distinct, and by the cross-incidences all three points lie in
+both. This is why a realization obtained from a general picture in the
+plane, which puts $x$, $y$ and $z$ at three points not on a line, is
+never nondegenerate here, and why claim (c) has a proof of its own
+(\cref{lem:pencil-x0-two-hubs-obstruction}).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=7cm]{figures/pencil-k23}
+  \caption{A nondegenerate pencil realization of $K_{2,3}$, whose bodies
+    $a$ and $b$ have degree three. The points of $x$, $y$ and $z$ lie on
+    the line $\ell$ where the panels $\pi_a$ and $\pi_b$ meet, as they
+    must. The panel of $x$ is the plane through $p_a$, $p_x$ and $p_b$.}
+  \label{fig:pencil-k23}
+\end{figure}

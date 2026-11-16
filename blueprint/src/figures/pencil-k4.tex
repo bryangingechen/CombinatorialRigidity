@@ -1,0 +1,23 @@
+% A pencil realization of K_4 at its deficiency rank: four points of one
+% plane, the six lines through them. The solid lines are a 4-cycle, the
+% dashed ones its two diagonals. Built by figures/build.sh.
+\begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
+  \fill[black!6] (0,0) -- (5.6,0) -- (6.8,2.7) -- (1.2,2.7) -- cycle;
+  \draw[black!55] (0,0) -- (5.6,0) -- (6.8,2.7) -- (1.2,2.7) -- cycle;
+  \node[black!70] at (6.15,2.4) {$\pi$};
+  \coordinate (p1) at (1.3,0.6);
+  \coordinate (p2) at (4.5,0.5);
+  \coordinate (p3) at (5.3,2.05);
+  \coordinate (p4) at (2.1,2.2);
+  \draw[thick, shorten <=-0.3cm, shorten >=-0.3cm] (p1) -- (p2);
+  \draw[thick, shorten <=-0.3cm, shorten >=-0.3cm] (p2) -- (p3);
+  \draw[thick, shorten <=-0.3cm, shorten >=-0.3cm] (p3) -- (p4);
+  \draw[thick, shorten <=-0.3cm, shorten >=-0.3cm] (p4) -- (p1);
+  \draw[dashed, shorten <=-0.25cm, shorten >=-0.25cm] (p1) -- (p3);
+  \draw[dashed, shorten <=-0.25cm, shorten >=-0.25cm] (p2) -- (p4);
+  \foreach \q in {p1,p2,p3,p4} \fill (\q) circle (2pt);
+  \node at (1.0,0.95) {$p_1$};
+  \node at (4.95,0.75) {$p_2$};
+  \node at (5.65,1.75) {$p_3$};
+  \node at (2.6,2.45) {$p_4$};
+\end{tikzpicture}

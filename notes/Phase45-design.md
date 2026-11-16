@@ -374,6 +374,34 @@ writing slice still reads its sources. Still unread: the ear and contraction ste
   once written out (about 900 source lines either way at `d = 3`, where everything about lifts is
   vacuous); the difference is packaging.
 
+### 5.5 As written: sections 1–3 (45a slice 3, 2026-11-15)
+
+`blueprint/src/chapter/pencil-theorem.tex`. Where the text departs from §5.3, for the PI at the
+next stop:
+
+- **The figure "one edge in both forms" is the triangle in both forms** (`fig:pencil-triangle`):
+  three points in one panel, and its polar, three panels through one point. It shows an edge in
+  both forms, and also how the forms differ (every panel equal in one, every point in the other).
+- **"Nondegenerate" is defined in section 1**, in plain words, since claim (c) uses it (principle
+  E's backward test). Outline 7 keeps the reasons for the three conditions.
+- **Section 2 recalls two facts more**: the deficiency at a cut vertex
+  (`lem:deficiency-cut-vertex`), in one display with the rank there, and that contracting a rigid
+  set keeps `def_3` (`lem:pencil-contraction-deficiency`).
+- **Section 3 argues `K₄` without the flat rank of outline 4**: rank 18 by a three-line motion
+  argument, and the 4-cycle's 17 by the count `5m − 6 + s` for a cycle, which section 3 states
+  once and uses for two bodies, the triangle and the 4-cycle.
+- **The plan paragraph of section 1** points at the detail chapters; slices 4–7 re-aim each of its
+  parts as the sections exist.
+- **Q4, the record.** The question was queued on 2026-07-23 by commit `d7a3ba86` (co-authored by
+  Claude Fable 5), "after a discussion of which other subvarieties of body-hinge (and bar-joint)
+  realization spaces the formalized Katoh-Tanigawa template might reach". Its planning note,
+  `notes/Pencil.md` at that commit (now the pointer `notes/pencil/scope.md`), gives the panel and
+  molecular positions, their intersection, and the molecular reading: every atom's bonds coplanar.
+  The chapter's "Why pencils" paragraph is written from it and says the question arose in this
+  project. It names no one; no chapter names Claude (a search of the chapters finds only a file
+  path in `retrospective.tex`). **For the PI:** whether, and how, the chapter credits the
+  discussion.
+
 ## 6. Simplifications found on the way
 
 Each entry: what, where, how sure, and whether the PI has seen it. Reported at the next stop (§1).
@@ -438,6 +466,8 @@ labels (D3 now covers the names) and the six duplications between `MainComponent
 
 **Answered 2026-11-15, all but Q5** (the PI's words: §1). As the coordinator reads them:
 - **Q1, Q2: as proposed.** The main theorem's node moves to the new chapter; the panel form leads.
+  *Done in slice 3*, with Q1's unchecked typesetting settled: restated statements
+  (`blueprint/AUTHORING.md` *Restated statements*).
 - **Q3: the coordinator's second proposal.** In full: the cross-incidences, a lifted picture being
   a pencil realization, the flat rank at `d = 3`, the lower bound on `dim L(q)`, the cut-edge case,
   the cut-vertex step and the long chain. The contraction: its idea and a figure, the computation
@@ -445,7 +475,7 @@ labels (D3 now covers the names) and the six duplications between `MainComponent
 - **Q4: a task for slice 3.** The pencil question came from an answer to the PI's question about
   natural directions after the molecular theorem. Find that record (start at the open of Phase 39
   and `notes/pencil/`; the session logs are outside the repository) and write the motivation from
-  it, cited as the project's own.
+  it, cited as the project's own. *Done in slice 3*: §5.5.
 - **Q5: as proposed** (the PI, 2026-11-15, after the coordinator's account of claim (c): "OK, what
   we have for Q5 sounds reasonable. How difficult would a characterization be? It seems like a
   missing piece for the story?"). The chapter says what claim (c) is the counterpart of, gives the

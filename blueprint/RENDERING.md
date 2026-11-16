@@ -88,4 +88,6 @@ In a chapter:
   own symbols; keep greys and black, so the SVG reads on any background.
 - The script needs `tikz` and `preview` (both in BasicTeX) and `pdftocairo`
   (poppler). There is no `standalone` class in BasicTeX, hence `preview`.
+- The wrapper loads no TikZ library, so `calc` coordinates such as `($(a)+(b)$)` fail:
+  write the coordinates out.
 
