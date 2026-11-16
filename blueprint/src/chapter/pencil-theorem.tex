@@ -24,10 +24,11 @@ each statement with a reference to the chapter where it is proved.
 They show what the pencil condition asks, and why the proof takes the
 shape it does. \Cref{sec:pencil-theorem-lifting} realizes simple graphs
 by lifting pictures in the plane into space, and states the proposition
-that the main induction of the proof establishes. The proof itself is
-carried out in \cref{sec:pencil},
-\cref{sec:main-component} and \cref{sec:pencil-d}, and
-\cref{sec:pencil-roadmap} gives a road map of it.
+that the main induction of the proof establishes.
+\Cref{sec:pencil-theorem-reduction} reduces the first two claims of the
+theorem to that proposition. The rest of the proof is carried out in
+\cref{sec:pencil}, \cref{sec:main-component} and \cref{sec:pencil-d},
+and \cref{sec:pencil-roadmap} gives a road map of it.
 
 \subsection{The theorem}
 \label{sec:pencil-theorem-statement}
@@ -281,7 +282,7 @@ dimension three, and then in every dimension $d \ge 3$
 follows it in dimension three. It has three parts. The first is an
 induction over all multigraphs, which reduces claims (a) and (b) to
 simple two-edge-connected graphs on at least three bodies
-(\cref{sec:pencil-reduction}). It cannot follow Katoh and Tanigawa, who
+(\cref{sec:pencil-theorem-reduction}). It cannot follow Katoh and Tanigawa, who
 realize a smaller spanning subgraph and add the remaining edges: an
 added edge asks two incidences of the realization it is added to, and
 at $K_4$ they cannot be met (\cref{sec:pencil-theorem-examples}). The
@@ -638,7 +639,7 @@ $6 - 5 = 1$. One with five or six edges contains a $4$-cycle. For
 pencil realizations the added edges ask their
 cross-incidences of the smaller realization, and here they cannot be
 met at its deficiency rank. So the proof runs its induction over all
-multigraphs (\cref{thm:pencil-reduction}).
+multigraphs (\cref{sec:pencil-theorem-reduction}).
 
 $K_4$ has no nondegenerate pencil realization. Every body has degree
 three, so condition (ii) at a body asks four panels that all contain its
@@ -1056,7 +1057,7 @@ the second form of claim (b) of \cref{thm:pencil-realization-theorem},
 for these graphs. They include the simple two-edge-connected graphs on
 at least three bodies, to which the reduction brings claims (a) and
 (b); the reduction extends claim (a) to every multigraph and claim (b)
-to every simple graph (\cref{sec:pencil-reduction}).
+to every simple graph (\cref{sec:pencil-theorem-reduction}).
 
 Each step of the induction proves the proposition at a graph from one
 lifted picture.
@@ -1094,3 +1095,265 @@ and so at a general height of $L(q)$.
 At the theta graph, the picture above and the fold satisfy the lemma,
 so over $\Q$ the general lifted picture of the theta graph has the
 deficiency rank.
+
+\subsection{The reduction}
+\label{sec:pencil-theorem-reduction}
+
+This subsection reduces claims (a) and (b) of
+\cref{thm:pencil-realization-theorem} to simple two-edge-connected
+graphs, which are realized by lifted pictures
+(\cref{sec:pencil-theorem-lifting}). A
+multigraph is \emph{two-edge-connected} if every nonempty proper subset
+of its bodies is joined to the other bodies by at least two edges
+(\cref{def:cut-edges-2ec}). A two-edge-connected multigraph with at
+least two bodies is connected, as no edge leaves a component, and each
+of its bodies has degree at least two
+(\cref{lem:two-edge-connected-degree}).
+
+\emph{Why every multigraph.} \Cref{sec:pencil-theorem-examples} showed
+why the proof does not add edges to a realization of a smaller graph,
+as Katoh and Tanigawa do. An added edge asks its two cross-incidences
+of the realization, and at $K_4$ they cannot be met by a realization of
+a $4$-cycle at its deficiency rank. So the induction below runs over
+every multigraph, loops and parallel edges included. It adds an edge to
+a realization only where the cross-incidences can be arranged: a loop,
+whose two ends are one body; parallel edges, whose two ends it gives
+one point and one panel; and a cut edge, where it first moves one side.
+A simple two-edge-connected graph on at least three bodies it realizes
+whole.
+
+\Cref{sec:pencil-theorem-examples} did realize $K_4$ through a
+$4$-cycle below that cycle's deficiency rank, at $17$, and the
+diagonals raised the rank to $18$. The proof does not take this route
+in general, realizing a smaller graph below its deficiency rank so that
+the cross-incidences of the added edges hold. An induction carries a
+statement about the smaller graph alone, and the deficiency rank is the
+statement that Katoh and Tanigawa's induction carries. Which
+realizations below it the added edges raise back up is a question about
+the larger graph. The proof works with the larger graph from the start
+instead. A lifted picture realizes all of its edges at once, and every
+cross-incidence holds in it by construction, since the panel of each
+body is the plane of its closed neighbourhood. The realization of $K_4$
+in \cref{sec:pencil-theorem-examples} is a lifted picture, its flat
+picture (\cref{sec:pencil-theorem-lifting}).
+
+\begin{restatedtheorem}[The reduction]
+  \label{rthm:pencil-theorem-reduction}
+  Let $K$ be an infinite field. Suppose that every simple
+  two-edge-connected graph on at least three bodies has a pencil
+  realization at its deficiency rank in which adjacent bodies have
+  distinct points. Then every multigraph $G$ with at least one body has
+  a pencil realization at its deficiency rank, and if $G$ is simple, one
+  in which adjacent bodies have distinct points.
+\end{restatedtheorem}
+\begin{proof}
+  Say that a multigraph $G$ has property $\mathcal P$ if it has a pencil
+  realization at its deficiency rank, and one with adjacent points
+  distinct when $G$ is simple. We prove $\mathcal P$ for every
+  multigraph with at least one body, by induction on the number of
+  bodies, and for a fixed number of bodies on the number of edges. Let
+  $G$ have at least one body, and suppose that every smaller multigraph
+  with at least one body has $\mathcal P$. If $G$ has no loop and at
+  least three bodies, then it is not two-edge-connected, or it is
+  two-edge-connected and not simple, or it is simple and
+  two-edge-connected. So exactly one of the following five cases holds
+  (\cref{fig:pencil-reduction-cases}).
+
+  \emph{A loop.} Let $G$ have a loop $e$ at a body $v$. Then $G - e$ has
+  the bodies of $G$ and one edge fewer, so it has $\mathcal P$. A loop
+  joins no two parts of a partition, so $G - e$ and $G$ have the same
+  deficiency. Take a realization of $G - e$ at its deficiency rank, and
+  give $e$ any line through $p_v$ in $\pi_v$. A loop asks nothing of a
+  motion, as $S_v - S_v = 0$, so the rank does not change. As $G$ is
+  not simple, this is $\mathcal P$.
+
+  \emph{At most two bodies.} Let $G$ be loopless with at most two
+  bodies. With one body, every realization has rank zero, which is the
+  deficiency rank. Let $G$ have two bodies $u$ and $v$, joined by $m$
+  edges. If $m = 0$, the deficiency is six, by the partition into
+  singletons, and the deficiency rank is zero. Give $u$ and $v$ any
+  points and panels. If $m = 1$, the deficiency is $6 - 5 = 1$ and the
+  deficiency rank five. Give $u$ and $v$ distinct points, the plane
+  through them and a third point as the panel of both, and the edge the
+  line through the two points. The motions are the $S$ with
+  $S_u - S_v$ a multiple of one vector, a space of dimension seven, so
+  the rank is $12 - 7 = 5$. If $m \ge 2$, the deficiency is zero, as
+  $6 - 5m < 0$, and the deficiency rank six. Give $u$ and $v$ one point
+  and one panel, one edge a line through the point in the panel, and the
+  other edges a second such line. Then $S_u = S_v$ for every motion $S$,
+  and the rank is six, as in \cref{sec:pencil-theorem-examples}. A
+  simple $G$ has $m \le 1$, and its realization above has adjacent
+  points distinct.
+
+  \emph{A cut.} Let $G$ be loopless, with at least three bodies, and not
+  two-edge-connected. Then a set $V_1$ of bodies, neither empty nor all
+  of $V(G)$, is joined to $V_2 = V(G) \setminus V_1$ by $c \le 1$
+  edges. The graphs $G[V_1]$ and $G[V_2]$ have fewer bodies than $G$,
+  and they are simple if $G$ is, so they have $\mathcal P$. The
+  deficiency adds across the cut:
+  \[
+    \operatorname{def}_3(G) \;=\; \operatorname{def}_3(G[V_1]) +
+    \operatorname{def}_3(G[V_2]) + 6 - 5c
+  \]
+  (\cref{lem:cut-edge-decomposition}; KT Lemma~3.6). Indeed, a partition
+  of $V_1$ and one of $V_2$ together form a partition of $V(G)$, whose
+  value is the sum of theirs plus $6 - 5c$. Conversely, splitting in two
+  each part of a partition of $V(G)$ that meets both $V_1$ and $V_2$
+  raises the number of parts by some $s$, and the number of edges
+  between parts by at most $c$, and not at all if $s = 0$. So it does
+  not lower the value. As
+  $|V(G)| - 1 = (|V_1| - 1) + (|V_2| - 1) + 1$, the deficiency rank of
+  $G$ is the sum of those of $G[V_1]$ and $G[V_2]$, plus $5c$.
+
+  Take realizations of $G[V_1]$ and $G[V_2]$ at their deficiency ranks,
+  with adjacent points distinct if $G$ is simple. If $c = 0$, together
+  they realize $G$. Its motions are the pairs of motions of the two
+  sides, so its rank is the sum of their ranks, the deficiency rank of
+  $G$. If $c = 1$, let the edge $uv$ join $u \in V_1$ to $v \in V_2$.
+  A hinge for it exists only if $p_u \in \pi_v$ and $p_v \in \pi_u$
+  (\cref{rlem:pencil-theorem-cross-incidences}), which the two
+  realizations need not satisfy. So move the realization of $G[V_2]$ by
+  the projective transformation $g$ of \cref{rlem:pencil-theorem-move}
+  below, applied to its points, its panels and its hinges. It is still
+  a pencil realization of $G[V_2]$, as $g$ keeps incidence, and its rank
+  does not change, as $g$ acts on the Pl\"ucker vectors of lines by a
+  linear automorphism of $\bigwedge^2 K^4$, taking $a \wedge b$ to
+  $g(a) \wedge g(b)$ (\cref{lem:screw-map-rows}). Now the point
+  $g(p_v)$ lies in $\pi_u$, and $p_u$ in the panel $g(\pi_v)$, and the
+  two points are distinct. So the line through them lies in both panels
+  and passes through both points. Give it to $uv$ as its hinge
+  (\cref{fig:pencil-cross-incidences}). By the rank at a cut edge
+  (\cref{rlem:pencil-theorem-cut-edge}), the rank of $G$ is at least the
+  sum of the ranks of the two sides plus five, which is the deficiency
+  rank of $G$. It is at most the deficiency rank
+  (\cref{lem:deficiency-rank-bound}). If both sides have adjacent
+  points distinct, so does $G$, as $g$ takes distinct points to
+  distinct points and $g(p_v) \neq p_u$.
+
+  \emph{Parallel edges.} Let $G$ be loopless, two-edge-connected and not
+  simple, with at least three bodies. Then two edges $e$ and $f$ join
+  two bodies $u$ and $w$. Contract them: delete $e$ and $f$, and
+  identify $w$ with $u$ (\cref{def:rigid-contraction}). The other edges
+  between $u$ and $w$ become loops at $u$. The contraction
+  $G/\{e, f\}$ has one body fewer than $G$ and the same deficiency
+  (\cref{lem:pencil-contraction-deficiency}). Indeed, a partition that
+  separates $u$ from $w$ has $e$ and $f$ between parts. Merging the
+  parts of $u$ and $w$ lowers the number of parts by one and the number
+  of edges between parts by at least two, which raises the value by at
+  least $10 - 6$. So the deficiency of $G$ is the largest value of a
+  partition that keeps $u$ and $w$ together, and these are the
+  partitions of $G/\{e, f\}$, with the same values. By the induction,
+  $G/\{e, f\}$ has a pencil realization at its deficiency rank. Give
+  $w$ the point $p_u$ and the panel $\pi_u$ of $u$, give $e$ and $f$ two
+  distinct lines through $p_u$ in $\pi_u$, and give every other edge its
+  hinge in $G/\{e, f\}$. A hinge at $w$ is a hinge at $u$ in
+  $G/\{e, f\}$, so this is a pencil realization of $G$. A motion $S$ of
+  it has $S_u = S_w$, since $S_u - S_w$ is a multiple of the Pl\"ucker
+  vectors of both $e$ and $f$, which are linearly independent. So $S$,
+  restricted to the bodies other than $w$, is a motion of the
+  realization of $G/\{e, f\}$, and every motion of that realization
+  extends to one of $G$ by $S_w = S_u$. The
+  two spaces of motions have the same dimension, and $G$ has one body
+  more, so the rank of $G$ is that of $G/\{e, f\}$ plus six. This is
+  \[
+    6 + 6\bigl(|V(G)| - 2\bigr) - \operatorname{def}_3(G),
+  \]
+  the deficiency rank of $G$. As $G$ is not simple, this is
+  $\mathcal P$.
+
+  \emph{A simple two-edge-connected graph.} Let $G$ be simple and
+  two-edge-connected, with at least three bodies. The hypothesis gives
+  it a pencil realization at its deficiency rank with adjacent points
+  distinct, and this is $\mathcal P$. This case uses no smaller
+  multigraph.
+\end{proof}
+
+The move of the cut case is the following.
+
+\begin{restatedlemma}[Moving one side of a cut edge]
+  \label{rlem:pencil-theorem-move}
+  Let $p_u$ and $p_v$ be points, and let $\pi_u$ and $\pi_v$ be planes
+  with $p_u \in \pi_u$ and $p_v \in \pi_v$. There is a projective
+  transformation $g$ of space with $g(p_v) \in \pi_u$,
+  $p_u \in g(\pi_v)$ and $g(p_v) \neq p_u$.
+\end{restatedlemma}
+\begin{proof}
+  Choose a point $a \neq p_u$ of $\pi_u$, and a point $b \neq p_v$ of
+  $\pi_v$. The vectors $p_v$ and $b$ are linearly independent, and so
+  are $a$ and $p_u$. Extend each pair to a basis of $K^4$, and let $g$
+  be the invertible linear map that takes the first basis to the second,
+  with $g(p_v) = a$ and $g(b) = p_u$. Then $g(p_v) = a$ lies in $\pi_u$
+  and differs from $p_u$, and $p_u = g(b)$ lies in $g(\pi_v)$.
+\end{proof}
+
+This is \cref{lem:pencil-cut-nondegeneracy}, which states the move in
+this form, with the points moved by $g$ and the normal vectors of the
+panels by its inverse transpose. In the proof of their Lemma~6.1,
+Katoh and Tanigawa move one side by an isometry so that the panels of
+$u$ and $v$ are not parallel, and give $uv$ the line where the panels
+meet (KT p.~672). Here the hinge must also pass through both points,
+and the move is chosen for that.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=12cm]{figures/pencil-reduction-cases}
+  \caption{Four cases of the reduction, as graphs. (i) A loop $e$ at
+    $v$: its hinge is any line through $p_v$ in $\pi_v$. (ii) Two bodies,
+    here joined by two edges. (iii) A set $V_1$ joined to the rest by one
+    edge $uv$: the side $V_2$ is moved by a projective transformation $g$
+    so that the cross-incidences of $uv$ hold. (iv) Parallel edges $e$
+    and $f$ between $u$ and $w$, contracted: $w$ is identified with $u$,
+    and a third edge $e'$ between them becomes a loop. The fifth case, a
+    simple two-edge-connected graph on at least three bodies, is the
+    hypothesis of \cref{rthm:pencil-theorem-reduction}.}
+  \label{fig:pencil-reduction-cases}
+\end{figure}
+
+\emph{Where the cases are proved.} The induction is
+\cref{thm:pencil-reduction}. The later chapters prove its cases in every
+dimension, in the first form of claim (b), with adjacent panels
+distinct: \cref{lem:pencil-d-loop-case}, \cref{lem:pencil-d-base-case},
+\cref{lem:pencil-d-cut-case} and \cref{lem:pencil-d-nonsimple-case}.
+\Cref{thm:pencil-d-realization-theorem} assembles them, and takes the
+last case from \cref{lem:pencil-d-distinct-statement}, so no node states
+the reduction with its hypothesis. In dimension three each of these
+cases is the polar of the one argued above, as the polarity exchanges
+the points and the panels of a pencil realization and keeps its rank
+(\cref{lem:pencil-self-dual}, \cref{lem:screw-map-rows}). At a loop, at
+two bodies joined by two or more edges, and at parallel edges, the ends
+of the new edges have one point and one panel, and the construction is
+the same in both forms. At a cut edge, \cref{lem:pencil-d-cut-case}
+moves the normal vectors of the panels by $g$
+(\cref{lem:pencil-d-cut-reposition}), which at $d = 3$ is the polar of
+\cref{rlem:pencil-theorem-move}. At parallel edges,
+\cref{lem:pencil-d-nonsimple-case} reads the rank off the
+block-triangular shape of the rigidity matrix, as Katoh and Tanigawa do
+(KT eqs.~(6.3)--(6.5)), by a bound that holds for every body-hinge
+framework (\cref{lem:rigidityRows-splice-rank-add}). The motions above
+give the same count. The bound of \cref{rlem:pencil-theorem-contract}
+does not apply there as stated, since the panels of $u$ and $w$
+coincide.
+
+\emph{Katoh and Tanigawa's cases.} Their induction runs over the minimal
+graphs, and splits as follows (KT p.~671). On two bodies a minimal
+graph has no edge, one edge or two parallel edges, as in the second
+case above. On more bodies a graph is not two-edge-connected, or it has
+a proper rigid subgraph, or neither, with two cases of its own. The cut
+case above follows their Lemma~6.1 (p.~672), and the case of parallel
+edges their Lemma~6.2 (pp.~673--674), the first subcase of a proper
+rigid subgraph, where the panels of the two ends are identified with
+that of the contracted body. The steps of the rest of their induction,
+contracting a proper rigid subgraph and splitting off at a body of
+degree two, have their counterparts in the main induction of the
+proof, on lifted pictures.
+
+\emph{The hypothesis.} A simple two-edge-connected graph on at least
+three bodies is connected, and every body has degree at least two. So
+by \cref{rprop:pencil-theorem-lifting} the general lifted picture of it
+has the deficiency rank, and by \cref{rlem:pencil-theorem-lifting} it
+has a pencil realization at the deficiency rank in which adjacent
+bodies have distinct points. This is the hypothesis of
+\cref{rthm:pencil-theorem-reduction}. Only this case uses general
+position; the other four are explicit constructions. So claims (a) and
+(b) of \cref{thm:pencil-realization-theorem} hold once the proposition
+is proved, and \cref{sec:main-component} proves it.

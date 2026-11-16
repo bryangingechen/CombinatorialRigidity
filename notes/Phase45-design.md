@@ -462,6 +462,41 @@ restriction to lifted pictures loses nothing, with the builder's unformalized ch
 (`sections-1-4.md` R2), and whether section 4 should say so; and one more question for after the
 phase (§7, Q6's list).
 
+### 5.8 As written: section 5 (45a slice 5, first half, 2026-11-15)
+
+`sec:pencil-theorem-reduction`, with `fig:pencil-reduction-cases`. Read first, proofs included:
+`sec:pencil-reduction` and `sec:pencil-d-reduction` whole, and KT pp. 671–674. Slice 5 is split
+in two: outline 6 is the next commit, as its sources are a sitting of their own (work log).
+Where the text departs from outline 5, for the PI at the next stop:
+
+- **The reduction is a restated theorem whose hypothesis is the last case**
+  (`rthm:pencil-theorem-reduction`). No node states that form, as
+  `thm:pencil-d-realization-theorem` discharges the case at once by
+  `lem:pencil-d-distinct-statement`; the text says so.
+- **All four cases are argued**, each in a paragraph, not only the cut edge; the move at a cut
+  edge is a restated lemma with its proof (`rlem:pencil-theorem-move`, the form of
+  `lem:pencil-cut-nondegeneracy`). The deficiency at a cut and at parallel edges is argued too.
+- **The cases are argued in the second form of (b)**, adjacent points distinct, which section 4's
+  proposition gives. The formal case lemmas are in the first form; the text says that at `d = 3`
+  each is the polar of the text's case, and which cases read the same in both forms.
+- **The rank at parallel edges is argued by motions** (`S_u = S_w`), where
+  `lem:pencil-d-nonsimple-case` uses the block-triangular count (`lem:rigidityRows-splice-rank-add`,
+  for every body-hinge framework). Section 2's restated bound `rlem:pencil-theorem-contract`,
+  panel-hinge as proved, does not apply there, the two panels coinciding; the text says so.
+- **"Two-edge-connected" is defined here**, at its first formal use; sections 1, 3 and 4 use it in
+  its standard sense before.
+- **R3** (`notes/pencil-read/sections-1-4.md`): a paragraph says why the proof does not realize a
+  smaller graph below its deficiency rank in general. It is the writer's account of the proof's
+  design, not a theorem: the induction's statement is about the smaller graph alone, and the
+  lifted pictures realize the larger graph whole, with every cross-incidence built in.
+- **The figure is combinatorial**, the four cases as graphs, (iv) showing a third parallel edge
+  become a loop; the geometry of the cut edge after the move is `fig:pencil-cross-incidences`.
+- **Katoh and Tanigawa's cases**: one paragraph maps the cut and the parallel edges to KT Lemmas 6.1
+  and 6.2 and their case list (p. 671). The rest of the correspondence is outline 6's.
+- **Pointers re-aimed** at the new section: the chapter's opening, section 1's plan, section 3's
+  last `K₄` paragraph, and the paragraph after the proposition. Those to `sec:main-component` wait
+  for outline 6, as does the new section's last sentence.
+
 ## 6. Simplifications found on the way
 
 Each entry: what, where, how sure, and whether the PI has seen it. Reported at the next stop (§1).

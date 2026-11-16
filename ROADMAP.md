@@ -1433,8 +1433,9 @@ doc §1 and §7). Slice 3 landed the chapter's first three sections, in
 the fourth, lifting pictures: a lifted picture is a pencil realization, the rank at zero heights,
 the dimension of the space of heights, and the proposition the main induction proves (§5.6).
 A cold read of the four sections found one false statement and no error in a proof; its findings
-are fixed or recorded (`notes/pencil-read/sections-1-4.md`, §5.7). **Next:** slice 5, the
-reduction and the induction on lifted pictures. Detail →
+are fixed or recorded (`notes/pencil-read/sections-1-4.md`, §5.7). Slice 5's first half landed
+the fifth section, the reduction of the first two claims to simple two-edge-connected graphs,
+its cases argued (§5.8). **Next:** slice 5's second half, the induction on lifted pictures. Detail →
 `notes/Phase45a.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
