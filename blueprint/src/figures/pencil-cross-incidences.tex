@@ -1,21 +1,24 @@
 % An edge uv whose ends have distinct panels: the hinge is the line where
-% the panels meet, and both points lie on it. Built by figures/build.sh.
+% the panels meet, and both points lie on it. The two panels are drawn as
+% a fold along the hinge, the panel of u upright and that of v level, so
+% that they are seen to be distinct planes. Built by figures/build.sh.
 \begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
-  % the panel of u, behind; the panel of v, in front; they meet in h
-  \fill[black!6] (0,0) -- (5.4,0) -- (6.4,2.3) -- (1.0,2.3) -- cycle;
-  \draw[black!55] (0,0) -- (1.0,2.3) -- (6.4,2.3) -- (5.4,0);
-  \fill[black!12] (0,0) -- (5.4,0) -- (4.6,-2.0) -- (-0.8,-2.0) -- cycle;
-  \draw[black!55] (0,0) -- (-0.8,-2.0) -- (4.6,-2.0) -- (5.4,0);
-  \node[black!70] at (5.75,1.95) {$\pi_u$};
-  \node[black!70] at (-0.05,-1.7) {$\pi_v$};
-  % the hinge h
-  \draw[very thick] (-0.3,0) -- (5.7,0);
-  \node at (6.0,0) {$h$};
-  % the two points, and another hinge at each body
+  % the panel of u, upright above the hinge
+  \fill[black!6] (0,0) -- (5.4,0) -- (5.7,2.4) -- (0.3,2.4) -- cycle;
+  \draw[black!55] (0,0) -- (0.3,2.4) -- (5.7,2.4) -- (5.4,0);
+  % the panel of v, level in front of the hinge
+  \fill[black!14] (0,0) -- (5.4,0) -- (4.2,-1.5) -- (-1.2,-1.5) -- cycle;
+  \draw[black!55] (0,0) -- (-1.2,-1.5) -- (4.2,-1.5) -- (5.4,0);
+  \node[black!70] at (5.15,2.05) {$\pi_u$};
+  \node[black!70] at (-0.55,-1.2) {$\pi_v$};
+  % the hinge, where the panels meet
+  \draw[very thick] (-0.4,0) -- (5.8,0);
+  \node at (6.55,0) {$\pi_u \cap \pi_v$};
+  % the two points, and another hinge at each body, in its own panel
   \coordinate (pu) at (1.8,0);
   \coordinate (pv) at (3.8,0);
-  \draw[dashed] (pu) -- (3.0,2.1);
-  \draw[dashed] (pv) -- (2.8,-1.85);
+  \draw[dashed] (pu) -- (2.7,2.2);
+  \draw[dashed] (pv) -- (2.6,-1.35);
   \fill (pu) circle (2pt);
   \fill (pv) circle (2pt);
   \node at (1.45,0.3) {$p_u$};

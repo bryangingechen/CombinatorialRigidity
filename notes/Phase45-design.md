@@ -442,6 +442,26 @@ departs from outline 4, for the PI at the next stop:
   baseline, and the figures as images rendered from the committed PDFs: the figures now carry
   content that the source does not show.
 
+### 5.7 The cold read of sections 1–4 (2026-11-15)
+
+One fresh reader, at `18fbecd3`; the report and the merged findings are
+`notes/pencil-read/sections-1-4-reader.md` and `sections-1-4.md`. It found one false statement
+(claim (b) "fails for multigraphs with parallel edges"; the doubled triangle satisfies it) and no
+error in a proof, and judged the four sections readable start to finish. Fixed in the text and
+figures: F1–F15 there. Where the text now departs from the outline, for the PI:
+
+- **The theorem's proof states the theorem in every dimension in brief** (what a pencil
+  realization in dimension `d` is, that the theorem there gives adjacent panels distinct, and its
+  nondegeneracy at `d = 3`), since the proof uses it. Outline 8 still states it in full.
+- **`K₂,₃`'s explicit realization is shown at the deficiency rank 24** (section 3), where the text
+  had invoked claim (c). Outline 7's point stands: no general lifted picture is nondegenerate.
+- **The two figures of crossing panels are drawn as folds**, one panel upright and one level.
+
+For the PI at the next stop, beside §5.5 and §5.6: S5 (§6); the reader's claim that the
+restriction to lifted pictures loses nothing, with the builder's unformalized check
+(`sections-1-4.md` R2), and whether section 4 should say so; and one more question for after the
+phase (§7, Q6's list).
+
 ## 6. Simplifications found on the way
 
 Each entry: what, where, how sure, and whether the PI has seen it. Reported at the next stop (§1).
@@ -497,6 +517,14 @@ Each entry: what, where, how sure, and whether the PI has seen it. Reported at t
   `thm:pencil-d-generic`, beside the lift machinery of Part C that proves it in every dimension
   (reader B, 15 and §6). Not a simplification of the Lean, by Phase 43's LIFT3; a fact about what
   the new chapter should show. Named in slice 1's report.
+- **S5. Two rank facts carry hypotheses the mathematics does not need** (the cold read of
+  sections 1–4, 4.4; checked 2026-11-15, not yet seen by the PI). `lem:deficiency-cut-vertex`
+  asks a multigraph without loops, but a loop never joins two parts of a partition, so the
+  deficiency adds at a cut vertex with loops too. `lem:block-rank-contract` is stated for
+  panel-hinge frameworks, but its proof (the rows of the edges of `G[W]` vanish outside the
+  columns of `W`) holds for every body-hinge framework. The proof uses each only in the stated
+  case, and the new chapter restates each as proved, saying so. *For REBUILD*: state both in
+  general, if the PI wants it; nothing downstream changes.
 
 Phase 44 left two candidates on record, not this phase's findings: the `x0` in names and
 labels (D3 now covers the names) and the six duplications between `MainComponent/` and `Grade/`
@@ -530,6 +558,9 @@ labels (D3 now covers the names) and the six duplications between `MainComponent
   (`lem:pencil-feasible-hub-conditions`). *Unchecked, the coordinator's estimate*: whether the
   two conditions suffice is the first thing to test, by exact computation on small graphs, before
   any proof is tried.
+  **A fourth, from the cold read of sections 1–4** (its Q5): which multigraphs satisfy claim (b).
+  Known: every simple graph does; the triangle with one edge doubled does; two bodies joined by
+  two edges do not (section 1 of the new chapter).
 - **Q7: keep `lem:deficiency-stable`**; REBUILD moves it to the deficiency chapter (S4 closed).
 - **Q8: leave the range `4 ≤ d ≤ 6`** (S2 closed), the more general form being of interest.
 

@@ -1,21 +1,24 @@
 % A nondegenerate pencil realization of K_{2,3}: the bodies a and b have
 % degree three, and the points of x, y and z lie on the line where their
-% panels meet. Built by figures/build.sh.
+% panels meet. The two panels are drawn as a fold along that line, the
+% panel of a upright and that of b level, so that they are seen to be
+% distinct planes. Built by figures/build.sh.
 \begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
-  % the panel of a, behind; the panel of b, in front; they meet in l
-  \fill[black!6] (0,0) -- (6,0) -- (7,2.4) -- (1,2.4) -- cycle;
-  \draw[black!55] (0,0) -- (1,2.4) -- (7,2.4) -- (6,0);
-  \fill[black!12] (0,0) -- (6,0) -- (5.2,-2.1) -- (-0.8,-2.1) -- cycle;
-  \draw[black!55] (0,0) -- (-0.8,-2.1) -- (5.2,-2.1) -- (6,0);
-  \node[black!70] at (6.35,2.05) {$\pi_a$};
-  \node[black!70] at (-0.05,-1.8) {$\pi_b$};
-  \draw[black!70] (-0.3,0) -- (6.3,0);
-  \node at (6.55,0) {$\ell$};
+  % the panel of a, upright above l
+  \fill[black!6] (0,0) -- (6,0) -- (6.3,2.7) -- (0.3,2.7) -- cycle;
+  \draw[black!55] (0,0) -- (0.3,2.7) -- (6.3,2.7) -- (6,0);
+  % the panel of b, level in front of l
+  \fill[black!14] (0,0) -- (6,0) -- (4.8,-1.6) -- (-1.2,-1.6) -- cycle;
+  \draw[black!55] (0,0) -- (-1.2,-1.6) -- (4.8,-1.6) -- (6,0);
+  \node[black!70] at (5.8,2.35) {$\pi_a$};
+  \node[black!70] at (-0.6,-1.3) {$\pi_b$};
+  \draw[black!70] (-0.4,0) -- (6.4,0);
+  \node at (6.65,0) {$\ell$};
   \coordinate (px) at (1.6,0);
   \coordinate (py) at (3.0,0);
   \coordinate (pz) at (4.4,0);
-  \coordinate (pa) at (3.6,1.8);
-  \coordinate (pb) at (2.4,-1.6);
+  \coordinate (pa) at (3.4,2.0);
+  \coordinate (pb) at (2.4,-1.15);
   \foreach \q in {px,py,pz} {
     \draw[thick] (pa) -- (\q);
     \draw[thick] (pb) -- (\q);
@@ -24,6 +27,6 @@
   \node at (1.25,0.25) {$p_x$};
   \node at (2.75,0.3) {$p_y$};
   \node at (4.75,0.25) {$p_z$};
-  \node at (3.6,2.1) {$p_a$};
-  \node at (2.4,-1.95) {$p_b$};
+  \node at (3.4,2.3) {$p_a$};
+  \node at (2.75,-1.3) {$p_b$};
 \end{tikzpicture}
