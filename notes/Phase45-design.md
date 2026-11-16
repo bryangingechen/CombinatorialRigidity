@@ -432,6 +432,12 @@ departs from outline 4, for the PI at the next stop:
   `lem:polarity-join` and `lem:screw-map-rows` over `K`, and `lem:panel-hinge-dual-molecular` only
   over the reals; the cycles' sentence says what `lem:cycle-pencil-realization` states, and that
   its proof takes adjacent panels distinct.
+- **Two corrections by the coordinator after the slice** (its check against the sources): an
+  admissible picture exists only when every body has degree at least two
+  (`def:pencil-admissible-picture` asks three independent points in each closed neighbourhood),
+  where the text had said a general picture of any simple graph is admissible; and the theta
+  graph's picture is over `ℚ`, as in `ex:pencil-theta` (in characteristic two it puts the adjacent
+  bodies `1` and `b` at one point).
 - **The cold reads of the new chapter** (§7, settled earlier) get the stripped source, as at the
   baseline, and the figures as images rendered from the committed PDFs: the figures now carry
   content that the source does not show.
