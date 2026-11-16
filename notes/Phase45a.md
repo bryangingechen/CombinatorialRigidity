@@ -1,8 +1,7 @@
 # Phase 45a — PAPER: the pencil theorem in one readable chapter (work log)
 
 **Status:** in progress, opened 2026-11-15 with the PI, the first sub-phase of Phase 45
-(PENCIL-READ). Slices 1 and 2 of 8 have landed, and the PI has answered the outline's questions
-bar Q5. Next: slice 3, the theorem, the preliminaries and the examples. Plan, the PI's words and
+(PENCIL-READ). Slices 1 and 2 of 8 have landed, and the PI has answered the outline's questions. Next: slice 3, the theorem, the preliminaries and the examples. Plan, the PI's words and
 the outline: `notes/Phase45-design.md`.
 
 ## Current state
@@ -10,7 +9,7 @@ the outline: `notes/Phase45-design.md`.
 **Next concrete step: slice 3 (outline 1–3 with their figures).** The PI answered design doc
 §7 on 2026-11-15 (§1 there, verbatim; §7's head, as read): Q1, Q2 and Q7 as proposed, Q3 with
 the long chain in full and the contraction as idea and figure, Q8 left, Q6 deferred to after the
-phase, Q4 a task for slice 3, **Q5 still open**.
+phase, Q4 a task for slice 3, Q5 as proposed.
 Slice 2 landed the proposed outline (design doc §5.3), one convention for point and panel with one
 symbol per object (§5.1), the glossary (§5.2) and the open questions with a proposal each (§7).
 Nothing in it is decided. **Its read of the sources was partial** (§5, first paragraph):
@@ -64,8 +63,6 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
 
 ## Blockers / open questions
 
-- **Q5 (design doc §7) waits for the PI**: what claim (c) is for. Until then outline 1's sentence
-  on it keeps the proposal's wording.
 - **The unread sources.** The ears, the cycle, the partition estimates, the coverage's proof and
   the nondegeneracy section of `main-component.tex`, and `pencil-d.tex` beyond its opening,
   were not read in slice 2; a recon has since read them for the outline (design doc §5.4), bar

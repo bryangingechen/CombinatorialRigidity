@@ -446,13 +446,20 @@ labels (D3 now covers the names) and the six duplications between `MainComponent
   natural directions after the molecular theorem. Find that record (start at the open of Phase 39
   and `notes/pencil/`; the session logs are outside the repository) and write the motivation from
   it, cited as the project's own.
-- **Q5: open.** The PI asked for the context; the coordinator explained in the session, and the
-  PI's answer is awaited. It bears on outline 1 and 7, so slice 3 writes outline 1 with the
-  sentence on claim (c) left to the proposal's wording until the PI answers.
+- **Q5: as proposed** (the PI, 2026-11-15, after the coordinator's account of claim (c): "OK, what
+  we have for Q5 sounds reasonable. How difficult would a characterization be? It seems like a
+  missing piece for the story?"). The chapter says what claim (c) is the counterpart of, gives the
+  two necessary conditions and calls the characterization open. The characterization itself joins
+  Q6's list below.
 - **Q6: deferred to after Phase 45**, as questions for the mathematics and not for this text:
   whether dimension three is the hardest case, and whether the theorem fails over finite fields.
   The chapter says what the proof shows and no more. They are listed at REBUILD's open for the
   PI to place.
+  **A third, from Q5**: which graphs have a nondegenerate pencil realization. Known: every closed
+  hub-neighbourhood has at most three members and no triangle has two hubs
+  (`lem:pencil-feasible-hub-conditions`). *Unchecked, the coordinator's estimate*: whether the
+  two conditions suffice is the first thing to test, by exact computation on small graphs, before
+  any proof is tried.
 - **Q7: keep `lem:deficiency-stable`**; REBUILD moves it to the deficiency chapter (S4 closed).
 - **Q8: leave the range `4 ≤ d ≤ 6`** (S2 closed), the more general form being of interest.
 
