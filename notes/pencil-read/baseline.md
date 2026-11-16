@@ -60,7 +60,8 @@ been read.
   is proved or whether it is circular. (A §5.2, Q2; B §5.3, Q3.)
 - **F8. Unused or superseded results in the path**: the polarity and the cycles, the closed ear,
   `rem:pencil-jj-count`, the 135-line remark `rem:pencil-x0-flatness`,
-  `thm:pencil-d-deficiency-two-le-three`. (A §8.5; B §8.5.)
+  `thm:pencil-d-deficiency-two-le-three`. (A §8.5; B §8.5.) (The theorem was deleted
+  in 45a: design doc §6 S1.)
 - **F9. The `K₄` paragraph stops short.** It shows that no realization of the 4-cycle at its
   deficiency rank extends to `K₄` and never says how `K₄` is realized (by the flat configuration,
   whose 4-cycle has rank 17, as reader A worked out). Its count "rank 14 plus the span of the four

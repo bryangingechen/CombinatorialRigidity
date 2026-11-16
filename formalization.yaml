@@ -296,9 +296,7 @@ status:
     (Graph.graded_pencil_conditioned_pair; the question appears to be new). It formalizes the
     project's own informal proof, written first in a new blueprint chapter and independently
     checked: the d = 3 induction run in every dimension with d - 2 heights
-    (Graph.IsX0Graph.x0AttainsGrade, which subsumes the phase's earlier corollary for graphs whose
-    deficiency in the plane is at most three,
-    Graph.hasGradedDistinctPencilRealization_of_deficiency_two_le_three), phase 39's reduction in
+    (Graph.IsX0Graph.x0AttainsGrade), phase 39's reduction in
     every dimension (Graph.graded_pencil_realization_theorem, the first two claims), and the
     nondegenerate claim by lifting nondegenerate three-dimensional pencil realizations to dimension
     d (CombinatorialRigidity.Molecular.hasGradedGenericPencilRealization_of_simple). Phase 43 (closed
@@ -999,10 +997,7 @@ alignment:
         Graph.IsX0Graph.x0AttainsGrade (phase 42j), phase 39's reduction in every dimension
         Graph.graded_pencil_realization_theorem (phase 42k; the first two conjuncts), and the
         generic theorem CombinatorialRigidity.Molecular.hasGradedGenericPencilRealization_of_simple
-        (phases 42l-42m; the third). The coverage subsumes phase 42c's theorem at deficiency in the
-        plane at most three, Graph.x0AttainsGrade_of_deficiency_two_le_three and its distinct form
-        Graph.hasGradedDistinctPencilRealization_of_deficiency_two_le_three, which have no entry of
-        their own.
+        (phases 42l-42m; the third).
 
 # acknowledgements - optional credits for libraries, tools, discussions, etc.
 acknowledgements: >-

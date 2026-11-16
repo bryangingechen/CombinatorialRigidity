@@ -1,9 +1,9 @@
 import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Generic
 import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Statements
--- for the consumer analysis only: the two modules outside the closure above that import a
--- `Pencil` module (`Nonvacuity` and `Grade.Stable`)
+-- for the consumer analysis only: the module outside the closure above that imports a `Pencil`
+-- module (`Nonvacuity`; `Grade.Stable`, the second at the spike's banking, was deleted in Phase
+-- 45a, and the analysis it fed ran at that import)
 import CombinatorialRigidity.Nonvacuity
-import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Stable
 
 /-!
 # PENCIL-NATURAL recon, track R1 (N1): spike

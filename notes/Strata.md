@@ -193,8 +193,8 @@ in every `Pᵈ` (Results 12–19), which PENCIL-D sets out to prove.
     (`def:pencil-x0-standing`): at `def_3 = 0` embed the planar theorem's witness (`d′ = 2`,
     Phase 40a); at `1 ≤ def_3 ≤ 3` embed Phase 40's (`d′ = 3`, `D′ = 6 ≥ def_3 + 3`; the first widening of the old `def_3 ≤ 1`, by the sharp Result 16). Then Results 15–16 apply. The content range at `d` (graphs not settled from `P^{d−1}`) is `def_3 ≥ C(d,2) − 2` (`≥ 4` at `d = 4`, `≥ 8` at `d = 5`), and a `P⁴` theorem gives every `d` at `def_3 ≤ 7`. This is the
     first `Pᵈ` statement in reach of the existing formal proofs (PD-STABLE). Formalized in Phase
-    42c, at `d′ = 3` throughout, as `Graph.x0AttainsGrade_of_deficiency_two_le_three` and
-    `Graph.hasGradedDistinctPencilRealization_of_deficiency_two_le_three`.
+    42c, at `d′ = 3` throughout, as two declarations that Phase 45a deleted, the coverage
+    `Graph.IsX0Graph.x0AttainsGrade` containing the statement.
 18. `[PROVED-MOD Jackson–Jordán's equality]` **The universal configuration: stabilization in
     `d`.** Every coordinate of a configuration of Result 13 lies in `L(q)`, of dimension
     `ℓ = 3 + def_3` at a general picture (`thm:pencil-jj-equality`). So every such `Pᵈ`

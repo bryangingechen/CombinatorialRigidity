@@ -12,7 +12,10 @@ Slice 1 landed. Two cold readers confirmed the six findings of the open and adde
 mathematical error. Figures work in both builds, and the blueprint has its first
 (`fig:pencil`, in `pencil.tex`). Two defects the readers found are fixed: `pencil.tex` no longer
 says the proof makes no use of the self-duality, and the last paragraph of the proof of
-`lem:pencil-insertion-two` is written out. No node, pin, edge or Lean file has changed.
+`lem:pencil-insertion-two` is written out. No node, pin, edge or Lean file had changed at that point.
+**S1 has since landed** (one commit, the PI's adjudication): `thm:pencil-d-deficiency-two-le-three`,
+its two Lean declarations and `Grade/Stable.lean` are deleted (*Decisions*). The next step is
+unchanged.
 
 ## Architectural choices made up front
 
@@ -57,8 +60,8 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
 
 - The open questions of design doc §7: where the nodes live, which form of the statement leads,
   and how much is argued in full. Slice 2 answers them with the PI.
-- S2 (design doc §6) is unchecked. F5's statement and S1 were checked after slice 1; S1 waits
-  for the PI's word.
+- S2 (design doc §6) is unchecked. S1 is done. S4 (design doc §6, new) waits for the PI: after
+  S1, `lem:deficiency-stable` and its two Lean theorems in `Deficiency/Corank.lean` have no user.
 
 ## Hand-off / next phase
 
@@ -73,6 +76,15 @@ doc §5 and §7 and stops: the outline, the glossary and §6's list go to the PI
 written before the PI's answer.
 
 ## Decisions made during this phase
+
+- **S1 acted on (2026-11-15).** The PI, verbatim: "Yes, let's get rid of
+  thm:pencil-d-deficiency-two-le-three, assuming there's no expository value or independent
+  mathematical interest in keeping it around." The coordinator's read of the proviso (not the PI's):
+  the theorem is the coverage restricted to planar deficiency at most three, and its one idea lives
+  in lemmas that stay. Checked in doing the work, no reason found to the contrary. Deleted the node,
+  the two declarations and the file; `N1Spike.lean`'s import dropped (it used nothing from the
+  file). This is the one exception to "no Lean proof changes" above, by the PI's word. Design doc
+  §6 S1 and S4.
 
 - **The open (2026-11-15).** The PI's request and four answers are design doc §1, verbatim: both
   the new chapter and the rebuild, in sequence; dimension three first; nodes and Lean names may

@@ -167,13 +167,33 @@ coverage, pencil hub, main component, additive core, value of a partition.
 
 Each entry: what, where, how sure, and whether the PI has seen it. Reported at the next stop (§1).
 
-- **S1. `thm:pencil-d-deficiency-two-le-three`** (`pencil-d.tex`, `sec:pencil-d-stable`): a
-  theorem for graphs of small planar deficiency that the later coverage appears to supersede
-  (reader A, question 9; ROADMAP §42 says the coverage "subsumes Tier 0"). *Checked 2026-11-15*: no node's
-  `\uses` names it, its one `\cref` is its section's introduction, and its proof is the coverage at
-  `d = 3` plus the embedding, which `thm:pencil-d-coverage` contains. Its two Lean declarations
-  (`Grade/Stable.lean`) have no caller but each other. The node and the two declarations could go. Named to the PI in slice 1's report;
-  not acted on.
+- **S1. `thm:pencil-d-deficiency-two-le-three`**: **done, 45a (2026-11-15).** A theorem for graphs
+  of small planar deficiency that the later coverage supersedes (reader A, question 9; ROADMAP §42
+  says the coverage "subsumes Tier 0"). Checked: no node's `\uses` named it, its one `\cref` was its
+  section's introduction, its proof was the coverage at `d = 3` plus the embedding, and its two Lean
+  declarations had no caller but each other. The PI's adjudication, verbatim: "Yes, let's get rid
+  of thm:pencil-d-deficiency-two-le-three, assuming there's no expository value or independent
+  mathematical interest in keeping it around."
+  The coordinator's read of the proviso (the coordinator's, not the PI's): the theorem is
+  `thm:pencil-d-coverage` restricted to planar deficiency at most three, and its one idea (appending
+  zero heights, the deficiency then no longer changing) lives in the lemmas it cited, which stay.
+  Deleted: the node and its proof; `Graph.x0AttainsGrade_of_deficiency_two_le_three` and
+  `Graph.hasGradedDistinctPencilRealization_of_deficiency_two_le_three`, which were all of
+  `Grade/Stable.lean` (the file and its import go); the sentence of the subsection introduction
+  that announced it is now one that says what the lemmas do. `notes/pencil-natural/N1Spike.lean`
+  imported the file for its consumer analysis only and used nothing from it; the import is dropped
+  and its comment says so. (The spike fails with the same 20 errors before and after, identifiers
+  Phase 43 deleted: not touched here.) Closed phases' logs, the attack history and the cold
+  readers' banked reports still name the theorem, as history.
+- **S4. Left with no user by S1 (unadjudicated; reported, not deleted).** `lem:deficiency-stable`
+  has no `\uses` edge from any node now and one prose `\cref` (in `rem:pencil-d-flat-class`, "as in the proof
+  of"); its two pins
+  `Graph.Connected.deficiency_eq_of_deficiency_two_add_three_le` and
+  `Graph.Connected.deficiency_eq_of_two_add_deficiency_two_le` (`Deficiency/Corank.lean`) have no
+  caller but each other (the second calls the first). The other four candidates keep users:
+  `lem:pencil-d-x0-attains-of-le`, `-attains-three`, `-attains-distinct` and
+  `lem:pencil-d-embed-config-rank` are all used by the coverage's chain and, for two, by
+  `main-component.tex` and `pencil.tex`.
 - **S2. The ear step with three interior bodies in dimension `d`** is stated for `4 ≤ d ≤ 6`, and
   the coverage uses it only at `d = 4` (reader A, question 8). *Unchecked*: whether the statement
   and its proof shorten at `d = 4` alone. Named in slice 1's report.

@@ -79,7 +79,6 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Realization
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Reduction
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Short
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.ShortThree
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Stable
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Stars
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.StarsThree
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.TheoremS
