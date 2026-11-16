@@ -1,13 +1,16 @@
 # Phase 45a — PAPER: the pencil theorem in one readable chapter (work log)
 
 **Status:** in progress, opened 2026-11-15 with the PI, the first sub-phase of Phase 45
-(PENCIL-READ). Slices 1 and 2 of 8 have landed: the baseline cold reads, and the proposed outline
-and glossary. Next: the PI's answers to design doc §7 (Q1–Q8), then slice 3. Plan, the PI's words
-and the outline: `notes/Phase45-design.md`.
+(PENCIL-READ). Slices 1 and 2 of 8 have landed, and the PI has answered the outline's questions
+bar Q5. Next: slice 3, the theorem, the preliminaries and the examples. Plan, the PI's words and
+the outline: `notes/Phase45-design.md`.
 
 ## Current state
 
-**Next concrete step: the PI answers design doc §7, Q1–Q8. No section is written before that.**
+**Next concrete step: slice 3 (outline 1–3 with their figures).** The PI answered design doc
+§7 on 2026-11-15 (§1 there, verbatim; §7's head, as read): Q1, Q2 and Q7 as proposed, Q3 with
+the long chain in full and the contraction as idea and figure, Q8 left, Q6 deferred to after the
+phase, Q4 a task for slice 3, **Q5 still open**.
 Slice 2 landed the proposed outline (design doc §5.3), one convention for point and panel with one
 symbol per object (§5.1), the glossary (§5.2) and the open questions with a proposal each (§7).
 Nothing in it is decided. **Its read of the sources was partial** (§5, first paragraph):
@@ -61,9 +64,8 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
 
 ## Blockers / open questions
 
-- **The PI's answers to design doc §7**: where the nodes live (Q1), which form of the statement
-  leads (Q2), how much is argued in full and which proof of claim (c) is shown (Q3), why pencils
-  (Q4), what claim (c) is for (Q5), two things the chapter should not guess (Q6), S4 (Q7), S2 (Q8).
+- **Q5 (design doc §7) waits for the PI**: what claim (c) is for. Until then outline 1's sentence
+  on it keeps the proposal's wording.
 - **The unread sources.** The ears, the cycle, the partition estimates, the coverage's proof and
   the nondegeneracy section of `main-component.tex`, and `pencil-d.tex` beyond its opening,
   were not read in slice 2; a recon has since read them for the outline (design doc §5.4), bar
@@ -71,12 +73,14 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
 
 ## Hand-off / next phase
 
-**A stop with the PI.** The coordinator puts design doc §7's Q1–Q8 to the PI, each with its
-proposal, and records the answers verbatim in design doc §1. The next commit after that is
-slice 3: the theorem, the preliminaries and the examples (outline 1–3) with their figures, the
-chapter joining `chapter/main.tex` before `pencil.tex`. It first settles what Q1 leaves
-unchecked: how a displayed statement that is not a node is typeset, so that the dependency
-graph does not show it as unformalized.
+The next commit is slice 3: the theorem, the preliminaries and the examples (outline 1–3) with
+their figures, the chapter joining `chapter/main.tex` before `pencil.tex`. Read design doc §5
+(with §5.4's corrections: outline 2 states four rank facts) and §7's head first. It settles
+first what Q1 left unchecked: how a displayed statement that is not a node is typeset, so that the
+dependency graph does not show it as unformalized. For Q4 it finds the record of where the pencil
+question came from (design doc §7's head) and writes the motivation from it; if the record is not
+in the repository, it says so and leaves the paragraph for the PI. Rate it for Opus: prose that
+makes mathematical claims.
 
 Re-flagged from slice 2's item, not delivered: "the three chapters read whole". What was read is
 in design doc §5's first paragraph. Slice 3 needs no more (`pencil.tex` was read

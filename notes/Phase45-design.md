@@ -46,6 +46,23 @@ changes the structure. Existing text may be cut and rewritten freely (the PI, §
   proof or the earlier chapters. The exposition gets a short preliminaries section (deficiency, the
   rank count, hinges as lines) and cites the rest."
 
+- **The answers at slice 2's stop (2026-11-15).** To §7's Q1–Q8, put with their proposals, the PI
+  answered: "Q1-Q2: Yes, that sounds good.
+  Q3: Let's go with your new proposal.
+  Q4: As I recall, this was actually proposed by Claude (possibly Fable 5?) when I asked something
+  like what natural directions we might explore now that the molecular theorem was formalized. So
+  perhaps we should dig up those notes / session log and write something based on that.
+  Q5: Can you explain in more detail? I'm not sure I remember the context here.
+  Q6: These might be good questions to come back to after Phase 45 is done.
+  Q7: Yes, that sounds good.
+  Q8: We can leave this. It's OK to have more general forms of lemmas as it tells us a little bit
+  more about what's true here."
+  The "new proposal" of Q3 was the coordinator's, made after §5.4's page estimates, in these
+  words: "the real choice is whether the contraction gets its 3–4 pages in full, or its idea and a
+  figure with the computation pointed at. I'd lean to the second and to arguing the long chain in
+  full instead, since it is cheap and it is where both cold readers stopped. On the sub-question
+  I'd follow the Lean's induction, since the shorter route saves nothing."
+
 What follows from them, as the coordinator reads them: no main result's statement changes, and no
 Lean proof changes on this phase's own initiative. A simplification found while writing is recorded
 in §6 and reported to the PI at the next stop; it is acted on only at the PI's word.
@@ -418,6 +435,28 @@ labels (D3 now covers the names) and the six duplications between `MainComponent
 (`notes/pencil-scenes/simplify-ii.md`), which REBUILD's open should weigh.
 
 ## 7. Open questions, for the PI at slice 2's stop
+
+**Answered 2026-11-15, all but Q5** (the PI's words: §1). As the coordinator reads them:
+- **Q1, Q2: as proposed.** The main theorem's node moves to the new chapter; the panel form leads.
+- **Q3: the coordinator's second proposal.** In full: the cross-incidences, a lifted picture being
+  a pencil realization, the flat rank at `d = 3`, the lower bound on `dim L(q)`, the cut-edge case,
+  the cut-vertex step and the long chain. The contraction: its idea and a figure, the computation
+  pointed at. Claim (c) at `d = 3`: the induction the Lean follows.
+- **Q4: a task for slice 3.** The pencil question came from an answer to the PI's question about
+  natural directions after the molecular theorem. Find that record (start at the open of Phase 39
+  and `notes/pencil/`; the session logs are outside the repository) and write the motivation from
+  it, cited as the project's own.
+- **Q5: open.** The PI asked for the context; the coordinator explained in the session, and the
+  PI's answer is awaited. It bears on outline 1 and 7, so slice 3 writes outline 1 with the
+  sentence on claim (c) left to the proposal's wording until the PI answers.
+- **Q6: deferred to after Phase 45**, as questions for the mathematics and not for this text:
+  whether dimension three is the hardest case, and whether the theorem fails over finite fields.
+  The chapter says what the proof shows and no more. They are listed at REBUILD's open for the
+  PI to place.
+- **Q7: keep `lem:deficiency-stable`**; REBUILD moves it to the deficiency chapter (S4 closed).
+- **Q8: leave the range `4 ≤ d ≤ 6`** (S2 closed), the more general form being of interest.
+
+The questions as put:
 
 Each has a proposal, its reasons and the alternative. None is decided. A one-line answer to each
 is enough for slice 3 to start.

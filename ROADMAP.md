@@ -1426,8 +1426,8 @@ reader's brief only, at the open as a baseline, during the writing and at each l
 diagnosis and added nine findings (`notes/pencil-read/baseline.md`), and the blueprint has a
 method for figures and its first one. Slice 2 landed a proposed outline and glossary of the new
 chapter (design doc §5), from a partial read of the sources, its unchecked entries then checked by a
-second reader (§5.4). **Next:** the PI's answers to the
-design doc's open questions (§7), the first stop with the PI; then slice 3. Detail →
+second reader (§5.4). The PI answered its questions the same day, all but one (design
+doc §1 and §7). **Next:** slice 3, the theorem, the preliminaries and the examples. Detail →
 `notes/Phase45a.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
