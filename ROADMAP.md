@@ -1444,8 +1444,10 @@ Slice 6's first commit landed the seventh section, on nondegenerate realizations
 conditions, and the third claim's own induction in dimension three, each step argued (§5.11).
 Its second landed the eighth, on every dimension: the theorem in dimension `d`, when the
 deficiency stops changing, and where the dimension enters each part of the proof (§5.12).
-**Next:** a cold read of sections 5–8, then the ninth section, on what is classical and what is
-new, with the road map removed. Detail → `notes/Phase45a.md` + `notes/Phase45-design.md`.
+A cold read of sections 5–8 found nothing false, one gap in a justification and one claim stated
+without its hypothesis; its findings are fixed or recorded (`notes/pencil-read/sections-5-8.md`,
+§5.13). **Next:** the ninth section, on what is classical and what is new, with the road map
+removed. Detail → `notes/Phase45a.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 

@@ -1,13 +1,13 @@
 # Phase 45a — PAPER: the pencil theorem in one readable chapter (work log)
 
 **Status:** in progress, opened 2026-11-15 with the PI, the first sub-phase of Phase 45
-(PENCIL-READ). Slices 1–5 of 8 and slice 6's two writing commits have landed: the new chapter
-`pencil-theorem.tex` has outline 1–8. Next: the cold read of sections 5–8, which the coordinator
-dispatches. Plan, the PI's words and the outline: `notes/Phase45-design.md`.
+(PENCIL-READ). Slices 1–6 of 8 have landed: the new chapter `pencil-theorem.tex` has outline
+1–8, and the cold read of sections 5–8 is merged. Next: slice 7, outline 9 with the road map
+removed. Plan, the PI's words and the outline: `notes/Phase45-design.md`.
 
 ## Current state
 
-**Next concrete step: the cold read of sections 5–8 (Hand-off).**
+**Next concrete step: slice 7, outline 9 (Hand-off).**
 `blueprint/src/chapter/pencil-theorem.tex` (`sec:pencil-theorem`, before `pencil.tex`) has eight
 sections. Slice 3 landed the theorem, the preliminaries and the examples, with
 `thm:pencil-realization-theorem` moved there, pins and `\uses` unchanged (design doc §5.5). Slice 4
@@ -25,7 +25,10 @@ at `d = 3` step by step, with `K₂,₃` (§5.11). Its second landed outline 8,
 `sec:pencil-theorem-every-dimension`: the theorem in dimension `d` restated, the deficiency that
 stops changing, and where the dimension enters the reduction, the induction on lifted pictures
 (the source's three places) and claim (c)'s lifts; and the coordinator's correction to section 7
-(§5.12). No node was added. Outline 9 stands as slice 2 left it; slice 7 reads its sources first.
+(§5.12). A cold read of sections 5–8 found nothing false, one gap in a justification and one
+claim missing its hypothesis; both are fixed, as are its other findings where the fix is local,
+and the symbols and translations across sections are recorded for the PI
+(`notes/pencil-read/sections-5-8.md`; §5.13). No node was added. Outline 9 stands as slice 2 left it; slice 7 reads its sources first.
 
 ## Architectural choices made up front
 
@@ -54,8 +57,9 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
   fixed or recorded (§5.7; `notes/pencil-read/sections-1-4.md`).
 - [x] **5. The reduction and the induction on lifted pictures** (outline 5–6), in three commits
   (§5.8, §5.9, §5.10).
-- [ ] **6. Nondegenerate realizations and every dimension** (outline 7–8). A cold read of 5–8.
-  Outline 7 landed (§5.11), outline 8 landed (§5.12); the cold read remains.
+- [x] **6. Nondegenerate realizations and every dimension** (outline 7–8; 2026-11-16): §5.11,
+  §5.12. A cold read of 5–8, its findings fixed or recorded (§5.13;
+  `notes/pencil-read/sections-5-8.md`).
 - [ ] **7. Classical and new, and the guide to the details** (outline 9). The road map
   `sec:pencil-roadmap` removed, every reference to it re-aimed, and the three chapters'
   introductions and `intro.tex`'s reader path pointed at the new chapter.
@@ -69,22 +73,23 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
   the nondegeneracy section of `main-component.tex`, and `pencil-d.tex` beyond its opening,
   were not read in slice 2; a recon has since read them for the outline (design doc §5.4), bar
   the steps at `d ≥ 4`. Each later slice still reads its sources whole before it writes.
-- **For the PI at the next stop:** design doc §5.5–§5.12, the departures of sections 1–8 from the
-  outline; S5 (§6); whether section 4 says that the restriction to lifted pictures loses nothing
-  (`notes/pencil-read/sections-1-4.md` R2); the new question on §7's list; and whether the chapter
-  credits the 2026-07-23 discussion with Claude in which the pencil question was posed.
+- **For the PI at the next stop:** design doc §5.5–§5.13, the departures of sections 1–8 from the
+  outline; S5 and S6 (§6); whether section 4 says that the restriction to lifted pictures loses
+  nothing (`notes/pencil-read/sections-1-4.md` R2); the symbols overloaded across sections and
+  the translations to the detail chapters' notation made in place (`sections-5-8.md` F11, F12);
+  the new question on §7's list; and whether the chapter credits the 2026-07-23 discussion with
+  Claude in which the pencil question was posed.
 
 ## Hand-off / next phase
 
-The next step is the cold read of sections 5–8 (design doc §4), dispatched by the coordinator: one
-fresh reader, the chapter so far as stripped source (`notes/pencil-read/reader_copy.py`) with the
-figures as images, its report banked in `notes/pencil-read/` beside its merge. The commit after it
-fixes or records its findings, each mathematical one checked against the sources first, as for
-sections 1–4 (§5.7). Then slice 7: outline 9, the road map `sec:pencil-roadmap` removed and every
+The next step is slice 7: outline 9, the road map `sec:pencil-roadmap` removed and every
 reference to it re-aimed (ten at this commit: two each in `intro.tex`, `pencil-d.tex` and the new
 chapter, three in `pencil.tex`, one in `main-component.tex`), the three chapters' introductions and
-`intro.tex`'s reader path pointed at the new chapter. Slice 7 reads its sources whole first: the road map and
-Phase 44's account of the sources. Rate the fix commit and slice 7 for Opus.
+`intro.tex`'s reader path pointed at the new chapter. Slice 7 reads its sources whole first: the
+road map and Phase 44's account of the sources. Its guide to the details is where the in-place
+translations of sections 6–8 would go (`notes/pencil-read/sections-5-8.md` F12); moving them waits
+for the PI. If slice 7 does not fit one sitting, land outline 9 first and the road map's removal
+and re-aiming second. Rate slice 7 for Opus.
 
 Re-flagged from slice 2's item, not delivered: "the three chapters read whole". What was read is
 in design doc §5's first paragraph. Slice 4 read its list (the flat split and flat rank, the
@@ -99,6 +104,12 @@ not into the text silently.
 
 ## Decisions made during this phase
 
+- **The cold read of sections 5–8 (2026-11-16).** Banked verbatim with its merge, as for 1–4;
+  each mathematical finding checked against the source's proofs first. The text now sketches the
+  last case with its key steps proved, writes out the contraction's system `M(t)`, and gives the
+  shorter chains their key arguments (design doc §5.13). A symbol is renamed only within one
+  passage; a renaming across sections, or moving the translations to other chapters' notation,
+  waits for the PI (`sections-5-8.md` F11, F12).
 - **Slice 6, outline 8 (section 8).** The source's form, lifted points as panel normals, said in
   the first paragraph; the theorem in dimension `d` a restated theorem in the panel form;
   `lem:deficiency-stable` restated with its proof (Q7), the text saying no step uses it; the

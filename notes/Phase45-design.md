@@ -649,6 +649,36 @@ PI at the next stop:
   7's two sentences on the lifts.
 - **No simplification found** (§6).
 
+### 5.13 The cold read of sections 5–8 (2026-11-16)
+
+One fresh reader, at `b74c7c83`; the report and the merged findings are
+`notes/pencil-read/sections-5-8-reader.md` and `sections-5-8.md`. It found nothing false in the
+mathematics, one gap in a justification (condition (iii) when bodies are put back) and one claim
+stated without its hypothesis (three interior bodies at `d = 3`, true at general points of the
+chain), and judged sections 5 and 7 checkable line by line, section 6 in half and section 8 an
+overview. Each mathematical finding was checked against the sources first. Fixed: F1–F12 there.
+Where the text now departs from the outline (and from Q3's line between argued and sketched), for
+the PI:
+
+- **The last case is sketched with its key steps proved**, where outline 6 had it stated and cited:
+  the count (the singleton value and why a part bounds a partition), the two consequences argued
+  (a least value gives additivity; a set above a rigid set with no smaller value between is
+  rigid), the rigid set in three cases, and why the chosen set has the least value. About a page.
+- **The contraction's rescaled system is written out**: its unknowns, its two frames and its one
+  changed equation (Q3 had the computation pointed at); the lemmas' proofs stay pointed at.
+- **The shorter chains get their key arguments**: three interior bodies at `d = 3` with the
+  argument on `ρ` and the hypothesis "at general points of the chain"; two interior bodies with the
+  four lines of the tetrahedron; one interior body with the explicit family of heights that keeps
+  the picture general.
+- **"Value" and "planar value" are defined in the preliminaries**; "suppressed" and "pendant
+  triangle" at first use.
+- **Two departures from §5.1 by earlier slices repaired**: `W` as a span (section 4, now `Σ`), `P`
+  as a polynomial (section 6, now `Δ`).
+
+For the PI at the next stop, beside §5.5–§5.12: the symbols overloaded across sections and the
+translations to the detail chapters' notation that sections 6–8 still make in place
+(`sections-5-8.md` F11, F12; outline 9's guide is where the translations would go); S6 (§6).
+
 ## 6. Simplifications found on the way
 
 Each entry: what, where, how sure, and whether the PI has seen it. Reported at the next stop (§1).
@@ -712,6 +742,15 @@ Each entry: what, where, how sure, and whether the PI has seen it. Reported at t
   columns of `W`) holds for every body-hinge framework. The proof uses each only in the stated
   case, and the new chapter restates each as proved, saying so. *For REBUILD*: state both in
   general, if the PI wants it; nothing downstream changes.
+- **S6. A one-line proof of `lem:deficiency-singleton-bound`** (found writing the fix of the cold
+  read of sections 5–8, F1; checked by hand 2026-11-16, not yet seen by the PI). Splitting a part
+  `Y` of a partition into single bodies adds `|Y| − 1` parts and `e(Y)` edges between parts, so it
+  raises the value by `s_D(Y)`. Hence the value of a partition `P` is `s_D(V(G))` minus the sum of
+  `s_D(Y)` over its parts, and the lemma (the value plus `s_D(Z)` is at most `s_D(V(G))` when every
+  set outside the part `Z` has `s_D ≥ 0`) follows at once. The node's proof splits at `Z` by
+  `lem:separated-partition-value` and inducts on the bodies. The new chapter uses the identity
+  (section 6). *Unchecked*: whether the Lean proof shortens. *For REBUILD*: the identity as the
+  node's proof, if the PI wants it.
 
 Phase 44 left two candidates on record, not this phase's findings: the `x0` in names and
 labels (D3 now covers the names) and the six duplications between `MainComponent/` and `Grade/`
