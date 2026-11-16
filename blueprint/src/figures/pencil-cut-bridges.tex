@@ -1,0 +1,46 @@
+% Two steps of the induction on lifted pictures, as graphs. Left: a cut
+% vertex v, with the sides V_1 and V_2 meeting in v, each a triangle.
+% Right: a chain of bridges a - x_1 - x_2 - b from a in V_1 to b in V_2,
+% each side a triangle and each edge of the path a bridge.
+% Built by figures/build.sh.
+\begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
+  % Left: a cut vertex.
+  \draw[black!55] (0,0) ellipse (1.25 and 0.85);
+  \draw[black!55] (2.5,0) ellipse (1.25 and 0.85);
+  \node[black!70] at (-0.75,1.05) {$V_1$};
+  \node[black!70] at (3.25,1.05) {$V_2$};
+  \coordinate (a1) at (0.0,0.45);
+  \coordinate (a2) at (0.0,-0.45);
+  \coordinate (v) at (1.25,0);
+  \coordinate (b1) at (2.5,0.45);
+  \coordinate (b2) at (2.5,-0.45);
+  \draw (a1) -- (a2) -- (v) -- (a1);
+  \draw (b1) -- (b2) -- (v) -- (b1);
+  \foreach \q in {a1,a2,v,b1,b2} \fill (\q) circle (2pt);
+  \node at (1.25,-0.58) {$v$};
+  \node at (1.25,-1.35) {a cut vertex};
+  % Right: a chain of bridges.
+  \begin{scope}[shift={(5.9,0)}]
+    \draw[black!55] (0,0) ellipse (1.0 and 0.85);
+    \draw[black!55] (4.4,0) ellipse (1.0 and 0.85);
+    \node[black!70] at (-0.6,1.05) {$V_1$};
+    \node[black!70] at (5.0,1.05) {$V_2$};
+    \coordinate (c1) at (-0.4,0.45);
+    \coordinate (c2) at (-0.4,-0.45);
+    \coordinate (a) at (0.55,0);
+    \coordinate (x1) at (1.6,0);
+    \coordinate (x2) at (2.8,0);
+    \coordinate (b) at (3.85,0);
+    \coordinate (d1) at (4.8,0.45);
+    \coordinate (d2) at (4.8,-0.45);
+    \draw (c1) -- (c2) -- (a) -- (c1);
+    \draw (d1) -- (d2) -- (b) -- (d1);
+    \draw[very thick] (a) -- (x1) -- (x2) -- (b);
+    \foreach \q in {c1,c2,a,x1,x2,b,d1,d2} \fill (\q) circle (2pt);
+    \node at (0.55,-0.32) {$a$};
+    \node at (1.6,-0.32) {$x_1$};
+    \node at (2.8,-0.32) {$x_2$};
+    \node at (3.85,-0.32) {$b$};
+    \node at (2.2,-1.35) {a chain of bridges};
+  \end{scope}
+\end{tikzpicture}

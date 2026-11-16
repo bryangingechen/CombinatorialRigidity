@@ -26,7 +26,8 @@ shape it does. \Cref{sec:pencil-theorem-lifting} realizes simple graphs
 by lifting pictures in the plane into space, and states the proposition
 that the main induction of the proof establishes.
 \Cref{sec:pencil-theorem-reduction} reduces the first two claims of the
-theorem to that proposition. The rest of the proof is carried out in
+theorem to that proposition, and \cref{sec:pencil-theorem-induction}
+sets out the induction that proves it. The rest of the proof is carried out in
 \cref{sec:pencil}, \cref{sec:main-component} and \cref{sec:pencil-d},
 and \cref{sec:pencil-roadmap} gives a road map of it.
 
@@ -293,8 +294,8 @@ bodies are at distinct points of the plane, and the points of no body
 and its neighbours lie on a line, the lifted points are the points of a
 pencil realization with adjacent points distinct. This part shows, by
 induction on the number of bodies, that a general lifted picture has the
-deficiency rank (\cref{sec:pencil-theorem-lifting}; the induction is
-carried out in \cref{sec:main-component}).
+deficiency rank (\cref{sec:pencil-theorem-lifting},
+\cref{sec:pencil-theorem-induction}).
 The third part proves claim (c), by an induction of its own, since a
 general lifted picture need not be nondegenerate
 (\cref{thm:pencil-d-generic}). Claims (a) and (b) do not use it.
@@ -367,20 +368,29 @@ $\operatorname{def}_3(G[W]) \le \operatorname{def}_2(G[W]) = 0$. The
 planar deficiency enters because the proof builds its realizations from
 pictures in the plane.
 
-\emph{Contraction and splitting off.} Contracting a set $W$ of bodies
-to one of its bodies deletes the edges of $G[W]$ and identifies every
-body of $W$ with that body (\cref{def:rigid-contraction}). We write
-$G/W$ for the contraction. Contracting a rigid set other than $V(G)$
-leaves $\operatorname{def}_3$ unchanged
-(\cref{lem:pencil-contraction-deficiency}). Splitting off at a body $x$
+\emph{Contraction and splitting off.} Let $H$ be a subgraph of $G$, and
+$r$ a body of $H$. Contracting $H$ to $r$ deletes the edges of $H$ and
+identifies every body of $H$ with $r$ (\cref{def:rigid-contraction}).
+An edge of $G$ not in $H$ is kept, and each of its ends that is a body
+of $H$ becomes $r$, so an edge not in $H$ whose ends both lie in $H$
+becomes a loop at $r$. We write $G/E(H)$ for the contraction, and, for
+a set $W$ of bodies, $G/W$ for the contraction of the induced subgraph
+$G[W]$, which deletes every edge with both ends in $W$. A subgraph $H$
+is \emph{rigid} if $\operatorname{def}_3(H) = 0$, and \emph{proper} if
+$1 < |V(H)| < |V(G)|$ (\cref{def:rigid-subgraph}). Contracting a proper
+rigid subgraph leaves $\operatorname{def}_3$ unchanged
+(\cref{lem:pencil-contraction-deficiency}); in particular, so does
+contracting a rigid set other than $V(G)$. The same lemma at $d = 2$
+shows that contracting a planar-rigid set other than $V(G)$ leaves
+$\operatorname{def}_2$ unchanged. Splitting off at a body $x$
 of degree two, with neighbours $a$ and $b$, deletes $x$ and its two
 edges and adds an edge $ab$ (\cref{def:graph-operations}). Katoh and
 Tanigawa's induction contracts proper rigid subgraphs and splits off at
 bodies of degree two (KT \S4).
 
 \emph{Four rank facts.} The steps of the proof compute ranks from the
-ranks of pieces. The induction of \cref{sec:main-component} uses the
-first fact below at a cut vertex, the second along a chain of bridges,
+ranks of pieces. The induction of \cref{sec:pencil-theorem-induction}
+uses the first fact below at a cut vertex, the second along a chain of bridges,
 the third at a cycle and along a chain of bodies of degree two, and the
 fourth when it contracts a rigid set. This chapter uses the third for
 the cycles of \cref{sec:pencil-theorem-examples} and the theta graph of
@@ -1047,8 +1057,8 @@ all of $L(q)$ (\cref{def:pencil-x0-attains}).
   $6(|V(G)| - 1) - \operatorname{def}_3(G)$.
 \end{restatedproposition}
 
-This is \cref{thm:pencil-x0-coverage}, and \cref{sec:main-component}
-proves it by induction on the number of bodies. As $K$ is infinite, a
+This is \cref{thm:pencil-x0-coverage}. Its proof is an induction on the
+number of bodies (\cref{sec:pencil-theorem-induction}). As $K$ is infinite, a
 general picture exists, and so does a general height in $L(q)$
 (\cref{sec:pencil-theorem-prelim}). By \cref{rlem:pencil-theorem-lifting},
 the proposition therefore gives such a graph a pencil realization at the
@@ -1232,10 +1242,13 @@ picture (\cref{sec:pencil-theorem-lifting}).
 
   \emph{Parallel edges.} Let $G$ be loopless, two-edge-connected and not
   simple, with at least three bodies. Then two edges $e$ and $f$ join
-  two bodies $u$ and $w$. Contract them: delete $e$ and $f$, and
+  two bodies $u$ and $w$. Contract the subgraph with the bodies $u$ and
+  $w$ and the edges $e$ and $f$ to $u$: delete $e$ and $f$, and
   identify $w$ with $u$ (\cref{def:rigid-contraction}). The other edges
   between $u$ and $w$ become loops at $u$. The contraction
-  $G/\{e, f\}$ has one body fewer than $G$ and the same deficiency
+  $G/\{e, f\}$ has one body fewer than $G$ and the same deficiency, as
+  the subgraph is rigid, with value $6 - 10 < 0$ at its partition into
+  two parts, and proper, as $G$ has at least three bodies
   (\cref{lem:pencil-contraction-deficiency}). Indeed, a partition that
   separates $u$ from $w$ has $e$ and $f$ between parts. Merging the
   parts of $u$ and $w$ lowers the number of parts by one and the number
@@ -1345,7 +1358,7 @@ rigid subgraph, where the panels of the two ends are identified with
 that of the contracted body. The steps of the rest of their induction,
 contracting a proper rigid subgraph and splitting off at a body of
 degree two, have their counterparts in the main induction of the
-proof, on lifted pictures.
+proof, on lifted pictures (\cref{sec:pencil-theorem-induction}).
 
 \emph{The hypothesis.} A simple two-edge-connected graph on at least
 three bodies is connected, and every body has degree at least two. So
@@ -1356,4 +1369,350 @@ bodies have distinct points. This is the hypothesis of
 \cref{rthm:pencil-theorem-reduction}. Only this case uses general
 position; the other four are explicit constructions. So claims (a) and
 (b) of \cref{thm:pencil-realization-theorem} hold once the proposition
-is proved, and \cref{sec:main-component} proves it.
+is proved, and \cref{sec:pencil-theorem-induction} turns to its proof.
+
+\subsection{The induction on lifted pictures}
+\label{sec:pencil-theorem-induction}
+
+This subsection turns to the proof of
+\cref{rprop:pencil-theorem-lifting}. Throughout, $K$ is infinite. We say
+that the proposition \emph{holds at} a graph $G$ when the general lifted
+picture of $G$ has the deficiency rank. The proof is an induction on the
+number of bodies. Each step proves the proposition at a simple connected
+graph $G$ whose bodies all have degree at least two, from the
+proposition at none, one or two graphs with fewer bodies. The steps are
+these.
+\begin{itemize}
+  \item \emph{Equal deficiencies}, when
+    $\operatorname{def}_2(G) = \operatorname{def}_3(G)$. It uses no
+    smaller graph.
+  \item \emph{A cut vertex}, and \emph{a chain of bridges}. Each uses the
+    two sides.
+  \item \emph{The contraction} of a rigid set $W$. It uses $G[W]$ and
+    $G/W$, or only $G/W$ when $W$ is planar-rigid.
+  \item \emph{A cycle}. It uses no smaller graph.
+  \item \emph{A chain}: a path $a - x_1 - \cdots - x_k - b$ whose
+    interior bodies $x_1, \dots, x_k$ have degree two. It uses the graph
+    without the interior bodies, and, when $k$ is two, three or four,
+    also the graph with $x_2$ suppressed. When $k$ is one or two, it asks
+    that $a$ and $b$ not be adjacent, together with a condition on the
+    deficiencies.
+\end{itemize}
+A case analysis shows that at every simple connected graph whose bodies
+all have degree at least two some step applies, with smaller graphs
+that again satisfy these hypotheses (\cref{thm:pencil-x0-coverage}). The
+proposition then follows by strong induction on the number of bodies
+(\cref{thm:pencil-x0-reduction-attains}).
+
+This subsection gives the scheme that the steps share, equal
+deficiencies, the cut vertex in full, the chain of bridges, and the idea
+of the contraction. \Cref{sec:main-component} proves every step in the
+polar form, in which the lifted point $p_v$ is the normal vector of the
+panel of $v$ (\cref{sec:pencil-theorem-lifting}), and its statements say
+that ``the general configuration of $G$ attains'' where we say that the
+proposition holds at $G$. The ranks of the two forms agree
+(\cref{lem:pencil-config-point-join-rank}). Except in the contraction we
+compute with the lines through the lifted points.
+
+\emph{The scheme.} Every step ends with
+\cref{rlem:pencil-theorem-one-witness}. It exhibits one lifted picture
+$(q, z)$ of $G$, with $q$ admissible,
+$\dim L(q) = 3 + \operatorname{def}_2(G)$ and $z \in L(q)$, whose rank
+is at least the deficiency rank of $G$. We write $L(q)$ for the lifting
+space of $G$, and $L_{G'}(q)$ for that of a graph $G'$. At a cut vertex
+and along a chain of bridges the lifted picture is found in three
+parts.
+\begin{enumerate}
+  \item \emph{The picture.} As $K$ is infinite, $q$ can be taken off the
+    zero sets of finitely many nonzero polynomials
+    (\cref{sec:pencil-theorem-prelim}). One is that of
+    \cref{rthm:pencil-theorem-lifting-dim}, so that $q$ is admissible
+    and $\dim L(q) = 3 + \operatorname{def}_2(G)$. For each smaller graph
+    $G'$ at which the step assumes the proposition, another is the
+    polynomial in the pictures of the definition of the general lifted
+    picture of $G'$. Then $q$ is admissible for $G'$, and $G'$ has its
+    deficiency rank at every height of $L_{G'}(q)$ off the zero set of a
+    polynomial $R'$ that does not vanish on all of $L_{G'}(q)$.
+  \item \emph{The height.} Here each smaller graph $G'$ is the subgraph
+    induced on a set of bodies. The hinges of its edges are the lines
+    through the lifted points of its bodies. So at a height $z$ of $G$
+    its rank is its rank at the restriction of $z$ to $V(G')$, which
+    lies in $L_{G'}(q)$ when $z \in L(q)$
+    (\cref{lem:pencil-lifting-restrict}). Suppose that the restriction
+    maps $L(q)$ onto $L_{G'}(q)$. Then $R'$, read at the restriction, is
+    a polynomial in the heights of $G$ that does not vanish on all of
+    $L(q)$. Two such polynomials have a common non-root in $L(q)$: on
+    the line through a non-root of each, their product is a nonzero
+    polynomial in one variable
+    (\cref{lem:pencil-x0-fibre-intersection}).
+  \item \emph{The count.} A rank fact of
+    \cref{sec:pencil-theorem-prelim} bounds the rank of $(q, z)$ below
+    by the ranks of the smaller graphs, and a count of the deficiencies
+    shows that the bound is the deficiency rank of $G$.
+\end{enumerate}
+The other steps choose the picture and make the count in the same way,
+and find the height in their own ways.
+
+\emph{Equal deficiencies.} Let $G$ be a simple connected graph whose
+bodies all have degree at least two, with
+$\operatorname{def}_2(G) = \operatorname{def}_3(G)$. Then the
+proposition holds at $G$ (\cref{cor:pencil-jj-flat}). Indeed, at a
+general picture $q$ the flat picture $(q, 0)$ has rank
+$6(|V(G)| - 1) - \operatorname{def}_2(G)$
+(\cref{sec:pencil-theorem-lifting}), which is the deficiency rank, and
+\cref{rlem:pencil-theorem-one-witness} applies with $z_0 = 0$.
+
+\emph{A cut vertex.} This step is the model of the scheme
+(\cref{fig:pencil-cut-bridges}).
+
+\begin{restatedtheorem}[A cut vertex]
+  \label{rthm:pencil-theorem-cut-vertex}
+  Let $K$ be infinite, and let $G$ be a simple connected graph whose
+  bodies all have degree at least two. Let $V(G) = V_1 \cup V_2$ with
+  $V_1 \cap V_2 = \{v\}$, such that every edge of $G$ lies inside $V_1$
+  or inside $V_2$. If the proposition holds at $G[V_1]$ and at
+  $G[V_2]$, then it holds at $G$.
+\end{restatedtheorem}
+\begin{proof}
+  Take a picture $q$ as in the first part of the scheme, for $G$,
+  $G[V_1]$ and $G[V_2]$.
+
+  The restriction maps $L(q)$ onto $L_{G[V_1]}(q)$. Indeed, let
+  $z^1 \in L_{G[V_1]}(q)$, and let $h$ be the affine function with
+  which $z^1$ agrees on the closed neighbourhood of $v$ in $G[V_1]$.
+  Extend $z^1$ to $V_2$ by $z_w = h(q_w)$, which agrees with $z^1$ at
+  $v$, as $v$ lies in its own closed neighbourhood. A body of $V_1$ other than
+  $v$ lies in no edge inside $V_2$, so all its neighbours lie in $V_1$,
+  and $z$ agrees with an affine function on its closed neighbourhood, as
+  $z^1$ does. Likewise a body of $V_2$ other than $v$ has its closed
+  neighbourhood in $V_2$, where $z$ agrees with $h$. The closed
+  neighbourhood of $v$ in $G$ is the union of those in $G[V_1]$ and in
+  $G[V_2]$, and $z$ agrees with $h$ on both. So $z \in L(q)$, and it
+  restricts to $z^1$ (\cref{lem:pencil-cut-fibre}). The same holds for
+  $V_2$. By the second part of the scheme, some $z \in L(q)$ gives both
+  $G[V_1]$ and $G[V_2]$ their deficiency ranks.
+
+  By the rank at a cut vertex (\cref{rlem:pencil-theorem-cut-vertex}),
+  the rank of $(q, z)$ is the sum of the ranks of the two sides. As $G$
+  is simple, it has no loop, and so the deficiencies add too:
+  $\operatorname{def}_3(G) = \operatorname{def}_3(G[V_1]) +
+  \operatorname{def}_3(G[V_2])$. As
+  $|V_1| + |V_2| = |V(G)| + 1$,
+  \[
+    \bigl(6(|V_1| - 1) - \operatorname{def}_3(G[V_1])\bigr)
+    + \bigl(6(|V_2| - 1) - \operatorname{def}_3(G[V_2])\bigr)
+    \;=\; 6(|V(G)| - 1) - \operatorname{def}_3(G).
+  \]
+  So $(q, z)$ has the deficiency rank of $G$, and
+  \cref{rlem:pencil-theorem-one-witness} gives the proposition at $G$.
+\end{proof}
+
+This is \cref{thm:pencil-x0-cut}, in the polar form.
+
+\emph{A chain of bridges.} Let $V(G)$ be the disjoint union of sets
+$V_1$ and $V_2$ and of bodies $x_1, \dots, x_k$, with $k \ge 0$, and
+let $G$ have a path $a - x_1 - \cdots - x_k - b$ from $a \in V_1$ to
+$b \in V_2$, every other edge of $G$ lying inside $V_1$ or inside $V_2$
+(\cref{fig:pencil-cut-bridges}). Each edge of the path is a bridge, an
+edge whose deletion disconnects $G$. Let $G$ be simple and connected,
+with every body of degree at least two. If the proposition holds at
+$G[V_1]$ and at $G[V_2]$, then it holds at $G$
+(\cref{thm:pencil-x0-bridge}). The proof is that of the cut vertex. A
+height of $G[V_1]$ extends to one of $G$ by the affine function with
+which it agrees on the closed neighbourhood of $a$, as $a$ is the only
+body of $V_1$ with a neighbour outside $V_1$
+(\cref{lem:pencil-bridge-fibre}); likewise from $b$. For the count, let
+$S_j = V_1 \cup \{x_1, \dots, x_j\}$. The only edge of $G$ that leaves
+$S_j$ is the edge of the path from $S_j$ to $x_{j+1}$, or to $b$ when
+$j = k$. By the rank at a cut edge (\cref{rlem:pencil-theorem-cut-edge}),
+each of these $k + 1$ edges adds at least five to the rank. By the
+deficiency at a cut (\cref{sec:pencil-theorem-reduction}), each adds
+exactly one to the deficiency, a single body having deficiency zero. So
+the deficiency rank of $G$ is
+\[
+  \bigl(6(|V_1| - 1) - \operatorname{def}_3(G[V_1])\bigr)
+  + \bigl(6(|V_2| - 1) - \operatorname{def}_3(G[V_2])\bigr) + 5(k + 1),
+\]
+and the rank at $(q, z)$ is at least this. The chain is taken whole.
+For $k \ge 1$, the side of the bridge $a x_1$ that contains $x_1$ has
+$x_1$ as a body of degree one. So it has no admissible picture, and the
+proposition does not hold at it.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=12cm]{figures/pencil-cut-bridges}
+  \caption{Two steps of the induction, as graphs. Left: a cut vertex
+    $v$, where the sides $V_1$ and $V_2$ meet. Right: a chain of bridges
+    $a - x_1 - x_2 - b$ from $a \in V_1$ to $b \in V_2$. Each edge of the
+    path is a bridge.}
+  \label{fig:pencil-cut-bridges}
+\end{figure}
+
+\emph{The contraction.} The step that contracts a rigid set is Katoh and
+Tanigawa's contraction of a proper rigid subgraph whose contraction is
+simple (KT Lemma~6.3, pp.~674--675), carried out on lifted pictures.
+
+\begin{restatedtheorem}[Contraction at an additive set]
+  \label{rthm:pencil-theorem-contraction}
+  Let $K$ be infinite, and let $G$ be a simple two-edge-connected graph.
+  Let $W$ be a rigid set of bodies, not all of $V(G)$, such that no body
+  outside $W$ is adjacent to two bodies of $W$, and let $G/W$ be the
+  contraction of $G[W]$ to a body $r$ of $W$. Suppose that
+  \[
+    \operatorname{def}_2(G[W]) + \operatorname{def}_2(G/W) \;\le\;
+    \operatorname{def}_2(G).
+  \]
+  If the proposition holds at $G[W]$ and at $G/W$, then it holds at
+  $G$.
+\end{restatedtheorem}
+
+This is \cref{thm:pencil-x0-contract-additive}, in the polar form. We
+call such a set $W$ \emph{additive}. As $W$ has at least two bodies and
+is not all of $V(G)$, $G$ has at least three bodies, and so it is
+connected and its bodies have degree at least two
+(\cref{sec:pencil-theorem-reduction}). So do $G[W]$, as $W$ is rigid,
+and $G/W$, which is simple as no body outside $W$ is adjacent to two
+bodies of $W$ (\cref{lem:pencil-contract-standing-rigid},
+\cref{lem:pencil-contract-standing}). A planar-rigid set $W$ other than
+$V(G)$, with no body outside it adjacent to two of its bodies, is
+additive, and the proposition holds at $G[W]$. Indeed, $W$ is rigid
+(\cref{sec:pencil-theorem-prelim}), so both deficiencies of $G[W]$ are
+zero, and the proposition holds at $G[W]$ by equal deficiencies.
+Contracting $W$ leaves $\operatorname{def}_2$ unchanged
+(\cref{sec:pencil-theorem-prelim}), so the inequality holds with
+equality. So at a planar-rigid set the step uses only $G/W$
+(\cref{cor:pencil-x0-contract-rigid}). We give the idea of the proof
+of the theorem in five parts. Its computations are in
+\cref{sec:main-component-contract}.
+
+\emph{The count.} The step computes in the polar form, in which each
+body $v$ has the plane polar to its lifted point $p_v$, and the hinge
+of an edge $uw$ is the line where the planes of $u$ and $w$ meet. Over an
+admissible picture these planes are distinct, as $p_u \neq p_w$. So
+the block-triangular bound applies as stated
+(\cref{rlem:pencil-theorem-contract}): the rank of $G$ is at least the
+rank of $G[W]$ plus the rank of $R_W$, the matrix of the rows of the
+edges not in $G[W]$ with the columns of the bodies of $W$ deleted. As
+$W$ is rigid and not all of $V(G)$, $G/W$ has the deficiency of $G$
+(\cref{sec:pencil-theorem-prelim}), and it has $|V(G)| - |W| + 1$
+bodies. So the deficiency rank of $G$ is $6(|W| - 1)$, the deficiency
+rank of $G[W]$, plus the deficiency rank of $G/W$. Take a picture $q$
+as in the first part of the scheme, for $G$, $G[W]$ and $G/W$, and
+also off the zero sets of the polynomials of
+\cref{rthm:pencil-theorem-lifting-dim} for $G[W]$ and $G/W$. It
+suffices to find a lifted picture of $G$, over a general picture, at
+which $G[W]$ has rank $6(|W| - 1)$ and $R_W$ has at least the
+deficiency rank of $G/W$. This is the count of Katoh and Tanigawa
+(KT eq.~(6.3), p.~673, and p.~675).
+
+\emph{The curve.} The scheme does not find the height, as $G/W$ is not a
+subgraph of $G$ and its heights are not restrictions of heights of $G$.
+Instead the picture moves. For $t \in K$, let $q(t)$ keep each body
+outside $W$ at its point of $q$ and put each body $c$ of $W$ at
+$(1 - t)\,q_r + t\,q_c$ (\cref{fig:pencil-contraction-curve}). So
+$q(1) = q$, and $q(0)$ puts all of $W$ at $q_r$. The heights on $W$
+shrink with the picture: a height $z$ over $q$ gives the height $t z_c$
+at each body $c$ of $W$, and $z_w$ off $W$. At $t \neq 0$ the lifted
+points of $W$ are then the images of those over $q$ under the homothety
+of ratio $t$ centred at $(q_r, 0)$, a collineation, so $G[W]$ has the
+same rank along the curve as over $q$
+(\cref{lem:pencil-contract-magnified-rank}). At $t = 0$ every body of
+$W$ has the lifted point $(q_r, 0)$, and so in the polar form every
+body of $W$ has one plane, that of $r$. Katoh and Tanigawa make the same
+choice in the proof of their
+Claim~6.4, giving every panel of the rigid subgraph the panel of the
+contracted body (KT p.~675). If the heights off $W$ are those of a
+lifted picture of $G/W$ with height zero at $r$, the rows of $R_W$ at
+$t = 0$ are the rows of that lifted picture of $G/W$, with the column of
+$r$ deleted. Deleting it loses no rank. Indeed, a combination of the
+rows that vanishes on the assignments of screws with $S_r = 0$ vanishes
+on every assignment, as each is one of these plus a constant one, on
+which every row vanishes. The rank of $R_W$ is at least a given
+value off the zero set of a minor, so if it is at least the deficiency
+rank of $G/W$ at $t = 0$, it is so off the zero set of a polynomial that
+is nonzero there (\cref{lem:pencil-contract-degenerate-rank}). Katoh
+and Tanigawa obtain this bound, KT eq.~(6.9), from the algebraic
+independence of the coefficients of their panels (KT p.~675). Here the
+semicontinuity of the rank gives it over every infinite field.
+
+\emph{The heights along the curve.} Over $q(t)$ the heights are cut out
+by the linear equations $z_w = h_v(q_w)$ of
+\cref{sec:pencil-theorem-lifting}. Written in coordinates magnified by
+$1/t$ about $(q_r, 0)$ at the bodies of $W$ and their neighbours, they
+form a linear system $M(t)$ whose coefficients are polynomials in $t$,
+and which is defined at $t = 0$ too
+(\cref{def:pencil-contract-lifting-system}). Its equations at the bodies
+of $W$ and the members of $W$ of their closed neighbourhoods do not
+depend on $t$: they are those of the lifting space of $G[W]$ over $q$.
+At $t \neq 0$ the solutions of $M(t)$ give the heights of
+$L_G(q(t))$, and only those (\cref{lem:pencil-contract-lifting-kernel}).
+At $t = 0$ the heights on $W$ of a solution lie in $L_{G[W]}(q)$, and the
+solutions that vanish on $W$ give heights of $G/W$. Conversely, a height
+of $G/W$ that vanishes at $r$ comes from a solution, which puts every
+body of $W$ on the plane of the closed neighbourhood of $r$ in $G/W$
+(\cref{lem:pencil-contract-limit}).
+
+\emph{Additivity.} A solution at $t = 0$ is carried to solutions at
+nearby $t$, polynomial in $t$, by Cramer's rule, as in
+\cref{rlem:pencil-theorem-one-witness}, provided that the space of
+solutions does not jump at $t = 0$ (\cref{lem:pencil-polynomial-section}).
+That needs two bounds. From below, at all but finitely many $t$ the
+solutions of $M(t)$ form a space of dimension at least
+$\dim L_G(q(t)) \ge 3 + \operatorname{def}_2(G)$
+(\cref{rlem:pencil-theorem-lower-bound}), and no larger than at $t = 0$.
+From above, the heights on $W$ of a solution at $t = 0$ lie in
+$L_{G[W]}(q)$. A solution at $t = 0$ that vanishes on $W$ gives a height
+of $G/W$ that vanishes on the closed neighbourhood of $r$, and only the
+zero solution gives zero. Such heights meet the three-dimensional space
+of the globally affine heights of $G/W$ only in zero. So, writing
+$\ker M(0)$ for the solutions at $t = 0$, and with
+\cref{rthm:pencil-theorem-lifting-dim} at $G[W]$ and at $G/W$,
+\[
+  \dim \ker M(0) + 3 \;\le\; \dim L_{G[W]}(q) + \dim L_{G/W}(q)
+  \;=\; 6 + \operatorname{def}_2(G[W]) + \operatorname{def}_2(G/W)
+  \;\le\; 6 + \operatorname{def}_2(G)
+\]
+(\cref{lem:pencil-contract-kernel-bound}). The last inequality is
+additivity. The two bounds meet, so the space of solutions does not
+jump. As they meet, the first inequality is an equality, and the heights
+on $W$ of the solutions at $t = 0$ fill all of $L_{G[W]}(q)$. The step
+uses additivity only here, to make the two bounds meet.
+
+\emph{The lifted picture.} At $t = 0$ two conditions are asked of one
+solution. Its heights on $W$ should give $G[W]$ its deficiency rank over
+$q$. This holds off the zero set of a polynomial that does not vanish on
+all of $L_{G[W]}(q)$, as the proposition holds at $G[W]$. As the
+heights on $W$ fill $L_{G[W]}(q)$, this polynomial, read at the heights
+on $W$, does not vanish on all of the solutions. And $R_W$
+should have at least the deficiency rank of $G/W$. This holds at the
+solution that comes from a height of $G/W$ at its deficiency rank with
+height zero at $r$, which exists as the proposition holds at $G/W$ and
+subtracting a constant height keeps the rank
+(\cref{sec:pencil-theorem-lifting}). Some solution satisfies both
+(\cref{lem:pencil-x0-fibre-intersection}). Carried along the curve, it
+satisfies both at all but finitely many $t$, and the count gives $G$ the
+deficiency rank there. As the polynomial of
+\cref{rthm:pencil-theorem-lifting-dim} for $G$ is nonzero at $q(1) = q$,
+it is nonzero at $q(t)$ for all but finitely many $t$, and
+\cref{rlem:pencil-theorem-one-witness} applies.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=12cm]{figures/pencil-contraction-curve}
+  \caption{The contraction curve in the plane, at the triangle
+    $W = \{r, c_1, c_2\}$ of a prism, whose other triangle is
+    $u_1 u_2 u_3$. Left: the picture $q$, with $W$ shaded. Each body $c$
+    of $W$ moves to $q_r$ along the segment $(1 - t)\,q_r + t\,q_c$,
+    dashed, and the open circles are its points at $t = 1/2$. Right:
+    the end of the curve, $t = 0$, where all of $W$ is at $q_r$. The
+    edges not in $G[W]$ then form a picture of the contraction $G/W$,
+    here $K_4$.}
+  \label{fig:pencil-contraction-curve}
+\end{figure}
+
+\emph{The other steps.} The cycle and the chains are proved in
+\cref{sec:main-component-chain}, \cref{sec:main-component-short} and
+\cref{sec:main-component-orbit}. The case analysis that shows that some
+step applies at every graph, and the estimates on partitions that it
+uses, are in \cref{sec:main-component-sparse} and
+\cref{sec:main-component-coverage}.

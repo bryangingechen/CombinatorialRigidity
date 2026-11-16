@@ -1435,7 +1435,9 @@ the dimension of the space of heights, and the proposition the main induction pr
 A cold read of the four sections found one false statement and no error in a proof; its findings
 are fixed or recorded (`notes/pencil-read/sections-1-4.md`, §5.7). Slice 5's first half landed
 the fifth section, the reduction of the first two claims to simple two-edge-connected graphs,
-its cases argued (§5.8). **Next:** slice 5's second half, the induction on lifted pictures. Detail →
+its cases argued (§5.8). The sixth section, the induction on lifted pictures, landed in part: its
+scheme, the cut vertex argued in full, the bridges, and the contraction in outline (§5.9).
+**Next:** the rest of the sixth section, the cycle, the chains and the case analysis. Detail →
 `notes/Phase45a.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)

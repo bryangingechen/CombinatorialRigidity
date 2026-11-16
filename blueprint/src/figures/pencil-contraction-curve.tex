@@ -1,0 +1,54 @@
+% The contraction curve, in the picture plane, at the triangle
+% W = {r, c_1, c_2} of a prism: u_1, u_2 and u_3 form the other triangle,
+% and the edges r u_1, c_1 u_2, c_2 u_3 join the two. Left: the picture
+% q = q(1), with W shaded; each body c of W moves to (1 - t) q_r + t q_c,
+% drawn dashed, with its position at t = 1/2 as an open circle. Right:
+% the end q(0) of the curve, all of W at q_r, and the edges outside W,
+% which form a picture of the contraction G/W, here K_4.
+% Built by figures/build.sh.
+\begin{tikzpicture}[scale=0.9, line cap=round, line join=round]
+  % Left: the picture q.
+  \coordinate (r) at (0,0);
+  \coordinate (c1) at (1.6,1.0);
+  \coordinate (c2) at (1.6,-1.0);
+  \coordinate (u1) at (-1.6,0);
+  \coordinate (u2) at (3.0,2.2);
+  \coordinate (u3) at (3.0,-2.2);
+  \fill[black!10] (r) -- (c1) -- (c2) -- cycle;
+  \draw (r) -- (c1) -- (c2) -- (r);
+  \draw (r) -- (u1);
+  \draw (c1) -- (u2);
+  \draw (c2) -- (u3);
+  \draw (u1) -- (u2) -- (u3) -- (u1);
+  \draw[black!60, dashed, ->, shorten >=3pt] (c1) -- (0.8,0.5);
+  \draw[black!60, dashed, ->, shorten >=3pt] (c2) -- (0.8,-0.5);
+  \draw[black!60, dashed] (r) -- (0.8,0.5) -- (0.8,-0.5) -- (r);
+  \draw[black!70, fill=white] (0.8,0.5) circle (1.8pt);
+  \draw[black!70, fill=white] (0.8,-0.5) circle (1.8pt);
+  \foreach \q in {r,c1,c2,u1,u2,u3} \fill (\q) circle (2pt);
+  \node at (-0.25,0.3) {$r$};
+  \node at (1.95,0.95) {$c_1$};
+  \node at (1.95,-0.95) {$c_2$};
+  \node at (-1.95,0) {$u_1$};
+  \node at (3.35,2.2) {$u_2$};
+  \node at (3.35,-2.2) {$u_3$};
+  \node[black!70] at (1.15,0) {$W$};
+  \node at (0.7,-2.75) {$t = 1$};
+  % Right: the end of the curve.
+  \begin{scope}[shift={(7.0,0)}]
+    \coordinate (r) at (0,0);
+    \coordinate (u1) at (-1.6,0);
+    \coordinate (u2) at (3.0,2.2);
+    \coordinate (u3) at (3.0,-2.2);
+    \draw (r) -- (u1);
+    \draw (r) -- (u2);
+    \draw (r) -- (u3);
+    \draw (u1) -- (u2) -- (u3) -- (u1);
+    \foreach \q in {r,u1,u2,u3} \fill (\q) circle (2pt);
+    \node at (0.15,0.38) {$r$};
+    \node at (-1.95,0) {$u_1$};
+    \node at (3.35,2.2) {$u_2$};
+    \node at (3.35,-2.2) {$u_3$};
+    \node at (0.7,-2.75) {$t = 0$};
+  \end{scope}
+\end{tikzpicture}

@@ -497,6 +497,36 @@ Where the text departs from outline 5, for the PI at the next stop:
   last `K₄` paragraph, and the paragraph after the proposition. Those to `sec:main-component` wait
   for outline 6, as does the new section's last sentence.
 
+### 5.9 As written: section 6, first part (45a slice 5, second half, 2026-11-15)
+
+`sec:pencil-theorem-induction`, with `fig:pencil-cut-bridges` and `fig:pencil-contraction-curve`.
+Read first, proofs included: `main-component.tex` from `sec:main-component-cut` through
+`sec:main-component-coverage`, its opening, and the road map's paragraph on Katoh and Tanigawa's
+cases; KT pp. 673–675. Outline 6 did not fit one sitting and is landing in two parts. Where the
+first part departs from outline 6, for the PI at the next stop:
+
+- **What it holds**: the list of steps and the induction, the scheme, equal deficiencies, the cut
+  vertex in full (a restated theorem with its proof), the chain of bridges (a paragraph with its
+  count), and the contraction (a restated theorem, the planar-rigid case in prose, and its proof in
+  outline). It ends with a pointer paragraph to the subsections of `main-component.tex` that the
+  second part replaces: the cycle, the chains, the table of cases, the theta graph and the
+  correspondence with Katoh and Tanigawa's cases.
+- **"The proposition holds at `G`"** stands for "the general lifted picture of `G` has the
+  deficiency rank" (the glossary's "B holds at `G`"; the chapter never names the proposition B).
+- **The contraction gets more than its idea**: five short paragraphs (the count, the curve, the
+  heights along the curve, additivity, the lifted picture), each pointing at its lemma; the rescaled
+  system's equations and the polynomial section are pointed at, not written out. It is the one step
+  computed in the polar form, as the block-triangular bound is stated for panel-hinge frameworks (S5).
+- **Its figure is a prism** whose triangle `W` is contracted, so `W` is planar-rigid and `G/W` is
+  `K₄`; the caption claims no more.
+- **The coordinator's correction to section 2**, made here: the contraction is of a subgraph `H`
+  (`G/E(H)`, deleting the edges of `H` only), `G/W` that of `G[W]`; rigid and proper subgraphs
+  are defined; and section 5's parallel-edge case names its subgraph and why it is proper and rigid.
+- **KT's pages**: Lemma 6.3 is on pp. 674–675 and eq. (6.3) on p. 673, checked in the PDF.
+- **Pointers re-aimed** at the new section: the chapter's opening (one sentence added), section 1's
+  plan, section 2's paragraph on the rank facts, the paragraph after the proposition, and section
+  5's paragraph on Katoh and Tanigawa's cases and its last sentence.
+
 ## 6. Simplifications found on the way
 
 Each entry: what, where, how sure, and whether the PI has seen it. Reported at the next stop (§1).

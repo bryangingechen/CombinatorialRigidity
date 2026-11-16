@@ -1,22 +1,24 @@
 # Phase 45a — PAPER: the pencil theorem in one readable chapter (work log)
 
 **Status:** in progress, opened 2026-11-15 with the PI, the first sub-phase of Phase 45
-(PENCIL-READ). Slices 1–4 of 8 and the first half of slice 5 have landed: the new chapter
-`pencil-theorem.tex` has its theorem, preliminaries, examples, lifting pictures and the
-reduction. Next: slice 5's second half, outline 6. Plan, the PI's words and the outline:
-`notes/Phase45-design.md`.
+(PENCIL-READ). Slices 1–4 of 8 and slice 5 bar one part have landed: the new chapter
+`pencil-theorem.tex` has its theorem, preliminaries, examples, lifting pictures, the reduction,
+and the first part of the induction. Next: outline 6's second part. Plan, the PI's words and the
+outline: `notes/Phase45-design.md`.
 
 ## Current state
 
-**Next concrete step: slice 5's second half, outline 6 (Hand-off).**
-`blueprint/src/chapter/pencil-theorem.tex` (`sec:pencil-theorem`, before `pencil.tex`) has five
-sections. Slice 3 landed the theorem, the preliminaries and the examples, with
+**Next concrete step: outline 6's second part (Hand-off).**
+`blueprint/src/chapter/pencil-theorem.tex` (`sec:pencil-theorem`, before `pencil.tex`) has six
+sections, the sixth in part. Slice 3 landed the theorem, the preliminaries and the examples, with
 `thm:pencil-realization-theorem` moved there, pins and `\uses` unchanged (design doc §5.5). Slice 4
 landed lifting pictures, `sec:pencil-theorem-lifting`, with two figures, and the coordinator's three
 corrections to sections 1–3 (§5.6). A cold read of sections 1–4 found one false statement, fixed
 with fourteen other findings, and seven recorded for later slices or the PI
 (`notes/pencil-read/sections-1-4.md`; §5.7). Slice 5's first half landed the reduction,
-`sec:pencil-theorem-reduction`, with `fig:pencil-reduction-cases` (§5.8). No node was added. The
+`sec:pencil-theorem-reduction`, with `fig:pencil-reduction-cases` (§5.8). The first part of
+outline 6, `sec:pencil-theorem-induction`, landed with two figures and the coordinator's correction
+to section 2's contraction (§5.9). No node was added. The
 rest of the outline stands as slice 2 left it with §5.4's corrections; each later slice reads its
 sources whole before it writes.
 
@@ -45,8 +47,9 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
 - [x] **3. The theorem, the preliminaries and the examples** (outline 1–3; design doc §5.5).
 - [x] **4. Lifting pictures** (outline 4; §5.6), and the cold read of sections 1–4, its findings
   fixed or recorded (§5.7; `notes/pencil-read/sections-1-4.md`).
-- [ ] **5. The reduction and the induction on lifted pictures** (outline 5–6). Split in two:
-  the reduction (outline 5) landed (§5.8); the induction (outline 6) is next.
+- [ ] **5. The reduction and the induction on lifted pictures** (outline 5–6). Split in three:
+  the reduction (outline 5) landed (§5.8), and outline 6's first part (§5.9); its second part is
+  next.
 - [ ] **6. Nondegenerate realizations and every dimension** (outline 7–8). A cold read of 5–8.
 - [ ] **7. Classical and new, and the guide to the details** (outline 9). The road map
   `sec:pencil-roadmap` removed, every reference to it re-aimed, and the three chapters'
@@ -61,36 +64,46 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
   the nondegeneracy section of `main-component.tex`, and `pencil-d.tex` beyond its opening,
   were not read in slice 2; a recon has since read them for the outline (design doc §5.4), bar
   the steps at `d ≥ 4`. Each later slice still reads its sources whole before it writes.
-- **For the PI at the next stop:** design doc §5.5–§5.8, the departures of sections 1–5 from the
+- **For the PI at the next stop:** design doc §5.5–§5.9, the departures of sections 1–6 from the
   outline; S5 (§6); whether section 4 says that the restriction to lifted pictures loses nothing
   (`notes/pencil-read/sections-1-4.md` R2); the new question on §7's list; and whether the chapter
   credits the 2026-07-23 discussion with Claude in which the pencil question was posed.
 
 ## Hand-off / next phase
 
-The next commit is slice 5's second half: outline 6, the induction on lifted pictures, as a sixth
-section after `sec:pencil-theorem-reduction`, with its figures. Q3's answer (design doc §7) fixes
-what is argued in full: the cut-vertex step and the long chain; the contraction gets its idea and
-a figure, the computation pointed at. Read first, proofs included, in `main-component.tex`: the
-cut-vertex and bridge steps, the contraction, the ears and the cycle, the open ears with three or
-four and with one or two interior bodies, the partition estimates and the coverage; correct
-outline 6 where they differ (§5.4 has a second reader's corrections). The section re-aims at
-itself the pointers to `sec:main-component` in section 1's plan paragraph, after
-`rprop:pencil-theorem-lifting`, and in the last sentence of `sec:pencil-theorem-reduction`. If it
-does not fit one sitting, land the scheme, the cut vertex and bridges, equal deficiencies and the
-contraction first, and the cycle, the chains, the table of cases and the theta graph next. Rate it
-for Opus: prose that makes mathematical claims. The next cold read is of sections 5–8, after
-slice 6 (design doc §4).
+The next commit is outline 6's second part, in `sec:pencil-theorem-induction`: it replaces the
+section's last paragraph ("The other steps", a pointer to `main-component.tex`) with the cycle;
+the chains, with the long chain (`thm:pencil-x0-open-ear`, five or more interior bodies) argued in
+full, as Q3's answer (design doc §7) asks, and the shorter ones sketched; the table of cases ("some
+step always applies", `thm:pencil-x0-coverage`), the count of bodies of degree two stated, and the
+last case (`thm:pencil-x0-theorem-s`) stated and cited; the theta graph with paths 1, 3, 3 walked
+through the last row; the paragraph on Katoh and Tanigawa's cases (from the road map's, `pencil.tex`
+after "Katoh and Tanigawa's Case (I)"); and the figure of a chain and its suppression. The long
+chain needs the six joins of the closed hexagon independent: `lem:pencil-chain-span-certificates`
+asserts a 6×6 minor without displaying it. A by-hand check (this commit's, unverified by a second
+reader): three of the six lines lie in the plane at height zero and meet in no common point, and
+the map `p ∧ p' ↦ ζ(p) p̄' − ζ(p') p̄` (the `σ` of `lem:pencil-join-flat`) kills those lines and sends the other three to independent
+vectors. Read first, proofs included: `main-component.tex` from `sec:main-component-chain` through
+`sec:main-component-coverage`; correct outline 6 where they differ (§5.4, §5.9). Rate it for Opus:
+prose that makes mathematical claims. The next cold read is of sections 5–8, after slice 6 (design
+doc §4).
 
 Re-flagged from slice 2's item, not delivered: "the three chapters read whole". What was read is
 in design doc §5's first paragraph. Slice 4 read its list (the flat split and flat rank, the
 lifting space through the dimension of `L(q)`, `ex:pencil-theta`, the one-witness lemma); slice
-5's first half read `sec:pencil-reduction` and `sec:pencil-d-reduction` (§5.8); its second half
-reads the list above, and slice 6 the rest of `pencil-d.tex`. A correction to the outline goes to
-the PI at the next stop, not into the text silently.
+5's first half read `sec:pencil-reduction` and `sec:pencil-d-reduction` (§5.8); outline 6's first
+part read `main-component.tex` from `sec:main-component-cut` through its coverage (§5.9); its
+second part reads its list above, and slice 6 the rest of `pencil-d.tex`. A correction to the
+outline goes to the PI at the next stop, not into the text silently.
 
 ## Decisions made during this phase
 
+- **Slice 5, second half, first part (outline 6 begun).** Split again for length: the scheme,
+  equal deficiencies, the cut vertex in full, the bridges and the contraction landed; the rest is
+  next (§5.9). "The proposition holds at `G`" is the chapter's phrase for B. The contraction is in
+  outline, five paragraphs each pointing at its lemma, and in the polar form, the one step that
+  leaves the points form. The coordinator's correction to section 2: a contraction is of a
+  subgraph, and `G/W` is that of `G[W]`.
 - **Slice 5, first half (the reduction).** The reduction is a restated theorem whose hypothesis
   is the last case; all four other cases argued, in the second form of (b), the formal lemmas'
   form named; the parallel-edge rank by motions, as the restated panel-hinge bound does not apply
