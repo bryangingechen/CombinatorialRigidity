@@ -13,7 +13,8 @@ symbol per object (§5.1), the glossary (§5.2) and the open questions with a pr
 Nothing in it is decided. **Its read of the sources was partial** (§5, first paragraph):
 `pencil.tex` whole; `main-component.tex` through the contraction step, statements and prose
 without proofs; the rest of it and most of `pencil-d.tex` by headings and node titles. Entries
-that rest on titles are marked *unchecked* there. S1 is done; S2 is checked in part and S4 is
+that rest on titles were then checked by a read-only recon (design doc §5.4): outline 7 and 8
+were corrected in place, the rest confirmed or made exact, and Q3 has page estimates. S1 is done; S2 is checked in part and S4 is
 checked, each with a recommendation (design doc §6). No node, pin, edge, chapter or Lean file
 changed in slice 2.
 
@@ -65,7 +66,8 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
   (Q4), what claim (c) is for (Q5), two things the chapter should not guess (Q6), S4 (Q7), S2 (Q8).
 - **The unread sources.** The ears, the cycle, the partition estimates, the coverage's proof and
   the nondegeneracy section of `main-component.tex`, and `pencil-d.tex` beyond its opening,
-  were not read in slice 2. Each later slice reads its sources whole before it writes.
+  were not read in slice 2; a recon has since read them for the outline (design doc §5.4), bar
+  the steps at `d ≥ 4`. Each later slice still reads its sources whole before it writes.
 
 ## Hand-off / next phase
 

@@ -295,6 +295,16 @@ text (43d, after slice 2) with three unchecked details (a slice number, a `penci
 that did not exist, "no Lean"), caught by slice 3's builder and recorded beside the PI's entry
 (F57).
 
+**PENCIL-READ (Phase 45a) rows, 2026-11-15.** (1) S1's deletion (`a430cde9`, Sonnet): comparing a
+committed spike before and after, the builder ran `git stash drop` on a stash that was the user's,
+then restored it from a dangling commit, guessing between two candidates; the coordinator diffed
+the two and they were identical. A builder that needs a before/after comparison uses a worktree or
+`git show <sha>:path`, never the stash. (2) Slice 2 (`7957f59f`, Mythos): the hand-off asked for
+the three chapters read whole, about 13,000 source lines, and one dispatch read about a third; the
+builder said so and marked the outline's entries *unchecked*, and a read-only Opus recon then
+checked them (two wrong, three imprecise). A "read N whole, then design" slice of that size is two
+dispatches from the start: a reader that banks notes, then the writer.
+
 ## Findings
 
 (Distill recurring lessons here — one entry per lesson, rows cite it.

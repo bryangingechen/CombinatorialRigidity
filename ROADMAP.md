@@ -1425,7 +1425,8 @@ reader's brief only, at the open as a baseline, during the writing and at each l
 (design doc §4). 45a's slice 1 landed the same day: two baseline cold reads confirmed the
 diagnosis and added nine findings (`notes/pencil-read/baseline.md`), and the blueprint has a
 method for figures and its first one. Slice 2 landed a proposed outline and glossary of the new
-chapter (design doc §5), from a partial read of the sources. **Next:** the PI's answers to the
+chapter (design doc §5), from a partial read of the sources, its unchecked entries then checked by a
+second reader (§5.4). **Next:** the PI's answers to the
 design doc's open questions (§7), the first stop with the PI; then slice 3. Detail →
 `notes/Phase45a.md` + `notes/Phase45-design.md`.
 

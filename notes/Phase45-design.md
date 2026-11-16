@@ -279,17 +279,22 @@ figures, and the readers' questions it answers (A n, B n: the reports' §7).
    forced incidences bound what can be independent (`def:pencil-nondegenerate` and the paragraph
    after it). `K₄` has none; `K₂,₃` has one, but no general lifted picture is one
    (`lem:pencil-x0-two-hubs-obstruction`), so claim (c) needs its own induction. Its shape at
-   `d = 3` (form: Q3): small graphs, a cut edge, a body of degree one, a pendant triangle; with
-   no planar-rigid set, Proposition B; otherwise a body of degree two in a minimal planar-rigid
-   set (`thm:pencil-d-generic` and its lemmas; *unchecked*: titles and the road map's paragraph
-   only). *Figure*: `K₂,₃`. *Answers*: A5, B6, B7 in part (Q5).
+   `d = 3` (form: Q3), in the source's order (`thm:pencil-d-generic`, checked in §5.4): at most
+   two bodies; disconnected; a cut edge with at least two bodies on each side, else a body of
+   degree one; a triangle; with no planar-rigid set, Proposition B together with heights whose
+   planes are pairwise distinct (`lem:pencil-x0-planes-separate`, `lem:pencil-x0-conjunct-three`);
+   otherwise `lem:pencil-d-good-ear`, whose two outcomes are a pendant triangle or a body of
+   degree two with both neighbours of degree at least three. *Figure*: `K₂,₃`. *Answers*: A5, B6,
+   B7 in part (Q5).
 8. **Every dimension.** First paragraph: the lifted points become panel normals (§5.1). What a
    pencil is in dimension `d` (`def:pencil-d-realization`); `d − 2` heights, each in `L(q)`; the
    theorem (`cor:pencil-d-conditioned-pair`). What changes, from the text's "the dimension enters
-   in three places": the case of equal deficiencies reads `def_2 = def_d`; dimension three embeds
-   where `def_3 = def_d`; longer chains are settled by the edge count, shorter ones by a
-   contraction (`thm:pencil-d-chain-or-core`); the lift of a nondegenerate realization for claim
-   (c). No induction on `d`. *Answers*: A7 (in part: Q6), A8.
+   in three places" (checked in §5.4): the case of equal deficiencies reads `def_2 = def_d`;
+   dimension three embeds where `def_3 = def_d`; a chain with more than `ℓ` interior bodies
+   (`ℓ = 2` at `d = 4`, `3` from `d = 5`) is settled by an ear step in dimension `d`, and when
+   every chain is short the edge count finds a set to contract or shows `def_3 = def_d = 0`
+   (`thm:pencil-d-chain-or-core`); the ranges of the ear steps depend on `d`; the lift of a
+   nondegenerate realization for claim (c). No induction on `d`. *Answers*: A7 (in part: Q6), A8.
 9. **Classical and new; where the details are.** Phase 44's account of the sources, moved here
    from the road map and shortened; the list of what is new. A table from each section and step of
    this chapter to its section of the detail chapters. *Answers*: B4.
@@ -310,6 +315,47 @@ curve; a chain and its suppression; `K₂,₃`. The table of cases is a table.
 theta example, the scheme of picture, height and count, the plan of the contraction, the table of
 cases, `K₂,₃`, the comparison with Katoh and Tanigawa's cases, "the dimension enters in three
 places".
+
+### 5.4 The unchecked entries, checked (a read-only recon, 2026-11-15, after slice 2)
+
+A second reader read what slice 2 had not, proofs included: the cycle, the chains, the partition
+estimates, the coverage's proof and the nondegeneracy section of `main-component.tex`; the flat
+split and flat rank, the reduction, `sec:pencil-d-deficiency` and the proof of
+`thm:pencil-d-generic` in `pencil-d.tex`. Outline 7 and 8 above were wrong or imprecise and are
+corrected in place; the coordinator re-read both passages. The rest is the recon's, and each
+writing slice still reads its sources. Still unread: the ear and contraction steps at `d ≥ 4`,
+`sec:pencil-d-nondegenerate` and `sec:pencil-d-carrier`.
+
+- **Confirmed**: outline 5's four cases; outline 6's cycle and chain sketches (the cycle is "an
+  edge with an open ear" whose ends have degree two, not a chain, so it needs its own phrasing
+  once "ear" is dropped); the theta graph with paths 1, 3, 3 goes through the table's last row.
+- **Outline 2 needs four rank facts, not two**: besides the cut vertex and the bridge, the ear
+  formula (`lem:block-rank-ear`, used by the cycle and every chain) and the contraction bound
+  (`lem:block-rank-contract`, KT eq. 6.3); the long chain also uses `lem:deficiency-ear`.
+- **Outline 3, the 4-cycle in the flat picture of `K₄` has rank 17**: with no three of the four
+  points collinear every height is admissible on `C₄`, `dim L(q) = 4`, and
+  `thm:pencil-flat-rank` gives `24 − 3 − 4`. For `K₄`, `dim L(q) = 3` and the rank is 18.
+- **Outline 4, the flat rank**: the argument by the flat split is complete at `d = 3`, but
+  `lem:pencil-flat-split` is not the formalized route (no node reaches it; the formal proof goes
+  through `lem:pencil-lifting-planes-motions` and `lem:pencil-d-embed-config-rank`). The chapter
+  says which it argues.
+- **Outline 4, the planar input is not circular**: `thm:theorem-55-6-rows` (`panel-layer.tex`,
+  stated for `d ≥ 2`, from `thm:theorem-55`) is reached from the pencil chapters only through
+  `lem:pencil-jj-chart`, and no pencil node is in its closure.
+- **Outline 6, the contraction, more exactly**: each body of `W` moves to `q_r` along a segment;
+  what must not jump is the kernel of the rescaled lifting system at the end, and additivity
+  bounds it by `3 + def_2(G)`, meeting the lower bound, and makes the heights on `W` fill the
+  lifting space of `G[W]`.
+- **F1, two more formal dependencies at `d = 3`**: the flat rank's proof uses
+  `lem:pencil-d-embed-config-rank`, and Proposition B reaches claim (b) through
+  `lem:pencil-d-distinct-statement` and `thm:pencil-d-coverage`.
+- **For Q3, lengths** (the recon's estimates): the contraction argued in full is three to four
+  pages (a 100-line proof, six lemmas, the polynomial section and the rank bound), so slice 2's
+  reason "each is short in dimension three" does not hold for it. The long chain is about a page
+  (a 40-line proof) and needs the ear formula, `lem:deficiency-ear` and a 6×6 minor that the
+  source asserts without displaying. For claim (c) the two routes are about the same length
+  once written out (about 900 source lines either way at `d = 3`, where everything about lifts is
+  vacuous); the difference is packaging.
 
 ## 6. Simplifications found on the way
 
@@ -406,11 +452,12 @@ is enough for slice 3 to start.
   `d`. *Reasons*: the first group is where the ideas are and each is short in dimension three; the
   chains are where both readers stopped, and are computation. *Alternative*: also argue one chain
   step in full (the long chain, `thm:pencil-x0-open-ear`), at a cost the writer cannot estimate
-  before reading it.
+  before reading it. *Since checked* (§5.4): the long chain is about a page, and the
+  contraction in full is three to four pages.
   **A sub-question, S3**: for claim (c) at `d = 3`, show the induction the Lean follows (the lift,
   which at `d = 3` is the realization itself) or the shorter route of the remark before
   `cor:pencil-d-conditioned-pair`, which is not what is formalized? *Proposal*: the Lean's
-  induction, specialized; the remark's route in one sentence. *Unchecked*: how much longer.
+  induction, specialized; the remark's route in one sentence. *Since checked* (§5.4): about the same length.
 - **Q4. Why pencils** (A1, B2). The three chapters do not say why hinges both coplanar and
   concurrent are worth asking for, beyond "the panel is the plane of an atom's bonds and the
   point is the atom's centre". No other chapter uses the theorem. The writer cannot supply the
