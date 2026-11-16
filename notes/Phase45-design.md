@@ -402,6 +402,40 @@ next stop:
   path in `retrospective.tex`). **For the PI:** whether, and how, the chapter credits the
   discussion.
 
+### 5.6 As written: section 4 (45a slice 4, 2026-11-15)
+
+`sec:pencil-theorem-lifting`, with `fig:pencil-lifted-picture` (one body of degree three, its
+heights and its panel) and `fig:pencil-theta-fold` (the picture beside the fold). Where the text
+departs from outline 4, for the PI at the next stop:
+
+- **The order.** The lifting lemma, scene analysis, the flat rank, the lower bound and the
+  dimension of `L(q)`, the theta graph, then the proposition and the one-witness lemma. The theta
+  graph follows the dimension because it uses the lower bound and the flat rank.
+- **The fold's rank is argued by hand.** The fold's four points `a, 1, b, 2` span space, so the
+  4-cycle `a1b2` is rigid, and the ear formula adds 12 for the path `a34b`. `ex:pencil-theta` says
+  only "a direct computation"; `notes/scripts/scenes/example.py theta` agrees (flat 29, fold 30).
+  The flat 4-cycle's rank 17 ties the example to `K₄`'s 4-cycle in section 3. *For REBUILD*: the
+  detail chapter's example can take this argument.
+- **The lower bound is argued on `F(q)`**, a partition count on the panels, not through the plane
+  framework as in `lem:pencil-lifting-space-deficiency`'s proof. The same count.
+- **The flat rank is argued by the flat split at `d = 3`**; the text names the formal route
+  (§5.4).
+- **Proposition B** is the restated proposition "The general lifted picture"
+  (`rprop:pencil-theorem-lifting`), cited by its number, as a restated statement shares the theorem
+  counter. The phrase "the general lifted picture of `G` has rank `r`" is defined just before it,
+  as `def:pencil-x0-attains` in words. The one-witness lemma asks `dim L(q₀) = 3 + def₂(G)`, which
+  is the least value by the lower bound and the dimension; "main picture" is not used.
+- **`K₄` is said to be a flat picture** in one sentence (F9).
+- **Corrections to sections 1–3** (the coordinator's check of slice 3): Tay and Whiteley's theorem
+  cites `cor:bodyhinge-generic-tree-packing` for the spanning-tree form over every infinite field
+  and `thm:body-hinge-tay` for the form over the reals; the polarity paragraph cites
+  `lem:polarity-join` and `lem:screw-map-rows` over `K`, and `lem:panel-hinge-dual-molecular` only
+  over the reals; the cycles' sentence says what `lem:cycle-pencil-realization` states, and that
+  its proof takes adjacent panels distinct.
+- **The cold reads of the new chapter** (§7, settled earlier) get the stripped source, as at the
+  baseline, and the figures as images rendered from the committed PDFs: the figures now carry
+  content that the source does not show.
+
 ## 6. Simplifications found on the way
 
 Each entry: what, where, how sure, and whether the PI has seen it. Reported at the next stop (§1).
@@ -559,4 +593,5 @@ Settled earlier, kept for the record:
   `build.sh` there to a PDF for print and an SVG for the web, all three committed
   (`blueprint/RENDERING.md` *Figures*). The first, `fig:pencil`, is in `pencil.tex`.
 - **The cold readers read stripped source, not rendered pages.** Good enough for the baseline;
-  whether the reads of the new chapter should use the PDF is slice 4's to decide.
+  whether the reads of the new chapter should use the PDF is slice 4's to decide. *Decided in
+  slice 4* (§5.6): the stripped source, with the figures as images.

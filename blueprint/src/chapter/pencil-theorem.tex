@@ -21,7 +21,10 @@ theorem. \Cref{sec:pencil-theorem-prelim} recalls what its proof uses,
 each statement with a reference to the chapter where it is proved.
 \Cref{sec:pencil-theorem-examples} works through the smallest examples.
 They show what the pencil condition asks, and why the proof takes the
-shape it does. The proof itself is carried out in \cref{sec:pencil},
+shape it does. \Cref{sec:pencil-theorem-lifting} realizes simple graphs
+by lifting pictures in the plane into space, and states the proposition
+that the main induction of the proof establishes. The proof itself is
+carried out in \cref{sec:pencil},
 \cref{sec:main-component} and \cref{sec:pencil-d}, and
 \cref{sec:pencil-roadmap} gives a road map of it.
 
@@ -59,10 +62,14 @@ position (\cref{sec:pencil-theorem-prelim}) has exactly this rank. This
 is the rank formula of Jackson and Jord\'an~\cite{jacksonJordan2009}
 (KT Proposition~2.3; \cref{prop:rigidity-matrix-prop11}). Its case of
 deficiency zero is the theorem of Tay and
-Whiteley~\cite{tay1989,whiteley1988}: $G$ has an infinitesimally rigid
-body-hinge framework exactly when five copies of each edge of $G$
-contain six edge-disjoint spanning trees (KT Proposition~1.1;
-\cref{thm:body-hinge-tay}). We call
+Whiteley~\cite{tay1989,whiteley1988}: a body-hinge framework on $G$
+whose hinges are in general position is infinitesimally rigid exactly
+when five copies of each edge of $G$ contain six edge-disjoint spanning
+trees (KT Proposition~1.1). \Cref{cor:bodyhinge-generic-tree-packing}
+proves it in this form over every infinite field. Over the reals,
+\cref{thm:body-hinge-tay} states it by counts, for the frameworks that
+are independent and for those that are moreover infinitesimally rigid.
+We call
 $6(|V(G)| - 1) - \operatorname{def}_3(G)$ the \emph{deficiency rank} of
 $G$.
 
@@ -82,13 +89,18 @@ over the reals, and \cref{thm:theorem-55-6-multigraph} proves their
 theorem over every infinite field, following their proof (KT p.~670).
 When the panels of adjacent bodies are distinct, the hinge of each edge
 is the line where the panels of its ends meet. The polarity $x \mapsto
-x^{\perp}$ of projective space then takes the framework to one of the
-same rank in which the hinges at each body pass through a common point,
-the pole of its panel. The hinge of each edge becomes the line through
-the points of its ends (\cref{lem:panel-hinge-dual-molecular}; KT
-pp.~650 and~671). This is a molecular framework, in which the bodies are
+x^{\perp}$ of projective space then takes the framework to one in which
+the hinges at each body pass through a common point, the pole of its
+panel, and the hinge of each edge is the line through the points of its
+ends. Indeed, the polarity exchanges the line through two points and
+the line where their polar planes meet (\cref{lem:polarity-join}). It
+keeps the rank, as does every linear automorphism of
+$\bigwedge^2 K^4$ applied to the hinges (\cref{lem:screw-map-rows}).
+The polar framework is a molecular framework, in which the bodies are
 atoms, the points are their centres and the hinges are the lines of the
-bonds (KT \S1). For a simple graph the panels can be chosen with no two
+bonds (KT \S1). Katoh and Tanigawa note this correspondence (KT
+pp.~650 and~671), and over the reals
+\cref{lem:panel-hinge-dual-molecular} proves it. For a simple graph the panels can be chosen with no two
 parallel (\cref{thm:theorem-55-6}), so molecular frameworks also reach
 the deficiency rank. So Katoh and Tanigawa's theorem proves the
 molecular conjecture of Tay and Whiteley~\cite{tayWhiteley1984} (KT
@@ -246,7 +258,8 @@ points of every body and its neighbours lie in a plane. At a suitable
 picture the lifted points are the points of a pencil realization with
 adjacent points distinct. The second part shows, by induction on the
 number of bodies, that a general lifted picture has the deficiency rank
-(\cref{sec:pencil-main-component-route} and \cref{sec:main-component}).
+(\cref{sec:pencil-theorem-lifting}; the induction is carried out in
+\cref{sec:main-component}).
 The third part proves claim (c), by an induction of its own, since a
 general lifted picture need not be nondegenerate
 (\cref{thm:pencil-d-generic}).
@@ -449,9 +462,11 @@ realization, three panels $\pi_1$, $\pi_2$ and $\pi_3$ meet in a single
 point $p$, which is the point of every body. The hinge of the edge
 $v_i v_j$ is the line where $\pi_i$ and $\pi_j$ meet
 (\cref{fig:pencil-triangle}). The first realization is nondegenerate.
-The second is not, as its points coincide. \Cref{lem:cycle-pencil-realization}
-realizes the cycles on three and four bodies with adjacent panels
-distinct.
+The second is not, as its points coincide.
+\Cref{lem:cycle-pencil-realization} gives the cycles on three and four
+bodies pencil realizations at their deficiency rank. Its proof takes the
+panels of adjacent bodies distinct, and each hinge the line where they
+meet.
 
 \begin{figure}[ht]
   \centering
@@ -601,3 +616,389 @@ never nondegenerate here, and why claim (c) has a proof of its own
     must. The panel of $x$ is the plane through $p_a$, $p_x$ and $p_b$.}
   \label{fig:pencil-k23}
 \end{figure}
+
+\subsection{Lifting pictures}
+\label{sec:pencil-theorem-lifting}
+
+The second part of the proof realizes a simple graph by lifting a
+picture of it in the plane into space, as in scene analysis. This
+subsection sets up the lifting and shows that it gives pencil
+realizations. It computes the rank at zero heights, and the dimension of
+the space of heights at a general picture. It ends with the proposition
+that the main induction of the proof establishes
+(\cref{rprop:pencil-theorem-lifting}). The \emph{closed neighbourhood} of
+a body is the body together with its neighbours. Throughout, $G$ is a
+simple graph.
+
+\emph{Pictures and heights.} We write a point of affine $3$-space as
+$(\xi, \eta, \zeta)$, with $\zeta$ its height, and identify it with the
+point of projective space spanned by $(\xi, \eta, \zeta, 1)$. A
+\emph{picture} $q$ of $G$ places each body $v$ at a point
+$q_v = (x_v, y_v)$ of $K^2$. It is \emph{admissible} if adjacent bodies
+are at distinct points and the points of no closed neighbourhood lie on
+a line (\cref{def:pencil-admissible-picture}). A general picture is
+admissible, as these conditions fail only where a difference of
+coordinates or a $3 \times 3$ determinant vanishes. As $K$ is infinite,
+admissible pictures exist: put the bodies at distinct points of the
+parabola $\{(t, t^2)\}$, no three of which lie on a line. A
+\emph{height} is a map $z \colon V(G) \to K$. It lifts each body $v$ to
+the point $p_v = (x_v, y_v, z_v)$ over $q_v$, and we write $p_v$ also
+for the vector $(x_v, y_v, z_v, 1)$. We call $(q, z)$ a \emph{lifted
+picture} (\cref{fig:pencil-lifted-picture}).
+
+A plane through three points whose pictures are not on a line is not
+vertical. So it is the graph $\zeta = h(\xi, \eta)$ of an affine
+function $h$ on $K^2$. Over an admissible picture, the lifted points of
+a closed neighbourhood therefore lie in a plane exactly when the heights
+on it agree with an affine function of the picture. The \emph{lifting
+space} $L(q)$ is the space of heights $z$ such that every body $v$ has
+an affine function $h_v$ with $z_w = h_v(q_w)$ for every $w$ in the
+closed neighbourhood of $v$ (\cref{def:pencil-lifting-space}). It is a
+linear subspace of $K^{V(G)}$. It contains the space $\mathrm{Aff}(q)$
+of the \emph{globally affine} heights, with $z_w = h(q_w)$ for one
+affine function $h$ at every body. Over an admissible picture,
+$\mathrm{Aff}(q)$ has dimension three, as an affine function that
+vanishes at three points not on a line is zero
+(\cref{lem:pencil-lifting-space-affine}).
+
+\begin{restatedlemma}[A lifted picture is a pencil realization]
+  \label{rlem:pencil-theorem-lifting}
+  Let $q$ be an admissible picture of $G$, and let $z$ be a height. The
+  lifted points of every closed neighbourhood lie in a plane if and only
+  if $z \in L(q)$. In that case, give each body $v$ the point $p_v$ and
+  the plane $\pi_v$ through the lifted points of its closed
+  neighbourhood, and give each edge $uv$ the line through $p_u$ and
+  $p_v$. This is a pencil realization of $G$ in which adjacent bodies
+  have distinct points.
+\end{restatedlemma}
+\begin{proof}
+  The first claim is the paragraph above. Let $z \in L(q)$, and let $v$
+  be a body. Three members of its closed neighbourhood have picture
+  points not on a line, so their lifted points span a plane. This plane
+  is $\pi_v$, the graph of $h_v$. At an edge $uv$, the points $q_u$ and
+  $q_v$ differ, so $p_u \neq p_v$. Both $u$ and $v$ lie in the closed
+  neighbourhoods of $u$ and of $v$. So $p_u$ and $p_v$ lie in $\pi_u$
+  and in $\pi_v$, and the line through them lies in both panels. It
+  passes through the points of both ends, and $p_v$ lies in $\pi_v$.
+\end{proof}
+
+This is \cref{lem:pencil-condition-linear} and
+\cref{lem:pencil-config-distinct-realization}. The \emph{rank} of a
+lifted picture is the rank of this pencil realization.
+\Cref{sec:main-component} computes it in the polar form, which gives
+each body $v$ the plane with normal vector $p_v$
+(\cref{def:pencil-x0-attains}). By the polarity, the two ranks agree
+(\cref{lem:pencil-config-point-join-rank}).
+
+The rank depends on the height only up to a scalar and a globally affine
+height. Let $t \neq 0$, and let $a \in \mathrm{Aff}(q)$, with
+$a_w = \alpha x_w + \beta y_w + \gamma$. The collineation
+$(\xi, \eta, \zeta) \mapsto (\xi, \eta, t\zeta + \alpha\xi + \beta\eta + \gamma)$
+of space takes the lifted picture $(q, z)$ to $(q, tz + a)$, and it
+keeps the rank (\cref{lem:pencil-rank-scale-shift}).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=10cm]{figures/pencil-lifted-picture}
+  \caption{A lifted picture near a body $v$ with neighbours $a$, $b$
+    and $c$. The heights lift the picture points $q$ in the plane
+    $\zeta = 0$ to the points $p$. The lifted points of the closed
+    neighbourhood of $v$ lie in the panel $\pi_v$, and the hinges at $v$
+    are the lines through $p_v$ and the points of its neighbours.}
+  \label{fig:pencil-lifted-picture}
+\end{figure}
+
+\emph{Scene analysis.} This is the setting of scene analysis. Let $S_G$
+be the incidence structure whose points are the bodies of $G$ and whose
+faces are its closed neighbourhoods. A scene of $S_G$ over the picture
+$q$ lifts each point to a point of space over its picture point, and
+gives each face a plane, not vertical, that contains the lifted points
+of the face. Whiteley~\cite[\S\S 2.1--2.2]{whiteley1984} and
+Sugihara~\cite[\S\S 2.2, 3.1]{sugihara1984} set up the linear equations
+of the scenes for any incidence structure. They work over the reals; the
+equations are linear, and we take them over every field. Over an
+admissible picture a scene of $S_G$ is determined by its heights, and
+these heights form $L(q)$. So the lifted pictures with heights in $L(q)$
+are the scenes of $S_G$ over $q$, and their panels are the planes of the
+faces. We keep the name lifting space after the liftings of a picture in
+Whiteley's survey~\cite[\S 8.3]{whiteley1996}. The scenes with all faces
+in one plane are the flat scenes~\cite[Definition~2.3]{whiteley1984}.
+Their heights form $\mathrm{Aff}(q)$, as Whiteley
+notes~\cite[p.~78]{whiteley1989}.
+
+\emph{The flat picture.} At zero heights every lifted point lies in the
+plane $\zeta = 0$, and so does every hinge. We call $(q, 0)$ the
+\emph{flat picture}. Its motions are described by the panels of the
+lifted pictures over $q$. Let $F(q)$ be the space of the families
+$(h_v)_{v \in V(G)}$ of affine functions on $K^2$ such that $h_u - h_v$
+vanishes at $q_u$ and at $q_v$ for every edge $uv$
+(\cref{def:pencil-lifting-planes}). If $z \in L(q)$, the functions
+$h_v$ whose graphs are the panels form such a family, since both ends
+of an edge lie in both closed neighbourhoods. Conversely, a family
+$h \in F(q)$ is the family of panels of the lifted picture with the
+heights $z_w = h_w(q_w)$. Indeed, for a neighbour $u$ of $v$,
+$h_v(q_u) = h_u(q_u) = z_u$. Over an admissible picture these two maps
+are inverse to each other, as an affine function is determined by its
+values at three points not on a line. So $\dim F(q) = \dim L(q)$
+(\cref{lem:pencil-lifting-planes-dim}).
+
+\begin{restatedtheorem}[The flat rank]
+  \label{rthm:pencil-theorem-flat-rank}
+  Let $G$ be connected, and let $q$ be an admissible picture of $G$.
+  Then the flat picture $(q, 0)$ has rank $6|V(G)| - 3 - \dim L(q)$.
+\end{restatedtheorem}
+\begin{proof}
+  Let $\phi \colon K^4 \to K^3$ forget the height,
+  $\phi(\xi, \eta, \zeta, \omega) = (\xi, \eta, \omega)$. It induces a
+  linear map $\bigwedge^2 \phi$ of $\bigwedge^2 K^4$ onto
+  $\bigwedge^2 K^3$, which takes $a \wedge b$ to
+  $\phi(a) \wedge \phi(b)$, and whose kernel has dimension three. We
+  identify $\bigwedge^2 K^3$ with the affine functions on $K^2$, sending
+  $u \wedge w$ to the function $(x, y) \mapsto \det(u, w, (x, y, 1))$.
+  The Pl\"ucker vectors of the lines of the plane $\zeta = 0$ span a
+  three-dimensional space $W$, and $\bigwedge^2 \phi$ maps $W$
+  isomorphically onto the affine functions. It takes the line through
+  two points of the plane to an affine function that vanishes on the
+  line through their pictures.
+
+  Let $S$ be a motion of the flat picture, so that
+  $S_u - S_v = t_{uv}\, p_u \wedge p_v$ at each edge $uv$, for a scalar
+  $t_{uv}$. Let $h_v$ be the affine function $\bigwedge^2 \phi\,(S_v)$.
+  At an edge $uv$, $h_u - h_v$ is $t_{uv}$ times the function $f_{uv}$
+  of $(q_u, 1) \wedge (q_v, 1)$. This function is nonzero and vanishes
+  at $q_u$ and $q_v$, so $h \in F(q)$. The map $S \mapsto h$ is linear.
+
+  It is onto $F(q)$. Let $h \in F(q)$, and let $S_v$ be the vector of
+  $W$ that maps to $h_v$. At an edge $uv$, the affine functions that
+  vanish at the two distinct points $q_u$ and $q_v$ are the multiples of
+  $f_{uv}$. So $h_u - h_v = t f_{uv}$ for some $t \in K$. The vectors
+  $S_u - S_v$ and $t\, p_u \wedge p_v$ lie in $W$ and have the same
+  image, so they are equal, and $S$ is a motion.
+
+  Its kernel consists of the constant maps whose value lies in the
+  kernel of $\bigwedge^2 \phi$. Indeed, such a map is a motion that maps
+  to zero. Conversely, if $h = 0$, then $t_{uv} f_{uv} = 0$ at each edge,
+  so $t_{uv} = 0$ and $S_u = S_v$. As $G$ is connected, $S$ is constant.
+  So the motions form a space of dimension $3 + \dim F(q) =
+  3 + \dim L(q)$, and the rank is $6|V(G)| - 3 - \dim L(q)$.
+\end{proof}
+
+This is \cref{thm:pencil-flat-rank}, and the argument is the flat split
+of \cref{lem:pencil-flat-split} at $d = 3$. The formal proof of
+\cref{thm:pencil-flat-rank} takes another route. It reads the rank off a
+framework in the plane (\cref{lem:pencil-lifting-planes-motions}). It
+then adds the rank that a zero height contributes
+(\cref{lem:pencil-d-embed-config-rank}). Over the reals, $h_v$ gives the
+velocities normal to the plane $\zeta = 0$ of the points of that plane
+moving with the body $v$. So the motions of the flat picture normal to
+its plane are the scenes over its picture. This reading is Whiteley's,
+for plates in a plane joined at points~\cite[\S\S 5.1, 5.3]{whiteley1984}.
+He keeps only the motions normal to the plane (p.~288). The kernel in
+the proof, the three dimensions of motions within the plane, is not in
+his account.
+
+\emph{The dimension of the lifting space.} The flat rank turns a bound
+on $\dim L(q)$ into a bound on the rank.
+
+\begin{restatedlemma}[A lower bound on the lifting space]
+  \label{rlem:pencil-theorem-lower-bound}
+  Let $G$ have at least one body, and let $q$ be an admissible picture
+  of $G$. Then $\dim L(q) \ge 3 + \operatorname{def}_2(G)$.
+\end{restatedlemma}
+\begin{proof}
+  Let $P$ be a partition of $V(G)$. The families of affine functions
+  that are constant on each part of $P$ form a space of dimension
+  $3|P|$. Such a family lies in $F(q)$ if, at each of the $d_G(P)$ edges
+  $uv$ between parts, $h_u - h_v$ vanishes at $q_u$ and at $q_v$. These
+  are two linear conditions per edge, and the edges inside a part ask
+  nothing. So
+  $\dim L(q) = \dim F(q) \ge 3|P| - 2\, d_G(P) =
+  3 + \bigl(3(|P| - 1) - 2\, d_G(P)\bigr)$. The maximum over $P$ of the
+  last term is $\operatorname{def}_2(G)$.
+\end{proof}
+
+This is \cref{lem:pencil-lifting-space-deficiency}. For the partition
+into singletons it is Whiteley's lower bound
+$\dim L(q) \ge 3|V(G)| - 2|E(G)|$ on the scenes over a
+picture~\cite[p.~273]{whiteley1984}. By the flat rank, the flat picture
+over an admissible picture of a connected graph has rank at most
+$6(|V(G)| - 1) - \operatorname{def}_2(G)$, with equality exactly when
+$\dim L(q) = 3 + \operatorname{def}_2(G)$. At a general picture the
+bound on $\dim L(q)$ is an equality.
+
+\begin{restatedtheorem}[The dimension of the lifting space]
+  \label{rthm:pencil-theorem-lifting-dim}
+  Let $K$ be infinite, and let $G$ be a simple graph with at least one
+  body and at least three members in every closed neighbourhood. There
+  is a nonzero polynomial $P$ in the coordinates of the picture such
+  that every picture $q$ with $P(q) \neq 0$ is admissible and has
+  $\dim L(q) = 3 + \operatorname{def}_2(G)$.
+\end{restatedtheorem}
+
+This is \cref{thm:pencil-jj-equality}. The lower bound is
+\cref{rlem:pencil-theorem-lower-bound}. The upper bound comes from Katoh
+and Tanigawa's theorem in the plane, where a panel is a line, a hinge is
+a point, and the screws form $K^3$. Let $P_q$ be the panel-hinge
+framework in the plane that gives each body $v$ the line with normal
+vector $(x_v, y_v, 1)$, and each edge $uv$ the point where the lines of
+$u$ and $v$ meet. A motion of $P_q$ gives each body a vector
+$h_v \in K^3$ such that $h_u - h_v$ is a multiple of the point at each
+edge $uv$, that is, orthogonal to $(x_u, y_u, 1)$ and to $(x_v, y_v, 1)$.
+Read $h_v$ as the affine function $(x, y) \mapsto h_v \cdot (x, y, 1)$.
+Then this is the condition of $F(q)$, and $P_q$ has rank
+$3|V(G)| - \dim L(q)$ (\cref{lem:pencil-lifting-planes-motions}). By
+Katoh and Tanigawa's theorem in the plane, $G$ has a panel-hinge
+framework in the plane of rank $3(|V(G)| - 1) - \operatorname{def}_2(G)$
+(\cref{thm:theorem-55-6-rows}). The rank does not drop when the normals
+move to a general point. It does not change when each normal is divided
+by its last coordinate (\cref{lem:pencil-jj-rescale}), which makes the
+normals those of $P_q$ for a picture $q$. So at a general picture $P_q$
+has at least this rank (\cref{lem:pencil-jj-chart}), and
+$\dim L(q) \le 3 + \operatorname{def}_2(G)$.
+
+The earlier chapters prove Katoh and Tanigawa's theorem in every
+dimension $d \ge 2$ and over every infinite field, following their
+proof, and that proof uses no pencil realization
+(\cref{thm:theorem-55-6-rows}). So the argument is not circular. Over
+the reals, the equality also follows from a theorem of Jackson and
+Jord\'an. A body-and-pin framework in the plane is pin-collinear if the
+pins of each body lie on one line~\cite[p.~259]{jacksonJordan2008pin},
+as those of $P_q$ do. Jackson and Jord\'an show that if the line of each
+body is chosen generically, and adjacent bodies are pinned where their
+lines meet, the motions form a space of dimension
+$3 + \operatorname{def}_2(G)$~\cite[Theorem~7.1]{jacksonJordan2006pin}.
+Their argument is specific to the
+reals~\cite[pp.~9, 12]{jacksonJordan2006pin}.
+
+So at a general picture the flat picture of a connected graph has rank
+$6(|V(G)| - 1) - \operatorname{def}_2(G)$. As
+$\operatorname{def}_3(G) \le \operatorname{def}_2(G)$, it has the
+deficiency rank exactly when the two deficiencies agree
+(\cref{cor:pencil-jj-flat}). The realization of $K_4$ in
+\cref{sec:pencil-theorem-examples} is a flat picture of this kind, in
+coordinates in which its panel is the plane $\zeta = 0$. The closed
+neighbourhood of each body of $K_4$ consists of all four bodies,
+so $L(q) = \mathrm{Aff}(q)$, and both deficiencies are zero.
+
+\emph{The theta graph.} Let $G$ consist of two bodies $a$ and $b$
+joined by the paths $a\,1\,b$, $a\,2\,b$ and $a\,3\,4\,b$
+(\cref{fig:pencil-theta-fold}). It has six bodies and seven edges. A
+partition of its bodies into $m \ge 2$ parts has at least $m$ edges
+between parts, as $G$ is two-edge-connected, and so has value at most
+$6(m - 1) - 5m = m - 6 \le 0$. Hence $\operatorname{def}_3(G) = 0$, and
+the deficiency rank is $30$. The partition into singletons gives
+$\operatorname{def}_2(G) \ge 3 \cdot 5 - 2 \cdot 7 = 1$. Take the picture
+\[
+  q_a = (-2, 0),\quad q_b = (2, 1),\quad q_1 = (0, 1),\quad
+  q_2 = (0, -1),\quad q_3 = (-1, 2),\quad q_4 = (1, 3),
+\]
+which is admissible. The closed neighbourhoods of $1$, $2$, $3$ and $4$
+have three members, and ask nothing of the heights. Those of $a$ and $b$
+have four, and each asks one linear condition. The first involves $z_3$
+and the second $z_4$, with nonzero coefficients, as neither $q_a$, $q_1$,
+$q_2$ nor $q_b$, $q_1$, $q_2$ lie on a line. So $\dim L(q) = 4$. By the
+lower bound, $\operatorname{def}_2(G) = 1$ and
+$\dim L(q) = 3 + \operatorname{def}_2(G)$.
+
+The flat picture has rank $36 - 3 - 4 = 29$, one less than the
+deficiency rank. In it the four hinges of the $4$-cycle $a\,1\,b\,2$ lie
+in one plane, and no three of $q_a$, $q_1$, $q_b$ and $q_2$ lie on a
+line. So the cycle has rank $17$, as the $4$-cycle of $K_4$ has in
+\cref{sec:pencil-theorem-examples}. Modulo $\mathrm{Aff}(q)$, the
+lifting space is spanned by the height with $z_b = 2$, $z_4 = 1$ and
+$z = 0$ at the other bodies. We call its lifted picture the fold. The
+panel of $a$ is the plane $\zeta = 0$ and that of $b$ the plane
+$\zeta = \xi$. They meet along the line over $\xi = 0$, through $p_1$
+and $p_2$, although $a$ and $b$ are not adjacent.
+
+The fold has the deficiency rank $30$. The point $p_b$ lies off the plane
+$\zeta = 0$ of $p_a$, $p_1$ and $p_2$, so the vectors $p_a$, $p_1$,
+$p_b$ and $p_2$ form a basis of $K^4$. The Pl\"ucker vectors of the
+four hinges of the cycle $a\,1\,b\,2$ are products of distinct pairs of
+this basis, and so they are linearly independent. By
+the count of \cref{sec:pencil-theorem-examples} the cycle has rank
+$5 \cdot 4 - 6 + 4 = 18$, so its motions are constant. The vectors
+$p_a$, $p_3$, $p_4$ and $p_b$ have determinant $-1$, so they also form a
+basis, and the three hinges of the path $a\,3\,4\,b$ are independent. By
+the rank along an ear (\cref{rlem:pencil-theorem-ear}), with
+$V_1 = \{a, 1, 2, b\}$, $k = 2$ and $\rho = 0$, the rank of $G$ is
+$18 + 15 + 3 - 6 = 30$. Every height in $L(q)$ outside $\mathrm{Aff}(q)$
+is a nonzero multiple of the fold plus a globally affine height, and so
+gives the rank $30$ too. This example is \cref{ex:pencil-theta}.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=12cm]{figures/pencil-theta-fold}
+  \caption{The theta graph with paths $a\,1\,b$, $a\,2\,b$ and
+    $a\,3\,4\,b$. Left: the picture $q$, with the line $\xi = 0$ dashed.
+    Right: the fold, its lifted picture with $z_b = 2$, $z_4 = 1$ and
+    $z = 0$ at the other bodies. The panel $\pi_a$ is the plane
+    $\zeta = 0$, the panel $\pi_b$ is the plane $\zeta = \xi$, and they
+    meet along the line through $p_1$ and $p_2$.}
+  \label{fig:pencil-theta-fold}
+\end{figure}
+
+\emph{What the heights must do.} Let $G$ be connected, with at least
+three members in every closed neighbourhood. At a general picture, the
+flat picture falls short of the deficiency rank by
+$\operatorname{def}_2(G) - \operatorname{def}_3(G)$. The heights modulo
+the globally affine ones form a space of dimension
+$\dim L(q) - 3 = \operatorname{def}_2(G)$. The second part of the proof
+shows that a general height makes up the whole shortfall. We say that
+the \emph{general lifted picture} of $G$ has rank $r$ if there is a
+nonzero polynomial $P$ in the coordinates of the picture with the
+following property. Every picture $q$ with $P(q) \neq 0$ is admissible,
+and the lifted picture $(q, z)$ has rank $r$ at a general height
+$z \in L(q)$, that is, at every $z \in L(q)$ off the zero set of a
+polynomial that does not vanish on all of $L(q)$
+(\cref{def:pencil-x0-attains}).
+
+\begin{restatedproposition}[The general lifted picture]
+  \label{rprop:pencil-theorem-lifting}
+  Let $K$ be an infinite field, and let $G$ be a simple connected graph
+  whose bodies all have degree at least two. Then the general lifted
+  picture of $G$ has the deficiency rank
+  $6(|V(G)| - 1) - \operatorname{def}_3(G)$.
+\end{restatedproposition}
+
+This is \cref{thm:pencil-x0-coverage}, and \cref{sec:main-component}
+proves it by induction on the number of bodies. As $K$ is infinite, a
+picture $q$ with $P(q) \neq 0$ exists, and so does a general height in
+$L(q)$. By \cref{rlem:pencil-theorem-lifting}, the proposition therefore
+gives such a graph a pencil realization at the deficiency rank in which
+adjacent bodies have distinct points. This is the second form of claim
+(b) of \cref{thm:pencil-realization-theorem}, for these graphs. The
+reduction extends claim (a) to every multigraph and claim (b) to every
+simple graph (\cref{sec:pencil-reduction}).
+
+Each step of the induction proves the proposition at a graph from one
+lifted picture.
+
+\begin{restatedlemma}[One lifted picture suffices]
+  \label{rlem:pencil-theorem-one-witness}
+  Let $K$ be infinite, and let $G$ be a simple graph with at least one
+  body and at least three members in every closed neighbourhood. Let
+  $q_0$ be an admissible picture of $G$ with
+  $\dim L(q_0) = 3 + \operatorname{def}_2(G)$, and let $z_0 \in L(q_0)$
+  be a height at which $(q_0, z_0)$ has rank at least
+  $6(|V(G)| - 1) - \operatorname{def}_3(G)$. Then the general lifted
+  picture of $G$ has the deficiency rank.
+\end{restatedlemma}
+
+This is \cref{lem:pencil-x0-one-witness}. That lemma asks that
+$\dim L(q_0)$ be the least value of $\dim L(q)$ over the admissible
+pictures. By \cref{rlem:pencil-theorem-lower-bound} and
+\cref{rthm:pencil-theorem-lifting-dim}, this least value is
+$3 + \operatorname{def}_2(G)$. The reason for the lemma is the
+following.
+The rank is at least a given value where some minor of the rigidity
+matrix is nonzero, a polynomial condition on $q$ and $z$, and it is
+never more than the deficiency rank. As $\dim L(q)$ cannot fall below
+its least value, Cramer's rule extends $z_0$ to heights
+$Z(q) \in L(q)$ that are polynomial in $q$, with $Z(q_0) = z_0$
+(\cref{lem:pencil-polynomial-section}). The minor that is nonzero at
+$(q_0, z_0)$ is then nonzero at $(q, Z(q))$ for a general picture $q$,
+and so at a general height of $L(q)$.
+At the theta graph, the picture above and the fold satisfy the lemma,
+so the general lifted picture of the theta graph has the deficiency
+rank.

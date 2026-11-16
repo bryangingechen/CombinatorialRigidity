@@ -1,20 +1,19 @@
 # Phase 45a — PAPER: the pencil theorem in one readable chapter (work log)
 
 **Status:** in progress, opened 2026-11-15 with the PI, the first sub-phase of Phase 45
-(PENCIL-READ). Slices 1–3 of 8 have landed: the new chapter `pencil-theorem.tex` has its theorem,
-preliminaries and examples. Next: slice 4, lifting pictures, and a cold read of the chapter so far.
-Plan, the PI's words and the outline: `notes/Phase45-design.md`.
+(PENCIL-READ). Slices 1–3 of 8 and slice 4's section have landed: the new chapter
+`pencil-theorem.tex` has its theorem, preliminaries, examples and lifting pictures. Next: a cold
+read of sections 1–4. Plan, the PI's words and the outline: `notes/Phase45-design.md`.
 
 ## Current state
 
-**Next concrete step: slice 4 (outline 4, lifting pictures), then a cold read of sections 1–4.**
-Slice 3 landed `blueprint/src/chapter/pencil-theorem.tex` (`sec:pencil-theorem`), before
-`pencil.tex` in `chapter/main.tex`: the theorem, the preliminaries and the examples, with four new
-figures. `thm:pencil-realization-theorem` moved there, its pins and `\uses` unchanged, restated in
-three claims with the panel form of (b) first; `fig:pencil` moved with it. Where the text departs
-from the outline, and the PI's call on crediting the question (Q4): design doc §5.5. The rest of
-the outline stands as slice 2 left it with §5.4's corrections. Its read of the sources was partial
-(§5, first paragraph), so each later slice reads its sources whole before it writes.
+**Next concrete step: the cold read of sections 1–4, then slice 5.**
+`blueprint/src/chapter/pencil-theorem.tex` (`sec:pencil-theorem`, before `pencil.tex`) has four
+sections. Slice 3 landed the theorem, the preliminaries and the examples, with
+`thm:pencil-realization-theorem` moved there, pins and `\uses` unchanged (design doc §5.5). Slice 4
+landed lifting pictures, `sec:pencil-theorem-lifting`, with two figures, and the coordinator's three
+corrections to sections 1–3 (§5.6). No node was added. The rest of the outline stands as slice 2
+left it with §5.4's corrections; each later slice reads its sources whole before it writes.
 
 ## Architectural choices made up front
 
@@ -49,6 +48,7 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
   The chapter joins `chapter/main.tex` before `pencil.tex`. *Landed 2026-11-15 (Decisions; design
   doc §5.5).*
 - [ ] **4. Lifting pictures** (outline 4), with the worked example. A cold read of 1–4.
+  *The section landed 2026-11-15 (design doc §5.6); the cold read is open (Hand-off).*
 - [ ] **5. The reduction and the induction on lifted pictures** (outline 5–6).
 - [ ] **6. Nondegenerate realizations and every dimension** (outline 7–8). A cold read of 5–8.
 - [ ] **7. Classical and new, and the guide to the details** (outline 9). The road map
@@ -64,33 +64,42 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
   the nondegeneracy section of `main-component.tex`, and `pencil-d.tex` beyond its opening,
   were not read in slice 2; a recon has since read them for the outline (design doc §5.4), bar
   the steps at `d ≥ 4`. Each later slice still reads its sources whole before it writes.
-- **For the PI at the next stop (slice 4's cold read or slice 8):** design doc §5.5, the departures
-  of sections 1–3 from the outline, and whether the chapter credits the 2026-07-23 discussion
-  with Claude in which the pencil question was posed.
+- **For the PI at the next stop (slice 4's cold read or slice 8):** design doc §5.5 and §5.6, the
+  departures of sections 1–4 from the outline, and whether the chapter credits the 2026-07-23
+  discussion with Claude in which the pencil question was posed.
 
 ## Hand-off / next phase
 
-The next commit is slice 4: outline 4, lifting pictures, with its two figures (a lifted picture;
-the fold of the theta graph), as the subsection after the examples in `pencil-theorem.tex`. Read
-first, proofs included: `lem:pencil-flat-split` and `thm:pencil-d-flat-rank` (`pencil-d.tex`),
-`sec:pencil-main-component-route`, and in `main-component.tex` the lifting space,
-`thm:pencil-jj-equality`, `lem:pencil-lifting-space-deficiency`, `lem:pencil-jj-chart`,
-`ex:pencil-theta` and `lem:pencil-x0-one-witness`. Proposition B is a `restatedproposition` that
-names `thm:pencil-x0-coverage` (`blueprint/AUTHORING.md` *Restated statements*). The section
-re-aims the second part of section 1's plan paragraph, now a pointer to
-`sec:pencil-main-component-route`, at itself. Then the cold read of sections 1–4 (design doc §4),
-by a fresh reader given the stripped text of `pencil-theorem.tex` and the brief only; if one
-sitting does not hold the section and the read, the read is its own commit. Rate it for Opus:
-prose that makes mathematical claims.
+The next commit is the cold read of sections 1–4 (design doc §4), re-flagged from slice 4's item:
+one fresh reader, given the stripped source of `pencil-theorem.tex`
+(`notes/pencil-read/reader_copy.py`), the seven figures as images rendered from
+`blueprint/src/figures/*.pdf` (§5.6), and the brief only. Its report is banked in
+`notes/pencil-read/` with a list of findings, each fixed or recorded. The coordinator dispatches the
+reader: a builder may not launch agents, and the writer does not read its own text cold. Fixing the
+findings may be its own commit.
+
+Then slice 5: outline 5–6, the reduction and the induction on lifted pictures, with their figures.
+Read first, proofs included: the reduction's cases in `pencil-d.tex` (`sec:pencil-d-reduction`),
+and in `main-component.tex` the cut-vertex and bridge steps, the contraction, the ears and the
+cycle, the partition estimates and the coverage; correct outline 5–6 where they differ. The
+sections re-aim at themselves the pointers to `sec:pencil-reduction` and `sec:main-component` in
+section 1's plan paragraph and after `rprop:pencil-theorem-lifting`. If two sections do not fit one
+sitting, land outline 5 first. Rate it for Opus: prose that makes mathematical claims.
 
 Re-flagged from slice 2's item, not delivered: "the three chapters read whole". What was read is
-in design doc §5's first paragraph. Slice 4 reads what is listed above; slice 5 reads the
-reduction's cases in `pencil-d.tex` and the ears, the estimates and the coverage of
-`main-component.tex`, proofs included, and corrects outline 5–6 where they differ; slice 6 reads
-the rest of `pencil-d.tex`. A correction to the outline goes to the PI at the next stop, not into
-the text silently.
+in design doc §5's first paragraph. Slice 4 read its list (the flat split and flat rank, the
+lifting space through the dimension of `L(q)`, `ex:pencil-theta`, the one-witness lemma); slice 5
+reads the list above, and slice 6 the rest of `pencil-d.tex`. A correction to the outline goes to
+the PI at the next stop, not into the text silently.
 
 ## Decisions made during this phase
+
+- **Slice 4 (2026-11-15).** Argued in full: the lifting lemma, the flat rank (by the flat split,
+  the formal route named), the lower bound (a partition count on `F(q)`) and the fold's rank (by
+  the ear formula, where `ex:pencil-theta` cites a computation). Sketched with pointers: the upper
+  bound on `dim L(q)` and the one-witness lemma. Proposition B is a numbered restated proposition,
+  "The general lifted picture", with the phrase defined before it. The cold reads get the stripped
+  source and the figures as images. Departures: design doc §5.6.
 
 - **Slice 3 (2026-11-15).** Q1's typesetting: a displayed statement that is not a node is a
   `restatedtheorem`, `restatedlemma` or `restatedproposition`, which the dep graph does not

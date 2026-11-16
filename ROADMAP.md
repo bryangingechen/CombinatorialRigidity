@@ -1429,8 +1429,11 @@ chapter (design doc §5), from a partial read of the sources, its unchecked entr
 second reader (§5.4). The PI answered its questions the same day (design
 doc §1 and §7). Slice 3 landed the chapter's first three sections, in
 `blueprint/src/chapter/pencil-theorem.tex`: the theorem in three plain claims, moved there from
-`pencil.tex`, the preliminaries and the examples, with figures (design doc §5.5). **Next:** slice
-4, lifting pictures, and a cold read of the chapter so far. Detail →
+`pencil.tex`, the preliminaries and the examples, with figures (design doc §5.5). Slice 4 landed
+the fourth, lifting pictures: a lifted picture is a pencil realization, the rank at zero heights,
+the dimension of the space of heights, and the proposition the main induction proves (§5.6).
+**Next:** a cold read of the chapter so far, then slice 5, the reduction and the induction on
+lifted pictures. Detail →
 `notes/Phase45a.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
