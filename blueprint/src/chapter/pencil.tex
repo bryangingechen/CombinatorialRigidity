@@ -1,6 +1,19 @@
 \section{Pencil realizations: hinges concurrent within a common panel}
 \label{sec:pencil}
 
+\Cref{sec:pencil-theorem} states the pencil realization theorem and
+tells its proof from start to finish, and the reader should begin there.
+This chapter, \cref{sec:main-component} and \cref{sec:pencil-d} give
+the proof in full, in another order: dimension three first, the
+reduction before the induction that settles its last case, and then the
+whole proof again in every dimension $d \ge 3$, whose case $d = 3$
+gives the theorem. This chapter gives the definitions, the polarity and the
+cross-incidences in dimension three, and the induction of the reduction
+(\cref{sec:pencil-theorem-reduction}), whose cases \cref{sec:pencil-d}
+proves. \Cref{sec:pencil-theorem-sources} says where each part of the
+proof is carried out, and gives a dictionary of the terms of these
+chapters.
+
 In dimension three, this chapter and \cref{sec:main-component}
 strengthen KT Theorem~5.6 in the hinge-coplanar model of
 \cref{sec:molecular-coplanar-multigraph}. A pencil realization gives
@@ -18,8 +31,6 @@ make up \cref{thm:pencil-realization-theorem}. Besides
 \cref{sec:molecular-coplanar-multigraph}, the reader needs the
 deficiency and rigid subgraphs of \cref{sec:molecular-deficiency}.
 
-\Cref{sec:pencil-roadmap} gives a road map of the proof, across this
-chapter, \cref{sec:main-component} and \cref{sec:pencil-d}.
 \Cref{sec:pencil-through-point} and \cref{sec:pencil-realization} give
 the definitions. \Cref{sec:pencil-extension} gives an added edge a
 hinge through the points of both its ends. Such a hinge exists only when
@@ -35,9 +46,9 @@ conditioned pair. Katoh and Tanigawa's induction statement likewise asks
 for nonparallel realizations (KT Theorem~5.5).
 \Cref{sec:pencil-main-component-route} sketches how
 \cref{sec:main-component} builds pencil realizations by lifting pictures
-of $G$ in the plane, as in scene analysis, and proves the theorem. The
-road map names the classical sources of this lifting, and the parts of
-the proof that are new.
+of $G$ in the plane, as in scene analysis, and proves the theorem.
+\Cref{sec:pencil-theorem-sources} names the classical sources of this
+lifting, and the parts of the proof that are new.
 
 Two parts of the chapter stand apart from the induction.
 \Cref{sec:pencil-duality} shows that the polarity of
@@ -49,342 +60,6 @@ bodies, and the statement in every dimension, with independent normals
 there (\cref{lem:pencil-d-rank-agrees-three}). \Cref{sec:pencil-cycle}
 realizes the cycles on three and four bodies as pencil realizations,
 and the proof does not use it.
-
-\subsection{Road map of the proof}
-\label{sec:pencil-roadmap}
-
-We prove \cref{thm:pencil-realization-theorem} as the case $d = 3$ of a
-theorem in every dimension $d \ge 3$
-(\cref{cor:pencil-d-conditioned-pair}). Over an infinite field, every
-multigraph with at least one body has a pencil realization at the
-deficiency rank in dimension $d$. If it is simple, it has an
-adjacent-distinct one, which at $d = 3$ means that the points of
-adjacent bodies are distinct. If it is moreover nondegeneracy-feasible,
-that is, if it has a nondegenerate realization at all, then it has a
-nondegenerate one at the deficiency rank.
-
-This subsection describes the proof as a whole, in the manner of Katoh
-and Tanigawa's road map of their own proof (KT~\S1.1,
-pp.~649--650)~\cite{katohTanigawa2011}. They run one combinatorial
-induction over the minimal $k$-dof-graphs, with three cases (KT~\S4).
-They then implement each case geometrically (KT~\S6). Our proof has
-three parts, each stated and proved in every dimension $d \ge 3$.
-Part~A, the reduction, is an induction over all multigraphs, and gives
-the first two claims (\cref{thm:pencil-d-realization-theorem}). Part~B,
-the main-component induction, shows that a general configuration lifted
-from a picture in the plane has the deficiency rank
-(\cref{thm:pencil-d-coverage}). Part~C, the generic conjunct, is an
-induction over the lifts of nondegenerate realizations in dimension
-three, and gives the third claim (\cref{thm:pencil-d-generic}). Both A
-and C use B.
-
-The setting of Part~B is classical. A picture of $G$ in the plane, with
-heights at which the points of every closed neighbourhood are coplanar,
-is a scene over a plane picture of an incidence structure, in the sense
-of scene analysis~\cite[\S\S 2.1--2.2]{whiteley1984},
-\cite[\S 2.2]{sugihara1984}. The points of the structure are the bodies
-of $G$, and its faces are the closed neighbourhoods
-(\cref{sec:main-component-carrier}). The lifting space $L(q)$ of a
-picture $q$ is the space of the heights of these scenes. Lifting a plane
-figure to a polyhedron goes back to Maxwell: a plane figure has a
-reciprocal figure when it is the projection of a polyhedron with plane
-faces~\cite[p.~258]{maxwell1864reciprocal},
-\cite[pp.~7--8]{maxwell1870}. Whiteley's correspondence identifies the
-scenes over a picture with the motions of a framework of plates and bars
-in the plane~\cite[Proposition~4.1]{whiteley1984}. For our incidence
-structure this framework is pin-collinear in the sense of Jackson and
-Jord\'an~\cite[p.~9]{jacksonJordan2006pin}
-(\cref{lem:pencil-lifting-planes-motions}).
-
-The correspondence grew out
-of Whiteley's kinematic proof of Maxwell's theorem on projected
-polyhedra~\cite{whiteley1982}, which uses the projective theory of Crapo
-and Whiteley~\cite{crapoWhiteley1982}. That proof concerns oriented
-polyhedra. It begins by observing that lifting a plane picture to a
-polyhedral scene is an infinitesimal motion of the panel structure on
-the flat projection (p.~14). For any incidence structure, the scenes
-over a picture are likewise the motions, normal to the plane, of plates
-lying in it and joined at points~\cite[\S\S 5.1, 5.3]{whiteley1984}. So
-the motions of a flat configuration normal to its plane are the scenes
-over its picture (\cref{lem:pencil-flat-split}).
-
-At a general picture,
-Whiteley's picture matroid gives the dimension of the space of scenes
-when the incidences are independent~\cite[Theorem~3.1, p.~84]{whiteley1989}. In
-general it follows, over the reals, from the rank theorem of Jackson and
-Jord\'an~\cite[Theorem~7.1]{jacksonJordan2006pin}
-(\cref{sec:main-component-jj}).
-
-Crapo and Ryan lift a picture by all of
-its locally linear functions at
-once~\cite[\S 8, pp.~52--53]{crapoRyan1986}. With the closed
-neighbourhoods as their nodes these functions are the heights in $L(q)$,
-and a configuration in dimension $d$ is a linear image of their lift
-(\cref{sec:pencil-d-carrier}). The lifts of Part~C are scenes in
-$4$-space over points of $3$-space, in Whiteley's extension of scene
-analysis to higher dimensions~\cite[Definition~7.2]{whiteley1984}
-(\cref{sec:pencil-d-lift}). The name pencil is taken from Crapo and
-Whiteley's flat pencil, the lines through a point in a
-plane~\cite[\S3.5, p.~67]{crapoWhiteley1982}. The polarity that
-exchanges coplanar and concurrent hinges is classical, and Tay and
-Whiteley note it for hinge structures~\cite[p.~33]{tayWhiteley1984}.
-
-As far as we have found, the following are new. No source that we have
-read asks that the hinges at a body be both coplanar and concurrent, so
-the class of pencil realizations itself is new. So are the pencil
-realization theorem, the reduction of Part~A, the steps and the coverage of Part~B, and the
-induction of Part~C. So is the reading of a picture lifted by several
-heights as a hinge framework with a rank. The self-duality of the class
-(\cref{lem:pencil-self-dual}) we have not found stated. The sources
-above work over the real numbers. The statements of this proof hold
-over every infinite field.
-
-\emph{The reduction.} Katoh and Tanigawa realize a multigraph that is
-not minimal by realizing a minimal spanning subgraph with the same
-deficiency, and adding the remaining edges. For pencil realizations an
-added edge asks two cross-incidences of the realization of the smaller
-graph (\cref{lem:two-pencil-extension-iff}). At $K_4$ and a $4$-cycle in
-it, no pencil realization of the $4$-cycle at the deficiency rank meets
-them (\cref{sec:pencil-reduction}). So A is an induction over every
-multigraph, on $(|V(G)|, |E(G)|)$, with five structural cases
-(\cref{thm:pencil-reduction}). The cases of a loop, of at most two
-bodies and of a cut edge place hinges in two pencils
-(\cref{lem:pencil-d-two-pencil-extension}). At a loopless
-two-edge-connected multigraph with parallel edges, two parallel edges
-are contracted, as Katoh and Tanigawa contract them (KT Lemma~6.2). A
-simple two-edge-connected multigraph on at least three bodies is settled
-by B, applied to the whole graph, with no hypothesis at smaller
-multigraphs. \Cref{sec:pencil-d-reduction} proves the cases in every
-dimension. The reduction plays the role of the induction of KT
-Theorem~4.9 (pp.~666--667). The two steps of that induction, contracting
-a proper rigid subgraph and splitting off at a vertex of degree two,
-have their counterparts in B.
-
-\emph{The main-component induction.} At $d = 3$, we place each body at a
-point of the plane, the picture $q$, and lift it to a point of $K^4$ by
-a height (\cref{sec:pencil-main-component-route}). The lifted point is
-the concurrency point of the body, and each edge gets the line through
-the points of its ends. This configuration is a pencil realization when
-the heights lie in a linear space $L(q)$, the lifting space. In
-dimension $d$ a configuration has $d - 2$ heights, each in $L(q)$
-(\cref{lem:pencil-d-condition-linear}). B shows that the general such
-configuration has the deficiency rank in dimension $d$ at every graph
-satisfying the standing hypotheses: finite, simple and connected, with
-minimum degree at least two (\cref{def:pencil-x0-standing}). It is a
-strong induction on the number of bodies, at a fixed $d$.
-\Cref{sec:main-component} proves it at $d = 3$, and
-\cref{sec:pencil-d-induction} to \cref{sec:pencil-d-coverage} in every
-dimension. B concerns simple graphs only. Two parallel edges would get
-the same hinge, the line through the points of their ends. Two bodies
-joined by two edges would then have rank $5$ at $d = 3$, short of the
-deficiency rank $6$ (\cref{sec:pencil-nondegenerate}). This is why A
-settles parallel edges itself.
-
-Each step of B proves the claim at $G$ from the claim at none, one or
-two graphs with fewer bodies (\cref{def:pencil-x0-reduces}). At $d = 3$
-the steps are equal deficiencies, a cut vertex, a chain of bridges, a
-cycle, open ears, and two contractions. An open ear has $k \ge 5$, three
-or four interior bodies, or, at ends that are not adjacent and under
-conditions on the deficiencies, two or one. A contraction collapses a
-proper set $W$ of at least two bodies to one of its bodies. Either $W$
-is planar-rigid, $\operatorname{def}_2(G[W]) = 0$, where the planar
-deficiency $\operatorname{def}_2$ is the deficiency at $d = 2$
-(\cref{def:D-deficiency}). Or $W$ is an additive core: it is rigid, and
-the planar deficiencies of $G[W]$ and of the contraction add up to at
-most that of $G$.
-
-A chain is a path of bodies of degree two between two bodies of degree
-at least three (\cref{def:pencil-x0-chain}). The structural coverage
-shows that some step applies at every graph satisfying the standing
-hypotheses (\cref{thm:pencil-x0-coverage}). It tests a chain of bridges,
-a cut vertex, a cycle, equal deficiencies and a planar-rigid set first,
-and then the chains. When no step at a chain applies, it finds an
-additive core (\cref{thm:pencil-x0-theorem-s}). In dimension $d \ge 4$
-the coverage takes the first five cases as at $d = 3$
-(\cref{sec:pencil-d-coverage}). Then it embeds dimension three, when
-$\operatorname{def}_3(G) = \operatorname{def}_d(G)$
-(\cref{lem:pencil-d-x0-attains-of-le}). Otherwise it finds a chain with
-many interior bodies or a core (\cref{thm:pencil-d-chain-or-core}).
-
-Two steps of B assume the claim at no smaller graph: the cycle
-(\cref{thm:pencil-x0-cycle}), and equal deficiencies. When
-$\operatorname{def}_2(G) = \operatorname{def}_d(G)$, the general
-configuration has the deficiency rank (\cref{cor:pencil-d-jj-flat}).
-Indeed the flat configuration, with every height zero, already has it
-over a main picture, one at which $\dim L(q)$ is least
-(\cref{def:pencil-main-picture}). This rests on the dimension of the
-lifting space at a general picture, $3 + \operatorname{def}_2(G)$
-(\cref{thm:pencil-jj-equality}). Over the reals it follows from a
-theorem of Jackson and Jord\'an~\cite[Theorem~7.1]{jacksonJordan2006pin},
-through Whiteley's correspondence between scenes and the motions of
-frameworks~\cite{whiteley1984}. We derive it instead from the case
-$d = 2$ of KT Theorem~5.6, so that it holds over every infinite field.
-
-Katoh and Tanigawa's Case~(I), the contraction of a proper rigid
-subgraph, corresponds to the contractions of B. The contraction at an
-additive core is KT Lemma~6.3, read on configurations
-(\cref{sec:main-component-contract}). Their Cases~(II) and~(III),
-splitting off at a vertex of degree two, correspond to the steps at an
-open ear, which remove its interior bodies. Splitting off remains at $k
-= 2$, $3$ and $4$. There the step also assumes the claim at $G$ with its
-second interior body suppressed by a splitting-off
-(\cref{def:pencil-x0-reduces}). No step asks whether the deficiency is
-zero or positive, the condition that separates Case~(II) from
-Case~(III). That distinction enters only where the coverage looks for a
-core, in the proofs of \cref{thm:pencil-x0-theorem-s} and
-\cref{thm:pencil-d-chain-or-core}.
-
-Katoh and Tanigawa find a vertex of degree two by an edge count that
-uses minimality (KT Lemmas~4.5 and~4.6, pp.~663--664). We count from
-sparsity instead: $G$ is sparse when every set $X$ of at least two
-bodies spans at most $\frac12(3|X| - 4)$ edges. A graph without a
-planar-rigid set is sparse (\cref{lem:deficiency-sparse}). If it
-satisfies the standing hypotheses, it then has at least four bodies of
-degree two (\cref{lem:pencil-x0-sparse-count}). This is the degree count
-by which Katoh and Tanigawa's proof of their Lemma~4.6 finds a vertex of
-degree two. In dimension $d \ge 4$ the edges along the chains are
-counted as in that proof (\cref{lem:pencil-d-chain-count}). In Katoh and
-Tanigawa's proof the absence of a proper rigid subgraph gives a long
-chain. Here, when every chain is short, a chain with at least two
-interior bodies gives a core (\cref{lem:pencil-d-chain-core}).
-
-\emph{The generic conjunct.} C proves the third claim by a strong
-induction on the number of bodies, over the simple
-nondegeneracy-feasible multigraphs (\cref{thm:pencil-d-generic}). It
-lifts a general nondegenerate realization in dimension three to
-dimension $d$ by $d - 3$ further coordinates (\cref{def:pencil-d-lift}).
-At $d = 3$ the lift is the realization itself. On at most two bodies and
-at a triangle every lift has the deficiency rank, and a disconnected
-multigraph reduces to its parts. At a cut edge, at a body of degree one
-and at a pendant triangle, the lifts of the smaller graphs extend
-(\cref{sec:pencil-d-generic}). Without a planar-rigid set, the heights
-at which a configuration of B has the deficiency rank give a lift at
-that rank (\cref{lem:pencil-d-lift-no-rigid}). Otherwise the graph has a
-pendant triangle, or a minimal planar-rigid set contains a body $x$ of
-degree two whose neighbours are pencil hubs, bodies of degree at least
-three (\cref{lem:pencil-d-good-ear}). The lifts of the graph without $x$
-then extend across $x$ (\cref{lem:pencil-d-lift-ear}).
-
-C is separate from B because the general configurations of B need not be
-nondegenerate. When two pencil hubs have three common neighbours, as in
-$K_{2,3}$, no configuration over a general picture is nondegenerate
-(\cref{lem:pencil-x0-two-hubs-obstruction}). Yet $K_{2,3}$ is
-nondegeneracy-feasible (\cref{sec:main-component-statements}). More
-generally, no configuration over a main picture is nondegenerate when a
-planar-rigid set contains two pencil hubs that are adjacent or have a
-common neighbour (\cref{rem:pencil-x0-flatness}). Nor can C
-take the place of B in A, as C concerns only the nondegeneracy-feasible
-multigraphs. $K_4$ is simple and two-edge-connected but not
-nondegeneracy-feasible (\cref{sec:pencil-nondegenerate}). A needs an
-adjacent-distinct realization of $K_4$, and B gives one.
-
-\emph{How the parts depend on one another.} A uses B only at a simple
-two-edge-connected multigraph, through its adjacent-distinct realization
-in dimension $d$ (\cref{lem:pencil-d-distinct-statement}). C
-uses the conclusion of B only at a graph without a planar-rigid set, in
-the proof of \cref{thm:pencil-d-generic}. C also uses lemmas proved
-alongside B that are not steps of B: the dimension of the lifting space,
-the estimates on partitions, and several lemmas of
-\cref{sec:main-component-statements}. Neither B nor C uses the induction
-of A or its cases, and B uses nothing of C. The theorem in every
-dimension combines A and C (\cref{cor:pencil-d-conditioned-pair}).
-
-None of the three parts is an induction on $d$. This is a choice of
-proof, not one forced by an example. The lower dimension enters in two
-places. B embeds dimension three in dimension $d$ at the graphs with
-$\operatorname{def}_3(G) = \operatorname{def}_d(G)$
-(\cref{sec:pencil-d-stable}), and C lifts realizations from dimension
-three. Within B the dimension is fixed, and all $d - 2$ heights are
-chosen together. In the contraction step, for instance, the picture
-moves along a curve, and every height moves with it
-(\cref{sec:pencil-d-contract}).
-
-Six observations explain the shape of B and C.
-
-\emph{The heights recover a gap.} Let $G$ satisfy the standing
-hypotheses. At a main picture $q$, the flat configuration has rank
-$D(|V(G)| - 1) + 3 - \dim L(q)$ (\cref{thm:pencil-d-flat-rank}). At such
-a picture $\dim L(q) = 3 + \operatorname{def}_2(G)$
-(\cref{thm:pencil-jj-equality}). So the flat configuration falls short
-of the deficiency rank by exactly $\operatorname{def}_2(G) -
-\operatorname{def}_d(G)$, and the heights must recover this gap. When
-the two deficiencies agree, there is no gap.
-
-\emph{A configuration displaces the flat configuration along a motion.}
-Let $d = 3$, let $q$ be an admissible picture, and let $z \in L(q)$. In
-the configuration $(q, z)$ the points of the closed neighbourhood of
-each body $v$ lie in a plane $\zeta = h_v(\xi, \eta)$, the panel of
-$v$, where $h_v$ is an affine function
-(\cref{lem:pencil-condition-linear}). In the flat configuration every
-panel is the plane $\zeta = 0$. At an edge $uv$ the functions $h_u$ and
-$h_v$ agree at $q_u$ and at $q_v$. So by the flat split the family
-$(h_v)$ comes from a motion of the flat configuration
-(\cref{lem:pencil-flat-split}). Over the reals, the points of the plane
-that move with $v$ have the velocities $h_v$ normal to the plane in
-this motion (\cref{sec:main-component-flat}). So for a scalar $t$ the
-configuration $(q, tz)$ is the flat configuration with every panel
-displaced by $t$ times its velocity. The panels of adjacent bodies
-still meet in their hinge, the line through the points of the two
-bodies. Every $t \neq 0$ gives the same rank
-(\cref{lem:pencil-d-rank-scale-shift}), and $t = 0$ gives the flat
-rank. In dimension $d$ each of the $d - 2$ heights comes from such a
-motion, and displaces the panels in its own coordinate.
-
-\emph{The rank depends on a space of heights.} Let $q$ be an admissible
-picture, and let $\mathrm{Aff}(q) \subseteq L(q)$ be the space of the
-globally affine heights, of dimension three
-(\cref{lem:pencil-lifting-space-affine}). Let $z^1, \dots, z^{d-2}$ be
-heights in $L(q)$, and let $W$ be the span of their classes in
-$L(q)/\mathrm{Aff}(q)$. The rank of the configuration $(q, z)$ depends
-only on $q$ and $W$. Indeed, two families of heights with the same $W$
-differ by an invertible matrix and by globally affine heights, and
-neither changes the rank (\cref{lem:pencil-d-rank-scale-shift}). At a
-main picture of a graph satisfying the standing hypotheses, $W$ has
-dimension at most $\min(d - 2, \operatorname{def}_2(G))$.
-
-\emph{Bodies of degree two.} A body of degree two, whose closed
-neighbourhood has three members, imposes no condition on the heights
-(\cref{lem:pencil-three-points}). So the conditions that cut out $L(q)$
-sit at the pencil hubs, on their closed neighbourhoods, which may
-contain bodies of degree two. A body that is not a hub still carries a
-condition of nondegeneracy, on the points of its closed neighbourhood
-(\cref{def:pencil-nondegenerate}). The steps of B at an open ear remove
-bodies of degree two, the interior bodies of the ear.
-
-\emph{A planar-rigid set acts as one body.} Contraction at a
-planar-rigid set $W$ assumes the claim only at the contraction, in which
-$W$ is one body (\cref{cor:pencil-x0-contract-rigid}). Both deficiencies
-of $G[W]$ vanish, so its general configuration attains by the case of
-equal deficiencies. The points of a closed neighbourhood lie in the panel
-of its body. Likewise, over a main picture the points of $W$ lie in one
-plane, which is the panel of each body of $W$
-(\cref{rem:pencil-x0-flatness}). The additive cores that the coverage
-finds when there is no planar-rigid set are rigid, but not planar-rigid
-(\cref{thm:pencil-x0-theorem-s}). In C, let $W_0$ be the minimal
-planar-rigid set and $x$ the body of degree two of
-\cref{lem:pencil-d-good-ear}. The rest $X = W_0 \setminus \{x\}$ has
-planar deficiency one. At a general nondegenerate realization in
-dimension three, every lift of the realization restricted to $G[X]$ is
-trivial: one linear form on $K^4$ gives it at every body, as at a single
-body (\cref{lem:pencil-d-ear-free}).
-
-\emph{Room in larger dimensions.} Let $d \ge 4$, and let $G$ satisfy the
-standing hypotheses and fail the first five cases of the coverage. Let
-every chain of $G$ have at most $\ell$ interior bodies, where $3(\ell +
-1) \le D$. A count of the edges along the chains then applies
-(\cref{lem:pencil-d-chain-count}). With it, a chain with at least two
-interior bodies gives a core (\cref{lem:pencil-d-chain-core}). When
-every chain has one interior body, a core exists if
-$\operatorname{def}_3(G) > 0$
-(\cref{lem:pencil-d-core-positive-deficiency}). Otherwise
-$\operatorname{def}_3(G) = \operatorname{def}_d(G) = 0$, and the
-embedding applies (\cref{thm:pencil-d-chain-or-core}). So the larger
-$D$, the longer the chains that the count settles. The coverage takes
-$\ell = 2$ at $d = 4$, and $\ell = 3$ from $d = 5$ on. At $d = 3$ only
-$\ell = 1$ is allowed. There the coverage uses the steps at chains with
-one or two interior bodies (\cref{thm:pencil-x0-open-ear-one} and
-\cref{thm:pencil-x0-open-ear-two-orbit}). In dimension $d \ge 4$ they
-enter only through the embedding.
 
 \subsection{Extensors through a point}
 \label{sec:pencil-through-point}
@@ -846,7 +521,7 @@ So the reduction plays the role only of the outer induction of KT
 Theorem~4.9 (pp.~666--667), whose two steps, contracting a proper rigid
 subgraph and splitting off at a vertex of degree two, have their
 counterparts in the main-component induction that settles the last case
-(\cref{sec:pencil-roadmap}). The statement the induction proves is the
+(\cref{sec:pencil-theorem-induction}). The statement the induction proves is the
 following.
 
 \begin{definition}[Pencil realization at the deficiency rank]
@@ -1109,8 +784,9 @@ conditions.
 This subsection sketches the idea of \cref{sec:main-component}. The
 pencil realization theorem (\cref{thm:pencil-realization-theorem}) is
 the case $d = 3$ of the conditioned pair in every dimension
-(\cref{cor:pencil-d-conditioned-pair}). The road map
-(\cref{sec:pencil-roadmap}) shows where the idea enters that proof.
+(\cref{cor:pencil-d-conditioned-pair}). \Cref{sec:pencil-theorem-lifting}
+sets out the idea below in dimension three, and
+\cref{sec:pencil-theorem-reduction} shows where it enters that proof.
 
 The idea of \cref{sec:main-component} is to build pencil realizations
 by lifting planar pictures.
@@ -1142,4 +818,5 @@ configuration of the main component has the deficiency rank
 on the number of bodies. A lifted configuration at the deficiency rank
 is an adjacent-distinct pencil realization, in every dimension
 (\cref{lem:pencil-d-config-realization}). Nondegenerate realizations do
-not follow in this way, as the road map explains at $K_{2,3}$.
+not follow in this way, as \cref{sec:pencil-theorem-nondegenerate}
+explains at $K_{2,3}$.

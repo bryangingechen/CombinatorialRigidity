@@ -113,8 +113,9 @@ stays. Its audience clause changes with D4 (the open commit edits it).
   `chapter/pencil-theorem.tex`, placed before `pencil.tex`. It is read from start to finish: the
   theorem in plain words, the preliminaries of D4, examples with figures, the lifting idea, the
   proof in dimension three with its main steps argued and the rest sketched, one section on every
-  dimension, what is classical and what is new, and a guide to the detail chapters. It replaces the
-  road map `sec:pencil-roadmap`, whose content it absorbs or drops. Slices in the work log.
+  dimension, what is classical and what is new, and a guide to the detail chapters. It replaced the
+  road map `sec:pencil-roadmap` in slice 7, its content absorbed or dropped (§5.15). Slices in the
+  work log.
 - **REBUILD** (not open). The three detail chapters rebuilt against PAPER: one order, each idea
   once where the mathematics allows, statements in geometric language, nodes merged, moved or
   dropped under D3, the coined names renamed in the blueprint and in the Lean. Its plan is written
@@ -714,6 +715,72 @@ to it is re-aimed: that is the next commit. Where the text departs from outline 
   rank depends on `q` and the span of the heights' classes modulo `Aff(q)`, of dimension at most
   `min(d − 2, def₂)`); and "nor can C take the place of B in A" (`K₄`). The next commit absorbs or
   drops each, and says which.
+- **No simplification found** (§6).
+
+### 5.15 As done: the road map removed (45a slice 7, second commit, 2026-11-16)
+
+`sec:pencil-roadmap` deleted: 336 source lines of `pencil.tex`, holding one label and no node or
+pin (checked in the block before deleting). Read first: the road map whole, the three
+introductions, `intro.tex`'s passages on the pencil chapters, and sections 1 and 4–9 of the new
+chapter against the road map, paragraph by paragraph; KT Lemma 4.6's proof in the PDF
+(pp. 664–665). No node added or removed, no statement changed, no Lean touched.
+
+- **The ten references, re-aimed.** `pencil-theorem.tex` 2: the opening's sentence that set the
+  road map beside the chapter now says the later chapters carry out the whole proof; *Why pencils*
+  → `-sources`. `pencil.tex` 3: its introduction's sentence announcing the road map goes; the
+  counterparts of KT Theorem 4.9's steps → `-induction`; where the lifting enters the proof →
+  `-lifting` and `-reduction`. `pencil-d.tex` 2: its introduction → the new chapter and
+  `-every-dimension`, its sources → `-sources`; why no chain step at one or two interior bodies
+  from `d = 4` on → `-every-dimension`. `main-component.tex` 1 → `-lifting`, `-induction`,
+  `-reduction`. `intro.tex` 2 (below). **Prose mentions with no label**, four: `pencil.tex`'s "the
+  road map names the classical sources" (→ `-sources`) and "as the road map explains at `K₂,₃`"
+  (→ `-nondegenerate`); `main-component.tex`'s "the road map names their sources" (→ `-sources`);
+  `intro.tex`'s Phase-44 sentence (→ `-sources`). No Lean docstring names the road map, by label
+  or by either prose stem.
+- **The introductions.** Each now points at the new chapter first and says what it gives in full,
+  in which order. `pencil.tex`: the three chapters give the whole proof in another order
+  (dimension three first, the reduction before the induction that settles its last case, then
+  everything in every dimension); this one the definitions, the polarity, the cross-incidences
+  and the reduction's induction. `main-component.tex`: section 4's proposition, whose proof
+  section 6 tells; every step in full, in the polar form, and the lemmas section 7 uses.
+  `pencil-d.tex`: section 8 is the overview; the full proof in every dimension, whose case
+  `d = 3` gives the theorem. `intro.tex`: the new chapter first in the overview and in the list
+  of where the theorem lives; Phase 45's sentence says the chapter replaces the road map and the
+  three chapters are still to be rebuilt. The rest of each introduction is REBUILD's.
+- **Survives as written**: the theorem in every dimension (sections 1, 8); the three parts and how
+  they depend on one another (1, 9); the classical sources and what is new (4, 9); the reduction
+  against KT Theorem 4.9 and Lemmas 6.1–6.2 (5); the steps, the table, the last case, KT's cases
+  against the chain steps and the zero-or-positive split (6); the sparse count against KT Lemmas
+  4.5–4.6 (6); claim (c), `K₂,₃` and the two hubs (7); the dimension's three places, the
+  embedding, the chain count, the lifts and `W₀` (8); the observations on the gap, bodies of
+  degree two, planar-rigid sets and room in larger dimensions (4, 6, 7, 8).
+- **Absorbed, seven** (§5.14's three, and four this check found). (1) A lifted picture displaces
+  the flat picture along a motion → section 4, after the flat rank, "over the reals" kept; the
+  road map's "adjacent panels meet in their hinge" is written "the hinge lies in both panels", as
+  adjacent panels may coincide. (2) The rank depends only on `q` and the span of the heights'
+  classes modulo `Aff(q)`, of dimension at most `min(d − 2, def₂)` → section 8, at a general
+  picture where the road map said a main picture (the same pictures for this bound). (3) "Nor can
+  C take the place of B in A" (`K₄`) → section 7's first paragraph. (4) Whiteley 1982 p. 14,
+  lifting as an infinitesimal motion of the panel structure on the flat projection, which only
+  the road map carried → section 9. (5) "A choice of proof, not one forced by an example" →
+  section 8, *No induction on d*. (6) The count in dimension `d ≥ 4` as in KT's proof of Lemma
+  4.6, where no proper rigid subgraph gives a long chain → section 8 (checked: the proof counts
+  vertices of degree two along maximal chains, (4.6)–(4.7)). (7) W89 Theorem 3.1's p. 84 →
+  section 9.
+- **Dropped on purpose, for the PI.** (a) The framing "in the manner of KT's road map of their own
+  proof (KT §1.1, pp. 649–650)", which described the road map itself; section 1's plan and
+  section 5's account of KT's cases stand in its place. (b) The names Parts A, B and C, and the
+  coined terms used before their definitions; section 9's dictionary translates those the detail
+  chapters keep. (c) The form of `rem:pencil-x0-flatness` at every main picture: section 7 states
+  it at a general picture and cites the remark, which keeps the stronger form. (d) "The conditions
+  that cut out `L(q)` sit at the pencil hubs": sections 4 and 6 say that a closed neighbourhood
+  of three members asks nothing, not the sentence on hubs. (e) "The additive cores found with no
+  planar-rigid set are not planar-rigid": immediate from section 6's hypothesis.
+- **Notes left as history, unedited**: the records of closed phases and their recons
+  (`notes/Phase43-design.md`, `Phase43d.md`, `Phase44.md`, `PencilNatural.md`, `PencilScenes.md`,
+  the `pencil-scenes/` ledgers and refs, whose rows give the road map's line numbers as of Phase
+  44), `BlueprintExposition.md`'s Phase-43d section, ROADMAP §43 and this doc's §2. Reworded as
+  live text: §3's line on PAPER, the work log and ROADMAP §45.
 - **No simplification found** (§6).
 
 ## 6. Simplifications found on the way

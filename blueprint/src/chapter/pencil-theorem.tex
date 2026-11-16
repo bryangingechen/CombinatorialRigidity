@@ -33,9 +33,9 @@ induction of its own. \Cref{sec:pencil-theorem-every-dimension} states
 the theorem in every dimension $d \ge 3$, and says where the dimension
 enters its proof. \Cref{sec:pencil-theorem-sources} says which parts of
 the proof are classical and which are new, and guides the reader
-through the later chapters. The rest of the proof is carried out in
-\cref{sec:pencil}, \cref{sec:main-component} and \cref{sec:pencil-d},
-and \cref{sec:pencil-roadmap} gives a road map of it.
+through the later chapters. These, \cref{sec:pencil},
+\cref{sec:main-component} and \cref{sec:pencil-d}, carry out the whole
+proof.
 
 \subsection{The theorem}
 \label{sec:pencil-theorem-statement}
@@ -267,7 +267,7 @@ frameworks, their polars, are another. A pencil realization with
 adjacent points distinct is both, and in the molecular reading it is the
 framework of a molecule whose bonds at each atom lie in one plane. As
 far as we have found, no earlier source asks for hinges that are coplanar and
-concurrent at once (\cref{sec:pencil-roadmap}).
+concurrent at once (\cref{sec:pencil-theorem-sources}).
 
 \emph{Claim (c).} Claim (c) is the counterpart of a condition in Katoh
 and Tanigawa's induction: the realization of a simple graph must be
@@ -904,6 +904,16 @@ for plates in a plane joined at points~\cite[\S\S 5.1, 5.3]{whiteley1984}.
 He keeps only the motions normal to the plane (p.~288). The kernel in
 the proof, the three dimensions of motions within the plane, is not in
 his account.
+
+Read this way, a lifted picture displaces the flat picture along a
+motion. Let $z \in L(q)$, and let $h \in F(q)$ be the family of its
+panels, which comes from a motion of the flat picture. For a scalar $t$,
+the panels of $(q, tz)$ are the graphs of the functions $t h_v$. So,
+over the reals, $(q, tz)$ is the flat picture with each panel displaced
+by $t$ times its velocity normal to the plane in that motion, and the
+hinge of each edge, the line through the points of its two ends, still
+lies in the panels of both. Every $t \neq 0$ gives the rank of
+$(q, z)$, by the collineation above, and $t = 0$ gives the flat rank.
 
 \emph{The dimension of the lifting space.} The flat rank turns a bound
 on $\dim L(q)$ into a bound on the rank.
@@ -2420,9 +2430,14 @@ has one at its deficiency rank $24$, while no lifted picture of
 $K_{2,3}$ over a picture with $q_x$, $q_y$ and $q_z$ not on a line is
 nondegenerate (\cref{lem:pencil-x0-two-hubs-obstruction}). So the lifted
 pictures of \cref{rprop:pencil-theorem-lifting} do not give claim~(c),
-and it has an induction of its own, on the number of bodies. This
-subsection says what the conditions ask, describes the nondegenerate
-realizations by a polynomial parametrization, and then gives the
+and it has an induction of its own, on the number of bodies. Nor can
+that induction take the place of the lifted pictures in the reduction,
+as it concerns only the graphs that have a nondegenerate realization.
+$K_4$ is simple and two-edge-connected and has none, and the reduction
+needs a realization of it at its deficiency rank with adjacent points
+distinct, which its flat picture gives
+(\cref{sec:pencil-theorem-lifting}). This subsection says what the
+conditions ask, describes the nondegenerate realizations by a polynomial parametrization, and then gives the
 induction step by step. Throughout, $K$ is infinite and $G$ is simple.
 
 \emph{What the conditions ask.} Condition~(i) makes the hinge of each
@@ -3082,8 +3097,14 @@ $\dim L(q) = 3 + \operatorname{def}_2(G)$, a statement about the plane
 alone (\cref{rthm:pencil-theorem-lifting-dim}). So the flat lifted
 picture falls short of the deficiency rank in dimension $d$ by
 $\operatorname{def}_2(G) - \operatorname{def}_d(G)$, and the heights
-must make up this gap. The second part of the proof shows that they do:
-if $G$ is a simple connected graph whose bodies all have degree at least
+must make up this gap. Only the span of their classes in
+$L(q)/\mathrm{Aff}(q)$ matters. Two tuples of heights whose classes
+span the same subspace differ by an invertible matrix and by globally
+affine heights, and neither changes the rank
+(\cref{lem:pencil-d-rank-scale-shift}). So the rank depends only on $q$
+and that span, which at a general picture has dimension at most
+$\min(d - 2, \operatorname{def}_2(G))$. The second part of the proof
+shows that general heights make up the gap: if $G$ is a simple connected graph whose bodies all have degree at least
 two, the general lifted picture of $G$ has the deficiency rank in
 dimension $d$ (\cref{thm:pencil-d-coverage}). This is
 \cref{rprop:pencil-theorem-lifting} in dimension $d$, and we say that
@@ -3187,8 +3208,10 @@ dimension at least two, but from $d = 5$ on two three-dimensional
 subspaces of $K^{d+1}$ can meet only in zero
 (\cref{sec:pencil-d-chains}).
 
-A count of edges takes their place. Let $G$ be a simple connected graph
-whose bodies all have degree at least two, with $G - v$ connected for
+A count of edges takes their place. It counts along the chains, as
+Katoh and Tanigawa's proof of their Lemma~4.6 does, where the absence of
+a proper rigid subgraph gives a long chain (KT pp.~664--665). Let $G$
+be a simple connected graph whose bodies all have degree at least two, with $G - v$ connected for
 every body $v$, some body of degree other than two, and no planar-rigid
 set. Let every chain of $G$ whose ends have degree at least three have
 at most $\ell$ interior bodies, where $3(\ell + 1) \le D$. These chains,
@@ -3364,7 +3387,8 @@ no lift is taken, and \cref{sec:pencil-theorem-nondegenerate} used of
 $W_0$ only that removing $x$ does not raise the deficiency.
 
 \emph{No induction on $d$.} None of the three parts is an induction on
-$d$. Within each part the dimension is fixed, and in the second all
+$d$. This is a choice of proof, not one forced by an example. Within
+each part the dimension is fixed, and in the second all
 $d - 2$ heights are chosen together. Dimension three enters dimension
 $d$ in two places. The second part embeds it where
 $\operatorname{def}_3(G) = \operatorname{def}_d(G)$, and the third lifts
@@ -3438,8 +3462,10 @@ plates and bars in the plane~\cite[Proposition~4.1]{whiteley1984}. It
 grew out of his kinematic proof of Maxwell's theorem on projected
 polyhedra~\cite{whiteley1982}, which uses the projective theory of Crapo
 and Whiteley~\cite{crapoWhiteley1982} and concerns oriented polyhedra.
-For $S_G$, with the two bars between the plates of adjacent bodies read
-as one pin, the framework is the planar framework of $q$
+That proof begins by observing that lifting a plane picture to a
+polyhedral scene is an infinitesimal motion of the panel structure on
+the flat projection (p.~14). For $S_G$, with the two bars between the
+plates of adjacent bodies read as one pin, the framework is the planar framework of $q$
 (\cref{lem:pencil-lifting-planes-motions} and the paragraph after it).
 It is pin-collinear in the sense of Jackson and
 Jord\'an~\cite[p.~259]{jacksonJordan2008pin}. The description of the
@@ -3468,7 +3494,7 @@ plane, although not every motion arises
 $\dim L(q) = 3 + \operatorname{def}_2(G)$
 (\cref{rthm:pencil-theorem-lifting-dim}). When the incidences of $S_G$
 are independent at a general picture, Whiteley's picture matroid gives
-this dimension~\cite[Theorem~3.1]{whiteley1989}. In general it follows,
+this dimension~\cite[Theorem~3.1, p.~84]{whiteley1989}. In general it follows,
 over the reals, from the theorem of Jackson and
 Jord\'an~\cite[Theorem~7.1]{jacksonJordan2006pin}, through Whiteley's
 correspondence. It also follows over the reals from Whiteley's count

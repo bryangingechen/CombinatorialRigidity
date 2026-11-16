@@ -74,15 +74,16 @@ When $G$ is the graph of the atoms and bonds of a molecule, $G^2$ is the
 graph of its bar-joint model. Jackson and Jord\'an derive from the formula
 Jacobs' conjecture on the independence of squares of graphs. A later
 chapter proves this conjecture and their degree-one rank formula
-(\cref{sec:jacobs}). Two
-later chapters (\cref{sec:pencil}, \cref{sec:main-component}) give a
-strengthening of Katoh--Tanigawa's Theorem~5.6 in dimension three that
-appears to be new, the pencil realization theorem, which this project
-posed and proved. Its realizations ask in addition that the hinges at each
-body pass through a common point of the body's panel. The last chapter
-(\cref{sec:pencil-d}) proves it in every dimension $d \ge 3$, the case
-$d = 3$ included. A road map of the proof, across the three chapters,
-opens the first of them (\cref{sec:pencil-roadmap}).
+(\cref{sec:jacobs}). A later
+chapter (\cref{sec:pencil-theorem}) states a strengthening of
+Katoh--Tanigawa's Theorem~5.6 in dimension three that appears to be new,
+the pencil realization theorem, which this project posed and proved, and
+tells its proof from start to finish for a reader from rigidity theory.
+Its realizations ask in addition that the hinges at each body pass
+through a common point of the body's panel. The three chapters after it
+give the proof in full: two in dimension three (\cref{sec:pencil},
+\cref{sec:main-component}), and the last (\cref{sec:pencil-d}) in every
+dimension $d \ge 3$, the case $d = 3$ included.
 
 \subsection*{Organization of the blueprint}
 
@@ -378,8 +379,8 @@ navigation bar, shows how the statements depend on each other. A node has
 a green border when its statement is formalized, and a green interior
 when its proof is; the graph's legend explains the other markings.
 Every node of the graph is green, from Laman's theorem to the pencil
-realization theorem in every dimension (\cref{sec:pencil},
-\cref{sec:main-component}, \cref{sec:pencil-d}): each definition and
+realization theorem in every dimension (\cref{sec:pencil-theorem},
+\cref{sec:pencil}, \cref{sec:main-component}, \cref{sec:pencil-d}): each definition and
 result the chapters state as a node is formalized.
 Phase~41 ended a review of the chapters against the Lean, which corrected
 the statements that claimed more or less than their Lean declarations
@@ -393,16 +394,19 @@ after \cref{thm:pencil-d-generic} notes the earlier route in dimension
 three. The reduction runs on structural cases (\cref{thm:pencil-reduction}),
 and the two cases of the three-dimensional case analysis that the proof
 does not need are gone: where no other step applies,
-\cref{thm:pencil-x0-theorem-s} finds a rigid set to contract. A road map of the proof opens
-\cref{sec:pencil} (\cref{sec:pencil-roadmap}), and a remark shows why the
-nondegenerate claim is not proved through the main component
-(\cref{rem:pencil-x0-flatness}). The two statements of phase~39 are gone,
-as special cases of the theorem's claims that no proof used.
-Phase~44 set the proof against its sources in scene analysis: the three
-chapters cite them, and the road map says which parts of the proof are
-classical and which are new.
+\cref{thm:pencil-x0-theorem-s} finds a rigid set to contract. A remark
+shows why the nondegenerate claim is not proved through the main
+component (\cref{rem:pencil-x0-flatness}). The two statements of
+phase~39 are gone, as special cases of the theorem's claims that no
+proof used.
+Phase~44 set the proof against its sources in scene analysis: the
+chapters cite them, and \cref{sec:pencil-theorem-sources} says which
+parts of the proof are classical and which are new.
 Phase~45, in progress, rewrites the account of that proof for a reader
-from rigidity theory; it has not yet changed the chapters.
+from rigidity theory. Its new chapter (\cref{sec:pencil-theorem}) tells
+the proof from start to finish, in place of the road map of the proof
+that phase~43 wrote; the three chapters after it are still to be
+rebuilt against it.
 From phase~6 on, the graph is written forward: a chapter's nodes and
 their edges come first, and the statement and proof sketch of a node not
 yet formalized are the plan for its Lean declaration. So the graph is

@@ -1,14 +1,15 @@
 # Phase 45a — PAPER: the pencil theorem in one readable chapter (work log)
 
 **Status:** in progress, opened 2026-11-15 with the PI, the first sub-phase of Phase 45
-(PENCIL-READ). Slices 1–6 of 8 and slice 7's first commit have landed: the new chapter
-`pencil-theorem.tex` has all nine sections of the outline. Next: slice 7's second commit, the road
-map removed and its references re-aimed. Plan, the PI's words and the outline:
+(PENCIL-READ). Slices 1–7 of 8 have landed: the new chapter `pencil-theorem.tex` has all nine
+sections of the outline, and the road map is gone, its references re-aimed. Next: slice 8, the
+close of 45a, a stop with the PI. Plan, the PI's words and the outline:
 `notes/Phase45-design.md`.
 
 ## Current state
 
-**Next concrete step: slice 7's second commit, the road map's removal (Hand-off).**
+**Next concrete step: slice 8, the close, beginning with two cold reads of the whole chapter
+(Hand-off).**
 `blueprint/src/chapter/pencil-theorem.tex` (`sec:pencil-theorem`, before `pencil.tex`) has nine
 sections. Slice 3 landed the theorem, the preliminaries and the examples, with
 `thm:pencil-realization-theorem` moved there, pins and `\uses` unchanged (design doc §5.5). Slice 4
@@ -32,8 +33,10 @@ and the symbols and translations across sections are recorded for the PI
 (`notes/pencil-read/sections-5-8.md`; §5.13). Slice 7's first commit landed outline 9,
 `sec:pencil-theorem-sources`: what is classical and whose, what is new as far as found, a table of
 where each part is proved at `d = 3` and in every dimension, and a dictionary of the later
-chapters' terms (§5.14). The road map `sec:pencil-roadmap` still stands, its ten references
-unchanged. No node was added.
+chapters' terms (§5.14). Its second removed the road map `sec:pencil-roadmap`, re-aimed its ten
+references and four prose mentions to sections of the new chapter, pointed the three chapters'
+introductions and `intro.tex` at it, and absorbed seven of the road map's points into sections
+4, 7, 8 and 9, dropping five on purpose (§5.15). No node was added or removed.
 
 ## Architectural choices made up front
 
@@ -43,8 +46,8 @@ unchanged. No node was added.
   earlier chapters. Dimension three carries the story (D2).
 - **The writer does not test its own text.** Cold reads do (design doc §4), by fresh agents given
   the rendered text and the reader's brief only. Their reports are banked in `notes/pencil-read/`.
-- **The road map is replaced, not kept beside the new chapter.** `sec:pencil-roadmap` goes in the
-  slice that completes the chapter; until then the new chapter is built beside it.
+- **The road map is replaced, not kept beside the new chapter.** `sec:pencil-roadmap` went in
+  slice 7, once the chapter was complete (design doc §5.15).
 - **Every figure comes from a committed script**, and both builds render it.
 - **The static gates hold per commit**: `blueprint/lint.sh`, and `blueprint/verify.sh` on any
   commit that touches a label, a pin or an edge.
@@ -65,11 +68,11 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
 - [x] **6. Nondegenerate realizations and every dimension** (outline 7–8; 2026-11-16): §5.11,
   §5.12. A cold read of 5–8, its findings fixed or recorded (§5.13;
   `notes/pencil-read/sections-5-8.md`).
-- [ ] **7. Classical and new, and the guide to the details** (outline 9). The road map
+- [x] **7. Classical and new, and the guide to the details** (outline 9; 2026-11-16). The road map
   `sec:pencil-roadmap` removed, every reference to it re-aimed, and the three chapters'
   introductions and `intro.tex`'s reader path pointed at the new chapter.
-  *First commit (2026-11-16)*: outline 9 (§5.14). *Not yet delivered*: the road map's removal,
-  the re-aiming, the introductions and the reader path (the second commit, Hand-off).
+  Two commits: outline 9 (§5.14); the removal, the re-aiming, the introductions and the reader
+  path, with §5.14's three road-map points absorbed and four more found (§5.15).
 - [ ] **8. The close of 45a (a stop).** Two cold reads of the whole chapter by readers that saw no
   draft; their findings fixed or recorded. The chapter and the reports to the PI, with §6's list.
   REBUILD is scoped with the PI from them.
@@ -81,7 +84,7 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
   were not read in slice 2; a recon has since read them for the outline (design doc §5.4), bar
   the steps at `d ≥ 4`. Each later slice still reads its sources whole before it writes.
 - **For the PI at the next stop:** design doc §5.5–§5.14, the departures of sections 1–9 from the
-  outline; S5 and S6 (§6); whether section 4 says that the restriction to lifted pictures loses
+  outline, and §5.15's five road-map points dropped on purpose; S5 and S6 (§6); whether section 4 says that the restriction to lifted pictures loses
   nothing (`notes/pencil-read/sections-1-4.md` R2); the symbols overloaded across sections and
   the translations to the detail chapters' notation made in place (`sections-5-8.md` F11, F12);
   the new question on §7's list; and whether the chapter credits the 2026-07-23 discussion with
@@ -89,15 +92,14 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
 
 ## Hand-off / next phase
 
-The next step is slice 7's second commit: the road map `sec:pencil-roadmap` removed and every
-reference to it re-aimed (ten at this commit, re-counted: two each in `intro.tex`, `pencil-d.tex`
-and the new chapter, three in `pencil.tex`, one in `main-component.tex`; no Lean docstring names
-it), each to the section of the new chapter that now holds what it pointed at, and the three
-chapters' introductions and `intro.tex`'s reader path pointed at the new chapter. It reads first the road map, the three introductions and
-`intro.tex`'s reader path, and decides the three road-map points the new chapter lacks (design doc
-§5.14, last item): absorb or drop each, and say which. Moving the in-place translations of sections
-6–8 into section 9's dictionary waits for the PI (`notes/pencil-read/sections-5-8.md` F12). Then
-slice 8, the close. Rate the second commit for Opus.
+The next step is slice 8, the close of 45a, a stop. Its first commit: two cold reads of the whole
+chapter by fresh readers that saw no draft (design doc §4), each given the stripped source
+(`notes/pencil-read/reader_copy.py`), the figures as images and D4's brief only, banked verbatim
+with their merge in `notes/pencil-read/`. Then their findings, each mathematical one checked
+against the sources first, fixed or recorded, as for sections 1–4 and 5–8. Then the stop: the
+chapter and the reports to the PI, with §6's list and the items under *Blockers*; REBUILD is
+scoped with the PI from them. Moving the in-place translations of sections 6–8 into section 9's
+dictionary waits for the PI (`notes/pencil-read/sections-5-8.md` F12). Rate the fixes for Opus.
 
 Re-flagged from slice 2's item, not delivered: "the three chapters read whole". What was read is
 in design doc §5's first paragraph. Slice 4 read its list (the flat split and flat rank, the
@@ -112,6 +114,12 @@ not into the text silently.
 
 ## Decisions made during this phase
 
+- **Slice 7, second commit (the road map removed).** Checked paragraph by paragraph against
+  sections 1–9 before the deletion. Absorbed: §5.14's three points, and four the check found (a
+  page of Whiteley 1982, a qualification on "no induction on `d`", KT Lemma 4.6's proof for the
+  count at `d ≥ 4`, a page of W89); five dropped on purpose, for the PI. Each introduction points
+  at the new chapter first and says what it gives in full, the rest left to REBUILD. Closed
+  phases' notes that name the road map stay as history (design doc §5.15).
 - **Slice 7, first commit (outline 9, section 9).** Split from the road map's removal by the
   coordinator's scope pin. The account is the road map's, regrouped by source, every attribution
   one the blueprint already carries (Phase 44, slices 3–6) and each of Phase 44's qualifications

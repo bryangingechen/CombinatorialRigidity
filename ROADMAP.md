@@ -190,7 +190,7 @@ to `<path>` here (with Lean sources rehomed under `CombinatorialRigidity/`).
 | ⋮ Cleanup round (ARREARS: what HOMES left) | the blueprint's dependency-graph debt, the friction log's archive sweep, the splits of four molecular files past the size cap, and `RecordsLinks` moved to `Graph` with its link hypotheses restated (Lean, blueprint edges and notes; no main result's statement) | ✓ Complete — the blueprint's missing dependency edges 16 to 0, the four files split, the link hypotheses in `RecordsLinks` terms (three weakened at the PI's word), no main result's statement changed (see `notes/Phase42-arrears.md`; round manual: `CLEANUP.md`) |
 | 43. A simpler pencil proof (post-program) — PENCIL-NATURAL | the pencil proof's route in `Molecular/Molecule/Pencil/` and its three chapters, no main result's statement (sub-lettered, 43a–43d) | ✓ Complete — one shape of proof in every dimension, the reduction on structural cases and a road map of the proof, no main result's statement changed (see `notes/Phase43d.md`; plan `notes/Phase43-design.md`) |
 | 44. The pencil proof against its sources (post-program) — PENCIL-SCENES | the exposition and citations of the three pencil chapters; in `Molecular/Molecule/Pencil/`, one rename, docstrings and the flat split in every dimension; no main result's statement | ✓ Complete — each classical piece of the three pencil chapters cites its source, the road map says what is classical and what is new, and the flat split is proved in every dimension; no main result's statement changed (see `notes/Phase44.md`; plan `notes/PencilScenes.md`) |
-| 45. The pencil proof made readable (post-program) — PENCIL-READ | the exposition of the pencil proof: one new chapter read start to finish, then the three pencil chapters rebuilt against it (sub-lettered, 45a open); no main result's statement | ◐ In progress — 45a, the new chapter, is open (see `notes/Phase45a.md`; plan `notes/Phase45-design.md`) |
+| 45. The pencil proof made readable (post-program) — PENCIL-READ | the exposition of the pencil proof: one new chapter read start to finish, then the three pencil chapters rebuilt against it (sub-lettered, 45a open); no main result's statement | ◐ In progress — 45a, the new chapter, is written; its close, a stop with the PI, is next (see `notes/Phase45a.md`; plan `notes/Phase45-design.md`) |
 
 The Status table is a **thin index**: each cell is a status marker plus
 at most one short scope clause and a `(see notes/PhaseN.md)` pointer —
@@ -1448,9 +1448,12 @@ A cold read of sections 5–8 found nothing false, one gap in a justification an
 without its hypothesis; its findings are fixed or recorded (`notes/pencil-read/sections-5-8.md`,
 §5.13). Slice 7's first commit landed the ninth section: what is classical and whose, what is
 new as far as we have found, where each part is proved in dimension three and in every dimension,
-and a dictionary of the later chapters' terms (§5.14). **Next:** the road map removed, its
-references re-aimed, and the three chapters' introductions and the blueprint's introduction
-pointed at the new chapter. Detail → `notes/Phase45a.md` + `notes/Phase45-design.md`.
+and a dictionary of the later chapters' terms (§5.14). Its second removed the road map,
+re-aimed its references, pointed the three chapters' introductions and the blueprint's
+introduction at the new chapter, and carried the road map's points the chapter lacked into it, or
+recorded them as dropped (§5.15). **Next:** 45a's close, a stop: two cold reads of the whole
+chapter, their findings fixed or recorded, then the chapter and the reports to the PI. Detail →
+`notes/Phase45a.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 
