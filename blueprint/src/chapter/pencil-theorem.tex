@@ -31,7 +31,9 @@ sets out the induction that proves it.
 \Cref{sec:pencil-theorem-nondegenerate} proves the third claim by an
 induction of its own. \Cref{sec:pencil-theorem-every-dimension} states
 the theorem in every dimension $d \ge 3$, and says where the dimension
-enters its proof. The rest of the proof is carried out in
+enters its proof. \Cref{sec:pencil-theorem-sources} says which parts of
+the proof are classical and which are new, and guides the reader
+through the later chapters. The rest of the proof is carried out in
 \cref{sec:pencil}, \cref{sec:main-component} and \cref{sec:pencil-d},
 and \cref{sec:pencil-roadmap} gives a road map of it.
 
@@ -829,7 +831,8 @@ faces. We keep the name lifting space after the liftings of a picture in
 Whiteley's survey~\cite[\S 8.3]{whiteley1996}. The scenes with all faces
 in one plane are the flat scenes~\cite[Definition~2.3]{whiteley1984}.
 Their heights form $\mathrm{Aff}(q)$, as Whiteley
-notes~\cite[p.~78]{whiteley1989}.
+notes~\cite[p.~78]{whiteley1989}. \Cref{sec:pencil-theorem-sources}
+gives more of the history of these sources.
 
 \emph{The flat picture.} At zero heights every lifted point lies in the
 plane $\zeta = 0$, and so does every hinge. We call $(q, 0)$ the
@@ -3366,3 +3369,336 @@ $d - 2$ heights are chosen together. Dimension three enters dimension
 $d$ in two places. The second part embeds it where
 $\operatorname{def}_3(G) = \operatorname{def}_d(G)$, and the third lifts
 realizations from it.
+
+\subsection{Classical and new; where the details are}
+\label{sec:pencil-theorem-sources}
+
+This subsection says which parts of the proof are classical, and whose,
+and which are new as far as we have found. It then guides the reader
+through the later chapters, which carry out the proof in full, and gives
+a dictionary of their notation.
+
+\emph{From Katoh and Tanigawa.} The theorem strengthens theirs in
+dimension three (\cref{rthm:pencil-theorem-kt}), and several parts of
+the proof follow theirs. Two of the rank facts of
+\cref{sec:pencil-theorem-prelim} are theirs: the rank at a cut edge,
+from the proof of their Lemma~6.1, and the block-triangular bound, their
+eq.~(6.3). The reduction (\cref{sec:pencil-theorem-reduction}) plays the
+role of the induction of their Theorem~4.9 (KT pp.~666--667), and runs
+over every multigraph, not only the minimal ones. It treats a cut as
+the proof of their Lemma~6.1 does, with a move chosen so that the new
+hinge also passes through the points of both ends, and parallel edges
+as their Lemma~6.2 does. In the induction on lifted pictures
+(\cref{sec:pencil-theorem-induction}), the contraction is their
+Lemma~6.3 carried out on lifted pictures. The chain steps, which remove
+the interior bodies of a chain, are the counterparts of their steps at a
+vertex of degree two (KT Lemmas~6.5, 6.8 and~6.10). The count that
+finds bodies of degree two is of the kind by which they find a vertex of
+degree two (KT Lemmas~4.5 and~4.6), with sparsity in place of the
+minimality of their graphs. Their theorem in the plane, the case
+$d = 2$ of their Theorem~5.6, gives the upper bound on the dimension of
+the lifting space (\cref{rthm:pencil-theorem-lifting-dim}). Katoh and
+Tanigawa work over the reals. The earlier chapters prove their theorem
+in every dimension $d \ge 2$ and over every infinite field, following
+their proof.
+
+\emph{Pencils and the polarity.} The name is Crapo and Whiteley's: a
+flat pencil is the family of lines through a point in a
+plane~\cite[\S3.5, p.~67]{crapoWhiteley1982}. The polarity that
+exchanges coplanar and concurrent hinges is classical. Tay and Whiteley
+note it for hinge structures~\cite[p.~33]{tayWhiteley1984}, and observe
+that only in $3$-space does projective duality take a hinge structure to
+a hinge structure (p.~34). This is why the lifted points are read as
+normal vectors from dimension four on
+(\cref{sec:pencil-theorem-every-dimension}). That a correlation keeps
+the motions of a body-hinge framework is Crapo and
+Whiteley's~\cite[\S3.6, p.~68]{crapoWhiteley1982}, and Katoh and
+Tanigawa note that the polarity takes panel-hinge frameworks to
+molecular ones (KT pp.~650 and~671). We have not found the self-duality
+of pencil realizations stated (\cref{lem:pencil-self-dual}). It follows
+a pattern of Whiteley's, whose jointed sheetworks, plane sheets joined
+at points, form a self-polar class~\cite[p.~344]{whiteley1987}. His
+theorem that a sheetwork and its polars have identical static
+properties (Theorem~4.1, p.~345) concerns the statics of sheetworks, not
+of body-hinge frameworks (\cref{sec:pencil-duality}).
+
+\emph{Lifting pictures.} The second part of the proof works in the
+setting of scene analysis (\cref{sec:pencil-theorem-lifting}). Lifting a
+plane figure to a polyhedron goes back to Maxwell: a plane figure has a
+reciprocal figure when it is the projection of a polyhedron with plane
+faces~\cite[p.~258]{maxwell1864reciprocal},
+\cite[pp.~7--8]{maxwell1870}. Over an admissible picture $q$, the
+lifted pictures with heights in $L(q)$ are the scenes over $q$ of the
+incidence structure $S_G$ whose points are the bodies and whose faces
+are the closed neighbourhoods, in the sense of
+Whiteley~\cite[\S\S 2.1--2.2]{whiteley1984} and
+Sugihara~\cite[\S\S 2.2, 3.1]{sugihara1984}. Whiteley's correspondence
+identifies the scenes over a picture with the motions of a framework of
+plates and bars in the plane~\cite[Proposition~4.1]{whiteley1984}. It
+grew out of his kinematic proof of Maxwell's theorem on projected
+polyhedra~\cite{whiteley1982}, which uses the projective theory of Crapo
+and Whiteley~\cite{crapoWhiteley1982} and concerns oriented polyhedra.
+For $S_G$, with the two bars between the plates of adjacent bodies read
+as one pin, the framework is the planar framework of $q$
+(\cref{lem:pencil-lifting-planes-motions} and the paragraph after it).
+It is pin-collinear in the sense of Jackson and
+Jord\'an~\cite[p.~259]{jacksonJordan2008pin}. The description of the
+motions of the flat picture normal to its plane by affine functions is
+Whiteley's, for plates in a plane joined at
+points~\cite[\S\S 5.1, 5.3]{whiteley1984}. The three dimensions of
+motions within the plane, in the flat rank, are not in his account. At
+the partition into single bodies, the lower bound on $\dim L(q)$ is his
+lower bound on the scenes over a picture~\cite[p.~273]{whiteley1984}.
+
+The scenes of $S_G$ give motions where the liftings of the
+Maxwell--Cremona correspondence give stresses. In that correspondence,
+for a plane framework on the graph of a spherical polyhedron, the
+gradients of the faces of a lifting form a drawing of the dual graph,
+and such drawings correspond to the self-stresses of the
+framework~\cite[Proposition~4.1, Theorem~4.3]{crapoWhiteley1994}. The
+faces of $S_G$ are indexed by the bodies of $G$ itself. By the rule of
+the gradient space of scene
+analysis~\cite[p.~479]{huffman1977}, \cite[p.~125]{mackworth1973}, the
+gradients of the panels of a lifted picture therefore form an
+infinitesimal motion of the bar-and-joint framework $(G, q)$ in the
+plane, although not every motion arises
+(\cref{rem:pencil-maxwell-cremona}).
+
+\emph{The dimension of the lifting space.} At a general picture
+$\dim L(q) = 3 + \operatorname{def}_2(G)$
+(\cref{rthm:pencil-theorem-lifting-dim}). When the incidences of $S_G$
+are independent at a general picture, Whiteley's picture matroid gives
+this dimension~\cite[Theorem~3.1]{whiteley1989}. In general it follows,
+over the reals, from the theorem of Jackson and
+Jord\'an~\cite[Theorem~7.1]{jacksonJordan2006pin}, through Whiteley's
+correspondence. It also follows over the reals from Whiteley's count
+and the rank formula of the matroid of such a count, which goes back to
+Edmonds and Rota (we take it from Whiteley's
+survey~\cite[Theorem~A.1.4]{whiteley1996}), given the least value of a
+sum over the partitions of the incidences of $S_G$
+(\cref{rem:pencil-jj-count}). That value follows from published
+theorems, but we have not found it stated. A direct proof of it merges
+parts that share a face, as Berg and Jord\'an do for this
+count~\cite[proof of Theorem~4]{bergJordan2003}, or that share three
+points. We derive the dimension instead from Katoh and Tanigawa's
+theorem in the plane, so that it holds over every infinite field.
+
+\emph{Several heights, and the lifts.} Crapo and Ryan lift a picture by
+all of its locally linear functions at
+once~\cite[\S 8, pp.~52--53]{crapoRyan1986}. When the functions are to
+be linear on each closed neighbourhood, they are the heights in $L(q)$,
+and a lifted picture in dimension $d$, with its $d - 2$ heights, is a
+linear image of their lift (\cref{sec:pencil-d-carrier}). Read as
+planes, the lifted points give Whiteley's polar reading of
+scenes~\cite[\S 5.1, p.~87]{whiteley1989}, an instance of Crapo's
+concurrence geometries~\cite[\S 7]{crapo1984}
+(\cref{sec:main-component-carrier}). The lifts by which claim (c) is
+proved in dimension $d \ge 4$ are scenes in $4$-space over points of
+$3$-space, in Whiteley's extension of scene analysis to higher
+dimensions~\cite[Definition~7.2]{whiteley1984}. His correspondence with
+frameworks does not extend to them (\cref{sec:pencil-d-lift}).
+
+\emph{What is new.} As far as we have found, the following are new. No
+source that we have read asks that the hinges at a body be both
+coplanar and concurrent, so the class of pencil realizations is new, and
+so is the theorem. So are the reduction, an induction over every
+multigraph, although its cases at a cut and at parallel edges follow
+Katoh and Tanigawa; the steps of the induction on lifted pictures and
+its case analysis, although the contraction carries out Katoh and
+Tanigawa's Lemma~6.3; and the induction for claim (c). So is the
+reading of a picture lifted by several heights as a hinge framework with
+a rank. The self-duality of pencil realizations we have not found
+stated. The sources above work over the real numbers. The statements of
+this proof hold over every infinite field.
+
+\emph{Where the details are.} The later chapters prove every step, in a
+different order. \Cref{sec:pencil} gives the definitions, the polarity,
+the cross-incidences and the reduction in dimension three.
+\Cref{sec:main-component} proves the induction on lifted pictures in
+dimension three, and lemmas on nondegenerate realizations.
+\Cref{sec:pencil-d} proves the theorem in every dimension $d \ge 3$.
+Some of what the proof in dimension three uses is proved only there, in
+every dimension: the flat split argued in
+\cref{sec:pencil-theorem-lifting}, and the flat rank in every dimension,
+from which \cref{thm:pencil-flat-rank} is proved; the cases of the
+reduction; several of the estimates on partitions behind the additive
+set; the induction for claim (c); and the comparison of the two forms
+of claims (b) and (c) at $d = 3$ (\cref{lem:pencil-d-rank-agrees-three},
+\cref{lem:pencil-d-nondegenerate-three}). The table gives, for each part
+of this chapter, where its proof is carried out in dimension three and
+in every dimension.
+\begin{center}
+\begin{tabular}{p{4.6cm}p{4.3cm}p{3.9cm}}
+  \raggedright \emph{In this chapter}
+    & \raggedright \emph{Dimension three}
+    & \raggedright \emph{Every dimension} \tabularnewline
+  \hline
+  \raggedright Pencil realizations, nondegeneracy and the theorem
+    (\cref{sec:pencil-theorem-statement})
+    & \raggedright \cref{sec:pencil-realization},
+      \cref{sec:pencil-nondegenerate}
+    & \raggedright \cref{sec:pencil-d-realization},
+      \cref{sec:pencil-d-nondegenerate}; the theorem,
+      \cref{cor:pencil-d-conditioned-pair} \tabularnewline
+  \raggedright The polarity (\cref{sec:pencil-theorem-prelim})
+    & \raggedright \cref{sec:pencil-duality}
+    & \raggedright the opening of \cref{sec:pencil-d} \tabularnewline
+  \raggedright The examples (\cref{sec:pencil-theorem-examples})
+    & \raggedright \cref{sec:pencil-cycle}, \cref{sec:pencil-extension},
+      \cref{sec:pencil-reduction}; $K_{2,3}$ in
+      \cref{sec:main-component-statements}
+    & \raggedright the cross-incidences,
+      \cref{lem:pencil-d-two-pencil-extension} \tabularnewline
+  \raggedright Lifted pictures, the lifting space, one lifted picture
+    suffices (\cref{sec:pencil-theorem-lifting})
+    & \raggedright \cref{sec:main-component-carrier}
+    & \raggedright \cref{sec:pencil-d-carrier} \tabularnewline
+  \raggedright The flat rank
+    & \raggedright \cref{sec:main-component-flat}
+    & \raggedright \cref{sec:pencil-d-flat}, with the flat split
+      \tabularnewline
+  \raggedright The dimension of the lifting space
+    & \raggedright \cref{sec:main-component-jj}
+    & \raggedright unchanged (\cref{sec:pencil-d-induction})
+      \tabularnewline
+  \raggedright The reduction (\cref{sec:pencil-theorem-reduction})
+    & \raggedright the induction, \cref{sec:pencil-reduction}; its
+      cases, \cref{sec:pencil-d-reduction}
+    & \raggedright \cref{sec:pencil-d-reduction} \tabularnewline
+  \raggedright Equal deficiencies, a cut vertex, a chain of bridges
+    (\cref{sec:pencil-theorem-induction})
+    & \raggedright \cref{sec:main-component-jj},
+      \cref{sec:main-component-cut}
+    & \raggedright \cref{sec:pencil-d-flat}, \cref{sec:pencil-d-cut}
+      \tabularnewline
+  \raggedright The contraction (sketched)
+    & \raggedright \cref{sec:main-component-contract}
+    & \raggedright \cref{sec:pencil-d-contract} \tabularnewline
+  \raggedright A cycle, and a chain with at least five interior bodies
+    & \raggedright \cref{sec:main-component-chain}
+    & \raggedright \cref{sec:pencil-d-long} \tabularnewline
+  \raggedright Chains with three or four interior bodies (sketched)
+    & \raggedright \cref{sec:main-component-short}
+    & \raggedright \cref{sec:pencil-d-short} \tabularnewline
+  \raggedright Chains with one or two interior bodies (sketched)
+    & \raggedright \cref{sec:main-component-orbit}
+    & \raggedright not proved; the embedding of dimension three and a
+      count of edges take their place, \cref{sec:pencil-d-stable},
+      \cref{sec:pencil-d-chains} \tabularnewline
+  \raggedright The case analysis, and the additive set (sketched)
+    & \raggedright \cref{sec:main-component-coverage}, with
+      \cref{sec:main-component-sparse} and
+      \cref{sec:pencil-d-deficiency}
+    & \raggedright \cref{sec:pencil-d-coverage},
+      \cref{sec:pencil-d-deficiency}, \cref{sec:pencil-d-chains}
+      \tabularnewline
+  \raggedright Claim (c) (\cref{sec:pencil-theorem-nondegenerate})
+    & \raggedright \cref{sec:main-component-statements}; the induction,
+      \cref{sec:pencil-d-lift} and \cref{sec:pencil-d-generic} at
+      $d = 3$
+    & \raggedright \cref{sec:pencil-d-nondegenerate},
+      \cref{sec:pencil-d-lift}, \cref{sec:pencil-d-generic}
+      \tabularnewline
+  \raggedright The deficiency stops changing
+    (\cref{sec:pencil-theorem-every-dimension})
+    & \raggedright not needed
+    & \raggedright \cref{sec:pencil-d-stable} \tabularnewline
+\end{tabular}
+\end{center}
+Of the proof in dimension three, this chapter sketches the parts so
+marked, with their key steps, and also the lemma that one lifted
+picture suffices and the structure lemma of claim (c)
+(\cref{rlem:pencil-theorem-good-ear}). It argues the other steps in
+full, from the facts recalled in \cref{sec:pencil-theorem-prelim}.
+\Cref{sec:pencil-theorem-every-dimension} is an overview of the proof
+in dimension $d$.
+
+\emph{How the parts depend on one another.} The reduction uses the
+induction on lifted pictures only at the simple two-edge-connected
+graphs on at least three bodies (\cref{lem:pencil-d-distinct-statement}).
+The induction for claim (c) uses the conclusion of the induction on
+lifted pictures only at graphs without a planar-rigid set. It also uses
+lemmas proved beside that induction that are not its steps: the dimension of the lifting space, the estimates on
+partitions, and lemmas of \cref{sec:main-component-statements}. Neither
+induction uses the reduction, and the induction on lifted pictures uses
+nothing of claim (c).
+
+\emph{The two forms in the later chapters.} In dimension three this
+chapter reads the lifted point $p_v$ as the point of $v$, and computes
+with the lines through the lifted points. \Cref{sec:main-component} and
+\cref{sec:pencil-d} work in the polar form throughout, $d = 3$ included.
+There a lifted picture is a \emph{configuration}, its lifted point $p_v$
+is the normal vector of the panel of $v$, and the hinge of an edge $uv$
+is the line where the planes $p_u^{\perp}$ and $p_v^{\perp}$ meet
+(\cref{def:pencil-x0-attains}). The two ranks agree
+(\cref{lem:pencil-config-point-join-rank}), so a statement about the
+rank of a lifted picture reads the same in both forms.
+\Cref{sec:pencil-d} writes the normal vector as $b_v$, and the plane
+polar to the flat of $v$ as $\Pi_v$, as
+\cref{sec:pencil-theorem-every-dimension} does. For claim (c) it writes
+a nondegenerate realization in dimension three as $(b^0, \Pi^0)$.
+Through the polarity, $b^0_v$ is the point $p_v$ of this chapter and
+$\Pi^0_v$ its panel $\pi_v$ (\cref{lem:pencil-d-nondegenerate-three}).
+The lemmas of \cref{sec:main-component-statements} use points and the
+normal vectors of panels, as \cref{sec:pencil-theorem-nondegenerate}
+does. \Cref{sec:pencil} writes the point of $v$ as $q_v$ and its panel
+as $n_v^{\perp}$, so that its $q$ is not a picture, and states some
+results at the grade $k = d - 1$, in $K^{k+2}$. The terms of the later
+chapters that differ from ours are these.
+\begin{center}
+\begin{tabular}{p{6.0cm}p{6.8cm}}
+  \raggedright \emph{In this chapter}
+    & \raggedright \emph{In the later chapters} \tabularnewline
+  \hline
+  \raggedright claims (a)--(c) together; claim (c)
+    & \raggedright the conditioned pair
+      (\cref{def:pencil-conditioned-pair}); the generic conjunct
+      \tabularnewline
+  \raggedright a pencil realization at the deficiency rank with adjacent
+    points distinct
+    & \raggedright an adjacent-distinct pencil realization
+      (\cref{def:pencil-distinct-motive}) \tabularnewline
+  \raggedright a nondegenerate pencil realization at the deficiency rank
+    & \raggedright a generic pencil realization
+      (\cref{def:pencil-generic-motive}) \tabularnewline
+  \raggedright $G$ has a nondegenerate pencil realization
+    & \raggedright $G$ is nondegeneracy-feasible
+      (\cref{def:pencil-nondegenerate}) \tabularnewline
+  \raggedright a body of degree at least three
+    & \raggedright a pencil hub \tabularnewline
+  \raggedright $\operatorname{def}_3(G)$; the deficiency rank
+    & \raggedright $\operatorname{def}(\tilde G)$; the target
+      $\operatorname{tgt}(G)$ \tabularnewline
+  \raggedright a lifted picture; the flat picture
+    & \raggedright a configuration; the flat configuration
+      \tabularnewline
+  \raggedright a simple connected graph whose bodies all have degree at
+    least two
+    & \raggedright a graph satisfying the standing hypotheses
+      (\cref{def:pencil-x0-standing}) \tabularnewline
+  \raggedright the proposition holds at $G$
+    & \raggedright the general configuration of $G$ attains
+      (\cref{def:pencil-x0-attains}, \cref{def:pencil-d-x0-attains})
+      \tabularnewline
+  \raggedright an admissible picture with
+    $\dim L(q) = 3 + \operatorname{def}_2(G)$
+    & \raggedright a main picture, one at which $\dim L(q)$ is least
+      (\cref{def:pencil-main-picture}) \tabularnewline
+  \raggedright a chain; the chain bound
+    & \raggedright an open ear (\cref{def:open-ear}); the inequality
+      $(\star)$ of \cref{sec:main-component} \tabularnewline
+  \raggedright a chain row of the table applies
+    & \raggedright the chain is usable
+      (\cref{def:pencil-x0-usable-chain}) \tabularnewline
+  \raggedright an additive set; the case analysis
+    & \raggedright an additive core; the structural coverage, or the
+      coverage (\cref{thm:pencil-x0-coverage}) \tabularnewline
+  \raggedright $s(X)$, the planar value of the partition of $G[X]$ into
+    single bodies
+    & \raggedright the singleton value $s(X) = s_3(X)$ \tabularnewline
+  \raggedright a general nondegenerate realization has the deficiency
+    rank
+    & \raggedright at $d = 3$, equivalently, a general lift attains
+      (\cref{def:pencil-d-lift-attains}) \tabularnewline
+\end{tabular}
+\end{center}

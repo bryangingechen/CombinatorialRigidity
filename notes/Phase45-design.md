@@ -679,6 +679,43 @@ For the PI at the next stop, beside §5.5–§5.12: the symbols overloaded acros
 translations to the detail chapters' notation that sections 6–8 still make in place
 (`sections-5-8.md` F11, F12; outline 9's guide is where the translations would go); S6 (§6).
 
+### 5.14 As written: section 9 (45a slice 7, first commit, 2026-11-16)
+
+`sec:pencil-theorem-sources`, no figure, two tables. Read first: the road map whole; Phase 44's
+account (`notes/PencilScenes.md`, `notes/Phase44.md`, ROADMAP §44, `notes/pencil-scenes/lineage.md`
+Q3); the passages of the three chapters that carry the sources (`main-component.tex`'s carrier, flat
+rank, dimension and two remarks; `pencil.tex`'s pencil realizations and polarity; `pencil-d.tex`'s
+carrier, flat rank and lifts); sections 1–8 for their attributions and pointers. KT Theorem 4.9
+read in the PDF (pp. 666–667). By the coordinator's scope pin the road map stays and no reference
+to it is re-aimed: that is the next commit. Where the text departs from outline 9, for the PI:
+
+- **The account is the road map's, regrouped by source**: Katoh and Tanigawa; pencils and the
+  polarity; lifting pictures; the dimension of the lifting space; several heights and the lifts;
+  what is new. Every attribution is one the blueprint already carries, checked in Phase 44 or by
+  slices 3–6; no new page or section pointer but KT Theorem 4.9's. Phase 44's qualifications are
+  carried: oriented polyhedra (Whiteley 1982), normal motions only (Whiteley 1984 §5.1), "not
+  found stated" (the self-duality, the count's least value), over the reals, the correspondence not
+  extending to the lifts, and "as far as we have found" on what is new.
+- **Added beyond the road map**: the Katoh–Tanigawa paragraph gathers what sections 2, 5 and 6
+  attribute (two rank facts; Lemmas 4.5–4.6, 6.1–6.3, 6.5, 6.8, 6.10; Theorem 4.9, from the road
+  map); one paragraph on `rem:pencil-maxwell-cremona`, Phase 44's addition; Edmonds and Rota for the
+  second derivation, as `rem:pencil-jj-count` has them.
+- **The guide is a table with two columns of places**, dimension three and every dimension, so
+  that B4 (a path through the proof at `d = 3`) has its answer: the text names what the `d = 3`
+  proof takes from `pencil-d.tex` (§5.3's F1 list) and marks the steps the chapter sketches.
+- **The dictionary** (`sections-5-8.md` F12): a paragraph on the two forms and each chapter's
+  symbols, and a table of fifteen terms. The in-place translations of sections 6–8 stay (PI).
+- **The road map's paragraph on how the parts depend on one another** is absorbed here.
+- **Pointers**: the chapter's opening names section 9, and section 4's paragraph on scene analysis
+  points at it.
+- **For the next commit**, the writer's check of the road map against sections 1–9, not
+  exhaustive: three of its points are not in the new chapter. The second observation (a lifted
+  picture `(q, tz)` displaces the flat picture along a motion); the third in dimension `d` (the
+  rank depends on `q` and the span of the heights' classes modulo `Aff(q)`, of dimension at most
+  `min(d − 2, def₂)`); and "nor can C take the place of B in A" (`K₄`). The next commit absorbs or
+  drops each, and says which.
+- **No simplification found** (§6).
+
 ## 6. Simplifications found on the way
 
 Each entry: what, where, how sure, and whether the PI has seen it. Reported at the next stop (§1).

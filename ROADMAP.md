@@ -1446,8 +1446,11 @@ Its second landed the eighth, on every dimension: the theorem in dimension `d`, 
 deficiency stops changing, and where the dimension enters each part of the proof (§5.12).
 A cold read of sections 5–8 found nothing false, one gap in a justification and one claim stated
 without its hypothesis; its findings are fixed or recorded (`notes/pencil-read/sections-5-8.md`,
-§5.13). **Next:** the ninth section, on what is classical and what is new, with the road map
-removed. Detail → `notes/Phase45a.md` + `notes/Phase45-design.md`.
+§5.13). Slice 7's first commit landed the ninth section: what is classical and whose, what is
+new as far as we have found, where each part is proved in dimension three and in every dimension,
+and a dictionary of the later chapters' terms (§5.14). **Next:** the road map removed, its
+references re-aimed, and the three chapters' introductions and the blueprint's introduction
+pointed at the new chapter. Detail → `notes/Phase45a.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 
