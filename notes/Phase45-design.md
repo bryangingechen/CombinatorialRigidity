@@ -7,7 +7,7 @@ once PAPER has been read. No main result's statement changes.
 
 This file is the phase's entry point: the target (§0), the PI's decisions (§1, verbatim), the
 diagnosis at the open (§2), the layers by stable code (§3), the test of the result (§4), the
-provisional outline of the new chapter (§5), the simplifications found on the way (§6) and the
+proposed outline and glossary of the new chapter (§5), the simplifications found on the way (§6) and the
 open questions (§7).
 
 ## 0. Target
@@ -122,46 +122,194 @@ compared with the mathematics: a wrong summary is a finding against the text.
 
 A cold reader's report is evidence about the text, not instructions for the phase.
 
-## 5. The new chapter: provisional outline
+## 5. The new chapter: outline and glossary (45a slice 2; proposed, not approved)
 
-Provisional: written at the open from one read. Slice 2 of 45a replaces it with an outline checked
-against the three chapters whole, and takes it to the PI.
+Written 2026-11-15 for the PI's stop. Nothing below is decided: the three choices it rests on are
+§7's Q1–Q3, and no section is written before the PI's answer.
 
-1. **The theorem.** Body-hinge frameworks in 3-space and the rank count; hinges coplanar at each
-   body (panel-hinge frameworks, Katoh and Tanigawa's theorem) and hinges concurrent at each body
-   (molecular frameworks), exchanged by the polarity; a pencil asks both. The theorem in three
-   lettered claims, with no coined predicate. What it implies. A figure of a pencil.
-2. **Preliminaries.** The deficiency and the rank it predicts, hinges as lines and their extensors,
-   the rank of a realization. Stated, with citations to the earlier chapters and to the sources.
-3. **Examples.** Two bodies and two edges; the triangle; `K₄`; `K₂,₃`. The two cross-incidences an
-   edge asks of its ends, and why edges cannot be added to a realization of a minimal subgraph (the
-   4-cycle in `K₄`). Figures.
-4. **Lifting pictures.** A picture in the plane, heights, the closed neighbourhoods coplanar, the
-   lifting space; the sources in scene analysis. A worked example. The flat configuration, its rank,
-   the dimension of the lifting space, and the gap between the two deficiencies that the heights
-   must recover.
-5. **The reduction.** Loops, at most two bodies, a cut edge, parallel edges; what is left is a
-   simple two-edge-connected graph.
-6. **The induction on lifted pictures.** One configuration suffices. The steps, each with a figure:
-   a cut vertex, equal deficiencies, a cycle, the contraction of a rigid set, the ears. Why some
-   step always applies. Two or three steps argued in full, the others sketched with pointers.
-7. **Nondegenerate realizations.** Why they need an argument of their own (`K₂,₃`), and its shape.
-8. **Every dimension.** What changes: several heights, longer chains, the lift.
-9. **Classical and new; where the details are.** Phase 44's account, shortened, and a table from
-   each step to its section of the detail chapters.
+**What this outline was checked against, and what it was not.** Slice 2 was to read the three
+chapters whole; one sitting did not hold them. Read: `pencil.tex` whole, proofs included;
+`main-component.tex` from its opening through the contraction step (to `def:open-ear`), every
+statement and all prose outside proofs, no proof; the statements of its coverage nodes
+(`def:pencil-x0-reduces`, the usable chains, `thm:pencil-x0-theorem-s`, `thm:pencil-x0-coverage`);
+`pencil-d.tex`'s opening, its core definitions, the statement and the last page of the proof of
+`thm:pencil-d-open-ear-three`, the end of the proof of `thm:pencil-d-coverage`, and the remark
+before `cor:pencil-d-conditioned-pair`. **Known by section headings and node titles only**: the
+ears and the cycle of `main-component.tex`, its partition estimates and its nondegeneracy
+section, and the rest of `pencil-d.tex`. An outline entry that rests on titles alone is marked
+*unchecked*. The slice that writes a section reads its sources whole first (work log).
 
-What the baseline adds to this outline, for slice 2 to place: one convention for point, panel and
-normal, fixed in section 2 and kept (F3); one symbol per object (F4); the statement for simple
-graphs in the panel-hinge form, once checked (F5); a paragraph on why pencils, and on what the
-third claim is for (F6); where the input from dimension two is proved (F7); how `K₄` is realized
-(F9); and a closed proof at `d = 3`, or an exact list of what a `d = 3` reader takes from the
-every-dimension chapter (F1). The passages both readers singled out as working (`baseline.md`,
-*What worked*) are the chapter's raw material: the lifting paragraph, the theta example, the
-scheme of picture, height and count, the table of cases, `K₂,₃`.
+### 5.1 One convention for point and panel, one symbol per object (F3, F4)
 
-Terms the chapter should not need, each to be replaced or defined where it cannot be missed (slice
-2 settles the list): conditioned pair, conjunct, attains, target, standing hypotheses, structural
-coverage, pencil hub, main component, additive core, value of a partition.
+The chapter speaks of dimension three in one picture, the lifted one, and never of normals.
+
+- A body `v` has a **point** `p_v` and a **panel** `π_v`, a plane through `p_v`. The **hinge** of an
+  edge `uv` is a line. A pencil realization: every hinge at `v` passes through `p_v` and lies in
+  `π_v`. This is `fig:pencil` with `q_v` renamed `p_v`.
+- A **picture** is `q`, with `q_v` a point of the plane; a **height** is `z`; the lifted point is
+  `p_v = (q_v, z_v)`. The letter `q` is a picture and nothing else.
+- **The panel form** is the polar framework: body `v` gets the plane polar to `p_v`, and the point
+  polar to `π_v`. It is described once (outline 2) and used in the statement of the theorem (Q2).
+  The formalization computes ranks in the panel form, with `p_v` as a panel normal
+  (`def:pencil-x0-attains`); the chapter says so in one sentence and computes with the lines
+  `p_u ∨ p_v` (`lem:pencil-config-point-join-rank`).
+- In dimension `d` the polarity no longer takes hinges to hinges (`sec:pencil-duality`), so the
+  lifted points are panel normals there and cannot be read as points. Outline 8 says this in its
+  first paragraph; it is the one place the convention changes, and F3's friction came from changing
+  it silently.
+- Symbols: `d` the dimension and `D = binom(d+1, 2)`, no grade `k`; `m` the number of interior
+  bodies of a chain (the text's `k`); `W` a set of bodies to contract and nothing else (the span
+  of heights is not named); `P` a partition only (polynomials are "a nonzero polynomial");
+  `h_v` the affine function whose graph is `π_v`; `L(q)` the lifting space, `Aff(q)` its affine
+  part; `def_2`, `def_3`, `def_d`. Not used: `ρ`, `σ`, `τ`, `Λ`, `s`, `(⋆)`, `ℓ_0`, `U`, `X_0`.
+- **General** means off the zero set of a nonzero polynomial, as the text has it, and is said once.
+  **Generic** is not used for a property (the text's "generic pencil realization").
+
+### 5.2 Glossary: each coined term, replaced or kept
+
+| Term in the three chapters | In the new chapter | Where |
+|---|---|---|
+| conditioned pair | dropped; the theorem has claims (a), (b), (c) | 1 |
+| conjunct; the generic conjunct | "claim"; "claim (c)" | 1, 7 |
+| target, has its target | "the deficiency rank", defined with its formula | 2 |
+| the general configuration attains | no predicate. Proposition B: "the general lifted picture of `G` has the deficiency rank"; in the steps, "B holds at `G`" | 4, 6 |
+| attaining height, attaining configuration | dropped | – |
+| standing hypotheses | written out in Proposition B: simple, connected, every body of degree at least two | 4 |
+| structural coverage | "some step always applies" (a lemma with a table of cases) | 6 |
+| reduces to (`def:pencil-x0-reduces`) | dropped; the table of cases | 6 |
+| pencil hub | "a body of degree at least three" | 7 |
+| closed hub-neighbourhood | written out where claim (c) is defined | 7 |
+| main component, pencil configuration space | dropped | – |
+| main picture | "a general picture", with the property used: `dim L(q) = 3 + def_2(G)` | 4 |
+| configuration | "lifted picture" (a picture with heights in `L(q)`) | 4 |
+| flat configuration | "the flat picture": all heights zero | 4 |
+| core, additive core | no noun. "A rigid set `W` that is additive": `def_2(G[W]) + def_2(G/W) ≤ def_2(G)` | 6 |
+| planar-rigid, planar deficiency | **kept**, defined: `def_2`, and `def_2(G[W]) = 0` | 2 |
+| lifting space, scene, lifting | **kept** (the sources' words), defined | 4 |
+| lifting planes `F(q)` | "the panels of a scene" | 4 |
+| cross-incidences | **kept**, defined by a figure | 3 |
+| chain; open ear | **chain** kept, defined; "ear" not used | 6 |
+| usable chain | dropped; the conditions are in the table | 6 |
+| value, singleton value of a partition | dropped; the deficiency is a maximum over partitions | 2 |
+| adjacent-distinct | written out: "adjacent panels distinct" (or points, Q2) | 1 |
+| nondegenerate | **kept**, defined in plain words | 7 |
+| nondegeneracy-feasible | "has a nondegenerate pencil realization" | 1, 7 |
+| generic pencil realization | "a nondegenerate one at the deficiency rank" | 1, 7 |
+| Parts A, B, C | "the reduction", "lifted pictures", "nondegenerate realizations", by section | 5–7 |
+| spanning, ambient body set, edge labels, pins | not in the chapter (reader B, Q8) | – |
+| `x0` in labels and names | not visible in the chapter; renamed in REBUILD (D3) | – |
+
+### 5.3 The outline
+
+Each section: what it states, the node behind each statement, what is argued in full, its
+figures, and the readers' questions it answers (A n, B n: the reports' §7).
+
+1. **The theorem.** Body-hinge frameworks in 3-space and the deficiency rank
+   `6(|V| − 1) − def(G)`, the deficiency written out. Katoh and Tanigawa: every graph has a
+   panel-hinge realization at that rank; its polar is a molecular one. A pencil asks both at once.
+   **Theorem 1**, in three claims with no coined word (form: Q2): over an infinite field, (a) every
+   multigraph has a pencil realization at the deficiency rank; (b) if it is simple, one with
+   adjacent panels distinct, each hinge the line where its two panels meet; (c) if it has a
+   nondegenerate pencil realization at all, one at the deficiency rank. Then: why (b) fails for
+   parallel edges (two bodies, two edges: rank 5 against 6); what the theorem implies; why
+   pencils, and what (c) is for (Q4, Q5: the text does not say, and the writer cannot supply
+   it). A paragraph on the plan of the proof, by section.
+   *Nodes*: `thm:pencil-realization-theorem` (moves here, Q1); `lem:pencil-self-dual` and
+   `lem:pencil-d-rank-agrees-three` for the two forms. *Figures*: `fig:pencil`; one edge in both
+   forms. *Answers*: A1, A3, A4, B1, B2, B8.
+2. **Preliminaries.** Stated, not proved, each with its node in the earlier chapters and its
+   source: screws and the rank of a body-hinge framework; a hinge as a line and its extensor;
+   the deficiency `def_d` as a maximum over partitions, `def_2 ≥ def_3`
+   (`lem:deficiency-antitone`), rigid and planar-rigid sets; contraction and splitting off; the two
+   rank-addition facts the steps use (a cut vertex, a bridge); the polarity in one paragraph;
+   "general". The convention of §5.1. *Nodes*: `def:D-deficiency`, `def:rigid-subgraph`,
+   `def:rigid-contraction`, `def:graph-operations`, `lem:block-rank-cut-vertex`,
+   `lem:block-rank-cut`, `lem:polarity-join`. *Answers*: F2, A11 (one sentence: the method needs
+   general position; no claim about finite fields, Q6).
+3. **Examples.** Two bodies and two edges. The triangle (`lem:cycle-pencil-realization`). The
+   two cross-incidences an edge asks of its ends (`lem:two-pencil-extension-iff`), argued in full
+   in the language of points and planes. `K₄` and its 4-cycle: no realization of the 4-cycle at
+   its rank admits the diagonals (the paragraph of `sec:pencil-reduction`, with its count
+   supported), and how `K₄` is realized, by a flat picture (*unchecked*: reader A's rank 17 for
+   the 4-cycle in it). `K₂,₃`, to return in 7. *Figures*: cross-incidences; `K₄` and the 4-cycle;
+   `K₂,₃`. *Answers*: F9, A6.
+4. **Lifting pictures.** A picture, heights, the closed neighbourhoods coplanar, the lifting space
+   `L(q)` and `Aff(q)`; a lifted picture is a pencil realization with adjacent points distinct
+   (`lem:pencil-config-distinct-realization`, `lem:pencil-condition-linear`), argued in full.
+   The sources in scene analysis, in one paragraph (Phase 44's account, cut to what the reader
+   needs here; the rest in 9). The theta example with the fold (`ex:pencil-theta`). The flat
+   picture and its rank `6|V| − 3 − dim L(q)` (`thm:pencil-flat-rank`), argued in full at `d = 3`:
+   the screws of the lines of the plane are the affine functions, and the hinges glue the rest
+   (`lem:pencil-flat-split`, *unchecked*: its proof is in `pencil-d.tex`, not read).
+   `dim L(q) = 3 + def_2(G)` at a general picture (`thm:pencil-jj-equality`): the lower bound
+   argued (`lem:pencil-lifting-space-deficiency`), the upper bound from Katoh and Tanigawa's
+   theorem in the plane (`thm:theorem-55-6-rows`, `lem:pencil-jj-chart`), with one sentence on
+   where that is proved and why it is not circular (*unchecked* beyond the direction of the
+   citations). The gap `def_2 − def_3` that the heights must recover, and **Proposition B**
+   (`thm:pencil-x0-coverage`): at a simple connected graph with every degree at least two, the
+   general lifted picture has the deficiency rank. One lifted picture at that rank suffices
+   (`lem:pencil-x0-one-witness`), stated with its reason in two sentences.
+   *Figures*: a lifted picture; the fold. *Answers*: F7, A2, A12, B3.
+5. **The reduction.** Why the induction runs over every multigraph (3's `K₄`). The four cases
+   that are not Proposition B, each in a paragraph with its figure: a loop, at most two bodies, a
+   cut edge (one side moved by a projective map so that the cross-incidences hold,
+   `lem:pencil-cut-nondegeneracy`), parallel edges (contracted, KT Lemma 6.2). What is left is a
+   simple two-edge-connected graph, which is B's. *Nodes*: `thm:pencil-reduction`,
+   `lem:pencil-d-loop-case`, `-base-case`, `-cut-case`, `-nonsimple-case`,
+   `lem:pencil-d-distinct-statement`. Argued in full: the cut edge. The four case proofs are
+   *unchecked* (titles only). *Figure*: the four cases.
+6. **The induction on lifted pictures.** The scheme every step follows: the picture, the height,
+   the count (`sec:main-component-cut`). The steps, each with a figure: equal deficiencies
+   (`cor:pencil-jj-flat`, from 4); a cut vertex (`thm:pencil-x0-cut`) and a chain of bridges
+   (`thm:pencil-x0-bridge`); a cycle (`thm:pencil-x0-cycle`); the contraction of a planar-rigid
+   set or of an additive rigid set (`thm:pencil-x0-contract-additive`,
+   `cor:pencil-x0-contract-rigid`; KT Lemma 6.3); a chain, by its number of interior bodies
+   (`thm:pencil-x0-open-ear`, `-four`, `-three`, `-two-orbit`, `-one`). **Argued in full**: the cut
+   vertex, as the model of the scheme, and the contraction, as the step with a new idea (the
+   picture shrinks `W` along a curve; additivity is what keeps the space of heights from jumping
+   at the end of the curve). **Sketched, with pointers**: the cycle and the chains (*unchecked*:
+   titles only, so the sketch is written from a full read in slice 5). Then "some step always
+   applies": the table of cases (`def:pencil-x0-reduces`, the readers' "most efficient object"),
+   the count of bodies of degree two (`lem:pencil-x0-sparse-count`) stated, the last case
+   (`thm:pencil-x0-theorem-s`) stated and cited. One graph walked through the last row of the
+   table (the theta graph with paths 1, 3, 3 of `rem:pencil-x0-theta`; *unchecked*).
+   The correspondence with Katoh and Tanigawa's three cases, in a paragraph.
+   *Answers*: A10, B5, and F1 with 4, 5 and 7: these sections are the closed proof at `d = 3`.
+7. **Nondegenerate realizations.** The definition in plain words, and why these conditions: the
+   forced incidences bound what can be independent (`def:pencil-nondegenerate` and the paragraph
+   after it). `K₄` has none; `K₂,₃` has one, but no general lifted picture is one
+   (`lem:pencil-x0-two-hubs-obstruction`), so claim (c) needs its own induction. Its shape at
+   `d = 3` (form: Q3): small graphs, a cut edge, a body of degree one, a pendant triangle; with
+   no planar-rigid set, Proposition B; otherwise a body of degree two in a minimal planar-rigid
+   set (`thm:pencil-d-generic` and its lemmas; *unchecked*: titles and the road map's paragraph
+   only). *Figure*: `K₂,₃`. *Answers*: A5, B6, B7 in part (Q5).
+8. **Every dimension.** First paragraph: the lifted points become panel normals (§5.1). What a
+   pencil is in dimension `d` (`def:pencil-d-realization`); `d − 2` heights, each in `L(q)`; the
+   theorem (`cor:pencil-d-conditioned-pair`). What changes, from the text's "the dimension enters
+   in three places": the case of equal deficiencies reads `def_2 = def_d`; dimension three embeds
+   where `def_3 = def_d`; longer chains are settled by the edge count, shorter ones by a
+   contraction (`thm:pencil-d-chain-or-core`); the lift of a nondegenerate realization for claim
+   (c). No induction on `d`. *Answers*: A7 (in part: Q6), A8.
+9. **Classical and new; where the details are.** Phase 44's account of the sources, moved here
+   from the road map and shortened; the list of what is new. A table from each section and step of
+   this chapter to its section of the detail chapters. *Answers*: B4.
+
+**What a reader of dimension three takes from `pencil-d.tex` today (F1)**: the flat split and the
+flat rank (`lem:pencil-flat-split`, `thm:pencil-d-flat-rank`), the four cases of the reduction
+(`sec:pencil-d-reduction`), the partition lemmas behind `thm:pencil-x0-theorem-s`
+(`sec:pencil-d-deficiency`), all of claim (c), and the comparison
+`lem:pencil-d-rank-agrees-three`. The new chapter argues the first two at `d = 3` in its own text;
+the nodes stay where they are until REBUILD.
+
+**Figures** (TikZ, by `blueprint/RENDERING.md` *Figures*), eleven: a pencil (exists); one edge in
+both forms; the cross-incidences; `K₄` and its 4-cycle; a lifted picture; the fold of the theta
+graph; the four cases of the reduction; a cut vertex and a chain of bridges; the contraction
+curve; a chain and its suppression; `K₂,₃`. The table of cases is a table.
+
+**Raw material kept** (`baseline.md`, *What worked*): the lifting paragraph (to 4, first), the
+theta example, the scheme of picture, height and count, the plan of the contraction, the table of
+cases, `K₂,₃`, the comparison with Katoh and Tanigawa's cases, "the dimension enters in three
+places".
 
 ## 6. Simplifications found on the way
 
@@ -185,18 +333,35 @@ Each entry: what, where, how sure, and whether the PI has seen it. Reported at t
   and its comment says so. (The spike fails with the same 20 errors before and after, identifiers
   Phase 43 deleted: not touched here.) Closed phases' logs, the attack history and the cold
   readers' banked reports still name the theorem, as history.
-- **S4. Left with no user by S1 (unadjudicated; reported, not deleted).** `lem:deficiency-stable`
-  has no `\uses` edge from any node now and one prose `\cref` (in `rem:pencil-d-flat-class`, "as in the proof
-  of"); its two pins
+- **S4. Left with no user by S1 (unadjudicated; §7 Q7).** `lem:deficiency-stable` ("the
+  deficiency stops changing": `def_{d'}(G) = def_d(G)` for `d' ≤ d` once
+  `def_2(G) + 3 ≤ binom(d'+1, 2)`) has no `\uses` edge from any node and one prose `\cref` (in
+  `rem:pencil-d-flat-class`, "as in the proof of"); its two pins
   `Graph.Connected.deficiency_eq_of_deficiency_two_add_three_le` and
   `Graph.Connected.deficiency_eq_of_two_add_deficiency_two_le` (`Deficiency/Corank.lean`) have no
-  caller but each other (the second calls the first). The other four candidates keep users:
-  `lem:pencil-d-x0-attains-of-le`, `-attains-three`, `-attains-distinct` and
-  `lem:pencil-d-embed-config-rank` are all used by the coverage's chain and, for two, by
-  `main-component.tex` and `pencil.tex`.
-- **S2. The ear step with three interior bodies in dimension `d`** is stated for `4 ≤ d ≤ 6`, and
-  the coverage uses it only at `d = 4` (reader A, question 8). *Unchecked*: whether the statement
-  and its proof shorten at `d = 4` alone. Named in slice 1's report.
+  caller but each other. *Checked in slice 2*: `scripts/blueprint-deps.py --label` reports both as
+  dead pins, outside every main result's closure, and a search of the Lean tree finds no other
+  use. The other four candidates keep users: `lem:pencil-d-x0-attains-of-le`, `-attains-three`,
+  `-attains-distinct` and `lem:pencil-d-embed-config-rank`.
+  **Recommendation: keep it, and move the node to the deficiency chapter in REBUILD.** It is a
+  statement about the deficiency alone, about thirty lines of Lean in the deficiency's own file,
+  and it is the fact a reader of outline 8 wants first: for each graph only finitely many
+  dimensions differ, and the gap `def_2 − def_d` is the whole story. The coordinator's read of
+  S1's proviso also leaned on it ("the deficiency then no longer changing ... lives in the lemmas
+  it cited, which stay"). The alternative, by S1's own test: delete the node and the two
+  theorems, and write the one clause the remark borrows (`d_G(P) ≥ |P| − 1` at a connected graph)
+  into the remark. Nothing formal is lost either way.
+- **S2. The ear step with three interior bodies in dimension `d`** (`thm:pencil-d-open-ear-three`)
+  is stated for `4 ≤ d ≤ 6`, and the coverage uses it only at `d = 4` (reader A, question 8).
+  *Checked in slice 2, in part.* The coverage's proof confirms the use: "If `k = 3`, then
+  `ℓ = 2`, so `d = 4`"; from `d = 5` the count settles chains of three. In the step's own proof
+  the range costs one sentence: the three dimensions enter together through the bound
+  `d + κ ≤ 6` of `lem:pencil-d-stars-three`, where `κ` is 1 at `d = 4` and 0 at `d = 5, 6`.
+  So restricting the theorem to `d = 4` would shorten nothing in it. *Unchecked*: whether
+  `lem:pencil-d-stars-three`, `lem:pencil-d-glued-ends` and `lem:pencil-d-planes-meet` shorten at
+  `d = 4` alone (their proofs were not read). **Recommendation: leave the Lean and the node as
+  they are; the new chapter mentions the step at `d = 4` only (outline 8).** The alternative, a
+  check of the three lemmas at `d = 4`, belongs to REBUILD's open if the PI wants it.
 - **S3. The third claim at `d = 3`** has a proof of a dozen lines in the remark after
   `thm:pencil-d-generic`, beside the lift machinery of Part C that proves it in every dimension
   (reader B, 15 and §6). Not a simplification of the Lean, by Phase 43's LIFT3; a fact about what
@@ -206,18 +371,69 @@ Phase 44 left two candidates on record, not this phase's findings: the `x0` in n
 labels (D3 now covers the names) and the six duplications between `MainComponent/` and `Grade/`
 (`notes/pencil-scenes/simplify-ii.md`), which REBUILD's open should weigh.
 
-## 7. Open questions
+## 7. Open questions, for the PI at slice 2's stop
 
-- **Where the nodes live.** A new chapter that restates theorems would duplicate labels and pins.
-  Default for slice 2 to confirm: the main theorem's node moves to the new chapter; its other
-  statements are prose that points at the nodes of the detail chapters.
-- **Figures: settled by slice 1's spike.** A figure is a TikZ file in `blueprint/src/figures/`,
-  built by `build.sh` there to a PDF for print and an SVG for the web, all three committed
+Each has a proposal, its reasons and the alternative. None is decided. A one-line answer to each
+is enough for slice 3 to start.
+
+- **Q1. Where the nodes live.** *Proposal*: one node moves in PAPER,
+  `thm:pencil-realization-theorem`, to the new chapter's first section, restated in three plain
+  claims with its two pins unchanged. Every other statement of the new chapter is prose that
+  names the node of the detail chapter behind it; no label or pin is duplicated, and the capstone
+  in every dimension (`cor:pencil-d-conditioned-pair`) and Proposition B
+  (`thm:pencil-x0-coverage`) stay where they are until REBUILD. *Reasons*: a chapter whose headline
+  is a pointer to a later page repeats finding 1 of §2; moving more now would have REBUILD move
+  it again. *Alternative*: no node moves in PAPER and the new chapter is prose throughout, which
+  touches no label and needs no `verify.sh`. *Unchecked*: how a displayed statement that is not a
+  node should be typeset so that the dependency graph does not show it as an unformalized node;
+  slice 3 settles it before writing one.
+- **Q2. Which form of the statement leads** (F5). *Proposal*: the panel form. Claim (b) reads:
+  a simple graph has a panel-hinge framework at the deficiency rank with adjacent panels
+  distinct, each hinge the line where its two panels meet, and the hinges on each panel
+  concurrent. The form with distinct points follows in one sentence, by the polarity. *Reasons*:
+  it is the statement D4's reader would quote, and both cold readers wrote it unprompted; it is
+  the counterpart of Katoh and Tanigawa's nonparallel realizations; it is the form that holds
+  word for word in every dimension. It is formalized: the case `d = 3` of
+  `cor:pencil-d-conditioned-pair`, equivalent to the pinned form by
+  `lem:pencil-d-rank-agrees-three`. *Alternative*: lead with distinct points, as `pencil.tex`
+  and the pinned theorem have it, and as the proof at `d = 3` works. Either way the proof
+  sections use points (§5.1), so the cost of the proposal is one polarity between statement and
+  proof, said once.
+- **Q3. How much is argued in full.** *Proposal* (§5.3): in full, the cross-incidences, a lifted
+  picture being a pencil realization, the flat rank at `d = 3`, the lower bound on `dim L(q)`,
+  the cut-edge case, the cut-vertex step and the contraction step. Sketched with pointers: the
+  cycle, the chains, the last case of the table, the cases of claim (c), everything in dimension
+  `d`. *Reasons*: the first group is where the ideas are and each is short in dimension three; the
+  chains are where both readers stopped, and are computation. *Alternative*: also argue one chain
+  step in full (the long chain, `thm:pencil-x0-open-ear`), at a cost the writer cannot estimate
+  before reading it.
+  **A sub-question, S3**: for claim (c) at `d = 3`, show the induction the Lean follows (the lift,
+  which at `d = 3` is the realization itself) or the shorter route of the remark before
+  `cor:pencil-d-conditioned-pair`, which is not what is formalized? *Proposal*: the Lean's
+  induction, specialized; the remark's route in one sentence. *Unchecked*: how much longer.
+- **Q4. Why pencils** (A1, B2). The three chapters do not say why hinges both coplanar and
+  concurrent are worth asking for, beyond "the panel is the plane of an atom's bonds and the
+  point is the atom's centre". No other chapter uses the theorem. The writer cannot supply the
+  motivation. *Proposal*: the PI gives two or three sentences, or says that the molecular reading
+  is the motivation and the chapter should say so plainly and stop.
+- **Q5. What claim (c) is for** (A5, B6, B7). The text gives it as the counterpart of Katoh and
+  Tanigawa's nonparallel realizations and shows that neither of its hypotheses can be dropped. It
+  does not say what fails without it, and gives two necessary conditions for a graph to have a
+  nondegenerate realization, no characterization. *Proposal*: the chapter says exactly that, in
+  those words, and that a characterization is open; the PI corrects if more is known.
+- **Q6. Two things the chapter should not guess** (A7, A11). Whether dimension three is the
+  hardest case (the proof suggests it: the count that settles chains needs `3(ℓ + 1) ≤ D`), and
+  whether the theorem is expected to fail over finite fields. *Proposal*: say what the proof
+  shows and make no claim beyond it.
+- **Q7. S4** (§6): keep `lem:deficiency-stable` and its two theorems, or delete them.
+  *Recommendation*: keep.
+- **Q8. S2** (§6): leave the ear step with three interior bodies stated for `4 ≤ d ≤ 6`.
+  *Recommendation*: leave.
+
+Settled earlier, kept for the record:
+
+- **Figures** (slice 1's spike). A figure is a TikZ file in `blueprint/src/figures/`, built by
+  `build.sh` there to a PDF for print and an SVG for the web, all three committed
   (`blueprint/RENDERING.md` *Figures*). The first, `fig:pencil`, is in `pencil.tex`.
-- **Which form of the statement leads** (F5): distinct points at adjacent bodies, as `pencil.tex`
-  has it, or distinct panels, as a panel-hinge reader expects and `pencil-d.tex` has it. Slice 2
-  proposes; the PI decides with the outline.
 - **The cold readers read stripped source, not rendered pages.** Good enough for the baseline;
   whether the reads of the new chapter should use the PDF is slice 4's to decide.
-- **How much of the proof the chapter argues in full.** Slice 2 proposes which steps; the PI
-  decides with the outline.

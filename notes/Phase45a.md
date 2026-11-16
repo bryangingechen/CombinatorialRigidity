@@ -1,21 +1,21 @@
 # Phase 45a — PAPER: the pencil theorem in one readable chapter (work log)
 
 **Status:** in progress, opened 2026-11-15 with the PI, the first sub-phase of Phase 45
-(PENCIL-READ). Slice 1 of 8 has landed: the baseline cold reads and the figure method. Next:
-slice 2, the outline and glossary, a stop with the PI. Plan, the PI's words and the outline: `notes/Phase45-design.md`.
+(PENCIL-READ). Slices 1 and 2 of 8 have landed: the baseline cold reads, and the proposed outline
+and glossary. Next: the PI's answers to design doc §7 (Q1–Q8), then slice 3. Plan, the PI's words
+and the outline: `notes/Phase45-design.md`.
 
 ## Current state
 
-**Next concrete step: slice 2, the outline, which goes to the PI before any section is written.**
-Slice 1 landed. Two cold readers confirmed the six findings of the open and added nine
-(`notes/pencil-read/baseline.md`, F1–F9); neither got through the text, and neither found a
-mathematical error. Figures work in both builds, and the blueprint has its first
-(`fig:pencil`, in `pencil.tex`). Two defects the readers found are fixed: `pencil.tex` no longer
-says the proof makes no use of the self-duality, and the last paragraph of the proof of
-`lem:pencil-insertion-two` is written out. No node, pin, edge or Lean file had changed at that point.
-**S1 has since landed** (one commit, the PI's adjudication): `thm:pencil-d-deficiency-two-le-three`,
-its two Lean declarations and `Grade/Stable.lean` are deleted (*Decisions*). The next step is
-unchanged.
+**Next concrete step: the PI answers design doc §7, Q1–Q8. No section is written before that.**
+Slice 2 landed the proposed outline (design doc §5.3), one convention for point and panel with one
+symbol per object (§5.1), the glossary (§5.2) and the open questions with a proposal each (§7).
+Nothing in it is decided. **Its read of the sources was partial** (§5, first paragraph):
+`pencil.tex` whole; `main-component.tex` through the contraction step, statements and prose
+without proofs; the rest of it and most of `pencil-d.tex` by headings and node titles. Entries
+that rest on titles are marked *unchecked* there. S1 is done; S2 is checked in part and S4 is
+checked, each with a recommendation (design doc §6). No node, pin, edge, chapter or Lean file
+changed in slice 2.
 
 ## Architectural choices made up front
 
@@ -40,10 +40,12 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
   list of findings in `notes/pencil-read/`; design doc §2 corrected by them. The figure spike: one
   figure from a committed script, rendered by `inv web` and `inv bp`, and the method written into
   `blueprint/RENDERING.md`. The spike's figure need not stay.
-- [ ] **2. The outline, to the PI (a stop).** The three chapters read whole. The new chapter's
+- [x] **2. The outline, to the PI (a stop).** The three chapters read whole. The new chapter's
   outline section by section: each statement it makes, the node behind it, which steps are argued
   in full, the list of figures, and the glossary (each coined term replaced or kept, with its
   definition's place). Design doc §5 and §7 rewritten. Simplifications seen so far reported (§6).
+  *Landed 2026-11-15, with one clause re-flagged: the three chapters were not read whole
+  (Hand-off). The stop with the PI stands.*
 - [ ] **3. The theorem, the preliminaries and the examples** (outline 1–3), with their figures.
   The chapter joins `chapter/main.tex` before `pencil.tex`.
 - [ ] **4. Lifting pictures** (outline 4), with the worked example. A cold read of 1–4.
@@ -58,24 +60,37 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
 
 ## Blockers / open questions
 
-- The open questions of design doc §7: where the nodes live, which form of the statement leads,
-  and how much is argued in full. Slice 2 answers them with the PI.
-- S2 (design doc §6) is unchecked. S1 is done. S4 (design doc §6, new) waits for the PI: after
-  S1, `lem:deficiency-stable` and its two Lean theorems in `Deficiency/Corank.lean` have no user.
+- **The PI's answers to design doc §7**: where the nodes live (Q1), which form of the statement
+  leads (Q2), how much is argued in full and which proof of claim (c) is shown (Q3), why pencils
+  (Q4), what claim (c) is for (Q5), two things the chapter should not guess (Q6), S4 (Q7), S2 (Q8).
+- **The unread sources.** The ears, the cycle, the partition estimates, the coverage's proof and
+  the nondegeneracy section of `main-component.tex`, and `pencil-d.tex` beyond its opening,
+  were not read in slice 2. Each later slice reads its sources whole before it writes.
 
 ## Hand-off / next phase
 
-The next commit is slice 2, the outline. Read the three chapters whole first, with
-`notes/pencil-read/baseline.md` beside them; the provisional outline (design doc §5) was written
-from one partial read. For each section of the new chapter the outline gives: what it states, the
-node behind each statement, which steps it argues in full, its figures, and where each of the
-readers' questions is answered. It fixes one convention for point, panel and normal, and one
-symbol per object (F3, F4). It checks F5's statement against `def:pencil-d-distinct-motive`, and
-S1 and S2 against the dependency graph (`scripts/blueprint-deps.py --label`). It rewrites design
-doc §5 and §7 and stops: the outline, the glossary and §6's list go to the PI. No section is
-written before the PI's answer.
+**A stop with the PI.** The coordinator puts design doc §7's Q1–Q8 to the PI, each with its
+proposal, and records the answers verbatim in design doc §1. The next commit after that is
+slice 3: the theorem, the preliminaries and the examples (outline 1–3) with their figures, the
+chapter joining `chapter/main.tex` before `pencil.tex`. It first settles what Q1 leaves
+unchecked: how a displayed statement that is not a node is typeset, so that the dependency
+graph does not show it as unformalized.
+
+Re-flagged from slice 2's item, not delivered: "the three chapters read whole". What was read is
+in design doc §5's first paragraph. Slice 3 needs no more (`pencil.tex` was read
+whole); slice 4 reads `lem:pencil-flat-split` and `thm:pencil-d-flat-rank` with their proofs;
+slice 5 reads the reduction's cases in `pencil-d.tex` and the ears, the estimates and the
+coverage of `main-component.tex`, proofs included, and corrects outline 5–6 where they differ;
+slice 6 reads the rest of `pencil-d.tex`. A correction to the outline goes to the PI at the next
+stop, not into the text silently.
 
 ## Decisions made during this phase
+
+- **Slice 2 (2026-11-15).** The outline, the glossary and the questions are proposals; design
+  doc §5 and §7 hold them, and nothing here repeats them. S4 and S2 were checked against the
+  dependency graph (`scripts/blueprint-deps.py --label`): keep `lem:deficiency-stable`, leave the
+  three-body ear step's range, both recommendations for the PI. The read was partial and the
+  outline says where.
 
 - **S1 acted on (2026-11-15).** The PI, verbatim: "Yes, let's get rid of
   thm:pencil-d-deficiency-two-le-three, assuming there's no expository value or independent
