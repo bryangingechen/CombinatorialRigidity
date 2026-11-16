@@ -1451,8 +1451,11 @@ new as far as we have found, where each part is proved in dimension three and in
 and a dictionary of the later chapters' terms (§5.14). Its second removed the road map,
 re-aimed its references, pointed the three chapters' introductions and the blueprint's
 introduction at the new chapter, and carried the road map's points the chapter lacked into it, or
-recorded them as dropped (§5.15). **Next:** 45a's close, a stop: two cold reads of the whole
-chapter, their findings fixed or recorded, then the chapter and the reports to the PI. Detail →
+recorded them as dropped (§5.15). Slice 8's two cold reads of the whole chapter found nothing
+false; the one step neither reader could reconstruct, the chain with two interior bodies, was a
+sketch missing the source's argument, now given, and their other findings are fixed or listed
+for the PI (`notes/pencil-read/close.md`, §5.16). **Next:** 45a's close, a stop: the chapter
+and the reports to the PI, who scopes REBUILD from them. Detail →
 `notes/Phase45a.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)

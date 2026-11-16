@@ -1,15 +1,17 @@
 # Phase 45a — PAPER: the pencil theorem in one readable chapter (work log)
 
 **Status:** in progress, opened 2026-11-15 with the PI, the first sub-phase of Phase 45
-(PENCIL-READ). Slices 1–7 of 8 have landed: the new chapter `pencil-theorem.tex` has all nine
-sections of the outline, and the road map is gone, its references re-aimed. Next: slice 8, the
-close of 45a, a stop with the PI. Plan, the PI's words and the outline:
-`notes/Phase45-design.md`.
+(PENCIL-READ). Slices 1–7 of 8 have landed, and so has slice 8's first commit: two cold reads
+of the whole chapter, their findings fixed or recorded. Next: the stop with the PI, which closes
+45a; the ROADMAP row flips only after the PI answers. Plan, the PI's words and the outline: `notes/Phase45-design.md`.
 
 ## Current state
 
-**Next concrete step: slice 8, the close, beginning with two cold reads of the whole chapter
-(Hand-off).**
+**Next concrete step: the stop with the PI (Hand-off). Not a commit by a builder.**
+Slice 8's first commit banked the two close cold reads (`notes/pencil-read/close-reader-a.md`,
+`-b.md`) and their merge (`close.md`). Neither reader found anything false. The chain with two
+interior bodies, which neither could reconstruct, was a sketch that dropped the source's argument,
+not a gap in the source; the text now gives it (`close.md` M1, design doc §5.16).
 `blueprint/src/chapter/pencil-theorem.tex` (`sec:pencil-theorem`, before `pencil.tex`) has nine
 sections. Slice 3 landed the theorem, the preliminaries and the examples, with
 `thm:pencil-realization-theorem` moved there, pins and `\uses` unchanged (design doc §5.5). Slice 4
@@ -76,6 +78,8 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
 - [ ] **8. The close of 45a (a stop).** Two cold reads of the whole chapter by readers that saw no
   draft; their findings fixed or recorded. The chapter and the reports to the PI, with §6's list.
   REBUILD is scoped with the PI from them.
+  *Progress (2026-11-16)*: the two cold reads, their findings fixed or recorded (§5.16;
+  `notes/pencil-read/close.md`). Remaining: the stop with the PI, and REBUILD scoped there.
 
 ## Blockers / open questions
 
@@ -89,17 +93,24 @@ One commit each. Slices 3 onward are provisional until slice 2's outline is appr
   the translations to the detail chapters' notation made in place (`sections-5-8.md` F11, F12);
   the new question on §7's list; and whether the chapter credits the 2026-07-23 discussion with
   Claude in which the pencil question was posed.
+- **Also for the PI, from the close cold reads** (design doc §5.16, `close.md` P1–P8, each with
+  the readers who raised it): the pointer-proof after the theorem (both readers' first structural
+  complaint); formalization notes, provenance sentences, "Where the cases are proved", the
+  comparisons with Katoh and Tanigawa's cases and "Another route" out of the main line; the polar
+  form said once; the deficiency-stable lemma's proof; the prism in the contraction figure; the
+  symbols across sections. And the close reads' open questions, added to design doc §7.
 
 ## Hand-off / next phase
 
-The next step is slice 8, the close of 45a, a stop. Its first commit: two cold reads of the whole
-chapter by fresh readers that saw no draft (design doc §4), each given the stripped source
-(`notes/pencil-read/reader_copy.py`), the figures as images and D4's brief only, banked verbatim
-with their merge in `notes/pencil-read/`. Then their findings, each mathematical one checked
-against the sources first, fixed or recorded, as for sections 1–4 and 5–8. Then the stop: the
-chapter and the reports to the PI, with §6's list and the items under *Blockers*; REBUILD is
-scoped with the PI from them. Moving the in-place translations of sections 6–8 into section 9's
-dictionary waits for the PI (`notes/pencil-read/sections-5-8.md` F12). Rate the fixes for Opus.
+The next step is the stop with the PI, the rest of slice 8; it is the coordinator's, with the PI,
+not a builder's commit. Put to the PI: the chapter (`blueprint/src/chapter/pencil-theorem.tex`);
+the reports, the two close cold reads and their merge `notes/pencil-read/close.md`, with the
+earlier merges `baseline.md`, `sections-1-4.md` and `sections-5-8.md`; design doc §6's list
+(S1–S6); and the items under *Blockers*, among them design doc §5.16's eight structural items.
+REBUILD is scoped with the PI from them. 45a closes once the PI has answered: only then is the
+ROADMAP row flipped and the close checklist run (`PHASE-BOUNDARIES.md`), with any changes the PI
+asks for first. Moving the in-place translations of sections 6–8 into section 9's dictionary waits
+for the PI (`notes/pencil-read/sections-5-8.md` F12).
 
 Re-flagged from slice 2's item, not delivered: "the three chapters read whole". What was read is
 in design doc §5's first paragraph. Slice 4 read its list (the flat split and flat rank, the
@@ -114,6 +125,13 @@ not into the text silently.
 
 ## Decisions made during this phase
 
+- **Slice 8, the close cold reads (2026-11-16).** Two readers, Opus and Mythos, banked verbatim
+  with their merge `close.md`; each mathematical finding checked against the nodes, their proofs
+  and, at the chain of two, the Lean statement. The chain of two was a sketch missing the source's
+  argument, not a source gap. Structural items that change the outline or the PI's decisions are
+  listed for the PI, not done (design doc §5.16). A restated lemma's title may change to the
+  glossary's word ("Rank along a path"); KT Theorem 4.9 is no longer the reduction's counterpart in
+  section 9, checked in the PDF.
 - **Slice 7, second commit (the road map removed).** Checked paragraph by paragraph against
   sections 1–9 before the deletion. Absorbed: §5.14's three points, and four the check found (a
   page of Whiteley 1982, a qualification on "no induction on `d`", KT Lemma 4.6's proof for the

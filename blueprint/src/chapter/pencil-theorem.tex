@@ -48,7 +48,8 @@ body-hinge framework on $G$ gives each edge a line, its hinge. An
 infinitesimal motion of the framework gives each body a screw, a vector
 of the six-dimensional space $\bigwedge^2 K^4$, such that at each edge
 the screws of the two ends differ by a multiple of the Pl\"ucker vector
-of the hinge (\cref{sec:pencil-theorem-prelim}). The rank of the
+$a \wedge b$ of the hinge, for two points $a$ and $b$ that span it
+(\cref{sec:pencil-theorem-prelim}). The rank of the
 framework is $6|V(G)|$ minus the dimension of its space of motions. The
 constant assignments are motions, so the rank is at most
 $6(|V(G)| - 1)$.
@@ -98,7 +99,8 @@ over the reals, and \cref{thm:theorem-55-6-multigraph} proves their
 theorem over every infinite field, following their proof (KT p.~670).
 When the panels of adjacent bodies are distinct, the hinge of each edge
 is the line where the panels of its ends meet. The polarity $x \mapsto
-x^{\perp}$ of projective space then takes the framework to one in which
+x^{\perp}$ of projective space, which exchanges points and planes
+(\cref{sec:pencil-theorem-prelim}), then takes the framework to one in which
 the hinges at each body pass through a common point, the pole of its
 panel, and the hinge of each edge is the line through the points of its
 ends. Indeed, the polarity exchanges the line through two points and
@@ -111,9 +113,10 @@ atoms, the points are their centres and the hinges are the lines of the
 bonds (KT \S1). Katoh and Tanigawa note this correspondence (KT
 pp.~650 and~671), and over the reals
 \cref{lem:panel-hinge-dual-molecular} proves it. For a simple graph the
-panels can be chosen \emph{nonparallel}: in affine $3$-space, the points
-with last coordinate $1$, no two of them are parallel
-(\cref{thm:theorem-55-6}; \cref{def:panel-nonparallel}). Then the panels
+panels can be chosen \emph{nonparallel}: read in affine $3$-space, the
+points with last coordinate $1$, the panels of any two bodies, adjacent
+or not, are not parallel (\cref{thm:theorem-55-6};
+\cref{def:panel-nonparallel}). Then the panels
 of adjacent bodies are distinct, so molecular frameworks also reach the
 deficiency rank. So Katoh and Tanigawa's theorem proves the
 molecular conjecture of Tay and Whiteley~\cite{tayWhiteley1984} (KT
@@ -140,10 +143,11 @@ plane~\cite[\S3.5, p.~67]{crapoWhiteley1982}.
 The hinge of an edge $uv$ passes through $p_u$ and $p_v$ and lies in
 $\pi_u$ and $\pi_v$. If $p_u \neq p_v$, it is the line through $p_u$
 and $p_v$. If $\pi_u \neq \pi_v$, it is the line where $\pi_u$ and
-$\pi_v$ meet. At a body of degree at most two the point asks nothing
+$\pi_v$ meet. At a body with at most two hinges the point asks nothing
 that the panel does not, since two lines in a plane always meet
 (\cref{lem:coplanar-hinges-concurrent}). So the condition has content
-at the bodies of degree at least three.
+only at the bodies with at least three hinges, which in a simple graph
+are the bodies of degree at least three.
 
 The third claim of the theorem uses one more definition
 (\cref{def:pencil-nondegenerate}). A pencil realization is
@@ -218,7 +222,8 @@ The third claim of the theorem uses one more definition
 \begin{fmlnote}
   In Lean the theorem is stated through
   \cref{def:pencil-conditioned-pair}, which joins claim (a), claim (b) in
-  the second form, with adjacent points distinct, and claim (c). In Lean
+  the second form, with adjacent points distinct, which the proof above
+  derives from the first by the polarity, and claim (c). In Lean
   the bodies of a multigraph are drawn from a fixed set. The second Lean
   statement asks only that $G$ have a body. The first asks that the
   bodies of $G$ be the whole of that set, and follows from the second.
@@ -291,7 +296,8 @@ follows it in dimension three, and
 \cref{sec:pencil-theorem-every-dimension} says what changes in
 dimension $d$. It has three parts. The first is an
 induction over all multigraphs, which reduces claims (a) and (b) to
-simple two-edge-connected graphs on at least three bodies
+simple two-edge-connected graphs on at least three bodies, those that
+are connected and stay connected when any one edge is deleted
 (\cref{sec:pencil-theorem-reduction}). It cannot follow Katoh and Tanigawa, who
 realize a smaller spanning subgraph and add the remaining edges: an
 added edge asks two incidences of the realization it is added to, and
@@ -339,7 +345,8 @@ points $a$ and $b$ to the line where the planes $a^{\perp}$ and
 $b^{\perp}$ meet. On Pl\"ucker vectors it is a linear automorphism of
 $\bigwedge^2 K^4$ (\cref{lem:polarity-join}). It keeps the rank of a
 body-hinge framework whose hinges it maps (\cref{lem:screw-map-rows}),
-as a correlation keeps the motions of a body-hinge
+as a correlation, a map of projective space that takes points to planes
+and keeps incidence, keeps the motions of a body-hinge
 framework~\cite[\S3.6, p.~68]{crapoWhiteley1982}. Tay and Whiteley note
 that it exchanges concurrent hinges and coplanar
 ones~\cite[p.~33]{tayWhiteley1984}.
@@ -388,7 +395,7 @@ of $H$ becomes $r$, so an edge not in $H$ whose ends both lie in $H$
 becomes a loop at $r$. We write $G/E(H)$ for the contraction, and, for
 a set $W$ of bodies, $G/W$ for the contraction of the induced subgraph
 $G[W]$, which deletes every edge with both ends in $W$. A subgraph $H$
-is \emph{rigid} if $\operatorname{def}_3(H) = 0$, and \emph{proper} if
+is rigid, as for sets, if $\operatorname{def}_3(H) = 0$, and \emph{proper} if
 $1 < |V(H)| < |V(G)|$ (\cref{def:rigid-subgraph}). Contracting a proper
 rigid subgraph leaves $\operatorname{def}_3$ unchanged
 (\cref{lem:pencil-contraction-deficiency}); in particular, so does
@@ -437,7 +444,7 @@ be bodies of a subgraph $H$. The \emph{relative screws} of $a$ and $b$
 in $H$ form the space $\rho_{ab}(H)$ of the differences $S_b - S_a$
 over the motions $S$ of $H$ (\cref{def:relative-screws}).
 
-\begin{restatedlemma}[Rank along an ear]
+\begin{restatedlemma}[Rank along a path]
   \label{rlem:pencil-theorem-ear}
   Let $V_1$ be a set of bodies, and let $a - x_1 - \cdots - x_k - b$,
   with $k \ge 0$, be a path of $G$ with ends $a \neq b$ in $V_1$ and
@@ -468,7 +475,11 @@ $\operatorname{def}_d(G) \ge \operatorname{def}_d(G[V_1]) + k + 1 - D$
 \end{restatedlemma}
 
 This is \cref{lem:block-rank-contract}, which is proved for panel-hinge
-frameworks, as stated here. The proof uses it only for those. Katoh and
+frameworks, as stated here, and the proof uses it only for those. Its
+argument uses nothing of the panels. The rows of the edges of $G[W]$
+vanish outside the columns of $W$, so the map that deletes those columns
+sends them to zero, and rank-nullity for that map on the rows of $G$
+gives the bound for every body-hinge framework. Katoh and
 Tanigawa compare the
 rank of $R_W$ with that of a realization of the contraction $G/W$ (KT
 eqs.~(6.4) and~(6.5)).
@@ -601,7 +612,15 @@ One consequence bounds nondegenerate realizations. The panels of a body
 $v$ and of its neighbours all contain $p_v$, so their normal vectors lie
 in the three-dimensional space $p_v^{\perp}$. Hence at most three of
 these panels are independent. This is the first of the two necessary
-conditions of \cref{lem:pencil-feasible-hub-conditions}.
+conditions of \cref{lem:pencil-feasible-hub-conditions}. The second
+follows likewise. Let a triangle $x\,y\,z$ of a nondegenerate
+realization have $y$ and $z$ of degree at least three. By
+condition~(ii) at $y$, the panels $\pi_y$ and $\pi_z$ are distinct, and
+by the cross-incidences the points of $x$, $y$ and $z$ lie in both, so
+on the line where they meet. If $x$ has degree two, this is against
+condition~(iii) at $x$. Otherwise the panel of $x$ also contains that
+line, which passes through the distinct points $p_y$ and $p_z$, and the
+three panels are not independent, against condition~(ii) at $x$.
 
 \emph{$K_4$ and its $4$-cycles.} The complete graph $K_4$ has deficiency
 zero, and so deficiency rank $18$. Place its four bodies at four points
@@ -632,9 +651,9 @@ satisfies claim (b).
 
 The $4$-cycle $v_1 v_2 v_3 v_4$ in this realization does not reach its
 own deficiency rank. Its four hinges are lines of $\pi$, so their
-Pl\"ucker vectors span at most three dimensions. Three lines of a plane
-have independent Pl\"ucker vectors unless they pass through one point,
-and no three of the four do. So its rank is $14 + 3 = 17$, short of
+Pl\"ucker vectors span at most three dimensions. Three distinct lines of
+a plane have independent Pl\"ucker vectors unless they pass through one
+point, and no three of the four do. So its rank is $14 + 3 = 17$, short of
 $18$. This
 is forced. No pencil realization of a $4$-cycle at rank $18$ extends to
 $K_4$. By the cross-incidences of the two diagonals, together with those
@@ -647,10 +666,12 @@ coincide, all four hinges pass through one point, and their Pl\"ucker
 vectors span at most three dimensions. In each case the four hinges are
 dependent, so the rank of the cycle is at most $17$.
 
-This is why the proof cannot follow Katoh and Tanigawa. To realize a
-multigraph, they realize a minimal spanning subgraph of the same
-deficiency, and give each remaining edge a hinge in the panels of its
-ends (\cref{thm:theorem-55-6-multigraph}; KT p.~670). A $4$-cycle in
+This is why the proof cannot follow Katoh and Tanigawa. A graph is
+\emph{minimal}, in their sense, if deleting any edge raises its
+deficiency (KT p.~649). To realize a multigraph, they realize a minimal
+spanning subgraph of the same deficiency, and give each remaining edge a
+hinge in the panels of its ends (\cref{thm:theorem-55-6-multigraph}; KT
+p.~670). A $4$-cycle in
 $K_4$ is such a subgraph, as deleting one of its edges leaves a path of
 deficiency three. Every such subgraph of $K_4$ is a $4$-cycle. A
 spanning subgraph with at most three edges has deficiency at least
@@ -681,16 +702,17 @@ $z$ are not on a line, since a line through $p_x$ and $p_a$ lies in
 $\pi_a$ and meets $\pi_b$ only at $p_x$. So this is a nondegenerate
 pencil realization.
 
-It has the deficiency rank. As $K_{2,3}$ is two-edge-connected and has
-five bodies, the count for the cycles shows that its deficiency is
-zero, so its deficiency rank is $24$. The point $p_b$ lies off the
+It has the deficiency rank. At least two edges of $K_{2,3}$ leave each
+part of a partition of its bodies into two or more parts, and it has
+five bodies, so the count for the cycles shows that its deficiency is
+zero, and its deficiency rank is $24$. The point $p_b$ lies off the
 plane $\pi_a$ of $p_a$, $p_x$ and $p_y$, so these four points form a
 basis of $K^4$. The Pl\"ucker vectors of the four hinges of the
 $4$-cycle $a\,x\,b\,y$ are products of distinct pairs of this basis, and
 so they are independent, and the cycle has rank $5 \cdot 4 - 6 + 4 =
 18$. Its motions are constant, and the two hinges of the path
 $a\,z\,b$ are independent, as $p_a$, $p_z$ and $p_b$ are not on a line.
-By the rank along an ear (\cref{rlem:pencil-theorem-ear}), with
+By the rank along a path (\cref{rlem:pencil-theorem-ear}), with
 $V_1 = \{a, x, b, y\}$, $k = 1$ and $\rho = 0$, the rank of $K_{2,3}$ is
 $18 + 10 + 2 - 6 = 24$.
 
@@ -967,9 +989,14 @@ Then this is the condition of $F(q)$, and the planar framework of $q$
 has rank $3|V(G)| - \dim L(q)$
 (\cref{lem:pencil-lifting-planes-motions}). By Katoh and Tanigawa's
 theorem in the plane, $G$ has a panel-hinge framework in the plane of
-rank $3(|V(G)| - 1) - \operatorname{def}_2(G)$
-(\cref{thm:theorem-55-6-rows}). The rank does not drop when the normals
-move to a general point. It does not change when each normal is divided
+rank $3(|V(G)| - 1) - \operatorname{def}_2(G)$ whose normals are in
+general position, so that the lines of adjacent bodies are distinct and
+the hinge of each edge is the point where they meet
+(\cref{thm:theorem-55-6-rows}). That point is the cross product of the
+two normals, a polynomial in them, so the rank is at least this value
+off the zero set of a minor that is a polynomial in the normals, and it
+does not drop when the normals move to a general point. It does not
+change when each normal is divided
 by its last coordinate (\cref{lem:pencil-jj-rescale}), as this changes
 no panel and so no hinge, and that makes the framework the planar
 framework of a picture $q$. So at a general picture the planar
@@ -1042,7 +1069,7 @@ the count of \cref{sec:pencil-theorem-examples} the cycle has rank
 $5 \cdot 4 - 6 + 4 = 18$, so its motions are constant. The vectors
 $p_a$, $p_3$, $p_4$ and $p_b$ have determinant $-1$, so they also form a
 basis, and the three hinges of the path $a\,3\,4\,b$ are independent. By
-the rank along an ear (\cref{rlem:pencil-theorem-ear}), with
+the rank along a path (\cref{rlem:pencil-theorem-ear}), with
 $V_1 = \{a, 1, 2, b\}$, $k = 2$ and $\rho = 0$, the rank of $G$ is
 $18 + 15 + 3 - 6 = 30$. Every height in $L(q)$ outside $\mathrm{Aff}(q)$
 is a nonzero multiple of the fold plus a globally affine height, and so
@@ -1081,8 +1108,10 @@ all of $L(q)$ (\cref{def:pencil-x0-attains}).
   $6(|V(G)| - 1) - \operatorname{def}_3(G)$.
 \end{restatedproposition}
 
-This is \cref{thm:pencil-x0-coverage}. Its proof is an induction on the
-number of bodies (\cref{sec:pencil-theorem-induction}). As $K$ is infinite, a
+This is the second part of \cref{thm:pencil-x0-coverage}, whose first
+part is the case analysis of \cref{sec:pencil-theorem-induction}. Its
+proof is an induction on the number of bodies
+(\cref{sec:pencil-theorem-induction}). As $K$ is infinite, a
 general picture exists, and so does a general height in $L(q)$
 (\cref{sec:pencil-theorem-prelim}). By \cref{rlem:pencil-theorem-lifting},
 the proposition therefore gives such a graph a pencil realization at the
@@ -1233,8 +1262,8 @@ picture (\cref{sec:pencil-theorem-lifting}).
   of $V_1$ and one of $V_2$ together form a partition of $V(G)$, whose
   value is the sum of theirs plus $6 - 5c$. Conversely, splitting in two
   each part of a partition of $V(G)$ that meets both $V_1$ and $V_2$
-  raises the number of parts by some $s$, and the number of edges
-  between parts by at most $c$, and not at all if $s = 0$. So it does
+  raises the number of parts by some $j$, and the number of edges
+  between parts by at most $c$, and not at all if $j = 0$. So it does
   not lower the value. As
   $|V(G)| - 1 = (|V_1| - 1) + (|V_2| - 1) + 1$, the deficiency rank of
   $G$ is the sum of those of $G[V_1]$ and $G[V_2]$, plus $5c$.
@@ -1346,14 +1375,18 @@ and the move is chosen for that.
   \label{fig:pencil-reduction-cases}
 \end{figure}
 
-\emph{Where the cases are proved.} The induction is
-\cref{thm:pencil-reduction}. The later chapters prove its cases in every
+\emph{Where the cases are proved.} The induction principle is
+\cref{thm:pencil-reduction}: a property of multigraphs that is closed
+under the five cases holds of every multigraph with a body. The later
+chapters prove the cases in every
 dimension, in the first form of claim (b), with adjacent panels
 distinct: \cref{lem:pencil-d-loop-case}, \cref{lem:pencil-d-base-case},
 \cref{lem:pencil-d-cut-case} and \cref{lem:pencil-d-nonsimple-case}.
 \Cref{thm:pencil-d-realization-theorem} assembles them, and takes the
 last case from \cref{lem:pencil-d-distinct-statement}, so no result of
-the later chapters states the reduction with its hypothesis. In dimension three each of these
+the later chapters states the reduction as
+\cref{rthm:pencil-theorem-reduction} does, with its hypothesis. In
+dimension three each of these
 cases is the polar of the one argued above, as the polarity exchanges
 the points and the panels of a pencil realization and keeps its rank
 (\cref{lem:pencil-self-dual}, \cref{lem:screw-map-rows}). At a loop, at
@@ -1367,9 +1400,10 @@ moves the normal vectors of the panels by $g$
 block-triangular shape of the rigidity matrix, as Katoh and Tanigawa do
 (KT eqs.~(6.3)--(6.5)), by a bound that holds for every body-hinge
 framework (\cref{lem:rigidityRows-splice-rank-add}). The motions above
-give the same count. The bound of \cref{rlem:pencil-theorem-contract}
-does not apply there as stated, since the panels of $u$ and $w$
-coincide.
+give the same count. \Cref{rlem:pencil-theorem-contract} is stated for
+hinges that are the meets of their panels, which the hinges of $e$ and
+$f$ are not, as the panels of $u$ and $w$ coincide; its argument
+applies all the same (\cref{sec:pencil-theorem-prelim}).
 
 \emph{Katoh and Tanigawa's cases.} Their induction runs over the minimal
 graphs, and splits as follows (KT p.~671). On two bodies a minimal
@@ -1425,9 +1459,10 @@ these.
 \end{itemize}
 A case analysis shows that at every simple connected graph whose bodies
 all have degree at least two some step applies, with smaller graphs
-that again satisfy these hypotheses (\cref{thm:pencil-x0-coverage}). The
-proposition then follows by strong induction on the number of bodies
-(\cref{thm:pencil-x0-reduction-attains}).
+that again satisfy these hypotheses (the first part of
+\cref{thm:pencil-x0-coverage}). The proposition then follows by strong
+induction on the number of bodies (\cref{thm:pencil-x0-reduction-attains},
+and the second part of \cref{thm:pencil-x0-coverage}).
 
 This subsection gives the scheme that the steps share, and then the
 steps: equal deficiencies, the cut vertex in full, the chain of bridges,
@@ -1631,10 +1666,12 @@ bodies. So the deficiency rank of $G$ is $6(|W| - 1)$, the deficiency
 rank of $G[W]$, plus the deficiency rank of $G/W$. Take a picture $q$
 as in the first part of the scheme, for $G$, $G[W]$ and $G/W$, and
 also off the zero sets of the polynomials of
-\cref{rthm:pencil-theorem-lifting-dim} for $G[W]$ and $G/W$. It
-suffices to find a lifted picture of $G$, over a general picture, at
-which $G[W]$ has rank $6(|W| - 1)$ and $R_W$ has at least the
-deficiency rank of $G/W$. This is the count of Katoh and Tanigawa
+\cref{rthm:pencil-theorem-lifting-dim} for $G[W]$ and $G/W$. By
+\cref{rlem:pencil-theorem-one-witness}, it suffices to find a lifted
+picture of $G$ over an admissible picture with
+$\dim L = 3 + \operatorname{def}_2(G)$, at which $G[W]$ has rank
+$6(|W| - 1)$ and $R_W$ has at least the deficiency rank of $G/W$. The
+picture will be one of a curve through $q$, not $q$ itself. This is the count of Katoh and Tanigawa
 (KT eq.~(6.3), p.~673, and p.~675).
 
 \emph{The curve.} The scheme does not find the height, as $G/W$ is not a
@@ -1762,7 +1799,7 @@ it is nonzero at $q(t)$ for all but finitely many $t$, and
     $W = \{r, c_1, c_2\}$ of a prism, whose other triangle is
     $u_1 u_2 u_3$. Left: the picture $q$, with $W$ shaded. Each body $c$
     of $W$ moves to $q_r$ along the segment $(1 - t)\,q_r + t\,q_c$, here
-    the edge $r c$, as the small arrows show. The open circles are the
+    the edge $r c$, as the arrowheads show. The open circles are the
     points of $c_1$ and $c_2$ at $t = 1/2$, and the dashed segment
     between them is the edge $c_1 c_2$ there. Right:
     the end of the curve, $t = 0$, where all of $W$ is at $q_r$. The
@@ -1901,7 +1938,7 @@ deficiency at most that of $G$ (\cref{lem:splitoff-deficiency-reuse}).
 Every chain step makes the same count. Let $\Lambda$ be the span of the
 Pl\"ucker vectors of the $k + 1$ hinges of the chain, and $\rho$ the
 space of relative screws of $a$ and $b$ in $G[V_1]$, as in the rank
-along an ear (\cref{rlem:pencil-theorem-ear}). The rank of $G$ exceeds
+along a path (\cref{rlem:pencil-theorem-ear}). The rank of $G$ exceeds
 that of $G[V_1]$ by $5(k + 1) + \dim(\rho + \Lambda) - 6$, and the
 deficiency rank of $G$ exceeds that of $G[V_1]$ by
 $6k - \operatorname{def}_3(G) + \operatorname{def}_3(G[V_1])$. So a
@@ -1913,7 +1950,7 @@ least the deficiency rank of $G$ as soon as
 \]
 We call this inequality the \emph{chain bound}. Its right side is at
 most six, as $\operatorname{def}_3(G) \ge \operatorname{def}_3(G[V_1])
-+ k - 5$ by the bound along an ear of \cref{sec:pencil-theorem-prelim}
++ k - 5$ by the bound along a path of \cref{sec:pencil-theorem-prelim}
 (\cref{lem:deficiency-ear}). So the chain bound holds whatever the
 deficiencies once the hinges of the chain span $\bigwedge^2 K^4$. A
 chain with at least five interior bodies has at least six hinges, and
@@ -2008,9 +2045,19 @@ lifted points (\cref{lem:pencil-config-point-join-rank}).
 With three or four interior bodies (\cref{thm:pencil-x0-open-ear-three},
 \cref{thm:pencil-x0-open-ear-four}) the step assumes the proposition at
 $G[V_1]$ and at the graph $G''$ obtained by suppressing $x_2$. Take a
-lifted picture of $G''$ at which both have their deficiency ranks, and
-let $\Lambda''$ be the span of the Pl\"ucker vectors of the $k$ hinges
-of the chain of $G''$. By the rank along an ear at $G''$,
+lifted picture of $G''$ at which both have their deficiency ranks. The
+step keeps its picture and heights on $V_1$, and with them $\rho$ and
+the panels $\pi_a$ and $\pi_b$ of the ends, and moves only the chain.
+Its bodies can be placed anywhere with $x_1$ in $\pi_a$ and the last in
+$\pi_b$, each with the height that puts it there, as the closed
+neighbourhood of an interior body has three members and asks nothing.
+These placements form a polynomial family (\cref{def:pencil-ear-data}).
+Each condition below holds off the zero set of a polynomial in the
+placement that is nonzero at one placement, so all of them hold at a
+general placement. One of them is that $G''$ has its deficiency rank,
+which holds at the placement taken first. Let $\Lambda''$ be the span of
+the Pl\"ucker vectors of the $k$ hinges of the chain of $G''$. By the
+rank along a path at $G''$,
 $\dim(\rho + \Lambda'') \ge k + \operatorname{def}_3(G[V_1]) -
 \operatorname{def}_3(G'')$. As
 $\operatorname{def}_3(G'') \le \operatorname{def}_3(G)$, the chain bound
@@ -2020,8 +2067,12 @@ For a suitable point, the span gains a dimension unless
 $\rho + \Lambda''$ contains every line through $p_{x_1}$
 (\cref{lem:pencil-insertion}), and likewise at $p_{x_3}$. It remains to
 show that if $\rho + \Lambda''$ contains every line through $p_{x_1}$
-and every line through $p_{x_3}$, it is all of $\bigwedge^2 K^4$; then
-$x_2$ goes at $p_{x_1}$. With four interior bodies it then contains the
+and every line through $p_{x_3}$, it is all of $\bigwedge^2 K^4$. The
+bound then holds wherever $x_2$ is put, even at $p_{x_1}$, where $\rho$
+and the hinges of the chain span $\rho + \Lambda''$; that placement is
+not admissible, and serves only as the member of the family
+at which the polynomial of the bound is nonzero. With four interior
+bodies $\rho + \Lambda''$ then contains the
 six lines through two of $p_{x_1}$, $p_{x_3}$, $p_{x_4}$ and $p_b$, which
 span $\bigwedge^2 K^4$ when these four points are linearly independent,
 as the step arranges (\cref{lem:pencil-tetrahedron}, the case $d = 3$ of
@@ -2049,10 +2100,7 @@ $\theta \wedge (p_{x_1} \wedge p_{x_3}) \neq 0$, which holds off the
 zero set of a polynomial in the placement, nonzero at one placement.
 Then $\theta$ lies in $\rho + \Lambda''$ and off that hyperplane, so if
 $\rho + \Lambda''$ contains the lines through $p_{x_1}$ and $p_{x_3}$,
-it is all of $\bigwedge^2 K^4$. Throughout,
-the bodies of the chain move with their heights in a polynomial family
-over fixed data on $V_1$, and each condition holds off the zero set of a
-polynomial that is nonzero at one member (\cref{def:pencil-ear-data}).
+it is all of $\bigwedge^2 K^4$.
 
 With one or two interior bodies the ends must not be adjacent, and the
 step asks a condition on the planar deficiency of $G[V_1]$. For a graph
@@ -2073,13 +2121,29 @@ and $p_a$ off $\pi_b$, since both incidences would make the height one
 of $G[V_1]$ with $ab$ added (\cref{lem:pencil-flag-genericity}).
 
 With two interior bodies (\cref{thm:pencil-x0-open-ear-two-orbit}) the
-step also assumes the proposition at $G$ with $x_2$ suppressed, whose
-chain $a - x_1 - b$ has one interior body. Take a lifted picture of that
-graph from the step with one interior body, below, at which it and
-$G[V_1]$ have their deficiency ranks, and let $\Lambda'$ be the span of
-the two hinges $p_a p_{x_1}$ and $p_{x_1} p_b$ of its chain. By the rank
-along an ear, as with three interior bodies, the chain bound for $G$
-asks for at most one dimension more than $\rho + \Lambda'$ has. The point
+step also assumes the proposition at the graph $G'$ obtained by
+suppressing $x_2$, whose chain $a - x_1 - b$ has one interior body. It
+needs a lifted picture of $G'$ at which four conditions hold: $G'$ and
+$G[V_1]$ have their deficiency ranks, $p_b$ lies off $\pi_a$, and $p_a$
+off $\pi_b$. The construction of the step with one interior body,
+below, applied to $G'$, gives a picture and a height of $G'$ at which
+the last three hold. It uses only the proposition at $G[V_1]$ and the
+planar condition, not the condition on $\operatorname{def}_3$ that
+that step asks (\cref{lem:pencil-one-ear-base}). Its picture can be
+taken general for $G'$ as well, off the zero set of the polynomial of
+the proposition at $G'$, and, with some point for $x_2$, admissible for
+$G$ with $\dim L = 3 + \operatorname{def}_2(G)$. At that picture the
+heights of
+$L_{G'}(q)$ at which $G'$ has its deficiency rank are those off the zero
+set of a polynomial that does not vanish on all of $L_{G'}(q)$, by the
+proposition at $G'$, and the other three conditions also hold off the
+zero set of such a polynomial, nonzero at the height constructed. So
+some height satisfies all four
+(\cref{lem:pencil-x0-fibre-intersection}). Let $\Lambda'$ be the span of
+the two hinges $p_a p_{x_1}$ and $p_{x_1} p_b$ of the chain of $G'$. By
+the rank along a path at $G'$, as with three interior bodies, the chain
+bound for $G$ asks for at most one dimension more than $\rho + \Lambda'$
+has. The point
 $p_{x_1}$ lies in $\pi_a$ and in $\pi_b$, which are distinct, as $p_b$
 lies off $\pi_a$, and meet in a line through $p_{x_1}$. With $p_\infty$
 the point at infinity of that line, the points $p_a$, $p_{x_1}$,
@@ -2112,41 +2176,54 @@ on the heights of $G[V_1]$, which may hold only where $G[V_1]$ falls
 below its deficiency rank. So the picture point of $x_1$ is chosen
 together with the heights (\cref{lem:pencil-one-ear-incidence},
 \cref{lem:pencil-one-ear-base}). Fix the picture on $V_1$, general for
-$G[V_1]$, and such that the picture is general for $G$ for some point
-of $x_1$. For a height $z$ of $G[V_1]$ let $\delta_z = h_a - h_b$, an
-affine function that is linear in $z$. Take heights $z_0$ and $z_1$ of
-$G[V_1]$ with $z_0$ general and $\delta_{z_1}$ not a multiple of
-$\delta_{z_0}$, which is not constant. For a point $q'$ of the plane,
+$G[V_1]$ as in the first part of the scheme, and such that for some
+point of $x_1$ the picture is general for $G$: admissible, with
+$\dim L = 3 + \operatorname{def}_2(G)$. For a height $z$ of $G[V_1]$
+let $\delta_z = h_a - h_b$, an affine function that is linear in $z$.
+The planar condition makes $\delta_z(q_a)$ and $\delta_z(q_b)$, whose
+zeros are the two incidences above, independent linear functions of $z$
+(\cref{lem:pencil-flag-genericity}). So $\delta_z$ ranges over a space
+of dimension at least two, and as the constant functions form a line,
+$\delta_z$ is not constant at a general height $z$. Take heights $z_0$
+and $z_1$ of $G[V_1]$ with $z_0$ general, so that $\delta_{z_0}$ is not
+constant, and $\delta_{z_1}$ not a multiple of $\delta_{z_0}$. For a
+point $q'$ of the plane,
 \[
   w(q') \;=\; \delta_{z_1}(q')\, z_0 - \delta_{z_0}(q')\, z_1
 \]
 is a height of $G[V_1]$, polynomial in $q'$, with
 $\delta_{w(q')}(q') = 0$. At a point $q'$ of the line
 $\delta_{z_0} = 0$ with $\delta_{z_1}(q') \neq 0$ it is a nonzero
-multiple of $z_0$. So the conditions that $\lambda\, w(q')$ give $G[V_1]$ its
-deficiency rank, with $p_b$ off $\pi_a$ and $p_a$ off $\pi_b$, and that
-the picture with $x_1$ at $q'$ be general for $G$, are polynomial in
-$(q', \lambda)$, each nonzero somewhere, and they hold together. At such
-$(q', \lambda)$ put $x_1$ at $q'$ and take the heights $\lambda\, w(q')$ on $V_1$.
-This needs $\delta_z$ to range over a space of dimension at
-least two. It does, as the planar condition makes $\delta_z(q_a)$ and
-$\delta_z(q_b)$, whose zeros are the two incidences above, independent
-linear functions of $z$ (\cref{lem:pencil-flag-genericity}).
+multiple of $z_0$. Multiplying a height by a nonzero scalar keeps the
+rank, by the collineation of \cref{sec:pencil-theorem-lifting}, and
+keeps the two incidences. So at that point $w(q')$ gives $G[V_1]$ its
+deficiency rank, with $p_b$ off $\pi_a$ and $p_a$ off $\pi_b$, as $z_0$
+does. These conditions, and that the picture with $x_1$ at $q'$ be
+general for $G$, are polynomial in $q'$, each nonzero somewhere, and so
+they hold together. At such a $q'$ put $x_1$ at $q'$ and take the
+heights $w(q')$ on $V_1$. (\Cref{lem:pencil-one-ear-incidence} is stated
+for any polynomial condition on the heights, which need not survive a
+rescaling, and so it multiplies $w(q')$ by a further parameter.)
 
 \emph{Some step always applies.} Let $G$ be a simple connected graph
 whose bodies all have degree at least two. The case analysis takes the
 cases of the following table in order, each assuming that those above
 it fail, and settles each by the step named, with the proposition
-assumed at the graphs of the last column (\cref{thm:pencil-x0-coverage}).
+assumed at the graphs of the last column (the first part of
+\cref{thm:pencil-x0-coverage}).
 In every row these graphs have fewer bodies than $G$ and again satisfy
 the hypotheses. In the first two rows $V_1$ and $V_2$ are the two sides;
 in the fifth and the last, $W$ is the set contracted. In the chain rows
 a chain $a - x_1 - \cdots - x_k - b$ on $V_1$ is one whose ends have
-degree at least three, and the four chain rows exclude each other. The
+degree at least three. A graph can have chains of several lengths, and
+a chain row applies when some chain meets its condition and the rows
+above fail. The
 condition of a chain row can be weaker than the hypotheses of its step,
 as at $k = 1$, where the row asks one equality of deficiencies and the
 step three conditions. Once the first five rows fail, the condition of
-the row implies the hypotheses of the step, as shown after the table.
+each chain row implies the hypotheses of its step: at $k \ge 3$ the step
+asks nothing more, at $k = 2$ the condition is the step's own, and at
+$k = 1$ this is shown after the table.
 \begin{center}
 \begin{tabular}{p{5.4cm}p{4.0cm}p{3.2cm}}
   \raggedright \emph{Case}
@@ -2299,28 +2376,53 @@ bodies of a chain $a - x_1 - x_2 - b$ whose ends are adjacent, and
 $a\,x_1\,x_2\,b$ is a $4$-cycle, which is rigid. Third, if no two bodies
 of degree two are adjacent, each has two
 neighbours of degree at least three, and a count of edges gives $G$ at
-least $\frac65 |V(G)|$ edges (\cref{lem:pencil-x0-sparse-count}). When
-$\operatorname{def}_3(G) = 0$, removing a body $x$ of degree two then
-leaves a set whose partition into single bodies has value at most zero
-at $d = 3$, and that set contains a rigid set
-(\cref{lem:deficiency-sparse}). When $\operatorname{def}_3(G) > 0$, the
-proof takes for $W$ a rigid set of least value $s$ among all rigid sets
+least $\frac65 |V(G)|$ edges (\cref{lem:pencil-x0-sparse-count}).
+Removing a body $x$ of degree two then leaves a set whose partition into
+single bodies has value at most zero at $d = 3$, indeed at most $-2$,
+whatever $\operatorname{def}_3(G)$, and so that set contains a rigid set
+(\cref{lem:deficiency-sparse}). The proof uses this set when
+$\operatorname{def}_3(G) = 0$. When $\operatorname{def}_3(G) > 0$, it
+takes for $W$ a rigid set of least value $s$ among all rigid sets
 (\cref{lem:pencil-d-core-positive-deficiency}), which is not all of
 $V(G)$. Rigid sets exist: a partition of the largest value at $d = 3$
 is not the partition into single bodies, whose value is negative by the
 count, and a part of it with two or more bodies is rigid
-(\cref{lem:deficiency-tight-part}).
+(\cref{lem:deficiency-tight-part}). The table shows the set $W$ that the
+proof takes in each case.
+\begin{center}
+\begin{tabular}{p{3.8cm}p{4.6cm}p{4.2cm}}
+  \raggedright \emph{Case}
+    & \raggedright \emph{$\operatorname{def}_3(G) = 0$}
+    & \raggedright \emph{$\operatorname{def}_3(G) > 0$} \tabularnewline
+  \hline
+  \raggedright a chain $a - x_1 - x_2 - b$ whose ends are not adjacent
+    & \raggedright maximal among the rigid sets that contain the rigid
+      set through $a$ and $b$ in $V_1$ and avoid $x_1$
+    & \raggedright the same \tabularnewline
+  \raggedright no such chain; two adjacent bodies of degree two, on a
+    $4$-cycle
+    & \raggedright maximal among the rigid sets that contain the
+      $4$-cycle and avoid a body of degree two off it
+    & \raggedright maximal among the rigid sets that contain the
+      $4$-cycle \tabularnewline
+  \raggedright no two bodies of degree two adjacent
+    & \raggedright maximal among the rigid sets that contain a rigid set
+      of $V(G) \setminus \{x\}$ and avoid $x$, a body of degree two
+    & \raggedright a rigid set of least value $s$ among all rigid sets
+      \tabularnewline
+\end{tabular}
+\end{center}
 
-\emph{The set $W$.} In the other cases $W$ is maximal among the rigid
-sets that contain the one found and avoid a body $x$ of degree two
-outside it (\cref{lem:pencil-d-maximal-rigid-core}): in the first case
-$x = x_1$, and in the second and third, when
-$\operatorname{def}_3(G) = 0$, a body of degree two off the $4$-cycle,
-of which there is one as there are at least four
-(\cref{rlem:pencil-theorem-degree-two}), or the body removed.
+\emph{The set $W$.} In every cell of the table but the last, $W$ is
+maximal among the rigid sets that contain the one found and avoid a
+body $x$ of degree two outside it, if the cell names one
+(\cref{lem:pencil-d-maximal-rigid-core}). A body of degree two off the
+$4$-cycle exists, as there are at least four
+(\cref{rlem:pencil-theorem-degree-two}).
 When $\operatorname{def}_3(G) = 0$, avoiding $x$ keeps $W$ from being
-all of $V(G)$; in the second case with $\operatorname{def}_3(G) > 0$ no
-body is avoided. No body outside $W$ has two neighbours in it. A body
+all of $V(G)$. When $\operatorname{def}_3(G) > 0$, $V(G)$ is not rigid,
+and in the second case no body is avoided, so that what follows about
+$x$ does not arise. No body outside $W$ has two neighbours in it. A body
 other than $x$ would enlarge $W$, as a body with two neighbours in a
 rigid set can join it (\cref{lem:deficiency-add-body}). And $x$ has at
 most one neighbour in each rigid set that avoids it: a neighbour of
@@ -2336,8 +2438,8 @@ by $3 - 2t$, where $t$ is the number of its edges into the set, which
 is at most two, and at most one for $W$. So $s(X) \ge s(Y) - 1$, and
 $Y \neq W$. By the choice of $X$, $s(Y) \ge s(W)$, so $s(Y) = s(W)$,
 and $Y$ is rigid by the second consequence and avoids $x$, against the
-maximality again. The rigid set $W$ of least value $s$ of the third
-case has $s(W) \le s(X)$ for every $X \supseteq W$, as a least $X$ with
+maximality again. The rigid set $W$ of least value $s$ of the last
+cell has $s(W) \le s(X)$ for every $X \supseteq W$, as a least $X$ with
 $s(X) < s(W)$ would be rigid by the second consequence. No body outside
 it has two neighbours in it, as such a body would join it and lower $s$.
 In every case the first consequence makes $W$ additive.
@@ -2355,7 +2457,19 @@ strong induction on the number of bodies
 \cref{sec:pencil-theorem-reduction} it proves claims (a) and (b) of
 \cref{thm:pencil-realization-theorem}.
 
-\emph{A graph that reaches the last row.} Let $G$ be the theta graph
+\emph{A graph that reaches the last row.} The theta graph of
+\cref{sec:pencil-theorem-lifting} does not. It is two-edge-connected,
+it stays connected when any one body is removed, and its two
+deficiencies differ, one and zero. It is sparse, as a set of two to
+five of its bodies spans at most as many edges as it has bodies, and at
+most one fewer when it has two or three, and its six bodies span seven
+edges. So the first five rows fail. Its chain $a - 3 - 4 - b$ on
+the $4$-cycle $a\,1\,b\,2$ fails the row with $k = 2$, as that cycle has
+planar deficiency one (below) and its partitions with $a$ and $b$ in one
+part have planar value at most zero. Its chain $a - 1 - b$ on the
+$5$-cycle $a\,2\,b\,4\,3$ meets the row with $k = 1$, as a partition of
+a cycle on five bodies has value at most zero at $d = 3$, so that both
+deficiencies of that row are zero. Let $G$ be instead the theta graph
 whose paths have one, three and three edges: two adjacent bodies $a$
 and $b$, joined also by the paths $a\,x_1\,x_2\,b$ and $a\,y_1\,y_2\,b$.
 It has six bodies and seven edges, and $a$ and $b$ have degree three. It
@@ -2822,14 +2936,22 @@ a planar-rigid set $W_0$ with as few bodies as possible
 (\cref{lem:pencil-rigid-good-ear}). Every body of $W_0$ has at least two
 neighbours in $W_0$. Removing a body with fewer would leave a smaller
 set whose partition into single bodies has negative planar value, and
-such a set contains a planar-rigid set (\cref{lem:deficiency-sparse}). If every body
+such a set contains a planar-rigid set (\cref{lem:deficiency-sparse}).
+One count recurs. Let two adjacent bodies of $W_0$ each have at most one
+neighbour in the rest $Z$ of $W_0$. Adding a body to a set changes the
+planar value of its partition into single bodies by $3 - 2t$, where $t$
+is the number of its edges into the set. So putting the two bodies back
+into $Z$ changes that value by at least $3 - 2 = 1$ and then by at least
+$3 - 4 = -1$, and $Z$ has planar value at most that of $W_0$, at most
+zero. By the minimality of $W_0$, $Z$ has a single body, and $W_0$ is a
+triangle. If every body
 of $W_0$ had degree at least three, each would have exactly two
-neighbours in $W_0$, by the first hypothesis, and a count of the planar
-value would make $W_0$ a triangle, against the second. So some body
-$x \in W_0$ has degree two, and its two neighbours lie in $W_0$. If one
-of them has degree two too, the same count gives a pendant triangle,
-whose third body has degree at least four as $G$ is two-edge-connected
-on at least four bodies. Otherwise both have degree at least three, and
+neighbours in $W_0$, by the first hypothesis, and the count at any edge
+inside $W_0$ would make $W_0$ a triangle, against the second. So some
+body $x \in W_0$ has degree two, and its two neighbours lie in $W_0$.
+If one of them has degree two too, the same count at the edge between
+them makes $W_0$ a pendant triangle, whose third body has degree at
+least four as $G$ is two-edge-connected on at least four bodies. Otherwise both have degree at least three, and
 they are not adjacent, as they would form a triangle with $x$. The rest
 $W_0 \setminus \{x\}$ is rigid (the proof of \cref{lem:pencil-d-good-ear}),
 so some partition of the bodies of $G - x$ of the largest value has $a$
@@ -2874,7 +2996,7 @@ line $\ell$ where $\pi_a$ and $\pi_b$ meet). The incidences hold,
 (i) and (iii) hold at $x$, condition~(ii) at $x$ holds as
 $\pi_a \neq \pi_b$, and the other conditions hold as $E \neq 0$ or as for
 $H$. The two hinges at $x$ are independent, as $p_a$, $p_x$ and $p_b$ are
-not on a line. So, by the rank along an ear
+not on a line. So, by the rank along a path
 (\cref{rlem:pencil-theorem-ear}), with $V_1 = V(H)$ and $k = 1$, the rank
 of $G$ is at least that of $H$ plus $10 + 2 - 6 = 6$. As
 $\operatorname{def}_3(H) \le \operatorname{def}_3(G)$, the deficiency rank
@@ -2945,7 +3067,10 @@ an infinite field, $d \ge 3$ and $D = \binom{d+1}{2}$.
 \emph{Pencil realizations in dimension $d$.} A point, a line, a plane
 and a hyperplane of projective $d$-space are subspaces of $K^{d+1}$ of
 dimension one, two, three and $d$. A body-hinge framework in dimension
-$d$ gives each edge a hinge, a $(d-2)$-flat, whose extensor lies in
+$d$ gives each edge a hinge, a $(d-2)$-flat. Its \emph{extensor} is the
+product $y_1 \wedge \cdots \wedge y_{d-1}$ of $d - 1$ points that span
+it (\cref{def:extensor}), which the hinge determines up to a scalar, as
+the Pl\"ucker vector of a line is at $d = 3$. It lies in
 $\bigwedge^{d-1} K^{d+1}$, a space of dimension $D$. A motion gives each
 body a screw in this space, such that at each edge the screws of the two
 ends differ by a multiple of the extensor of its hinge. The rank is
@@ -3205,8 +3330,8 @@ and two interior bodies, which are not proved in dimension $d$. Both
 place the lifted point of $x_1$ in the planes $\Pi_a$ and $\Pi_b$ of the
 ends of the chain. Two three-dimensional subspaces of $K^4$ meet in
 dimension at least two, but from $d = 5$ on two three-dimensional
-subspaces of $K^{d+1}$ can meet only in zero
-(\cref{sec:pencil-d-chains}).
+subspaces of $K^{d+1}$ may meet only in zero, and then no point lies in
+both planes (\cref{sec:pencil-d-chains}).
 
 A count of edges takes their place. It counts along the chains, as
 Katoh and Tanigawa's proof of their Lemma~4.6 does, where the absence of
@@ -3282,25 +3407,29 @@ $\binom{d-1}{2}$, which is three at $d = 4$
 general points of the chain $\rho + \Lambda''$ is everything whenever it
 contains the lines through the points of $x_1$ and $x_3$, whatever the
 space $\rho$ (\cref{lem:pencil-d-stars-four}). With three, the points of
-$x_1$ and $x_3$ lie in the planes $\Pi_a$ and $\Pi_b$. The same then
-holds for every $\rho$ when $d + \kappa \le 6$, where $\kappa$ is the
-dimension of $\Pi_a \cap \Pi_b$ (\cref{lem:pencil-d-stars-three}). The
-proof of the step splits on the dimension, at most three, of the space
-of the differences $h_b - h_a$ over the families $h \in F(q)$ of
-$G[V_1]$ (\cref{sec:pencil-theorem-lifting}). If it is at most two,
-then $\rho$ has dimension at most two. When $a$ and $b$ are not
-adjacent and have no common neighbour in $G[V_1]$, this holds at a
-general picture, as $\dim \rho$ is then at most that dimension
-(\cref{lem:pencil-d-glued-ends}). Otherwise some body $w$ of $G[V_1]$
-is $a$ or a neighbour of $a$, and $b$ or a neighbour of $b$, and every
-relative screw of $a$ and $b$ is a combination of $b_a \wedge b_w$ and
-$b_w \wedge b_b$. As the chain of $G''$ has three lines,
-$\rho + \Lambda''$ has dimension at most five, and it contains the
-lines through no two linearly independent points, as these span
-$2d - 1 \ge 7$ dimensions. If the dimension is three, general heights
-make $\kappa = 3 - \min(d - 2, 3)$ (\cref{lem:pencil-d-planes-meet}). So
-$d + \kappa$ is $5$, $5$ and $6$ at $d = 4$, $5$ and $6$, and at least
-$7$ from $d = 7$ on, where the argument stops.
+$x_1$ and $x_3$ are confined to the planes $\Pi_a$ and $\Pi_b$ of the
+ends, and how much room they have there depends on
+$\kappa = \dim(\Pi_a \cap \Pi_b)$. The same holds for every $\rho$ when
+$d + \kappa \le 6$ (\cref{lem:pencil-d-stars-three}). Let $r$ be the
+dimension of the space of the differences $h_b - h_a$ over the families
+$h \in F(q)$ of $G[V_1]$ (\cref{sec:pencil-theorem-lifting}), at most
+three, the dimension of the affine functions on $K^2$. The proof of the
+step splits on $r$, before it places the chain. If $r \le 2$, then
+$\rho$ has dimension at most two. When $a$ and $b$ are not adjacent and
+have no common neighbour in $G[V_1]$, a general picture gives
+$\dim \rho \le r$ (\cref{lem:pencil-d-glued-ends}). Otherwise some body
+$w$ of $G[V_1]$ is $a$ or a neighbour of $a$, and $b$ or a neighbour of
+$b$, and every relative screw of $a$ and $b$ is a combination of the
+two vectors $b_a \wedge b_w$ and $b_w \wedge b_b$. Then
+$\rho + \Lambda''$, with the three lines of the chain of $G''$, has
+dimension at most five, while the lines through two linearly
+independent points span $2d - 1 \ge 7$ dimensions. So it does not
+contain the lines through both points of $x_1$ and $x_3$, and putting
+$x_2$ back on a line through one of them gains a dimension. If $r = 3$,
+general heights make $\kappa = 3 - \min(d - 2, 3)$
+(\cref{lem:pencil-d-planes-meet}), and $d + \kappa$ is $5$, $5$ and $6$
+at $d = 4$, $5$ and $6$, and at least $7$ from $d = 7$ on, where the
+argument stops.
 
 \emph{Claim (c).} Claim (c) in dimension $d$ is proved by the induction
 of \cref{sec:pencil-theorem-nondegenerate}, with the same steps
@@ -3407,13 +3536,23 @@ dimension three (\cref{rthm:pencil-theorem-kt}), and several parts of
 the proof follow theirs. Two of the rank facts of
 \cref{sec:pencil-theorem-prelim} are theirs: the rank at a cut edge,
 from the proof of their Lemma~6.1, and the block-triangular bound, their
-eq.~(6.3). The reduction (\cref{sec:pencil-theorem-reduction}) plays the
-role of the induction of their Theorem~4.9 (KT pp.~666--667), and runs
-over every multigraph, not only the minimal ones. It treats a cut as
-the proof of their Lemma~6.1 does, with a move chosen so that the new
-hinge also passes through the points of both ends, and parallel edges
-as their Lemma~6.2 does. In the induction on lifted pictures
-(\cref{sec:pencil-theorem-induction}), the contraction is their
+eq.~(6.3). The other two, at a cut vertex and along a path, follow at
+once from the definition of the motions, and the reason that one lifted
+picture suffices is the lower semicontinuity of the rank, the classical
+argument of generic rigidity; we have not traced either to a first
+source. The reduction (\cref{sec:pencil-theorem-reduction}) plays the
+role of the outer cases of their proof of Theorem~5.5, an induction on
+the number of vertices that splits at KT p.~671, and runs over every
+multigraph, not only the minimal ones. It treats two bodies as the base
+case of that proof does, a cut as the proof of their Lemma~6.1 does,
+with a move chosen so that the new hinge also passes through the points
+of both ends, and parallel edges as their Lemma~6.2 does. The two
+operations of their combinatorial induction, contracting a proper rigid
+subgraph and splitting off at a vertex of degree two (KT \S1.1,
+pp.~649--650, and their Theorem~4.9, pp.~666--667, for the minimally
+rigid graphs), have
+their counterparts in the induction on lifted pictures
+(\cref{sec:pencil-theorem-induction}). The contraction there is their
 Lemma~6.3 carried out on lifted pictures. The chain steps, which remove
 the interior bodies of a chain, are the counterparts of their steps at a
 vertex of degree two (KT Lemmas~6.5, 6.8 and~6.10). The count that
@@ -3544,7 +3683,8 @@ the cross-incidences and the reduction in dimension three.
 dimension three, and lemmas on nondegenerate realizations.
 \Cref{sec:pencil-d} proves the theorem in every dimension $d \ge 3$.
 Some of what the proof in dimension three uses is proved only there, in
-every dimension: the flat split argued in
+every dimension: the flat split (\cref{lem:pencil-flat-split}), which
+is the argument of the proof of the flat rank in
 \cref{sec:pencil-theorem-lifting}, and the flat rank in every dimension,
 from which \cref{thm:pencil-flat-rank} is proved; the cases of the
 reduction; several of the estimates on partitions behind the additive
@@ -3635,7 +3775,12 @@ Of the proof in dimension three, this chapter sketches the parts so
 marked, with their key steps, and also the lemma that one lifted
 picture suffices and the structure lemma of claim (c)
 (\cref{rlem:pencil-theorem-good-ear}). It argues the other steps in
-full, from the facts recalled in \cref{sec:pencil-theorem-prelim}.
+full from the facts recalled in \cref{sec:pencil-theorem-prelim}, and
+from a few lemmas that it cites with their reasons only: that the
+missing bodies can be put back in claim (c)
+(\cref{lem:pencil-generic-steer}), that the panels separate without a
+planar-rigid set (\cref{lem:pencil-x0-planes-separate}), and the
+estimates on partitions that the case analysis cites.
 \Cref{sec:pencil-theorem-every-dimension} is an overview of the proof
 in dimension $d$.
 
@@ -3669,7 +3814,8 @@ The lemmas of \cref{sec:main-component-statements} use points and the
 normal vectors of panels, as \cref{sec:pencil-theorem-nondegenerate}
 does. \Cref{sec:pencil} writes the point of $v$ as $q_v$ and its panel
 as $n_v^{\perp}$, so that its $q$ is not a picture, and states some
-results at the grade $k = d - 1$, in $K^{k+2}$. The terms of the later
+results at the grade $k = d - 1$, the number of points that span a
+hinge, in $K^{k+2}$. The terms of the later
 chapters that differ from ours are these.
 \begin{center}
 \begin{tabular}{p{6.0cm}p{6.8cm}}
@@ -3721,7 +3867,8 @@ chapters that differ from ours are these.
       coverage (\cref{thm:pencil-x0-coverage}) \tabularnewline
   \raggedright $s(X)$, the planar value of the partition of $G[X]$ into
     single bodies
-    & \raggedright the singleton value $s(X) = s_3(X)$ \tabularnewline
+    & \raggedright the singleton value $s(X) = s_3(X)$, whose subscript
+      is $D = 3$, the case $d = 2$ \tabularnewline
   \raggedright a general nondegenerate realization has the deficiency
     rank
     & \raggedright at $d = 3$, equivalently, a general lift attains

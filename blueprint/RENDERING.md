@@ -92,5 +92,9 @@ In a chapter:
 - The script needs `tikz` and `preview` (both in BasicTeX) and `pdftocairo`
   (poppler). There is no `standalone` class in BasicTeX, hence `preview`.
 - The wrapper loads no TikZ library, so `calc` coordinates such as `($(a)+(b)$)` fail:
-  write the coordinates out.
+  write the coordinates out. A figure that needs a library loads it itself, with
+  `\usetikzlibrary` before its `tikzpicture`.
+- An arrow the caption names needs a large head: TikZ's default `->` is about 1 mm at
+  print size, which both close cold readers of Phase 45a missed. `pencil-contraction-curve.tex`
+  loads `arrows.meta` for `-{Stealth[length=7pt, width=5.5pt]}`.
 

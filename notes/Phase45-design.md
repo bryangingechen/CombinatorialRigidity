@@ -114,8 +114,9 @@ stays. Its audience clause changes with D4 (the open commit edits it).
   theorem in plain words, the preliminaries of D4, examples with figures, the lifting idea, the
   proof in dimension three with its main steps argued and the rest sketched, one section on every
   dimension, what is classical and what is new, and a guide to the detail chapters. It replaced the
-  road map `sec:pencil-roadmap` in slice 7, its content absorbed or dropped (§5.15). Slices in the
-  work log.
+  road map `sec:pencil-roadmap` in slice 7, its content absorbed or dropped (§5.15). Its close
+  cold reads are banked and their findings fixed or recorded (§5.16); the stop with the PI is
+  next. Slices in the work log.
 - **REBUILD** (not open). The three detail chapters rebuilt against PAPER: one order, each idea
   once where the mathematics allows, statements in geometric language, nodes merged, moved or
   dropped under D3, the coined names renamed in the blueprint and in the Lean. Its plan is written
@@ -783,6 +784,51 @@ chapter against the road map, paragraph by paragraph; KT Lemma 4.6's proof in th
   live text: §3's line on PAPER, the work log and ROADMAP §45.
 - **No simplification found** (§6).
 
+### 5.16 The close cold reads of the whole chapter (45a slice 8, 2026-11-16)
+
+Two fresh readers that saw no draft, an Opus agent (A) and a Mythos agent (B), read the chapter at
+`ed265713` from the stripped source and the figures; the reports and their merge are
+`notes/pencil-read/close-reader-a.md`, `close-reader-b.md` and `close.md`. Neither found anything
+false; both judge that D4's reader can follow the chapter and comes away knowing why the theorem
+is true. The one step neither could reconstruct, the chain with two interior bodies, was a sketch
+that dropped the source's argument, not a gap in the source: the source applies the one-body
+construction to the suppressed graph at a picture also general for it, and two open sets of
+heights meet (`close.md` M1, checked against the node, its proof and its Lean statement). Fixed
+with it: the table's chain rows against their steps, the one-body step's order of argument and its
+scalar, the "at most zero" count, the pendant-triangle count, the block-triangular bound said to
+hold for every body-hinge framework (S5 kept as the form proved), the upper bound on `dim L(q)`, the
+coverage's two parts, the reduction's induction principle, KT Theorem 4.9 against the proof of KT
+Theorem 5.5 in section 9 (PDF, pp. 649–650, 666–667, 671), the three-body steps at `d = 3` and in
+dimension `d`, the second necessary condition argued, a table of the additive-set cases, the theta
+graph walked to its row, terms, one local symbol, and the contraction figure's arrowheads (rebuilt).
+Where the text now departs from the outline: the second necessary condition is argued in section 3
+(outline 7 had it stated); "Rank along an ear" is "Rank along a path", as §5.2 drops "ear"; section
+9 names the outer cases of KT's proof of Theorem 5.5, where the road map named Theorem 4.9.
+
+**For the PI, in one pass** (these change the outline or §1, §5.1, §5.3, §7; `close.md` P1–P8;
+both readers unless marked):
+
+- **P1.** The pointer-proof after the theorem: replace it by pointers to sections 5–8 (A) or move
+  it to section 8 (B), and put the plan of the proof before what the theorem gives (B). Both
+  readers' first structural complaint.
+- **P2.** Out of the main line: the Lean note, the "This is `\cref{…}`" provenance sentences,
+  "Where the cases are proved", "Another route"; A also *Why pencils*' first sentence, the flat
+  rank's other proof, the polygons lemma's later proof, section 7's paragraph on the lifts.
+- **P3.** Katoh and Tanigawa's cases told three times, in sections 5, 6 and 9 (B; A: the two
+  comparisons belong in section 9).
+- **P4.** Section 4's scene-analysis paragraph duplicates section 9 (B only).
+- **P5.** The polar form said once; sections 6–8 still translate in place (with `sections-5-8.md`
+  F12).
+- **P6.** The deficiency-stable lemma proved though no step uses it (B only; Q7 kept the node).
+- **P7.** The contraction figure shows the prism, which the case analysis settles by equal
+  deficiencies and never contracts; B suggests the `(1, 3, 3)` theta graph (B only).
+- **P8.** Symbols overloaded across sections, and the point names that change between chapters
+  (both, different lists; with `sections-5-8.md` F11).
+
+For REBUILD, recorded: why `d + κ ≤ 6` is the threshold (A's Q6, `lem:pencil-d-stars-three`);
+`pencil.tex`'s "outer induction of KT Theorem 4.9", to align with section 9. **No new
+simplification** (§6); both readers flagged S5's second half.
+
 ## 6. Simplifications found on the way
 
 Each entry: what, where, how sure, and whether the PI has seen it. Reported at the next stop (§1).
@@ -845,7 +891,9 @@ Each entry: what, where, how sure, and whether the PI has seen it. Reported at t
   panel-hinge frameworks, but its proof (the rows of the edges of `G[W]` vanish outside the
   columns of `W`) holds for every body-hinge framework. The proof uses each only in the stated
   case, and the new chapter restates each as proved, saying so. *For REBUILD*: state both in
-  general, if the PI wants it; nothing downstream changes.
+  general, if the PI wants it; nothing downstream changes. Both close cold readers flagged the
+  second as vestigial (§5.16); the chapter now gives its one-line argument for every body-hinge
+  framework beside the restated form.
 - **S6. A one-line proof of `lem:deficiency-singleton-bound`** (found writing the fix of the cold
   read of sections 5–8, F1; checked by hand 2026-11-16, not yet seen by the PI). Splitting a part
   `Y` of a partition into single bodies adds `|Y| − 1` parts and `e(Y)` edges between parts, so it
@@ -891,6 +939,15 @@ labels (D3 now covers the names) and the six duplications between `MainComponent
   **A fourth, from the cold read of sections 1–4** (its Q5): which multigraphs satisfy claim (b).
   Known: every simple graph does; the triangle with one edge doubled does; two bodies joined by
   two edges do not (section 1 of the new chapter).
+  **From the close cold reads** (`notes/pencil-read/close.md`; not answered in 45a): A's Q5 and
+  B's Q5, whether the two necessary conditions suffice and which graph is the smallest undecided
+  one, join the third. B's Q7, the theorem over finite fields large relative to the graph, joins
+  Q6's second. B's Q6, whether the range `4 ≤ d ≤ 6` of the three-body step is ever felt, is Q8's,
+  which the PI answered. **A fifth**, A's Q7: can claim (b) be strengthened, for some class of
+  graphs, to adjacent bodies with both distinct points and distinct panels? Known: a simple
+  two-edge-connected graph on at least four bodies with no planar-rigid set has a lifted picture
+  at the deficiency rank with all its panels distinct (section 7 of the new chapter,
+  `lem:pencil-x0-planes-separate`). The class beyond is open.
 - **Q7: keep `lem:deficiency-stable`**; REBUILD moves it to the deficiency chapter (S4 closed).
 - **Q8: leave the range `4 ≤ d ≤ 6`** (S2 closed), the more general form being of interest.
 
