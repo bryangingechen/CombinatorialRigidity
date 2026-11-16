@@ -315,6 +315,16 @@ source statement's hypotheses over; do not turn an example into a universal", an
 reads found one defect. For prose restating formalized nodes, the check that pays is statement
 against node, hypothesis by hypothesis; the by-hand arguments all held.
 
+**PENCIL-READ (Phase 45a) rows, 2026-11-16.** (4) Slice 7's first commit (`5c72e409`, Opus): the
+new section said the reduction plays the role of the induction of KT Theorem 4.9, carried from the
+road map. The coordinator's check was that each citation's locator already stood elsewhere in the
+blueprint, which passes an inherited error; a closing cold reader asked which induction was meant,
+and the builder of `51233a9f` read the PDF: Theorem 4.9 is the sequence of graphs, the case
+induction is the proof of Theorem 5.5. "Already in the blueprint" confirms a locator, not the
+sentence around it. (5) The two closing cold reads, one Opus and one Mythos, independently named
+the same one step as not reconstructible (the chain with two interior bodies, `close.md` M1): the
+sketch had dropped the source's argument, and the source and its Lean statement had no gap.
+
 ## Findings
 
 (Distill recurring lessons here — one entry per lesson, rows cite it.
