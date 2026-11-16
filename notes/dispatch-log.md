@@ -303,7 +303,17 @@ the two and they were identical. A builder that needs a before/after comparison 
 the three chapters read whole, about 13,000 source lines, and one dispatch read about a third; the
 builder said so and marked the outline's entries *unchecked*, and a read-only Opus recon then
 checked them (two wrong, three imprecise). A "read N whole, then design" slice of that size is two
-dispatches from the start: a reader that banks notes, then the writer.
+dispatches from the start: a reader that banks notes, then the writer. (3) Slices 3–6
+(`22fd3011` to `e92a3022`, eight Opus writing dispatches, all gates green): the coordinator's read
+of each section against its source nodes found six defects no gate reads (F44). Three were a cited
+node that did not state the sentence (over the reals, or another form); three were a source
+hypothesis dropped in restating (admissible pictures need every body of degree at least two; the
+theta example is over the rationals; contraction is of a subgraph, not a set). One more was a
+hypothesis used silently. The cold read of sections 1–4 found a universal made from an example,
+which the coordinator's read had passed. From slice 5 on the prompt carried one line, "carry each
+source statement's hypotheses over; do not turn an example into a universal", and the two later
+reads found one defect. For prose restating formalized nodes, the check that pays is statement
+against node, hypothesis by hypothesis; the by-hand arguments all held.
 
 ## Findings
 
