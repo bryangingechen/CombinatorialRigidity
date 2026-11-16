@@ -561,6 +561,45 @@ Where it departs from outline 6, for the PI at the next stop:
 - **Pointers re-aimed**: the subsection's opening paragraph now lists what it holds; the pointer
   paragraph "The other steps" is gone.
 
+### 5.11 As written: section 7 (45a slice 6, first commit, 2026-11-16)
+
+`sec:pencil-theorem-nondegenerate`, no new figure (`fig:pencil-k23` serves the ear step). Read
+first, proofs included: `main-component.tex` `sec:main-component-statements`; `pencil-d.tex`
+`sec:pencil-d-nondegenerate`, `sec:pencil-d-lift` and `sec:pencil-d-generic`, at `d = 3`, with the
+d-dimensional definitions they use (`def:pencil-d-realization` through
+`lem:pencil-d-rank-agrees-three`); `def:pencil-nondegenerate` and its paragraphs in `pencil.tex`.
+Outline 8 did not fit the sitting and is the next commit. Where section 7 departs from outline 7,
+for the PI at the next stop:
+
+- **The form.** The source's realizations `(b^0, Π^0)` at `d = 3`, read through the polarity
+  (`lem:pencil-d-nondegenerate-three`), are the chapter's points and panels; the text says so once,
+  and that the lemmas of `sec:main-component-statements` it cites are in the chapter's form.
+  Unlike sections 4–6, nothing here is computed in the polar form.
+- **Why (i)–(iii)** (R1 of `notes/pencil-read/sections-1-4.md`): what each asks, from the paragraph
+  after `def:pencil-nondegenerate`; one observation of the writer's, checked by hand: asked of every
+  body, (ii) would exclude the triangle (its panels are forced equal); and what the proof uses them
+  for (the parametrization, and the steps' constructions). No claim about why the definition was
+  chosen.
+- **The induction statement at `d = 3`** is "a general nondegenerate realization has the deficiency
+  rank", with "general" defined through the parametrization of `lem:pencil-d-steer` (a polynomial
+  in the parameters, nonzero somewhere on `U(G)`). One realization at the rank makes a general one,
+  by a minor read at the parameters, so no homogeneous component is needed (the source's
+  `def:pencil-d-lift-attains` uses one, as its polynomial is in the points). The text says the two
+  statements agree at `d = 3` (`lem:pencil-d-lift-one-witness`) and leaves the lifts out.
+- **The ear step at `d = 3` uses only `def_3(G − x) ≤ def_3(G)`** of the minimal planar-rigid set,
+  as the remark after `thm:pencil-d-generic` says; `lem:pencil-d-ear-free` is named as what `d ≥ 4`
+  needs. The source's proof of `thm:pencil-d-generic` uses it at every `d`, `d = 3` included: the
+  text describes the mathematics at `d = 3`, and says the lifts are left out.
+- **The glue at a cut edge** is the source's map (`lem:pencil-d-lift-cut-edge`, there by dual
+  bases), described geometrically: two points and two planes through their line sent to two points
+  and two planes, argued in three sentences.
+- **Argued**: every step, each with its construction and count; the structure lemma is a restated
+  lemma with its proof sketched (`rlem:pencil-theorem-good-ear`). **Added**: `K₂,₃` walked through
+  the ear step from the 4-cycle, the source's own example (`sec:main-component-statements`).
+- **Q3's sub-question**: the remark's route in one sentence at the end ("Another route").
+- **Pointers re-aimed** at the new section: the chapter's opening, section 1's plan (was
+  `thm:pencil-d-generic`), and section 3's last `K₂,₃` paragraph.
+
 ## 6. Simplifications found on the way
 
 Each entry: what, where, how sure, and whether the PI has seen it. Reported at the next stop (§1).

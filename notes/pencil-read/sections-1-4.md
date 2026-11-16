@@ -93,7 +93,8 @@ motivation (R1), formalization meta-text (F10, F12) and notation that changes ro
 
 ## Recorded, not fixed
 
-- **R1. Why conditions (i)–(iii)** (Q2, §8.2). Outline 7's, slice 6.
+- **R1. Why conditions (i)–(iii)** (Q2, §8.2). Outline 7's, slice 6. **Answered** in section 7,
+  *What the conditions ask* (design doc §5.11).
 - **R2. Is the restriction to lifted pictures without loss?** (Q3). The reader's claim: a pencil
   realization with adjacent points distinct, and no body whose hinges all coincide, becomes a
   lifted picture after a projective change of coordinates. *The builder's check, not formalized*:
