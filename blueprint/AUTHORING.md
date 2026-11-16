@@ -125,6 +125,11 @@ statement is likely to change as the API stabilizes, that's a sign
 it's churn-prone internal infrastructure — skip it.* See
 `blueprint/DESIGN.md` for the rationale.
 
+**A computation in an expository chapter** (a source proof that reads "a minor equals ±1"): argue
+it by hand when that fits a paragraph and every step can be checked from the text (name the
+vectors, the map, the determinant), checked against the formal proof first; otherwise cite the
+node and say it is a computation (Phase 45a, `rlem:pencil-theorem-polygons`).
+
 #### Narrative-bridge corollaries (the `@[deprecated]` shim pattern)
 
 A hybrid between *Include* and *Skip*: a corollary worth naming as a

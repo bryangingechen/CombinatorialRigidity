@@ -1404,9 +1404,12 @@ that again satisfy these hypotheses (\cref{thm:pencil-x0-coverage}). The
 proposition then follows by strong induction on the number of bodies
 (\cref{thm:pencil-x0-reduction-attains}).
 
-This subsection gives the scheme that the steps share, equal
-deficiencies, the cut vertex in full, the chain of bridges, and the idea
-of the contraction. \Cref{sec:main-component} proves every step in the
+This subsection gives the scheme that the steps share, and then the
+steps: equal deficiencies, the cut vertex in full, the chain of bridges,
+the idea of the contraction, the cycle, and the chains, the longest
+argued in full and the shorter ones in outline. It ends with the case
+analysis, a graph that reaches its last case, and the correspondence
+with the cases of Katoh and Tanigawa. \Cref{sec:main-component} proves every step in the
 polar form, in which the lifted point $p_v$ is the normal vector of the
 panel of $v$ (\cref{sec:pencil-theorem-lifting}), and its statements say
 that ``the general configuration of $G$ attains'' where we say that the
@@ -1710,9 +1713,525 @@ it is nonzero at $q(t)$ for all but finitely many $t$, and
   \label{fig:pencil-contraction-curve}
 \end{figure}
 
-\emph{The other steps.} The cycle and the chains are proved in
-\cref{sec:main-component-chain}, \cref{sec:main-component-short} and
-\cref{sec:main-component-orbit}. The case analysis that shows that some
-step applies at every graph, and the estimates on partitions that it
-uses, are in \cref{sec:main-component-sparse} and
-\cref{sec:main-component-coverage}.
+\emph{A cycle.} Let $G$ be a cycle on $m \ge 3$ bodies
+$v_1, \dots, v_m$, in this order. Then the proposition holds at $G$
+(\cref{thm:pencil-x0-cycle}, in the polar form). By the count of
+\cref{sec:pencil-theorem-examples}, a lifted picture of $G$ has rank
+$5m - 6 + s$, where $s$ is the dimension of the span of the Pl\"ucker
+vectors of its $m$ hinges, and a partition of the bodies into two or
+more parts has value at most $|P| - 6$. The partition into single bodies
+has value $m - 6$. So $\operatorname{def}_3(G)$ is $0$ when $m \le 6$
+and $m - 6$ when $m \ge 6$, and the deficiency rank is $6m - 6$ and $5m$
+respectively. As $s \le \min(m, 6)$, a lifted picture has the
+deficiency rank exactly when its hinges span a space of dimension
+$\min(m, 6)$. The heights ask nothing here. Every closed neighbourhood
+of $G$ has three members, whose picture points are not on a line when
+the picture is admissible, and an affine function takes any three
+values at three such points. So over an admissible picture $q$ every
+height lies in $L(q)$ (\cref{lem:pencil-three-points}). It remains to
+find heights and a picture at which the hinges span that space. The
+heights come from the following points, which serve the longest chains
+too.
+
+\begin{restatedlemma}[Closed polygons with independent hinges]
+  \label{rlem:pencil-theorem-polygons}
+  Let $K$ be any field, and let $Y_0, \dots, Y_5$ be the points $(1, 0, 0)$,
+  $(0, -1, 0)$, $(0, 0, 1)$, $(-1, 0, 1)$, $(0, 0, 0)$ and
+  $(-1, -1, 0)$ of affine $3$-space. For $n = 3, 4, 5, 6$, the $n$
+  lines $Y_0 Y_1, Y_1 Y_2, \dots, Y_{n-2} Y_{n-1}$ and $Y_{n-1} Y_0$ of
+  the closed polygon $Y_0 Y_1 \cdots Y_{n-1}$ have linearly independent
+  Pl\"ucker vectors.
+\end{restatedlemma}
+\begin{proof}
+  As vectors of $K^4$, the points are $Y_0 = (1, 0, 0, 1)$,
+  $Y_1 = (0, -1, 0, 1)$, $Y_2 = (0, 0, 1, 1)$, $Y_3 = (-1, 0, 1, 1)$,
+  $Y_4 = (0, 0, 0, 1)$ and $Y_5 = (-1, -1, 0, 1)$. For $u \in K^4$ let
+  $\zeta(u)$ be its third coordinate, its height, and let
+  $\bar u \in K^3$ be its other three coordinates, in order, which is
+  $\phi(u)$ in the proof of the flat rank. The map
+  $(u, w) \mapsto \zeta(u)\,\bar w - \zeta(w)\,\bar u$ is bilinear and
+  vanishes when $u = w$, so it defines a linear map
+  $\psi \colon \bigwedge^2 K^4 \to K^3$ with
+  $\psi(u \wedge w) = \zeta(u)\,\bar w - \zeta(w)\,\bar u$. It vanishes
+  on the Pl\"ucker vector of every line in the plane $\zeta = 0$, as the
+  points of such a line have height zero.
+
+  Let $n = 6$. Only $Y_2$ and $Y_3$ have height one, so three of the six
+  lines, $Y_0 Y_1$, $Y_4 Y_5$ and $Y_5 Y_0$, lie in the plane
+  $\zeta = 0$. The map $\psi$ takes the Pl\"ucker vectors of the other
+  three to
+  \[
+    \psi(Y_1 \wedge Y_2) = -\bar Y_1 = (0, 1, -1), \quad
+    \psi(Y_2 \wedge Y_3) = \bar Y_3 - \bar Y_2 = (-1, 0, 0), \quad
+    \psi(Y_3 \wedge Y_4) = \bar Y_4 = (0, 0, 1),
+  \]
+  whose determinant is $1$. So, applying $\psi$ to a vanishing linear
+  combination of the six Pl\"ucker vectors shows that the coefficients
+  of $Y_1 Y_2$, $Y_2 Y_3$ and $Y_3 Y_4$ are zero. The other three lines
+  have no common point. Let $Y_\infty = (1, 1, 0, 0)$, the point at
+  infinity of the parallel lines $Y_0 Y_1$ and $Y_4 Y_5$. Then
+  $Y_1 = Y_0 - Y_\infty$ and $Y_4 = Y_5 + Y_\infty$, so the Pl\"ucker
+  vectors of the three lines are
+  \[
+    Y_0 \wedge Y_1 = -\,Y_0 \wedge Y_\infty, \qquad
+    Y_4 \wedge Y_5 = Y_\infty \wedge Y_5, \qquad
+    Y_5 \wedge Y_0.
+  \]
+  The vectors $Y_0$, $Y_5$ and $Y_\infty$ are linearly independent: in a
+  vanishing combination $\alpha Y_0 + \beta Y_5 + \gamma Y_\infty$ the
+  last coordinates give $\alpha = -\beta$, the second ones $\gamma =
+  \beta$, and then the first ones $-\beta = 0$. The products in
+  pairs of linearly independent vectors are linearly independent, as
+  they belong to the basis of $\bigwedge^2 K^4$ given by any basis of
+  $K^4$ that extends them. So the other three coefficients are zero too.
+
+  For $n = 3, 4, 5$ the same argument applies. The lines with an end at
+  height one are $Y_1 Y_2$ and $Y_2 Y_0$ when $n = 3$; $Y_1 Y_2$,
+  $Y_2 Y_3$ and $Y_3 Y_0$ when $n = 4$; and $Y_1 Y_2$, $Y_2 Y_3$ and
+  $Y_3 Y_4$ when $n = 5$. The map $\psi$ takes their Pl\"ucker vectors to
+  $(0, 1, -1)$ and $(1, 0, 1)$; to $(0, 1, -1)$, $(-1, 0, 0)$ and
+  $(1, 0, 1)$; and to $(0, 1, -1)$, $(-1, 0, 0)$ and $(0, 0, 1)$. Each
+  family is linearly independent: the pair is not proportional, and the
+  two triples have determinant $1$. The remaining lines are $Y_0 Y_1$,
+  and when $n = 5$ also $Y_4 Y_0$. Their Pl\"ucker vectors $Y_0 \wedge Y_1$ and
+  $Y_4 \wedge Y_0$ are linearly independent, as $Y_0$, $Y_1$ and $Y_4$
+  are.
+\end{proof}
+
+This is \cref{lem:pencil-chain-span-certificates}, which states it for
+the lines through these points, so in the form of this chapter. Its
+proof finds a maximal minor equal to $\pm 1$ in the coordinates of
+\cref{lem:pencil-join-flat}, whose first factor is $\psi$ and whose
+second is $\bigwedge^2 \phi$, with $\bigwedge^2 K^3$ identified with
+$K^3$ by the cross product; the argument above is that computation.
+\Cref{sec:main-component} passes to the polar form by
+\cref{lem:pencil-ear-hinge-span}.
+
+For $m \le 6$, put $v_1, \dots, v_m$ at $Y_0, \dots, Y_{m-1}$, so that
+the $m$ edges join the points of the closed $m$-gon in turn. For
+$m \ge 6$, put $v_1, \dots, v_4$ at $Y_0, \dots, Y_3$, the bodies
+$v_5, \dots, v_{m-1}$ at $Y_4$, and $v_m$ at $Y_5$, so that the six
+edges $v_1 v_2$, $v_2 v_3$, $v_3 v_4$, $v_4 v_5$, $v_{m-1} v_m$ and
+$v_m v_1$ join the points of the closed hexagon in turn. Let $q^*$ and $z^*$ be the
+picture and the heights of this placement. In either case $\min(m, 6)$
+hinges have linearly independent Pl\"ucker vectors at $(q^*, z^*)$
+(\cref{rlem:pencil-theorem-polygons}). The coordinates of the Pl\"ucker
+vector of the line through $p_u = (q_u, z_u, 1)$ and $p_w$ are
+polynomials in the picture and the heights. So some minor of the
+coordinates of these $\min(m, 6)$ vectors is a polynomial in $q$ and
+$z$ that is nonzero at $(q^*, z^*)$. Take a picture $q$ as in the first
+part of the scheme, for $G$, and also off the zero set of this minor at
+the heights $z^*$, a polynomial in the picture that is nonzero at $q^*$.
+The picture $q^*$ need not be admissible, but $q$ is, so $z^* \in L(q)$, and
+the lifted picture $(q, z^*)$ has the deficiency rank.
+\Cref{rlem:pencil-theorem-one-witness} gives the proposition at $G$.
+
+\emph{Chains.} Let $V_1$ be a set of bodies of $G$, and let
+$a - x_1 - \cdots - x_k - b$, with $k \ge 1$, be a path of $G$ with
+ends $a \neq b$ in $V_1$ whose interior bodies $x_1, \dots, x_k$ are
+the bodies outside $V_1$, such that every edge of $G$ off the path lies
+inside $V_1$. We call it a \emph{chain} on $V_1$ (\cref{def:open-ear}).
+Its interior bodies have degree two, and its ends may be adjacent, by an
+edge off the path. Removing the interior bodies leaves $G[V_1]$. When
+$k \ge 2$, \emph{suppressing} $x_2$ is splitting off at $x_2$: it
+deletes $x_2$ and its two edges and adds an edge $x_1 x_3$, with
+$x_3 = b$ when $k = 2$ (\cref{fig:pencil-chain-suppression}). The
+result is simple, as $x_1$ is adjacent only to $a$ and $x_2$. It has
+the same $G[V_1]$, a chain on $V_1$ with $k - 1$ interior bodies, and a
+deficiency at most that of $G$ (\cref{lem:splitoff-deficiency-reuse}).
+
+Every chain step makes the same count. Let $\Lambda$ be the span of the
+Pl\"ucker vectors of the $k + 1$ hinges of the chain, and $\rho$ the
+space of relative screws of $a$ and $b$ in $G[V_1]$, as in the rank
+along an ear (\cref{rlem:pencil-theorem-ear}). The rank of $G$ exceeds
+that of $G[V_1]$ by $5(k + 1) + \dim(\rho + \Lambda) - 6$, and the
+deficiency rank of $G$ exceeds that of $G[V_1]$ by
+$6k - \operatorname{def}_3(G) + \operatorname{def}_3(G[V_1])$. So a
+lifted picture of $G$ at which $G[V_1]$ has its deficiency rank has at
+least the deficiency rank of $G$ as soon as
+\[
+  \dim(\rho + \Lambda) \;\ge\; k + 1 + \operatorname{def}_3(G[V_1]) -
+  \operatorname{def}_3(G).
+\]
+We call this inequality the \emph{chain bound}. Its right side is at
+most six, as $\operatorname{def}_3(G) \ge \operatorname{def}_3(G[V_1])
++ k - 5$ by the bound along an ear of \cref{sec:pencil-theorem-prelim}
+(\cref{lem:deficiency-ear}). So the chain bound holds whatever the
+deficiencies once the hinges of the chain span $\bigwedge^2 K^4$. A
+chain with at least five interior bodies has at least six hinges, and
+the next step makes six of them independent.
+
+\begin{restatedtheorem}[A long chain]
+  \label{rthm:pencil-theorem-long-chain}
+  Let $K$ be infinite, and let $G$ be a simple connected graph whose
+  bodies all have degree at least two. Let $a - x_1 - \cdots - x_k - b$
+  be a chain of $G$ on $V_1$ with $k \ge 5$, whose ends may be adjacent.
+  If the proposition holds at $G[V_1]$, then it holds at $G$.
+\end{restatedtheorem}
+\begin{proof}
+  \emph{The hexagon.} Let $q^*$ put every body of $V_1$ at $(1, 0)$,
+  the bodies $x_1$, $x_2$ and $x_3$ at $(0, -1)$, $(0, 0)$ and
+  $(-1, 0)$, the bodies $x_4, \dots, x_{k-1}$ at $(0, 0)$, and $x_k$ at
+  $(-1, -1)$. Let $z^*$ be one at $x_2$ and $x_3$ and zero at every
+  other body. Then the lifted points of $a$, $x_1$, $x_2$, $x_3$, $x_4$
+  and $x_k$ are $Y_0, \dots, Y_5$, that of $b$ is $Y_0$, and that of
+  $x_{k-1}$ is $Y_4$. So the six edges $a x_1$, $x_1 x_2$, $x_2 x_3$,
+  $x_3 x_4$, $x_{k-1} x_k$ and $x_k b$ of the chain, which are distinct
+  as $k \ge 5$, join the points of the closed hexagon
+  $Y_0 Y_1 \cdots Y_5$ in turn. Let $P(q, z)$ be the determinant, in a
+  fixed basis of $\bigwedge^2 K^4$, of the Pl\"ucker vectors of the
+  lines through $p_u = (q_u, z_u, 1)$ and $p_w$ at these six edges $uw$.
+  It is a polynomial in the picture and the heights, and
+  $P(q^*, z^*) \neq 0$ (\cref{rlem:pencil-theorem-polygons}).
+
+  \emph{The picture.} Take a picture $q$ as in the first part of the
+  scheme, for $G$ and $G[V_1]$, and also off the zero set of the
+  polynomial $P(\cdot, z^*)$ in the picture, which is nonzero at $q^*$.
+  So $q$ is admissible, $\dim L(q) = 3 + \operatorname{def}_2(G)$,
+  $P(q, z^*) \neq 0$, and $G[V_1]$ has its deficiency rank at every
+  height of $L_{G[V_1]}(q)$ off the zero set of a polynomial $R_1$ that
+  does not vanish on all of $L_{G[V_1]}(q)$.
+
+  \emph{The height.} The height $z^*$ lies in $L(q)$. Indeed, it
+  vanishes on $V_1$ and at $x_1$ and $x_k$. The closed neighbourhood of
+  $a$ is its closed neighbourhood in $G[V_1]$ with $x_1$ added, that of
+  $b$ is the one in $G[V_1]$ with $x_k$ added, and that of every other
+  body of $V_1$ lies in $V_1$. On each of them $z^*$ agrees with the zero
+  function. The closed neighbourhood of an interior body has three
+  members, the body and its two neighbours on the path, whose picture
+  points are not on a line, and an affine function takes any three
+  values at them. The restriction also maps $L(q)$ onto
+  $L_{G[V_1]}(q)$. Indeed, let $z^1 \in L_{G[V_1]}(q)$ agree with the
+  affine functions $h_a$ and $h_b$ on the closed neighbourhoods of $a$
+  and $b$ in $G[V_1]$. Extend it by $z_{x_1} = h_a(q_{x_1})$,
+  $z_{x_k} = h_b(q_{x_k})$ and zero at the other interior bodies, which
+  is possible as $x_1 \neq x_k$. The same check shows that $z \in L(q)$
+  (\cref{lem:pencil-ear-fibre}). So, by the second part of the scheme,
+  $R_1$ read at the restriction does not vanish on all of $L(q)$, and
+  neither does $P(q, \cdot)$, which is nonzero at $z^*$. Take
+  $z \in L(q)$ off both zero sets
+  (\cref{lem:pencil-x0-fibre-intersection}).
+
+  \emph{The count.} At $(q, z)$ the graph $G[V_1]$ has its deficiency
+  rank, and the six hinges have linearly independent Pl\"ucker vectors,
+  so they span $\bigwedge^2 K^4$ and $\Lambda = \bigwedge^2 K^4$. So the
+  chain bound holds, $(q, z)$ has at least the deficiency rank of $G$,
+  and \cref{rlem:pencil-theorem-one-witness} gives the proposition at
+  $G$.
+\end{proof}
+
+This is \cref{thm:pencil-x0-open-ear}, in the polar form, whose proof
+places the same hexagon. The heights need $k \ge 4$, so that $x_2$ and
+$x_3$ lie in no closed neighbourhood of a body of $V_1$; six distinct
+edges need $k \ge 5$.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=10cm]{figures/pencil-chain-suppression}
+  \caption{A chain $a - x_1 - x_2 - x_3 - b$ on $V_1$, thick, with
+    three interior bodies, and $G[V_1]$ inside the ellipse. Left: the
+    graph $G$. Right: $G$ with $x_2$ suppressed, by splitting off at
+    $x_2$: the body $x_2$ and its two edges are deleted, and the new
+    edge $x_1 x_3$, dashed, is added. It has a chain on $V_1$ with two
+    interior bodies.}
+  \label{fig:pencil-chain-suppression}
+\end{figure}
+
+\emph{Shorter chains.} A chain with at most four interior bodies has at
+most five hinges, which cannot span $\bigwedge^2 K^4$, so the chain bound
+has to be met with the deficiencies. With two, three or four interior
+bodies the step compares $G$ with the graph with $x_2$ suppressed, and
+gains the one dimension that the chain bound lacks by placing $x_2$.
+With one, the chain bound is easy and the step has to find the height.
+We sketch the four steps. \Cref{sec:main-component}
+states them in the polar form and computes with the lines through the
+lifted points (\cref{lem:pencil-config-point-join-rank}).
+
+With three or four interior bodies (\cref{thm:pencil-x0-open-ear-three},
+\cref{thm:pencil-x0-open-ear-four}) the step assumes the proposition at
+$G[V_1]$ and at the graph $G''$ obtained by suppressing $x_2$. Take a
+lifted picture of $G''$ at which both have their deficiency ranks, and
+let $\Lambda''$ be the span of the Pl\"ucker vectors of the $k$ hinges
+of the chain of $G''$. By the rank along an ear at $G''$,
+$\dim(\rho + \Lambda'') \ge k + \operatorname{def}_3(G[V_1]) -
+\operatorname{def}_3(G'')$. As
+$\operatorname{def}_3(G'') \le \operatorname{def}_3(G)$, the chain bound
+asks for at most one dimension more than $\rho + \Lambda''$ has. Put
+$x_2$ back at a point of a line through the point $p_{x_1}$ of $x_1$.
+For a suitable point, the span gains a dimension unless
+$\rho + \Lambda''$ contains every line through $p_{x_1}$
+(\cref{lem:pencil-insertion}), and likewise at $p_{x_3}$. It remains to
+show that if $\rho + \Lambda''$ contains every line through $p_{x_1}$
+and every line through $p_{x_3}$, it is all of $\bigwedge^2 K^4$; then
+$x_2$ goes at $p_{x_1}$. With four interior bodies it then contains the
+six lines through two of $p_{x_1}$, $p_{x_3}$, $p_{x_4}$ and $p_b$, which
+span $\bigwedge^2 K^4$ when these four points are linearly independent,
+as the step arranges (\cref{lem:pencil-tetrahedron}, the case $d = 3$ of
+KT Lemma~2.1). With three, the lines through two points span at least
+five dimensions, and an argument on the relative screws $\rho$ shows
+that $\rho + \Lambda''$ contains them only if it is all of
+$\bigwedge^2 K^4$
+(\cref{lem:pencil-two-stars}, \cref{lem:pencil-bilinear}). Throughout,
+the bodies of the chain move with their heights in a polynomial family
+over fixed data on $V_1$, and each condition holds off the zero set of a
+polynomial that is nonzero at one member (\cref{def:pencil-ear-data}).
+
+With one or two interior bodies the ends must not be adjacent, and the
+step asks a condition on the planar deficiency of $G[V_1]$. For a graph
+$H$ with bodies $a$ and $b$, let $\operatorname{def}_d(H; a, b)$ be the
+largest value of a partition of $V(H)$ that has $a$ and $b$ in one part
+(\cref{def:deficiency-merged}). Both steps ask
+\[
+  \operatorname{def}_2(G[V_1]; a, b) + 2 \;\le\;
+  \operatorname{def}_2(G[V_1]).
+\]
+Adding an edge $ab$ to $G[V_1]$ lowers by two the planar value of each
+partition that separates $a$ and $b$, and keeps the others. So the
+condition says that the added edge lowers the planar deficiency by at
+least two (\cref{lem:splitoff-deficiency-merged}), and at a general
+picture it lowers $\dim L$ by at least two as well. Hence at a general
+height of $G[V_1]$ the point $p_b$ lies off the panel $\pi_a$ of $a$,
+and $p_a$ off $\pi_b$, since both incidences would make the height one
+of $G[V_1]$ with $ab$ added (\cref{lem:pencil-flag-genericity}).
+
+With two interior bodies (\cref{thm:pencil-x0-open-ear-two-orbit}) the
+step also assumes the proposition at $G$ with $x_2$ suppressed, whose
+chain $a - x_1 - b$ has one interior body. At a lifted picture of that
+graph the point $y$ of $x_1$ lies in $\pi_a$ and in $\pi_b$, which are
+distinct and meet in a line through $y$. With $y_\infty$ the point at
+infinity of that line, the points $p_a$, $y$, $y_\infty$ and $p_b$ are
+linearly independent, so the six lines through two of them span
+$\bigwedge^2 K^4$ (\cref{lem:pencil-tetrahedron}). The step moves
+$x_1$ in $\pi_a$ and places $x_2$ in $\pi_b$, on lines through $y$
+chosen so that the span gains a dimension
+(\cref{lem:pencil-insertion-two}).
+
+With one interior body (\cref{thm:pencil-x0-open-ear-one}) the step
+also asks $\operatorname{def}_3(G[V_1]) \le \operatorname{def}_3(G)$.
+The chain bound then asks only that the two hinges at $x_1$ be
+independent, and they are, as $p_a$, $p_{x_1}$ and $p_b$ are not on a
+line. The difficulty is the height. The closed neighbourhoods of $a$ and
+$b$ contain $x_1$, so $p_{x_1}$ lies in $\pi_a$ and in $\pi_b$, and the
+picture point of $x_1$ lies where the affine functions of the two panels
+agree. At a fixed picture this is a linear condition on the heights of
+$G[V_1]$, which may hold only where $G[V_1]$ falls below its deficiency
+rank. So the picture point of $x_1$ is chosen together with the heights
+(\cref{lem:pencil-one-ear-incidence}). That needs the difference of the
+two affine functions to range over a space of dimension at least two,
+which the planar condition gives (\cref{lem:pencil-one-ear-base}).
+
+\emph{Some step always applies.} Let $G$ be a simple connected graph
+whose bodies all have degree at least two. The case analysis takes the
+cases of the following table in order, each assuming that those above
+it fail, and settles each by the step named, with the proposition
+assumed at the graphs of the last column (\cref{thm:pencil-x0-coverage}).
+In every row these graphs have fewer bodies than $G$ and again satisfy
+the hypotheses. In the first two rows $V_1$ and $V_2$ are the two sides,
+and $W$ is the set contracted. In the chain rows a chain
+$a - x_1 - \cdots - x_k - b$ on $V_1$ is one whose ends have degree at
+least three, and the four chain rows exclude each other.
+\begin{center}
+\begin{tabular}{p{5.4cm}p{4.0cm}p{3.2cm}}
+  \raggedright \emph{Case}
+    & \raggedright \emph{Step}
+    & \raggedright \emph{Smaller graphs} \tabularnewline
+  \hline
+  \raggedright $G$ is not two-edge-connected
+    & \raggedright a chain of bridges
+    & \raggedright $G[V_1]$, $G[V_2]$ \tabularnewline
+  \raggedright $G - v$ is disconnected for some body $v$
+    & \raggedright a cut vertex
+    & \raggedright $G[V_1]$, $G[V_2]$ \tabularnewline
+  \raggedright every body has degree two
+    & \raggedright a cycle
+    & \raggedright none \tabularnewline
+  \raggedright $\operatorname{def}_2(G) = \operatorname{def}_3(G)$
+    & \raggedright equal deficiencies
+    & \raggedright none \tabularnewline
+  \raggedright $G$ has a planar-rigid set
+    & \raggedright the contraction of a maximal one, $W$
+    & \raggedright $G/W$ \tabularnewline
+  \raggedright a chain with $k \ge 5$
+    & \raggedright a long chain
+    & \raggedright $G[V_1]$ \tabularnewline
+  \raggedright a chain with $k = 3$ or $k = 4$
+    & \raggedright a chain of three or four
+    & \raggedright $G[V_1]$, and $G$ with $x_2$ suppressed \tabularnewline
+  \raggedright a chain with $k = 2$, its ends not adjacent, and
+    $\operatorname{def}_2(G[V_1]; a, b) + 2 \le
+    \operatorname{def}_2(G[V_1])$
+    & \raggedright a chain of two
+    & \raggedright $G[V_1]$, and $G$ with $x_2$ suppressed \tabularnewline
+  \raggedright a chain with $k = 1$ and
+    $\operatorname{def}_3(G[V_1]; a, b) = \operatorname{def}_3(G[V_1])$
+    & \raggedright a chain of one
+    & \raggedright $G[V_1]$ \tabularnewline
+  \raggedright none of the above
+    & \raggedright the contraction of an additive set $W$
+    & \raggedright $G[W]$, $G/W$ \tabularnewline
+\end{tabular}
+\end{center}
+The sides of the first two rows again satisfy the hypotheses
+(\cref{lem:pencil-x0-cut-reduces}). When the first four rows fail, $G$
+is two-connected, not a cycle, and
+$\operatorname{def}_2(G) > \operatorname{def}_3(G) \ge 0$. A maximal
+planar-rigid set $W$ is then not all of $V(G)$, and no body outside $W$
+has two neighbours in it, since adding such a body to $W$ would keep the
+planar deficiency zero; so the step of the fifth row applies
+(\cref{lem:pencil-x0-planar-rigid-reduces}). When the fifth row fails
+too, $G$ has no planar-rigid set. For a set $X$ of bodies let $e(X)$ be
+the number of edges of $G$ with both ends in $X$. We call $G$
+\emph{sparse} if every set $X$ of at least two bodies has
+$3(|X| - 1) - 2e(X) \ge 1$, that is, spans at most $\frac12(3|X| - 4)$
+edges. The left side is the planar value of the partition of $G[X]$
+into single bodies, so a sparse graph has no planar-rigid set, and a
+graph with no planar-rigid set is sparse (\cref{lem:deficiency-sparse}).
+Every body of degree two of $G$ then lies on a chain whose ends have
+degree at least three (\cref{lem:pencil-x0-chain-exists}). For such a
+chain, $G[V_1]$ and $G$ with $x_2$ suppressed satisfy the hypotheses
+(\cref{lem:pencil-x0-chain-standing}). With one interior body, sparsity
+makes the ends not adjacent and gives the planar condition of the step,
+and the condition of the row gives
+$\operatorname{def}_3(G[V_1]) \le \operatorname{def}_3(G)$
+(\cref{lem:deficiency-one-body-chain}, \cref{lem:deficiency-ear-merge}).
+So each chain row meets the hypotheses of its step. There are bodies of
+degree two.
+
+\begin{restatedlemma}[Bodies of degree two]
+  \label{rlem:pencil-theorem-degree-two}
+  Let $G$ be a simple connected graph whose bodies all have degree at
+  least two. If $G$ is sparse, at least four of its bodies have degree
+  two.
+\end{restatedlemma}
+\begin{proof}
+  Sparsity at $X = V(G)$ gives $2|E(G)| \le 3|V(G)| - 4$. So the sum of
+  $3 - \deg v$ over the bodies $v$, which is $3|V(G)| - 2|E(G)|$, is at
+  least four. Each term is at most one, and positive only at a body of
+  degree two.
+\end{proof}
+
+This is the first part of \cref{lem:pencil-x0-sparse-count}. Katoh and
+Tanigawa find a vertex of degree two by a count of the same kind, which
+uses the minimality of their graphs (KT Lemmas~4.5 and~4.6,
+pp.~663--664). If no chain row applies, the last row does.
+
+\begin{restatedtheorem}[An additive set]
+  \label{rthm:pencil-theorem-additive-set}
+  Let $G$ be a simple connected graph whose bodies all have degree at
+  least two. Suppose that $G - v$ is connected for every body $v$, that
+  some body has degree other than two, and that $G$ has no planar-rigid
+  set. If no chain of $G$ whose ends have degree at least three meets
+  the condition of a chain row of the table, then $G$ has an additive
+  set: a rigid set $W$, not all of $V(G)$, with no body outside $W$
+  adjacent to two bodies of $W$, such that
+  $\operatorname{def}_2(G[W]) + \operatorname{def}_2(G/W) \le
+  \operatorname{def}_2(G)$, where $G/W$ contracts $G[W]$ to a body of
+  $W$.
+\end{restatedtheorem}
+
+This is \cref{thm:pencil-x0-theorem-s}, a statement about graphs alone,
+whose conditions on chains are those of
+\cref{def:pencil-x0-usable-chain}. Its proof finds $W$ by counting, with
+the estimates on partitions of \cref{sec:main-component-sparse}. As no
+chain row applies, every chain has one or two interior bodies. First a
+rigid set is found. A chain $a - x_1 - x_2 - b$ gives one. When $a$ and
+$b$ are not adjacent its planar condition fails, and then $a$ and $b$
+lie in a rigid set of at least three bodies inside $V_1$
+(\cref{lem:deficiency-two-body-chain}). When they are adjacent,
+$a\,x_1\,x_2\,b$ is a $4$-cycle, which is rigid. When no two bodies of
+degree two are adjacent, $G$ has at least $\frac65 |V(G)|$ edges. So
+removing a body of degree two leaves a set whose partition into single
+bodies has value at most zero at $d = 3$, and that set contains a rigid
+set (\cref{lem:pencil-x0-sparse-count}, \cref{lem:deficiency-sparse});
+the proof uses this when $G$ is rigid. Then $W$ is taken maximal among
+the rigid sets that contain the one found, avoiding a body of degree two
+outside it where that is needed to keep $W$ from being all of $V(G)$
+(\cref{lem:pencil-d-maximal-rigid-core}). No body outside $W$ has two
+neighbours in it: another body would enlarge $W$, and the avoided body
+has at most one neighbour in each rigid set that avoids it. Indeed, a
+neighbour of degree two has a neighbour outside such a set, the avoided
+body, while every body of a rigid set has at least two neighbours in
+it; and two neighbours of degree at least three would make a chain with
+one interior body that meets its row. When no two bodies of degree two are adjacent
+and $G$ is not rigid, $W$ is instead a rigid set of least planar value
+$3(|W| - 1) - 2e(W)$ (\cref{lem:pencil-d-core-positive-deficiency}). In
+a sparse graph either choice gives $W$ the least value of
+$3(|X| - 1) - 2e(X)$ among the sets $X$ that contain it
+(\cref{lem:deficiency-core-bound-d}), and that makes $W$ additive
+(\cref{lem:deficiency-additive-core}).
+
+In the last row $G$ is two-edge-connected, as the first row fails, and
+$G[W]$ and $G/W$ have fewer bodies and satisfy the hypotheses
+(\cref{lem:pencil-contract-standing-rigid},
+\cref{lem:pencil-contract-standing}). So the contraction at an additive
+set applies (\cref{rthm:pencil-theorem-contraction}). Some step
+therefore applies at every simple connected graph whose bodies all have
+degree at least two, and the proposition holds at every such graph, by
+strong induction on the number of bodies
+(\cref{thm:pencil-x0-reduction-attains}). This proves
+\cref{rprop:pencil-theorem-lifting}, and with
+\cref{sec:pencil-theorem-reduction} it proves claims (a) and (b) of
+\cref{thm:pencil-realization-theorem}.
+
+\emph{A graph that reaches the last row.} Let $G$ be the theta graph
+whose paths have one, three and three edges: two adjacent bodies $a$
+and $b$, joined also by the paths $a\,x_1\,x_2\,b$ and $a\,y_1\,y_2\,b$.
+It has six bodies and seven edges, and $a$ and $b$ have degree three. It
+is two-edge-connected, and $G - v$ is connected for every body $v$, so
+the first three rows fail. As for the theta graph of
+\cref{sec:pencil-theorem-lifting}, $\operatorname{def}_3(G) = 0$. The
+graph is sparse. Indeed, it has no triangle, and removing any one body
+leaves a graph with at most one cycle. So a set $X$ of bodies other than
+$V(G)$ spans at most $|X|$ edges, and at most $|X| - 1$ when
+$|X| \le 3$. Hence $3(|X| - 1) - 2e(X) \ge 1$ when $2 \le |X| \le 5$,
+and it is $15 - 14 = 1$ at $X = V(G)$. So $G$ has no planar-rigid set,
+and $\operatorname{def}_2(G) = 1$, the value of the partition into
+single bodies, which has the largest planar value in a sparse graph
+(\cref{lem:deficiency-singleton-bound}). The fourth and fifth rows fail.
+The chains whose ends have degree at least three are $a - x_1 - x_2 - b$
+on $\{a, b, y_1, y_2\}$ and $a - y_1 - y_2 - b$ on
+$\{a, b, x_1, x_2\}$. Each has two interior bodies and adjacent ends, so
+no chain row applies.
+
+The last row does, at $W = \{a, x_1, x_2, b\}$. It induces a $4$-cycle,
+which has deficiency zero (\cref{sec:pencil-theorem-examples}) and
+planar deficiency one: at $d = 2$ a partition of a cycle into two or
+more parts has value at most $3(|P| - 1) - 2|P| = |P| - 3$, and the
+partition into single bodies has value one. No body outside $W$ is
+adjacent to two bodies of $W$, as $y_1$ is adjacent to $a$ and $y_2$,
+and $y_2$ to $y_1$ and $b$. Contracting $G[W]$ to $a$ leaves the
+triangle $a\,y_1\,y_2$, of planar deficiency zero. So $1 + 0 \le 1$, and
+$W$ is additive. The contraction at an additive set uses the proposition
+at the $4$-cycle and at the triangle, both cycles. So the proposition
+holds at $G$, and its deficiency rank $30$ is the sum of those of the
+$4$-cycle and the triangle, $18$ and $12$. The proof of
+\cref{thm:pencil-x0-theorem-s} finds its set as a maximal rigid set
+that contains one of the two $4$-cycles and avoids a body of degree two
+off it, and here that set is the $4$-cycle itself.
+\Cref{rem:pencil-x0-theta} follows other theta graphs through the
+steps.
+
+\emph{Katoh and Tanigawa's cases.} After the case of two bodies, Katoh
+and Tanigawa split their induction into four cases (KT p.~671): $G$ is
+not two-edge-connected (their Lemma~6.1); $G$ has a proper rigid
+subgraph (Lemmas~6.2, 6.3 and~6.5); and $G$ is two-edge-connected with
+no proper rigid subgraph, of positive deficiency (Lemma~6.8, p.~677) or
+of deficiency zero (Lemma~6.10, p.~680). Their first case, and their
+Lemma~6.2 at parallel edges, are the cut and the parallel edges of the
+reduction (\cref{sec:pencil-theorem-reduction}). On lifted pictures, the
+rank at a cut edge from the proof of their Lemma~6.1 gives the chain of
+bridges, and their Lemma~6.3, the contraction of a proper rigid subgraph
+whose contraction is simple, is the contraction step. Their Lemma~6.5,
+where no proper rigid subgraph has a simple contraction, deletes a
+vertex of degree two whose removal leaves a rigid graph (KT p.~676), and
+their Lemmas~6.8 and~6.10 split off at a vertex of degree two. Their
+counterparts here are the chain steps, which remove the interior bodies
+of a chain, and with two, three or four interior bodies also use the
+graph with $x_2$ suppressed, a splitting off. No step here asks whether
+the deficiency is zero or positive, the condition that separates their
+last two cases. It enters only in the search for an additive set. In a
+two-edge-connected minimal graph with no proper rigid subgraph, other
+than a cycle on at most three vertices, their Lemma~4.6 finds two
+adjacent vertices of degree two (KT p.~664, at $d = 3$). Here a chain
+with two interior bodies that no chain row settles gives a rigid set,
+from which the additive set is found.

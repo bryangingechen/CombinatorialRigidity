@@ -508,8 +508,8 @@ first part departs from outline 6, for the PI at the next stop:
 - **What it holds**: the list of steps and the induction, the scheme, equal deficiencies, the cut
   vertex in full (a restated theorem with its proof), the chain of bridges (a paragraph with its
   count), and the contraction (a restated theorem, the planar-rigid case in prose, and its proof in
-  outline). It ends with a pointer paragraph to the subsections of `main-component.tex` that the
-  second part replaces: the cycle, the chains, the table of cases, the theta graph and the
+  outline). It ended with a pointer paragraph to the subsections of `main-component.tex` that the
+  second part replaced (§5.10): the cycle, the chains, the table of cases, the theta graph and the
   correspondence with Katoh and Tanigawa's cases.
 - **"The proposition holds at `G`"** stands for "the general lifted picture of `G` has the
   deficiency rank" (the glossary's "B holds at `G`"; the chapter never names the proposition B).
@@ -526,6 +526,40 @@ first part departs from outline 6, for the PI at the next stop:
 - **Pointers re-aimed** at the new section: the chapter's opening (one sentence added), section 1's
   plan, section 2's paragraph on the rank facts, the paragraph after the proposition, and section
   5's paragraph on Katoh and Tanigawa's cases and its last sentence.
+
+### 5.10 As written: section 6, second part (45a slice 5, completed, 2026-11-15)
+
+The rest of `sec:pencil-theorem-induction`, with `fig:pencil-chain-suppression`. Read first, proofs
+included: `main-component.tex` from `sec:main-component-chain` through `sec:main-component-coverage`,
+the core lemmas of `sec:pencil-d-deficiency`, the deficiency lemmas they cite, the road map's
+paragraphs on Katoh and Tanigawa's cases, and KT pp. 663–667 and 671–680. Section 6 now closes
+claims (a) and (b) at `d = 3`, with the contraction, the shorter chains and the last case cited.
+Where it departs from outline 6, for the PI at the next stop:
+
+- **The closed polygons are argued by hand** (`rlem:pencil-theorem-polygons`, the restated
+  `lem:pencil-chain-span-certificates`), for `n = 3, …, 6`, as the coordinator asked: the six
+  lines named, the three in the plane `ζ = 0` named, and the map `ψ(u ∧ w) = ζ(u) w̄ − ζ(w) ū`
+  (the source's `σ` of `lem:pencil-join-flat`, renamed by §5.1). Checked twice: by hand, and
+  against the Lean proof `linearIndependent_flat_hexagon`, whose six flat-coordinate vectors are
+  the text's values of `ψ` and of the cross product, the same block-triangular argument. The
+  three planar lines are written as products in pairs of `Y_0`, `Y_5` and the point at infinity
+  `(1, 1, 0, 0)`, so that no unproved fact about lines of a plane is used.
+- **The cycle is argued, not sketched**: with the polygons it is a paragraph.
+- **The long chain is a restated theorem with its proof** (`rthm:pencil-theorem-long-chain`), Q3.
+  The chain bound, the source's `(⋆)`, is named in words. The shorter chains are four paragraphs
+  of sketch, each pointing at its step; the merged deficiency is defined there.
+- **The table has ten rows**, the source's with the chain rows reordered (`k ≥ 5` first); "usable"
+  is not used ("a chain row applies"). Sparsity is defined with the planar value written out, as
+  the chapter's `s` is already the span of a cycle's hinges (§5.1 bars it besides). The count of
+  bodies of degree two is a restated lemma with its two-line proof; the last case is a restated
+  theorem (`rthm:pencil-theorem-additive-set`) with a sketch of its proof.
+- **The theta graph with paths 1, 3, 3**: sparsity checked by hand (no triangle, and at most one
+  cycle once a body is removed); `W` the 4-cycle, `G/W` the triangle; ranks 18 + 12 = 30.
+- **Katoh and Tanigawa's cases are named by their lemmas** (6.1; 6.2, 6.3, 6.5; 6.8; 6.10, all
+  checked in the PDF), not by the road map's "Cases (I)–(III)", which a search of the published
+  text does not find. Lemma 6.5 and Lemma 4.6 at `d = 3` are added to the road map's account.
+- **Pointers re-aimed**: the subsection's opening paragraph now lists what it holds; the pointer
+  paragraph "The other steps" is gone.
 
 ## 6. Simplifications found on the way
 
