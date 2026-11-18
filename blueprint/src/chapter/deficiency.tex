@@ -811,7 +811,7 @@ partition none of whose parts meets both sides of a cut.
     Graph.partitionDef_split_of_vertexTwoCut}
   \leanok
   \uses{def:D-deficiency}
-  Let $G$ be a multigraph without loops, and let $V_1$ and $V_2$ be sets
+  Let $G$ be a multigraph, and let $V_1$ and $V_2$ be sets
   of vertices of $G$ with $V_1 \cup V_2 = V(G)$ and
   $V_1 \cap V_2 = \{v\}$, such that every edge of $G$ lies inside $V_1$
   or inside $V_2$. Then
@@ -827,8 +827,9 @@ partition none of whose parts meets both sides of a cut.
   the set of parts of $P$ that meet both $V_1$ and $V_2$, so that
   $|P_1| + |P_2| = |P| + |I|$. An edge of $G$ inside $V_i$ joins
   different parts of $P$ if and only if it joins different parts of
-  $P_i$. No edge lies inside both $V_1$ and $V_2$, since it would be a
-  loop at $v$. Hence
+  $P_i$. An edge lies inside both $V_1$ and $V_2$ only if it is a loop
+  at $v$, and a loop joins no two parts of any partition, so it is
+  counted on neither side. Hence
   \[
     \operatorname{def}_{\tilde G}(P) \;=\;
     \operatorname{def}_{\tilde G[V_1]}(P_1)
@@ -848,8 +849,9 @@ partition none of whose parts meets both sides of a cut.
   With partitions as labelings (\cref{fmlnote:partition-labeling}), $I$
   is the set of labels used both on $V_1$ and on $V_2$. The third pin is
   the identity of the proof for two sets $V_1$ and $V_2$ that meet in two
-  vertices $u$ and $v$ not joined by an edge; a cut vertex is the case
-  $u = v$. The second pin is the lemma, and the first is its inequality
+  vertices $u$ and $v$, not joined by an edge if $u \ne v$ (nothing is
+  asked if $u = v$, as a loop joins no two parts); a cut vertex is the
+  case $u = v$. The second pin is the lemma, and the first is its inequality
   $\ge$. The proof of the first renames the labels of two attaining
   labelings injectively
   (\texttt{partitionDef\_\allowbreak{}comp\_\allowbreak{}of\_\allowbreak{}injOn}),

@@ -1,13 +1,12 @@
 # Phase 45b — GROUNDWORK: the rebuild's mechanical part (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the second sub-phase of Phase 45
-(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 3b,
-the second of package B. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
+(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 4,
+the third of package B. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
 
 ## Current state
 
-**Next concrete step: slice 3b (Lemma checklist), `lem:deficiency-cut-vertex` with loops allowed, node
-and Lean (package B, item 2 of design doc §5.17; the reason in §6 S5).** Slices 1a, 1b, 1c (the Lean renames), 2 (the labels: 54 renamed, no `x0` left in a label) and 3a (`lem:block-rank-contract` for every body-hinge framework) have landed. The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
+**Next concrete step: slice 4 (Lemma checklist), the identity as the proof of `lem:deficiency-singleton-bound`; the Lean only if it shortens (package B, item 3 of design doc §5.17; §6 S6).** Slices 1a, 1b, 1c (the Lean renames), 2 (the labels: 54 renamed, no `x0` left in a label), 3a (`lem:block-rank-contract` for every body-hinge framework) and 3b (`lem:deficiency-cut-vertex`, loops allowed) have landed. The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
 and **RESTRUCTURE**, the three chapters put in one order, is scoped with the PI at 45b's close
 from 45b's inventory. 45b has three packages: **A**, the coined names out of the Lean and the
 labels, by a table the PI approved at the open; **B**, the changes the PI agreed at 45a's close;
@@ -53,7 +52,7 @@ of A and B except by name.
 
 **B. The changes agreed at 45a's close** (design doc §5.17, *For REBUILD*, by item)
 - [x] **3a.** `lem:block-rank-contract` for every body-hinge framework, node and Lean (item 2).
-- [ ] **3b.** `lem:deficiency-cut-vertex` with loops allowed, node and Lean (item 2).
+- [x] **3b.** `lem:deficiency-cut-vertex` with loops allowed, node and Lean (item 2).
 - [ ] **4.** The identity as the proof of `lem:deficiency-singleton-bound`; the Lean only if it
   shortens (item 3; design doc §6, S6).
 - [ ] **5.** "Lifted pictures lose nothing": a node beside the remark of the new chapter's
@@ -89,9 +88,8 @@ introductions (item 10) and the open mathematical questions of design doc §7 (i
 
 ## Hand-off / next phase
 
-**Next: slice 3b**, the second of package B (checklist above): `lem:deficiency-cut-vertex` and its
-Lean stated for multigraphs with loops, its proof unchanged if it never uses looplessness, as 3a's
-was. After it the order is 4, 5, 6, then 7 to 9.
+**Next: slice 4**, the third of package B (checklist above): the identity as the proof of
+`lem:deficiency-singleton-bound`; the Lean only if it shortens. After it the order is 5, 6, then 7 to 9.
 
 A session picking this up should know two things. The sub-phase has no red node at its open, so
 the red-node gate of the phase open had nothing to read; slice 5 mints the only new node. And
@@ -99,6 +97,11 @@ the red-node gate of the phase open had nothing to read; slice 5 mints the only 
 to run 45b.
 
 ## Decisions made during this phase
+
+- **Slice 3b: the cut-vertex deficiency for multigraphs with loops.** `partitionDef_split_of_vertexTwoCut`
+  takes `u ≠ v → ¬ G.Adj u v` (a loop is never a crossing edge); the two cut-vertex theorems drop
+  `Loopless` (`(fun h => absurd rfl h)` at `u = v`); three callers lose their first argument, nothing
+  else changed. Node, `fmlnote` and the restated lemma of `pencil-theorem.tex` follow.
 
 - **Slice 3a: the bound for every body-hinge framework.** `PanelHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le`
   is replaced by `BodyHingeFramework.…` (`Coupling.lean`), at any supporting extensors, proof word

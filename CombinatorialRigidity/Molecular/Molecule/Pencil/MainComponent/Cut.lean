@@ -419,7 +419,7 @@ theorem _root_.Graph.HasLiftedRank.of_cutVertex [Infinite K] [Finite α] [Finite
     (PanelHingeFramework.ofNormals (k := 2) G ends
       (fun p => pencilConfigPoint q z p.1 p.2)).toBodyHinge (v := v) hoverlap.le hsep
   -- the deficiencies glue, and the body counts overlap in one
-  have hdef := Graph.deficiency_add_le_of_cutVertex hG.simple.toLoopless 3 hcover hoverlap hsep
+  have hdef := Graph.deficiency_add_le_of_cutVertex 3 hcover hoverlap hsep
   have hcount : (V₁.ncard : ℤ) + V₂.ncard = V(G).ncard + 1 := by
     have := Set.ncard_union_add_ncard_inter V₁ V₂ (Set.toFinite _) (Set.toFinite _)
     rw [hcover, hoverlap, Set.ncard_singleton] at this

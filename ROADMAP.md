@@ -1443,8 +1443,9 @@ lose nothing, three corrections to the chapters); and a read-only inventory of t
 chapters, node by node, from which the PI scopes RESTRUCTURE. Slices 1a, 1b and 1c (the three
 Lean renames; 1c turned `HasGenericPencilRealization` into `HasNondegPencilRealization` and
 `PencilPair` into `PencilClaims`) have landed. Slice 2 (the 54 label renames, by a committed script) has landed. Slice 3a (the
-block-triangular rank bound stated for every body-hinge framework) has landed. **Next:** 45b's
-slice 3b, the deficiency at a cut vertex with loops allowed.
+block-triangular rank bound stated for every body-hinge framework) has landed. Slice 3b (the deficiency
+at a cut vertex, loops allowed) has landed. **Next:** 45b's slice 4, the identity as the proof of the
+deficiency singleton bound.
 Detail → `notes/Phase45b.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)

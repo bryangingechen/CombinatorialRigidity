@@ -963,7 +963,8 @@ theorem exists_cut_decomposition_of_not_twoEdgeConnected [DecidableEq β] [Finit
 (`ne_of_deficiencyMerged_lt`). `partitionDef_map` gives the value of a partition of the image of
 `G` under a map of its vertices (`lem:deficiency-additive-core`).
 `partitionDef_split_of_vertexTwoCut` splits the value of a partition at two sets of vertices that
-meet in two nonadjacent vertices and share no edge; the next section takes its case of a cut vertex
+meet in two vertices, nonadjacent if distinct, and share no crossing edge; the next section takes
+its case of a cut vertex
 (`lem:deficiency-cut-vertex`). -/
 
 /-- The **merged deficiency** `def(G̃; u, v)` (`def:deficiency-merged`): the largest value
@@ -1010,16 +1011,18 @@ theorem partitionDef_map (G : Graph α β) (n : ℕ) (c h : α → α) :
   simp only [partitionDef, hnp, hce]
 
 /-- **The value of a partition at a vertex 2-cut** (`lem:deficiency-cut-vertex`, the identity of
-its proof): let `V₁ ∪ V₂ = V(G)` and `V₁ ∩ V₂ = {u, v}`, with `u` and `v` not adjacent and every
-edge inside `V₁` or inside `V₂`. Then every labeling `f` has
+its proof): let `V₁ ∪ V₂ = V(G)` and `V₁ ∩ V₂ = {u, v}`, with `u` and `v` not adjacent if
+`u ≠ v` (nothing is asked at `u = v`) and every edge inside `V₁` or inside `V₂`. Then every
+labeling `f` has
 `def_{G̃}(P_f) = def_{G̃[V₁]}(P_f) + def_{G̃[V₂]}(P_f) + D(1 - |I|)`, where `I = f '' V₁ ∩ f '' V₂`
 is the set of labels used on both sides; it needs no other hypothesis on `f`. The parts satisfy
 `|f '' V(G)| + |I| = |f '' V₁| + |f '' V₂|`. An edge crossing `P_f` lies inside `V₁` or inside
 `V₂` (`hsep`), so it crosses the partition of that side; it does not lie inside both, as its ends,
-which differ, would be `u` and `v`. Unlike `partitionDef_split_of_sides`, at a cut of edges, there
-is no term for edges between the sides. A cut vertex is the case `u = v`. -/
+which differ (a loop crosses no partition), would be `u` and `v`, which are not adjacent. Unlike
+`partitionDef_split_of_sides`, at a cut of edges, there is no term for edges between the sides.
+A cut vertex is the case `u = v`. -/
 lemma partitionDef_split_of_vertexTwoCut [Finite α] [Finite β]
-    {G : Graph α β} {n : ℕ} {V₁ V₂ : Set α} {u v : α} (hnonadj : ¬ G.Adj u v)
+    {G : Graph α β} {n : ℕ} {V₁ V₂ : Set α} {u v : α} (hnonadj : u ≠ v → ¬ G.Adj u v)
     (hcover : V₁ ∪ V₂ = V(G)) (hoverlap : V₁ ∩ V₂ = {u, v})
     (hsep : ∀ e x y, G.IsLink e x y → (x ∈ V₁ ∧ y ∈ V₁) ∨ (x ∈ V₂ ∧ y ∈ V₂)) (f : α → α) :
     G.partitionDef n f
@@ -1060,12 +1063,11 @@ lemma partitionDef_split_of_vertexTwoCut [Finite α] [Finite β]
       · exact ⟨⟨hx1V1, hy2V2⟩, ⟨hy1V1, hx2V2⟩⟩
     rw [hoverlap] at huv
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at huv
-    apply hnonadj
     obtain ⟨hx1uv, hy1uv⟩ := huv
     rcases hx1uv with rfl | rfl <;> rcases hy1uv with rfl | rfl
     · exact absurd rfl hx1ne
-    · exact hlink1.adj
-    · exact hlink1.adj.symm
+    · exact hnonadj hx1ne hlink1.adj
+    · exact hnonadj hx1ne.symm hlink1.adj.symm
     · exact absurd rfl hx1ne
   have hncross : (G.crossingEdges f).ncard
       = ((G.induce V₁).crossingEdges f).ncard + ((G.induce V₂).crossingEdges f).ncard := by
@@ -1105,9 +1107,10 @@ theorem ne_of_deficiencyMerged_lt [Finite α] {G : Graph α β} {n : ℕ} {u v :
 /-! ## The deficiency at a cut vertex (`lem:deficiency-cut-vertex`)
 
 The case `u = v` of `partitionDef_split_of_vertexTwoCut` above: two sets of vertices that meet in
-one vertex `v`, every edge inside one of them. The hypothesis that `u` and `v` are not adjacent is
-then that `v` has no loop, and the term `D(1 − |I|)` is `≤ 0` for every labeling, as the label of
-`v` is used on both sides. So the deficiencies add. -/
+one vertex `v`, every edge inside one of them. The hypothesis that `u` and `v` are not adjacent
+is asked only at `u ≠ v`, so at `u = v` nothing is asked: a loop joins no two parts, so it is never
+a crossing edge. The term `D(1 − |I|)` is `≤ 0` for every labeling, as the label of `v` is used on
+both sides. So the deficiencies add. -/
 
 /-- **The deficiencies glue at a cut vertex** (`lem:deficiency-cut-vertex`, the `≥` direction):
 `def(G̃[V₁]) + def(G̃[V₂]) ≤ def(G̃)`. Labelings of the two sides of largest value, relabeled
@@ -1115,7 +1118,7 @@ injectively into their own sides with `v` as the label of its part (`Equiv.swap`
 labeling of `G` whose two sets of labels meet only in `v`; `partitionDef_split_of_vertexTwoCut` at
 `u = v` then gives its value as the sum. -/
 theorem deficiency_add_le_of_cutVertex [Finite α] [Finite β] {G : Graph α β}
-    (hloop : G.Loopless) (n : ℕ) {V₁ V₂ : Set α} {v : α} (hcover : V₁ ∪ V₂ = V(G))
+    (n : ℕ) {V₁ V₂ : Set α} {v : α} (hcover : V₁ ∪ V₂ = V(G))
     (hoverlap : V₁ ∩ V₂ = {v})
     (hsep : ∀ e x y, G.IsLink e x y → (x ∈ V₁ ∧ y ∈ V₁) ∨ (x ∈ V₂ ∧ y ∈ V₂)) :
     (G.induce V₁).deficiency n + (G.induce V₂).deficiency n ≤ G.deficiency n := by
@@ -1171,19 +1174,19 @@ theorem deficiency_add_le_of_cutVertex [Finite α] [Finite β] {G : Graph α β}
       ⟨h1, by simp only [Function.comp] at hab ⊢; rw [← hab]; exact h2⟩
     rwa [hoverlap] at this
   have hsplit := partitionDef_split_of_vertexTwoCut (G := G) (n := n) (u := v) (v := v)
-    (fun ⟨e, he⟩ => hloop.not_isLoopAt e v he) hcover (by rw [hoverlap]; simp) hsep g
+    (fun h => absurd rfl h) hcover (by rw [hoverlap]; simp) hsep g
   rw [hI, Set.ncard_singleton, hdef₁, hdef₂] at hsplit
   have := G.partitionDef_le_deficiency n g
   push_cast at hsplit
   linarith
 
-/-- **The deficiencies add at a cut vertex** (`lem:deficiency-cut-vertex`): for `G` without loops,
-`V₁ ∪ V₂ = V(G)`, `V₁ ∩ V₂ = {v}` and every edge inside `V₁` or inside `V₂`,
+/-- **The deficiencies add at a cut vertex** (`lem:deficiency-cut-vertex`): for any `G`
+(loops allowed), `V₁ ∪ V₂ = V(G)`, `V₁ ∩ V₂ = {v}` and every edge inside `V₁` or inside `V₂`,
 `def(G̃) = def(G̃[V₁]) + def(G̃[V₂])`. The bound `≤` is `partitionDef_split_of_vertexTwoCut` at
 `u = v`, whose term `D(1 − |I|)` is `≤ 0` as the label of `v` is used on both sides; the bound `≥`
 is `deficiency_add_le_of_cutVertex`. -/
 theorem deficiency_eq_add_of_cutVertex [Finite α] [Finite β] {G : Graph α β}
-    (hloop : G.Loopless) (n : ℕ) {V₁ V₂ : Set α} {v : α} (hcover : V₁ ∪ V₂ = V(G))
+    (n : ℕ) {V₁ V₂ : Set α} {v : α} (hcover : V₁ ∪ V₂ = V(G))
     (hoverlap : V₁ ∩ V₂ = {v})
     (hsep : ∀ e x y, G.IsLink e x y → (x ∈ V₁ ∧ y ∈ V₁) ∨ (x ∈ V₂ ∧ y ∈ V₂)) :
     G.deficiency n = (G.induce V₁).deficiency n + (G.induce V₂).deficiency n := by
@@ -1191,9 +1194,9 @@ theorem deficiency_eq_add_of_cutVertex [Finite α] [Finite β] {G : Graph α β}
   have : Nonempty α := ⟨v⟩
   have : Nonempty (α → α) := ⟨id⟩
   refine le_antisymm (ciSup_le fun f => ?_)
-    (deficiency_add_le_of_cutVertex hloop n hcover hoverlap hsep)
+    (deficiency_add_le_of_cutVertex n hcover hoverlap hsep)
   have hsplit := partitionDef_split_of_vertexTwoCut (G := G) (n := n) (u := v) (v := v)
-    (fun ⟨e, he⟩ => hloop.not_isLoopAt e v he) hcover (by rw [hoverlap]; simp) hsep f
+    (fun h => absurd rfl h) hcover (by rw [hoverlap]; simp) hsep f
   have hne : (f '' V₁ ∩ f '' V₂).Nonempty :=
     ⟨f v, Set.mem_image_of_mem f hvV.1, Set.mem_image_of_mem f hvV.2⟩
   have hI : 1 ≤ (f '' V₁ ∩ f '' V₂).ncard := (Set.ncard_pos (Set.toFinite _)).mpr hne

@@ -1629,7 +1629,7 @@ theorem pendantTri_rank [Finite α] [Finite β] (hS : G.Simple)
   rw [hV₂card] at hupT
   push_cast at hupT
   have hdefT0 : (G.induce V₂).deficiency (r + 1 + 2) = 0 := by linarith
-  have hdef := Graph.deficiency_eq_add_of_cutVertex hS.toLoopless (r + 1 + 2) hcover hoverlap hsepG
+  have hdef := Graph.deficiency_eq_add_of_cutVertex (r + 1 + 2) hcover hoverlap hsepG
   have hcard : V₁.ncard + 2 = V(G).ncard := by
     have h2 : ({x₁, x₂} : Set α).ncard = 2 := Set.ncard_pair h12
     have h3 := Set.ncard_le_ncard (show ({x₁, x₂} : Set α) ⊆ V(G) from
