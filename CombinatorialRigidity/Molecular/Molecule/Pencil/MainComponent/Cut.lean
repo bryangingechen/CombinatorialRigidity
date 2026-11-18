@@ -7,6 +7,7 @@ module
 
 public import CombinatorialRigidity.Mathlib.Data.Fin.Basic
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Carrier
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Witness
 
 /-!
 # Cut vertices and chains of bridges

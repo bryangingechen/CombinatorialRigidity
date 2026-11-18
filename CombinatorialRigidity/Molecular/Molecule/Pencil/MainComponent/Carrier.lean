@@ -34,8 +34,8 @@ The lifting system (`Graph.liftingMatrix`) is a matrix of polynomials in the pic
 solutions pair a height in `L(q)` with the affine functions that it agrees with on the closed
 neighbourhoods. With the polynomial section of a kernel (`lem:pencil-polynomial-section`), it
 extends a height at a main picture to heights at the general picture, which proves
-`lem:pencil-lifted-one-witness` (`Graph.hasLiftedRank_of_exists`): if one configuration over a main
-picture has the deficiency rank, the general configuration attains. For
+`lem:pencil-lifted-one-witness` (`Graph.hasLiftedRank_of_exists`, in `Grade/Witness.lean`): if one
+configuration over a main picture has the deficiency rank, the general configuration attains. For
 `lem:pencil-lifted-main-picture-open`, the bodies placed on a parabola give an admissible picture,
 and
 the non-roots of a nonzero polynomial are main pictures. The difference of the planes at two bodies
@@ -81,8 +81,6 @@ that a step can meet them with the non-roots of another polynomial on the same f
   dimension `dim L(q)`.
 * `Graph.two_le_finrank_map_planeDiff`: the incidence functionals at two bodies are independent
   (`lem:pencil-flag-genericity`).
-* `Graph.hasLiftedRank_of_exists`: one attaining configuration over a main picture makes the general
-  configuration attain.
 * `Graph.exists_isMinLiftingPicture`, `Graph.IsMinLiftingPicture.exists_mvPolynomial` and
   `Graph.exists_mvPolynomial_isMinLiftingPicture`: the main pictures exist and contain the non-roots
   of a nonzero polynomial.
@@ -816,103 +814,6 @@ theorem _root_.Graph.weightedLiftingMatrix_mulVec_eq_zero_iff {σ : Type*} [Fint
     · rw [hr3]; split_ifs with hv
       · rfl
       · exact h3 v hv i
-
-
-/-! ## One attaining configuration over a main picture forces the general one -/
-
-/-- **One attaining configuration over a main picture makes the general configuration attain**
-(`lem:pencil-lifted-one-witness`, `thm:pencil-lifted-main-component`'s third claim): let `G` have a
-body. If
-a configuration `(q₀, z₀)` with `q₀` a main picture and `z₀ ∈ L(q₀)` has row rank at least
-`6(|V(G)| − 1) − def₃(G)`, the general configuration of `G` attains (`Graph.HasLiftedRank`).
-
-Admissibility is Zariski-open at `q₀` (`Graph.IsAdmissiblePicture.exists_mvPolynomial`). The heights
-of the solutions of the lifting system `M(q)` form `L(q)` (`Graph.map_ker_liftingMatrix`), and over
-an admissible picture the solutions form a space of dimension `dim L(q)`
-(`Graph.finrank_ker_liftingMatrix`), which is least at the main picture `q₀`. So the polynomial
-section of the kernel (`Matrix.exists_mvPolynomial_section_mulVec_eq_zero`,
-`lem:pencil-polynomial-section`) gives heights `Z(q) ∈ L(q)` at the general picture, polynomial in
-`q`, with `Z(q₀) = z₀`. As the hinges are nonzero
-(`Graph.IsAdmissiblePicture.supportExtensor_ne_zero`),
-`PanelHingeFramework.exists_rankPolynomial_of_le_finrank_linking`
-(`lem:rank-polynomial-of-le-finrank`) gives a polynomial `Q` in the configuration points, nonzero at
-`(q₀, z₀)`, at whose non-roots the rank is at least the target. Then `P` is the product of the
-polynomial of admissibility, the determinant of the section and `Q` at `(q, Z(q))`, and `R` is `Q`
-at `(q, ·)`. The rank never exceeds the target once every hinge is nonzero
-(`BodyHingeFramework.finrank_span_rigidityRows_add_deficiency_le`,
-`lem:relative-deficiency-rank-bound`). -/
-theorem _root_.Graph.hasLiftedRank_of_exists [Finite α] [Finite β] {G : Graph α β}
-    (hV : V(G).Nonempty) (ends : β → α × α) (hends : Graph.RecordsLinks G ends)
-    {q₀ : α × Fin 2 → K} (hq₀ : G.IsMinLiftingPicture q₀) {z₀ : α → K}
-      (hz₀ : z₀ ∈ G.liftingSpace q₀)
-    (hrank : screwDim 2 * ((V(G).ncard : ℤ) - 1) - G.deficiency 3 ≤
-      (Module.finrank K (Submodule.span K
-        (PanelHingeFramework.ofNormals (k := 2) G ends
-          (fun p => pencilConfigPoint q₀ z₀ p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)) :
-    G.HasLiftedRank K := by
-  have : Fintype α := Fintype.ofFinite α
-  -- The rank polynomial, nonzero at `(q₀, z₀)`.
-  obtain ⟨Q, hQ₀, hQ⟩ := PanelHingeFramework.exists_rankPolynomial_of_le_finrank_linking G ends
-    hends (q₀ := fun p => pencilConfigPoint q₀ z₀ p.1 p.2)
-    (fun e he => hq₀.1.supportExtensor_ne_zero hends z₀ he) (Int.toNat_le.mpr hrank)
-  -- Admissibility near `q₀`.
-  obtain ⟨Padm, hPadm₀, hPadm⟩ := hq₀.1.exists_mvPolynomial
-  -- Lift `z₀` to the lifting system's kernel and take a polynomial section through it.
-  rw [← G.map_ker_liftingMatrix q₀] at hz₀
-  obtain ⟨x₀, hx₀, hx₀z⟩ := hz₀
-  obtain ⟨D, Z, hD₀, hZ₀, -, hZ⟩ :=
-    Matrix.exists_mvPolynomial_section_mulVec_eq_zero (G.liftingMatrix K) hx₀
-  -- `Q` at the configuration of the section, as a polynomial in the picture.
-  set Qsec : MvPolynomial (α × Fin 2) K := MvPolynomial.bind₁ (fun p : α × Fin 4 =>
-    ![MvPolynomial.X (p.1, 0), MvPolynomial.X (p.1, 1), Z (Sum.inl p.1), 1] p.2) Q with hQsecdef
-  have hQsec : ∀ q, MvPolynomial.eval q Qsec = MvPolynomial.eval
-      (fun p => pencilConfigPoint q (fun w => MvPolynomial.eval q (Z (Sum.inl w))) p.1 p.2) Q := by
-    intro q
-    rw [hQsecdef, MvPolynomial.eval_bind₁]
-    congr 2
-    funext ⟨w, j⟩
-    fin_cases j <;> simp [pencilConfigPoint]
-  refine ⟨ends, Padm * D * Qsec, hends, fun h0 => ?_, fun q hq => ?_⟩
-  · -- `P(q₀) ≠ 0`: the section passes through `z₀`.
-    have hZz₀ : (fun w => MvPolynomial.eval q₀ (Z (Sum.inl w))) = z₀ := by
-      rw [← hx₀z]
-      funext w
-      exact congr_fun hZ₀ (Sum.inl w)
-    have h := congrArg (MvPolynomial.eval q₀) h0
-    rw [map_mul, map_mul, hQsec, hZz₀, map_zero] at h
-    exact mul_ne_zero (mul_ne_zero hPadm₀ hD₀) hQ₀ h
-  · rw [map_mul, map_mul] at hq
-    have hadm := hPadm q (left_ne_zero_of_mul (left_ne_zero_of_mul hq))
-    have hQq := right_ne_zero_of_mul hq
-    rw [hQsec] at hQq
-    have hdim : Module.finrank K
-          (LinearMap.ker ((G.liftingMatrix K).map (MvPolynomial.eval q₀)).mulVecLin) ≤
-        Module.finrank K
-          (LinearMap.ker ((G.liftingMatrix K).map (MvPolynomial.eval q)).mulVecLin) := by
-      rw [Graph.finrank_ker_liftingMatrix hq₀.1, Graph.finrank_ker_liftingMatrix hadm]
-      exact hq₀.2 q hadm
-    have hmem : (fun w => MvPolynomial.eval q (Z (Sum.inl w))) ∈ G.liftingSpace q := by
-      rw [← G.map_ker_liftingMatrix q]
-      exact ⟨_, hZ q hdim (right_ne_zero_of_mul (left_ne_zero_of_mul hq)), rfl⟩
-    -- `Q` at the configurations `(q, ·)`, as a polynomial in the heights.
-    set R : MvPolynomial α K := MvPolynomial.bind₁ (fun p : α × Fin 4 =>
-      ![MvPolynomial.C (q (p.1, 0)), MvPolynomial.C (q (p.1, 1)), MvPolynomial.X p.1, 1] p.2) Q
-      with hRdef
-    have hR : ∀ z, MvPolynomial.eval z R =
-        MvPolynomial.eval (fun p => pencilConfigPoint q z p.1 p.2) Q := by
-      intro z
-      rw [hRdef, MvPolynomial.eval_bind₁]
-      congr 2
-      funext ⟨w, j⟩
-      fin_cases j <;> simp [pencilConfigPoint]
-    refine ⟨hadm, R, ⟨_, hmem, by rwa [hR]⟩, fun z _ hRz => ?_⟩
-    rw [hR] at hRz
-    have hup := BodyHingeFramework.finrank_span_rigidityRows_add_deficiency_le
-      (PanelHingeFramework.ofNormals (k := 2) G ends
-        (fun p => pencilConfigPoint q z p.1 p.2)).toBodyHinge
-      (n := 3) (Graph.bodyBarDim_eq_screwDim_sub_one (by norm_num)) hV
-      (fun e u v he _ => hadm.supportExtensor_ne_zero hends z he)
-    exact le_antisymm hup ((Int.self_le_toNat _).trans (by exact_mod_cast hQ _ hRz))
 
 /-! ## An admissible picture exists -/
 

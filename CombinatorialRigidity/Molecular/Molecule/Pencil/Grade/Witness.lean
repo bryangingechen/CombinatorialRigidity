@@ -21,6 +21,7 @@ at least, then the general configuration attains (`Graph.HasLiftedRankGrade`).
 * `Graph.IsAdmissiblePicture.supportExtensor_ne_zero_grade`: over an admissible picture every hinge
   of a configuration is nonzero, at every grade.
 * `Graph.hasLiftedRankGrade_of_exists`: the one-witness lemma.
+* `Graph.hasLiftedRank_of_exists`: the one-witness lemma at one height (`d = 3`).
 -/
 
 @[expose] public section
@@ -65,7 +66,7 @@ every dimension** (`lem:pencil-d-lifted-one-witness`): let `G` have a body. If a
 `screwDim (m + 1) * (|V(G)| − 1) − def_{m+2}(G)`, then the general configuration of `G` attains in
 dimension `m + 2` (`Graph.HasLiftedRankGrade`).
 
-The proof is that of `Graph.hasLiftedRank_of_exists`, with the polynomial section of the lifting
+The proof takes the polynomial section of the lifting
 system (`Matrix.exists_mvPolynomial_section_mulVec_eq_zero`) taken once for each height `i`: the
 column `w ↦ z₀ (w, i)` lies in `L(q₀)`, so it lifts to a kernel vector and gets a section
 `(D i, Z i)`. Then `P` is the product of the polynomial of admissibility, the `D i` and `Q` at the
@@ -173,5 +174,29 @@ theorem _root_.Graph.hasLiftedRankGrade_of_exists [Finite α] [Finite β] {G : G
       (n := m + 2) (Graph.bodyBarDim_add_one_eq_screwDim (m + 1)) hV
       (fun e u v he _ => hadm.supportExtensor_ne_zero_grade hends z he)
     exact le_antisymm hup ((Int.self_le_toNat _).trans (by exact_mod_cast hQ _ hRz))
+
+/-! ## The case `d = 3` -/
+
+/-- **One attaining configuration over a main picture makes the general configuration attain**
+(`lem:pencil-lifted-one-witness`, `thm:pencil-lifted-main-component`'s third claim): the form of
+`lem:pencil-d-lifted-one-witness` (`Graph.hasLiftedRankGrade_of_exists`) at one height. Let `G` have
+a body. If a configuration `(q₀, z₀)` with `q₀` a main picture and `z₀ ∈ L(q₀)` has row rank at
+least `6(|V(G)| − 1) − def₃(G)`, the general configuration of `G` attains (`Graph.HasLiftedRank`).
+The `d = 3` configuration is that of one height (`Graph.hasLiftedRankGrade_one_iff`,
+`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_one`). -/
+theorem _root_.Graph.hasLiftedRank_of_exists [Finite α] [Finite β] {G : Graph α β}
+    (hV : V(G).Nonempty) (ends : β → α × α) (hends : Graph.RecordsLinks G ends)
+    {q₀ : α × Fin 2 → K} (hq₀ : G.IsMinLiftingPicture q₀) {z₀ : α → K}
+      (hz₀ : z₀ ∈ G.liftingSpace q₀)
+    (hrank : screwDim 2 * ((V(G).ncard : ℤ) - 1) - G.deficiency 3 ≤
+      (Module.finrank K (Submodule.span K
+        (PanelHingeFramework.ofNormals (k := 2) G ends
+          (fun p => pencilConfigPoint q₀ z₀ p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)) :
+    G.HasLiftedRank K := by
+  refine Graph.hasLiftedRankGrade_one_iff.1 <|
+    Graph.hasLiftedRankGrade_of_exists (m := 1) (z₀ := fun p => z₀ p.1) hV ends hends hq₀
+      (Graph.mem_liftingSpaceGrade.2 fun _ => hz₀) ?_
+  rw [PanelHingeFramework.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_one hends]
+  exact hrank
 
 end CombinatorialRigidity.Molecular
