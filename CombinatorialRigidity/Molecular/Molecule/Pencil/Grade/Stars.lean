@@ -21,17 +21,16 @@ chapter cites them.
 
 The *star* of `y` is `starGrade y`, the span of the joins `normalsJoin y u`: the lines through `y`.
 An annihilator is a `Submodule.dualAnnihilator` in `Module.Dual K (⋀[K]^2 V)`, the forms on `⋀²`,
-as in the chapter, whose section reads them through its perfect pairing of `⋀²` with `⋀^(d-1)`. No
-exterior power past `⋀²` is used. The *radical* of a form `φ` on `⋀² V` is the set of `x` with
-`φ (x ∧ u) = 0` for every `u`.
+as in the chapter. No exterior power past `⋀²` is used. The *radical* of a form `φ` on `⋀² V` is the
+set of `x` with `φ (x ∧ u) = 0` for every `u`.
 
 * `starGrade`, `starGrade_sup_starGrade_eq_ker`, `finrank_starGrade_sup_starGrade`,
   `dualAnnihilator_starGrade_sup_starGrade`, `mem_dualAnnihilator_starGrade_sup_starGrade_iff`,
-  `dualMap_exteriorPower_map_mkQ_injective`, `finrank_add_two_le_of_forall_ιMulti_eq_zero`:
+  `finrank_add_two_le_of_forall_ιMulti_eq_zero`:
   `lem:pencil-d-two-stars`. (1) Two stars sum to the kernel of `⋀²` of the quotient map by
   `⟨y, y'⟩`, of dimension `2d - 1`; (2) their annihilator is the forms through that map, those with
-  `y` and `y'` in their radical; (3) the pullback is injective, and a nonzero form on `⋀² V` whose
-  radical holds `A` has `dim A + 2 ≤ dim V`. `starGrade_smul`: the star of a nonzero multiple is the
+  `y` and `y'` in their radical; (3) a nonzero form on `⋀² V` whose radical
+  holds `A` has `dim A + 2 ≤ dim V`. `starGrade_smul`: the star of a nonzero multiple is the
   same, for the scale invariance of the stars condition (`Grade/Short.lean`).
 * `exists_insertion_gain_grade`: `lem:pencil-insertion`, putting a body back at `y + t u` between
   `y` and `y'` raises the span by one for some `t ≠ 0` when `y ∨ u` lies outside it.
@@ -187,13 +186,6 @@ theorem mem_dualAnnihilator_starGrade_sup_starGrade_iff {y y' : Fin (k + 2) → 
       rintro _ ⟨u, rfl⟩
     exacts [(h u).1, (h u).2]
   exact hle hw
-
-/-- `lem:pencil-d-two-stars`, part (3), the pullback. The map `φ ↦ φ ∘ ⋀²mkQ` from the forms on
-`⋀²` of the quotient by `⟨y, y'⟩` to the forms on `⋀² K^(k+2)` is injective, as `⋀²mkQ` is onto. -/
-theorem dualMap_exteriorPower_map_mkQ_injective (y y' : Fin (k + 2) → K) :
-    Function.Injective (exteriorPower.map 2 (Submodule.span K {y, y'}).mkQ).dualMap :=
-  LinearMap.dualMap_injective_of_surjective
-    (exteriorPower.map_surjective (Submodule.mkQ_surjective _))
 
 /-- A form on `⋀² V` that vanishes at every product `u ∧ w` is zero: the products span `⋀² V`. -/
 theorem eq_zero_of_forall_ιMulti_two_eq_zero {V : Type*} [AddCommGroup V] [Module K V]

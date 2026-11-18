@@ -2443,27 +2443,10 @@ and only if $U'^{\circ} \subseteq U^{\circ}$. For a vector space $V$,
 the \emph{radical} of a form $\varphi$ on $\bigwedge^2 V$ is the subspace
 of the $x \in V$ with $\varphi(x \wedge u) = 0$ for every $u \in V$.
 
-We identify $\bigwedge^{d+1} K^{d+1}$ with $K$ by the determinant. Then
-the product $(c, \omega) \mapsto c \wedge \omega$ of
-$\bigwedge^2 K^{d+1}$ and $\bigwedge^{d-1} K^{d+1}$ is a perfect
-pairing. Indeed, for a basis $e_1, \dots, e_{d+1}$ of $K^{d+1}$ the
-products $e_I$ of basis vectors over increasing index sets $I$ form bases
-of the exterior powers (the remark after \cref{def:extensor}), and
-$e_I \wedge e_J$ is $\pm 1$ when $J$ is the complement of $I$, and $0$
-otherwise. So every form on $\bigwedge^2 K^{d+1}$ is
-$c \mapsto c \wedge \omega$ for exactly one
-$\omega \in \bigwedge^{d-1} K^{d+1}$, and through this pairing
-$U^{\circ}$ may be read as the set of the $\omega$ with
-$c \wedge \omega = 0$ for every $c \in U$. The same argument for the
-product of $K^{d+1}$ and $\bigwedge^d K^{d+1}$ shows that $x$ lies in
-the radical of the form $c \mapsto c \wedge \omega$ exactly when
-$x \wedge \omega = 0$.
-
 % Source: SHORT-CORE workbook (notes/attacks/short-core/workbook.md), S1 (at d = 4)
 % and S22 (every d); part (3) is the divisibility step of S32 and S35. Parts (2) and (3)
-% are stated on the forms on the exterior square, as the Lean proves them, and read in the
-% (d-1)-st exterior power through the section's pairing (notes/Phase42-design.md section 1,
-% 2026-10-31). Part (1)'s proof extends y, y' to a basis, where the Lean
+% are stated on the forms on the exterior square, as the Lean proves them
+% (notes/Phase42-design.md section 1, 2026-10-31). Part (1)'s proof extends y, y' to a basis, where the Lean
 % (starGrade_sup_starGrade_eq_ker) takes a section of the quotient map (notes/Cleanup42.md,
 % R-11).
 \begin{lemma}[The lines through two points, in every dimension]
@@ -2473,7 +2456,6 @@ $x \wedge \omega = 0$.
         CombinatorialRigidity.Molecular.finrank_starGrade_sup_starGrade,
         CombinatorialRigidity.Molecular.dualAnnihilator_starGrade_sup_starGrade,
         CombinatorialRigidity.Molecular.mem_dualAnnihilator_starGrade_sup_starGrade_iff,
-        CombinatorialRigidity.Molecular.dualMap_exteriorPower_map_mkQ_injective,
         CombinatorialRigidity.Molecular.finrank_add_two_le_of_forall_ιMulti_eq_zero}
   \leanok
   \uses{def:join, def:extensor}
@@ -2489,9 +2471,7 @@ $x \wedge \omega = 0$.
       the forms $\psi$ on $\bigwedge^2 Q$. A form on
       $\bigwedge^2 K^{d+1}$ lies in it if and only if $y$ and $y'$ lie in
       its radical.
-    \item The map $\psi \mapsto \psi \circ \pi$ from the forms on
-      $\bigwedge^2 Q$ to the forms on $\bigwedge^2 K^{d+1}$ is injective.
-      If $V$ is a finite-dimensional vector space and a nonzero form on
+    \item If $V$ is a finite-dimensional vector space and a nonzero form on
       $\bigwedge^2 V$ has a subspace $A$ of $V$ in its radical, then
       $\dim A + 2 \le \dim V$.
   \end{enumerate}
@@ -2518,8 +2498,7 @@ $x \wedge \omega = 0$.
   so a form vanishes on it exactly when it vanishes at these joins, that
   is, when $y$ and $y'$ lie in its radical.
 
-  (3) The map $\pi$ is onto, so $\psi \circ \pi = 0$ forces $\psi = 0$.
-  For the bound, let $\varphi$ be a nonzero form on $\bigwedge^2 V$ with
+  (3) Let $\varphi$ be a nonzero form on $\bigwedge^2 V$ with
   $A$ in its radical. The products $u \wedge w$ span $\bigwedge^2 V$, so
   some pair has $\varphi(u \wedge w) \neq 0$. Then $u \notin A$, as $A$
   lies in the radical. And $w \notin A + K u$, since for $a \in A$ and
@@ -2527,18 +2506,9 @@ $x \wedge \omega = 0$.
   $\varphi(u \wedge (a + c u)) = -\varphi(a \wedge u) = 0$. So
   $A + K u + K w$ has dimension $\dim A + 2$, and $\dim A + 2 \le \dim V$.
 
-  Through the pairing of this section, (2) says that the annihilator is
-  $y \wedge y' \wedge \bigwedge^{d-3} K^{d+1}$: in the basis of (1) the
-  $e_K$ with $|K| = d - 1$ and $\{1, 2\} \subseteq K$, each
-  $\pm\, e_1 \wedge e_2 \wedge e_{K \setminus \{1, 2\}}$, pair to zero
-  with every $e_i \wedge e_j$ having $i \le 2$, and they are
-  $\binom{d-1}{2}$ in number, the dimension of the annihilator by (1).
-
-  At $d = 3$ the codimension is one: the sum of the stars is the
-  hyperplane of the screws pairing to zero with $y \vee y'$, and its annihilator is spanned by the
-  form $c \mapsto c \wedge y \wedge y'$. In dimension $d$ the codimension
-  is $\binom{d-1}{2}$, which is $3$ at $d = 4$ and $6$ at $d = 5$, so no
-  single pairing detects the two stars.
+  At $d = 3$ the codimension is one, so the sum of the stars is a
+  hyperplane. In dimension $d$ the codimension
+  is $\binom{d-1}{2}$, which is $3$ at $d = 4$ and $6$ at $d = 5$.
 \end{proof}
 
 \begin{fmlnote}
