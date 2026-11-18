@@ -1,0 +1,14 @@
+lem:pencil-contraction-deficiency (pencil.tex): [('def:rigid-contraction', 'molecular-induction.tex'), ('lem:contract-deficiency-conservation', 'molecular-induction.tex'), ('lem:reduction-measure', 'molecular-induction.tex')]
+lem:deficiency-singleton-bound (main-component.tex): none
+lem:deficiency-add-body (main-component.tex): none
+lem:deficiency-sparse (main-component.tex): none
+lem:deficiency-merge-rigid (main-component.tex): [('lem:partitionDef-merge', 'jacobs.tex')]
+lem:deficiency-tight-rigid (main-component.tex): none
+lem:deficiency-additive-core (main-component.tex): [('def:rigid-contraction', 'molecular-induction.tex')]
+lem:deficiency-one-body-chain (main-component.tex): none
+lem:deficiency-two-body-chain (main-component.tex): none
+lem:deficiency-planar-nonpos (pencil-d.tex): none
+lem:deficiency-rigid-higher (pencil-d.tex): none
+lem:deficiency-core-bound-d (pencil-d.tex): none
+lem:deficiency-tight-part (pencil-d.tex): none
+lem:screw-embedding-rank (pencil-d.tex): none

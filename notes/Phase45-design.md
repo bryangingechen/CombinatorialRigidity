@@ -108,6 +108,27 @@ changes the structure. Existing text may be cut and rewritten freely (the PI, §
   this session (Recommended)", "Coordinator decides" and "A stop inside 45b", the PI chose
   **"Approve it in this session"**. Shown the table of §8.2, the PI chose **"Approve as shown"**.
 
+- **The answers at 45b's close (2026-11-18).** Ten decisions were put one at a time, each with a
+  recommendation (§9 says what each was and what follows from it). The PI's words:
+  - 1 (the node table's Q1): "Yes, as recommended."
+  - 2 (Q2), first: "Why does the every dimension step only need 3 <= d <= 6? And does the
+    4 <= d <= 6 have a nice geometric interpretation that can be illustrated in d=3? Or does the
+    d=3 proof generalize?" Then: "So we really just need an argument for d=3 and d=4 here,
+    everything else is already covered?" Then: "I think I'd like to go with Yes, one argument. For
+    the exposition, is there a need maybe for some illustrations in this part of the proof? I'm not
+    sure we should design those now, but maybe as another followup phase we could consider it."
+  - 3 (Q3): "Yes, let's go with this as is."
+  - 4 (Q4): "Yes, let's move these all. For the orphans, I guess they'll go in their own section
+    with a pointer back to what relies on them?"
+  - 5 (Q5): "Can we go through the items in 5c in more detail?" Then, on the revised
+    recommendations: "OK, let's go with your recommendations now."
+  - 6 (Q6, S11, S12 and the leads that do not hold): "Yes, please proceed."
+  - 7 (the labels that read badly): "Yes, option 2 seems reasonable."
+  - 8 (the items of §5.17 that 45b left): "Yes, let's continue."
+  - 9 (the open questions of §7): "Let's go with your recommendations."
+  - 10 (RESTRUCTURE's scope and split): "Let's put the two queued phases before ORIGAMI. The other
+    suggestions look good."
+
 What follows from them, as the coordinator reads them: no main result's statement changes, and no
 Lean proof changes on this phase's own initiative. A simplification found while writing is recorded
 in §6 and reported to the PI at the next stop; it is acted on only at the PI's word.
@@ -161,15 +182,21 @@ stays. Its audience clause changes with D4 (the open commit edits it).
   dimension, what is classical and what is new, and a guide to the detail chapters. It replaced the
   road map `sec:pencil-roadmap` (§5.15). Its close cold reads found nothing false (§5.16), and the
   PI settled their structural items at the stop (§5.17).
-- **GROUNDWORK** (45b, opened 2026-11-18; `notes/Phase45b.md`). The part of the rebuild that
-  needs no decision of the PI: the coined names out of the Lean and the labels, the changes the
-  PI agreed at 45a's close, and a read-only inventory of the three chapters. Plan: §8.
-- **RESTRUCTURE** (not open). The three detail chapters rebuilt against PAPER: one order, each
-  idea once where the mathematics allows, statements in geometric language, nodes merged, moved
-  or dropped under D3, the prose terms of §5.2 replaced, the files and sections renamed. Its plan
-  is written at its open, with the PI, from 45b's inventory, the cold reads of §4, §6's list and
-  the items of §5.17 that 45b leaves (1, 7, 10, 11). Whether it is one sub-phase or several is
-  its open's first question. Not planned further here, by D1.
+- **GROUNDWORK** (45b, opened and closed 2026-11-18; `notes/Phase45b.md`). The part of the rebuild
+  that needs no decision of the PI: the coined names out of the Lean and the labels, the changes
+  the PI agreed at 45a's close, and a read-only inventory of the three chapters. Plan: §8. Its
+  close, a stop, settled the rest of the rebuild in ten decisions (§9).
+- **MERGE** (not open; the next to open). The Lean changes the PI approved at 45b's close, each
+  with a compiled witness: the `d = 3` steps and lemmas derived from their every-dimension forms,
+  the three-body step's range widened to `3 ≤ d ≤ 6`, the Lean this leaves without a caller or a
+  node deleted, and the small removals. Runs without the PI. Scope: §9.2.
+- **RESTRUCTURE** (not open; after MERGE). The three detail chapters rebuilt against PAPER as five,
+  in the order of its sections, each result once: nodes merged, moved or dropped by the node
+  table as the PI answered it, statements in the new chapter's symbols and the terms of §5.2, the
+  new chapter's edits, then one table of labels and file names for the PI. Two stops with the PI.
+  Scope: §9.3.
+- **Queued behind Phase 45, ahead of ORIGAMI** (the PI, §1; ROADMAP's queue): figures for the
+  chain steps, and a research phase on which graphs have a nondegenerate pencil realization (§9.4).
 
 ## 4. The test of the result
 
@@ -229,6 +256,9 @@ The chapter speaks of dimension three in one picture, the lifted one, and never 
   of heights is not named); `P` a partition only (polynomials are "a nonzero polynomial");
   `h_v` the affine function whose graph is `π_v`; `L(q)` the lifting space, `Aff(q)` its affine
   part; `def_2`, `def_3`, `def_d`. Not used: `ρ`, `σ`, `τ`, `Λ`, `s`, `(⋆)`, `ℓ_0`, `U`, `X_0`.
+  *Corrected at 45b's close*: the chapter as written does use `ρ`, `Λ` and `τ` (the chain steps of
+  its section 6 and section 7); for the rebuild the rule is what `pencil-theorem.tex` uses, not
+  this list (§9.1, item 8).
 - **General** means off the zero set of a nonzero polynomial, as the text has it, and is said once.
   **Generic** is not used for a property (the text's "generic pencil realization").
 
@@ -700,6 +730,14 @@ six questions are proposals for RESTRUCTURE's blueprint; Q1 and Q2 are S7 and S8
   live pin, among them all five pins of `lem:pencil-d-condition-linear` and of
   `lem:pencil-flat-split` (blueprint-deps). The table keeps three of the nine as exposition (its Q5).
 
+**Adjudicated by the PI at 45b's close, 2026-11-18** (§1; what follows from each, §9.1): S7, S8,
+S13, S14 and S15 adopted, with their Lean; S9 in part (the `⋀^{d−1}` paragraphs and the injectivity
+go, the description of the annihilator stays, the radical bound becomes its own lemma); S10 (the
+separate argument and its Lean go, "distinct" stays as a consequence); S11 (the node restated, the
+Lean if the edit is contained); S12 not adopted, the equality stays; S16 in part
+(`thm:pencil-lifted-closed-ear` and its Lean go, the transport half of
+`lem:pencil-d-lift-realization` stays, marked as unused); S17 as the table proposes.
+
 Phase 44 left two candidates on record, not this phase's findings: the `x0` in names and
 labels (D3 now covers the names) and the six duplications between `MainComponent/` and `Grade/`
 (`notes/pencil-scenes/simplify-ii.md`), which REBUILD's open should weigh. Slice 8 verified or
@@ -880,3 +918,124 @@ rebuilt prose. File and directory names and the `sec:main-component-*` labels: R
   `…-distinct-realization`; `def:pencil-main-picture` → `def:pencil-min-lifting-picture`.
 - The slice that renames the labels checks every new label against the existing ones first, and
   writes the full old-to-new list into its script. A collision goes to the PI.
+
+## 9. The rest of the rebuild: MERGE and RESTRUCTURE (settled at 45b's close, 2026-11-18)
+
+The PI's words are §1. This section says what each decision was and what follows from it. The
+inputs are 45b's three reports in `notes/pencil-read/rebuild/` (slices 7, 8, 9); "the table" is
+slice 9's node table, whose fates read with Q1 to Q4 answered yes, except where 9.1 says otherwise.
+
+### 9.1 The ten decisions
+
+1. **Q1, a `d = 3` result told as its every-dimension node's case: yes, in three parts.** The
+   blueprint: all 27 rows merge. The Lean: only the group with compiled witnesses (S7, S13, S14,
+   S15), each pinned `d = 3` name kept as a derivation. The sixteen rows compared by statement
+   only: both pins on one node, with a note where the `d = 3` Lean is a separate proof; no
+   derivation is priced or owed.
+2. **Q2, the three-body step: yes, one argument.** `thm:pencil-d-open-ear-three` is stated for
+   `3 ≤ d ≤ 6` (ten Lean lines) and the `d = 3` step merges into it; the proof by the pairing of
+   lines and its Lean go. The new chapter's section 6 tells the step by the radical argument (a
+   nonzero form killing the span has both end panels in its radical); its section 9 says in a few
+   sentences that the pairing proof existed and what its idea was, with a link to the last commit
+   that formalized it, as for the earlier proof of claim (c). What the PI asked and was told: the
+   case analysis calls the step at `d = 3` and `d = 4` only; the bound `d + κ ≤ 6` is where two
+   planes, which span at most six dimensions, meet a radical of codimension at least two; the
+   bound is sharp for the lemma, and whether the step holds from `d = 7` on is not settled; the
+   `d = 3` proof does not generalize as it stands, since the two stars are a hyperplane only at
+   `d = 3`. Figures for this part: a later phase (9.4).
+3. **Q3, plumbing out of the blueprint: yes, the 25 rows as listed.** The declarations stay,
+   unpinned (but see 5). One sentence on `PencilClaims` in the Lean note under the theorem; one
+   merged note on the ambient sets of bodies and labels.
+4. **Q4, the moves: yes, all 18.** Ten partition lemmas and the note go to a new closing
+   subsection of `deficiency.tex`; the one- and two-body chain lemmas get their own subsection
+   there, opening with a sentence that names the steps that use them. By
+   `slice10_move_deps.py` (output `slice10-move-deps.txt`; a scan of the TeX, to be re-checked with
+   `blueprint-deps.py` at each move) three depend on later chapters:
+   `lem:pencil-contraction-deficiency` and `lem:deficiency-additive-core` go to
+   `molecular-induction.tex`, beside `lem:contract-deficiency-conservation`;
+   `lem:deficiency-merge-rigid` follows `lem:partitionDef-merge` (to `jacobs.tex`, or that lemma
+   moves with it), and stays in the pencil chapters if neither is clean. The other five rows as the
+   table has them.
+5. **Q5, dead pins and dead Lean.** (a) Lean left with neither a caller nor a node is deleted: the
+   `d = 3` helpers that 1 and 2 orphan (about 520 lines) and `thm:pencil-lifted-closed-ear`'s 109.
+   The exception: `lem:pencil-chain-span-certificates` **stays, with its Lean**, as the `d = 3`
+   polygons, which the new chapter argues by hand and which hold over every field (the table has
+   it dropped under Q1). (b) The three exposition nodes with dead pins stay: the flat split, the
+   lifting lemma in dimension `d`, the `K_{2,3}` obstruction. (c) S9: the paragraph on the pairing
+   with `⋀^{d−1}` and the closing paragraph of the proof go, and so does the first sentence of
+   part (3) with `dualMap_exteriorPower_map_mkQ_injective`; the first sentence of part (2) stays
+   with its Lean (a form killing both stars depends only on the projection from the line); the
+   radical bound becomes its own lemma. S10: the statement keeps "distinct" as a consequence of
+   the independent joins; the separate argument and `polygonCollapseEdge_injective` go. S16: the
+   transport half of `lem:pencil-d-lift-realization` stays, with its Lean, marked in the node as
+   used by no later proof.
+6. **Q6 and the small ones: as recommended.** Two new nodes, no Lean change: the differences
+   `h_b − h_a` as a definition before glued ends and planes meet; the step both short-chain
+   theorems share (`Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base`). S11: the contraction
+   theorem's node drops connectivity and degree two; the Lean drops them if a builder finds the
+   edit contained, and otherwise the node says so. S12: the equality of planes-meet stays. Leads 1,
+   4, 6 and 7 of `simplify-ii.md`: no merge; each `d = 3` map of lead 1 gets a docstring line
+   naming its twin.
+7. **Labels: one table at RESTRUCTURE's end,** approved by the PI and applied by a committed
+   script, as in 45b's slice 2: the labels 45b's rule left reading badly, the `-d-` infix (105
+   labels) where the twin is gone, and the `sec:main-component-*` labels with the file and
+   directory names. Until then no label is renamed.
+8. **The items of §5.17 that 45b left.** Item 1: the rebuilt chapters use the new chapter's
+   symbols as `pencil-theorem.tex` uses them (§5.1's list of dropped symbols is corrected there);
+   in dimension `d`, its section 8's, with the change of reading said once. Item 7: why
+   `d + κ ≤ 6`, in three sentences where the bound first appears (section 6's rewritten paragraph
+   and the stars-three node), with what is not known. Item 10: each rebuilt chapter opens with two
+   or three sentences naming the section of the new chapter it supports and what it adds.
+9. **The open questions of §7 (item 11).** All five to `notes/IdeaBacklog.md`. The third, which
+   graphs have a nondegenerate pencil realization, is queued as a research phase (9.4). The third,
+   fourth and fifth get a short paragraph of open questions in the new chapter's section 9, written
+   in RESTRUCTURE; the first two stay out of the blueprint.
+10. **The scope and split: 9.2 to 9.4.**
+
+### 9.2 MERGE (the next sub-phase; its letter at its open)
+
+The Lean changes of decisions 1, 2, 5 and 6, without the PI. Every merge has a compiled witness
+banked beside slice 8's report; a merge that needs more than its witness is a blocker for the PI.
+Each commit moves the pins and nodes it touches the least that keeps the gates green, and leaves
+the rebuilding to RESTRUCTURE.
+
+- S7: `Graph.HasLiftedRank.of_cycle`, `.of_openEar`, `.of_openEar_four` as derivations
+  (`slice7-witness.lean`).
+- S8: `Grade/ShortThree.lean` to `1 ≤ m ≤ 4`, then `.of_openEar_three` as a derivation
+  (`slice8-three-from-one.lean`).
+- S13, S14, S15: the two flat corollaries, `Graph.hasLiftedRank_of_exists`, the collineation and
+  scale-and-shift lemmas (`slice8-witness.lean`).
+- The deletions of decision 5 (a) and (c), by `slice8_lean_graph.py dead`, with
+  `lem:pencil-chain-span-certificates`' four pins and what they use kept. Slice 8 measured about
+  2,270 lines for S7 and S8 with the helper pins going; keeping the polygons lowers it by an amount
+  not measured.
+- S11 if contained; the docstring lines of lead 1.
+
+### 9.3 RESTRUCTURE (after MERGE; its letter at its open)
+
+- **Five detail chapters replace the three**, in the order of the new chapter's sections, each
+  named for what it supports: pencil realizations (sections 1 to 3); lifting pictures (section 4
+  and section 8's embedding); the reduction (section 5); the induction on lifted pictures
+  (section 6; it may split into the steps and the case analysis if it runs long); nondegenerate
+  realizations (section 7 and section 8's lifts). The table's "one development" is the outline.
+- **One chapter per slice**, the reduction first. Slice 9 compared most twins by statement, so
+  each merge starts by reading both proofs; a pair that is not a case stays two nodes and is
+  reported to the PI.
+- With them: the moves of decision 4, the two new nodes, the new chapter's edits (section 6's
+  three-body paragraph, section 8's sentence on the range, section 9's additions, citations
+  re-aimed at the merged nodes), and cold reads of what is new prose.
+- **Two stops with the PI**: after the first rebuilt chapter, read as the exemplar for the rest;
+  and the close, with the cold reads and the table of decision 7.
+
+### 9.4 Queued behind Phase 45, ahead of ORIGAMI
+
+Working codenames, the coordinator's; the PI may rename them.
+
+- **PENCIL-FIGURES.** Figures for the chain steps, drawn against section 6 as RESTRUCTURE leaves
+  it. Candidates: the line through `y₁` and `y₃` with the lines through either point; the two end
+  panels with the chain's points, meeting in a line at `d = 3`; the first-order move of `y₁` in
+  its panel; the projection from that line at `d = 4`.
+- **PENCIL-NONDEG.** Which graphs have a nondegenerate pencil realization (§7, the third
+  question; the PI: "It seems like a missing piece for the story?"). First step: by exact
+  computation on small graphs, whether the two necessary conditions of
+  `lem:pencil-feasible-hub-conditions` suffice.

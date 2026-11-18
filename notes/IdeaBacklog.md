@@ -52,6 +52,18 @@ Phase 39); IDENT-PANEL is the strongest challenger (see its entry).
   constraints, a deeper stratum below ORIGAMI's. Only meaningful after
   ORIGAMI.
 
+- **Nondegenerate pencil realizations** — which graphs have one?
+  Queued by the PI on 2026-11-18 as PENCIL-NONDEG (ROADMAP queue;
+  `notes/Phase45-design.md` §9.4): this entry is a pointer.
+- **Four more questions the pencil theorem leaves**, recorded
+  2026-11-18 from PENCIL-READ (`notes/Phase45-design.md` §7, with what
+  is known of each). Which multigraphs satisfy claim (b)? Can claim
+  (b) give distinct points and distinct panels together, beyond simple
+  two-edge-connected graphs with no planar-rigid set? Is dimension
+  three the hardest case? Does the theorem fail over finite fields, or
+  hold over fields large relative to the graph? The last two are
+  impressions from the proof; none has a first experiment yet.
+
 ## Tier B — formalization targets (known mathematics, extends in-tree layers)
 
 - **Body-rod-bar + Dilworth truncation** — Tanigawa 2012

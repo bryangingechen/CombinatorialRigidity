@@ -187,13 +187,29 @@ attended = true
 done = true
 
 # Attended throughout: the PI asked for it on 2026-11-15, ahead of ORIGAMI, and it opened the same
-# day as Phase 45. Sub-lettered; 45a (PAPER) closed 2026-11-18, and 45b (GROUNDWORK) opened the
-# same day with the PI. 45b needs no decision of the PI until its close; the row stays attended
-# until the PI flips it. Plan: notes/Phase45-design.md.
+# day as Phase 45. Sub-lettered; 45a (PAPER) and 45b (GROUNDWORK) closed 2026-11-18. Next is the
+# open of MERGE (45c), which needs no decision of the PI; RESTRUCTURE after it has two stops. The
+# row stays attended until the PI flips it. Plan: notes/Phase45-design.md section 9.
 [[item]]
 id = "PENCIL-READ"
-title = "PENCIL-READ: the pencil proof made readable (Phase 45; 45a closed, 45b open)"
+title = "PENCIL-READ: the pencil proof made readable (Phase 45; 45a, 45b closed)"
 note = "notes/Phase45b.md"
+attended = true
+done = false
+
+# Queued by the PI on 2026-11-18, behind PENCIL-READ and ahead of ORIGAMI. Attended: each opens
+# with the PI, who settles its scope. Plans: notes/Phase45-design.md section 9.4.
+[[item]]
+id = "PENCIL-FIGURES"
+title = "PENCIL-FIGURES: figures for the chain steps of the pencil proof"
+note = "notes/Phase45-design.md"
+attended = true
+done = false
+
+[[item]]
+id = "PENCIL-NONDEG"
+title = "PENCIL-NONDEG: which graphs have a nondegenerate pencil realization"
+note = "notes/Phase45-design.md"
 attended = true
 done = false
 

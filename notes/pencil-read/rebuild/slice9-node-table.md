@@ -17,6 +17,11 @@ the two dimensions (the script's `digest` mode); `sec:pencil-d-short`, `sec:penc
 chapter by the sentences that cite each node (`cites` mode) and design doc §5.5 to §5.16. No Lean
 was opened or compiled here: every "compiled" in the table is slice 7's or slice 8's.
 
+**The PI's answers (45b's close, 2026-11-18)**: Q1 to Q4 yes, Q5 and Q6 as below, with three
+departures from the fates in the table: `lem:pencil-chain-span-certificates` stays with its Lean;
+S9 is taken in part; the transport half of `lem:pencil-d-lift-realization` stays. The words are
+`notes/Phase45-design.md` §1, what follows from each §9.1. The table below is as slice 9 left it.
+
 ## Summary
 
 **Counts by fate** (per chapter at the end of the table). If the PI answers no to both questions
