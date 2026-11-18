@@ -1,12 +1,12 @@
 # Phase 45c — MERGE: the approved Lean merges of the rebuild (work log)
 
 **Status:** in progress, opened 2026-11-18; the third sub-phase of Phase 45 (PENCIL-READ). Runs
-without the PI. Seventeen items, one commit each; items 1 to 9 landed. Next: item 10, the separate
-distinctness argument of the polygon collapse (S10). Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
+without the PI. Seventeen items, one commit each; items 1 to 10 landed. Next: item 11, the unused
+part of the two-stars lemma (S9). Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
 
 ## Current state
 
-**Next concrete step: item 10 of the checklist.** Items 1 (the deletion of
+**Next concrete step: item 11 of the checklist.** Items 1 (the deletion of
 `Graph.HasLiftedRank.of_closedEar` with its node `thm:pencil-lifted-closed-ear`), 2 (the cycle and
 the long chain as derivations), 3 (their helpers deleted) and 4 (the four-body step as a
 derivation, `Graph.HasLiftedRank.of_openEar_four` at the end of `Gr/Short.lean`) and 5 (the range of
@@ -16,7 +16,8 @@ three-dimensional in `K⁴`, so `κ ≤ 3`; the other two mentions of `4 ≤ d �
 derivation, `Graph.HasLiftedRank.of_openEar_three` at the end of `Gr/ShortThree.lean`) and 7 (the shared
 factoring of the short steps deleted; `MC/Short.lean` now holds only `induce_splitOff_ear`) and 8
 (the pairing proof of the three-body step deleted) and 9 (the `d = 3` insertion deleted, its node
-repinned on `exists_insertion_gain_grade`) have landed. MERGE makes the Lean
+repinned on `exists_insertion_gain_grade`) and 10 (the separate distinctness argument of the polygon
+collapse deleted) have landed. MERGE makes the Lean
 changes the PI approved at 45b's close (design doc §9.1, decisions 1, 2, 5 and 6): the `d = 3`
 steps and lemmas that have a compiled derivation from their every-dimension forms become those
 derivations, the three-body chain step is widened to `3 ≤ d ≤ 6`, and the Lean this leaves with
@@ -224,12 +225,19 @@ with the three-body step, whose range must be widened first.
   `pencil-theorem.tex` section 6, before "the case `d = 3` of" the tetrahedron lemma, still tells
   the three- and four-body steps at `d = 3` through `lem:pencil-insertion` and
   `lem:pencil-tetrahedron`, which no Lean step runs at `d = 3` now; left unchanged.
-- [ ] **10. S10, the separate distinctness argument** (decision 5 (c); block F). *Delete*:
+- [x] **10. S10, the separate distinctness argument** (decision 5 (c); block F). *Delete*:
   `polygonCollapseEdge_injective` (`Gr/Polygon.lean`, 10 lines; no caller). *Keep*: the node
   `lem:pencil-d-polygon-collapse`, its six other pins, and "distinct" in both parts of its
   statement. *Blueprint*: the pin leaves the list; in the proof the two sentences "The edges are
   distinct, as …" become one, that the edges are distinct because their joins are linearly
   independent. *Docstrings*: one mention in `Gr/Polygon.lean`.
+  *Done*: `polygonCollapseEdge_injective` deleted (`users`: only its docstring mention; the converse
+  check left nothing without a caller or pin, `val_polygonCollapseEdge` still serves
+  `polygonCollapse_polygonCollapseEdge`). In the proof of the node the two "The edges are distinct,
+  as ..." sentences (index inequalities, in (1) and (2)) became one closing paragraph, "In both parts
+  the $D$ edges are distinct, because their joins ... are linearly independent": the independence
+  is the lemma's hypothesis on $Y$, so the order is not circular. Only this node's proof was
+  touched; the docstring of `polygonCollapse_polygonCollapseEdge` now gives the same reason.
 - [ ] **11. S9, the unused part of the two-stars lemma** (decision 5 (c); block F). *Delete*:
   `dualMap_exteriorPower_map_mkQ_injective` (`Gr/Stars.lean`, 6 lines; no caller). *Blueprint*,
   at `lem:pencil-d-two-stars`: the pin leaves the list; the first sentence of part (3) and of
@@ -296,7 +304,7 @@ derivations of a few lines each.
 
 ## Hand-off / next phase
 
-**Next: item 10**, one commit (S10, the separate distinctness argument). Then the items in order; each is
+**Next: item 11**, one commit (S9, the unused part of the two-stars lemma). Then the items in order; each is
 one commit and one sitting, and its entry names its files, its witness and its pins.
 
 After the close (item 17): the open of RESTRUCTURE, design doc §9.3.

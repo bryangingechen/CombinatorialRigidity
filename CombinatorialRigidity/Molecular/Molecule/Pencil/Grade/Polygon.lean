@@ -472,24 +472,13 @@ theorem val_polygonCollapseEdge {N M : ℕ} [NeZero M] (hNM : N ≤ M) (l : Fin 
 theorem val_polygonCollapse {N M : ℕ} [NeZero N] (j : Fin M) :
     (polygonCollapse N M j : ℕ) = if (j : ℕ) + 1 = M then N - 1 else min j (N - 2) := rfl
 
-/-- `lem:pencil-d-polygon-collapse`, part (1), distinctness: for `N ≤ M` the `N` edges
-`polygonCollapseEdge N M l` are distinct. -/
-theorem polygonCollapseEdge_injective {N M : ℕ} [NeZero M] (hNM : N ≤ M) :
-    Function.Injective (polygonCollapseEdge N M) := by
-  intro l l' h
-  have hl := l.isLt
-  have hl' := l'.isLt
-  rw [Fin.ext_iff, val_polygonCollapseEdge hNM, val_polygonCollapseEdge hNM] at h
-  ext
-  split_ifs at h <;> omega
-
 /-- `lem:pencil-d-polygon-collapse`, part (1), the joins. For `2 ≤ N ≤ M`, the edge `e =
 polygonCollapseEdge N M l` runs from the body `e` to the body `e + 1`, and `polygonCollapse N M
 e = l` and `polygonCollapse N M (e + 1) = l + 1`. So with the body `c j` at `Y (polygonCollapse
-N M j)`, the join at this edge is `Y l ∨ Y (l + 1) = J_l`, and with
-`polygonCollapseEdge_injective` the `N` distinct edges carry `J_0, ..., J_{N-1}`: this is how
-the chapter's “their joins are `J_0, ..., J_{D-1}`” follows from the index-level statements. For
-an ear (`M = k + 1`) the last edge, from `c_k` to the cyclic `c_0 = c_{k+1}`, is the edge `c_k
+N M j)`, the join at this edge is `Y l ∨ Y (l + 1) = J_l`, so the `N` edges carry
+`J_0, ..., J_{N-1}`: this is how the chapter's “their joins are `J_0, ..., J_{D-1}`” follows from
+the index-level statements (the edges are distinct because these joins are linearly independent).
+For an ear (`M = k + 1`) the last edge, from `c_k` to the cyclic `c_0 = c_{k+1}`, is the edge `c_k
 b` once `b` is placed at the vertex of `c_0` (`Y 0`). -/
 theorem polygonCollapse_polygonCollapseEdge {N M : ℕ} [NeZero N] [NeZero M] (hN : 2 ≤ N)
     (hNM : N ≤ M) (l : Fin N) :
