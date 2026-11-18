@@ -11,28 +11,26 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Flat
 # The geometry of lines for the open-ear steps
 
 The geometry of lines that the open-ear steps use: the pairing of lines and the tetrahedron of six
-independent joins (`sec:main-component-short`), and the insertion of a body next to a neighbour
-(`lem:pencil-insertion`, `lem:pencil-insertion-two`, `sec:main-component-orbit`). Everything is
-read in the screw space `ScrewSpace K 2 = Λ²K⁴`, in the flat coordinates `(σ S, π S)` of
-`flatScrewEquiv` (`MainComponent/Flat.lean`, `lem:pencil-join-flat`; the chapter writes `τ` for
-`π`). The join of two points `p, p' ∈ K⁴` is the screw `p ∧ p'` (`pointJoin`); a point is affine
-when its last coordinate is `1`, and at infinity when it is `0`.
+independent joins (`sec:main-component-short`), and the insertion of two bodies at the ends of an
+ear (`lem:pencil-insertion-two`, `sec:main-component-orbit`). Everything is read in the screw space
+`ScrewSpace K 2 = Λ²K⁴`, in the flat coordinates `(σ S, π S)` of `flatScrewEquiv`
+(`MainComponent/Flat.lean`, `lem:pencil-join-flat`; the chapter writes `τ` for `π`). The join of two
+points `p, p' ∈ K⁴` is the screw `p ∧ p'` (`pointJoin`); a point is affine when its last coordinate
+is `1`, and at infinity when it is `0`.
 
 The pairing of lines `⟨c, J⟩ = σ c ⬝ π J + σ J ⬝ π c` is written in the flat coordinates, so that
-the pairing of two joins is a determinant by a ring computation. The insertions need no polynomial.
-With `R = ρ + span F` the rest of the span, the span with the body at `y + t u` between `y` and
-`y′` contains, for `t ≠ 0`, `R + K (y ∧ u) + K (y ∧ y′ + t (u ∧ y′))`, and a vector `v ∉ S` has
-`v + t w ∉ S` for one of any two distinct nonzero `t` (`exists_ne_zero_add_smul_notMem`), two of
-which an infinite field supplies. At two interior bodies at non-adjacent ends both bodies move,
-`x₁` on the plane of `a` and `x₂` on that of `b`, along one of four curves
-(`exists_insertion_two_aux`), chosen by which join of a basis of `K⁴` lies outside the span.
+the pairing of two joins is a determinant by a ring computation. The insertion needs no polynomial.
+A vector `v ∉ S` has `v + t w ∉ S` for one of any two distinct nonzero `t`
+(`exists_ne_zero_add_smul_notMem`), two of which an infinite field supplies. At two interior bodies
+at non-adjacent ends both bodies move, `x₁` on the plane of `a` and `x₂` on that of `b`, along one
+of four curves (`exists_insertion_two_aux`), chosen by which join of a basis of `K⁴` lies outside
+the span.
 
 ## Main definitions
 
 * `kleinLin J`: the pairing `c ↦ ⟨c, J⟩` against a fixed screw `J`, as a linear form
   (`def:pencil-line-pairing`).
 * `tetA`, `tetB`: the two ends of the six edges of the tetrahedron on `Fin 4`.
-* `star y`: the span of the lines `y ∧ u` through a point `y`.
 * `liftPlane h u`: the point `(u₀, u₁, h ⬝ u, u₂)` of the plane `z = h ⬝ (x, y, w)` over `u ∈ K³`.
 
 ## Main results
@@ -43,15 +41,8 @@ which an infinite field supplies. At two interior bodies at non-adjacent ends bo
   KT 2011 Lemma 2.1).
 * `linearIndependent_pointJoin_pair`: a step of `thm:pencil-lifted-open-ear-one`, the two joins
   through the middle one of three independent points are independent.
-* `exists_insertion_gain`: `lem:pencil-insertion`, putting a body back at `y + t u` between `y` and
-  `y′` raises the span by one for some `t ≠ 0` when `y ∧ u` lies outside it.
-* `exists_notMem_pointJoin_of_not_star_le` and `exists_insertion_of_star_sup_star`: the star of an
-  affine point not contained in `W` has a line `y ∧ u` outside `W` with `u` at infinity; so, with
-  `W = R + K (y₁ ∧ y₃)` for affine `y₁` and `y₃`, if `W` is `Λ²K⁴` whenever it contains both stars,
-  one affine point `x₂` put back between `y₁` and `y₃` gives `R + span(y₁ ∧ x₂, x₂ ∧ y₃)` dimension
-  at least `min(dim W + 1, 6)`.
-* `exists_insertion_four`: the insertion at four interior bodies, where the six joins of `y₁`,
-  `y₃`, `y₄` and `p_b` give that hypothesis.
+* `exists_ne_zero_add_smul_notMem`: a vector off a subspace stays off it along a line, at some
+  nonzero parameter.
 * `exists_insertion_two`: `lem:pencil-insertion-two`, at two interior bodies, with `p_a` on the
   plane of `a` off that of `b`, `p_b` the other way round and `y` on both, some affine points `x₁`
   and `x₂` on the two planes give `ρ` and the three joins `p_a ∧ x₁`, `x₁ ∧ x₂`, `x₂ ∧ p_b`
@@ -167,39 +158,17 @@ theorem linearIndependent_pointJoin_pair {p u r : Fin 4 → K}
   funext i
   fin_cases i <;> rfl
 
-/-! ## The lines through a point -/
-
-/-- **The star of a point** `y`: the span of the lines `y ∧ u` through
-it. -/
-noncomputable def star (y : Fin 4 → K) : Submodule K (ScrewSpace K 2) :=
-  Submodule.span K (Set.range (pointJoin y))
-
-/-- A line `y ∧ u` lies in the star of `y`. -/
-theorem pointJoin_mem_star (y u : Fin 4 → K) : pointJoin y u ∈ star y :=
-  Submodule.subset_span ⟨u, rfl⟩
-
-/-- **Every line through an affine point is a join with a point at infinity** (a step of the
-insertion `exists_insertion_of_star_sup_star`): if the star of `y` (`y 3 = 1`) is not in `W`, some
-`u` with `u 3 = 0` has `y ∧ u ∉ W`, since `y ∧ v = y ∧ (v − v₃ y)`. -/
-theorem exists_notMem_pointJoin_of_not_star_le {y : Fin 4 → K} (hy : y 3 = 1)
-    {W : Submodule K (ScrewSpace K 2)} (h : ¬ star y ≤ W) :
-    ∃ u : Fin 4 → K, u 3 = 0 ∧ pointJoin y u ∉ W := by
-  rw [star, Submodule.span_le] at h
-  obtain ⟨_, ⟨v, rfl⟩, hv⟩ := Set.not_subset.mp h
-  refine ⟨v + (-v 3) • y, by simp [hy], ?_⟩
-  rwa [pointJoin_add_smul_self_right]
-
 /-! ## The points of a plane -/
 
 /-- **The point of the plane `z = h ⬝ (x, y, w)` over `u = (x, y, w)`** (a point of `π̂_h`):
 `(u₀, u₁, h ⬝ u, u₂)`. -/
 def liftPlane (h u : Fin 3 → K) : Fin 4 → K := ![u 0, u 1, h ⬝ᵥ u, u 2]
 
-/-! ## Putting a body back next to a neighbour (`lem:pencil-insertion`) -/
+/-! ## A vector off a subspace along a line -/
 
 /-- **A vector off a subspace stays off it along a line, at some nonzero parameter** (a step of
-`lem:pencil-insertion` and `lem:pencil-insertion-two`, over an infinite `K`): if `v + 1 • w` and
-`v + s • w` both lay in `S` for some `s ∉ {0, 1}`, so would `w` and `v`. -/
+`lem:pencil-insertion-two` and `exists_insertion_gain_grade`, over an infinite `K`): if `v + 1 • w`
+and `v + s • w` both lay in `S` for some `s ∉ {0, 1}`, so would `w` and `v`. -/
 theorem exists_ne_zero_add_smul_notMem [Infinite K] {V : Type*} [AddCommGroup V] [Module K V]
     {S : Submodule K V} {v : V} (hv : v ∉ S) (w : V) : ∃ t : K, t ≠ 0 ∧ v + t • w ∉ S := by
   classical
@@ -212,130 +181,6 @@ theorem exists_ne_zero_add_smul_notMem [Infinite K] {V : Type*} [AddCommGroup V]
     convert S.sub_mem (h s hs.1) h1 using 1
     rw [sub_smul, one_smul]; abel
   exact hv (by simpa using S.sub_mem h1 hw)
-
-/-- **Putting a body back next to a neighbour raises the span** (`lem:pencil-insertion`). Let
-`W = ρ ⊔ span F ⊔ K (y ∧ y')`, and put the body at `y + t u` between `y` and `y'`: the two new joins
-are `y ∧ (y + t u) = t (y ∧ u)` and `(y + t u) ∧ y'`. If `y ∧ u ∉ W`, then for some `t ≠ 0` the new
-span has dimension at least `dim W + 1`. -/
-theorem exists_insertion_gain [Infinite K] (ρ : Submodule K (ScrewSpace K 2)) {n : ℕ}
-    (F : Fin n → ScrewSpace K 2) (y y' u : Fin 4 → K)
-    (hu : pointJoin y u ∉ ρ ⊔ Submodule.span K (Set.range F) ⊔ K ∙ pointJoin y y') :
-    ∃ t : K, t ≠ 0 ∧ Module.finrank K ↥(ρ ⊔ Submodule.span K (Set.range F) ⊔ K ∙ pointJoin y y')
-      + 1 ≤ Module.finrank K ↥(ρ ⊔ Submodule.span K (Set.range F) ⊔
-        Submodule.span K {pointJoin y (y + t • u), pointJoin (y + t • u) y'}) := by
-  set R := ρ ⊔ Submodule.span K (Set.range F)
-  -- for `t ≠ 0` the new span holds `y ∧ u` and `(y + t u) ∧ y'`
-  have hle : ∀ t : K, t ≠ 0 → R ⊔ K ∙ pointJoin y u ⊔ K ∙ pointJoin (y + t • u) y' ≤
-      R ⊔ Submodule.span K {pointJoin y (y + t • u), pointJoin (y + t • u) y'} := by
-    intro t ht
-    refine sup_le (sup_le le_sup_left ?_) ?_ <;> rw [Submodule.span_singleton_le_iff_mem] <;>
-      refine Submodule.mem_sup_right ?_
-    · have hyu : pointJoin y (y + t • u) = t • pointJoin y u := by
-        rw [pointJoin_swap (y + t • u), pointJoin_add_smul_left, pointJoin_self, zero_add,
-          ← smul_neg, ← pointJoin_swap]
-      rw [← inv_smul_smul₀ ht (pointJoin y u), ← hyu]
-      exact Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_insert _ _))
-    · exact Submodule.subset_span (by simp)
-  have huR : pointJoin y u ∉ R := fun h => hu (Submodule.mem_sup_left h)
-  by_cases hR : pointJoin y y' ∈ R
-  · refine ⟨1, one_ne_zero, ?_⟩
-    rw [sup_eq_left.mpr ((Submodule.span_singleton_le_iff_mem _ _).mpr hR),
-      ← Submodule.finrank_sup_span_singleton huR]
-    exact Submodule.finrank_mono (le_sup_left.trans (hle 1 one_ne_zero))
-  · -- `y ∧ y' ∉ R ⊔ K (y ∧ u)`: otherwise `y ∧ u` would lie in `R ⊔ K (y ∧ y')`
-    have hS : pointJoin y y' ∉ R ⊔ K ∙ pointJoin y u := by
-      intro h
-      obtain ⟨r, hr, s, hs, hrs⟩ := Submodule.mem_sup.mp h
-      obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hs
-      have hc : c ≠ 0 := by rintro rfl; exact hR (by simpa [← hrs] using hr)
-      refine hu ?_
-      rw [show pointJoin y u = c⁻¹ • (pointJoin y y' - r) by
-        rw [← hrs, add_sub_cancel_left, inv_smul_smul₀ hc]]
-      exact Submodule.smul_mem _ _ (Submodule.sub_mem _
-        (Submodule.mem_sup_right (Submodule.mem_span_singleton_self _)) (Submodule.mem_sup_left hr))
-    obtain ⟨t, ht, hnot⟩ := exists_ne_zero_add_smul_notMem hS (pointJoin u y')
-    rw [← pointJoin_add_smul_left] at hnot
-    refine ⟨t, ht, ?_⟩
-    rw [Submodule.finrank_sup_span_singleton hR, ← Submodule.finrank_sup_span_singleton huR,
-      ← Submodule.finrank_sup_span_singleton hnot]
-    exact Submodule.finrank_mono (hle t ht)
-
-/-- **The insertion between two bodies whose stars fill the span** (putting `x₂` back). Let
-`W = R + K (y₁ ∧ y₃)`, with `y₁` and `y₃` affine. If `W` is `Λ²K⁴` as soon as it contains every line
-through `y₁` and every line through `y₃`, some affine point `x₂` put back between `y₁` and `y₃` has
-`dim(R + span(y₁ ∧ x₂, x₂ ∧ y₃)) ≥ min(dim W + 1, 6)`: next to `y₁` or `y₃` when `W` misses a line
-through it (`exists_insertion_gain`, with `R` for `ρ` and no further joins), and at `y₁` itself when
-`W = Λ²K⁴`. The insertion at four interior bodies is its corollary
-(`exists_insertion_four`). -/
-theorem exists_insertion_of_star_sup_star [Infinite K] (R : Submodule K (ScrewSpace K 2))
-    (y₁ y₃ : Fin 4 → K) (hy₁ : y₁ 3 = 1) (hy₃ : y₃ 3 = 1)
-    (hG : star y₁ ⊔ star y₃ ≤ R ⊔ K ∙ pointJoin y₁ y₃ → R ⊔ K ∙ pointJoin y₁ y₃ = ⊤) :
-    ∃ x₂ : Fin 4 → K, x₂ 3 = 1 ∧
-      min (Module.finrank K ↥(R ⊔ K ∙ pointJoin y₁ y₃) + 1) 6 ≤
-      Module.finrank K ↥(R ⊔ Submodule.span K {pointJoin y₁ x₂, pointJoin x₂ y₃}) := by
-  have gain := exists_insertion_gain R ![]
-  rw [Matrix.range_empty, Submodule.span_empty, sup_bot_eq] at gain
-  by_cases hs1 : star y₁ ≤ R ⊔ K ∙ pointJoin y₁ y₃
-  · by_cases hs3 : star y₃ ≤ R ⊔ K ∙ pointJoin y₁ y₃
-    · -- `W = ⊤`: put `x₂` at `y₁`
-      refine ⟨y₁, hy₁, (min_le_right _ _).trans ?_⟩
-      have hsix : Module.finrank K (ScrewSpace K 2) = 6 := finrank_screwSpace_two
-      rw [← hsix, ← finrank_top K (ScrewSpace K 2), ← hG (sup_le hs1 hs3)]
-      refine Submodule.finrank_mono (sup_le_sup_left ?_ _)
-      rw [Submodule.span_singleton_le_iff_mem]
-      exact Submodule.subset_span (by simp)
-    · -- insert next to `y₃`: `W` is also `R + K (y₃ ∧ y₁)`, and the new span is symmetric
-      have hW : R ⊔ K ∙ pointJoin y₁ y₃ = R ⊔ K ∙ pointJoin y₃ y₁ := by
-        rw [pointJoin_swap y₁ y₃, ← Set.neg_singleton, Submodule.span_neg]
-      obtain ⟨u, hu3, hu⟩ := exists_notMem_pointJoin_of_not_star_le hy₃ hs3
-      obtain ⟨t, -, ht⟩ := gain y₃ y₁ u (hW ▸ hu)
-      refine ⟨y₃ + t • u, by simp [hy₃, hu3], (min_le_left _ _).trans ?_⟩
-      rwa [hW, pointJoin_swap (y₃ + t • u) y₁, pointJoin_swap y₃, ← Set.neg_singleton,
-        ← Set.neg_insert, Submodule.span_neg, Set.pair_comm]
-  · -- insert next to `y₁`
-    obtain ⟨u, hu3, hu⟩ := exists_notMem_pointJoin_of_not_star_le hy₁ hs1
-    obtain ⟨t, -, ht⟩ := gain y₁ y₃ u hu
-    exact ⟨y₁ + t • u, by simp [hy₁, hu3], (min_le_left _ _).trans ht⟩
-
-/-- **The insertion at four interior bodies** (putting `x₂` back). Let
-`W = ρ + span(p_a ∧ y₁, y₁ ∧ y₃, y₃ ∧ y₄, y₄ ∧ p_b)`, with `y₁` and `y₃` affine. If the six joins
-of `y₁, y₃, y₄, p_b` span `Λ²K⁴`, some affine point `x₂` put back between `y₁` and `y₃` has
-`dim(ρ + span(p_a ∧ y₁, y₁ ∧ x₂, x₂ ∧ y₃, y₃ ∧ y₄, y₄ ∧ p_b)) ≥ min(dim W + 1, 6)`
-(`exists_insertion_of_star_sup_star`, with `ρ + span(p_a ∧ y₁, y₃ ∧ y₄, y₄ ∧ p_b)` for `R`): a `W`
-containing both stars contains the six joins, so is `Λ²K⁴`. -/
-theorem exists_insertion_four [Infinite K] (ρ : Submodule K (ScrewSpace K 2))
-    (pa y₁ y₃ y₄ pb : Fin 4 → K) (hy₁ : y₁ 3 = 1) (hy₃ : y₃ 3 = 1)
-    (htet : Submodule.span K (Set.range fun i =>
-      pointJoin (![y₁, y₃, y₄, pb] (tetA i)) (![y₁, y₃, y₄, pb] (tetB i))) = ⊤) :
-    ∃ x₂ : Fin 4 → K, x₂ 3 = 1 ∧
-      min (Module.finrank K ↥(ρ ⊔ Submodule.span K
-        {pointJoin pa y₁, pointJoin y₁ y₃, pointJoin y₃ y₄, pointJoin y₄ pb}) + 1) 6 ≤
-      Module.finrank K ↥(ρ ⊔ Submodule.span K
-        {pointJoin pa y₁, pointJoin y₁ x₂, pointJoin x₂ y₃, pointJoin y₃ y₄, pointJoin y₄ pb}) := by
-  have hW : ρ ⊔ Submodule.span K
-      {pointJoin pa y₁, pointJoin y₁ y₃, pointJoin y₃ y₄, pointJoin y₄ pb} =
-      ρ ⊔ Submodule.span K {pointJoin pa y₁, pointJoin y₃ y₄, pointJoin y₄ pb} ⊔
-        K ∙ pointJoin y₁ y₃ := by
-    rw [sup_assoc, ← Submodule.span_union, Set.union_singleton, Set.insert_comm]
-  obtain ⟨x₂, hx₂, h⟩ := exists_insertion_of_star_sup_star
-      (ρ ⊔ Submodule.span K {pointJoin pa y₁, pointJoin y₃ y₄, pointJoin y₄ pb}) y₁ y₃ hy₁ hy₃
-      fun hs => by
-    -- both stars in `W`: it holds the tetrahedron
-    rw [← hW] at hs ⊢
-    refine top_le_iff.mp (htet ▸ Submodule.span_le.mpr ?_)
-    rintro _ ⟨i, rfl⟩
-    fin_cases i
-    · exact le_sup_left.trans hs (pointJoin_mem_star _ _)
-    · exact le_sup_left.trans hs (pointJoin_mem_star _ _)
-    · exact le_sup_left.trans hs (pointJoin_mem_star _ _)
-    · exact le_sup_right.trans hs (pointJoin_mem_star _ _)
-    · exact le_sup_right.trans hs (pointJoin_mem_star _ _)
-    · exact Submodule.mem_sup_right (Submodule.subset_span (by simp [tetA, tetB]))
-  refine ⟨x₂, hx₂, ?_⟩
-  rw [hW]
-  refine h.trans_eq ?_
-  rw [sup_assoc, ← Submodule.span_union, Set.insert_union, Set.union_comm, Set.insert_union,
-    Set.singleton_union]
 
 /-! ## Putting the second body back between the two end planes (`lem:pencil-insertion-two`) -/
 

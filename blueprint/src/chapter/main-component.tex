@@ -2695,14 +2695,15 @@ the join with the opposite edge.
   vanishes. The space $\bigwedge^2 K^4$ has dimension six.
 \end{proof}
 
-In the steps, the points $y$ and $y'$ of the next lemma are those of
+In the steps of every dimension, whose insertion lemma (\cref{lem:pencil-d-insertion}) runs the
+proof of the next lemma, the points $y$ and $y'$ are those of
 $x_1$ and $x_3$, in either order. Then $W$ is the span for $G''$, with the join
 $y \vee y'$ at its edge $x_1 x_3$, and $W_t$ is the span for $G$ with
 $x_2$ put back at $y + t u$.
 
 \begin{lemma}[Putting a body back next to a neighbour]
   \label{lem:pencil-insertion}
-  \lean{CombinatorialRigidity.Molecular.exists_insertion_gain}
+  \lean{CombinatorialRigidity.Molecular.exists_insertion_gain_grade}
   \leanok
   \uses{def:extensor, lem:pencil-join-flat}
   Let $K$ be infinite, let $\rho \subseteq \bigwedge^2 K^4$ be a subspace

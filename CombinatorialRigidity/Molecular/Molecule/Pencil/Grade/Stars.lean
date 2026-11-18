@@ -33,8 +33,10 @@ exterior power past `⋀²` is used. The *radical* of a form `φ` on `⋀² V` i
   `y` and `y'` in their radical; (3) the pullback is injective, and a nonzero form on `⋀² V` whose
   radical holds `A` has `dim A + 2 ≤ dim V`. `starGrade_smul`: the star of a nonzero multiple is the
   same, for the scale invariance of the stars condition (`Grade/Short.lean`).
-* `exists_insertion_of_starGrade_sup`: `lem:pencil-d-insertion`, `MainComponent/Lines.lean`'s
-  `exists_insertion_gain` and `exists_insertion_of_star_sup_star` at every grade.
+* `exists_insertion_gain_grade`: `lem:pencil-insertion`, putting a body back at `y + t u` between
+  `y` and `y'` raises the span by one for some `t ≠ 0` when `y ∨ u` lies outside it.
+* `exists_insertion_of_starGrade_sup`: `lem:pencil-d-insertion`, the insertion between two affine
+  points when `W` does not hold both stars, or is everything.
 * `exists_mvPolynomial_kernel_curve`: `lem:pencil-d-kernel-curve`, its parameters a subspace `L` of
   `σ → K`. `exists_mvPolynomial_dual_kernel_curve` reads it on the forms killing a family.
 * `exists_mvPolynomial_starsFour`: `lem:pencil-d-stars-four`, on the family `starsFamily`, with the
@@ -236,7 +238,7 @@ theorem finrank_add_two_le_of_forall_ιMulti_eq_zero {V : Type*} [AddCommGroup V
   have h3 := Submodule.finrank_le (A ⊔ K ∙ u ⊔ K ∙ w)
   omega
 
-/-! ## Putting a body back next to a neighbour (`lem:pencil-d-insertion`) -/
+/-! ## Putting a body back next to a neighbour (`lem:pencil-insertion`, `lem:pencil-d-insertion`) -/
 
 /-- A step of `lem:pencil-d-insertion`: if `y` has last coordinate `1` and its star is not in `W`,
 some `u` with last coordinate `0` has `y ∨ u ∉ W`, as `y ∨ v = y ∨ (v - v_last • y)`. -/
@@ -249,8 +251,8 @@ theorem exists_notMem_normalsJoin_of_not_starGrade_le {y : Fin (k + 2) → K}
   refine ⟨v + (-v (Fin.last (k + 1))) • y, by simp [hy], ?_⟩
   rwa [normalsJoin_add_right, normalsJoin_smul_right, normalsJoin_self, smul_zero, add_zero]
 
-/-- The gain in `lem:pencil-d-insertion`'s proof: the proof of `lem:pencil-insertion`
-(`exists_insertion_gain`) at every grade, with `R` for `ρ + span F`. If
+/-- **Putting a body back next to a neighbour raises the span** (`lem:pencil-insertion`, and the
+gain in `lem:pencil-d-insertion`'s proof), at every grade, with `R` for `ρ + span F`. If
 `y ∨ u ∉ W = R + K (y ∨ y')` over an infinite field, some `t ≠ 0` has
 `dim (R + span (y ∨ (y + t u), (y + t u) ∨ y')) ≥ dim W + 1`. That span holds `R`, `y ∨ u` and
 `(y + t u) ∨ y'`. If `y ∨ y' ∈ R`, `t = 1` will do; otherwise `y ∨ y' ∉ R + K (y ∨ u)`, and the

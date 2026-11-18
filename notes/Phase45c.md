@@ -1,12 +1,12 @@
 # Phase 45c — MERGE: the approved Lean merges of the rebuild (work log)
 
 **Status:** in progress, opened 2026-11-18; the third sub-phase of Phase 45 (PENCIL-READ). Runs
-without the PI. Seventeen items, one commit each; items 1 to 8 landed. Next: item 9, the `d = 3`
-insertion deleted and its node repinned. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
+without the PI. Seventeen items, one commit each; items 1 to 9 landed. Next: item 10, the separate
+distinctness argument of the polygon collapse (S10). Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
 
 ## Current state
 
-**Next concrete step: item 9 of the checklist.** Items 1 (the deletion of
+**Next concrete step: item 10 of the checklist.** Items 1 (the deletion of
 `Graph.HasLiftedRank.of_closedEar` with its node `thm:pencil-lifted-closed-ear`), 2 (the cycle and
 the long chain as derivations), 3 (their helpers deleted) and 4 (the four-body step as a
 derivation, `Graph.HasLiftedRank.of_openEar_four` at the end of `Gr/Short.lean`) and 5 (the range of
@@ -15,7 +15,8 @@ node `thm:pencil-d-open-ear-three` reads `3 ≤ d ≤ 6`, with a paragraph for `
 three-dimensional in `K⁴`, so `κ ≤ 3`; the other two mentions of `4 ≤ d ≤ 6` are true as written and stay) and 6 (the three-body step as a
 derivation, `Graph.HasLiftedRank.of_openEar_three` at the end of `Gr/ShortThree.lean`) and 7 (the shared
 factoring of the short steps deleted; `MC/Short.lean` now holds only `induce_splitOff_ear`) and 8
-(the pairing proof of the three-body step deleted) have landed. MERGE makes the Lean
+(the pairing proof of the three-body step deleted) and 9 (the `d = 3` insertion deleted, its node
+repinned on `exists_insertion_gain_grade`) have landed. MERGE makes the Lean
 changes the PI approved at 45b's close (design doc §9.1, decisions 1, 2, 5 and 6): the `d = 3`
 steps and lemmas that have a compiled derivation from their every-dimension forms become those
 derivations, the three-body chain step is widened to `3 ≤ d ≤ 6`, and the Lean this leaves with
@@ -199,49 +200,30 @@ with the three-body step, whose range must be widened first.
   `MC/EarGen.lean`; `Gr/Short.lean` (header, `splitOff_ear_succAbove`, the base-data and the
   factoring lemmas) no longer compare with the deleted `d = 3` forms. *For RESTRUCTURE*:
   `MC/Short.lean` holds one lemma.
-- [x] **8. The pairing proof of the three-body step deleted** (decisions 2 and 5 (a); block E's
-  entries in `MC/Lines.lean`). *Delete*, 16 declarations: `kleinLin_comm`, `klein_pointJoin_same`,
-  `star_sup_star_le_ker_klein`, `five_le_finrank_star_sup_star`, `eq_top_of_star_sup_star_le`,
-  `planarProj_liftPlane`, `planeLines`, `mem_planeLines`, `finrank_planeLines_le`,
-  `pointJoin_liftPlane_mem_planeLines`, `klein_liftPlane`, `finrank_sup_le_three_of_klein`,
-  `kleinLin_pointJoin_liftPlane`, `exists_klein_liftPlane_affine_ne_zero`,
-  `not_star_sup_star_le_of_klein`, `exists_insertion_three` (seven pinned). *Keep*: `star`, the
-  pairing `klein` and its lemmas that the script does not list (`def:pencil-line-pairing`,
-  `lem:pencil-line-pairing-join` and `lem:pencil-tetrahedron` keep their users, the one- and
-  two-body steps); the insertion lemmas, until item 9. *Blueprint* (B4): `lem:pencil-plane-lines`
-  (3 of 3 pins) and `lem:pencil-bilinear` (2 of 2) are removed; `lem:pencil-two-stars` loses 2 of
-  3 and keeps only the definition `star`, so it is removed too and `star` goes unpinned. Their
-  `\uses` in the proof of `lem:pencil-d-two-stars` goes; their `\cref`s (the introductions of
-  `sec:main-component-short` and `sec:pencil-d-short`, the closing paragraph of
-  `lem:pencil-d-two-stars`, two in `pencil-theorem.tex` section 6) are cut with their clause, or
-  re-aimed at `lem:pencil-d-two-stars` where the sentence is about the two stars.
-  *Landed* as listed (`users` found no use outside the list), no extra deletion (`decls` on
-  `MC/Lines.lean` and `MC/Flat.lean` shows nothing newly unused; `liftPlane` stays, used by
-  `MC/EarGen.lean` and `MC/Orbit.lean`). `star` stays, unpinned; its only users are now the item-9
-  lemmas (`pointJoin_mem_star`, `exists_notMem_pointJoin_of_not_star_le`,
-  `exists_insertion_of_star_sup_star`, `exists_insertion_four`), so item 9 leaves it with none:
-  for item 9 and RESTRUCTURE to decide. *Blueprint*: the three nodes and the paragraphs that only
-  they used (the definition of the star, the plane `π̂_h`) are cut from `sec:main-component-short`
-  (`pencil-d.tex` defines the star itself). `\uses` and `\cref`: in `lem:pencil-d-two-stars` the
-  `\uses` goes and the `d = 3` sentence's `\cref` is dropped (its text, that the sum of the stars is
-  the hyperplane pairing to zero with `y ∨ y'`, is not in the statement of the d-node: it is the
-  paragraph item 11 cuts; RESTRUCTURE re-reads it); in the introduction of `sec:pencil-d-short` the
-  `d = 3` clause now says one pairing of lines decides whether `W` is everything, citing
-  `lem:pencil-d-two-stars` (codimension one at `d = 3`); in `pencil-theorem.tex` section 6 the
-  "five dimensions, so all of it" is re-aimed at `lem:pencil-d-two-stars` at `d = 3` (true: `2d - 1 = 5`
-  and codimension one), and the `\cref{lem:pencil-bilinear}` is dropped with the text left: *for
-  RESTRUCTURE*, that sentence (the lines of a plane span three dimensions) has no node now.
-  Header of `MC/Lines.lean` rewritten.
-- [ ] **9. The `d = 3` insertion deleted, its node repinned** (decision 5 (a); the rest of block
-  D). *Delete*, 6 declarations: `pointJoin_mem_star`, `exists_notMem_pointJoin_of_not_star_le`,
-  `exists_insertion_gain`, `exists_insertion_of_star_sup_star`, `exists_insertion_four`
-  (`MC/Lines.lean`); `pointJoin_add_smul_self_right` (`MC/Flat.lean`). *Blueprint*:
-  `lem:pencil-insertion` is **kept and repinned** on `exists_insertion_gain_grade`
-  (`Gr/Stars.lean`, unpinned today; it is the node's statement in `⋀²K^{d+1}` with `R` for
-  `ρ + span F`, and its docstring says it runs this node's proof). The node cannot go:
-  the proof of `lem:pencil-d-insertion` is told through its proof. The builder reads the Lean
-  statement against the node's first; if it is not the node's statement at `d = 3`, then
-  `exists_insertion_gain` and its pin stay, and the note says so for RESTRUCTURE.
+- [x] **8. The pairing proof of the three-body step deleted** (decisions 2 and 5 (a); block E).
+  *Deleted*, 16 declarations of `MC/Lines.lean` (the pairing of the star sums, the plane lemmas,
+  `exists_insertion_three`); `users` found no use outside the list. *Blueprint*: `lem:pencil-plane-lines`,
+  `lem:pencil-bilinear` and `lem:pencil-two-stars` removed, with their `\uses` and the paragraphs
+  only they used; the `\cref`s in `sec:main-component-short`, `sec:pencil-d-short`,
+  `lem:pencil-d-two-stars` and `pencil-theorem.tex` section 6 re-aimed at `lem:pencil-d-two-stars`
+  or cut with their clause. *For RESTRUCTURE*: the `d = 3` sentence of `lem:pencil-d-two-stars`
+  (the sum of the stars is the hyperplane pairing to zero with `y ∨ y'`; item 11 cuts its
+  paragraph) and the sentence in `pencil-theorem.tex` section 6 (the lines of a plane span three
+  dimensions) have no node now. Kept: `liftPlane` (`MC/EarGen.lean`, `MC/Orbit.lean`), the pairing
+  `klein` and its pinned lemmas.
+- [x] **9. The `d = 3` insertion deleted, its node repinned** (decision 5 (a); the rest of block
+  D). *Deleted*, 7 declarations: `exists_insertion_gain`, `exists_insertion_of_star_sup_star`,
+  `exists_insertion_four`, `exists_notMem_pointJoin_of_not_star_le`, `pointJoin_mem_star`
+  (`MC/Lines.lean`), `pointJoin_add_smul_self_right` (`MC/Flat.lean`), and `star` (the converse
+  check: no caller or pin left); `users` found every use inside the deleted set.
+  `exists_ne_zero_add_smul_notMem` stays (two-body steps and the grade insertion). *Blueprint*:
+  `lem:pencil-insertion` repinned on `exists_insertion_gain_grade`, which is the node's statement
+  at `k = 2` with `R` for `ρ + span F` (label, statement and proof unchanged; the docstring names
+  the node as its own); the lead-in paragraph now names the steps of every dimension and
+  `lem:pencil-d-insertion`; the node's other `\cref`s read true. *For RESTRUCTURE*:
+  `pencil-theorem.tex` section 6, before "the case `d = 3` of" the tetrahedron lemma, still tells
+  the three- and four-body steps at `d = 3` through `lem:pencil-insertion` and
+  `lem:pencil-tetrahedron`, which no Lean step runs at `d = 3` now; left unchanged.
 - [ ] **10. S10, the separate distinctness argument** (decision 5 (c); block F). *Delete*:
   `polygonCollapseEdge_injective` (`Gr/Polygon.lean`, 10 lines; no caller). *Keep*: the node
   `lem:pencil-d-polygon-collapse`, its six other pins, and "distinct" in both parts of its
@@ -314,7 +296,7 @@ derivations of a few lines each.
 
 ## Hand-off / next phase
 
-**Next: item 9**, one commit (the `d = 3` insertion deleted, its node repinned). Then the items in order; each is
+**Next: item 10**, one commit (S10, the separate distinctness argument). Then the items in order; each is
 one commit and one sitting, and its entry names its files, its witness and its pins.
 
 After the close (item 17): the open of RESTRUCTURE, design doc §9.3.

@@ -67,8 +67,7 @@ nonzero, it lies in every panel that holds both points, and it passes through bo
   `linearIndependent_pointJoin_of_flat`: `lem:pencil-join-flat`.
 * `pointJoin_swap`, `pointJoin_self`, `pointJoin_add_smul_left`, `pointJoin_zero_left`,
   `pointJoin_add_left`, `pointJoin_smul_left`, `pointJoin_sub_left`, `pointJoin_add_right`,
-  `pointJoin_smul_right`, `pointJoin_sub_right` and `pointJoin_add_smul_self_right`: the join is
-  alternating and bilinear, and unchanged by moving its second point along the first.
+  `pointJoin_smul_right` and `pointJoin_sub_right`: the join is alternating and bilinear.
 * `linearIndependent_pencilConfigPoint_triple`: three configuration points over independent picture
   points are independent, at every height.
 -/
@@ -543,12 +542,6 @@ theorem pointJoin_sub_right (p r p' : Fin 4 → K) :
     pointJoin p' (p - r) = pointJoin p' p - pointJoin p' r := by
   rw [pointJoin_swap, pointJoin_sub_left, pointJoin_swap p p', pointJoin_swap r p']
   abel
-
-/-- A join is unchanged by moving its second point along the first: `y ∧ (v + c y) = y ∧ v`. -/
-theorem pointJoin_add_smul_self_right (y v : Fin 4 → K) (c : K) :
-    pointJoin y (v + c • y) = pointJoin y v := by
-  rw [pointJoin_swap (v + c • y) y, pointJoin_add_smul_left, pointJoin_self, smul_zero, add_zero,
-    ← pointJoin_swap]
 
 /-- **Independence of joins is read in flat coordinates** (`lem:pencil-join-flat`): a family of
 joins is linearly independent when the family of its flat coordinates is. -/
