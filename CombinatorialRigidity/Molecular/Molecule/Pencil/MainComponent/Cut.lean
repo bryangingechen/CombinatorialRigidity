@@ -102,7 +102,7 @@ any
 * `pathVertex_cases`, `pathVertex_eq_of_val_eq_succ`, `pathVertex_rev` and
   `pathVertex_mem_union_image_iff`: the path sequence read by the value of the index, read
   backwards, and against the prefixes `V₁ ∪ {x i | i < j}`. With `pathVertex_last`,
-  `pathVertex_injective`, `pathVertex_val_succ`, `pathVertex_eq_x_iff`, `pathVertex_shift`,
+  `pathVertex_injective`, `pathVertex_val_succ`, `pathVertex_eq_x_iff`,
   `pathEdge_injective` (a path of distinct bodies has distinct edges),
   `injective_of_isLink_pathVertex_two` (the two interior bodies of a path in a loopless graph are
   distinct) and the other lemmas on `pathVertex`, they serve the ear and cycle steps
@@ -843,20 +843,6 @@ theorem isLink_pathVertex_rev {G : Graph α β} {k : ℕ} {x : Fin k → α} {a 
   intro i
   rw [pathVertex_rev, pathVertex_rev, Fin.rev_castSucc, Fin.rev_succ]
   exact (hpath i.rev).symm
-
-/-- **Dropping the first interior body shifts the path sequence** (a step of
-`thm:pencil-lifted-cycle` at the far side of a closed ear): the sequence from `x 0` through
-`x 1, …, x (k − 1)` to `d` is `pathVertex c x d` read from index `1` on. -/
-theorem pathVertex_shift {k : ℕ} (hk : 1 ≤ k) (c d : α) (x : Fin k → α) (m : Fin ((k - 1) + 2)) :
-    pathVertex (x ⟨0, (by omega)⟩) (fun j : Fin (k - 1) => x ⟨j.val + 1, (by omega)⟩) d m
-      = pathVertex c x d ⟨m.val + 1, (by omega)⟩ := by
-  rcases pathVertex_cases (x ⟨0, (by omega)⟩) (fun j : Fin (k - 1) => x ⟨j.val + 1, (by omega)⟩) d m
-    with ⟨hm, h⟩ | ⟨i, hm, h⟩ | ⟨hm, h⟩
-  · rw [h, pathVertex_eq_of_val_eq_succ c x d (i := ⟨0, (by omega)⟩) (by simp [hm])]
-  · rw [h, pathVertex_eq_of_val_eq_succ c x d (i := ⟨i.val + 1, (by omega)⟩) (by simp [hm])]
-  · rw [h]
-    have : (⟨m.val + 1, (by omega)⟩ : Fin (k + 2)) = Fin.last (k + 1) := Fin.ext (by simp; omega)
-    rw [this, pathVertex_last]
 
 /-- **Which path positions lie in a prefix** (a step of `thm:pencil-lifted-bridge` and of
 `lem:block-rank-path`): for `j ≤ k`, the prefix `V₁ ∪ {x i | i < j}` contains exactly the path

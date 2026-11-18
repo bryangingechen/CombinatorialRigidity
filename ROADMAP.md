@@ -1456,7 +1456,7 @@ steps and lemmas in dimension three that have a compiled derivation from their e
 forms become those derivations, the chain step with three interior bodies is widened to
 dimensions three to six, and the Lean this leaves with neither a caller nor a node is deleted.
 Its work log has one commit per merge, seventeen items, each with its banked witness, its files
-and the pins it moves; the five witnesses compile at the open. **Next:** its item 1; after its
+and the pins it moves; the five witnesses compile at the open. **Next:** its items in order (the work log names the current one); after its
 close **RESTRUCTURE** (§9.3), with two stops: after the first rebuilt chapter, and its close.
 Detail → `notes/Phase45c.md` + `notes/Phase45-design.md`.
 

@@ -12,8 +12,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Ear
 
 The steps of the induction on the general configuration at a cycle (`thm:pencil-lifted-cycle`) and
 at an
-open ear with at least five interior bodies (`thm:pencil-lifted-open-ear`)
-(`sec:main-component-chain`). The
+open ear with at least five interior bodies (`thm:pencil-lifted-open-ear`), the steps of
+`sec:main-component-chain`. The
 lemmas on ears that they use are in `MainComponent/Ear.lean`, and an ear is given as there: its
 interior bodies `x : Fin k → α`, the sequence `pathVertex a x b` of its bodies, and its `k + 1`
 edges `e i`, linking consecutive members (`hpath`); `hsep` says that every edge off the path lies

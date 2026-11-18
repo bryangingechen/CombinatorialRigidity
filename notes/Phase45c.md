@@ -119,7 +119,8 @@ with the three-body step, whose range must be widened first.
   *Main results* entry), `MC/Cut.lean` (two docstrings), `MC/Ear.lean` (two) were reworded; the
   chapter's lead-in and route sentences on the closed ear were cut, and the remark
   `rem:pencil-lifted-ear-class` (uncited, judged `drop` in slice 9, and false without the node)
-  was deleted with it. `Graph.pathVertex_shift` stays, now without a caller.
+  was deleted with it. `pathVertex_shift` (`MC/Cut.lean`), left with
+  neither a caller nor a node, went in a coordinator follow-up (decision 5 (a)).
 - [ ] **2. S7, the cycle and the long chain as derivations** (`slice7-witness.lean`, its second
   and third examples). *Lean*: `Graph.HasLiftedRank.of_cycle` and `Graph.HasLiftedRank.of_openEar`
   leave `MC/Chain.lean` and are restated at the end of `Gr/Chain.lean`, each with its hypotheses
