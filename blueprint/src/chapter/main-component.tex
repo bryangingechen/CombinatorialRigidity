@@ -2907,23 +2907,18 @@ condition on the ear data.
 
 \begin{lemma}[Openness along a polynomial parametrization]
   \label{lem:pencil-ear-data-open}
-  \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_le_finrank_ofNormals_bind,
-    CombinatorialRigidity.Molecular.exists_mvPolynomial_le_finrank_sup_span_pointJoin}
+  \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_le_finrank_sup_span_pointJoin}
   \leanok
   \uses{def:pencil-configuration, def:pencil-lifted-rank}
   Let the points of a configuration be polynomial in a parameter $s$. If, at one parameter,
-  every hinge of a graph $H$ is nonzero and the rank of $H$ is at least $r$, there is a
-  polynomial in $s$, nonzero there, such that the rank of $H$ is at least $r$ wherever it does
-  not vanish. If, at one parameter, $\dim(\rho + \operatorname{span} F) \ge n$ for a fixed
-  subspace $\rho \subseteq \bigwedge^2 K^4$ and a family $F$ of joins of points of the
-  configuration, the same holds for this bound.
+  $\dim(\rho + \operatorname{span} F) \ge n$ for a fixed subspace
+  $\rho \subseteq \bigwedge^2 K^4$ and a family $F$ of joins of points of the configuration, there
+  is a polynomial in $s$, nonzero there, such that this bound holds wherever it does not vanish.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:rank-polynomial-of-le-finrank, lem:pencil-join-flat}
-  For the rank bound, substitute the points into the polynomial of
-  \cref{lem:rank-polynomial-of-le-finrank}, which asks for the nonzero hinges. For the span, take a
-  basis of $\rho$ together with $F$. The coordinates of its members are polynomial in $s$
+  \uses{lem:pencil-join-flat}
+  Take a basis of $\rho$ together with $F$. The coordinates of its members are polynomial in $s$
   (\cref{lem:pencil-join-flat}), and $n$ of them are linearly independent at the given parameter.
   They stay independent wherever a maximal minor of their coordinate matrix, nonzero there, does
   not vanish.

@@ -20,20 +20,20 @@ bodies (which uses the variant `_of_base`).
 
 * `splitOff_ear_succAbove`: suppressing the second interior body `x 1` of an ear with `k + 3`
   interior bodies and relinking `e 1` to `x 0 − x 2` leaves an ear on `V₁` with `k + 2` interior
-  bodies; `splitOff_ear_four` and `splitOff_ear_three` at every length.
+  bodies.
 * `Graph.exists_earBase_splitOff_grade`: the base data of the steps at three and at four or more
-  interior bodies, `Graph.exists_earBase_splitOff` with `m` heights (the grade forms of the
-  ear data, of lifting an ear's heights column by column, and of the rank congruences), and a
-  height polynomial `Rz q` threaded into the choice of the base.
+  interior bodies, with `m` heights (the ear data, the lifting of an ear's heights column by column
+  and the rank congruences at grade `m + 1`), and a height polynomial `Rz q` threaded into the
+  choice of the base.
 * `joinMotions`, `mem_joinMotions`, `joinRelScrews` and `map_relScrews_ofNormals_eq_joinRelScrews`:
   the motions of a graph at points, in `⋀²`, the relative screws of two vertices (the chapter's
   `ρ`), and their bridge to the hinge framework `ofNormals` through `complementScrew`;
   `joinRelScrews_le_span_of_mem_closedNbhd`: when the closed neighbourhoods of the two vertices
   meet, their relative screws lie in the span of two joins.
-* `Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base`: the step factored through `G″`,
-  `Graph.HasLiftedRank.of_openEar_splitOff` at grade `m + 1`, given that the suppressed body can be
-  put back (`hins`), asked only at the base data of the first stage and for `G[V₁]`'s own
-  `joinRelScrews`. It serves the step at three interior bodies.
+* `Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base`: the step factored through `G″`, at grade
+  `m + 1`, given that the suppressed body can be put back (`hins`), asked only at the base data of
+  the first stage and for `G[V₁]`'s own `joinRelScrews`. It serves the step at three interior
+  bodies.
 * `Graph.HasLiftedRankGrade.of_openEar_splitOff`: its corollary with `hins` for every `ρ`, `Pq = 1`
   and `Rz = 1`, whose `hins` can be met from four interior bodies on (not at three); the hinges
   become joins through `complementScrew`.
@@ -77,7 +77,7 @@ theorem coe_succAbove_one {n : ℕ} (j : Fin (n + 2)) :
 /-- **Suppressing the second interior body of an ear** (a step of `thm:pencil-d-open-ear-four`):
 suppressing `x 1` of an ear with `k + 3` interior bodies and relinking `e 1` to `x 0 − x 2` leaves
 the ear `a − x ∘ succAbove 1 − b` on `V₁`, with the labels `e ∘ succAbove 2`; and `x 1` has degree
-two. (`splitOff_ear_four` and `splitOff_ear_three` at every length.) -/
+two. -/
 theorem splitOff_ear_succAbove {G : Graph α β} {V₁ : Set α} {k : ℕ} {x : Fin (k + 3) → α}
     {a b : α} {e : Fin (k + 4) → β} (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
@@ -205,13 +205,12 @@ theorem splitOff_ear_succAbove {G : Graph α β} {V₁ : Set α} {k : ℕ} {x : 
 
 open Classical in
 /-- **The base data of the steps at three and at four or more interior bodies**, with `m` heights:
-`Graph.exists_earBase_splitOff` at grade `m + 1` (the grade forms of the ear data, of lifting an
-ear's heights column by column, and of the rank congruences), with a height polynomial threaded
-in. Given `Rz`, a polynomial in the heights for each admissible picture `q` of `G″` with a
-non-root among `G″`'s lifting heights (`hRz`), the base `z*` is chosen off `Rz q*` too, by two
-fibre intersections. The conclusion also returns `zs` (the height `z₁` agrees with on `V₁`), in
-`L_{G″}(q)^m` with `eval zs (Rz q) ≠ 0`, and the planes `la`, `lb` of `zs` on `G″`'s closed
-neighbourhoods of `a`, `b`. -/
+The ear data, the lifting of an ear's heights column by column and the rank congruences are those of
+grade `m + 1`, and a height polynomial is threaded in. Given `Rz`, a polynomial in the heights for
+each admissible picture `q` of `G″` with a non-root among `G″`'s lifting heights (`hRz`), the base
+`z*` is chosen off `Rz q*` too, by two fibre intersections. The conclusion also returns `zs` (the
+height `z₁` agrees with on `V₁`), in `L_{G″}(q)^m` with `eval zs (Rz q) ≠ 0`, and the planes `la`,
+`lb` of `zs` on `G″`'s closed neighbourhoods of `a`, `b`. -/
 theorem _root_.Graph.exists_earBase_splitOff_grade [Infinite K] [Finite α] {G : Graph α β}
     {V₁ : Set α} {v u w : α} {e₀ : β} {k : ℕ} {y : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
     (hk : 2 ≤ k) (hcover : V(G.splitOff v u w e₀) = V₁ ∪ Set.range y)
@@ -560,13 +559,12 @@ theorem map_relScrews_ofNormals_eq_joinRelScrews {k : ℕ} {G H : Graph α β} {
 
 open Classical in
 /-- **The factoring through `G″`, with its insertion hypothesis at the base data only.**
-`Graph.HasLiftedRank.of_openEar_splitOff` at grade `m + 1`: the ear on `V₁` through `x` with `k + 1`
-interior bodies attains grade `m`, given that `G[V₁]` and `G″ = G.splitOff v u w e₀` do and that
-the suppressed body `v` can be put back (`hins`). Unlike `of_openEar_splitOff`, `hins` is asked
-only at the base data of the first stage: a picture `q` off the polynomial `Pq`, a height `zs`
-off `Rz q` in `L_{G″}(q)^m` with `z` agreeing with it on `V₁`, and the planes `la`, `lb` of `zs`
-at the closed neighbourhoods of `a` and `b`. The subspace `ρ` it quantifies over is
-`joinRelScrews (G.induce V₁) (pencilConfigPointGrade q z) a b`, the relative screws of `a`, `b`
+At grade `m + 1`, the ear on `V₁` through `x` with `k + 1` interior bodies attains grade `m`, given
+that `G[V₁]` and `G″ = G.splitOff v u w e₀` do and that the suppressed body `v` can be put back
+(`hins`). `hins` is asked only at the base data of the first stage: a picture `q` off the polynomial
+`Pq`, a height `zs` off `Rz q` in `L_{G″}(q)^m` with `z` agreeing with it on `V₁`, and the planes
+`la`, `lb` of `zs` at the closed neighbourhoods of `a` and `b`. The subspace `ρ` it quantifies over
+is `joinRelScrews (G.induce V₁) (pencilConfigPointGrade q z) a b`, the relative screws of `a`, `b`
 in `G[V₁]`, in `⋀²` (not an arbitrary subspace, which fails at three interior bodies). With
 `D = screwDim (m + 1)` for `6`. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base [Infinite K] [Finite α]
@@ -796,11 +794,11 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base [Infinite K]
   linarith
 
 open Classical in
-/-- `Graph.HasLiftedRank.of_openEar_splitOff` at grade `m + 1`: the step at four or more interior
-bodies, given that the suppressed body `v` can be put back off a polynomial in the ear data, with
-`D = screwDim (m + 1)` for `6`. The subspace `ρ` of `hins` lies in `⋀²`, the space of the joins.
-It is the corollary of `of_openEar_splitOff_of_base` at `Pq = 1`, `Rz = 1`, and cannot take three
-interior bodies, where `hins` fails (`notes/Phase42i.md`); that step goes through `_of_base`. -/
+/-- The step at four or more interior bodies, at grade `m + 1`, given that the suppressed body `v`
+can be put back off a polynomial in the ear data, with `D = screwDim (m + 1)` for `6`. The subspace
+`ρ` of `hins` lies in `⋀²`, the space of the joins. It is the corollary of
+`of_openEar_splitOff_of_base` at `Pq = 1`, `Rz = 1`, and cannot take three interior bodies, where
+`hins` fails (`notes/Phase42i.md`); that step goes through `_of_base`. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_openEar_splitOff [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {k : ℕ} (hk : 2 ≤ k)
     {x : Fin (k + 1) → α} {a b : α} {e : Fin (k + 2) → β} (hcover : V(G) = V₁ ∪ Set.range x)

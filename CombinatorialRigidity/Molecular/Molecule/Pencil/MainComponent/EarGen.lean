@@ -14,13 +14,13 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Line
 The ear data (`def:pencil-ear-data`, `sec:main-component-short`): the polynomial family of
 configurations from which the steps at an open ear with three and four interior bodies
 (`thm:pencil-d-open-ear-three`, `thm:pencil-d-open-ear-four`, `Grade/ShortThree.lean`,
-`Grade/Short.lean`) and at
-an open ear with two interior bodies at non-adjacent ends (`thm:pencil-lifted-open-ear-two-orbit`,
-`MainComponent/Orbit.lean`) choose the configuration of the ear. The data on `V₁` are fixed first,
-the base data: a picture `q₁`, heights `z₁`, and planes `ha`, `hb` agreeing with `z₁` on the closed
-neighbourhoods of the ends `a`, `b` in `G[V₁]`. The data of the ear come second, as a point `s` of
-`K^((α × Fin 2) ⊕ α)`: a picture point and a free height for every body, of which only the picture
-points off `V₁` and the heights of the middle interior bodies are read.
+`Grade/Short.lean`) and at an open ear with two interior bodies at non-adjacent ends
+(`thm:pencil-lifted-open-ear-two-orbit`, `MainComponent/Orbit.lean`) choose the configuration of
+the ear. The data on `V₁` are fixed first, the base data: a picture `q₁`, heights `z₁`, and planes
+`ha`, `hb` agreeing with `z₁` on the closed neighbourhoods of the ends `a`, `b` in `G[V₁]`. The data
+of the ear come second, as a point `s` of `K^((α × Fin 2) ⊕ α)`: a picture point and a free height
+for every body, of which only the picture points off `V₁` and the heights of the middle interior
+bodies are read.
 
 The ear data are one picture point and one height for every body, not a tuple indexed by the ear:
 the coordinates on `V₁` are ignored, so the same parameter space serves `G` and any graph on the
@@ -47,15 +47,13 @@ two closed neighbourhoods serve, uniqueness unused; `Graph.earExtend_mem_lifting
   `lem:pencil-ear-data`, the configuration points of ear data are polynomial in `s`, on `V₁` they
   are those of the base data, and at a picture admissible for `G` the height of ear data is a height
   of `G`.
-* `earConfig_of_mem_X`, `earConfig_first` and `earConfig_last`: the points of the interior bodies;
-  `earConfig_congr`: the point of a body reads only that body's coordinates.
+* `earConfig_first` and `earConfig_last`: the points of the first and last interior bodies lie on
+  the planes `la`, `lb`.
 * `eval_bind₁_earPicturePoly`: `lem:pencil-ear-data-picture`, a polynomial in the picture becomes
   one in the ear data.
-* `exists_mvPolynomial_le_finrank_ofNormals_bind` and
-  `exists_mvPolynomial_le_finrank_sup_span_pointJoin`: `lem:pencil-ear-data-open`, along any
-  polynomial parametrization of the configuration points, a lower bound on the rank (at a witness
-  with nonzero hinges) and a lower bound on `dim(ρ + span of joins)` hold off the zero set of a
-  polynomial that is nonzero at the witness.
+* `exists_mvPolynomial_le_finrank_sup_span_pointJoin`: `lem:pencil-ear-data-open`, along any
+  polynomial parametrization of the configuration points, a lower bound on
+  `dim(ρ + span of joins)` holds off the zero set of a polynomial that is nonzero at the witness.
 -/
 
 @[expose] public section
@@ -167,14 +165,6 @@ theorem earConfig_of_mem (s : (α × Fin 2) ⊕ α → K) {w : α} (hw : w ∈ V
     earConfig V₁ q₁ z₁ xf xl X la lb s (w, i) = pencilConfigPoint q₁ z₁ w i := by
   fin_cases i <;> simp [earConfig, pencilConfigPoint, earPicture, earHeight, hw]
 
-/-- The configuration point of a middle body of the ear: its picture and free height. -/
-theorem earConfig_of_mem_X (s : (α × Fin 2) ⊕ α → K) {w : α} (hw : w ∉ V₁) (hf : w ≠ xf)
-    (hl : w ≠ xl) (hX : w ∈ X) :
-    (fun i => earConfig V₁ q₁ z₁ xf xl X la lb s (w, i)) =
-      ![s (Sum.inl (w, 0)), s (Sum.inl (w, 1)), s (Sum.inr w), 1] := by
-  funext i
-  fin_cases i <;> simp [earConfig, pencilConfigPoint, earPicture, earHeight, hw, hf, hl, hX]
-
 /-- The configuration point of the first interior body lies on the plane `la`. -/
 theorem earConfig_first (s : (α × Fin 2) ⊕ α → K) (hw : xf ∉ V₁) :
     (fun i => earConfig V₁ q₁ z₁ xf xl X la lb s (xf, i)) =
@@ -190,17 +180,6 @@ theorem earConfig_last (s : (α × Fin 2) ⊕ α → K) (hw : xl ∉ V₁) (hfl 
   funext i
   fin_cases i <;> simp [earConfig, pencilConfigPoint, earPicture, earHeight, hw, hfl, liftPlane,
     pencilPicturePoint]
-
-/-- **The point of a body reads only that body's coordinates of the ear data** (a step of
-`thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three`): two ear data agreeing in
-the
-picture coordinates and the free height of `w` give `w` the same point. -/
-theorem earConfig_congr {s s' : (α × Fin 2) ⊕ α → K} {w : α}
-    (hs : ∀ i, s (Sum.inl (w, i)) = s' (Sum.inl (w, i))) (hm : s (Sum.inr w) = s' (Sum.inr w))
-    (j : Fin 4) :
-    earConfig V₁ q₁ z₁ xf xl X la lb s (w, j) = earConfig V₁ q₁ z₁ xf xl X la lb s' (w, j) := by
-  fin_cases j <;> simp [earConfig, pencilConfigPoint, earPicture, earHeight, pencilPicturePoint,
-    hs, hm]
 
 end EarDataFacts
 
@@ -274,27 +253,6 @@ section Transfer
 
 variable {σ : Type*}
 
-/-- **A rank lower bound is open along the parametrization** (`lem:pencil-ear-data-open`, the rank
-half): the rank polynomial of `PanelHingeFramework.exists_rankPolynomial_of_le_finrank_linking`,
-substituted. The witness must have nonzero hinges at the links of `H`. -/
-theorem exists_mvPolynomial_le_finrank_ofNormals_bind [Finite α] [Finite β]
-    (H : Graph α β) (ends : β → α × α) (hends : Graph.RecordsLinks H ends)
-    (P : α × Fin 4 → MvPolynomial σ K) {s₀ : σ → K}
-    (hne : ∀ e, H.IsLink e (ends e).1 (ends e).2 →
-      (PanelHingeFramework.ofNormals (k := 2) H ends
-        (fun p => MvPolynomial.eval s₀ (P p))).toBodyHinge.supportExtensor e ≠ 0)
-    {N : ℕ} (hN : N ≤ Module.finrank K (Submodule.span K
-      (PanelHingeFramework.ofNormals (k := 2) H ends
-        (fun p => MvPolynomial.eval s₀ (P p))).toBodyHinge.rigidityRows)) :
-    ∃ Q : MvPolynomial σ K, MvPolynomial.eval s₀ Q ≠ 0 ∧ ∀ s, MvPolynomial.eval s Q ≠ 0 →
-      N ≤ Module.finrank K (Submodule.span K
-        (PanelHingeFramework.ofNormals (k := 2) H ends
-          (fun p => MvPolynomial.eval s (P p))).toBodyHinge.rigidityRows) := by
-  obtain ⟨Q, hQ₀, hQ⟩ :=
-    PanelHingeFramework.exists_rankPolynomial_of_le_finrank_linking H ends hends hne hN
-  refine ⟨MvPolynomial.bind₁ P Q, by rwa [MvPolynomial.eval_bind₁], fun s hs => hQ _ ?_⟩
-  rwa [MvPolynomial.eval_bind₁] at hs
-
 /-- The flat coordinates of the join of two polynomial points (a step of
 `lem:pencil-ear-data-open`), by the formula of `lem:pencil-join-flat`. -/
 noncomputable def joinPoly (A B : Fin 4 → MvPolynomial σ K) :
@@ -312,11 +270,11 @@ theorem eval_joinPoly (A B : Fin 4 → MvPolynomial σ K) (s : σ → K) (t : Fi
       planarProj_apply]
     congr 2
 
-/-- **A span lower bound is open along the parametrization** (`lem:pencil-ear-data-open`, the span
-half): for a fixed subspace `ρ` and any family of joins of configuration points,
-`N ≤ dim(ρ ⊔ span joins)` at `s₀` persists off the zero set of a polynomial nonzero at `s₀`. A basis
-of `ρ` together with the joins has polynomial flat coordinates (`eval_joinPoly`), and `N` of them
-independent at `s₀` stay independent off the zero set of a maximal minor
+/-- **A span lower bound is open along the parametrization** (`lem:pencil-ear-data-open`): for a
+fixed subspace `ρ` and any family of joins of configuration points, `N ≤ dim(ρ ⊔ span joins)` at
+`s₀` persists off the zero set of a polynomial nonzero at `s₀`. A basis of `ρ` together with the
+joins has polynomial flat coordinates (`eval_joinPoly`), and `N` of them independent at `s₀` stay
+independent off the zero set of a maximal minor
 (`exists_polynomial_ne_zero_of_linearIndependent_at_reindex`). No admissibility and no nonzero hinge
 is asked of the witness. -/
 theorem exists_mvPolynomial_le_finrank_sup_span_pointJoin {ι : Type*}
