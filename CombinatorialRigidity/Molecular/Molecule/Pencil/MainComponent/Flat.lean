@@ -362,7 +362,8 @@ theorem _root_.Graph.three_add_deficiency_le_finrank_liftingSpace [Finite α] [F
 
 /-! ## The flat coordinates: the splitting `Λ²K⁴ = W′ ⊕ W_Π` -/
 
-/-- Drop the height coordinate: `(x, y, z, w) ↦ (x, y, w)`. -/
+/-- Drop the height coordinate: `(x, y, z, w) ↦ (x, y, w)`. It is `gradePlanarProj` at `m = 1`
+(`Grade/GluedEnds.lean`), the same map in every dimension. -/
 def planarProj : (Fin 4 → K) →ₗ[K] (Fin 3 → K) := LinearMap.funLeft K K ![0, 1, 3]
 
 theorem planarProj_apply (v : Fin 4 → K) : planarProj v = ![v 0, v 1, v 3] := by
@@ -381,7 +382,8 @@ def flatSigmaForm : (Fin 4 → K) [⋀^Fin 2]→ₗ[K] (Fin 3 → K) where
     intro _ m i c x; fin_cases i <;> simp [Function.update, map_smul] <;> module
   map_eq_zero_of_eq' v i j hij hne := by fin_cases i <;> fin_cases j <;> simp_all
 
-/-- The `W_Π` coordinate as an alternating form: `π(v, w) = v̂ ×₃ ŵ`. -/
+/-- The `W_Π` coordinate as an alternating form: `π(v, w) = v̂ ×₃ ŵ`. It is `gradePiForm` at
+`m = 1` (`Grade/GluedEnds.lean`). -/
 def flatPiForm : (Fin 4 → K) [⋀^Fin 2]→ₗ[K] (Fin 3 → K) where
   toFun v := crossProduct (planarProj (v 0)) (planarProj (v 1))
   map_update_add' := by intro _ m i x y; fin_cases i <;> simp [Function.update, map_add]
@@ -395,7 +397,8 @@ noncomputable def flatSigma : ScrewSpace K 2 →ₗ[K] (Fin 3 → K) :=
     (ScrewSpace.equivExteriorPower K 2).toLinearMap
 
 /-- **The `W_Π` coordinate of a screw** (the coordinates on `W_Π` of `lem:pencil-join-flat`): the
-lift of `flatPiForm` to the screw space. -/
+lift of `flatPiForm` to the screw space. It is `gradePi` at `m = 1` (`Grade/GluedEnds.lean`),
+read through `ScrewSpace.equivExteriorPower K 2`. -/
 noncomputable def flatPi : ScrewSpace K 2 →ₗ[K] (Fin 3 → K) :=
   (exteriorPower.alternatingMapLinearEquiv flatPiForm) ∘ₗ
     (ScrewSpace.equivExteriorPower K 2).toLinearMap

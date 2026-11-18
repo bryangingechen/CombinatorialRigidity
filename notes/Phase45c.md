@@ -1,23 +1,13 @@
 # Phase 45c — MERGE: the approved Lean merges of the rebuild (work log)
 
 **Status:** in progress, opened 2026-11-18; the third sub-phase of Phase 45 (PENCIL-READ). Runs
-without the PI. Seventeen items, one commit each; items 1 to 15 landed. Next: item 16, the docstring
-lines of lead 1. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
+without the PI. Seventeen items, one commit each; items 1 to 16 landed. Next: item 17, the
+close. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
 
 ## Current state
 
-**Next concrete step: item 16 of the checklist.** Items 1 (the deletion of
-`Graph.HasLiftedRank.of_closedEar` with its node `thm:pencil-lifted-closed-ear`), 2 (the cycle and
-the long chain as derivations), 3 (their helpers deleted) and 4 (the four-body step as a
-derivation, `Graph.HasLiftedRank.of_openEar_four` at the end of `Gr/Short.lean`) and 5 (the range of
-`Gr/ShortThree.lean` widened to `1 ≤ m ≤ 4`; the caller `Gr/Coverage.lean` passes `by norm_num`; the blueprint
-node `thm:pencil-d-open-ear-three` reads `3 ≤ d ≤ 6`, with a paragraph for `d = 3`: the planes are
-three-dimensional in `K⁴`, so `κ ≤ 3`; the other two mentions of `4 ≤ d ≤ 6` are true as written and stay) and 6 (the three-body step as a
-derivation, `Graph.HasLiftedRank.of_openEar_three` at the end of `Gr/ShortThree.lean`) and 7 (the shared
-factoring of the short steps deleted; `MC/Short.lean` now holds only `induce_splitOff_ear`) and 8
-(the pairing proof of the three-body step deleted) and 9 (the `d = 3` insertion deleted, its node
-repinned on `exists_insertion_gain_grade`) and 10 (the separate distinctness argument of the polygon
-collapse deleted) and 11 (the unused part of the two-stars lemma deleted) and 12 (the two flat corollaries as derivations) and 13 (the one-witness lemma as a derivation) and 14 (the collineation and scale-and-shift lemmas) and 15 (the contraction theorem asks simplicity in place of the standing hypotheses) have landed. MERGE makes the Lean
+**Next concrete step: item 17, the close of 45c.** Items 1 to 16 have landed, each ticked in the
+checklist below with what it did. MERGE makes the Lean
 changes the PI approved at 45b's close (design doc §9.1, decisions 1, 2, 5 and 6): the `d = 3`
 steps and lemmas that have a compiled derivation from their every-dimension forms become those
 derivations, the three-body chain step is widened to `3 ≤ d ≤ 6`, and the Lean this leaves with
@@ -180,11 +170,12 @@ with the three-body step, whose range must be widened first.
   the two hypotheses, their proofs derive them (`\uses` `lem:two-edge-connected-degree`); no helper
   orphaned. `pencil-theorem.tex` already stated this form. *For RESTRUCTURE*: the two corollaries
   `cor:pencil-lifted-contract-rigid`, `cor:pencil-d-contract-rigid` (and their Lean) keep `hG`.
-- [ ] **16. The docstring lines of lead 1** (decision 6; `slice8-witness.lean`, lead 1). In
+- [x] **16. The docstring lines of lead 1** (decision 6; `slice8-witness.lean`, lead 1). In
   `MC/Flat.lean`, one line on each of `planarProj`, `flatPiForm` and `flatPi` naming its twin:
   `gradePlanarProj` (itself `pictureProj m K`, `Gr/Configuration.lean`), `gradePiForm` and
   `gradePi` (`Gr/GluedEnds.lean`) at one height, `flatPi` through
   `ScrewSpace.equivExteriorPower K 2`. No merge.
+  *Landed* (coordinator): the three lines, at `m = 1` as the witness has them.
 - [ ] **17. The close of 45c.** *Close condition*: every item above landed, or closed with its
   reason in this note (only items 9 and 15 may close without their Lean change); the gates green
   at HEAD; the headline-axioms check (`PHASE-BOUNDARIES.md`, the harness) byte for byte the last
@@ -203,8 +194,7 @@ derivations of a few lines each.
 
 ## Hand-off / next phase
 
-**Next: item 16**, one commit (the docstring lines of lead 1: three lines in `MC/Flat.lean`, no
-merge). Then the close, item 17; its entry names what it checks and hands on.
+**Next: item 17, the close of 45c**, one commit; its entry names what it checks and hands on.
 
 After the close (item 17): the open of RESTRUCTURE, design doc §9.3.
 `.claude/autopilot/queue.toml` still marks PENCIL-READ attended and names `notes/Phase45b.md`;
