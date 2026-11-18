@@ -8,9 +8,9 @@ the proof in full, in another order: dimension three first, the
 reduction before the induction that settles its last case, and then the
 whole proof again in every dimension $d \ge 3$, whose case $d = 3$
 gives the theorem. This chapter gives the definitions, the polarity and the
-cross-incidences in dimension three, and the induction of the reduction
-(\cref{sec:pencil-theorem-reduction}), whose cases \cref{sec:pencil-d}
-proves. \Cref{sec:pencil-theorem-sources} says where each part of the
+cross-incidences in dimension three. The reduction
+(\cref{sec:pencil-theorem-reduction}) is proved in
+\cref{sec:pencil-reduction}. \Cref{sec:pencil-theorem-sources} says where each part of the
 proof is carried out, and gives a dictionary of the terms of these
 chapters.
 
@@ -39,8 +39,8 @@ the point of each end lies in the panel of the other
 edges that Katoh and Tanigawa add to a realization of a minimal spanning
 subgraph. So we induct over every multigraph, not only over the minimal
 ones (\cref{thm:pencil-reduction}). \Cref{sec:pencil-reduction}
-states this induction, whose cases are proved in every dimension
-(\cref{sec:pencil-d-reduction}). \Cref{sec:pencil-nondegenerate} adds the
+states this induction and proves its cases, in every dimension.
+\Cref{sec:pencil-nondegenerate} adds the
 distinct points and the nondegenerate realizations to the statement, the
 conditioned pair. Katoh and Tanigawa's induction statement likewise asks
 for nonparallel realizations (KT Theorem~5.5).
@@ -131,6 +131,22 @@ Two hinges in one panel always pass through a common point of it
 two, asking the hinges to pass through one point adds nothing to
 hinge-coplanarity. The requirement first has content at a body with
 three or more hinges.
+
+\begin{definition}[Pencil realization at the deficiency rank]
+  \label{def:pencil-rank-hypothesis}
+  \lean{CombinatorialRigidity.Molecular.HasPencilRealization}
+  \leanok
+  \uses{def:pencil-panel-realization, def:D-deficiency}
+  A \emph{pencil realization at the deficiency rank} of a multigraph $G$ is
+  a pencil realization $(F, n, q)$ of $G$
+  (\cref{def:pencil-panel-realization}) whose rigidity rows span dimension
+  \[
+    \dim \operatorname{span}(\text{rigidity rows of } F)
+      = D(|V(G)| - 1) - \operatorname{def}(\tilde G),
+  \]
+  the target of \cref{thm:theorem-55-6-multigraph} restricted to the pencil
+  condition.
+\end{definition}
 
 \subsection{The polarity and self-duality}
 \label{sec:pencil-duality}
@@ -475,174 +491,12 @@ For pencil realizations the cross-incidences of the added edges cannot
 always be met, so we run the induction on every multigraph
 (\cref{sec:pencil-reduction}). The cut-edge case meets the
 cross-incidences of its crossing edge by first repositioning one side
-along a projective automorphism (\cref{lem:pencil-cut-nondegeneracy};
-in every dimension, \cref{lem:pencil-d-cut-reposition}).
+along a projective automorphism (\cref{lem:pencil-d-cut-reposition}).
 At $K_4$ the necessity direction
 of \cref{lem:two-pencil-extension-iff} forces every vertex's panel
 normal into a single hyperplane, so no simple realization of $K_4$ can
 give all four vertices independent panel normals
 (\cref{sec:pencil-nondegenerate}).
-
-\subsection{Reduction on all spanning multigraphs}
-\label{sec:pencil-reduction}
-
-This subsection states the induction behind
-\cref{thm:pencil-realization-theorem}. Katoh--Tanigawa's induction runs
-over minimal graphs, those from which no edge can be deleted without
-changing the deficiency (\cref{thm:minimal-kdof-reduction-all-k}). They reach any
-other graph by realizing a minimal spanning subgraph with the same
-deficiency and adding the remaining edges, each with a hinge in the meet
-of its two panels (\cref{thm:theorem-55-6-multigraph}). The added edges
-need not raise the rank, since the subgraph already attains the
-deficiency rank.
-
-For pencil realizations this step fails, and the failure lies in the
-smaller graph. An added edge needs its two cross-incidences
-(\cref{lem:two-pencil-extension-iff}), and imposing them can lower the
-rank of the smaller graph. Take $K_4$ and a $4$-cycle in it, both of
-deficiency $0$. A pencil realization of the $4$-cycle has rank $14$ plus
-the dimension of the span of its four hinges, so it attains its
-deficiency rank $18$ only when the hinges are linearly independent. The cross-incidences
-of the two diagonals, with those the cycle edges satisfy already, put all
-four points in every panel, so the points span at most a plane. If they
-span a plane, every panel is that plane, and the hinges lie in the
-three-dimensional space of its lines. If they span a line, at least two
-edges of the cycle join bodies with different points, and both of their
-hinges are that line. If they coincide, all four hinges pass through one
-point. In each case the hinges span at most three dimensions, so no
-pencil realization of the $4$-cycle at its deficiency rank admits the
-diagonals.
-
-We therefore run the induction on every multigraph. Its cases are
-structural: a loop, at most two bodies, a cut edge, parallel edges, and
-a simple two-edge-connected multigraph (\cref{thm:pencil-reduction}).
-None of them asks for a proper rigid subgraph or a vertex of degree two.
-So the reduction plays the role only of the outer cases of Katoh and
-Tanigawa's proof of KT Theorem~5.5, an induction on the number of
-vertices over the minimal graphs (KT p.~671). The two operations of
-their combinatorial induction, contracting a proper rigid subgraph and
-splitting off at a vertex of degree two (KT Theorem~4.9, pp.~666--667,
-for the minimal graphs of deficiency zero), have their counterparts in
-the main-component induction that settles the last case
-(\cref{sec:pencil-theorem-induction}).
-\Cref{sec:pencil-theorem-sources} compares the cases in detail. The
-statement the induction proves is the following.
-
-\begin{definition}[Pencil realization at the deficiency rank]
-  \label{def:pencil-rank-hypothesis}
-  \lean{CombinatorialRigidity.Molecular.HasPencilRealization}
-  \leanok
-  \uses{def:pencil-panel-realization, def:D-deficiency}
-  A \emph{pencil realization at the deficiency rank} of a multigraph $G$ is
-  a pencil realization $(F, n, q)$ of $G$
-  (\cref{def:pencil-panel-realization}) whose rigidity rows span dimension
-  \[
-    \dim \operatorname{span}(\text{rigidity rows of } F)
-      = D(|V(G)| - 1) - \operatorname{def}(\tilde G),
-  \]
-  the target of \cref{thm:theorem-55-6-multigraph} restricted to the pencil
-  condition.
-\end{definition}
-
-\begin{theorem}[Reduction on all spanning multigraphs]
-  \label{thm:pencil-reduction}
-  \lean{Graph.pencil_reduction}
-  \leanok
-  \uses{def:cut-edges-2ec}
-  A property $P$ of multigraphs that is closed under five cases holds of
-  every nonempty multigraph. The five cases are: \textup{(i)} $G$ has a
-  loop (delete it and reinsert it); \textup{(ii)} $G$ is loopless with
-  $|V(G)| \le 2$ (base case); \textup{(iii)} $G$ is loopless, $|V(G)| \ge
-  3$, and not two-edge-connected (cut-edge decomposition,
-  \cref{def:cut-edges-2ec}); \textup{(iv)} $G$ is loopless,
-  two-edge-connected and not simple, and $|V(G)| \ge 3$; \textup{(v)}
-  $G$ is simple and two-edge-connected, and $|V(G)| \ge 3$. Case (i) is
-  handed the property at every nonempty multigraph smaller than $G$ in
-  the lexicographic order on $(|V(G)|, |E(G)|)$. Cases (iii) and (iv)
-  are handed it at every nonempty multigraph on fewer vertices than $G$;
-  case (v) is handed nothing.
-\end{theorem}
-\begin{proof}
-  \leanok
-  Strong induction on $(|V(G)|, |E(G)|)$, lexicographically. Its
-  hypothesis at $G$ gives the property at every smaller nonempty
-  multigraph, in particular at every one on fewer vertices. Deleting a
-  loop keeps $|V(G)|$ and lowers $|E(G)|$, so it gives a smaller
-  multigraph. A loopless multigraph with at least three vertices falls
-  under exactly one of cases (iii), (iv) and~(v).
-\end{proof}
-
-The cases are proved in every dimension (\cref{sec:pencil-d-reduction}):
-at a loop (\cref{lem:pencil-d-loop-case}), on at most two bodies
-(\cref{lem:pencil-d-base-case}) and at a cut edge
-(\cref{lem:pencil-d-cut-case}), each with hinges in two pencils
-(\cref{lem:pencil-d-two-pencil-extension}). Case~(iv) contracts two
-parallel edges, as Katoh and Tanigawa do
-(\cref{lem:pencil-d-nonsimple-case}; KT Lemma~6.2). Case~(v) is settled
-by an adjacent-distinct realization of the whole multigraph in dimension
-$d$ (\cref{lem:pencil-d-distinct-statement}), which rests on the argument
-of \cref{sec:main-component}. Both arguments contract proper rigid
-subgraphs, and contraction leaves the deficiency unchanged
-(\cref{lem:pencil-contraction-deficiency}).
-
-At a cut crossed by one edge, the two sides are realized separately, and
-the two cross-incidences of the crossing edge need not hold
-(\cref{lem:two-pencil-extension-iff}). The next lemma gives, in dimension
-three, a projective automorphism after which they hold once one side is
-moved by it. Its form in every dimension, with the normals and the points
-exchanged, is \cref{lem:pencil-d-cut-reposition}.
-
-\begin{lemma}[Existence of a repositioning automorphism]
-  \label{lem:pencil-cut-nondegeneracy}
-  \lean{CombinatorialRigidity.Molecular.exists_reposition_cross_incidences,
-        CombinatorialRigidity.Molecular.exists_contragredient_linearEquiv,
-        CombinatorialRigidity.Molecular.exists_perp_linearIndependent}
-  \leanok
-  \uses{lem:two-pencil-extension-iff}
-  Fix the panel/point data of the two sides at a crossing edge $uv$: normal
-  $n_1(u)$ and point $pt_1(u) \ne 0$ on the $V_1$ side, normal $n_2(v)$ and
-  point $pt_2(v) \ne 0$ on the $V_2$ side. Then there is a linear
-  automorphism $g$ of $K^4$ with a contragredient $h$ ($\langle g x, h
-  y\rangle = \langle x, y\rangle$ for the standard pairing) meeting the two
-  cross-incidences of \cref{lem:two-pencil-extension-iff} once the $V_2$
-  side is transported by $(g, h)$: $\langle pt_1(u), h\, n_2(v)\rangle = 0$
-  and $\langle g\, pt_2(v), n_1(u)\rangle = 0$; moreover the transported
-  point $g\, pt_2(v)$ is projectively distinct from $pt_1(u)$, which the
-  construction supplies for free.
-\end{lemma}
-\begin{proof}
-  \leanok
-  Explicit, over any field. Every automorphism of $K^4$ has a
-  contragredient, the inverse-transpose. Pick $a \in n_1(u)^\perp$ with
-  $\{a, pt_1(u)\}$ independent and $b \in n_2(v)^\perp$ with $\{b,
-  pt_2(v)\}$ independent, possible because each hyperplane $\perp$ is at
-  least $3$-dimensional and so is not contained in a line. Let $g$ be the
-  frame automorphism sending $pt_2(v) \mapsto a$ and $b \mapsto pt_1(u)$.
-  Then $g\, pt_2(v) = a \in n_1(u)^\perp$ is the second incidence, and $g\,
-  b = pt_1(u)$ with the contragredient identity turns the first into $b \in
-  n_2(v)^\perp$. The distinctness clause is the independence of $\{a,
-  pt_1(u)\}$ chosen at the start, read through $g\, pt_2(v) = a$.
-\end{proof}
-
-\begin{lemma}[Deficiency is unchanged by contracting a proper rigid subgraph]
-  \label{lem:pencil-contraction-deficiency}
-  \lean{Graph.rigidContract_deficiency_eq}
-  \leanok
-  \uses{def:rigid-subgraph, lem:contract-deficiency-conservation,
-    def:rigid-contraction}
-  Let $H$ be a proper rigid subgraph of $G$. Contracting $H$ to a single
-  vertex leaves the deficiency unchanged,
-  $\operatorname{def}(\widetilde{G / E(H)}) = \operatorname{def}(\tilde
-  G)$, without assuming $G$ minimal.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:reduction-measure, lem:two-edge-conn}
-  The matroid-contraction rank identity and the rank/deficiency bridge
-  behind \cref{lem:contract-deficiency-conservation} already use no
-  minimality; only the base/fiber-meeting half of the corresponding
-  minimality-tracking statement did, and that half is not needed here.
-\end{proof}
 
 \subsection{Nondegenerate realizations and the conditioned pair}
 \label{sec:pencil-nondegenerate}

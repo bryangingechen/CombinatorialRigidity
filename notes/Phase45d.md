@@ -1,13 +1,16 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Nothing landed yet. Next: slice 1, the reduction chapter, then the first stop with
-the PI. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
+(PENCIL-READ). Item 1 of 13 landed: the reduction chapter, `pencil-reduction.tex`. Next: item 2,
+the first stop with the PI, who reads that chapter as the exemplar and is asked S18 and S19. Plan
+and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is slice 1: the reduction chapter**, the first of the five and the
-exemplar the PI reads at the first stop. RESTRUCTURE replaces `pencil.tex`, `main-component.tex`
+**The next concrete step is item 2, the first stop with the PI.** The reduction chapter is
+written (`blueprint/src/chapter/pencil-reduction.tex`, 577 lines, nine nodes, section label
+`sec:pencil-reduction`), and no agent starts another chapter, S18, S19 or the moves of item 4
+before the PI has read it. RESTRUCTURE replaces `pencil.tex`, `main-component.tex`
 and `pencil-d.tex` (12,154 lines now; 262 environments at 45b's close, six nodes fewer since
 MERGE) by
 five chapters in the order of the sections of the new chapter `pencil-theorem.tex`, each result
@@ -54,7 +57,8 @@ blueprint, and until the close the old chapters stand beside the rebuilt ones.
 One commit each unless the item says otherwise. Sections are named by their labels; the table's
 "One development" paragraph is the outline of each chapter.
 
-- [ ] **1. The reduction** (`pencil-reduction.tex`; the new chapter's section 5). From
+- [x] **1. The reduction** (`pencil-reduction.tex`; the new chapter's section 5). *Landed*: the
+  merge is a case; both waiting nodes went to the realizations chapter (*Decisions*). From
   `sec:pencil-reduction` (4 rows) and `sec:pencil-d-reduction` (10 rows), with
   `lem:pencil-d-distinct-statement`. `thm:pencil-reduction` restated without "a property closed
   under five cases"; `lem:pencil-cut-nondegeneracy` merged into `lem:pencil-d-cut-reposition` as
@@ -104,16 +108,30 @@ One commit each unless the item says otherwise. Sections are named by their labe
 
 ## Blockers / open questions
 
-None. For the first stop: S18 and S19.
+None. No pair of item 1 failed to be a case. For the first stop (item 2), the PI is asked:
+
+- **The exemplar.** `pencil-reduction.tex`, read as the pattern for the other four: its length;
+  its opening (what it supports, what it adds, the change of reading said once); how much of the
+  `d = 3` telling survives (one closing paragraph in each proof, and the second statement of the
+  merged lemma); titles without "in every dimension"; "adjacent-distinct" and "target" written
+  out.
+- **S18 and S19** (design doc §6), as written there.
+- **The merged node's Lean.** `lem:pencil-d-cut-reposition` carries four pins, two of them dead
+  (`exists_reposition_cross_incidences`, `exists_perp_linearIndependent`): the `d = 3` statement
+  is proved separately, by the same construction, and no proof calls it. Decision 1 keeps it
+  ("both pins on one node"); deleting it, or deriving it from `exists_reposition_planes`, is the
+  PI's to say.
 
 ## Hand-off / next phase
 
-**Next: item 1, the reduction chapter**, one commit. It creates `pencil-reduction.tex`, takes the
-fourteen rows of `sec:pencil-reduction` and `sec:pencil-d-reduction` by their fates, reads both
-proofs of the one merge before making it, and opens with the sentences of decision 8, item 10.
-It is small on purpose: the PI reads it as the pattern for the other four, so its length, how
-much of the `d = 3` telling survives and how its opening reads are what the stop judges. After
-it the session stops for the PI (item 2).
+**Next: item 2, the first stop with the PI**; no commit comes before it. The PI reads
+`blueprint/src/chapter/pencil-reduction.tex` as the pattern for the other four chapters and
+answers the three questions under *Blockers*. What the PI changes in the exemplar is applied to
+it first, in one commit. Then item 3 (S18 and S19, if approved; S19 needs a compiled witness
+first) and item 4 (the moves of decision 4), each one commit, and the realizations chapter
+(item 5), which takes the three nodes item 1 left for it: `def:pencil-rank-hypothesis`, now at
+the end of `sec:pencil-realization`; `lem:pencil-d-two-pencil-extension`, now at the end of
+`sec:pencil-d-realization`; and the merge of `lem:two-pencil-extension-iff` into it.
 
 After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4; the queue).
 
@@ -122,3 +140,11 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
 - **The open (2026-11-18, with the PI; words in design doc §1).** The push is held; the queue row
   stays attended; S18 and S19 go to the first stop as §6 has them; the two one-declaration Lean
   files are folded in this sub-phase.
+- **Item 1, the reduction chapter.** `sec:pencil-reduction` is kept as the new chapter's label and
+  `sec:pencil-d-reduction` is absorbed into it. `lem:pencil-cut-nondegeneracy` is a case of
+  `lem:pencil-d-cut-reposition`, both proofs read: at `d = 3`, with the vectors read as points and
+  the subspaces as planes, the same construction (the Lean of the `d = 3` form asks no incidence
+  of a point with its own plane, and the node's note says so). The rank definition and the hinge
+  in two pencils wait for the realizations chapter, where the new chapter first uses them (its
+  sections 1 and 3). `lem:pencil-contraction-deficiency` sits after
+  `lem:rigidContract-isMinimalKDof`, whose proof has the identity it needs.

@@ -18,7 +18,7 @@ of each body, through which every hinge at the body passes, so that the hinges a
 pencil of lines through a point in a plane.
 
 The file defines a screw element through a point (`sec:pencil-through-point`), pencil realizations
-(`sec:pencil-realization`), those at the deficiency rank (`sec:pencil-reduction`) and those whose
+(`sec:pencil-realization`), those at the deficiency rank (in the same section) and those whose
 adjacent points are distinct (`sec:pencil-nondegenerate`). It proves that the polarity
 `screwComplementIso` exchanges lying in a panel with passing through a point, and so takes a pencil
 realization to one with the normals and the points exchanged (`sec:pencil-duality`); that two

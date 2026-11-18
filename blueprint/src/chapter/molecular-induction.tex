@@ -389,6 +389,44 @@ and with it Katoh and Tanigawa's form of their Lemma~3.5.
   $|J| = D\, r_c(C)$, and it fails without it, as in the example above.
 \end{proof}
 
+The proof of the identity
+$M(\widetilde{G/E(H)}) = M(\tilde G)/E(\tilde H)$ uses that $H$ is
+rigid and that $D \ge 2$, and nothing of $G$. So the contraction of a
+proper rigid subgraph keeps the deficiency of every multigraph. The
+proof of the pencil realization theorem uses this at multigraphs that
+are not minimal (\cref{sec:pencil-reduction},
+\cref{sec:pencil-theorem-induction}).
+
+\begin{lemma}[Contracting a proper rigid subgraph keeps the deficiency]
+  \label{lem:pencil-contraction-deficiency}
+  \lean{Graph.rigidContract_deficiency_eq}
+  \leanok
+  \uses{def:rigid-subgraph, lem:contract-deficiency-conservation,
+    def:rigid-contraction}
+  Let $D \ge 2$, let $H$ be a proper rigid subgraph of a multigraph $G$,
+  and let $G/E(H)$ be the contraction of $H$ to a vertex of $H$
+  (\cref{def:rigid-contraction}). Then
+  $\operatorname{def}(\widetilde{G/E(H)}) = \operatorname{def}(\tilde G)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:reduction-measure, lem:two-edge-conn, thm:def-eq-corank,
+    lem:rigidContract-isMinimalKDof}
+  As $H$ is rigid and $D \ge 2$,
+  $M(\widetilde{G/E(H)}) = M(\tilde G)/E(\tilde H)$, by the second part
+  of the proof of \cref{lem:rigidContract-isMinimalKDof}, which does not
+  use that $G$ is minimal. The graph $G/E(H)$ has
+  $|V(G)| - |V(H)| + 1$ vertices (\cref{lem:reduction-measure}). So by
+  KT eq.~(2.4) (\cref{thm:def-eq-corank}) and
+  \cref{lem:contract-deficiency-conservation},
+  \[
+    \operatorname{def}\bigl(\widetilde{G/E(H)}\bigr)
+    \;=\; D\bigl(|V(G)| - |V(H)|\bigr)
+      - \operatorname{rank}\bigl(M(\tilde G)/E(\tilde H)\bigr)
+    \;=\; \operatorname{def}(\tilde G).
+  \]
+\end{proof}
+
 \subsection{Removal, splitting off and edge-splitting}
 \label{sec:molecular-induction-operations}
 

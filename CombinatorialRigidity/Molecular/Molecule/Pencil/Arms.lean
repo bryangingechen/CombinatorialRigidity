@@ -13,20 +13,22 @@ public import CombinatorialRigidity.Molecular.GenericLift.HingeGeneric
 /-!
 # The automorphism of a cut
 
-The lemmas of `lem:pencil-cut-nondegeneracy`. Two sides of a cut crossed by one edge `uv`, realized
-separately, are glued once the second is moved by a linear automorphism `g` of `K⁴`, with a
-contragredient `h` of it (`g x ⬝ᵥ h y = x ⬝ᵥ y`), after which the crossing edge's two
-cross-incidences hold (`lem:two-pencil-extension-iff`). Every linear automorphism of `Kⁿ` has a
-contragredient, its inverse transpose (`exists_contragredient_linearEquiv`), which the cut-edge
-cases in every dimension use (`Grade/Arms.lean`, `Grade/LiftCutEdge.lean`).
-`exists_reposition_cross_incidences` chooses `g` in `K⁴`; its form in every dimension, with the
-normals and the points exchanged, is `exists_reposition_planes` (`lem:pencil-d-cut-reposition`).
+The form in `K⁴` of `lem:pencil-d-cut-reposition`, with its lemmas. Two sides of a cut crossed
+by one edge `uv`, realized separately, are glued once the second is moved by a linear
+automorphism `g` of `K⁴`, with a contragredient `h` of it (`g x ⬝ᵥ h y = x ⬝ᵥ y`), after which
+the crossing edge's two cross-incidences hold (`lem:two-pencil-extension-iff`). Every linear
+automorphism of `Kⁿ` has a contragredient, its inverse transpose
+(`exists_contragredient_linearEquiv`), which the cut-edge cases in every dimension use
+(`Grade/Arms.lean`, `Grade/LiftCutEdge.lean`). `exists_reposition_cross_incidences` chooses `g` in
+`K⁴`; its form in every dimension, with the normals and the points exchanged, is
+`exists_reposition_planes` (`lem:pencil-d-cut-reposition`).
 
 ## Main results
 
 * `exists_contragredient_linearEquiv`: every linear automorphism of `Kⁿ` has a contragredient.
 * `exists_reposition_cross_incidences`: an automorphism after which the two cross-incidences of a
-  crossing edge hold and its two points are independent (`lem:pencil-cut-nondegeneracy`).
+  crossing edge hold and its two points are independent (`lem:pencil-d-cut-reposition`, the
+  statement at `d = 3`).
 -/
 
 @[expose] public section
@@ -44,12 +46,12 @@ variable {α β : Type*}
 With the two sides of a cut realized independently, the crossing edge `uv` has a hinge once the
 second side is moved by a linear automorphism `g` of `K⁴`, with a contragredient `h`, such that
 `pt₁(u) ⬝ᵥ h(n₂(v)) = 0` and `g(pt₂(v)) ⬝ᵥ n₁(u) = 0` (`exists_extensor_two_pencils_iff`). An
-explicit `g` does it, over any field (`lem:pencil-cut-nondegeneracy`): it sends `pt₂(v)` to a vector
+explicit `g` does it, over any field (`lem:pencil-d-cut-reposition`): it sends `pt₂(v)` to a vector
 `a` orthogonal to `n₁(u)`, and a vector `b` orthogonal to `n₂(v)` to `pt₁(u)`. The vectors
 orthogonal to one vector of `K⁴` form a space of dimension at least `3`, which no line contains, so
 `a` and `b` can be chosen off the lines through `pt₁(u)` and `pt₂(v)`. -/
 
-/-- **Every linear automorphism of `Kⁿ` has a contragredient** (`lem:pencil-cut-nondegeneracy`): for
+/-- **Every linear automorphism of `Kⁿ` has a contragredient** (`lem:pencil-d-cut-reposition`): for
 `g : Kⁿ ≃ₗ Kⁿ` there is a linear automorphism `h` with `g x ⬝ᵥ h y = x ⬝ᵥ y` for all `x, y`, the
 inverse transpose of `g`: with `A = LinearMap.toMatrix' g`, `h` is `Matrix.toLinearEquiv'` of
 `(A⁻¹)ᵀ`. `contragredient` (`MeetHyperplanes.lean`) gives the same map as a linear map; the moves
@@ -74,7 +76,7 @@ theorem exists_contragredient_linearEquiv {n : ℕ} (g : (Fin n → K) ≃ₗ[K]
     Matrix.nonsing_inv_mul _ hAu, Matrix.one_mulVec]
 
 /-- **A vector orthogonal to `m` and independent of a nonzero `p`**
-(`lem:pencil-cut-nondegeneracy`): for any `m` and any nonzero `p` in `K⁴` there is a `w` with
+(`lem:pencil-d-cut-reposition`): for any `m` and any nonzero `p` in `K⁴` there is a `w` with
 `w ⬝ᵥ m = 0` and `![w, p]` linearly independent. The vectors orthogonal to `m` are the kernel of one
 linear form on `K⁴`, of dimension at least `3`, so they do not all lie on the line `span {p}`; any
 of them off that line will do. -/
@@ -99,7 +101,7 @@ theorem exists_perp_linearIndependent (m p : Fin 4 → K) (hp : p ≠ 0) :
   · rw [linearIndependent_fin2]
     exact ⟨hp, fun c hc => hwnotin (by rw [Submodule.mem_span_singleton]; exact ⟨c, hc⟩)⟩
 
-/-- **The automorphism of the cut-edge case** (`lem:pencil-cut-nondegeneracy`): given the normals
+/-- **The automorphism of the cut-edge case** (`lem:pencil-d-cut-reposition`): given the normals
 and points at the two ends of a crossing edge `uv`, `n₁(u)` and `pt₁(u)` on the first side and
 `n₂(v)` and `pt₂(v)` on the second, with both points nonzero, there are a linear automorphism `g` of
 `K⁴` and a contragredient `h` of it (`g x ⬝ᵥ h y = x ⬝ᵥ y`) such that, once the second side is moved

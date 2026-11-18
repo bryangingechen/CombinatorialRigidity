@@ -50,11 +50,11 @@ with its setting and the rank of a flat configuration
 (\cref{sec:pencil-d-induction}). They end with the coverage: over an
 infinite field the general configuration of every graph satisfying the
 standing hypotheses attains in every dimension
-(\cref{sec:pencil-d-coverage}). The next section runs the reduction of
-\cref{sec:pencil-reduction} in every dimension. It gives every multigraph
+(\cref{sec:pencil-d-coverage}). The reduction is
+\cref{sec:pencil-reduction}. It gives every multigraph
 a pencil realization at the deficiency rank in dimension $d$, with
 independent normals at adjacent bodies when the multigraph is simple
-(\cref{sec:pencil-d-reduction}). The last three sections give the third
+(\cref{thm:pencil-d-realization-theorem}). The last three sections give the third
 conjunct of the conditioned pair: a simple multigraph with a nondegenerate
 realization in dimension $d$ has one at the deficiency rank
 (\cref{thm:pencil-d-generic}). We define nondegenerate realizations in
@@ -337,6 +337,104 @@ scale of each hinge, which does not change the rank.
   joined by two edges the deficiency rank is $D$ and the rank is
   $D - 1$.
 \end{remark}
+
+The reduction of \cref{sec:pencil-reduction} gives a new edge a hinge
+at a loop, at a cut edge and at parallel edges. The hinge must lie in
+the panels of its two ends and pass through their $(d-3)$-flats. In the polar form of \cref{def:pencil-d-realization},
+such a hinge at a link $uv$ is the polar of a line through $b_u$ and
+$b_v$ inside $\Pi_u \cap \Pi_v$, that is, of a two-dimensional subspace
+$B$ of $\Pi_u \cap \Pi_v$ containing $b_u$ and $b_v$
+(\cref{lem:pencil-d-two-pencil-extension}). At $d = 3$ two
+three-dimensional subspaces of $K^4$ meet in dimension at least two. So
+the hinge exists exactly when $b_u \in \Pi_v$ and $b_v \in \Pi_u$, the
+cross-incidences of \cref{lem:two-pencil-extension-iff}. From $d = 4$
+on, two three-dimensional subspaces of $K^{d+1}$ can meet in dimension
+less than two. When $b_u$ and $b_v$ are dependent, the hinge then asks
+also that $\dim(\Pi_u \cap \Pi_v) \ge 2$. At a loop and at
+parallel edges the two ends have the same normal and subspace, and the
+condition holds. At a cut edge we move one side by a linear map of
+$K^{d+1}$ chosen to meet it (\cref{lem:pencil-d-cut-reposition}).
+
+\begin{lemma}[A hinge in two pencils, in every dimension]
+  \label{lem:pencil-d-two-pencil-extension}
+  \lean{CombinatorialRigidity.Molecular.perpExtensor,
+        CombinatorialRigidity.Molecular.exists_extensor_eq_perpExtensor,
+        CombinatorialRigidity.Molecular.perpExtensor_two_pencils,
+        CombinatorialRigidity.Molecular.exists_eq_smul_perpExtensor,
+        CombinatorialRigidity.Molecular.exists_extensor_two_pencils_iff_grade,
+        CombinatorialRigidity.Molecular.linearIndependent_perpExtensor_pair}
+  \leanok
+  \uses{def:genuine-hinge-realization, def:extensor-through-flat, def:pencil-d-realization}
+  Let $d \ge 3$, let $b_u, b_v \in K^{d+1}$ be nonzero, and let
+  $\Pi_u \ni b_u$ and $\Pi_v \ni b_v$ be three-dimensional subspaces of
+  $K^{d+1}$. For a two-dimensional subspace $B$ of $K^{d+1}$, write
+  $C_B$ for the extensor of a basis of $B^{\perp}$, which is determined
+  by $B$ up to a nonzero scalar.
+  \begin{enumerate}
+    \item If $B \subseteq \Pi_u \cap \Pi_v$ contains $b_u$ and $b_v$,
+      then $C_B$ is nonzero, lies in the panels with normals $b_u$ and
+      $b_v$ (\cref{def:genuine-hinge-realization}), and passes through
+      $\Pi_u^{\perp}$ and $\Pi_v^{\perp}$
+      (\cref{def:extensor-through-flat}).
+    \item Every nonzero $C \in \bigwedge^{d-1} K^{d+1}$ that lies in
+      these two panels and passes through $\Pi_u^{\perp}$ and
+      $\Pi_v^{\perp}$ is a nonzero multiple of $C_B$ for such a subspace
+      $B$. So such a $C$ exists if and only if $b_u$ and $b_v$ lie in
+      $\Pi_u \cap \Pi_v$ and $\dim(\Pi_u \cap \Pi_v) \ge 2$.
+    \item If $B \neq B'$, then $C_B$ and $C_{B'}$ are linearly
+      independent.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:extensor, lem:decomposable-extensor-span-unique}
+  As the dot product of $K^{d+1}$ is nondegenerate, $B^{\perp}$ has
+  dimension $d - 1$ and $(B^{\perp})^{\perp} = B$. The extensor of
+  linearly independent vectors is nonzero (\cref{def:extensor}). The
+  extensors of two bases of one subspace differ by the determinant of
+  the change of basis, so $C_B$ is determined up to a nonzero scalar.
+
+  (1) As $b_u \in B$, every vector of $B^{\perp}$ is orthogonal to
+  $b_u$, so $C_B$ lies in the panel of $b_u$, and likewise in that of
+  $b_v$. As $B \subseteq \Pi_u$, the subspace $\Pi_u^{\perp}$ lies in
+  $B^{\perp}$, the span of the basis. So $C_B$ passes through
+  $\Pi_u^{\perp}$, and likewise through $\Pi_v^{\perp}$.
+
+  (2) As $C$ lies in the panel of $b_u$, it is the extensor of $d - 1$
+  vectors orthogonal to $b_u$. They are linearly independent, as
+  $C \neq 0$. Let $A$ be their span, of dimension $d - 1$. A nonzero
+  extensor determines the span of its vectors, by the argument of
+  \cref{lem:decomposable-extensor-span-unique} with $d - 1$ vectors in
+  place of two. So every expression of $C$ as an extensor has vectors
+  spanning $A$: the one in the panel of $b_v$, and those whose spans
+  contain $\Pi_u^{\perp}$ and $\Pi_v^{\perp}$. Let $B = A^{\perp}$, of
+  dimension two. Then $b_u, b_v \in B$. As
+  $\Pi_u^{\perp} \subseteq A$, we have
+  $B \subseteq (\Pi_u^{\perp})^{\perp} = \Pi_u$, and likewise
+  $B \subseteq \Pi_v$. As $A = B^{\perp}$, the extensor $C$ is a nonzero
+  multiple of $C_B$. For the last claim, such a subspace $B$ gives
+  $b_u, b_v \in \Pi_u \cap \Pi_v$ and $\dim(\Pi_u \cap \Pi_v) \ge 2$.
+  Conversely, under these conditions let $B$ be the span of $b_u$ and
+  $b_v$ if they are linearly independent. Otherwise let it be the span
+  of $b_u$ and a vector of $\Pi_u \cap \Pi_v$ independent of $b_u$. Then
+  (1) applies.
+
+  (3) As $B = (B^{\perp})^{\perp}$, the subspaces $B^{\perp}$ and
+  $B'^{\perp}$ differ. So $C_B$ and $C_{B'}$ are nonzero extensors whose
+  vectors have different spans. By the argument of (2), neither is a
+  multiple of the other, so they are linearly independent.
+
+  At $d = 3$ write $\Pi_v = q_v^{\perp}$, as in
+  \cref{lem:pencil-d-agrees-three}. Passing through $\Pi_v^{\perp}$ is
+  then passing through the point $q_v$, and $b_u \in \Pi_v$ is the
+  cross-incidence $q_v \cdot b_u = 0$. Two three-dimensional subspaces
+  of $K^4$ meet in dimension at least two, so (2) is
+  \cref{lem:two-pencil-extension-iff}. For a two-dimensional
+  $B \subseteq \Pi_v$ containing $b_v$, the subspace $B^{\perp}$ contains
+  $q_v$ and lies in $b_v^{\perp}$, so $C_B$ is a line through $q_v$ in the
+  panel of $b_v$, and by (3) two distinct such lines are linearly
+  independent hinges.
+\end{proof}
 
 \subsection{Configurations in every dimension}
 \label{sec:pencil-d-carrier}
@@ -4005,7 +4103,7 @@ adjacent-distinct pencil realization
 every simple two-edge-connected multigraph on at least three bodies an
 adjacent-distinct realization in dimension $d$
 (\cref{lem:pencil-d-distinct-statement}), which the reduction of
-\cref{sec:pencil-d-reduction} uses at these multigraphs.
+\cref{sec:pencil-reduction} uses at these multigraphs.
 
 % Source: SHORT-CORE workbook (notes/attacks/short-core/workbook.md), S53 (b), through
 % thm:pencil-d-chain-or-core. Its case without a planar-rigid set, on at least four bodies,
@@ -4153,540 +4251,6 @@ adjacent-distinct realization in dimension $d$
   $d = 3$. The step at three interior bodies is proved for
   $4 \le d \le 6$ (\cref{thm:pencil-d-open-ear-three}), and the coverage
   needs it only at $d = 4$.
-\end{proof}
-
-\begin{lemma}[Adjacent-distinct realizations of simple two-edge-connected multigraphs, in every dimension]
-  \label{lem:pencil-d-distinct-statement}
-  \lean{Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected}
-  \leanok
-  \uses{def:pencil-d-distinct-realization, def:cut-edges-2ec}
-  Let $K$ be infinite and $d \ge 3$. Every simple $2$-edge-connected
-  multigraph on at least three bodies has an adjacent-distinct pencil
-  realization in dimension $d$ (\cref{def:pencil-d-distinct-realization}).
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{thm:pencil-d-coverage, lem:pencil-d-lifted-rank-distinct}
-  The general configuration of such a multigraph attains in dimension
-  $d$ (\cref{thm:pencil-d-coverage}). So it has an adjacent-distinct
-  pencil realization in dimension $d$
-  (\cref{lem:pencil-d-lifted-rank-distinct}).
-
-  The dimension enters only through the coverage. An attaining
-  configuration is a realization with independent points at adjacent
-  bodies in every dimension
-  (\cref{lem:pencil-d-config-realization}).
-\end{proof}
-
-\subsection{Reduction on all multigraphs in every dimension}
-\label{sec:pencil-d-reduction}
-
-This section runs the reduction of \cref{sec:pencil-reduction} in
-dimension $d$. Over an infinite field it gives every multigraph with at
-least one body a pencil realization at the deficiency rank in dimension
-$d$, and an adjacent-distinct one when the multigraph is simple
-(\cref{thm:pencil-d-realization-theorem}). At $d = 3$ these are the
-first two conjuncts of \cref{thm:pencil-realization-theorem}, whose proof
-is this one. It is the induction of \cref{thm:pencil-reduction}, with
-the cases at a loop, on at most two bodies and at a cut edge
-(\cref{lem:pencil-d-loop-case}, \cref{lem:pencil-d-base-case},
-\cref{lem:pencil-d-cut-case}). At a simple two-edge-connected multigraph
-it uses an adjacent-distinct realization of the whole multigraph in
-dimension $d$ (\cref{lem:pencil-d-distinct-statement}). At a
-two-edge-connected multigraph that is not simple, it contracts two
-parallel edges, as Katoh and Tanigawa do
-(\cref{lem:pencil-d-nonsimple-case}; KT Lemma~6.2).
-
-The cases at a loop, at a cut edge and at parallel edges each place a
-hinge that must lie in the panels of its two ends and pass through
-their $(d-3)$-flats. In the polar form of \cref{def:pencil-d-realization},
-such a hinge at a link $uv$ is the polar of a line through $b_u$ and
-$b_v$ inside $\Pi_u \cap \Pi_v$, that is, of a two-dimensional subspace
-$B$ of $\Pi_u \cap \Pi_v$ containing $b_u$ and $b_v$
-(\cref{lem:pencil-d-two-pencil-extension}). At $d = 3$ two
-three-dimensional subspaces of $K^4$ meet in dimension at least two. So
-the hinge exists exactly when $b_u \in \Pi_v$ and $b_v \in \Pi_u$, the
-cross-incidences of \cref{lem:two-pencil-extension-iff}. From $d = 4$
-on, two three-dimensional subspaces of $K^{d+1}$ can meet in dimension
-less than two. When $b_u$ and $b_v$ are dependent, the hinge then asks
-also that $\dim(\Pi_u \cap \Pi_v) \ge 2$. At a loop and at
-parallel edges the two ends have the same normal and subspace, and the
-condition holds. At a cut edge we move one side by a linear map of
-$K^{d+1}$ chosen to meet it (\cref{lem:pencil-d-cut-reposition}).
-
-\begin{lemma}[A hinge in two pencils, in every dimension]
-  \label{lem:pencil-d-two-pencil-extension}
-  \lean{CombinatorialRigidity.Molecular.perpExtensor,
-        CombinatorialRigidity.Molecular.exists_extensor_eq_perpExtensor,
-        CombinatorialRigidity.Molecular.perpExtensor_two_pencils,
-        CombinatorialRigidity.Molecular.exists_eq_smul_perpExtensor,
-        CombinatorialRigidity.Molecular.exists_extensor_two_pencils_iff_grade,
-        CombinatorialRigidity.Molecular.linearIndependent_perpExtensor_pair}
-  \leanok
-  \uses{def:genuine-hinge-realization, def:extensor-through-flat, def:pencil-d-realization}
-  Let $d \ge 3$, let $b_u, b_v \in K^{d+1}$ be nonzero, and let
-  $\Pi_u \ni b_u$ and $\Pi_v \ni b_v$ be three-dimensional subspaces of
-  $K^{d+1}$. For a two-dimensional subspace $B$ of $K^{d+1}$, write
-  $C_B$ for the extensor of a basis of $B^{\perp}$, which is determined
-  by $B$ up to a nonzero scalar.
-  \begin{enumerate}
-    \item If $B \subseteq \Pi_u \cap \Pi_v$ contains $b_u$ and $b_v$,
-      then $C_B$ is nonzero, lies in the panels with normals $b_u$ and
-      $b_v$ (\cref{def:genuine-hinge-realization}), and passes through
-      $\Pi_u^{\perp}$ and $\Pi_v^{\perp}$
-      (\cref{def:extensor-through-flat}).
-    \item Every nonzero $C \in \bigwedge^{d-1} K^{d+1}$ that lies in
-      these two panels and passes through $\Pi_u^{\perp}$ and
-      $\Pi_v^{\perp}$ is a nonzero multiple of $C_B$ for such a subspace
-      $B$. So such a $C$ exists if and only if $b_u$ and $b_v$ lie in
-      $\Pi_u \cap \Pi_v$ and $\dim(\Pi_u \cap \Pi_v) \ge 2$.
-    \item If $B \neq B'$, then $C_B$ and $C_{B'}$ are linearly
-      independent.
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{def:extensor, lem:decomposable-extensor-span-unique}
-  As the dot product of $K^{d+1}$ is nondegenerate, $B^{\perp}$ has
-  dimension $d - 1$ and $(B^{\perp})^{\perp} = B$. The extensor of
-  linearly independent vectors is nonzero (\cref{def:extensor}). The
-  extensors of two bases of one subspace differ by the determinant of
-  the change of basis, so $C_B$ is determined up to a nonzero scalar.
-
-  (1) As $b_u \in B$, every vector of $B^{\perp}$ is orthogonal to
-  $b_u$, so $C_B$ lies in the panel of $b_u$, and likewise in that of
-  $b_v$. As $B \subseteq \Pi_u$, the subspace $\Pi_u^{\perp}$ lies in
-  $B^{\perp}$, the span of the basis. So $C_B$ passes through
-  $\Pi_u^{\perp}$, and likewise through $\Pi_v^{\perp}$.
-
-  (2) As $C$ lies in the panel of $b_u$, it is the extensor of $d - 1$
-  vectors orthogonal to $b_u$. They are linearly independent, as
-  $C \neq 0$. Let $A$ be their span, of dimension $d - 1$. A nonzero
-  extensor determines the span of its vectors, by the argument of
-  \cref{lem:decomposable-extensor-span-unique} with $d - 1$ vectors in
-  place of two. So every expression of $C$ as an extensor has vectors
-  spanning $A$: the one in the panel of $b_v$, and those whose spans
-  contain $\Pi_u^{\perp}$ and $\Pi_v^{\perp}$. Let $B = A^{\perp}$, of
-  dimension two. Then $b_u, b_v \in B$. As
-  $\Pi_u^{\perp} \subseteq A$, we have
-  $B \subseteq (\Pi_u^{\perp})^{\perp} = \Pi_u$, and likewise
-  $B \subseteq \Pi_v$. As $A = B^{\perp}$, the extensor $C$ is a nonzero
-  multiple of $C_B$. For the last claim, such a subspace $B$ gives
-  $b_u, b_v \in \Pi_u \cap \Pi_v$ and $\dim(\Pi_u \cap \Pi_v) \ge 2$.
-  Conversely, under these conditions let $B$ be the span of $b_u$ and
-  $b_v$ if they are linearly independent. Otherwise let it be the span
-  of $b_u$ and a vector of $\Pi_u \cap \Pi_v$ independent of $b_u$. Then
-  (1) applies.
-
-  (3) As $B = (B^{\perp})^{\perp}$, the subspaces $B^{\perp}$ and
-  $B'^{\perp}$ differ. So $C_B$ and $C_{B'}$ are nonzero extensors whose
-  vectors have different spans. By the argument of (2), neither is a
-  multiple of the other, so they are linearly independent.
-
-  At $d = 3$ write $\Pi_v = q_v^{\perp}$, as in
-  \cref{lem:pencil-d-agrees-three}. Passing through $\Pi_v^{\perp}$ is
-  then passing through the point $q_v$, and $b_u \in \Pi_v$ is the
-  cross-incidence $q_v \cdot b_u = 0$. Two three-dimensional subspaces
-  of $K^4$ meet in dimension at least two, so (2) is
-  \cref{lem:two-pencil-extension-iff}. For a two-dimensional
-  $B \subseteq \Pi_v$ containing $b_v$, the subspace $B^{\perp}$ contains
-  $q_v$ and lies in $b_v^{\perp}$, so $C_B$ is a line through $q_v$ in the
-  panel of $b_v$, and by (3) two distinct such lines are linearly
-  independent hinges.
-\end{proof}
-
-\begin{fmlnote}
-  The formalization proves (1) and the first claim of (2) for any
-  vectors $b_u, b_v$ and any subspaces $\Pi_u, \Pi_v$ of $K^{d+1}$, and
-  the last claim of (2) for any such vectors and subspaces with
-  $b_u \neq 0$, by the proofs above, which read nothing more of the
-  setting of the statement.
-\end{fmlnote}
-
-\begin{lemma}[Moving a pencil realization by a linear map, in every dimension]
-  \label{lem:pencil-d-projective-transport}
-  \lean{CombinatorialRigidity.Molecular.hasPencilPlaneRealization_mapExtensor_screwEquivOfLinearEquiv}
-  \leanok
-  \uses{def:pencil-d-realization, def:induced-screw-map}
-  Let $d \ge 3$, let $g$ be an invertible linear map of $K^{d+1}$, and
-  let $h$ be its inverse transpose, so that $h x \cdot g y = x \cdot y$
-  for all $x, y \in K^{d+1}$. Let a pencil realization of $G$ in
-  dimension $d$ (\cref{def:pencil-d-realization}) have hinges $C_e$,
-  normals $b_v$ and subspaces $\Pi_v$. Then the framework on $G$ with the
-  hinges $\Lambda_h(C_e)$ (\cref{def:induced-screw-map}), the normals
-  $g b_v$ and the subspaces $g\Pi_v$ is a pencil realization of $G$ in
-  dimension $d$, whose rigidity rows span a space of the same dimension.
-  Its normals are linearly independent at every link where the given
-  ones are.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:screw-map-rows}
-  If $C_e = x_1 \vee \cdots \vee x_{d-1}$, then
-  $\Lambda_h(C_e) = h x_1 \vee \cdots \vee h x_{d-1}$. When every $x_i$
-  is orthogonal to $b_v$, every $h x_i$ is orthogonal to $g b_v$, as
-  $h x_i \cdot g b_v = x_i \cdot b_v$. So a hinge in the panel of $b_v$
-  goes to a hinge in the panel of $g b_v$. In the same way $h$ maps
-  $\Pi_v^{\perp}$ into $(g\Pi_v)^{\perp}$, and onto it, as both have
-  dimension $d - 2$. So when the span of the $x_i$ contains
-  $\Pi_v^{\perp}$, the span of the $h x_i$ contains $(g\Pi_v)^{\perp}$.
-  The subspace $g\Pi_v$ has dimension three and contains $g b_v$, which
-  is nonzero. The screw map $\Lambda_h$ is invertible, with inverse the
-  screw map of $h^{-1}$. So every hinge stays nonzero, and the rank is
-  unchanged (\cref{lem:screw-map-rows}). As $g$ is invertible,
-  independent normals stay independent.
-
-  At $d = 3$, where $\Pi_v = q_v^{\perp}$, the map $h$ takes
-  $\Pi_v^{\perp}$ onto $(g\Pi_v)^{\perp}$, so the point $q_v$ moves by
-  $h$, as the hinges do, and the normals by $g$.
-\end{proof}
-
-\begin{lemma}[Moving one side of a cut edge, in every dimension]
-  \label{lem:pencil-d-cut-reposition}
-  \lean{CombinatorialRigidity.Molecular.exists_reposition_planes}
-  \leanok
-  Let $d \ge 3$, let $b_u, b_v \in K^{d+1}$ be nonzero, and let
-  $\Pi_u \ni b_u$ and $\Pi_v \ni b_v$ be three-dimensional subspaces of
-  $K^{d+1}$. There is an invertible linear map $g$ of $K^{d+1}$ such that
-  $b_u$ and $g b_v$ are linearly independent and both lie in
-  $\Pi_u \cap g\Pi_v$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  As $\Pi_u$ has dimension three, it contains a vector $c$ such that
-  $b_u$ and $c$ are linearly independent. Likewise $\Pi_v$ contains a
-  vector $c'$ such that $b_v$ and $c'$ are linearly independent. Extend
-  the pairs $b_v, c'$ and $c, b_u$ to bases of $K^{d+1}$, and let $g$
-  map the first basis to the second, with $g b_v = c$ and $g c' = b_u$.
-  Then $b_u$ and $g b_v = c$ are linearly independent and lie in
-  $\Pi_u$. They also lie in $g\Pi_v$, since $b_u = g c'$ and
-  $c = g b_v$ with $b_v, c' \in \Pi_v$. So the span of $b_u$ and
-  $g b_v$ is the two-dimensional subspace of $\Pi_u \cap g\Pi_v$ that the
-  hinge of the cut edge needs (\cref{lem:pencil-d-two-pencil-extension}).
-
-  At $d = 3$ this is \cref{lem:pencil-cut-nondegeneracy} with the roles
-  of the normals and the points exchanged, as by the polarity
-  (\cref{lem:pencil-self-dual}). With $\Pi_v = q_v^{\perp}$, the
-  incidences $g b_v \in \Pi_u$ and $b_u \in g\Pi_v$ are its two
-  cross-incidences after the move, and the independence of $b_u$ and
-  $g b_v$ is its distinctness clause.
-\end{proof}
-
-\begin{lemma}[The loop case, in every dimension]
-  \label{lem:pencil-d-loop-case}
-  \lean{CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_isLoopAt}
-  \leanok
-  \uses{def:pencil-d-rank-hypothesis}
-  Let $d \ge 3$, and let $e$ be a loop of $G$ at a body $v$. If $G - e$
-  has a pencil realization at the deficiency rank in dimension $d$
-  (\cref{def:pencil-d-rank-hypothesis}), then so does $G$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-d-two-pencil-extension, def:hinge-constraint,
-        def:D-deficiency}
-  Keep the realization of $G - e$, with normals $b$ and subspaces $\Pi$.
-  Give $e$ the hinge $C_B$ of \cref{lem:pencil-d-two-pencil-extension},
-  with $u = v$ and a two-dimensional subspace $B$ of $\Pi_v$ containing
-  $b_v$. It is nonzero, lies in the panel of $v$ and passes through
-  $\Pi_v^{\perp}$. The hinge constraint of a loop asks $S(v) - S(v) = 0$
-  to lie in the span of its hinge (\cref{def:hinge-constraint}), so the
-  loop leaves the motions and the rank unchanged. A loop joins no two
-  parts of a partition, so deleting it leaves the deficiency unchanged
-  (\cref{def:D-deficiency}).
-
-  At $d = 3$ the hinge is a line of the panel through the point of $v$.
-  In dimension $d$ it is a
-  $(d-2)$-flat of the panel that contains the $(d-3)$-flat
-  $\Pi_v^{\perp}$. Such flats exist, as $\Pi_v$ has dimension three.
-\end{proof}
-
-\begin{lemma}[At most two bodies, in every dimension]
-  \label{lem:pencil-d-base-case}
-  \lean{CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_ncard_le_two,
-        CombinatorialRigidity.Molecular.hasGradedDistinctPencilRealization_of_ncard_le_two}
-  \leanok
-  \uses{def:pencil-d-rank-hypothesis, def:pencil-d-distinct-realization}
-  Let $d \ge 3$. Every loopless multigraph with one or two bodies has a
-  pencil realization at the deficiency rank in dimension $d$
-  (\cref{def:pencil-d-rank-hypothesis}). If it is simple, it has an
-  adjacent-distinct one (\cref{def:pencil-d-distinct-realization}).
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-d-two-pencil-extension, lem:theorem-55-base,
-        def:rigidity-matrix, def:hinge-constraint, def:D-deficiency, lem:case-II-placement-old-rows-extract, lem:edge-rows-independent, lem:isInfRigidOn-of-relative-count, lem:relative-deficiency-rank-bound, lem:two-vertex-zero-dof}
-  Let $D = \binom{d+1}{2}$. We read ranks off the motions: on a set $U$
-  of bodies the rank is $D|U| - \dim Z$, where $Z$ is the space of
-  screw assignments $S$ with $S(x) - S(y)$ in the span of the hinge of
-  every edge $xy$ (\cref{def:rigidity-matrix},
-  \cref{def:hinge-constraint}). As the multigraph is loopless, its
-  edges, if any, join its two bodies $u$ and $v$.
-
-  Take a nonzero $b \in K^{d+1}$ and a three-dimensional subspace
-  $\Pi \ni b$, and give every body the normal $b$ and the subspace $\Pi$.
-  The two-dimensional subspaces of $\Pi$ containing $b$ correspond to
-  the one-dimensional subspaces of the two-dimensional space $\Pi / Kb$.
-  So there are two distinct ones, $B_1$ and $B_2$. Their hinges
-  $C_1 = C_{B_1}$ and $C_2 = C_{B_2}$ lie in the panel of $b$, pass
-  through $\Pi^{\perp}$, and are linearly independent
-  (\cref{lem:pencil-d-two-pencil-extension}).
-  \begin{itemize}
-    \item With no edge, the rank is zero. The deficiency is $0$ on one
-      body, and $D$ on two bodies, attained by the partition into
-      singletons. Either way the target is zero.
-    \item With one edge, give it the hinge $C_1$. The motions are the
-      $S$ with $S(u) - S(v) \in K C_1$, so $\dim Z = D|U| - (D - 1)$ and
-      the rank is $D - 1$. The partition into singletons has value
-      $D - (D - 1) = 1$, so the deficiency is $1$, and the target is
-      $D - 1$.
-    \item With $m \ge 2$ edges, give one the hinge $C_1$ and the others
-      $C_2$. Every motion has $S(u) = S(v)$ (\cref{lem:theorem-55-base}),
-      and every $S$ with $S(u) = S(v)$ is a motion, so the rank is $D$.
-      The partition into singletons has value $D - (D - 1)m < 0$, so the
-      deficiency is $0$, and the target is $D$.
-  \end{itemize}
-
-  A simple multigraph with one or two bodies has at most one edge. With
-  no edge the realization above has no link, and is adjacent-distinct.
-  With one edge $uv$, take linearly independent $b_u, b_v \in K^{d+1}$
-  and a three-dimensional subspace $\Pi$ containing both, and let
-  $\Pi_u = \Pi_v = \Pi$. Give $uv$ the hinge $C_B$ with $B$ the span of
-  $b_u$ and $b_v$ (\cref{lem:pencil-d-two-pencil-extension}). The rank
-  is $D - 1$, as before.
-
-  At $d = 3$, where $\Pi = q^{\perp}$ for a point $q$ of the panel of $b$,
-  the two independent hinges $C_1$ and $C_2$ are two lines through $q$ in
-  that panel. In dimension $d$ they are the polars of two lines through
-  $b$ inside $\Pi$.
-\end{proof}
-
-\begin{fmlnote}
-  The formalization reads the rank with one edge from two bounds, at
-  least the $D - 1$ linearly independent rows of the nonzero hinge
-  (\cref{lem:edge-rows-independent}) and at most the target
-  (\cref{lem:relative-deficiency-rank-bound}), and the deficiency $0$
-  with $m \ge 2$ edges from the subgraph of two of them
-  (\cref{lem:two-vertex-zero-dof}), as more edges on the same bodies do
-  not raise the deficiency and it is never negative, not from the
-  motions and the partition into singletons.
-\end{fmlnote}
-
-\begin{lemma}[The cut-edge case, in every dimension]
-  \label{lem:pencil-d-cut-case}
-  \lean{CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_cutEdges,
-        CombinatorialRigidity.Molecular.hasGradedDistinctPencilRealization_of_cutEdges}
-  \leanok
-  \uses{def:pencil-d-rank-hypothesis, def:pencil-d-distinct-realization,
-        def:cut-edges-2ec}
-  Let $d \ge 3$, and let $G$ be a multigraph that is not
-  two-edge-connected, so that at most one edge crosses some nonempty
-  proper subset $V_1 \subsetneq V(G)$. Let $V_2 = V(G) \setminus V_1$. If
-  $G[V_1]$ and $G[V_2]$ each have a pencil realization at the deficiency
-  rank in dimension $d$ (\cref{def:pencil-d-rank-hypothesis}), then so
-  does $G$. The same holds for adjacent-distinct pencil realizations in
-  dimension $d$ (\cref{def:pencil-d-distinct-realization}).
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-d-cut-reposition, lem:pencil-d-projective-transport,
-        lem:pencil-d-two-pencil-extension, lem:block-rank-cut,
-        lem:cut-edge-decomposition, lem:relative-deficiency-rank-bound, lem:pencil-cut-nondegeneracy}
-  Let $D = \binom{d+1}{2}$. Realize the two sides separately. Give each
-  body of $V_i$ its normal and subspace, and each edge of $G[V_i]$ its
-  hinge, in the realization of $G[V_i]$. If no edge crosses, this
-  realizes $G$.
-
-  Suppose that one edge $e$ crosses, joining $u \in V_1$ to $v \in V_2$,
-  and write $b$ and $\Pi$ for the normals and the subspaces. Let $g$ be
-  the map of \cref{lem:pencil-d-cut-reposition} for $b_u, \Pi_u$ and
-  $b_v, \Pi_v$, and move the realization of $G[V_2]$ by $g$
-  (\cref{lem:pencil-d-projective-transport}). It is still a pencil
-  realization of $G[V_2]$ at its deficiency rank, now with normals
-  $g b_w$ and subspaces $g\Pi_w$. Its normals are independent at every
-  link where they were. The normals $b_u$ and $g b_v$ are linearly
-  independent and span a two-dimensional subspace $B$ of
-  $\Pi_u \cap g\Pi_v$. Give $e$ the hinge $C_B$ of
-  \cref{lem:pencil-d-two-pencil-extension}. It is nonzero, lies in the
-  panels of $b_u$ and $g b_v$, and passes through $\Pi_u^{\perp}$ and
-  $(g\Pi_v)^{\perp}$. Every hinge of $G$ now lies in the panels of its
-  two ends and passes through the orthogonals of their subspaces. So this
-  is a pencil realization of $G$ in dimension $d$.
-
-  \emph{The rank.} Let $c \in \{0, 1\}$ be the number of edges crossing
-  $V_1$. Every hinge is nonzero, so the rank of $G$ is at least the sum
-  of the ranks of $G[V_1]$ and $G[V_2]$ and $(D - 1)c$
-  (\cref{lem:block-rank-cut}). Also
-  $\operatorname{def}_d(G) = \operatorname{def}_d(G[V_1]) +
-  \operatorname{def}_d(G[V_2]) + D - (D - 1)c$ (part~(1) of
-  \cref{lem:cut-edge-decomposition}, at $D$). As
-  $|V(G)| - 1 = (|V_1| - 1) + (|V_2| - 1) + 1$,
-  \[
-    \operatorname{tgt}_d(G) \;=\; \operatorname{tgt}_d(G[V_1]) +
-    \operatorname{tgt}_d(G[V_2]) + (D - 1)c.
-  \]
-  So the rank of $G$ is at least its target. It is at most its target
-  (\cref{lem:relative-deficiency-rank-bound}), as every hinge is nonzero.
-
-  \emph{Adjacent-distinct.} If both given realizations have independent
-  normals at every link, so does the moved realization of $G[V_2]$, and
-  at $e$ the normals $b_u$ and $g b_v$ are independent.
-\end{proof}
-
-\begin{lemma}[A multigraph with parallel edges, in every dimension; cf.\ KT Lemma~6.2]
-  \label{lem:pencil-d-nonsimple-case}
-  \lean{CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_not_simple}
-  \leanok
-  \uses{def:pencil-d-rank-hypothesis}
-  Let $d \ge 3$, and let $G$ be a loopless multigraph on at least three
-  bodies that is not simple. If every multigraph with at least one body
-  and fewer bodies than $G$ has a pencil realization at the deficiency
-  rank in dimension $d$ (\cref{def:pencil-d-rank-hypothesis}), then so
-  does $G$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{def:D-deficiency, def:rigid-subgraph, def:rigid-contraction,
-        lem:pencil-contraction-deficiency, lem:reduction-measure,
-        lem:pencil-d-two-pencil-extension, lem:theorem-55-base,
-        def:rigidity-matrix, def:hinge-constraint,
-        lem:rigidityRows-splice-rank-add,
-        lem:extProj-preserves-rank-of-inter,
-        lem:case-II-placement-old-rows-extract,
-        lem:relative-deficiency-rank-bound, lem:isInfRigidOn-of-relative-count, lem:two-vertex-zero-dof}
-  We follow the proof of KT Lemma~6.2~\cite[p.~673]{katohTanigawa2011},
-  as in \cref{lem:case-I-realization-nonsimple}, for pencil realizations
-  and without minimality. Let
-  $D = \binom{d+1}{2}$. As $G$ is loopless and not simple, two edges $e$
-  and $f$ join two bodies $u$ and $w$.
-
-  \emph{The contraction.} Let $H$ be the subgraph on $\{u, w\}$ with the
-  edges $e$ and $f$. Its partition into singletons has value
-  $D - 2(D - 1) < 0$, so $\operatorname{def}_d(H) = 0$
-  (\cref{def:D-deficiency}). So $H$ is a rigid subgraph
-  (\cref{def:rigid-subgraph}), proper as $G$ has at least three bodies.
-  Let $G/H$ be the contraction of $H$ to $u$
-  (\cref{def:rigid-contraction}). Its edges are those of $G$ other than
-  $e$ and $f$, with the end $w$ replaced by $u$, so the other edges
-  joining $u$ and $w$ become loops at $u$. It has $|V(G)| - 1$ bodies
-  (\cref{lem:reduction-measure}), and
-  $\operatorname{def}_d(G/H) = \operatorname{def}_d(G)$
-  (\cref{lem:pencil-contraction-deficiency}). By hypothesis $G/H$ has a
-  pencil realization at the deficiency rank in dimension $d$, with
-  normals $b'$ and subspaces $\Pi'$.
-
-  \emph{The realization.} Give every body $x \neq w$ of $G$ the normal
-  $b'_x$ and the subspace $\Pi'_x$, and give $w$ the normal $b'_u$ and
-  the subspace $\Pi'_u$. Let $B_1 \neq B_2$ be two-dimensional subspaces
-  of $\Pi'_u$ containing $b'_u$. Give $e$ the hinge $C_{B_1}$ and $f$ the
-  hinge $C_{B_2}$. These two hinges are nonzero, lie in the panel of
-  $b'_u$, pass through $\Pi'^{\perp}_u$, and are linearly independent
-  (\cref{lem:pencil-d-two-pencil-extension}). Every other edge of $G$
-  keeps its hinge in $G/H$, where an edge joining $u$ and $w$ is a loop
-  at $u$. An edge of $G$ with an end at $w$ has that end at $u$ in
-  $G/H$, and $w$ now has the normal and the subspace of $u$. So every
-  hinge is nonzero, lies in the panels of its two ends and passes
-  through the orthogonals of their subspaces, and this is a pencil
-  realization of $G$ in dimension $d$.
-
-  \emph{The rank.} Let $U$ be the set of bodies, so that $w \in U$ lies
-  on no edge of $G/H$, and take the screw assignments on $U$. Let $F$ be
-  the realization of $G$ just built, $F_H$ the framework on $H$ with the
-  hinges of $F$, and $F_c$ the realization of $G/H$. Let $\pi$ delete
-  the columns of $u$ and $w$ from a linear form $\varphi$ on screw
-  assignments: $\pi(\varphi)$ is $S \mapsto \varphi(S')$, where $S'$
-  agrees with $S$ off $\{u, w\}$ and vanishes on it. The three
-  hypotheses of \cref{lem:rigidityRows-splice-rank-add} hold for $F$,
-  $F_H$, $F_c$ and $\pi$.
-  \begin{itemize}
-    \item The rows of $F_H$ are the rows of $e$ and $f$ in $F$. Each
-      reads only the screws at $u$ and $w$, so $\pi$ maps it to $0$.
-    \item An edge of $G/H$ is an edge of $G$ other than $e$ and $f$, with
-      the same hinge, and its ends $x', y'$ in $G/H$ are its ends $x, y$
-      in $G$ with $w$ replaced by $u$. For each of its rows
-      $S \mapsto r \cdot (S(x') - S(y'))$ in $F_c$, the form
-      $S \mapsto r \cdot (S(x) - S(y))$ is a row of $F$. The two differ
-      only in the columns of $u$ and $w$, so $\pi$ maps them to the same
-      form. Hence $\pi$ maps the row space of $F_c$ into the image of
-      that of $F$.
-    \item The bodies of $G/H$ meet $\{u, w\}$ only in $u$, so $\pi$ is
-      injective on the row space of $F_c$
-      (\cref{lem:extProj-preserves-rank-of-inter}).
-  \end{itemize}
-  Every motion of $F_H$ has $S(u) = S(w)$, as the hinges of $e$ and $f$
-  are linearly independent (\cref{lem:theorem-55-base}). So its motions
-  are constant on $V(H) = \{u, w\}$, and its rows have rank
-  $D(|V(H)| - 1) = D$ (\cref{lem:case-II-placement-old-rows-extract}).
-  The rows of $F_c$ have rank
-  $D(|V(G/H)| - 1) - \operatorname{def}_d(G/H) =
-  D(|V(G)| - 2) - \operatorname{def}_d(G)$. By the block-triangular
-  count of KT eqs.~(6.3)--(6.5)
-  (\cref{lem:rigidityRows-splice-rank-add}), the rank of $G$ is
-  therefore at least
-  \[
-    D + D\bigl(|V(G)| - 2\bigr) - \operatorname{def}_d(G) \;=\;
-    \operatorname{tgt}_d(G).
-  \]
-  It is at most its target (\cref{lem:relative-deficiency-rank-bound}),
-  as every hinge is nonzero.
-
-  At $d = 3$, where $\Pi'_u = q^{\perp}$ for the point $q$ of the
-  contracted body, $e$ and $f$ get two independent lines through $q$ in
-  its panel. In dimension $d$ they get the polars of two lines through
-  $b'_u$ inside $\Pi'_u$.
-\end{proof}
-
-\begin{theorem}[Pencil realizations at the deficiency rank, in every dimension]
-  \label{thm:pencil-d-realization-theorem}
-  \lean{Graph.graded_pencil_realization_theorem}
-  \leanok
-  \uses{def:pencil-d-rank-hypothesis, def:pencil-d-distinct-realization}
-  Let $K$ be an infinite field and $d \ge 3$. Every multigraph with at
-  least one body has a pencil realization at the deficiency rank in
-  dimension $d$ (\cref{def:pencil-d-rank-hypothesis}), and an
-  adjacent-distinct one (\cref{def:pencil-d-distinct-realization}) when it is
-  simple.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{thm:pencil-reduction, lem:pencil-d-loop-case,
-        lem:pencil-d-base-case, lem:pencil-d-cut-case,
-        lem:pencil-d-distinct-statement, lem:pencil-d-nonsimple-case}
-  Say that a multigraph has property $\mathcal P$ if it has a pencil
-  realization at the deficiency rank in dimension $d$, and an
-  adjacent-distinct one when it is simple. We apply the induction of
-  \cref{thm:pencil-reduction} to $\mathcal P$. Let $G$ be a multigraph with at least one body.
-
-  \emph{A loop.} Let $e$ be a loop of $G$. Then $G - e$ has the bodies of
-  $G$ and fewer edges, so it has $\mathcal P$, and
-  \cref{lem:pencil-d-loop-case} gives $G$ a realization at the
-  deficiency rank. As $G$ has a loop, it is not simple.
-
-  \emph{At most two bodies.} If $G$ is loopless with at most two bodies,
-  \cref{lem:pencil-d-base-case} gives $\mathcal P$.
-
-  \emph{A cut edge.} Let $G$ be loopless and not two-edge-connected, with
-  at least three bodies, and suppose that every multigraph with at least
-  one body and fewer bodies than $G$ has $\mathcal P$. Then
-  \cref{lem:pencil-d-cut-case} gives $\mathcal P$, in both of its forms.
-  Its two sides have at least one body and fewer bodies than $G$, and
-  they are simple when $G$ is.
-
-  \emph{Parallel edges.} Let $G$ be loopless, two-edge-connected and not
-  simple, with at least three bodies, and suppose that every multigraph
-  with at least one body and fewer bodies than $G$ has $\mathcal P$. Then
-  \cref{lem:pencil-d-nonsimple-case} gives a realization at the
-  deficiency rank. As $G$ is not simple, this is $\mathcal P$.
-
-  \emph{A simple two-edge-connected multigraph.} Let $G$ be simple and
-  two-edge-connected, with at least three bodies. Then
-  \cref{lem:pencil-d-distinct-statement} gives an adjacent-distinct
-  realization, which is in particular one at the deficiency rank. This
-  case uses $\mathcal P$ at no smaller multigraph.
-
-  At $d = 3$ this gives the first two conjuncts of
-  \cref{thm:pencil-realization-theorem}
-  (\cref{lem:pencil-d-rank-agrees-three}).
 \end{proof}
 
 \subsection{Nondegenerate realizations in every dimension}
@@ -5547,7 +5111,7 @@ $W_0$ lifts only trivially (\cref{lem:pencil-d-ear-free}). We prove this
 by choosing the points of $W_0 \setminus \{x\}$ first, without regard to
 the rest of $G$, and extending them to realizations of $G$
 (\cref{lem:pencil-d-ear-extend}). With the reduction of
-\cref{sec:pencil-d-reduction}, the theorem gives the three conjuncts of
+\cref{sec:pencil-reduction}, the theorem gives the three conjuncts of
 the conditioned pair in every dimension
 (\cref{cor:pencil-d-claims}).
 
@@ -5642,7 +5206,7 @@ the conditioned pair in every dimension
   \uses{lem:pencil-d-lift-transfer, lem:pencil-d-lift-one-witness,
         lem:pencil-d-lift-realization, lem:block-rank-cut,
         lem:cut-edge-decomposition, lem:relative-deficiency-rank-bound,
-        lem:pencil-d-nondegenerate-three, lem:pencil-cut-nondegeneracy,
+        lem:pencil-d-nondegenerate-three, lem:pencil-d-cut-reposition,
         lem:pencil-lifted-fibre-intersection}
   \emph{Restriction.} In $G_1$ the bodies of $V_1$ keep their closed
   neighbourhoods and their degrees. The body $v$ has degree one, so it is
@@ -5681,7 +5245,7 @@ the conditioned pair in every dimension
   so are $t$ and $n_u$ to $b_u$ and $b_v$. Let $g$ be the invertible
   linear map of $K^4$ that maps the first basis to the second, in order,
   and $h$ its inverse transpose, so that $g p \cdot h q = p \cdot q$ (as
-  in \cref{lem:pencil-cut-nondegeneracy}). Then $g b'_u = b_u$ and
+  in \cref{lem:pencil-d-projective-transport}). Then $g b'_u = b_u$ and
   $g b'_v = b_v$. Moreover $h n'_v = t$ and $h t' = n_u$: at every vector
   $p$ of the first basis, $g p \cdot t = p \cdot n'_v$ and
   $g p \cdot n_u = p \cdot t'$, so $h n'_v - t$ and $h t' - n_u$ are

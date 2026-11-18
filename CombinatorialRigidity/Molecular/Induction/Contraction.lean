@@ -21,7 +21,7 @@ contraction `G / E(H)` of a subgraph `H` (`rigidContract`, `ReducibleVertex.lean
   (`matroidMG_rigidContract_eq_contract`), which rests on a fact about the union of copies of a
   matroid (`Matroid.Union_pow_contract_eq_contract_of_rk_saturated`);
 * that the contraction of a proper rigid subgraph keeps the deficiency, without minimality
-  (`lem:pencil-contraction-deficiency`, `sec:pencil-reduction`);
+  (`lem:pencil-contraction-deficiency`, `sec:molecular-induction-inherited`);
 * when the contraction is simple, and KT Claim 6.6: a vertex of degree two when no proper rigid
   subgraph has a simple contraction (`lem:claim-6-6`, `sec:molecular-algebraic-induction-caseI`).
 -/

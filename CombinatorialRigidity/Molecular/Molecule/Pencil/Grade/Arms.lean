@@ -11,8 +11,8 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # The loop, base, cut-edge and nonsimple cases of the reduction, in every dimension
 
-The four cases of the reduction in every dimension (`sec:pencil-d-reduction`,
-`blueprint/src/chapter/pencil-d.tex`), for pencil realizations at the deficiency rank
+The four cases of the reduction in every dimension (`sec:pencil-reduction`,
+`blueprint/src/chapter/pencil-reduction.tex`), for pencil realizations at the deficiency rank
 (`HasGradedPencilRealization`) and adjacent-distinct ones (`HasGradedDistinctPencilRealization`):
 at a loop, on at most two bodies, at a cut crossed by at most one edge, and at parallel edges.
 Each hinge they place is the hinge `C_B` of a two-dimensional subspace (`perpExtensor`,

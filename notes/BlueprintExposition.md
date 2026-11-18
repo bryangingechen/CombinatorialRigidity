@@ -1206,7 +1206,8 @@ discharge point.
 - **`lem:pencil-cut-case`, with `lem:pencil-cut-nondegeneracy`** — [done (node proofs); the case
   retired 2026-11-08 with its pins (Phase 43b slice 3): it is `lem:pencil-d-cut-case`, in every
   dimension, whose move is `lem:pencil-d-cut-reposition`, `lem:pencil-cut-nondegeneracy` (kept)
-  with the normals and the points exchanged; git keeps the entry's text]
+  with the normals and the points exchanged; git keeps the entry's text. Merged into
+  `lem:pencil-d-cut-reposition` 2026-11-18 (Phase 45d, item 1), as its statement at `d = 3`]
 - **`def:pencil-nondegenerate` + `def:pencil-claims` +
   `def:pencil-distinct-realization`** — [done (the `sec:pencil-nondegenerate`
   prose around the three definitions; moved out of formalization notes at

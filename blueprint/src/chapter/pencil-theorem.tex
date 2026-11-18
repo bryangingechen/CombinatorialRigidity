@@ -33,9 +33,9 @@ induction of its own. \Cref{sec:pencil-theorem-every-dimension} states
 the theorem in every dimension $d \ge 3$, and says where the dimension
 enters its proof. \Cref{sec:pencil-theorem-sources} says which parts of
 the proof are classical and which are new, and guides the reader
-through the later chapters. These, \cref{sec:pencil},
-\cref{sec:main-component} and \cref{sec:pencil-d}, carry out the whole
-proof.
+through the later chapters. These, \cref{sec:pencil-reduction},
+\cref{sec:pencil}, \cref{sec:main-component} and \cref{sec:pencil-d},
+carry out the whole proof.
 
 \subsection{The theorem}
 \label{sec:pencil-theorem-statement}
@@ -1455,7 +1455,7 @@ picture (\cref{sec:pencil-theorem-lifting}).
 
 The move of the cut case is the following.
 
-\begin{restatedlemma}[Moving one side of a cut edge; \Cref{lem:pencil-cut-nondegeneracy}]
+\begin{restatedlemma}[Moving one side of a cut edge; \Cref{lem:pencil-d-cut-reposition}]
   \label{rlem:pencil-theorem-move}
   Let $p_u$ and $p_v$ be points, and let $\pi_u$ and $\pi_v$ be planes
   with $p_u \in \pi_u$ and $p_v \in \pi_v$. There is a projective
@@ -3723,8 +3723,9 @@ stated. The sources above work over the real numbers. The statements of
 this proof hold over every infinite field.
 
 \emph{Where the details are.} The later chapters prove every step, in a
-different order. \Cref{sec:pencil} gives the definitions, the polarity,
-the cross-incidences and the reduction in dimension three.
+different order. \Cref{sec:pencil-reduction} proves the reduction, in
+every dimension. \Cref{sec:pencil} gives the definitions, the polarity
+and the cross-incidences in dimension three.
 \Cref{sec:main-component} proves the induction on lifted pictures in
 dimension three, and lemmas on nondegenerate realizations.
 \Cref{sec:pencil-d} proves the theorem in every dimension $d \ge 3$.
@@ -3732,8 +3733,7 @@ Some of what the proof in dimension three uses is proved only there, in
 every dimension: the flat split (\cref{lem:pencil-flat-split}), which
 is the argument of the proof of the flat rank in
 \cref{sec:pencil-theorem-lifting}, and the flat rank in every dimension,
-from which \cref{thm:pencil-flat-rank} is proved; the cases of the
-reduction; several of the estimates on partitions behind the additive
+from which \cref{thm:pencil-flat-rank} is proved; several of the estimates on partitions behind the additive
 set; the induction for claim (c); and the comparison of the two forms
 of claims (b) and (c) at $d = 3$ (\cref{lem:pencil-d-rank-agrees-three},
 \cref{lem:pencil-d-nondegenerate-three}). The table gives, for each part
@@ -3756,8 +3756,8 @@ in every dimension.
     & \raggedright \cref{sec:pencil-duality}
     & \raggedright the opening of \cref{sec:pencil-d} \tabularnewline
   \raggedright The examples (\cref{sec:pencil-theorem-examples})
-    & \raggedright \cref{sec:pencil-cycle}, \cref{sec:pencil-extension},
-      \cref{sec:pencil-reduction}; $K_{2,3}$ in
+    & \raggedright \cref{sec:pencil-cycle},
+      \cref{sec:pencil-extension}; $K_{2,3}$ in
       \cref{sec:main-component-statements}
     & \raggedright the cross-incidences,
       \cref{lem:pencil-d-two-pencil-extension} \tabularnewline
@@ -3774,9 +3774,8 @@ in every dimension.
     & \raggedright unchanged (\cref{sec:pencil-d-induction})
       \tabularnewline
   \raggedright The reduction (\cref{sec:pencil-theorem-reduction})
-    & \raggedright the induction, \cref{sec:pencil-reduction}; its
-      cases, \cref{sec:pencil-d-reduction}
-    & \raggedright \cref{sec:pencil-d-reduction} \tabularnewline
+    & \raggedright \cref{sec:pencil-reduction}, at $d = 3$
+    & \raggedright \cref{sec:pencil-reduction} \tabularnewline
   \raggedright Equal deficiencies, a cut vertex, a chain of bridges
     (\cref{sec:pencil-theorem-induction})
     & \raggedright \cref{sec:main-component-jj},

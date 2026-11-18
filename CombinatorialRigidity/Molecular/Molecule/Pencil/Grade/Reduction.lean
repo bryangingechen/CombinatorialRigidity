@@ -14,8 +14,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Coverage
 The induction over all multigraphs (`Graph.pencil_reduction`, `thm:pencil-reduction`), on five
 structural cases: a loop; at most two vertices; loopless and not two-edge-connected;
 two-edge-connected and not simple; simple and two-edge-connected. Then the theorem that assembles
-it in every dimension (`sec:pencil-d-reduction`, `blueprint/src/chapter/pencil-d.tex`): over an
-infinite field and in every dimension `d = m + 2 ≥ 3`, every multigraph with a body has a pencil
+it in every dimension (`sec:pencil-reduction`, `blueprint/src/chapter/pencil-reduction.tex`): over
+an infinite field and in every dimension `d = m + 2 ≥ 3`, every multigraph with a body has a pencil
 realization at the deficiency rank (`HasGradedPencilRealization`), and an adjacent-distinct one
 (`HasGradedDistinctPencilRealization`) when it is simple. The cases at a loop, on at most two
 bodies, at a cut edge and at parallel edges are from `Grade/Arms.lean`; the case of a simple

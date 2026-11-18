@@ -80,8 +80,9 @@ Katoh--Tanigawa's Theorem~5.6 in dimension three that appears to be new,
 the pencil realization theorem, which this project posed and proved, and
 tells its proof from start to finish for a reader from rigidity theory.
 Its realizations ask in addition that the hinges at each body pass
-through a common point of the body's panel. The three chapters after it
-give the proof in full: two in dimension three (\cref{sec:pencil},
+through a common point of the body's panel. The four chapters after it
+give the proof in full: the reduction (\cref{sec:pencil-reduction}),
+two in dimension three (\cref{sec:pencil},
 \cref{sec:main-component}), and the last (\cref{sec:pencil-d}) in every
 dimension $d \ge 3$, the case $d = 3$ included.
 
@@ -380,7 +381,8 @@ a green border when its statement is formalized, and a green interior
 when its proof is; the graph's legend explains the other markings.
 Every node of the graph is green, from Laman's theorem to the pencil
 realization theorem in every dimension (\cref{sec:pencil-theorem},
-\cref{sec:pencil}, \cref{sec:main-component}, \cref{sec:pencil-d}): each definition and
+\cref{sec:pencil-reduction}, \cref{sec:pencil},
+\cref{sec:main-component}, \cref{sec:pencil-d}): each definition and
 result the chapters state as a node is formalized.
 Phase~41 ended a review of the chapters against the Lean, which corrected
 the statements that claimed more or less than their Lean declarations
@@ -389,7 +391,7 @@ Phase~43 made the proof of the pencil realization theorem simpler,
 without changing what it proves. The theorem in dimension three is the
 case $d = 3$ of the theorem in every dimension
 (\cref{cor:pencil-d-claims}), with the cases of the reduction
-proved once, in every dimension (\cref{sec:pencil-d-reduction}); a remark
+proved once, in every dimension (\cref{sec:pencil-reduction}); a remark
 after \cref{thm:pencil-d-generic} notes the earlier route in dimension
 three. The reduction runs on structural cases (\cref{thm:pencil-reduction}),
 and the two cases of the three-dimensional case analysis that the proof
@@ -405,8 +407,9 @@ parts of the proof are classical and which are new.
 Phase~45, in progress, rewrites the account of that proof for a reader
 from rigidity theory. Its new chapter (\cref{sec:pencil-theorem}) tells
 the proof from start to finish, in place of the road map of the proof
-that phase~43 wrote; the three chapters after it are still to be
-rebuilt against it.
+that phase~43 wrote. The three chapters of the earlier account are
+being rebuilt against it as five, of which the reduction
+(\cref{sec:pencil-reduction}) is the first.
 From phase~6 on, the graph is written forward: a chapter's nodes and
 their edges come first, and the statement and proof sketch of a node not
 yet formalized are the plan for its Lean declaration. So the graph is
