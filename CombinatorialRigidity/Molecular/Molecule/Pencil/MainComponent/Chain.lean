@@ -10,42 +10,28 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Ear
 /-!
 # Cycles and ears
 
-The steps of the induction on the general configuration at a cycle (`thm:pencil-lifted-cycle`) and
-at an
-open ear with at least five interior bodies (`thm:pencil-lifted-open-ear`), the steps of
-`sec:main-component-chain`. The
-lemmas on ears that they use are in `MainComponent/Ear.lean`, and an ear is given as there: its
-interior bodies `x : Fin k → α`, the sequence `pathVertex a x b` of its bodies, and its `k + 1`
-edges `e i`, linking consecutive members (`hpath`); `hsep` says that every edge off the path lies
-inside `V₁`.
-
-The steps follow the scheme of `sec:main-component-cut` (`MainComponent/Cut.lean`), with the ear
-rank formula (`BodyHingeFramework.finrank_span_rigidityRows_ear_eq`, `lem:block-rank-ear`) for the
-count. At an open ear the height meets two open conditions in `L_G(q)`: `G[V₁]` has its target, and
-six joins of the ear are independent, so that the hinges of the ear span the screw space. The
-independence holds at one configuration, on the closed hexagon of
-`lem:pencil-chain-span-certificates` (`linearIndependent_pointJoin_certHexagon`), whose picture puts
-every body of `V₁` at one point and is not admissible. Its heights are `1` at `x 1` and `x 2` and
-`0` elsewhere; they lie in `L_G(q)` at every admissible `q` (`Graph.mem_liftingSpace_of_ear`), as
-`x 1` and `x 2` lie in no closed neighbourhood of a body of `V₁`. This needs `k ≥ 4`, and six
-distinct edges of the ear need `k ≥ 5`. `Graph.HasLiftedRank.of_openEar_of_cert`
-(`MainComponent/Ear.lean`) does the rest.
+The `d = 3` proofs of the induction step at a cycle (`thm:pencil-lifted-cycle`) and at an open ear
+with at least five interior bodies (`thm:pencil-lifted-open-ear`), `sec:main-component-chain`, were
+once here. The two theorems are now derived at the end of `Grade/Chain.lean` from their
+every-dimension forms (`thm:pencil-d-cycle`, `thm:pencil-d-open-ear-long`) at one height. What is
+left in this file is the closed neighbourhoods of the ends of a cycle, which `Grade/Chain.lean`
+uses, and the cycle at any independent joins (`Graph.HasLiftedRank.of_cycle_of_certificate`), a
+helper of the replaced proof that no theorem uses now. An ear is given as in
+`MainComponent/Ear.lean`: its interior bodies `x : Fin k → α`, the sequence `pathVertex a x b` of
+its bodies, and its `k + 1` edges `e i`, linking consecutive members (`hpath`).
 
 A cycle is given as an edge `f` from `a` to `b` and the path `a − x 0 − ⋯ − x (k − 1) − b`, an open
-ear on `{a, b}`, so the ear rank formula gives its rank. Each closed neighbourhood of a cycle has
-three members, so at an admissible picture every height is a height of the cycle
-(`Graph.IsAdmissiblePicture.exists_dotProduct_of_ncard_closedNbhd_le_three`): the step keeps the
-heights of a closed polygon of `lem:pencil-chain-span-certificates` and chooses only the picture,
-and no two open conditions need to meet.
+ear on `{a, b}`, so the ear rank formula (`BodyHingeFramework.finrank_span_rigidityRows_ear_eq`,
+`lem:block-rank-ear`) gives its rank. Each closed neighbourhood of a cycle has three members, so at
+an admissible picture every height is a height of the cycle
+(`Graph.IsAdmissiblePicture.exists_dotProduct_of_ncard_closedNbhd_le_three`).
 
 ## Main results
 
-* `Graph.HasLiftedRank.of_cycle`: `thm:pencil-lifted-cycle`, a cycle on `k + 2 ≥ 3` bodies attains,
-over
-  every infinite field, with no further hypothesis.
-* `Graph.HasLiftedRank.of_openEar`: `thm:pencil-lifted-open-ear`, if `G` satisfies the standing
-  hypotheses, with an open ear on `V₁` with `k ≥ 5` interior bodies, its ends possibly adjacent, the
-  general configuration of `G` attains when that of `G[V₁]` does.
+* `Graph.closedNbhd_cycle_subset`: the closed neighbourhoods of the ends of the edge `ab` of a
+  cycle.
+* `Graph.HasLiftedRank.of_cycle_of_certificate`: a cycle attains, given independent joins at one
+  configuration.
 -/
 
 @[expose] public section
@@ -56,10 +42,10 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {α β : Type*}
 
-/-! ## A cycle (`thm:pencil-lifted-cycle`) -/
+/-! ## A cycle -/
 
 /-- **The closed neighbourhoods of the ends of the edge `ab` of a cycle** (a step of
-`thm:pencil-lifted-cycle`): on the cycle `a − x 0 − ⋯ − x (k − 1) − b − a`, `k ≥ 1`, the closed
+`thm:pencil-d-cycle`): on the cycle `a − x 0 − ⋯ − x (k − 1) − b − a`, `k ≥ 1`, the closed
 neighbourhood of `a` lies in `{a, b, x 0}`, and that of `b` in `{b, a, x (k − 1)}`. -/
 theorem _root_.Graph.closedNbhd_cycle_subset {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α}
     {e : Fin (k + 1) → β} {f : β} (hk : 1 ≤ k) (hinj : Function.Injective x)
@@ -110,10 +96,10 @@ theorem _root_.Graph.closedNbhd_cycle_subset {G : Graph α β} {k : ℕ} {x : Fi
       · exact absurd h1.symm hab
       · exact Or.inr (Or.inl h2)
 
-/-- **A cycle attains, given independent joins at one configuration** (a step of
-`thm:pencil-lifted-cycle`): over an infinite field, the cycle `a − x 0 − ⋯ − x (k − 1) − b − a`
-(`k ≥ 1`, so `k + 2 ≥ 3` bodies) attains if `min (k + 2) 6` of its links have independent joins at
-one configuration `(q₀, zs)`.
+/-- **A cycle attains, given independent joins at one configuration** (a step of the former proof of
+`thm:pencil-lifted-cycle`): over an infinite field, the cycle
+`a − x 0 − ⋯ − x (k − 1) − b − a` (`k ≥ 1`, so `k + 2 ≥ 3` bodies) attains if `min (k + 2) 6` of its
+links have independent joins at one configuration `(q₀, zs)`.
 
 Proof. Every closed neighbourhood has exactly three members, so at an admissible picture every
 height on `V(G)` is a height of the cycle
@@ -362,341 +348,6 @@ theorem _root_.Graph.HasLiftedRank.of_cycle_of_certificate [Infinite K] [Finite 
     have : ((6 : ℕ) : ℤ) ≤ (Module.finrank K ↥(Submodule.span K {F.supportExtensor f}
       ⊔ Submodule.span K (Set.range (F.supportExtensor ∘ e))) : ℤ) := by exact_mod_cast hdim'
     push_cast at this ⊢
-    linarith
-
-/-- **A cycle** (`thm:pencil-lifted-cycle`): over an infinite field, the cycle
-`a − x 0 − ⋯ − x (k − 1) − b − a` on `k + 2 ≥ 3` bodies attains, with no further hypothesis; its
-edges are the path edges `e i` and an edge `f` from `a` to `b`.
-
-Proof. By `Graph.HasLiftedRank.of_cycle_of_certificate`, at a configuration putting the bodies at
-the points of `lem:pencil-chain-span-certificates` (`certPicture`, `certHeights`): for `k + 2 ≤ 5`,
-the closed polygon on `k + 2` points (`linearIndependent_pointJoin_certTriangle`,
-`linearIndependent_pointJoin_certSquare`, `linearIndependent_pointJoin_certPentagon`); for
-`k + 2 ≥ 6`, the closed hexagon (`linearIndependent_pointJoin_certHexagon`) at the edges `a x 0`,
-`x 0 x 1`, `x 1 x 2`, `x 2 x 3`, `x (k − 1) b` and `b a`, with `x 3, …, x (k − 1)` at one point. -/
-theorem _root_.Graph.HasLiftedRank.of_cycle [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} {f : β}
-    (hk : 1 ≤ k) (hcover : V(G) = {a, b} ∪ Set.range x) (hinj : Function.Injective x)
-    (hxa : ∀ i, x i ≠ a) (hxb : ∀ i, x i ≠ b) (hab : a ≠ b) (hf : G.IsLink f a b)
-    (hpath : ∀ i : Fin (k + 1),
-      G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
-    (honly : ∀ g u w, G.IsLink g u w → (∀ i, g ≠ e i) → g = f) :
-    G.HasLiftedRank K := by
-  classical
-  have hxne : ∀ {i j : Fin k}, i.val ≠ j.val → x i ≠ x j := fun hij h => hij (congrArg _ (hinj h))
-  have hcert := fun {ι : Type} [Fintype ι] (hcard : Fintype.card ι = min (k + 2) 6)
-      (u w : ι → α) (g : ι → β) (hg : ∀ i, G.IsLink (g i) (u i) (w i)) (lab : α → Fin 6)
-      (hli : LinearIndependent K (fun i => pointJoin (certPt (lab (u i))) (certPt (lab (w i))))) =>
-    Graph.HasLiftedRank.of_cycle_of_certificate (K := K) hk hcover hinj hxa hxb hab hf hpath honly
-      hcard u w g hg (certPicture lab) (certHeights lab) (by
-        simp only [pencilConfigPoint_cert]; exact hli)
-  obtain hk4 | hk3 | hk2 | hk1 : 4 ≤ k ∨ k = 3 ∨ k = 2 ∨ k = 1 := by omega
-  · -- `k + 2 ≥ 6`: the hexagon, collapsing `x 3, …, x (k - 1)`
-    set x0 := x ⟨0, (by omega)⟩
-    set x1 := x ⟨1, (by omega)⟩
-    set x2 := x ⟨2, (by omega)⟩
-    set x3 := x ⟨3, (by omega)⟩
-    set xl := x ⟨k - 1, (by omega)⟩
-    set lab : α → Fin 6 := fun v => if v = x0 then 1 else if v = x1 then 2 else if v = x2 then 3
-      else if v = b then 5 else if v = a then 0 else 4 with hlab
-    have x01 : x0 ≠ x1 := hxne (by simp)
-    have x02 : x0 ≠ x2 := hxne (by simp)
-    have x12 : x1 ≠ x2 := hxne (by simp)
-    have x30 : x3 ≠ x0 := hxne (by simp)
-    have x31 : x3 ≠ x1 := hxne (by simp)
-    have x32 : x3 ≠ x2 := hxne (by simp)
-    have xl0 : xl ≠ x0 := hxne (by simp; omega)
-    have xl1 : xl ≠ x1 := hxne (by simp; omega)
-    have xl2 : xl ≠ x2 := hxne (by simp; omega)
-    have la : lab a = 0 := by
-      have ha0 : a ≠ x0 := (hxa _).symm
-      have ha1 : a ≠ x1 := (hxa _).symm
-      have ha2 : a ≠ x2 := (hxa _).symm
-      simp [hlab, hab, ha0, ha1, ha2]
-    have lb : lab b = 5 := by
-      have hb0 : b ≠ x0 := (hxb _).symm
-      have hb1 : b ≠ x1 := (hxb _).symm
-      have hb2 : b ≠ x2 := (hxb _).symm
-      simp [hlab, hb0, hb1, hb2]
-    have l0 : lab x0 = 1 := by simp [hlab]
-    have l1 : lab x1 = 2 := by simp [hlab, x01.symm]
-    have l2 : lab x2 = 3 := by simp [hlab, x02.symm, x12.symm]
-    have l3 : lab x3 = 4 := by
-      simp [hlab, x30, x31, x32, show x3 ≠ b from hxb _, show x3 ≠ a from hxa _]
-    have ll : lab xl = 4 := by
-      simp [hlab, xl0, xl1, xl2, show xl ≠ b from hxb _, show xl ≠ a from hxa _]
-    refine hcert (ι := Fin 6) (by simp; omega) ![a, x0, x1, x2, xl, b] ![x0, x1, x2, x3, b, a]
-      ![e ⟨0, (by omega)⟩, e ⟨1, (by omega)⟩, e ⟨2, (by omega)⟩, e ⟨3, (by omega)⟩,
-        e ⟨k, (by omega)⟩, f] ?_ lab ?_
-    · intro i
-      fin_cases i
-      · exact ear_isLink_first hpath hk
-      · exact ear_isLink_mid hpath 1 le_rfl (by omega)
-      · exact ear_isLink_mid hpath 2 (by omega) (by omega)
-      · exact ear_isLink_mid hpath 3 (by omega) (by omega)
-      · exact ear_isLink_last hpath hk
-      · exact hf.symm
-    · have heq : (fun i : Fin 6 => pointJoin (certPt (K := K) (lab (![a, x0, x1, x2, xl, b] i)))
-          (certPt (lab (![x0, x1, x2, x3, b, a] i))))
-          = fun i : Fin 6 =>
-          pointJoin (![certPt 0, certPt 1, certPt 2, certPt 3, certPt 4, certPt 5] i : Fin 4 → K)
-            (![certPt 1, certPt 2, certPt 3, certPt 4, certPt 5, certPt 0] i) := by
-        funext i
-        fin_cases i
-        · change pointJoin (certPt (lab a)) (certPt (lab x0)) = _; rw [la, l0]; rfl
-        · change pointJoin (certPt (lab x0)) (certPt (lab x1)) = _; rw [l0, l1]; rfl
-        · change pointJoin (certPt (lab x1)) (certPt (lab x2)) = _; rw [l1, l2]; rfl
-        · change pointJoin (certPt (lab x2)) (certPt (lab x3)) = _; rw [l2, l3]; rfl
-        · change pointJoin (certPt (lab xl)) (certPt (lab b)) = _; rw [ll, lb]; rfl
-        · change pointJoin (certPt (lab b)) (certPt (lab a)) = _; rw [lb, la]; rfl
-      rw [heq]; exact linearIndependent_pointJoin_certHexagon
-  · -- `k = 3`: the pentagon
-    subst hk3
-    set lab : α → Fin 6 := fun v => if v = x 0 then 1 else if v = x 1 then 2 else if v = x 2 then 3
-      else if v = b then 4 else 0 with hlab
-    have la : lab a = 0 := by simp [hlab, (hxa _).symm, hab]
-    have lb : lab b = 4 := by simp [hlab, (hxb _).symm]
-    have l0 : lab (x 0) = 1 := by simp [hlab]
-    have l1 : lab (x 1) = 2 := by simp [hlab, hxne (i := 1) (j := 0) (by simp)]
-    have l2 : lab (x 2) = 3 := by
-      simp [hlab, hxne (i := 2) (j := 0) (by simp), hxne (i := 2) (j := 1) (by simp)]
-    refine hcert (ι := Fin 5) (by simp) ![a, x 0, x 1, x 2, b] ![x 0, x 1, x 2, b, a]
-      ![e 0, e 1, e 2, e 3, f] ?_ lab ?_
-    · intro i
-      fin_cases i
-      · exact ear_isLink_first hpath hk
-      · exact ear_isLink_mid hpath 1 le_rfl (by omega)
-      · exact ear_isLink_mid hpath 2 (by omega) (by omega)
-      · exact ear_isLink_last hpath hk
-      · exact hf.symm
-    · have heq : (fun i : Fin 5 => pointJoin (certPt (K := K) (lab (![a, x 0, x 1, x 2, b] i)))
-          (certPt (lab (![x 0, x 1, x 2, b, a] i))))
-          = fun i : Fin 5 =>
-          pointJoin (![certPt 0, certPt 1, certPt 2, certPt 3, certPt 4] i : Fin 4 → K)
-            (![certPt 1, certPt 2, certPt 3, certPt 4, certPt 0] i) := by
-        funext i
-        fin_cases i
-        · change pointJoin (certPt (lab a)) (certPt (lab (x 0))) = _; rw [la, l0]; rfl
-        · change pointJoin (certPt (lab (x 0))) (certPt (lab (x 1))) = _; rw [l0, l1]; rfl
-        · change pointJoin (certPt (lab (x 1))) (certPt (lab (x 2))) = _; rw [l1, l2]; rfl
-        · change pointJoin (certPt (lab (x 2))) (certPt (lab b)) = _; rw [l2, lb]; rfl
-        · change pointJoin (certPt (lab b)) (certPt (lab a)) = _; rw [lb, la]; rfl
-      rw [heq]; exact linearIndependent_pointJoin_certPentagon
-  · -- `k = 2`: the square
-    subst hk2
-    set lab : α → Fin 6 := fun v => if v = x 0 then 1 else if v = x 1 then 2 else if v = b then 3
-      else 0 with hlab
-    have la : lab a = 0 := by simp [hlab, (hxa _).symm, hab]
-    have lb : lab b = 3 := by simp [hlab, (hxb _).symm]
-    have l0 : lab (x 0) = 1 := by simp [hlab]
-    have l1 : lab (x 1) = 2 := by simp [hlab, hxne (i := 1) (j := 0) (by simp)]
-    refine hcert (ι := Fin 4) (by simp) ![a, x 0, x 1, b] ![x 0, x 1, b, a]
-      ![e 0, e 1, e 2, f] ?_ lab ?_
-    · intro i
-      fin_cases i
-      · exact ear_isLink_first hpath hk
-      · exact ear_isLink_mid hpath 1 le_rfl (by omega)
-      · exact ear_isLink_last hpath hk
-      · exact hf.symm
-    · have heq : (fun i : Fin 4 => pointJoin (certPt (K := K) (lab (![a, x 0, x 1, b] i)))
-          (certPt (lab (![x 0, x 1, b, a] i))))
-          = fun i : Fin 4 =>
-          pointJoin (![certPt 0, certPt 1, certPt 2, certPt 3] i : Fin 4 → K)
-            (![certPt 1, certPt 2, certPt 3, certPt 0] i) := by
-        funext i
-        fin_cases i
-        · change pointJoin (certPt (lab a)) (certPt (lab (x 0))) = _; rw [la, l0]; rfl
-        · change pointJoin (certPt (lab (x 0))) (certPt (lab (x 1))) = _; rw [l0, l1]; rfl
-        · change pointJoin (certPt (lab (x 1))) (certPt (lab b)) = _; rw [l1, lb]; rfl
-        · change pointJoin (certPt (lab b)) (certPt (lab a)) = _; rw [lb, la]; rfl
-      rw [heq]; exact linearIndependent_pointJoin_certSquare
-  · -- `k = 1`: the triangle
-    subst hk1
-    set lab : α → Fin 6 := fun v => if v = x 0 then 1 else if v = b then 2 else 0 with hlab
-    have la : lab a = 0 := by simp [hlab, (hxa _).symm, hab]
-    have lb : lab b = 2 := by simp [hlab, (hxb _).symm]
-    have l0 : lab (x 0) = 1 := by simp [hlab]
-    refine hcert (ι := Fin 3) (by simp) ![a, x 0, b] ![x 0, b, a] ![e 0, e 1, f] ?_ lab ?_
-    · intro i
-      fin_cases i
-      · exact ear_isLink_first hpath hk
-      · exact ear_isLink_last hpath hk
-      · exact hf.symm
-    · have heq : (fun i : Fin 3 => pointJoin (certPt (K := K) (lab (![a, x 0, b] i)))
-          (certPt (lab (![x 0, b, a] i))))
-          = fun i : Fin 3 =>
-          pointJoin (![certPt 0, certPt 1, certPt 2] i : Fin 4 → K)
-            (![certPt 1, certPt 2, certPt 0] i) := by
-        funext i
-        fin_cases i
-        · change pointJoin (certPt (lab a)) (certPt (lab (x 0))) = _; rw [la, l0]; rfl
-        · change pointJoin (certPt (lab (x 0))) (certPt (lab b)) = _; rw [l0, lb]; rfl
-        · change pointJoin (certPt (lab b)) (certPt (lab a)) = _; rw [lb, la]; rfl
-      rw [heq]; exact linearIndependent_pointJoin_certTriangle
-
-/-! ## An open ear with at least five interior bodies (`thm:pencil-lifted-open-ear`) -/
-
-/-- **An open ear with at least five interior bodies** (`thm:pencil-lifted-open-ear`): over an
-infinite
-field, let `G` satisfy the standing hypotheses, with `V(G) = V₁ ∪ {x 0, …, x (k − 1)}`, the interior
-bodies distinct and outside `V₁`, and let the path `a − x 0 − ⋯ − x (k − 1) − b` (`a ≠ b` in `V₁`,
-possibly adjacent) have `k + 1 ≥ 6` edges, every other edge lying inside `V₁`. If the general
-configuration of `G[V₁]` attains, then the general configuration of `G` attains.
-
-Proof. By `Graph.HasLiftedRank.of_openEar_of_cert`, with the closed hexagon
-(`linearIndependent_pointJoin_certHexagon`) at the six edges `a x 0`, `x 0 x 1`, `x 1 x 2`,
-`x 2 x 3`, `x (k − 2) x (k − 1)` and `x (k − 1) b`, at a picture putting every body of `V₁` at one
-point and `x 3, …, x (k − 2)` at another, and heights `1` at `x 1` and `x 2` and `0` elsewhere,
-which are heights of `G` at every admissible picture (`Graph.mem_liftingSpace_of_ear`). At heights
-where `G[V₁]` has its target and these six joins are independent, the hinges of the ear span the
-screw space, so the ear rank formula adds `5 (k + 1)` to the rank, while the target grows by at most
-that (`Graph.deficiency_induce_add_le_of_ear`). -/
-theorem _root_.Graph.HasLiftedRank.of_openEar [Infinite K] [Finite α] [Finite β] {G : Graph α β}
-    (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α}
-      {e : Fin (k + 1) → β}
-    (hk : 5 ≤ k) (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
-    (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
-    (hpath : ∀ i : Fin (k + 1),
-      G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
-    (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).HasLiftedRank K) : G.HasLiftedRank K := by
-  classical
-  have hax : ∀ i, x i ≠ a := fun i h => hxV₁ i (h ▸ ha)
-  have hbx : ∀ i, x i ≠ b := fun i h => hxV₁ i (h ▸ hb)
-  have hxne : ∀ {i j : Fin k}, i.val ≠ j.val → x i ≠ x j := fun hij h => hij (congrArg _ (hinj h))
-  -- the interior bodies used by the certificate
-  set x0 := x ⟨0, (by omega)⟩ with hx0
-  set x1 := x ⟨1, (by omega)⟩ with hx1
-  set x2 := x ⟨2, (by omega)⟩ with hx2
-  set x3 := x ⟨3, (by omega)⟩ with hx3
-  set xm := x ⟨k - 2, (by omega)⟩ with hxm
-  set xl := x ⟨k - 1, (by omega)⟩ with hxl
-  -- the six certificate links: `a x0, x0 x1, x1 x2, x2 x3, xm xl, xl b`
-  set u6 : Fin 6 → α := ![a, x0, x1, x2, xm, xl] with hu6
-  set v6 : Fin 6 → α := ![x0, x1, x2, x3, xl, b] with hv6
-  set j6 : Fin 6 → Fin (k + 1) := ![⟨0, (by omega)⟩, ⟨1, (by omega)⟩, ⟨2, (by omega)⟩,
-    ⟨3, (by omega)⟩, ⟨k - 1, (by omega)⟩, ⟨k, (by omega)⟩] with hj6
-  have hl6 : ∀ i, G.IsLink (e (j6 i)) (u6 i) (v6 i) := by
-    intro i
-    fin_cases i
-    · exact ear_isLink_first hpath (by omega)
-    · exact ear_isLink_mid hpath 1 le_rfl (by omega)
-    · exact ear_isLink_mid hpath 2 (by omega) (by omega)
-    · exact ear_isLink_mid hpath 3 (by omega) (by omega)
-    · have h := ear_isLink_mid hpath (k - 1) (by omega) (by omega)
-      have e1 : (⟨(k - 1) - 1, (by omega)⟩ : Fin k) = ⟨k - 2, (by omega)⟩ :=
-        Fin.ext (by simp; omega)
-      rw [e1] at h
-      exact h
-    · exact ear_isLink_last hpath (by omega)
-  -- the certificate heights (`1` at `x1, x2`) and picture
-  set zs : α → K := fun w => if w = x1 ∨ w = x2 then 1 else 0 with hzsdef
-  set lab : α → Fin 6 := fun w => if w = x0 then 1 else if w = x1 then 2 else if w = x2 then 3
-    else if w = xl then 5 else if w ∈ Set.range x then 4 else 0 with hlabdef
-  set q₀ : α × Fin 2 → K := certPicture lab with hq₀def
-  have x01 : x0 ≠ x1 := hxne (by simp)
-  have x02 : x0 ≠ x2 := hxne (by simp)
-  have x12 : x1 ≠ x2 := hxne (by simp)
-  have x0l : x0 ≠ xl := hxne (by simp; omega)
-  have x1l : x1 ≠ xl := hxne (by simp; omega)
-  have x2l : x2 ≠ xl := hxne (by simp; omega)
-  have x31 : x3 ≠ x1 := hxne (by simp)
-  have x32 : x3 ≠ x2 := hxne (by simp)
-  have x30 : x3 ≠ x0 := hxne (by simp)
-  have x3l : x3 ≠ xl := hxne (by simp; omega)
-  have xm1 : xm ≠ x1 := hxne (by simp; omega)
-  have xm2 : xm ≠ x2 := hxne (by simp; omega)
-  have xm0 : xm ≠ x0 := hxne (by simp; omega)
-  have xml : xm ≠ xl := hxne (by simp; omega)
-  have ha0 : a ≠ x0 := fun h => hax _ h.symm
-  have ha1 : a ≠ x1 := fun h => hax _ h.symm
-  have ha2 : a ≠ x2 := fun h => hax _ h.symm
-  have hal : a ≠ xl := fun h => hax _ h.symm
-  have hb0 : b ≠ x0 := fun h => hbx _ h.symm
-  have hb1 : b ≠ x1 := fun h => hbx _ h.symm
-  have hb2 : b ≠ x2 := fun h => hbx _ h.symm
-  have hbl : b ≠ xl := fun h => hbx _ h.symm
-  have hx3r : ∃ y, x y = x3 := ⟨_, rfl⟩
-  have hxmr : ∃ y, x y = xm := ⟨_, rfl⟩
-  have pa : pencilConfigPoint q₀ zs a = certPt 0 := by
-    have : lab a = 0 := by simp [hlabdef, ha0, ha1, ha2, hal, hax]
-    rw [hq₀def, pencilConfigPoint_certPicture lab zs a (by simp [hzsdef, ha1, ha2, this, certPt]),
-      this]
-  have pb : pencilConfigPoint q₀ zs b = certPt 0 := by
-    have : lab b = 0 := by simp [hlabdef, hb0, hb1, hb2, hbl, hbx]
-    rw [hq₀def, pencilConfigPoint_certPicture lab zs b (by simp [hzsdef, hb1, hb2, this, certPt]),
-      this]
-  have p0 : pencilConfigPoint q₀ zs x0 = certPt 1 := by
-    have : lab x0 = 1 := by simp [hlabdef]
-    rw [hq₀def, pencilConfigPoint_certPicture lab zs x0 (by simp [hzsdef, x01, x02, this, certPt]),
-      this]
-  have p1 : pencilConfigPoint q₀ zs x1 = certPt 2 := by
-    have : lab x1 = 2 := by simp [hlabdef, x01.symm]
-    rw [hq₀def, pencilConfigPoint_certPicture lab zs x1 (by simp [hzsdef, this, certPt]), this]
-  have p2 : pencilConfigPoint q₀ zs x2 = certPt 3 := by
-    have : lab x2 = 3 := by simp [hlabdef, x02.symm, x12.symm]
-    rw [hq₀def, pencilConfigPoint_certPicture lab zs x2 (by simp [hzsdef, this, certPt]), this]
-  have p3 : pencilConfigPoint q₀ zs x3 = certPt 4 := by
-    have : lab x3 = 4 := by simp [hlabdef, x30, x31, x32, x3l, hx3r]
-    rw [hq₀def, pencilConfigPoint_certPicture lab zs x3 (by simp [hzsdef, x31, x32, this, certPt]),
-      this]
-  have pm : pencilConfigPoint q₀ zs xm = certPt 4 := by
-    have : lab xm = 4 := by simp [hlabdef, xm0, xm1, xm2, xml, hxmr]
-    rw [hq₀def, pencilConfigPoint_certPicture lab zs xm (by simp [hzsdef, xm1, xm2, this, certPt]),
-      this]
-  have pl : pencilConfigPoint q₀ zs xl = certPt 5 := by
-    have : lab xl = 5 := by simp [hlabdef, x0l.symm, x1l.symm, x2l.symm]
-    rw [hq₀def,
-      pencilConfigPoint_certPicture lab zs xl (by simp [hzsdef, x1l.symm, x2l.symm, this, certPt]),
-      this]
-  have hcert : LinearIndependent K
-      (fun i => pointJoin (pencilConfigPoint q₀ zs (u6 i)) (pencilConfigPoint q₀ zs (v6 i))) := by
-    have heq : (fun i =>
-        pointJoin (pencilConfigPoint q₀ zs (u6 i)) (pencilConfigPoint q₀ zs (v6 i)))
-        = fun i : Fin 6 =>
-          pointJoin (![certPt 0, certPt 1, certPt 2, certPt 3, certPt 4, certPt 5] i : Fin 4 → K)
-            (![certPt 1, certPt 2, certPt 3, certPt 4, certPt 5, certPt 0] i) := by
-      funext i
-      fin_cases i
-      · change pointJoin (pencilConfigPoint q₀ zs a) (pencilConfigPoint q₀ zs x0) = _
-        rw [pa, p0]; rfl
-      · change pointJoin (pencilConfigPoint q₀ zs x0) (pencilConfigPoint q₀ zs x1) = _
-        rw [p0, p1]; rfl
-      · change pointJoin (pencilConfigPoint q₀ zs x1) (pencilConfigPoint q₀ zs x2) = _
-        rw [p1, p2]; rfl
-      · change pointJoin (pencilConfigPoint q₀ zs x2) (pencilConfigPoint q₀ zs x3) = _
-        rw [p2, p3]; rfl
-      · change pointJoin (pencilConfigPoint q₀ zs xm) (pencilConfigPoint q₀ zs xl) = _
-        rw [pm, pl]; rfl
-      · change pointJoin (pencilConfigPoint q₀ zs xl) (pencilConfigPoint q₀ zs b) = _
-        rw [pl, pb]; rfl
-    rw [heq]
-    exact linearIndependent_pointJoin_certHexagon
-  refine Graph.HasLiftedRank.of_openEar_of_cert hG (by omega) hcover hinj hxV₁ ha hb hab hpath hsep
-    h₁ u6 v6 j6 hl6 q₀ zs hcert (fun q hq => ?_) ?_
-  · -- `zs` is a height of `G` at every admissible picture
-    refine G.mem_liftingSpace_of_ear hcover hinj hxV₁ ha hb hpath hsep hq (fun w hw => ?_)
-      (fun v hv => ⟨0, fun w hw => ?_⟩)
-    · have h1 : w ≠ x1 := fun h => hw (hcover ▸ Or.inr ⟨_, h.symm⟩)
-      have h2 : w ≠ x2 := fun h => hw (hcover ▸ Or.inr ⟨_, h.symm⟩)
-      simp [hzsdef, h1, h2]
-    · rw [zero_dotProduct]
-      rcases G.mem_closedNbhd_induce_of_ear (by omega) hxV₁ ha hb hpath hsep hv hw with
-        hw' | ⟨-, rfl⟩ | ⟨-, rfl⟩
-      · have hwV : w ∈ V₁ := Graph.closedNbhd_subset_vertexSet hv hw'
-        have h1 : w ≠ x1 := fun h => hxV₁ _ (h ▸ hwV)
-        have h2 : w ≠ x2 := fun h => hxV₁ _ (h ▸ hwV)
-        simp [hzsdef, h1, h2]
-      · have h1 : ¬ (x0 = x1 ∨ x0 = x2) := by rintro (h | h); exacts [x01 h, x02 h]
-        exact ite_eq_right h1
-      · have h1 : ¬ (xl = x1 ∨ xl = x2) := by rintro (h | h); exacts [x1l h.symm, x2l h.symm]
-        exact ite_eq_right h1
-  · -- the deficiency: the ear raises the target by at most `5 (k + 1)`
-    have hdef := Graph.deficiency_induce_add_le_of_ear (n := 3) (by decide) (by omega) hcover hinj
-      hxV₁ ha hb hpath hsep
-    have hb3 : (Graph.bodyBarDim 3 : ℤ) = 6 := rfl
-    rw [hb3] at hdef
-    push_cast
     linarith
 
 end CombinatorialRigidity.Molecular

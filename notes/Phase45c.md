@@ -1,13 +1,14 @@
 # Phase 45c — MERGE: the approved Lean merges of the rebuild (work log)
 
 **Status:** in progress, opened 2026-11-18; the third sub-phase of Phase 45 (PENCIL-READ). Runs
-without the PI. Seventeen items, one commit each; item 1 landed. Next: item 2, S7, the cycle and the long chain
-as derivations. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
+without the PI. Seventeen items, one commit each; items 1 and 2 landed. Next: item 3, the helpers of the cycle
+and the long chain deleted. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
 
 ## Current state
 
-**Next concrete step: item 2 of the checklist.** Item 1 (the deletion of
-`Graph.HasLiftedRank.of_closedEar` with its node `thm:pencil-lifted-closed-ear`) has landed. MERGE makes the Lean
+**Next concrete step: item 3 of the checklist.** Items 1 (the deletion of
+`Graph.HasLiftedRank.of_closedEar` with its node `thm:pencil-lifted-closed-ear`) and 2 (the cycle and
+the long chain as derivations) have landed. MERGE makes the Lean
 changes the PI approved at 45b's close (design doc §9.1, decisions 1, 2, 5 and 6): the `d = 3`
 steps and lemmas that have a compiled derivation from their every-dimension forms become those
 derivations, the three-body chain step is widened to `3 ≤ d ≤ 6`, and the Lean this leaves with
@@ -121,7 +122,7 @@ with the three-body step, whose range must be widened first.
   `rem:pencil-lifted-ear-class` (uncited, judged `drop` in slice 9, and false without the node)
   was deleted with it. `pathVertex_shift` (`MC/Cut.lean`), left with
   neither a caller nor a node, went in a coordinator follow-up (decision 5 (a)).
-- [ ] **2. S7, the cycle and the long chain as derivations** (`slice7-witness.lean`, its second
+- [x] **2. S7, the cycle and the long chain as derivations** (`slice7-witness.lean`, its second
   and third examples). *Lean*: `Graph.HasLiftedRank.of_cycle` and `Graph.HasLiftedRank.of_openEar`
   leave `MC/Chain.lean` and are restated at the end of `Gr/Chain.lean`, each with its hypotheses
   unchanged and the witness's proof (`Graph.hasLiftedRankGrade_one_iff` around
@@ -131,7 +132,16 @@ with the three-body step, whose range must be widened first.
   `thm:pencil-d-cycle`) and `thm:pencil-lifted-open-ear` (case of `thm:pencil-d-open-ear-long`).
   Known sentences on the removed proofs: the closing paragraphs of both every-dimension proofs,
   of `lem:pencil-d-polygon-collapse` and of `lem:pencil-d-polygon-normal`. *Keep*: both pins; the
-  helpers of the old proofs, until item 3.
+  helpers of the old proofs, until item 3. *Landed*: `Grade/Chain.lean` keeps its import of
+  `MC/Chain.lean` (it uses `closedNbhd_cycle_subset`), so `MC/Coverage.lean` has both imports. The
+  witness's line is wrapped by no change: the `by simp [screwDim, Nat.choose]; omega` fits. Beyond
+  the known sentences, B2 also cut the lead-in paragraphs of `sec:main-component-chain` that told
+  the old proofs' scheme (heights, hexagon, cycle), the cycle clause of the introduction to the
+  steps (`main-component.tex`), the `d = 3` paragraph of `lem:pencil-d-polygon-normal`'s and
+  `-collapse`'s proofs and the scheme clause of `sec:pencil-d-long`'s opening. Docstrings in
+  `MC/Chain.lean` (header rewritten: it keeps `closedNbhd_cycle_subset` and
+  `of_cycle_of_certificate`), `MC/Ear.lean` (the ear-edge helpers, `of_openEar_of_cert`),
+  `MC/Cut.lean`, `MC/Coverage.lean` and `Grade/Chain.lean` were reworded.
 - [ ] **3. The helpers of the cycle and the long chain deleted** (decision 5 (a); block C less its
   two roots). *Delete*, 13 declarations: `Graph.HasLiftedRank.of_cycle_of_certificate`
   (`MC/Chain.lean`); `ear_isLink_mid`, `certPicture`, `certHeights`,
@@ -287,9 +297,10 @@ derivations of a few lines each.
 
 ## Hand-off / next phase
 
-**Next: item 2**, one commit (S7, the cycle and the long chain as derivations). Then the items in
-order; each is one commit and one sitting, and its entry names its files, its witness and its pins. Item 2 is
-the first with a full rebuild of the pencil files behind it.
+**Next: item 3**, one commit (the helpers of the cycle and the long chain deleted). Then the items
+in order; each is one commit and one sitting, and its entry names its files, its witness and its
+pins. Item 3 also owns the docstrings that name the deleted helpers (`MC/Chain.lean`'s header and
+the "former proof" docstrings, `MC/Ear.lean`'s `of_openEar_of_cert` entry and ear-edge lead-ins).
 
 After the close (item 17): the open of RESTRUCTURE, design doc §9.3.
 `.claude/autopilot/queue.toml` still marks PENCIL-READ attended and names `notes/Phase45b.md`;

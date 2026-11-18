@@ -729,8 +729,8 @@ theorem pathVertex_eq_of_val_eq_succ {k : ℕ} (a : α) (x : Fin k → α) (b : 
   · rw [h', show i' = i from Fin.ext (by omega)]
   · omega
 
-/-- **An interior position, by index** (a step of `thm:pencil-lifted-open-ear`
-and `thm:pencil-lifted-cycle`): the index `j + 1` is sent to the
+/-- **An interior position, by index** (a step of `thm:pencil-d-open-ear-long`
+and `thm:pencil-d-cycle`): the index `j + 1` is sent to the
 interior
 body `x j` (`pathVertex_eq_of_val_eq_succ` at a literal index). -/
 theorem pathVertex_val_succ {k : ℕ} (a : α) (x : Fin k → α) (b : α) (j : ℕ) (hj : j < k) :

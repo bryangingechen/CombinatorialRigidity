@@ -1655,8 +1655,7 @@ open conditions still meet in one linear space, though not always in
 $L_G(q)$. One of them may ask that the hinges of an ear be independent.
 Some steps also move some bodies, with their heights, through a
 polynomial family of configurations of $G$, and we take a general member
-of the family. In one step no two open conditions need to meet: the
-cycle (\cref{thm:pencil-lifted-cycle}).
+of the family.
 
 At a cut vertex and along a chain of bridges, the restriction maps
 $L_G(q)$ onto the lifting spaces of the two sides, at every picture $q$.
@@ -2427,42 +2426,11 @@ the deficiency grows by at least $k - 5$. So the target grows by at most
 $6k - (k - 5) = 5(k + 1)$. Hence $G$ has rank at least
 $\operatorname{tgt}(G)$ at a configuration where $G[V_1]$ has its target
 and $\rho + \Lambda$ is the whole screw space. An ear with at least five
-interior bodies has at least six hinges, and we show that at a general
-configuration they span the screw space. With fewer interior bodies they
+interior bodies has at least six hinges, and at a general
+configuration they span the screw space (\cref{thm:pencil-lifted-open-ear}). With fewer interior bodies they
 cannot, and the next two subsections bound $\dim(\rho + \Lambda)$ below
 under further hypotheses (\cref{sec:main-component-short},
 \cref{sec:main-component-orbit}).
-
-At an open ear the height must meet two open conditions in $L_G(q)$. As
-at a cut vertex, $G[V_1]$ must have its target at the restriction. In
-addition, six hinges of the ear must be linearly independent. Under the
-polarity, the hinge at an edge $uw$ corresponds to the join
-$p_u \vee p_w$ (\cref{lem:pencil-config-point-join-rank}). The
-independence of six joins is a polynomial condition, in the picture at
-fixed heights and in the heights at a fixed picture
-(\cref{lem:pencil-join-independence-open}). So it suffices that it hold
-at one configuration. That configuration may lie over a non-admissible
-picture, provided that its heights are heights of $G$ at a general
-picture. We place six edges of the ear on the edges of the closed
-hexagon of \cref{lem:pencil-chain-span-certificates}, whose joins are
-independent over every field. This placement puts $a$ and $b$ at one
-point, and its picture is not admissible. Its heights are nonzero only
-at $x_2$ and $x_3$, which lie in no closed neighbourhood of a body of
-$V_1$. Each interior body has a closed neighbourhood of three members,
-which impose no condition on the heights
-(\cref{lem:pencil-three-points}). So these
-heights are heights of $G$ at every admissible picture
-(\cref{lem:pencil-ear-fibre}). This needs $k \ge 4$; six distinct edges
-need $k \ge 5$.
-
-A cycle is an edge $ab$ together with an open ear on $\{a, b\}$, and the
-same formula gives its rank. Each closed neighbourhood of a cycle has
-three members, so at an admissible picture every height is a height of
-the cycle. We therefore keep the heights of a closed polygon of
-\cref{lem:pencil-chain-span-certificates} and choose only the picture.
-No two open conditions need to meet.
-
-We begin with the heights.
 
 \begin{lemma}[Three points impose nothing]
   \label{lem:pencil-three-points}
@@ -2641,43 +2609,8 @@ the coordinates of a join.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-three-points, lem:pencil-join-independence-open,
-        lem:pencil-chain-span-certificates, lem:pencil-ear-hinge-span,
-        lem:block-rank-ear, lem:block-rank-path, lem:relative-screws-path,
-        def:D-deficiency, lem:pencil-lifting-restrict,
-        lem:pencil-lifted-main-picture-open, lem:pencil-lifted-one-witness}
-  \emph{The configuration.} Every closed neighbourhood of $G$ has three
-  members, so at an admissible picture $q$ every height lies in $L_G(q)$
-  (\cref{lem:pencil-three-points}). Put the bodies at the points of
-  \cref{lem:pencil-chain-span-certificates}. For $m \le 5$, put
-  $a, x_1, \dots, x_k, b$ at $Y_0, \dots, Y_{m-1}$, so that the joins at
-  the $m$ edges are those of the closed $m$-gon. For $m \ge 6$, put
-  $a, x_1, x_2, x_3$ at $Y_0, \dots, Y_3$, the bodies $x_4, \dots, x_k$
-  at $Y_4$ and $b$ at $Y_5$. Then the joins at the edges $a x_1$,
-  $x_1 x_2$, $x_2 x_3$, $x_3 x_4$, $x_k b$ and $ba$ are those of the
-  closed hexagon. Let $z$ be the heights of these points, and let $P$ be
-  the polynomial in the picture that
-  \cref{lem:pencil-join-independence-open} gives for these $\min(m, 6)$
-  joins at the heights $z$. Take a picture $q$ off the zero sets of $P$
-  and of the main-picture polynomial of $G$
-  (\cref{lem:pencil-lifted-main-picture-open}). Then $q$ is a main picture of
-  $G$, and the joins are independent at $(q, z)$.
-
-  \emph{The count.} The cycle is the edge $ab$ with the open ear
-  $a - x_1 - \cdots - x_k - b$ on $\{a, b\}$, and every hinge is nonzero
-  at the admissible picture $q$. The edge has rank $5$ and relative
-  screws spanned by its hinge (\cref{lem:block-rank-path} and
-  \cref{lem:relative-screws-path}, at $k = 0$). So by
-  \cref{lem:block-rank-ear} the rank at $(q, z)$ is
-  $5 + 5(k + 1) + \lambda - 6 = 5m - 6 + \lambda$, where $\lambda$ is the
-  dimension of the span of all the hinges. By
-  \cref{lem:pencil-ear-hinge-span}, $\lambda \ge \min(m, 6)$. The
-  partition into single bodies has value $6(m - 1) - 5m = m - 6$
-  (\cref{def:D-deficiency}), so
-  $\operatorname{def}(\tilde G) \ge \max(0, m - 6)$. Hence
-  $\operatorname{tgt}(G) \le \min(6m - 6, 5m) \le 5m - 6 + \lambda$, and
-  by \cref{lem:pencil-lifted-one-witness} the general configuration of $G$
-  attains.
+  \uses{thm:pencil-d-cycle}
+  This is \cref{thm:pencil-d-cycle} at $d = 3$, where $D = 6$, with one height.
 \end{proof}
 
 \begin{theorem}[An open ear with at least five interior bodies]
@@ -2693,46 +2626,9 @@ the coordinates of a join.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-ear-fibre, lem:pencil-join-independence-open,
-        lem:pencil-chain-span-certificates, lem:pencil-ear-hinge-span,
-        lem:block-rank-ear, lem:deficiency-ear, lem:pencil-lifting-restrict,
-        lem:pencil-rank-congr, lem:pencil-lifted-fibre-intersection,
-        lem:pencil-lifted-main-picture-open, lem:pencil-lifted-one-witness}
-  \emph{The hexagon.} Let $q^*$ put every body of $V_1$ at $(1, 0)$, the
-  bodies $x_1, x_2, x_3$ at $(0, -1)$, $(0, 0)$, $(-1, 0)$, the bodies
-  $x_4, \dots, x_{k-1}$ at $(0, 0)$ and $x_k$ at $(-1, -1)$. Let $z^*$ be
-  $1$ at $x_2$ and $x_3$ and $0$ elsewhere. The points of
-  $a, x_1, x_2, x_3, x_4, x_k$ are then $Y_0, \dots, Y_5$
-  (\cref{lem:pencil-chain-span-certificates}), and $x_{k-1}$ is at $Y_4$
-  too. So the joins at the six ear edges $a x_1$, $x_1 x_2$, $x_2 x_3$,
-  $x_3 x_4$, $x_{k-1} x_k$ and $x_k b$, distinct since $k \ge 5$, are
-  those of the closed hexagon. Let $P$ be the polynomial in the picture
-  that \cref{lem:pencil-join-independence-open} gives for these joins at
-  the heights $z^*$; it is nonzero at $q^*$.
-
-  \emph{The picture and the height.} Take a picture $q$ off the zero sets
-  of $P$, of the polynomial of the attainment at $G[V_1]$, and of the
-  main-picture polynomial of $G$ (\cref{lem:pencil-lifted-main-picture-open}).
-  The height $z^*$ vanishes on $V_1$ and at $x_1$ and $x_k$. So it lies
-  in $L_G(q)$ (\cref{lem:pencil-ear-fibre}(1)), and the six joins are
-  independent at $(q, z^*)$. The restriction maps $L_G(q)$ onto
-  $L_{G[V_1]}(q)$ (\cref{lem:pencil-ear-fibre}(2)). So the heights of
-  $L_G(q)$ at which $G[V_1]$ has its target contain a nonempty
-  Zariski-open subset (\cref{lem:pencil-lifting-restrict}). So do the
-  heights at which the six joins stay independent, as $z^*$ is one of
-  them (\cref{lem:pencil-join-independence-open}, in the heights). The two
-  subsets meet (\cref{lem:pencil-lifted-fibre-intersection}); let $z$ be a
-  height in both.
-
-  \emph{The count.} At $(q, z)$ the rank of $G[V_1]$ is its target
-  (\cref{lem:pencil-rank-congr}). The hinges of the ear span the screw
-  space (\cref{lem:pencil-ear-hinge-span}), so $\rho + \Lambda$ is the
-  whole screw space. Every hinge is nonzero at the admissible picture
-  $q$, so the rank of $G$ exceeds that of $G[V_1]$ by $5(k + 1)$
-  (\cref{lem:block-rank-ear}). The target grows by at most $5(k + 1)$, as
-  in the opening of this subsection (\cref{lem:deficiency-ear}). So by
-  \cref{lem:pencil-lifted-one-witness} the general configuration of $G$
-  attains.
+  \uses{thm:pencil-d-open-ear-long}
+  This is \cref{thm:pencil-d-open-ear-long} at $d = 3$, where $D = 6$, with one
+  height, and $k \ge 5 = D - 1$.
 \end{proof}
 
 \subsection{Open ears with three or four interior bodies}

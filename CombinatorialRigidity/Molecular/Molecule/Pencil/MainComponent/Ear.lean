@@ -20,7 +20,8 @@ along an open ear (`lem:block-rank-path`, `lem:relative-screws-path`, `lem:block
 polygons with independent joins (`lem:pencil-chain-span-certificates`) and the span of the hinges
 that independent joins give (`lem:pencil-ear-hinge-span`). Also the part that the steps at an open
 ear with at least five interior bodies share (`Graph.HasLiftedRank.of_openEar_of_cert`). The steps
-themselves are in `MainComponent/Chain.lean`, `Short.lean` and `Orbit.lean`.
+at four to one interior bodies are in `MainComponent/Short.lean` and `Orbit.lean`; the cycle and the
+open ear with at least five are derived from their every-dimension forms (`Grade/Chain.lean`).
 
 An ear on `V₁` is a path `a − x 0 − ⋯ − x (k − 1) − b` with ends `a, b ∈ V₁` and interior bodies
 outside `V₁`, every other edge lying inside `V₁`; it is open when `a ≠ b` and closed when `a = b`
@@ -78,10 +79,11 @@ lowers the target.
   the hinges at a family of links is the polar image of the span of the joins, so a bound on
   `dim(ρ + Λ)` is one on a span of joins (steps of `thm:pencil-lifted-open-ear-three`,
   `thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-two-orbit`).
-* `Graph.HasLiftedRank.of_openEar_of_cert`: the part of the proof of `thm:pencil-lifted-open-ear`
-  that discharges the count. `n` edges of an open ear whose joins are independent at one
-  configuration, with heights that are heights of `G` at every admissible picture, and the count
-  `(⋆)` at `n` give the general configuration of `G` from that of `G[V₁]`.
+* `Graph.HasLiftedRank.of_openEar_of_cert`: the part of the former proof of
+  `thm:pencil-lifted-open-ear` that discharges the count (no theorem uses it now). `n` edges of an
+  open ear whose joins are independent at one configuration, with heights that are heights of `G` at
+  every admissible picture, and the count `(⋆)` at `n` give the general configuration of `G` from
+  that of `G[V₁]`.
 -/
 
 @[expose] public section
@@ -579,7 +581,7 @@ theorem _root_.Graph.closedNbhd_ear_subset {G : Graph α β} {V₁ : Set α} {k 
   · exact absurd (hsep f _ _ hf (fun j h => hfe ⟨j, h⟩)).1 (hxV₁ i)
 
 /-- **An interior body of an ear has at most three members in its closed neighbourhood** (a step of
-`lem:pencil-ear-fibre`, `lem:pencil-one-ear-base` and `thm:pencil-lifted-cycle`):
+`lem:pencil-ear-fibre`, `lem:pencil-one-ear-base` and `thm:pencil-d-cycle`):
 `Graph.closedNbhd_ear_subset`, counted. -/
 theorem _root_.Graph.ncard_closedNbhd_ear_le_three {G : Graph α β} {V₁ : Set α} {k : ℕ}
     {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} (hinj : Function.Injective x)
@@ -752,11 +754,9 @@ theorem _root_.Graph.earExtend_mem_liftingSpace [Finite α] {G : Graph α β} {V
 /-! ## The edges of an ear
 
 The edges `e i` of an ear in terms of its bodies, read off `hpath`, which the proofs of
-`thm:pencil-lifted-cycle`, `thm:pencil-lifted-open-ear`,
 `thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three` use. -/
 
-/-- **The first ear edge** (a step of `thm:pencil-lifted-cycle`, `thm:pencil-lifted-open-ear`,
-`thm:pencil-lifted-open-ear-four` and
+/-- **The first ear edge** (a step of `thm:pencil-lifted-open-ear-four` and
 `thm:pencil-lifted-open-ear-three`): `e 0`
 joins `a` and `x 0`. -/
 theorem ear_isLink_first {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
@@ -783,8 +783,8 @@ theorem ear_isLink_mid {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α}
   have h2 : (Fin.succ (⟨j, (by omega)⟩ : Fin (k + 1))) = (⟨j + 1, (by omega)⟩ : Fin (k + 2)) := rfl
   rwa [h1, h2, pathVertex_val_succ, pathVertex_val_succ] at h
 
-/-- **The last ear edge** (a step of `thm:pencil-lifted-cycle`, `thm:pencil-lifted-open-ear`,
-`thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three`): `e k` joins `x (k − 1)`
+/-- **The last ear edge** (a step of `thm:pencil-lifted-open-ear-four` and
+`thm:pencil-lifted-open-ear-three`): `e k` joins `x (k − 1)`
 and
 `b`. -/
 theorem ear_isLink_last {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
@@ -1192,8 +1192,8 @@ open ear `a − x 0 − ⋯ − x (k − 1) − b` on `V₁`, `k ≥ 2`, and let
 joins at one configuration `(q₀, zs)` (`hcert`), where `zs` is a height of `G` at every admissible
 picture (`hzs`), and the count `(⋆)` of `sec:main-component-short` holds with `n` in place of
 `dim(ρ + Λ)` (`hcount`), then the general configuration of `G` attains.
-`Graph.HasLiftedRank.of_openEar` (`k ≥ 5`, six edges, `MainComponent/Chain.lean`) chooses `n`, the
-edges and the configuration, and discharges `hzs` and `hcount`.
+`Graph.HasLiftedRank.of_openEar` (`k ≥ 5`, six edges) chose `n`, the edges and the configuration,
+and discharged `hzs` and `hcount`, before it became a derivation (`Grade/Chain.lean`).
 
 Proof. A picture `q` off the zero sets of the polynomial of the attainment at `G[V₁]`, of the
 main-picture polynomial of `G` and of a polynomial that keeps the joins independent at the heights

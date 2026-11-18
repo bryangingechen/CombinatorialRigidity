@@ -3544,8 +3544,8 @@ This section proves two steps of the induction in dimension $d$: at a
 cycle (\cref{thm:pencil-d-cycle}), and at an open ear
 $a - x_1 - \cdots - x_k - b$ on $V_1$ with $k \ge D - 1$ interior bodies
 (\cref{thm:pencil-d-open-ear-long}). At $d = 3$ they are
-\cref{thm:pencil-lifted-cycle} and \cref{thm:pencil-lifted-open-ear}, and we keep
-the scheme of their proofs (\cref{sec:main-component-chain}). We compute
+\cref{thm:pencil-lifted-cycle} and \cref{thm:pencil-lifted-open-ear}, the cases
+of these two steps at one height. We compute
 ranks with joins, as in \cref{sec:pencil-d-short}. By the ear rank
 formula there, an ear whose joins span $\bigwedge^2 K^{d+1}$ adds
 $(D - 1)(k + 1)$ to the rank of $G[V_1]$, and the target grows by at
@@ -3638,11 +3638,6 @@ the point of a picture point and $d - 2$ heights.
   $g(Y_j) \vee g(Y_{j+1})$. It is invertible, with inverse induced by
   $g^{-1}$, so the joins of the new polygon are independent. Each
   $g(Y_j)$ has the last coordinate of $Y_j$, which is $1$.
-
-  At $d = 3$ no change of coordinates is needed: the closed hexagon of
-  \cref{lem:pencil-chain-span-certificates} has height zero at $Y_5$,
-  $Y_0$ and $Y_1$ as it stands, and the proof of
-  \cref{thm:pencil-lifted-open-ear} places $x_k$, $a$ and $x_1$ there.
 \end{proof}
 
 \begin{fmlnote}
@@ -3855,13 +3850,6 @@ the point of a picture point and $d - 2$ heights.
   at $c_k b$ is $Y_{D-1} \vee Y_0 = J_{D-1}$. The edges are distinct, as
   $D - 3 < k - 1$. The body $x_1 = c_1$ is at $Y_{\min(1, D-2)} = Y_1$,
   and $x_k = c_k$ is at $\pi_{k+1}(k) = Y_{D-1}$.
-
-  At $d = 3$, where $D = 6$, the placement in (1) is the one in the proof
-  of \cref{thm:pencil-lifted-cycle} for $m \ge 6$, with $x_4, \dots, x_k$ at
-  $Y_4$ and $b$ at $Y_5$. The placement in (2) is the one in the proof of
-  \cref{thm:pencil-lifted-open-ear}, with $x_4, \dots, x_{k-1}$ at $Y_4$,
-  $x_k$ at $Y_5$, and $a$ and $b$ at $Y_0$. In dimension $d$ the bodies
-  $c_{D-2}, \dots, c_{m-2}$ share the vertex $Y_{D-2}$ in the same way.
 \end{proof}
 
 % Source: CERT workbook, S6 (C1) for m <= D and S7 (a) for m > D.
@@ -3940,23 +3928,7 @@ the point of a picture point and $d - 2$ heights.
   As $G$ has a body, \cref{lem:pencil-d-lifted-one-witness} applies, and the
   general configuration of $G$ attains in dimension $d$.
 
-  At $d = 3$ this is \cref{thm:pencil-lifted-cycle}. There the dimension
-  enters in three places. First, the placements are the explicit closed
-  polygons of \cref{lem:pencil-chain-span-certificates} for $m \le 5$,
-  and the closed hexagon with $x_4, \dots, x_k$ at one vertex for
-  $m \ge 6$. In dimension $d$ they are the closed $m$-gons of
-  \cref{lem:pencil-d-polygons} for $m \le D$, and the same placement on
-  a closed $D$-gon for $m > D$ (\cref{lem:pencil-d-polygon-collapse}).
-  Second, six independent joins give six independent hinges, which span
-  the six-dimensional screw space (\cref{lem:pencil-ear-hinge-span}). In
-  dimension $d$ the hinge at an edge is the image of its join under the
-  complement isomorphism, which is linear and invertible, so the rank is
-  read with joins. Third, the count reads $D = 6$. The ear rank formula
-  and the value of a partition hold at every $D$, so the count closes
-  with $D$ in place of $6$. In every dimension the heights meet no
-  condition at a cycle, as each closed neighbourhood has three members.
-  So each of the $d - 2$ heights is taken from the placement as it
-  stands.
+  At $d = 3$ this is \cref{thm:pencil-lifted-cycle}.
 \end{proof}
 
 \begin{fmlnote}
@@ -4059,21 +4031,7 @@ the point of a picture point and $d - 2$ heights.
   main picture of $G$ and $z \in L_G(q)^{d-2}$. As $G$ has a body,
   \cref{lem:pencil-d-lifted-one-witness} applies.
 
-  At $d = 3$ this is \cref{thm:pencil-lifted-open-ear}. There the dimension
-  enters in four places. First, six independent hinges span the screw
-  space, so the step needs six distinct ear edges, and $k \ge 5$. In
-  dimension $d$ it needs $D$ of them, and $k \ge D - 1$. Second, the six
-  joins are placed on the closed hexagon of
-  \cref{lem:pencil-chain-span-certificates}, whose heights vanish at the
-  vertices of $a$, $b$, $x_1$ and $x_k$ as it stands. In dimension $d$
-  the closed $D$-gon of \cref{lem:pencil-d-polygons} puts $a$ and $b$ at
-  $P_0$, $x_1$ at $P_2$ and $x_k$ at $P_1$, all of height zero. Third,
-  the height is one vector. In dimension $d$ each of the $d - 2$ heights
-  extends from $G[V_1]$ to $G$ on its own, and the two open conditions
-  are polynomials on the one linear space $L_G(q)^{d-2}$. Fourth, the
-  count reads $D = 6$. The ear rank formula and
-  \cref{lem:deficiency-ear} hold at every $D$, so the count closes with
-  $D$ in place of $6$.
+  At $d = 3$ this is \cref{thm:pencil-lifted-open-ear}.
 \end{proof}
 
 \subsection{The coverage in every dimension}
