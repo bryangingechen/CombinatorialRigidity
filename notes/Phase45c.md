@@ -1,13 +1,13 @@
 # Phase 45c — MERGE: the approved Lean merges of the rebuild (work log)
 
 **Status:** closed 2026-11-18, the day it opened; the third sub-phase of Phase 45 (PENCIL-READ).
-Ran without the PI. All seventeen items landed. Next: the open of RESTRUCTURE, with the PI's two
-stops. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
+Ran without the PI. All seventeen items landed. RESTRUCTURE opened the same day as 45d
+(`notes/Phase45d.md`). Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**Closed. The next concrete step is the open of RESTRUCTURE** (design doc §9.3), which mints its
-letter; *Hand-off* below lists what MERGE leaves it. MERGE made the Lean changes the PI approved at
+**Closed. RESTRUCTURE is open as 45d** (`notes/Phase45d.md`, design doc §9.3), and the next
+concrete step is there; *Hand-off* below lists what MERGE leaves it. MERGE made the Lean changes the PI approved at
 45b's close (design doc §9.1, decisions 1, 2, 5 and 6). The `d = 3` chain steps (cycle, long
 chain, four and three interior bodies), the two flat corollaries, the one-witness lemma and the
 collineation and scale-and-shift lemmas are now derivations from their every-dimension forms, each
@@ -106,10 +106,9 @@ None. No merge needed more than its witness.
 
 ## Hand-off / next phase
 
-**Next: the open of RESTRUCTURE** (design doc §9.3), a session with the PI's two stops already
-agreed: after the first rebuilt chapter, and its close. It mints its letter at its open.
-`.claude/autopilot/queue.toml` still marks PENCIL-READ attended and names `notes/Phase45b.md`; the
-row is the PI's to flip.
+**Next: `notes/Phase45d.md`**, RESTRUCTURE (design doc §9.3), opened 2026-11-18 with the PI's two
+stops agreed: after the first rebuilt chapter, and its close. The queue row names that work log
+and stays attended.
 
 **What MERGE leaves for RESTRUCTURE**, each checked against the tree at the close. Design doc §9.3
 carries the same list as plan.

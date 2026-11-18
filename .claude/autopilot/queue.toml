@@ -187,13 +187,13 @@ attended = true
 done = true
 
 # Attended throughout: the PI asked for it on 2026-11-15, ahead of ORIGAMI, and it opened the same
-# day as Phase 45. Sub-lettered; 45a (PAPER) and 45b (GROUNDWORK) closed 2026-11-18. Next is the
-# open of MERGE (45c), which needs no decision of the PI; RESTRUCTURE after it has two stops. The
-# row stays attended until the PI flips it. Plan: notes/Phase45-design.md section 9.
+# day as Phase 45. Sub-lettered; 45a (PAPER), 45b (GROUNDWORK) and 45c (MERGE) closed 2026-11-18.
+# RESTRUCTURE (45d) opened the same day and has two stops with the PI. The row stays attended
+# until the PI flips it (the PI, 2026-11-18). Plan: notes/Phase45-design.md section 9.
 [[item]]
 id = "PENCIL-READ"
-title = "PENCIL-READ: the pencil proof made readable (Phase 45; 45a, 45b closed)"
-note = "notes/Phase45b.md"
+title = "PENCIL-READ: the pencil proof made readable (Phase 45; 45a to 45c closed, 45d open)"
+note = "notes/Phase45d.md"
 attended = true
 done = false
 

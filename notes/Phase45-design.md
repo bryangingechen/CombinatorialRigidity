@@ -6,9 +6,9 @@ theorist reads start to finish. The rebuild of the three detail chapters against
 **45b** GROUNDWORK (`notes/Phase45b.md`), opened 2026-11-18 with the PI, is its mechanical part
 and runs without the PI: the renames, the changes agreed at 45a's close and an inventory (§8).
 **45c** MERGE (`notes/Phase45c.md`), opened and closed 2026-11-18, made the Lean changes the PI
-approved at 45b's close, without the PI (§9.2). **RESTRUCTURE**, the three chapters rebuilt as
-five, is next and not open; it was scoped with the PI at 45b's close (§9.3). No main result's
-statement changes.
+approved at 45b's close, without the PI (§9.2). **45d** RESTRUCTURE (`notes/Phase45d.md`), the
+three chapters rebuilt as five, opened 2026-11-18 with the PI; it was scoped at 45b's close
+(§9.3) and has two stops. No main result's statement changes.
 
 This file is the phase's entry point: the target (§0), the PI's decisions (§1, verbatim), the
 diagnosis at the open (§2), the layers by stable code (§3), the test of the result (§4), the
@@ -131,6 +131,17 @@ changes the structure. Existing text may be cut and rewritten freely (the PI, §
   - 9 (the open questions of §7): "Let's go with your recommendations."
   - 10 (RESTRUCTURE's scope and split): "Let's put the two queued phases before ORIGAMI. The other
     suggestions look good."
+
+- **RESTRUCTURE's open (2026-11-18).** The PI: "We've just finished Phase 45b. Is there anything
+  we should discuss before opening 45c?" The coordinator answered that 45c had closed and the next
+  open was RESTRUCTURE, 45d, and put six points with defaults: hold the push of master until
+  RESTRUCTURE closes or its first stop; keep the queue row attended; S18 and S19 at the first stop,
+  or approved now as a Lean prelude; the two one-declaration Lean files folded in the slice that
+  rebuilds their chapter; what the first stop judges; the new arc in the work log, not here. The
+  PI: "OK, we'll hold the push, keep the row attended, take S18 and S19 as written and open 45d.
+  We can fold the near-empty lean files in too." The coordinator's read of "as written" (the
+  coordinator's, not the PI's): S18 and S19 are put at the first stop, as §9.3 has them, and are
+  not approved yet.
 
 What follows from them, as the coordinator reads them: no main result's statement changes, and no
 Lean proof changes on this phase's own initiative. A simplification found while writing is recorded
@@ -1025,7 +1036,7 @@ witness.
   polygons kept. The 21 main results print the same axioms as at Phase 44's close.
 - The blueprint moved the least that kept the gates green; what that left is the list of 9.3.
 
-### 9.3 RESTRUCTURE (after MERGE; its letter at its open)
+### 9.3 RESTRUCTURE (45d, opened 2026-11-18; work log `notes/Phase45d.md`)
 
 - **Five detail chapters replace the three**, in the order of the new chapter's sections, each
   named for what it supports: pencil realizations (sections 1 to 3); lifting pictures (section 4

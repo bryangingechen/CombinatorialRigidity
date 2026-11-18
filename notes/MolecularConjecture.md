@@ -826,7 +826,7 @@ sources in scene analysis (Whiteley 1982, 1984, 1989; Sugihara 1984), no main re
 changed. Summary: ROADMAP §44. **Phase 45** (PENCIL-READ, plan `notes/Phase45-design.md`) opened
 2026-11-15 with the PI: the exposition of the pencil proof made readable to a rigidity theorist, a
 new chapter (45a, PAPER, closed 2026-11-18) and then the three pencil chapters rebuilt
-against it (45b and 45c closed 2026-11-18; RESTRUCTURE next, `notes/Phase45c.md` *Hand-off*); no main result's statement changes. Summary: ROADMAP §45. Still queued, codenamed:
+against it (45b and 45c closed 2026-11-18; 45d, RESTRUCTURE, open, `notes/Phase45d.md`); no main result's statement changes. Summary: ROADMAP §45. Still queued, codenamed:
 **ORIGAMI** (the planar-blocks / molecular-origami
 conjecture, `notes/Origami.md`, the next phase to open after Phase 45, with the PI), **PIN** (a second,
 independent proof of the 2-d molecular conjecture by Jackson–Jordán 2008's

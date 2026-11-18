@@ -190,7 +190,7 @@ to `<path>` here (with Lean sources rehomed under `CombinatorialRigidity/`).
 | ⋮ Cleanup round (ARREARS: what HOMES left) | the blueprint's dependency-graph debt, the friction log's archive sweep, the splits of four molecular files past the size cap, and `RecordsLinks` moved to `Graph` with its link hypotheses restated (Lean, blueprint edges and notes; no main result's statement) | ✓ Complete — the blueprint's missing dependency edges 16 to 0, the four files split, the link hypotheses in `RecordsLinks` terms (three weakened at the PI's word), no main result's statement changed (see `notes/Phase42-arrears.md`; round manual: `CLEANUP.md`) |
 | 43. A simpler pencil proof (post-program) — PENCIL-NATURAL | the pencil proof's route in `Molecular/Molecule/Pencil/` and its three chapters, no main result's statement (sub-lettered, 43a–43d) | ✓ Complete — one shape of proof in every dimension, the reduction on structural cases and a road map of the proof, no main result's statement changed (see `notes/Phase43d.md`; plan `notes/Phase43-design.md`) |
 | 44. The pencil proof against its sources (post-program) — PENCIL-SCENES | the exposition and citations of the three pencil chapters; in `Molecular/Molecule/Pencil/`, one rename, docstrings and the flat split in every dimension; no main result's statement | ✓ Complete — each classical piece of the three pencil chapters cites its source, the road map says what is classical and what is new, and the flat split is proved in every dimension; no main result's statement changed (see `notes/Phase44.md`; plan `notes/PencilScenes.md`) |
-| 45. The pencil proof made readable (post-program) — PENCIL-READ | the exposition of the pencil proof: one new chapter read start to finish, then the three pencil chapters rebuilt against it (sub-lettered, 45a to 45c closed); no main result's statement | ◐ In progress — 45a, 45b and 45c closed 2026-11-18; next the open of RESTRUCTURE, the three chapters rebuilt as five (see `notes/Phase45c.md` *Hand-off*; plan `notes/Phase45-design.md` §9.3) |
+| 45. The pencil proof made readable (post-program) — PENCIL-READ | the exposition of the pencil proof: one new chapter read start to finish, then the three pencil chapters rebuilt against it (sub-lettered, 45a to 45c closed, 45d open); no main result's statement | ◐ In progress — 45d (RESTRUCTURE, the three chapters rebuilt as five) opened 2026-11-18; next its first chapter, the reduction (see `notes/Phase45d.md`; plan `notes/Phase45-design.md` §9.3) |
 
 The Status table is a **thin index**: each cell is a status marker plus
 at most one short scope clause and a `(see notes/PhaseN.md)` pointer —
@@ -1399,10 +1399,10 @@ and a general scene space, which is ORIGAMI's opening recon's to decide. Next: P
 opened 2026-11-15 as Phase 45 (§45), then ORIGAMI's open, with the PI. Detail →
 `notes/Phase44.md` + `notes/PencilScenes.md`.
 
-### Phase 45 — The pencil proof made readable (PENCIL-READ, post-program; sub-lettered, 45a to 45c closed, RESTRUCTURE next)
+### Phase 45 — The pencil proof made readable (PENCIL-READ, post-program; sub-lettered, 45a to 45c closed, 45d open)
 
 **◐ In progress** (opened 2026-11-15 with the PI; plan, the PI's decisions (§1, verbatim) and the
-layers `notes/Phase45-design.md`; work logs `notes/Phase45a.md`, `notes/Phase45b.md`, `notes/Phase45c.md`). After Phase 44 the PI read
+layers `notes/Phase45-design.md`; work logs `notes/Phase45a.md` to `notes/Phase45d.md`). After Phase 44 the PI read
 the three pencil chapters and found them still difficult to follow, short of the goal that a
 mathematician working in rigidity theory can understand them, and asked for a phase to make them
 clear, with large rewrites allowed. The coordinator's read at the open put the trouble in the
@@ -1421,7 +1421,7 @@ pictures, the proof in dimension three with its main steps argued and the rest s
 dimension, and a guide to the details. The rebuild of `pencil.tex`, `main-component.tex` and
 `pencil-d.tex` against it is split in three: **GROUNDWORK** (45b, closed 2026-11-18) was its
 mechanical part; **MERGE** (45c, closed 2026-11-18) made the Lean changes the PI approved at 45b's
-close; and **RESTRUCTURE** (not open) rebuilds the three chapters as five, in the new chapter's
+close; and **RESTRUCTURE** (45d, open) rebuilds the three chapters as five, in the new chapter's
 order, each result once. The result is tested by cold reads: fresh readers given the rendered text and the
 reader's brief only, at the open as a baseline, during the writing and at each layer's close
 (design doc §4). **45a, closed 2026-11-18.** The new chapter is
@@ -1456,9 +1456,11 @@ and lemmas in dimension three that have a compiled derivation from their every-d
 are now those derivations, the chain step with three interior bodies holds in dimensions three to
 six, the contraction theorem no longer asks connectivity and degree two, and the Lean this left
 with neither a caller nor a node is deleted: 48 declarations, 2,492 lines net. The blueprint
-moved only as far as its checks required. **Next:** the open of **RESTRUCTURE** (§9.3), with two
-stops: after the first rebuilt chapter, and its close; what MERGE leaves it is listed in the work
-log's hand-off. Detail → `notes/Phase45c.md` + `notes/Phase45-design.md`.
+moved only as far as its checks required. **45d, RESTRUCTURE, opened 2026-11-18** with the PI
+(design doc §9.3): five chapters in the order of the new chapter's sections, one per commit, the
+old three shrinking to nothing; two stops, after the first rebuilt chapter and at the close; the
+push of master held until the close. **Next:** its first chapter, the reduction. Detail →
+`notes/Phase45d.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 
@@ -1608,7 +1610,7 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
   and recon record `notes/PencilScenes.md`). **Next:** PENCIL-READ (below).
 - **PENCIL-READ** — the pencil proof made readable to a rigidity theorist: asked for by the PI on
   2026-11-15, ahead of ORIGAMI, and opened with the PI the same day as Phase 45 (§45 above; plan
-  `notes/Phase45-design.md`; 45a, 45b and 45c closed 2026-11-18; RESTRUCTURE next). In progress. **Next after it:**
+  `notes/Phase45-design.md`; 45a, 45b and 45c closed 2026-11-18; 45d, RESTRUCTURE, open). In progress. **Next after it:**
   PENCIL-FIGURES (below).
 - **PENCIL-FIGURES** — figures for the chain steps of the pencil proof, which the new chapter
   shows only as a graph: queued by the PI on 2026-11-18, ahead of ORIGAMI, to be drawn against
