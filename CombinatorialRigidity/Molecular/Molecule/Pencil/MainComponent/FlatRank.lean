@@ -106,42 +106,23 @@ theorem _root_.Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff [Finite α]
 
 /-- **`dim L(q) = 3 + def₃(G)` exactly when `dim L(q) = 3 + def₂(G)` and `def₂(G) = def₃(G)`**
 (`cor:pencil-flat-lifted-rank`, its second equivalence): on a connected graph over an admissible
-picture, from `3 + def₂(G) ≤ dim L(q)` (`Graph.three_add_deficiency_le_finrank_liftingSpace`) and
-`def₃(G) ≤ def₂(G)` (`Graph.Connected.deficiency_three_le_deficiency_two`). -/
+picture: the every-dimension form `Graph.finrank_liftingSpace_eq_three_add_deficiency_iff`
+(`cor:pencil-d-flat-lifted-rank`) at `n = 3`. -/
 theorem _root_.Graph.finrank_liftingSpace_eq_three_add_deficiency_three_iff [Finite α] [Finite β]
     {G : Graph α β} (hG : G.Connected) {q : α × Fin 2 → K} (hq : G.IsAdmissiblePicture q) :
     (Module.finrank K (G.liftingSpace q) : ℤ) = 3 + G.deficiency 3 ↔
       (Module.finrank K (G.liftingSpace q) : ℤ) = 3 + G.deficiency 2 ∧
         G.deficiency 2 = G.deficiency 3 := by
-  have hb := Graph.three_add_deficiency_le_finrank_liftingSpace hq hG.nonempty
-  have hi := hG.deficiency_three_le_deficiency_two
-  exact ⟨fun h => ⟨by linarith, by linarith⟩, fun ⟨h1, h2⟩ => by linarith⟩
+  exact Graph.finrank_liftingSpace_eq_three_add_deficiency_iff hG hq (by norm_num)
 
 /-- **The general configuration attains when an admissible picture has `dim L(q) ≤ 3 + def₃(G)`**
-(`cor:pencil-flat-lifted-rank`, its last claim), on a connected graph. The picture is a main
-picture, as
-every admissible picture `q'` has `dim L(q') ≥ 3 + def₂(G) ≥ 3 + def₃(G)`
-(`Graph.three_add_deficiency_le_finrank_liftingSpace`,
-`Graph.Connected.deficiency_three_le_deficiency_two`), and its flat configuration has rank at least
-`6(|V(G)| − 1) − def₃(G)` (`Graph.finrank_span_rigidityRows_ofNormals_flat`), so
-`Graph.hasLiftedRank_of_exists` (`lem:pencil-lifted-one-witness`) applies at the height `0 ∈ L(q)`.
--/
+(`cor:pencil-flat-lifted-rank`, its last claim), on a connected graph: the every-dimension form
+`Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le`
+(`cor:pencil-d-flat-lifted-rank`) at one height, through `Graph.hasLiftedRankGrade_one_iff`. -/
 theorem _root_.Graph.hasLiftedRank_of_finrank_liftingSpace_le [Finite α] [Finite β] {G : Graph α β}
     (hG : G.Connected) {q : α × Fin 2 → K} (hq : G.IsAdmissiblePicture q)
-    (hL : (Module.finrank K (G.liftingSpace q) : ℤ) ≤ 3 + G.deficiency 3) : G.HasLiftedRank K := by
-  have hV := hG.nonempty
-  have : Inhabited α := ⟨hV.some⟩
-  have hends : Graph.RecordsLinks G G.endsOf := Graph.recordsLinks_endsOf G
-  have hdef := hG.deficiency_three_le_deficiency_two
-  have hmain : G.IsMinLiftingPicture q := by
-    refine ⟨hq, fun q' hq' => ?_⟩
-    have := Graph.three_add_deficiency_le_finrank_liftingSpace hq' hV
-    have : (Module.finrank K (G.liftingSpace q) : ℤ) ≤ Module.finrank K (G.liftingSpace q') := by
-      linarith
-    exact_mod_cast this
-  refine Graph.hasLiftedRank_of_exists hV G.endsOf hends hmain (G.liftingSpace q).zero_mem ?_
-  rw [Graph.finrank_span_rigidityRows_ofNormals_flat hG hq hends, screwDim_two]
-  push_cast; linarith
+    (hL : (Module.finrank K (G.liftingSpace q) : ℤ) ≤ 3 + G.deficiency 3) : G.HasLiftedRank K :=
+  Graph.hasLiftedRankGrade_one_iff.1 (Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le hG hq hL)
 
 /-- **The general configuration attains when the lifting space has dimension three**
 (`cor:pencil-flat-lifted`): on a connected graph, if `dim L(q) = 3` at an admissible picture `q` (so

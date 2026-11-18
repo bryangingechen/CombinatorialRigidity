@@ -6,7 +6,7 @@ corollaries as derivations (S13). Plan and the PI's words: `notes/Phase45-design
 
 ## Current state
 
-**Next concrete step: item 12 of the checklist.** Items 1 (the deletion of
+**Next concrete step: item 13 of the checklist.** Items 1 (the deletion of
 `Graph.HasLiftedRank.of_closedEar` with its node `thm:pencil-lifted-closed-ear`), 2 (the cycle and
 the long chain as derivations), 3 (their helpers deleted) and 4 (the four-body step as a
 derivation, `Graph.HasLiftedRank.of_openEar_four` at the end of `Gr/Short.lean`) and 5 (the range of
@@ -17,7 +17,7 @@ derivation, `Graph.HasLiftedRank.of_openEar_three` at the end of `Gr/ShortThree.
 factoring of the short steps deleted; `MC/Short.lean` now holds only `induce_splitOff_ear`) and 8
 (the pairing proof of the three-body step deleted) and 9 (the `d = 3` insertion deleted, its node
 repinned on `exists_insertion_gain_grade`) and 10 (the separate distinctness argument of the polygon
-collapse deleted) and 11 (the unused part of the two-stars lemma deleted) have landed. MERGE makes the Lean
+collapse deleted) and 11 (the unused part of the two-stars lemma deleted) and 12 (the two flat corollaries as derivations) have landed. MERGE makes the Lean
 changes the PI approved at 45b's close (design doc §9.1, decisions 1, 2, 5 and 6): the `d = 3`
 steps and lemmas that have a compiled derivation from their every-dimension forms become those
 derivations, the three-body chain step is widened to `3 ≤ d ≤ 6`, and the Lean this leaves with
@@ -139,18 +139,8 @@ with the three-body step, whose range must be widened first.
   gains `import … Grade.Chain` (no cycle: the import walk at the open). The witness's one long
   line is wrapped. *Blueprint*: B1 and B2 at `thm:pencil-lifted-cycle` (case of
   `thm:pencil-d-cycle`) and `thm:pencil-lifted-open-ear` (case of `thm:pencil-d-open-ear-long`).
-  Known sentences on the removed proofs: the closing paragraphs of both every-dimension proofs,
-  of `lem:pencil-d-polygon-collapse` and of `lem:pencil-d-polygon-normal`. *Keep*: both pins; the
-  helpers of the old proofs, until item 3. *Landed*: `Grade/Chain.lean` keeps its import of
-  `MC/Chain.lean` (it uses `closedNbhd_cycle_subset`), so `MC/Coverage.lean` has both imports. The
-  witness's line is wrapped by no change: the `by simp [screwDim, Nat.choose]; omega` fits. Beyond
-  the known sentences, B2 also cut the lead-in paragraphs of `sec:main-component-chain` that told
-  the old proofs' scheme (heights, hexagon, cycle), the cycle clause of the introduction to the
-  steps (`main-component.tex`), the `d = 3` paragraph of `lem:pencil-d-polygon-normal`'s and
-  `-collapse`'s proofs and the scheme clause of `sec:pencil-d-long`'s opening. Docstrings in
-  `MC/Chain.lean` (header rewritten: it keeps `closedNbhd_cycle_subset` and
-  `of_cycle_of_certificate`), `MC/Ear.lean` (the ear-edge helpers, `of_openEar_of_cert`),
-  `MC/Cut.lean`, `MC/Coverage.lean` and `Grade/Chain.lean` were reworded.
+  *Landed*: `Grade/Chain.lean` keeps its import of `MC/Chain.lean`, so `MC/Coverage.lean` has both
+  imports; B2 also cut the old proofs' lead-in paragraphs and `d = 3` paragraphs in the chapters.
 - [x] **3. The helpers of the cycle and the long chain deleted** (decision 5 (a)): 13 declarations
   of `MC/Chain.lean`, `MC/Ear.lean`, `MC/Flat.lean` (two pinned); kept the four pins of
   `lem:pencil-chain-span-certificates`, the flat-triangle lemmas, `certPt`,
@@ -189,18 +179,8 @@ with the three-body step, whose range must be widened first.
   pinned). *Keep*: `induce_splitOff_ear` and whatever else of `MC/Short.lean` the script does not
   list (it is used by `Gr/Short.lean`, `Gr/ShortThree.lean`, `MC/Orbit.lean`);
   `exists_mvPolynomial_le_finrank_sup_span_pointJoin`. Which files remain is RESTRUCTURE's.
-  *Blueprint* (B4): `lem:pencil-ear-data-open` loses the first of its two pins; its first claim
-  (the rank bound along a parametrization) and the proof's sentence for it go, and the proof of
-  `lem:pencil-d-ear-data-open` says that part (2) is that lemma at `d = 3`. If
-  `thm:pencil-lifted-open-ear-two-orbit` cites the claim that goes, it cites
-  `lem:pencil-d-ear-data-open` (1) instead. *Landed* as listed, no extra deletion (`users` found no
-  use outside the list; `dead` with the keeps adds nothing). The node's statement now has only the
-  span bound, so the two-orbit proof's `\cref` (which asks for the span bound) stands and is not
-  re-aimed; the proof of `lem:pencil-d-ear-data-open` reads "At `d = 3`, part (2) is ...". Docstrings:
-  headers of `MC/Short.lean` (now "Splitting off an interior body of an open ear") and
-  `MC/EarGen.lean`; `Gr/Short.lean` (header, `splitOff_ear_succAbove`, the base-data and the
-  factoring lemmas) no longer compare with the deleted `d = 3` forms. *For RESTRUCTURE*:
-  `MC/Short.lean` holds one lemma.
+  *Blueprint* (B4): `lem:pencil-ear-data-open` loses the first of its two pins. *Landed* as listed,
+  no extra deletion. *For RESTRUCTURE*: `MC/Short.lean` holds one lemma.
 - [x] **8. The pairing proof of the three-body step deleted** (decisions 2, 5 (a); block E). 16
   declarations of `MC/Lines.lean` deleted; nodes `lem:pencil-plane-lines`, `lem:pencil-bilinear`,
   `lem:pencil-two-stars` removed. *For RESTRUCTURE*: the sentence in `pencil-theorem.tex` section 6
@@ -229,12 +209,14 @@ with the three-body step, whose range must be widened first.
   else. Citers checked: `d = 3` codimension and `2d - 1 >= 7` rest on part (1), the others on
   (2) and the second sentence of (3). *For RESTRUCTURE*: the intro of `sec:pencil-d-short` still
   says "one pairing of lines decides", about the `d = 3` pairing with no node now.
-- [ ] **12. S13, the two flat corollaries as derivations** (`slice8-witness.lean`, lead 3). *Lean*,
+- [x] **12. S13, the two flat corollaries as derivations** (`slice8-witness.lean`, lead 3). *Lean*,
   `MC/FlatRank.lean`, no import change, no caller change:
   `Graph.finrank_liftingSpace_eq_three_add_deficiency_three_iff` is
   `Graph.finrank_liftingSpace_eq_three_add_deficiency_iff` at `n = 3`, and
   `Graph.hasLiftedRank_of_finrank_liftingSpace_le` is
   `Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le` at one height. *Blueprint*: none (B3).
+  *Landed* as the witness; no helper orphaned. *For RESTRUCTURE* (B3): `cor:pencil-flat-lifted-rank`
+  (main-component.tex) and `cor:pencil-d-flat-lifted-rank`, whose `d = 3` proof the Lean no longer runs.
 - [ ] **13. S14, the one-witness lemma as a derivation** (`slice8-witness.lean`, lead 5). *Lean*:
   `Graph.hasLiftedRank_of_exists` leaves `MC/Carrier.lean` (63 lines of proof) for the end of
   `Gr/Witness.lean`, with the witness's eight lines. `MC/Cut.lean` gains `import … Grade.Witness`
@@ -287,7 +269,7 @@ derivations of a few lines each.
 
 ## Hand-off / next phase
 
-**Next: item 12**, one commit (S13, the two flat corollaries as derivations). Then the items in order; each is
+**Next: item 13**, one commit (S14, the one-witness lemma as a derivation). Then the items in order; each is
 one commit and one sitting, and its entry names its files, its witness and its pins.
 
 After the close (item 17): the open of RESTRUCTURE, design doc §9.3.
