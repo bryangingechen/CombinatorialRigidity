@@ -1181,16 +1181,16 @@ admitted as a legitimate close. **What landed** (`Molecular/Molecule/Pencil/`,
 projective self-duality (W0); the KT Lemma-5.3/5.4 base cases and the two-pencil extension
 biconditional `exists_extensor_two_pencils_iff` (W1–W2); the minimality-free reduction on KT
 Theorem 4.9's template with the loop, base and cut-edge arms, the cut arm by a projective
-repositioning (W3); the in-stratum genericity device, the conditioned-pair motive `PencilPair`
+repositioning (W3); the in-stratum genericity device, the conditioned-pair motive `PencilClaims`
 (bare; adjacent-distinct under simplicity; generic under simplicity plus
-nondegeneracy-feasibility) and its assembly `pencilPair_of_arms` carrying two kernels
+nondegeneracy-feasibility) and its assembly `pencilClaims_of_arms` carrying two kernels
 (W5; it still takes the two, as its contraction and split hypotheses; `40-simplify` task 10g,
 `f8c6b0d4`, restated it over every nonempty multigraph); the girth /
 degree-two-chain normal form and item 6's deficiency laws (the vertex 2-cut law and the gluing
 identity, `TwoCut.lean`; both deleted by `40-simplify`, tasks 10i (`1e7d78a9`) and 10b
 (`c48d323e`)); and the non-simple bare case (W4-A, KT Lemma 6.2 without
 minimality). **The phase closes on the reduction:** the headline `pencil_realization_theorem_of_X0`
-(`Pencil/X0.lean`) proves `PencilPair K 3 G` for every spanning multigraph over any infinite field
+(`Pencil/X0.lean`) proves `PencilClaims K 3 G` for every spanning multigraph over any infinite field
 from two statements about the main component `X₀` of the pencil configuration space — `X0Dist`
 (every simple two-edge-connected multigraph has an adjacent-distinct pencil realization) and
 `X0Gen` (a generic one when nondegeneracy-feasible) — which **Phase 40** (§40) discharged, proving
@@ -1212,7 +1212,7 @@ sixteen sub-phases, work logs `notes/Phase40{a..p}.md`, plan and proof map
 configuration space attains the generic rank, discharged the two statements Phase 39's headline
 carries (`X0Dist`, `X0Gen`, as the theorems `x0Dist`, `x0Gen`), and so **proved the pencil realization theorem outright over every infinite
 field**: `pencil_realization_theorem` (every spanning multigraph, `pencil_realization_theorem_of_X0 x0Dist x0Gen`) and
-the stronger `pencilPair_of_nonempty` (every multigraph with at least one body), in
+the stronger `pencilClaims_of_nonempty` (every multigraph with at least one body), in
 `Molecule/Pencil/MainComponent/Statements.lean`, with the new chapter `main-component.tex`. The
 layers, by stable code: **SPINE2** (40a) weakened the landed Theorem 5.5/5.6 chain, the generic-lift
 rank theorems and the molecular conjecture in place from `n ≥ 3` to `n ≥ 2`, so the planar case,
@@ -1283,7 +1283,7 @@ per-body flag conditions, so a theorem there implies every one of them, Katoh–
 panel theorem (KT Theorem 5.6) among them. `d = 2` (Jackson–Jordán's pin-collinear theorem) and
 `d = 3` (Phase 40) were formalized; the phase **proved the pencil realization theorem in every
 dimension `d ≥ 3` over every infinite field**, apparently new mathematics (no literature result was
-found), first on paper and then in Lean: `Graph.graded_pencil_conditioned_pair`
+found), first on paper and then in Lean: `Graph.graded_pencil_claims`
 (`Pencil/Grade/Generic.lean`, `cor:pencil-d-conditioned-pair`) gives every multigraph with a body a
 pencil realization at the deficiency rank in dimension `d`, an adjacent-distinct one when it is
 simple, and a generic one when it is simple and nondegeneracy-feasible, Phase 40's three conjuncts
@@ -1304,7 +1304,7 @@ the PI's word; **PD-COVERAGE** (42j) the coverage and its distinct statement in 
 (`Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade`, which subsumes Tier 0); **PD-REDUCTION** (42k) Phase 39's
 reduction, the headline's first two conjuncts (`Graph.graded_pencil_realization_theorem`); and
 **PD-HEAD** (42l–42m) nondegenerate realizations in every dimension, lifts of the `P³` ones, the
-generic theorem by an induction on the bodies (`hasGradedGenericPencilRealization_of_simple`) and
+generic theorem by an induction on the bodies (`hasGradedNondegPencilRealization_of_simple`) and
 the headline. All 99 nodes of `pencil-d.tex` are green, each pin at least as strong as its node,
 save that the two-body case of `lem:pencil-d-lift-small` assumes a nonempty body type, a carrier
 artifact with no body (ambient; reported to the PI as an encoding). Every Lean proof that departs
@@ -1340,7 +1340,7 @@ at `d = 3` are redundant; it ruled out a single gluing lemma, a monotone measure
 C. By stable code, each layer opened at the PI's word: **READS** (43a) confirmed both findings and
 the flatness reading by three fresh reads, and banked the recon's probes. **LIFT3** (43b) made the
 `d = 3` theorem the case `d = 3` of the theorem in every dimension
-(`Graph.graded_pencil_conditioned_pair`): the generic conjunct by the lift, the reduction's cases
+(`Graph.graded_pencil_claims`): the generic conjunct by the lift, the reduction's cases
 proved once, for every `d`, and one remark keeping the old `d = 3` route. **NORMAL** and **SPRIME**
 (43c, one sub-phase at the PI's word) restated the reduction on five structural cases
 (`Graph.pencil_reduction`: a loop, at most two bodies, a cut edge, parallel edges, and a simple
@@ -1440,9 +1440,9 @@ packages: the coined names out of the Lean and the blueprint's labels, by a tabl
 doc §8.2), with no proof changed; the changes the PI agreed at 45a's close (two rank facts stated
 in general, a shorter proof of one deficiency bound, a node and a Lean proof that lifted pictures
 lose nothing, three corrections to the chapters); and a read-only inventory of the three
-chapters, node by node, from which the PI scopes RESTRUCTURE. Slices 1a and 1b (the first two
-Lean renames) have landed. **Next:** 45b's slice 1c, the rename of `HasGenericPencilRealization`
-and `PencilPair`.
+chapters, node by node, from which the PI scopes RESTRUCTURE. Slices 1a, 1b and 1c (the three
+Lean renames; 1c turned `HasGenericPencilRealization` into `HasNondegPencilRealization` and
+`PencilPair` into `PencilClaims`) have landed. **Next:** 45b's slice 2, the labels.
 Detail → `notes/Phase45b.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)

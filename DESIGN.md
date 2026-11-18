@@ -2026,7 +2026,7 @@ wrong.
 realization theorem** (the PI, 2026-10-05). Lean: `pencil_conjecture` →
 `pencil_realization_theorem`, `pencil_conjecture_of_X0` →
 `pencil_realization_theorem_of_X0`, `pencil_conjecture_of_arms_pair` →
-`pencilPair_of_arms`. Blueprint: `thm:pencil-conjecture` →
+`pencilClaims_of_arms`. Blueprint: `thm:pencil-conjecture` →
 `thm:pencil-realization-theorem`. There are no `@[deprecated]` aliases:
 an alias would keep the old name in the published API docs, and
 `@[deprecated]` has a project meaning of its own (the narrative-bridge

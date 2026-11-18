@@ -22,7 +22,7 @@ bodies, at a cut edge and at parallel edges are from `Grade/Arms.lean`; the case
 two-edge-connected multigraph is an adjacent-distinct realization of the whole multigraph
 (`Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected`, `Grade/Coverage.lean`), which
 takes no induction hypothesis. At `d = 3` the theorem gives the first two conjuncts of the
-conditioned pair, through `Graph.graded_pencil_conditioned_pair` (`pencilPair_of_nonempty`,
+conditioned pair, through `Graph.graded_pencil_claims` (`pencilClaims_of_nonempty`,
 `MainComponent/Statements.lean`).
 
 ## Main results

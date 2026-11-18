@@ -43,8 +43,8 @@ through both, is a nonzero multiple of their join (`lem:decomposable-extensor-sp
 rows of the two edges span at most `screwDim 2 - 1 = 5` dimensions. The base case
 (`lem:pencil-d-base-case`) attains the rank there by giving both bodies one normal and one subspace,
 at `d = 3` one panel and one point. So feasibility alone does not give a generic realization, and
-`PencilPair` asks for one only of a graph that is also simple, which two bodies joined by two edges
-are not (`Graph.Simple.eq_of_isLink`). -/
+`PencilClaims` asks for one only of a graph that is also simple, which two bodies joined by two
+edges are not (`Graph.Simple.eq_of_isLink`). -/
 
 /-- **Two bodies joined by two edges are nondegeneracy-feasible** (the remark before
 `def:pencil-conditioned-pair`): if `V(G) = {x, y}` and `E(G) = {e, f}`, with `x ≠ y`, `e ≠ f` and

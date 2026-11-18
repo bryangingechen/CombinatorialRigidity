@@ -93,16 +93,16 @@ a main result's induction, named after it in the same way.
   least simple graph with a body of degree three, the least degree at which the pencil condition
   (a body's hinges pass through one point) is not automatic. The star is simple, so it has a pencil
   realization at the deficiency rank whose adjacent bodies have distinct points.
-* `pencilPair_of_nonempty_witness`: the pencil realization theorem's general form at the same star
+* `pencilClaims_of_nonempty_witness`: the pencil realization theorem's general form at the same star
   on four of five bodies, a graph that is not spanning, with the same conclusion.
-* `graded_pencil_conditioned_pair_witness`: the pencil realization theorem in every dimension at
+* `graded_pencil_claims_witness`: the pencil realization theorem in every dimension at
   the same star in dimension four, the least dimension the two pencil rows above do not reach.
   There a body's hinges are planes of its panel, a hyperplane, and the pencil condition asks them
   to contain a common line; two planes of a projective 3-space always share a line, so, as in
   dimension three, the condition first binds at the centre, of degree three. The star is simple,
   so it has a pencil realization at the deficiency rank whose adjacent bodies have linearly
   independent normals.
-* `graded_pencil_conditioned_pair_generic_witness`: the same theorem's generic conjunct at `K₂` in
+* `graded_pencil_claims_generic_witness`: the same theorem's generic conjunct at `K₂` in
   dimension four, the least simple graph with an edge. Its simplicity and feasibility hypotheses
   are met: feasibility (a nondegenerate pencil realization) passes from the double edge, which has
   one, to its subgraph `K₂`, as no body of the double edge is a pencil hub, and from there to the
@@ -612,28 +612,28 @@ theorem pencil_realization_theorem_witness :
   (pencil_realization_theorem _ (Graph.vertexSet_OfSimpleGraph _)).2.1 (ofSimpleGraph_simple _)
 
 /-- **The pencil realization theorem's general form at a graph that is not spanning**:
-`Molecular.pencilPair_of_nonempty` at the star `K₁,₃` on four of five bodies (the star centred at
+`Molecular.pencilClaims_of_nonempty` at the star `K₁,₃` on four of five bodies (the star centred at
 `0` on five bodies, the fifth deleted). The general form asks only for a body, and its rank target
 counts the graph's own four bodies. As in `pencil_realization_theorem_witness`, the star gives a
 pencil realization at the deficiency rank whose adjacent bodies have distinct points. -/
-theorem pencilPair_of_nonempty_witness :
+theorem pencilClaims_of_nonempty_witness :
     HasDistinctPencilRealization ℝ 3
       (Graph.OfSimpleGraph (SimpleGraph.starGraph (0 : Fin 5)) - {4}) :=
   have := ofSimpleGraph_simple (SimpleGraph.starGraph (0 : Fin 5))
-  (pencilPair_of_nonempty _ ⟨0, by simp⟩).2.1 inferInstance
+  (pencilClaims_of_nonempty _ ⟨0, by simp⟩).2.1 inferInstance
 
 /-- **The pencil realization theorem in every dimension, at the star `K₁,₃` in dimension four**:
-`Graph.graded_pencil_conditioned_pair` at `m = 2`, so in dimension `d = m + 2 = 4` (grade `3`,
+`Graph.graded_pencil_claims` at `m = 2`, so in dimension `d = m + 2 = 4` (grade `3`,
 coordinates in `ℝ⁵`), at the star on four bodies centred at `0`, which has a body. In dimension four
 a body's hinges are planes of its panel, a hyperplane of projective 4-space, and the pencil
 condition asks them to contain a common line; two planes of a projective 3-space always share a
 line, so, as in `pencil_realization_theorem_witness`, the condition first binds at the centre, of
 degree three. The star is simple, so the theorem's second conjunct gives it a pencil realization at
 the deficiency rank whose normals at the two ends of each edge are linearly independent. -/
-theorem graded_pencil_conditioned_pair_witness :
+theorem graded_pencil_claims_witness :
     HasGradedDistinctPencilRealization ℝ 3 4
       (Graph.OfSimpleGraph (SimpleGraph.starGraph (0 : Fin 4))) :=
-  (Graph.graded_pencil_conditioned_pair (K := ℝ) (m := 2) (by norm_num) ⟨0, by simp⟩).2.1
+  (Graph.graded_pencil_claims (K := ℝ) (m := 2) (by norm_num) ⟨0, by simp⟩).2.1
     (ofSimpleGraph_simple _)
 
 /-- The double edge has no pencil hub: each body has degree two. -/
@@ -672,11 +672,11 @@ private theorem banana_single_pencilNondegFeasible :
   exact h2.mono hle fun v _ hhub => absurd hhub (banana_pair_not_pencilHub v)
 
 /-- **The generic conjunct of the pencil realization theorem in every dimension, at `K₂` in
-dimension four**: `Graph.graded_pencil_conditioned_pair` at `m = 2`, third conjunct, at the single
+dimension four**: `Graph.graded_pencil_claims` at `m = 2`, third conjunct, at the single
 edge on two bodies, with its simplicity and feasibility hypotheses discharged. -/
-theorem graded_pencil_conditioned_pair_generic_witness :
-    HasGradedGenericPencilRealization ℝ 3 4 (Graph.banana (0 : Fin 2) 1 ({0} : Set (Fin 2))) :=
-  (Graph.graded_pencil_conditioned_pair (K := ℝ) (m := 2) (by norm_num) ⟨0, by simp⟩).2.2
+theorem graded_pencil_claims_generic_witness :
+    HasGradedNondegPencilRealization ℝ 3 4 (Graph.banana (0 : Fin 2) 1 ({0} : Set (Fin 2))) :=
+  (Graph.graded_pencil_claims (K := ℝ) (m := 2) (by norm_num) ⟨0, by simp⟩).2.2
     banana_single_simple
     ((gradedPencilNondegFeasible_iff (by norm_num) _).2 banana_single_pencilNondegFeasible)
 
@@ -684,7 +684,7 @@ end
 
 /-! ### The good-ear arm of the generic conjunct, at `K_{2,3}`
 
-The generic conjunct of `Graph.graded_pencil_conditioned_pair` asks a simple,
+The generic conjunct of `Graph.graded_pencil_claims` asks a simple,
 nondegeneracy-feasible graph; `K₂` above meets both hypotheses. Its induction
 (`hasNondegLiftRank_of_simple`) has an arm at a good ear (`Graph.IsPencilGoodEar`), whose condition
 comes from `holdsGenerally_earFree`, at a simple, nondegeneracy-feasible graph with a good ear. The

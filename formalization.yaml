@@ -293,18 +293,18 @@ status:
     it: every multigraph with at least one body has a pencil realization at the deficiency rank, one
     whose normals are linearly independent at adjacent bodies when it is simple, and a nondegenerate
     one at that rank when it is simple and has a nondegenerate pencil realization
-    (Graph.graded_pencil_conditioned_pair; the question appears to be new). It formalizes the
+    (Graph.graded_pencil_claims; the question appears to be new). It formalizes the
     project's own informal proof, written first in a new blueprint chapter and independently
     checked: the d = 3 induction run in every dimension with d - 2 heights
     (Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade), phase 39's reduction in
     every dimension (Graph.graded_pencil_realization_theorem, the first two claims), and the
     nondegenerate claim by lifting nondegenerate three-dimensional pencil realizations to dimension
-    d (CombinatorialRigidity.Molecular.hasGradedGenericPencilRealization_of_simple). Phase 43 (closed
+    d (CombinatorialRigidity.Molecular.hasGradedNondegPencilRealization_of_simple). Phase 43 (closed
     2026-11-08) made the proof of the pencil realization theorem simpler, with no main result's
     statement changed. It took the three-dimensional theorem from the argument in every dimension:
     the nondegenerate claim from that lifting argument (the case d = 3 of
     CombinatorialRigidity.Molecular.hasNondegLiftRank_of_simple), then the whole theorem as the case
-    d = 3 of Graph.graded_pencil_conditioned_pair, deleting the three-dimensional arguments they
+    d = 3 of Graph.graded_pencil_claims, deleting the three-dimensional arguments they
     replace, so that the reduction is proved once, in every dimension; a remark keeps the old
     three-dimensional route. It restated the reduction on five structural cases
     (Graph.pencil_reduction: a loop, at most two bodies, a cut edge, parallel edges, and a simple
@@ -617,30 +617,30 @@ status:
       satisfies the conditioned pencil pair at n = 3 - a hinge-coplanar realization in which each
       body's hinges also pass through a common point of its panel, attaining rank D(|V|-1) - def(G~),
       with the points of adjacent bodies distinct when the multigraph is simple, and a nondegenerate
-      one at that rank when it also has a nondegenerate pencil realization. It is pencilPair_of_nonempty
+      one at that rank when it also has a nondegenerate pencil realization. It is pencilClaims_of_nonempty
       at a spanning multigraph, which has a body; since phase 43 that is the case d = 3 of the theorem
-      in every dimension, Graph.graded_pencil_conditioned_pair.
+      in every dimension, Graph.graded_pencil_claims.
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
     literature_dependencies: []
 
-  - declaration: "CombinatorialRigidity.Molecular.pencilPair_of_nonempty"
+  - declaration: "CombinatorialRigidity.Molecular.pencilClaims_of_nonempty"
     file: "CombinatorialRigidity/Molecular/Molecule/Pencil/MainComponent/Statements.lean"
     description: >-
       The pencil realization theorem in its general form (phase 40): over any infinite field, every
       multigraph with at least one body, spanning or not, satisfies the conditioned pencil pair at
       n = 3. Since phase 43 it is the case d = 3 (Lean's m = 1) of
-      Graph.graded_pencil_conditioned_pair, through the four d = 3 bridges
+      Graph.graded_pencil_claims, through the four d = 3 bridges
       (hasGradedPencilRealization_two_iff, hasGradedDistinctPencilRealization_two_iff,
-      gradedPencilNondegFeasible_two_iff, hasGradedGenericPencilRealization_two_iff).
+      gradedPencilNondegFeasible_two_iff, hasGradedNondegPencilRealization_two_iff).
       pencil_realization_theorem is a corollary.
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: ""
     literature_dependencies: []
 
-  - declaration: "Graph.graded_pencil_conditioned_pair"
+  - declaration: "Graph.graded_pencil_claims"
     file: "CombinatorialRigidity/Molecular/Molecule/Pencil/Grade/Generic.lean"
     description: >-
       The pencil realization theorem in every dimension (phase 42; posed and proved by this project,
@@ -651,12 +651,12 @@ status:
       D = (d+1 choose 2); one whose normals at the two ends of each edge are linearly independent
       when the multigraph is simple; and a nondegenerate one at that rank when it is simple and has
       a nondegenerate pencil realization. Lean's m is d - 2 >= 1. At d = 3 the three claims are
-      pencilPair_of_nonempty's, which is proved so (phase 43). The route has no row of its own: the coverage
+      pencilClaims_of_nonempty's, which is proved so (phase 43). The route has no row of its own: the coverage
       Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade (phase 42j: at every simple connected graph of minimum degree
       at least two, a general picture with general heights attains the deficiency rank in dimension
       d), phase 39's reduction in every dimension, Graph.graded_pencil_realization_theorem (phase
       42k; the first two claims), and the generic theorem
-      CombinatorialRigidity.Molecular.hasGradedGenericPencilRealization_of_simple (phases 42l-42m;
+      CombinatorialRigidity.Molecular.hasGradedNondegPencilRealization_of_simple (phases 42l-42m;
       the third).
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -964,13 +964,13 @@ alignment:
         realizations (KT Lemma 5.3) are expressible; parallel edges and loops admitted (phase 35).
 
     - source: "The pencil realization theorem (posed and proved by this project, 2026; no literature source found)"
-      lean: "CombinatorialRigidity.Molecular.pencil_realization_theorem, CombinatorialRigidity.Molecular.pencilPair_of_nonempty"
+      lean: "CombinatorialRigidity.Molecular.pencil_realization_theorem, CombinatorialRigidity.Molecular.pencilClaims_of_nonempty"
       module: "CombinatorialRigidity/Molecular/Molecule/Pencil/MainComponent/Statements.lean"
       status: "proved"
       note: >-
-        The conclusion is CombinatorialRigidity.Molecular.PencilPair K 3 G, over any infinite
+        The conclusion is CombinatorialRigidity.Molecular.PencilClaims K 3 G, over any infinite
         field: for every spanning multigraph (pencil_realization_theorem), and for every multigraph with at
-        least one body (pencilPair_of_nonempty). Since phase 43 the route is the case d = 3 of the
+        least one body (pencilClaims_of_nonempty). Since phase 43 the route is the case d = 3 of the
         theorem in every dimension (the entry below), through the four d = 3 bridges named there;
         its non-simple bare case is Katoh-Tanigawa Lemma 6.2's parallel-edge contraction, without
         minimality (CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_not_simple).
@@ -978,7 +978,7 @@ alignment:
         through the coverage in every dimension, which embeds dimension three.
 
     - source: "The pencil realization theorem in every dimension (posed and proved by this project, 2026; no literature source found)"
-      lean: "Graph.graded_pencil_conditioned_pair"
+      lean: "Graph.graded_pencil_claims"
       module: "CombinatorialRigidity/Molecular/Molecule/Pencil/Grade/Generic.lean"
       status: "proved"
       note: >-
@@ -988,15 +988,15 @@ alignment:
         adjacent-distinct one when it is simple
         (CombinatorialRigidity.Molecular.HasGradedDistinctPencilRealization), and a generic one
         when it is simple and nondegeneracy-feasible
-        (CombinatorialRigidity.Molecular.HasGradedGenericPencilRealization). At d = 3 these are
-        the three conjuncts of CombinatorialRigidity.Molecular.PencilPair K 3 G, through
+        (CombinatorialRigidity.Molecular.HasGradedNondegPencilRealization). At d = 3 these are
+        the three conjuncts of CombinatorialRigidity.Molecular.PencilClaims K 3 G, through
         CombinatorialRigidity.Molecular.hasGradedPencilRealization_two_iff,
         CombinatorialRigidity.Molecular.hasGradedDistinctPencilRealization_two_iff,
         CombinatorialRigidity.Molecular.gradedPencilNondegFeasible_two_iff and
-        CombinatorialRigidity.Molecular.hasGradedGenericPencilRealization_two_iff. The route: the coverage
+        CombinatorialRigidity.Molecular.hasGradedNondegPencilRealization_two_iff. The route: the coverage
         Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade (phase 42j), phase 39's reduction in every dimension
         Graph.graded_pencil_realization_theorem (phase 42k; the first two conjuncts), and the
-        generic theorem CombinatorialRigidity.Molecular.hasGradedGenericPencilRealization_of_simple
+        generic theorem CombinatorialRigidity.Molecular.hasGradedNondegPencilRealization_of_simple
         (phases 42l-42m; the third).
 
 # acknowledgements - optional credits for libraries, tools, discussions, etc.

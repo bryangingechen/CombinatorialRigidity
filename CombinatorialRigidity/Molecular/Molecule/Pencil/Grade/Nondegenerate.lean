@@ -18,13 +18,13 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Embedding
 of the closed neighbourhood of a body that is not a hub are, and the subspaces of at least two
 members of a closed hub-neighbourhood meet in dimension at most `4 - |S|`. The multigraph is
 *nondegeneracy-feasible* (`GradedPencilNondegFeasible`) when it has one, and has a *generic* one
-(`HasGradedGenericPencilRealization`) when the rows of one span the deficiency rank.
+(`HasGradedNondegPencilRealization`) when the rows of one span the deficiency rank.
 
 In dimension three, with `Π_v = n_v^⊥`, the conditions are those of `IsNondegPencilRealization` on
 the polarity's image (`isNondegPencilPlaneRealization_two_iff`, through
 `finrank_iInf_dotPerp_add_card_le_iff` and `pencilNondegConditions_dotPerp_iff`), so the two
 feasibilities and the two generic realizations agree (`gradedPencilNondegFeasible_two_iff`,
-`hasGradedGenericPencilRealization_two_iff`).
+`hasGradedNondegPencilRealization_two_iff`).
 
 The conditions pull back along a linear map injective on the subspaces
 (`PencilNondegConditions.of_map`) and are kept by an injective one (`PencilNondegConditions.map`),
@@ -66,7 +66,7 @@ def GradedPencilNondegFeasible (K : Type*) [Field K] (k : ℕ) (G : Graph α β)
     (plane : α → Submodule K (Fin (k + 2) → K)), IsNondegPencilPlaneRealization G F normal plane
 
 /-- **A generic pencil realization in dimension `k + 1`** (`def:pencil-d-nondegenerate`). -/
-def HasGradedGenericPencilRealization (K : Type*) [Field K] (k n : ℕ) (G : Graph α β) : Prop :=
+def HasGradedNondegPencilRealization (K : Type*) [Field K] (k n : ℕ) (G : Graph α β) : Prop :=
   ∃ (F : BodyHingeFramework K k α β) (normal : α → Fin (k + 2) → K)
     (plane : α → Submodule K (Fin (k + 2) → K)),
     IsNondegPencilPlaneRealization G F normal plane ∧
@@ -212,8 +212,8 @@ theorem gradedPencilNondegFeasible_two_iff (G : Graph α β) :
 
 /-- **A generic pencil realization in dimension three** (`lem:pencil-d-nondegenerate-three`): the
 two definitions ask for the same rank. -/
-theorem hasGradedGenericPencilRealization_two_iff (n : ℕ) (G : Graph α β) :
-    HasGradedGenericPencilRealization K 2 n G ↔ HasGenericPencilRealization K n G := by
+theorem hasGradedNondegPencilRealization_two_iff (n : ℕ) (G : Graph α β) :
+    HasGradedNondegPencilRealization K 2 n G ↔ HasNondegPencilRealization K n G := by
   constructor
   · rintro ⟨F, b, plane, ⟨hreal, hcond⟩, hrank⟩
     obtain ⟨nv, hn⟩ := hreal.exists_dotPerp

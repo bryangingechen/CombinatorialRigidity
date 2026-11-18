@@ -4849,7 +4849,7 @@ dimension three (\cref{lem:pencil-d-nondegenerate-feasible}).
   \lean{CombinatorialRigidity.Molecular.PencilNondegConditions,
         CombinatorialRigidity.Molecular.IsNondegPencilPlaneRealization,
         CombinatorialRigidity.Molecular.GradedPencilNondegFeasible,
-        CombinatorialRigidity.Molecular.HasGradedGenericPencilRealization}
+        CombinatorialRigidity.Molecular.HasGradedNondegPencilRealization}
   \leanok
   \uses{def:pencil-d-realization, def:pencil-nondegenerate,
         def:pencil-d-rank-hypothesis}
@@ -4912,7 +4912,7 @@ which is a condition on the minors of that size.
         CombinatorialRigidity.Molecular.pencilNondegConditions_dotPerp_iff,
         CombinatorialRigidity.Molecular.isNondegPencilPlaneRealization_two_iff,
         CombinatorialRigidity.Molecular.gradedPencilNondegFeasible_two_iff,
-        CombinatorialRigidity.Molecular.hasGradedGenericPencilRealization_two_iff}
+        CombinatorialRigidity.Molecular.hasGradedNondegPencilRealization_two_iff}
   \leanok
   \uses{def:pencil-d-nondegenerate, def:pencil-nondegenerate,
         def:pencil-generic-motive, lem:pencil-d-agrees-three}
@@ -5444,7 +5444,7 @@ $\mathrm{Aff}(q) + K z^1$.
 \begin{definition}[The general lift attains]
   \label{def:pencil-d-lift-attains}
   \lean{CombinatorialRigidity.Molecular.HasNondegLiftRank,
-  CombinatorialRigidity.Molecular.HasNondegLiftRank.hasGradedGenericPencilRealization}
+  CombinatorialRigidity.Molecular.HasNondegLiftRank.hasGradedNondegPencilRealization}
   \leanok
   \uses{def:pencil-d-lift, def:D-deficiency, lem:pencil-d-lift-realization, lem:pencil-d-point-configuration}
   Let $d \ge 3$ and let $G$ be nondegeneracy-feasible
@@ -6652,7 +6652,7 @@ So its subspace can be chosen after the points of $X$
 % assembly; the coverage (A) is thm:pencil-d-coverage, of which it is a special case.
 \begin{theorem}[The generic conjunct, in every dimension]
   \label{thm:pencil-d-generic}
-  \lean{CombinatorialRigidity.Molecular.hasGradedGenericPencilRealization_of_simple,
+  \lean{CombinatorialRigidity.Molecular.hasGradedNondegPencilRealization_of_simple,
   CombinatorialRigidity.Molecular.hasNondegLiftRank_of_simple}
   \leanok
   \uses{def:pencil-d-nondegenerate}
@@ -6734,7 +6734,7 @@ So its subspace can be chosen after the points of $X$
 % thm:pencil-d-realization-theorem.
 \begin{corollary}[The conditioned pair, in every dimension]
   \label{cor:pencil-d-conditioned-pair}
-  \lean{Graph.graded_pencil_conditioned_pair}
+  \lean{Graph.graded_pencil_claims}
   \leanok
   \uses{def:pencil-d-rank-hypothesis, def:pencil-d-distinct-motive,
         def:pencil-d-nondegenerate}

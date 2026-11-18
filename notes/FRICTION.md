@@ -637,7 +637,7 @@ to be re-derived by re-reading entries later.
 
 ### [open] The dependency's `Graph.OfSimpleGraph` has no `Simple` instance
 - **Where it bit:** RECONCILE round 3, task 23: `pencil_realization_theorem_witness` and
-  `pencilPair_of_nonempty_witness` (`Nonvacuity.lean`) need `(Graph.OfSimpleGraph H).Simple` for
+  `pencilClaims_of_nonempty_witness` (`Nonvacuity.lean`) need `(Graph.OfSimpleGraph H).Simple` for
   the star `SimpleGraph.starGraph 0`; neither the `Matroid` dependency nor the project has it.
   CLEANUP-42 round 4, task 7: `k23_degree` (same file), for `Graph.degree_eq_ncard_adj`.
 - **Friction:** a private two-field proof (`ofSimpleGraph_simple`: a loop is `H.irrefl`, two links
@@ -1000,7 +1000,7 @@ to be re-derived by re-reading entries later.
   1. **Drop the binder, open the proof with `classical`** (a term proof becomes `by classical exact …`). Rebuild the callers too: they simply stop passing the instance. In-tree precedent: `PanelHingeFramework.rankHypothesis_of_theorem_55_gen_of_card_lt` (`Theorem55.lean`, since Phase 41b; renamed in 41d) calls `rankHypothesis_genuine_of_theorem_55_gen_of_supply`, which takes `[DecidableEq β]`, with `classical` and no binder.
   2. **Only if that fails for a stated reason** (a step computes with the specific instance — `decide`, a computational `rfl` — or a callee froze an instance in a definition body that a later `rw` must match, TACTICS-QUIRKS § 66): keep the binder, suppress with `set_option linter.unusedDecidableInType false in` (before the docstring, TACTICS-QUIRKS § 51), and write that precise reason in the comment.
   3. **When the signature is pinned or a headline and the round may not change it** (Phase 40-cleanup's hygiene-only rule): suppress as in 2, with a comment saying the binder is type-unused, which callee it is threaded to, and that the fix is deferred as a candidate. Never call it a false positive. A callee to which such a headline passes its binder and nothing else keeps its own too: dropping it leaves the headline's binder unused for `lake lint`'s `unusedArguments`, which reads the proof term (RECONCILE round 3: `theorem_55_6_multigraph_gen`, below `molecular_conjecture_multigraph`; witness `scratch/reconcile-lean/t3810/Cascade.lean`, gitignored).
-- **Calibration history.** W3-L6a's binder was threaded only to callees that each take their own `[DecidableEq β]` (`contract_matroidMG_deficiency_eq`, `matroidMG_rigidContract_eq_contract`, `Graph.rank_add_deficiency_eq`); the proof had no `classical`. Deleting the binder, which had just worked in the sibling W3-L2a commit, broke those call sites, so the entry was filed as a false positive distinct from W3-L1/W3-L2's "`classical`-shadowing" one (`notes/Phase39.md`), with a delete-and-rebuild check as its fix. Both readings are superseded by the linter's docstring, which checks the type only. RECONCILE round 3 removed that suppression and comment. W5-L6a-safe-exists applied the `classical` fix (`exists_adjacent_degree_two_pair_of_{edgeBound,noRigid_of_deficiency_pos}`, generalized off `IsMinimalKDof`, whose type had carried the instance through `matroidMG`); both closed warning-clean. Phase 40-cleanup task 2 repeated the W3-L6a reading at seven pencil sites and restored all seven silencers as false positives. The follow-up applied the fix at the one unpinned site (`pencilPair_of_splitOff_of_habitat`, `Escape.lean`, both since deleted; its proof already opened with `classical`). The six pinned or headline sites kept the option under rule 3 as `40-simplify` candidates (`notes/Phase40-cleanup.md`); round 4 removed all six at the PI's Stop-2 sanction, by `a2`'s drops and `1a`'s retirements (the last in 10r, `654bae8a`), so the pencil tree has no suppression left.
+- **Calibration history.** W3-L6a's binder was threaded only to callees that each take their own `[DecidableEq β]` (`contract_matroidMG_deficiency_eq`, `matroidMG_rigidContract_eq_contract`, `Graph.rank_add_deficiency_eq`); the proof had no `classical`. Deleting the binder, which had just worked in the sibling W3-L2a commit, broke those call sites, so the entry was filed as a false positive distinct from W3-L1/W3-L2's "`classical`-shadowing" one (`notes/Phase39.md`), with a delete-and-rebuild check as its fix. Both readings are superseded by the linter's docstring, which checks the type only. RECONCILE round 3 removed that suppression and comment. W5-L6a-safe-exists applied the `classical` fix (`exists_adjacent_degree_two_pair_of_{edgeBound,noRigid_of_deficiency_pos}`, generalized off `IsMinimalKDof`, whose type had carried the instance through `matroidMG`); both closed warning-clean. Phase 40-cleanup task 2 repeated the W3-L6a reading at seven pencil sites and restored all seven silencers as false positives. The follow-up applied the fix at the one unpinned site (`pencilClaims_of_splitOff_of_habitat`, `Escape.lean`, both since deleted; its proof already opened with `classical`). The six pinned or headline sites kept the option under rule 3 as `40-simplify` candidates (`notes/Phase40-cleanup.md`); round 4 removed all six at the PI's Stop-2 sanction, by `a2`'s drops and `1a`'s retirements (the last in 10r, `654bae8a`), so the pencil tree has no suppression left.
 - **Status:** idiom. RECONCILE round 3 applied rule 1 at the sites outside the main results (`Contraction.lean`, `Deficiency.lean`, `Operations.lean`, `ForestSurgery/Reduction.lean`, `Theorem56.lean`, `Modelling.lean`, two in `Theorem55.lean`) and dropped four `Theorem55.lean` suppressions whose types use the binder. Four remain, all rule 3 (`grep -rn 'unusedDecidableInType false'`): three main results whose statements wait for their restatement, and `theorem_55_6_multigraph_gen` below one of them. **Lifted to:** `TACTICS-QUIRKS.md` § 115.
 
 ### [idiom] To turn a product `extensor a * extensor b` into `extensor (Fin.append a b)`, rewrite `← join_def` then `join_extensor` — not `← join_extensor` (which hunts for an absent `Fin.append`)
@@ -1027,7 +1027,7 @@ to be re-derived by re-reading entries later.
 
 ### [idiom] Proving a small explicit family of grade-`2` wedge extensors is linearly independent: join each with its complementary basis pair (a "detector" functional), not a hand-rolled exterior-power coordinate readout
 - **Where it bit:** Phase 39 (PENCIL) W5-L7c-3 (`Molecule/Pencil/Base.lean`,
-  `pencilPair_of_habitat_ncard_eq_three`): the triangle witness's three cycle-edge support
+  `pencilClaims_of_habitat_ncard_eq_three`): the triangle witness's three cycle-edge support
   extensors `extensor ![p0,p1], extensor ![p1,p2], extensor ![p2,p0]` (three of the four `K⁴`
   standard basis vectors, wedged pairwise) must be `LinearIndependent K` as a `Fin 3`-family —
   `theorem_55_cycle`'s `hgen` hypothesis — before any of the rest of the realization (rank via
@@ -1056,7 +1056,7 @@ to be re-derived by re-reading entries later.
   4 wedges, each detected by joining with its own complementary pair of the remaining two basis
   vectors — and for any future small-explicit-witness realization needing hinge independence).
   Both sites are gone: L7c-4 retired in 10i (40-simplify), and the triangle
-  (`pencilPair_of_simple_ncard_eq_three`, `linearIndependent_pointJoin_triangle`) in Phase 43b. For
+  (`pencilClaims_of_simple_ncard_eq_three`, `linearIndependent_pointJoin_triangle`) in Phase 43b. For
   joins of independent points, reach for `linearIndependent_pointJoin_tetra` and its corollaries
   first; the detector is for wedges no such lemma covers.
 
@@ -1100,7 +1100,7 @@ to be re-derived by re-reading entries later.
 - **Recurred:** Phase 39 W5-L6b-ii (`Molecule/Pencil/WitnessGeneral.lean`, `exists_coord_linearIndepOn_pencilChartPoint_perBody`), the non-hub case-split `(N(G, v)).ncard = 0 ∨ = 1 ∨ = 2` from `hNcard : (N(G, v)).ncard ≤ 2` (`hNcard` extracted via `Set.encard_le_coe_iff_finite_ncard_le` off the `eDegree` chain). Same signature: `omega`'s counterexample allowed the `ncard` atom `≥ 3`, ignoring `hNcard` — because the `encard`-chain `N(G, v)` is a distinct-but-defeq elaboration from the freshly-written goal `N(G, v)`. Worked around by *not* re-deriving the equality with `omega`: split with `Nat.lt_or_ge (N(G, v)).ncard 1`/`… 2` (fresh `<`-hyps about the *goal's* term, which `omega` does read) and close the last leg with `le_antisymm hNcard h'` (term-mode, defeq-bridged), no `omega` on `hNcard`.
 
 ### [idiom] `Module.finrank K (A ⊓ B)` for two `Submodule`-typed terms fails with a baffling `Min (Type u_1)` instance error unless the `⊓`-expression carries an explicit `Submodule K M` ascription
-- **Where it bit:** Phase 39 (PENCIL) W5-L5, L5-cut-iv sub-case 3 (`Molecular/Molecule/Pencil/Pair2.lean`, `hasGenericPencilRealization_of_isNondegPencilRealization_induce_pendant`; that body is now the pendant glue `…_induce_pendant_of_hubLI`, the producer itself deleted in 40-simplify 10m), stating `have h2dim : 2 ≤ Module.finrank K (ker₁ (point₁ u_c) ⊓ ker₁ point_vc) := le_finrank_toDualPerp_inf …` where `ker₁ : (Fin 4 → K) → Submodule K (Fin 4 → K)` is a local `set`-bound abbreviation (mirroring the already-landed `exists_reposition_cross_incidences_avoiding`, `Arms.lean`).
+- **Where it bit:** Phase 39 (PENCIL) W5-L5, L5-cut-iv sub-case 3 (`Molecular/Molecule/Pencil/Pair2.lean`, `hasNondegPencilRealization_of_isNondegPencilRealization_induce_pendant`; that body is now the pendant glue `…_induce_pendant_of_hubLI`, the producer itself deleted in 40-simplify 10m), stating `have h2dim : 2 ≤ Module.finrank K (ker₁ (point₁ u_c) ⊓ ker₁ point_vc) := le_finrank_toDualPerp_inf …` where `ker₁ : (Fin 4 → K) → Submodule K (Fin 4 → K)` is a local `set`-bound abbreviation (mirroring the already-landed `exists_reposition_cross_incidences_avoiding`, `Arms.lean`).
 - **Friction:** `lake build` reported `failed to synthesize instance of type class Min (Type u_1)` pointing at the `Module.finrank K (…)` call itself — nothing about `Submodule` or `Inf` in the message, and the two operands elaborate fine individually (`ker₁ (point₁ u_c)`, `ker₁ point_vc` both check as `Submodule K (Fin 4 → K)` on their own). Without the ascription, Lean apparently tries to elaborate `⊓` before committing `Module.finrank`'s second (`Type*`) argument to the `↥`-coerced `Submodule` reading, and falls back to a generic `Min`/`Inf` search over `Type u_1` itself. The already-landed sibling `le_finrank_toDualPerp_inf`'s own statement (`Arms.lean`) already carries the fix but the reason was never written down, so it looked like ordinary boilerplate rather than a load-bearing annotation — easy to drop when writing a new call site from scratch.
 - **Fix:** wrap the `⊓`-expression in an explicit type ascription before passing it to `Module.finrank`: `Module.finrank K ((ker₁ (point₁ u_c) ⊓ ker₁ point_vc : Submodule K (Fin 4 → K)))`. General: whenever `Module.finrank K X` (or any `Type*`-expecting `Submodule`-coercion site) takes a *compound* `⊓`/`⊔`-combined submodule expression rather than a single named term, ascribe the compound expression's `Submodule K M` type explicitly — don't rely on the individual operands' pinned types to propagate through the lattice operator.
 - **Recurred:** Phase 39 item-6 Layer B4 (`RigidityMatrix/Bricks.lean`, `weldedRank_eq`, 2026-09-17) — this time on a `have` *restating* mathlib's `Submodule.finrank_sup_add_finrank_inf_eq` for the pair `span F.rigidityRows`, `span (jointRows ⊥ u v)`. A bare `↥` on the compound is the shorter fix and works identically: `Module.finrank K ↥(A ⊓ B)`. (Mathlib's own statement carries the coercion for exactly this reason — a restatement must too.) Same proof also needed `Nat.sub_zero` chained into `rw [finrank_span_jointRows huv, finrank_bot]`: `rw`'s trailing `rfl` does not reduce `screwDim k - 0`.
@@ -3180,13 +3180,13 @@ to be re-derived by re-reading entries later.
 - **Status:** idiom.
 
 ### [idiom] A small witness's per-vertex facts, hand-rolled where one global fact restricts
-- **Where it bit:** 40-cleanup task 24 (C1), `pencilPair_of_habitat_ncard_eq_three` (`Pencil/Base.lean`). The proof bounded each of its three degrees by an incidence subset and `Set.ncard_pair` (45 lines). It computed each closed neighbourhood exactly (23 lines), only to restrict the three-point independence to it. It also proved the standard basis independent by `Fintype.linearIndependent_iff` and `congr_fun`.
+- **Where it bit:** 40-cleanup task 24 (C1), `pencilClaims_of_habitat_ncard_eq_three` (`Pencil/Base.lean`). The proof bounded each of its three degrees by an incidence subset and `Set.ncard_pair` (45 lines). It computed each closed neighbourhood exactly (23 lines), only to restrict the three-point independence to it. It also proved the standard basis independent by `Fintype.linearIndependent_iff` and `congr_fun`.
 - **Resolution:** `Graph.degree_le_ncard` (Matroid package: `[G.Simple] [G.Finite]`, `degree + 1 ≤ V(G).ncard`; `G.Finite` from `Graph.finite_of_vertexSet_finite`). `LinearIndepOn.mono` with `Graph.closedNbhd_subset_vertexSet`, since the independence holds on all of `V(G)`. `Pi.linearIndependent_single_one` with `convert … using 1; funext i; fin_cases i <;> rfl`, then `.ne_zero i`, `.comp ![i, j] (by decide)`, and `linearIndepOn_range_iff` to carry it to the point map. Heartbeats went from 72 044 to 60 555. Also: `fun w hw ⟨-, h⟩ => …` is a parse error. The `-` clear pattern is `rintro`/`rcases` syntax; write `⟨_, h⟩`.
 - **Status:** idiom. `_four` has the same shapes but feeds neither headline, so it was left for round 4 (`notes/Phase40-cleanup.md` *Candidates*).
 
 ### [idiom] A set equality proved by `ext` where the consumer is `LinearIndepOn.mono` (second instance)
 - **Where it bit:** Phase 40-simplify 10l, `Pair2.lean`'s pendant producers
-  (`hasGenericPencilRealization_of_isNondegPencilRealization_induce_pendant` and `_deg3`, both
+  (`hasNondegPencilRealization_of_isNondegPencilRealization_induce_pendant` and `_deg3`, both
   deleted in 10m), and the task-6 spike 10l transcribed. Each transferred conjunct 3 by proving
   `G.closedHubNbhd v = (G.induce V₁).closedHubNbhd v` both ways, then rewriting.
 - **Resolution:** the forward inclusion and `(hnd₁.2.2.1 v hv).mono` halve each transfer, and
@@ -3196,8 +3196,8 @@ to be re-derived by re-reading entries later.
 - **Status:** idiom. **Lifted to:** `TACTICS-GOLF.md` § 28.
 
 ### [idiom] A set family on `V₁` written with `if v ∈ V₁ then … else ∅`, and a singleton unpacked from `ncard = 1` by hand
-- **Where it bit:** Phase 40-simplify 10m, `Pair2.lean`'s `hasGenericPencilRealization_pendant_of_IH`
-  and `pencilPair_of_not_twoEdgeConnected`, transcribing task 7's spike. The spike indexed T3's sets
+- **Where it bit:** Phase 40-simplify 10m, `Pair2.lean`'s `hasNondegPencilRealization_pendant_of_IH`
+  and `pencilClaims_of_not_twoEdgeConnected`, transcribing task 7's spike. The spike indexed T3's sets
   by `α`, `S v := if v ∈ V₁ then G.closedHubNbhd v else ∅`, so each of T3's three set hypotheses
   needed a `split_ifs` with an empty-set branch; and each pendant branch turned `V₂.ncard = 1`,
   `v_c ∈ V₂` into `V₂ = {v_c}` through `Set.ncard_eq_one`, an `obtain` and two rewrites.
@@ -5636,7 +5636,7 @@ limitations. Worth a once-over so future agents don't re-litigate.
 
 ### [idiom] `(LinearIndepOn.singleton hne).mono hsub` can't infer the singleton's index from the hypothesis alone — supply `(i := …)` explicitly
 - **Where it bit:** Phase 39 (PENCIL) W5-L5 (`Molecular/Molecule/Pencil/Pair.lean`,
-  `pencilPair_of_ncard_le_two`'s edgeless branch), discharging `IsNondegPencilRealization`'s
+  `pencilClaims_of_ncard_le_two`'s edgeless branch), discharging `IsNondegPencilRealization`'s
   third/fourth conjuncts (`LinearIndepOn K normal (G.closedHubNbhd v)` /
   `... point (G.closedNbhd v)`) via `closedHubNbhd v ⊆ {v}` and a constant `normal`/`point`.
 - **Friction:** `refine (LinearIndepOn.singleton hn₀_ne).mono ?_` (goal `LinearIndepOn K normal
@@ -5666,7 +5666,7 @@ limitations. Worth a once-over so future agents don't re-litigate.
 
 ### [idiom] A design-doc-pinned signature used `[Nonempty α]`, but its hypothesis's *type* invoked `Graph.endsOf` (needs `[Inhabited α]`) — plus a second `Field ?m` stuck instance from an un-ascribed `obtain`
 - **Where it bit:** Phase 39 (PENCIL) W5-L7b, `Molecular/Molecule/Pencil/Escape.lean`,
-  `hasGenericPencilRealization_of_independent_pencilRow_target`. The route-recon pin in
+  `hasNondegPencilRealization_of_independent_pencilRow_target`. The route-recon pin in
   `notes/Phase39-design.md` gave `hEsc`'s existential type as `… LinearIndependent K (fun i : s =>
   pencilRow hubSel G.endsOf q i)` under `[Nonempty α]`.
 - **Friction:** `lake build` failed *"failed to synthesize instance of type class `Inhabited α`"*

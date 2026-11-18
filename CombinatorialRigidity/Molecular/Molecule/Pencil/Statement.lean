@@ -108,7 +108,7 @@ def HasPencilRealization (K : Type*) [Field K] (n : ℕ) (G : Graph α β) : Pro
 /-- **An adjacent-distinct pencil realization** (`def:pencil-distinct-motive`): a pencil realization
 at the deficiency rank (`HasPencilRealization`) whose points at the two ends of every link are
 linearly independent, which is the condition of `IsNondegPencilRealization` (`Motive.lean`) on links
-and no other. So a generic pencil realization (`HasGenericPencilRealization`) is adjacent-distinct,
+and no other. So a generic pencil realization (`HasNondegPencilRealization`) is adjacent-distinct,
 and an adjacent-distinct one is at the deficiency rank (the remark after
 `def:pencil-distinct-motive`).
 
@@ -117,7 +117,7 @@ The condition is not one of `HasPencilPanelRealization`, for the two reasons the
 (`lem:pencil-self-dual`). And two bodies joined by two edges have no pencil realization at the
 deficiency rank with independent points: both hinges are then the line through the two points, and
 the rows span at most `screwDim 2 - 1` dimensions (the base case, `lem:pencil-d-base-case`, puts
-both bodies at one point). `PencilPair` (`Motive.lean`) asks for an adjacent-distinct realization
+both bodies at one point). `PencilClaims` (`Motive.lean`) asks for an adjacent-distinct realization
 only of a simple multigraph. -/
 def HasDistinctPencilRealization (K : Type*) [Field K] (n : ℕ) (G : Graph α β) : Prop :=
   ∃ (F : BodyHingeFramework K 2 α β) (normal point : α → Fin 4 → K),

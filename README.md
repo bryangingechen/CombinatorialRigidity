@@ -46,7 +46,7 @@ of an atom's bonds and the point is the atom's centre.
 The question was posed and proved by this project in 2026 (phases 39–40);
 we know of no earlier statement of it. In Lean,
 `CombinatorialRigidity.Molecular.pencil_realization_theorem` states it for
-a multigraph on the whole body set, and `pencilPair_of_nonempty` for every
+a multigraph on the whole body set, and `pencilClaims_of_nonempty` for every
 multigraph with at least one body. The proof is outlined under *Project
 status* below, and given in full in the blueprint.
 
@@ -59,7 +59,7 @@ body has a pencil realization of rank `D(|V(G)| − 1) − def(G̃)`, where
 `D = (d+1)d/2`, the rank of a generic body-hinge realization of `G`. If `G`
 is simple, adjacent bodies can be given distinct panels, and if `G` has a
 nondegenerate pencil realization at all, it has one of that rank
-(`Graph.graded_pencil_conditioned_pair`). A pencil realization is in
+(`Graph.graded_pencil_claims`). A pencil realization is in
 particular a panel realization, so this strengthens Katoh and Tanigawa's
 rank form of the molecular conjecture in every dimension.
 

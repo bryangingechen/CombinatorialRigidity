@@ -590,7 +590,7 @@ unfold them. Consequences:
   though `foo` rewrites a `.degree` term nested inside `PencilHub`'s `And`
   — `rw` doesn't unfold the def to look inside. Destructure first
   (`obtain ⟨-, hdeg⟩ := hcon`), then `rw [foo] at hdeg` (Phase 39 W5-L5,
-  `hasGenericPencilRealization_of_cutEdges_eq_empty`).
+  `hasNondegPencilRealization_of_cutEdges_eq_empty`).
 
 If we ever decide to make any of these `abbrev`, the proofs would
 contract further. For now they stay `def` — see `DESIGN.md`

@@ -1,15 +1,14 @@
 # Phase 45b — GROUNDWORK: the rebuild's mechanical part (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the second sub-phase of Phase 45
-(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 1c,
-the third Lean rename. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
+(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 2,
+the labels. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
 
 ## Current state
 
-**Next concrete step: slice 1c (Lemma checklist), the rename of `HasGenericPencilRealization`,
-its graded form, `PencilPair` and `Graph.graded_pencil_conditioned_pair` by design doc §8.2's
-table.** Slices 1a and 1b have landed (the `HasLiftedRank` family and `HasNondegLiftRank`; then
-`SimpleConnectedTwoLeDegree`, `StepApplies`, `FewerBodies` and `IsMinLiftingPicture`). The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
+**Next concrete step: slice 2 (Lemma checklist), the labels: `pencil-x0-` → `pencil-lifted-` and the labels
+the table reads by meaning.** Slices 1a, 1b and 1c have landed (the three Lean renames; 1c: `HasNondegPencilRealization`,
+its graded form, `PencilClaims`, `Graph.graded_pencil_claims`). The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
 and **RESTRUCTURE**, the three chapters put in one order, is scoped with the PI at 45b's close
 from 45b's inventory. 45b has three packages: **A**, the coined names out of the Lean and the
 labels, by a table the PI approved at the open; **B**, the changes the PI agreed at 45a's close;
@@ -47,7 +46,7 @@ of A and B except by name.
 - [x] **1b.** `Graph.IsX0Graph` → `Graph.SimpleConnectedTwoLeDegree`, `Graph.X0Reduces` →
   `Graph.StepApplies`, `Graph.X0Below` → `Graph.FewerBodies`, `Graph.IsMainPicture` →
   `Graph.IsMinLiftingPicture`.
-- [ ] **1c.** `HasGenericPencilRealization` and its graded form → `HasNondeg…`; `PencilPair` →
+- [x] **1c.** `HasGenericPencilRealization` and its graded form → `HasNondeg…`; `PencilPair` →
   `PencilClaims`; `Graph.graded_pencil_conditioned_pair` → `Graph.graded_pencil_claims`, with
   the two witnesses of `Nonvacuity.lean` and any mention in `formalization.yaml`.
 - [ ] **2.** The labels: `pencil-x0-` → `pencil-lifted-` and the labels the table reads by
@@ -89,10 +88,7 @@ introductions (item 10) and the open mathematical questions of design doc §7 (i
 
 ## Hand-off / next phase
 
-**Next: slice 1c.** Rename `HasGenericPencilRealization` and its graded form, `PencilPair` and
-`Graph.graded_pencil_conditioned_pair` with their dependent names (design doc §8.2), the two
-witnesses of `Nonvacuity.lean` and any mention in `formalization.yaml`; build and run both
-blueprint gates. Mechanical, like 1a and 1b. After package A the order is 3a, 3b, 4, 5, 6, then 7 to 9.
+**Next: slice 2.** Rename the labels (`pencil-x0-` → `pencil-lifted-` and those the table reads by meaning) in the chapters, the Lean docstrings and the dictionary; run both blueprint gates and `scripts/check-docstring-labels.py`. Mechanical, like package A's slices. After slice 2 the order is 3a, 3b, 4, 5, 6, then 7 to 9.
 
 A session picking this up should know two things. The sub-phase has no red node at its open, so
 the red-node gate of the phase open had nothing to read; slice 5 mints the only new node. And
@@ -100,6 +96,8 @@ the red-node gate of the phase open had nothing to read; slice 5 mints the only 
 to run 45b.
 
 ## Decisions made during this phase
+
+- **Slice 1c: same follow / history split.** Five substring substitutions on eight `.lean` files, the three pencil chapters, `formalization.yaml`, the live `.md` surfaces and `notes/FRICTION.md`; two lines re-wrapped; checked by whitespace-free comparison. File names and labels unchanged (slice 2).
 
 - **Slice 1b: same follow / history split as 1a.** Eight substring substitutions, no other edit;
   lines past 100 columns re-wrapped with whitespace only (checked by comparing old and new files

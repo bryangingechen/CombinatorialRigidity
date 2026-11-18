@@ -14,18 +14,18 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Reduction
 `thm:pencil-d-generic` and `cor:pencil-d-conditioned-pair` of `blueprint/src/chapter/pencil-d.tex`,
 `sec:pencil-d-generic`, with the remark after `def:pencil-d-lift-attains`.
 
-* `HasNondegLiftRank.hasGradedGenericPencilRealization` (the remark): an attaining general lift is a
+* `HasNondegLiftRank.hasGradedNondegPencilRealization` (the remark): an attaining general lift is a
   generic realization in dimension `r + 3` (`IsNondegPencilPlaneRealization.lift`).
 * `hasNondegLiftRank_of_simple`: the general lift attains at every simple nondegeneracy-feasible
   graph with a body, by strong induction on the number of bodies, following the case split of the
   conditioned pair in dimension three, here on the general lift; at `r = 0` it gives the generic
-  conjunct of `thm:pencil-realization-theorem` (`pencilPair_of_nonempty`). The arms: at most two
+  conjunct of `thm:pencil-realization-theorem` (`pencilClaims_of_nonempty`). The arms: at most two
   bodies, a cut with no crossing edge, a cut edge or a pendant body (`Grade/LiftCutEdge.lean`,
   `Grade/LiftCases.lean`), a triangle, no rigid subgraph (`Grade/LiftNoRigid.lean`), and the good
   ear or pendant triangle of `Grade/GoodEar.lean`, whose ear arm gets its condition from
   `holdsGenerally_earFree` (`Grade/EarFree.lean`) at the selectors `hasNondegLiftRank_of_ear` is
-given. * `hasGradedGenericPencilRealization_of_simple` (`thm:pencil-d-generic`), and
-  `Graph.graded_pencil_conditioned_pair` (`cor:pencil-d-conditioned-pair`): the three conjuncts,
+given. * `hasGradedNondegPencilRealization_of_simple` (`thm:pencil-d-generic`), and
+  `Graph.graded_pencil_claims` (`cor:pencil-d-conditioned-pair`): the three conjuncts,
   the first two being `Graph.graded_pencil_realization_theorem`'s (`Grade/Reduction.lean`).
 -/
 
@@ -44,9 +44,9 @@ variable {K : Type*} [Field K] {α β : Type*}
 `def:pencil-d-lift-attains`): a lift of rank `tgt_d(G)` at a realization with `Q(b⁰) ≠ 0` is a
 nondegenerate realization in dimension `r + 3` (`IsNondegPencilPlaneRealization.lift`), whose rows
 are those of the panel-hinge framework. -/
-theorem HasNondegLiftRank.hasGradedGenericPencilRealization {r : ℕ} {G : Graph α β}
+theorem HasNondegLiftRank.hasGradedNondegPencilRealization {r : ℕ} {G : Graph α β}
     (h : HasNondegLiftRank K r G) :
-    HasGradedGenericPencilRealization K (r + 1 + 1) (r + 1 + 2) G := by
+    HasGradedNondegPencilRealization K (r + 1 + 1) (r + 1 + 2) G := by
   obtain ⟨ends, hlinks, Q, -, -, ⟨F, b0, P0, hnd, hQ⟩, hmain⟩ := h
   obtain ⟨lam, hlam, hrank⟩ := hmain F b0 P0 hnd hQ
   refine ⟨_, _, _, hnd.lift hlam hlinks, ?_⟩
@@ -193,23 +193,23 @@ theorem hasNondegLiftRank_of_simple [Infinite K] [Finite α] [Finite β] (r : �
 
 /-- **The generic conjunct, in every dimension** (`thm:pencil-d-generic`), in dimension
 `d = m + 2 ≥ 3`. -/
-theorem hasGradedGenericPencilRealization_of_simple [Infinite K] [Finite α] [Finite β] {m : ℕ}
+theorem hasGradedNondegPencilRealization_of_simple [Infinite K] [Finite α] [Finite β] {m : ℕ}
     (hm : 1 ≤ m) {G : Graph α β} (hS : G.Simple) (hne : V(G).Nonempty)
     (hfeas : GradedPencilNondegFeasible K (m + 1) G) :
-    HasGradedGenericPencilRealization K (m + 1) (m + 2) G := by
+    HasGradedNondegPencilRealization K (m + 1) (m + 2) G := by
   obtain ⟨r, rfl⟩ : ∃ r, m = r + 1 := ⟨m - 1, by omega⟩
   exact (hasNondegLiftRank_of_simple r hS hne
-    ((gradedPencilNondegFeasible_iff (by omega) G).1 hfeas)).hasGradedGenericPencilRealization
+    ((gradedPencilNondegFeasible_iff (by omega) G).1 hfeas)).hasGradedNondegPencilRealization
 
 /-- **The conditioned pair, in every dimension** (`cor:pencil-d-conditioned-pair`). -/
-theorem _root_.Graph.graded_pencil_conditioned_pair [Infinite K] [Finite α] [Finite β] {m : ℕ}
+theorem _root_.Graph.graded_pencil_claims [Infinite K] [Finite α] [Finite β] {m : ℕ}
     (hm : 1 ≤ m) {G : Graph α β} (hne : V(G).Nonempty) :
     HasGradedPencilRealization K (m + 1) (m + 2) G ∧
       (G.Simple → HasGradedDistinctPencilRealization K (m + 1) (m + 2) G) ∧
       (G.Simple → GradedPencilNondegFeasible K (m + 1) G →
-        HasGradedGenericPencilRealization K (m + 1) (m + 2) G) :=
+        HasGradedNondegPencilRealization K (m + 1) (m + 2) G) :=
   ⟨(Graph.graded_pencil_realization_theorem hm hne).1,
     (Graph.graded_pencil_realization_theorem hm hne).2,
-    fun hS hfeas => hasGradedGenericPencilRealization_of_simple hm hS hne hfeas⟩
+    fun hS hfeas => hasGradedNondegPencilRealization_of_simple hm hS hne hfeas⟩
 
 end CombinatorialRigidity.Molecular

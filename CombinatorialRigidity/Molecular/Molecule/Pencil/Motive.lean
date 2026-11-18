@@ -36,8 +36,8 @@ far end of the crossing edge, and a side that no edge leaves.
 * `Graph.PencilHub`, `Graph.closedHubNbhd`, `Graph.closedNbhd`, `IsNondegPencilRealization` and
   `PencilNondegFeasible`: pencil hubs, closed hub-neighbourhoods, closed neighbourhoods,
   nondegenerate pencil realizations and nondegeneracy-feasibility (`def:pencil-nondegenerate`).
-* `HasGenericPencilRealization`: a generic pencil realization (`def:pencil-generic-motive`).
-* `PencilPair`: the conditioned pair (`def:pencil-conditioned-pair`).
+* `HasNondegPencilRealization`: a generic pencil realization (`def:pencil-generic-motive`).
+* `PencilClaims`: the conditioned pair (`def:pencil-conditioned-pair`).
 
 ## Main results
 
@@ -143,7 +143,7 @@ def IsNondegPencilRealization (G : Graph α β) (F : BodyHingeFramework K 2 α �
 
 /-- **Nondegeneracy-feasibility** (`def:pencil-nondegenerate`): `G` has a nondegenerate pencil
 realization (`IsNondegPencilRealization`) over `K`. With `G.Simple`, it is the condition under which
-`PencilPair` asks for a generic realization, and neither condition can be dropped. `K₄` is simple
+`PencilClaims` asks for a generic realization, and neither condition can be dropped. `K₄` is simple
 and not feasible, as each of its closed hub-neighbourhoods has four members
 (`ncard_closedHubNbhd_le_three_of_isNondegPencilRealization`). Two bodies joined by two edges are
 feasible (`exists_isNondegPencilRealization_parallel_pair`, `Pair.lean`) and not simple, and no
@@ -158,7 +158,7 @@ realization (`IsNondegPencilRealization`) of `G` whose rigidity rows span a spac
 `screwDim 2 * (|V(G)| - 1) - G.deficiency n`, in `ℤ`, as in `HasPencilRealization`; the pencil form
 of `HasGenericFullRankRealization`. Generic names the property, not an algebraic independence of the
 coordinates. -/
-def HasGenericPencilRealization (K : Type*) [Field K] (n : ℕ) (G : Graph α β) : Prop :=
+def HasNondegPencilRealization (K : Type*) [Field K] (n : ℕ) (G : Graph α β) : Prop :=
   ∃ (F : BodyHingeFramework K 2 α β) (normal point : α → Fin 4 → K),
     IsNondegPencilRealization G F normal point ∧
     (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ)
@@ -167,7 +167,7 @@ def HasGenericPencilRealization (K : Type*) [Field K] (n : ℕ) (G : Graph α β
 /-- **The conditioned pair** (`def:pencil-conditioned-pair`): `G` has a pencil realization at the
 deficiency rank (`HasPencilRealization`); if `G` is simple, an adjacent-distinct one
 (`HasDistinctPencilRealization`); and if `G` is simple and nondegeneracy-feasible
-(`PencilNondegFeasible`), a generic one (`HasGenericPencilRealization`). It has the form of the
+(`PencilNondegFeasible`), a generic one (`HasNondegPencilRealization`). It has the form of the
 statement of the induction of KT Theorem 5.5 in `Theorem55.lean`,
 `(G.Simple → HasGenericFullRankRealization K k n G) ∧ HasPanelRealization K k n G`, with feasibility
 added to the condition of the generic conjunct (neither condition suffices alone:
@@ -176,8 +176,8 @@ added to the condition of the generic conjunct (neither condition suffices alone
 The adjacent-distinct conjunct asks only that `G` be simple. Two bodies joined by two edges, which
 are not simple, have no adjacent-distinct realization at the deficiency rank: both hinges would be
 the line through the two points (`HasDistinctPencilRealization`). -/
-def PencilPair (K : Type*) [Field K] (n : ℕ) (G : Graph α β) : Prop :=
-  (G.Simple → PencilNondegFeasible K G → HasGenericPencilRealization K n G) ∧
+def PencilClaims (K : Type*) [Field K] (n : ℕ) (G : Graph α β) : Prop :=
+  (G.Simple → PencilNondegFeasible K G → HasNondegPencilRealization K n G) ∧
     (G.Simple → HasDistinctPencilRealization K n G) ∧
     HasPencilRealization K n G
 
