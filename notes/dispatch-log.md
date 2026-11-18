@@ -348,6 +348,13 @@ displayed count `(⋆)` with it, which another section, another chapter and a Le
 symbol; no gate sees a cited display. The full-diff read and a grep for the symbol caught it; the
 coordinator restored the display. A cut paragraph is grepped for what it defines, not only for
 its labels.
+(4) Item 5 (`ce53382a`, Sonnet) ran a module build and the blueprint checks where the note asks
+a full build and `lake lint` on every item; the coordinator's re-run was green, and later prompts
+list the gates by name. The same builder corrected the open's wording for the `d = 3` sentence
+(the witness gives `κ ≤ 3`; the open had written a bound in the wrong direction) and said so in
+its return. The phase: seventeen items, fifteen dispatches (two Mythos, one Opus, twelve Sonnet),
+no BLOCKED return, no escalation, two coordinator follow-ups (`c9a72930`, `5a48efa2`), and item
+16 done by the coordinator.
 
 ## Findings
 
