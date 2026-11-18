@@ -15,11 +15,11 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 # A cycle and a long open ear, in every dimension
 
 The last two nodes of `sec:pencil-d-long` (`blueprint/src/chapter/pencil-d.tex`): Phase 40's cycle
-and long-ear steps in dimension `m + 2`, the forms with `m` heights of `Graph.X0Attains.of_cycle`
-and `Graph.X0Attains.of_openEar` (`MainComponent/Chain.lean`), on closed polygons with independent
-joins (`Grade/Polygon.lean`). The placements follow the CERT workbook (S6 (C1) and S7 (a) for the
-cycle, S6 (C1) with S2 (a) and S7 (b) for the ear; the bodies of `V₁` at `P₀` is S3's consumer
-reading).
+and long-ear steps in dimension `m + 2`, the forms with `m` heights of
+`Graph.HasLiftedRank.of_cycle` and `Graph.HasLiftedRank.of_openEar` (`MainComponent/Chain.lean`), on
+closed polygons with independent joins (`Grade/Polygon.lean`). The placements follow the CERT
+workbook (S6 (C1) and S7 (a) for the cycle, S6 (C1) with S2 (a) and S7 (b) for the ear; the bodies
+of `V₁` at `P₀` is S3's consumer reading).
 
 Each theorem is a certificate lemma (`…_of_certificate`, `…_of_cert`) and a placement. The
 certificate lemma takes any `n` edges with independent joins at any picture and heights, and runs
@@ -34,10 +34,10 @@ isomorphism from the joins to the hinges.
 
 ## Main results
 
-* `Graph.X0AttainsGrade.of_cycle`: `thm:pencil-d-cycle`.
-* `Graph.X0AttainsGrade.of_openEar`: `thm:pencil-d-open-ear-long`.
-* `Graph.X0AttainsGrade.of_cycle_of_certificate`, `Graph.X0AttainsGrade.of_openEar_of_cert`: the
-  steps at any independent joins.
+* `Graph.HasLiftedRankGrade.of_cycle`: `thm:pencil-d-cycle`.
+* `Graph.HasLiftedRankGrade.of_openEar`: `thm:pencil-d-open-ear-long`.
+* `Graph.HasLiftedRankGrade.of_cycle_of_certificate`, `Graph.HasLiftedRankGrade.of_openEar_of_cert`:
+  the steps at any independent joins.
 * `card_le_finrank_of_linearIndependent_normalsJoin`, `three_le_screwDim_succ`: the helpers
   (`pencilConfigPointGrade_ofPoints` is in `Grade/Carrier.lean`).
 -/
@@ -92,8 +92,8 @@ and the join-independence polynomial times the main-picture polynomial has a non
 ear rank formula at `{a, b}`, with the edge of rank `D - 1` and the `min (k + 2) D` independent
 joins (`card_le_finrank_of_linearIndependent_normalsJoin`), gives the rank, and the partition into
 single bodies gives `def ≥ k + 2 - D`. The Lean follows the chapter's count; the placement is in
-`Graph.X0AttainsGrade.of_cycle`. -/
-theorem _root_.Graph.X0AttainsGrade.of_cycle_of_certificate [Infinite K] [Finite α] [Finite β]
+`Graph.HasLiftedRankGrade.of_cycle`. -/
+theorem _root_.Graph.HasLiftedRankGrade.of_cycle_of_certificate [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} {f : β}
     (hk : 1 ≤ k) (hcover : V(G) = {a, b} ∪ Set.range x) (hinj : Function.Injective x)
     (hxa : ∀ i, x i ≠ a) (hxb : ∀ i, x i ≠ b) (hab : a ≠ b) (hf : G.IsLink f a b)
@@ -105,7 +105,7 @@ theorem _root_.Graph.X0AttainsGrade.of_cycle_of_certificate [Infinite K] [Finite
     (q₀ : α × Fin 2 → K) (zs : α × Fin m → K)
     (hli : LinearIndependent K (fun i =>
       normalsJoin (pencilConfigPointGrade q₀ zs (u i)) (pencilConfigPointGrade q₀ zs (w i)))) :
-    G.X0AttainsGrade K m := by
+    G.HasLiftedRankGrade K m := by
   have : Fintype α := Fintype.ofFinite α
   have : Inhabited α := ⟨a⟩
   have hpv := pathVertex_injective hinj hxa hxb hab
@@ -315,7 +315,8 @@ theorem _root_.Graph.X0AttainsGrade.of_cycle_of_certificate [Infinite K] [Finite
     have hD1 : (1 : ℤ) ≤ screwDim (m + 1) := by exact_mod_cast one_le_screwDim
     push_cast at hp
     nlinarith
-  refine Graph.x0AttainsGrade_of_exists ⟨a, hcover ▸ Or.inl (Or.inl rfl)⟩ ends hends hqmain hz ?_
+  refine Graph.hasLiftedRankGrade_of_exists ⟨a, hcover ▸ Or.inl (Or.inl rfl)⟩ ends hends hqmain
+    hz ?_
   have e1 : (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ)
       = ((screwDim (m + 1) - 1 : ℕ) : ℤ) + ((screwDim (m + 1) : ℤ) - 1) * (k + 1)
         + (Module.finrank K ↥(Submodule.span K {F.supportExtensor f}
@@ -348,14 +349,14 @@ heights over an infinite field. The placement puts a closed `N`-gon with indepen
 identity when `N = k + 2` (`m ≤ D` in the chapter's `m = k + 2`) and the collapse otherwise
 (part (1) of `lem:pencil-d-polygon-collapse`). `polygonCollapseEdge` then picks `N` distinct
 cyclic edges carrying `J₀, …, J_{N-1}`, and the certificate lemma does the rest. -/
-theorem _root_.Graph.X0AttainsGrade.of_cycle [Infinite K] [Finite α] [Finite β]
+theorem _root_.Graph.HasLiftedRankGrade.of_cycle [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} {f : β}
     (hk : 1 ≤ k) (hcover : V(G) = {a, b} ∪ Set.range x) (hinj : Function.Injective x)
     (hxa : ∀ i, x i ≠ a) (hxb : ∀ i, x i ≠ b) (hab : a ≠ b) (hf : G.IsLink f a b)
     (hpath : ∀ i : Fin (k + 1),
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (honly : ∀ g u w, G.IsLink g u w → (∀ i, g ≠ e i) → g = f) :
-    G.X0AttainsGrade K m := by
+    G.HasLiftedRankGrade K m := by
   classical
   set N := min (k + 2) (screwDim (m + 1)) with hNdef
   have hN3 : 3 ≤ N := le_min (by omega) three_le_screwDim_succ
@@ -390,7 +391,7 @@ theorem _root_.Graph.X0AttainsGrade.of_cycle [Infinite K] [Finite α] [Finite β
     · have hj : j = Fin.last (k + 1) := Fin.ext (by have := j.isLt; simp; omega)
       subst hj
       simpa [hg', hc, pathVertex_last, pathVertex_zero] using hf.symm
-  refine Graph.X0AttainsGrade.of_cycle_of_certificate hk hcover hinj hxa hxb hab hf hpath honly
+  refine Graph.HasLiftedRankGrade.of_cycle_of_certificate hk hcover hinj hxa hxb hab hf hpath honly
     (ι := Fin N) (by rw [Fintype.card_fin])
     (fun l => c (polygonCollapseEdge N (k + 2) l))
     (fun l => c (polygonCollapseEdge N (k + 2) l + 1))
@@ -412,7 +413,7 @@ join-independence polynomial; the heights are a common non-root of the lift of `
 polynomial (`Graph.exists_liftingRestrict_preimage_fst_eq`, height by height) and the
 join-independence polynomial in the heights; the ear rank formula and the `n` independent hinges
 give the rank. -/
-theorem _root_.Graph.X0AttainsGrade.of_openEar_of_cert [Infinite K] [Finite α] [Finite β]
+theorem _root_.Graph.HasLiftedRankGrade.of_openEar_of_cert [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α}
     {e : Fin (k + 1) → β} (hk : 2 ≤ k) (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
@@ -420,13 +421,13 @@ theorem _root_.Graph.X0AttainsGrade.of_openEar_of_cert [Infinite K] [Finite α] 
     (hpath : ∀ i : Fin (k + 1),
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).X0AttainsGrade K m) {n : ℕ} (u v : Fin n → α) (j : Fin n → Fin (k + 1))
+    (h₁ : (G.induce V₁).HasLiftedRankGrade K m) {n : ℕ} (u v : Fin n → α) (j : Fin n → Fin (k + 1))
     (hl : ∀ i, G.IsLink (e (j i)) (u i) (v i)) (q₀ : α × Fin 2 → K) (zs : α × Fin m → K)
     (hcert : LinearIndependent K (fun i =>
       normalsJoin (pencilConfigPointGrade q₀ zs (u i)) (pencilConfigPointGrade q₀ zs (v i))))
     (hzs : ∀ q, G.IsAdmissiblePicture q → zs ∈ G.liftingSpaceGrade q m)
     (hcount : (k : ℤ) + 1 + (G.induce V₁).deficiency (m + 2) ≤ n + G.deficiency (m + 2)) :
-    G.X0AttainsGrade K m := by
+    G.HasLiftedRankGrade K m := by
   classical
   have : Fintype α := Fintype.ofFinite α
   have hV : V(G).Nonempty := hG.connected.nonempty
@@ -480,7 +481,7 @@ theorem _root_.Graph.X0AttainsGrade.of_openEar_of_cert [Infinite K] [Finite α] 
   -- the body count
   have hcard : (V(G).ncard : ℤ) = V₁.ncard + k := by
     rw [hcover]; exact_mod_cast Set.ncard_union_range_of_injective hinj hxV₁
-  refine Graph.x0AttainsGrade_of_exists hV ends hends hqmain hz ?_
+  refine Graph.hasLiftedRankGrade_of_exists hV ends hends hqmain hz ?_
   have e1 : (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ)
       = (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)
           (G.induce V₁) ends (fun p => pencilConfigPointGrade q z p.1 p.2)
@@ -504,7 +505,7 @@ and every other body at `P₀`, so `a` and `b` are at `Y 0`, and every height va
 `x 0` (at `P₂`) and on `x (k - 1)` (at `P₁`), hence is a lifting height of `G`
 (`Graph.mem_liftingSpace_of_ear`). The `D` ear edges carry `J₀, …, J_{D-1}`, and the
 deficiency count is `Graph.deficiency_induce_add_le_of_ear` at `D`. -/
-theorem _root_.Graph.X0AttainsGrade.of_openEar [Infinite K] [Finite α] [Finite β]
+theorem _root_.Graph.HasLiftedRankGrade.of_openEar [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α}
     {e : Fin (k + 1) → β} (hk : screwDim (m + 1) - 1 ≤ k) (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
@@ -512,7 +513,7 @@ theorem _root_.Graph.X0AttainsGrade.of_openEar [Infinite K] [Finite α] [Finite 
     (hpath : ∀ i : Fin (k + 1),
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).X0AttainsGrade K m) : G.X0AttainsGrade K m := by
+    (h₁ : (G.induce V₁).HasLiftedRankGrade K m) : G.HasLiftedRankGrade K m := by
   classical
   set D := screwDim (m + 1) with hDdef
   have hD3 : 3 ≤ D := three_le_screwDim_succ
@@ -571,7 +572,7 @@ theorem _root_.Graph.X0AttainsGrade.of_openEar [Infinite K] [Finite α] [Finite 
           rw [Fin.val_succ, val_neg_one_fin]; simp; omega)]
         exact polygonCollapse_neg_one
       rw [this, hYl, gradeHeights_gradeMk]
-  refine Graph.X0AttainsGrade.of_openEar_of_cert hG hk2 hcover hinj hxV₁ ha hb hab hpath hsep h₁
+  refine Graph.HasLiftedRankGrade.of_openEar_of_cert hG hk2 hcover hinj hxV₁ ha hb hab hpath hsep h₁
     (n := D) (fun l => pathVertex a x b (polygonCollapseEdge D (k + 1) l).castSucc)
     (fun l => pathVertex a x b (polygonCollapseEdge D (k + 1) l).succ)
     (polygonCollapseEdge D (k + 1)) (fun l => hpath _)

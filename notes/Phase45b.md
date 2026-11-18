@@ -1,14 +1,14 @@
 # Phase 45b — GROUNDWORK: the rebuild's mechanical part (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the second sub-phase of Phase 45
-(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 1a,
-the first Lean rename. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
+(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 1b,
+the second Lean rename. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
 
 ## Current state
 
-**Next concrete step: slice 1a (Lemma checklist), the rename of `Graph.X0Attains`,
-`Graph.X0AttainsGrade` and `LiftAttains` by design doc §8.2's table.** Nothing has landed but the
-open. The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
+**Next concrete step: slice 1b (Lemma checklist), the rename of `Graph.IsX0Graph`,
+`Graph.X0Reduces`, `Graph.X0Below` and `Graph.IsMainPicture` by design doc §8.2's table.** Slice
+1a has landed (the `HasLiftedRank` family and `HasNondegLiftRank`). The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
 and **RESTRUCTURE**, the three chapters put in one order, is scoped with the PI at 45b's close
 from 45b's inventory. 45b has three packages: **A**, the coined names out of the Lean and the
 labels, by a table the PI approved at the open; **B**, the changes the PI agreed at 45a's close;
@@ -40,7 +40,7 @@ One commit each unless said. Order: A, then B, then C; C's slices are read-only 
 of A and B except by name.
 
 **A. Renames** (design doc §8.2)
-- [ ] **1a.** `Graph.X0Attains` → `Graph.HasLiftedRank`, `Graph.X0AttainsGrade` →
+- [x] **1a.** `Graph.X0Attains` → `Graph.HasLiftedRank`, `Graph.X0AttainsGrade` →
   `Graph.HasLiftedRankGrade`, `LiftAttains` → `HasNondegLiftRank`, with their dependent lemma
   names.
 - [ ] **1b.** `Graph.IsX0Graph` → `Graph.SimpleConnectedTwoLeDegree`, `Graph.X0Reduces` →
@@ -88,10 +88,9 @@ introductions (item 10) and the open mathematical questions of design doc §7 (i
 
 ## Hand-off / next phase
 
-**Next: slice 1a.** Rename `Graph.X0Attains`, `Graph.X0AttainsGrade` and `LiftAttains` with
-their dependent lemma names, across `Molecular/Molecule/Pencil/` and `Nonvacuity.lean`; move the
-pins and docstrings; build and run both blueprint gates. It is one commit of mechanical work
-across roughly fifty files. After package A the order is 3a, 3b, 4, 5, 6, then 7 to 9.
+**Next: slice 1b.** Rename `Graph.IsX0Graph`, `Graph.X0Reduces`, `Graph.X0Below` and
+`Graph.IsMainPicture` with their dependent names (table in design doc §8.2); build and run both
+blueprint gates. Mechanical, like 1a. After package A the order is 3a, 3b, 4, 5, 6, then 7 to 9.
 
 A session picking this up should know two things. The sub-phase has no red node at its open, so
 the red-node gate of the phase open had nothing to read; slice 5 mints the only new node. And
@@ -99,6 +98,12 @@ the red-node gate of the phase open had nothing to read; slice 5 mints the only 
 to run 45b.
 
 ## Decisions made during this phase
+
+- **Slice 1a: which files follow the rename (coordinator, 2026-11-18).** Live reference surfaces
+  follow (Lean, blueprint `.tex` pins and Lean-name mentions but not labels, `formalization.yaml`,
+  `DESIGN.md`, `TACTICS-QUIRKS.md`, `notes/FRICTION.md`, ROADMAP outside the Phase 45 section);
+  history keeps the old names (closed notes, `notes/attacks/`, `notes/pencil*/`, the dispatch log,
+  the Phase 45 design and 45a notes).
 
 - **The open (2026-11-18).** The PI's words: design doc §1, verbatim. The rebuild is split;
   45b is GROUNDWORK, packages A, B and C; RESTRUCTURE gets its letter at its open. The rename

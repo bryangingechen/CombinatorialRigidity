@@ -14,17 +14,17 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Reduction
 `thm:pencil-d-generic` and `cor:pencil-d-conditioned-pair` of `blueprint/src/chapter/pencil-d.tex`,
 `sec:pencil-d-generic`, with the remark after `def:pencil-d-lift-attains`.
 
-* `LiftAttains.hasGradedGenericPencilRealization` (the remark): an attaining general lift is a
+* `HasNondegLiftRank.hasGradedGenericPencilRealization` (the remark): an attaining general lift is a
   generic realization in dimension `r + 3` (`IsNondegPencilPlaneRealization.lift`).
-* `liftAttains_of_simple`: the general lift attains at every simple nondegeneracy-feasible graph
-  with a body, by strong induction on the number of bodies, following the case split of the
+* `hasNondegLiftRank_of_simple`: the general lift attains at every simple nondegeneracy-feasible
+  graph with a body, by strong induction on the number of bodies, following the case split of the
   conditioned pair in dimension three, here on the general lift; at `r = 0` it gives the generic
   conjunct of `thm:pencil-realization-theorem` (`pencilPair_of_nonempty`). The arms: at most two
   bodies, a cut with no crossing edge, a cut edge or a pendant body (`Grade/LiftCutEdge.lean`,
   `Grade/LiftCases.lean`), a triangle, no rigid subgraph (`Grade/LiftNoRigid.lean`), and the good
   ear or pendant triangle of `Grade/GoodEar.lean`, whose ear arm gets its condition from
-  `holdsGenerally_earFree` (`Grade/EarFree.lean`) at the selectors `liftAttains_of_ear` is given.
-* `hasGradedGenericPencilRealization_of_simple` (`thm:pencil-d-generic`), and
+  `holdsGenerally_earFree` (`Grade/EarFree.lean`) at the selectors `hasNondegLiftRank_of_ear` is
+given. * `hasGradedGenericPencilRealization_of_simple` (`thm:pencil-d-generic`), and
   `Graph.graded_pencil_conditioned_pair` (`cor:pencil-d-conditioned-pair`): the three conjuncts,
   the first two being `Graph.graded_pencil_realization_theorem`'s (`Grade/Reduction.lean`).
 -/
@@ -44,8 +44,8 @@ variable {K : Type*} [Field K] {α β : Type*}
 `def:pencil-d-lift-attains`): a lift of rank `tgt_d(G)` at a realization with `Q(b⁰) ≠ 0` is a
 nondegenerate realization in dimension `r + 3` (`IsNondegPencilPlaneRealization.lift`), whose rows
 are those of the panel-hinge framework. -/
-theorem LiftAttains.hasGradedGenericPencilRealization {r : ℕ} {G : Graph α β}
-    (h : LiftAttains K r G) :
+theorem HasNondegLiftRank.hasGradedGenericPencilRealization {r : ℕ} {G : Graph α β}
+    (h : HasNondegLiftRank K r G) :
     HasGradedGenericPencilRealization K (r + 1 + 1) (r + 1 + 2) G := by
   obtain ⟨ends, hlinks, Q, -, -, ⟨F, b0, P0, hnd, hQ⟩, hmain⟩ := h
   obtain ⟨lam, hlam, hrank⟩ := hmain F b0 P0 hnd hQ
@@ -74,25 +74,25 @@ theorem adj_of_twoEdgeConnected_ncard_eq_three [Finite α] [Finite β] {G : Grap
 
 /-- **The general lift attains at every simple nondegeneracy-feasible multigraph with a body**
 (`thm:pencil-d-generic`, the induction). -/
-theorem liftAttains_of_simple [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : Graph α β}
+theorem hasNondegLiftRank_of_simple [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : Graph α β}
     (hS : G.Simple) (hne : V(G).Nonempty) (hfeas : PencilNondegFeasible K G) :
-    LiftAttains K r G := by
+    HasNondegLiftRank K r G := by
   induction h : V(G).ncard using Nat.strong_induction_on generalizing G with
   | _ N ih =>
   subst h
   have IH : ∀ G' : Graph α β, G'.Simple → V(G').Nonempty → PencilNondegFeasible K G' →
-      V(G').ncard < V(G).ncard → LiftAttains K r G' :=
+      V(G').ncard < V(G).ncard → HasNondegLiftRank K r G' :=
     fun G' hS' hne' hf' hlt => ih _ hlt hS' hne' hf' rfl
   have := hS.toLoopless
   have : Nonempty α := ⟨hne.some⟩
   -- at most two bodies
   by_cases h2 : V(G).ncard ≤ 2
-  · exact liftAttains_of_ncard_le_two r hS hfeas h2
+  · exact hasNondegLiftRank_of_ncard_le_two r hS hfeas h2
   push Not at h2
   -- disconnected: a cut that no edge crosses
   by_cases hdisc : ∃ V₁ : Set α, V₁.Nonempty ∧ V₁ ⊂ V(G) ∧ G.cutEdges V₁ = ∅
   · obtain ⟨V₁, hne₁, hssub, hC0⟩ := hdisc
-    obtain ⟨hf₁, hf₂, hstep⟩ := liftAttains_of_cutEdges_eq_empty r hfeas hne₁ hssub hC0
+    obtain ⟨hf₁, hf₂, hstep⟩ := hasNondegLiftRank_of_cutEdges_eq_empty r hfeas hne₁ hssub hC0
     exact hstep (IH _ (hS.mono (Graph.induce_le hssub.subset)) hne₁ hf₁
         (Set.ncard_lt_ncard hssub (Set.toFinite _)))
       (IH _ (hS.mono (Graph.induce_le Set.sdiff_subset)) (Set.nonempty_of_ssubset hssub) hf₂
@@ -106,7 +106,7 @@ theorem liftAttains_of_simple [Infinite K] [Finite α] [Finite β] (r : ℕ) {G 
     obtain ⟨e, -, u, v, huv, hu, hv⟩ := hdisc V₁ hne₁ hssub
     -- a side of one body: a pendant body
     have hpend : ∀ {V₁ : Set α} {e : β} {u v : α}, G.IsLink e u v → u ∈ V₁ → v ∉ V₁ →
-        (G.cutEdges V₁).ncard ≤ 1 → V(G) \ V₁ = {v} → LiftAttains K r G := by
+        (G.cutEdges V₁).ncard ≤ 1 → V(G) \ V₁ = {v} → HasNondegLiftRank K r G := by
       intro V₁ e u v huv hu hv hcut hV₂
       have hNv : ∀ y, G.Adj v y → y = u := by
         rintro y ⟨f, hf⟩
@@ -122,7 +122,7 @@ theorem liftAttains_of_simple [Infinite K] [Finite α] [Finite β] (r : ℕ) {G 
         convert Set.ncard_singleton u using 2
         ext y
         exact ⟨hNv y, fun h => h ▸ ⟨e, huv.symm⟩⟩
-      obtain ⟨hfH, hstep⟩ := liftAttains_of_pendant r hS hfeas hdeg ⟨e, huv.symm⟩
+      obtain ⟨hfH, hstep⟩ := hasNondegLiftRank_of_pendant r hS hfeas hdeg ⟨e, huv.symm⟩
       refine hstep (IH _ (hS.mono (Graph.induce_le Set.sdiff_subset)) ⟨u, huv.left_mem, ?_⟩ hfH ?_)
       · exact fun h => Graph.Adj.ne (G := G) ⟨e, huv⟩ h
       · exact Set.ncard_lt_ncard (Set.sdiff_ssubset_left_iff.2 ⟨v, huv.right_mem, rfl⟩)
@@ -145,7 +145,7 @@ theorem liftAttains_of_simple [Infinite K] [Finite α] [Finite β] (r : ℕ) {G 
     have h₂ : 2 ≤ V₂.ncard := by have := hne₂.ncard_pos; omega
     have h₁ : 2 ≤ V₁.ncard := by have := hne₁.ncard_pos; omega
     obtain ⟨hf₁, hf₂, hstep⟩ :=
-      liftAttains_of_cutEdge r hS hfeas huv hu hv hssub.subset hcut
+      hasNondegLiftRank_of_cutEdge r hS hfeas huv hu hv hssub.subset hcut
     have hsub₁ : V₁ ∪ {v} ⊆ V(G) := Set.union_subset hssub.subset
       (Set.singleton_subset_iff.2 huv.right_mem)
     have hsub₂ : V₂ ∪ {u} ⊆ V(G) := Set.union_subset Set.sdiff_subset
@@ -164,24 +164,25 @@ theorem liftAttains_of_simple [Infinite K] [Finite α] [Finite β] (r : ℕ) {G 
       connected := hconn
       two_le_degree := fun v hv => Graph.two_le_degree_of_twoEdgeConnected htec hv (by omega) }
   by_cases h3 : V(G).ncard = 3
-  · exact liftAttains_of_triangle r hS hfeas h3 (adj_of_twoEdgeConnected_ncard_eq_three hS htec h3)
+  · exact hasNondegLiftRank_of_triangle r hS hfeas h3
+      (adj_of_twoEdgeConnected_ncard_eq_three hS htec h3)
   have h4 : 4 ≤ V(G).ncard := by omega
   by_cases hrig : ∃ Y ⊆ V(G), 2 ≤ Y.ncard ∧ (G.induce Y).deficiency 2 = 0
   swap
   · push Not at hrig
-    exact liftAttains_of_forall_deficiency_two_ne_zero r hG hfeas hrig
-      (hG.x0AttainsGrade (by omega))
+    exact hasNondegLiftRank_of_forall_deficiency_two_ne_zero r hG hfeas hrig
+      (hG.hasLiftedRankGrade (by omega))
   obtain ⟨hF1, hF2⟩ := hfeas.hub_conditions
   rcases hG.exists_goodEar_or_pendantTriangle htec h4 hF1 hF2 hrig with
     ⟨x₁, x₂, c, h₁, h₂, h₁₂, h₁c, h₂c, hc⟩ | ⟨W₀, x, a, b, hW⟩
-  · obtain ⟨hfH, hstep⟩ := liftAttains_of_pendantTriangle r hS hfeas h₁ h₂ h₁₂ h₁c h₂c hc
+  · obtain ⟨hfH, hstep⟩ := hasNondegLiftRank_of_pendantTriangle r hS hfeas h₁ h₂ h₁₂ h₁c h₂c hc
     refine hstep (IH _ (hS.mono (Graph.induce_le Set.sdiff_subset)) ⟨c, ?_, ?_⟩ hfH ?_)
     · exact h₁c.symm.left_mem
     · rintro (h | h)
       · exact h₁c.ne h.symm
       · exact h₂c.ne h.symm
     · exact Set.ncard_lt_ncard (Set.sdiff_ssubset_left_iff.2 ⟨x₁, h₁c.left_mem, Or.inl rfl⟩)
-  · obtain ⟨hfH, hstep⟩ := liftAttains_of_ear r hS hfeas hW.degree_eq hW.adj_a hW.adj_b hW.ne
+  · obtain ⟨hfH, hstep⟩ := hasNondegLiftRank_of_ear r hS hfeas hW.degree_eq hW.adj_a hW.adj_b hW.ne
       hW.hub_a hW.hub_b (le_of_eq (hW.deficiency_delete _ (by omega)))
     obtain ⟨hubSel, nbrSel, hHubSel, hNbrSel⟩ := exists_steer_selectors hfeas
     refine hstep hHubSel hNbrSel (holdsGenerally_earFree hS hfeas hW hHubSel hNbrSel).2
@@ -197,7 +198,7 @@ theorem hasGradedGenericPencilRealization_of_simple [Infinite K] [Finite α] [Fi
     (hfeas : GradedPencilNondegFeasible K (m + 1) G) :
     HasGradedGenericPencilRealization K (m + 1) (m + 2) G := by
   obtain ⟨r, rfl⟩ : ∃ r, m = r + 1 := ⟨m - 1, by omega⟩
-  exact (liftAttains_of_simple r hS hne
+  exact (hasNondegLiftRank_of_simple r hS hne
     ((gradedPencilNondegFeasible_iff (by omega) G).1 hfeas)).hasGradedGenericPencilRealization
 
 /-- **The conditioned pair, in every dimension** (`cor:pencil-d-conditioned-pair`). -/

@@ -212,7 +212,7 @@ to be re-derived by re-reading entries later.
 
 ### [idiom] 42m build 5: a `set` does not abstract a defeq spelling, and three small traps
 - **Where it bit:** Phase 42m, `Pencil/Grade/LiftNoRigid.lean`
-  (`liftAttains_of_forall_deficiency_two_ne_zero`, `exists_pencilConfigPoint_of_dotProduct`).
+  (`hasNondegLiftRank_of_forall_deficiency_two_ne_zero`, `exists_pencilConfigPoint_of_dotProduct`).
 - **Friction:** (1) `set b := pencilConfigPoint q fun v => z (v, 0)` left the hypotheses from
   `isNondeg_pencilConfig_of_planeDiff` in their own spelling `fun a => x (Sum.inl a)` (defeq, as
   `x := X ∘ col`, `z := X ∘ Sum.inl`), so `simp only [hbdef, …]` made no progress. **Fix:** state the
@@ -252,7 +252,7 @@ to be re-derived by re-reading entries later.
 - **Status:** mirror-candidate (open; a cleanup round).
 
 ### [idiom] 42m build 1: `ofNormals`'s `link_tac` finds no anonymous hypothesis, and a restricted lift's frameworks differ only up to `finrank_ofNormals_ends`
-- **Where it bit:** Phase 42m, `Pencil/Grade/LiftSmall.lean` (`liftAttains_of_cutEdges_eq_empty`).
+- **Where it bit:** Phase 42m, `Pencil/Grade/LiftSmall.lean` (`hasNondegLiftRank_of_cutEdges_eq_empty`).
 - **Friction:** in a `have side : ∀ S endsS lamS, (∀ e u v, … endsS …) → … → rank … = rank …`, the
   hypotheses are anonymous binders, so `PanelHingeFramework.ofNormals`'s autoparam `hlinks` (proved
   by `link_tac` from a hypothesis in scope) fails with *"could not synthesize default value for
@@ -566,11 +566,11 @@ to be re-derived by re-reading entries later.
   `fullLink_recording_of_splitOff_recording`, whose one caller takes `.of_pair`).
   ARREARS, task 15: the 28 link binders of `Pencil/MainComponent/` are `RecordsLinks`, and task
   13's six conversions there are gone. Fifteen stay, all from the form at links of
-  `Graph.X0Attains`'s existential `hlinks` (13: one where it is built, twelve where it is
+  `Graph.HasLiftedRank`'s existential `hlinks` (13: one where it is built, twelve where it is
   destructured) and of one conclusion (2); `Pencil/Grade/` converts at 13 sites until task 16.
   ARREARS, task 16: the 37 link binders of `Pencil/Grade/` are `RecordsLinks`, so no link
   *hypothesis* of the round's scope is left in the form at links. The 39 conversions left come from
-  three defs' existentials (`X0Attains` 13, `X0AttainsGrade` 15, `LiftAttains` 6) and two
+  three defs' existentials (`HasLiftedRank` 13, `HasLiftedRankGrade` 15, `HasNondegLiftRank` 6) and two
   conclusions (`exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPicturePoint` 2,
   `exists_molecular_rankHypothesis_generalPosition` 3); a witness destructured for more than one
   use converts once, `replace h := recordsLinks_iff_forall_isLink.mpr h`.
@@ -882,7 +882,7 @@ to be re-derived by re-reading entries later.
 - **Status:** resolved in-proof (usage note).
 
 ### [idiom] `congr 1` on `MvPolynomial.eval f Q = MvPolynomial.eval g Q` stops at `eval f = eval g` — use `congr 2` to reach `f = g`
-- **Where it bit:** Phase 40b CARRIER C1b (`Graph.x0Attains_of_exists`, the two `eval_bind₁`
+- **Where it bit:** Phase 40b CARRIER C1b (`Graph.hasLiftedRank_of_exists`, the two `eval_bind₁`
   unfoldings).
 - **Friction:** `eval f Q` is `DFunLike.coe (eval f) Q`, so one `congr` level leaves the equality
   of ring homs, and a following `funext ⟨w, j⟩` fails to unify with it.
@@ -3593,10 +3593,10 @@ limitations. Worth a once-over so future agents don't re-litigate.
 ### [mirrored] `Set.ncard_union_range_of_injective` — adding `k` new elements listed by `Fin k` adds `k` to the cardinality
 - **Where it bit:** RECONCILE round 3, task 38.24 (`F-316`): the bodies of an ear or of a chain of
   bridges, `|V₁ ∪ range x| = |V₁| + k` for an injective `x : Fin k → α` off `V₁`, written out (5 to
-  7 lines) in `Graph.X0Attains.of_openEar_splitOff` (`MainComponent/Short.lean`),
-  `Graph.X0Attains.of_openEar_of_cert` (`Ear.lean`), `Graph.X0Attains.of_openEar_one` and twice in
-  `Graph.X0Attains.of_openEar_two_of_splitOff` (`Orbit.lean`), `Graph.X0Attains.of_splitOff`
-  (`SplitOff.lean`, since deleted, Phase 43c slice C) and `Graph.X0Attains.of_bridgePath` (`Cut.lean`).
+  7 lines) in `Graph.HasLiftedRank.of_openEar_splitOff` (`MainComponent/Short.lean`),
+  `Graph.HasLiftedRank.of_openEar_of_cert` (`Ear.lean`), `Graph.HasLiftedRank.of_openEar_one` and twice in
+  `Graph.HasLiftedRank.of_openEar_two_of_splitOff` (`Orbit.lean`), `Graph.HasLiftedRank.of_splitOff`
+  (`SplitOff.lean`, since deleted, Phase 43c slice C) and `Graph.HasLiftedRank.of_bridgePath` (`Cut.lean`).
 - **Friction:** four rewrites (`Set.ncard_union_eq`, `Set.ncard_range_of_injective`,
   `Nat.card_eq_fintype_card`, `Fintype.card_fin`) and a three-line disjointness goal per site; no
   mathlib lemma has the union with a range (`lean_loogle` `Set.ncard (_ ∪ Set.range _)`: none).
@@ -3635,7 +3635,7 @@ limitations. Worth a once-over so future agents don't re-litigate.
 - **Mirror file:** `Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean`.
 
 ### [mirrored] `Matrix.exists_mvPolynomial_section_mulVec_eq_zero` — a polynomial section of a kernel family, and upper semicontinuity of its kernel dimension
-- **Where it bit:** Phase 40b CARRIER C1b (`Graph.x0Attains_of_exists`,
+- **Where it bit:** Phase 40b CARRIER C1b (`Graph.hasLiftedRank_of_exists`,
   `Pencil/MainComponent/Carrier.lean`): transporting a point `z₀ ∈ L(q₀)` of the lifting space to
   nearby pictures as a *polynomial* in the picture, which the rank polynomial can then be composed
   with.
@@ -3654,7 +3654,7 @@ limitations. Worth a once-over so future agents don't re-litigate.
 - **Mirror file:** `Mathlib/LinearAlgebra/Matrix/MvPolynomial.lean` (new mirror file).
 
 ### [mirrored] `MvPolynomial.eval_bind₁` — the `eval` form of `aeval_bind₁`
-- **Where it bit:** Phase 40b CARRIER C1b (`Graph.x0Attains_of_exists`): evaluating the rank
+- **Where it bit:** Phase 40b CARRIER C1b (`Graph.hasLiftedRank_of_exists`): evaluating the rank
   polynomial `Q` after substituting the configuration coordinates (`bind₁`).
 - **Friction:** mathlib has `MvPolynomial.aeval_bind₁` and `eval₂Hom_bind₁`, no `eval_bind₁`.
   `rw [MvPolynomial.aeval_bind₁]` fails on an `eval f (bind₁ g φ)` goal (`aeval f = eval f` holds
@@ -5689,7 +5689,7 @@ limitations. Worth a once-over so future agents don't re-litigate.
 - **Where it bit:** Phase 40e (CUTBRIDGE) build 2, `Molecule/Pencil/MainComponent/Cut.lean` — the
   path telescopes `Graph.deficiency_induce_union_range_of_bridgePath` and
   `BodyHingeFramework.add_le_finrank_span_rigidityRows_induce_union_range_of_bridgePath`, and
-  `Graph.X0Attains.of_bridgePath`.
+  `Graph.HasLiftedRank.of_bridgePath`.
 - **Friction 1:** the rank telescope's base case (`intro _; simp`) and final re-indexing
   (`simpa [image_val_lt_eq_range] using hstep k le_rfl`) left `x '' {i | ↑i < 0}` / the prefix set
   unrewritten inside `Module.finrank K ↥(Submodule.span K ⟨G.induce …, ext⟩.rigidityRows)`, although

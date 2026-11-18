@@ -80,7 +80,8 @@ theorem isPolyFun_cross₃ {σ : Type*} {x y z : (σ → K) → Fin 4 → K}
       funext fun j => (hZ j s).symm]
 
 /-- **A Zariski-open set of points** of `σ → K`: each of its points has a polynomial nonzero there
-whose non-roots all lie in the set (`Graph.X0AttainsGrade`'s form of "a Zariski-open subset"). -/
+whose non-roots all lie in the set (`Graph.HasLiftedRankGrade`'s form of "a Zariski-open subset").
+-/
 def IsZariskiOpen {σ : Type*} (U : Set (σ → K)) : Prop :=
   ∀ s ∈ U, ∃ R : MvPolynomial σ K, MvPolynomial.eval s R ≠ 0 ∧
     ∀ s', MvPolynomial.eval s' R ≠ 0 → s' ∈ U

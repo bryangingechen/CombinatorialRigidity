@@ -13,13 +13,13 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
 `lem:pencil-d-x0-one-witness` (`blueprint/src/chapter/pencil-d.tex`): if a configuration `(q₀, z₀)`
 over a main picture, with `m` heights `z₀ ∈ L(q₀)^m`, has the deficiency rank in dimension `m + 2`
-at least, then the general configuration attains (`Graph.X0AttainsGrade`).
+at least, then the general configuration attains (`Graph.HasLiftedRankGrade`).
 
 ## Main results
 
 * `Graph.IsAdmissiblePicture.supportExtensor_ne_zero_grade`: over an admissible picture every hinge
   of a configuration is nonzero, at every grade.
-* `Graph.x0AttainsGrade_of_exists`: the one-witness lemma.
+* `Graph.hasLiftedRankGrade_of_exists`: the one-witness lemma.
 -/
 
 @[expose] public section
@@ -62,19 +62,19 @@ every dimension** (`lem:pencil-d-x0-one-witness`): let `G` have a body. If a con
 `(q₀, z₀)` with `q₀` a main picture and `m` heights `z₀ ∈ L(q₀)^m` has row rank (of
 `PanelHingeFramework.ofNormals (k := m + 1)` at `pencilConfigPointGrade q₀ z₀`) at least
 `screwDim (m + 1) * (|V(G)| − 1) − def_{m+2}(G)`, then the general configuration of `G` attains in
-dimension `m + 2` (`Graph.X0AttainsGrade`).
+dimension `m + 2` (`Graph.HasLiftedRankGrade`).
 
-The proof is that of `Graph.x0Attains_of_exists`, with the polynomial section of the lifting system
-(`Matrix.exists_mvPolynomial_section_mulVec_eq_zero`) taken once for each height `i`: the column
-`w ↦ z₀ (w, i)` lies in `L(q₀)`, so it lifts to a kernel vector and gets a section `(D i, Z i)`.
-Then `P` is the product of the polynomial of admissibility, the `D i` and `Q` at the section
-heights, `Q` being the rank polynomial of
+The proof is that of `Graph.hasLiftedRank_of_exists`, with the polynomial section of the lifting
+system (`Matrix.exists_mvPolynomial_section_mulVec_eq_zero`) taken once for each height `i`: the
+column `w ↦ z₀ (w, i)` lies in `L(q₀)`, so it lifts to a kernel vector and gets a section
+`(D i, Z i)`. Then `P` is the product of the polynomial of admissibility, the `D i` and `Q` at the
+section heights, `Q` being the rank polynomial of
 `PanelHingeFramework.exists_rankPolynomial_of_le_finrank_linking` (the hinges are nonzero by
 `Graph.IsAdmissiblePicture.supportExtensor_ne_zero_grade`), and `R` is `Q` at `(q, ·)`.
 The rank never exceeds the target once every hinge is nonzero
 (`BodyHingeFramework.finrank_span_rigidityRows_add_deficiency_le`, with
 `Graph.bodyBarDim_add_one_eq_screwDim`). -/
-theorem _root_.Graph.x0AttainsGrade_of_exists [Finite α] [Finite β] {G : Graph α β}
+theorem _root_.Graph.hasLiftedRankGrade_of_exists [Finite α] [Finite β] {G : Graph α β}
     (hV : V(G).Nonempty) (ends : β → α × α) (hends : Graph.RecordsLinks G ends)
     {q₀ : α × Fin 2 → K} (hq₀ : G.IsMainPicture q₀) {z₀ : α × Fin m → K}
     (hz₀ : z₀ ∈ G.liftingSpaceGrade q₀ m)
@@ -82,7 +82,7 @@ theorem _root_.Graph.x0AttainsGrade_of_exists [Finite α] [Finite β] {G : Graph
       (Module.finrank K (Submodule.span K
         (PanelHingeFramework.ofNormals (k := m + 1) G ends
           (fun p => pencilConfigPointGrade q₀ z₀ p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)) :
-    G.X0AttainsGrade K m := by
+    G.HasLiftedRankGrade K m := by
   have : Fintype α := Fintype.ofFinite α
   -- The rank polynomial, nonzero at `(q₀, z₀)`.
   obtain ⟨Q, hQ₀, hQ⟩ := PanelHingeFramework.exists_rankPolynomial_of_le_finrank_linking G ends

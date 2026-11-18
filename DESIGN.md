@@ -1060,7 +1060,7 @@ every infinite field, with no `CharZero` and no algebraic closure.
 at the open (`notes/Phase40-design.md` §4 *Genericity*): dominance,
 (MC-18)(b); the two-scale and flat limits in contraction, (MC-37),
 (MC-66), (MC-69); semicontinuity at chord points. As landed:
-- "The general point of `X₀` attains" is `Graph.X0Attains`
+- "The general point of `X₀` attains" is `Graph.HasLiftedRank`
   (`Carrier.lean`): a nonzero polynomial on pictures and, over each
   picture off its zero set, a polynomial nonzero somewhere on the fibre
   `L(q)`, off whose zero set the rank is the target. The component `X₀`

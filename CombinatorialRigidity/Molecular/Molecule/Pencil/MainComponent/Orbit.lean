@@ -63,13 +63,13 @@ second stage of `sec:main-component-short`.
 
 ## Main results
 
-* `Graph.X0Attains.of_openEar_one`: `thm:pencil-x0-open-ear-one`, if `G` satisfies the standing
+* `Graph.HasLiftedRank.of_openEar_one`: `thm:pencil-x0-open-ear-one`, if `G` satisfies the standing
   hypotheses, with an open ear `a − x 0 − b` on `V₁` whose ends are not adjacent,
   `def₃(G[V₁]) ≤ def₃(G)` and `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`, the general configuration of
   `G` attains when that of `G[V₁]` does.
-* `Graph.X0Attains.of_openEar_two_of_splitOff`: `thm:pencil-x0-open-ear-two-orbit`, the same with
-  two interior bodies, `a − x 0 − x 1 − b`, under the bound on the merged deficiency alone, when the
-  general configurations of `G[V₁]` and of `G₁` attain.
+* `Graph.HasLiftedRank.of_openEar_two_of_splitOff`: `thm:pencil-x0-open-ear-two-orbit`, the same
+  with two interior bodies, `a − x 0 − x 1 − b`, under the bound on the merged deficiency alone,
+  when the general configurations of `G[V₁]` and of `G₁` attain.
 * `Graph.exists_oneEar_base`: `lem:pencil-one-ear-base`, the base configuration of a one-body ear;
   `incidencePoly` and `eval_incidencePoly`, steps of it.
 * `Graph.splitOff_oneEar`: a step of `lem:pencil-one-ear-base`, suppressing the body of a one-body
@@ -326,7 +326,7 @@ theorem _root_.Graph.exists_oneEar_base [Infinite K] [Fintype α] [Finite β] {H
     (hpath : ∀ i : Fin 2,
       H.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (hsep : ∀ f u w, H.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (hnadj : ¬ H.Adj a b) (h₁ : (H.induce V₁).X0Attains K)
+    (hnadj : ¬ H.Adj a b) (h₁ : (H.induce V₁).HasLiftedRank K)
     (hδ₂ : (H.induce V₁).deficiencyMerged 2 a b + 2 ≤ (H.induce V₁).deficiency 2)
     {B : MvPolynomial (α × Fin 2) K} (hB : B ≠ 0)
     (hBadm : ∀ q, MvPolynomial.eval q B ≠ 0 → H.IsAdmissiblePicture q) :
@@ -578,9 +578,9 @@ neighbourhood of `x 0` is `{a, x 0, b}`, whose picture points are not collinear,
 the ear are independent (`linearIndependent_pointJoin_pair`) and `dim(ρ + Λ) ≥ 2`
 (`card_le_finrank_of_linearIndependent_pointJoin`, `lem:pencil-ear-hinge-span`). The ear rank
 formula then adds at least `5 · 2 + 2 − 6 = 6` to the rank, no less than the growth
-`6 − def₃(G) + def₃(G[V₁])` of the target, and `Graph.x0Attains_of_exists`
+`6 − def₃(G) + def₃(G[V₁])` of the target, and `Graph.hasLiftedRank_of_exists`
 (`lem:pencil-x0-one-witness`) concludes. -/
-theorem _root_.Graph.X0Attains.of_openEar_one [Infinite K] [Finite α] [Finite β]
+theorem _root_.Graph.HasLiftedRank.of_openEar_one [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {x : Fin 1 → α} {a b : α}
     {e : Fin 2 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁)
     (hb : b ∈ V₁)
@@ -588,10 +588,10 @@ theorem _root_.Graph.X0Attains.of_openEar_one [Infinite K] [Finite α] [Finite �
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
     (hnadj : ¬ G.Adj a b)
-    (h₁ : (G.induce V₁).X0Attains K)
+    (h₁ : (G.induce V₁).HasLiftedRank K)
     (hdef : (G.induce V₁).deficiency 3 ≤ G.deficiency 3)
     (hδ₂ : (G.induce V₁).deficiencyMerged 2 a b + 2 ≤ (G.induce V₁).deficiency 2) :
-    G.X0Attains K := by
+    G.HasLiftedRank K := by
   have : Fintype α := Fintype.ofFinite α
   have hV : V(G).Nonempty := hG.connected.nonempty
   have : Inhabited α := ⟨a⟩
@@ -640,7 +640,7 @@ theorem _root_.Graph.X0Attains.of_openEar_one [Infinite K] [Finite α] [Finite �
   -- the body count
   have hcount : (V(G).ncard : ℤ) = V₁.ncard + 1 := by
     rw [hcover]; exact_mod_cast Set.ncard_union_range_of_injective hinj hxV₁
-  refine Graph.x0Attains_of_exists hV ends hends hqmain hz ?_
+  refine Graph.hasLiftedRank_of_exists hV ends hends hqmain hz ?_
   have e1 : (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ)
       = (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) (G.induce V₁)
           ends (fun p => pencilConfigPoint q z p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)
@@ -787,7 +787,7 @@ datum, so the span bound holds off the zero set of a polynomial in the ear data 
 there (`exists_mvPolynomial_le_finrank_sup_span_pointJoin`). At a common non-root with the
 main-picture polynomial of `G`, where the rank of `G[V₁]` and `ρ` are those of the base data, the
 ear rank formula at `G` gives `G` its target. -/
-theorem _root_.Graph.X0Attains.of_openEar_two_of_splitOff [Infinite K] [Finite α] [Finite β]
+theorem _root_.Graph.HasLiftedRank.of_openEar_two_of_splitOff [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {x : Fin 2 → α} {a b : α}
     {e : Fin 3 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁)
     (hb : b ∈ V₁)
@@ -795,10 +795,10 @@ theorem _root_.Graph.X0Attains.of_openEar_two_of_splitOff [Infinite K] [Finite �
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
     (hnadj : ¬ G.Adj a b)
-    (h₁ : (G.induce V₁).X0Attains K)
-    (h₂ : (G.splitOff (x 1) (x 0) b (e 1)).X0Attains K)
+    (h₁ : (G.induce V₁).HasLiftedRank K)
+    (h₂ : (G.splitOff (x 1) (x 0) b (e 1)).HasLiftedRank K)
     (hδ₂ : (G.induce V₁).deficiencyMerged 2 a b + 2 ≤ (G.induce V₁).deficiency 2) :
-    G.X0Attains K := by
+    G.HasLiftedRank K := by
   have : Fintype α := Fintype.ofFinite α
   have hV : V(G).Nonempty := hG.connected.nonempty
   have : Inhabited α := ⟨a⟩
@@ -1117,7 +1117,7 @@ theorem _root_.Graph.X0Attains.of_openEar_two_of_splitOff [Infinite K] [Finite �
     (fun i => pathVertex a x b i.castSucc) (fun i => pathVertex a x b i.succ) hpath,
     finrank_sup_map_screwComplementIso, ← hρJ] at hear
   have hspan₀ := hQs s₀ hs₀a
-  refine Graph.x0Attains_of_exists hV ends hends hqmain₀ hz₀ ?_
+  refine Graph.hasLiftedRank_of_exists hV ends hends hqmain₀ hz₀ ?_
   change _ ≤ (Module.finrank K ↥(Submodule.span K (PanelHingeFramework.ofNormals (k := 2) G ends
     (cfg s₀)).toBodyHinge.rigidityRows) : ℤ)
   rw [hear, hcount, hs6]

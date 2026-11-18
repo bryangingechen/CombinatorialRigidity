@@ -20,16 +20,16 @@ of a subgraph at a height of `G` (`lem:pencil-lifting-restrict`, `lem:pencil-ran
 (`pathVertex`) with the lemmas on it that the ear and cycle steps and the structural coverage
 (`sec:main-component-coverage`) use.
 
-Each step concludes that the general configuration of `G` attains (`Graph.X0Attains K`) from the
+Each step concludes that the general configuration of `G` attains (`Graph.HasLiftedRank K`) from the
 same at smaller graphs on the same bodies `α` and labels `β`, in the three parts the section
 describes. It takes a picture `q` off the zero sets of the polynomials of the attainment at the
 smaller graphs and of the main-picture polynomial of `G` (`lem:pencil-x0-main-picture-open`); it
 finds heights in the lifting space `L_G(q)` where two nonempty Zariski-open conditions meet
 (`MvPolynomial.exists_mem_eval_ne_zero₂`, `lem:pencil-x0-fibre-intersection`); and it counts the
-rank and the deficiency, ending at `Graph.x0Attains_of_exists` (`lem:pencil-x0-one-witness`). At a
-cut vertex and along a chain of bridges each side meets the rest of `G` at one body, so restriction
-maps `L_G(q)` onto the lifting space of each side at every picture (`lem:pencil-cut-fibre`,
-`lem:pencil-bridge-fibre`).
+rank and the deficiency, ending at `Graph.hasLiftedRank_of_exists` (`lem:pencil-x0-one-witness`). At
+a cut vertex and along a chain of bridges each side meets the rest of `G` at one body, so
+restriction maps `L_G(q)` onto the lifting space of each side at every picture
+(`lem:pencil-cut-fibre`, `lem:pencil-bridge-fibre`).
 
 The sides are induced subgraphs of `G`, in the same `Graph α β`, given by sets of bodies and an
 edge-separation hypothesis `hsep`; nothing of a side is used beyond its attainment. The sides' own
@@ -45,9 +45,9 @@ that already witnesses its own condition at `a` matches every closed neighbourho
 whether it lies entirely there or meets `V₁` only at `a`. So
 `Graph.exists_liftingRestrict_eq_of_bridgePath` asks for no `V₂`, no count of bodies and no
 injectivity of `x`, uses no admissibility, of the picture or of the interior bodies, and splits no
-case on `k`; `Graph.X0Attains.of_bridgePath` adds what its counts need. The theorem counts the rank
-and the deficiency directly along the path, rather than apply the step one bridge at a time, which
-would ask a graph whose only body is a path body to attain, and no picture of such a graph is
+case on `k`; `Graph.HasLiftedRank.of_bridgePath` adds what its counts need. The theorem counts the
+rank and the deficiency directly along the path, rather than apply the step one bridge at a time,
+which would ask a graph whose only body is a path body to attain, and no picture of such a graph is
 admissible. It cuts once at the last bridge and adds up along the path; a single bridge is its case
 `k = 0`.
 
@@ -77,7 +77,7 @@ admissible. It cuts once at the last bridge and adds up along the path; a single
   `lem:pencil-three-points`, three points impose nothing: at an admissible picture every height
   agrees with an affine function on a closed neighbourhood with at most three members.
 * `Graph.exists_liftingRestrict_eq_of_cutVertex`: `lem:pencil-cut-fibre`.
-* `Graph.X0Attains.of_cutVertex`: `thm:pencil-x0-cut`, from the rank identity
+* `Graph.HasLiftedRank.of_cutVertex`: `thm:pencil-x0-cut`, from the rank identity
   `BodyHingeFramework.finrank_span_rigidityRows_cutVertex_eq` (`lem:block-rank-cut-vertex`) and the
   bound `Graph.deficiency_add_le_of_cutVertex` (`lem:deficiency-cut-vertex`).
 * `Graph.exists_liftingRestrict_eq_of_bridgePath`: `lem:pencil-bridge-fibre`.
@@ -86,7 +86,7 @@ admissible. It cuts once at the last bridge and adds up along the path; a single
   `BodyHingeFramework.add_le_finrank_span_rigidityRows_induce_union_range_of_bridgePath` (also a
   step of `lem:block-rank-path`): the counts along the path. Each path body hangs from the bodies
   before it by one edge, so it adds `1` to the deficiency and at least `D − 1` to the rank.
-* `Graph.X0Attains.of_bridgePath`: `thm:pencil-x0-bridge`, at a chain of `k + 1` bridges, any
+* `Graph.HasLiftedRank.of_bridgePath`: `thm:pencil-x0-bridge`, at a chain of `k + 1` bridges, any
   `k ≥ 0`: the cut-edge rank lemma `BodyHingeFramework.le_finrank_span_rigidityRows_of_cut`
   (`lem:block-rank-cut`) and KT Lemma 3.6 `Graph.deficiency_eq_of_cutEdges_ncard_le_one`
   (`lem:cut-edge-decomposition`) at the last bridge, and the counts along the path, whose steps are
@@ -348,12 +348,13 @@ polynomial nonzero somewhere on `L_G(q)`, and two such meet
 (`MvPolynomial.exists_mem_eval_ne_zero₂`). The ranks of the sides add
 (`BodyHingeFramework.finrank_span_rigidityRows_cutVertex_eq`), the deficiency of `G` is at least the
 sum of theirs (`Graph.deficiency_add_le_of_cutVertex`) and `|V₁| + |V₂| = |V(G)| + 1`, so `(q, z)`
-is a witness for `Graph.x0Attains_of_exists`. -/
-theorem _root_.Graph.X0Attains.of_cutVertex [Infinite K] [Finite α] [Finite β] {G : Graph α β}
+is a witness for `Graph.hasLiftedRank_of_exists`. -/
+theorem _root_.Graph.HasLiftedRank.of_cutVertex [Infinite K] [Finite α] [Finite β] {G : Graph α β}
     (hG : G.IsX0Graph) {V₁ V₂ : Set α} {v : α} (hcover : V₁ ∪ V₂ = V(G))
     (hoverlap : V₁ ∩ V₂ = {v})
     (hsep : ∀ e x y, G.IsLink e x y → (x ∈ V₁ ∧ y ∈ V₁) ∨ (x ∈ V₂ ∧ y ∈ V₂))
-    (h₁ : (G.induce V₁).X0Attains K) (h₂ : (G.induce V₂).X0Attains K) : G.X0Attains K := by
+    (h₁ : (G.induce V₁).HasLiftedRank K) (h₂ : (G.induce V₂).HasLiftedRank K) :
+    G.HasLiftedRank K := by
   have : Fintype α := Fintype.ofFinite α
   have hV : V(G).Nonempty := hG.connected.nonempty
   have : Inhabited α := ⟨hV.some⟩
@@ -414,7 +415,7 @@ theorem _root_.Graph.X0Attains.of_cutVertex [Infinite K] [Finite α] [Finite β]
     have := Set.ncard_union_add_ncard_inter V₁ V₂ (Set.toFinite _) (Set.toFinite _)
     rw [hcover, hoverlap, Set.ncard_singleton] at this
     exact_mod_cast this.symm
-  refine Graph.x0Attains_of_exists hV ends hends hqmain hz ?_
+  refine Graph.hasLiftedRank_of_exists hV ends hends hqmain hz ?_
   have e1 : (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) G ends
       (fun p => pencilConfigPoint q z p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)
       = (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) (G.induce V₁)
@@ -1031,10 +1032,10 @@ standing hypotheses, `V(G)` is the disjoint union of `V₁`, `V₂` and the dist
 along `pathVertex`; `k ≥ 0`), every other edge lies inside `V₁` or inside `V₂`, and the general
 configurations of `G[V₁]` and `G[V₂]` attain, then the general configuration of `G` attains.
 
-Proof. As for a cut vertex (`Graph.X0Attains.of_cutVertex`): one picture off the zero sets of the
-polynomials of the attainment at both sides and of the main-picture polynomial of `G`, and heights
-at which both restrictions attain (`Graph.exists_liftingRestrict_eq_of_bridgePath`, applied from
-`V₂` along the reversed path, `pathVertex_rev`). The counts: the last bridge is the only edge
+Proof. As for a cut vertex (`Graph.HasLiftedRank.of_cutVertex`): one picture off the zero sets of
+the polynomials of the attainment at both sides and of the main-picture polynomial of `G`, and
+heights at which both restrictions attain (`Graph.exists_liftingRestrict_eq_of_bridgePath`, applied
+from `V₂` along the reversed path, `pathVertex_rev`). The counts: the last bridge is the only edge
 leaving `V₁ ∪ range x`, whose complement is `V₂`, so the cut-edge rank lemma
 `BodyHingeFramework.le_finrank_span_rigidityRows_of_cut` (`lem:block-rank-cut`; every hinge is
 nonzero at an admissible picture) and KT Lemma 3.6 `Graph.deficiency_eq_of_cutEdges_ncard_le_one`
@@ -1043,7 +1044,7 @@ body adds at least `5` and exactly `1` again
 (`BodyHingeFramework.add_le_finrank_span_rigidityRows_induce_union_range_of_bridgePath`,
 `Graph.deficiency_induce_union_range_of_bridgePath`), and `6` to the body term. So the rank is at
 least the two sides' targets plus `5(k + 1)`, which is the target of `G`. -/
-theorem _root_.Graph.X0Attains.of_bridgePath [Infinite K] [Finite α] [Finite β] {G : Graph α β}
+theorem _root_.Graph.HasLiftedRank.of_bridgePath [Infinite K] [Finite α] [Finite β] {G : Graph α β}
     (hG : G.IsX0Graph) {V₁ V₂ : Set α} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
     (hcover : V(G) = V₁ ∪ Set.range x ∪ V₂) (hdisj : Disjoint V₁ V₂)
     (hxV₁ : ∀ i, x i ∉ V₁) (hxV₂ : ∀ i, x i ∉ V₂) (hinj : Function.Injective x)
@@ -1052,8 +1053,8 @@ theorem _root_.Graph.X0Attains.of_bridgePath [Infinite K] [Finite α] [Finite β
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (hsep : ∀ f u v, G.IsLink f u v → (∀ i, f ≠ e i) →
       (u ∈ V₁ ∧ v ∈ V₁) ∨ (u ∈ V₂ ∧ v ∈ V₂))
-    (h₁ : (G.induce V₁).X0Attains K) (h₂ : (G.induce V₂).X0Attains K) :
-    G.X0Attains K := by
+    (h₁ : (G.induce V₁).HasLiftedRank K) (h₂ : (G.induce V₂).HasLiftedRank K) :
+    G.HasLiftedRank K := by
   have : Fintype α := Fintype.ofFinite α
   have hV : V(G).Nonempty := hG.connected.nonempty
   have : Inhabited α := ⟨hV.some⟩
@@ -1153,7 +1154,7 @@ theorem _root_.Graph.X0Attains.of_bridgePath [Infinite K] [Finite α] [Finite β
   have hcountS : S.ncard = V₁.ncard + k := Set.ncard_union_range_of_injective hinj hxV₁
   have hcount : V(G).ncard = S.ncard + V₂.ncard := by
     rw [hcover, Set.ncard_union_eq hSV₂ (Set.toFinite _) (Set.toFinite _)]
-  refine Graph.x0Attains_of_exists hV ends hends hqmain hz ?_
+  refine Graph.hasLiftedRank_of_exists hV ends hends hqmain hz ?_
   have e1 : (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2)
         (G.induce S) ends (fun p => pencilConfigPoint q z p.1 p.2)).toBodyHinge.rigidityRows)
           : ℤ)

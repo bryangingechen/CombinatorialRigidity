@@ -296,14 +296,14 @@ status:
     (Graph.graded_pencil_conditioned_pair; the question appears to be new). It formalizes the
     project's own informal proof, written first in a new blueprint chapter and independently
     checked: the d = 3 induction run in every dimension with d - 2 heights
-    (Graph.IsX0Graph.x0AttainsGrade), phase 39's reduction in
+    (Graph.IsX0Graph.hasLiftedRankGrade), phase 39's reduction in
     every dimension (Graph.graded_pencil_realization_theorem, the first two claims), and the
     nondegenerate claim by lifting nondegenerate three-dimensional pencil realizations to dimension
     d (CombinatorialRigidity.Molecular.hasGradedGenericPencilRealization_of_simple). Phase 43 (closed
     2026-11-08) made the proof of the pencil realization theorem simpler, with no main result's
     statement changed. It took the three-dimensional theorem from the argument in every dimension:
     the nondegenerate claim from that lifting argument (the case d = 3 of
-    CombinatorialRigidity.Molecular.liftAttains_of_simple), then the whole theorem as the case
+    CombinatorialRigidity.Molecular.hasNondegLiftRank_of_simple), then the whole theorem as the case
     d = 3 of Graph.graded_pencil_conditioned_pair, deleting the three-dimensional arguments they
     replace, so that the reduction is proved once, in every dimension; a remark keeps the old
     three-dimensional route. It restated the reduction on five structural cases
@@ -652,7 +652,7 @@ status:
       when the multigraph is simple; and a nondegenerate one at that rank when it is simple and has
       a nondegenerate pencil realization. Lean's m is d - 2 >= 1. At d = 3 the three claims are
       pencilPair_of_nonempty's, which is proved so (phase 43). The route has no row of its own: the coverage
-      Graph.IsX0Graph.x0AttainsGrade (phase 42j: at every simple connected graph of minimum degree
+      Graph.IsX0Graph.hasLiftedRankGrade (phase 42j: at every simple connected graph of minimum degree
       at least two, a general picture with general heights attains the deficiency rank in dimension
       d), phase 39's reduction in every dimension, Graph.graded_pencil_realization_theorem (phase
       42k; the first two claims), and the generic theorem
@@ -974,7 +974,7 @@ alignment:
         theorem in every dimension (the entry below), through the four d = 3 bridges named there;
         its non-simple bare case is Katoh-Tanigawa Lemma 6.2's parallel-edge contraction, without
         minimality (CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_not_simple).
-        Phase 40's induction on the main component at d = 3 (Graph.IsX0Graph.x0Attains) enters
+        Phase 40's induction on the main component at d = 3 (Graph.IsX0Graph.hasLiftedRank) enters
         through the coverage in every dimension, which embeds dimension three.
 
     - source: "The pencil realization theorem in every dimension (posed and proved by this project, 2026; no literature source found)"
@@ -994,7 +994,7 @@ alignment:
         CombinatorialRigidity.Molecular.hasGradedDistinctPencilRealization_two_iff,
         CombinatorialRigidity.Molecular.gradedPencilNondegFeasible_two_iff and
         CombinatorialRigidity.Molecular.hasGradedGenericPencilRealization_two_iff. The route: the coverage
-        Graph.IsX0Graph.x0AttainsGrade (phase 42j), phase 39's reduction in every dimension
+        Graph.IsX0Graph.hasLiftedRankGrade (phase 42j), phase 39's reduction in every dimension
         Graph.graded_pencil_realization_theorem (phase 42k; the first two conjuncts), and the
         generic theorem CombinatorialRigidity.Molecular.hasGradedGenericPencilRealization_of_simple
         (phases 42l-42m; the third).

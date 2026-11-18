@@ -14,14 +14,14 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
 The step `thm:pencil-d-open-ear-three` (`blueprint/src/chapter/pencil-d.tex`,
 `sec:pencil-d-short`), with `m` heights, `2 ≤ m ≤ 4`, that is `4 ≤ d ≤ 6`:
-`Graph.X0AttainsGrade.of_openEar_three`.
+`Graph.HasLiftedRankGrade.of_openEar_three`.
 
 * `exists_mvPolynomial_earDataGrade_starsCond_three`: the third condition on the ear data, off a
   nonzero polynomial, when `dim ρ ≤ 2` (`not_starGrade_sup_le_of_finrank_le_two`,
   `Grade/Stars.lean`) or `d + κ ≤ 6` (by stars-three).
-* `Graph.X0AttainsGrade.of_openEar_three`: the factoring through `G″` with the insertion hypothesis
-  at the base data (`Graph.X0AttainsGrade.of_openEar_splitOff_of_base`), the picture off
-  glued-ends' polynomial for `G[V₁]` and the heights off planes-meet's for `G″`.
+* `Graph.HasLiftedRankGrade.of_openEar_three`: the factoring through `G″` with the insertion
+  hypothesis at the base data (`Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base`), the picture
+  off glued-ends' polynomial for `G[V₁]` and the heights off planes-meet's for `G″`.
 -/
 
 @[expose] public section
@@ -117,7 +117,7 @@ theorem exists_mvPolynomial_earDataGrade_starsCond_three [Infinite K] {V₁ : Se
 configurations of `G[V₁]` and `G″` attain with `m` heights, `2 ≤ m ≤ 4` (dimension `d = m + 2`
 from four to six), so does that of `G`.
 
-The proof is `Graph.X0AttainsGrade.of_openEar_splitOff_of_base` at `G″`
+The proof is `Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base` at `G″`
 (`splitOff_ear_succAbove`), with the picture off glued-ends' polynomial `g` for `G[V₁]`
 (`Graph.exists_mvPolynomial_gluedEnds`; `1` when the closed neighbourhoods of `a` and `b` meet)
 and the heights off planes-meet's for `G″` (`Graph.exists_mvPolynomial_planesMeet`). Its insertion
@@ -129,15 +129,16 @@ planes-meet, so `d + κ ≤ 6`. Either way `exists_mvPolynomial_earDataGrade_sta
 the third condition, and `exists_insertion_earDataGrade` (`Grade/Short.lean`, at `n = 0`) puts
 `x 1` back. The points `pa`, `pb` need not be independent, so the picture is not also taken off
 the first coordinate of `q_a − q_b`. -/
-theorem _root_.Graph.X0AttainsGrade.of_openEar_three [Infinite K] [Finite α] [Finite β]
+theorem _root_.Graph.HasLiftedRankGrade.of_openEar_three [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {x : Fin 3 → α} {a b : α}
     {e : Fin 4 → β} (hm : 2 ≤ m) (hm4 : m ≤ 4) (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
     (hab : a ≠ b)
     (hpath : ∀ i : Fin 4, G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).X0AttainsGrade K m)
-    (h₂ : (G.splitOff (x 1) (x 0) (x 2) (e 1)).X0AttainsGrade K m) : G.X0AttainsGrade K m := by
+    (h₁ : (G.induce V₁).HasLiftedRankGrade K m)
+    (h₂ : (G.splitOff (x 1) (x 0) (x 2) (e 1)).HasLiftedRankGrade K m) :
+    G.HasLiftedRankGrade K m := by
   classical
   have hx : ∀ i j, i ≠ j → x i ≠ x j := fun i j h h' => h (hinj h')
   obtain ⟨hcover'', hinj'', hxV₁'', hpath'', hsep'', hdeg2⟩ :=
@@ -178,7 +179,7 @@ theorem _root_.Graph.X0AttainsGrade.of_openEar_three [Infinite K] [Finite α] [F
     Graph.exists_mvPolynomial_planesMeet (m := m) hcover'' hinj'' hxV₁'' ha hb hab hpath'' hsep''
       hq
   choose! Rz hRz hRzκ using hpm
-  refine Graph.X0AttainsGrade.of_openEar_splitOff_of_base (k := 2) hG le_rfl hcover hinj hxV₁ ha
+  refine Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base (k := 2) hG le_rfl hcover hinj hxV₁ ha
     hb hab hpath hsep hcover'' hinj'' hxV₁'' hpath'' hsep''
     (by rintro _ ⟨i, rfl⟩; exact ⟨_, rfl⟩) ⟨1, rfl⟩ (hxV₁ 0) l1 ?_
     (Graph.splitOff_deficiency_le_of_eq_left (n := m + 2)

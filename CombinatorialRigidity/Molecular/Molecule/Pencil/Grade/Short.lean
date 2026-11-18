@@ -30,12 +30,12 @@ bodies (which uses the variant `_of_base`).
   `ρ`), and their bridge to the hinge framework `ofNormals` through `complementScrew`;
   `joinRelScrews_le_span_of_mem_closedNbhd`: when the closed neighbourhoods of the two vertices
   meet, their relative screws lie in the span of two joins.
-* `Graph.X0AttainsGrade.of_openEar_splitOff_of_base`: the step factored through `G″`,
-  `Graph.X0Attains.of_openEar_splitOff` at grade `m + 1`, given that the suppressed body can be
+* `Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base`: the step factored through `G″`,
+  `Graph.HasLiftedRank.of_openEar_splitOff` at grade `m + 1`, given that the suppressed body can be
   put back (`hins`), asked only at the base data of the first stage and for `G[V₁]`'s own
   `joinRelScrews`. It serves the step at three interior bodies.
-* `Graph.X0AttainsGrade.of_openEar_splitOff`: its corollary with `hins` for every `ρ`, `Pq = 1` and
-  `Rz = 1`, whose `hins` can be met from four interior bodies on (not at three); the hinges
+* `Graph.HasLiftedRankGrade.of_openEar_splitOff`: its corollary with `hins` for every `ρ`, `Pq = 1`
+  and `Rz = 1`, whose `hins` can be met from four interior bodies on (not at three); the hinges
   become joins through `complementScrew`.
 * `starsCond_of_smul` and `span_joins_succAbove_two`: the stars condition is scale invariant, and
   the joins of the ear of `G` are those of the ear of `G″` but one, with the two at the body put
@@ -43,8 +43,9 @@ bodies (which uses the variant `_of_base`).
 * `exists_insertion_earDataGrade`: putting the suppressed body back at the ear data
   (`lem:pencil-d-insertion`), for an ear of `G″` with `n + 2` interior bodies; the steps at three
   and at four or more interior bodies both call it.
-* `Graph.X0AttainsGrade.of_openEar_four` (`thm:pencil-d-open-ear-four`): the factoring, its `hins`
-  discharged by `lem:pencil-d-stars-four`, `lem:pencil-d-ear-data` (3) and `lem:pencil-d-insertion`.
+* `Graph.HasLiftedRankGrade.of_openEar_four` (`thm:pencil-d-open-ear-four`): the factoring, its
+  `hins` discharged by `lem:pencil-d-stars-four`, `lem:pencil-d-ear-data` (3) and
+  `lem:pencil-d-insertion`.
 
 Helpers whose homes are other files, moved with the next commit that edits those files
 (`notes/Phase42h.md` *Hand-off*): `span_range_smul_eq` (`notes/FRICTION.md`).
@@ -224,7 +225,7 @@ theorem _root_.Graph.exists_earBase_splitOff_grade [Infinite K] [Finite α] {G :
     {ends : β → α × α} (hends : Graph.RecordsLinks G ends)
     {xf xl : α} {X : Set α} (hxf : xf ∈ (G.splitOff v u w e₀).closedNbhd a)
     (hxl : xl ∈ (G.splitOff v u w e₀).closedNbhd b) (hX : Set.range y ⊆ X)
-    (h₁ : (G.induce V₁).X0AttainsGrade K m) (h₂ : (G.splitOff v u w e₀).X0AttainsGrade K m)
+    (h₁ : (G.induce V₁).HasLiftedRankGrade K m) (h₂ : (G.splitOff v u w e₀).HasLiftedRankGrade K m)
     {Pm : MvPolynomial (α × Fin 2) K} (hPm : Pm ≠ 0)
     {Rz : (α × Fin 2 → K) → MvPolynomial (α × Fin m) K}
     (hRz : ∀ q, (G.splitOff v u w e₀).IsAdmissiblePicture q →
@@ -557,7 +558,7 @@ theorem map_relScrews_ofNormals_eq_joinRelScrews {k : ℕ} {G H : Graph α β} {
 
 open Classical in
 /-- **The factoring through `G″`, with its insertion hypothesis at the base data only.**
-`Graph.X0Attains.of_openEar_splitOff` at grade `m + 1`: the ear on `V₁` through `x` with `k + 1`
+`Graph.HasLiftedRank.of_openEar_splitOff` at grade `m + 1`: the ear on `V₁` through `x` with `k + 1`
 interior bodies attains grade `m`, given that `G[V₁]` and `G″ = G.splitOff v u w e₀` do and that
 the suppressed body `v` can be put back (`hins`). Unlike `of_openEar_splitOff`, `hins` is asked
 only at the base data of the first stage: a picture `q` off the polynomial `Pq`, a height `zs`
@@ -566,7 +567,8 @@ at the closed neighbourhoods of `a` and `b`. The subspace `ρ` it quantifies ove
 `joinRelScrews (G.induce V₁) (pencilConfigPointGrade q z) a b`, the relative screws of `a`, `b`
 in `G[V₁]`, in `⋀²` (not an arbitrary subspace, which fails at three interior bodies). With
 `D = screwDim (m + 1)` for `6`. -/
-theorem _root_.Graph.X0AttainsGrade.of_openEar_splitOff_of_base [Infinite K] [Finite α] [Finite β]
+theorem _root_.Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base [Infinite K] [Finite α]
+    [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {k : ℕ} (hk : 2 ≤ k)
     {x : Fin (k + 1) → α} {a b : α} {e : Fin (k + 2) → β} (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
@@ -611,8 +613,9 @@ theorem _root_.Graph.X0AttainsGrade.of_openEar_splitOff_of_base [Infinite K] [Fi
           Module.finrank K ↥(joinRelScrews (G.induce V₁) (pencilConfigPointGrade q z) a b ⊔
             Submodule.span K (Set.range fun i : Fin (k + 2) =>
             normalsJoin (p (pathVertex a x b i.castSucc)) (p (pathVertex a x b i.succ)))))
-    (h₁ : (G.induce V₁).X0AttainsGrade K m) (h₂ : (G.splitOff v u w e₀).X0AttainsGrade K m) :
-    G.X0AttainsGrade K m := by
+    (h₁ : (G.induce V₁).HasLiftedRankGrade K m)
+    (h₂ : (G.splitOff v u w e₀).HasLiftedRankGrade K m) :
+    G.HasLiftedRankGrade K m := by
   have hV : V(G).Nonempty := hG.connected.nonempty
   have : Inhabited α := ⟨a⟩
   have hvV₁ : v ∉ V₁ := by obtain ⟨i, rfl⟩ := hv; exact hxV₁ i
@@ -781,7 +784,7 @@ theorem _root_.Graph.X0AttainsGrade.of_openEar_splitOff_of_base [Infinite K] [Fi
     finrank_sup_map_complementScrew, ← hρJ] at hear
   have hspan₀ := hQs s₀ hs₀a
   rw [hfam] at hspan₀
-  refine Graph.x0AttainsGrade_of_exists hV ends hends hqmain₀ hz₀ ?_
+  refine Graph.hasLiftedRankGrade_of_exists hV ends hends hqmain₀ hz₀ ?_
   change _ ≤ (Module.finrank K ↥(Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1) G
     ends (cfg s₀)).toBodyHinge.rigidityRows) : ℤ)
   rw [hear, hcard hcover hinj hxV₁]
@@ -791,12 +794,12 @@ theorem _root_.Graph.X0AttainsGrade.of_openEar_splitOff_of_base [Infinite K] [Fi
   linarith
 
 open Classical in
-/-- `Graph.X0Attains.of_openEar_splitOff` at grade `m + 1`: the step at four or more interior
+/-- `Graph.HasLiftedRank.of_openEar_splitOff` at grade `m + 1`: the step at four or more interior
 bodies, given that the suppressed body `v` can be put back off a polynomial in the ear data, with
 `D = screwDim (m + 1)` for `6`. The subspace `ρ` of `hins` lies in `⋀²`, the space of the joins.
 It is the corollary of `of_openEar_splitOff_of_base` at `Pq = 1`, `Rz = 1`, and cannot take three
 interior bodies, where `hins` fails (`notes/Phase42i.md`); that step goes through `_of_base`. -/
-theorem _root_.Graph.X0AttainsGrade.of_openEar_splitOff [Infinite K] [Finite α] [Finite β]
+theorem _root_.Graph.HasLiftedRankGrade.of_openEar_splitOff [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {k : ℕ} (hk : 2 ≤ k)
     {x : Fin (k + 1) → α} {a b : α} {e : Fin (k + 2) → β} (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
@@ -831,13 +834,14 @@ theorem _root_.Graph.X0AttainsGrade.of_openEar_splitOff [Infinite K] [Finite α]
                 (pathVertex a y b i.succ, j)))) + 1) (screwDim (m + 1)) ≤
           Module.finrank K ↥(ρ ⊔ Submodule.span K (Set.range fun i : Fin (k + 2) =>
             normalsJoin (p (pathVertex a x b i.castSucc)) (p (pathVertex a x b i.succ)))))
-    (h₁ : (G.induce V₁).X0AttainsGrade K m) (h₂ : (G.splitOff v u w e₀).X0AttainsGrade K m) :
-    G.X0AttainsGrade K m := by
+    (h₁ : (G.induce V₁).HasLiftedRankGrade K m)
+    (h₂ : (G.splitOff v u w e₀).HasLiftedRankGrade K m) :
+    G.HasLiftedRankGrade K m := by
   have hRz : ∀ q, (G.splitOff v u w e₀).IsAdmissiblePicture q →
       ∃ z ∈ (G.splitOff v u w e₀).liftingSpaceGrade q m,
         MvPolynomial.eval z ((fun _ => (1 : MvPolynomial (α × Fin m) K)) q) ≠ 0 :=
     fun q _ => ⟨0, Submodule.zero_mem _, by simp⟩
-  exact Graph.X0AttainsGrade.of_openEar_splitOff_of_base hG hk hcover hinj hxV₁ ha hb hab hpath
+  exact Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base hG hk hcover hinj hxV₁ ha hb hab hpath
     hsep hcover'' hinj'' hyV₁ hpath'' hsep'' hyx hv hu hl₀ hl₀'' hdef hxf hxl hvf hvl
     one_ne_zero hRz
     (fun q z zs la lb _ _ _ _ hz hla hlb => hins q z la lb _
@@ -1089,19 +1093,20 @@ theorem exists_insertion_earDataGrade [Infinite K] {V₁ : Set α} {q₁ : α ×
 `a − x 0 − ⋯ − x (n + 3) − b` on `V₁` of `n + 4 ≥ 4` interior bodies, its ends possibly adjacent,
 and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed. If the general
 configurations of `G[V₁]` and `G″` attain with `m` heights, so does that of `G`. The proof is
-`Graph.X0AttainsGrade.of_openEar_splitOff` at `G″` (`splitOff_ear_succAbove`), its `hins`
+`Graph.HasLiftedRankGrade.of_openEar_splitOff` at `G″` (`splitOff_ear_succAbove`), its `hins`
 discharged by `exists_mvPolynomial_starsFour`, moved to the ear data by
 `exists_mvPolynomial_earDataGrade_of_smul` (`starsCond_of_smul`), and
 `exists_insertion_earDataGrade`. -/
-theorem _root_.Graph.X0AttainsGrade.of_openEar_four [Infinite K] [Finite α] [Finite β]
+theorem _root_.Graph.HasLiftedRankGrade.of_openEar_four [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {n : ℕ} {x : Fin (n + 4) → α} {a b : α}
     {e : Fin (n + 5) → β} (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
     (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
     (hpath : ∀ i : Fin (n + 5),
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).X0AttainsGrade K m)
-    (h₂ : (G.splitOff (x 1) (x 0) (x 2) (e 1)).X0AttainsGrade K m) : G.X0AttainsGrade K m := by
+    (h₁ : (G.induce V₁).HasLiftedRankGrade K m)
+    (h₂ : (G.splitOff (x 1) (x 0) (x 2) (e 1)).HasLiftedRankGrade K m) :
+    G.HasLiftedRankGrade K m := by
   have hx : ∀ i j, i ≠ j → x i ≠ x j := fun i j h h' => h (hinj h')
   obtain ⟨hcover'', hinj'', hxV₁'', hpath'', hsep'', hdeg2⟩ :=
     splitOff_ear_succAbove (k := n + 1) hcover hinj hxV₁ ha hb hab hpath hsep
@@ -1116,7 +1121,7 @@ theorem _root_.Graph.X0AttainsGrade.of_openEar_four [Infinite K] [Finite α] [Fi
     rwa [pathVertex_eq_of_val_eq a b x (i := 1) (by simp),
       pathVertex_eq_of_val_eq a b x (i := 2) (by simp [Nat.mod_eq_of_lt (show 2 < n + 4 by omega),
         Nat.mod_eq_of_lt (show 2 < n + 5 by omega)])] at this
-  refine Graph.X0AttainsGrade.of_openEar_splitOff (k := n + 3) hG (by omega) hcover hinj hxV₁ ha
+  refine Graph.HasLiftedRankGrade.of_openEar_splitOff (k := n + 3) hG (by omega) hcover hinj hxV₁ ha
     hb hab hpath hsep hcover'' hinj'' hxV₁'' hpath'' hsep''
     (by rintro _ ⟨i, rfl⟩; exact ⟨_, rfl⟩) ⟨1, rfl⟩ (hxV₁ 0) l1 ?_
     (Graph.splitOff_deficiency_le_of_eq_left (n := m + 2)

@@ -1301,7 +1301,7 @@ NONDEG and the Lean of COUNT, checked by two fresh reads. Formalizing it took fi
 opened at the PI's word: **PD-CARRIER** (42e) the setting and the flat rank; **PD-STEPS** (42f–42i)
 the cut-vertex, bridge, contraction, cycle and ear steps, two steps the coverage does not use cut at
 the PI's word; **PD-COVERAGE** (42j) the coverage and its distinct statement in every dimension
-(`Graph.IsX0Graph.x0AttainsGrade`, which subsumes Tier 0); **PD-REDUCTION** (42k) Phase 39's
+(`Graph.IsX0Graph.hasLiftedRankGrade`, which subsumes Tier 0); **PD-REDUCTION** (42k) Phase 39's
 reduction, the headline's first two conjuncts (`Graph.graded_pencil_realization_theorem`); and
 **PD-HEAD** (42l–42m) nondegenerate realizations in every dimension, lifts of the `P³` ones, the
 generic theorem by an induction on the bodies (`hasGradedGenericPencilRealization_of_simple`) and

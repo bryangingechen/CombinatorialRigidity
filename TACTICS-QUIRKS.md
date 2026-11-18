@@ -2047,7 +2047,7 @@ erroring. (Phase 23b CHAIN-3 OD-8: `set b := Pi.basisFun ℝ (Fin (d+1))` folded
   first, `rw [← hX, hX']`. Conversely, a library `rw` whose LHS head is `e`'s head constant does not
   fire on the folded `X s` (a let-bound fvar head, so kabstract has no candidate) though `exact`
   accepts it by defeq; rewrite through a local restatement against `X`. (Phase 40h B6
-  `Graph.exists_earBase_splitOff` and `Graph.X0Attains.of_openEar_four`, `set cfg := earConfig …`.)
+  `Graph.exists_earBase_splitOff` and `Graph.HasLiftedRank.of_openEar_four`, `set cfg := earConfig …`.)
 
 The general rule: after a `set`/`subst`/`simp only [eqn] at *` that touches the context, re-read
 what your *old* hypotheses now say before threading them into a later `rw`. The atom you named is
@@ -4349,7 +4349,7 @@ rank law's `have hear := BodyHingeFramework.finrank_span_rigidityRows_ear_eq
 (ofNormals H ends c).toBodyHinge …` reads `(ofNormals H ends c).toBodyHinge.graph[V₁]`, and
 `rw [PanelHingeFramework.toBodyHinge_graph, PanelHingeFramework.ofNormals_graph] at hear` turns it
 into `H[V₁]`, instance arguments included, where a `simp only` with the same two lemmas does not
-(40-cleanup task 18, `Graph.X0Attains.of_openEar_splitOff`, `Short.lean`).
+(40-cleanup task 18, `Graph.HasLiftedRank.of_openEar_splitOff`, `Short.lean`).
 
 ---
 
@@ -4419,7 +4419,7 @@ i.castSucc`, and one `rw [hfam]` rewrites the whole family. The older workaround
 i => …) = fun i => … from funext fun i => by rw [hev, hev]]` spelled out at each use, costs five
 lines per site.
 
-**Worked case:** 40-cleanup task 18, `Graph.X0Attains.of_openEar_splitOff`
+**Worked case:** 40-cleanup task 18, `Graph.HasLiftedRank.of_openEar_splitOff`
 (`Molecule/Pencil/MainComponent/Short.lean`), whose two span bounds (`hNt`, `hspan₀`) come out of
 `exists_mvPolynomial_le_finrank_sup_span_pointJoin` in the evaluated form.
 
@@ -4533,7 +4533,7 @@ before `Set` did (FRICTION [idiom] *Two small elaboration traps re-proving the 2
    `partitionDef_add_one_le_of_eq` (`MainComponent/GenericBase.lean`), or `(s := …)` by name. If
    `linter.unusedVariables` then flags the point binder, write it `_`.
 3. **An ascribed binder**: `fun g' (hg' : g' ∈ G.crossingEdges id) => hg'.1` in
-   `Graph.X0Attains.of_cycle_of_certificate` (`MainComponent/Chain.lean`), the same with `f` in
+   `Graph.HasLiftedRank.of_cycle_of_certificate` (`MainComponent/Chain.lean`), the same with `f` in
    `Connected.numParts_le_ncard_crossingEdges_add_one` (`Molecular/Deficiency/Corank.lean`), and
    `fun (h : w ∈ N(G, y) \ {v}) => hnadj h.1` with its `u` twin in `Graph.IsX0Graph.splitOff`
    (`MainComponent/CoverageCut.lean`).

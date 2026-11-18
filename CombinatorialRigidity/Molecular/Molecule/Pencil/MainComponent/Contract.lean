@@ -21,7 +21,7 @@ of `G`.
 `H` satisfies the standing hypotheses (`lem:pencil-contract-standing-rigid` at `n = 2`), so it is
 connected, and `0 ≤ def₃(H) ≤ def₂(H) = 0` (`Graph.Connected.deficiency_three_le_deficiency_two`,
 `lem:deficiency-antitone`): both deficiencies of `H` vanish, and the general configuration of `H`
-attains by the case of equal deficiencies (`Graph.x0Attains_of_deficiency_two_eq_three`,
+attains by the case of equal deficiencies (`Graph.hasLiftedRank_of_deficiency_two_eq_three`,
 `cor:pencil-jj-flat`). Contracting `H` does not change the planar deficiency
 (`Graph.rigidContract_deficiency_eq`, `lem:pencil-contraction-deficiency`), so
 `def₂(H) + def₂(G/H) = def₂(G)`, and the step at an additive core applies. The two steps read Katoh
@@ -32,7 +32,7 @@ whose contraction is simple, on configurations.
 
 * `Graph.isX0Graph_induce_of_deficiency_two_eq_zero`: a step of `cor:pencil-x0-contract-rigid`, the
   case `n = 2` of `lem:pencil-contract-standing-rigid`.
-* `Graph.X0Attains.of_rigidContract`: `cor:pencil-x0-contract-rigid`.
+* `Graph.HasLiftedRank.of_rigidContract`: `cor:pencil-x0-contract-rigid`.
 -/
 
 @[expose] public section
@@ -69,14 +69,14 @@ general configuration of `G` attains.
 Proof. `H` satisfies the standing hypotheses (`Graph.isX0Graph_induce_of_deficiency_two_eq_zero`),
 and `def₃(H) ≤ def₂(H) = 0` (`Graph.Connected.deficiency_three_le_deficiency_two`), with
 `Graph.deficiency_nonneg`, forces `def₃(H) = 0`, so the general configuration of `H` attains
-(`Graph.x0Attains_of_deficiency_two_eq_three`, `cor:pencil-jj-flat`). Contracting `H` does not
+(`Graph.hasLiftedRank_of_deficiency_two_eq_three`, `cor:pencil-jj-flat`). Contracting `H` does not
 change the planar deficiency (`Graph.rigidContract_deficiency_eq`), so
-`def₂(H) + def₂(G/H) = def₂(G)`, and `Graph.X0Attains.of_additiveContract` applies. -/
-theorem _root_.Graph.X0Attains.of_rigidContract [Infinite K] [Finite α] [Finite β]
+`def₂(H) + def₂(G/H) = def₂(G)`, and `Graph.HasLiftedRank.of_additiveContract` applies. -/
+theorem _root_.Graph.HasLiftedRank.of_rigidContract [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) (htec : G.TwoEdgeConnected) {W : Set α} {r : α}
     (hr : r ∈ W) (hWss : W ⊂ V(G)) (hW2 : 2 ≤ W.ncard) (hdef : (G.induce W).deficiency 2 = 0)
     (hatt : ∀ u ∉ W, ∀ c₁ ∈ W, ∀ c₂ ∈ W, G.Adj u c₁ → G.Adj u c₂ → c₁ = c₂)
-    (hc : (G.rigidContract (G.induce W) r).X0Attains K) : G.X0Attains K := by
+    (hc : (G.rigidContract (G.induce W) r).HasLiftedRank K) : G.HasLiftedRank K := by
   classical
   have hW : W ⊆ V(G) := hWss.subset
   have hHX := Graph.isX0Graph_induce_of_deficiency_two_eq_zero hG.simple hW hW2 hdef
@@ -86,9 +86,9 @@ theorem _root_.Graph.X0Attains.of_rigidContract [Infinite K] [Finite α] [Finite
   have hdefc2 : (G.rigidContract (G.induce W) r).deficiency 2 = G.deficiency 2 := by
     have : NeZero (Graph.bodyHingeMult 2) := ⟨by decide⟩
     exact Graph.rigidContract_deficiency_eq ⟨⟨Graph.induce_le hW, hdef⟩, hW2, hWss⟩ hr
-  exact Graph.X0Attains.of_additiveContract hG htec hr hWss hW2 hdef3
+  exact Graph.HasLiftedRank.of_additiveContract hG htec hr hWss hW2 hdef3
     (by rw [hdef, hdefc2, zero_add]) hatt
-    (Graph.x0Attains_of_deficiency_two_eq_three hHX.connected hHX.simple
+    (Graph.hasLiftedRank_of_deficiency_two_eq_three hHX.connected hHX.simple
       hHX.three_le_ncard_closedNbhd (by rw [hdef, hdef3])) hc
 
 end CombinatorialRigidity.Molecular

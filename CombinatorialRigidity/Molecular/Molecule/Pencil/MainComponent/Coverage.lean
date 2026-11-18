@@ -22,11 +22,11 @@ deficiencies (`MainComponent/Bridge.lean`), the cut vertex and the chain of brid
 (`MainComponent/Chain.lean`), the open ears with three or four interior bodies
 (`MainComponent/Short.lean`) and with one or two at non-adjacent ends (`MainComponent/Orbit.lean`),
 and the two contractions (`MainComponent/Contract.lean`, `MainComponent/ContractAdditive.lean`).
-`Graph.X0Reduces.x0Attains` applies the step of the constructor. With `P` the property of being
+`Graph.X0Reduces.hasLiftedRank` applies the step of the constructor. With `P` the property of being
 smaller than `G` (`Graph.X0Below`: satisfying the standing hypotheses, with fewer bodies), strong
 induction on the number of bodies gives the attainment at every graph satisfying the standing
-hypotheses once every such graph reduces (`Graph.X0Attains.of_isX0Graph_of_x0Reduces`), which the
-structural coverage proves (`thm:pencil-x0-coverage`, `MainComponent/CoverageTheoremS.lean`).
+hypotheses once every such graph reduces (`Graph.HasLiftedRank.of_isX0Graph_of_x0Reduces`), which
+the structural coverage proves (`thm:pencil-x0-coverage`, `MainComponent/CoverageTheoremS.lean`).
 
 An open ear (`Graph.IsOpenEar`) bundles the hypotheses of the ear steps. The lemmas on it serve the
 chains and the cut cases (`MainComponent/CoverageChain.lean`, `MainComponent/CoverageCut.lean`): the
@@ -39,11 +39,11 @@ adjacent, one of them of degree two.
 
 * `Graph.IsOpenEar`: `def:open-ear`, an open ear `a − x 0 − ⋯ − x (k − 1) − b` on `V₁`.
 * `Graph.X0Reduces`: `def:pencil-x0-reduces`, `G` reduces to `P`.
-* `Graph.X0Reduces.x0Attains`: `thm:pencil-x0-reduction-attains`(1), if `G` satisfies the standing
-  hypotheses and reduces to `P`, and the general configuration of every graph satisfying `P`
-  attains, so does that of `G`.
-* `Graph.X0Attains.of_isX0Graph_of_x0Reduces`: `thm:pencil-x0-reduction-attains`(2), if every graph
-  satisfying the standing hypotheses reduces to the graphs smaller than it, the general
+* `Graph.X0Reduces.hasLiftedRank`: `thm:pencil-x0-reduction-attains`(1), if `G` satisfies the
+  standing hypotheses and reduces to `P`, and the general configuration of every graph satisfying
+  `P` attains, so does that of `G`.
+* `Graph.HasLiftedRank.of_isX0Graph_of_x0Reduces`: `thm:pencil-x0-reduction-attains`(2), if every
+  graph satisfying the standing hypotheses reduces to the graphs smaller than it, the general
   configuration of every such graph attains.
 * `Graph.X0Below`: the graphs smaller than `G`.
 * `Graph.IsOpenEar.false_of_adj_of_degree_eq_two`: a step of `lem:pencil-x0-chain-exists`, no open
@@ -394,39 +394,39 @@ inductive _root_.Graph.X0Reduces (P : Graph α β → Prop) (G : Graph α β) : 
 let `G` satisfy the standing hypotheses and reduce to `P`. If the general configuration of every
 graph satisfying `P` attains, so does that of `G`, by the step of the constructor that gives the
 reduction. -/
-theorem _root_.Graph.X0Reduces.x0Attains [Infinite K] [Finite α] [Finite β]
+theorem _root_.Graph.X0Reduces.hasLiftedRank [Infinite K] [Finite α] [Finite β]
     {P : Graph α β → Prop} {G : Graph α β} (hG : G.IsX0Graph)
-    (hP : ∀ G' : Graph α β, P G' → G'.X0Attains K) (h : G.X0Reduces P) : G.X0Attains K := by
+    (hP : ∀ G' : Graph α β, P G' → G'.HasLiftedRank K) (h : G.X0Reduces P) : G.HasLiftedRank K := by
   cases h with
   | flat hdef =>
-    exact Graph.x0Attains_of_deficiency_two_eq_three hG.connected hG.simple
+    exact Graph.hasLiftedRank_of_deficiency_two_eq_three hG.connected hG.simple
       hG.three_le_ncard_closedNbhd hdef
   | cutVertex hcover hoverlap hsep h₁ h₂ =>
-    exact Graph.X0Attains.of_cutVertex hG hcover hoverlap hsep (hP _ h₁) (hP _ h₂)
+    exact Graph.HasLiftedRank.of_cutVertex hG hcover hoverlap hsep (hP _ h₁) (hP _ h₂)
   | bridgePath hcover hdisj hxV₁ hxV₂ hinj ha hb hpath hsep h₁ h₂ =>
-    exact Graph.X0Attains.of_bridgePath hG hcover hdisj hxV₁ hxV₂ hinj ha hb hpath hsep
+    exact Graph.HasLiftedRank.of_bridgePath hG hcover hdisj hxV₁ hxV₂ hinj ha hb hpath hsep
       (hP _ h₁) (hP _ h₂)
   | cycle hk hcover hinj hxa hxb hab hf hpath honly =>
-    exact Graph.X0Attains.of_cycle hk hcover hinj hxa hxb hab hf hpath honly
+    exact Graph.HasLiftedRank.of_cycle hk hcover hinj hxa hxb hab hf hpath honly
   | openEar hear hk h₁ =>
-    exact Graph.X0Attains.of_openEar hG hk hear.cover hear.inj hear.notMem hear.left_mem
+    exact Graph.HasLiftedRank.of_openEar hG hk hear.cover hear.inj hear.notMem hear.left_mem
       hear.right_mem hear.ne hear.isLink hear.sep (hP _ h₁)
   | openEarFour hear h₁ h₂ =>
-    exact Graph.X0Attains.of_openEar_four hG hear.cover hear.inj hear.notMem hear.left_mem
+    exact Graph.HasLiftedRank.of_openEar_four hG hear.cover hear.inj hear.notMem hear.left_mem
       hear.right_mem hear.ne hear.isLink hear.sep (hP _ h₁) (hP _ h₂)
   | openEarThree hear h₁ h₂ =>
-    exact Graph.X0Attains.of_openEar_three hG hear.cover hear.inj hear.notMem hear.left_mem
+    exact Graph.HasLiftedRank.of_openEar_three hG hear.cover hear.inj hear.notMem hear.left_mem
       hear.right_mem hear.ne hear.isLink hear.sep (hP _ h₁) (hP _ h₂)
   | openEarTwoSplitOff hear hnadj h₁ h₂ hδ₂ =>
-    exact Graph.X0Attains.of_openEar_two_of_splitOff hG hear.cover hear.notMem hear.left_mem
+    exact Graph.HasLiftedRank.of_openEar_two_of_splitOff hG hear.cover hear.notMem hear.left_mem
       hear.right_mem hear.isLink hear.sep hnadj (hP _ h₁) (hP _ h₂) hδ₂
   | openEarOne hear hnadj h₁ hdef hδ₂ =>
-    exact Graph.X0Attains.of_openEar_one hG hear.cover hear.notMem hear.left_mem hear.right_mem
+    exact Graph.HasLiftedRank.of_openEar_one hG hear.cover hear.notMem hear.left_mem hear.right_mem
       hear.isLink hear.sep hnadj (hP _ h₁) hdef hδ₂
   | rigidContract htec hr hWss hW2 hdef hatt hc =>
-    exact Graph.X0Attains.of_rigidContract hG htec hr hWss hW2 hdef hatt (hP _ hc)
+    exact Graph.HasLiftedRank.of_rigidContract hG htec hr hWss hW2 hdef hatt (hP _ hc)
   | additiveContract htec hr hWss hW2 hdef3 hadd hatt hH hc =>
-    exact Graph.X0Attains.of_additiveContract hG htec hr hWss hW2 hdef3 hadd hatt
+    exact Graph.HasLiftedRank.of_additiveContract hG htec hr hWss hW2 hdef3 hadd hatt
       (hP _ hH) (hP _ hc)
 
 /-- `G'` is smaller than `G`: it satisfies the standing hypotheses and has fewer bodies than `G`. -/
@@ -436,14 +436,15 @@ abbrev _root_.Graph.X0Below (G : Graph α β) : Graph α β → Prop :=
 /-- **The induction on the number of bodies** (`thm:pencil-x0-reduction-attains`(2)): over an
 infinite field, if every graph satisfying the standing hypotheses reduces to the graphs smaller than
 it (`hcov`), then the general configuration of every graph satisfying the standing hypotheses
-attains: strong induction on the number of bodies, with `Graph.X0Reduces.x0Attains` as the step. -/
-theorem _root_.Graph.X0Attains.of_isX0Graph_of_x0Reduces [Infinite K] [Finite α] [Finite β]
+attains: strong induction on the number of bodies, with `Graph.X0Reduces.hasLiftedRank` as the step.
+-/
+theorem _root_.Graph.HasLiftedRank.of_isX0Graph_of_x0Reduces [Infinite K] [Finite α] [Finite β]
     (hcov : ∀ G : Graph α β, G.IsX0Graph →
       G.X0Reduces (fun G' => G'.IsX0Graph ∧ V(G').ncard < V(G).ncard))
-    {G : Graph α β} (hG : G.IsX0Graph) : G.X0Attains K := by
+    {G : Graph α β} (hG : G.IsX0Graph) : G.HasLiftedRank K := by
   induction h : V(G).ncard using Nat.strong_induction_on generalizing G with
   | _ n ih =>
     subst h
-    exact (hcov G hG).x0Attains hG fun G' hG' => ih _ hG'.2 hG'.1 rfl
+    exact (hcov G hG).hasLiftedRank hG fun G' hG' => ih _ hG'.2 hG'.1 rfl
 
 end CombinatorialRigidity.Molecular

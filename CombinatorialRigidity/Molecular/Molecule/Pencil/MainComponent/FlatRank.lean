@@ -24,7 +24,7 @@ connected graph (`Graph.Connected.deficiency_three_le_deficiency_two`), an admis
 `cor:pencil-flat-x0`).
 
 The file sits after `Grade/Flat.lean`, whose rank it specializes, and before
-`MainComponent/Bridge.lean`, which uses `Graph.x0Attains_of_finrank_liftingSpace_le`.
+`MainComponent/Bridge.lean`, which uses `Graph.hasLiftedRank_of_finrank_liftingSpace_le`.
 
 ## Main results
 
@@ -32,8 +32,8 @@ The file sits after `Grade/Flat.lean`, whose rank it specializes, and before
   `Graph.finrank_span_rigidityRows_ofNormals_flat_le` and
   `Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff`: `thm:pencil-flat-rank`.
 * `Graph.finrank_liftingSpace_eq_three_add_deficiency_three_iff` and
-  `Graph.x0Attains_of_finrank_liftingSpace_le`: `cor:pencil-flat-attains`.
-* `Graph.x0Attains_of_finrank_liftingSpace_eq_three`: `cor:pencil-flat-x0`.
+  `Graph.hasLiftedRank_of_finrank_liftingSpace_le`: `cor:pencil-flat-attains`.
+* `Graph.hasLiftedRank_of_finrank_liftingSpace_eq_three`: `cor:pencil-flat-x0`.
 -/
 
 @[expose] public section
@@ -48,7 +48,7 @@ variable {α β : Type*}
 /-! ## The flat rank (`thm:pencil-flat-rank`) -/
 
 /-- **The flat rank is `6|V(G)| − 3 − dim L(q)`** (`thm:pencil-flat-rank`), at the rank
-`Graph.X0Attains` reads, on a connected graph over an admissible picture: the flat rank in every
+`Graph.HasLiftedRank` reads, on a connected graph over an admissible picture: the flat rank in every
 dimension (`Graph.finrank_span_rigidityRows_ofNormals_flat_grade`, `thm:pencil-d-flat-rank`) at one
 height, `D = 6`, as the configuration with one height is the configuration `(q, z)`
 (`pencilConfigPointGrade_eq_pencilConfigPoint`, rewritten in the normals before the ranks are
@@ -122,10 +122,10 @@ every admissible picture `q'` has `dim L(q') ≥ 3 + def₂(G) ≥ 3 + def₃(G)
 (`Graph.three_add_deficiency_le_finrank_liftingSpace`,
 `Graph.Connected.deficiency_three_le_deficiency_two`), and its flat configuration has rank at least
 `6(|V(G)| − 1) − def₃(G)` (`Graph.finrank_span_rigidityRows_ofNormals_flat`), so
-`Graph.x0Attains_of_exists` (`lem:pencil-x0-one-witness`) applies at the height `0 ∈ L(q)`. -/
-theorem _root_.Graph.x0Attains_of_finrank_liftingSpace_le [Finite α] [Finite β] {G : Graph α β}
+`Graph.hasLiftedRank_of_exists` (`lem:pencil-x0-one-witness`) applies at the height `0 ∈ L(q)`. -/
+theorem _root_.Graph.hasLiftedRank_of_finrank_liftingSpace_le [Finite α] [Finite β] {G : Graph α β}
     (hG : G.Connected) {q : α × Fin 2 → K} (hq : G.IsAdmissiblePicture q)
-    (hL : (Module.finrank K (G.liftingSpace q) : ℤ) ≤ 3 + G.deficiency 3) : G.X0Attains K := by
+    (hL : (Module.finrank K (G.liftingSpace q) : ℤ) ≤ 3 + G.deficiency 3) : G.HasLiftedRank K := by
   have hV := hG.nonempty
   have : Inhabited α := ⟨hV.some⟩
   have hends : Graph.RecordsLinks G G.endsOf := Graph.recordsLinks_endsOf G
@@ -136,7 +136,7 @@ theorem _root_.Graph.x0Attains_of_finrank_liftingSpace_le [Finite α] [Finite β
     have : (Module.finrank K (G.liftingSpace q) : ℤ) ≤ Module.finrank K (G.liftingSpace q') := by
       linarith
     exact_mod_cast this
-  refine Graph.x0Attains_of_exists hV G.endsOf hends hmain (G.liftingSpace q).zero_mem ?_
+  refine Graph.hasLiftedRank_of_exists hV G.endsOf hends hmain (G.liftingSpace q).zero_mem ?_
   rw [Graph.finrank_span_rigidityRows_ofNormals_flat hG hq hends, screwDim_two]
   push_cast; linarith
 
@@ -145,17 +145,17 @@ theorem _root_.Graph.x0Attains_of_finrank_liftingSpace_le [Finite α] [Finite β
 that `ℓ₀ = 3`), then `def₂(G) = def₃(G) = 0` and the general configuration of `G` attains. By
 `Graph.three_add_deficiency_le_finrank_liftingSpace`, `def₂(G) ≤ 0`, and `0 ≤ def₃(G) ≤ def₂(G)`
 (`Graph.deficiency_nonneg`, `Graph.Connected.deficiency_three_le_deficiency_two`); then
-`Graph.x0Attains_of_finrank_liftingSpace_le` applies. -/
-theorem _root_.Graph.x0Attains_of_finrank_liftingSpace_eq_three [Finite α] [Finite β]
+`Graph.hasLiftedRank_of_finrank_liftingSpace_le` applies. -/
+theorem _root_.Graph.hasLiftedRank_of_finrank_liftingSpace_eq_three [Finite α] [Finite β]
     {G : Graph α β} (hG : G.Connected) {q : α × Fin 2 → K} (hq : G.IsAdmissiblePicture q)
     (h3 : Module.finrank K (G.liftingSpace q) = 3) :
-    G.deficiency 2 = 0 ∧ G.deficiency 3 = 0 ∧ G.X0Attains K := by
+    G.deficiency 2 = 0 ∧ G.deficiency 3 = 0 ∧ G.HasLiftedRank K := by
   have hb := Graph.three_add_deficiency_le_finrank_liftingSpace hq hG.nonempty
   have hi := hG.deficiency_three_le_deficiency_two
   have h0 := G.deficiency_nonneg 3 hG.nonempty
   rw [h3] at hb
   push_cast at hb
-  refine ⟨by linarith, by linarith, Graph.x0Attains_of_finrank_liftingSpace_le hG hq ?_⟩
+  refine ⟨by linarith, by linarith, Graph.hasLiftedRank_of_finrank_liftingSpace_le hG hq ?_⟩
   rw [h3]; push_cast; linarith
 
 end CombinatorialRigidity.Molecular

@@ -55,17 +55,18 @@ The configuration is chosen in two stages, the base data and then the ear data
 targets, whose restriction to `V₁` fixes `ρ` and the rank of `G[V₁]` at every ear datum. One space
 of ear data serves `G` and `G″`, and each condition the step asks of them holds off the zero set of
 a polynomial that is nonzero at one ear datum (`lem:pencil-ear-data-picture`,
-`lem:pencil-ear-data-open`). The ear data are taken twice (`Graph.X0Attains.of_openEar_splitOff`):
-for `G″`, where it has at least its target rank and an admissible picture and `x 1` can be put back;
-then, with `x 1` put back, for `G`, off the zero sets of the span bound so reached and of the
-main-picture polynomial of `G`. The span bound asks no nonzero hinge of the ear datum where it
-holds, unlike the rank bound (`exists_mvPolynomial_le_finrank_sup_span_pointJoin`,
+`lem:pencil-ear-data-open`). The ear data are taken twice
+(`Graph.HasLiftedRank.of_openEar_splitOff`): for `G″`, where it has at least its target rank and an
+admissible picture and `x 1` can be put back; then, with `x 1` put back, for `G`, off the zero sets
+of the span bound so reached and of the main-picture polynomial of `G`. The span bound asks no
+nonzero hinge of the ear datum where it holds, unlike the rank bound
+(`exists_mvPolynomial_le_finrank_sup_span_pointJoin`,
 `exists_mvPolynomial_le_finrank_ofNormals_bind`): the point where `x 1` is put back certifies
 `dim(ρ + Λ)`, not the rank of `G`, and may be the point of `x 0`, with a zero join.
 
 ## Main results
 
-* `Graph.X0Attains.of_openEar_four` and `Graph.X0Attains.of_openEar_three`:
+* `Graph.HasLiftedRank.of_openEar_four` and `Graph.HasLiftedRank.of_openEar_three`:
   `thm:pencil-x0-open-ear-four` and `thm:pencil-x0-open-ear-three`, the same at four and at three
   interior bodies, with no bound on the deficiencies, when the general configurations of `G[V₁]` and
   of `G″` attain.
@@ -73,9 +74,9 @@ holds, unlike the rank bound (`exists_mvPolynomial_le_finrank_sup_span_pointJoin
   `a − x 0 − x 2 − x 3 − b`, resp. `a − x 0 − x 2 − b`, on `V₁`; `induce_splitOff_ear`, with the
   same `G[V₁]`. A selector of `G`, relinked at the freed label, records the links of the split-off
   (`Graph.RecordsLinks.update_splitOff`).
-* `Graph.exists_earBase_splitOff` and `Graph.X0Attains.of_openEar_splitOff`: steps of the two, the
-  base data, and the two choices of ear data and the count, given that `x 1` can be put back off a
-  polynomial in the ear data.
+* `Graph.exists_earBase_splitOff` and `Graph.HasLiftedRank.of_openEar_splitOff`: steps of the two,
+  the base data, and the two choices of ear data and the count, given that `x 1` can be put back off
+  a polynomial in the ear data.
 * `linearIndependent_tetra_witness`: a step of `thm:pencil-x0-open-ear-four`, the four independent
   points at the ear datum where the six joins of the points of `x 0`, `x 2`, `x 3` and `b` span
   `Λ²K⁴`.
@@ -316,7 +317,7 @@ theorem _root_.Graph.exists_earBase_splitOff [Infinite K] [Finite α] {G : Graph
     {ends : β → α × α} (hends : Graph.RecordsLinks G ends)
     {xf xl : α} {X : Set α} (hxf : xf ∈ (G.splitOff v u w e₀).closedNbhd a)
     (hxl : xl ∈ (G.splitOff v u w e₀).closedNbhd b) (hX : Set.range y ⊆ X)
-    (h₁ : (G.induce V₁).X0Attains K) (h₂ : (G.splitOff v u w e₀).X0Attains K)
+    (h₁ : (G.induce V₁).HasLiftedRank K) (h₂ : (G.splitOff v u w e₀).HasLiftedRank K)
     {Pm : MvPolynomial (α × Fin 2) K} (hPm : Pm ≠ 0) :
     ∃ (q : α × Fin 2 → K) (z₁ : α → K) (la lb : Fin 3 → K) (s₁ : (α × Fin 2) ⊕ α → K)
       (ρ : Submodule K (ScrewSpace K 2)),
@@ -506,7 +507,7 @@ least its target rank and an admissible picture, and let `v` be put back; the ea
 that span bound and off the main-picture polynomial of `G` then give `G` its target. The four-body
 step puts `v` back by the tetrahedron (`exists_insertion_four`), the three-body step by the case
 split on `ρ` (`exists_insertion_three`). -/
-theorem _root_.Graph.X0Attains.of_openEar_splitOff [Infinite K] [Finite α] [Finite β]
+theorem _root_.Graph.HasLiftedRank.of_openEar_splitOff [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {m : ℕ} (hm : 2 ≤ m)
     {x : Fin (m + 1) → α} {a b : α} {e : Fin (m + 2) → β} (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
@@ -539,8 +540,8 @@ theorem _root_.Graph.X0Attains.of_openEar_splitOff [Infinite K] [Finite α] [Fin
                 (pathVertex a y b i.succ, j)))) + 1) 6 ≤
           Module.finrank K ↥(ρ ⊔ Submodule.span K (Set.range fun i : Fin (m + 2) =>
             pointJoin (p (pathVertex a x b i.castSucc)) (p (pathVertex a x b i.succ)))))
-    (h₁ : (G.induce V₁).X0Attains K) (h₂ : (G.splitOff v u w e₀).X0Attains K) :
-    G.X0Attains K := by
+    (h₁ : (G.induce V₁).HasLiftedRank K) (h₂ : (G.splitOff v u w e₀).HasLiftedRank K) :
+    G.HasLiftedRank K := by
   have hV : V(G).Nonempty := hG.connected.nonempty
   have : Inhabited α := ⟨a⟩
   have hvV₁ : v ∉ V₁ := by obtain ⟨i, rfl⟩ := hv; exact hxV₁ i
@@ -674,7 +675,7 @@ theorem _root_.Graph.X0Attains.of_openEar_splitOff [Infinite K] [Finite α] [Fin
     finrank_sup_map_screwComplementIso, ← hρJ] at hear
   have hspan₀ := hQs s₀ hs₀a
   rw [hfam] at hspan₀
-  refine Graph.x0Attains_of_exists hV ends hends hqmain₀ hz₀ ?_
+  refine Graph.hasLiftedRank_of_exists hV ends hends hqmain₀ hz₀ ?_
   change _ ≤ (Module.finrank K ↥(Submodule.span K (PanelHingeFramework.ofNormals (k := 2) G ends
     (cfg s₀)).toBodyHinge.rigidityRows) : ℤ)
   rw [hear, hcard hcover hinj hxV₁, hs6]
@@ -692,20 +693,20 @@ adjacent, and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` 
 label `e 1` relinked to `x 0 − x 2`. If the general configurations of `G[V₁]` and of `G″` attain, so
 does that of `G`.
 
-Proof. `Graph.X0Attains.of_openEar_splitOff`, with the ear `a − x 0 − x 2 − x 3 − b` of `G″`
+Proof. `Graph.HasLiftedRank.of_openEar_splitOff`, with the ear `a − x 0 − x 2 − x 3 − b` of `G″`
 (`splitOff_ear_four`) and `def₃(G″) ≤ def₃(G)` (`Graph.splitOff_deficiency_le_of_eq_left`). `x 1` is
 put back at the point of `exists_insertion_four` once the six joins of the points of `x 0`, `x 2`,
 `x 3` and `b` span `Λ²K⁴`: a condition on the ear data that holds off the zero set of a polynomial
 nonzero at the ear datum whose four points are those of `linearIndependent_tetra_witness`. -/
-theorem _root_.Graph.X0Attains.of_openEar_four [Infinite K] [Finite α] [Finite β]
+theorem _root_.Graph.HasLiftedRank.of_openEar_four [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {x : Fin 4 → α} {a b : α}
     {e : Fin 5 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
     (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
     (hpath : ∀ i : Fin 5,
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).X0Attains K)
-    (h₂ : (G.splitOff (x 1) (x 0) (x 2) (e 1)).X0Attains K) : G.X0Attains K := by
+    (h₁ : (G.induce V₁).HasLiftedRank K)
+    (h₂ : (G.splitOff (x 1) (x 0) (x 2) (e 1)).HasLiftedRank K) : G.HasLiftedRank K := by
   have hax : ∀ i, x i ≠ a := fun i h => hxV₁ i (h ▸ ha)
   have hbx : ∀ i, x i ≠ b := fun i h => hxV₁ i (h ▸ hb)
   have hx : ∀ i j, i ≠ j → x i ≠ x j := fun i j h h' => h (hinj h')
@@ -736,7 +737,7 @@ theorem _root_.Graph.X0Attains.of_openEar_four [Infinite K] [Finite α] [Finite 
     · exact absurd (hsep e' _ _ hl (fun i h' => h ⟨i, h'⟩)).1 (hxV₁ 1)
   obtain ⟨hcover'', hinj'', hxV₁'', hpath'', hsep''⟩ :=
     splitOff_ear_four hcover hinj hxV₁ ha hb hab hpath hsep
-  refine Graph.X0Attains.of_openEar_splitOff hG (by norm_num) hcover hinj hxV₁ ha hb hab hpath
+  refine Graph.HasLiftedRank.of_openEar_splitOff hG (by norm_num) hcover hinj hxV₁ ha hb hab hpath
     hsep hcover'' hinj'' hxV₁'' hpath'' hsep''
     (by rintro _ ⟨i, rfl⟩; fin_cases i <;> exact ⟨_, rfl⟩) ⟨1, rfl⟩ (hxV₁ 0) l1 (hpath'' 1)
     (Graph.splitOff_deficiency_le_of_eq_left (n := 3) (by decide) x01 x12.symm l1.symm l2 hdeg2)
@@ -834,7 +835,7 @@ and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed
 `e 1` relinked to `x 0 − x 2`. If the general configurations of `G[V₁]` and of `G″` attain, so does
 that of `G`.
 
-Proof. `Graph.X0Attains.of_openEar_splitOff`, with the ear `a − x 0 − x 2 − b` of `G″`
+Proof. `Graph.HasLiftedRank.of_openEar_splitOff`, with the ear `a − x 0 − x 2 − b` of `G″`
 (`splitOff_ear_three`) and `def₃(G″) ≤ def₃(G)` (`Graph.splitOff_deficiency_le_of_eq_left`). `x 1`
 is put back at the point of `exists_insertion_three`, which asks that the span `W` of `ρ` and the
 joins of the ear of `G″` be `Λ²K⁴` whenever it contains every line through the point `y₁` of `x 0`
@@ -844,15 +845,15 @@ then `W` does not contain both stars (`not_star_sup_star_le_of_klein`); or some 
 and then `⟨c, y₁ ∧ y₃⟩ ≠ 0` is a further condition on the ear data, a span bound against the kernel
 of `⟨c, ·⟩` that holds at a pair of affine points (`exists_klein_liftPlane_affine_ne_zero`), under
 which a `W` containing both stars is `Λ²K⁴` (`eq_top_of_star_sup_star_le`). -/
-theorem _root_.Graph.X0Attains.of_openEar_three [Infinite K] [Finite α] [Finite β]
+theorem _root_.Graph.HasLiftedRank.of_openEar_three [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {x : Fin 3 → α} {a b : α}
     {e : Fin 4 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
     (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
     (hpath : ∀ i : Fin 4,
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).X0Attains K)
-    (h₂ : (G.splitOff (x 1) (x 0) (x 2) (e 1)).X0Attains K) : G.X0Attains K := by
+    (h₁ : (G.induce V₁).HasLiftedRank K)
+    (h₂ : (G.splitOff (x 1) (x 0) (x 2) (e 1)).HasLiftedRank K) : G.HasLiftedRank K := by
   have hax : ∀ i, x i ≠ a := fun i h => hxV₁ i (h ▸ ha)
   have hbx : ∀ i, x i ≠ b := fun i h => hxV₁ i (h ▸ hb)
   have hx : ∀ i j, i ≠ j → x i ≠ x j := fun i j h h' => h (hinj h')
@@ -877,7 +878,7 @@ theorem _root_.Graph.X0Attains.of_openEar_three [Infinite K] [Finite α] [Finite
     · exact absurd (hsep e' _ _ hl (fun i h' => h ⟨i, h'⟩)).1 (hxV₁ 1)
   obtain ⟨hcover'', hinj'', hxV₁'', hpath'', hsep''⟩ :=
     splitOff_ear_three hcover hinj hxV₁ ha hb hab hpath hsep
-  refine Graph.X0Attains.of_openEar_splitOff hG le_rfl hcover hinj hxV₁ ha hb hab hpath
+  refine Graph.HasLiftedRank.of_openEar_splitOff hG le_rfl hcover hinj hxV₁ ha hb hab hpath
     hsep hcover'' hinj'' hxV₁'' hpath'' hsep''
     (by rintro _ ⟨i, rfl⟩; fin_cases i <;> exact ⟨_, rfl⟩) ⟨1, rfl⟩ (hxV₁ 0) l1 (hpath'' 1)
     (Graph.splitOff_deficiency_le_of_eq_left (n := 3) (by decide) x01 x12.symm l1.symm l2 hdeg2)

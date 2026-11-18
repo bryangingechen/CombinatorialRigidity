@@ -23,13 +23,13 @@ normals `(x_v, y_v, 1)`, `3|V(G)| − dim L(q)`
 is `D(|V(G)| − 1) + 3 − dim L(q)` (`thm:pencil-d-flat-rank`). With `dim L(q) ≥ 3 + def₂(G)`
 (`Graph.three_add_deficiency_le_finrank_liftingSpace`), `def_(m+2)(G) ≤ def₂(G)`
 (`Graph.Connected.deficiency_le_deficiency_of_le`) and the one-witness lemma
-(`Graph.x0AttainsGrade_of_exists`), the corollaries are those of dimension three
+(`Graph.hasLiftedRankGrade_of_exists`), the corollaries are those of dimension three
 (`MainComponent/FlatRank.lean`) with `def_(m+2)` in place of `def₃`.
 
 The file sits before `MainComponent/Bridge.lean`: the flat rank at `d = 3`
 (`MainComponent/FlatRank.lean`, `thm:pencil-flat-rank`) is this one at one height, and `Bridge`
 uses it. The corollary that needs `Bridge`, the theorem on the dimension of the lifting space
-(`cor:pencil-d-jj-flat`, `Graph.x0AttainsGrade_of_deficiency_two_eq`), is in
+(`cor:pencil-d-jj-flat`, `Graph.hasLiftedRankGrade_of_deficiency_two_eq`), is in
 `Grade/ContractAdditive.lean`, its first user.
 
 ## Main results
@@ -37,7 +37,7 @@ uses it. The corollary that needs `Bridge`, the theorem on the dimension of the 
 * `Graph.finrank_span_rigidityRows_ofNormals_flat_grade`, `_flat_le_grade` and
   `_flat_eq_iff_grade`: `thm:pencil-d-flat-rank`.
 * `Graph.finrank_liftingSpace_eq_three_add_deficiency_iff` and
-  `Graph.x0AttainsGrade_of_finrank_liftingSpace_le`: `cor:pencil-d-flat-attains`.
+  `Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le`: `cor:pencil-d-flat-attains`.
 -/
 
 @[expose] public section
@@ -51,10 +51,10 @@ variable {K : Type*} [Field K] {α β : Type*} {m : ℕ}
 /-! ## The flat rank (`thm:pencil-d-flat-rank`) -/
 
 /-- **The flat rank in every dimension is `D(|V(G)| − 1) + 3 − dim L(q)`**
-(`thm:pencil-d-flat-rank`), for `D = screwDim (m + 1)`, at the rank `Graph.X0AttainsGrade` reads,
-on a connected graph over an admissible picture. The flat configuration is the configuration with no
-height padded by `m` zero heights (`padHeights` of the empty heights is `0`), so its rank is that of
-no height plus `(D − 3)(|V(G)| − 1)`
+(`thm:pencil-d-flat-rank`), for `D = screwDim (m + 1)`, at the rank `Graph.HasLiftedRankGrade`
+reads, on a connected graph over an admissible picture. The flat configuration is the configuration
+with no height padded by `m` zero heights (`padHeights` of the empty heights is `0`), so its rank is
+that of no height plus `(D − 3)(|V(G)| − 1)`
 (`Graph.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_padHeights` at `m' = 0`). With
 no height the points are the homogeneous picture points
 (`pencilConfigPointGrade_eq_pencilPicturePoint`, rewritten in the normals before the ranks are
@@ -139,11 +139,11 @@ graph. The picture is a main picture, as every admissible picture `q'` has
 `dim L(q') ≥ 3 + def₂(G) ≥ 3 + def_(m+2)(G)` (`Graph.three_add_deficiency_le_finrank_liftingSpace`,
 `Graph.Connected.deficiency_le_deficiency_of_le`), and its flat configuration has rank at least
 `D(|V(G)| − 1) − def_(m+2)(G)` (`Graph.finrank_span_rigidityRows_ofNormals_flat_grade`), so
-`Graph.x0AttainsGrade_of_exists` (`lem:pencil-d-x0-one-witness`) applies at the zero heights. -/
-theorem _root_.Graph.x0AttainsGrade_of_finrank_liftingSpace_le [Finite α] [Finite β]
+`Graph.hasLiftedRankGrade_of_exists` (`lem:pencil-d-x0-one-witness`) applies at the zero heights. -/
+theorem _root_.Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le [Finite α] [Finite β]
     {G : Graph α β} (hG : G.Connected) {q : α × Fin 2 → K} (hq : G.IsAdmissiblePicture q)
     (hL : (Module.finrank K (G.liftingSpace q) : ℤ) ≤ 3 + G.deficiency (m + 2)) :
-    G.X0AttainsGrade K m := by
+    G.HasLiftedRankGrade K m := by
   have hV := hG.nonempty
   have : Inhabited α := ⟨hV.some⟩
   have hends := Graph.recordsLinks_endsOf G
@@ -154,7 +154,7 @@ theorem _root_.Graph.x0AttainsGrade_of_finrank_liftingSpace_le [Finite α] [Fini
     have : (Module.finrank K (G.liftingSpace q) : ℤ) ≤ Module.finrank K (G.liftingSpace q') := by
       linarith
     exact_mod_cast this
-  refine Graph.x0AttainsGrade_of_exists hV G.endsOf hends hmain
+  refine Graph.hasLiftedRankGrade_of_exists hV G.endsOf hends hmain
     (G.liftingSpaceGrade q m).zero_mem ?_
   rw [Graph.finrank_span_rigidityRows_ofNormals_flat_grade hG hq hends]
   linarith

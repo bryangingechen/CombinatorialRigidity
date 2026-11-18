@@ -379,7 +379,7 @@ coordinates of $n_v$ are polynomials in those of $q$ and $z$.
 
 \begin{definition}[The general configuration attains]
   \label{def:pencil-x0-attains}
-  \lean{Graph.X0Attains}
+  \lean{Graph.HasLiftedRank}
   \leanok
   \uses{def:pencil-configuration, def:panel-hinge-framework,
         def:rigidity-matrix, def:D-deficiency}
@@ -720,7 +720,7 @@ form a space of dimension $\dim L(q)$
 
 \begin{lemma}[One attaining configuration forces the general one]
   \label{lem:pencil-x0-one-witness}
-  \lean{Graph.x0Attains_of_exists}
+  \lean{Graph.hasLiftedRank_of_exists}
   \leanok
   \uses{def:pencil-main-picture, def:pencil-x0-attains,
         def:panel-support-extensor, lem:rank-polynomial-of-le-finrank,
@@ -864,7 +864,7 @@ Later subsections cite the lemmas themselves.
   \label{thm:pencil-x0-main-component}
   \lean{Graph.exists_mvPolynomial_isMainPicture,
         MvPolynomial.exists_mem_eval_ne_zero₂,
-        Graph.x0Attains_of_exists}
+        Graph.hasLiftedRank_of_exists}
   \leanok
   \uses{def:pencil-main-picture, def:pencil-x0-attains,
         lem:pencil-x0-main-picture-open,
@@ -1259,7 +1259,7 @@ partition that attains it~\cite[Lemma~4.1]{jacksonJordan2006pin}.
 \begin{corollary}[When the flat configuration has the deficiency rank]
   \label{cor:pencil-flat-attains}
   \lean{Graph.finrank_liftingSpace_eq_three_add_deficiency_three_iff,
-        Graph.x0Attains_of_finrank_liftingSpace_le}
+        Graph.hasLiftedRank_of_finrank_liftingSpace_le}
   \leanok
   \uses{thm:pencil-flat-rank, def:pencil-x0-attains}
   Let $G$ be connected and let $q$ be admissible. The flat configuration
@@ -1294,7 +1294,7 @@ partition that attains it~\cite[Lemma~4.1]{jacksonJordan2006pin}.
 
 \begin{corollary}[The general configuration when the lifting space has dimension three]
   \label{cor:pencil-flat-x0}
-  \lean{Graph.x0Attains_of_finrank_liftingSpace_eq_three}
+  \lean{Graph.hasLiftedRank_of_finrank_liftingSpace_eq_three}
   \leanok
   \uses{cor:pencil-flat-attains, lem:pencil-lifting-space-affine}
   Let $G$ be connected, and suppose that $\dim L(q) = 3$ at some
@@ -1564,7 +1564,7 @@ $\dim L(q) \le 3 + \operatorname{def}_2(G)$.
 
 \begin{corollary}[The general configuration attains when the two deficiencies agree]
   \label{cor:pencil-jj-flat}
-  \lean{Graph.x0Attains_of_deficiency_two_eq_three}
+  \lean{Graph.hasLiftedRank_of_deficiency_two_eq_three}
   \leanok
   \uses{def:pencil-x0-attains, def:D-deficiency}
   Let $K$ be infinite and let $G$ be connected and simple, with at least
@@ -1736,7 +1736,7 @@ us read the rank of a subgraph at a height of $G$.
 
 \begin{theorem}[A cut vertex]
   \label{thm:pencil-x0-cut}
-  \lean{Graph.X0Attains.of_cutVertex}
+  \lean{Graph.HasLiftedRank.of_cutVertex}
   \leanok
   \uses{def:pencil-x0-attains, def:pencil-x0-standing}
   Let $K$ be infinite and let $G$ satisfy the standing hypotheses
@@ -1812,7 +1812,7 @@ us read the rank of a subgraph at a height of $G$.
 
 \begin{theorem}[A chain of bridges]
   \label{thm:pencil-x0-bridge}
-  \lean{Graph.X0Attains.of_bridgePath,
+  \lean{Graph.HasLiftedRank.of_bridgePath,
     Graph.deficiency_induce_union_range_of_bridgePath}
   \leanok
   \uses{def:pencil-x0-attains, def:pencil-x0-standing}
@@ -2207,7 +2207,7 @@ of the rank, so the step works over every infinite field.
 
 \begin{theorem}[Contraction at an additive core]
   \label{thm:pencil-x0-contract-additive}
-  \lean{Graph.X0Attains.of_additiveContract}
+  \lean{Graph.HasLiftedRank.of_additiveContract}
   \leanok
   \uses{def:pencil-x0-attains, def:pencil-x0-standing, def:cut-edges-2ec,
         def:rigid-contraction, def:D-deficiency}
@@ -2327,7 +2327,7 @@ of the rank, so the step works over every infinite field.
 
 \begin{corollary}[Contraction at a core of planar deficiency zero]
   \label{cor:pencil-x0-contract-rigid}
-  \lean{Graph.X0Attains.of_rigidContract}
+  \lean{Graph.HasLiftedRank.of_rigidContract}
   \leanok
   \uses{def:pencil-x0-attains, def:pencil-x0-standing, def:cut-edges-2ec,
         def:rigid-contraction, def:D-deficiency}
@@ -2614,7 +2614,7 @@ the coordinates of a join.
 
 \begin{theorem}[A cycle]
   \label{thm:pencil-x0-cycle}
-  \lean{Graph.X0Attains.of_cycle}
+  \lean{Graph.HasLiftedRank.of_cycle}
   \leanok
   \uses{def:pencil-x0-attains}
   Let $K$ be infinite and let $G$ be a cycle on $m \ge 3$ bodies:
@@ -2666,7 +2666,7 @@ the coordinates of a join.
 
 \begin{theorem}[An open ear with at least five interior bodies]
   \label{thm:pencil-x0-open-ear}
-  \lean{Graph.X0Attains.of_openEar}
+  \lean{Graph.HasLiftedRank.of_openEar}
   \leanok
   \uses{def:pencil-x0-attains, def:pencil-x0-standing}
   Let $K$ be infinite and let $G$ satisfy the standing hypotheses
@@ -2721,7 +2721,7 @@ the coordinates of a join.
 
 \begin{theorem}[A closed ear]
   \label{thm:pencil-x0-closed-ear}
-  \lean{Graph.X0Attains.of_closedEar}
+  \lean{Graph.HasLiftedRank.of_closedEar}
   \leanok
   \uses{def:pencil-x0-attains, def:pencil-x0-standing}
   Let $K$ be infinite and let $G$ satisfy the standing hypotheses, with a
@@ -3114,7 +3114,7 @@ condition on the ear data.
 
 \begin{theorem}[An open ear with four interior bodies]
   \label{thm:pencil-x0-open-ear-four}
-  \lean{Graph.X0Attains.of_openEar_four}
+  \lean{Graph.HasLiftedRank.of_openEar_four}
   \leanok
   \uses{def:pencil-x0-attains, def:pencil-x0-standing,
         def:graph-operations}
@@ -3143,7 +3143,7 @@ condition on the ear data.
   subsection. The second stage takes a general ear datum twice: once for
   $G''$, and once for $G$ after $x_2$ is put back. The stages and the
   count are the same in the proof of \cref{thm:pencil-x0-open-ear-three}
-  (\texttt{Graph.X0Attains.of\_openEar\_splitOff}). Only the third
+  (\texttt{Graph.HasLiftedRank.of\_openEar\_splitOff}). Only the third
   condition on the ear data, and its use in putting $x_2$ back, are
   specific to four interior bodies.
 
@@ -3235,7 +3235,7 @@ condition on the ear data.
 
 \begin{theorem}[An open ear with three interior bodies]
   \label{thm:pencil-x0-open-ear-three}
-  \lean{Graph.X0Attains.of_openEar_three}
+  \lean{Graph.HasLiftedRank.of_openEar_three}
   \leanok
   \uses{def:pencil-x0-attains, def:pencil-x0-standing,
         def:graph-operations}
@@ -3259,7 +3259,7 @@ condition on the ear data.
         lem:pencil-bilinear, lem:pencil-plane-lines,
         lem:splitoff-deficiency-reuse, lem:deficiency-ear}
   We follow the proof of \cref{thm:pencil-x0-open-ear-four}
-  (\texttt{Graph.X0Attains.of\_openEar\_splitOff}), with the open ear
+  (\texttt{Graph.HasLiftedRank.of\_openEar\_splitOff}), with the open ear
   $a - x_1 - x_3 - b$ of $G''$. Write
   $f = \operatorname{def}(\tilde G[V_1])$. The first stage gives the base
   data, the ear datum $s^*$ and the relative screws $\rho$
@@ -3611,7 +3611,7 @@ interior bodies can apply it to $G_1$
 
 \begin{theorem}[An open ear with one interior body]
   \label{thm:pencil-x0-open-ear-one}
-  \lean{Graph.X0Attains.of_openEar_one}
+  \lean{Graph.HasLiftedRank.of_openEar_one}
   \leanok
   \uses{def:pencil-x0-attains, def:pencil-x0-standing, def:D-deficiency,
         def:deficiency-merged}
@@ -3712,7 +3712,7 @@ lemma are the new points of the two interior bodies.
 
 \begin{theorem}[An open ear with two interior bodies at non-adjacent ends]
   \label{thm:pencil-x0-open-ear-two-orbit}
-  \lean{Graph.X0Attains.of_openEar_two_of_splitOff}
+  \lean{Graph.HasLiftedRank.of_openEar_two_of_splitOff}
   \leanok
   \uses{def:pencil-x0-attains, def:pencil-x0-standing,
         def:graph-operations, def:deficiency-merged}
@@ -4215,7 +4215,7 @@ from the count of the bodies of degree two.
 
 \begin{theorem}[The induction on the number of bodies]
   \label{thm:pencil-x0-reduction-attains}
-  \lean{Graph.X0Reduces.x0Attains, Graph.X0Attains.of_isX0Graph_of_x0Reduces}
+  \lean{Graph.X0Reduces.hasLiftedRank, Graph.HasLiftedRank.of_isX0Graph_of_x0Reduces}
   \leanok
   \uses{def:pencil-x0-reduces, def:pencil-x0-attains,
         def:pencil-x0-standing}
@@ -4555,7 +4555,7 @@ no two of them are adjacent, a rigid set that avoids one of them.
 
 \begin{theorem}[The structural coverage]
   \label{thm:pencil-x0-coverage}
-  \lean{Graph.IsX0Graph.x0Reduces, Graph.IsX0Graph.x0Attains}
+  \lean{Graph.IsX0Graph.x0Reduces, Graph.IsX0Graph.hasLiftedRank}
   \leanok
   \uses{def:pencil-x0-reduces, def:pencil-x0-standing,
         def:pencil-x0-attains}

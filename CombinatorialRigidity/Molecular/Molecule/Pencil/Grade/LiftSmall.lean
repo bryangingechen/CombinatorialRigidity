@@ -14,12 +14,12 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
 The node `lem:pencil-d-lift-small` of `blueprint/src/chapter/pencil-d.tex`, `sec:pencil-d-generic`.
 
-* Part (1): on at most two bodies (`liftAttains_of_ncard_le_two`) and at a triangle
-  (`liftAttains_of_triangle`) every lift of every nondegenerate realization has the target rank, so
-  `Q = 1` serves (`liftAttains_of_forall`). On two bodies the rank is that of one hinge
-  (`finrank_span_rigidityRows_of_single_edge`); at a triangle the three hinges are independent
+* Part (1): on at most two bodies (`hasNondegLiftRank_of_ncard_le_two`) and at a triangle
+  (`hasNondegLiftRank_of_triangle`) every lift of every nondegenerate realization has the target
+  rank, so `Q = 1` serves (`hasNondegLiftRank_of_forall`). On two bodies the rank is that of one
+  hinge (`finrank_span_rigidityRows_of_single_edge`); at a triangle the three hinges are independent
   (`finrank_triangle`, by `linearIndependent_normalsJoin_triangle`).
-* Part (2), a cut that no edge crosses (`liftAttains_of_cutEdges_eq_empty`): the sides are
+* Part (2), a cut that no edge crosses (`hasNondegLiftRank_of_cutEdges_eq_empty`): the sides are
   feasible, a realization restricts to each (`IsNondegPencilPlaneRealization.induce`) and two of
   the sides glue (`exists_isNondegPencilPlaneRealization_glue`); the lifts glue body by body, the
   ranks add (`finrank_span_rigidityRows_cutVertex_eq`, with the sides disjoint) and so do the
@@ -67,14 +67,14 @@ variable {G : Graph α β}
 
 /-- **`Q = 1`**: if every lift by `0` of every nondegenerate realization has the target rank, the
 general lift attains. -/
-theorem liftAttains_of_forall {r : ℕ} (hfeas : PencilNondegFeasible K G)
+theorem hasNondegLiftRank_of_forall {r : ℕ} (hfeas : PencilNondegFeasible K G)
     {ends : β → α × α} (hends : Graph.RecordsLinks G ends)
     (h : ∀ (F : BodyHingeFramework K 2 α β) (b0 : α → Fin 4 → K)
       (P0 : α → Submodule K (Fin 4 → K)), IsNondegPencilPlaneRealization G F b0 P0 →
       (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := r + 1 + 1) G ends
           (fun p => liftNormal b0 (fun (_ : Fin r) _ => 0) p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)
         = screwDim (r + 1 + 1) * ((V(G).ncard : ℤ) - 1) - G.deficiency (r + 1 + 2)) :
-    LiftAttains K r G := by
+    HasNondegLiftRank K r G := by
   obtain ⟨F, b, P, hnd⟩ := (gradedPencilNondegFeasible_two_iff G).2 hfeas
   refine ⟨ends, hends, 1, by simp,
     ⟨0, MvPolynomial.isWeightedHomogeneous_one _ _⟩, ⟨F, b, P, hnd, by simp⟩,
@@ -158,16 +158,16 @@ theorem finrank_triangle [Finite α] {k : ℕ} {p q w : α} (hpq : p ≠ q) (hqw
   rw [hV, Set.ncard_eq_three.2 ⟨p, q, w, hpq, hpw, hqw, rfl⟩]
 
 /-- **`lem:pencil-d-lift-small` (1), at most two bodies.** The ambient `[Nonempty α]` is a carrier
-artifact: over an empty `α` with edge labels, `LiftAttains` asks for a selector `β → α × α`, which
-does not exist. -/
-theorem liftAttains_of_ncard_le_two [Finite α] [Finite β] [Nonempty α] (r : ℕ)
+artifact: over an empty `α` with edge labels, `HasNondegLiftRank` asks for a selector `β → α × α`,
+which does not exist. -/
+theorem hasNondegLiftRank_of_ncard_le_two [Finite α] [Finite β] [Nonempty α] (r : ℕ)
     (hS : G.Simple) (hfeas : PencilNondegFeasible K G) (h2 : V(G).ncard ≤ 2) :
-    LiftAttains K r G := by
+    HasNondegLiftRank K r G := by
   classical
   have := hS
   have : Inhabited α := Classical.inhabited_of_nonempty ‹_›
   have hends := Graph.recordsLinks_endsOf G
-  refine liftAttains_of_forall hfeas hends fun F b0 P0 hnd => ?_
+  refine hasNondegLiftRank_of_forall hfeas hends fun F b0 P0 hnd => ?_
   have hn : Graph.bodyBarDim (r + 1 + 2) = screwDim (r + 1 + 1) :=
     Graph.bodyBarDim_add_one_eq_screwDim _
   by_cases hE : E(G) = ∅
@@ -197,10 +197,10 @@ theorem liftAttains_of_ncard_le_two [Finite α] [Finite β] [Nonempty α] (r : �
   exact finrank_span_rigidityRows_of_single_edge (m := r + 1) rfl hxy (hlinks e he) hVG hEe hC
 
 /-- **`lem:pencil-d-lift-small` (1), the triangle.** -/
-theorem liftAttains_of_triangle [Finite α] [Finite β] (r : ℕ) (hS : G.Simple)
+theorem hasNondegLiftRank_of_triangle [Finite α] [Finite β] (r : ℕ) (hS : G.Simple)
     (hfeas : PencilNondegFeasible K G) (h3 : V(G).ncard = 3)
     (hadj : ∀ u ∈ V(G), ∀ v ∈ V(G), u ≠ v → G.Adj u v) :
-    LiftAttains K r G := by
+    HasNondegLiftRank K r G := by
   classical
   have := hS
   obtain ⟨p, q, w, hpq, hpw, hqw, hV⟩ := Set.ncard_eq_three.1 h3
@@ -212,7 +212,7 @@ theorem liftAttains_of_triangle [Finite α] [Finite β] (r : ℕ) (hS : G.Simple
   obtain ⟨e₂, h₂⟩ := hadj w hw p hp hpw.symm
   have : Inhabited α := ⟨p⟩
   have hends := Graph.recordsLinks_endsOf G
-  refine liftAttains_of_forall hfeas hends fun F b0 P0 hnd => ?_
+  refine hasNondegLiftRank_of_forall hfeas hends fun F b0 P0 hnd => ?_
   -- `p` is no hub, and its closed neighbourhood is all three bodies
   have hpnot : ¬ G.PencilHub p := fun h => by
     have h3' := h.2
@@ -393,12 +393,12 @@ nondegenerate realization of `G` restricts to each side
 glued lift is the sum of the ranks (`finrank_span_rigidityRows_cutVertex_eq`, with the sides
 disjoint), and the deficiencies add (`deficiency_eq_of_cutEdges_ncard_le_one` at no crossing edge),
 so the targets do. The polynomial is the product of the sides'. -/
-theorem liftAttains_of_cutEdges_eq_empty [Finite α] [Finite β] (r : ℕ)
+theorem hasNondegLiftRank_of_cutEdges_eq_empty [Finite α] [Finite β] (r : ℕ)
     {G : Graph α β} (hfeas : PencilNondegFeasible K G) {V₁ : Set α} (hne : V₁.Nonempty)
     (hssub : V₁ ⊂ V(G)) (hC0 : G.cutEdges V₁ = ∅) :
     PencilNondegFeasible K (G.induce V₁) ∧ PencilNondegFeasible K (G.induce (V(G) \ V₁)) ∧
-      (LiftAttains K r (G.induce V₁) → LiftAttains K r (G.induce (V(G) \ V₁)) →
-        LiftAttains K r G) := by
+      (HasNondegLiftRank K r (G.induce V₁) → HasNondegLiftRank K r (G.induce (V(G) \ V₁)) →
+        HasNondegLiftRank K r G) := by
   set V₂ := V(G) \ V₁ with hV₂
   have hV₁G : V₁ ⊆ V(G) := hssub.subset
   have hV₂G : V₂ ⊆ V(G) := Set.sdiff_subset

@@ -29,7 +29,7 @@ The four nodes of `blueprint/src/chapter/pencil-d.tex` that open `sec:pencil-d-l
   scaling or transporting by an automorphism keeps `𝓛` and the rank
   (`liftSmul_mem_baseLiftSpace_iff`, `liftTransport_mem_baseLiftSpace_iff`,
   `finrank_span_rigidityRows_ofNormals_smul`, `finrank_liftNormal_transport`).
-* `def:pencil-d-lift-attains`: `LiftAttains`.
+* `def:pencil-d-lift-attains`: `HasNondegLiftRank`.
 -/
 
 @[expose] public section
@@ -551,7 +551,7 @@ normals of some nondegenerate realization in dimension three, such that every no
 realization in dimension three with `Q(b⁰) ≠ 0` has a lift of rank
 `tgt = D(|V(G)| − 1) − def_d(G)`, the rank of the panel-hinge framework with the normals of the lift
 (at a selector `ends` of the links; the rank does not depend on it). -/
-def LiftAttains (K : Type*) [Field K] (r : ℕ) (G : Graph α β) : Prop :=
+def HasNondegLiftRank (K : Type*) [Field K] (r : ℕ) (G : Graph α β) : Prop :=
   ∃ (ends : β → α × α) (_ : Graph.RecordsLinks G ends)
     (Q : MvPolynomial (α × Fin 4) K),
     (∀ p ∈ Q.vars, p.1 ∈ V(G)) ∧

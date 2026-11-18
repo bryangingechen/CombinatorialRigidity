@@ -41,7 +41,7 @@ attains. The block-triangular rank bound
 
 ## Main results
 
-* `Graph.X0Attains.of_additiveContract`: `thm:pencil-x0-contract-additive`.
+* `Graph.HasLiftedRank.of_additiveContract`: `thm:pencil-x0-contract-additive`.
 -/
 
 @[expose] public section
@@ -60,7 +60,7 @@ have dimension `3 + deficiency 2` (`hdimH`, `hdimc`), and the planar deficiencie
 then the kernel of `M(0)` has dimension `3 + deficiency 2 G`, and its restriction to the core is
 onto `H`'s lifting space. The lower bound is the semicontinuity of the kernel along `t`; the upper
 bound is `Graph.finrank_ker_contractLiftingMatrix_zero_add_three_le`. It is the kernel step of
-`Graph.X0Attains.of_additiveContract` below, and of its `m`-height form. -/
+`Graph.HasLiftedRank.of_additiveContract` below, and of its `m`-height form. -/
 theorem _root_.Graph.finrank_ker_contractLiftingMatrix_zero_eq_and_map_eq [Infinite K]
     [Fintype α] [Finite β] {G : Graph α β} {W : Set α} {r : α} (hr : r ∈ W) (hW : W ⊆ V(G))
     (hadd : (G.induce W).deficiency 2 + (G.rigidContract (G.induce W) r).deficiency 2 ≤
@@ -163,15 +163,15 @@ in `L_G(q(t))` (`Graph.contractHeight_mem_liftingSpace`), `H` has rank `6(|W| �
 the columns of `W` deleted, have rank at least `tgt(G/H)`. The block-triangular rank bound
 (`PanelHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le`) gives `G` rank at least
 `6(|W| − 1) + tgt(G/H) = tgt(G)`, as `|V(G/H)| = |V(G)| − |W| + 1`
-(`Graph.rigidContract_vertexSet_ncard`), and `Graph.x0Attains_of_exists` concludes. -/
-theorem _root_.Graph.X0Attains.of_additiveContract [Infinite K] [Finite α] [Finite β]
+(`Graph.rigidContract_vertexSet_ncard`), and `Graph.hasLiftedRank_of_exists` concludes. -/
+theorem _root_.Graph.HasLiftedRank.of_additiveContract [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) (htec : G.TwoEdgeConnected) {W : Set α} {r : α}
     (hr : r ∈ W) (hWss : W ⊂ V(G)) (hW2 : 2 ≤ W.ncard) (hdef3 : (G.induce W).deficiency 3 = 0)
     (hadd : (G.induce W).deficiency 2 + (G.rigidContract (G.induce W) r).deficiency 2 ≤
       G.deficiency 2)
     (hatt : ∀ u ∉ W, ∀ c₁ ∈ W, ∀ c₂ ∈ W, G.Adj u c₁ → G.Adj u c₂ → c₁ = c₂)
-    (hH : (G.induce W).X0Attains K)
-    (hc : (G.rigidContract (G.induce W) r).X0Attains K) : G.X0Attains K := by
+    (hH : (G.induce W).HasLiftedRank K)
+    (hc : (G.rigidContract (G.induce W) r).HasLiftedRank K) : G.HasLiftedRank K := by
   classical
   have : Fintype α := Fintype.ofFinite α
   have : Inhabited α := ⟨r⟩
@@ -380,7 +380,7 @@ theorem _root_.Graph.X0Attains.of_additiveContract [Infinite K] [Finite α] [Fin
   have hcouple :=
     PanelHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le G W ends n
       (hlinks := by link_tac)
-  refine Graph.x0Attains_of_exists hV ends hends hqtmain hzt ?_
+  refine Graph.hasLiftedRank_of_exists hV ends hends hqtmain hzt ?_
   -- the count: `tgt(G) = 6(|W| − 1) + tgt(G/H)`
   have hrankM : Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2)
       (G.rigidContract (G.induce W) r)

@@ -686,8 +686,8 @@ end
 
 The generic conjunct of `Graph.graded_pencil_conditioned_pair` asks a simple,
 nondegeneracy-feasible graph; `K₂` above meets both hypotheses. Its induction
-(`liftAttains_of_simple`) has an arm at a good ear (`Graph.IsPencilGoodEar`), whose condition comes
-from `holdsGenerally_earFree`, at a simple, nondegeneracy-feasible graph with a good ear. The
+(`hasNondegLiftRank_of_simple`) has an arm at a good ear (`Graph.IsPencilGoodEar`), whose condition
+comes from `holdsGenerally_earFree`, at a simple, nondegeneracy-feasible graph with a good ear. The
 complete bipartite graph `K_{2,3}`, two bodies of degree three each linked to the three of degree
 two, is the instance here, of that arm and not of a main result's hypothesis: it is simple
 (`ofSimpleGraph_simple`) and nondegeneracy-feasible (`k23_pencilNondegFeasible`), and it has a good
@@ -936,7 +936,7 @@ satisfies the standing hypotheses, has planar deficiency zero and has no two adj
 degree two; and feasibility gives selectors of its closed hub-neighbourhoods and closed
 neighbourhoods (`exists_steer_selectors`). At those selectors the ear's condition
 `EarLiftCondition` holds at `x`, `a`, `b`. This is an instance of an arm of the generic conjunct's
-induction (`liftAttains_of_simple`), not of a main result's hypothesis. -/
+induction (`hasNondegLiftRank_of_simple`), not of a main result's hypothesis. -/
 theorem holdsGenerally_earFree_witness : ∃ W₀ x a b, (K₂₃).IsPencilGoodEar W₀ x a b ∧
     ∃ hubSel nbrSel : (Fin 2 ⊕ Fin 3) → Fin 3 → Option (Fin 2 ⊕ Fin 3),
       EarLiftCondition (K := ℝ) (K₂₃) hubSel nbrSel x a b := by

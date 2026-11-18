@@ -19,7 +19,7 @@ along an open ear (`lem:block-rank-path`, `lem:relative-screws-path`, `lem:block
 (`lem:pencil-ear-fibre`), four closed
 polygons with independent joins (`lem:pencil-chain-span-certificates`) and the span of the hinges
 that independent joins give (`lem:pencil-ear-hinge-span`). Also the part that the steps at an open
-ear with at least five interior bodies share (`Graph.X0Attains.of_openEar_of_cert`). The steps
+ear with at least five interior bodies share (`Graph.HasLiftedRank.of_openEar_of_cert`). The steps
 themselves are in `MainComponent/Chain.lean`, `Short.lean` and `Orbit.lean`.
 
 An ear on `V₁` is a path `a − x 0 − ⋯ − x (k − 1) − b` with ends `a, b ∈ V₁` and interior bodies
@@ -38,8 +38,8 @@ bodies `{a} ∪ range x` hang from `a` one at a time
 (`BodyHingeFramework.add_le_finrank_span_rigidityRows_induce_union_range_of_bridgePath`) and `b`
 hangs from them by the last edge (`BodyHingeFramework.le_finrank_span_rigidityRows_of_cut`,
 `lem:block-rank-cut`). Only a lower bound on the deficiency of `G` is proved: the steps show that
-the rank is at least the target (`Graph.x0Attains_of_exists`), and a larger deficiency only lowers
-the target.
+the rank is at least the target (`Graph.hasLiftedRank_of_exists`), and a larger deficiency only
+lowers the target.
 
 ## Main definitions
 
@@ -78,7 +78,7 @@ the target.
   the hinges at a family of links is the polar image of the span of the joins, so a bound on
   `dim(ρ + Λ)` is one on a span of joins (steps of `thm:pencil-x0-open-ear-three`,
   `thm:pencil-x0-open-ear-four` and `thm:pencil-x0-open-ear-two-orbit`).
-* `Graph.X0Attains.of_openEar_of_cert`: the part of the proof of `thm:pencil-x0-open-ear`
+* `Graph.HasLiftedRank.of_openEar_of_cert`: the part of the proof of `thm:pencil-x0-open-ear`
   that discharges the count. `n` edges of an open ear whose joins are independent at one
   configuration, with heights that are heights of `G` at every admissible picture, and the count
   `(⋆)` at `n` give the general configuration of `G` from that of `G[V₁]`.
@@ -1183,7 +1183,7 @@ open ear `a − x 0 − ⋯ − x (k − 1) − b` on `V₁`, `k ≥ 2`, and let
 joins at one configuration `(q₀, zs)` (`hcert`), where `zs` is a height of `G` at every admissible
 picture (`hzs`), and the count `(⋆)` of `sec:main-component-short` holds with `n` in place of
 `dim(ρ + Λ)` (`hcount`), then the general configuration of `G` attains.
-`Graph.X0Attains.of_openEar` (`k ≥ 5`, six edges, `MainComponent/Chain.lean`) chooses `n`, the
+`Graph.HasLiftedRank.of_openEar` (`k ≥ 5`, six edges, `MainComponent/Chain.lean`) chooses `n`, the
 edges and the configuration, and discharges `hzs` and `hcount`.
 
 Proof. A picture `q` off the zero sets of the polynomial of the attainment at `G[V₁]`, of the
@@ -1193,8 +1193,8 @@ restriction gives `G[V₁]` its target (`Graph.earExtend_mem_liftingSpace`) and 
 joins stay independent, `zs` among them, meet (`MvPolynomial.exists_mem_eval_ne_zero₂`). At such a
 height the ear rank formula (`BodyHingeFramework.finrank_span_rigidityRows_ear_eq`), with
 `dim(ρ + Λ) ≥ n` (`card_le_finrank_of_linearIndependent_pointJoin`), gives the target
-(`Graph.x0Attains_of_exists`). -/
-theorem _root_.Graph.X0Attains.of_openEar_of_cert [Infinite K] [Finite α] [Finite β]
+(`Graph.hasLiftedRank_of_exists`). -/
+theorem _root_.Graph.HasLiftedRank.of_openEar_of_cert [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α}
     {e : Fin (k + 1) → β} (hk : 2 ≤ k) (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
@@ -1202,13 +1202,13 @@ theorem _root_.Graph.X0Attains.of_openEar_of_cert [Infinite K] [Finite α] [Fini
     (hpath : ∀ i : Fin (k + 1),
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).X0Attains K) {n : ℕ} (u v : Fin n → α) (j : Fin n → Fin (k + 1))
+    (h₁ : (G.induce V₁).HasLiftedRank K) {n : ℕ} (u v : Fin n → α) (j : Fin n → Fin (k + 1))
     (hl : ∀ i, G.IsLink (e (j i)) (u i) (v i)) (q₀ : α × Fin 2 → K) (zs : α → K)
     (hcert : LinearIndependent K
       (fun i => pointJoin (pencilConfigPoint q₀ zs (u i)) (pencilConfigPoint q₀ zs (v i))))
     (hzs : ∀ q, G.IsAdmissiblePicture q → zs ∈ G.liftingSpace q)
     (hcount : (k : ℤ) + 1 + (G.induce V₁).deficiency 3 ≤ n + G.deficiency 3) :
-    G.X0Attains K := by
+    G.HasLiftedRank K := by
   classical
   have : Fintype α := Fintype.ofFinite α
   have hV : V(G).Nonempty := hG.connected.nonempty
@@ -1259,7 +1259,7 @@ theorem _root_.Graph.X0Attains.of_openEar_of_cert [Infinite K] [Finite α] [Fini
   -- the body count
   have hcard : (V(G).ncard : ℤ) = V₁.ncard + k := by
     rw [hcover]; exact_mod_cast Set.ncard_union_range_of_injective hinj hxV₁
-  refine Graph.x0Attains_of_exists hV ends hends hqmain hz ?_
+  refine Graph.hasLiftedRank_of_exists hV ends hends hqmain hz ?_
   have e1 : (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ)
       = (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) (G.induce V₁)
           ends (fun p => pencilConfigPoint q z p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)

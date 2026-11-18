@@ -31,7 +31,7 @@ embeds `ker A(q)` into `ker A(q₀)`, and at least as large a kernel makes that 
 the preimage `x` of `z₀` solves `S(q) x = z₀`, and `Z(q) = adj S(q) z₀ = det S(q) • x`.
 
 The combinatorial-rigidity project uses this to transport a point of the lifting space of a
-planar picture to nearby pictures (`Graph.x0Attains_of_exists`,
+planar picture to nearby pictures (`Graph.hasLiftedRank_of_exists`,
 `Molecular/Molecule/Pencil/MainComponent/Carrier.lean`).
 
 Mirror path: `Mathlib/LinearAlgebra/Matrix/MvPolynomial.lean`. Promotion to mathlib is a

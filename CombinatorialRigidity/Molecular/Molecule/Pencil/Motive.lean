@@ -875,7 +875,7 @@ theorem _root_.Graph.closedHubNbhd_induce_union_singleton [Finite β] {G : Graph
 /-! ## A side that no edge leaves
 
 When no edge crosses `V₁` (`lem:pencil-d-lift-small`, (2)), nondegenerate realizations of `G[V₁]`
-and of `G[V(G) \ V₁]` together form one of `G` (`liftAttains_of_cutEdges_eq_empty`,
+and of `G[V(G) \ V₁]` together form one of `G` (`hasNondegLiftRank_of_cutEdges_eq_empty`,
 `Grade/LiftSmall.lean`). For a set `S` such that every
 link of `G` from a body of `S` ends in `S`, the degree, the closed hub-neighbourhood and the closed
 neighbourhood of a body of `S` are the same in `G[S]` as in `G`; the case applies this to both

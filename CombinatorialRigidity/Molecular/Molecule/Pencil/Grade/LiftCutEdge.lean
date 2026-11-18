@@ -13,8 +13,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.LiftCases
 The node `lem:pencil-d-lift-cut-edge` of `blueprint/src/chapter/pencil-d.tex`,
 `sec:pencil-d-generic`: let `uv` be the only edge from `V₁ ∋ u` to `V₂ = V(G) \ V₁ ∋ v`, and
 `G₁ = G[V₁ ∪ {v}]`, `G₂ = G[V₂ ∪ {u}]`. The sides are nondegeneracy-feasible, and if their general
-lifts attain, so does that of `G` (`liftAttains_of_cutEdge`). Each side is a `lift_transfer`, and
-the two are combined at one general realization and one general lift
+lifts attain, so does that of `G` (`hasNondegLiftRank_of_cutEdge`). Each side is a `lift_transfer`,
+and the two are combined at one general realization and one general lift
 (`HoldsGenerally.and`, `MvPolynomial.exists_mem_eval_ne_zero₂`).
 
 * (T1), the glue (`exists_cutEdge_glue`): a nondegenerate realization `(b, n^⊥)` of `G₁` and one
@@ -447,7 +447,7 @@ theorem exists_cutEdge_glue [Finite β] [G.Loopless] (he : G.IsLink e u v) (hu :
   · rw [Set.mem_singleton_iff] at hy
     rw [hy]; exact (ite_eq_right hv).trans hgv
 
-/-- **(T1) at a cut edge** (of `liftAttains_of_cutEdge`): a nondegenerate realization of
+/-- **(T1) at a cut edge** (of `hasNondegLiftRank_of_cutEdge`): a nondegenerate realization of
 `G[V₁ ∪ {v}]` whose vectors are independent on the closed hub-neighbourhood of `u` in `G` (the
 non-roots of one minor `E`, `exists_minorPoly`) extends to one of `G` with its normals on
 `V₁ ∪ {v}` and its vectors on `V₁`: glue it to the restriction of a nondegenerate realization of
@@ -496,7 +496,7 @@ theorem cutEdge_T1 [Finite α] [Finite β] [G.Loopless] (hfeas : PencilNondegFea
     rw [hy, Graph.degree_induce_union_singleton_far he hu hv hcut] at hdeg
     omega
 
-/-- **(T2) at a cut edge** (of `liftAttains_of_cutEdge`): a map `ζ` of the lifts of
+/-- **(T2) at a cut edge** (of `hasNondegLiftRank_of_cutEdge`): a map `ζ` of the lifts of
 `G[V₁ ∪ {v}]` extends to `G` by `ψ_v(b⁰_y)` on `V₂`, `ψ_v` the form of `v`, whose closed
 neighbourhood in the side is `{u, v}`. -/
 theorem cutEdge_T2 [Finite β] (he : G.IsLink e u v) (hu : u ∈ V₁) (hv : v ∉ V₁)
@@ -545,8 +545,8 @@ theorem cutEdge_T2 [Finite β] (he : G.IsLink e u v) (hu : u ∈ V₁) (hv : v �
       rw [hw₂, ite_eq_left hu]
       exact hψ u (Or.inr ⟨e, he₁⟩)
 
-/-- **The rank at a cut edge** (of `liftAttains_of_cutEdge`): if the lift has the target ranks on
-`G₁ = G[V₁ ∪ {v}]` and `G₂ = G[V₂ ∪ {u}]`, it has the target rank on `G`. At least
+/-- **The rank at a cut edge** (of `hasNondegLiftRank_of_cutEdge`): if the lift has the target ranks
+on `G₁ = G[V₁ ∪ {v}]` and `G₂ = G[V₂ ∪ {u}]`, it has the target rank on `G`. At least
 `rank G[V₁] + (D - 1) + rank G[V₂]` (`lem:block-rank-cut`,
 `BodyHingeFramework.le_finrank_span_rigidityRows_of_cut`), `rank G_i ≤ rank G[V_i] + D - 1` (the
 rows of `uv`, `BodyHingeFramework.finrank_span_rigidityRows_le_add_of_links_subset`), and
@@ -662,15 +662,16 @@ attain, so does that of `G`. Each side is a `lift_transfer` ((T1) `cutEdge_T1`, 
 target rank on each side are the non-roots of a polynomial in the coordinates of their maps, and
 the image of the lift space in those coordinates, a subspace, holds a common non-root
 (`MvPolynomial.exists_mem_eval_ne_zero₂`), of the target rank on `G` (`cutEdge_rank`). One lift
-suffices (`liftAttains_of_holdsGenerally`). -/
-theorem liftAttains_of_cutEdge [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : Graph α β}
+suffices (`hasNondegLiftRank_of_holdsGenerally`). -/
+theorem hasNondegLiftRank_of_cutEdge [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : Graph α β}
     (hS : G.Simple) (hfeas : PencilNondegFeasible K G) {V₁ : Set α} {e : β} {u v : α}
     (he : G.IsLink e u v) (hu : u ∈ V₁) (hv : v ∉ V₁) (hV₁ : V₁ ⊆ V(G))
     (hcut : (G.cutEdges V₁).ncard ≤ 1) :
     PencilNondegFeasible K (G.induce (V₁ ∪ {v})) ∧
       PencilNondegFeasible K (G.induce ((V(G) \ V₁) ∪ {u})) ∧
-      (LiftAttains K r (G.induce (V₁ ∪ {v})) → LiftAttains K r (G.induce ((V(G) \ V₁) ∪ {u})) →
-        LiftAttains K r G) := by
+      (HasNondegLiftRank K r (G.induce (V₁ ∪ {v})) →
+        HasNondegLiftRank K r (G.induce ((V(G) \ V₁) ∪ {u})) →
+        HasNondegLiftRank K r G) := by
   classical
   have := hS
   set V₂ := V(G) \ V₁ with hV₂def
@@ -694,7 +695,7 @@ theorem liftAttains_of_cutEdge [Infinite K] [Finite α] [Finite β] (r : ℕ) {G
     (Set.union_subset hV₂ (Set.singleton_subset_iff.2 he.left_mem)) ⟨v, Or.inl hv₂⟩ hHubSel
     hNbrSel (hends.induce _) (cutEdge_T1 hfeas he.symm hv₂ hu₂ hV₂ hcut₂)
     (cutEdge_T2 he.symm hv₂ hu₂ hV₂ hcut₂ hHubSel hNbrSel hne) hH₂
-  refine liftAttains_of_holdsGenerally hHubSel hNbrSel hends
+  refine hasNondegLiftRank_of_holdsGenerally hHubSel hNbrSel hends
     ((HoldsGenerally.and hHubSel hNbrSel htr₁ htr₂).mono fun s hs h => ?_)
   obtain ⟨⟨-, ⟨lam₁, hlam₁, hrk₁⟩, hop₁⟩, ⟨-, ⟨lam₂, hlam₂, hrk₂⟩, hop₂⟩⟩ := h
   obtain ⟨R₁, hR₁, hR₁'⟩ := hop₁ lam₁ hlam₁ hrk₁

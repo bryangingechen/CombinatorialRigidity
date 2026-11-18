@@ -27,7 +27,7 @@ independence holds at one configuration, on the closed hexagon of
 every body of `V₁` at one point and is not admissible. Its heights are `1` at `x 1` and `x 2` and
 `0` elsewhere; they lie in `L_G(q)` at every admissible `q` (`Graph.mem_liftingSpace_of_ear`), as
 `x 1` and `x 2` lie in no closed neighbourhood of a body of `V₁`. This needs `k ≥ 4`, and six
-distinct edges of the ear need `k ≥ 5`. `Graph.X0Attains.of_openEar_of_cert`
+distinct edges of the ear need `k ≥ 5`. `Graph.HasLiftedRank.of_openEar_of_cert`
 (`MainComponent/Ear.lean`) does the rest.
 
 A cycle is given as an edge `f` from `a` to `b` and the path `a − x 0 − ⋯ − x (k − 1) − b`, an open
@@ -41,13 +41,13 @@ vertex whose other side is a cycle, with the ear's first edge `e 0`, from `c` to
 
 ## Main results
 
-* `Graph.X0Attains.of_cycle`: `thm:pencil-x0-cycle`, a cycle on `k + 2 ≥ 3` bodies attains, over
+* `Graph.HasLiftedRank.of_cycle`: `thm:pencil-x0-cycle`, a cycle on `k + 2 ≥ 3` bodies attains, over
   every infinite field, with no further hypothesis.
-* `Graph.X0Attains.of_openEar`: `thm:pencil-x0-open-ear`, if `G` satisfies the standing hypotheses,
-  with an open ear on `V₁` with `k ≥ 5` interior bodies, its ends possibly adjacent, the general
-  configuration of `G` attains when that of `G[V₁]` does.
-* `Graph.X0Attains.of_closedEar`: `thm:pencil-x0-closed-ear`, the same for a closed ear with
-  `k ≥ 2`, by the steps at a cut vertex (`Graph.X0Attains.of_cutVertex`) and at a cycle.
+* `Graph.HasLiftedRank.of_openEar`: `thm:pencil-x0-open-ear`, if `G` satisfies the standing
+  hypotheses, with an open ear on `V₁` with `k ≥ 5` interior bodies, its ends possibly adjacent, the
+  general configuration of `G` attains when that of `G[V₁]` does.
+* `Graph.HasLiftedRank.of_closedEar`: `thm:pencil-x0-closed-ear`, the same for a closed ear with
+  `k ≥ 2`, by the steps at a cut vertex (`Graph.HasLiftedRank.of_cutVertex`) and at a cycle.
 -/
 
 @[expose] public section
@@ -128,8 +128,8 @@ and with its relative screws spanned by its hinge (`lem:block-rank-path`,
 (`BodyHingeFramework.finrank_span_rigidityRows_ear_eq`) gives the rank `5 (k + 2) − 6 + λ`, where
 `λ ≥ min (k + 2) 6` is the dimension of the span of all the hinges
 (`card_le_finrank_of_linearIndependent_pointJoin`). The partition into single bodies gives
-`def ≥ max 0 (k − 4)`, so the rank is at least the target (`Graph.x0Attains_of_exists`). -/
-theorem _root_.Graph.X0Attains.of_cycle_of_certificate [Infinite K] [Finite α] [Finite β]
+`def ≥ max 0 (k − 4)`, so the rank is at least the target (`Graph.hasLiftedRank_of_exists`). -/
+theorem _root_.Graph.HasLiftedRank.of_cycle_of_certificate [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} {f : β}
     (hk : 1 ≤ k) (hcover : V(G) = {a, b} ∪ Set.range x) (hinj : Function.Injective x)
     (hxa : ∀ i, x i ≠ a) (hxb : ∀ i, x i ≠ b) (hab : a ≠ b) (hf : G.IsLink f a b)
@@ -141,7 +141,7 @@ theorem _root_.Graph.X0Attains.of_cycle_of_certificate [Infinite K] [Finite α] 
     (q₀ : α × Fin 2 → K) (zs : α → K)
     (hli : LinearIndependent K
       (fun i => pointJoin (pencilConfigPoint q₀ zs (u i)) (pencilConfigPoint q₀ zs (w i)))) :
-    G.X0Attains K := by
+    G.HasLiftedRank K := by
   have : Fintype α := Fintype.ofFinite α
   have : Inhabited α := ⟨a⟩
   have hpv := pathVertex_injective hinj hxa hxb hab
@@ -345,7 +345,7 @@ theorem _root_.Graph.X0Attains.of_cycle_of_certificate [Infinite K] [Finite α] 
     have hce' : ((G.crossingEdges id).ncard : ℤ) ≤ k + 2 := by exact_mod_cast hce
     push_cast at hp
     linarith
-  refine Graph.x0Attains_of_exists ⟨a, hcover ▸ Or.inl (Or.inl rfl)⟩ ends hends hqmain hz ?_
+  refine Graph.hasLiftedRank_of_exists ⟨a, hcover ▸ Or.inl (Or.inl rfl)⟩ ends hends hqmain hz ?_
   have hs : (screwDim 2 : ℤ) = 6 := rfl
   have e1 : (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ)
       = (5 : ℕ) + ((screwDim 2 : ℤ) - 1) * (k + 1)
@@ -370,26 +370,26 @@ theorem _root_.Graph.X0Attains.of_cycle_of_certificate [Infinite K] [Finite α] 
 `a − x 0 − ⋯ − x (k − 1) − b − a` on `k + 2 ≥ 3` bodies attains, with no further hypothesis; its
 edges are the path edges `e i` and an edge `f` from `a` to `b`.
 
-Proof. By `Graph.X0Attains.of_cycle_of_certificate`, at a configuration putting the bodies at the
-points of `lem:pencil-chain-span-certificates` (`certPicture`, `certHeights`): for `k + 2 ≤ 5`, the
-closed polygon on `k + 2` points (`linearIndependent_pointJoin_certTriangle`,
+Proof. By `Graph.HasLiftedRank.of_cycle_of_certificate`, at a configuration putting the bodies at
+the points of `lem:pencil-chain-span-certificates` (`certPicture`, `certHeights`): for `k + 2 ≤ 5`,
+the closed polygon on `k + 2` points (`linearIndependent_pointJoin_certTriangle`,
 `linearIndependent_pointJoin_certSquare`, `linearIndependent_pointJoin_certPentagon`); for
 `k + 2 ≥ 6`, the closed hexagon (`linearIndependent_pointJoin_certHexagon`) at the edges `a x 0`,
 `x 0 x 1`, `x 1 x 2`, `x 2 x 3`, `x (k − 1) b` and `b a`, with `x 3, …, x (k − 1)` at one point. -/
-theorem _root_.Graph.X0Attains.of_cycle [Infinite K] [Finite α] [Finite β]
+theorem _root_.Graph.HasLiftedRank.of_cycle [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} {f : β}
     (hk : 1 ≤ k) (hcover : V(G) = {a, b} ∪ Set.range x) (hinj : Function.Injective x)
     (hxa : ∀ i, x i ≠ a) (hxb : ∀ i, x i ≠ b) (hab : a ≠ b) (hf : G.IsLink f a b)
     (hpath : ∀ i : Fin (k + 1),
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (honly : ∀ g u w, G.IsLink g u w → (∀ i, g ≠ e i) → g = f) :
-    G.X0Attains K := by
+    G.HasLiftedRank K := by
   classical
   have hxne : ∀ {i j : Fin k}, i.val ≠ j.val → x i ≠ x j := fun hij h => hij (congrArg _ (hinj h))
   have hcert := fun {ι : Type} [Fintype ι] (hcard : Fintype.card ι = min (k + 2) 6)
       (u w : ι → α) (g : ι → β) (hg : ∀ i, G.IsLink (g i) (u i) (w i)) (lab : α → Fin 6)
       (hli : LinearIndependent K (fun i => pointJoin (certPt (lab (u i))) (certPt (lab (w i))))) =>
-    Graph.X0Attains.of_cycle_of_certificate (K := K) hk hcover hinj hxa hxb hab hf hpath honly
+    Graph.HasLiftedRank.of_cycle_of_certificate (K := K) hk hcover hinj hxa hxb hab hf hpath honly
       hcard u w g hg (certPicture lab) (certHeights lab) (by
         simp only [pencilConfigPoint_cert]; exact hli)
   obtain hk4 | hk3 | hk2 | hk1 : 4 ≤ k ∨ k = 3 ∨ k = 2 ∨ k = 1 := by omega
@@ -544,7 +544,7 @@ bodies distinct and outside `V₁`, and let the path `a − x 0 − ⋯ − x (k
 possibly adjacent) have `k + 1 ≥ 6` edges, every other edge lying inside `V₁`. If the general
 configuration of `G[V₁]` attains, then the general configuration of `G` attains.
 
-Proof. By `Graph.X0Attains.of_openEar_of_cert`, with the closed hexagon
+Proof. By `Graph.HasLiftedRank.of_openEar_of_cert`, with the closed hexagon
 (`linearIndependent_pointJoin_certHexagon`) at the six edges `a x 0`, `x 0 x 1`, `x 1 x 2`,
 `x 2 x 3`, `x (k − 2) x (k − 1)` and `x (k − 1) b`, at a picture putting every body of `V₁` at one
 point and `x 3, …, x (k − 2)` at another, and heights `1` at `x 1` and `x 2` and `0` elsewhere,
@@ -552,14 +552,14 @@ which are heights of `G` at every admissible picture (`Graph.mem_liftingSpace_of
 where `G[V₁]` has its target and these six joins are independent, the hinges of the ear span the
 screw space, so the ear rank formula adds `5 (k + 1)` to the rank, while the target grows by at most
 that (`Graph.deficiency_induce_add_le_of_ear`). -/
-theorem _root_.Graph.X0Attains.of_openEar [Infinite K] [Finite α] [Finite β] {G : Graph α β}
+theorem _root_.Graph.HasLiftedRank.of_openEar [Infinite K] [Finite α] [Finite β] {G : Graph α β}
     (hG : G.IsX0Graph) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
     (hk : 5 ≤ k) (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
     (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
     (hpath : ∀ i : Fin (k + 1),
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).X0Attains K) : G.X0Attains K := by
+    (h₁ : (G.induce V₁).HasLiftedRank K) : G.HasLiftedRank K := by
   classical
   have hax : ∀ i, x i ≠ a := fun i h => hxV₁ i (h ▸ ha)
   have hbx : ∀ i, x i ≠ b := fun i h => hxV₁ i (h ▸ hb)
@@ -672,7 +672,7 @@ theorem _root_.Graph.X0Attains.of_openEar [Infinite K] [Finite α] [Finite β] {
         rw [pl, pb]; rfl
     rw [heq]
     exact linearIndependent_pointJoin_certHexagon
-  refine Graph.X0Attains.of_openEar_of_cert hG (by omega) hcover hinj hxV₁ ha hb hab hpath hsep
+  refine Graph.HasLiftedRank.of_openEar_of_cert hG (by omega) hcover hinj hxV₁ ha hb hab hpath hsep
     h₁ u6 v6 j6 hl6 q₀ zs hcert (fun q hq => ?_) ?_
   · -- `zs` is a height of `G` at every admissible picture
     refine G.mem_liftingSpace_of_ear hcover hinj hxV₁ ha hb hpath hsep hq (fun w hw => ?_)
@@ -706,17 +706,17 @@ standing hypotheses, with a closed ear `c − x 0 − ⋯ − x (k − 1) − c`
 general configuration of `G[V₁]` attains, then the general configuration of `G` attains. The body
 `c` is a cut vertex whose other side `G[{c} ∪ range x]` is, as `G` has no loop, the cycle
 `x 0 − x 1 − ⋯ − x (k − 1) − c − x 0` closed by `e 0`; so the steps at a cut vertex
-(`Graph.X0Attains.of_cutVertex`) and at a cycle (`Graph.X0Attains.of_cycle`) give it. No declaration
-uses it: the structural coverage reduces a graph with a cut vertex at the cut vertex or along a
-chain of bridges (`lem:pencil-x0-cut-reduces`). -/
-theorem _root_.Graph.X0Attains.of_closedEar [Infinite K] [Finite α] [Finite β] {G : Graph α β}
+(`Graph.HasLiftedRank.of_cutVertex`) and at a cycle (`Graph.HasLiftedRank.of_cycle`) give it. No
+declaration uses it: the structural coverage reduces a graph with a cut vertex at the cut vertex or
+along a chain of bridges (`lem:pencil-x0-cut-reduces`). -/
+theorem _root_.Graph.HasLiftedRank.of_closedEar [Infinite K] [Finite α] [Finite β] {G : Graph α β}
     (hG : G.IsX0Graph) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {c : α} {e : Fin (k + 1) → β}
     (hk : 2 ≤ k) (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
     (hxV₁ : ∀ i, x i ∉ V₁) (hc : c ∈ V₁)
     (hpath : ∀ i : Fin (k + 1),
       G.IsLink (e i) (pathVertex c x c i.castSucc) (pathVertex c x c i.succ))
     (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).X0Attains K) : G.X0Attains K := by
+    (h₁ : (G.induce V₁).HasLiftedRank K) : G.HasLiftedRank K := by
   have hxc : ∀ i, x i ≠ c := fun i h => hxV₁ i (h ▸ hc)
   set V₂ : Set α := insert c (Set.range x) with hV₂
   have hpvV₂ : ∀ m, pathVertex c x c m ∈ V₂ := by
@@ -725,7 +725,7 @@ theorem _root_.Graph.X0Attains.of_closedEar [Infinite K] [Finite α] [Finite β]
     · rw [h]; exact Or.inl rfl
     · rw [h]; exact Or.inr ⟨i, rfl⟩
     · rw [h]; exact Or.inl rfl
-  refine Graph.X0Attains.of_cutVertex hG (V₁ := V₁) (V₂ := V₂) (v := c) ?_ ?_ ?_ h₁ ?_
+  refine Graph.HasLiftedRank.of_cutVertex hG (V₁ := V₁) (V₂ := V₂) (v := c) ?_ ?_ ?_ h₁ ?_
   · rw [hcover, hV₂]
     ext w
     simp only [Set.mem_union, Set.mem_insert_iff]
@@ -754,7 +754,7 @@ theorem _root_.Graph.X0Attains.of_closedEar [Infinite K] [Finite α] [Finite β]
     have hx0c : x ⟨0, (by omega)⟩ ≠ c := hxc _
     have hlinkV₂ : ∀ g u w, G.IsLink g u w → u ∈ V₂ → w ∈ V₂ → (G.induce V₂).IsLink g u w :=
       fun g u w h hu hw => ⟨h, hu, hw⟩
-    refine Graph.X0Attains.of_cycle (G := G.induce V₂) (k := k - 1) (x := x')
+    refine Graph.HasLiftedRank.of_cycle (G := G.induce V₂) (k := k - 1) (x := x')
       (a := x ⟨0, (by omega)⟩) (b := c) (e := e') (f := e ⟨0, (by omega)⟩) (by omega) ?_ ?_ ?_ ?_
       hx0c ?_ ?_ ?_
     · change V₂ = _

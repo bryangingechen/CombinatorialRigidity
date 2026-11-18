@@ -28,24 +28,24 @@ the closed neighbourhoods, and the heights of one affine function at every body
 admissible pictures at which `dim L(q)` is least (`Graph.IsMainPicture`). The general configuration
 of `G` attains when, off the zero set of a nonzero polynomial in the picture, the heights in `L(q)`
 at which the configuration has the deficiency rank contain a nonempty Zariski-open subset of `L(q)`
-(`Graph.X0Attains`).
+(`Graph.HasLiftedRank`).
 
 The lifting system (`Graph.liftingMatrix`) is a matrix of polynomials in the picture, whose
 solutions pair a height in `L(q)` with the affine functions that it agrees with on the closed
 neighbourhoods. With the polynomial section of a kernel (`lem:pencil-polynomial-section`), it
 extends a height at a main picture to heights at the general picture, which proves
-`lem:pencil-x0-one-witness` (`Graph.x0Attains_of_exists`): if one configuration over a main picture
-has the deficiency rank, the general configuration attains. For `lem:pencil-x0-main-picture-open`,
-the bodies placed on a parabola give an admissible picture, and the non-roots of a nonzero
-polynomial are main pictures. The difference of the planes at two bodies (`planeDiff`) serves the
-steps at an open ear with one or two interior bodies (`sec:main-component-orbit`), and the lifting
-system with weights (`Graph.weightedLiftingMatrix`) the contraction step
-(`sec:main-component-contract`).
+`lem:pencil-x0-one-witness` (`Graph.hasLiftedRank_of_exists`): if one configuration over a main
+picture has the deficiency rank, the general configuration attains. For
+`lem:pencil-x0-main-picture-open`, the bodies placed on a parabola give an admissible picture, and
+the non-roots of a nonzero polynomial are main pictures. The difference of the planes at two bodies
+(`planeDiff`) serves the steps at an open ear with one or two interior bodies
+(`sec:main-component-orbit`), and the lifting system with weights (`Graph.weightedLiftingMatrix`)
+the contraction step (`sec:main-component-contract`).
 
 Pictures are uncurried, `q : α × Fin 2 → K`, as are the normals `α × Fin 4 → K` that
-`PanelHingeFramework.ofNormals` takes and the variables of the rank polynomials. `X0Attains` asks
-for a nonempty Zariski-open set of attaining heights over each picture, not for one height, so that
-a step can meet them with the non-roots of another polynomial on the same fibre `L(q)`
+`PanelHingeFramework.ofNormals` takes and the variables of the rank polynomials. `HasLiftedRank`
+asks for a nonempty Zariski-open set of attaining heights over each picture, not for one height, so
+that a step can meet them with the non-roots of another polynomial on the same fibre `L(q)`
 (`lem:pencil-x0-fibre-intersection`).
 
 ## Main definitions
@@ -58,7 +58,7 @@ a step can meet them with the non-roots of another polynomial on the same fibre 
 * `Graph.IsMainPicture`: the main pictures.
 * `pencilNormalOfPicture`: the plane normal at a body, the `cross₃` of the configuration points of
   three chosen bodies.
-* `Graph.X0Attains`: the general configuration of `G` attains.
+* `Graph.HasLiftedRank`: the general configuration of `G` attains.
 * `Graph.liftingMatrix` and `Graph.weightedLiftingMatrix`: the lifting system, and the lifting
   system with weights.
 * `planeDiff`: the difference `h_a − h_b` of the planes at two bodies, at a solution of the lifting
@@ -80,7 +80,7 @@ a step can meet them with the non-roots of another polynomial on the same fibre 
   dimension `dim L(q)`.
 * `Graph.two_le_finrank_map_planeDiff`: the incidence functionals at two bodies are independent
   (`lem:pencil-flag-genericity`).
-* `Graph.x0Attains_of_exists`: one attaining configuration over a main picture makes the general
+* `Graph.hasLiftedRank_of_exists`: one attaining configuration over a main picture makes the general
   configuration attain.
 * `Graph.exists_isMainPicture`, `Graph.IsMainPicture.exists_mvPolynomial` and
   `Graph.exists_mvPolynomial_isMainPicture`: the main pictures exist and contain the non-roots of a
@@ -224,9 +224,9 @@ theorem _root_.Graph.liftingSpace_congr {G : Graph α β} {q q' : α × Fin 2 �
 /-- **The main pictures** (`def:pencil-main-picture`): the admissible pictures whose lifting space
 has the least dimension `ℓ₀` among all admissible pictures. Over the main pictures the
 configurations `(q, z)` with `z ∈ L(q)` form a vector bundle, whose closure is the main component of
-the pencil configuration space (`rem:pencil-x0-main-component`). `Graph.x0Attains_of_exists` asks
-for its configuration over a main picture `q₀`, so that `dim L(q) ≥ dim L(q₀)` at every admissible
-picture `q`. -/
+the pencil configuration space (`rem:pencil-x0-main-component`). `Graph.hasLiftedRank_of_exists`
+asks for its configuration over a main picture `q₀`, so that `dim L(q) ≥ dim L(q₀)` at every
+admissible picture `q`. -/
 def _root_.Graph.IsMainPicture (G : Graph α β) (q : α × Fin 2 → K) : Prop :=
   G.IsAdmissiblePicture q ∧ ∀ q' : α × Fin 2 → K, G.IsAdmissiblePicture q' →
     Module.finrank K (G.liftingSpace q) ≤ Module.finrank K (G.liftingSpace q')
@@ -336,10 +336,10 @@ with the non-roots of another polynomial that is nonzero somewhere on the same f
 (`lem:pencil-x0-fibre-intersection`).
 
 `P ≠ 0` means "off a proper Zariski-closed set of pictures" only over an infinite field: over a
-finite field a nonzero polynomial can vanish at every point (`X ^ |K| − X`), and `X0Attains` then
-holds vacuously. The lemmas that obtain a realization from it assume an infinite field
+finite field a nonzero polynomial can vanish at every point (`X ^ |K| − X`), and `HasLiftedRank`
+then holds vacuously. The lemmas that obtain a realization from it assume an infinite field
 (`[Infinite K]`), so the definition needs no such hypothesis of its own. -/
-def _root_.Graph.X0Attains (K : Type*) [Field K] (G : Graph α β) : Prop :=
+def _root_.Graph.HasLiftedRank (K : Type*) [Field K] (G : Graph α β) : Prop :=
   ∃ (ends : β → α × α) (P : MvPolynomial (α × Fin 2) K)
     (hlinks : Graph.RecordsLinks G ends), P ≠ 0 ∧
     ∀ q : α × Fin 2 → K, MvPolynomial.eval q P ≠ 0 →
@@ -819,7 +819,7 @@ theorem _root_.Graph.weightedLiftingMatrix_mulVec_eq_zero_iff {σ : Type*} [Fint
 /-- **One attaining configuration over a main picture makes the general configuration attain**
 (`lem:pencil-x0-one-witness`, `thm:pencil-x0-main-component`'s third claim): let `G` have a body. If
 a configuration `(q₀, z₀)` with `q₀` a main picture and `z₀ ∈ L(q₀)` has row rank at least
-`6(|V(G)| − 1) − def₃(G)`, the general configuration of `G` attains (`Graph.X0Attains`).
+`6(|V(G)| − 1) − def₃(G)`, the general configuration of `G` attains (`Graph.HasLiftedRank`).
 
 Admissibility is Zariski-open at `q₀` (`Graph.IsAdmissiblePicture.exists_mvPolynomial`). The heights
 of the solutions of the lifting system `M(q)` form `L(q)` (`Graph.map_ker_liftingMatrix`), and over
@@ -836,14 +836,14 @@ polynomial of admissibility, the determinant of the section and `Q` at `(q, Z(q)
 at `(q, ·)`. The rank never exceeds the target once every hinge is nonzero
 (`BodyHingeFramework.finrank_span_rigidityRows_add_deficiency_le`,
 `lem:relative-deficiency-rank-bound`). -/
-theorem _root_.Graph.x0Attains_of_exists [Finite α] [Finite β] {G : Graph α β}
+theorem _root_.Graph.hasLiftedRank_of_exists [Finite α] [Finite β] {G : Graph α β}
     (hV : V(G).Nonempty) (ends : β → α × α) (hends : Graph.RecordsLinks G ends)
     {q₀ : α × Fin 2 → K} (hq₀ : G.IsMainPicture q₀) {z₀ : α → K} (hz₀ : z₀ ∈ G.liftingSpace q₀)
     (hrank : screwDim 2 * ((V(G).ncard : ℤ) - 1) - G.deficiency 3 ≤
       (Module.finrank K (Submodule.span K
         (PanelHingeFramework.ofNormals (k := 2) G ends
           (fun p => pencilConfigPoint q₀ z₀ p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)) :
-    G.X0Attains K := by
+    G.HasLiftedRank K := by
   have : Fintype α := Fintype.ofFinite α
   -- The rank polynomial, nonzero at `(q₀, z₀)`.
   obtain ⟨Q, hQ₀, hQ⟩ := PanelHingeFramework.exists_rankPolynomial_of_le_finrank_linking G ends

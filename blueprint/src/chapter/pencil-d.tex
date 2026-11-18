@@ -460,7 +460,7 @@ degree two in the two together.
 
 \begin{definition}[The general configuration attains, in every dimension]
   \label{def:pencil-d-x0-attains}
-  \lean{Graph.X0AttainsGrade, Graph.liftingSpaceGrade, Graph.mem_liftingSpaceGrade}
+  \lean{Graph.HasLiftedRankGrade, Graph.liftingSpaceGrade, Graph.mem_liftingSpaceGrade}
   \leanok
   \uses{def:pencil-d-configuration, def:pencil-admissible-picture,
         def:pencil-lifting-space, def:D-deficiency}
@@ -474,7 +474,7 @@ degree two in the two together.
 
 \begin{lemma}[Attaining in dimension three]
   \label{lem:pencil-d-x0-attains-three}
-  \lean{Graph.x0AttainsGrade_one_iff}
+  \lean{Graph.hasLiftedRankGrade_one_iff}
   \leanok
   \uses{def:pencil-d-x0-attains, def:pencil-x0-attains}
   The general configuration of $G$ attains in dimension three
@@ -557,7 +557,7 @@ also mixes the heights.
 
 \begin{lemma}[One attaining configuration forces the general one, in every dimension]
   \label{lem:pencil-d-x0-one-witness}
-  \lean{Graph.x0AttainsGrade_of_exists}
+  \lean{Graph.hasLiftedRankGrade_of_exists}
   \leanok
   \uses{def:pencil-main-picture, def:pencil-d-x0-attains,
         lem:rank-polynomial-of-le-finrank,
@@ -874,7 +874,7 @@ it has one in dimension $d$.
 
 \begin{lemma}[Attaining in a lower dimension]
   \label{lem:pencil-d-x0-attains-of-le}
-  \lean{Graph.X0AttainsGrade.of_le}
+  \lean{Graph.HasLiftedRankGrade.of_le}
   \leanok
   \uses{def:pencil-d-x0-attains, def:D-deficiency}
   Let $K$ be infinite, let $G$ be connected, and let $2 \le d' \le d$
@@ -903,7 +903,7 @@ it has one in dimension $d$.
 
 \begin{lemma}[The general configuration attaining gives an adjacent-distinct realization, in every dimension]
   \label{lem:pencil-d-x0-attains-distinct}
-  \lean{Graph.X0AttainsGrade.hasGradedDistinctPencilRealization}
+  \lean{Graph.HasLiftedRankGrade.hasGradedDistinctPencilRealization}
   \leanok
   \uses{def:pencil-d-x0-attains, def:pencil-d-distinct-motive}
   Let $K$ be infinite. If the general configuration of $G$ attains in
@@ -1509,7 +1509,7 @@ not in the source.
   \label{cor:pencil-d-flat-attains}
   \lean{Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff_grade,
         Graph.finrank_liftingSpace_eq_three_add_deficiency_iff,
-        Graph.x0AttainsGrade_of_finrank_liftingSpace_le}
+        Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le}
   \leanok
   \uses{def:pencil-d-configuration, def:pencil-d-x0-attains,
         def:D-deficiency}
@@ -1559,7 +1559,7 @@ not in the source.
 
 \begin{corollary}[The general configuration attains when the two deficiencies agree, in every dimension]
   \label{cor:pencil-d-jj-flat}
-  \lean{Graph.x0AttainsGrade_of_deficiency_two_eq}
+  \lean{Graph.hasLiftedRankGrade_of_deficiency_two_eq}
   \leanok
   \uses{def:pencil-d-x0-attains, def:D-deficiency}
   Let $K$ be infinite and $d \ge 3$, and let $G$ be connected and simple,
@@ -1692,7 +1692,7 @@ restriction of $z$ to $V(G')$.
 
 \begin{theorem}[A cut vertex, in every dimension]
   \label{thm:pencil-d-cut}
-  \lean{Graph.X0AttainsGrade.of_cutVertex}
+  \lean{Graph.HasLiftedRankGrade.of_cutVertex}
   \leanok
   \uses{def:pencil-d-x0-attains, def:pencil-x0-standing}
   Let $K$ be infinite and $d \ge 3$, and let $G$ satisfy the standing
@@ -1767,7 +1767,7 @@ restriction of $z$ to $V(G')$.
 
 \begin{theorem}[A chain of bridges, in every dimension]
   \label{thm:pencil-d-bridge}
-  \lean{Graph.X0AttainsGrade.of_bridgePath}
+  \lean{Graph.HasLiftedRankGrade.of_bridgePath}
   \leanok
   \uses{def:pencil-d-x0-attains, def:pencil-x0-standing}
   Let $K$ be infinite and $d \ge 3$, and let $G$ satisfy the standing
@@ -1965,7 +1965,7 @@ as in \cref{lem:pencil-contract-additive-kernel}.
 
 \begin{theorem}[Contraction at an additive core, in every dimension]
   \label{thm:pencil-d-contract-additive}
-  \lean{Graph.X0AttainsGrade.of_additiveContract}
+  \lean{Graph.HasLiftedRankGrade.of_additiveContract}
   \leanok
   \uses{def:pencil-d-x0-attains, def:pencil-x0-standing, def:cut-edges-2ec,
         def:rigid-contraction, def:D-deficiency}
@@ -2132,7 +2132,7 @@ as in \cref{lem:pencil-contract-additive-kernel}.
 
 \begin{corollary}[Contraction at a core of planar deficiency zero, in every dimension]
   \label{cor:pencil-d-contract-rigid}
-  \lean{Graph.X0AttainsGrade.of_rigidContract}
+  \lean{Graph.HasLiftedRankGrade.of_rigidContract}
   \leanok
   \uses{def:pencil-d-x0-attains, def:pencil-x0-standing, def:cut-edges-2ec,
         def:rigid-contraction, def:D-deficiency}
@@ -3057,7 +3057,7 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
 % S35 for the third condition at every d >= 3 and k >= 4.
 \begin{theorem}[An open ear with four or more interior bodies, in every dimension]
   \label{thm:pencil-d-open-ear-four}
-  \lean{Graph.X0AttainsGrade.of_openEar_four}
+  \lean{Graph.HasLiftedRankGrade.of_openEar_four}
   \leanok
   \uses{def:pencil-d-x0-attains, def:pencil-x0-standing, def:open-ear,
         def:graph-operations}
@@ -3445,14 +3445,14 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
 % Source: SHORT-CORE workbook, S31, S33 and S32 (the proof at d = 4, 5, 6); S20 and S21
 % (the base data, without (P), which lem:pencil-d-stars-three no longer asks); S26 (i) for the
 % bound d + kappa <= 6. The workbook's first proof at d = 4 is S1-S21 (S6 with S12, S16, S21).
-% The third condition at r <= 2 follows the Lean (Graph.X0AttainsGrade.of_openEar_three):
+% The third condition at r <= 2 follows the Lean (Graph.HasLiftedRankGrade.of_openEar_three):
 % dim rho <= 2 by glued-ends or a common member of the closed neighbourhoods of a and b, with
 % no component or path step (notes/Cleanup42.md, R-14). The Lean factors through G'' with the
 % insertion hypothesis at the first stage's base data (of_openEar_splitOff_of_base), R-12's
 % factoring, which thm:pencil-d-open-ear-four's formalization note names.
 \begin{theorem}[An open ear with three interior bodies, in dimensions four to six]
   \label{thm:pencil-d-open-ear-three}
-  \lean{Graph.X0AttainsGrade.of_openEar_three}
+  \lean{Graph.HasLiftedRankGrade.of_openEar_three}
   \leanok
   \uses{def:pencil-d-x0-attains, def:pencil-x0-standing, def:open-ear,
         def:graph-operations}
@@ -3894,8 +3894,8 @@ the point of a picture point and $d - 2$ heights.
 % Source: CERT workbook, S6 (C1) for m <= D and S7 (a) for m > D.
 \begin{theorem}[A cycle, in every dimension]
   \label{thm:pencil-d-cycle}
-  \lean{Graph.X0AttainsGrade.of_cycle,
-        Graph.X0AttainsGrade.of_cycle_of_certificate}
+  \lean{Graph.HasLiftedRankGrade.of_cycle,
+        Graph.HasLiftedRankGrade.of_cycle_of_certificate}
   \leanok
   \uses{def:pencil-d-x0-attains}
   Let $K$ be infinite and $d \ge 3$, and let $G$ be a cycle on $m \ge 3$
@@ -3998,8 +3998,8 @@ the point of a picture point and $d - 2$ heights.
 % S3's consumer reading (every height zero on V_1, x_1 and x_k).
 \begin{theorem}[An open ear with $D - 1$ or more interior bodies]
   \label{thm:pencil-d-open-ear-long}
-  \lean{Graph.X0AttainsGrade.of_openEar,
-        Graph.X0AttainsGrade.of_openEar_of_cert}
+  \lean{Graph.HasLiftedRankGrade.of_openEar,
+        Graph.HasLiftedRankGrade.of_openEar_of_cert}
   \leanok
   \uses{def:pencil-d-x0-attains, def:pencil-x0-standing, def:open-ear}
   Let $K$ be infinite, $d \ge 3$ and $D = \binom{d+1}{2}$, and let $G$
@@ -4142,7 +4142,7 @@ adjacent-distinct realization in dimension $d$
 % in S25, S26 and S38.
 \begin{theorem}[The coverage, in every dimension]
   \label{thm:pencil-d-coverage}
-  \lean{Graph.IsX0Graph.x0AttainsGrade, Graph.X0AttainsGrade.of_twoEdgeConnected}
+  \lean{Graph.IsX0Graph.hasLiftedRankGrade, Graph.HasLiftedRankGrade.of_twoEdgeConnected}
   \leanok
   \uses{def:pencil-d-x0-attains, def:pencil-x0-standing,
         def:cut-edges-2ec}
@@ -5443,8 +5443,8 @@ $\mathrm{Aff}(q) + K z^1$.
 % Source: NONDEG workbook, S18 (iv), stated in S18 (v)'s pointwise form.
 \begin{definition}[The general lift attains]
   \label{def:pencil-d-lift-attains}
-  \lean{CombinatorialRigidity.Molecular.LiftAttains,
-  CombinatorialRigidity.Molecular.LiftAttains.hasGradedGenericPencilRealization}
+  \lean{CombinatorialRigidity.Molecular.HasNondegLiftRank,
+  CombinatorialRigidity.Molecular.HasNondegLiftRank.hasGradedGenericPencilRealization}
   \leanok
   \uses{def:pencil-d-lift, def:D-deficiency, lem:pencil-d-lift-realization, lem:pencil-d-point-configuration}
   Let $d \ge 3$ and let $G$ be nondegeneracy-feasible
@@ -5471,11 +5471,11 @@ one (\cref{lem:pencil-d-lift-realization}).
 
 % Source: NONDEG workbook, S18 (v). Part (1) takes the maps of the lifts through a polynomial
 % section of A(b^0) at each parameter of the given lift, as in the formalization
-% (liftAttains_of_least), where S18 (v) takes a Cramer basis of the kernel and a coefficient.
+% (hasNondegLiftRank_of_least), where S18 (v) takes a Cramer basis of the kernel and a coefficient.
 \begin{lemma}[One lift suffices]
   \label{lem:pencil-d-lift-one-witness}
-  \lean{CombinatorialRigidity.Molecular.liftAttains_of_least,
-        CombinatorialRigidity.Molecular.liftAttains_of_holdsGenerally,
+  \lean{CombinatorialRigidity.Molecular.hasNondegLiftRank_of_least,
+        CombinatorialRigidity.Molecular.hasNondegLiftRank_of_holdsGenerally,
         CombinatorialRigidity.Molecular.exists_holdsGenerally_finrank_baseLiftSpaceTilde_le,
         CombinatorialRigidity.Molecular.exists_weightedHomogeneousComponent_of_eval_ne_zero,
         CombinatorialRigidity.Molecular.baseLiftSpaceTilde_eq_ker}
@@ -5683,9 +5683,9 @@ the conditioned pair in every dimension
 % Source: NONDEG workbook, S20.
 \begin{lemma}[Few bodies, a triangle, and a disconnected multigraph]
   \label{lem:pencil-d-lift-small}
-  \lean{CombinatorialRigidity.Molecular.liftAttains_of_ncard_le_two,
-        CombinatorialRigidity.Molecular.liftAttains_of_triangle,
-        CombinatorialRigidity.Molecular.liftAttains_of_cutEdges_eq_empty}
+  \lean{CombinatorialRigidity.Molecular.hasNondegLiftRank_of_ncard_le_two,
+        CombinatorialRigidity.Molecular.hasNondegLiftRank_of_triangle,
+        CombinatorialRigidity.Molecular.hasNondegLiftRank_of_cutEdges_eq_empty}
   \leanok
   \uses{def:pencil-d-lift-attains}
   Let $d \ge 3$, and let $G$ be nondegeneracy-feasible.
@@ -5756,7 +5756,7 @@ the conditioned pair in every dimension
 % of maps, E_1 = b_v . n_{w_1} from a case analysis on |S|, and replaces a normal of r_2.
 \begin{lemma}[A cut edge between two sides]
   \label{lem:pencil-d-lift-cut-edge}
-  \lean{CombinatorialRigidity.Molecular.liftAttains_of_cutEdge}
+  \lean{CombinatorialRigidity.Molecular.hasNondegLiftRank_of_cutEdge}
   \leanok
   \uses{def:pencil-d-lift-attains, def:cut-edges-2ec}
   Let $K$ be infinite and $d \ge 3$, and let $G$ be simple and
@@ -5895,12 +5895,12 @@ the conditioned pair in every dimension
 
 % Source: NONDEG workbook, S22, which asks for three bodies, takes E from the conditions of G
 % that are not conditions of G - v, and splits (T1) on the neighbours of u in G - v. (T1) and
-% (T2) follow the formalization (liftAttains_of_pendant, pendant_T1, pendant_T2): E one minor
+% (T2) follow the formalization (hasNondegLiftRank_of_pendant, pendant_T1, pendant_T2): E one minor
 % for each closed hub-neighbourhood of G, the split on u a hub of G, whose second case also
 % covers u with no neighbour in G - v, and one linear form on K^4 at every body.
 \begin{lemma}[A body of degree one]
   \label{lem:pencil-d-lift-pendant}
-  \lean{CombinatorialRigidity.Molecular.liftAttains_of_pendant}
+  \lean{CombinatorialRigidity.Molecular.hasNondegLiftRank_of_pendant}
   \leanok
   \uses{def:pencil-d-lift-attains}
   Let $K$ be infinite and $d \ge 3$, and let $G$ be simple and
@@ -5980,11 +5980,11 @@ the conditioned pair in every dimension
 
 % Source: NONDEG workbook, S23, which takes E from the conditions of G at sets containing c,
 % and phi_{x_i} = phi_c on Pi^0_{x_i} = Pi^0_c in (T2). E and (T2) follow the formalization
-% (liftAttains_of_pendantTriangle, pendantTri_T2): one minor for each closed
+% (hasNondegLiftRank_of_pendantTriangle, pendantTri_T2): one minor for each closed
 % hub-neighbourhood of G, and one linear form psi_c on K^4 at x_1, x_2 and c.
 \begin{lemma}[A pendant triangle]
   \label{lem:pencil-d-lift-pendant-triangle}
-  \lean{CombinatorialRigidity.Molecular.liftAttains_of_pendantTriangle}
+  \lean{CombinatorialRigidity.Molecular.hasNondegLiftRank_of_pendantTriangle}
   \leanok
   \uses{def:pencil-d-lift-attains}
   Let $K$ be infinite and $d \ge 3$, and let $G$ be simple and
@@ -6071,7 +6071,7 @@ the conditioned pair in every dimension
 % a realization to a configuration by a general change of coordinates of K^4.
 \begin{lemma}[Without a planar-rigid set]
   \label{lem:pencil-d-lift-no-rigid}
-  \lean{CombinatorialRigidity.Molecular.liftAttains_of_forall_deficiency_two_ne_zero,
+  \lean{CombinatorialRigidity.Molecular.hasNondegLiftRank_of_forall_deficiency_two_ne_zero,
         CombinatorialRigidity.Molecular.exists_planeDiff_ne_zero_poly,
         CombinatorialRigidity.Molecular.mem_liftMaps_pencilConfigPoint_iff,
         CombinatorialRigidity.Molecular.liftNormal_pencilConfigPoint,
@@ -6301,12 +6301,12 @@ the conditioned pair in every dimension
 % Source: NONDEG workbook, S24 (1)-(4). Part (3)'s identification of the lifts of G with
 % the kernel of mu is used here only in the direction that extends a lift of G - x. S24's
 % setting derives that a and b are not adjacent; the statement asks only a != b, as the
-% formalization does (liftAttains_of_ear), whose proof never reads the adjacency. E and (T2)
+% formalization does (hasNondegLiftRank_of_ear), whose proof never reads the adjacency. E and (T2)
 % follow the formalization (ear_T1, ear_T2): one minor for each closed hub-neighbourhood of G
 % with one of the two products, and one linear form on K^4 at every body.
 \begin{lemma}[A body of degree two with hub neighbours]
   \label{lem:pencil-d-lift-ear}
-  \lean{CombinatorialRigidity.Molecular.liftAttains_of_ear,
+  \lean{CombinatorialRigidity.Molecular.hasNondegLiftRank_of_ear,
         CombinatorialRigidity.Molecular.EarLiftCondition}
   \leanok
   \uses{def:pencil-d-lift-attains}
@@ -6653,7 +6653,7 @@ So its subspace can be chosen after the points of $X$
 \begin{theorem}[The generic conjunct, in every dimension]
   \label{thm:pencil-d-generic}
   \lean{CombinatorialRigidity.Molecular.hasGradedGenericPencilRealization_of_simple,
-  CombinatorialRigidity.Molecular.liftAttains_of_simple}
+  CombinatorialRigidity.Molecular.hasNondegLiftRank_of_simple}
   \leanok
   \uses{def:pencil-d-nondegenerate}
   Let $K$ be infinite and $d \ge 3$. Every simple multigraph with at least

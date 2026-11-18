@@ -15,14 +15,14 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Gene
 `lem:pencil-d-lift-no-rigid` of `blueprint/src/chapter/pencil-d.tex`: a graph that satisfies the
 standing hypotheses, is nondegeneracy-feasible and has no planar-rigid set, and whose general
 configuration attains in dimension `d = r + 3`, has its general lift attaining in dimension `d`
-(`liftAttains_of_forall_deficiency_two_ne_zero`).
+(`hasNondegLiftRank_of_forall_deficiency_two_ne_zero`).
 
 A nondegenerate configuration `(q, z⁰)` over a general picture is the realization `r*` in dimension
 three (`isNondeg_pencilConfig_of_planeDiff`, `MainComponent/GenericBase.lean`): its first height
 `z⁰` has the planes of any two distinct bodies distinct (`exists_planeDiff_ne_zero_poly`), and the
 other heights of an attaining `z` are a lift of it
 (`mem_liftMaps_pencilConfigPoint_iff`, `liftNormal_pencilConfigPoint`). `dim L̃` is least at `r*`
-(`liftAttains_of_least`): at a configuration it is `dim L(q)` plus a count of free coordinates
+(`hasNondegLiftRank_of_least`): at a configuration it is `dim L(q)` plus a count of free coordinates
 (`finrank_baseLiftSpaceTilde_pencilConfigPoint`, `liftFreeCoords`), at a general realization the
 points rescale to a configuration over an admissible picture
 (`exists_pencilConfigPoint_of_dotProduct`), and `q` is a main picture.
@@ -483,12 +483,13 @@ nondegenerate realization has `dim L̃` least
 of nonzero third coordinate and three independent points in every closed neighbourhood, so it is a
 configuration over an admissible picture `q'` (`exists_pencilConfigPoint_of_dotProduct`), and
 `dim L(q) ≤ dim L(q')` as `q` is a main picture (`finrank_baseLiftSpaceTilde_pencilConfigPoint`).
-`liftAttains_of_least` concludes. -/
-theorem liftAttains_of_forall_deficiency_two_ne_zero [Infinite K] [Finite α] [Finite β] (r : ℕ)
+`hasNondegLiftRank_of_least` concludes. -/
+theorem hasNondegLiftRank_of_forall_deficiency_two_ne_zero [Infinite K] [Finite α] [Finite β]
+    (r : ℕ)
     {G : Graph α β} (hG : G.IsX0Graph) (hfeas : PencilNondegFeasible K G)
     (hrig : ∀ Y ⊆ V(G), 2 ≤ Y.ncard → (G.induce Y).deficiency 2 ≠ 0)
-    (hatt : G.X0AttainsGrade K (r + 1)) :
-    LiftAttains K r G := by
+    (hatt : G.HasLiftedRankGrade K (r + 1)) :
+    HasNondegLiftRank K r G := by
   classical
   have := Fintype.ofFinite α
   have : G.Simple := hG.simple
@@ -673,6 +674,6 @@ theorem liftAttains_of_forall_deficiency_two_ne_zero [Infinite K] [Finite α] [F
     rw [← hfr', hbdef, finrank_baseLiftSpaceTilde_pencilConfigPoint hadm hz0,
       finrank_baseLiftSpaceTilde_pencilConfigPoint hadm' hz']
     exact Nat.add_le_add_right (hmain.2 q' hadm') _
-  exact liftAttains_of_least hnd hleast hlam hends hrk
+  exact hasNondegLiftRank_of_least hnd hleast hlam hends hrk
 
 end CombinatorialRigidity.Molecular

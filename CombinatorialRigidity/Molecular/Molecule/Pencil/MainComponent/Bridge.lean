@@ -64,7 +64,7 @@ its other conditions on the picture.
 * `Graph.exists_mvPolynomial_finrank_liftingSpace_eq`, `Graph.IsMainPicture.finrank_liftingSpace_eq`
   and `Graph.exists_isMainPicture_finrank_liftingSpace_eq`: `thm:pencil-jj-equality`, at a general
   picture, at every main picture (`ℓ₀ = 3 + def₂(G)`) and at one picture.
-* `Graph.x0Attains_of_deficiency_two_eq_three`: `cor:pencil-jj-flat`.
+* `Graph.hasLiftedRank_of_deficiency_two_eq_three`: `cor:pencil-jj-flat`.
 -/
 
 @[expose] public section
@@ -382,13 +382,13 @@ over an infinite field, if `G` is connected and simple, with at least three memb
 neighbourhood, and `def₂(G) = def₃(G)`, then the general configuration of `G` attains. The theorem
 on the dimension of the lifting space gives a main picture with
 `dim L(q) = 3 + def₂(G) = 3 + def₃(G)` (`Graph.exists_isMainPicture_finrank_liftingSpace_eq`), and
-`Graph.x0Attains_of_finrank_liftingSpace_le` (`cor:pencil-flat-attains`) applies. -/
-theorem _root_.Graph.x0Attains_of_deficiency_two_eq_three [Infinite K] [Finite α] [Finite β]
+`Graph.hasLiftedRank_of_finrank_liftingSpace_le` (`cor:pencil-flat-attains`) applies. -/
+theorem _root_.Graph.hasLiftedRank_of_deficiency_two_eq_three [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.Connected) (hSimple : G.Simple)
     (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard) (hdef : G.deficiency 2 = G.deficiency 3) :
-    G.X0Attains K := by
+    G.HasLiftedRank K := by
   obtain ⟨q, hq, hdim⟩ := Graph.exists_isMainPicture_finrank_liftingSpace_eq (K := K) hSimple
     hG.nonempty h3
-  exact Graph.x0Attains_of_finrank_liftingSpace_le hG hq.1 (by rw [hdim, hdef])
+  exact Graph.hasLiftedRank_of_finrank_liftingSpace_le hG hq.1 (by rw [hdim, hdef])
 
 end CombinatorialRigidity.Molecular

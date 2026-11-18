@@ -33,8 +33,8 @@ are uncurried, as pictures, normals and the variables of the rank polynomials ar
 
 * `pencilConfigPointGrade`: the point `(x_w, y_w, z_w, 1) ∈ K^(m+3)` of the configuration `(q, z)`
   with `m` heights.
-* `Graph.liftingSpaceGrade` and `Graph.X0AttainsGrade`: the lifting space `L(q)^m` of `m` heights,
-  and the general configuration attaining in dimension `m + 2` (`def:pencil-d-x0-attains`).
+* `Graph.liftingSpaceGrade` and `Graph.HasLiftedRankGrade`: the lifting space `L(q)^m` of `m`
+  heights, and the general configuration attaining in dimension `m + 2` (`def:pencil-d-x0-attains`).
 
 ## Main results
 
@@ -46,8 +46,8 @@ are uncurried, as pictures, normals and the variables of the rank polynomials ar
   height, the configuration point of `def:pencil-configuration`, and its rank.
 * `Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts`: a linear change
   and affine shifts of the heights keep the rank (`lem:pencil-d-rank-scale-shift`).
-* `Graph.x0AttainsGrade_one_iff`: at one height, `Graph.X0AttainsGrade` is `Graph.X0Attains`
-  (`lem:pencil-d-x0-attains-three`).
+* `Graph.hasLiftedRankGrade_one_iff`: at one height, `Graph.HasLiftedRankGrade` is
+  `Graph.HasLiftedRank` (`lem:pencil-d-x0-attains-three`).
 -/
 
 @[expose] public section
@@ -111,7 +111,7 @@ theorem pencilConfigPointGrade_eq_pencilConfigPoint (q : α × Fin 2 → K) (z :
   fin_cases i <;> rfl
 
 /-- **With one height, the configuration has the rank of `def:pencil-configuration`** (the rank of
-`def:pencil-d-configuration` at `d = 3`, read as `Graph.X0Attains` reads it): the framework
+`def:pencil-d-configuration` at `d = 3`, read as `Graph.HasLiftedRank` reads it): the framework
 `PanelHingeFramework.ofNormals (k := 1 + 1)` at the points `pencilConfigPointGrade q z` has the row
 rank of `ofNormals (k := 2)` at the points `pencilConfigPoint q (fun v => z (v, 0))`
 (`pencilConfigPointGrade_eq_pencilConfigPoint`). The normals are rewritten first: the two ranks are
@@ -358,8 +358,8 @@ theorem _root_.Graph.mem_liftingSpaceGrade {G : Graph α β} {q : α × Fin 2 �
   rfl
 
 /-- **The general configuration of `G` attains in dimension `m + 2`** (`def:pencil-d-x0-attains`,
-`m` heights): `Graph.X0Attains` at `m` heights, `m = 1` being space
-(`Graph.x0AttainsGrade_one_iff`).
+`m` heights): `Graph.HasLiftedRank` at `m` heights, `m = 1` being space
+(`Graph.hasLiftedRankGrade_one_iff`).
 There are a selector `ends` recording every link of `G` and a nonzero polynomial `P` in the picture
 coordinates such that every picture `q` off the zero set of `P` is admissible, and the heights
 `z ∈ L(q)^m` (`Graph.liftingSpaceGrade`) at which the configuration `(q, z)` has the deficiency
@@ -370,9 +370,9 @@ nonempty Zariski-open subset of `L(q)^m`: the non-roots in `L(q)^m` of a polynom
 height coordinates of each body, at least one of which lies in `L(q)^m`. The deficiency is taken at
 the dimension `m + 2`.
 
-As for `Graph.X0Attains`, `P ≠ 0` means "off a proper Zariski-closed set of pictures" only over an
-infinite field; the lemmas that use it assume `[Infinite K]`. -/
-def _root_.Graph.X0AttainsGrade (K : Type*) [Field K] (m : ℕ) (G : Graph α β) : Prop :=
+As for `Graph.HasLiftedRank`, `P ≠ 0` means "off a proper Zariski-closed set of pictures" only over
+an infinite field; the lemmas that use it assume `[Infinite K]`. -/
+def _root_.Graph.HasLiftedRankGrade (K : Type*) [Field K] (m : ℕ) (G : Graph α β) : Prop :=
   ∃ (ends : β → α × α) (P : MvPolynomial (α × Fin 2) K)
     (hlinks : Graph.RecordsLinks G ends), P ≠ 0 ∧
     ∀ q : α × Fin 2 → K, MvPolynomial.eval q P ≠ 0 →
@@ -386,10 +386,10 @@ def _root_.Graph.X0AttainsGrade (K : Type*) [Field K] (m : ℕ) (G : Graph α β
             = screwDim (m + 1) * ((V(G).ncard : ℤ) - 1) - G.deficiency (m + 2)
 
 /-- **Attaining in dimension three** (`lem:pencil-d-x0-attains-three`): with one height,
-`Graph.X0AttainsGrade` is `Graph.X0Attains` of `def:pencil-x0-attains`. The heights move along
-`α × Fin 1 ≃ α` and the polynomials by `MvPolynomial.rename`. -/
-theorem _root_.Graph.x0AttainsGrade_one_iff {G : Graph α β} :
-    G.X0AttainsGrade K 1 ↔ G.X0Attains K := by
+`Graph.HasLiftedRankGrade` is `Graph.HasLiftedRank` of `def:pencil-x0-attains`. The heights move
+along `α × Fin 1 ≃ α` and the polynomials by `MvPolynomial.rename`. -/
+theorem _root_.Graph.hasLiftedRankGrade_one_iff {G : Graph α β} :
+    G.HasLiftedRankGrade K 1 ↔ G.HasLiftedRank K := by
   have hc : ∀ z : α × Fin 1 → K, z = fun p => (fun v => z (v, 0)) p.1 := by
     intro z; funext p; obtain ⟨a, i⟩ := p; rw [Subsingleton.elim i 0]
   have hmem : ∀ {q : α × Fin 2 → K} {z : α × Fin 1 → K},

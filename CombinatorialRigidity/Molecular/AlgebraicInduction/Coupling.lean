@@ -182,7 +182,7 @@ normals `n`, the rank of `G[W]` plus the rank of the rows of `G ＼ E(G[W])` wit
 deleted is at most the rank of `G`. The rows of `G[W]` lie in the kernel of the deletion
 (`hingeRow_comp_extProj_eq_zero`), both row spaces lie in that of `G`, and rank–nullity for the
 deletion on the row space of `G` (`Submodule.finrank_add_finrank_map_le_of_le_ker`) gives the bound.
-Its one user is `Graph.X0Attains.of_additiveContract`, in the pencil's main component. -/
+Its one user is `Graph.HasLiftedRank.of_additiveContract`, in the pencil's main component. -/
 theorem PanelHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le [Finite α]
     (G : Graph α β) (W : Set α) (ends : β → α × α) (n : α × Fin (k + 2) → K)
     {hlinks : Graph.RecordsLinks G ends} :

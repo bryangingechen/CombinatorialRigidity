@@ -20,13 +20,13 @@ realization of `G` restricting to one of `H`; the polynomial `E` is a product of
 closed hub-neighbourhoods in `G`, and at the ear one of `b_a · n_b`, `b_b · n_a`), (T2) the lift
 maps extend (`lift_transfer`), and the rank is the transferred one plus the deleted bodies'.
 
-* `liftAttains_of_pendant`: a body of degree one; the cut is its edge, the rank adds `D - 1`
+* `hasNondegLiftRank_of_pendant`: a body of degree one; the cut is its edge, the rank adds `D - 1`
   (`pendant_rank`).
-* `liftAttains_of_ear`: a body `x` of degree two with hub neighbours `a ≠ b`, under the new
+* `hasNondegLiftRank_of_ear`: a body `x` of degree two with hub neighbours `a ≠ b`, under the new
   predicate `EarLiftCondition` (the lifts of `G - x` agree at `x`: `ζ_x = φ_a(b⁰_x) = φ_b(b⁰_x)`);
   the rank by `lem:block-rank-ear`.
-* `liftAttains_of_pendantTriangle`: adjacent bodies of degree two joined to a body of degree at
-  least four; their lifts are read off that of `c`, and the triangle is rigid of rank `2D`.
+* `hasNondegLiftRank_of_pendantTriangle`: adjacent bodies of degree two joined to a body of degree
+  at least four; their lifts are read off that of `c`, and the triangle is rigid of rank `2D`.
 -/
 
 @[expose] public section
@@ -192,7 +192,7 @@ theorem closedNbhd_induce_sdiff_singleton {y : α} (hy : y ∈ V(G)) (hyv : y �
     · exact Or.inl rfl
     · exact Or.inr ⟨e, he, ⟨hy, hyv⟩, he.right_mem, hzv⟩
 
-/-- **(T1) at a pendant body** (of `liftAttains_of_pendant`): a nondegenerate realization of
+/-- **(T1) at a pendant body** (of `hasNondegLiftRank_of_pendant`): a nondegenerate realization of
 `H = G - v` whose vectors are independent on the closed hub-neighbourhoods in `G` extends. -/
 theorem pendant_T1 [Finite α] [Finite β] (hS : G.Simple) (hNv : ∀ y, G.Adj v y → y = u)
     (hvu : G.Adj v u)
@@ -444,7 +444,7 @@ theorem pendant_closedNbhds (hS : G.Simple) (hNv : ∀ y, G.Adj v y → y = u) (
       · exact Or.inl rfl
       · exact Or.inr (let ⟨e, he⟩ := hvu; ⟨e, he⟩)
 
-/-- **(T2) at a pendant body** (of `liftAttains_of_pendant`): `ζ_v = ψ_u(b⁰_v)`. -/
+/-- **(T2) at a pendant body** (of `hasNondegLiftRank_of_pendant`): `ζ_v = ψ_u(b⁰_v)`. -/
 theorem pendant_T2 (hS : G.Simple) (hNv : ∀ y, G.Adj v y → y = u) (hvu : G.Adj v u)
     {hubSel nbrSel : α → Fin 3 → Option α}
     (hHubSel : ∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v))
@@ -526,7 +526,7 @@ theorem pendant_deficiency [Finite α] [Finite β] (hS : G.Simple)
   push_cast at h
   linarith
 
-/-- **The rank at a pendant body** (of `liftAttains_of_pendant`): the hinge of `uv` adds
+/-- **The rank at a pendant body** (of `hasNondegLiftRank_of_pendant`): the hinge of `uv` adds
 `D - 1`, and the deficiency rises by one. -/
 theorem pendant_rank [Finite α] [Finite β] (hS : G.Simple) (hNv : ∀ y, G.Adj v y → y = u)
     (hvu : G.Adj v u) {r : ℕ} {ends : β → α × α}
@@ -595,11 +595,11 @@ theorem closedHubNbhd_eq_empty_of_notMem {y : α} (hy : y ∉ V(G)) : G.closedHu
   · exact hy he.left_mem
 
 /-- **`lem:pencil-d-lift-pendant`.** -/
-theorem liftAttains_of_pendant [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : Graph α β}
+theorem hasNondegLiftRank_of_pendant [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : Graph α β}
     (hS : G.Simple) (hfeas : PencilNondegFeasible K G) {v u : α} (hv : G.degree v = 1)
     (hvu : G.Adj v u) :
     PencilNondegFeasible K (G.induce (V(G) \ {v})) ∧
-      (LiftAttains K r (G.induce (V(G) \ {v})) → LiftAttains K r G) := by
+      (HasNondegLiftRank K r (G.induce (V(G) \ {v})) → HasNondegLiftRank K r G) := by
   classical
   have := hS
   have := Fintype.ofFinite α
@@ -657,7 +657,7 @@ theorem liftAttains_of_pendant [Infinite K] [Finite α] [Finite β] (r : ℕ) {G
   have htr := lift_transfer (K := K) (r := r) (V' := V(G) \ {v}) Set.sdiff_subset
     ⟨u, hvu.right_mem, huv⟩ hHubSel hNbrSel (hends.induce _) hT1
     (pendant_T2 hS hNv hvu hHubSel hNbrSel hne) hH
-  refine liftAttains_of_holdsGenerally hHubSel hNbrSel hends (htr.mono fun s hs h => ?_)
+  refine hasNondegLiftRank_of_holdsGenerally hHubSel hNbrSel hends (htr.mono fun s hs h => ?_)
   obtain ⟨-, ⟨lam, hlam, hrk⟩, -⟩ := h
   refine ⟨lam, hlam, pendant_rank hS hNv hvu hends (fun e x y he => ?_) _ hrk⟩
   exact ((mem_steerSet_iff hHubSel hNbrSel).1 hs).2.2.1 x y ⟨e, he⟩
@@ -697,7 +697,7 @@ theorem linearIndependent_normalsJoin_pair {k : ℕ} {p q w : Fin (k + 2) → K}
   · linear_combination e₂
 
 
-/-- **(T2) at the ear** (of `liftAttains_of_ear`): `ζ_x = φ_a(b⁰_x) = φ_b(b⁰_x)`, by the ear's
+/-- **(T2) at the ear** (of `hasNondegLiftRank_of_ear`): `ζ_x = φ_a(b⁰_x) = φ_b(b⁰_x)`, by the ear's
 condition. -/
 theorem ear_T2 (hS : G.Simple) (hNx : ∀ y, G.Adj x y → y = a ∨ y = b)
     (hxa : G.Adj x a) (hxb : G.Adj x b) (hab : a ≠ b) (hxhub : ¬ G.PencilHub x)
@@ -784,8 +784,8 @@ theorem ear_hinges_linearIndependent {k : ℕ} {ends : β → α × α}
     panelSupportExtensor_swap (nv x) (nv b), LinearIndependent.pair_neg_left_iff,
     LinearIndependent.pair_neg_right_iff] <;> exact h0
 
-/-- **The rank at the ear** (of `liftAttains_of_ear`): `lem:block-rank-ear` with one interior body
-adds at least `2(D - 1) + 2 - D = D`, and `def_d(H) ≤ def_d(G)`. -/
+/-- **The rank at the ear** (of `hasNondegLiftRank_of_ear`): `lem:block-rank-ear` with one interior
+body adds at least `2(D - 1) + 2 - D = D`, and `def_d(H) ≤ def_d(G)`. -/
 theorem ear_rank [Finite α] [Finite β] (hS : G.Simple) (hNx : ∀ y, G.Adj x y → y = a ∨ y = b)
     (hxa : G.Adj x a) (hxb : G.Adj x b) (hab : a ≠ b) {r : ℕ} {ends : β → α × α}
     (hends : Graph.RecordsLinks G ends) {b0 : α → Fin 4 → K}
@@ -853,7 +853,7 @@ theorem ear_rank [Finite α] [Finite β] (hS : G.Simple) (hNx : ∀ y, G.Adj x y
   push_cast at this
   nlinarith
 
-/-- **(T1) at the ear** (of `liftAttains_of_ear`): `b'_x` on `Π_a ∩ Π_b` off the span of `b_a`
+/-- **(T1) at the ear** (of `hasNondegLiftRank_of_ear`): `b'_x` on `Π_a ∩ Π_b` off the span of `b_a`
 and `b_b`. -/
 theorem ear_T1 [Finite α] (hS : G.Simple) (hNx : ∀ y, G.Adj x y → y = a ∨ y = b)
     (hxa : G.Adj x a) (hxb : G.Adj x b) (hab : a ≠ b) (hxhub : ¬ G.PencilHub x)
@@ -1049,7 +1049,7 @@ theorem not_three_le_of_orth {p q w m l : Fin 4 → K} (hli : LinearIndependent 
   simp at h1
 
 /-- **`lem:pencil-d-lift-ear`.** -/
-theorem liftAttains_of_ear [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : Graph α β}
+theorem hasNondegLiftRank_of_ear [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : Graph α β}
     (hS : G.Simple) (hfeas : PencilNondegFeasible K G) {x a b : α} (hx : G.degree x = 2)
     (hxa : G.Adj x a) (hxb : G.Adj x b) (hab : a ≠ b) (ha : G.PencilHub a) (hb : G.PencilHub b)
     (hdef : (G.induce (V(G) \ {x})).deficiency (r + 1 + 2) ≤ G.deficiency (r + 1 + 2)) :
@@ -1058,7 +1058,7 @@ theorem liftAttains_of_ear [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : G
         (∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v)) →
         (∀ v, ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v)) →
         EarLiftCondition (K := K) G hubSel nbrSel x a b →
-        LiftAttains K r (G.induce (V(G) \ {x})) → LiftAttains K r G := by
+        HasNondegLiftRank K r (G.induce (V(G) \ {x})) → HasNondegLiftRank K r G := by
   classical
   have := hS
   have := Fintype.ofFinite α
@@ -1170,7 +1170,7 @@ theorem liftAttains_of_ear [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : G
   have htr := lift_transfer (K := K) (r := r) (V' := V(G) \ {x}) Set.sdiff_subset
     ⟨a, hxa.right_mem, hax⟩ hHubSel hNbrSel (hends.induce _) hT1
     (ear_T2 hS hNx hxa hxb hab hxhub hHubSel hNbrSel hcond) hH
-  refine liftAttains_of_holdsGenerally hHubSel hNbrSel hends (htr.mono fun s hs h => ?_)
+  refine hasNondegLiftRank_of_holdsGenerally hHubSel hNbrSel hends (htr.mono fun s hs h => ?_)
   obtain ⟨-, ⟨lam, hlam, hrk⟩, -⟩ := h
   have hsU := (mem_steerSet_iff hHubSel hNbrSel).1 hs
   refine ⟨lam, hlam, ear_rank hS hNx hxa hxb hab hends (fun e x y he => hsU.2.2.1 x y ⟨e, he⟩)
@@ -1304,7 +1304,7 @@ theorem pendantTri_mem (hN₁ : ∀ y, G.Adj x₁ y → y = x₂ ∨ y = c)
     · rw [h']; exact ⟨Or.inl rfl, Or.inr (Or.inl rfl)⟩
     · rw [h']; exact ⟨Or.inr (Or.inr rfl), Or.inr (Or.inl rfl)⟩
 
-/-- **(T1) at a pendant triangle** (of `liftAttains_of_pendantTriangle`): a nondegenerate
+/-- **(T1) at a pendant triangle** (of `hasNondegLiftRank_of_pendantTriangle`): a nondegenerate
 realization of `H = G - {x₁, x₂}` whose vectors are independent on the closed hub-neighbourhoods
 in `G` extends: `b'_{x₁}`, `b'_{x₂}` in `n_c^⊥` completing `b_c` to an independent triple, and
 `n'_{x₁} = n'_{x₂} = n_c`. -/
@@ -1453,7 +1453,7 @@ theorem pendantTri_T1 [Finite α] (hS : G.Simple)
   exact ⟨F', b', _, hF', fun y hy => hb' y (hne12 hy.2).1 (hne12 hy.2).2, fun y hy _ => by
     rw [hn' y (hne12 hy.2).1 (hne12 hy.2).2]⟩
 
-/-- **(T2) at a pendant triangle** (of `liftAttains_of_pendantTriangle`):
+/-- **(T2) at a pendant triangle** (of `hasNondegLiftRank_of_pendantTriangle`):
 `ζ_{xᵢ} = ψ_c(b⁰_{xᵢ})`. -/
 theorem pendantTri_T2 (hS : G.Simple)
     (hN₁ : ∀ y, G.Adj x₁ y → y = x₂ ∨ y = c) (hN₂ : ∀ y, G.Adj x₂ y → y = x₁ ∨ y = c)
@@ -1531,9 +1531,9 @@ theorem pendantTri_T2 (hS : G.Simple)
     rw [hcl y hy hy1 hy2 hyc] at hz
     rw [hζ' z (hHv y hyH z hz).1 (hHv y hyH z hz).2]; exact hψ' z hz
 
-/-- **The rank at a pendant triangle** (of `liftAttains_of_pendantTriangle`): the ranks of `H` and
-of the rigid triangle add at the cut vertex `c`, and so do the deficiencies, the triangle's being
-zero. -/
+/-- **The rank at a pendant triangle** (of `hasNondegLiftRank_of_pendantTriangle`): the ranks of `H`
+and of the rigid triangle add at the cut vertex `c`, and so do the deficiencies, the triangle's
+being zero. -/
 theorem pendantTri_rank [Finite α] [Finite β] (hS : G.Simple)
     (hN₁ : ∀ y, G.Adj x₁ y → y = x₂ ∨ y = c) (hN₂ : ∀ y, G.Adj x₂ y → y = x₁ ∨ y = c)
     (h₁₂ : G.Adj x₁ x₂) (h₁c : G.Adj x₁ c) (h₂c : G.Adj x₂ c) {r : ℕ} {ends : β → α × α}
@@ -1645,15 +1645,15 @@ theorem pendantTri_rank [Finite α] [Finite β] (hS : G.Simple)
   linarith
 
 /-- **`lem:pencil-d-lift-pendant-triangle`.** The pin takes (T1), (T2) and the rank of the
-chapter's proof in the template of `liftAttains_of_pendant`: (T1) the steer lemma and the minors of
-the closed hub-neighbourhoods (`pendantTri_T1`), (T2) the maps of `c` read off at the two bodies
-(`pendantTri_T2`), the rank by the cut vertex `c` (`pendantTri_rank`). -/
-theorem liftAttains_of_pendantTriangle [Infinite K] [Finite α] [Finite β] (r : ℕ)
+chapter's proof in the template of `hasNondegLiftRank_of_pendant`: (T1) the steer lemma and the
+minors of the closed hub-neighbourhoods (`pendantTri_T1`), (T2) the maps of `c` read off at the two
+bodies (`pendantTri_T2`), the rank by the cut vertex `c` (`pendantTri_rank`). -/
+theorem hasNondegLiftRank_of_pendantTriangle [Infinite K] [Finite α] [Finite β] (r : ℕ)
     {G : Graph α β} (hS : G.Simple) (hfeas : PencilNondegFeasible K G) {x₁ x₂ c : α}
     (h₁ : G.degree x₁ = 2) (h₂ : G.degree x₂ = 2) (h₁₂ : G.Adj x₁ x₂) (h₁c : G.Adj x₁ c)
     (h₂c : G.Adj x₂ c) (hc : 4 ≤ G.degree c) :
     PencilNondegFeasible K (G.induce (V(G) \ {x₁, x₂})) ∧
-      (LiftAttains K r (G.induce (V(G) \ {x₁, x₂})) → LiftAttains K r G) := by
+      (HasNondegLiftRank K r (G.induce (V(G) \ {x₁, x₂})) → HasNondegLiftRank K r G) := by
   classical
   have := hS
   have := Fintype.ofFinite α
@@ -1729,7 +1729,7 @@ theorem liftAttains_of_pendantTriangle [Infinite K] [Finite α] [Finite β] (r :
   have htr := lift_transfer (K := K) (r := r) (V' := V(G) \ {x₁, x₂}) Set.sdiff_subset
     ⟨c, hcV, hcT⟩ hHubSel hNbrSel (hends.induce _) hT1
     (pendantTri_T2 hS hN₁ hN₂ h₁₂ h₁c h₂c hHubSel hNbrSel hne) hH
-  refine liftAttains_of_holdsGenerally hHubSel hNbrSel hends (htr.mono fun s hs h => ?_)
+  refine hasNondegLiftRank_of_holdsGenerally hHubSel hNbrSel hends (htr.mono fun s hs h => ?_)
   obtain ⟨-, ⟨lam, hlam, hrk⟩, -⟩ := h
   have hsU := (mem_steerSet_iff hHubSel hNbrSel).1 hs
   have hx₁V : x₁ ∈ V(G) := h₁₂.left_mem

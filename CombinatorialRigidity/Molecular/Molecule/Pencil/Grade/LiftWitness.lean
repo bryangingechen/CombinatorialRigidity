@@ -15,11 +15,11 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
 The two nodes of `blueprint/src/chapter/pencil-d.tex` that follow `def:pencil-d-lift-attains`:
 
-* `lem:pencil-d-lift-one-witness`: `LiftAttains` is homogeneous in each body (`bodyWeight`); one
-  lift of least `dim L̃` (`baseLiftSpaceTilde`) of the target rank gives the general lift attaining
-  (`liftAttains_of_least`); the least value is taken generally
+* `lem:pencil-d-lift-one-witness`: `HasNondegLiftRank` is homogeneous in each body (`bodyWeight`);
+  one lift of least `dim L̃` (`baseLiftSpaceTilde`) of the target rank gives the general lift
+  attaining (`hasNondegLiftRank_of_least`); the least value is taken generally
   (`exists_holdsGenerally_finrank_baseLiftSpaceTilde_le`), so a general realization with one
-  suffices (`liftAttains_of_holdsGenerally`).
+  suffices (`hasNondegLiftRank_of_holdsGenerally`).
 * `lem:pencil-d-lift-transfer`: the lifts of a subgraph that attain form a nonempty Zariski-open
   set of the maps (`lift_transfer`).
 -/
@@ -333,7 +333,7 @@ makes the general lift attain. The Lean takes the lift's maps through `L̃` by t
 of `A(b⁰)` (`Matrix.exists_mvPolynomial_section_mulVec_eq_zero`, one per lift parameter); the rank
 polynomial (`PanelHingeFramework.exists_rankPolynomial_of_le_finrank_linking`) and the
 homogenization (`exists_weightedHomogeneousComponent_of_eval_ne_zero`) complete it. -/
-theorem liftAttains_of_least [Infinite K] [Finite α] [Finite β] {r : ℕ} {G : Graph α β}
+theorem hasNondegLiftRank_of_least [Infinite K] [Finite α] [Finite β] {r : ℕ} {G : Graph α β}
     {F : BodyHingeFramework K 2 α β} {b : α → Fin 4 → K} {P : α → Submodule K (Fin 4 → K)}
     (hnd : IsNondegPencilPlaneRealization G F b P)
     (hleast : ∀ (F' : BodyHingeFramework K 2 α β) (b' : α → Fin 4 → K)
@@ -345,7 +345,7 @@ theorem liftAttains_of_least [Infinite K] [Finite α] [Finite β] {r : ℕ} {G :
     (hrank : (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := r + 1 + 1) G
         ends (fun p => liftNormal b (fun i => (lam i).1) p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)
       = screwDim (r + 1 + 1) * ((V(G).ncard : ℤ) - 1) - G.deficiency (r + 1 + 2)) :
-    LiftAttains K r G := by
+    HasNondegLiftRank K r G := by
   classical
   have := Fintype.ofFinite α
   have hP : ∀ v ∈ V(G), ∀ w ∈ G.closedNbhd v, b w ∈ P v := fun v hv w hw =>
@@ -590,7 +590,8 @@ if a general nondegenerate realization in dimension three has a lift of rank `tg
 general lift attains. `dim L̃` takes its least value generally
 (`exists_holdsGenerally_finrank_baseLiftSpaceTilde_le`), and two nonempty Zariski-open subsets of
 `U(G)` meet. -/
-theorem liftAttains_of_holdsGenerally [Infinite K] [Finite α] [Finite β] {r : ℕ} {G : Graph α β}
+theorem hasNondegLiftRank_of_holdsGenerally [Infinite K] [Finite α] [Finite β] {r : ℕ}
+    {G : Graph α β}
     {hubSel nbrSel : α → Fin 3 → Option α}
     (hHubSel : ∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v))
     (hNbrSel : ∀ v, ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v))
@@ -601,7 +602,7 @@ theorem liftAttains_of_holdsGenerally [Infinite K] [Finite α] [Finite β] {r : 
         (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := r + 1 + 1) G ends
           (fun p => liftNormal b0 (fun i => (lam i).1) p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)
           = screwDim (r + 1 + 1) * ((V(G).ncard : ℤ) - 1) - G.deficiency (r + 1 + 2)) :
-    LiftAttains K r G := by
+    HasNondegLiftRank K r G := by
   obtain ⟨R₁, ⟨s₀, hs₀, hR₁s₀⟩, hR₁⟩ := h
   obtain ⟨N, hN, R₂, ⟨s₂, hs₂, hR₂s₂⟩, hR₂⟩ := exists_holdsGenerally_finrank_baseLiftSpaceTilde_le
     hHubSel hNbrSel ((steerSet_nonempty_iff (K := K) hHubSel hNbrSel).1 ⟨s₀, hs₀⟩)
@@ -612,7 +613,8 @@ theorem liftAttains_of_holdsGenerally [Infinite K] [Finite α] [Finite β] {r : 
   obtain ⟨lam, hlam, hrank⟩ := hR₁ s hsU hsR₁
   have hle := hR₂ s hsU hsR₂
   obtain ⟨-, F, hnd⟩ := hsU
-  exact liftAttains_of_least hnd (fun F' b' P' hnd' => hle.trans (hN F' b' P' hnd')) hlam hlinks
+  exact hasNondegLiftRank_of_least hnd (fun F' b' P' hnd' => hle.trans (hN F' b' P' hnd')) hlam
+    hlinks
     hrank
 
 /-! ## Lifts restrict to a subgraph -/
@@ -793,7 +795,7 @@ theorem lift_transfer [Infinite K] [Finite α] [Finite β] {r : ℕ} {G : Graph 
             P' v = dotPerp (K ∙ n v))
     (hT2 : HoldsGenerally (K := K) G hubSel nbrSel fun b0 P0 =>
       ∀ ζ ∈ liftMaps (G.induce V') b0 P0, ∃ ζ' ∈ liftMaps G b0 P0, ∀ v ∈ V', ζ' v = ζ v)
-    (hH : LiftAttains K r (G.induce V')) :
+    (hH : HasNondegLiftRank K r (G.induce V')) :
     HoldsGenerally (K := K) G hubSel nbrSel fun b0 P0 =>
       (∃ F : BodyHingeFramework K 2 α β, IsNondegPencilPlaneRealization (G.induce V') F b0 P0) ∧
       (∃ lam : Fin r → (α → K) × ((v : α) → Module.Dual K (P0 v)),

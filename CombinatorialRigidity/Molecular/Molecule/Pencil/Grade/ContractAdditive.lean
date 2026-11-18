@@ -17,10 +17,10 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
 The lemmas of `sec:pencil-d-contract` (`blueprint/src/chapter/pencil-d.tex`): the induction step
 in dimension `m + 2` that contracts a core `H = G.induce W` whose planar deficiencies add up
-(`Graph.X0AttainsGrade.of_additiveContract`, `thm:pencil-d-contract-additive`), and its corollary
-for a core of planar deficiency zero (`Graph.X0AttainsGrade.of_rigidContract`,
+(`Graph.HasLiftedRankGrade.of_additiveContract`, `thm:pencil-d-contract-additive`), and its
+corollary for a core of planar deficiency zero (`Graph.HasLiftedRankGrade.of_rigidContract`,
 `cor:pencil-d-contract-rigid`). Both are the forms with `m` heights of
-`Graph.X0Attains.of_additiveContract` (`MainComponent/ContractAdditive.lean`).
+`Graph.HasLiftedRank.of_additiveContract` (`MainComponent/ContractAdditive.lean`).
 
 The proof follows the `d = 3` one: pick one picture `q` attaining the three graphs `G`, `H`, `G/H`
 at once, move along the polynomial curve `contractPicture W r q t` to `t = 0`, take at `t = 0` one
@@ -33,11 +33,11 @@ section in `t`, and read the rank at a generic `t` off the core and the survivin
   `lem:pencil-contract-additive-kernel`.
 * `contractConfigPolyGrade` and `eval_contractConfigPolyGrade`: the configurations along the
   curve, as polynomials in `t`, for `m` heights (`thm:pencil-d-contract-additive`).
-* `Graph.X0AttainsGrade.of_additiveContract`: `thm:pencil-d-contract-additive`.
-* `Graph.x0AttainsGrade_of_deficiency_two_eq`: `cor:pencil-d-jj-flat`, the corollary of the flat
+* `Graph.HasLiftedRankGrade.of_additiveContract`: `thm:pencil-d-contract-additive`.
+* `Graph.hasLiftedRankGrade_of_deficiency_two_eq`: `cor:pencil-d-jj-flat`, the corollary of the flat
   rank in every dimension (`Grade/Flat.lean`) that needs the theorem on the dimension of the lifting
   space (`MainComponent/Bridge.lean`), here as `Grade/Flat.lean` sits before `Bridge`.
-* `Graph.X0AttainsGrade.of_rigidContract`: `cor:pencil-d-contract-rigid`.
+* `Graph.HasLiftedRankGrade.of_rigidContract`: `cor:pencil-d-contract-rigid`.
 -/
 
 @[expose] public section
@@ -81,19 +81,19 @@ theorem eval_contractConfigPolyGrade (W : Set α) (r : α) (q : α × Fin 2 → 
 /-! ## Contraction at an additive core, in every dimension (`thm:pencil-d-contract-additive`) -/
 
 /-- **Contraction at an additive core, in every dimension** (`thm:pencil-d-contract-additive`):
-the form with `m` heights of `Graph.X0Attains.of_additiveContract`, with `deficiency 3` replaced
-by `deficiency (m + 2)` and `X0Attains` by `X0AttainsGrade K m`. If the core `G.induce W` has
-`(m + 2)`-deficiency zero and its planar deficiency adds to that of `G/H` without exceeding that of
-`G`, then `G` attains whenever `G.induce W` and `G/H` do. -/
-theorem _root_.Graph.X0AttainsGrade.of_additiveContract [Infinite K] [Finite α] [Finite β]
+the form with `m` heights of `Graph.HasLiftedRank.of_additiveContract`, with `deficiency 3` replaced
+by `deficiency (m + 2)` and `HasLiftedRank` by `HasLiftedRankGrade K m`. If the core `G.induce W`
+has `(m + 2)`-deficiency zero and its planar deficiency adds to that of `G/H` without exceeding that
+of `G`, then `G` attains whenever `G.induce W` and `G/H` do. -/
+theorem _root_.Graph.HasLiftedRankGrade.of_additiveContract [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) (htec : G.TwoEdgeConnected) {W : Set α} {r : α}
     (hr : r ∈ W) (hWss : W ⊂ V(G)) (hW2 : 2 ≤ W.ncard)
     (hdefd : (G.induce W).deficiency (m + 2) = 0)
     (hadd : (G.induce W).deficiency 2 + (G.rigidContract (G.induce W) r).deficiency 2 ≤
       G.deficiency 2)
     (hatt : ∀ u ∉ W, ∀ c₁ ∈ W, ∀ c₂ ∈ W, G.Adj u c₁ → G.Adj u c₂ → c₁ = c₂)
-    (hH : (G.induce W).X0AttainsGrade K m)
-    (hc : (G.rigidContract (G.induce W) r).X0AttainsGrade K m) : G.X0AttainsGrade K m := by
+    (hH : (G.induce W).HasLiftedRankGrade K m)
+    (hc : (G.rigidContract (G.induce W) r).HasLiftedRankGrade K m) : G.HasLiftedRankGrade K m := by
   classical
   have : Fintype α := Fintype.ofFinite α
   have : Inhabited α := ⟨r⟩
@@ -369,7 +369,7 @@ theorem _root_.Graph.X0AttainsGrade.of_additiveContract [Infinite K] [Finite α]
   have hcouple :=
     PanelHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le G W ends n
       (hlinks := by link_tac)
-  refine Graph.x0AttainsGrade_of_exists hV ends hends hqtmain hzt ?_
+  refine Graph.hasLiftedRankGrade_of_exists hV ends hends hqtmain hzt ?_
   -- the count: `tgt_d(G) = D(|W| − 1) + tgt_d(G/H)` (`lem:block-rank-contract`)
   have hrankM : Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)
       (G.rigidContract (G.induce W) r)
@@ -407,14 +407,14 @@ theorem _root_.Graph.X0AttainsGrade.of_additiveContract [Infinite K] [Finite α]
 three members in every closed neighbourhood. The theorem on the dimension of the lifting space gives
 a main picture with `dim L(q) = 3 + def₂(G) = 3 + def_(m+2)(G)`
 (`Graph.exists_isMainPicture_finrank_liftingSpace_eq`), and
-`Graph.x0AttainsGrade_of_finrank_liftingSpace_le` (`cor:pencil-d-flat-attains`) applies. -/
-theorem _root_.Graph.x0AttainsGrade_of_deficiency_two_eq [Infinite K] [Finite α] [Finite β]
+`Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le` (`cor:pencil-d-flat-attains`) applies. -/
+theorem _root_.Graph.hasLiftedRankGrade_of_deficiency_two_eq [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.Connected) (hSimple : G.Simple)
     (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard)
-    (hdef : G.deficiency 2 = G.deficiency (m + 2)) : G.X0AttainsGrade K m := by
+    (hdef : G.deficiency 2 = G.deficiency (m + 2)) : G.HasLiftedRankGrade K m := by
   obtain ⟨q, hq, hdim⟩ := Graph.exists_isMainPicture_finrank_liftingSpace_eq (K := K) hSimple
     hG.nonempty h3
-  exact Graph.x0AttainsGrade_of_finrank_liftingSpace_le hG hq.1 (by rw [hdim, hdef])
+  exact Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le hG hq.1 (by rw [hdim, hdef])
 
 /-! ## Contraction at a core of planar deficiency zero, in every dimension
 (`cor:pencil-d-contract-rigid`) -/
@@ -423,12 +423,12 @@ theorem _root_.Graph.x0AttainsGrade_of_deficiency_two_eq [Infinite K] [Finite α
 (`cor:pencil-d-contract-rigid`): a core of planar deficiency zero is `X0` and has
 `(m + 2)`-deficiency zero, so contracting it preserves the planar deficiency and
 `thm:pencil-d-contract-additive` applies, the core attaining by
-`Graph.x0AttainsGrade_of_deficiency_two_eq`. -/
-theorem _root_.Graph.X0AttainsGrade.of_rigidContract [Infinite K] [Finite α] [Finite β]
+`Graph.hasLiftedRankGrade_of_deficiency_two_eq`. -/
+theorem _root_.Graph.HasLiftedRankGrade.of_rigidContract [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.IsX0Graph) (htec : G.TwoEdgeConnected) {W : Set α} {r : α}
     (hr : r ∈ W) (hWss : W ⊂ V(G)) (hW2 : 2 ≤ W.ncard) (hdef : (G.induce W).deficiency 2 = 0)
     (hatt : ∀ u ∉ W, ∀ c₁ ∈ W, ∀ c₂ ∈ W, G.Adj u c₁ → G.Adj u c₂ → c₁ = c₂)
-    (hc : (G.rigidContract (G.induce W) r).X0AttainsGrade K m) : G.X0AttainsGrade K m := by
+    (hc : (G.rigidContract (G.induce W) r).HasLiftedRankGrade K m) : G.HasLiftedRankGrade K m := by
   have hW : W ⊆ V(G) := hWss.subset
   have hHX := Graph.isX0Graph_induce_of_deficiency_eq_zero hG.simple hW hW2 (n := 2)
     (by rw [Graph.bodyBarDim_two]; norm_num) hdef
@@ -438,9 +438,9 @@ theorem _root_.Graph.X0AttainsGrade.of_rigidContract [Infinite K] [Finite α] [F
   have hdefc2 : (G.rigidContract (G.induce W) r).deficiency 2 = G.deficiency 2 := by
     have : NeZero (Graph.bodyHingeMult 2) := ⟨by decide⟩
     exact Graph.rigidContract_deficiency_eq ⟨⟨Graph.induce_le hW, hdef⟩, hW2, hWss⟩ hr
-  exact Graph.X0AttainsGrade.of_additiveContract hG htec hr hWss hW2 hdefd
+  exact Graph.HasLiftedRankGrade.of_additiveContract hG htec hr hWss hW2 hdefd
     (by rw [hdef, hdefc2, zero_add]) hatt
-    (Graph.x0AttainsGrade_of_deficiency_two_eq hHX.connected hHX.simple
+    (Graph.hasLiftedRankGrade_of_deficiency_two_eq hHX.connected hHX.simple
       hHX.three_le_ncard_closedNbhd (by rw [hdef, hdefd])) hc
 
 end CombinatorialRigidity.Molecular

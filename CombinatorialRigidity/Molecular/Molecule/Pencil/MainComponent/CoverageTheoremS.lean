@@ -32,7 +32,7 @@ of degree two (`MainComponent/SparseCount.lean`, `lem:pencil-x0-sparse-count`).
 * `Graph.IsX0Graph.x0Reduces_of_deficiency_two_rigid`: `lem:pencil-x0-planar-rigid-reduces`,
   contraction at a maximal planar-rigid set.
 * `Graph.IsX0Graph.exists_additiveCore`: `thm:pencil-x0-theorem-s`, a core when no chain is usable.
-* `Graph.IsX0Graph.x0Reduces` and `Graph.IsX0Graph.x0Attains`: `thm:pencil-x0-coverage`, the
+* `Graph.IsX0Graph.x0Reduces` and `Graph.IsX0Graph.hasLiftedRank`: `thm:pencil-x0-coverage`, the
   structural coverage and the attainment it gives.
 -/
 
@@ -394,10 +394,10 @@ theorem _root_.Graph.IsX0Graph.x0Reduces {G : Graph α β} (hG : G.IsX0Graph) :
 /-- **The general configuration attains** (`thm:pencil-x0-coverage`, its second claim): over an
 infinite field, the general configuration of every graph satisfying the standing hypotheses
 (simple and connected, of minimum degree at least two) attains,
-by the induction on the number of bodies (`Graph.X0Attains.of_isX0Graph_of_x0Reduces`,
+by the induction on the number of bodies (`Graph.HasLiftedRank.of_isX0Graph_of_x0Reduces`,
 `thm:pencil-x0-reduction-attains`) with the structural coverage as its hypothesis. -/
-theorem _root_.Graph.IsX0Graph.x0Attains [Infinite K] {G : Graph α β} (hG : G.IsX0Graph) :
-    G.X0Attains K :=
-  Graph.X0Attains.of_isX0Graph_of_x0Reduces (fun _ hG' => hG'.x0Reduces) hG
+theorem _root_.Graph.IsX0Graph.hasLiftedRank [Infinite K] {G : Graph α β} (hG : G.IsX0Graph) :
+    G.HasLiftedRank K :=
+  Graph.HasLiftedRank.of_isX0Graph_of_x0Reduces (fun _ hG' => hG'.x0Reduces) hG
 
 end CombinatorialRigidity.Molecular

@@ -17,7 +17,7 @@ field and a pointwise evaluation meet as. It is `aeval_bind₁` up to the defini
 `aeval f = eval f` over the base ring, which `rw` does not see.
 
 The combinatorial-rigidity project uses it to evaluate a rank polynomial at configuration points
-built from a picture and a height (`Graph.x0Attains_of_exists`,
+built from a picture and a height (`Graph.hasLiftedRank_of_exists`,
 `Molecular/Molecule/Pencil/MainComponent/Carrier.lean`).
 
 Mirror path: `Mathlib/Algebra/MvPolynomial/Monad.lean`. Promotion to mathlib is a copy-paste into
