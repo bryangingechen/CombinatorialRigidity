@@ -7,8 +7,8 @@ PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**Closed. MERGE is open as 45c** (`notes/Phase45c.md`; design doc §9.2), the Lean changes the PI
-approved, which run without the PI; the next concrete step is there. 45b did what needed no decision of the PI, in three packages:
+**Closed. MERGE followed as 45c and closed the same day** (`notes/Phase45c.md`; design doc §9.2), the Lean changes the PI
+approved, which ran without the PI; the next concrete step is in that note's hand-off. 45b did what needed no decision of the PI, in three packages:
 **A**, the coined names out of the Lean and the labels, by a table the PI approved at the open
 (slices 1a to 2); **B**, the changes the PI agreed at 45a's close (slices 3a to 6); **C**, a
 read-only inventory of the three chapters (slices 7 to 9, reports in
@@ -81,7 +81,7 @@ was a miscount: the list has 54, all present.
 
 ## Hand-off / next phase
 
-**Done: MERGE is open as 45c** (`notes/Phase45c.md`, where the next step is), from design doc §9.2: a work log `notes/Phase45c.md`, the ROADMAP
+**Done: MERGE opened as 45c and has closed** (`notes/Phase45c.md`, where the next step is), from design doc §9.2: a work log `notes/Phase45c.md`, the ROADMAP
 row and §45, and a checklist of one commit per merge (S7; S8 with the range widened; S13 to S15;
 the deletions; S11 if contained; the docstring lines). Its inputs are slice 8's report and the
 five banked witnesses beside it. It has no red node: each commit changes Lean and moves the pins

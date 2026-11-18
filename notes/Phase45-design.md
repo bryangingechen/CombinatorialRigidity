@@ -5,14 +5,16 @@
 theorist reads start to finish. The rebuild of the three detail chapters against it is split.
 **45b** GROUNDWORK (`notes/Phase45b.md`), opened 2026-11-18 with the PI, is its mechanical part
 and runs without the PI: the renames, the changes agreed at 45a's close and an inventory (§8).
-**RESTRUCTURE**, the three chapters in one order, is not open; it is scoped with the PI at 45b's
-close. **45c** MERGE (`notes/Phase45c.md`), opened 2026-11-18, makes the Lean changes the PI
-approved at 45b's close, without the PI (§9.2). No main result's statement changes.
+**45c** MERGE (`notes/Phase45c.md`), opened and closed 2026-11-18, made the Lean changes the PI
+approved at 45b's close, without the PI (§9.2). **RESTRUCTURE**, the three chapters rebuilt as
+five, is next and not open; it was scoped with the PI at 45b's close (§9.3). No main result's
+statement changes.
 
 This file is the phase's entry point: the target (§0), the PI's decisions (§1, verbatim), the
 diagnosis at the open (§2), the layers by stable code (§3), the test of the result (§4), the
 proposed outline and glossary of the new chapter (§5), the simplifications found on the way (§6),
-the open questions (§7) and the plan of 45b with its rename table (§8).
+the open questions (§7), the plan of 45b with its rename table (§8) and the rest of the rebuild,
+MERGE and RESTRUCTURE (§9).
 
 ## 0. Target
 
@@ -739,6 +741,15 @@ Lean if the edit is contained); S12 not adopted, the equality stays; S16 in part
 (`thm:pencil-lifted-closed-ear` and its Lean go, the transport half of
 `lem:pencil-d-lift-realization` stays, marked as unused); S17 as the table proposes.
 
+From MERGE (45c; `notes/Phase45c.md`; each not yet seen by the PI, for RESTRUCTURE's first stop):
+- **S18.** The standing hypotheses are built from simplicity and two-edge-connectivity inline at
+  four places: the two contraction theorems since item 15, `Graph.HasLiftedRankGrade.of_twoEdgeConnected`
+  and the proof in `Grade/Generic.lean`. One lemma would package them (the open entry of
+  `notes/FRICTION.md`, which names it). About five lines at each site (read; not compiled).
+- **S19.** The two contraction corollaries (`cor:pencil-lifted-contract-rigid`,
+  `cor:pencil-d-contract-rigid`) still ask the standing hypotheses beside two-edge-connectivity,
+  which the theorem they call no longer does (read; the Lean change unchecked).
+
 Phase 44 left two candidates on record, not this phase's findings: the `x0` in names and
 labels (D3 now covers the names) and the six duplications between `MainComponent/` and `Grade/`
 (`notes/pencil-scenes/simplify-ii.md`), which REBUILD's open should weigh. Slice 8 verified or
@@ -993,24 +1004,26 @@ slice 9's node table, whose fates read with Q1 to Q4 answered yes, except where 
    in RESTRUCTURE; the first two stay out of the blueprint.
 10. **The scope and split: 9.2 to 9.4.**
 
-### 9.2 MERGE (45c, opened 2026-11-18; work log and checklist `notes/Phase45c.md`)
+### 9.2 MERGE (45c, closed 2026-11-18; work log `notes/Phase45c.md`)
 
-The Lean changes of decisions 1, 2, 5 and 6, without the PI. Every merge has a compiled witness
-banked beside slice 8's report; a merge that needs more than its witness is a blocker for the PI.
-Each commit moves the pins and nodes it touches the least that keeps the gates green, and leaves
-the rebuilding to RESTRUCTURE.
+The Lean changes of decisions 1, 2, 5 and 6, made without the PI in seventeen commits, each merge
+transcribed from a compiled witness banked beside slice 8's report. None needed more than its
+witness.
 
-- S7: `Graph.HasLiftedRank.of_cycle`, `.of_openEar`, `.of_openEar_four` as derivations
-  (`slice7-witness.lean`).
-- S8: `Grade/ShortThree.lean` to `1 ≤ m ≤ 4`, then `.of_openEar_three` as a derivation
-  (`slice8-three-from-one.lean`).
-- S13, S14, S15: the two flat corollaries, `Graph.hasLiftedRank_of_exists`, the collineation and
-  scale-and-shift lemmas (`slice8-witness.lean`).
-- The deletions of decision 5 (a) and (c), by `slice8_lean_graph.py dead`, with
-  `lem:pencil-chain-span-certificates`' four pins and what they use kept. Slice 8 measured about
-  2,270 lines for S7 and S8 with the helper pins going; keeping the polygons lowers it by an amount
-  not measured.
-- S11 if contained; the docstring lines of lead 1.
+- **Derivations, under their old names, statements and pins**: S7 (`Graph.HasLiftedRank.of_cycle`,
+  `.of_openEar`, `.of_openEar_four`), S8 (`Grade/ShortThree.lean` at `1 ≤ m ≤ 4`, then
+  `.of_openEar_three`), S13, S14 and S15 (the two flat corollaries,
+  `Graph.hasLiftedRank_of_exists`, the collineation and scale-and-shift lemmas).
+- **Deleted**, 48 declarations: the helpers those derivations orphaned, the pairing proof of the
+  three-body step, the closed-ear step, and the two of S9 and S10. Kept, as decision 5 has them:
+  the four polygon certificates and what they use, the three exposition nodes with their Lean, the
+  transport half of `lem:pencil-d-lift-realization`.
+- **S11 was contained**: both contraction theorems take simplicity and two-edge-connectivity. Lead
+  1's three docstring lines landed.
+- **Measured**: 2,866 Lean lines deleted and 374 added across 27 files, 2,492 net, against slice
+  8's estimate of about 2,270 for S7 and S8 and the open's 2,248 lines of declarations with the
+  polygons kept. The 21 main results print the same axioms as at Phase 44's close.
+- The blueprint moved the least that kept the gates green; what that left is the list of 9.3.
 
 ### 9.3 RESTRUCTURE (after MERGE; its letter at its open)
 
@@ -1025,6 +1038,25 @@ the rebuilding to RESTRUCTURE.
 - With them: the moves of decision 4, the two new nodes, the new chapter's edits (section 6's
   three-body paragraph, section 8's sentence on the range, section 9's additions, citations
   re-aimed at the merged nodes), and cold reads of what is new prose.
+- **What MERGE left** (checked against the tree at 45c's close; `notes/Phase45c.md` *Hand-off*
+  has each with its place):
+  - Four node pairs whose `d = 3` proof tells an argument the Lean no longer runs: the flat
+    corollaries, the one-witness lemma, the collineation and the scale-and-shift lemmas.
+  - Four chain-step nodes at `d = 3` whose proof is one sentence, to merge into their
+    every-dimension nodes. `MainComponent/Chain.lean` and `MainComponent/Short.lean` hold one
+    declaration each; `MainComponent/Lines.lean` keeps the pairing, the tetrahedron and the
+    insertion at two interior bodies (459 lines), and is not one of the nearly empty files.
+  - Of decision 5 (c): the radical bound as its own lemma, and the mark on
+    `lem:pencil-d-lift-realization`.
+  - Sentences that tell the old proofs: the introduction of `sec:pencil-d-short` ("one pairing of
+    lines decides"); the new chapter's section 6 on three or four interior bodies, which lost one
+    `\cref`; the lead-in before `lem:pencil-insertion`; the two mentions of `4 ≤ d ≤ 6` (the
+    proof of `thm:pencil-d-coverage`, the new chapter's section 8, which also calls the `d = 3`
+    argument different).
+  - Item 7 of decision 8 has more to restore: the proof of `thm:pencil-d-open-ear-three` lost
+    its sentences on `d = 7` and on the coverage calling the step only at `d = 4`.
+  - Six nodes are gone and two changed their pins: the node table of slice 9 is read with them.
+  - S18 and S19 of §6 go to the PI at the first stop.
 - **Two stops with the PI**: after the first rebuilt chapter, read as the exemplar for the rest;
   and the close, with the cold reads and the table of decision 7.
 
