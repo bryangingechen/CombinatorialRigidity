@@ -1,15 +1,18 @@
 # Phase 45c — MERGE: the approved Lean merges of the rebuild (work log)
 
 **Status:** in progress, opened 2026-11-18; the third sub-phase of Phase 45 (PENCIL-READ). Runs
-without the PI. Seventeen items, one commit each; items 1 to 4 landed. Next: item 5, the range of the
-three-body step widened to `1 ≤ m ≤ 4`. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
+without the PI. Seventeen items, one commit each; items 1 to 5 landed. Next: item 6, the three-body
+step (`d = 3`) as a derivation. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
 
 ## Current state
 
-**Next concrete step: item 5 of the checklist.** Items 1 (the deletion of
+**Next concrete step: item 6 of the checklist.** Items 1 (the deletion of
 `Graph.HasLiftedRank.of_closedEar` with its node `thm:pencil-lifted-closed-ear`), 2 (the cycle and
 the long chain as derivations), 3 (their helpers deleted) and 4 (the four-body step as a
-derivation, `Graph.HasLiftedRank.of_openEar_four` at the end of `Gr/Short.lean`) have landed. MERGE makes the Lean
+derivation, `Graph.HasLiftedRank.of_openEar_four` at the end of `Gr/Short.lean`) and 5 (the range of
+`Gr/ShortThree.lean` widened to `1 ≤ m ≤ 4`; the caller `Gr/Coverage.lean` passes `by norm_num`; the blueprint
+node `thm:pencil-d-open-ear-three` reads `3 ≤ d ≤ 6`, with a paragraph for `d = 3`: the planes are
+three-dimensional in `K⁴`, so `κ ≤ 3`; the other two mentions of `4 ≤ d ≤ 6` are true as written and stay) have landed. MERGE makes the Lean
 changes the PI approved at 45b's close (design doc §9.1, decisions 1, 2, 5 and 6): the `d = 3`
 steps and lemmas that have a compiled derivation from their every-dimension forms become those
 derivations, the three-body chain step is widened to `3 ≤ d ≤ 6`, and the Lean this leaves with
@@ -183,7 +186,7 @@ with the three-body step, whose range must be widened first.
   (`induce_splitOff_ear`, `ear_isLink_first/last`, the hinge-span lemmas, `pathEdge_injective`,
   `RecordsLinks.update_splitOff`) lost the four-body mention. Headers of `MC/Short.lean`,
   `MC/Ear.lean`, `MC/Coverage.lean` and `Gr/Short.lean` reworded.
-- [ ] **5. S8, the range of the three-body step widened to `1 ≤ m ≤ 4`**
+- [x] **5. S8, the range of the three-body step widened to `1 ≤ m ≤ 4`**
   (`slice8-three-from-one.lean`, its two theorems; `diff` them against `Gr/ShortThree.lean`).
   *Lean*, three edits in `Gr/ShortThree.lean`: in
   `exists_mvPolynomial_earDataGrade_starsCond_three` the hypothesis `hm : 2 ≤ m` moves into the
@@ -313,7 +316,7 @@ derivations of a few lines each.
 
 ## Hand-off / next phase
 
-**Next: item 5**, one commit (the range of the three-body step widened to `1 ≤ m ≤ 4`). Then the items in order; each is
+**Next: item 6**, one commit (the three-body step at `d = 3` as a derivation). Then the items in order; each is
 one commit and one sitting, and its entry names its files, its witness and its pins.
 
 After the close (item 17): the open of RESTRUCTURE, design doc §9.3.

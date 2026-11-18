@@ -116,7 +116,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade [Infinite K] 
       have h₂ : G.FewerBodies (G.splitOff (x 1) (x 0) (x 2) (e 1)) :=
         ⟨hC.toIsOpenEar.simpleConnectedTwoLeDegree_splitOff_succ (n := 0) hG,
           Graph.splitOff_vertexSet_ncard_lt (hC.cover ▸ Or.inr ⟨1, rfl⟩)⟩
-      exact Graph.HasLiftedRankGrade.of_openEar_three hG le_rfl (by norm_num) hC.cover hC.inj
+      exact Graph.HasLiftedRankGrade.of_openEar_three hG (by norm_num) (by norm_num) hC.cover hC.inj
         hC.notMem hC.left_mem hC.right_mem hC.ne hC.isLink hC.sep (ih' _ h₁) (ih' _ h₂)
   · have hW : G.FewerBodies (G.induce W) :=
       ⟨Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero hG.simple hWss.subset hW2

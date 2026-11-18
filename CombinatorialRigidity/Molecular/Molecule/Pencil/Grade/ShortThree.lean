@@ -10,14 +10,14 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.StarsThree
 public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
 /-!
-# The step at three interior bodies of an open ear, in dimensions four to six
+# The step at three interior bodies of an open ear, in dimensions three to six
 
 The step `thm:pencil-d-open-ear-three` (`blueprint/src/chapter/pencil-d.tex`,
-`sec:pencil-d-short`), with `m` heights, `2 ≤ m ≤ 4`, that is `4 ≤ d ≤ 6`:
+`sec:pencil-d-short`), with `m` heights, `1 ≤ m ≤ 4`, that is `3 ≤ d ≤ 6`:
 `Graph.HasLiftedRankGrade.of_openEar_three`.
 
 * `exists_mvPolynomial_earDataGrade_starsCond_three`: the third condition on the ear data, off a
-  nonzero polynomial, when `dim ρ ≤ 2` (`not_starGrade_sup_le_of_finrank_le_two`,
+  nonzero polynomial, when `2 ≤ m` and `dim ρ ≤ 2` (`not_starGrade_sup_le_of_finrank_le_two`,
   `Grade/Stars.lean`) or `d + κ ≤ 6` (by stars-three).
 * `Graph.HasLiftedRankGrade.of_openEar_three`: the factoring through `G″` with the insertion
   hypothesis at the base data (`Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base`), the picture
@@ -34,20 +34,21 @@ variable {K : Type*} [Field K] {α β : Type*} {m : ℕ}
 
 /-- **The third condition at three interior bodies** (a step of `thm:pencil-d-open-ear-three`).
 Let the ear of `G″` be `a − x 0 − x 2 − b`, with base data `(q₁, z₁)` and planes `Π_a`, `Π_b` the
-images of `gradeSigma la`, `gradeSigma lb`, and let `pa ∈ Π_a`, `pb ∈ Π_b`. If `dim ρ ≤ 2`, or
-`d + κ ≤ 6` with `κ = dim (Π_a ∩ Π_b)` (`m + 1 + κ ≤ 5`), then off the zero set of a nonzero
-polynomial in the ear data, the span `W` of `ρ` and the joins `pa ∨ y₁`, `y₁ ∨ y₃`, `y₃ ∨ pb` of
-the points `y₁`, `y₃` of `x 0`, `x 2` is everything whenever it holds both stars. When
-`dim ρ ≤ 2` the polynomial is the difference of the first coordinates of the pictures of `x 0` and
-`x 2`, off which `y₁`, `y₃` are independent (`not_starGrade_sup_le_of_finrank_le_two`); otherwise
-it is `exists_mvPolynomial_starsThree` moved to the ear data by
+images of `gradeSigma la`, `gradeSigma lb`, and let `pa ∈ Π_a`, `pb ∈ Π_b`. If `2 ≤ m` and
+`dim ρ ≤ 2` (the only use of `2 ≤ m`, for the dimension of the two stars), or `d + κ ≤ 6` with
+`κ = dim (Π_a ∩ Π_b)` (`m + 1 + κ ≤ 5`), then off the zero set of a nonzero polynomial in the ear
+data, the span `W` of `ρ` and the joins `pa ∨ y₁`, `y₁ ∨ y₃`, `y₃ ∨ pb` of the points `y₁`, `y₃` of
+`x 0`, `x 2` is everything whenever it holds both stars. When `2 ≤ m` and `dim ρ ≤ 2` the
+polynomial is the difference of the first coordinates of the pictures of `x 0` and `x 2`, off which
+`y₁`, `y₃` are independent (`not_starGrade_sup_le_of_finrank_le_two`); otherwise it is
+`exists_mvPolynomial_starsThree` moved to the ear data by
 `exists_mvPolynomial_earDataGrade_of_smul`. -/
 theorem exists_mvPolynomial_earDataGrade_starsCond_three [Infinite K] {V₁ : Set α}
     {q₁ : α × Fin 2 → K} {z₁ : α × Fin m → K} {la lb : Fin m → Fin 3 → K} {x : Fin 3 → α}
-    (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (hm : 2 ≤ m)
+    (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁)
     (ρ : Submodule K (⋀[K]^2 (Fin (m + 1 + 2) → K))) {pa pb : Fin (m + 1 + 2) → K}
     (hpa : pa ∈ LinearMap.range (gradeSigma la)) (hpb : pb ∈ LinearMap.range (gradeSigma lb))
-    (hρκ : Module.finrank K ρ ≤ 2 ∨ m + 1 + Module.finrank K
+    (hρκ : (2 ≤ m ∧ Module.finrank K ρ ≤ 2) ∨ m + 1 + Module.finrank K
       ↥(LinearMap.range (gradeSigma la) ⊓ LinearMap.range (gradeSigma lb)) ≤ 5) :
     ∃ g : MvPolynomial ((α × Fin 2) ⊕ (α × Fin m)) K, g ≠ 0 ∧ ∀ s, MvPolynomial.eval s g ≠ 0 →
       ∀ Y : Fin 2 → Fin (m + 1 + 2) → K, (∀ i j, Y i j = earConfigGrade V₁ q₁ z₁ (x 0) (x 2)
@@ -57,7 +58,7 @@ theorem exists_mvPolynomial_earDataGrade_starsCond_three [Infinite K] {V₁ : Se
           ρ ⊔ Submodule.span K (Set.range fun i : Fin 3 =>
             normalsJoin (pathVertex pa Y pb i.castSucc) (pathVertex pa Y pb i.succ)) = ⊤ := by
   classical
-  rcases hρκ with hρ2 | hκ
+  rcases hρκ with ⟨hm, hρ2⟩ | hκ
   · -- `dim ρ ≤ 2`: the span never holds both stars at independent points
     refine ⟨MvPolynomial.X (Sum.inl (x 0, 0)) - MvPolynomial.X (Sum.inl (x 2, 0)), ?_,
       fun s hs Y hY hle => absurd hle
@@ -114,15 +115,16 @@ theorem exists_mvPolynomial_earDataGrade_starsCond_three [Infinite K] {V₁ : Se
 /-- `thm:pencil-d-open-ear-three`: let `G` satisfy the standing hypotheses, with an open ear
 `a − x 0 − x 1 − x 2 − b` on `V₁` of three interior bodies, its ends possibly adjacent, and let
 `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed. If the general
-configurations of `G[V₁]` and `G″` attain with `m` heights, `2 ≤ m ≤ 4` (dimension `d = m + 2`
-from four to six), so does that of `G`.
+configurations of `G[V₁]` and `G″` attain with `m` heights, `1 ≤ m ≤ 4` (dimension `d = m + 2`
+from three to six), so does that of `G`.
 
 The proof is `Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base` at `G″`
 (`splitOff_ear_succAbove`), with the picture off glued-ends' polynomial `g` for `G[V₁]`
 (`Graph.exists_mvPolynomial_gluedEnds`; `1` when the closed neighbourhoods of `a` and `b` meet)
 and the heights off planes-meet's for `G″` (`Graph.exists_mvPolynomial_planesMeet`). Its insertion
 hypothesis, at those base data, is the third condition and the insertion. Let `r` be the dimension
-of `Graph.liftingPlanesDiff` of `G[V₁]`, at most `3`. If `r ≤ 2`, then `dim ρ ≤ 2`: by
+of `Graph.liftingPlanesDiff` of `G[V₁]`, at most `3`. At `m = 1` (`d = 3`) `κ ≤ 3`, so
+`d + κ ≤ 6` for every `ρ`. If `2 ≤ m` and `r ≤ 2`, then `dim ρ ≤ 2`: by
 `joinRelScrews_le_span_of_mem_closedNbhd` when the closed neighbourhoods of `a` and `b` meet, by
 glued-ends otherwise. If `r = 3`, the planes meet in dimension `κ = 3 − min(m, 3)` by
 planes-meet, so `d + κ ≤ 6`. Either way `exists_mvPolynomial_earDataGrade_starsCond_three` gives
@@ -131,7 +133,7 @@ the third condition, and `exists_insertion_earDataGrade` (`Grade/Short.lean`, at
 the first coordinate of `q_a − q_b`. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_openEar_three [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 3 → α} {a b : α}
-    {e : Fin 4 → β} (hm : 2 ≤ m) (hm4 : m ≤ 4) (hcover : V(G) = V₁ ∪ Set.range x)
+    {e : Fin 4 → β} (hm : 1 ≤ m) (hm4 : m ≤ 4) (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
     (hab : a ≠ b)
     (hpath : ∀ i : Fin 4, G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
@@ -203,13 +205,22 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_three [Infinite K] [Finite α
     ⟨pencilPicturePoint q b, ((pencilConfigPointGrade_eq_gradeSigma_iff q z lb b).mpr
       fun i => (hz b hb i).trans (hlb i b (Or.inl rfl))).symm⟩
   -- `dim ρ ≤ 2` when `r ≤ 2`, and `d + κ ≤ 6` when `r = 3`
-  have hρκ : Module.finrank K (joinRelScrews (G.induce V₁) (pencilConfigPointGrade q z) a b) ≤ 2 ∨
+  have hρκ : (2 ≤ m ∧
+      Module.finrank K (joinRelScrews (G.induce V₁) (pencilConfigPointGrade q z) a b) ≤ 2) ∨
       m + 1 + Module.finrank K
         ↥(LinearMap.range (gradeSigma la) ⊓ LinearMap.range (gradeSigma lb)) ≤ 5 := by
     have hr3 : Module.finrank K ((G.induce V₁).liftingPlanesDiff q a b) ≤ 3 := by
       simpa using Submodule.finrank_le ((G.induce V₁).liftingPlanesDiff q a b)
     rcases Nat.lt_or_ge (Module.finrank K ((G.induce V₁).liftingPlanesDiff q a b)) 3 with hr | hr
-    · refine Or.inl ?_
+    -- at one height `κ ≤ 3`, so `d + κ ≤ 6` for every `ρ` (slice 7, finding 2)
+    · rcases Nat.lt_or_ge m 2 with hm1 | hm2
+      · refine Or.inr ?_
+        have := Submodule.finrank_mono (inf_le_left :
+          LinearMap.range (gradeSigma la) ⊓ LinearMap.range (gradeSigma lb) ≤
+            LinearMap.range (gradeSigma la))
+        rw [finrank_range_gradeSigma] at this
+        omega
+      refine Or.inl ⟨hm2, ?_⟩
       by_cases hd : Disjoint ((G.induce V₁).closedNbhd a) ((G.induce V₁).closedNbhd b)
       · exact (hg hd q hgq (by omega) z).trans (by omega)
       · obtain ⟨t, hta, htb⟩ := Set.not_disjoint_iff.mp hd
@@ -222,7 +233,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_three [Infinite K] [Finite α
       rw [hκ]
       omega
   obtain ⟨g', hg'₀, hg'⟩ :=
-    exists_mvPolynomial_earDataGrade_starsCond_three hinj hxV₁ hm _ hpa hpb hρκ
+    exists_mvPolynomial_earDataGrade_starsCond_three hinj hxV₁ _ hpa hpb hρκ
   exact ⟨g', hg'₀, fun s hs _ =>
     exists_insertion_earDataGrade hinj hxV₁ ha hb _ rfl rfl s (hg' s hs)⟩
 

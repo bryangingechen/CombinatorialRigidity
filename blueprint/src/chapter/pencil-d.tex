@@ -2357,7 +2357,7 @@ $a - x_1 - x_3 - \cdots - x_k - b$ on $V_1$ with $k - 1$ interior
 bodies. The steps assume that the general configurations of $G[V_1]$ and
 of $G''$ attain in dimension $d$. With four or more interior bodies the
 step holds in every dimension (\cref{thm:pencil-d-open-ear-four}), and
-with three in dimensions four, five and six
+with three in dimensions three to six
 (\cref{thm:pencil-d-open-ear-three}). At $d = 3$ they are
 \cref{thm:pencil-lifted-open-ear-four}, the first step at one height, and
 \cref{thm:pencil-lifted-open-ear-three}, whose scheme we keep
@@ -3407,13 +3407,13 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
 % no component or path step (notes/Cleanup42.md, R-14). The Lean factors through G'' with the
 % insertion hypothesis at the first stage's base data (of_openEar_splitOff_of_base), R-12's
 % factoring, which thm:pencil-d-open-ear-four's formalization note names.
-\begin{theorem}[An open ear with three interior bodies, in dimensions four to six]
+\begin{theorem}[An open ear with three interior bodies, in dimensions three to six]
   \label{thm:pencil-d-open-ear-three}
   \lean{Graph.HasLiftedRankGrade.of_openEar_three}
   \leanok
   \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses, def:open-ear,
         def:graph-operations}
-  Let $K$ be infinite and $4 \le d \le 6$, and let $G$ satisfy the
+  Let $K$ be infinite and $3 \le d \le 6$, and let $G$ satisfy the
   standing hypotheses (\cref{def:pencil-lifted-hypotheses}), with an open ear
   $a - x_1 - x_2 - x_3 - b$ on $V_1$ (\cref{def:open-ear}) whose ends $a$
   and $b$ may be adjacent. Let $G''$ be $G$ with $x_2$ suppressed: the
@@ -3469,6 +3469,10 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
   is all of $\bigwedge^2 K^{d+1}$ whenever it contains
   $\operatorname{star}(y_1) + \operatorname{star}(y_3)$. The
   differences $h_b - h_a$ are affine functions on $K^2$, so $r \le 3$.
+
+  If $d = 3$, then $\Pi_a$ and $\Pi_b$ are three-dimensional subspaces of
+  $K^4$, so $\kappa \le 3$ and $d + \kappa \le 6$ for every $\rho$: the argument for $r = 3$ below applies
+  whatever $r$ is, and the case $r \le 2$ is not needed. Now let $d \ge 4$.
 
   First let $r \le 2$. We show that $\dim \rho \le 2$. If $a$ and $b$
   are not adjacent and have no common neighbour in $G[V_1]$, then $q^*$
