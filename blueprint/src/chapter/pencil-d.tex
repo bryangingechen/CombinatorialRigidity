@@ -36,11 +36,13 @@ objects of \cref{sec:main-component-carrier} that the proof in dimension
 $d$, along the lines of \cref{sec:main-component}, uses. At $d = 3$ each
 of them is the object of \cref{sec:pencil} or \cref{sec:main-component}
 that it restates. The third section embeds a lower dimension in a
-higher one. At the graphs of small deficiency it carries the attaining
-of the general configuration (\cref{thm:pencil-lifted-coverage}) from
-dimension three to every dimension, and so gives them adjacent-distinct
-pencil realizations at the deficiency rank in every dimension
-(\cref{sec:pencil-d-stable}). The fourth proves estimates on partitions
+higher one (\cref{sec:pencil-d-stable}). On a connected graph of planar
+deficiency at most three, the deficiency in dimension three is that in
+every higher dimension (\cref{lem:deficiency-stable}). At these graphs
+the embedding carries the attaining of the general configuration
+(\cref{thm:pencil-lifted-coverage}) from dimension three to every
+dimension, and so gives them adjacent-distinct pencil realizations at
+the deficiency rank in every dimension. The fourth proves estimates on partitions
 in every dimension, and with them the lemmas that find a core to
 contract (\cref{sec:pencil-d-deficiency}). The sections after it extend the
 induction of \cref{sec:main-component} to every dimension, beginning
@@ -646,41 +648,12 @@ at $D$ (\cref{def:D-deficiency}), as before
 rank in dimension $d'$ gives one in dimension $d$ when
 $\operatorname{def}_{d'}(G) = \operatorname{def}_d(G)$, and on a
 connected multigraph the deficiency stops changing once $D$ is large
-compared with $\operatorname{def}_2(G)$. The lemmas
-below carry this out for the general configuration: its attaining in
+compared with $\operatorname{def}_2(G)$ (\cref{lem:deficiency-stable}).
+The lemmas below carry this out for the general configuration: its attaining in
 dimension $d'$ gives its attaining in dimension $d$ when the two
 deficiencies agree (\cref{lem:pencil-d-lifted-rank-of-le}), and its
 attaining gives an adjacent-distinct pencil realization
 (\cref{lem:pencil-d-lifted-rank-distinct}).
-
-\begin{lemma}[The deficiency stops changing]
-  \label{lem:deficiency-stable}
-  \lean{Graph.Connected.deficiency_eq_of_deficiency_two_add_three_le,
-        Graph.Connected.deficiency_eq_of_two_add_deficiency_two_le}
-  \leanok
-  \uses{def:D-deficiency}
-  Let $G$ be a connected multigraph, and let $d' \le d$ with
-  $\operatorname{def}_2(G) + 3 \le \binom{d'+1}{2}$, which holds in
-  particular when $\operatorname{def}_2(G) + 2 \le d'$. Then
-  $\operatorname{def}_{d'}(G) = \operatorname{def}_d(G)$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:deficiency-antitone}
-  For a partition $P$ of $V(G)$ let $c(P) = d_G(P) - (|P| - 1)$, which
-  is nonnegative as $G$ is connected (the proof of
-  \cref{lem:deficiency-antitone}). The value of $P$ at $D$ is
-  $D(|P| - 1) - (D - 1)\,d_G(P) = |P| - 1 - (D - 1)\,c(P)$. At $D = 3$
-  it is at most $t = \operatorname{def}_2(G)$, so at $D \ge 3$ it is at
-  most $t - (D - 3)\,c(P)$. Let $D' = \binom{d'+1}{2}$, so that
-  $D' \ge t + 3$, and let $D \ge D'$. If $c(P) \ge 1$, the value of $P$
-  at $D$ is at most $t - (D' - 3) \le 0$. If $c(P) = 0$, it is
-  $|P| - 1$ at every $D$, and the partition $\{V(G)\}$ has value $0$.
-  So at every $D \ge D'$, in particular at $D'$ and at
-  $\binom{d+1}{2}$, the deficiency is the largest $|P| - 1$ over the
-  partitions with $c(P) = 0$, which does not depend on $D$. If
-  $t + 2 \le d'$, then $D' \ge \binom{t+3}{2} \ge t + 3$, as $t \ge 0$.
-\end{proof}
 
 \begin{definition}[Embedding a lower dimension]
   \label{def:pencil-d-embedding}

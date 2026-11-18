@@ -1,12 +1,12 @@
 # Phase 45b — GROUNDWORK: the rebuild's mechanical part (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the second sub-phase of Phase 45
-(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 6,
-the last of package B, blueprint only. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
+(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 7,
+the first of package C, read-only. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
 
 ## Current state
 
-**Next concrete step: slice 6 (Lemma checklist), blueprint only: `lem:deficiency-stable` moved to the deficiency chapter, `pencil.tex`'s "outer induction of KT Theorem 4.9" made to agree with the new chapter's section 9, and the rank of the fold argued in `ex:pencil-theta`.** Slice 5 (`lem:pencil-lifted-lose-nothing`, node and Lean, green) has landed. Slices 1a, 1b, 1c (the Lean renames), 2 (the labels: 54 renamed, no `x0` left in a label), 3a (`lem:block-rank-contract` for every body-hinge framework), 3b (`lem:deficiency-cut-vertex`, loops allowed) and 4 (the identity as the proof of `lem:deficiency-singleton-bound`, Lean unchanged) have landed. The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
+**Next concrete step: slice 7 (Lemma checklist), read-only, banked in `notes/pencil-read/rebuild/`: `sec:pencil-d-short` and `sec:pencil-d-long` read whole, proofs included, and the new chapter's contraction (told with points) checked against `sec:main-component-contract` line by line.** Package B is complete: slice 6 (`lem:deficiency-stable` in the deficiency chapter, `pencil.tex` on KT Theorems 4.9 and 5.5, the fold's rank argued in `ex:pencil-theta`) has landed, and so has slice 5 (`lem:pencil-lifted-lose-nothing`, node and Lean, green). Slices 1a, 1b, 1c (the Lean renames), 2 (the labels: 54 renamed, no `x0` left in a label), 3a (`lem:block-rank-contract` for every body-hinge framework), 3b (`lem:deficiency-cut-vertex`, loops allowed) and 4 (the identity as the proof of `lem:deficiency-singleton-bound`, Lean unchanged) have landed. The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
 and **RESTRUCTURE**, the three chapters put in one order, is scoped with the PI at 45b's close
 from 45b's inventory. 45b has three packages: **A**, the coined names out of the Lean and the
 labels, by a table the PI approved at the open; **B**, the changes the PI agreed at 45a's close;
@@ -57,7 +57,7 @@ of A and B except by name.
   shortens (item 3; design doc §6, S6).
 - [x] **5.** "Lifted pictures lose nothing" (item 5): `lem:pencil-lifted-lose-nothing` in the new
   chapter's section 4, node and Lean (`HasPencilPanelRealization.exists_liftedPicture`).
-- [ ] **6.** Blueprint only: `lem:deficiency-stable` moved to the deficiency chapter (item 6);
+- [x] **6.** Blueprint only: `lem:deficiency-stable` moved to the deficiency chapter (item 6);
   `pencil.tex`'s "outer induction of KT Theorem 4.9" made to agree with the new chapter's
   section 9 (item 8); the rank of the fold argued in `ex:pencil-theta` (item 9, §5.6).
 
@@ -81,17 +81,23 @@ of A and B except by name.
 
 Labels that read badly after slice 2, carried to the close for the PI (renamed by the table's rule, not improved): `fmlnote:pencil-lifted-main-picture-open` and `lem:pencil-lifted-main-picture-open` (the node is now named `min-lifting-picture` in Lean and in `def:pencil-min-lifting-picture`); `cor:pencil-flat-lifted` beside `cor:pencil-flat-lifted-rank` (two corollaries one suffix apart); `lem:pencil-lifted-one-witness` beside `lem:pencil-d-lifted-one-witness`; `lem:pencil-d-lifted-rank-of-le`, `-distinct`, `-three` (the rule's `x0-attains` → `lifted-rank` puts the suffix after the rank); `rem:pencil-lifted-main-component` and `thm:pencil-lifted-theorem-s` (the "lifted" is redundant with the chapter). Also: the scope-pin counted 58 old labels; the list has 54 (44 with `x0` and ten read by meaning), all present at HEAD.
 
+Left by slice 6, which changed no Lean: the docstring of `Graph.pencil_reduction`
+(`Grade/Reduction.lean`) still says the reduction plays "the role of the outer induction of Katoh
+and Tanigawa's Theorem 4.9", the sentence slice 6 corrected in `pencil.tex` (KT Theorem 4.9 is the
+statement for minimally rigid graphs, pp. 666–667; the outer cases are those of the proof of KT
+Theorem 5.5, p. 671). A docstring-only fix, for the next Lean-touching commit or RESTRUCTURE.
+
 Not 45b's to decide, and carried to its close: the point names that change
 between chapters (§5.17 item 1), the threshold `d + κ ≤ 6` (item 7), the rest of the three
 introductions (item 10) and the open mathematical questions of design doc §7 (item 11).
 
 ## Hand-off / next phase
 
-**Next: slice 6**, the last of package B (checklist above), blueprint only, in three parts that may
-be one commit or three: move `lem:deficiency-stable` to the deficiency chapter (item 6); make
-`pencil.tex`'s "outer induction of KT Theorem 4.9" agree with the new chapter's section 9 (item 8);
-argue the rank of the fold in `ex:pencil-theta` (item 9, design doc §5.6). No Lean changes. After it
-the order is 7 to 9, read-only, then the close.
+**Next: slice 7**, the first of package C (checklist above), read-only, one report banked in
+`notes/pencil-read/rebuild/` and no chapter or Lean change: read `sec:pencil-d-short` and
+`sec:pencil-d-long` whole, proofs included, and check the contraction as the new chapter tells it
+with points against `sec:main-component-contract` line by line (§5.17, P5). After it, slices 8 and
+9, read-only, then the close (slice 10, a stop).
 
 A session picking this up should know two things. The sub-phase has no red node at its open, so
 the red-node gate of the phase open had nothing to read; slice 5 minted the only new node, now green. And
@@ -99,6 +105,8 @@ the red-node gate of the phase open had nothing to read; slice 5 minted the only
 to run 45b.
 
 ## Decisions made during this phase
+
+- **Slice 6:** `lem:deficiency-stable` follows `lem:deficiency-antitone` in `deficiency.tex`, node unchanged; `pencil-d.tex` and section 9's table cite it there; pin docstrings name no chapter. `pencil.tex` checked against KT pp. 666–667, 671. The fold is argued by hand (`ex:pencil-theta`).
 
 - **Slice 5:** `HasPencilPanelRealization.exists_liftedPicture` (`Configuration.lean`), point form, naming the map; `K` infinite, bodies finite, `G` not asked simple. Node in `pencil-theorem.tex` (the PI's place; RESTRUCTURE may move it). Witness `exists_liftedPicture_witness`; no `formalization.yaml` or dictionary row.
 

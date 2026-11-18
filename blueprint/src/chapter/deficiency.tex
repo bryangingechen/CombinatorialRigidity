@@ -195,6 +195,41 @@ compares.
   the lemma follows.
 \end{proof}
 
+So on a connected multigraph $G$ the deficiencies
+$\operatorname{def}_2(G) \ge \operatorname{def}_3(G) \ge \cdots$ form a
+nonincreasing sequence of nonnegative integers, which is constant from
+some dimension on. The next lemma bounds that dimension by the planar
+deficiency $\operatorname{def}_2(G)$.
+
+\begin{lemma}[The deficiency stops changing]
+  \label{lem:deficiency-stable}
+  \lean{Graph.Connected.deficiency_eq_of_deficiency_two_add_three_le,
+        Graph.Connected.deficiency_eq_of_two_add_deficiency_two_le}
+  \leanok
+  \uses{def:D-deficiency}
+  Let $G$ be a connected multigraph, and let $d' \le d$ with
+  $\operatorname{def}_2(G) + 3 \le \binom{d'+1}{2}$, which holds in
+  particular when $\operatorname{def}_2(G) + 2 \le d'$. Then
+  $\operatorname{def}_{d'}(G) = \operatorname{def}_d(G)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:deficiency-antitone}
+  For a partition $P$ of $V(G)$ let $c(P) = d_G(P) - (|P| - 1)$, which
+  is nonnegative as $G$ is connected (the proof of
+  \cref{lem:deficiency-antitone}). The value of $P$ at $D$ is
+  $D(|P| - 1) - (D - 1)\,d_G(P) = |P| - 1 - (D - 1)\,c(P)$. At $D = 3$
+  it is at most $t = \operatorname{def}_2(G)$, so at $D \ge 3$ it is at
+  most $t - (D - 3)\,c(P)$. Let $D' = \binom{d'+1}{2}$, so that
+  $D' \ge t + 3$, and let $D \ge D'$. If $c(P) \ge 1$, the value of $P$
+  at $D$ is at most $t - (D' - 3) \le 0$. If $c(P) = 0$, it is
+  $|P| - 1$ at every $D$, and the partition $\{V(G)\}$ has value $0$.
+  So at every $D \ge D'$, in particular at $D'$ and at
+  $\binom{d+1}{2}$, the deficiency is the largest $|P| - 1$ over the
+  partitions with $c(P) = 0$, which does not depend on $D$. If
+  $t + 2 \le d'$, then $D' \ge \binom{t+3}{2} \ge t + 3$, as $t \ge 0$.
+\end{proof}
+
 By Jackson and Jord\'an's rank formula (KT Proposition~2.3;
 \cref{prop:rigidity-matrix-prop11}), a generic realization of $G$ has
 $\operatorname{def}(\tilde G)$ degrees of freedom

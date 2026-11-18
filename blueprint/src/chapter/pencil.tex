@@ -517,12 +517,16 @@ We therefore run the induction on every multigraph. Its cases are
 structural: a loop, at most two bodies, a cut edge, parallel edges, and
 a simple two-edge-connected multigraph (\cref{thm:pencil-reduction}).
 None of them asks for a proper rigid subgraph or a vertex of degree two.
-So the reduction plays the role only of the outer induction of KT
-Theorem~4.9 (pp.~666--667), whose two steps, contracting a proper rigid
-subgraph and splitting off at a vertex of degree two, have their
-counterparts in the main-component induction that settles the last case
-(\cref{sec:pencil-theorem-induction}). The statement the induction proves is the
-following.
+So the reduction plays the role only of the outer cases of Katoh and
+Tanigawa's proof of KT Theorem~5.5, an induction on the number of
+vertices over the minimal graphs (KT p.~671). The two operations of
+their combinatorial induction, contracting a proper rigid subgraph and
+splitting off at a vertex of degree two (KT Theorem~4.9, pp.~666--667,
+for the minimal graphs of deficiency zero), have their counterparts in
+the main-component induction that settles the last case
+(\cref{sec:pencil-theorem-induction}).
+\Cref{sec:pencil-theorem-sources} compares the cases in detail. The
+statement the induction proves is the following.
 
 \begin{definition}[Pencil realization at the deficiency rank]
   \label{def:pencil-rank-hypothesis}

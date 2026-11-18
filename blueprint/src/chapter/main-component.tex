@@ -933,9 +933,30 @@ next subsection.
   whose height is globally affine (\cref{lem:pencil-rank-scale-shift}).
   Every other height in $L(q)$ is a nonzero multiple of the fold plus a
   globally affine height, and so has the rank of the fold, by the same
-  lemma. A direct computation, in exact arithmetic, gives the fold the
-  rank $30$. So every configuration over $q$ with a height in $L(q)$
-  outside $\mathrm{Aff}(q)$ is attaining.
+  lemma.
+
+  The fold has the rank $30$. We compute it with the framework $F_p$
+  whose hinge at each edge $uv$ is the line $p_u \vee p_v$
+  (\cref{lem:pencil-config-point-join-rank}). At the fold the points
+  $p_a$, $p_1$ and $p_2$ lie in the plane $\zeta = 0$ and are not on a
+  line, and $p_b = (2, 1, 2, 1)$ lies off that plane. So $p_a$, $p_1$,
+  $p_b$ and $p_2$ form a basis of $K^4$. The four hinges of the
+  $4$-cycle $C = G[\{a, 1, b, 2\}]$ are the joins of distinct pairs of
+  this basis, and so they are linearly independent. Let $S$ be an
+  infinitesimal motion of $C$. Across each edge of $C$ its difference
+  lies in the span of the hinge (\cref{def:hinge-constraint}). Around
+  the cycle these four differences add up to zero, so they are all zero,
+  and $S$ is constant. Hence the motions of $C$ form a space of
+  dimension $6$, and $C$ has rank $6 \cdot 4 - 6 = 18$. Its relative
+  screws $\rho_{ab}(C)$ are zero (\cref{def:relative-screws}). The
+  points $p_a = (-2, 0, 0, 1)$, $p_3 = (-1, 2, 0, 1)$,
+  $p_4 = (1, 3, 1, 1)$ and $p_b$ have determinant $-1$, so they also
+  form a basis, and the three hinges of the path $a\,3\,4\,b$ are
+  linearly independent. By \cref{lem:block-rank-ear} at $D = 6$, with
+  $V_1 = \{a, 1, b, 2\}$, $k = 2$ and $\rho = 0$, the path adds
+  $5 \cdot 3 + 3 - 6 = 12$, and the fold has rank $18 + 12 = 30$. So
+  every configuration over $q$ with a height in $L(q)$ outside
+  $\mathrm{Aff}(q)$ is attaining.
 
   In dimension $d$ a configuration has $d - 2$ heights
   (\cref{def:pencil-d-configuration}), and one height can fall short of

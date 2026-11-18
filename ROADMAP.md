@@ -1446,7 +1446,10 @@ Lean renames; 1c turned `HasGenericPencilRealization` into `HasNondegPencilReali
 block-triangular rank bound stated for every body-hinge framework) has landed. Slice 3b (the deficiency
 at a cut vertex, loops allowed) has landed. Slice 4 (the identity as the proof of the deficiency singleton bound;
 the Lean keeps its route) has landed. Slice 5 (the remark that lifted pictures lose nothing
-is the lemma `lem:pencil-lifted-lose-nothing`, with its proof and its Lean) has landed. **Next:** 45b's slice 6, three corrections to the chapters, blueprint only.
+is the lemma `lem:pencil-lifted-lose-nothing`, with its proof and its Lean) has landed. Slice 6 (the three
+corrections: the lemma that the deficiency stops changing moved to the deficiency chapter,
+`pencil.tex` on Katoh and Tanigawa's Theorems 4.9 and 5.5, the theta example's rank argued) has
+landed, and package B with it. **Next:** 45b's slice 7, the first of the read-only inventory.
 Detail → `notes/Phase45b.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
