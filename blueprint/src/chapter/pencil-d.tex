@@ -2359,9 +2359,9 @@ of $G''$ attain in dimension $d$. With four or more interior bodies the
 step holds in every dimension (\cref{thm:pencil-d-open-ear-four}), and
 with three in dimensions four, five and six
 (\cref{thm:pencil-d-open-ear-three}). At $d = 3$ they are
-\cref{thm:pencil-lifted-open-ear-four} and
-\cref{thm:pencil-lifted-open-ear-three}, and we keep the scheme of their
-proofs (\cref{sec:main-component-short}). By
+\cref{thm:pencil-lifted-open-ear-four}, the first step at one height, and
+\cref{thm:pencil-lifted-open-ear-three}, whose scheme we keep
+(\cref{sec:main-component-short}). By
 \cref{thm:pencil-d-chain-or-core}, the coverage in dimension $d \ge 5$
 needs an ear step only at chains with four or more interior bodies, and
 at $d = 4$ it also needs the step at three.
@@ -2597,9 +2597,8 @@ $x \wedge \omega = 0$.
   and $y'$ exchanged gives $x = y' + tu$, as the exchange changes $W$
   and the span only by signs of their generators.
 
-  At $d = 3$ this is \cref{lem:pencil-insertion} together with the choice
-  of $x$ in the proof of \cref{thm:pencil-lifted-open-ear-four}. Neither uses
-  the dimension.
+  At $d = 3$ this is \cref{lem:pencil-insertion}, which does not use the
+  dimension.
 \end{proof}
 
 % Source: SHORT-CORE workbook, S6 (the tangent lemma, proved there by the Smith form
@@ -2740,13 +2739,12 @@ $x \wedge \omega = 0$.
   $\varphi_0 = 0$. This contradiction proves the lemma. The argument does
   not use that $y_1$ and $y_3$ are linearly independent.
 
-  At $d = 3$ and $k = 4$ the step instead asks that $y_1$, $y_3$, $y_4$
-  and $p_b$ be linearly independent (\cref{thm:pencil-lifted-open-ear-four}).
-  A span containing both stars then contains the six joins of these four
-  points, which span $\bigwedge^2 K^4$ (\cref{lem:pencil-tetrahedron}).
-  In dimension $d$ the joins of four points span at most six of the $D$
-  dimensions, and the argument above takes the place of the tetrahedron.
-  It uses only that $y_3$ is free and that the joins of $J(y)$ other than
+  At $d = 3$ and $k = 4$ a span containing both stars contains the six
+  joins of $y_1$, $y_3$, $y_4$ and $p_b$, which span $\bigwedge^2 K^4$
+  when the four points are linearly independent
+  (\cref{lem:pencil-tetrahedron}). In dimension $d$ the joins of four
+  points span at most six of the $D$ dimensions, and the argument above
+  takes the place of the tetrahedron. It uses only that $y_3$ is free and that the joins of $J(y)$ other than
   $y_1 \vee y_3$ and $y_3 \vee y_4$ do not involve it.
 \end{proof}
 
@@ -3057,7 +3055,7 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
         lem:pencil-d-insertion, lem:splitoff-deficiency-reuse,
         lem:deficiency-ear, lem:pencil-d-lifted-one-witness}
   Write $f = \operatorname{def}_d(G[V_1])$. We choose the configuration
-  in two stages, as in the proof of \cref{thm:pencil-lifted-open-ear-four}:
+  in two stages:
   first base data at which $G[V_1]$ and $G''$ have their targets, and
   then a general ear datum, taken twice, once for $G''$ and once for $G$
   after $x_2$ is put back.
@@ -3165,20 +3163,6 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
   configuration of $G$ attains in dimension $d$.
 
   At $d = 3$ and $k = 4$ this is \cref{thm:pencil-lifted-open-ear-four}.
-  There the dimension enters in three places. First, the counts read
-  $D = 6$. The ear rank formula, \cref{lem:splitoff-deficiency-reuse} and
-  \cref{lem:deficiency-ear} hold at every $D$, so the count closes with
-  $D$ in place of $6$. Second, the height is one vector. In dimension $d$
-  each of the $d - 2$ heights is extended from $G[V_1]$ to $G''$ on its
-  own, and the ear data carry $d - 2$ values at each free body. Third,
-  the third condition asks at $d = 3$ that $y_1$, $y_3$, $y_4$ and $p_b$
-  be linearly independent, so that their six joins span
-  $\bigwedge^2 K^4$ (\cref{lem:pencil-tetrahedron}). In dimension $d$ six
-  joins span at most six of the $D$ dimensions, and
-  \cref{lem:pencil-d-stars-four} takes the place of this condition. Like
-  the condition at $d = 3$, it holds for every subspace $\rho$. At $d = 3$
-  and $k \ge 5$, \cref{thm:pencil-lifted-open-ear} gives the same conclusion
-  from the attainment at $G[V_1]$ alone.
 \end{proof}
 
 \begin{fmlnote}

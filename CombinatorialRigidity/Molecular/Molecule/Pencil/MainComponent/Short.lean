@@ -10,10 +10,11 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.EarG
 /-!
 # Open ears with three or four interior bodies
 
-The steps of the induction on the general configuration at an open ear `a − x 0 − ⋯ − x (k − 1) − b`
-on `V₁` with three or four interior bodies, whose ends may be adjacent
-(`thm:pencil-lifted-open-ear-three`, `thm:pencil-lifted-open-ear-four`, `sec:main-component-short`).
-An ear
+The step of the induction on the general configuration at an open ear `a − x 0 − ⋯ − x (k − 1) − b`
+on `V₁` with three interior bodies, whose ends may be adjacent (`thm:pencil-lifted-open-ear-three`,
+`sec:main-component-short`), with the machinery it shares with the step at four, which
+`Graph.HasLiftedRank.of_openEar_four` is derived from the every-dimension form of
+(`Grade/Short.lean`, `thm:pencil-lifted-open-ear-four`). An ear
 is given as in `MainComponent/Ear.lean`. The steps follow the scheme of `sec:main-component-cut`
 (`MainComponent/Cut.lean`), with the ear rank formula
 (`BodyHingeFramework.finrank_span_rigidityRows_ear_eq`, `lem:block-rank-ear`) for the count: a
@@ -67,11 +68,10 @@ nonzero hinge of the ear datum where it holds, unlike the rank bound
 
 ## Main results
 
-* `Graph.HasLiftedRank.of_openEar_four` and `Graph.HasLiftedRank.of_openEar_three`:
-  `thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three`, the same at four and at
-  three
+* `Graph.HasLiftedRank.of_openEar_three`: `thm:pencil-lifted-open-ear-three`, the same at three
   interior bodies, with no bound on the deficiencies, when the general configurations of `G[V₁]` and
-  of `G″` attain.
+  of `G″` attain. (`Graph.HasLiftedRank.of_openEar_four`, `thm:pencil-lifted-open-ear-four`, the
+  same at four, is derived in `Grade/Short.lean`.)
 * `splitOff_ear_four` and `splitOff_ear_three`: steps of the two, `G″` has the open ear
   `a − x 0 − x 2 − x 3 − b`, resp. `a − x 0 − x 2 − b`, on `V₁`; `induce_splitOff_ear`, with the
   same `G[V₁]`. A selector of `G`, relinked at the freed label, records the links of the split-off
@@ -236,8 +236,8 @@ theorem splitOff_ear_three {G : Graph α β} {V₁ : Set α} {x : Fin 3 → α} 
       · exact hfe 2
     · exact absurd rfl (hfe 1)
 
-/-- **Splitting off an interior body keeps `G[V₁]`** (a step of `thm:pencil-lifted-open-ear-four`,
-`thm:pencil-lifted-open-ear-three` and `thm:pencil-lifted-open-ear-two-orbit`): if `v` is an
+/-- **Splitting off an interior body keeps `G[V₁]`** (a step of `thm:pencil-lifted-open-ear-three`
+and `thm:pencil-lifted-open-ear-two-orbit`): if `v` is an
 interior body
 of the ear, `u ∉ V₁`, and `e₀` links no two bodies of `V₁` in `G`, then `G[V₁]` is a subgraph of
 `G.splitOff v u w e₀`, and is its subgraph induced on `V₁`. -/
@@ -691,149 +691,6 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_splitOff [Infinite K] [Finite α] 
   have h₁ := Int.ofNat_le.mpr hspan₀
   push_cast at h₁ ⊢
   linarith
-
-/-! ## The open ear with four interior bodies (`thm:pencil-lifted-open-ear-four`) -/
-
-open Classical in
-/-- **An open ear with four interior bodies** (`thm:pencil-lifted-open-ear-four`). Let `G` satisfy
-the
-standing hypotheses, with an open ear `a − x 0 − x 1 − x 2 − x 3 − b` on `V₁` whose ends may be
-adjacent, and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed, the freed
-label `e 1` relinked to `x 0 − x 2`. If the general configurations of `G[V₁]` and of `G″` attain, so
-does that of `G`.
-
-Proof. `Graph.HasLiftedRank.of_openEar_splitOff`, with the ear `a − x 0 − x 2 − x 3 − b` of `G″`
-(`splitOff_ear_four`) and `def₃(G″) ≤ def₃(G)` (`Graph.splitOff_deficiency_le_of_eq_left`). `x 1` is
-put back at the point of `exists_insertion_four` once the six joins of the points of `x 0`, `x 2`,
-`x 3` and `b` span `Λ²K⁴`: a condition on the ear data that holds off the zero set of a polynomial
-nonzero at the ear datum whose four points are those of `linearIndependent_tetra_witness`. -/
-theorem _root_.Graph.HasLiftedRank.of_openEar_four [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 4 → α} {a b : α}
-    {e : Fin 5 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
-    (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
-    (hpath : ∀ i : Fin 5,
-      G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
-    (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).HasLiftedRank K)
-    (h₂ : (G.splitOff (x 1) (x 0) (x 2) (e 1)).HasLiftedRank K) : G.HasLiftedRank K := by
-  have hax : ∀ i, x i ≠ a := fun i h => hxV₁ i (h ▸ ha)
-  have hbx : ∀ i, x i ≠ b := fun i h => hxV₁ i (h ▸ hb)
-  have hx : ∀ i j, i ≠ j → x i ≠ x j := fun i j h h' => h (hinj h')
-  have l0 : G.IsLink (e 0) a (x 0) := hpath 0
-  have l1 : G.IsLink (e 1) (x 0) (x 1) := hpath 1
-  have l2 : G.IsLink (e 2) (x 1) (x 2) := hpath 2
-  have l3 : G.IsLink (e 3) (x 2) (x 3) := hpath 3
-  have l4 : G.IsLink (e 4) (x 3) b := hpath 4
-  have x01 := hx 0 1 (by decide)
-  have x02 := hx 0 2 (by decide)
-  have x03 := hx 0 3 (by decide)
-  have x12 := hx 1 2 (by decide)
-  have x13 := hx 1 3 (by decide)
-  have x23 := hx 2 3 (by decide)
-  have hdeg2 : ∀ e' y, G.IsLink e' (x 1) y → e' = e 1 ∨ e' = e 2 := by
-    intro e' y hl
-    by_cases h : ∃ i, e' = e i
-    · obtain ⟨i, rfl⟩ := h
-      fin_cases i
-      · rcases hl.eq_and_eq_or_eq_and_eq l0 with ⟨h1, -⟩ | ⟨h1, -⟩
-        exacts [absurd h1 (hax 1), absurd h1 x01.symm]
-      · exact Or.inl rfl
-      · exact Or.inr rfl
-      · rcases hl.eq_and_eq_or_eq_and_eq l3 with ⟨h1, -⟩ | ⟨h1, -⟩
-        exacts [absurd h1 x12, absurd h1 x13]
-      · rcases hl.eq_and_eq_or_eq_and_eq l4 with ⟨h1, -⟩ | ⟨h1, -⟩
-        exacts [absurd h1 x13, absurd h1 (hbx 1)]
-    · exact absurd (hsep e' _ _ hl (fun i h' => h ⟨i, h'⟩)).1 (hxV₁ 1)
-  obtain ⟨hcover'', hinj'', hxV₁'', hpath'', hsep''⟩ :=
-    splitOff_ear_four hcover hinj hxV₁ ha hb hab hpath hsep
-  refine Graph.HasLiftedRank.of_openEar_splitOff hG (by norm_num) hcover hinj hxV₁ ha hb hab hpath
-    hsep hcover'' hinj'' hxV₁'' hpath'' hsep''
-    (by rintro _ ⟨i, rfl⟩; fin_cases i <;> exact ⟨_, rfl⟩) ⟨1, rfl⟩ (hxV₁ 0) l1 (hpath'' 1)
-    (Graph.splitOff_deficiency_le_of_eq_left (n := 3) (by decide) x01 x12.symm l1.symm l2 hdeg2)
-    (xf := x 0) (xl := x 3) rfl rfl x01.symm x13 (fun q z la lb ρ _ _ => ?_) h₁ h₂
-  -- the six joins of `x 0, x 2, x 3, b` span `Λ²K⁴` at one ear datum, so off a polynomial
-  set cfg := earConfig V₁ q z (x 0) (x 3) (Set.range x) la lb
-  set P := earPointPoly (K := K) V₁ q z (x 0) (x 3) (Set.range x) la lb
-  have hPc : ∀ s p, MvPolynomial.eval s (P p) = cfg s p :=
-    eval_earPointPoly V₁ q z (x 0) (x 3) (Set.range x) la lb
-  set ut : Fin 6 → α := fun i => ![x 0, x 2, x 3, b] (tetA i) with hut
-  set wt : Fin 6 → α := fun i => ![x 0, x 2, x 3, b] (tetB i) with hwt
-  have htet : ∀ s, (fun i => pointJoin (fun j => MvPolynomial.eval s (P (ut i, j)))
-      (fun j => MvPolynomial.eval s (P (wt i, j)))) = fun i =>
-        pointJoin (![fun j => cfg s (x 0, j), fun j => cfg s (x 2, j), fun j => cfg s (x 3, j),
-          fun j => cfg s (b, j)] (tetA i)) (![fun j => cfg s (x 0, j), fun j => cfg s (x 2, j),
-          fun j => cfg s (x 3, j), fun j => cfg s (b, j)] (tetB i)) := by
-    intro s; funext i
-    have hpts : ∀ n : Fin 4, (fun j => MvPolynomial.eval s (P (![x 0, x 2, x 3, b] n, j))) =
-        ![fun j => cfg s (x 0, j), fun j => cfg s (x 2, j), fun j => cfg s (x 3, j),
-          fun j => cfg s (b, j)] n := by
-      intro n; simp only [hPc]; fin_cases n <;> rfl
-    simp only [hut, hwt]; rw [hpts, hpts]
-  have htet₀ : ∃ stet : (α × Fin 2) ⊕ α → K, 6 ≤ Module.finrank K ↥((⊥ : Submodule K
-      (ScrewSpace K 2)) ⊔ Submodule.span K (Set.range fun i =>
-        pointJoin (fun j => MvPolynomial.eval stet (P (ut i, j)))
-          (fun j => MvPolynomial.eval stet (P (wt i, j))))) := by
-    set b₀ := q (b, 0)
-    set b₁ := q (b, 1)
-    set stet : (α × Fin 2) ⊕ α → K := Sum.elim
-      (fun p => if p.1 = x 0 then ![b₀, b₁ + 1] p.2 else if p.1 = x 2 then ![b₀, b₁] p.2
-        else if p.1 = x 3 then ![b₀ + 1, b₁] p.2 else 0)
-      (fun w => if w = x 2 then z b + 1 else 0) with hstet
-    refine ⟨stet, ?_⟩
-    have hp0 : (fun j => cfg stet (x 0, j)) = ![b₀, b₁ + 1, la ⬝ᵥ ![b₀, b₁ + 1, 1], 1] := by
-      rw [earConfig_first stet (hxV₁ 0)]
-      funext j; fin_cases j <;> simp [hstet, liftPlane]
-    have hp2 : (fun j => cfg stet (x 2, j)) = ![b₀, b₁, z b + 1, 1] := by
-      rw [earConfig_of_mem_X stet (hxV₁ 2) x02.symm x23 (Set.mem_range_self 2)]
-      funext j; fin_cases j <;> simp [hstet, x02.symm]
-    have hp3 : (fun j => cfg stet (x 3, j)) = ![b₀ + 1, b₁, lb ⬝ᵥ ![b₀ + 1, b₁, 1], 1] := by
-      rw [earConfig_last stet (hxV₁ 3) x03.symm]
-      funext j; fin_cases j <;> simp [hstet, liftPlane, x03.symm, x23.symm]
-    have hpb : (fun j => cfg stet (b, j)) = ![b₀, b₁, z b, 1] := by
-      funext j; refine (earConfig_of_mem stet hb j).trans ?_
-      fin_cases j <;> simp [pencilConfigPoint, b₀, b₁]
-    rw [htet, hp0, hp2, hp3, hpb, span_pointJoin_tetra_eq_top
-      (linearIndependent_tetra_witness b₀ b₁ (z b) _ _), bot_sup_eq, finrank_top,
-      finrank_screwSpace_two]
-  obtain ⟨stet, hstet⟩ := htet₀
-  obtain ⟨Qt, hQt₀, hQt⟩ := exists_mvPolynomial_le_finrank_sup_span_pointJoin ⊥ P ut wt hstet
-  refine ⟨Qt, fun h => hQt₀ (by rw [h, map_zero]), fun s hs _ => ?_⟩
-  -- the insertion, at an ear datum off it
-  set pt : α → Fin 4 → K := fun w j => cfg s (w, j)
-  have h6 := hQt s hs
-  rw [htet, bot_sup_eq] at h6
-  obtain ⟨x₂, hx₂3, hins⟩ := exists_insertion_four ρ (pt a) (pt (x 0)) (pt (x 2)) (pt (x 3))
-    (pt b) rfl rfl (Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le _)
-      (finrank_screwSpace_two (K := K) ▸ h6)))
-  refine ⟨x₂, hx₂3, fun p hp1 hpne => ?_⟩
-  have ha1 : a ≠ x 1 := (hax 1).symm
-  have hb1 : b ≠ x 1 := (hbx 1).symm
-  have e4 : (fun i : Fin (3 + 1) =>
-      pointJoin (fun j => cfg s (pathVertex a ![x 0, x 2, x 3] b i.castSucc, j))
-        (fun j => cfg s (pathVertex a ![x 0, x 2, x 3] b i.succ, j))) =
-      ![pointJoin (pt a) (pt (x 0)), pointJoin (pt (x 0)) (pt (x 2)),
-        pointJoin (pt (x 2)) (pt (x 3)), pointJoin (pt (x 3)) (pt b)] := by
-    funext i; fin_cases i <;> rfl
-  have e5 : (fun i : Fin (3 + 2) =>
-      pointJoin (p (pathVertex a x b i.castSucc)) (p (pathVertex a x b i.succ))) =
-      ![pointJoin (pt a) (pt (x 0)), pointJoin (pt (x 0)) x₂, pointJoin x₂ (pt (x 2)),
-        pointJoin (pt (x 2)) (pt (x 3)), pointJoin (pt (x 3)) (pt b)] := by
-    funext i
-    fin_cases i
-    · change pointJoin (p a) (p (x 0)) = _
-      rw [hpne _ ha1, hpne _ x01]; rfl
-    · change pointJoin (p (x 0)) (p (x 1)) = _
-      rw [hpne _ x01, hp1]; rfl
-    · change pointJoin (p (x 1)) (p (x 2)) = _
-      rw [hp1, hpne _ x12.symm]; rfl
-    · change pointJoin (p (x 2)) (p (x 3)) = _
-      rw [hpne _ x12.symm, hpne _ x13.symm]; rfl
-    · change pointJoin (p (x 3)) (p b) = _
-      rw [hpne _ x13.symm, hpne _ hb1]; rfl
-  rw [e4, e5]
-  repeat rw [Matrix.range_cons]
-  rw [Matrix.range_empty, Set.union_empty]
-  exact hins
 
 /-! ## The open ear with three interior bodies (`thm:pencil-lifted-open-ear-three`) -/
 

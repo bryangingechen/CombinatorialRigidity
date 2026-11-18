@@ -1,14 +1,15 @@
 # Phase 45c — MERGE: the approved Lean merges of the rebuild (work log)
 
 **Status:** in progress, opened 2026-11-18; the third sub-phase of Phase 45 (PENCIL-READ). Runs
-without the PI. Seventeen items, one commit each; items 1 to 3 landed. Next: item 4, the four-body step as a
-derivation. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
+without the PI. Seventeen items, one commit each; items 1 to 4 landed. Next: item 5, the range of the
+three-body step widened to `1 ≤ m ≤ 4`. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
 
 ## Current state
 
-**Next concrete step: item 4 of the checklist.** Items 1 (the deletion of
+**Next concrete step: item 5 of the checklist.** Items 1 (the deletion of
 `Graph.HasLiftedRank.of_closedEar` with its node `thm:pencil-lifted-closed-ear`), 2 (the cycle and
-the long chain as derivations) and 3 (their helpers deleted) have landed. MERGE makes the Lean
+the long chain as derivations), 3 (their helpers deleted) and 4 (the four-body step as a
+derivation, `Graph.HasLiftedRank.of_openEar_four` at the end of `Gr/Short.lean`) have landed. MERGE makes the Lean
 changes the PI approved at 45b's close (design doc §9.1, decisions 1, 2, 5 and 6): the `d = 3`
 steps and lemmas that have a compiled derivation from their every-dimension forms become those
 derivations, the three-body chain step is widened to `3 ≤ d ≤ 6`, and the Lean this leaves with
@@ -166,14 +167,22 @@ with the three-body step, whose range must be widened first.
   `joinHeightPoly`; the section header now reads "The flat coordinates of a join"). The blueprint
   node was already free of `\cref`s; its "next four lemmas" lead-in reads three. *For RESTRUCTURE*:
   `lem:pencil-three-points` keeps its pin and its users; no other node of the section lost a pin.
-- [ ] **4. S7, the four-body step as a derivation** (`slice7-witness.lean`, its first example).
+- [x] **4. S7, the four-body step as a derivation** (`slice7-witness.lean`, its first example).
   *Lean*: `Graph.HasLiftedRank.of_openEar_four` leaves `MC/Short.lean` and is restated at the end
   of `Gr/Short.lean` with the witness's proof (`Graph.HasLiftedRankGrade.of_openEar_four
   (n := 0)`). `MC/Coverage.lean` gains `import … Grade.Short`. *Blueprint*: B1 and B2 at
   `thm:pencil-lifted-open-ear-four` (case `m = 1`, four interior bodies, of
   `thm:pencil-d-open-ear-four`). Known sentences on the removed proof: the closing paragraphs of
   `thm:pencil-d-open-ear-four`, `lem:pencil-d-insertion` and `lem:pencil-d-stars-four`. *Keep*:
-  the pin; the helpers, until items 7 and 9.
+  the pin; the helpers, until items 7 and 9. *Landed* as planned; `MC/Coverage.lean` keeps its
+  other imports. Beyond the known sentences, B2 also cut the `k = 4` tetrahedron sentence of the
+  subsection lead-in of `sec:main-component-short` and the ear-data lead-in's mention of four
+  bodies, and the three-body proof's "as in the four-body step" now points at
+  `thm:pencil-d-open-ear-four` (item 6 replaces that proof). Helpers on the delete lists (blocks
+  A and B) keep their "step of `thm:pencil-lifted-open-ear-four`" docstrings; the live ones
+  (`induce_splitOff_ear`, `ear_isLink_first/last`, the hinge-span lemmas, `pathEdge_injective`,
+  `RecordsLinks.update_splitOff`) lost the four-body mention. Headers of `MC/Short.lean`,
+  `MC/Ear.lean`, `MC/Coverage.lean` and `Gr/Short.lean` reworded.
 - [ ] **5. S8, the range of the three-body step widened to `1 ≤ m ≤ 4`**
   (`slice8-three-from-one.lean`, its two theorems; `diff` them against `Gr/ShortThree.lean`).
   *Lean*, three edits in `Gr/ShortThree.lean`: in
@@ -304,7 +313,7 @@ derivations of a few lines each.
 
 ## Hand-off / next phase
 
-**Next: item 4**, one commit (the four-body step as a derivation). Then the items in order; each is
+**Next: item 5**, one commit (the range of the three-body step widened to `1 ≤ m ≤ 4`). Then the items in order; each is
 one commit and one sitting, and its entry names its files, its witness and its pins.
 
 After the close (item 17): the open of RESTRUCTURE, design doc §9.3.

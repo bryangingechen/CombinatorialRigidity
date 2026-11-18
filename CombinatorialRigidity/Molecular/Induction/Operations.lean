@@ -854,11 +854,10 @@ lemma removeVertex_le_splitOff {G : Graph α β} {v a b : α} {e₀ : β} (he₀
 
 open Classical in
 /-- **A selector of `G`, relinked at the new edge, records the links of the split-off** (a step of
-`thm:pencil-lifted-open-ear-two-orbit`, `thm:pencil-lifted-open-ear-three` and
-`thm:pencil-lifted-open-ear-four`): if `ends` records the links of
-`G` and `e₀` links `u` and `w` in `G.splitOff v u w e₀` (`hl₀`), then `ends` with `e₀` sent to
-`(u, w)` records the links of `G.splitOff v u w e₀`. Its other links are links of `G` that avoid
-`v`. -/
+`thm:pencil-lifted-open-ear-two-orbit` and `thm:pencil-lifted-open-ear-three`): if `ends` records
+the links of `G` and `e₀` links `u` and `w` in `G.splitOff v u w e₀` (`hl₀`), then `ends` with `e₀`
+sent to `(u, w)` records the links of `G.splitOff v u w e₀`. Its other links are links of `G` that
+avoid `v`. -/
 theorem RecordsLinks.update_splitOff {G : Graph α β} {ends : β → α × α} (h : RecordsLinks G ends)
     {v u w : α} {e₀ : β} (hl₀ : (G.splitOff v u w e₀).IsLink e₀ u w) :
     RecordsLinks (G.splitOff v u w e₀) (Function.update ends e₀ (u, w)) := by
