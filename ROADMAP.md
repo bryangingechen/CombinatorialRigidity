@@ -1456,8 +1456,11 @@ dimension three are cases of those in every dimension. Slice 8 (the duplication 
 refuted, each priced) has landed: the three-body step's range costs nothing; of the seven leads
 three hold, one was already done, one holds in part and two do not; and stating the chain and cycle
 steps in dimension three as cases of those in every dimension would delete about 1,750 to 2,270
-lines of Lean. **Next:** 45b's slice 9, the node table of the three chapters. Detail →
-`notes/Phase45b.md` + `notes/Phase45-design.md`.
+lines of Lean. Slice 9 (the node table: every one of the three chapters' 262 environments with
+its counterpart in the other dimension, its users and a proposed fate) has landed, and the
+inventory with it: one merged order against the new chapter, and six questions for the PI, two of
+them the steps in dimension three told as cases. **Next:** 45b's close (slice 10), a stop with the
+PI. Detail → `notes/Phase45b.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 

@@ -694,6 +694,12 @@ saves nothing (checked against the Lean; finding 1).
 - **S16.** Three dead pins: `Graph.HasLiftedRank.of_closedEar` (`thm:pencil-lifted-closed-ear`) and
   the transport half of `lem:pencil-d-lift-realization` (blueprint-deps).
 
+From 45b's slice 9 (`notes/pencil-read/rebuild/slice9-node-table.md`; not yet seen by the PI). Its
+six questions are proposals for RESTRUCTURE's blueprint; Q1 and Q2 are S7 and S8 put as a policy.
+- **S17.** Dead pins across the three chapters: 27 environments carry 44 (of 437), nine have no
+  live pin, among them all five pins of `lem:pencil-d-condition-linear` and of
+  `lem:pencil-flat-split` (blueprint-deps). The table keeps three of the nine as exposition (its Q5).
+
 Phase 44 left two candidates on record, not this phase's findings: the `x0` in names and
 labels (D3 now covers the names) and the six duplications between `MainComponent/` and `Grade/`
 (`notes/pencil-scenes/simplify-ii.md`), which REBUILD's open should weigh. Slice 8 verified or
