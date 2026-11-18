@@ -1452,8 +1452,12 @@ corrections: the lemma that the deficiency stops changing moved to the deficienc
 landed, and package B with it. Slice 7 (the first of the read-only inventory: the two long
 sections of `pencil-d.tex` read whole, and the contraction told with points checked against its
 detail section) has landed. It found no error, and it found that the chain and cycle steps in
-dimension three are cases of those in every dimension. **Next:** 45b's slice 8, the duplication
-leads verified. Detail → `notes/Phase45b.md` + `notes/Phase45-design.md`.
+dimension three are cases of those in every dimension. Slice 8 (the duplication leads verified or
+refuted, each priced) has landed: the three-body step's range costs nothing; of the seven leads
+three hold, one was already done, one holds in part and two do not; and stating the chain and cycle
+steps in dimension three as cases of those in every dimension would delete about 1,750 to 2,270
+lines of Lean. **Next:** 45b's slice 9, the node table of the three chapters. Detail →
+`notes/Phase45b.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 

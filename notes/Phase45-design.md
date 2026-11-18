@@ -666,9 +666,13 @@ Each entry: what, where, how sure, and whether the PI has seen it. Reported at t
 From 45b's slice 7 (`notes/pencil-read/rebuild/slice7-short-long-contract.md`, findings 1, 2, 4, 5
 and 12; each not yet seen by the PI):
 - **S7.** The cycle, long-chain and four-body chain steps at `d = 3` are the `m = 1` cases of their
-  every-dimension forms, with the same hypotheses (compiled in scratch; the merge's cost is slice 8's).
+  every-dimension forms, with the same hypotheses (compiled; witness banked in
+  `notes/pencil-read/rebuild/`). Priced in slice 8: about 960 Lean lines net, 1270 if the helper
+  nodes' pins go too.
 - **S8.** The three-body chain step holds at `d = 3` by stars-three alone, as `κ ≤ 3` gives `d + κ ≤ 6`
-  (compiled in scratch). So its range could be `3 ≤ d ≤ 6`, and the pairing argument becomes a second proof.
+  (compiled; banked). So its range could be `3 ≤ d ≤ 6`, and the pairing argument becomes a second proof.
+  Priced in slice 8: ten Lean lines to widen the range in place; with S7, about 1750 to 2270 lines
+  go, as the shared `d = 3` factoring goes with both; what it loses is the formalized pairing proof.
 - **S9.** The perfect pairing paragraph of `sec:pencil-d-short` and the first sentences of parts (2) and (3)
   of `lem:pencil-d-two-stars` are used by no proof, and their two pins are dead (read).
 - **S10.** "The edges are distinct" in `lem:pencil-d-polygon-collapse` follows from the independence of
@@ -676,9 +680,25 @@ and 12; each not yet seen by the PI):
 - **S11.** The pin of `thm:pencil-lifted-contract-additive` asks connectivity and degree at least two
   beside two-edge-connectivity, which implies both at two or more bodies (read; the Lean change unchecked).
 
+From 45b's slice 8 (`notes/pencil-read/rebuild/slice8-s2-duplications.md`; each not yet seen by the
+PI). S2 itself: the range `4 ≤ d ≤ 6` costs nothing in the three lemmas, so a `d = 4` statement
+saves nothing (checked against the Lean; finding 1).
+- **S12.** `lem:pencil-d-planes-meet`'s equality is used only as `≤`; so stated, about 44 Lean lines
+  and the hypothesis `a ≠ b` go (compiled). Recommendation: keep the equality.
+- **S13.** Two `d = 3` flat corollaries are one-line cases of the every-dimension ones, about 15 lines
+  (compiled; lead 3).
+- **S14.** `Graph.hasLiftedRank_of_exists` is `Graph.hasLiftedRankGrade_of_exists` at `m = 1`, about 75
+  lines, the theorem moving after `Grade/Witness.lean` (compiled; lead 5).
+- **S15.** The `d = 3` collineation and scale-and-shift lemmas are the grade ones at `k = 2` and
+  `m = 1`, about 10 lines each (compiled).
+- **S16.** Three dead pins: `Graph.HasLiftedRank.of_closedEar` (`thm:pencil-lifted-closed-ear`) and
+  the transport half of `lem:pencil-d-lift-realization` (blueprint-deps).
+
 Phase 44 left two candidates on record, not this phase's findings: the `x0` in names and
 labels (D3 now covers the names) and the six duplications between `MainComponent/` and `Grade/`
-(`notes/pencil-scenes/simplify-ii.md`), which REBUILD's open should weigh.
+(`notes/pencil-scenes/simplify-ii.md`), which REBUILD's open should weigh. Slice 8 verified or
+refuted each of the seven leads there (its report's table): 1, 3 and 5 hold, 2 was done in Phase
+44, 4 holds in part, 6 and 7 do not.
 
 ## 7. Open questions, for the PI at slice 2's stop
 

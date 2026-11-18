@@ -9,7 +9,8 @@ whole. For the twins at `d = 3`: `sec:main-component-short` read whole; `sec:mai
 read at its theorem statements and the Lean statements only. Section 8 of the new chapter
 (`pencil-theorem.tex` 3047–3539) read whole. No chapter and no Lean file is changed.
 
-How sure, in each finding: **compiled** (a scratch Lean file checked with `lake lean`), **read and
+How sure, in each finding: **compiled** (a Lean file checked with `lake lean`; slice 8 banked both
+beside this report), **read and
 checked against the Lean statement** (the pinned declaration opened), **read** (the prose
 followed and the arithmetic redone, the Lean not opened), **unchecked**.
 
@@ -23,13 +24,15 @@ followed and the arithmetic redone, the Lean not opened), **unchecked**.
    hypotheses, from `Graph.HasLiftedRankGrade.of_cycle (m := 1)`, `.of_openEar (m := 1)` and
    `.of_openEar_four (n := 0)` through `Graph.hasLiftedRankGrade_one_iff`
    (`lem:pencil-d-lifted-rank-three`); the long chain's `5 ≤ k` is `screwDim 2 - 1 ≤ k` by `simp`
-   and `omega`. Scratch file `scratch/45b/Slice7Witness.lean` (gitignored, kept for slice 8):
-   `lake lean` gives 0 errors and one long-line style warning. No import cycle stands in the way:
-   `Grade/Short.lean`, `Grade/ShortThree.lean` and `Grade/Chain.lean` do not import
-   `MainComponent/Coverage.lean`, even transitively (an import walk over the source, not a build).
+   and `omega`. Witness `notes/pencil-read/rebuild/slice7-witness.lean` (banked by slice 8 from
+   this slice's scratch file): `lake lean` gives 0 errors and one long-line style warning. No
+   import cycle stands in the way: `Grade/Short.lean`, `Grade/ShortThree.lean` and
+   `Grade/Chain.lean` do not import `MainComponent/Coverage.lean`, even transitively (an import
+   walk over the source, not a build).
    This lead is not among the seven of `notes/pencil-scenes/simplify-ii.md`. What a merge costs in
-   the Lean is *unchecked* (the grade files import `MainComponent/Short.lean` and
-   `MainComponent/Chain.lean` for shared infrastructure, which stays).
+   the Lean was left to slice 8 (the grade files import `MainComponent/Short.lean` and
+   `MainComponent/Chain.lean` for shared infrastructure, which stays); it is priced in
+   `slice8-s2-duplications.md`, findings 12 to 14.
 
 2. **The three-body step holds at `d = 3` by the every-dimension argument, with `lem:pencil-d-stars-three`
    alone** (`thm:pencil-d-open-ear-three`, stated for `4 ≤ d ≤ 6`). **Compiled.** At `d = 3` two
@@ -38,7 +41,8 @@ followed and the arithmetic redone, the Lean not opened), **unchecked**.
    on `r`, `lem:pencil-d-glued-ends` and `lem:pencil-d-planes-meet` are not needed. In the Lean,
    `2 ≤ m` enters `exists_mvPolynomial_earDataGrade_starsCond_three` only in its first branch
    (`dim ρ ≤ 2`, where `2d − 1 ≥ 7` is used); its stars-three branch does not use it. Spike
-   `scratch/45b/Slice7ThreeAtOne.lean` (gitignored, kept): a copy of that branch without `2 ≤ m`,
+   `notes/pencil-read/rebuild/slice7-three-at-one.lean` (banked by slice 8): a copy of that branch
+   without `2 ≤ m`,
    then the proof of `Graph.HasLiftedRankGrade.of_openEar_three` at `m = 1` with the polynomials
    `Pq = 1` and `Rz = 1` and `κ ≤ 3` for `hρκ`. It derives the exact statement of
    `Graph.HasLiftedRank.of_openEar_three`. `lake lean`: 0 errors, 0 warnings. So the step could
