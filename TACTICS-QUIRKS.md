@@ -2732,7 +2732,7 @@ goal text contains `.rank` / `mulVec` on anything other than a bare hypothesis v
 type's `Fintype` belongs in the signature.
 
 **Same shape, a different instance (Phase 39 PENCIL, W5-L7b):** a design-doc-pinned signature for
-`hasNondegPencilRealization_of_independent_pencilRow_target` (`WitnessGeneral.lean`, both deleted
+`hasGenericPencilRealization_of_independent_pencilRow_target` (`WitnessGeneral.lean`, both deleted
 by `40-simplify` task 10i, `1e7d78a9`) used `[Nonempty α]` only, but its
 hypothesis `hEsc`'s own *type* — not the proof — reads `pencilRow hubSel G.endsOf q i`, and
 `Graph.endsOf` (`Induction/Operations.lean`) takes `[Inhabited α]` (for its off-`E(G)` junk value).
@@ -4461,7 +4461,7 @@ positive distinct from the ordinary `classical`-shadowing shape (a binder thread
 callees that each take their own `[DecidableEq β]`, with no `classical` in the proof); Phase
 40-cleanup task 2 repeated that reading at seven pencil-tree sites. Both readings are superseded
 by the linter's type-only check. That round's follow-up applied rule 1 at the one unpinned site
-(`pencilClaims_of_splitOff_of_habitat`, since deleted with `Escape.lean`) and rule 3 at the six
+(`pencilPair_of_splitOff_of_habitat`, since deleted with `Escape.lean`) and rule 3 at the six
 pinned-or-headline sites, recording them as `40-simplify` candidates. Round 4 removed all six at
 the PI's Stop-2 sanction, by `a2`'s drops and `1a`'s retirements (the last in 10r, `654bae8a`), so
 the pencil tree carries no suppression now.

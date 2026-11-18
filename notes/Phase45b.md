@@ -99,6 +99,11 @@ to run 45b.
 
 - **Slice 1c: same follow / history split.** Five substring substitutions on eight `.lean` files, the three pencil chapters, `formalization.yaml`, the live `.md` surfaces and `notes/FRICTION.md`; two lines re-wrapped; checked by whitespace-free comparison. File names and labels unchanged (slice 2).
 
+- **Renames: a deleted declaration keeps its old name (coordinator, after 1c).** A doc's mention
+  of a declaration deleted before 45b (ten names, in `notes/FRICTION.md`, `TACTICS-QUIRKS.md`,
+  `TACTICS-GOLF.md`, `DESIGN.md`, ROADMAP §39) is history and was restored to the name it had.
+  Slice 2's labels follow the same rule: a label that no longer exists is not renamed in prose.
+
 - **Slice 1b: same follow / history split as 1a.** Eight substring substitutions, no other edit;
   lines past 100 columns re-wrapped with whitespace only (checked by comparing old and new files
   with all whitespace removed). ROADMAP outside §45 followed; §45's "becomes" sentence keeps the old name.

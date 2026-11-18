@@ -325,6 +325,17 @@ sentence around it. (5) The two closing cold reads, one Opus and one Mythos, ind
 the same one step as not reconstructible (the chain with two interior bodies, `close.md` M1): the
 sketch had dropped the source's argument, and the source and its Lean statement had no gap.
 
+**GROUNDWORK (Phase 45b) row, 2026-11-18.** (1) Slices 1a–1c (`e25084f0`, `376ef4f6`,
+`262027eb`, Sonnet renames, all gates green and each a pure substitution by the coordinator's
+whitespace-free comparison): the coordinator's scope-pin said the live reference docs follow the
+rename, and the substitution duly rewrote eleven mentions of since-deleted declarations in
+`notes/FRICTION.md`, `TACTICS-QUIRKS.md`, `TACTICS-GOLF.md`, `DESIGN.md` and `ROADMAP.md` under
+names they never had, which `git log -S` cannot find. The 1c builder flagged it; the coordinator
+checked every renamed mention in the docs against the declaration heads (ten names with no
+declaration, all deleted, all from 1c's stems) and restored them. A rename's scope-pin for prose is
+"mentions of declarations that exist at HEAD", and the check is each renamed name against the
+declaration heads, not the absence of the old stem (F19, F45).
+
 ## Findings
 
 (Distill recurring lessons here — one entry per lesson, rows cite it.

@@ -1183,7 +1183,7 @@ biconditional `exists_extensor_two_pencils_iff` (W1–W2); the minimality-free r
 Theorem 4.9's template with the loop, base and cut-edge arms, the cut arm by a projective
 repositioning (W3); the in-stratum genericity device, the conditioned-pair motive `PencilClaims`
 (bare; adjacent-distinct under simplicity; generic under simplicity plus
-nondegeneracy-feasibility) and its assembly `pencilClaims_of_arms` carrying two kernels
+nondegeneracy-feasibility) and its assembly `pencilPair_of_arms` carrying two kernels
 (W5; it still takes the two, as its contraction and split hypotheses; `40-simplify` task 10g,
 `f8c6b0d4`, restated it over every nonempty multigraph); the girth /
 degree-two-chain normal form and item 6's deficiency laws (the vertex 2-cut law and the gluing
