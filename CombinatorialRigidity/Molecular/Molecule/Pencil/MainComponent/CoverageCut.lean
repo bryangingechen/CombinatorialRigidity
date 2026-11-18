@@ -17,37 +17,38 @@ and the two cases of the structural coverage at a graph that is not 2-connected
 Both rest on one fact (`Graph.Connected.induce_of_gate`): in a connected graph, a set of bodies
 whose only body with a neighbour outside it is `g` induces a connected graph. So a set `W` of that
 form satisfies the standing hypotheses when `g` has degree at least two in `G[W]`, as every other
-body of `W` keeps all its neighbours (`Graph.IsX0Graph.induce_of_gate`). For a chain
-`a − x 0 − ⋯ − x (k − 1) − b` on `V₁` of a graph with `G − v` connected for every body `v`, the set
-`V₁` has that form in `G − x 0`, with `b` as `g`, and the ends keep degree at least two in `G[V₁]`,
-as they have degree at least three in `G` and lose one neighbour each. Splitting off a body whose
-links are one to each of two distinct bodies that are not adjacent keeps the standing hypotheses
-(`Graph.IsX0Graph.splitOff`). At an open ear with two to four interior bodies this gives them at
-the graph with `x 1` suppressed, which the ear steps at a usable chain assume
-(`lem:pencil-x0-chain-reduces`).
+body of `W` keeps all its neighbours (`Graph.SimpleConnectedTwoLeDegree.induce_of_gate`). For a
+chain `a − x 0 − ⋯ − x (k − 1) − b` on `V₁` of a graph with `G − v` connected for every body `v`,
+the set `V₁` has that form in `G − x 0`, with `b` as `g`, and the ends keep degree at least two in
+`G[V₁]`, as they have degree at least three in `G` and lose one neighbour each. Splitting off a body
+whose links are one to each of two distinct bodies that are not adjacent keeps the standing
+hypotheses (`Graph.SimpleConnectedTwoLeDegree.splitOff`). At an open ear with two to four interior
+bodies this gives them at the graph with `x 1` suppressed, which the ear steps at a usable chain
+assume (`lem:pencil-x0-chain-reduces`).
 
 A graph that is not 2-edge-connected has a nonempty proper set of bodies left by exactly one link.
 That link is a chain of bridges with no path body between the two sides. It grows through bodies of
 degree two at its ends until both ends have degree at least three, and then each side is smaller
-than `G` (the clause `Graph.X0Reduces.bridgePath`). A 2-edge-connected graph with a cut vertex `v`
+than `G` (the clause `Graph.StepApplies.bridgePath`). A 2-edge-connected graph with a cut vertex `v`
 has two sides that meet in `v`. The body `v` sends at least two links into each, and each is smaller
-than `G` (the clause `Graph.X0Reduces.cutVertex`).
+than `G` (the clause `Graph.StepApplies.cutVertex`).
 
 ## Main results
 
 * `Graph.Connected.induce_of_gate`: a step of `lem:pencil-x0-chain-standing` and
   `lem:pencil-x0-cut-reduces`, a set whose only body with a neighbour outside it is `g` induces a
   connected graph.
-* `Graph.IsChain.isX0Graph_induce`: `lem:pencil-x0-chain-standing`(1), if `G` satisfies the standing
-  hypotheses and `G − v` is connected for every body `v`, then `G[V₁]` satisfies them for every
-  chain on `V₁`.
-* `Graph.IsX0Graph.splitOff`: `lem:pencil-x0-chain-standing`(2), splitting off a body whose links
-  are one to each of two distinct bodies that are not adjacent keeps the standing hypotheses.
-* `Graph.IsX0Graph.x0Reduces_of_not_twoEdgeConnected`: `lem:pencil-x0-cut-reduces`(1), a graph
-  satisfying the standing hypotheses that is not 2-edge-connected reduces to the graphs smaller than
-  it.
-* `Graph.IsX0Graph.x0Reduces_of_not_connected`: `lem:pencil-x0-cut-reduces`(2), so does a
-  2-edge-connected one with `G − v` disconnected for some body `v`.
+* `Graph.IsChain.simpleConnectedTwoLeDegree_induce`: `lem:pencil-x0-chain-standing`(1), if `G`
+  satisfies the standing hypotheses and `G − v` is connected for every body `v`, then `G[V₁]`
+  satisfies them for every chain on `V₁`.
+* `Graph.SimpleConnectedTwoLeDegree.splitOff`: `lem:pencil-x0-chain-standing`(2), splitting off a
+  body whose links are one to each of two distinct bodies that are not adjacent keeps the standing
+  hypotheses.
+* `Graph.SimpleConnectedTwoLeDegree.stepApplies_of_not_twoEdgeConnected`:
+  `lem:pencil-x0-cut-reduces`(1), a graph satisfying the standing hypotheses that is not
+  2-edge-connected reduces to the graphs smaller than it.
+* `Graph.SimpleConnectedTwoLeDegree.stepApplies_of_not_connected`: `lem:pencil-x0-cut-reduces`(2),
+  so does a 2-edge-connected one with `G − v` disconnected for some body `v`.
 -/
 
 @[expose] public section
@@ -120,10 +121,11 @@ of `lem:pencil-x0-cut-reduces`): let `G` satisfy the standing hypotheses, and le
 the only body of `W` with a neighbour outside `W`. If `g` has degree at least two in `G[W]`, then
 `G[W]` satisfies the standing hypotheses: it is connected (`Graph.Connected.induce_of_gate`), and
 every other body of `W` keeps all its neighbours. -/
-theorem _root_.Graph.IsX0Graph.induce_of_gate [Finite α] {G : Graph α β} (hG : G.IsX0Graph)
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.induce_of_gate [Finite α] {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree)
     {W : Set α} (hW : W ⊆ V(G)) {g : α} (hg : g ∈ W)
     (hgate : ∀ y z, G.Adj y z → y ∈ W → z ∉ W → y = g)
-    (hdeg : 2 ≤ (G.induce W).degree g) : (G.induce W).IsX0Graph := by
+    (hdeg : 2 ≤ (G.induce W).degree g) : (G.induce W).SimpleConnectedTwoLeDegree := by
   have := hG.simple
   refine ⟨inferInstance, hG.connected.induce_of_gate hW hg hgate, fun y hy => ?_⟩
   by_cases hyg : y = g
@@ -140,10 +142,11 @@ satisfies them for every chain `a − x 0 − ⋯ − x (k − 1) − b` on `V�
 other than `b` has a neighbour outside `V₁`, so `G[V₁]` is connected
 (`Graph.Connected.induce_of_gate`). The ends lose one neighbour each and keep degree at least two,
 as they have degree at least three in `G`, and every other body of `V₁` keeps all its neighbours. -/
-theorem _root_.Graph.IsChain.isX0Graph_induce [Finite α] {G : Graph α β}
-    (hG : G.IsX0Graph) (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected) {V₁ : Set α}
+theorem _root_.Graph.IsChain.simpleConnectedTwoLeDegree_induce [Finite α] {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected)
+      {V₁ : Set α}
     {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} (hC : G.IsChain V₁ x a b e) :
-    (G.induce V₁).IsX0Graph := by
+    (G.induce V₁).SimpleConnectedTwoLeDegree := by
   have := hG.simple
   have h := hC.toIsOpenEar
   have hk := hC.one_le
@@ -200,10 +203,11 @@ old one, as `u` and `w` are not adjacent; `u` and `w` each exchange the link to 
 link, and every other body keeps its neighbours. A set of bodies left by no link of the
 splitting-off contains both or neither of `u` and `w`, and then, with `v` added in the first case,
 it is left by no link of `G`. -/
-theorem _root_.Graph.IsX0Graph.splitOff [Finite α] {G : Graph α β} (hG : G.IsX0Graph) {v u w : α}
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.splitOff [Finite α] {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) {v u w : α}
     {e₁ e₂ : β} (h₁ : G.IsLink e₁ v u) (h₂ : G.IsLink e₂ v w)
     (honly : ∀ f y, G.IsLink f v y → f = e₁ ∨ f = e₂) (huw : u ≠ w) (hnadj : ¬ G.Adj u w) :
-    (G.splitOff v u w e₁).IsX0Graph := by
+    (G.splitOff v u w e₁).SimpleConnectedTwoLeDegree := by
   have hloop := hG.simple.toLoopless
   have hvu : v ≠ u := fun h => hloop.not_isLoopAt e₁ v (h ▸ h₁)
   have hvw : v ≠ w := fun h => hloop.not_isLoopAt e₂ v (h ▸ h₂)
@@ -345,13 +349,13 @@ theorem _root_.Graph.IsX0Graph.splitOff [Finite α] {G : Graph α β} (hG : G.Is
       exact hdG
 
 /-- The standing hypotheses at `G` with `x 1` suppressed, for an open ear with at least three
-interior bodies (a step of `lem:pencil-x0-chain-reduces`, for `Graph.X0Reduces.openEarFour` and
+interior bodies (a step of `lem:pencil-x0-chain-reduces`, for `Graph.StepApplies.openEarFour` and
 `openEarThree`, the cases `n = 1` and `n = 0`): `x 0` and `x 2` are not adjacent, as the only links
 at `x 0` are `e 0`, to `a`, and `e 1`, to `x 1`. -/
-theorem _root_.Graph.IsOpenEar.isX0Graph_splitOff_succ [Finite α] {G : Graph α β}
-    (hG : G.IsX0Graph) {V₁ : Set α} {n : ℕ} {x : Fin (n + 3) → α} {a b : α}
+theorem _root_.Graph.IsOpenEar.simpleConnectedTwoLeDegree_splitOff_succ [Finite α] {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {n : ℕ} {x : Fin (n + 3) → α} {a b : α}
     {e : Fin (n + 4) → β} (hear : G.IsOpenEar V₁ x a b e) :
-    (G.splitOff (x 1) (x 0) (x 2) (e 1)).IsX0Graph := by
+    (G.splitOff (x 1) (x 0) (x 2) (e 1)).SimpleConnectedTwoLeDegree := by
   have l0 : G.IsLink (e 0) a (x 0) := hear.isLink 0
   have l1 : G.IsLink (e 1) (x 0) (x 1) := hear.isLink 1
   have l2 : G.IsLink (e 2) (x 1) (x 2) := hear.isLink 2
@@ -365,29 +369,33 @@ theorem _root_.Graph.IsOpenEar.isX0Graph_splitOff_succ [Finite α] {G : Graph α
       (by simp [Fin.ext_iff, Nat.mod_eq_of_lt (show 2 < n + 3 by omega)])
 
 /-- The standing hypotheses at `G` with `x 1` suppressed, for an open ear with four interior bodies
-(a step of `lem:pencil-x0-chain-reduces`, for `Graph.X0Reduces.openEarFour`): the case `n = 1` of
-`Graph.IsOpenEar.isX0Graph_splitOff_succ`. -/
-theorem _root_.Graph.IsOpenEar.isX0Graph_splitOff_four [Finite α] {G : Graph α β} (hG : G.IsX0Graph)
+(a step of `lem:pencil-x0-chain-reduces`, for `Graph.StepApplies.openEarFour`): the case `n = 1` of
+`Graph.IsOpenEar.simpleConnectedTwoLeDegree_splitOff_succ`. -/
+theorem _root_.Graph.IsOpenEar.simpleConnectedTwoLeDegree_splitOff_four [Finite α] {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree)
     {V₁ : Set α} {x : Fin 4 → α} {a b : α} {e : Fin 5 → β}
-    (hear : G.IsOpenEar V₁ x a b e) : (G.splitOff (x 1) (x 0) (x 2) (e 1)).IsX0Graph :=
-  hear.isX0Graph_splitOff_succ (n := 1) hG
+    (hear : G.IsOpenEar V₁ x a b e) :
+      (G.splitOff (x 1) (x 0) (x 2) (e 1)).SimpleConnectedTwoLeDegree :=
+  hear.simpleConnectedTwoLeDegree_splitOff_succ (n := 1) hG
 
 /-- The standing hypotheses at `G` with `x 1` suppressed, for an open ear with three interior bodies
-(a step of `lem:pencil-x0-chain-reduces`, for `Graph.X0Reduces.openEarThree`): the case `n = 0` of
-`Graph.IsOpenEar.isX0Graph_splitOff_succ`. -/
-theorem _root_.Graph.IsOpenEar.isX0Graph_splitOff_three [Finite α] {G : Graph α β}
-    (hG : G.IsX0Graph)
+(a step of `lem:pencil-x0-chain-reduces`, for `Graph.StepApplies.openEarThree`): the case `n = 0` of
+`Graph.IsOpenEar.simpleConnectedTwoLeDegree_splitOff_succ`. -/
+theorem _root_.Graph.IsOpenEar.simpleConnectedTwoLeDegree_splitOff_three [Finite α] {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree)
     {V₁ : Set α} {x : Fin 3 → α} {a b : α} {e : Fin 4 → β}
-    (hear : G.IsOpenEar V₁ x a b e) : (G.splitOff (x 1) (x 0) (x 2) (e 1)).IsX0Graph :=
-  hear.isX0Graph_splitOff_succ (n := 0) hG
+    (hear : G.IsOpenEar V₁ x a b e) :
+      (G.splitOff (x 1) (x 0) (x 2) (e 1)).SimpleConnectedTwoLeDegree :=
+  hear.simpleConnectedTwoLeDegree_splitOff_succ (n := 0) hG
 
 /-- The standing hypotheses at `G` with `x 1` suppressed, for an open ear with two interior bodies
-(a step of `lem:pencil-x0-chain-reduces`, for `Graph.X0Reduces.openEarTwoSplitOff`): `x 0` and `b`
+(a step of `lem:pencil-x0-chain-reduces`, for `Graph.StepApplies.openEarTwoSplitOff`): `x 0` and `b`
 are not adjacent, as the only links at `x 0` are `e 0`, to `a ≠ b`, and `e 1`, to `x 1`. -/
-theorem _root_.Graph.IsOpenEar.isX0Graph_splitOff_orbit [Finite α] {G : Graph α β}
-    (hG : G.IsX0Graph)
+theorem _root_.Graph.IsOpenEar.simpleConnectedTwoLeDegree_splitOff_orbit [Finite α] {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree)
     {V₁ : Set α} {x : Fin 2 → α} {a b : α} {e : Fin 3 → β}
-    (hear : G.IsOpenEar V₁ x a b e) : (G.splitOff (x 1) (x 0) b (e 1)).IsX0Graph := by
+    (hear : G.IsOpenEar V₁ x a b e) : (G.splitOff (x 1) (x 0) b (e 1)).SimpleConnectedTwoLeDegree :=
+      by
   have l0 : G.IsLink (e 0) a (x 0) := hear.isLink 0
   have l1 : G.IsLink (e 1) (x 0) (x 1) := hear.isLink 1
   have l2 : G.IsLink (e 2) (x 1) b := hear.isLink 2
@@ -426,11 +434,12 @@ private theorem bridge_gate_left {G : Graph α β} {V₁ V₂ : Set α} {k : ℕ
 /-- The side `V₁` of a chain of bridges from `a ∈ V₁` to `b ∈ V₂` is smaller than `G` when `a` has
 degree at least three: `G[V₁]` satisfies the standing hypotheses, as `a` is its only body with a
 neighbour outside it and loses only the next body on the path, and it lacks `b`. -/
-private theorem x0Below_induce_bridge_left [Finite α] {G : Graph α β} (hG : G.IsX0Graph)
+private theorem fewerBodies_induce_bridge_left [Finite α] {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree)
     {V₁ V₂ : Set α} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
     (h : G.IsOpenEar (V₁ ∪ V₂) x a b e) (hd : Disjoint V₁ V₂) (ha : a ∈ V₁) (hb : b ∈ V₂)
     (hs : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → (u ∈ V₁ ∧ w ∈ V₁) ∨ (u ∈ V₂ ∧ w ∈ V₂))
-    (ha3 : 3 ≤ G.degree a) : G.X0Below (G.induce V₁) := by
+    (ha3 : 3 ≤ G.degree a) : G.FewerBodies (G.induce V₁) := by
   have := hG.simple
   have hVG : V₁ ∪ V₂ ⊆ V(G) := h.cover ▸ Set.subset_union_left
   have hV₁ : V₁ ⊆ V(G) := Set.subset_union_left.trans hVG
@@ -509,11 +518,11 @@ private theorem bridge_cons [Finite β] {G : Graph α β} [G.Simple] {V₁ V₂ 
 /-- **The maximal chain of bridges**, returning its data (a step of `lem:pencil-x0-cut-reduces`(1)):
 if `G` satisfies the standing hypotheses and has a chain of bridges from `a ∈ V₁` to `b ∈ V₂`, given
 as an open ear on `V₁ ∪ V₂` every other link of which lies inside `V₁` or inside `V₂`, then `G` has
-a maximal one, with both sides smaller than `G` (the fields of `Graph.X0Reduces.bridgePath`). By
+a maximal one, with both sides smaller than `G` (the fields of `Graph.StepApplies.bridgePath`). By
 strong induction on `|V₁| + |V₂|`: an end of degree two extends the chain into its side, and once
 both ends have degree at least three, both sides are smaller than `G`. -/
 theorem exists_bridgePath_of_bridgeEar [Finite α] [Finite β] {G : Graph α β}
-    (hG : G.IsX0Graph) :
+    (hG : G.SimpleConnectedTwoLeDegree) :
     ∀ (n : ℕ) {V₁ V₂ : Set α} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β},
     V₁.ncard + V₂.ncard = n → G.IsOpenEar (V₁ ∪ V₂) x a b e → Disjoint V₁ V₂ → a ∈ V₁ →
     b ∈ V₂ →
@@ -524,7 +533,7 @@ theorem exists_bridgePath_of_bridgeEar [Finite α] [Finite β] {G : Graph α β}
         (∀ i : Fin (k + 1),
           G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ)) ∧
         (∀ f u v, G.IsLink f u v → (∀ i, f ≠ e i) → (u ∈ V₁ ∧ v ∈ V₁) ∨ (u ∈ V₂ ∧ v ∈ V₂)) ∧
-        G.X0Below (G.induce V₁) ∧ G.X0Below (G.induce V₂) := by
+        G.FewerBodies (G.induce V₁) ∧ G.FewerBodies (G.induce V₂) := by
   have := hG.simple
   intro n
   induction n using Nat.strong_induction_on with
@@ -536,8 +545,8 @@ theorem exists_bridgePath_of_bridgeEar [Finite α] [Finite β] {G : Graph α β}
   · by_cases hb3 : 3 ≤ G.degree b
     · refine ⟨V₁, V₂, k, x, a, b, e, ?_, hd, fun i hi => h.notMem i (Or.inl hi),
         fun i hi => h.notMem i (Or.inr hi), h.inj, ha, hb, h.isLink, hs,
-        x0Below_induce_bridge_left hG h hd ha hb hs ha3,
-        x0Below_induce_bridge_left hG h' hd' hb ha hs' hb3⟩
+        fewerBodies_induce_bridge_left hG h hd ha hb hs ha3,
+        fewerBodies_induce_bridge_left hG h' hd' hb ha hs' hb3⟩
       rw [h.cover]
       ext y
       simp only [Set.mem_union]
@@ -559,14 +568,15 @@ each smaller than `G`. As `G` is connected, some nonempty proper set `V'` of bod
 exactly one link `e₀`, from `u ∈ V'` to `v ∉ V'`. That link is a chain of bridges with no path body
 between the sides `V'` and `V(G) \ V'`, and it grows into a maximal one
 (`exists_bridgePath_of_bridgeEar`). -/
-theorem _root_.Graph.IsX0Graph.exists_bridgePath_of_not_twoEdgeConnected [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) (htec : ¬ G.TwoEdgeConnected) :
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_bridgePath_of_not_twoEdgeConnected [Finite α]
+    [Finite β]
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (htec : ¬ G.TwoEdgeConnected) :
     ∃ (V₁ V₂ : Set α) (k : ℕ) (x : Fin k → α) (a b : α) (e : Fin (k + 1) → β),
       V(G) = V₁ ∪ Set.range x ∪ V₂ ∧ Disjoint V₁ V₂ ∧ (∀ i, x i ∉ V₁) ∧ (∀ i, x i ∉ V₂) ∧
       Function.Injective x ∧ a ∈ V₁ ∧ b ∈ V₂ ∧
       (∀ i : Fin (k + 1), G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ)) ∧
       (∀ f u v, G.IsLink f u v → (∀ i, f ≠ e i) → (u ∈ V₁ ∧ v ∈ V₁) ∨ (u ∈ V₂ ∧ v ∈ V₂)) ∧
-      G.X0Below (G.induce V₁) ∧ G.X0Below (G.induce V₂) := by
+      G.FewerBodies (G.induce V₁) ∧ G.FewerBodies (G.induce V₂) := by
   obtain ⟨V', hss, hne, hlt, -⟩ := Graph.exists_cut_sides_of_not_twoEdgeConnected htec
   obtain ⟨u, hu, v, hv, e₀, he₀⟩ :=
     (Graph.connected_iff_forall_exists_adj hG.connected.nonempty).mp hG.connected V' hss hne
@@ -593,11 +603,12 @@ theorem _root_.Graph.IsX0Graph.exists_bridgePath_of_not_twoEdgeConnected [Finite
 
 /-- **A graph that is not 2-edge-connected** (`lem:pencil-x0-cut-reduces`(1)): if `G` satisfies the
 standing hypotheses and is not 2-edge-connected, then `G` reduces to the graphs smaller than it, by
-the clause of a chain of bridges (`Graph.IsX0Graph.exists_bridgePath_of_not_twoEdgeConnected` has
-its data). -/
-theorem _root_.Graph.IsX0Graph.x0Reduces_of_not_twoEdgeConnected [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) (htec : ¬ G.TwoEdgeConnected) :
-    G.X0Reduces G.X0Below := by
+the clause of a chain of bridges
+(`Graph.SimpleConnectedTwoLeDegree.exists_bridgePath_of_not_twoEdgeConnected` has its data). -/
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_not_twoEdgeConnected [Finite α]
+    [Finite β]
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (htec : ¬ G.TwoEdgeConnected) :
+    G.StepApplies G.FewerBodies := by
   obtain ⟨V₁, V₂, k, x, a, b, e, hcover, hdisj, hxV₁, hxV₂, hinj, ha, hb, hpath, hsep, h₁, h₂⟩ :=
     hG.exists_bridgePath_of_not_twoEdgeConnected htec
   exact .bridgePath hcover hdisj hxV₁ hxV₂ hinj ha hb hpath hsep h₁ h₂
@@ -606,19 +617,20 @@ theorem _root_.Graph.IsX0Graph.x0Reduces_of_not_twoEdgeConnected [Finite α] [Fi
 
 /-- **A cut vertex** (`lem:pencil-x0-cut-reduces`(2)): if `G` satisfies the standing hypotheses and
 is 2-edge-connected, and `G − v` is disconnected for a body `v`, then `G` has two sides smaller
-than it, the fields of the cut-vertex clause at `v` (`Graph.X0Reduces.cutVertex`). A nonempty
+than it, the fields of the cut-vertex clause at `v` (`Graph.StepApplies.cutVertex`). A nonempty
 set `X` of bodies of `G − v`, closed under adjacency there and not all of its bodies, gives the
 sides `X ∪ {v}` and `V(G) \ X`, which meet in `v`. The body `v` sends at least two links into
 each side, as `G` is 2-edge-connected, and every other body keeps all its neighbours. Each side is
-connected, as `v` is its only body with a neighbour outside it (`Graph.IsX0Graph.induce_of_gate`),
-and has fewer bodies than `G`. -/
-theorem _root_.Graph.IsX0Graph.exists_cutVertex_of_not_connected [Finite α] [Finite β]
+connected, as `v` is its only body with a neighbour outside it
+(`Graph.SimpleConnectedTwoLeDegree.induce_of_gate`), and has fewer bodies than `G`. -/
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_cutVertex_of_not_connected [Finite α]
+    [Finite β]
     {G : Graph α β}
-    (hG : G.IsX0Graph) (htec : G.TwoEdgeConnected) {v : α}
+    (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected) {v : α}
     (hdisc : ¬ (G.induce (V(G) \ {v})).Connected) :
     ∃ V₁ V₂ : Set α, V₁ ∪ V₂ = V(G) ∧ V₁ ∩ V₂ = {v} ∧
       (∀ e x y, G.IsLink e x y → (x ∈ V₁ ∧ y ∈ V₁) ∨ (x ∈ V₂ ∧ y ∈ V₂)) ∧
-      G.X0Below (G.induce V₁) ∧ G.X0Below (G.induce V₂) := by
+      G.FewerBodies (G.induce V₁) ∧ G.FewerBodies (G.induce V₂) := by
   have := hG.simple
   -- off `V(G)`, `G − v` is `G`, which is connected
   have hv : v ∈ V(G) := by
@@ -711,11 +723,12 @@ theorem _root_.Graph.IsX0Graph.exists_cutVertex_of_not_connected [Finite α] [Fi
 
 /-- **A cut vertex** (`lem:pencil-x0-cut-reduces`(2)): if `G` satisfies the standing hypotheses and
 is 2-edge-connected, and `G − v` is disconnected for a body `v`, then `G` reduces to the graphs
-smaller than it, by the cut-vertex clause at `v` (`Graph.X0Reduces.cutVertex`;
-`Graph.IsX0Graph.exists_cutVertex_of_not_connected` has its data). -/
-theorem _root_.Graph.IsX0Graph.x0Reduces_of_not_connected [Finite α] [Finite β] {G : Graph α β}
-    (hG : G.IsX0Graph) (htec : G.TwoEdgeConnected) {v : α}
-    (hdisc : ¬ (G.induce (V(G) \ {v})).Connected) : G.X0Reduces G.X0Below := by
+smaller than it, by the cut-vertex clause at `v` (`Graph.StepApplies.cutVertex`;
+`Graph.SimpleConnectedTwoLeDegree.exists_cutVertex_of_not_connected` has its data). -/
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_not_connected [Finite α] [Finite β]
+    {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected) {v : α}
+    (hdisc : ¬ (G.induce (V(G) \ {v})).Connected) : G.StepApplies G.FewerBodies := by
   obtain ⟨V₁, V₂, hcover, hoverlap, hsep, h₁, h₂⟩ := hG.exists_cutVertex_of_not_connected htec hdisc
   exact .cutVertex hcover hoverlap hsep h₁ h₂
 

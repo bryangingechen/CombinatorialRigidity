@@ -53,8 +53,8 @@ admissible. It cuts once at the last bridge and adds up along the path; a single
 
 ## Main definitions
 
-* `Graph.IsX0Graph`: the standing hypotheses (`def:pencil-x0-standing`): simple, connected, every
-  degree at least two.
+* `Graph.SimpleConnectedTwoLeDegree`: the standing hypotheses (`def:pencil-x0-standing`): simple,
+  connected, every degree at least two.
 * `Graph.liftingRestrict` and `restrictPoly`: a height restricted to a set of bodies, zero off it,
   and a polynomial in the heights read on the restriction (`lem:pencil-lifting-restrict`).
 * `pathVertex`: the sequence `a, x 0, …, x (k - 1), b` of the bodies of a path, by which the formal
@@ -62,8 +62,8 @@ admissible. It cuts once at the last bridge and adds up along the path; a single
 
 ## Main results
 
-* `Graph.IsX0Graph.three_le_ncard_closedNbhd`: `def:pencil-x0-standing`, every closed neighbourhood
-  of a graph satisfying the standing hypotheses has at least three members.
+* `Graph.SimpleConnectedTwoLeDegree.three_le_ncard_closedNbhd`: `def:pencil-x0-standing`, every
+  closed neighbourhood of a graph satisfying the standing hypotheses has at least three members.
 * `Graph.liftingRestrict_mem_liftingSpace`, `pencilConfigPoint_liftingRestrict` and
   `eval_restrictPoly`: `lem:pencil-lifting-restrict`.
 * `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_congr`: `lem:pencil-rank-congr`, the row
@@ -115,7 +115,7 @@ variable {K : Type*} [Field K] {α β : Type*}
 
 /-- **The standing hypotheses** (`def:pencil-x0-standing`) of the steps of the induction on the
 general configuration: `G` is simple and connected, and every body has degree at least two. -/
-structure _root_.Graph.IsX0Graph (G : Graph α β) : Prop where
+structure _root_.Graph.SimpleConnectedTwoLeDegree (G : Graph α β) : Prop where
   simple : G.Simple
   connected : G.Connected
   two_le_degree : ∀ v ∈ V(G), 2 ≤ G.degree v
@@ -123,8 +123,8 @@ structure _root_.Graph.IsX0Graph (G : Graph α β) : Prop where
 /-- **Every closed neighbourhood of a graph satisfying the standing hypotheses has at least three
 members** (`def:pencil-x0-standing`, its second sentence), by `Graph.three_le_ncard_closedNbhd`: in
 a simple graph a body has as many distinct neighbours as its degree. -/
-theorem _root_.Graph.IsX0Graph.three_le_ncard_closedNbhd [Finite α] {G : Graph α β}
-    (hG : G.IsX0Graph) : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard :=
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.three_le_ncard_closedNbhd [Finite α] {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard :=
   fun _ hv => Graph.three_le_ncard_closedNbhd hG.simple (hG.two_le_degree _ hv)
 
 /-! ## The rank reads only the bodies of the graph (`lem:pencil-rank-congr`) -/
@@ -350,7 +350,7 @@ polynomial nonzero somewhere on `L_G(q)`, and two such meet
 sum of theirs (`Graph.deficiency_add_le_of_cutVertex`) and `|V₁| + |V₂| = |V(G)| + 1`, so `(q, z)`
 is a witness for `Graph.hasLiftedRank_of_exists`. -/
 theorem _root_.Graph.HasLiftedRank.of_cutVertex [Infinite K] [Finite α] [Finite β] {G : Graph α β}
-    (hG : G.IsX0Graph) {V₁ V₂ : Set α} {v : α} (hcover : V₁ ∪ V₂ = V(G))
+    (hG : G.SimpleConnectedTwoLeDegree) {V₁ V₂ : Set α} {v : α} (hcover : V₁ ∪ V₂ = V(G))
     (hoverlap : V₁ ∩ V₂ = {v})
     (hsep : ∀ e x y, G.IsLink e x y → (x ∈ V₁ ∧ y ∈ V₁) ∨ (x ∈ V₂ ∧ y ∈ V₂))
     (h₁ : (G.induce V₁).HasLiftedRank K) (h₂ : (G.induce V₂).HasLiftedRank K) :
@@ -364,7 +364,7 @@ theorem _root_.Graph.HasLiftedRank.of_cutVertex [Infinite K] [Finite α] [Finite
   have hle₂ : G.induce V₂ ≤ G := Graph.induce_le hV₂
   obtain ⟨ends₁, P₁, hends₁, hP₁, hgood₁⟩ := h₁
   obtain ⟨ends₂, P₂, hends₂, hP₂, hgood₂⟩ := h₂
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMainPicture (K := K)
+  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hG.simple.toLoopless hG.three_le_ncard_closedNbhd
   set ends := G.endsOf with hendsdef
   have hends : Graph.RecordsLinks G ends := Graph.recordsLinks_endsOf G
@@ -1045,7 +1045,8 @@ body adds at least `5` and exactly `1` again
 `Graph.deficiency_induce_union_range_of_bridgePath`), and `6` to the body term. So the rank is at
 least the two sides' targets plus `5(k + 1)`, which is the target of `G`. -/
 theorem _root_.Graph.HasLiftedRank.of_bridgePath [Infinite K] [Finite α] [Finite β] {G : Graph α β}
-    (hG : G.IsX0Graph) {V₁ V₂ : Set α} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
+    (hG : G.SimpleConnectedTwoLeDegree) {V₁ V₂ : Set α} {k : ℕ} {x : Fin k → α} {a b : α}
+      {e : Fin (k + 1) → β}
     (hcover : V(G) = V₁ ∪ Set.range x ∪ V₂) (hdisj : Disjoint V₁ V₂)
     (hxV₁ : ∀ i, x i ∉ V₁) (hxV₂ : ∀ i, x i ∉ V₂) (hinj : Function.Injective x)
     (ha : a ∈ V₁) (hb : b ∈ V₂)
@@ -1073,7 +1074,7 @@ theorem _root_.Graph.HasLiftedRank.of_bridgePath [Infinite K] [Finite α] [Finit
     exact hxV₂ i
   obtain ⟨ends₁, P₁, hends₁, hP₁, hgood₁⟩ := h₁
   obtain ⟨ends₂, P₂, hends₂, hP₂, hgood₂⟩ := h₂
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMainPicture (K := K)
+  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hG.simple.toLoopless hG.three_le_ncard_closedNbhd
   set ends := G.endsOf with hendsdef
   have hends : Graph.RecordsLinks G ends := Graph.recordsLinks_endsOf G

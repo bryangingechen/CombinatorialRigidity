@@ -893,10 +893,10 @@ private theorem k23_deficiency_two : (K₂₃).deficiency 2 = 0 := by
     exact Graph.partitionDef_le_partitionDef_id k23_partitionDef_nonneg f
   · exact Graph.deficiency_nonneg _ 2 ⟨Sum.inl 0, by simp⟩
 
-/-- **`K_{2,3}` satisfies the standing hypotheses** (`Graph.IsX0Graph`, `def:pencil-x0-standing`):
-it is simple, connected as a `0`-dof-graph with a body (`Graph.connected_of_isKDof_zero`), and each
-body has degree three or two (`k23_degree`). -/
-private theorem k23_isX0Graph : (K₂₃).IsX0Graph where
+/-- **`K_{2,3}` satisfies the standing hypotheses** (`Graph.SimpleConnectedTwoLeDegree`,
+`def:pencil-x0-standing`): it is simple, connected as a `0`-dof-graph with a body
+(`Graph.connected_of_isKDof_zero`), and each body has degree three or two (`k23_degree`). -/
+private theorem k23_simpleConnectedTwoLeDegree : (K₂₃).SimpleConnectedTwoLeDegree where
   simple := ofSimpleGraph_simple _
   connected := Graph.connected_of_isKDof_zero (n := 2) (by decide) k23_deficiency_two
     ⟨Sum.inl 0, by simp⟩
@@ -912,16 +912,16 @@ private theorem k23_not_adj_of_degree_two {x₁ x₂ : Fin 2 ⊕ Fin 3} (h₁ : 
   simp at he
 
 /-- **`K_{2,3}` has a good ear** (`Graph.IsPencilGoodEar`, by
-`Graph.IsX0Graph.exists_goodEar_or_pendantTriangle`, `lem:pencil-d-good-ear`): it satisfies the
-standing hypotheses (`k23_isX0Graph`), it is two-edge-connected as a `0`-dof-graph
-(`Graph.twoEdgeConnected_of_isKDof_zero`), it has five bodies, its closed hub-neighbourhoods and
-triangles meet the conditions of a nondegeneracy-feasible graph
+`Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle`, `lem:pencil-d-good-ear`): it
+satisfies the standing hypotheses (`k23_simpleConnectedTwoLeDegree`), it is two-edge-connected as a
+`0`-dof-graph (`Graph.twoEdgeConnected_of_isKDof_zero`), it has five bodies, its closed
+hub-neighbourhoods and triangles meet the conditions of a nondegeneracy-feasible graph
 (`PencilNondegFeasible.hub_conditions`), and its own body set is planar-rigid
 (`k23_deficiency_two`). The other outcome, a pendant triangle, asks two adjacent bodies of degree
 two, which `K_{2,3}` lacks (`k23_not_adj_of_degree_two`). -/
 private theorem k23_exists_goodEar : ∃ W₀ x a b, (K₂₃).IsPencilGoodEar W₀ x a b := by
   obtain ⟨hF1, hF2⟩ := k23_pencilNondegFeasible.hub_conditions
-  rcases k23_isX0Graph.exists_goodEar_or_pendantTriangle
+  rcases k23_simpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle
     (Graph.twoEdgeConnected_of_isKDof_zero (n := 2) (by decide) k23_deficiency_two) (by simp)
     hF1 hF2 ⟨_, subset_rfl, by simp, by rw [Graph.induce_vertexSet]; exact k23_deficiency_two⟩ with
     ⟨x₁, x₂, c, h₁, h₂, h₁₂, -⟩ | h

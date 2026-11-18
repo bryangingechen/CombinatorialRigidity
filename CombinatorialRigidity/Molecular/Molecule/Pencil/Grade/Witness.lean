@@ -76,7 +76,7 @@ The rank never exceeds the target once every hinge is nonzero
 `Graph.bodyBarDim_add_one_eq_screwDim`). -/
 theorem _root_.Graph.hasLiftedRankGrade_of_exists [Finite α] [Finite β] {G : Graph α β}
     (hV : V(G).Nonempty) (ends : β → α × α) (hends : Graph.RecordsLinks G ends)
-    {q₀ : α × Fin 2 → K} (hq₀ : G.IsMainPicture q₀) {z₀ : α × Fin m → K}
+    {q₀ : α × Fin 2 → K} (hq₀ : G.IsMinLiftingPicture q₀) {z₀ : α × Fin m → K}
     (hz₀ : z₀ ∈ G.liftingSpaceGrade q₀ m)
     (hrank : screwDim (m + 1) * ((V(G).ncard : ℤ) - 1) - G.deficiency (m + 2) ≤
       (Module.finrank K (Submodule.span K

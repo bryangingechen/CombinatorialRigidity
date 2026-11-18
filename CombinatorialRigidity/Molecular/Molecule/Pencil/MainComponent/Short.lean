@@ -508,7 +508,7 @@ that span bound and off the main-picture polynomial of `G` then give `G` its tar
 step puts `v` back by the tetrahedron (`exists_insertion_four`), the three-body step by the case
 split on `ρ` (`exists_insertion_three`). -/
 theorem _root_.Graph.HasLiftedRank.of_openEar_splitOff [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {m : ℕ} (hm : 2 ≤ m)
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {m : ℕ} (hm : 2 ≤ m)
     {x : Fin (m + 1) → α} {a b : α} {e : Fin (m + 2) → β} (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
     (hab : a ≠ b)
@@ -558,7 +558,7 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_splitOff [Infinite K] [Finite α] 
     rcases hf.eq_and_eq_or_eq_and_eq hl₀ with ⟨-, h'⟩ | ⟨h', -⟩
     exacts [hvy h'.symm, hvV₁ (h' ▸ hp)]
   -- the main polynomial of `G`, the selectors, and the base data
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMainPicture (K := K)
+  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hG.simple.toLoopless hG.three_le_ncard_closedNbhd
   set ends := G.endsOf
   have hends : Graph.RecordsLinks G ends := Graph.recordsLinks_endsOf G
@@ -699,7 +699,7 @@ put back at the point of `exists_insertion_four` once the six joins of the point
 `x 3` and `b` span `Λ²K⁴`: a condition on the ear data that holds off the zero set of a polynomial
 nonzero at the ear datum whose four points are those of `linearIndependent_tetra_witness`. -/
 theorem _root_.Graph.HasLiftedRank.of_openEar_four [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {x : Fin 4 → α} {a b : α}
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 4 → α} {a b : α}
     {e : Fin 5 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
     (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
     (hpath : ∀ i : Fin 5,
@@ -846,7 +846,7 @@ and then `⟨c, y₁ ∧ y₃⟩ ≠ 0` is a further condition on the ear data, 
 of `⟨c, ·⟩` that holds at a pair of affine points (`exists_klein_liftPlane_affine_ne_zero`), under
 which a `W` containing both stars is `Λ²K⁴` (`eq_top_of_star_sup_star_le`). -/
 theorem _root_.Graph.HasLiftedRank.of_openEar_three [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {x : Fin 3 → α} {a b : α}
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 3 → α} {a b : α}
     {e : Fin 4 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
     (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
     (hpath : ∀ i : Fin 4,

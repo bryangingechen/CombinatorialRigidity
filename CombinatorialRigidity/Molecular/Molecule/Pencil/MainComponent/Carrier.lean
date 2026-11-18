@@ -25,10 +25,10 @@ neighbourhood lie in a plane (`lem:pencil-condition-linear`). In the language of
 `L(q)` is the space of heights of the liftings of `q`, for the incidence structure whose faces are
 the closed neighbourhoods, and the heights of one affine function at every body
 (`Graph.affineLifts`) are its trivial liftings (Whiteley 1996, §8.3). The main pictures are the
-admissible pictures at which `dim L(q)` is least (`Graph.IsMainPicture`). The general configuration
-of `G` attains when, off the zero set of a nonzero polynomial in the picture, the heights in `L(q)`
-at which the configuration has the deficiency rank contain a nonempty Zariski-open subset of `L(q)`
-(`Graph.HasLiftedRank`).
+admissible pictures at which `dim L(q)` is least (`Graph.IsMinLiftingPicture`). The general
+configuration of `G` attains when, off the zero set of a nonzero polynomial in the picture, the
+heights in `L(q)` at which the configuration has the deficiency rank contain a nonempty Zariski-open
+subset of `L(q)` (`Graph.HasLiftedRank`).
 
 The lifting system (`Graph.liftingMatrix`) is a matrix of polynomials in the picture, whose
 solutions pair a height in `L(q)` with the affine functions that it agrees with on the closed
@@ -55,7 +55,7 @@ that a step can meet them with the non-roots of another polynomial on the same f
 * `Graph.IsAdmissiblePicture`: the admissible pictures.
 * `Graph.liftingSpace`, `Graph.affineLiftMap` and `Graph.affineLifts`: the lifting space `L(q)` and
   the globally affine heights `Aff(q)`.
-* `Graph.IsMainPicture`: the main pictures.
+* `Graph.IsMinLiftingPicture`: the main pictures.
 * `pencilNormalOfPicture`: the plane normal at a body, the `cross₃` of the configuration points of
   three chosen bodies.
 * `Graph.HasLiftedRank`: the general configuration of `G` attains.
@@ -82,9 +82,9 @@ that a step can meet them with the non-roots of another polynomial on the same f
   (`lem:pencil-flag-genericity`).
 * `Graph.hasLiftedRank_of_exists`: one attaining configuration over a main picture makes the general
   configuration attain.
-* `Graph.exists_isMainPicture`, `Graph.IsMainPicture.exists_mvPolynomial` and
-  `Graph.exists_mvPolynomial_isMainPicture`: the main pictures exist and contain the non-roots of a
-  nonzero polynomial.
+* `Graph.exists_isMinLiftingPicture`, `Graph.IsMinLiftingPicture.exists_mvPolynomial` and
+  `Graph.exists_mvPolynomial_isMinLiftingPicture`: the main pictures exist and contain the non-roots
+  of a nonzero polynomial.
 -/
 
 @[expose] public section
@@ -227,7 +227,7 @@ configurations `(q, z)` with `z ∈ L(q)` form a vector bundle, whose closure is
 the pencil configuration space (`rem:pencil-x0-main-component`). `Graph.hasLiftedRank_of_exists`
 asks for its configuration over a main picture `q₀`, so that `dim L(q) ≥ dim L(q₀)` at every
 admissible picture `q`. -/
-def _root_.Graph.IsMainPicture (G : Graph α β) (q : α × Fin 2 → K) : Prop :=
+def _root_.Graph.IsMinLiftingPicture (G : Graph α β) (q : α × Fin 2 → K) : Prop :=
   G.IsAdmissiblePicture q ∧ ∀ q' : α × Fin 2 → K, G.IsAdmissiblePicture q' →
     Module.finrank K (G.liftingSpace q) ≤ Module.finrank K (G.liftingSpace q')
 
@@ -838,7 +838,8 @@ at `(q, ·)`. The rank never exceeds the target once every hinge is nonzero
 `lem:relative-deficiency-rank-bound`). -/
 theorem _root_.Graph.hasLiftedRank_of_exists [Finite α] [Finite β] {G : Graph α β}
     (hV : V(G).Nonempty) (ends : β → α × α) (hends : Graph.RecordsLinks G ends)
-    {q₀ : α × Fin 2 → K} (hq₀ : G.IsMainPicture q₀) {z₀ : α → K} (hz₀ : z₀ ∈ G.liftingSpace q₀)
+    {q₀ : α × Fin 2 → K} (hq₀ : G.IsMinLiftingPicture q₀) {z₀ : α → K}
+      (hz₀ : z₀ ∈ G.liftingSpace q₀)
     (hrank : screwDim 2 * ((V(G).ncard : ℤ) - 1) - G.deficiency 3 ≤
       (Module.finrank K (Submodule.span K
         (PanelHingeFramework.ofNormals (k := 2) G ends
@@ -965,9 +966,9 @@ theorem _root_.Graph.exists_isAdmissiblePicture [Infinite K] [Finite α] {G : Gr
 /-- **A main picture exists** (`lem:pencil-x0-main-picture-open`): admissible pictures exist
 (`Graph.exists_isAdmissiblePicture`), so the natural number `dim L(q)` attains its least value at
 some admissible `q`, which is then a main picture. -/
-theorem _root_.Graph.exists_isMainPicture [Infinite K] [Finite α] {G : Graph α β}
+theorem _root_.Graph.exists_isMinLiftingPicture [Infinite K] [Finite α] {G : Graph α β}
     (hloop : G.Loopless) (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard) :
-    ∃ q : α × Fin 2 → K, G.IsMainPicture q := by
+    ∃ q : α × Fin 2 → K, G.IsMinLiftingPicture q := by
   obtain ⟨q₀, hq₀⟩ := G.exists_isAdmissiblePicture (K := K) hloop h3
   set S : Set ℕ := (fun q => Module.finrank K (G.liftingSpace q)) ''
     {q : α × Fin 2 → K | G.IsAdmissiblePicture q} with hSdef
@@ -988,10 +989,10 @@ gives a polynomial `D`, nonzero at `q₀`, off whose zero set the kernel has dim
 dimension at `q₀`. Off the zero set of `Padm * D`, `q` is admissible with `dim L(q) ≤ dim L(q₀)`
 (`Graph.finrank_ker_liftingMatrix` at both), and as `dim L(q₀)` is least among admissible pictures,
 `q` is a main picture. -/
-theorem _root_.Graph.IsMainPicture.exists_mvPolynomial [Finite α] {G : Graph α β}
-    {q₀ : α × Fin 2 → K} (hq₀ : G.IsMainPicture q₀) :
+theorem _root_.Graph.IsMinLiftingPicture.exists_mvPolynomial [Finite α] {G : Graph α β}
+    {q₀ : α × Fin 2 → K} (hq₀ : G.IsMinLiftingPicture q₀) :
     ∃ P : MvPolynomial (α × Fin 2) K, MvPolynomial.eval q₀ P ≠ 0 ∧
-      ∀ q : α × Fin 2 → K, MvPolynomial.eval q P ≠ 0 → G.IsMainPicture q := by
+      ∀ q : α × Fin 2 → K, MvPolynomial.eval q P ≠ 0 → G.IsMinLiftingPicture q := by
   have : Fintype α := Fintype.ofFinite α
   obtain ⟨Padm, hPadm₀, hPadm⟩ := hq₀.1.exists_mvPolynomial
   obtain ⟨D, Z, hD₀, -, hDrank, -⟩ :=
@@ -1007,13 +1008,13 @@ theorem _root_.Graph.IsMainPicture.exists_mvPolynomial [Finite α] {G : Graph α
 
 /-- **The main pictures are nonempty and Zariski-open** (`lem:pencil-x0-main-picture-open`,
 `thm:pencil-x0-main-component`'s first claim): some nonzero polynomial in the picture coordinates
-has only main pictures as non-roots; `Graph.IsMainPicture.exists_mvPolynomial` at the main picture
-of `Graph.exists_isMainPicture`. -/
-theorem _root_.Graph.exists_mvPolynomial_isMainPicture [Infinite K] [Finite α] {G : Graph α β}
+has only main pictures as non-roots; `Graph.IsMinLiftingPicture.exists_mvPolynomial` at the main
+picture of `Graph.exists_isMinLiftingPicture`. -/
+theorem _root_.Graph.exists_mvPolynomial_isMinLiftingPicture [Infinite K] [Finite α] {G : Graph α β}
     (hloop : G.Loopless) (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard) :
     ∃ P : MvPolynomial (α × Fin 2) K, P ≠ 0 ∧
-      ∀ q : α × Fin 2 → K, MvPolynomial.eval q P ≠ 0 → G.IsMainPicture q := by
-  obtain ⟨q₀, hq₀⟩ := G.exists_isMainPicture (K := K) hloop h3
+      ∀ q : α × Fin 2 → K, MvPolynomial.eval q P ≠ 0 → G.IsMinLiftingPicture q := by
+  obtain ⟨q₀, hq₀⟩ := G.exists_isMinLiftingPicture (K := K) hloop h3
   obtain ⟨P, hP₀, hP⟩ := hq₀.exists_mvPolynomial
   exact ⟨P, fun h => hP₀ (by rw [h, map_zero]), hP⟩
 

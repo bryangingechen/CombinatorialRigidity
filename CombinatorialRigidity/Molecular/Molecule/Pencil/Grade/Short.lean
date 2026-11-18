@@ -569,7 +569,7 @@ in `G[V₁]`, in `⋀²` (not an arbitrary subspace, which fails at three interi
 `D = screwDim (m + 1)` for `6`. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base [Infinite K] [Finite α]
     [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {k : ℕ} (hk : 2 ≤ k)
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {k : ℕ} (hk : 2 ≤ k)
     {x : Fin (k + 1) → α} {a b : α} {e : Fin (k + 2) → β} (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
     (hab : a ≠ b)
@@ -632,7 +632,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base [Infinite K]
     rcases hf.eq_and_eq_or_eq_and_eq hl₀ with ⟨-, h'⟩ | ⟨h', -⟩
     exacts [hvy h'.symm, hvV₁ (h' ▸ hp)]
   -- the main polynomial of `G`, the selectors, and the base data
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMainPicture (K := K)
+  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hG.simple.toLoopless hG.three_le_ncard_closedNbhd
   set ends := G.endsOf
   have hends : Graph.RecordsLinks G ends := Graph.recordsLinks_endsOf G
@@ -800,7 +800,7 @@ bodies, given that the suppressed body `v` can be put back off a polynomial in t
 It is the corollary of `of_openEar_splitOff_of_base` at `Pq = 1`, `Rz = 1`, and cannot take three
 interior bodies, where `hins` fails (`notes/Phase42i.md`); that step goes through `_of_base`. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_openEar_splitOff [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {k : ℕ} (hk : 2 ≤ k)
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {k : ℕ} (hk : 2 ≤ k)
     {x : Fin (k + 1) → α} {a b : α} {e : Fin (k + 2) → β} (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
     (hab : a ≠ b)
@@ -1098,7 +1098,8 @@ discharged by `exists_mvPolynomial_starsFour`, moved to the ear data by
 `exists_mvPolynomial_earDataGrade_of_smul` (`starsCond_of_smul`), and
 `exists_insertion_earDataGrade`. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_openEar_four [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {n : ℕ} {x : Fin (n + 4) → α} {a b : α}
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {n : ℕ} {x : Fin (n + 4) → α}
+      {a b : α}
     {e : Fin (n + 5) → β} (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
     (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
     (hpath : ∀ i : Fin (n + 5),

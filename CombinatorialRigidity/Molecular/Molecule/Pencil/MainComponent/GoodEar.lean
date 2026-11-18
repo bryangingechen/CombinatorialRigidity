@@ -33,8 +33,9 @@ either, `W₀` is a pendant triangle, whose third body has degree at least four
 
 ## Main results
 
-* `Graph.IsX0Graph.exists_minimalRigid_ear_or_pendantTriangle`: `lem:pencil-rigid-good-ear`, the
-  minimal planar-rigid set with a body of degree two and hub neighbours, or a pendant triangle.
+* `Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle`:
+  `lem:pencil-rigid-good-ear`, the minimal planar-rigid set with a body of degree two and hub
+  neighbours, or a pendant triangle.
 * `Graph.exists_eq_triple_of_minimal`: `lem:pencil-rigid-good-ear`, its triangle step.
 * `Graph.closedEar_two_of_triangle`: `lem:pencil-rigid-good-ear`, a pendant triangle of a
   2-edge-connected graph on at least four bodies is a closed ear whose end has degree at least four.
@@ -246,8 +247,10 @@ every proper subset of at least two bodies has singleton value at least `1`, and
 has two links into the rest of `W₀`. Then `G` has a body `y ∈ W₀` of degree two whose neighbours
 `a ≠ b` in `W₀` are pencil hubs, with `W₀ \ {y}` of at least three bodies and singleton value at
 most `1`; or a pendant triangle with its common neighbour of degree at least four. -/
-theorem _root_.Graph.IsX0Graph.exists_minimalRigid_ear_or_pendantTriangle [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) (htec : G.TwoEdgeConnected) (h4 : 4 ≤ V(G).ncard)
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle
+    [Finite α] [Finite β]
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected)
+      (h4 : 4 ≤ V(G).ncard)
     (hF1 : ∀ v, (G.closedHubNbhd v).ncard ≤ 3)
     (hF2 : ∀ e₁ e₂ e₃ x y z, x ≠ y → y ≠ z → x ≠ z → G.IsLink e₁ x y → G.IsLink e₂ y z →
       G.IsLink e₃ z x → G.PencilHub y → G.PencilHub z → False)

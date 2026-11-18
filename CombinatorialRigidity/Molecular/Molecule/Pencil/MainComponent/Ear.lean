@@ -1195,7 +1195,8 @@ height the ear rank formula (`BodyHingeFramework.finrank_span_rigidityRows_ear_e
 `dim(ρ + Λ) ≥ n` (`card_le_finrank_of_linearIndependent_pointJoin`), gives the target
 (`Graph.hasLiftedRank_of_exists`). -/
 theorem _root_.Graph.HasLiftedRank.of_openEar_of_cert [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α}
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {k : ℕ} {x : Fin k → α}
+      {a b : α}
     {e : Fin (k + 1) → β} (hk : 2 ≤ k) (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
     (hab : a ≠ b)
@@ -1215,7 +1216,7 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_of_cert [Infinite K] [Finite α] [
   have : Inhabited α := ⟨a⟩
   have hle₁ : G.induce V₁ ≤ G := Graph.induce_le (hcover ▸ Set.subset_union_left)
   obtain ⟨ends₁, P₁, hends₁, hP₁, hgood₁⟩ := h₁
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMainPicture (K := K)
+  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hG.simple.toLoopless hG.three_le_ncard_closedNbhd
   set ends := G.endsOf
   have hends : Graph.RecordsLinks G ends := Graph.recordsLinks_endsOf G

@@ -15,7 +15,7 @@ lemmas on them that the structural coverage uses: if `G` satisfies the standing 
 `G − v` connected for every body `v` and some body of degree other than two, every body of degree
 two is an interior body of a chain (`lem:pencil-x0-chain-exists`); and a graph satisfying the
 standing hypotheses all of whose bodies have degree two is a cycle, and reduces by the cycle clause
-of `Graph.X0Reduces` (`lem:pencil-x0-cycle-reduces`). Both extend an open ear through a body of
+of `Graph.StepApplies` (`lem:pencil-x0-cycle-reduces`). Both extend an open ear through a body of
 degree two as far as possible along bodies of degree two (`Graph.IsOpenEar.exists_maximal`), by
 strong induction on `|V₁|`: while an end has degree two and is not adjacent to the other end, it
 moves into the interior and its other neighbour becomes the end (`Graph.IsOpenEar.exists_cons`, by
@@ -33,10 +33,11 @@ two (`lem:pencil-x0-sparse-count`) and the good ear of a rigid graph (`lem:penci
 ## Main results
 
 * `Graph.IsChain`: `def:pencil-x0-chain`, a chain.
-* `Graph.IsX0Graph.exists_isChain`: `lem:pencil-x0-chain-exists`, every body of degree two lies on a
-  chain.
-* `Graph.IsX0Graph.x0Reduces_of_forall_degree_eq_two`: `lem:pencil-x0-cycle-reduces`, a graph of
-  degree two everywhere is a cycle, and reduces to the graphs smaller than it.
+* `Graph.SimpleConnectedTwoLeDegree.exists_isChain`: `lem:pencil-x0-chain-exists`, every body of
+  degree two lies on a chain.
+* `Graph.SimpleConnectedTwoLeDegree.stepApplies_of_forall_degree_eq_two`:
+  `lem:pencil-x0-cycle-reduces`, a graph of degree two everywhere is a cycle, and reduces to the
+  graphs smaller than it.
 * `Graph.IsOpenEar.exists_maximal`: a step of both, the maximal ear.
 -/
 
@@ -97,7 +98,8 @@ at its ends, to an open ear whose interior bodies include its own and each of wh
 at least three or is adjacent to the other end. By strong induction on `|V₁|`, with
 `Graph.IsOpenEar.exists_cons` at an end of degree two not adjacent to the other end. -/
 theorem _root_.Graph.IsOpenEar.exists_maximal [Finite α] [Finite β] {G : Graph α β}
-    (hG : G.IsX0Graph) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
+    (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α}
+      {e : Fin (k + 1) → β}
     (h : G.IsOpenEar V₁ x a b e) :
     ∃ (V₂ : Set α) (m : ℕ) (y : Fin m → α) (c d : α) (f : Fin (m + 1) → β),
       G.IsOpenEar V₂ y c d f ∧ Set.range x ⊆ Set.range y ∧
@@ -142,7 +144,8 @@ structure _root_.Graph.IsChain (G : Graph α β) (V₁ : Set α) {k : ℕ} (x : 
   three_le_degree_right : 3 ≤ G.degree b
 
 /-- A body of degree two has two links, to distinct neighbours. -/
-theorem _root_.Graph.IsX0Graph.exists_isLink_pair {G : Graph α β} (hG : G.IsX0Graph) {v : α}
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_isLink_pair {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) {v : α}
     (hdeg : G.degree v = 2) :
     ∃ c₁ c₂ e₁ e₂, G.IsLink e₁ c₁ v ∧ G.IsLink e₂ v c₂ ∧ c₁ ≠ c₂ := by
   have := hG.simple
@@ -153,7 +156,8 @@ theorem _root_.Graph.IsX0Graph.exists_isLink_pair {G : Graph α β} (hG : G.IsX0
   exact ⟨c₁, c₂, e₁, e₂, he₁.symm, he₂, hne⟩
 
 /-- A body of degree two with distinct neighbours is a one-body open ear. -/
-theorem _root_.Graph.IsX0Graph.isOpenEar_one [Finite β] {G : Graph α β} (hG : G.IsX0Graph)
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.isOpenEar_one [Finite β] {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree)
     {x c₁ c₂ : α} {e₁ e₂ : β} (hx : G.degree x = 2) (h₁ : G.IsLink e₁ c₁ x)
     (h₂ : G.IsLink e₂ x c₂) (hne : c₁ ≠ c₂) :
     G.IsOpenEar (V(G) \ {x}) ![x] c₁ c₂ ![e₁, e₂] := by
@@ -200,7 +204,8 @@ theorem _root_.Graph.IsX0Graph.isOpenEar_one [Finite β] {G : Graph α β} (hG :
       · exact hf2 h
 
 /-- A body of degree two between two bodies of degree at least three is a one-body chain. -/
-theorem _root_.Graph.IsX0Graph.isChain_one [Finite β] {G : Graph α β} (hG : G.IsX0Graph)
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.isChain_one [Finite β] {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree)
     {x c₁ c₂ : α} {e₁ e₂ : β} (hx : G.degree x = 2) (h₁ : G.IsLink e₁ c₁ x)
     (h₂ : G.IsLink e₂ x c₂) (hne : c₁ ≠ c₂) (hc₁ : 3 ≤ G.degree c₁) (hc₂ : 3 ≤ G.degree c₂) :
     G.IsChain (V(G) \ {x}) ![x] c₁ c₂ ![e₁, e₂] :=
@@ -213,8 +218,8 @@ standing hypotheses, with `G − v` connected for every body `v` and some body o
 two. Then every body `v` of degree two is an interior body of a chain. The maximal ear through `v`
 (`Graph.IsOpenEar.exists_maximal`) has ends of degree at least three, since an end of degree two
 adjacent to the other end is excluded (`Graph.IsOpenEar.false_of_adj_of_degree_eq_two`). -/
-theorem _root_.Graph.IsX0Graph.exists_isChain [Finite α] [Finite β] {G : Graph α β}
-    (hG : G.IsX0Graph) (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected)
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_isChain [Finite α] [Finite β] {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected)
     (hhub : ∃ w ∈ V(G), G.degree w ≠ 2) {v : α} (hdeg : G.degree v = 2) :
     ∃ (V₁ : Set α) (k : ℕ) (x : Fin k → α) (a b : α) (e : Fin (k + 1) → β),
       G.IsChain V₁ x a b e ∧ v ∈ Set.range x := by
@@ -240,10 +245,11 @@ theorem _root_.Graph.IsX0Graph.exists_isChain [Finite α] [Finite β] {G : Graph
         (by have := hG.two_le_degree d (hV hy.right_mem); omega)
 
 /-- **A graph of degree two everywhere is a cycle**, the data (a step of
-`lem:pencil-x0-cycle-reduces`): the fields of its cycle clause (`Graph.X0Reduces.cycle`), the
+`lem:pencil-x0-cycle-reduces`): the fields of its cycle clause (`Graph.StepApplies.cycle`), the
 maximal ear through one body with its one non-path edge. -/
-theorem _root_.Graph.IsX0Graph.exists_cycle_of_forall_degree_eq_two [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) (h2 : ∀ v ∈ V(G), G.degree v = 2) :
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_cycle_of_forall_degree_eq_two [Finite α]
+    [Finite β]
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (h2 : ∀ v ∈ V(G), G.degree v = 2) :
     ∃ (k : ℕ) (x : Fin k → α) (a b : α) (e : Fin (k + 1) → β) (f : β),
       1 ≤ k ∧ V(G) = {a, b} ∪ Set.range x ∧ Function.Injective x ∧ (∀ i, x i ≠ a) ∧
       (∀ i, x i ≠ b) ∧ a ≠ b ∧ G.IsLink f a b ∧
@@ -317,12 +323,13 @@ theorem _root_.Graph.IsX0Graph.exists_cycle_of_forall_degree_eq_two [Finite α] 
 
 /-- **A graph of degree two everywhere is a cycle** (`lem:pencil-x0-cycle-reduces`): if `G`
 satisfies the standing hypotheses and every body has degree two, `G` reduces to the graphs smaller
-than it, by the cycle clause (`Graph.X0Reduces.cycle`). The maximal ear through one body
+than it, by the cycle clause (`Graph.StepApplies.cycle`). The maximal ear through one body
 (`Graph.IsOpenEar.exists_maximal`) has adjacent ends, as both have degree two, and the path with the
 edge of its ends is closed under adjacency, so it is all of `G`, as `G` is connected. -/
-theorem _root_.Graph.IsX0Graph.x0Reduces_of_forall_degree_eq_two [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) (h2 : ∀ v ∈ V(G), G.degree v = 2) :
-    G.X0Reduces G.X0Below := by
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_forall_degree_eq_two [Finite α]
+    [Finite β]
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (h2 : ∀ v ∈ V(G), G.degree v = 2) :
+    G.StepApplies G.FewerBodies := by
   obtain ⟨k, x, a, b, e, f, hk, hcover, hinj, hxa, hxb, hab, hf, hpath, honly⟩ :=
     hG.exists_cycle_of_forall_degree_eq_two h2
   exact .cycle hk hcover hinj hxa hxb hab hf hpath honly
@@ -330,15 +337,16 @@ theorem _root_.Graph.IsX0Graph.x0Reduces_of_forall_degree_eq_two [Finite α] [Fi
 /-! ## Counting bodies, degrees and edges -/
 
 /-- A graph satisfying the standing hypotheses has at least three bodies. -/
-theorem _root_.Graph.IsX0Graph.three_le_ncard_vertexSet [Finite α] {G : Graph α β}
-    (hG : G.IsX0Graph) :
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.three_le_ncard_vertexSet [Finite α] {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) :
     3 ≤ V(G).ncard := by
   obtain ⟨v, hv⟩ := hG.connected.nonempty
   exact (hG.three_le_ncard_closedNbhd v hv).trans
     (Set.ncard_le_ncard (Graph.closedNbhd_subset_vertexSet hv) (Set.toFinite _))
 
 /-- The identity partition's crossing edges are all of `E(G)`. -/
-theorem _root_.Graph.IsX0Graph.crossingEdges_id {G : Graph α β} (hG : G.IsX0Graph) :
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.crossingEdges_id {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) :
     G.crossingEdges id = E(G) := by
   ext e
   refine ⟨fun h => h.1, fun he => ?_⟩

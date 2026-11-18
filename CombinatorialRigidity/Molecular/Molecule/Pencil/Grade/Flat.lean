@@ -148,7 +148,7 @@ theorem _root_.Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le [Finite α] [
   have : Inhabited α := ⟨hV.some⟩
   have hends := Graph.recordsLinks_endsOf G
   have hdef := hG.deficiency_le_deficiency_of_le (show 2 ≤ m + 2 by omega)
-  have hmain : G.IsMainPicture q := by
+  have hmain : G.IsMinLiftingPicture q := by
     refine ⟨hq, fun q' hq' => ?_⟩
     have := Graph.three_add_deficiency_le_finrank_liftingSpace hq' hV
     have : (Module.finrank K (G.liftingSpace q) : ℤ) ≤ Module.finrank K (G.liftingSpace q') := by

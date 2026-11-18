@@ -130,7 +130,7 @@ the third condition, and `exists_insertion_earDataGrade` (`Grade/Short.lean`, at
 `x 1` back. The points `pa`, `pb` need not be independent, so the picture is not also taken off
 the first coordinate of `q_a − q_b`. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_openEar_three [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {x : Fin 3 → α} {a b : α}
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 3 → α} {a b : α}
     {e : Fin 4 → β} (hm : 2 ≤ m) (hm4 : m ≤ 4) (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
     (hab : a ≠ b)

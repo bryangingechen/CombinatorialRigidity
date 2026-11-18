@@ -58,11 +58,12 @@ its other conditions on the picture.
 * `Graph.exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPicturePoint`:
   `lem:pencil-jj-chart`.
 * `Graph.liftingSpace_embedEdges`, `Graph.isAdmissiblePicture_embedEdges_iff` and
-  `Graph.isMainPicture_embedEdges_iff`: `lem:pencil-jj-embed-edges`. Its companions
+  `Graph.isMinLiftingPicture_embedEdges_iff`: `lem:pencil-jj-embed-edges`. Its companions
   `Graph.Simple.embedEdges` and `Graph.deficiency_embedEdges` (`lem:embed-edges-simple-deficiency`:
   relabelling keeps simplicity and every deficiency) are in `Molecular/Deficiency/MinimalKDof.lean`.
-* `Graph.exists_mvPolynomial_finrank_liftingSpace_eq`, `Graph.IsMainPicture.finrank_liftingSpace_eq`
-  and `Graph.exists_isMainPicture_finrank_liftingSpace_eq`: `thm:pencil-jj-equality`, at a general
+* `Graph.exists_mvPolynomial_finrank_liftingSpace_eq`,
+  `Graph.IsMinLiftingPicture.finrank_liftingSpace_eq` and
+  `Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq`: `thm:pencil-jj-equality`, at a general
   picture, at every main picture (`ℓ₀ = 3 + def₂(G)`) and at one picture.
 * `Graph.hasLiftedRank_of_deficiency_two_eq_three`: `cor:pencil-jj-flat`.
 -/
@@ -283,9 +284,9 @@ theorem _root_.Graph.finrank_liftingSpace_embedEdges (q : α × Fin 2 → K) :
 
 /-- **Relabelling keeps the main pictures** (`lem:pencil-jj-embed-edges`, its third clause), as it
 keeps the admissible pictures and the dimensions of the lifting spaces. -/
-theorem _root_.Graph.isMainPicture_embedEdges_iff {q : α × Fin 2 → K} :
-    (G.embedEdges ι).IsMainPicture q ↔ G.IsMainPicture q := by
-  simp only [Graph.IsMainPicture, Graph.isAdmissiblePicture_embedEdges_iff,
+theorem _root_.Graph.isMinLiftingPicture_embedEdges_iff {q : α × Fin 2 → K} :
+    (G.embedEdges ι).IsMinLiftingPicture q ↔ G.IsMinLiftingPicture q := by
+  simp only [Graph.IsMinLiftingPicture, Graph.isAdmissiblePicture_embedEdges_iff,
     Graph.finrank_liftingSpace_embedEdges]
 
 end embedEdges
@@ -303,7 +304,7 @@ supply of spare labels is assumed: the edges are first relabelled into `β ⊕ F
 relabelling changes neither `L(q)`, nor the main pictures, nor `def₂`.
 
 Proof. The main pictures contain the non-roots of one nonzero polynomial
-(`Graph.exists_mvPolynomial_isMainPicture`), and the chart form
+(`Graph.exists_mvPolynomial_isMinLiftingPicture`), and the chart form
 (`Graph.exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPicturePoint`, at the relabelled
 graph, which has at least two bodies as a closed neighbourhood has three) supplies a second. At a
 common non-root the rank of the plane framework is `3|V(G)| − dim L(q)`
@@ -314,7 +315,7 @@ theorem _root_.Graph.exists_mvPolynomial_finrank_liftingSpace_eq [Infinite K] [F
     {G : Graph α β} (hSimple : G.Simple) (hV : V(G).Nonempty)
     (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard) :
     ∃ P : MvPolynomial (α × Fin 2) K, P ≠ 0 ∧ ∀ q : α × Fin 2 → K, MvPolynomial.eval q P ≠ 0 →
-      G.IsMainPicture q ∧ (Module.finrank K (G.liftingSpace q) : ℤ) = 3 + G.deficiency 2 := by
+      G.IsMinLiftingPicture q ∧ (Module.finrank K (G.liftingSpace q) : ℤ) = 3 + G.deficiency 2 := by
   classical
   -- Relabel the edges into a label type with room for the planar rank theorem.
   set ι : β ↪ β ⊕ Fin (3 * Nat.card α + 1) := Function.Embedding.inl
@@ -333,12 +334,12 @@ theorem _root_.Graph.exists_mvPolynomial_finrank_liftingSpace_eq [Infinite K] [F
   obtain ⟨ends, Prk, hends, hPrk₀, hPrk⟩ :=
     Graph.exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPicturePoint (K := K) hfresh
       hSimple.embedEdges hV2
-  obtain ⟨Pmain, hPmain₀, hPmain⟩ := G.exists_mvPolynomial_isMainPicture (K := K)
+  obtain ⟨Pmain, hPmain₀, hPmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hSimple.toLoopless h3
   refine ⟨Pmain * Prk, mul_ne_zero hPmain₀ hPrk₀, fun q hq => ?_⟩
   rw [map_mul] at hq
   have hmain := hPmain q (left_ne_zero_of_mul hq)
-  have hmain' : G'.IsMainPicture q := Graph.isMainPicture_embedEdges_iff.mpr hmain
+  have hmain' : G'.IsMinLiftingPicture q := Graph.isMinLiftingPicture_embedEdges_iff.mpr hmain
   have hrk := hPrk q (right_ne_zero_of_mul hq)
   rw [Graph.finrank_span_rigidityRows_ofNormals_pencilPicturePoint hmain'.1 hends,
     screwDim_one, Graph.liftingSpace_embedEdges, Graph.deficiency_embedEdges,
@@ -353,10 +354,10 @@ claim, `ℓ₀ = 3 + def₂(G)`). Under the hypotheses of
 `Graph.exists_mvPolynomial_finrank_liftingSpace_eq`, every main picture has
 `dim L(q) = 3 + def₂(G)`: some main picture does, main pictures share the least dimension, and
 `lem:pencil-lifting-space-deficiency` bounds it below. -/
-theorem _root_.Graph.IsMainPicture.finrank_liftingSpace_eq [Infinite K] [Finite α] [Finite β]
+theorem _root_.Graph.IsMinLiftingPicture.finrank_liftingSpace_eq [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hSimple : G.Simple) (hV : V(G).Nonempty)
     (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard) {q : α × Fin 2 → K}
-    (hq : G.IsMainPicture q) :
+    (hq : G.IsMinLiftingPicture q) :
     (Module.finrank K (G.liftingSpace q) : ℤ) = 3 + G.deficiency 2 := by
   obtain ⟨P, hP₀, hP⟩ := Graph.exists_mvPolynomial_finrank_liftingSpace_eq (K := K) hSimple hV h3
   obtain ⟨q₁, hq₁⟩ := MvPolynomial.exists_eval_ne_zero hP₀
@@ -368,10 +369,10 @@ theorem _root_.Graph.IsMainPicture.finrank_liftingSpace_eq [Infinite K] [Finite 
 
 /-- **The dimension of the lifting space at one picture** (`thm:pencil-jj-equality`, the existential
 form): some main picture has `dim L(q) = 3 + def₂(G)`. -/
-theorem _root_.Graph.exists_isMainPicture_finrank_liftingSpace_eq [Infinite K] [Finite α]
+theorem _root_.Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq [Infinite K] [Finite α]
     [Finite β] {G : Graph α β} (hSimple : G.Simple) (hV : V(G).Nonempty)
     (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard) :
-    ∃ q : α × Fin 2 → K, G.IsMainPicture q ∧
+    ∃ q : α × Fin 2 → K, G.IsMinLiftingPicture q ∧
       (Module.finrank K (G.liftingSpace q) : ℤ) = 3 + G.deficiency 2 := by
   obtain ⟨P, hP₀, hP⟩ := Graph.exists_mvPolynomial_finrank_liftingSpace_eq (K := K) hSimple hV h3
   obtain ⟨q, hq⟩ := MvPolynomial.exists_eval_ne_zero hP₀
@@ -381,13 +382,13 @@ theorem _root_.Graph.exists_isMainPicture_finrank_liftingSpace_eq [Infinite K] [
 over an infinite field, if `G` is connected and simple, with at least three members in every closed
 neighbourhood, and `def₂(G) = def₃(G)`, then the general configuration of `G` attains. The theorem
 on the dimension of the lifting space gives a main picture with
-`dim L(q) = 3 + def₂(G) = 3 + def₃(G)` (`Graph.exists_isMainPicture_finrank_liftingSpace_eq`), and
-`Graph.hasLiftedRank_of_finrank_liftingSpace_le` (`cor:pencil-flat-attains`) applies. -/
+`dim L(q) = 3 + def₂(G) = 3 + def₃(G)` (`Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq`),
+and `Graph.hasLiftedRank_of_finrank_liftingSpace_le` (`cor:pencil-flat-attains`) applies. -/
 theorem _root_.Graph.hasLiftedRank_of_deficiency_two_eq_three [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.Connected) (hSimple : G.Simple)
     (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard) (hdef : G.deficiency 2 = G.deficiency 3) :
     G.HasLiftedRank K := by
-  obtain ⟨q, hq, hdim⟩ := Graph.exists_isMainPicture_finrank_liftingSpace_eq (K := K) hSimple
+  obtain ⟨q, hq, hdim⟩ := Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq (K := K) hSimple
     hG.nonempty h3
   exact Graph.hasLiftedRank_of_finrank_liftingSpace_le hG hq.1 (by rw [hdim, hdef])
 

@@ -1068,7 +1068,7 @@ the core of \cref{thm:pencil-d-chain-or-core}.
 
 \begin{lemma}[A maximal rigid set is a core, in every dimension]
   \label{lem:pencil-d-maximal-rigid-core}
-  \lean{Graph.IsX0Graph.exists_additiveCore_of_rigidAt}
+  \lean{Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt}
   \leanok
   \uses{def:pencil-x0-standing, def:rigid-contraction}
   Let $d \ge 2$, and let $G$ satisfy the standing hypotheses and be
@@ -1095,7 +1095,7 @@ the core of \cref{thm:pencil-d-chain-or-core}.
 
 \begin{lemma}[A core when the deficiency in dimension three is positive]
   \label{lem:pencil-d-core-positive-deficiency}
-  \lean{Graph.IsX0Graph.exists_core_of_deficiency_three_pos}
+  \lean{Graph.SimpleConnectedTwoLeDegree.exists_core_of_deficiency_three_pos}
   \leanok
   \uses{def:pencil-x0-standing, def:rigid-contraction}
   Let $d \ge 3$, and let $G$ satisfy the standing hypotheses and be
@@ -2311,7 +2311,7 @@ in dimension $d$ (\cref{lem:pencil-d-x0-attains-of-le}).
 % with S52 and the ONE-CLASS lemma, both formalized in sec:pencil-d-deficiency.
 \begin{theorem}[A chain with many interior bodies, a core, or rigidity in dimension three]
   \label{thm:pencil-d-chain-or-core}
-  \lean{Graph.IsX0Graph.exists_chain_or_core}
+  \lean{Graph.SimpleConnectedTwoLeDegree.exists_chain_or_core}
   \leanok
   \uses{def:pencil-x0-chain, def:pencil-x0-standing,
         def:rigid-contraction, def:D-deficiency}
@@ -4142,7 +4142,7 @@ adjacent-distinct realization in dimension $d$
 % in S25, S26 and S38.
 \begin{theorem}[The coverage, in every dimension]
   \label{thm:pencil-d-coverage}
-  \lean{Graph.IsX0Graph.hasLiftedRankGrade, Graph.HasLiftedRankGrade.of_twoEdgeConnected}
+  \lean{Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade, Graph.HasLiftedRankGrade.of_twoEdgeConnected}
   \leanok
   \uses{def:pencil-d-x0-attains, def:pencil-x0-standing,
         def:cut-edges-2ec}
@@ -6193,7 +6193,7 @@ the conditioned pair in every dimension
 % S29 (1) for (iii) and S24 (1) for (iv); part (v) is S31.
 \begin{lemma}[A body of degree two in a minimal planar-rigid set, or a pendant triangle]
   \label{lem:pencil-d-good-ear}
-  \lean{Graph.IsX0Graph.exists_goodEar_or_pendantTriangle, Graph.IsPencilGoodEar}
+  \lean{Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle, Graph.IsPencilGoodEar}
   \leanok
   \uses{def:pencil-x0-standing, def:D-deficiency, def:cut-edges-2ec,
         def:pencil-nondegenerate}

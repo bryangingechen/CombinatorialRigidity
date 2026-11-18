@@ -17,10 +17,10 @@ The two nodes of `sec:pencil-d-coverage` (`blueprint/src/chapter/pencil-d.tex`).
 
 ## Main results
 
-* `Graph.IsX0Graph.hasLiftedRankGrade`: `thm:pencil-d-coverage`, every graph satisfying the standing
-  hypotheses attains the grade `m ≥ 1`, by strong induction on `V(G).ncard` with the chapter's cases
-  in its order (bridge path, cut vertex, cycle, flat, rigid core, embedding, then a chain or an
-  additive core).
+* `Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade`: `thm:pencil-d-coverage`, every graph
+  satisfying the standing hypotheses attains the grade `m ≥ 1`, by strong induction on `V(G).ncard`
+  with the chapter's cases in its order (bridge path, cut vertex, cycle, flat, rigid core,
+  embedding, then a chain or an additive core).
 * `Graph.HasLiftedRankGrade.of_twoEdgeConnected`: its last claim, a simple 2-edge-connected graph on
   at least three bodies.
 * `Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected`:
@@ -47,14 +47,16 @@ private theorem exists_chainBound {m : ℕ} (hm : 2 ≤ m) :
 /-! ## The coverage (`thm:pencil-d-coverage`) -/
 
 /-- **The coverage, in every dimension** (`thm:pencil-d-coverage`). -/
-theorem _root_.Graph.IsX0Graph.hasLiftedRankGrade [Infinite K] [Finite α] [Finite β] {m : ℕ}
-    {G : Graph α β} (hG : G.IsX0Graph) (hm : 1 ≤ m) : G.HasLiftedRankGrade K m := by
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade [Infinite K] [Finite α]
+    [Finite β] {m : ℕ}
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (hm : 1 ≤ m) : G.HasLiftedRankGrade K m :=
+      by
   obtain rfl | hm2 : m = 1 ∨ 2 ≤ m := by omega
   · exact Graph.hasLiftedRankGrade_one_iff.2 hG.hasLiftedRank
   induction h : V(G).ncard using Nat.strong_induction_on generalizing G with
   | _ N ih =>
   subst h
-  have ih' : ∀ G' : Graph α β, G.X0Below G' → G'.HasLiftedRankGrade K m :=
+  have ih' : ∀ G' : Graph α β, G.FewerBodies G' → G'.HasLiftedRankGrade K m :=
     fun G' hG' => ih _ hG'.2 hG'.1 rfl
   -- the first five cases
   by_cases htec : G.TwoEdgeConnected
@@ -87,7 +89,7 @@ theorem _root_.Graph.IsX0Graph.hasLiftedRankGrade [Infinite K] [Finite α] [Fini
     obtain ⟨W, r, hr, hWss, hW2, hWd, hatt⟩ :=
       G.exists_rigidCore_of_deficiency_two_pos hpos hY hY2 hYd
     exact Graph.HasLiftedRankGrade.of_rigidContract hG htec hr hWss hW2 hWd hatt
-      (ih' _ ⟨Graph.isX0Graph_rigidContract_induce hG htec hr hWss hatt,
+      (ih' _ ⟨Graph.simpleConnectedTwoLeDegree_rigidContract_induce hG htec hr hWss hatt,
         Graph.rigidContract_vertexSet_ncard_lt hWss.subset hW2⟩)
   push Not at hrig
   -- the embedding
@@ -98,29 +100,30 @@ theorem _root_.Graph.IsX0Graph.hasLiftedRankGrade [Infinite K] [Finite α] [Fini
   obtain ⟨ℓ, hℓ, hℓm⟩ := exists_chainBound hm2
   rcases hG.exists_chain_or_core h2c hcyc hrig (by omega) hℓ with
     ⟨V₁, k, x, a, b, e, hC, hk⟩ | ⟨W, r, hr, hWss, hW2, hWd, hadd, hatt⟩ | ⟨-, h3, hn⟩
-  · have h₁ : G.X0Below (G.induce V₁) :=
-      ⟨hC.isX0Graph_induce hG h2c, hC.toIsOpenEar.ncard_lt hC.one_le⟩
+  · have h₁ : G.FewerBodies (G.induce V₁) :=
+      ⟨hC.simpleConnectedTwoLeDegree_induce hG h2c, hC.toIsOpenEar.ncard_lt hC.one_le⟩
     by_cases hlong : screwDim (m + 1) - 1 ≤ k
     · exact Graph.HasLiftedRankGrade.of_openEar hG hlong hC.cover hC.inj hC.notMem hC.left_mem
         hC.right_mem hC.ne hC.isLink hC.sep (ih' _ h₁)
     by_cases h4 : 4 ≤ k
     · obtain ⟨n, rfl⟩ : ∃ n, k = n + 4 := ⟨k - 4, by omega⟩
-      have h₂ : G.X0Below (G.splitOff (x 1) (x 0) (x 2) (e 1)) :=
-        ⟨hC.toIsOpenEar.isX0Graph_splitOff_succ (n := n + 1) hG,
+      have h₂ : G.FewerBodies (G.splitOff (x 1) (x 0) (x 2) (e 1)) :=
+        ⟨hC.toIsOpenEar.simpleConnectedTwoLeDegree_splitOff_succ (n := n + 1) hG,
           Graph.splitOff_vertexSet_ncard_lt (hC.cover ▸ Or.inr ⟨1, rfl⟩)⟩
       exact Graph.HasLiftedRankGrade.of_openEar_four hG hC.cover hC.inj hC.notMem hC.left_mem
         hC.right_mem hC.ne hC.isLink hC.sep (ih' _ h₁) (ih' _ h₂)
     · obtain ⟨rfl, rfl⟩ : m = 2 ∧ k = 3 := by omega
-      have h₂ : G.X0Below (G.splitOff (x 1) (x 0) (x 2) (e 1)) :=
-        ⟨hC.toIsOpenEar.isX0Graph_splitOff_succ (n := 0) hG,
+      have h₂ : G.FewerBodies (G.splitOff (x 1) (x 0) (x 2) (e 1)) :=
+        ⟨hC.toIsOpenEar.simpleConnectedTwoLeDegree_splitOff_succ (n := 0) hG,
           Graph.splitOff_vertexSet_ncard_lt (hC.cover ▸ Or.inr ⟨1, rfl⟩)⟩
       exact Graph.HasLiftedRankGrade.of_openEar_three hG le_rfl (by norm_num) hC.cover hC.inj
         hC.notMem hC.left_mem hC.right_mem hC.ne hC.isLink hC.sep (ih' _ h₁) (ih' _ h₂)
-  · have hW : G.X0Below (G.induce W) :=
-      ⟨Graph.isX0Graph_induce_of_deficiency_eq_zero hG.simple hWss.subset hW2 (by omega) hWd,
+  · have hW : G.FewerBodies (G.induce W) :=
+      ⟨Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero hG.simple hWss.subset hW2
+        (by omega) hWd,
         Set.ncard_lt_ncard hWss⟩
-    have hc : G.X0Below (G.rigidContract (G.induce W) r) :=
-      ⟨Graph.isX0Graph_rigidContract_induce hG htec hr hWss hatt,
+    have hc : G.FewerBodies (G.rigidContract (G.induce W) r) :=
+      ⟨Graph.simpleConnectedTwoLeDegree_rigidContract_induce hG htec hr hWss hatt,
         Graph.rigidContract_vertexSet_ncard_lt hWss.subset hW2⟩
     exact Graph.HasLiftedRankGrade.of_additiveContract hG htec hr hWss hW2 hWd hadd hatt
       (ih' _ hW) (ih' _ hc)
@@ -131,7 +134,7 @@ at least three bodies. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_twoEdgeConnected [Infinite K] [Finite α] [Finite β]
     {m : ℕ} {G : Graph α β} (hS : G.Simple) (hV : 3 ≤ V(G).ncard)
     (htec : G.TwoEdgeConnected) (hm : 1 ≤ m) : G.HasLiftedRankGrade K m :=
-  Graph.IsX0Graph.hasLiftedRankGrade
+  Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade
     { simple := hS
       connected := Graph.connected_iff.mpr ⟨Set.nonempty_of_ncard_ne_zero (by omega),
         Graph.preconnected_of_twoEdgeConnected htec⟩

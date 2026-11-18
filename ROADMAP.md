@@ -1301,7 +1301,7 @@ NONDEG and the Lean of COUNT, checked by two fresh reads. Formalizing it took fi
 opened at the PI's word: **PD-CARRIER** (42e) the setting and the flat rank; **PD-STEPS** (42f–42i)
 the cut-vertex, bridge, contraction, cycle and ear steps, two steps the coverage does not use cut at
 the PI's word; **PD-COVERAGE** (42j) the coverage and its distinct statement in every dimension
-(`Graph.IsX0Graph.hasLiftedRankGrade`, which subsumes Tier 0); **PD-REDUCTION** (42k) Phase 39's
+(`Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade`, which subsumes Tier 0); **PD-REDUCTION** (42k) Phase 39's
 reduction, the headline's first two conjuncts (`Graph.graded_pencil_realization_theorem`); and
 **PD-HEAD** (42l–42m) nondegenerate realizations in every dimension, lifts of the `P³` ones, the
 generic theorem by an induction on the bodies (`hasGradedGenericPencilRealization_of_simple`) and
@@ -1346,7 +1346,7 @@ proved once, for every `d`, and one remark keeping the old `d = 3` route. **NORM
 (`Graph.pencil_reduction`: a loop, at most two bodies, a cut edge, parallel edges, and a simple
 two-edge-connected multigraph, which takes no induction hypothesis), moved the minimum-degree lemma
 to a new appendix of further results, and stated Theorem S′ at `d = 3`
-(`Graph.IsX0Graph.exists_additiveCore`, its proof citing the maximal-rigid-core lemma, at the PI's
+(`Graph.SimpleConnectedTwoLeDegree.exists_additiveCore`, its proof citing the maximal-rigid-core lemma, at the PI's
 word), so that the open ear with two interior bodies whose ends may be adjacent and the split-off
 step left the `d = 3` coverage. **EXPO** (43d) wrote the road map of the proof in the manner of KT
 §1.1 (`sec:pencil-roadmap`, opening `pencil.tex`: the three parts, KT's Cases I–III and Lemmas
@@ -1440,8 +1440,9 @@ packages: the coined names out of the Lean and the blueprint's labels, by a tabl
 doc §8.2), with no proof changed; the changes the PI agreed at 45a's close (two rank facts stated
 in general, a shorter proof of one deficiency bound, a node and a Lean proof that lifted pictures
 lose nothing, three corrections to the chapters); and a read-only inventory of the three
-chapters, node by node, from which the PI scopes RESTRUCTURE. **Next:** 45b's first slice, the
-rename of `Graph.X0Attains` and its two companions.
+chapters, node by node, from which the PI scopes RESTRUCTURE. Slices 1a and 1b (the first two
+Lean renames) have landed. **Next:** 45b's slice 1c, the rename of `HasGenericPencilRealization`
+and `PencilPair`.
 Detail → `notes/Phase45b.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)

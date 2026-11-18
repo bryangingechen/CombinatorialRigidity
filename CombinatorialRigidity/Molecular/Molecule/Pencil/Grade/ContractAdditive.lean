@@ -86,7 +86,8 @@ by `deficiency (m + 2)` and `HasLiftedRank` by `HasLiftedRankGrade K m`. If the 
 has `(m + 2)`-deficiency zero and its planar deficiency adds to that of `G/H` without exceeding that
 of `G`, then `G` attains whenever `G.induce W` and `G/H` do. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_additiveContract [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) (htec : G.TwoEdgeConnected) {W : Set α} {r : α}
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected) {W : Set α}
+      {r : α}
     (hr : r ∈ W) (hWss : W ⊂ V(G)) (hW2 : 2 ≤ W.ncard)
     (hdefd : (G.induce W).deficiency (m + 2) = 0)
     (hadd : (G.induce W).deficiency 2 + (G.rigidContract (G.induce W) r).deficiency 2 ≤
@@ -102,7 +103,8 @@ theorem _root_.Graph.HasLiftedRankGrade.of_additiveContract [Infinite K] [Finite
   have hV : V(G).Nonempty := hG.connected.nonempty
   have hbb : Graph.bodyBarDim (m + 2) = screwDim (m + 1) := Graph.bodyBarDim_add_one_eq_screwDim _
   -- the pieces
-  have hHX := Graph.isX0Graph_induce_of_deficiency_eq_zero hG.simple hW hW2 (n := m + 2)
+  have hHX := Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero hG.simple hW hW2
+    (n := m + 2)
     (by rw [hbb]; exact one_le_screwDim) hdefd
   have hHS := hHX.simple
   have hH3 := hHX.three_le_ncard_closedNbhd
@@ -126,7 +128,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_additiveContract [Infinite K] [Finite
     Graph.exists_mvPolynomial_finrank_liftingSpace_eq (K := K) hcS ⟨r, hrc⟩ hc3
   obtain ⟨PJH, hPJH, hJH⟩ :=
     Graph.exists_mvPolynomial_finrank_liftingSpace_eq (K := K) hHS hWne hH3
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMainPicture (K := K)
+  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hG.simple.toLoopless hG.three_le_ncard_closedNbhd
   obtain ⟨q, hq⟩ := MvPolynomial.exists_eval_ne_zero
     (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero hPc hPJc) hPH) hPJH) hPm)
@@ -406,13 +408,13 @@ theorem _root_.Graph.HasLiftedRankGrade.of_additiveContract [Infinite K] [Finite
 (`cor:pencil-d-jj-flat`): over an infinite field, if `G` is connected and simple, with at least
 three members in every closed neighbourhood. The theorem on the dimension of the lifting space gives
 a main picture with `dim L(q) = 3 + def₂(G) = 3 + def_(m+2)(G)`
-(`Graph.exists_isMainPicture_finrank_liftingSpace_eq`), and
+(`Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq`), and
 `Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le` (`cor:pencil-d-flat-attains`) applies. -/
 theorem _root_.Graph.hasLiftedRankGrade_of_deficiency_two_eq [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.Connected) (hSimple : G.Simple)
     (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard)
     (hdef : G.deficiency 2 = G.deficiency (m + 2)) : G.HasLiftedRankGrade K m := by
-  obtain ⟨q, hq, hdim⟩ := Graph.exists_isMainPicture_finrank_liftingSpace_eq (K := K) hSimple
+  obtain ⟨q, hq, hdim⟩ := Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq (K := K) hSimple
     hG.nonempty h3
   exact Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le hG hq.1 (by rw [hdim, hdef])
 
@@ -425,12 +427,14 @@ theorem _root_.Graph.hasLiftedRankGrade_of_deficiency_two_eq [Infinite K] [Finit
 `thm:pencil-d-contract-additive` applies, the core attaining by
 `Graph.hasLiftedRankGrade_of_deficiency_two_eq`. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_rigidContract [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) (htec : G.TwoEdgeConnected) {W : Set α} {r : α}
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected) {W : Set α}
+      {r : α}
     (hr : r ∈ W) (hWss : W ⊂ V(G)) (hW2 : 2 ≤ W.ncard) (hdef : (G.induce W).deficiency 2 = 0)
     (hatt : ∀ u ∉ W, ∀ c₁ ∈ W, ∀ c₂ ∈ W, G.Adj u c₁ → G.Adj u c₂ → c₁ = c₂)
     (hc : (G.rigidContract (G.induce W) r).HasLiftedRankGrade K m) : G.HasLiftedRankGrade K m := by
   have hW : W ⊆ V(G) := hWss.subset
-  have hHX := Graph.isX0Graph_induce_of_deficiency_eq_zero hG.simple hW hW2 (n := 2)
+  have hHX := Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero hG.simple hW hW2
+    (n := 2)
     (by rw [Graph.bodyBarDim_two]; norm_num) hdef
   have hdefd : (G.induce W).deficiency (m + 2) = 0 :=
     Graph.deficiency_eq_zero_of_deficiency_eq_zero_of_le (n := 2)

@@ -18,8 +18,9 @@ The two nodes of `sec:pencil-d-chains` (`blueprint/src/chapter/pencil-d.tex`), w
 * `Graph.IsChain.partitionDef_induce_le`: `lem:pencil-d-chain-count`, when every chain has at most
   `ℓ` interior bodies and `3 (ℓ + 1) ≤ D`, the singleton value of the side `V₁` of a chain is at
   most `-(ℓ + 1)`.
-* `Graph.IsX0Graph.exists_chain_or_core`: `thm:pencil-d-chain-or-core`, a chain with more than `ℓ`
-  interior bodies, or a core at `n`, or every chain has one interior body and `def₃ = def_n = 0`.
+* `Graph.SimpleConnectedTwoLeDegree.exists_chain_or_core`: `thm:pencil-d-chain-or-core`, a chain
+  with more than `ℓ` interior bodies, or a core at `n`, or every chain has one interior body and
+  `def₃ = def_n = 0`.
 
 The interior sets of the chains partition the bodies of degree two (a chain through a body of
 degree two is unique up to reversal, `Graph.IsChain.range_subset_of_mem`), and the edges at the
@@ -40,7 +41,7 @@ variable {α β : Type*}
 
 /-- **Counting edges when every chain has few interior bodies** (`lem:pencil-d-chain-count`). -/
 theorem _root_.Graph.IsChain.partitionDef_induce_le [Finite α] [Finite β] {G : Graph α β}
-    (hG : G.IsX0Graph) (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected)
+    (hG : G.SimpleConnectedTwoLeDegree) (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected)
     (hhub : ∃ w ∈ V(G), G.degree w ≠ 2) {n ℓ : ℕ} (hℓ : 3 * (ℓ + 1) ≤ Graph.bodyBarDim n)
     (hshort : ∀ (V₁ : Set α) (k : ℕ) (x : Fin k → α) (a b : α) (e : Fin (k + 1) → β),
       G.IsChain V₁ x a b e → k ≤ ℓ)
@@ -182,8 +183,9 @@ theorem _root_.Graph.IsChain.partitionDef_induce_le [Finite α] [Finite β] {G :
 
 /-- **A chain with many interior bodies, a core, or rigidity in dimension three**
 (`thm:pencil-d-chain-or-core`). -/
-theorem _root_.Graph.IsX0Graph.exists_chain_or_core [Finite α] [Finite β] {G : Graph α β}
-    (hG : G.IsX0Graph) (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected)
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_chain_or_core [Finite α] [Finite β]
+    {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected)
     (hhub : ∃ w ∈ V(G), G.degree w ≠ 2)
     (hS : ∀ X ⊆ V(G), 2 ≤ X.ncard → (G.induce X).deficiency 2 ≠ 0)
     {n ℓ : ℕ} (hn : 3 ≤ n) (hℓ : 3 * (ℓ + 1) ≤ Graph.bodyBarDim n) :

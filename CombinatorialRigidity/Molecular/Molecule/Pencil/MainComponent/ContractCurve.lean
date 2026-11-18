@@ -83,11 +83,12 @@ two bodies of `W`. For a simple `G` it is equivalent to the simplicity of `G/H`;
   hinge nonzero, a polynomial in the normals of `G`, nonzero at the collapsed placement, off whose
   zero set the rows of the edges outside the core, with the columns of `W` deleted, have rank at
   least `N` (KT eqs. (6.5) and (6.9)).
-* `Graph.isX0Graph_induce_of_deficiency_eq_zero`: `lem:pencil-contract-standing-rigid`, an induced
-  subgraph of a simple `G` on at least two bodies, of deficiency zero at some `n` with
-  `bodyBarDim n ≥ 1`, satisfies the standing hypotheses.
-* `Graph.isX0Graph_rigidContract_induce`: `lem:pencil-contract-standing`, given `hatt`, `G/H` is
-  simple (`Graph.rigidContract_induce_simple`) and satisfies the standing hypotheses.
+* `Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero`:
+  `lem:pencil-contract-standing-rigid`, an induced subgraph of a simple `G` on at least two bodies,
+  of deficiency zero at some `n` with `bodyBarDim n ≥ 1`, satisfies the standing hypotheses.
+* `Graph.simpleConnectedTwoLeDegree_rigidContract_induce`: `lem:pencil-contract-standing`, given
+  `hatt`, `G/H` is simple (`Graph.rigidContract_induce_simple`) and satisfies the standing
+  hypotheses.
 
 The file also uses the lifting system with weights `Graph.weightedLiftingMatrix`
 (`MainComponent/Carrier.lean`), the collineation lemma
@@ -1020,11 +1021,12 @@ theorem PanelHingeFramework.exists_rankPolynomial_rigidContract_induce_proj [Fin
 `G[W]` has deficiency zero at some `n` with `bodyBarDim n ≥ 1`, then `G[W]` is simple, connected,
 and of minimum degree at least two (`Graph.connected_of_isKDof_zero`,
 `Graph.two_le_degree_of_isKDof_zero`). Its case `n = 2` is
-`Graph.isX0Graph_induce_of_deficiency_two_eq_zero` (`MainComponent/Contract.lean`). -/
-theorem _root_.Graph.isX0Graph_induce_of_deficiency_eq_zero [Finite α] [Finite β]
+`Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_two_eq_zero` (`MainComponent/Contract.lean`).
+-/
+theorem _root_.Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero [Finite α] [Finite β]
     {G : Graph α β} (hS : G.Simple) {W : Set α} (hW : W ⊆ V(G)) (hW2 : 2 ≤ W.ncard) {n : ℕ}
     (hn : 1 ≤ Graph.bodyBarDim n) (hdef : (G.induce W).deficiency n = 0) :
-    (G.induce W).IsX0Graph where
+    (G.induce W).SimpleConnectedTwoLeDegree where
   simple := hS.mono (Graph.induce_le hW)
   connected := Graph.connected_of_isKDof_zero hn hdef
     (Set.nonempty_of_ncard_ne_zero (s := W) (by omega))
@@ -1169,7 +1171,8 @@ theorem _root_.Graph.three_le_ncard_closedNbhd_rigidContract_pair [Finite α] {G
 collapse is injective on its closed neighbourhood in `G` (`hatt`), which has at least three members,
 and maps it into its closed neighbourhood in `G/H`. -/
 theorem _root_.Graph.three_le_ncard_closedNbhd_rigidContract [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) (htec : G.TwoEdgeConnected) {W : Set α} {r : α}
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected) {W : Set α}
+      {r : α}
     (hr : r ∈ W) (hWss : W ⊂ V(G))
     (hatt : ∀ u ∉ W, ∀ c₁ ∈ W, ∀ c₂ ∈ W, G.Adj u c₁ → G.Adj u c₂ → c₁ = c₂) :
     ∀ v ∈ V(G.rigidContract (G.induce W) r),
@@ -1250,11 +1253,12 @@ them and is 2-edge-connected, `r ∈ W ⊊ V(G)` and no body outside `W` is adja
 (`Graph.connected_rigidContract_induce`), and of minimum degree at least two, as every closed
 neighbourhood has at least three members (`Graph.three_le_ncard_closedNbhd_rigidContract`) and `G/H`
 has no loops. -/
-theorem _root_.Graph.isX0Graph_rigidContract_induce [Finite α] [Finite β] {G : Graph α β}
-    (hG : G.IsX0Graph) (htec : G.TwoEdgeConnected) {W : Set α} {r : α} (hr : r ∈ W)
+theorem _root_.Graph.simpleConnectedTwoLeDegree_rigidContract_induce [Finite α] [Finite β]
+    {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected) {W : Set α} {r : α} (hr : r ∈ W)
     (hWss : W ⊂ V(G))
     (hatt : ∀ u ∉ W, ∀ c₁ ∈ W, ∀ c₂ ∈ W, G.Adj u c₁ → G.Adj u c₂ → c₁ = c₂) :
-    (G.rigidContract (G.induce W) r).IsX0Graph where
+    (G.rigidContract (G.induce W) r).SimpleConnectedTwoLeDegree where
   simple := Graph.rigidContract_induce_simple hG.simple hr hatt
   connected := Graph.connected_rigidContract_induce hG.connected
   two_le_degree := fun v hv => by

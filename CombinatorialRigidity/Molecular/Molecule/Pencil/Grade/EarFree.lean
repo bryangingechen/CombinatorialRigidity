@@ -736,12 +736,12 @@ admissible picture `q`, with the picture points of any three distinct bodies ind
 solution `(z, h)` of the lifting system whose planes differ at any two distinct bodies; its points
 span `K⁴` and `dim L̃ = 4 +` the free coordinates.
 
-Proof. `q` is off the main-picture polynomial (`Graph.exists_mvPolynomial_isMainPicture`), the
+Proof. `q` is off the main-picture polynomial (`Graph.exists_mvPolynomial_isMinLiftingPicture`), the
 planes polynomial of `exists_planeDiff_ne_zero_poly` (which gives the solution) and the
 determinants (`exists_det_poly`). The points span by `span_pencilConfigPoint_eq_top` at a body and
 a neighbour; `dim L̃ = dim L(q) +` the free coordinates
 (`finrank_baseLiftSpaceTilde_pencilConfigPoint`) and `dim L(q) = 3 + def₂(Y) = 4` at a main picture
-(`Graph.IsMainPicture.finrank_liftingSpace_eq`). -/
+(`Graph.IsMinLiftingPicture.finrank_liftingSpace_eq`). -/
 theorem exists_earFree_config [Infinite K] [Fintype α] [Finite β] {Y : Graph α β}
     (hSimple : Y.Simple) (h3 : ∀ v ∈ V(Y), 3 ≤ (Y.closedNbhd v).ncard)
     (hS : ∀ Z ⊆ V(Y), 2 ≤ Z.ncard → (Y.induce Z).deficiency 2 ≠ 0)
@@ -756,7 +756,7 @@ theorem exists_earFree_config [Infinite K] [Fintype α] [Finite β] {Y : Graph �
       Module.finrank K (baseLiftSpaceTilde Y (pencilConfigPoint q (fun a => x (Sum.inl a)))) =
         4 + Module.finrank K (liftFreeCoords (K := K) Y) := by
   classical
-  obtain ⟨Pm, hPm0, hPm⟩ := Y.exists_mvPolynomial_isMainPicture (K := K) hSimple.toLoopless h3
+  obtain ⟨Pm, hPm0, hPm⟩ := Y.exists_mvPolynomial_isMinLiftingPicture (K := K) hSimple.toLoopless h3
   obtain ⟨Ppl, hPpl0, hPpl⟩ := exists_planeDiff_ne_zero_poly (K := K) hSimple h3 hS
   have hgpP : ∀ t : α × α × α, ∃ D : MvPolynomial (α × Fin 2) K, D ≠ 0 ∧
       (t.1 ≠ t.2.1 → t.1 ≠ t.2.2 → t.2.1 ≠ t.2.2 → ∀ q, MvPolynomial.eval q D ≠ 0 →
@@ -789,7 +789,7 @@ theorem exists_earFree_config [Infinite K] [Fintype α] [Finite β] {Y : Graph �
     (hqgp _ (Finset.mem_univ _)), hpd, span_pencilConfigPoint_eq_top hmain.1 hx hwV hv
       (hpd w hwV v hv hwv), ?_⟩
   rw [finrank_baseLiftSpaceTilde_pencilConfigPoint hmain.1 hz]
-  have := Graph.IsMainPicture.finrank_liftingSpace_eq (K := K) hSimple ⟨v, hv⟩ h3 hmain
+  have := Graph.IsMinLiftingPicture.finrank_liftingSpace_eq (K := K) hSimple ⟨v, hv⟩ h3 hmain
   rw [hdef] at this
   omega
 

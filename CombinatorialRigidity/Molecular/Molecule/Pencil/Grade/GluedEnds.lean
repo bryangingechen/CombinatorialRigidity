@@ -374,7 +374,7 @@ theorem _root_.Graph.exists_finrank_liftingPlanesZero_le [Infinite K] [Finite α
     (Graph.rigidContract_pair_simple hS hab) ⟨a, (hV' a).mpr ⟨ha, hne⟩⟩
     (Graph.three_le_ncard_closedNbhd_rigidContract_pair h3 ha hb hab)
   obtain ⟨q', hq'⟩ := MvPolynomial.exists_eval_ne_zero hP'₀
-  obtain ⟨hmain, hdim⟩ : G'.IsMainPicture q' ∧
+  obtain ⟨hmain, hdim⟩ : G'.IsMinLiftingPicture q' ∧
       (Module.finrank K (G'.liftingSpace q') : ℤ) = 3 + G'.deficiency 2 := hP' q' hq'
   have hcW : ∀ u ∈ ({a, b} : Set α), c u = a := fun u hu => collapseTo_of_mem hu
   have hcc : ∀ u, c (c u) = c u := by

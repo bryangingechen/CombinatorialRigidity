@@ -15,9 +15,10 @@ The lemmas that find a core in every dimension `d = n` (`sec:pencil-d-deficiency
 `def(G̃[W]) = 0` at `n`. A *core at `n`* is a set `W ⊊ V(G)` of at least two bodies, rigid at `n`,
 with no body outside `W` adjacent to two bodies of `W`, and a body `r ∈ W` with
 `def₂(G[W]) + def₂(G / G[W]) ≤ def₂(G)`: rigidity is read at `D`, additivity in the plane. At
-`n = 3` it is the core of `Graph.IsX0Graph.exists_additiveCore` (`thm:pencil-x0-theorem-s`,
-`MainComponent/CoverageTheoremS.lean`), whose proof finds it by the lemmas here at `n = 3`; they
-also give the core of `Graph.IsX0Graph.exists_chain_or_core` (`thm:pencil-d-chain-or-core`,
+`n = 3` it is the core of `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore`
+(`thm:pencil-x0-theorem-s`, `MainComponent/CoverageTheoremS.lean`), whose proof finds it by the
+lemmas here at `n = 3`; they also give the core of
+`Graph.SimpleConnectedTwoLeDegree.exists_chain_or_core` (`thm:pencil-d-chain-or-core`,
 `Grade/Chains.lean`).
 
 A maximal set rigid at `n` that avoids at most one body, of degree at most two, is a core, by the
@@ -30,10 +31,12 @@ ONE-CLASS's lemma (`notes/Phase42-design.md` §2.3); it reads the parts of a tig
 
 ## Main results
 
-* `Graph.IsX0Graph.exists_additiveCore_of_rigidAt`: `lem:pencil-d-maximal-rigid-core`, a maximal
-  set rigid at `n` that avoids at most one body, of degree at most two, is a core at `n`.
-* `Graph.IsX0Graph.exists_core_of_deficiency_three_pos`: `lem:pencil-d-core-positive-deficiency`, a
-  core at every `n ≥ 3` when `def₃(G) > 0` and no two bodies of degree two are adjacent.
+* `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt`:
+  `lem:pencil-d-maximal-rigid-core`, a maximal set rigid at `n` that avoids at most one body, of
+  degree at most two, is a core at `n`.
+* `Graph.SimpleConnectedTwoLeDegree.exists_core_of_deficiency_three_pos`:
+  `lem:pencil-d-core-positive-deficiency`, a core at every `n ≥ 3` when `def₃(G) > 0` and no two
+  bodies of degree two are adjacent.
 * `Graph.IsOpenEar.exists_additiveCoreAt_of_deficiency_induce_eq_zero`,
   `Graph.IsOpenEar.exists_additiveCoreAt_of_partitionDef_nonpos`: `lem:pencil-d-chain-core`, a core
   at `n` avoiding the first interior body of an open ear with two or more interior bodies whose side
@@ -63,8 +66,8 @@ with two neighbours in `W` would enlarge it (`Graph.deficiency_induce_insert_eq_
 (`Graph.partitionDef_induce_id_le_of_maximal_of_three_le_bodyBarDim`,
 `lem:deficiency-core-bound-d`), and `Graph.deficiency_induce_add_deficiency_rigidContract_le`
 (`lem:deficiency-additive-core`) gives the inequality. -/
-theorem _root_.Graph.IsX0Graph.exists_additiveCore_of_rigidAt {G : Graph α β}
-    (hG : G.IsX0Graph) {n : ℕ} (hD : 3 ≤ Graph.bodyBarDim n)
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) {n : ℕ} (hD : 3 ≤ Graph.bodyBarDim n)
     (hSv : ∀ X ⊆ V(G), 2 ≤ X.ncard → 1 ≤ (G.induce X).partitionDef 2 id)
     {X₀ Y : Set α} (hX₀ : X₀.Subsingleton) (hX₀V : X₀ ⊆ V(G)) (hYX₀ : Y ⊆ V(G) \ X₀)
     (hY2 : 2 ≤ Y.ncard) (hYd : (G.induce Y).deficiency n = 0)
@@ -120,8 +123,8 @@ so some part `Z` has two or more bodies, and `s(Z) < s(V(G))`, as `P` has planar
 body outside `W` has two neighbours in it (`lem:deficiency-add-body`), and
 `Graph.deficiency_induce_add_deficiency_rigidContract_le` (`lem:deficiency-additive-core`) gives the
 inequality. -/
-theorem _root_.Graph.IsX0Graph.exists_core_of_deficiency_three_pos {G : Graph α β}
-    (hG : G.IsX0Graph) {n : ℕ} (hn : 3 ≤ n)
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_core_of_deficiency_three_pos {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) {n : ℕ} (hn : 3 ≤ n)
     (hSv : ∀ X ⊆ V(G), 2 ≤ X.ncard → 1 ≤ (G.induce X).partitionDef 2 id)
     (hhubs : ∀ v w, G.degree v = 2 → G.Adj v w → 3 ≤ G.degree w)
     (hpos : 0 < G.deficiency 3) :
@@ -236,9 +239,10 @@ The neighbours of `x 0` are `a` and `x 1` (`Graph.IsOpenEar.isLink_interior`), a
 set rigid at `n` that avoids `x 0`: it would have two neighbours there
 (`Graph.two_le_degree_of_isKDof_zero`, `lem:deficiency-zero-connected`), but its other neighbour is
 `x 0`. So `x 0` has at most one neighbour in such a set, and
-`Graph.IsX0Graph.exists_additiveCore_of_rigidAt` with `X₀ = {x 0}` gives the core. -/
+`Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt` with `X₀ = {x 0}` gives the core.
+-/
 theorem _root_.Graph.IsOpenEar.exists_additiveCoreAt_of_deficiency_induce_eq_zero {G : Graph α β}
-    (hG : G.IsX0Graph) {n : ℕ} (hD : 3 ≤ Graph.bodyBarDim n)
+    (hG : G.SimpleConnectedTwoLeDegree) {n : ℕ} (hD : 3 ≤ Graph.bodyBarDim n)
     (hSv : ∀ X ⊆ V(G), 2 ≤ X.ncard → 1 ≤ (G.induce X).partitionDef 2 id)
     {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
     (hear : G.IsOpenEar V₁ x a b e) (hk : 2 ≤ k) {Y : Set α} (hYV₁ : Y ⊆ V₁)
@@ -304,7 +308,7 @@ theorem _root_.Graph.IsOpenEar.exists_additiveCoreAt_of_deficiency_induce_eq_zer
 avoids `x 0` and gives the core by
 `Graph.IsOpenEar.exists_additiveCoreAt_of_deficiency_induce_eq_zero`. -/
 theorem _root_.Graph.IsOpenEar.exists_additiveCoreAt_of_partitionDef_nonpos {G : Graph α β}
-    (hG : G.IsX0Graph) {n : ℕ} (hD : 3 ≤ Graph.bodyBarDim n)
+    (hG : G.SimpleConnectedTwoLeDegree) {n : ℕ} (hD : 3 ≤ Graph.bodyBarDim n)
     (hSv : ∀ X ⊆ V(G), 2 ≤ X.ncard → 1 ≤ (G.induce X).partitionDef 2 id)
     {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
     (hear : G.IsOpenEar V₁ x a b e) (hk : 2 ≤ k) (hs : (G.induce V₁).partitionDef n id ≤ 0) :

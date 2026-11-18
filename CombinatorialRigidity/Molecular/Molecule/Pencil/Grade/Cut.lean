@@ -120,7 +120,8 @@ tuple at which its restriction condition is nonzero, lifting height by height
 deficiencies glue (`lem:deficiency-cut-vertex`); the body counts overlap in `v`, so
 `Graph.hasLiftedRankGrade_of_exists` closes. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_cutVertex [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) {V₁ V₂ : Set α} {v : α} (hcover : V₁ ∪ V₂ = V(G))
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ V₂ : Set α} {v : α}
+      (hcover : V₁ ∪ V₂ = V(G))
     (hoverlap : V₁ ∩ V₂ = {v})
     (hsep : ∀ e x y, G.IsLink e x y → (x ∈ V₁ ∧ y ∈ V₁) ∨ (x ∈ V₂ ∧ y ∈ V₂))
     (h₁ : (G.induce V₁).HasLiftedRankGrade K m) (h₂ : (G.induce V₂).HasLiftedRankGrade K m) :
@@ -134,7 +135,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_cutVertex [Infinite K] [Finite α] [F
   have hle₂ : G.induce V₂ ≤ G := Graph.induce_le hV₂
   obtain ⟨ends₁, P₁, hends₁, hP₁, hgood₁⟩ := h₁
   obtain ⟨ends₂, P₂, hends₂, hP₂, hgood₂⟩ := h₂
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMainPicture (K := K)
+  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hG.simple.toLoopless hG.three_le_ncard_closedNbhd
   set ends := G.endsOf with hendsdef
   have hends : Graph.RecordsLinks G ends := Graph.recordsLinks_endsOf G
@@ -208,7 +209,8 @@ last bridge (`lem:block-rank-cut`) and for each path body, with `D = screwDim (m
 deficiencies are those of `lem:cut-edge-decomposition` in dimension `m + 2`
 (`Graph.bodyBarDim_add_one_eq_screwDim`). -/
 theorem _root_.Graph.HasLiftedRankGrade.of_bridgePath [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) {V₁ V₂ : Set α} {k : ℕ} {x : Fin k → α} {a b : α}
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ V₂ : Set α} {k : ℕ} {x : Fin k → α}
+      {a b : α}
     {e : Fin (k + 1) → β}
     (hcover : V(G) = V₁ ∪ Set.range x ∪ V₂) (hdisj : Disjoint V₁ V₂)
     (hxV₁ : ∀ i, x i ∉ V₁) (hxV₂ : ∀ i, x i ∉ V₂) (hinj : Function.Injective x)
@@ -237,7 +239,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_bridgePath [Infinite K] [Finite α] [
     exact hxV₂ i
   obtain ⟨ends₁, P₁, hends₁, hP₁, hgood₁⟩ := h₁
   obtain ⟨ends₂, P₂, hends₂, hP₂, hgood₂⟩ := h₂
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMainPicture (K := K)
+  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hG.simple.toLoopless hG.three_le_ncard_closedNbhd
   set ends := G.endsOf with hendsdef
   have hends : Graph.RecordsLinks G ends := Graph.recordsLinks_endsOf G

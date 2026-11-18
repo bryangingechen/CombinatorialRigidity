@@ -135,11 +135,12 @@ let `G` satisfy the standing hypotheses and be 2-edge-connected, let `W ⊊ V(G)
 `G/H` be the contraction of `H = G[W]` to `r ∈ W`. If `def₂(H) + def₂(G/H) ≤ def₂(G)` and the
 general configurations of `H` and of `G/H` attain, then the general configuration of `G` attains.
 
-Proof. `H` satisfies the standing hypotheses (`Graph.isX0Graph_induce_of_deficiency_eq_zero` at
-`n = 3`), `G/H` is simple with at least three members in every closed neighbourhood
-(`Graph.rigidContract_induce_simple`, `Graph.three_le_ncard_closedNbhd_rigidContract`), and
-`def₃(G/H) = def₃(G)` (`Graph.rigidContract_deficiency_eq`). One picture `q` off the zero sets of
-the polynomials of the attainment and of the theorem on the dimension of the lifting space
+Proof. `H` satisfies the standing hypotheses
+(`Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero` at `n = 3`), `G/H` is simple with
+at least three members in every closed neighbourhood (`Graph.rigidContract_induce_simple`,
+`Graph.three_le_ncard_closedNbhd_rigidContract`), and `def₃(G/H) = def₃(G)`
+(`Graph.rigidContract_deficiency_eq`). One picture `q` off the zero sets of the polynomials of the
+attainment and of the theorem on the dimension of the lifting space
 (`Graph.exists_mvPolynomial_finrank_liftingSpace_eq`) at `H` and at `G/H`, and of the main-picture
 polynomial of `G`; an attaining height `z'` of `G/H` with `z'_r = 0`, by an affine shift
 (`Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts`). The polynomial section through
@@ -165,7 +166,8 @@ the columns of `W` deleted, have rank at least `tgt(G/H)`. The block-triangular 
 `6(|W| − 1) + tgt(G/H) = tgt(G)`, as `|V(G/H)| = |V(G)| − |W| + 1`
 (`Graph.rigidContract_vertexSet_ncard`), and `Graph.hasLiftedRank_of_exists` concludes. -/
 theorem _root_.Graph.HasLiftedRank.of_additiveContract [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) (htec : G.TwoEdgeConnected) {W : Set α} {r : α}
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected) {W : Set α}
+      {r : α}
     (hr : r ∈ W) (hWss : W ⊂ V(G)) (hW2 : 2 ≤ W.ncard) (hdef3 : (G.induce W).deficiency 3 = 0)
     (hadd : (G.induce W).deficiency 2 + (G.rigidContract (G.induce W) r).deficiency 2 ≤
       G.deficiency 2)
@@ -179,7 +181,8 @@ theorem _root_.Graph.HasLiftedRank.of_additiveContract [Infinite K] [Finite α] 
   have hWne : W.Nonempty := ⟨r, hr⟩
   have hV : V(G).Nonempty := hG.connected.nonempty
   -- standing facts at the core and at the contraction
-  have hHX := Graph.isX0Graph_induce_of_deficiency_eq_zero hG.simple hW hW2 (n := 3)
+  have hHX := Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero hG.simple hW hW2
+    (n := 3)
     (by rw [Graph.bodyBarDim_three]; norm_num) hdef3
   have hHS := hHX.simple
   have hH3 := hHX.three_le_ncard_closedNbhd
@@ -201,7 +204,7 @@ theorem _root_.Graph.HasLiftedRank.of_additiveContract [Infinite K] [Finite α] 
     Graph.exists_mvPolynomial_finrank_liftingSpace_eq (K := K) hcS ⟨r, hrc⟩ hc3
   obtain ⟨PJH, hPJH, hJH⟩ :=
     Graph.exists_mvPolynomial_finrank_liftingSpace_eq (K := K) hHS hWne hH3
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMainPicture (K := K)
+  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hG.simple.toLoopless hG.three_le_ncard_closedNbhd
   obtain ⟨q, hq⟩ := MvPolynomial.exists_eval_ne_zero
     (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero hPc hPJc) hPH) hPJH) hPm)

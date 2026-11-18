@@ -683,7 +683,7 @@ holds when $\dim L(q_0)$ is least.
 
 \begin{definition}[Main pictures]
   \label{def:pencil-main-picture}
-  \lean{Graph.IsMainPicture}
+  \lean{Graph.IsMinLiftingPicture}
   \leanok
   \uses{def:pencil-lifting-space}
   Let $\ell_0$ be the least value of $\dim L(q)$ over admissible
@@ -795,8 +795,8 @@ its solutions form $L(q)$.
 
 \begin{lemma}[The main pictures are nonempty and Zariski-open]
   \label{lem:pencil-x0-main-picture-open}
-  \lean{Graph.exists_isMainPicture, Graph.IsMainPicture.exists_mvPolynomial,
-        Graph.exists_mvPolynomial_isMainPicture}
+  \lean{Graph.exists_isMinLiftingPicture, Graph.IsMinLiftingPicture.exists_mvPolynomial,
+        Graph.exists_mvPolynomial_isMinLiftingPicture}
   \leanok
   \uses{def:pencil-main-picture}
   There is a nonzero polynomial $P$ in the picture coordinates such that
@@ -862,7 +862,7 @@ Later subsections cite the lemmas themselves.
 
 \begin{theorem}[The main component]
   \label{thm:pencil-x0-main-component}
-  \lean{Graph.exists_mvPolynomial_isMainPicture,
+  \lean{Graph.exists_mvPolynomial_isMinLiftingPicture,
         MvPolynomial.exists_mem_eval_ne_zero₂,
         Graph.hasLiftedRank_of_exists}
   \leanok
@@ -1468,7 +1468,7 @@ $\dim L(q) \le 3 + \operatorname{def}_2(G)$.
 \begin{lemma}[Relabelling the edges keeps the lifting spaces and the pictures]
   \label{lem:pencil-jj-embed-edges}
   \lean{Graph.liftingSpace_embedEdges, Graph.isAdmissiblePicture_embedEdges_iff,
-        Graph.isMainPicture_embedEdges_iff}
+        Graph.isMinLiftingPicture_embedEdges_iff}
   \leanok
   \uses{def:pencil-embed-edges, def:pencil-lifting-space,
         def:pencil-admissible-picture, def:pencil-main-picture}
@@ -1493,8 +1493,8 @@ $\dim L(q) \le 3 + \operatorname{def}_2(G)$.
 \begin{theorem}[The dimension of the lifting space]
   \label{thm:pencil-jj-equality}
   \lean{Graph.exists_mvPolynomial_finrank_liftingSpace_eq,
-        Graph.IsMainPicture.finrank_liftingSpace_eq,
-        Graph.exists_isMainPicture_finrank_liftingSpace_eq}
+        Graph.IsMinLiftingPicture.finrank_liftingSpace_eq,
+        Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq}
   \leanok
   \uses{def:pencil-lifting-space, def:pencil-main-picture,
         def:D-deficiency}
@@ -1655,8 +1655,8 @@ us read the rank of a subgraph at a height of $G$.
 
 \begin{definition}[The standing hypotheses]
   \label{def:pencil-x0-standing}
-  \lean{Graph.IsX0Graph, Graph.three_le_ncard_closedNbhd,
-    Graph.IsX0Graph.three_le_ncard_closedNbhd}
+  \lean{Graph.SimpleConnectedTwoLeDegree, Graph.three_le_ncard_closedNbhd,
+    Graph.SimpleConnectedTwoLeDegree.three_le_ncard_closedNbhd}
   \leanok
   \uses{def:pencil-nondegenerate}
   A graph $G$ satisfies the \emph{standing hypotheses} if it is finite,
@@ -1966,7 +1966,7 @@ at $d = 2$.
 
 \begin{lemma}[A rigid core satisfies the standing hypotheses]
   \label{lem:pencil-contract-standing-rigid}
-  \lean{Graph.isX0Graph_induce_of_deficiency_eq_zero}
+  \lean{Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero}
   \leanok
   \uses{def:pencil-x0-standing, def:D-deficiency}
   Let $G$ be simple and $W \subseteq V(G)$ with $|W| \ge 2$, and suppose
@@ -1983,7 +1983,7 @@ at $d = 2$.
 
 \begin{lemma}[The contraction satisfies the standing hypotheses]
   \label{lem:pencil-contract-standing}
-  \lean{Graph.isX0Graph_rigidContract_induce}
+  \lean{Graph.simpleConnectedTwoLeDegree_rigidContract_induce}
   \leanok
   \uses{def:pencil-x0-standing, def:cut-edges-2ec, def:rigid-contraction}
   Let $G$ satisfy the standing hypotheses and be $2$-edge-connected. Let
@@ -4173,7 +4173,7 @@ from the count of the bodies of degree two.
 
 \begin{definition}[One step of the induction]
   \label{def:pencil-x0-reduces}
-  \lean{Graph.X0Reduces}
+  \lean{Graph.StepApplies}
   \leanok
   \uses{def:D-deficiency, def:deficiency-merged, def:graph-operations,
         def:rigid-contraction, def:cut-edges-2ec, def:open-ear}
@@ -4215,7 +4215,7 @@ from the count of the bodies of degree two.
 
 \begin{theorem}[The induction on the number of bodies]
   \label{thm:pencil-x0-reduction-attains}
-  \lean{Graph.X0Reduces.hasLiftedRank, Graph.HasLiftedRank.of_isX0Graph_of_x0Reduces}
+  \lean{Graph.StepApplies.hasLiftedRank, Graph.HasLiftedRank.of_simpleConnectedTwoLeDegree_of_stepApplies}
   \leanok
   \uses{def:pencil-x0-reduces, def:pencil-x0-attains,
         def:pencil-x0-standing}
@@ -4272,7 +4272,7 @@ smaller graphs that a chain gives.
 
 \begin{lemma}[Every body of degree two lies on a chain]
   \label{lem:pencil-x0-chain-exists}
-  \lean{Graph.IsX0Graph.exists_isChain}
+  \lean{Graph.SimpleConnectedTwoLeDegree.exists_isChain}
   \leanok
   \uses{def:pencil-x0-chain, def:pencil-x0-standing}
   Let $G$ satisfy the standing hypotheses, with $G - v$ connected for
@@ -4293,7 +4293,7 @@ smaller graphs that a chain gives.
 
 \begin{lemma}[The standing hypotheses at the smaller graphs of a chain]
   \label{lem:pencil-x0-chain-standing}
-  \lean{Graph.IsChain.isX0Graph_induce, Graph.IsX0Graph.splitOff}
+  \lean{Graph.IsChain.simpleConnectedTwoLeDegree_induce, Graph.SimpleConnectedTwoLeDegree.splitOff}
   \leanok
   \uses{def:pencil-x0-chain, def:pencil-x0-standing,
         def:graph-operations}
@@ -4327,7 +4327,7 @@ The next two lemmas settle the first three cases of the table.
 
 \begin{lemma}[A graph of degree two everywhere is a cycle]
   \label{lem:pencil-x0-cycle-reduces}
-  \lean{Graph.IsX0Graph.x0Reduces_of_forall_degree_eq_two}
+  \lean{Graph.SimpleConnectedTwoLeDegree.stepApplies_of_forall_degree_eq_two}
   \leanok
   \uses{def:pencil-x0-reduces, def:pencil-x0-standing}
   Let $G$ satisfy the standing hypotheses, with every body of degree
@@ -4344,8 +4344,8 @@ The next two lemmas settle the first three cases of the table.
 
 \begin{lemma}[Graphs that are not 2-connected]
   \label{lem:pencil-x0-cut-reduces}
-  \lean{Graph.IsX0Graph.x0Reduces_of_not_twoEdgeConnected,
-    Graph.IsX0Graph.x0Reduces_of_not_connected}
+  \lean{Graph.SimpleConnectedTwoLeDegree.stepApplies_of_not_twoEdgeConnected,
+    Graph.SimpleConnectedTwoLeDegree.stepApplies_of_not_connected}
   \leanok
   \uses{def:pencil-x0-reduces, def:pencil-x0-standing,
         def:cut-edges-2ec}
@@ -4369,7 +4369,7 @@ The next two lemmas settle the first three cases of the table.
   side is then connected, since its end is its only body with a
   neighbour outside it. The end loses exactly one edge, so it keeps
   degree at least two, and every other body keeps all its neighbours
-  (\texttt{Graph.IsX0Graph.induce\_of\_gate}).
+  (\texttt{Graph.SimpleConnectedTwoLeDegree.induce\_of\_gate}).
 
   (2) By the cut-vertex clause at $v$. As $G - v$ is disconnected, it
   has a nonempty set $C$ of bodies, closed under adjacency in $G - v$
@@ -4378,7 +4378,7 @@ The next two lemmas settle the first three cases of the table.
   side, since a single one would be a bridge, and every other body
   keeps all its neighbours. Each side is connected, since $v$ is its
   only body with a neighbour outside it
-  (\texttt{Graph.IsX0Graph.induce\_of\_gate}).
+  (\texttt{Graph.SimpleConnectedTwoLeDegree.induce\_of\_gate}).
 \end{proof}
 
 \begin{definition}[Usable chains]
@@ -4395,7 +4395,7 @@ The next two lemmas settle the first three cases of the table.
 
 \begin{lemma}[A usable chain gives a reduction]
   \label{lem:pencil-x0-chain-reduces}
-  \lean{Graph.IsChain.x0Reduces_of_chainUsable}
+  \lean{Graph.IsChain.stepApplies_of_chainUsable}
   \leanok
   \uses{def:pencil-x0-usable-chain, def:pencil-x0-reduces}
   Let $G$ satisfy the standing hypotheses and be sparse, with $G - v$
@@ -4425,7 +4425,7 @@ The next two lemmas settle the first three cases of the table.
 
 \begin{lemma}[Contraction at a maximal planar-rigid set]
   \label{lem:pencil-x0-planar-rigid-reduces}
-  \lean{Graph.IsX0Graph.x0Reduces_of_deficiency_two_rigid}
+  \lean{Graph.SimpleConnectedTwoLeDegree.stepApplies_of_deficiency_two_rigid}
   \leanok
   \uses{def:pencil-x0-reduces, def:pencil-x0-standing}
   Let $G$ satisfy the standing hypotheses and be 2-edge-connected, with
@@ -4449,8 +4449,8 @@ no two of them are adjacent, a rigid set that avoids one of them.
 
 \begin{lemma}[Counting bodies of degree two]
   \label{lem:pencil-x0-sparse-count}
-  \lean{Graph.IsX0Graph.exists_degree_eq_two_notMem,
-        Graph.IsX0Graph.partitionDef_three_induce_diff_nonpos}
+  \lean{Graph.SimpleConnectedTwoLeDegree.exists_degree_eq_two_notMem,
+        Graph.SimpleConnectedTwoLeDegree.partitionDef_three_induce_diff_nonpos}
   \leanok
   \uses{def:pencil-x0-standing, def:D-deficiency}
   Let $G$ satisfy the standing hypotheses.
@@ -4477,7 +4477,7 @@ no two of them are adjacent, a rigid set that avoids one of them.
 
 \begin{theorem}[A core when no chain is usable]
   \label{thm:pencil-x0-theorem-s}
-  \lean{Graph.IsX0Graph.exists_additiveCore}
+  \lean{Graph.SimpleConnectedTwoLeDegree.exists_additiveCore}
   \leanok
   \uses{def:pencil-x0-usable-chain, def:pencil-x0-standing,
         def:rigid-contraction}
@@ -4555,7 +4555,7 @@ no two of them are adjacent, a rigid set that avoids one of them.
 
 \begin{theorem}[The structural coverage]
   \label{thm:pencil-x0-coverage}
-  \lean{Graph.IsX0Graph.x0Reduces, Graph.IsX0Graph.hasLiftedRank}
+  \lean{Graph.SimpleConnectedTwoLeDegree.stepApplies, Graph.SimpleConnectedTwoLeDegree.hasLiftedRank}
   \leanok
   \uses{def:pencil-x0-reduces, def:pencil-x0-standing,
         def:pencil-x0-attains}
@@ -5098,7 +5098,7 @@ consequences of nondegeneracy-feasibility in
 
 \begin{lemma}[A body of degree two with hub neighbours, or a pendant triangle]
   \label{lem:pencil-rigid-good-ear}
-  \lean{Graph.IsX0Graph.exists_minimalRigid_ear_or_pendantTriangle,
+  \lean{Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle,
         Graph.exists_eq_triple_of_minimal, Graph.closedEar_two_of_triangle}
   \leanok
   \uses{def:pencil-x0-standing, def:D-deficiency, def:cut-edges-2ec,

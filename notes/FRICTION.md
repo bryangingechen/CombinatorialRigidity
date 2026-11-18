@@ -385,7 +385,7 @@ to be re-derived by re-reading entries later.
 - **Status:** idiom.
 
 ### [idiom] `Set.nonempty_of_ncard_ne_zero (by omega)` against `V(G.induce Y).Nonempty` needs `(s := Y)`
-- **Where it bit:** Phase 42d, COUNT-B: `Graph.IsX0Graph.exists_additiveCoreAt`
+- **Where it bit:** Phase 42d, COUNT-B: `Graph.SimpleConnectedTwoLeDegree.exists_additiveCoreAt`
   (`Pencil/Grade/TheoremS.lean`; deleted with Theorem S in every dimension, Phase 43c slice B, the
   idiom standing), passing `Y.Nonempty` to `Graph.deficiency_eq_zero_of_deficiency_eq_zero_of_le`
   at `G.induce Y`.

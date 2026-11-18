@@ -159,7 +159,7 @@ theorem hasNondegLiftRank_of_simple [Infinite K] [Finite α] [Finite β] (r : �
   have hconn : G.Connected :=
     Graph.connected_iff.mpr ⟨hne, Graph.preconnected_of_twoEdgeConnected htec⟩
   -- two-edge-connected: the standing hypotheses
-  have hG : G.IsX0Graph :=
+  have hG : G.SimpleConnectedTwoLeDegree :=
     { simple := hS
       connected := hconn
       two_le_degree := fun v hv => Graph.two_le_degree_of_twoEdgeConnected htec hv (by omega) }

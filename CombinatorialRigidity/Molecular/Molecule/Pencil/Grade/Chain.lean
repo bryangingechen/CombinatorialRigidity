@@ -178,7 +178,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_cycle_of_certificate [Infinite K] [Fi
       · rw [← hxi]; exact fun h => absurd (congrArg Fin.val (hpv h)) (by simp)
       · exact fun h => absurd (congrArg Fin.val (hpv h))
           (by simp only [Fin.val_succ, Fin.val_castSucc]; omega)
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMainPicture (K := K) hloop h3
+  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K) hloop h3
   obtain ⟨Plam, hPlam₀, hPlam⟩ :=
     exists_mvPolynomial_linearIndependent_join_picture_grade zs u w hli
   have hPlamne : Plam ≠ 0 := fun h => hPlam₀ (by rw [h, map_zero])
@@ -414,7 +414,8 @@ polynomial (`Graph.exists_liftingRestrict_preimage_fst_eq`, height by height) an
 join-independence polynomial in the heights; the ear rank formula and the `n` independent hinges
 give the rank. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_openEar_of_cert [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α}
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {k : ℕ} {x : Fin k → α}
+      {a b : α}
     {e : Fin (k + 1) → β} (hk : 2 ≤ k) (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
     (hab : a ≠ b)
@@ -434,7 +435,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_of_cert [Infinite K] [Finite 
   have : Inhabited α := ⟨a⟩
   have hle₁ : G.induce V₁ ≤ G := Graph.induce_le (hcover ▸ Set.subset_union_left)
   obtain ⟨ends₁, P₁, hends₁, hP₁, hgood₁⟩ := h₁
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMainPicture (K := K)
+  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hG.simple.toLoopless hG.three_le_ncard_closedNbhd
   set ends := G.endsOf
   have hends : Graph.RecordsLinks G ends := Graph.recordsLinks_endsOf G
@@ -506,7 +507,8 @@ and every other body at `P₀`, so `a` and `b` are at `Y 0`, and every height va
 (`Graph.mem_liftingSpace_of_ear`). The `D` ear edges carry `J₀, …, J_{D-1}`, and the
 deficiency count is `Graph.deficiency_induce_add_le_of_ear` at `D`. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_openEar [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α}
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {k : ℕ} {x : Fin k → α}
+      {a b : α}
     {e : Fin (k + 1) → β} (hk : screwDim (m + 1) - 1 ≤ k) (hcover : V(G) = V₁ ∪ Set.range x)
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
     (hab : a ≠ b)

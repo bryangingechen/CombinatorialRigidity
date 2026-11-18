@@ -471,7 +471,7 @@ general configuration of `G` attains in dimension `d`, then the general lift of 
 dimension `d`.
 
 Proof. A picture `q` off the zero sets of the attaining polynomial, the main-picture polynomial
-(`Graph.exists_mvPolynomial_isMainPicture`), the determinants of every three distinct bodies
+(`Graph.exists_mvPolynomial_isMinLiftingPicture`), the determinants of every three distinct bodies
 (`exists_det_poly`) and the planes polynomial (`exists_planeDiff_ne_zero_poly`). One point of the
 space of the heights `z ∈ L(q)^{r+1}` and the planes of their first column makes the attaining
 polynomial and the planes polynomial nonzero (`MvPolynomial.exists_mem_eval_ne_zero₂`). The
@@ -486,7 +486,7 @@ configuration over an admissible picture `q'` (`exists_pencilConfigPoint_of_dotP
 `hasNondegLiftRank_of_least` concludes. -/
 theorem hasNondegLiftRank_of_forall_deficiency_two_ne_zero [Infinite K] [Finite α] [Finite β]
     (r : ℕ)
-    {G : Graph α β} (hG : G.IsX0Graph) (hfeas : PencilNondegFeasible K G)
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (hfeas : PencilNondegFeasible K G)
     (hrig : ∀ Y ⊆ V(G), 2 ≤ Y.ncard → (G.induce Y).deficiency 2 ≠ 0)
     (hatt : G.HasLiftedRankGrade K (r + 1)) :
     HasNondegLiftRank K r G := by
@@ -496,7 +496,8 @@ theorem hasNondegLiftRank_of_forall_deficiency_two_ne_zero [Infinite K] [Finite 
   obtain ⟨hF1, -⟩ := hfeas.hub_conditions
   obtain ⟨ends, Patt, hends, hPatt0, hPatt⟩ := hatt
   have h3 := hG.three_le_ncard_closedNbhd
-  obtain ⟨Pm, hPm0, hPm⟩ := G.exists_mvPolynomial_isMainPicture (K := K) hG.simple.toLoopless h3
+  obtain ⟨Pm, hPm0, hPm⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K) hG.simple.toLoopless
+    h3
   obtain ⟨Ppl, hPpl0, hPpl⟩ := exists_planeDiff_ne_zero_poly (K := K) hG.simple h3 hrig
   -- general position at every triple of distinct bodies
   have hgpP : ∀ t : α × α × α, ∃ D : MvPolynomial (α × Fin 2) K, D ≠ 0 ∧

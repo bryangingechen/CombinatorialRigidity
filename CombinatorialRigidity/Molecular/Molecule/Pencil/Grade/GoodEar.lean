@@ -13,7 +13,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Good
 The node `lem:pencil-d-good-ear` of `blueprint/src/chapter/pencil-d.tex`, `sec:pencil-d-generic`:
 the good ear of `lem:pencil-rigid-good-ear`, returning the minimal planar-rigid set `W₀` and with
 the extra clauses (iii) to (v) that the ear's lift needs (`Graph.IsPencilGoodEar`). The proof
-starts from `Graph.IsX0Graph.exists_minimalRigid_ear_or_pendantTriangle`, which returns `W₀`.
+starts from `Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle`, which
+returns `W₀`.
 
 * (iii): the ends keep two neighbours in `X = W₀ \ {x}` by the triangle step
   (`Graph.exists_eq_triple_of_minimal`, with `a` not adjacent to `b`); `s(X) = 1`
@@ -30,7 +31,7 @@ starts from `Graph.IsX0Graph.exists_minimalRigid_ear_or_pendantTriangle`, which 
 ## Main results
 
 * `Graph.IsPencilGoodEar`: `W₀`, `x`, `a`, `b` with the clauses (i) to (v) of the node.
-* `Graph.IsX0Graph.exists_goodEar_or_pendantTriangle`: `lem:pencil-d-good-ear`.
+* `Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle`: `lem:pencil-d-good-ear`.
 -/
 
 @[expose] public section
@@ -182,13 +183,15 @@ least four bodies, with every closed hub-neighbourhood of at most three members,
 containing two pencil hubs, and a planar-rigid set. Then `G` has a pendant triangle, or a set `W₀`
 and `x`, `a`, `b` with `Graph.IsPencilGoodEar`.
 
-The set is that of `Graph.IsX0Graph.exists_minimalRigid_ear_or_pendantTriangle`, and (i) and (ii)
-are its output. (iii) is the triangle step at `x` and an end that had one neighbour in `W₀ \ {x}`,
-then the singleton values; (iv) `X = W₀ \ {x}` is rigid at every `d ≥ 3`, so
+The set is that of `Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle`,
+and (i) and (ii) are its output. (iii) is the triangle step at `x` and an end that had one neighbour
+in `W₀ \ {x}`, then the singleton values; (iv) `X = W₀ \ {x}` is rigid at every `d ≥ 3`, so
 `def_d(G - x; a, b) = def_d(G - x) ≤ def_d(G)`, and a partition of `V(G)` has value at most that
 of its restriction to `V(G) \ {x}`; (v) the degrees, and `hF1`. -/
-theorem _root_.Graph.IsX0Graph.exists_goodEar_or_pendantTriangle [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) (htec : G.TwoEdgeConnected) (h4 : 4 ≤ V(G).ncard)
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle [Finite α]
+    [Finite β]
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected)
+      (h4 : 4 ≤ V(G).ncard)
     (hF1 : ∀ v, (G.closedHubNbhd v).ncard ≤ 3)
     (hF2 : ∀ e₁ e₂ e₃ x y z, x ≠ y → y ≠ z → x ≠ z → G.IsLink e₁ x y → G.IsLink e₂ y z →
       G.IsLink e₃ z x → G.PencilHub y → G.PencilHub z → False)

@@ -16,10 +16,10 @@ The deficiency counting that finds a core when no chain is usable (`thm:pencil-x
 
 ## Main results
 
-* `Graph.IsX0Graph.exists_degree_eq_two_notMem` and
-  `Graph.IsX0Graph.partitionDef_three_induce_diff_nonpos`: `lem:pencil-x0-sparse-count`, a sparse
-  graph has at least four bodies of degree two, and if no two bodies of degree two are adjacent,
-  then `s₆(V(G) \ {x}) ≤ 0` for every body `x` of degree two.
+* `Graph.SimpleConnectedTwoLeDegree.exists_degree_eq_two_notMem` and
+  `Graph.SimpleConnectedTwoLeDegree.partitionDef_three_induce_diff_nonpos`:
+  `lem:pencil-x0-sparse-count`, a sparse graph has at least four bodies of degree two, and if no two
+  bodies of degree two are adjacent, then `s₆(V(G) \ {x}) ≤ 0` for every body `x` of degree two.
 * `Graph.IsOpenEar.deficiency_three_induce_cycle`: the `4`-cycle of a chain with two interior
   bodies is rigid.
 -/
@@ -35,8 +35,8 @@ variable {α β : Type*} [Finite α] [Finite β]
 /-! ## Counting bodies of degree two (`lem:pencil-x0-sparse-count`) -/
 
 /-- The degree sum `2|E|` over `V(G)` is at least `3|V| − |D₂|`, `D₂` the bodies of degree two. -/
-theorem _root_.Graph.IsX0Graph.three_mul_sub_le_two_mul_ncard {G : Graph α β}
-    (hG : G.IsX0Graph) :
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.three_mul_sub_le_two_mul_ncard {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) :
     3 * (V(G).ncard : ℤ) - ({v ∈ V(G) | G.degree v = 2} : Set α).ncard ≤ 2 * E(G).ncard := by
   have : G.Finite := { edgeSet_finite := Set.toFinite _, vertexSet_finite := Set.toFinite _ }
   have hhs := Graph.handshake_degree_finset G
@@ -66,8 +66,9 @@ theorem _root_.Graph.IsX0Graph.three_mul_sub_le_two_mul_ncard {G : Graph α β}
 standing hypotheses and is sparse, at least four bodies have degree two, so one of them lies outside
 any set `s` of at most three bodies. Sparsity at `V(G)` gives `2|E(G)| ≤ 3|V(G)| − 4`, while
 `3|V(G)| − |D₂| ≤ 2|E(G)|`, `D₂` the bodies of degree two
-(`Graph.IsX0Graph.three_mul_sub_le_two_mul_ncard`). -/
-theorem _root_.Graph.IsX0Graph.exists_degree_eq_two_notMem {G : Graph α β} (hG : G.IsX0Graph)
+(`Graph.SimpleConnectedTwoLeDegree.three_mul_sub_le_two_mul_ncard`). -/
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_degree_eq_two_notMem {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree)
     (hSv : ∀ X ⊆ V(G), 2 ≤ X.ncard → 1 ≤ (G.induce X).partitionDef 2 id) {s : Set α}
     (hs : s.ncard ≤ 3) : ∃ v ∈ V(G), G.degree v = 2 ∧ v ∉ s := by
   have hV3 := hG.three_le_ncard_vertexSet
@@ -90,8 +91,9 @@ theorem _root_.Graph.IsX0Graph.exists_degree_eq_two_notMem {G : Graph α β} (hG
   omega
 
 /-- The edges at the bodies of degree two are distinct when no two such bodies are adjacent. -/
-theorem _root_.Graph.IsX0Graph.two_mul_ncard_le_ncard_edgeSet {G : Graph α β}
-    (hG : G.IsX0Graph) (hhubs : ∀ v w, G.degree v = 2 → G.Adj v w → 3 ≤ G.degree w) :
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.two_mul_ncard_le_ncard_edgeSet {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) (hhubs : ∀ v w, G.degree v = 2 → G.Adj v w → 3 ≤ G.degree w)
+      :
     2 * ({v ∈ V(G) | G.degree v = 2} : Set α).ncard ≤ E(G).ncard := by
   set D : Set α := {v ∈ V(G) | G.degree v = 2}
   have hdisj : D.PairwiseDisjoint fun v => {e | G.IsNonloopAt e v} := by
@@ -120,10 +122,12 @@ theorem _root_.Graph.IsX0Graph.two_mul_ncard_le_ncard_edgeSet {G : Graph α β}
 standing hypotheses, with every neighbour of a body of degree two of degree at least three. Then
 `s₆(V(G) \ {x}) ≤ 0` for every body `x` of degree two, the value at `d = 3` of the partition of
 `G − x` into singletons. With `m` bodies of degree two, their `2m` links are distinct
-(`Graph.IsX0Graph.two_mul_ncard_le_ncard_edgeSet`), while `2|E(G)| ≥ 2m + 3(|V(G)| − m)`. So
-`5|E(G)| ≥ 6|V(G)|`, and as removing `x` removes one body and two links, `s₆(V(G) \ {x}) ≤ −2`. -/
-theorem _root_.Graph.IsX0Graph.partitionDef_three_induce_diff_nonpos {G : Graph α β}
-    (hG : G.IsX0Graph) (hhubs : ∀ v w, G.degree v = 2 → G.Adj v w → 3 ≤ G.degree w)
+(`Graph.SimpleConnectedTwoLeDegree.two_mul_ncard_le_ncard_edgeSet`), while
+`2|E(G)| ≥ 2m + 3(|V(G)| − m)`. So `5|E(G)| ≥ 6|V(G)|`, and as removing `x` removes one body and two
+links, `s₆(V(G) \ {x}) ≤ −2`. -/
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.partitionDef_three_induce_diff_nonpos
+    {G : Graph α β}
+    (hG : G.SimpleConnectedTwoLeDegree) (hhubs : ∀ v w, G.degree v = 2 → G.Adj v w → 3 ≤ G.degree w)
     {x : α} (hx : x ∈ V(G)) (hx2 : G.degree x = 2) :
     (G.induce (V(G) \ {x})).partitionDef 3 id ≤ 0 := by
   have hxX : x ∉ V(G) \ {x} := fun h => h.2 rfl

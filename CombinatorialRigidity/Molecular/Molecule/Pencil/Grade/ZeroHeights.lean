@@ -131,8 +131,8 @@ theorem _root_.Graph.padHeights_mem_liftingSpaceGrade {G : Graph α β} {q : α 
 `G` connected, `m' ≤ m` with `def_{m'+2}(G) = def_{m+2}(G)`. If the general configuration of `G`
 attains in dimension `m' + 2` (`Graph.HasLiftedRankGrade`), it attains in dimension `m + 2`.
 A non-root of `P` is admissible, so `G` is loopless with three members in each closed
-neighbourhood, and `Graph.exists_mvPolynomial_isMainPicture` gives a main picture `q₀` off `P`.
-Some `z' ∈ L(q₀)^{m'}` attains the rank; `padHeights` gives `z ∈ L(q₀)^m` of the rank plus
+neighbourhood, and `Graph.exists_mvPolynomial_isMinLiftingPicture` gives a main picture `q₀` off
+`P`. Some `z' ∈ L(q₀)^{m'}` attains the rank; `padHeights` gives `z ∈ L(q₀)^m` of the rank plus
 `(D − D')(|V(G)| − 1)`
 (`Graph.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_padHeights`), which is the
 target in dimension `m + 2`, and `Graph.hasLiftedRankGrade_of_exists` applies. -/
@@ -143,7 +143,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_le [Infinite K] [Finite α] [Finite �
   obtain ⟨q₁, hq₁⟩ := MvPolynomial.exists_eval_ne_zero hP
   have hadm := (hPq q₁ hq₁).1
   have hloop : G.Loopless := ⟨fun e v hl => hadm.1 e v v hl rfl⟩
-  obtain ⟨Pm, hPm, hPmq⟩ := Graph.exists_mvPolynomial_isMainPicture (K := K) hloop
+  obtain ⟨Pm, hPm, hPmq⟩ := Graph.exists_mvPolynomial_isMinLiftingPicture (K := K) hloop
     fun v hv => hadm.three_le_ncard_closedNbhd hv
   obtain ⟨q₀, hq₀⟩ := MvPolynomial.exists_eval_ne_zero (mul_ne_zero hP hPm)
   rw [MvPolynomial.eval_mul] at hq₀

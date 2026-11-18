@@ -214,7 +214,7 @@ theorem _root_.Graph.HasLiftedRank.of_cycle_of_certificate [Infinite K] [Finite 
       · rw [← hxi]; exact fun h => absurd (congrArg Fin.val (hpv h)) (by simp)
       · exact fun h => absurd (congrArg Fin.val (hpv h))
           (by simp only [Fin.val_succ, Fin.val_castSucc]; omega)
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMainPicture (K := K) hloop h3
+  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K) hloop h3
   obtain ⟨Plam, hPlam₀, hPlam⟩ := exists_mvPolynomial_linearIndependent_pointJoin_picture zs u w hli
   have hPlamne : Plam ≠ 0 := fun h => hPlam₀ (by rw [h, map_zero])
   obtain ⟨q, hq⟩ := MvPolynomial.exists_eval_ne_zero (mul_ne_zero hPm hPlamne)
@@ -553,7 +553,8 @@ where `G[V₁]` has its target and these six joins are independent, the hinges o
 screw space, so the ear rank formula adds `5 (k + 1)` to the rank, while the target grows by at most
 that (`Graph.deficiency_induce_add_le_of_ear`). -/
 theorem _root_.Graph.HasLiftedRank.of_openEar [Infinite K] [Finite α] [Finite β] {G : Graph α β}
-    (hG : G.IsX0Graph) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
+    (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α}
+      {e : Fin (k + 1) → β}
     (hk : 5 ≤ k) (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
     (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
     (hpath : ∀ i : Fin (k + 1),
@@ -710,7 +711,8 @@ general configuration of `G[V₁]` attains, then the general configuration of `G
 declaration uses it: the structural coverage reduces a graph with a cut vertex at the cut vertex or
 along a chain of bridges (`lem:pencil-x0-cut-reduces`). -/
 theorem _root_.Graph.HasLiftedRank.of_closedEar [Infinite K] [Finite α] [Finite β] {G : Graph α β}
-    (hG : G.IsX0Graph) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {c : α} {e : Fin (k + 1) → β}
+    (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {c : α}
+      {e : Fin (k + 1) → β}
     (hk : 2 ≤ k) (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
     (hxV₁ : ∀ i, x i ∉ V₁) (hc : c ∈ V₁)
     (hpath : ∀ i : Fin (k + 1),

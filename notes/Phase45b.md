@@ -1,14 +1,15 @@
 # Phase 45b — GROUNDWORK: the rebuild's mechanical part (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the second sub-phase of Phase 45
-(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 1b,
-the second Lean rename. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
+(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 1c,
+the third Lean rename. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
 
 ## Current state
 
-**Next concrete step: slice 1b (Lemma checklist), the rename of `Graph.IsX0Graph`,
-`Graph.X0Reduces`, `Graph.X0Below` and `Graph.IsMainPicture` by design doc §8.2's table.** Slice
-1a has landed (the `HasLiftedRank` family and `HasNondegLiftRank`). The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
+**Next concrete step: slice 1c (Lemma checklist), the rename of `HasGenericPencilRealization`,
+its graded form, `PencilPair` and `Graph.graded_pencil_conditioned_pair` by design doc §8.2's
+table.** Slices 1a and 1b have landed (the `HasLiftedRank` family and `HasNondegLiftRank`; then
+`SimpleConnectedTwoLeDegree`, `StepApplies`, `FewerBodies` and `IsMinLiftingPicture`). The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
 and **RESTRUCTURE**, the three chapters put in one order, is scoped with the PI at 45b's close
 from 45b's inventory. 45b has three packages: **A**, the coined names out of the Lean and the
 labels, by a table the PI approved at the open; **B**, the changes the PI agreed at 45a's close;
@@ -43,7 +44,7 @@ of A and B except by name.
 - [x] **1a.** `Graph.X0Attains` → `Graph.HasLiftedRank`, `Graph.X0AttainsGrade` →
   `Graph.HasLiftedRankGrade`, `LiftAttains` → `HasNondegLiftRank`, with their dependent lemma
   names.
-- [ ] **1b.** `Graph.IsX0Graph` → `Graph.SimpleConnectedTwoLeDegree`, `Graph.X0Reduces` →
+- [x] **1b.** `Graph.IsX0Graph` → `Graph.SimpleConnectedTwoLeDegree`, `Graph.X0Reduces` →
   `Graph.StepApplies`, `Graph.X0Below` → `Graph.FewerBodies`, `Graph.IsMainPicture` →
   `Graph.IsMinLiftingPicture`.
 - [ ] **1c.** `HasGenericPencilRealization` and its graded form → `HasNondeg…`; `PencilPair` →
@@ -88,9 +89,10 @@ introductions (item 10) and the open mathematical questions of design doc §7 (i
 
 ## Hand-off / next phase
 
-**Next: slice 1b.** Rename `Graph.IsX0Graph`, `Graph.X0Reduces`, `Graph.X0Below` and
-`Graph.IsMainPicture` with their dependent names (table in design doc §8.2); build and run both
-blueprint gates. Mechanical, like 1a. After package A the order is 3a, 3b, 4, 5, 6, then 7 to 9.
+**Next: slice 1c.** Rename `HasGenericPencilRealization` and its graded form, `PencilPair` and
+`Graph.graded_pencil_conditioned_pair` with their dependent names (design doc §8.2), the two
+witnesses of `Nonvacuity.lean` and any mention in `formalization.yaml`; build and run both
+blueprint gates. Mechanical, like 1a and 1b. After package A the order is 3a, 3b, 4, 5, 6, then 7 to 9.
 
 A session picking this up should know two things. The sub-phase has no red node at its open, so
 the red-node gate of the phase open had nothing to read; slice 5 mints the only new node. And
@@ -98,6 +100,10 @@ the red-node gate of the phase open had nothing to read; slice 5 mints the only 
 to run 45b.
 
 ## Decisions made during this phase
+
+- **Slice 1b: same follow / history split as 1a.** Eight substring substitutions, no other edit;
+  lines past 100 columns re-wrapped with whitespace only (checked by comparing old and new files
+  with all whitespace removed). ROADMAP outside §45 followed; §45's "becomes" sentence keeps the old name.
 
 - **Slice 1a: which files follow the rename (coordinator, 2026-11-18).** Live reference surfaces
   follow (Lean, blueprint `.tex` pins and Lean-name mentions but not labels, `formalization.yaml`,

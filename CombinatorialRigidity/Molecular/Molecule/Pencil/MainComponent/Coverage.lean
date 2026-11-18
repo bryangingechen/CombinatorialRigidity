@@ -14,19 +14,20 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Cont
 
 The induction on the number of bodies that gives the attainment of the general configuration
 (`thm:pencil-x0-reduction-attains`, `sec:main-component-coverage`), and open ears (`def:open-ear`).
-A graph `G` *reduces* to a property `P` of graphs (`Graph.X0Reduces`, `def:pencil-x0-reduces`) when
-it meets the further conditions of one step of the induction, with `P` at every graph whose
+A graph `G` *reduces* to a property `P` of graphs (`Graph.StepApplies`, `def:pencil-x0-reduces`)
+when it meets the further conditions of one step of the induction, with `P` at every graph whose
 attainment that step assumes. Each of the eleven constructors is one step: the case of equal
 deficiencies (`MainComponent/Bridge.lean`), the cut vertex and the chain of bridges
 (`MainComponent/Cut.lean`), the cycle and the open ear with at least five interior bodies
 (`MainComponent/Chain.lean`), the open ears with three or four interior bodies
 (`MainComponent/Short.lean`) and with one or two at non-adjacent ends (`MainComponent/Orbit.lean`),
 and the two contractions (`MainComponent/Contract.lean`, `MainComponent/ContractAdditive.lean`).
-`Graph.X0Reduces.hasLiftedRank` applies the step of the constructor. With `P` the property of being
-smaller than `G` (`Graph.X0Below`: satisfying the standing hypotheses, with fewer bodies), strong
-induction on the number of bodies gives the attainment at every graph satisfying the standing
-hypotheses once every such graph reduces (`Graph.HasLiftedRank.of_isX0Graph_of_x0Reduces`), which
-the structural coverage proves (`thm:pencil-x0-coverage`, `MainComponent/CoverageTheoremS.lean`).
+`Graph.StepApplies.hasLiftedRank` applies the step of the constructor. With `P` the property of
+being smaller than `G` (`Graph.FewerBodies`: satisfying the standing hypotheses, with fewer bodies),
+strong induction on the number of bodies gives the attainment at every graph satisfying the standing
+hypotheses once every such graph reduces
+(`Graph.HasLiftedRank.of_simpleConnectedTwoLeDegree_of_stepApplies`), which the structural coverage
+proves (`thm:pencil-x0-coverage`, `MainComponent/CoverageTheoremS.lean`).
 
 An open ear (`Graph.IsOpenEar`) bundles the hypotheses of the ear steps. The lemmas on it serve the
 chains and the cut cases (`MainComponent/CoverageChain.lean`, `MainComponent/CoverageCut.lean`): the
@@ -38,14 +39,14 @@ adjacent, one of them of degree two.
 ## Main results
 
 * `Graph.IsOpenEar`: `def:open-ear`, an open ear `a − x 0 − ⋯ − x (k − 1) − b` on `V₁`.
-* `Graph.X0Reduces`: `def:pencil-x0-reduces`, `G` reduces to `P`.
-* `Graph.X0Reduces.hasLiftedRank`: `thm:pencil-x0-reduction-attains`(1), if `G` satisfies the
+* `Graph.StepApplies`: `def:pencil-x0-reduces`, `G` reduces to `P`.
+* `Graph.StepApplies.hasLiftedRank`: `thm:pencil-x0-reduction-attains`(1), if `G` satisfies the
   standing hypotheses and reduces to `P`, and the general configuration of every graph satisfying
   `P` attains, so does that of `G`.
-* `Graph.HasLiftedRank.of_isX0Graph_of_x0Reduces`: `thm:pencil-x0-reduction-attains`(2), if every
-  graph satisfying the standing hypotheses reduces to the graphs smaller than it, the general
-  configuration of every such graph attains.
-* `Graph.X0Below`: the graphs smaller than `G`.
+* `Graph.HasLiftedRank.of_simpleConnectedTwoLeDegree_of_stepApplies`:
+  `thm:pencil-x0-reduction-attains`(2), if every graph satisfying the standing hypotheses reduces to
+  the graphs smaller than it, the general configuration of every such graph attains.
+* `Graph.FewerBodies`: the graphs smaller than `G`.
 * `Graph.IsOpenEar.false_of_adj_of_degree_eq_two`: a step of `lem:pencil-x0-chain-exists`, no open
   ear with adjacent ends has an end of degree two.
 -/
@@ -282,7 +283,7 @@ has adjacent ends `a` and `b` with `a` of degree two. Otherwise the path and the
 cycle, which is either all of `G`, where every body has degree two, or meets the rest of `G` only at
 `b`, a cut vertex. -/
 theorem _root_.Graph.IsOpenEar.false_of_adj_of_degree_eq_two [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph)
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree)
     (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected)
     (hhub : ∃ w ∈ V(G), G.degree w ≠ 2) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α}
     {e : Fin (k + 1) → β} (h : G.IsOpenEar V₁ x a b e) (hk : 1 ≤ k) (hadj : G.Adj a b)
@@ -343,7 +344,7 @@ cut vertex or at a chain of bridges; `G[V₁]` at an open ear, and also `G` with
 three or four interior bodies and at two with the bound on the merged planar deficiency; and the
 contraction, with the core at an additive core. The case of equal deficiencies and the cycle assume
 none. -/
-inductive _root_.Graph.X0Reduces (P : Graph α β → Prop) (G : Graph α β) : Prop
+inductive _root_.Graph.StepApplies (P : Graph α β → Prop) (G : Graph α β) : Prop
   | flat (hdef : G.deficiency 2 = G.deficiency 3)
   | cutVertex {V₁ V₂ : Set α} {v : α} (hcover : V₁ ∪ V₂ = V(G)) (hoverlap : V₁ ∩ V₂ = {v})
       (hsep : ∀ e x y, G.IsLink e x y → (x ∈ V₁ ∧ y ∈ V₁) ∨ (x ∈ V₂ ∧ y ∈ V₂))
@@ -394,9 +395,10 @@ inductive _root_.Graph.X0Reduces (P : Graph α β → Prop) (G : Graph α β) : 
 let `G` satisfy the standing hypotheses and reduce to `P`. If the general configuration of every
 graph satisfying `P` attains, so does that of `G`, by the step of the constructor that gives the
 reduction. -/
-theorem _root_.Graph.X0Reduces.hasLiftedRank [Infinite K] [Finite α] [Finite β]
-    {P : Graph α β → Prop} {G : Graph α β} (hG : G.IsX0Graph)
-    (hP : ∀ G' : Graph α β, P G' → G'.HasLiftedRank K) (h : G.X0Reduces P) : G.HasLiftedRank K := by
+theorem _root_.Graph.StepApplies.hasLiftedRank [Infinite K] [Finite α] [Finite β]
+    {P : Graph α β → Prop} {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree)
+    (hP : ∀ G' : Graph α β, P G' → G'.HasLiftedRank K) (h : G.StepApplies P) : G.HasLiftedRank K :=
+      by
   cases h with
   | flat hdef =>
     exact Graph.hasLiftedRank_of_deficiency_two_eq_three hG.connected hG.simple
@@ -430,18 +432,20 @@ theorem _root_.Graph.X0Reduces.hasLiftedRank [Infinite K] [Finite α] [Finite β
       (hP _ hH) (hP _ hc)
 
 /-- `G'` is smaller than `G`: it satisfies the standing hypotheses and has fewer bodies than `G`. -/
-abbrev _root_.Graph.X0Below (G : Graph α β) : Graph α β → Prop :=
-  fun G' => G'.IsX0Graph ∧ V(G').ncard < V(G).ncard
+abbrev _root_.Graph.FewerBodies (G : Graph α β) : Graph α β → Prop :=
+  fun G' => G'.SimpleConnectedTwoLeDegree ∧ V(G').ncard < V(G).ncard
 
 /-- **The induction on the number of bodies** (`thm:pencil-x0-reduction-attains`(2)): over an
 infinite field, if every graph satisfying the standing hypotheses reduces to the graphs smaller than
 it (`hcov`), then the general configuration of every graph satisfying the standing hypotheses
-attains: strong induction on the number of bodies, with `Graph.X0Reduces.hasLiftedRank` as the step.
+attains: strong induction on the number of bodies, with `Graph.StepApplies.hasLiftedRank` as the
+step.
 -/
-theorem _root_.Graph.HasLiftedRank.of_isX0Graph_of_x0Reduces [Infinite K] [Finite α] [Finite β]
-    (hcov : ∀ G : Graph α β, G.IsX0Graph →
-      G.X0Reduces (fun G' => G'.IsX0Graph ∧ V(G').ncard < V(G).ncard))
-    {G : Graph α β} (hG : G.IsX0Graph) : G.HasLiftedRank K := by
+theorem _root_.Graph.HasLiftedRank.of_simpleConnectedTwoLeDegree_of_stepApplies [Infinite K]
+    [Finite α] [Finite β]
+    (hcov : ∀ G : Graph α β, G.SimpleConnectedTwoLeDegree →
+      G.StepApplies (fun G' => G'.SimpleConnectedTwoLeDegree ∧ V(G').ncard < V(G).ncard))
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) : G.HasLiftedRank K := by
   induction h : V(G).ncard using Nat.strong_induction_on generalizing G with
   | _ n ih =>
     subst h

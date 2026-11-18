@@ -581,7 +581,7 @@ formula then adds at least `5 · 2 + 2 − 6 = 6` to the rank, no less than the 
 `6 − def₃(G) + def₃(G[V₁])` of the target, and `Graph.hasLiftedRank_of_exists`
 (`lem:pencil-x0-one-witness`) concludes. -/
 theorem _root_.Graph.HasLiftedRank.of_openEar_one [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {x : Fin 1 → α} {a b : α}
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 1 → α} {a b : α}
     {e : Fin 2 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁)
     (hb : b ∈ V₁)
     (hpath : ∀ i : Fin 2,
@@ -599,7 +599,7 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_one [Infinite K] [Finite α] [Fini
   have hab : a ≠ b := Graph.ne_of_deficiencyMerged_lt (hδ₂.trans_lt' (by omega))
   have hax : x 0 ≠ a := fun h => hxV₁ 0 (h ▸ ha)
   have hbx : x 0 ≠ b := fun h => hxV₁ 0 (h ▸ hb)
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMainPicture (K := K)
+  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hG.simple.toLoopless hG.three_le_ncard_closedNbhd
   obtain ⟨q, A, hq, ⟨xk, hxk, hA⟩, hgood⟩ := G.exists_oneEar_base hG.simple hcover hxV₁ ha hb
     hpath hsep hnadj h₁ hδ₂ hPm (fun q hq => (hmain q hq).1)
@@ -788,7 +788,7 @@ there (`exists_mvPolynomial_le_finrank_sup_span_pointJoin`). At a common non-roo
 main-picture polynomial of `G`, where the rank of `G[V₁]` and `ρ` are those of the base data, the
 ear rank formula at `G` gives `G` its target. -/
 theorem _root_.Graph.HasLiftedRank.of_openEar_two_of_splitOff [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.IsX0Graph) {V₁ : Set α} {x : Fin 2 → α} {a b : α}
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 2 → α} {a b : α}
     {e : Fin 3 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁)
     (hb : b ∈ V₁)
     (hpath : ∀ i : Fin 3,
@@ -824,7 +824,7 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_two_of_splitOff [Infinite K] [Fini
   obtain ⟨hle₁, hind⟩ := induce_splitOff_ear (x := x) (e₀ := e 1) (w := b) hcover hxV₁
     ⟨1, rfl⟩ (hxV₁ 0) he₁
   -- the polynomials: `G`'s main pictures and `G₁`'s attainment
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMainPicture (K := K)
+  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hG.simple.toLoopless hG.three_le_ncard_closedNbhd
   obtain ⟨ends₂, P₂, hends₂, hP₂, hgood₂⟩ := h₂
   -- the base configuration of the one-body ear of `G₁`
