@@ -10,84 +10,48 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Flat
 /-!
 # The geometry of lines for the open-ear steps
 
-The geometry of lines that the steps at an open ear with three and four interior bodies use
-(`thm:pencil-lifted-open-ear-three`, `thm:pencil-lifted-open-ear-four`), collected in
-`sec:main-component-short`, and the insertion of the step at an open ear with two interior bodies at
-non-adjacent ends (`lem:pencil-insertion-two`, `sec:main-component-orbit`). Everything is read in
-the screw space `ScrewSpace K 2 = Λ²K⁴`, in the flat coordinates `(σ S, π S)` of
+The geometry of lines that the open-ear steps use: the pairing of lines and the tetrahedron of six
+independent joins (`sec:main-component-short`), and the insertion of a body next to a neighbour
+(`lem:pencil-insertion`, `lem:pencil-insertion-two`, `sec:main-component-orbit`). Everything is
+read in the screw space `ScrewSpace K 2 = Λ²K⁴`, in the flat coordinates `(σ S, π S)` of
 `flatScrewEquiv` (`MainComponent/Flat.lean`, `lem:pencil-join-flat`; the chapter writes `τ` for
 `π`). The join of two points `p, p' ∈ K⁴` is the screw `p ∧ p'` (`pointJoin`); a point is affine
 when its last coordinate is `1`, and at infinity when it is `0`.
 
 The pairing of lines `⟨c, J⟩ = σ c ⬝ π J + σ J ⬝ π c` is written in the flat coordinates, so that
-the pairing of two joins is a determinant by a ring computation, and two lines through a common
-point pair to zero. In the steps at three and four interior bodies the body `x₂` is suppressed, and
-the span `W` of the relative screws `ρ` and the joins of the smaller ear is raised by putting `x₂`
-back next to `x₁` or `x₃`, on a line `y ∧ u` through the point `y` of that body which `W` misses
-(`lem:pencil-insertion`). So it suffices that a `W` containing every line through the points `y₁` of
-`x₁` and `y₃` of `x₃` be all of `Λ²K⁴`. At four interior bodies the six joins of four independent
-points span it (`lem:pencil-tetrahedron`). At three, the lines through two independent points span
-at least five dimensions and pair to zero with `y₁ ∧ y₃` (`lem:pencil-two-stars`), so a `W`
-containing both stars and a relative screw pairing to a nonzero value with `y₁ ∧ y₃` is the whole
-space; and if every relative screw pairs to zero with every line joining the planes of `a` and of
-`b`, then `W` has dimension at most three (`lem:pencil-plane-lines`, `lem:pencil-bilinear`).
-
-The insertions need no polynomial. With `R = ρ + span F` the rest of the span, the span with the
-body at `y + t u` between `y` and `y′` contains, for `t ≠ 0`,
-`R + K (y ∧ u) + K (y ∧ y′ + t (u ∧ y′))`, and a vector `v ∉ S` has `v + t w ∉ S` for one of any two
-distinct nonzero `t` (`exists_ne_zero_add_smul_notMem`), two of which an infinite field supplies. At
-two interior bodies at non-adjacent ends both bodies move, `x₁` on the plane of `a` and `x₂` on that
-of `b`, along one of four curves (`exists_insertion_two_aux`), chosen by which join of a basis of
-`K⁴` lies outside the span.
+the pairing of two joins is a determinant by a ring computation. The insertions need no polynomial.
+With `R = ρ + span F` the rest of the span, the span with the body at `y + t u` between `y` and
+`y′` contains, for `t ≠ 0`, `R + K (y ∧ u) + K (y ∧ y′ + t (u ∧ y′))`, and a vector `v ∉ S` has
+`v + t w ∉ S` for one of any two distinct nonzero `t` (`exists_ne_zero_add_smul_notMem`), two of
+which an infinite field supplies. At two interior bodies at non-adjacent ends both bodies move,
+`x₁` on the plane of `a` and `x₂` on that of `b`, along one of four curves
+(`exists_insertion_two_aux`), chosen by which join of a basis of `K⁴` lies outside the span.
 
 ## Main definitions
 
 * `kleinLin J`: the pairing `c ↦ ⟨c, J⟩` against a fixed screw `J`, as a linear form
   (`def:pencil-line-pairing`).
 * `tetA`, `tetB`: the two ends of the six edges of the tetrahedron on `Fin 4`.
-* `star y`: the span of the lines `y ∧ u` through a point `y` (`lem:pencil-two-stars`).
-* `liftPlane h u`: the point `(u₀, u₁, h ⬝ u, u₂)` of the plane `z = h ⬝ (x, y, w)` over `u ∈ K³`;
-  `planeLines h`: the lines of that plane, the screws with `σ = −h ×₃ π` (`lem:pencil-plane-lines`).
+* `star y`: the span of the lines `y ∧ u` through a point `y`.
+* `liftPlane h u`: the point `(u₀, u₁, h ⬝ u, u₂)` of the plane `z = h ⬝ (x, y, w)` over `u ∈ K³`.
 
 ## Main results
 
-* `klein_pointJoin_pointJoin`: `lem:pencil-line-pairing-join`, `⟨p ∧ q, r ∧ s⟩ = det[p; q; r; s]`;
-  `klein_pointJoin_same`, a step of `lem:pencil-two-stars`, two lines through a common point pair to
-  zero.
+* `klein_pointJoin_pointJoin`: `lem:pencil-line-pairing-join`, `⟨p ∧ q, r ∧ s⟩ = det[p; q; r; s]`.
 * `linearIndependent_pointJoin_tetra` and `span_pointJoin_tetra_eq_top`: `lem:pencil-tetrahedron`,
   the six joins of four independent points are independent, so they span `Λ²K⁴` (the case `d = 3` of
   KT 2011 Lemma 2.1).
 * `linearIndependent_pointJoin_pair`: a step of `thm:pencil-lifted-open-ear-one`, the two joins
-through
-  the middle one of three independent points are independent.
-* `star_sup_star_le_ker_klein` and `five_le_finrank_star_sup_star`: `lem:pencil-two-stars`, every
-  line through `y₁` or `y₂` pairs to zero with `y₁ ∧ y₂`, and the lines through two independent
-  points span at least five dimensions.
-* `pointJoin_liftPlane_mem_planeLines` and `finrank_planeLines_le`: `lem:pencil-plane-lines`, the
-  join of two points of a plane is a line of the plane, and the lines of a plane span at most three
-  dimensions.
-* `klein_liftPlane` and `finrank_sup_le_three_of_klein`: `lem:pencil-bilinear`, a screw pairing to
-  zero with every line joining two planes vanishes when the planes differ and is a line of the plane
-  when they agree; so a subspace of such screws, with three screws that are lines of the plane when
-  the planes agree, spans at most three dimensions.
+  through the middle one of three independent points are independent.
 * `exists_insertion_gain`: `lem:pencil-insertion`, putting a body back at `y + t u` between `y` and
   `y′` raises the span by one for some `t ≠ 0` when `y ∧ u` lies outside it.
-* `exists_notMem_pointJoin_of_not_star_le` and `exists_insertion_of_star_sup_star`: steps of
-  `thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three`. The star of an affine
-  point not
-  contained in `W` has a line `y ∧ u` outside `W` with `u` at infinity; so, with
+* `exists_notMem_pointJoin_of_not_star_le` and `exists_insertion_of_star_sup_star`: the star of an
+  affine point not contained in `W` has a line `y ∧ u` outside `W` with `u` at infinity; so, with
   `W = R + K (y₁ ∧ y₃)` for affine `y₁` and `y₃`, if `W` is `Λ²K⁴` whenever it contains both stars,
   one affine point `x₂` put back between `y₁` and `y₃` gives `R + span(y₁ ∧ x₂, x₂ ∧ y₃)` dimension
   at least `min(dim W + 1, 6)`.
-* `exists_insertion_four`: a step of `thm:pencil-lifted-open-ear-four`, where the six joins of `y₁`,
+* `exists_insertion_four`: the insertion at four interior bodies, where the six joins of `y₁`,
   `y₃`, `y₄` and `p_b` give that hypothesis.
-* `eq_top_of_star_sup_star_le`, `exists_klein_liftPlane_affine_ne_zero`,
-  `not_star_sup_star_le_of_klein` and `exists_insertion_three`: steps of
-  `thm:pencil-lifted-open-ear-three`. A span containing both stars and a screw pairing to a nonzero
-  value with `y₁ ∧ y₃` is `Λ²K⁴`; a nonzero pairing with the lines joining two planes is nonzero at
-  the join of two affine points; a span of dimension at most three, as `lem:pencil-bilinear` gives
-  when every relative screw pairs to zero with every line joining the two planes, does not contain
-  both stars; so one affine point put back raises the span to at least `min(dim W + 1, 6)`.
 * `exists_insertion_two`: `lem:pencil-insertion-two`, at two interior bodies, with `p_a` on the
   plane of `a` off that of `b`, `p_b` the other way round and `y` on both, some affine points `x₁`
   and `x₂` on the two planes give `ρ` and the three joins `p_a ∧ x₁`, `x₁ ∧ x₂`, `x₂ ∧ p_b`
@@ -117,10 +81,6 @@ noncomputable def kleinLin (J : ScrewSpace K 2) : ScrewSpace K 2 →ₗ[K] K whe
 theorem kleinLin_apply (J c : ScrewSpace K 2) :
     kleinLin J c = flatSigma c ⬝ᵥ flatPi J + flatSigma J ⬝ᵥ flatPi c := rfl
 
-/-- The pairing is symmetric. -/
-theorem kleinLin_comm (J c : ScrewSpace K 2) : kleinLin J c = kleinLin c J := by
-  rw [kleinLin_apply, kleinLin_apply, add_comm]
-
 /-- **The pairing of two joins is a determinant** (`lem:pencil-line-pairing-join`):
 `⟨p ∧ q, r ∧ s⟩ = det[p; q; r; s]`. -/
 theorem klein_pointJoin_pointJoin (p q r s : Fin 4 → K) :
@@ -131,11 +91,6 @@ theorem klein_pointJoin_pointJoin (p q r s : Fin 4 → K) :
     Fin.sum_univ_three, cross_apply, Matrix.of_apply, Matrix.submatrix_apply]
   simp [Fin.succAbove, Fin.lt_def]
   ring
-
-/-- Two lines through a common point pair to zero: `⟨p ∧ u, p ∧ u′⟩ = 0`. -/
-theorem klein_pointJoin_same (p u u' : Fin 4 → K) :
-    kleinLin (pointJoin p u') (pointJoin p u) = 0 := by
-  rw [klein_pointJoin_pointJoin, Matrix.det_zero_of_row_eq (i := 0) (j := 2) (by decide) rfl]
 
 /-! ## The tetrahedron: six independent joins (`lem:pencil-tetrahedron`) -/
 
@@ -212,9 +167,9 @@ theorem linearIndependent_pointJoin_pair {p u r : Fin 4 → K}
   funext i
   fin_cases i <;> rfl
 
-/-! ## The lines through a point (`lem:pencil-two-stars`) -/
+/-! ## The lines through a point -/
 
-/-- **The star of a point** `y` (`lem:pencil-two-stars`): the span of the lines `y ∧ u` through
+/-- **The star of a point** `y`: the span of the lines `y ∧ u` through
 it. -/
 noncomputable def star (y : Fin 4 → K) : Submodule K (ScrewSpace K 2) :=
   Submodule.span K (Set.range (pointJoin y))
@@ -223,10 +178,9 @@ noncomputable def star (y : Fin 4 → K) : Submodule K (ScrewSpace K 2) :=
 theorem pointJoin_mem_star (y u : Fin 4 → K) : pointJoin y u ∈ star y :=
   Submodule.subset_span ⟨u, rfl⟩
 
-/-- **Every line through an affine point is a join with a point at infinity** (a step of
-`thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three`): if the star of `y` (`y 3
-= 1`) is
-not in `W`, some `u` with `u 3 = 0` has `y ∧ u ∉ W`, since `y ∧ v = y ∧ (v − v₃ y)`. -/
+/-- **Every line through an affine point is a join with a point at infinity** (a step of the
+insertion `exists_insertion_of_star_sup_star`): if the star of `y` (`y 3 = 1`) is not in `W`, some
+`u` with `u 3 = 0` has `y ∧ u ∉ W`, since `y ∧ v = y ∧ (v − v₃ y)`. -/
 theorem exists_notMem_pointJoin_of_not_star_le {y : Fin 4 → K} (hy : y 3 = 1)
     {W : Submodule K (ScrewSpace K 2)} (h : ¬ star y ≤ W) :
     ∃ u : Fin 4 → K, u 3 = 0 ∧ pointJoin y u ∉ W := by
@@ -235,239 +189,11 @@ theorem exists_notMem_pointJoin_of_not_star_le {y : Fin 4 → K} (hy : y 3 = 1)
   refine ⟨v + (-v 3) • y, by simp [hy], ?_⟩
   rwa [pointJoin_add_smul_self_right]
 
-/-- **Every line through `y₁` or `y₂` meets the line `y₁ y₂`** (`lem:pencil-two-stars`):
-`star y₁ ⊔ star y₂` pairs to zero with `y₁ ∧ y₂`. -/
-theorem star_sup_star_le_ker_klein (y₁ y₂ : Fin 4 → K) :
-    star y₁ ⊔ star y₂ ≤ LinearMap.ker (kleinLin (pointJoin y₁ y₂)) := by
-  refine sup_le (Submodule.span_le.mpr ?_) (Submodule.span_le.mpr ?_) <;> rintro _ ⟨u, rfl⟩
-  · exact klein_pointJoin_same y₁ u y₂
-  · exact (klein_pointJoin_pointJoin _ _ _ _).trans
-      (Matrix.det_zero_of_row_eq (i := 0) (j := 3) (by decide) rfl)
+/-! ## The points of a plane -/
 
-/-- **The lines through two independent points span at least five dimensions**
-(`lem:pencil-two-stars`). Extend `y₁, y₂` to a basis of `K⁴`: five of the six joins of its
-tetrahedron lie in the two stars. -/
-theorem five_le_finrank_star_sup_star {y₁ y₂ : Fin 4 → K} (hy : LinearIndependent K ![y₁, y₂]) :
-    5 ≤ Module.finrank K ↥(star y₁ ⊔ star y₂) := by
-  obtain ⟨x, hx⟩ := exists_linearIndependent_snoc_of_lt_finrank hy
-    (by rw [Module.finrank_fin_fun]; omega)
-  obtain ⟨x', hx'⟩ := exists_linearIndependent_snoc_of_lt_finrank hx
-    (by rw [Module.finrank_fin_fun]; omega)
-  have hli5 := (linearIndependent_pointJoin_tetra hx').comp
-    (fun i : Fin 5 => (Fin.castSucc i : Fin 6)) (Fin.castSucc_injective _)
-  rw [← Fintype.card_fin 5, ← finrank_span_eq_card hli5]
-  refine Submodule.finrank_mono (Submodule.span_le.mpr ?_)
-  rintro _ ⟨i, rfl⟩
-  fin_cases i
-  · exact Submodule.mem_sup_left (pointJoin_mem_star y₁ _)
-  · exact Submodule.mem_sup_left (pointJoin_mem_star y₁ _)
-  · exact Submodule.mem_sup_left (pointJoin_mem_star y₁ _)
-  · exact Submodule.mem_sup_right (pointJoin_mem_star y₂ _)
-  · exact Submodule.mem_sup_right (pointJoin_mem_star y₂ _)
-
-/-- **A span containing both stars and a screw off them is everything** (a step of
-`thm:pencil-lifted-open-ear-three`, in the case where some relative screw pairs to a nonzero value
-with
-the line `y₁ y₃`). If `y₁`, `y₃` are independent, `W` contains every line through `y₁` and every
-line through `y₃`, and some `c ∈ W` has `⟨c, y₁ ∧ y₃⟩ ≠ 0`, then `W = Λ²K⁴`: the two stars span at
-least five dimensions and pair to zero with `y₁ ∧ y₃`, so `c` lies outside them. -/
-theorem eq_top_of_star_sup_star_le {W : Submodule K (ScrewSpace K 2)} {c : ScrewSpace K 2}
-    {y₁ y₃ : Fin 4 → K} (hy : LinearIndependent K ![y₁, y₃]) (hc : c ∈ W)
-    (hne : kleinLin c (pointJoin y₁ y₃) ≠ 0) (hle : star y₁ ⊔ star y₃ ≤ W) : W = ⊤ := by
-  have hcS : c ∉ star y₁ ⊔ star y₃ := fun h =>
-    hne (by rw [kleinLin_comm]; exact star_sup_star_le_ker_klein y₁ y₃ h)
-  have h5 := five_le_finrank_star_sup_star hy
-  have h6 : 6 ≤ Module.finrank K W := by
-    refine le_trans ?_ (Submodule.finrank_mono (sup_le hle
-      ((Submodule.span_singleton_le_iff_mem _ _).mpr hc)))
-    rw [Submodule.finrank_sup_span_singleton hcS]
-    omega
-  exact Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le _)
-    (by rw [finrank_screwSpace_two]; exact h6))
-
-/-! ## Lines in a plane and between two planes (`lem:pencil-plane-lines`, `lem:pencil-bilinear`) -/
-
-/-- **The point of the plane `z = h ⬝ (x, y, w)` over `u = (x, y, w)`** (a point of `π̂_h`,
-`lem:pencil-plane-lines`): `(u₀, u₁, h ⬝ u, u₂)`. -/
+/-- **The point of the plane `z = h ⬝ (x, y, w)` over `u = (x, y, w)`** (a point of `π̂_h`):
+`(u₀, u₁, h ⬝ u, u₂)`. -/
 def liftPlane (h u : Fin 3 → K) : Fin 4 → K := ![u 0, u 1, h ⬝ᵥ u, u 2]
-
-/-- The planar part of `liftPlane h u` is `u`. -/
-theorem planarProj_liftPlane (h u : Fin 3 → K) : planarProj (liftPlane h u) = u := by
-  rw [planarProj_apply]; funext i; fin_cases i <;> rfl
-
-/-- **The lines of the plane `z = h ⬝ (x, y, w)`** (`lem:pencil-plane-lines`): the screws with
-`σ = −h ×₃ π`. -/
-noncomputable def planeLines (h : Fin 3 → K) : Submodule K (ScrewSpace K 2) :=
-  LinearMap.ker (flatSigma + (crossProduct h).comp flatPi)
-
-/-- Membership in `planeLines h`: `σ c = −h ×₃ π c`. -/
-theorem mem_planeLines {h : Fin 3 → K} {c : ScrewSpace K 2} :
-    c ∈ planeLines h ↔ flatSigma c = -crossProduct h (flatPi c) := by
-  rw [planeLines, LinearMap.mem_ker, LinearMap.add_apply, LinearMap.comp_apply,
-    add_eq_zero_iff_eq_neg]
-
-/-- **The lines of a plane span at most three dimensions** (`lem:pencil-plane-lines`): on
-`planeLines h` the coordinate `σ` is determined by `π`, so `π` is injective there. -/
-theorem finrank_planeLines_le (h : Fin 3 → K) : Module.finrank K ↥(planeLines h) ≤ 3 := by
-  have hinj : Function.Injective (flatPi.comp (planeLines h).subtype) := by
-    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-    rintro ⟨c, hc⟩ h0
-    have hπ : flatPi c = 0 := h0
-    have hσ : flatSigma c = 0 := by rw [mem_planeLines.mp hc, hπ, map_zero, neg_zero]
-    exact Subtype.ext (show c = 0 from flatScrewEquiv.injective (by
-      rw [flatScrewEquiv_apply, map_zero, hσ, hπ, Prod.mk_zero_zero]))
-  simpa using LinearMap.finrank_le_finrank_of_injective hinj
-
-/-- **The join of two points of a plane is a line of the plane** (`lem:pencil-plane-lines`). -/
-theorem pointJoin_liftPlane_mem_planeLines (h u v : Fin 3 → K) :
-    pointJoin (liftPlane h u) (liftPlane h v) ∈ planeLines h := by
-  rw [mem_planeLines, flatSigma_pointJoin, flatPi_pointJoin, planarProj_liftPlane,
-    planarProj_liftPlane]
-  funext j; fin_cases j <;>
-    simp [liftPlane, dotProduct, Fin.sum_univ_three, cross_apply] <;> ring
-
-/-- **Lines joining two planes** (`lem:pencil-bilinear`). If `c` pairs to zero with every line
-joining a point of the plane of `h` to a point of the plane of `h'`, then `c = 0` when the planes
-differ, and `c` is a line of the plane (`σ c = −h ×₃ π c`) when they agree. The nine joins of the
-lifted unit vectors suffice. -/
-theorem klein_liftPlane {h h' : Fin 3 → K} {c : ScrewSpace K 2}
-    (hc : ∀ u v, kleinLin (pointJoin (liftPlane h u) (liftPlane h' v)) c = 0) :
-    (h ≠ h' → c = 0) ∧ (h = h' → flatSigma c = -crossProduct h (flatPi c)) := by
-  have E : ∀ i j : Fin 3, kleinLin (pointJoin (liftPlane h (Pi.single i 1))
-      (liftPlane h' (Pi.single j 1))) c = 0 := fun i j => hc _ _
-  simp only [kleinLin_apply, flatSigma_pointJoin, flatPi_pointJoin, planarProj_liftPlane] at E
-  have e00 := E 0 0
-  have e11 := E 1 1
-  have e22 := E 2 2
-  have e01 := E 0 1
-  have e10 := E 1 0
-  have e02 := E 0 2
-  have e20 := E 2 0
-  have e12 := E 1 2
-  have e21 := E 2 1
-  simp only [dotProduct, Fin.isValue, cross_self, Pi.zero_apply, mul_zero, Finset.sum_const_zero,
-    liftPlane, Pi.single_eq_same, ne_eq, one_ne_zero, not_false_eq_true, Pi.single_eq_of_ne,
-    Pi.single_apply, mul_ite, mul_one, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte,
-    Fin.reduceEq, Matrix.cons_val, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Fin.sum_univ_three,
-    sub_self, zero_mul, add_zero, zero_add, mul_eq_zero, zero_ne_one, cross_apply,
-    Nat.succ_eq_add_one, Nat.reduceAdd, sub_zero, Matrix.cons_val_zero, Matrix.cons_val_one,
-    zero_sub, neg_mul, mul_neg] at e00 e11 e22 e01 e10 e02 e20 e12 e21
-  set t := flatPi c with ht
-  set σ := flatSigma c with hσ
-  refine ⟨fun hne => ?_, fun heq => ?_⟩
-  · have s01 : (h 0 - h' 0) * t 1 + (h 1 - h' 1) * t 0 = 0 := by linear_combination e01 + e10
-    have s02 : (h 0 - h' 0) * t 2 + (h 2 - h' 2) * t 0 = 0 := by linear_combination e02 + e20
-    have s12 : (h 1 - h' 1) * t 2 + (h 2 - h' 2) * t 1 = 0 := by linear_combination e12 + e21
-    have ht0 : t = 0 := by
-      obtain ⟨i, hi⟩ := Function.ne_iff.mp hne
-      have hi' : h i - h' i ≠ 0 := sub_ne_zero.mpr hi
-      fin_cases i
-      · have a0 : t 0 = 0 := e00.resolve_left hi'
-        have a1 : t 1 = 0 := by
-          rw [a0, mul_zero, add_zero] at s01; exact (mul_eq_zero.mp s01).resolve_left hi'
-        have a2 : t 2 = 0 := by
-          rw [a0, mul_zero, add_zero] at s02; exact (mul_eq_zero.mp s02).resolve_left hi'
-        funext j; fin_cases j <;> assumption
-      · have a1 : t 1 = 0 := e11.resolve_left hi'
-        have a0 : t 0 = 0 := by
-          rw [a1, mul_zero, zero_add] at s01; exact (mul_eq_zero.mp s01).resolve_left hi'
-        have a2 : t 2 = 0 := by
-          rw [a1, mul_zero, add_zero] at s12; exact (mul_eq_zero.mp s12).resolve_left hi'
-        funext j; fin_cases j <;> assumption
-      · have a2 : t 2 = 0 := e22.resolve_left hi'
-        have a0 : t 0 = 0 := by
-          rw [a2, mul_zero, zero_add] at s02; exact (mul_eq_zero.mp s02).resolve_left hi'
-        have a1 : t 1 = 0 := by
-          rw [a2, mul_zero, zero_add] at s12; exact (mul_eq_zero.mp s12).resolve_left hi'
-        funext j; fin_cases j <;> assumption
-    have hσ0 : σ = 0 := by
-      simp only [ht0, Pi.zero_apply, mul_zero, add_zero] at e01 e12 e20
-      funext j; fin_cases j
-      · simpa using e12
-      · simpa using e20
-      · simpa using e01
-    refine (flatScrewEquiv (K := K)).injective ?_
-    rw [flatScrewEquiv_apply, map_zero, ← hσ, ← ht, hσ0, ht0, Prod.mk_zero_zero]
-  · subst heq
-    funext j; fin_cases j <;> simp [cross_apply]
-    · linear_combination e12
-    · linear_combination e20
-    · linear_combination e01
-
-/-- **The dimension bound for lines joining two planes** (`lem:pencil-bilinear`, its consequence).
-If every `c ∈ ρ` pairs to zero with every line joining the plane of `h` to the plane of `h'`, and
-the three screws `f i` are lines of the plane when the planes agree, then `dim(ρ ⊔ span f) ≤ 3`. -/
-theorem finrank_sup_le_three_of_klein {h h' : Fin 3 → K} {ρ : Submodule K (ScrewSpace K 2)}
-    (hρ : ∀ c ∈ ρ, ∀ u v, kleinLin (pointJoin (liftPlane h u) (liftPlane h' v)) c = 0)
-    (f : Fin 3 → ScrewSpace K 2) (hf : h = h' → ∀ i, f i ∈ planeLines h) :
-    Module.finrank K ↥(ρ ⊔ Submodule.span K (Set.range f)) ≤ 3 := by
-  by_cases hh : h = h'
-  · refine (Submodule.finrank_mono (sup_le (fun c hc => ?_) ?_)).trans (finrank_planeLines_le h)
-    · exact mem_planeLines.mpr ((klein_liftPlane (hρ c hc)).2 hh)
-    · exact Submodule.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact hf hh i)
-  · have hρ0 : ρ = ⊥ := (Submodule.eq_bot_iff _).mpr fun c hc => (klein_liftPlane (hρ c hc)).1 hh
-    rw [hρ0, bot_sup_eq]
-    exact (finrank_range_le_card f).trans (by simp)
-
-/-- **The pairing with a line joining two planes, in coordinates** (a step of
-`thm:pencil-lifted-open-ear-three`; the formula of `lem:pencil-bilinear`'s proof): for the points
-`û = liftPlane h u` and `v̂ = liftPlane h' v` over `u, v ∈ K³`,
-`⟨û ∧ v̂, c⟩ = σ c ⬝ (u ×₃ v) + ((h ⬝ u) v − (h' ⬝ v) u) ⬝ π c`, bilinear in `(u, v)`. -/
-theorem kleinLin_pointJoin_liftPlane (h h' u v : Fin 3 → K) (c : ScrewSpace K 2) :
-    kleinLin (pointJoin (liftPlane h u) (liftPlane h' v)) c =
-      flatSigma c ⬝ᵥ crossProduct u v + ((h ⬝ᵥ u) • v - (h' ⬝ᵥ v) • u) ⬝ᵥ flatPi c := by
-  rw [kleinLin_comm, kleinLin_apply, flatSigma_pointJoin, flatPi_pointJoin, planarProj_liftPlane,
-    planarProj_liftPlane]
-  exact add_comm _ _
-
-/-- **A nonzero pairing with the lines joining two planes is nonzero at affine points** (a step of
-`thm:pencil-lifted-open-ear-three`). If `c` pairs to a nonzero value with the join of the points
-over
-`u₀` and `v₀` on the planes of `h` and `h'`, it does with the join of the points over some `u`, `v`
-with last coordinate `1`, which are affine: the pairing is bilinear in `(u, v)`
-(`kleinLin_pointJoin_liftPlane`), and `(0, 0, 1)`, `(1, 0, 1)`, `(0, 1, 1)` span `K³`. -/
-theorem exists_klein_liftPlane_affine_ne_zero {h h' : Fin 3 → K} {c : ScrewSpace K 2}
-    {u₀ v₀ : Fin 3 → K}
-    (h₀ : kleinLin (pointJoin (liftPlane h u₀) (liftPlane h' v₀)) c ≠ 0) :
-    ∃ u v : Fin 3 → K, u 2 = 1 ∧ v 2 = 1 ∧
-      kleinLin (pointJoin (liftPlane h u) (liftPlane h' v)) c ≠ 0 := by
-  by_contra! H
-  apply h₀
-  have e := fun i j => H (![![0, 0, 1], ![1, 0, 1], ![0, 1, 1]] i)
-    (![![0, 0, 1], ![1, 0, 1], ![0, 1, 1]] j) (by fin_cases i <;> rfl) (by fin_cases j <;> rfl)
-  have e00 := e 0 0
-  have e01 := e 0 1
-  have e02 := e 0 2
-  have e10 := e 1 0
-  have e11 := e 1 1
-  have e12 := e 1 2
-  have e20 := e 2 0
-  have e21 := e 2 1
-  have e22 := e 2 2
-  simp only [kleinLin_pointJoin_liftPlane, dotProduct, Fin.sum_univ_three, cross_apply,
-    Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
-    at e00 e01 e02 e10 e11 e12 e20 e21 e22 ⊢
-  -- `u₀ = (u₀₂ − u₀₀ − u₀₁) (0, 0, 1) + u₀₀ (1, 0, 1) + u₀₁ (0, 1, 1)`, and likewise `v₀`
-  linear_combination
-    (u₀ 2 - u₀ 0 - u₀ 1) * (v₀ 2 - v₀ 0 - v₀ 1) * e00 + (u₀ 2 - u₀ 0 - u₀ 1) * v₀ 0 * e01 +
-    (u₀ 2 - u₀ 0 - u₀ 1) * v₀ 1 * e02 + u₀ 0 * (v₀ 2 - v₀ 0 - v₀ 1) * e10 + u₀ 0 * v₀ 0 * e11 +
-    u₀ 0 * v₀ 1 * e12 + u₀ 1 * (v₀ 2 - v₀ 0 - v₀ 1) * e20 + u₀ 1 * v₀ 0 * e21 +
-    u₀ 1 * v₀ 1 * e22
-
-/-- **The span does not contain both stars** (a step of `thm:pencil-lifted-open-ear-three`, in the
-case
-where every relative screw pairs to zero with every line joining the two planes). Under the
-hypotheses of `finrank_sup_le_three_of_klein`, `ρ ⊔ span f` has dimension at most three, and the
-lines through two independent points `y₁`, `y₃` span at least five. -/
-theorem not_star_sup_star_le_of_klein {h h' : Fin 3 → K} {ρ : Submodule K (ScrewSpace K 2)}
-    (hρ : ∀ c ∈ ρ, ∀ u v, kleinLin (pointJoin (liftPlane h u) (liftPlane h' v)) c = 0)
-    (f : Fin 3 → ScrewSpace K 2) (hf : h = h' → ∀ i, f i ∈ planeLines h)
-    {y₁ y₃ : Fin 4 → K} (hy : LinearIndependent K ![y₁, y₃]) :
-    ¬ star y₁ ⊔ star y₃ ≤ ρ ⊔ Submodule.span K (Set.range f) := fun hle => by
-  have := (five_le_finrank_star_sup_star hy).trans
-    ((Submodule.finrank_mono hle).trans (finrank_sup_le_three_of_klein hρ f hf))
-  omega
 
 /-! ## Putting a body back next to a neighbour (`lem:pencil-insertion`) -/
 
@@ -534,14 +260,13 @@ theorem exists_insertion_gain [Infinite K] (ρ : Submodule K (ScrewSpace K 2)) {
       ← Submodule.finrank_sup_span_singleton hnot]
     exact Submodule.finrank_mono (hle t ht)
 
-/-- **The insertion between two bodies whose stars fill the span** (a step of
-`thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three`, putting `x₂` back). Let
+/-- **The insertion between two bodies whose stars fill the span** (putting `x₂` back). Let
 `W = R + K (y₁ ∧ y₃)`, with `y₁` and `y₃` affine. If `W` is `Λ²K⁴` as soon as it contains every line
 through `y₁` and every line through `y₃`, some affine point `x₂` put back between `y₁` and `y₃` has
 `dim(R + span(y₁ ∧ x₂, x₂ ∧ y₃)) ≥ min(dim W + 1, 6)`: next to `y₁` or `y₃` when `W` misses a line
 through it (`exists_insertion_gain`, with `R` for `ρ` and no further joins), and at `y₁` itself when
-`W = Λ²K⁴`. The insertions at four and at three interior bodies are its corollaries
-(`exists_insertion_four`, `exists_insertion_three`). -/
+`W = Λ²K⁴`. The insertion at four interior bodies is its corollary
+(`exists_insertion_four`). -/
 theorem exists_insertion_of_star_sup_star [Infinite K] (R : Submodule K (ScrewSpace K 2))
     (y₁ y₃ : Fin 4 → K) (hy₁ : y₁ 3 = 1) (hy₃ : y₃ 3 = 1)
     (hG : star y₁ ⊔ star y₃ ≤ R ⊔ K ∙ pointJoin y₁ y₃ → R ⊔ K ∙ pointJoin y₁ y₃ = ⊤) :
@@ -572,11 +297,10 @@ theorem exists_insertion_of_star_sup_star [Infinite K] (R : Submodule K (ScrewSp
     obtain ⟨t, -, ht⟩ := gain y₁ y₃ u hu
     exact ⟨y₁ + t • u, by simp [hy₁, hu3], (min_le_left _ _).trans ht⟩
 
-/-- **The insertion at four interior bodies** (a step of `thm:pencil-lifted-open-ear-four`, putting
-`x₂`
-back). Let `W = ρ + span(p_a ∧ y₁, y₁ ∧ y₃, y₃ ∧ y₄, y₄ ∧ p_b)`, with `y₁` and `y₃` affine. If the
-six joins of `y₁, y₃, y₄, p_b` span `Λ²K⁴`, some affine point `x₂` put back between `y₁` and `y₃`
-has `dim(ρ + span(p_a ∧ y₁, y₁ ∧ x₂, x₂ ∧ y₃, y₃ ∧ y₄, y₄ ∧ p_b)) ≥ min(dim W + 1, 6)`
+/-- **The insertion at four interior bodies** (putting `x₂` back). Let
+`W = ρ + span(p_a ∧ y₁, y₁ ∧ y₃, y₃ ∧ y₄, y₄ ∧ p_b)`, with `y₁` and `y₃` affine. If the six joins
+of `y₁, y₃, y₄, p_b` span `Λ²K⁴`, some affine point `x₂` put back between `y₁` and `y₃` has
+`dim(ρ + span(p_a ∧ y₁, y₁ ∧ x₂, x₂ ∧ y₃, y₃ ∧ y₄, y₄ ∧ p_b)) ≥ min(dim W + 1, 6)`
 (`exists_insertion_of_star_sup_star`, with `ρ + span(p_a ∧ y₁, y₃ ∧ y₄, y₄ ∧ p_b)` for `R`): a `W`
 containing both stars contains the six joins, so is `Λ²K⁴`. -/
 theorem exists_insertion_four [Infinite K] (ρ : Submodule K (ScrewSpace K 2))
@@ -607,35 +331,6 @@ theorem exists_insertion_four [Infinite K] (ρ : Submodule K (ScrewSpace K 2))
     · exact le_sup_right.trans hs (pointJoin_mem_star _ _)
     · exact le_sup_right.trans hs (pointJoin_mem_star _ _)
     · exact Submodule.mem_sup_right (Submodule.subset_span (by simp [tetA, tetB]))
-  refine ⟨x₂, hx₂, ?_⟩
-  rw [hW]
-  refine h.trans_eq ?_
-  rw [sup_assoc, ← Submodule.span_union, Set.insert_union, Set.union_comm, Set.insert_union,
-    Set.singleton_union]
-
-/-- **The insertion at three interior bodies** (a step of `thm:pencil-lifted-open-ear-three`,
-putting
-`x₂` back). Let `W = ρ + span(p_a ∧ y₁, y₁ ∧ y₃, y₃ ∧ p_b)`, with `y₁` and `y₃` affine. If `W` is
-`Λ²K⁴` as soon as it contains every line through `y₁` and every line through `y₃`, some affine point
-`x₂` put back between `y₁` and `y₃` has
-`dim(ρ + span(p_a ∧ y₁, y₁ ∧ x₂, x₂ ∧ y₃, y₃ ∧ p_b)) ≥ min(dim W + 1, 6)`
-(`exists_insertion_of_star_sup_star`, with `ρ + span(p_a ∧ y₁, y₃ ∧ p_b)` for `R`). The hypothesis
-is supplied by `eq_top_of_star_sup_star_le` or `not_star_sup_star_le_of_klein`. -/
-theorem exists_insertion_three [Infinite K] (ρ : Submodule K (ScrewSpace K 2))
-    (pa y₁ y₃ pb : Fin 4 → K) (hy₁ : y₁ 3 = 1) (hy₃ : y₃ 3 = 1)
-    (hG : star y₁ ⊔ star y₃ ≤ ρ ⊔ Submodule.span K
-        {pointJoin pa y₁, pointJoin y₁ y₃, pointJoin y₃ pb} →
-      ρ ⊔ Submodule.span K {pointJoin pa y₁, pointJoin y₁ y₃, pointJoin y₃ pb} = ⊤) :
-    ∃ x₂ : Fin 4 → K, x₂ 3 = 1 ∧
-      min (Module.finrank K ↥(ρ ⊔ Submodule.span K
-        {pointJoin pa y₁, pointJoin y₁ y₃, pointJoin y₃ pb}) + 1) 6 ≤
-      Module.finrank K ↥(ρ ⊔ Submodule.span K
-        {pointJoin pa y₁, pointJoin y₁ x₂, pointJoin x₂ y₃, pointJoin y₃ pb}) := by
-  have hW : ρ ⊔ Submodule.span K {pointJoin pa y₁, pointJoin y₁ y₃, pointJoin y₃ pb} =
-      ρ ⊔ Submodule.span K {pointJoin pa y₁, pointJoin y₃ pb} ⊔ K ∙ pointJoin y₁ y₃ := by
-    rw [sup_assoc, ← Submodule.span_union, Set.union_singleton, Set.insert_comm]
-  obtain ⟨x₂, hx₂, h⟩ := exists_insertion_of_star_sup_star
-    (ρ ⊔ Submodule.span K {pointJoin pa y₁, pointJoin y₃ pb}) y₁ y₃ hy₁ hy₃ (hW ▸ hG)
   refine ⟨x₂, hx₂, ?_⟩
   rw [hW]
   refine h.trans_eq ?_

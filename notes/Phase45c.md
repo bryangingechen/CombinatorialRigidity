@@ -1,12 +1,12 @@
 # Phase 45c — MERGE: the approved Lean merges of the rebuild (work log)
 
 **Status:** in progress, opened 2026-11-18; the third sub-phase of Phase 45 (PENCIL-READ). Runs
-without the PI. Seventeen items, one commit each; items 1 to 7 landed. Next: item 8, the pairing
-proof of the three-body step deleted. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
+without the PI. Seventeen items, one commit each; items 1 to 8 landed. Next: item 9, the `d = 3`
+insertion deleted and its node repinned. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
 
 ## Current state
 
-**Next concrete step: item 8 of the checklist.** Items 1 (the deletion of
+**Next concrete step: item 9 of the checklist.** Items 1 (the deletion of
 `Graph.HasLiftedRank.of_closedEar` with its node `thm:pencil-lifted-closed-ear`), 2 (the cycle and
 the long chain as derivations), 3 (their helpers deleted) and 4 (the four-body step as a
 derivation, `Graph.HasLiftedRank.of_openEar_four` at the end of `Gr/Short.lean`) and 5 (the range of
@@ -14,7 +14,8 @@ derivation, `Graph.HasLiftedRank.of_openEar_four` at the end of `Gr/Short.lean`)
 node `thm:pencil-d-open-ear-three` reads `3 ≤ d ≤ 6`, with a paragraph for `d = 3`: the planes are
 three-dimensional in `K⁴`, so `κ ≤ 3`; the other two mentions of `4 ≤ d ≤ 6` are true as written and stay) and 6 (the three-body step as a
 derivation, `Graph.HasLiftedRank.of_openEar_three` at the end of `Gr/ShortThree.lean`) and 7 (the shared
-factoring of the short steps deleted; `MC/Short.lean` now holds only `induce_splitOff_ear`) have landed. MERGE makes the Lean
+factoring of the short steps deleted; `MC/Short.lean` now holds only `induce_splitOff_ear`) and 8
+(the pairing proof of the three-body step deleted) have landed. MERGE makes the Lean
 changes the PI approved at 45b's close (design doc §9.1, decisions 1, 2, 5 and 6): the `d = 3`
 steps and lemmas that have a compiled derivation from their every-dimension forms become those
 derivations, the three-body chain step is widened to `3 ≤ d ≤ 6`, and the Lean this leaves with
@@ -148,46 +149,16 @@ with the three-body step, whose range must be widened first.
   `MC/Chain.lean` (header rewritten: it keeps `closedNbhd_cycle_subset` and
   `of_cycle_of_certificate`), `MC/Ear.lean` (the ear-edge helpers, `of_openEar_of_cert`),
   `MC/Cut.lean`, `MC/Coverage.lean` and `Grade/Chain.lean` were reworded.
-- [x] **3. The helpers of the cycle and the long chain deleted** (decision 5 (a); block C less its
-  two roots). *Delete*, 13 declarations: `Graph.HasLiftedRank.of_cycle_of_certificate`
-  (`MC/Chain.lean`); `ear_isLink_mid`, `certPicture`, `certHeights`,
-  `pencilConfigPoint_certPicture`, `pencilConfigPoint_cert`,
-  `Graph.HasLiftedRank.of_openEar_of_cert` (`MC/Ear.lean`); `joinPicturePoly`,
-  `eval_joinPicturePoly`, `joinHeightPoly`, `eval_joinHeightPoly`,
-  `exists_mvPolynomial_linearIndependent_pointJoin_picture` and `…_heights` (`MC/Flat.lean`; the
-  last two pinned). ***Keep*** (decision 5): the four pins of
-  `lem:pencil-chain-span-certificates`, `linearIndependent_pointJoin_certTriangle`, `…Square`,
-  `…Pentagon`, `…Hexagon`, and what they use: `linearIndependent_flat_triangle`, `…_square`,
-  `…_pentagon`, `…_hexagon`, `certPt` (`MC/Ear.lean`) and `linearIndependent_pointJoin_of_flat`
-  (`MC/Flat.lean`, a pin of `lem:pencil-join-flat`, which keeps all four of its pins): 10
-  declarations, 222 lines, the difference of blocks B and A. Also `closedNbhd_cycle_subset`
-  (`MC/Chain.lean`, used by `Gr/Chain.lean`). *Blueprint* (B4): `lem:pencil-join-independence-open`
-  loses both pins and is removed; its one remaining `\cref`, in the text after `def:open-ear`,
-  is re-aimed at `lem:pencil-d-join-independence-open`. `lem:pencil-chain-span-certificates`
-  stays as it is, node, pins and proof. *Landed* as listed, no extra deletion (every other
-  declaration of the three files has a caller outside the list; checked with `users`). Docstrings:
-  `MC/Chain.lean`'s header now says what the file holds (`closedNbhd_cycle_subset`); `MC/Ear.lean`'s
-  header (the `of_openEar_of_cert` sentence, *Main definitions*' `certPicture`, the *Main results*
-  entry) and `MC/Flat.lean`'s (three mentions of the node, the two pins, `joinPicturePoly` and
-  `joinHeightPoly`; the section header now reads "The flat coordinates of a join"). The blueprint
-  node was already free of `\cref`s; its "next four lemmas" lead-in reads three. *For RESTRUCTURE*:
-  `lem:pencil-three-points` keeps its pin and its users; no other node of the section lost a pin.
-- [x] **4. S7, the four-body step as a derivation** (`slice7-witness.lean`, its first example).
-  *Lean*: `Graph.HasLiftedRank.of_openEar_four` leaves `MC/Short.lean` and is restated at the end
-  of `Gr/Short.lean` with the witness's proof (`Graph.HasLiftedRankGrade.of_openEar_four
-  (n := 0)`). `MC/Coverage.lean` gains `import … Grade.Short`. *Blueprint*: B1 and B2 at
-  `thm:pencil-lifted-open-ear-four` (case `m = 1`, four interior bodies, of
-  `thm:pencil-d-open-ear-four`). Known sentences on the removed proof: the closing paragraphs of
-  `thm:pencil-d-open-ear-four`, `lem:pencil-d-insertion` and `lem:pencil-d-stars-four`. *Keep*:
-  the pin; the helpers, until items 7 and 9. *Landed* as planned; `MC/Coverage.lean` keeps its
-  other imports. Beyond the known sentences, B2 also cut the `k = 4` tetrahedron sentence of the
-  subsection lead-in of `sec:main-component-short` and the ear-data lead-in's mention of four
-  bodies, and the three-body proof's "as in the four-body step" now points at
-  `thm:pencil-d-open-ear-four` (item 6 replaces that proof). Helpers on the delete lists (blocks
-  A and B) keep their "step of `thm:pencil-lifted-open-ear-four`" docstrings; the live ones
-  (`induce_splitOff_ear`, `ear_isLink_first/last`, the hinge-span lemmas, `pathEdge_injective`,
-  `RecordsLinks.update_splitOff`) lost the four-body mention. Headers of `MC/Short.lean`,
-  `MC/Ear.lean`, `MC/Coverage.lean` and `Gr/Short.lean` reworded.
+- [x] **3. The helpers of the cycle and the long chain deleted** (decision 5 (a)): 13 declarations
+  of `MC/Chain.lean`, `MC/Ear.lean`, `MC/Flat.lean` (two pinned); kept the four pins of
+  `lem:pencil-chain-span-certificates`, the flat-triangle lemmas, `certPt`,
+  `linearIndependent_pointJoin_of_flat` and `closedNbhd_cycle_subset`. B4: `lem:pencil-join-independence-open`
+  removed, its one `\cref` re-aimed at `lem:pencil-d-join-independence-open`. *Landed* as listed,
+  headers of the three files reworded. *For RESTRUCTURE*: `lem:pencil-three-points` keeps its pin.
+- [x] **4. S7, the four-body step as a derivation**: `Graph.HasLiftedRank.of_openEar_four` restated at
+  the end of `Gr/Short.lean` (`HasLiftedRankGrade.of_openEar_four (n := 0)`); `MC/Coverage.lean`
+  imports `Grade.Short`. B1 and B2 at `thm:pencil-lifted-open-ear-four`, which also cut the `k = 4`
+  sentences of the lead-ins of `sec:main-component-short` and of the ear data. Headers reworded.
 - [x] **5. S8, the range of the three-body step widened to `1 ≤ m ≤ 4`**
   (`slice8-three-from-one.lean`, its two theorems; `diff` them against `Gr/ShortThree.lean`).
   *Lean*, three edits in `Gr/ShortThree.lean`: in
@@ -199,27 +170,15 @@ with the three-body step, whose range must be widened first.
   sentence that at `d = 3` two three-dimensional subspaces of `K⁴` meet in dimension at least
   two, so `d + κ ≤ 6` for every `ρ`. The two other mentions of `4 ≤ d ≤ 6` (the proof of
   `thm:pencil-d-coverage`; `pencil-theorem.tex`, section 8) stay true and stay: RESTRUCTURE's.
-- [x] **6. S8, the three-body step as a derivation** (`slice8-three-from-one.lean`, its closing
-  example). *Lean*: `Graph.HasLiftedRank.of_openEar_three` leaves `MC/Short.lean` and is restated
-  at the end of `Gr/ShortThree.lean` (`Graph.HasLiftedRankGrade.of_openEar_three (m := 1)`).
-  `MC/Coverage.lean` imports `Grade.ShortThree`. *Blueprint*: B1 and B2 at
-  `thm:pencil-lifted-open-ear-three` (case of `thm:pencil-d-open-ear-three`); the closing
-  paragraph of that proof describes the pairing proof and is cut to its first sentence. What the
-  new chapter says of the pairing proof (decision 2) is RESTRUCTURE's. *Keep*: the pin; the
-  helpers, until items 7 to 9. *Landed* as planned. B1 replaced the whole proof (its `\uses` is
-  `thm:pencil-d-open-ear-three` alone); the closing paragraph of that node's proof is cut to its first
-  sentence; B2 also rewrote the lead-in of `sec:main-component-short` (it now says the steps at three
-  and four are the case `d = 3` of the every-dimension nodes) and the section lead-in of
-  `sec:pencil-d-short`, and tightened item 5's sentence on `d = 3` (`lem:pencil-d-stars-three`
-  gives the condition whatever `r` is). Live helpers lost the three-body mention (`induce_splitOff_ear`
-  re-aimed at the every-dimension nodes, `ear_isLink_first/last` likewise, the hinge-span lemmas,
-  `pathEdge_injective`, `RecordsLinks.update_splitOff`); the helpers on the delete lists keep theirs.
-  Headers of `MC/Short.lean`, `MC/Ear.lean`, `MC/EarGen.lean`, `MC/Coverage.lean` and
-  `Gr/ShortThree.lean` reworded; the comment `(slice 7, finding 2)` is gone.
-  *Coordinator follow-up to item 6*: its B2 cut the count `(⋆)` from the lead-in of
-  `sec:main-component-short`, which `sec:main-component-orbit`, `sec:pencil-d-short` and
-  `MC/Orbit.lean` cite; the count is restored there (B2 cuts sentences on a removed *proof*, not a
-  display that other sections cite: grep a label or `(⋆)` before cutting its paragraph).
+- [x] **6. S8, the three-body step as a derivation**: `Graph.HasLiftedRank.of_openEar_three` restated
+  at the end of `Gr/ShortThree.lean` (`HasLiftedRankGrade.of_openEar_three (m := 1)`);
+  `MC/Coverage.lean` imports `Grade.ShortThree`. B1 and B2 at `thm:pencil-lifted-open-ear-three`
+  (its `\uses` is `thm:pencil-d-open-ear-three` alone; the closing paragraph of that node's proof
+  is cut to its first sentence); the lead-ins of `sec:main-component-short` and
+  `sec:pencil-d-short` now say the steps at three and four are the case `d = 3` of the
+  every-dimension nodes. *Coordinator follow-up*: the count `(⋆)` cut with the old lead-in is
+  restored (B2 cuts sentences on a removed *proof*, not a display other sections cite: grep a
+  label or `(⋆)` before cutting a paragraph).
 - [x] **7. The shared factoring of the short steps deleted** (decision 5 (a); block D's entries in
   `MC/Short.lean` and `MC/EarGen.lean`). *Delete*, 8 declarations: `splitOff_ear_four`,
   `splitOff_ear_three`, `linearIndependent_tetra_witness`, `Graph.exists_earBase_splitOff`,
@@ -240,7 +199,7 @@ with the three-body step, whose range must be widened first.
   `MC/EarGen.lean`; `Gr/Short.lean` (header, `splitOff_ear_succAbove`, the base-data and the
   factoring lemmas) no longer compare with the deleted `d = 3` forms. *For RESTRUCTURE*:
   `MC/Short.lean` holds one lemma.
-- [ ] **8. The pairing proof of the three-body step deleted** (decisions 2 and 5 (a); block E's
+- [x] **8. The pairing proof of the three-body step deleted** (decisions 2 and 5 (a); block E's
   entries in `MC/Lines.lean`). *Delete*, 16 declarations: `kleinLin_comm`, `klein_pointJoin_same`,
   `star_sup_star_le_ker_klein`, `five_le_finrank_star_sup_star`, `eq_top_of_star_sup_star_le`,
   `planarProj_liftPlane`, `planeLines`, `mem_planeLines`, `finrank_planeLines_le`,
@@ -256,6 +215,23 @@ with the three-body step, whose range must be widened first.
   `sec:main-component-short` and `sec:pencil-d-short`, the closing paragraph of
   `lem:pencil-d-two-stars`, two in `pencil-theorem.tex` section 6) are cut with their clause, or
   re-aimed at `lem:pencil-d-two-stars` where the sentence is about the two stars.
+  *Landed* as listed (`users` found no use outside the list), no extra deletion (`decls` on
+  `MC/Lines.lean` and `MC/Flat.lean` shows nothing newly unused; `liftPlane` stays, used by
+  `MC/EarGen.lean` and `MC/Orbit.lean`). `star` stays, unpinned; its only users are now the item-9
+  lemmas (`pointJoin_mem_star`, `exists_notMem_pointJoin_of_not_star_le`,
+  `exists_insertion_of_star_sup_star`, `exists_insertion_four`), so item 9 leaves it with none:
+  for item 9 and RESTRUCTURE to decide. *Blueprint*: the three nodes and the paragraphs that only
+  they used (the definition of the star, the plane `π̂_h`) are cut from `sec:main-component-short`
+  (`pencil-d.tex` defines the star itself). `\uses` and `\cref`: in `lem:pencil-d-two-stars` the
+  `\uses` goes and the `d = 3` sentence's `\cref` is dropped (its text, that the sum of the stars is
+  the hyperplane pairing to zero with `y ∨ y'`, is not in the statement of the d-node: it is the
+  paragraph item 11 cuts; RESTRUCTURE re-reads it); in the introduction of `sec:pencil-d-short` the
+  `d = 3` clause now says one pairing of lines decides whether `W` is everything, citing
+  `lem:pencil-d-two-stars` (codimension one at `d = 3`); in `pencil-theorem.tex` section 6 the
+  "five dimensions, so all of it" is re-aimed at `lem:pencil-d-two-stars` at `d = 3` (true: `2d - 1 = 5`
+  and codimension one), and the `\cref{lem:pencil-bilinear}` is dropped with the text left: *for
+  RESTRUCTURE*, that sentence (the lines of a plane span three dimensions) has no node now.
+  Header of `MC/Lines.lean` rewritten.
 - [ ] **9. The `d = 3` insertion deleted, its node repinned** (decision 5 (a); the rest of block
   D). *Delete*, 6 declarations: `pointJoin_mem_star`, `exists_notMem_pointJoin_of_not_star_le`,
   `exists_insertion_gain`, `exists_insertion_of_star_sup_star`, `exists_insertion_four`
@@ -338,7 +314,7 @@ derivations of a few lines each.
 
 ## Hand-off / next phase
 
-**Next: item 8**, one commit (the pairing proof of the three-body step deleted). Then the items in order; each is
+**Next: item 9**, one commit (the `d = 3` insertion deleted, its node repinned). Then the items in order; each is
 one commit and one sitting, and its entry names its files, its witness and its pins.
 
 After the close (item 17): the open of RESTRUCTURE, design doc §9.3.
