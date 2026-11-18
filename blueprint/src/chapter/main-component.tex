@@ -2229,10 +2229,10 @@ of the rank, so the step works over every infinite field.
   \label{thm:pencil-lifted-contract-additive}
   \lean{Graph.HasLiftedRank.of_additiveContract}
   \leanok
-  \uses{def:pencil-lifted-rank, def:pencil-lifted-hypotheses, def:cut-edges-2ec,
+  \uses{def:pencil-lifted-rank, def:cut-edges-2ec,
         def:rigid-contraction, def:D-deficiency}
-  Let $K$ be infinite and let $G$ satisfy the standing hypotheses and be
-  $2$-edge-connected. Let $W \subsetneq V(G)$ with $|W| \ge 2$ and
+  Let $K$ be infinite and let $G$ be simple and $2$-edge-connected. Let
+  $W \subsetneq V(G)$ with $|W| \ge 2$ and
   $\operatorname{def}(\tilde G[W]) = 0$, such that no body outside $W$ is
   adjacent to two bodies of $W$, and let $G/H$ be the contraction of
   $H = G[W]$ to a body of $W$. Suppose
@@ -2242,7 +2242,8 @@ of the rank, so the step works over every infinite field.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-contract-standing-rigid, lem:pencil-contract-standing,
+  \uses{def:pencil-lifted-hypotheses, lem:two-edge-connected-degree,
+        lem:pencil-contract-standing-rigid, lem:pencil-contract-standing,
         lem:pencil-contraction-deficiency, thm:pencil-jj-equality,
         lem:pencil-lifted-main-picture-open, lem:pencil-rank-scale-shift,
         lem:pencil-lifted-one-witness, lem:pencil-polynomial-section,
@@ -2254,8 +2255,13 @@ of the rank, so the step works over every infinite field.
         lem:pencil-contract-magnified-rank, lem:pencil-rank-congr,
         lem:block-rank-contract, lem:reduction-measure,
         lem:pencil-lifting-restrict, lem:pencil-contract-additive-kernel}
-  \emph{The pieces.} $H$ satisfies the standing hypotheses
-  (\cref{lem:pencil-contract-standing-rigid}, at $d = 3$). By
+  \emph{The pieces.} As $W$ is proper and has at least two bodies, $G$
+  has at least three. So $G$ satisfies the standing hypotheses
+  (\cref{def:pencil-lifted-hypotheses}): it is connected
+  (\cref{def:cut-edges-2ec}), since no edge leaves the bodies of a
+  component, and its minimum degree is at least two
+  (\cref{lem:two-edge-connected-degree}). $H$ satisfies the standing
+  hypotheses (\cref{lem:pencil-contract-standing-rigid}, at $d = 3$). By
   \cref{lem:pencil-contract-standing}, $G/H$ is simple and satisfies them
   too. As $H$ is rigid, $G/H$ has the deficiency of $G$
   (\cref{lem:pencil-contraction-deficiency}, at $d = 3$).

@@ -82,12 +82,12 @@ theorem eval_contractConfigPolyGrade (W : Set α) (r : α) (q : α × Fin 2 → 
 
 /-- **Contraction at an additive core, in every dimension** (`thm:pencil-d-contract-additive`):
 the form with `m` heights of `Graph.HasLiftedRank.of_additiveContract`, with `deficiency 3` replaced
-by `deficiency (m + 2)` and `HasLiftedRank` by `HasLiftedRankGrade K m`. If the core `G.induce W`
-has `(m + 2)`-deficiency zero and its planar deficiency adds to that of `G/H` without exceeding that
-of `G`, then `G` attains whenever `G.induce W` and `G/H` do. -/
+by `deficiency (m + 2)` and `HasLiftedRank` by `HasLiftedRankGrade K m`. Let `G` be simple and
+2-edge-connected. If the core `G.induce W` has `(m + 2)`-deficiency zero and its planar deficiency
+adds to that of `G/H` without exceeding that of `G`, then `G` attains whenever `G.induce W` and
+`G/H` do. As there, `G` satisfies the standing hypotheses, having more bodies than `W`. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_additiveContract [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected) {W : Set α}
-      {r : α}
+    {G : Graph α β} (hS : G.Simple) (htec : G.TwoEdgeConnected) {W : Set α} {r : α}
     (hr : r ∈ W) (hWss : W ⊂ V(G)) (hW2 : 2 ≤ W.ncard)
     (hdefd : (G.induce W).deficiency (m + 2) = 0)
     (hadd : (G.induce W).deficiency 2 + (G.rigidContract (G.induce W) r).deficiency 2 ≤
@@ -99,6 +99,13 @@ theorem _root_.Graph.HasLiftedRankGrade.of_additiveContract [Infinite K] [Finite
   have : Fintype α := Fintype.ofFinite α
   have : Inhabited α := ⟨r⟩
   have hW : W ⊆ V(G) := hWss.subset
+  -- the standing hypotheses of `G`: it is 2-edge-connected, with `|V(G)| > |W| ≥ 2`
+  have hVW := Set.ncard_lt_ncard hWss (Set.toFinite _)
+  have hG : G.SimpleConnectedTwoLeDegree :=
+    { simple := hS
+      connected := Graph.connected_iff.mpr ⟨⟨r, hW hr⟩,
+        Graph.preconnected_of_twoEdgeConnected htec⟩
+      two_le_degree := fun v hv => Graph.two_le_degree_of_twoEdgeConnected htec hv (by omega) }
   have hWne : W.Nonempty := ⟨r, hr⟩
   have hV : V(G).Nonempty := hG.connected.nonempty
   have hbb : Graph.bodyBarDim (m + 2) = screwDim (m + 1) := Graph.bodyBarDim_add_one_eq_screwDim _
@@ -448,7 +455,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_rigidContract [Infinite K] [Finite α
   have hdefc2 : (G.rigidContract (G.induce W) r).deficiency 2 = G.deficiency 2 := by
     have : NeZero (Graph.bodyHingeMult 2) := ⟨by decide⟩
     exact Graph.rigidContract_deficiency_eq ⟨⟨Graph.induce_le hW, hdef⟩, hW2, hWss⟩ hr
-  exact Graph.HasLiftedRankGrade.of_additiveContract hG htec hr hWss hW2 hdefd
+  exact Graph.HasLiftedRankGrade.of_additiveContract hG.simple htec hr hWss hW2 hdefd
     (by rw [hdef, hdefc2, zero_add]) hatt
     (Graph.hasLiftedRankGrade_of_deficiency_two_eq hHX.connected hHX.simple
       hHX.three_le_ncard_closedNbhd (by rw [hdef, hdefd])) hc

@@ -125,7 +125,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade [Infinite K] 
     have hc : G.FewerBodies (G.rigidContract (G.induce W) r) :=
       ⟨Graph.simpleConnectedTwoLeDegree_rigidContract_induce hG htec hr hWss hatt,
         Graph.rigidContract_vertexSet_ncard_lt hWss.subset hW2⟩
-    exact Graph.HasLiftedRankGrade.of_additiveContract hG htec hr hWss hW2 hWd hadd hatt
+    exact Graph.HasLiftedRankGrade.of_additiveContract hG.simple htec hr hWss hW2 hWd hadd hatt
       (ih' _ hW) (ih' _ hc)
   · exact absurd (h3.trans hn.symm) hemb
 

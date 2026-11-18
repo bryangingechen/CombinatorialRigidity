@@ -91,7 +91,7 @@ theorem _root_.Graph.HasLiftedRank.of_rigidContract [Infinite K] [Finite α] [Fi
   have hdefc2 : (G.rigidContract (G.induce W) r).deficiency 2 = G.deficiency 2 := by
     have : NeZero (Graph.bodyHingeMult 2) := ⟨by decide⟩
     exact Graph.rigidContract_deficiency_eq ⟨⟨Graph.induce_le hW, hdef⟩, hW2, hWss⟩ hr
-  exact Graph.HasLiftedRank.of_additiveContract hG htec hr hWss hW2 hdef3
+  exact Graph.HasLiftedRank.of_additiveContract hG.simple htec hr hWss hW2 hdef3
     (by rw [hdef, hdefc2, zero_add]) hatt
     (Graph.hasLiftedRank_of_deficiency_two_eq_three hHX.connected hHX.simple
       hHX.three_le_ncard_closedNbhd (by rw [hdef, hdef3])) hc

@@ -131,13 +131,15 @@ theorem _root_.Graph.finrank_ker_contractLiftingMatrix_zero_eq_and_map_eq [Infin
   exact_mod_cast h'
 
 /-- **Contraction at an additive core** (`thm:pencil-lifted-contract-additive`): over an infinite
-field,
-let `G` satisfy the standing hypotheses and be 2-edge-connected, let `W ⊊ V(G)` with `|W| ≥ 2` and
+field, let `G` be simple and 2-edge-connected, let `W ⊊ V(G)` with `|W| ≥ 2` and
 `def₃(G[W]) = 0`, such that no body outside `W` is adjacent to two bodies of `W` (`hatt`), and let
 `G/H` be the contraction of `H = G[W]` to `r ∈ W`. If `def₂(H) + def₂(G/H) ≤ def₂(G)` and the
 general configurations of `H` and of `G/H` attain, then the general configuration of `G` attains.
 
-Proof. `H` satisfies the standing hypotheses
+Proof. `G` has more bodies than `W`, so at least three, and it satisfies the standing hypotheses:
+2-edge-connectivity makes it connected and of minimum degree at least two
+(`Graph.preconnected_of_twoEdgeConnected`, `Graph.two_le_degree_of_twoEdgeConnected`). `H` satisfies
+the standing hypotheses
 (`Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero` at `n = 3`), `G/H` is simple with
 at least three members in every closed neighbourhood (`Graph.rigidContract_induce_simple`,
 `Graph.three_le_ncard_closedNbhd_rigidContract`), and `def₃(G/H) = def₃(G)`
@@ -168,8 +170,7 @@ the columns of `W` deleted, have rank at least `tgt(G/H)`. The block-triangular 
 `6(|W| − 1) + tgt(G/H) = tgt(G)`, as `|V(G/H)| = |V(G)| − |W| + 1`
 (`Graph.rigidContract_vertexSet_ncard`), and `Graph.hasLiftedRank_of_exists` concludes. -/
 theorem _root_.Graph.HasLiftedRank.of_additiveContract [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected) {W : Set α}
-      {r : α}
+    {G : Graph α β} (hS : G.Simple) (htec : G.TwoEdgeConnected) {W : Set α} {r : α}
     (hr : r ∈ W) (hWss : W ⊂ V(G)) (hW2 : 2 ≤ W.ncard) (hdef3 : (G.induce W).deficiency 3 = 0)
     (hadd : (G.induce W).deficiency 2 + (G.rigidContract (G.induce W) r).deficiency 2 ≤
       G.deficiency 2)
@@ -180,6 +181,13 @@ theorem _root_.Graph.HasLiftedRank.of_additiveContract [Infinite K] [Finite α] 
   have : Fintype α := Fintype.ofFinite α
   have : Inhabited α := ⟨r⟩
   have hW : W ⊆ V(G) := hWss.subset
+  -- the standing hypotheses of `G`: it is 2-edge-connected, with `|V(G)| > |W| ≥ 2`
+  have hVW := Set.ncard_lt_ncard hWss (Set.toFinite _)
+  have hG : G.SimpleConnectedTwoLeDegree :=
+    { simple := hS
+      connected := Graph.connected_iff.mpr ⟨⟨r, hW hr⟩,
+        Graph.preconnected_of_twoEdgeConnected htec⟩
+      two_le_degree := fun v hv => Graph.two_le_degree_of_twoEdgeConnected htec hv (by omega) }
   have hWne : W.Nonempty := ⟨r, hr⟩
   have hV : V(G).Nonempty := hG.connected.nonempty
   -- standing facts at the core and at the contraction

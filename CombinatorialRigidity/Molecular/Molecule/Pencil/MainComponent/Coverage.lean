@@ -433,7 +433,7 @@ theorem _root_.Graph.StepApplies.hasLiftedRank [Infinite K] [Finite α] [Finite 
   | rigidContract htec hr hWss hW2 hdef hatt hc =>
     exact Graph.HasLiftedRank.of_rigidContract hG htec hr hWss hW2 hdef hatt (hP _ hc)
   | additiveContract htec hr hWss hW2 hdef3 hadd hatt hH hc =>
-    exact Graph.HasLiftedRank.of_additiveContract hG htec hr hWss hW2 hdef3 hadd hatt
+    exact Graph.HasLiftedRank.of_additiveContract hG.simple htec hr hWss hW2 hdef3 hadd hatt
       (hP _ hH) (hP _ hc)
 
 /-- `G'` is smaller than `G`: it satisfies the standing hypotheses and has fewer bodies than `G`. -/

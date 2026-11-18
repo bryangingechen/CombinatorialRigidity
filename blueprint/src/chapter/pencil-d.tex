@@ -1940,11 +1940,10 @@ as in \cref{lem:pencil-contract-additive-kernel}.
   \label{thm:pencil-d-contract-additive}
   \lean{Graph.HasLiftedRankGrade.of_additiveContract}
   \leanok
-  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses, def:cut-edges-2ec,
+  \uses{def:pencil-d-lifted-rank, def:cut-edges-2ec,
         def:rigid-contraction, def:D-deficiency}
-  Let $K$ be infinite and $d \ge 3$, and let $G$ satisfy the standing
-  hypotheses (\cref{def:pencil-lifted-hypotheses}) and be $2$-edge-connected.
-  Let $W \subsetneq V(G)$ with $|W| \ge 2$ and
+  Let $K$ be infinite and $d \ge 3$, and let $G$ be simple and
+  $2$-edge-connected. Let $W \subsetneq V(G)$ with $|W| \ge 2$ and
   $\operatorname{def}_d(G[W]) = 0$, such that no body outside $W$ is
   adjacent to two bodies of $W$, and let $G/H$ be the contraction of
   $H = G[W]$ to a body $r \in W$ (\cref{def:rigid-contraction}). Suppose
@@ -1955,7 +1954,8 @@ as in \cref{lem:pencil-contract-additive-kernel}.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-contract-standing-rigid, lem:pencil-contract-standing,
+  \uses{def:pencil-lifted-hypotheses, lem:two-edge-connected-degree,
+        lem:pencil-contract-standing-rigid, lem:pencil-contract-standing,
         lem:pencil-contraction-deficiency, thm:pencil-jj-equality,
         lem:pencil-lifted-main-picture-open, lem:pencil-lifting-space-affine,
         lem:pencil-d-rank-scale-shift, lem:pencil-contract-additive-kernel,
@@ -1970,7 +1970,11 @@ as in \cref{lem:pencil-contract-additive-kernel}.
   We follow the proof of \cref{thm:pencil-lifted-contract-additive}, with
   $d - 2$ heights.
 
-  \emph{The pieces.} The core $H$ satisfies the standing hypotheses
+  \emph{The pieces.} As there, $G$ has at least three bodies, so it is
+  connected (\cref{def:cut-edges-2ec}) and of minimum degree at least
+  two (\cref{lem:two-edge-connected-degree}), and it satisfies the
+  standing hypotheses (\cref{def:pencil-lifted-hypotheses}). The core $H$
+  satisfies the standing hypotheses
   (\cref{lem:pencil-contract-standing-rigid}, at $d$). By
   \cref{lem:pencil-contract-standing}, $G/H$ is simple and satisfies them
   too. As $H$ is a proper rigid subgraph of $G$ at $D$, contracting it

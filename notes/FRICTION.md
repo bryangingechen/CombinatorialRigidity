@@ -110,6 +110,19 @@ moment you resolve the entry) is what makes the sweep a pure
 to be re-derived by re-reading entries later.
 
 ## Open
+### [open] The standing hypotheses from simplicity and 2-edge-connectivity are built inline four times
+- **Where it bit:** Phase 45c item 15, the two contraction theorems
+  (`Graph.HasLiftedRank.of_additiveContract`, `Graph.HasLiftedRankGrade.of_additiveContract`), which
+  now take `G.Simple` and build `G.SimpleConnectedTwoLeDegree` in the proof; the same five-line
+  structure literal is in `Graph.HasLiftedRankGrade.of_twoEdgeConnected` (`Grade/Coverage.lean`) and
+  the proof in `Grade/Generic.lean`.
+- **Friction:** no lemma packages `Graph.preconnected_of_twoEdgeConnected` and
+  `Graph.two_le_degree_of_twoEdgeConnected` into the standing hypotheses.
+- **Proposed fix:** `Graph.SimpleConnectedTwoLeDegree.of_twoEdgeConnected (hS : G.Simple)
+  (htec : G.TwoEdgeConnected) (hV : 2 ≤ V(G).ncard)` in `MainComponent/Cut.lean`, beside the
+  structure, and the four sites rewritten to it (left out of item 15 to keep the edit to the
+  declarations it named).
+- **Status:** open.
 ### [idiom] A total-form selector hypothesis is load-bearing when a row family ranges over every label; mask the rows to `0` off `E(G)`
 - **Where it bit:** ARREARS task 19: `exists_good_realization_ofParam`, its two callers
   (`GenericityDevice.lean`) and `span_panelRow_eq_rigidityRows` (`Pinning.lean`, now deleted) took
