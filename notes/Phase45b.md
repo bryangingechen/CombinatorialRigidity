@@ -1,12 +1,12 @@
 # Phase 45b — GROUNDWORK: the rebuild's mechanical part (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the second sub-phase of Phase 45
-(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 7,
-the first of package C, read-only. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
+(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 8,
+read-only (package C). Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
 
 ## Current state
 
-**Next concrete step: slice 7 (Lemma checklist), read-only, banked in `notes/pencil-read/rebuild/`: `sec:pencil-d-short` and `sec:pencil-d-long` read whole, proofs included, and the new chapter's contraction (told with points) checked against `sec:main-component-contract` line by line.** Package B is complete: slice 6 (`lem:deficiency-stable` in the deficiency chapter, `pencil.tex` on KT Theorems 4.9 and 5.5, the fold's rank argued in `ex:pencil-theta`) has landed, and so has slice 5 (`lem:pencil-lifted-lose-nothing`, node and Lean, green). Slices 1a, 1b, 1c (the Lean renames), 2 (the labels: 54 renamed, no `x0` left in a label), 3a (`lem:block-rank-contract` for every body-hinge framework), 3b (`lem:deficiency-cut-vertex`, loops allowed) and 4 (the identity as the proof of `lem:deficiency-singleton-bound`, Lean unchanged) have landed. The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
+**Next concrete step: slice 8 (Lemma checklist), read-only, banked in `notes/pencil-read/rebuild/`: the S2 check at `d = 4`, and the duplication leads, each verified in the Lean or refuted, with slice 7's two new leads among them.** Slice 7 has landed (`notes/pencil-read/rebuild/slice7-short-long-contract.md`): the two sections read whole, no error found, the contraction told with points confirmed against its detail section step by step, and two compiled leads (findings 1 and 2) that the chain and cycle steps at `d = 3` are cases of those in every dimension. Package B is complete: slice 6 (`lem:deficiency-stable` in the deficiency chapter, `pencil.tex` on KT Theorems 4.9 and 5.5, the fold's rank argued in `ex:pencil-theta`) has landed, and so has slice 5 (`lem:pencil-lifted-lose-nothing`, node and Lean, green). Slices 1a, 1b, 1c (the Lean renames), 2 (the labels: 54 renamed, no `x0` left in a label), 3a (`lem:block-rank-contract` for every body-hinge framework), 3b (`lem:deficiency-cut-vertex`, loops allowed) and 4 (the identity as the proof of `lem:deficiency-singleton-bound`, Lean unchanged) have landed. The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
 and **RESTRUCTURE**, the three chapters put in one order, is scoped with the PI at 45b's close
 from 45b's inventory. 45b has three packages: **A**, the coined names out of the Lean and the
 labels, by a table the PI approved at the open; **B**, the changes the PI agreed at 45a's close;
@@ -62,9 +62,10 @@ of A and B except by name.
   section 9 (item 8); the rank of the fold argued in `ex:pencil-theta` (item 9, §5.6).
 
 **C. The inventory for RESTRUCTURE** (read-only; banked in `notes/pencil-read/rebuild/`)
-- [ ] **7.** `sec:pencil-d-short` and `sec:pencil-d-long` read whole, proofs included (45a never
+- [x] **7.** `sec:pencil-d-short` and `sec:pencil-d-long` read whole, proofs included (45a never
   did); the contraction as the new chapter tells it with points, checked against
-  `sec:main-component-contract` line by line (§5.17, P5).
+  `sec:main-component-contract` line by line (§5.17, P5). Report:
+  `notes/pencil-read/rebuild/slice7-short-long-contract.md` (13 findings, then a table per node).
 - [ ] **8.** The S2 check: whether `lem:pencil-d-stars-three`, `lem:pencil-d-glued-ends` and
   `lem:pencil-d-planes-meet` shorten at `d = 4` alone (item 4). The seven duplication leads of
   `notes/pencil-scenes/simplify-ii.md` (*Other duplicated developments*), each verified in the
@@ -81,17 +82,21 @@ of A and B except by name.
 
 Labels that read badly after slice 2, carried to the close for the PI (renamed by the table's rule, not improved): `fmlnote:pencil-lifted-main-picture-open` and `lem:pencil-lifted-main-picture-open` (the node is now named `min-lifting-picture` in Lean and in `def:pencil-min-lifting-picture`); `cor:pencil-flat-lifted` beside `cor:pencil-flat-lifted-rank` (two corollaries one suffix apart); `lem:pencil-lifted-one-witness` beside `lem:pencil-d-lifted-one-witness`; `lem:pencil-d-lifted-rank-of-le`, `-distinct`, `-three` (the rule's `x0-attains` → `lifted-rank` puts the suffix after the rank); `rem:pencil-lifted-main-component` and `thm:pencil-lifted-theorem-s` (the "lifted" is redundant with the chapter). Also: the scope-pin counted 58 old labels; the list has 54 (44 with `x0` and ten read by meaning), all present at HEAD.
 
+Slice 7 found no error in the text it read. Its findings for the close are the report's numbered
+list; the simplifications among them are design doc §6, S7–S11.
+
 Not 45b's to decide, and carried to its close: the point names that change
 between chapters (§5.17 item 1), the threshold `d + κ ≤ 6` (item 7), the rest of the three
 introductions (item 10) and the open mathematical questions of design doc §7 (item 11).
 
 ## Hand-off / next phase
 
-**Next: slice 7**, the first of package C (checklist above), read-only, one report banked in
-`notes/pencil-read/rebuild/` and no chapter or Lean change: read `sec:pencil-d-short` and
-`sec:pencil-d-long` whole, proofs included, and check the contraction as the new chapter tells it
-with points against `sec:main-component-contract` line by line (§5.17, P5). After it, slices 8 and
-9, read-only, then the close (slice 10, a stop).
+**Next: slice 8** (checklist above), read-only, one report banked in `notes/pencil-read/rebuild/`
+and no chapter or Lean change. It covers the S2 check (do stars-three, glued-ends and planes-meet
+shorten at `d = 4` alone?) and the seven duplication leads of `notes/pencil-scenes/simplify-ii.md`,
+each verified or refuted with its cost. Slice 7 adds two leads (its findings 1 and 2), already
+compiled in the gitignored `scratch/45b/`: they need only their merge cost. Its finding 11 is an
+input to S2. After slice 8, slice 9 (read-only), then the close (slice 10, a stop).
 
 A session picking this up should know two things. The sub-phase has no red node at its open, so
 the red-node gate of the phase open had nothing to read; slice 5 minted the only new node, now green. And
@@ -100,20 +105,18 @@ to run 45b.
 
 ## Decisions made during this phase
 
+- **Slice 7:** report `notes/pencil-read/rebuild/slice7-short-long-contract.md`; its two Lean
+  witnesses (the `d = 3` chain and cycle steps as `m = 1` cases) stay uncommitted in `scratch/45b/`.
+
 - **Slice 6:** `lem:deficiency-stable` follows `lem:deficiency-antitone` in `deficiency.tex`, node unchanged; `pencil-d.tex` and section 9's table cite it there; pin docstrings name no chapter. `pencil.tex` checked against KT pp. 666–667, 671. The fold is argued by hand (`ex:pencil-theta`).
 
 - **Slice 5:** `HasPencilPanelRealization.exists_liftedPicture` (`Configuration.lean`), point form, naming the map; `K` infinite, bodies finite, `G` not asked simple. Node in `pencil-theorem.tex` (the PI's place; RESTRUCTURE may move it). Witness `exists_liftedPicture_witness`; no `formalization.yaml` or dictionary row.
 
 - **Slice 4:** the identity is the node's proof (`\uses{lem:separated-partition-value}` dropped, `fmlnote:singleton-bound-split` added); Lean not changed, as the identity needs fibre sums that cost more than the present 65 lines (no build attempted).
 
-- **Slice 3b:** the two cut-vertex theorems drop `Loopless`; `partitionDef_split_of_vertexTwoCut` takes `u ≠ v → ¬ G.Adj u v`; three callers lose an argument.
+- **Slices 3a, 3b:** `BodyHinge`-general bound replaces the panel one (`Coupling.lean`), proof unchanged, node restated, `pencil-d.tex`'s "panel-hinge frameworks in every dimension" left for RESTRUCTURE; the two cut-vertex theorems drop `Loopless` (`partitionDef_split_of_vertexTwoCut` takes `u ≠ v → ¬ G.Adj u v`; three callers lose an argument).
 
-- **Slice 3a:** `BodyHinge`-general bound replaces the panel one (`Coupling.lean`), proof unchanged; node restated; `pencil-d.tex`'s "panel-hinge frameworks in every dimension" stays, for RESTRUCTURE's read.
-
-- **Slices 1a–2, the renames (coordinator, 2026-11-18).** Live reference surfaces follow a rename
-  (Lean, blueprint, `formalization.yaml`, `DESIGN.md`, `TACTICS-*.md`, `notes/FRICTION.md`, ROADMAP
-  outside §45); history keeps the old names, and so does a mention of a declaration or label
-  deleted before 45b. The 54 labels: `notes/scripts/labels/rename_pencil_labels.py`.
+- **Slices 1a–2, the renames (coordinator, 2026-11-18).** Live reference surfaces follow a rename; history, and mentions of names deleted before 45b, keep the old names. The 54 labels: `notes/scripts/labels/rename_pencil_labels.py`.
 
 - **The open (2026-11-18).** The PI's words: design doc §1, verbatim. The rebuild is split;
   45b is GROUNDWORK, packages A, B and C; RESTRUCTURE gets its letter at its open. The rename

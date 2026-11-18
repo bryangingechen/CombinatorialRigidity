@@ -663,6 +663,19 @@ Each entry: what, where, how sure, and whether the PI has seen it. Reported at t
   (section 6). *Unchecked*: whether the Lean proof shortens. *For REBUILD*: the identity as the
   node's proof, if the PI wants it. **The PI agreed, 2026-11-18** (§5.17).
 
+From 45b's slice 7 (`notes/pencil-read/rebuild/slice7-short-long-contract.md`, findings 1, 2, 4, 5
+and 12; each not yet seen by the PI):
+- **S7.** The cycle, long-chain and four-body chain steps at `d = 3` are the `m = 1` cases of their
+  every-dimension forms, with the same hypotheses (compiled in scratch; the merge's cost is slice 8's).
+- **S8.** The three-body chain step holds at `d = 3` by stars-three alone, as `κ ≤ 3` gives `d + κ ≤ 6`
+  (compiled in scratch). So its range could be `3 ≤ d ≤ 6`, and the pairing argument becomes a second proof.
+- **S9.** The perfect pairing paragraph of `sec:pencil-d-short` and the first sentences of parts (2) and (3)
+  of `lem:pencil-d-two-stars` are used by no proof, and their two pins are dead (read).
+- **S10.** "The edges are distinct" in `lem:pencil-d-polygon-collapse` follows from the independence of
+  their joins; its pin is dead (read).
+- **S11.** The pin of `thm:pencil-lifted-contract-additive` asks connectivity and degree at least two
+  beside two-edge-connectivity, which implies both at two or more bodies (read; the Lean change unchecked).
+
 Phase 44 left two candidates on record, not this phase's findings: the `x0` in names and
 labels (D3 now covers the names) and the six duplications between `MainComponent/` and `Grade/`
 (`notes/pencil-scenes/simplify-ii.md`), which REBUILD's open should weigh.

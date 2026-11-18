@@ -1449,8 +1449,11 @@ the Lean keeps its route) has landed. Slice 5 (the remark that lifted pictures l
 is the lemma `lem:pencil-lifted-lose-nothing`, with its proof and its Lean) has landed. Slice 6 (the three
 corrections: the lemma that the deficiency stops changing moved to the deficiency chapter,
 `pencil.tex` on Katoh and Tanigawa's Theorems 4.9 and 5.5, the theta example's rank argued) has
-landed, and package B with it. **Next:** 45b's slice 7, the first of the read-only inventory.
-Detail → `notes/Phase45b.md` + `notes/Phase45-design.md`.
+landed, and package B with it. Slice 7 (the first of the read-only inventory: the two long
+sections of `pencil-d.tex` read whole, and the contraction told with points checked against its
+detail section) has landed. It found no error, and it found that the chain and cycle steps in
+dimension three are cases of those in every dimension. **Next:** 45b's slice 8, the duplication
+leads verified. Detail → `notes/Phase45b.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 
