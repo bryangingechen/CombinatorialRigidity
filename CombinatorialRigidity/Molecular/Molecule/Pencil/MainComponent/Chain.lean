@@ -12,10 +12,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Ear
 
 The steps of the induction on the general configuration at a cycle (`thm:pencil-lifted-cycle`) and
 at an
-open ear with at least five interior bodies (`thm:pencil-lifted-open-ear`), and the result at a
-closed
-ear (`thm:pencil-lifted-closed-ear`), which the induction does not use (`sec:main-component-chain`).
-The
+open ear with at least five interior bodies (`thm:pencil-lifted-open-ear`)
+(`sec:main-component-chain`). The
 lemmas on ears that they use are in `MainComponent/Ear.lean`, and an ear is given as there: its
 interior bodies `x : Fin k → α`, the sequence `pathVertex a x b` of its bodies, and its `k + 1`
 edges `e i`, linking consecutive members (`hpath`); `hsep` says that every edge off the path lies
@@ -38,9 +36,7 @@ ear on `{a, b}`, so the ear rank formula gives its rank. Each closed neighbourho
 three members, so at an admissible picture every height is a height of the cycle
 (`Graph.IsAdmissiblePicture.exists_dotProduct_of_ncard_closedNbhd_le_three`): the step keeps the
 heights of a closed polygon of `lem:pencil-chain-span-certificates` and chooses only the picture,
-and no two open conditions need to meet. A closed ear `c − x 0 − ⋯ − x (k − 1) − c` makes `c` a cut
-vertex whose other side is a cycle, with the ear's first edge `e 0`, from `c` to `x 0`, as its edge
-`ab`.
+and no two open conditions need to meet.
 
 ## Main results
 
@@ -50,8 +46,6 @@ over
 * `Graph.HasLiftedRank.of_openEar`: `thm:pencil-lifted-open-ear`, if `G` satisfies the standing
   hypotheses, with an open ear on `V₁` with `k ≥ 5` interior bodies, its ends possibly adjacent, the
   general configuration of `G` attains when that of `G[V₁]` does.
-* `Graph.HasLiftedRank.of_closedEar`: `thm:pencil-lifted-closed-ear`, the same for a closed ear with
-  `k ≥ 2`, by the steps at a cut vertex (`Graph.HasLiftedRank.of_cutVertex`) and at a cycle.
 -/
 
 @[expose] public section
@@ -704,117 +698,5 @@ theorem _root_.Graph.HasLiftedRank.of_openEar [Infinite K] [Finite α] [Finite �
     rw [hb3] at hdef
     push_cast
     linarith
-
-/-! ## A closed ear (`thm:pencil-lifted-closed-ear`) -/
-
-/-- **A closed ear** (`thm:pencil-lifted-closed-ear`): over an infinite field, let `G` satisfy the
-standing hypotheses, with a closed ear `c − x 0 − ⋯ − x (k − 1) − c` on `V₁`, `k ≥ 2`. If the
-general configuration of `G[V₁]` attains, then the general configuration of `G` attains. The body
-`c` is a cut vertex whose other side `G[{c} ∪ range x]` is, as `G` has no loop, the cycle
-`x 0 − x 1 − ⋯ − x (k − 1) − c − x 0` closed by `e 0`; so the steps at a cut vertex
-(`Graph.HasLiftedRank.of_cutVertex`) and at a cycle (`Graph.HasLiftedRank.of_cycle`) give it. No
-declaration uses it: the structural coverage reduces a graph with a cut vertex at the cut vertex or
-along a chain of bridges (`lem:pencil-lifted-cut-reduces`). -/
-theorem _root_.Graph.HasLiftedRank.of_closedEar [Infinite K] [Finite α] [Finite β] {G : Graph α β}
-    (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {c : α}
-      {e : Fin (k + 1) → β}
-    (hk : 2 ≤ k) (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
-    (hxV₁ : ∀ i, x i ∉ V₁) (hc : c ∈ V₁)
-    (hpath : ∀ i : Fin (k + 1),
-      G.IsLink (e i) (pathVertex c x c i.castSucc) (pathVertex c x c i.succ))
-    (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).HasLiftedRank K) : G.HasLiftedRank K := by
-  have hxc : ∀ i, x i ≠ c := fun i h => hxV₁ i (h ▸ hc)
-  set V₂ : Set α := insert c (Set.range x) with hV₂
-  have hpvV₂ : ∀ m, pathVertex c x c m ∈ V₂ := by
-    intro m
-    rcases pathVertex_cases c x c m with ⟨-, h⟩ | ⟨i, -, h⟩ | ⟨-, h⟩
-    · rw [h]; exact Or.inl rfl
-    · rw [h]; exact Or.inr ⟨i, rfl⟩
-    · rw [h]; exact Or.inl rfl
-  refine Graph.HasLiftedRank.of_cutVertex hG (V₁ := V₁) (V₂ := V₂) (v := c) ?_ ?_ ?_ h₁ ?_
-  · rw [hcover, hV₂]
-    ext w
-    simp only [Set.mem_union, Set.mem_insert_iff]
-    constructor
-    · rintro (h | rfl | h)
-      exacts [Or.inl h, Or.inl hc, Or.inr h]
-    · rintro (h | h)
-      exacts [Or.inl h, Or.inr (Or.inr h)]
-  · ext w
-    simp only [Set.mem_inter_iff, Set.mem_insert_iff, Set.mem_singleton_iff, hV₂]
-    constructor
-    · rintro ⟨hw, rfl | ⟨i, rfl⟩⟩
-      · rfl
-      · exact absurd hw (hxV₁ i)
-    · rintro rfl; exact ⟨hc, Or.inl rfl⟩
-  · intro f u w hf
-    by_cases hfe : ∃ i, f = e i
-    · obtain ⟨i, rfl⟩ := hfe
-      rcases hf.eq_and_eq_or_eq_and_eq (hpath i) with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-      · exact Or.inr ⟨hpvV₂ _, hpvV₂ _⟩
-      · exact Or.inr ⟨hpvV₂ _, hpvV₂ _⟩
-    · exact Or.inl (hsep f u w hf (fun i h => hfe ⟨i, h⟩))
-  · -- the far side is the cycle `x 0 − x 1 − ⋯ − x (k - 1) − c − x 0`
-    set x' : Fin (k - 1) → α := fun j => x ⟨j.val + 1, (by omega)⟩ with hx'
-    set e' : Fin ((k - 1) + 1) → β := fun j => e ⟨j.val + 1, (by omega)⟩ with he'
-    have hx0c : x ⟨0, (by omega)⟩ ≠ c := hxc _
-    have hlinkV₂ : ∀ g u w, G.IsLink g u w → u ∈ V₂ → w ∈ V₂ → (G.induce V₂).IsLink g u w :=
-      fun g u w h hu hw => ⟨h, hu, hw⟩
-    refine Graph.HasLiftedRank.of_cycle (G := G.induce V₂) (k := k - 1) (x := x')
-      (a := x ⟨0, (by omega)⟩) (b := c) (e := e') (f := e ⟨0, (by omega)⟩) (by omega) ?_ ?_ ?_ ?_
-      hx0c ?_ ?_ ?_
-    · change V₂ = _
-      ext w
-      simp only [hV₂, Set.mem_insert_iff, Set.mem_union, Set.mem_singleton_iff, Set.mem_range, hx']
-      constructor
-      · rintro (rfl | ⟨i, rfl⟩)
-        · exact Or.inl (Or.inr rfl)
-        · rcases Nat.eq_zero_or_pos i.val with h0 | h0
-          · exact Or.inl (Or.inl (congrArg x (Fin.ext h0)))
-          · exact Or.inr ⟨⟨i.val - 1, (by omega)⟩, congrArg x (Fin.ext (by simp; omega))⟩
-      · rintro ((rfl | rfl) | ⟨j, rfl⟩)
-        · exact Or.inr ⟨_, rfl⟩
-        · exact Or.inl rfl
-        · exact Or.inr ⟨_, rfl⟩
-    · intro i j h
-      have := hinj h
-      simp only [Fin.ext_iff] at this
-      exact Fin.ext (by omega)
-    · intro j h
-      have := hinj h
-      simp [Fin.ext_iff] at this
-    · intro j; exact hxc _
-    · have h := ear_isLink_first hpath (by omega)
-      exact hlinkV₂ _ _ _ h.symm (Or.inr ⟨_, rfl⟩) (Or.inl rfl)
-    · intro j
-      have h := hpath ⟨j.val + 1, (by omega)⟩
-      have e1 : pathVertex c x c (Fin.castSucc ⟨j.val + 1, (by omega)⟩)
-          = pathVertex (x ⟨0, (by omega)⟩) x' c j.castSucc := by
-        rw [pathVertex_shift (by omega) c c x]; rfl
-      have e2 : pathVertex c x c (Fin.succ ⟨j.val + 1, (by omega)⟩)
-          = pathVertex (x ⟨0, (by omega)⟩) x' c j.succ := by
-        rw [pathVertex_shift (by omega) c c x]; rfl
-      rw [e1, e2] at h
-      exact hlinkV₂ _ _ _ h (by rw [← e1]; exact hpvV₂ _) (by rw [← e2]; exact hpvV₂ _)
-    · rintro g u w ⟨hg, hu, hw⟩ hge
-      by_cases hfe : ∃ i, g = e i
-      · obtain ⟨i, rfl⟩ := hfe
-        rcases Nat.eq_zero_or_pos i.val with h0 | h0
-        · exact congrArg e (Fin.ext h0)
-        · exact absurd (congrArg e (Fin.ext (by simp; omega)) : e i = e' ⟨i.val - 1, (by omega)⟩)
-            (hge _)
-      · -- a non-ear link inside `V₂` would be a loop at `c`
-        obtain ⟨hu₁, hw₁⟩ := hsep g u w hg (fun i h => hfe ⟨i, h⟩)
-        have huc : u = c := by
-          rcases hu with rfl | ⟨i, rfl⟩
-          · rfl
-          · exact absurd hu₁ (hxV₁ i)
-        have hwc : w = c := by
-          rcases hw with rfl | ⟨i, rfl⟩
-          · rfl
-          · exact absurd hw₁ (hxV₁ i)
-        rw [huc, hwc] at hg
-        exact (hG.simple.toLoopless.not_isLoopAt g c hg).elim
 
 end CombinatorialRigidity.Molecular

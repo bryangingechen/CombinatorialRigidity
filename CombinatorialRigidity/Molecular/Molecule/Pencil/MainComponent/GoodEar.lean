@@ -127,7 +127,7 @@ theorem _root_.Graph.exists_eq_triple_of_minimal [Finite α] [Finite β] {G : Gr
 /-- **A pendant triangle is a closed ear** (`lem:pencil-rigid-good-ear`): in a simple
 2-edge-connected graph on at least four bodies, let `y` and `u` be adjacent bodies of degree two
 with a common neighbour `w`. Then `w − y − u − w` is a closed ear on `V(G) \ {y, u}` with two
-interior bodies, in the form of the hypotheses of `Graph.HasLiftedRank.of_closedEar`, and `w` has
+interior bodies, and `w` has
 degree at least four: at least two links leave the triangle, as `G` is 2-edge-connected on at least
 four bodies, and all of them are at `w`. -/
 theorem _root_.Graph.closedEar_two_of_triangle [Finite β]

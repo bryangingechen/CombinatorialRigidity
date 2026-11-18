@@ -1,13 +1,13 @@
 # Phase 45c — MERGE: the approved Lean merges of the rebuild (work log)
 
 **Status:** in progress, opened 2026-11-18; the third sub-phase of Phase 45 (PENCIL-READ). Runs
-without the PI. Seventeen items, one commit each, none landed. Next: item 1, the closed-ear step
-deleted. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
+without the PI. Seventeen items, one commit each; item 1 landed. Next: item 2, S7, the cycle and the long chain
+as derivations. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
 
 ## Current state
 
-**Next concrete step: item 1 of the checklist**, the deletion of `Graph.HasLiftedRank.of_closedEar`
-with its node `thm:pencil-lifted-closed-ear`. Nothing has landed but the open. MERGE makes the Lean
+**Next concrete step: item 2 of the checklist.** Item 1 (the deletion of
+`Graph.HasLiftedRank.of_closedEar` with its node `thm:pencil-lifted-closed-ear`) has landed. MERGE makes the Lean
 changes the PI approved at 45b's close (design doc §9.1, decisions 1, 2, 5 and 6): the `d = 3`
 steps and lemmas that have a compiled derivation from their every-dimension forms become those
 derivations, the three-body chain step is widened to `3 ≤ d ≤ 6`, and the Lean this leaves with
@@ -110,11 +110,16 @@ they share (`lem:pencil-join-independence-open`, the polygons). The four-body st
 commit (item 4): another file pair (`MC/Short.lean` to `Gr/Short.lean`), and what it shares is
 with the three-body step, whose range must be widened first.
 
-- [ ] **1. The closed-ear step deleted** (decision 5 (a); S16 in part). *Delete*:
+- [x] **1. The closed-ear step deleted** (decision 5 (a); S16 in part). *Delete*:
   `Graph.HasLiftedRank.of_closedEar` (`MC/Chain.lean`, 109 lines; no caller). *Keep*: everything
   else in the file. *Blueprint*: the node `thm:pencil-lifted-closed-ear` and its proof go
   (`main-component.tex`; no `\uses` and no `\cref` reaches it). *Docstrings*: the module header
-  of `MC/Chain.lean` and `MC/GoodEar.lean` (one mention each). No witness is needed.
+  of `MC/Chain.lean` and `MC/GoodEar.lean` (one mention each). No witness is needed. *Landed*, with
+  more than that: the other live mentions in `MC/Chain.lean` (the section header and the
+  *Main results* entry), `MC/Cut.lean` (two docstrings), `MC/Ear.lean` (two) were reworded; the
+  chapter's lead-in and route sentences on the closed ear were cut, and the remark
+  `rem:pencil-lifted-ear-class` (uncited, judged `drop` in slice 9, and false without the node)
+  was deleted with it. `Graph.pathVertex_shift` stays, now without a caller.
 - [ ] **2. S7, the cycle and the long chain as derivations** (`slice7-witness.lean`, its second
   and third examples). *Lean*: `Graph.HasLiftedRank.of_cycle` and `Graph.HasLiftedRank.of_openEar`
   leave `MC/Chain.lean` and are restated at the end of `Gr/Chain.lean`, each with its hypotheses
@@ -281,9 +286,8 @@ derivations of a few lines each.
 
 ## Hand-off / next phase
 
-**Next: item 1**, one commit: delete `Graph.HasLiftedRank.of_closedEar` and the node
-`thm:pencil-lifted-closed-ear`, with the two docstring mentions. Then the items in order; each is
-one commit and one sitting, and its entry names its files, its witness and its pins. Item 2 is
+**Next: item 2**, one commit (S7, the cycle and the long chain as derivations). Then the items in
+order; each is one commit and one sitting, and its entry names its files, its witness and its pins. Item 2 is
 the first with a full rebuild of the pencil files behind it.
 
 After the close (item 17): the open of RESTRUCTURE, design doc §9.3.

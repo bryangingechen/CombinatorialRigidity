@@ -2381,8 +2381,7 @@ of the rank, so the step works over every infinite field.
 \label{sec:main-component-chain}
 
 This subsection proves two steps of the induction, at a cycle and at an
-open ear with at least five interior bodies. It also proves a third
-result, at a closed ear, which the induction does not use.
+open ear with at least five interior bodies.
 
 \begin{definition}[Open ears]
   \label{def:open-ear}
@@ -2461,11 +2460,7 @@ same formula gives its rank. Each closed neighbourhood of a cycle has
 three members, so at an admissible picture every height is a height of
 the cycle. We therefore keep the heights of a closed polygon of
 \cref{lem:pencil-chain-span-certificates} and choose only the picture.
-No two open conditions need to meet. A closed ear makes its end a cut
-vertex whose other side is a cycle. So the closed ear follows from the
-cut-vertex step and the cycle. The induction does not use it: the
-structural coverage reduces every graph with a cut vertex at a cut vertex
-or along a chain of bridges (\cref{lem:pencil-lifted-cut-reduces}).
+No two open conditions need to meet.
 
 We begin with the heights.
 
@@ -2739,39 +2734,6 @@ the coordinates of a join.
   \cref{lem:pencil-lifted-one-witness} the general configuration of $G$
   attains.
 \end{proof}
-
-\begin{theorem}[A closed ear]
-  \label{thm:pencil-lifted-closed-ear}
-  \lean{Graph.HasLiftedRank.of_closedEar}
-  \leanok
-  \uses{def:pencil-lifted-rank, def:pencil-lifted-hypotheses}
-  Let $K$ be infinite and let $G$ satisfy the standing hypotheses, with a
-  closed ear $c - x_1 - \cdots - x_k - c$ on $V_1$ with $k \ge 2$. If the
-  general configuration of $G[V_1]$ attains, then the general
-  configuration of $G$ attains.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{thm:pencil-lifted-cut, thm:pencil-lifted-cycle}
-  The body $c$ is a cut vertex: the sides $V_1$ and
-  $V_2 = \{c, x_1, \dots, x_k\}$ meet in $c$, and every edge of $G$ lies
-  inside one of them. As $G$ has no loop, $G[V_2]$ is the cycle
-  $c - x_1 - \cdots - x_k - c$ on $k + 1 \ge 3$ bodies. It attains by
-  \cref{thm:pencil-lifted-cycle}, with the edge $x_1 c$ in the role of $ab$.
-  So the general configuration of $G$ attains by
-  \cref{thm:pencil-lifted-cut}.
-\end{proof}
-
-\begin{remark}[Graphs built from a cycle by ears]
-  \label{rem:pencil-lifted-ear-class}
-  By induction on the number of ears, the three theorems above show that
-  the general configuration attains at every graph built from a cycle by
-  adding, one at a time, closed ears with at least two interior bodies
-  and open ears with at least five. Each graph along the way satisfies
-  the standing hypotheses, and removing its last ear leaves the subgraph
-  induced on the other bodies. The statement is not formalized
-  separately: it is a special case of \cref{thm:pencil-lifted-coverage}.
-\end{remark}
 
 \subsection{Open ears with three or four interior bodies}
 \label{sec:main-component-short}

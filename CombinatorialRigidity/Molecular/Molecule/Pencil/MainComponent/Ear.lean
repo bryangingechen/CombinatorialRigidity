@@ -752,11 +752,11 @@ theorem _root_.Graph.earExtend_mem_liftingSpace [Finite α] {G : Graph α β} {V
 /-! ## The edges of an ear
 
 The edges `e i` of an ear in terms of its bodies, read off `hpath`, which the proofs of
-`thm:pencil-lifted-cycle`, `thm:pencil-lifted-open-ear`, `thm:pencil-lifted-closed-ear`,
+`thm:pencil-lifted-cycle`, `thm:pencil-lifted-open-ear`,
 `thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three` use. -/
 
 /-- **The first ear edge** (a step of `thm:pencil-lifted-cycle`, `thm:pencil-lifted-open-ear`,
-`thm:pencil-lifted-closed-ear`, `thm:pencil-lifted-open-ear-four` and
+`thm:pencil-lifted-open-ear-four` and
 `thm:pencil-lifted-open-ear-three`): `e 0`
 joins `a` and `x 0`. -/
 theorem ear_isLink_first {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}

@@ -729,8 +729,8 @@ theorem pathVertex_eq_of_val_eq_succ {k : ℕ} (a : α) (x : Fin k → α) (b : 
   · rw [h', show i' = i from Fin.ext (by omega)]
   · omega
 
-/-- **An interior position, by index** (a step of `thm:pencil-lifted-open-ear`,
-`thm:pencil-lifted-closed-ear` and `thm:pencil-lifted-cycle`): the index `j + 1` is sent to the
+/-- **An interior position, by index** (a step of `thm:pencil-lifted-open-ear`
+and `thm:pencil-lifted-cycle`): the index `j + 1` is sent to the
 interior
 body `x j` (`pathVertex_eq_of_val_eq_succ` at a literal index). -/
 theorem pathVertex_val_succ {k : ℕ} (a : α) (x : Fin k → α) (b : α) (j : ℕ) (hj : j < k) :
@@ -845,9 +845,8 @@ theorem isLink_pathVertex_rev {G : Graph α β} {k : ℕ} {x : Fin k → α} {a 
   exact (hpath i.rev).symm
 
 /-- **Dropping the first interior body shifts the path sequence** (a step of
-`thm:pencil-lifted-closed-ear`): the sequence from `x 0` through `x 1, …, x (k − 1)` to `d` is
-`pathVertex c x d` read from index `1` on. The closed ear reads its far side as a cycle through
-`x 0` with it. -/
+`thm:pencil-lifted-cycle` at the far side of a closed ear): the sequence from `x 0` through
+`x 1, …, x (k − 1)` to `d` is `pathVertex c x d` read from index `1` on. -/
 theorem pathVertex_shift {k : ℕ} (hk : 1 ≤ k) (c d : α) (x : Fin k → α) (m : Fin ((k - 1) + 2)) :
     pathVertex (x ⟨0, (by omega)⟩) (fun j : Fin (k - 1) => x ⟨j.val + 1, (by omega)⟩) d m
       = pathVertex c x d ⟨m.val + 1, (by omega)⟩ := by
