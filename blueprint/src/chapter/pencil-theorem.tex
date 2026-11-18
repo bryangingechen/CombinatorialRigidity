@@ -846,25 +846,88 @@ The \emph{rank} of a
 lifted picture is the rank of this pencil realization.
 
 \emph{Lifted pictures lose nothing.} The proof realizes a simple graph
-by lifted pictures only. That is no restriction. Let a pencil
-realization of $G$ have distinct points at adjacent bodies, and at no
-body let the points of the body and its neighbours lie on a line. Then
-a projective transformation, which keeps the rank, takes it to the
-pencil realization of a lifted picture over an admissible picture.
-Indeed, the hinge of an edge $uv$ passes through $p_u$ and $p_v$, so it
-is the line through them, and the panel $\pi_v$ contains the points of
-the closed neighbourhood of $v$, so it is the plane that they span. As
-$K$ is infinite, some plane $H$ contains none of the points $p_v$, and
-some point $o$ of $H$ lies in none of the panels, each of which meets
-$H$ in a line. Take $H$ as the plane at infinity and $o$ as the vertical
-direction. Then no panel is vertical. No line through adjacent points is
-vertical either, as it lies in a panel, so adjacent bodies have distinct
-picture points. The vertical projection is a bijection from each panel
-to the picture plane that takes lines to lines, so the picture points of
-no closed neighbourhood lie on a line. So the picture is admissible, the
-lifted points of each closed neighbourhood lie in its panel, and the
-heights are in the lifting space. This remark is not formalized, and
-the proof does not use it.
+by lifted pictures only. That is no restriction: a projective
+transformation, which keeps the rank, takes every pencil realization
+that could be one of a lifted picture to one.
+
+\begin{lemma}[Lifted pictures lose nothing]
+  \label{lem:pencil-lifted-lose-nothing}
+  \uses{def:pencil-panel-realization, def:pencil-admissible-picture,
+        def:pencil-lifting-space, lem:pencil-config-point-join-rank}
+  Let $K$ be infinite, and let $G$ be a finite multigraph. Let a pencil
+  realization of $G$ with points $p_v$
+  (\cref{def:pencil-panel-realization}) have linearly independent points
+  at adjacent bodies, and at no body let the points of the body and its
+  neighbours lie on a line: three of them are linearly independent. Then
+  there are an invertible linear map $g$ of $K^4$, a nonzero scalar
+  $c_v$ at each body $v$, an admissible picture $q$ of $G$
+  (\cref{def:pencil-admissible-picture}) and a height $z \in L(q)$
+  (\cref{def:pencil-lifting-space}) such that
+  $g(p_v) = c_v\,(x_v, y_v, z_v, 1)$ at every body $v$, and the
+  realization has the rank of the lifted picture $(q, z)$: the rank of
+  the framework whose hinge at each edge $uv$ is the line through the
+  lifted points of $u$ and $v$
+  (\cref{lem:pencil-config-point-join-rank}).
+\end{lemma}
+\begin{proof}
+  \uses{lem:decomposable-extensor-span-unique, def:rigidity-matrix,
+        lem:two-pencil-extension-iff, lem:simultaneous-affine-position,
+        lem:pencil-condition-linear,
+        lem:pencil-config-distinct-realization, def:induced-screw-map,
+        lem:screw-map-rows}
+  The hinge of an edge $uv$ is nonzero and passes through $p_u$ and
+  $p_v$, which are independent, so it is a nonzero multiple of the line
+  $p_u \vee p_v$ (\cref{lem:decomposable-extensor-span-unique}). The
+  motions of a framework read only the span of each hinge
+  (\cref{def:rigidity-matrix}). So the realization has the rank of the
+  framework of the joins $p_u \vee p_v$, and the same holds of every
+  framework on $G$ whose hinges pass through independent points at the
+  ends of each edge. The panel $\pi_v$ contains the points of the closed
+  neighbourhood of $v$ (\cref{lem:two-pencil-extension-iff}).
+
+  As $K$ is infinite and $G$ is finite, some point $o$ lies in none of
+  the panels. No point $p_v$ is $o$, as $p_v$ lies in $\pi_v$. So the
+  lines through $o$ and the points $p_v$ are finitely many points of the
+  projective plane of lines through $o$, and some plane $H$ through $o$
+  contains none of the points $p_v$
+  (\cref{lem:simultaneous-affine-position}, in that plane). Let $g$ be an
+  invertible linear map of $K^4$ that takes $o$ to the vertical
+  direction $(0, 0, 1, 0)$ and $H$ to the plane at infinity, where the
+  last coordinate vanishes. Then the last coordinate $c_v$ of $g(p_v)$
+  is nonzero, and $g(p_v) = c_v\,(x_v, y_v, z_v, 1)$ defines a picture
+  $q$ and a height $z$.
+
+  The map that forgets the height of $g(x)$ is linear, and it vanishes
+  only on the multiples of $o$. So it is injective on each panel, as $o$
+  lies in none. It takes $p_w$ to $c_w\,(x_w, y_w, 1)$. Hence
+  independent points of a closed neighbourhood, which lie in one panel,
+  have independent homogeneous picture points. With two adjacent bodies,
+  this shows that adjacent picture points differ. With the three
+  independent points of a closed neighbourhood, it shows that the
+  picture points of no closed neighbourhood lie on a line. So $q$ is
+  admissible. The lifted points of the closed neighbourhood of $v$ are
+  multiples of the vectors $g(p_w)$, which lie in the plane $g(\pi_v)$.
+  So $z \in L(q)$ (\cref{lem:pencil-condition-linear}).
+
+  The lifted picture $(q, z)$ is a pencil realization whose hinges pass
+  through the lifted points (\cref{lem:pencil-config-distinct-realization}),
+  and so through the vectors $g(p_v)$, their multiples. These are
+  independent at adjacent bodies. By the first paragraph, the lifted
+  picture has the rank of the framework of the joins
+  $g(p_u) \vee g(p_v)$. That framework is the image of the framework of
+  the joins $p_u \vee p_v$ under the invertible map of the screw space
+  that $g$ induces (\cref{def:induced-screw-map}), which keeps the rank
+  (\cref{lem:screw-map-rows}).
+\end{proof}
+
+Under the hypotheses of the lemma $G$ has no loop, and every body has
+two distinct neighbours. Every lifted picture over an admissible
+picture, with its height in the lifting space, satisfies them, by
+\cref{rlem:pencil-theorem-lifting}. So does
+the realization of $K_{2,3}$ in \cref{fig:pencil-k23}. There the lemma
+gives a picture with $q_x$, $q_y$ and $q_z$ on a line, which is
+admissible. The proof of the theorem does not use this lemma, and it is
+not yet formalized.
 
 \emph{The two readings of a lifted picture.} The later chapters, and
 the formalization, read a lifted picture the other way, in the polar
