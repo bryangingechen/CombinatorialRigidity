@@ -37,7 +37,7 @@ by an invertible linear map of `K⁴`
 (`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`,
 `Graph.finrank_span_rigidityRows_induce_contractHeight_eq`), where the general configuration of `H`
 attains. The block-triangular rank bound
-(`PanelHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le`,
+(`BodyHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le`,
 `lem:block-rank-contract`) then gives `G` the rank `6(|W| − 1) + tgt(G/H) = tgt(G)`.
 
 ## Main results
@@ -164,7 +164,7 @@ not jump there. At such a `t` where both conditions hold along the section, the 
 in `L_G(q(t))` (`Graph.contractHeight_mem_liftingSpace`), `H` has rank `6(|W| − 1)`, read over `q`
 (`Graph.finrank_span_rigidityRows_induce_contractHeight_eq`), and the rows of the other edges, with
 the columns of `W` deleted, have rank at least `tgt(G/H)`. The block-triangular rank bound
-(`PanelHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le`) gives `G` rank at least
+(`BodyHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le`) gives `G` rank at least
 `6(|W| − 1) + tgt(G/H) = tgt(G)`, as `|V(G/H)| = |V(G)| − |W| + 1`
 (`Graph.rigidContract_vertexSet_ncard`), and `Graph.hasLiftedRank_of_exists` concludes. -/
 theorem _root_.Graph.HasLiftedRank.of_additiveContract [Infinite K] [Finite α] [Finite β]
@@ -382,9 +382,15 @@ theorem _root_.Graph.HasLiftedRank.of_additiveContract [Infinite K] [Finite α] 
     rw [Graph.finrank_span_rigidityRows_induce_contractHeight_eq q ht xt (hends.induce W), hHcongr,
       hH0, hVH, hdef3, sub_zero]
   have hproj := hQc n hQt
-  have hcouple :=
-    PanelHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le G W ends n
-      (hlinks := by link_tac)
+  have hcouple : Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2)
+        (G.induce W) ends n).toBodyHinge.rigidityRows) +
+      Module.finrank K ((Submodule.span K (PanelHingeFramework.ofNormals (k := 2)
+        (G.deleteEdges E(G.induce W)) ends n).toBodyHinge.rigidityRows).map
+          (extProj (K := K) (k := 2) W).dualMap) ≤
+      Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) G ends
+        n).toBodyHinge.rigidityRows) :=
+    BodyHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le G W
+      (PanelHingeFramework.ofNormals G ends n).toBodyHinge.supportExtensor
   refine Graph.hasLiftedRank_of_exists hV ends hends hqtmain hzt ?_
   -- the count: `tgt(G) = 6(|W| − 1) + tgt(G/H)`
   have hrankM : Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2)

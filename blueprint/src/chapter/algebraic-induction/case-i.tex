@@ -462,11 +462,12 @@ bodies, where $\pi_W$ deletes the columns of $W$
 
 \begin{lemma}[The block-triangular rank bound; KT eq.~(6.3)]
   \label{lem:block-rank-contract}
-  \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le}
+  \lean{CombinatorialRigidity.Molecular.BodyHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le}
   \leanok
-  \uses{def:rigidity-matrix, def:panel-hinge-framework}
-  Let $(G,p)$ be a panel-hinge framework, let $W$ be a set of bodies, and
-  let $H = G[W]$. Let $R_W(G \setminus E(H), p)$ be the matrix of the rows
+  \uses{def:rigidity-matrix, def:hinge-constraint}
+  Let $(G,p)$ be a body-hinge framework, let $W$ be a set of bodies, and
+  let $H = G[W]$. Give $H$ and $G \setminus E(H)$ the hinges of $p$, and
+  let $R_W(G \setminus E(H), p)$ be the matrix of the rows
   of the edges of $G$ not in $H$, with the columns of $W$ deleted. Then
   \[
     \operatorname{rank} R(H, p) + \operatorname{rank} R_W(G \setminus E(H), p)

@@ -368,9 +368,15 @@ theorem _root_.Graph.HasLiftedRankGrade.of_additiveContract [Infinite K] [Finite
     rfl
   -- the rows outside the core (`lem:pencil-contract-degenerate-rank`)
   have hproj := hQc n hQt
-  have hcouple :=
-    PanelHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le G W ends n
-      (hlinks := by link_tac)
+  have hcouple : Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)
+        (G.induce W) ends n).toBodyHinge.rigidityRows) +
+      Module.finrank K ((Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)
+        (G.deleteEdges E(G.induce W)) ends n).toBodyHinge.rigidityRows).map
+          (extProj (K := K) (k := m + 1) W).dualMap) ≤
+      Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1) G ends
+        n).toBodyHinge.rigidityRows) :=
+    BodyHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le G W
+      (PanelHingeFramework.ofNormals G ends n).toBodyHinge.supportExtensor
   refine Graph.hasLiftedRankGrade_of_exists hV ends hends hqtmain hzt ?_
   -- the count: `tgt_d(G) = D(|W| − 1) + tgt_d(G/H)` (`lem:block-rank-contract`)
   have hrankM : Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)

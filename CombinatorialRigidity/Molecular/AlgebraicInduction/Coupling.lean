@@ -177,22 +177,23 @@ theorem hingeRow_comp_extProj_eq_zero {t : Set α} {u v : α} (hu : u ∈ t) (hv
   simp only [LinearMap.comp_apply, LinearMap.zero_apply, BodyHingeFramework.hingeRow_apply,
     extProj_apply_mem hu, extProj_apply_mem hv, sub_zero, map_zero]
 
-/-- **The block-triangular rank bound** (`lem:block-rank-contract`; KT eq. (6.3), p. 673): at the
-normals `n`, the rank of `G[W]` plus the rank of the rows of `G ＼ E(G[W])` with the columns of `W`
-deleted is at most the rank of `G`. The rows of `G[W]` lie in the kernel of the deletion
+/-- **The block-triangular rank bound** (`lem:block-rank-contract`; KT eq. (6.3), p. 673): for
+every body-hinge framework, that is, at any supporting extensors `supp`, the rank of `G[W]` plus
+the rank of the rows of `G ＼ E(G[W])` with the columns of `W` deleted is at most the rank of `G`,
+the three frameworks having the same hinges. The rows of `G[W]` lie in the kernel of the deletion
 (`hingeRow_comp_extProj_eq_zero`), both row spaces lie in that of `G`, and rank–nullity for the
 deletion on the row space of `G` (`Submodule.finrank_add_finrank_map_le_of_le_ker`) gives the bound.
-Its one user is `Graph.HasLiftedRank.of_additiveContract`, in the pencil's main component. -/
-theorem PanelHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le [Finite α]
-    (G : Graph α β) (W : Set α) (ends : β → α × α) (n : α × Fin (k + 2) → K)
-    {hlinks : Graph.RecordsLinks G ends} :
+Its users are the two contraction steps of the pencil's main component,
+`Graph.HasLiftedRank.of_additiveContract` and `Graph.HasLiftedRankGrade.of_additiveContract`, at
+the supporting extensors of a panel-hinge framework. -/
+theorem BodyHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le [Finite α]
+    (G : Graph α β) (W : Set α) (supp : β → ScrewSpace K k) :
     Module.finrank K (Submodule.span K
-        (PanelHingeFramework.ofNormals (G.induce W) ends n).toBodyHinge.rigidityRows) +
-      Module.finrank K ((Submodule.span K (PanelHingeFramework.ofNormals
-        (G.deleteEdges E(G.induce W)) ends n).toBodyHinge.rigidityRows).map
+        (BodyHingeFramework.mk (G.induce W) supp).rigidityRows) +
+      Module.finrank K ((Submodule.span K (BodyHingeFramework.mk
+        (G.deleteEdges E(G.induce W)) supp).rigidityRows).map
           (extProj (K := K) (k := k) W).dualMap) ≤
-      Module.finrank K (Submodule.span K
-        (PanelHingeFramework.ofNormals G ends n).toBodyHinge.rigidityRows) := by
+      Module.finrank K (Submodule.span K (BodyHingeFramework.mk G supp).rigidityRows) := by
   have : Fintype α := Fintype.ofFinite α
   refine Submodule.finrank_add_finrank_map_le_of_le_ker _ ?_ ?_ ?_
   · rw [Submodule.span_le]

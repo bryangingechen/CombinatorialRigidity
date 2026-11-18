@@ -1,13 +1,13 @@
 # Phase 45b — GROUNDWORK: the rebuild's mechanical part (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the second sub-phase of Phase 45
-(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 3a,
-the first of package B. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
+(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 3b,
+the second of package B. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
 
 ## Current state
 
-**Next concrete step: slice 3a (Lemma checklist), `lem:block-rank-contract` for every body-hinge framework, node
-and Lean (package B, item 2 of design doc §5.17).** Slices 1a, 1b, 1c (the Lean renames) and 2 (the labels: 54 renamed, no `x0` left in a label) have landed. The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
+**Next concrete step: slice 3b (Lemma checklist), `lem:deficiency-cut-vertex` with loops allowed, node
+and Lean (package B, item 2 of design doc §5.17; the reason in §6 S5).** Slices 1a, 1b, 1c (the Lean renames), 2 (the labels: 54 renamed, no `x0` left in a label) and 3a (`lem:block-rank-contract` for every body-hinge framework) have landed. The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
 and **RESTRUCTURE**, the three chapters put in one order, is scoped with the PI at 45b's close
 from 45b's inventory. 45b has three packages: **A**, the coined names out of the Lean and the
 labels, by a table the PI approved at the open; **B**, the changes the PI agreed at 45a's close;
@@ -52,7 +52,7 @@ of A and B except by name.
   meaning, in the chapters, the Lean docstrings and the dictionary of the new chapter.
 
 **B. The changes agreed at 45a's close** (design doc §5.17, *For REBUILD*, by item)
-- [ ] **3a.** `lem:block-rank-contract` for every body-hinge framework, node and Lean (item 2).
+- [x] **3a.** `lem:block-rank-contract` for every body-hinge framework, node and Lean (item 2).
 - [ ] **3b.** `lem:deficiency-cut-vertex` with loops allowed, node and Lean (item 2).
 - [ ] **4.** The identity as the proof of `lem:deficiency-singleton-bound`; the Lean only if it
   shortens (item 3; design doc §6, S6).
@@ -89,7 +89,9 @@ introductions (item 10) and the open mathematical questions of design doc §7 (i
 
 ## Hand-off / next phase
 
-**Next: slice 3a**, the first of package B (checklist above). After it the order is 3b, 4, 5, 6, then 7 to 9.
+**Next: slice 3b**, the second of package B (checklist above): `lem:deficiency-cut-vertex` and its
+Lean stated for multigraphs with loops, its proof unchanged if it never uses looplessness, as 3a's
+was. After it the order is 4, 5, 6, then 7 to 9.
 
 A session picking this up should know two things. The sub-phase has no red node at its open, so
 the red-node gate of the phase open had nothing to read; slice 5 mints the only new node. And
@@ -97,6 +99,14 @@ the red-node gate of the phase open had nothing to read; slice 5 mints the only 
 to run 45b.
 
 ## Decisions made during this phase
+
+- **Slice 3a: the bound for every body-hinge framework.** `PanelHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le`
+  is replaced by `BodyHingeFramework.…` (`Coupling.lean`), at any supporting extensors, proof word
+  for word; no wrapper. Its two callers (the two `of_additiveContract` steps) keep their `hcouple`
+  by a type ascription. The node is restated, `\uses` `def:hinge-constraint`. In `pencil-theorem.tex`
+  the two sentences on the panel restriction are deleted (nothing replaces them: the restated lemma
+  now matches its node). `pencil-d.tex`'s "hold for panel-hinge frameworks in every dimension"
+  (proof of the graded contraction step) is still true and stays, for RESTRUCTURE's read.
 
 - **Slice 2: labels renamed by `notes/scripts/labels/rename_pencil_labels.py`.** Explicit 54-entry list, whole-label matching, collision check built in; 1121 replacements in 49 files (five blueprint `src` files, 44 `.lean` files (docstrings and comments), `ROADMAP.md` outside §45, `notes/BlueprintExposition.md`). The follow / history split is 1a's; closed notes, `notes/pencil*/`, `notes/scripts/` drivers and the Phase 45 design keep the old labels. 144 docstring lines pushed past 100 columns re-wrapped, whitespace only (compared whitespace-free). Gates: `lake build` (no warnings), `lake lint`, `blueprint/verify.sh`, `blueprint/lint.sh`, `scripts/check-docstring-labels.py`.
 

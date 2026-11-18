@@ -3624,7 +3624,7 @@ limitations. Worth a once-over so future agents don't re-litigate.
 
 ### [mirrored] `Submodule.finrank_add_finrank_map_le_of_le_ker` — a kernel block and an image block bound the ambient dimension
 - **Where it bit:** Phase 40f CONTRACT-R, the block coupling
-  `PanelHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le` (`Coupling.lean`,
+  `BodyHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le` (`Coupling.lean`,
   KT eq. (6.3)'s `≥`).
 - **Friction:** mathlib has rank-nullity (`LinearMap.finrank_range_add_finrank_ker`) and
   `Submodule.finrank_mono`, but no packaged `A ≤ ker D → A, B ≤ S → finrank A + finrank (B.map D) ≤
