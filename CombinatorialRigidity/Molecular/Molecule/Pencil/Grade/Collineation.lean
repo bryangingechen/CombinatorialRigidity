@@ -15,8 +15,8 @@ The first Lean of `sec:pencil-d` (`blueprint/src/chapter/pencil-d.tex`), whose s
 directory `Pencil/Grade/` states at the grade `k` of the screw space `ScrewSpace K k`, in dimension
 `d = k + 1`: `lem:pencil-d-rank-collineation`, the form at every grade of
 `lem:pencil-rank-collineation`, which
-`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv` proves at `k = 2`
-(`MainComponent/Configuration.lean`).
+`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv` states at `k = 2`
+(`MainComponent/Configuration.lean`), as this file's lemma.
 
 An invertible linear map `g` of `K^(k+2)` acts on the hinges of a panel-hinge framework through its
 inverse transpose `h` (`contragredient`, here as a linear automorphism). The hinge

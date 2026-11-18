@@ -1,12 +1,12 @@
 # Phase 45c — MERGE: the approved Lean merges of the rebuild (work log)
 
 **Status:** in progress, opened 2026-11-18; the third sub-phase of Phase 45 (PENCIL-READ). Runs
-without the PI. Seventeen items, one commit each; items 1 to 13 landed. Next: item 14, the collineation
-and scale-and-shift lemmas as derivations (S15). Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
+without the PI. Seventeen items, one commit each; items 1 to 14 landed. Next: item 15, the contraction
+theorem without connectivity and degree two, if contained (S11). Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
 
 ## Current state
 
-**Next concrete step: item 14 of the checklist.** Items 1 (the deletion of
+**Next concrete step: item 15 of the checklist.** Items 1 (the deletion of
 `Graph.HasLiftedRank.of_closedEar` with its node `thm:pencil-lifted-closed-ear`), 2 (the cycle and
 the long chain as derivations), 3 (their helpers deleted) and 4 (the four-body step as a
 derivation, `Graph.HasLiftedRank.of_openEar_four` at the end of `Gr/Short.lean`) and 5 (the range of
@@ -200,23 +200,14 @@ with the three-body step, whose range must be widened first.
 - [x] **12. S13, the two flat corollaries as derivations** (`MC/FlatRank.lean`): the `d = 3`
   forms are the every-dimension ones at `n = 3` and at one height; no helper orphaned. *For
   RESTRUCTURE* (B3): `cor:pencil-flat-lifted-rank` and `cor:pencil-d-flat-lifted-rank`.
-- [x] **13. S14, the one-witness lemma as a derivation** (`slice8-witness.lean`, lead 5).
-  `Graph.hasLiftedRank_of_exists` moved from `MC/Carrier.lean` to the end of `Gr/Witness.lean`
-  (heading for `d = 3`), with the witness's proof; `MC/Cut.lean` gained `import … Grade.Witness`
-  (`MC/Orbit.lean` and `MC/ContractAdditive.lean` reach it already; import walk redone: no cycle).
-  Headers of `MC/Carrier.lean` and `Gr/Witness.lean` and the two `Mathlib/` mirror docstrings
-  (now naming `hasLiftedRankGrade_of_exists` in `Grade/Witness.lean`) reworded. No helper orphaned
-  (`users` on what the old proof called). *For RESTRUCTURE* (B3): `lem:pencil-lifted-one-witness`
-  and `lem:pencil-d-lifted-one-witness`, whose `d = 3` proof the Lean no longer runs.
-- [ ] **14. S15, the collineation and scale-and-shift lemmas as derivations**
-  (`slice8-witness.lean`, its last two examples). *Lean*:
-  `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv` stays in
-  `MC/Configuration.lean` as the one term `…_linearEquiv_grade (k := 2)`, and
-  `Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts` stays there with the witness's
-  ten lines. The file gains `import … Grade.Carrier`, which brings `Grade.Collineation` (no
-  cycle: `Gr/Carrier.lean` does not reach `MC/Configuration.lean`, the import walk at the open).
-  `pointJoinFramework` and its lemmas stay, used or not: they are on no delete list.
-  *Blueprint*: none (B3).
+- [x] **13. S14, the one-witness lemma as a derivation**: `Graph.hasLiftedRank_of_exists` moved to
+  `Gr/Witness.lean` with the witness's proof; `MC/Cut.lean` gained `import … Grade.Witness`; no
+  cycle, no helper orphaned. *For RESTRUCTURE* (B3): `lem:pencil-lifted-one-witness` and
+  `lem:pencil-d-lifted-one-witness`.
+- [x] **14. S15, the collineation and scale-and-shift lemmas as derivations**: both in
+  `MC/Configuration.lean` now derive from `Gr/Collineation.lean` and `Gr/Carrier.lean`
+  (`import … Grade.Carrier`; no cycle at HEAD); no helper orphaned. *For RESTRUCTURE* (B3):
+  `lem:pencil-rank-collineation` and `lem:pencil-rank-scale-shift`, with their `d` twins.
 - [ ] **15. S11, the contraction theorem without connectivity and degree two, if contained**
   (decision 6). *Lean*: `Graph.HasLiftedRank.of_additiveContract` (`MC/ContractAdditive.lean`)
   takes `hG : G.SimpleConnectedTwoLeDegree` beside `htec : G.TwoEdgeConnected` and uses it for a
@@ -252,7 +243,7 @@ derivations of a few lines each.
 
 ## Hand-off / next phase
 
-**Next: item 14**, one commit (S15, the collineation and scale-and-shift lemmas as derivations). Then the items in order; each is
+**Next: item 15**, one commit or none (S11, the contraction theorem without connectivity and degree two, if contained). Then the items in order; each is
 one commit and one sitting, and its entry names its files, its witness and its pins.
 
 After the close (item 17): the open of RESTRUCTURE, design doc §9.3.

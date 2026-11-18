@@ -5,6 +5,7 @@ Authors: Bryan Gin-ge Chen
 -/
 module
 
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Carrier
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Carrier
 
 /-!
@@ -426,12 +427,9 @@ theorem pointJoinFramework_comp_eq_mapExtensor (G : Graph α β) (ends : β → 
 /-- **A collineation of the normals preserves the rank** (`lem:pencil-rank-collineation`): if the
 panel normals `p'` are the images of `p` under one invertible linear map `g` of `K⁴` at every body
 of `G`, the panel-hinge frameworks with normals `p` and with normals `p'` have the same row rank.
-Both are `ofNormals` frameworks, whose hinge at a link is the polarity image of the join of its two
-ends' normals (`ofNormals_toBodyHinge_eq_mapExtensor_pointJoinFramework`); `g` takes one join to the
-image of the other under an automorphism of the screw space
-(`pointJoinFramework_comp_eq_mapExtensor`), and an automorphism keeps the rank
-(`BodyHingeFramework.finrank_span_rigidityRows_mapExtensor`). Scaling the heights and adding a
-globally affine height is the case of
+This is `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade`
+(`lem:pencil-d-rank-collineation`), the every-dimension form, at `k = 2`. Scaling the heights and
+adding a globally affine height is the case of
 `Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts` below. -/
 theorem PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv {G : Graph α β}
     {ends : β → α × α} (hends : Graph.RecordsLinks G ends)
@@ -440,26 +438,15 @@ theorem PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv {G :
     Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) G ends
         (fun x => p' x.1 x.2)).toBodyHinge.rigidityRows)
       = Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) G ends
-        (fun x => p x.1 x.2)).toBodyHinge.rigidityRows) := by
-  have hspan : Submodule.span K (pointJoinFramework G ends p').rigidityRows
-      = Submodule.span K (pointJoinFramework G ends (fun w => g (p w))).rigidityRows :=
-    span_rigidityRows_eq_of_supportExtensor_agree _ _ rfl fun e u v he => by
-      have h0 := hends.isLink he
-      simp only [pointJoinFramework, hp _ h0.left_mem, hp _ h0.right_mem]
-  rw [ofNormals_toBodyHinge_eq_mapExtensor_pointJoinFramework G ends p',
-    BodyHingeFramework.finrank_span_rigidityRows_mapExtensor, hspan,
-    pointJoinFramework_comp_eq_mapExtensor,
-    BodyHingeFramework.finrank_span_rigidityRows_mapExtensor,
-    ofNormals_toBodyHinge_eq_mapExtensor_pointJoinFramework G ends p,
-    BodyHingeFramework.finrank_span_rigidityRows_mapExtensor]
+        (fun x => p x.1 x.2)).toBodyHinge.rigidityRows) :=
+  PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade (k := 2) hends g hp
 
 /-- **Scaling the heights and adding a globally affine height keep the rank**
 (`lem:pencil-rank-scale-shift`): for `t ≠ 0` and `a ∈ Aff(q)` (`Graph.affineLifts`), the
 configurations `(q, z)` and `(q, t • z + a)` have the same row rank at `ofNormals` of their points.
-With `a_w = h ⬝ᵥ (x_w, y_w, 1)` on `V(G)`, the invertible linear map
-`(ξ, η, ζ, ω) ↦ (ξ, η, t ζ + h ⬝ᵥ (ξ, η, ω), ω)` of `K⁴` takes `p_w` to the point of
-`(q, t • z + a)` at every body `w` of `G`, and
-`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv` applies. -/
+This is `Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts`
+(`lem:pencil-d-rank-scale-shift`), the every-dimension form, at one height (`m = 1`), read through
+`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_one`. -/
 theorem _root_.Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts {G : Graph α β}
     {ends : β → α × α} (hends : Graph.RecordsLinks G ends)
     (q : α × Fin 2 → K) (z : α → K) {t : K} (ht : t ≠ 0) {a : α → K}
@@ -468,26 +455,18 @@ theorem _root_.Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts {G
         (fun p => pencilConfigPoint q (t • z + a) p.1 p.2)).toBodyHinge.rigidityRows)
       = Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) G ends
         (fun p => pencilConfigPoint q z p.1 p.2)).toBodyHinge.rigidityRows) := by
-  obtain ⟨h, rfl⟩ := ha
-  let f : (Fin 4 → K) →ₗ[K] (Fin 4 → K) :=
-    { toFun := fun b => ![b 0, b 1, t * b 2 + (h 0 * b 0 + h 1 * b 1 + h 2 * b 3), b 3]
-      map_add' := fun b c => by funext i; fin_cases i <;> simp; ring
-      map_smul' := fun c b => by funext i; fin_cases i <;> simp; ring }
-  let f' : (Fin 4 → K) →ₗ[K] (Fin 4 → K) :=
-    { toFun := fun b => ![b 0, b 1, t⁻¹ * (b 2 - (h 0 * b 0 + h 1 * b 1 + h 2 * b 3)), b 3]
-      map_add' := fun b c => by funext i; fin_cases i <;> simp; ring
-      map_smul' := fun c b => by funext i; fin_cases i <;> simp; ring }
-  let g : (Fin 4 → K) ≃ₗ[K] (Fin 4 → K) := LinearEquiv.ofLinearMap f f'
-    (LinearMap.ext fun b => funext fun i => by fin_cases i <;> simp [f, f']; field_simp; ring)
-    (LinearMap.ext fun b => funext fun i => by fin_cases i <;> simp [f, f']; field_simp)
-  have hg : ∀ w ∈ V(G),
-      g (pencilConfigPoint q z w) = pencilConfigPoint q (t • z + G.affineLiftMap q h) w := by
-    intro w hw
-    funext i
-    fin_cases i <;> simp [g, f, pencilConfigPoint, pencilPicturePoint, hw, dotProduct,
-      Fin.sum_univ_three]
-  exact PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv hends g
-    (fun w hw => (hg w hw).symm)
+  have h := Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts
+    (m := 1) hends q (fun p => z p.1) (LinearEquiv.smulOfNeZero K (Fin 1 → K) t ht)
+    (a := fun _ => a) (fun _ => ha)
+  rw [PanelHingeFramework.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_one hends,
+    PanelHingeFramework.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_one hends] at h
+  have he : (fun v => (LinearEquiv.smulOfNeZero K (Fin 1 → K) t ht)
+      (fun j => z ((v, (0 : Fin 1)).1, j).1) (v, (0 : Fin 1)).2 + a (v, (0 : Fin 1)).1) =
+        t • z + a := by
+    funext v
+    simp
+  rw [he] at h
+  exact h
 
 /-! ## Coplanarity is linear in the heights (`lem:pencil-condition-linear`) -/
 
