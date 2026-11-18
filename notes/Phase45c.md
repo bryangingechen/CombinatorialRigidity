@@ -1,14 +1,14 @@
 # Phase 45c — MERGE: the approved Lean merges of the rebuild (work log)
 
 **Status:** in progress, opened 2026-11-18; the third sub-phase of Phase 45 (PENCIL-READ). Runs
-without the PI. Seventeen items, one commit each; items 1 and 2 landed. Next: item 3, the helpers of the cycle
-and the long chain deleted. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
+without the PI. Seventeen items, one commit each; items 1 to 3 landed. Next: item 4, the four-body step as a
+derivation. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
 
 ## Current state
 
-**Next concrete step: item 3 of the checklist.** Items 1 (the deletion of
-`Graph.HasLiftedRank.of_closedEar` with its node `thm:pencil-lifted-closed-ear`) and 2 (the cycle and
-the long chain as derivations) have landed. MERGE makes the Lean
+**Next concrete step: item 4 of the checklist.** Items 1 (the deletion of
+`Graph.HasLiftedRank.of_closedEar` with its node `thm:pencil-lifted-closed-ear`), 2 (the cycle and
+the long chain as derivations) and 3 (their helpers deleted) have landed. MERGE makes the Lean
 changes the PI approved at 45b's close (design doc §9.1, decisions 1, 2, 5 and 6): the `d = 3`
 steps and lemmas that have a compiled derivation from their every-dimension forms become those
 derivations, the three-body chain step is widened to `3 ≤ d ≤ 6`, and the Lean this leaves with
@@ -142,7 +142,7 @@ with the three-body step, whose range must be widened first.
   `MC/Chain.lean` (header rewritten: it keeps `closedNbhd_cycle_subset` and
   `of_cycle_of_certificate`), `MC/Ear.lean` (the ear-edge helpers, `of_openEar_of_cert`),
   `MC/Cut.lean`, `MC/Coverage.lean` and `Grade/Chain.lean` were reworded.
-- [ ] **3. The helpers of the cycle and the long chain deleted** (decision 5 (a); block C less its
+- [x] **3. The helpers of the cycle and the long chain deleted** (decision 5 (a); block C less its
   two roots). *Delete*, 13 declarations: `Graph.HasLiftedRank.of_cycle_of_certificate`
   (`MC/Chain.lean`); `ear_isLink_mid`, `certPicture`, `certHeights`,
   `pencilConfigPoint_certPicture`, `pencilConfigPoint_cert`,
@@ -158,7 +158,14 @@ with the three-body step, whose range must be widened first.
   (`MC/Chain.lean`, used by `Gr/Chain.lean`). *Blueprint* (B4): `lem:pencil-join-independence-open`
   loses both pins and is removed; its one remaining `\cref`, in the text after `def:open-ear`,
   is re-aimed at `lem:pencil-d-join-independence-open`. `lem:pencil-chain-span-certificates`
-  stays as it is, node, pins and proof.
+  stays as it is, node, pins and proof. *Landed* as listed, no extra deletion (every other
+  declaration of the three files has a caller outside the list; checked with `users`). Docstrings:
+  `MC/Chain.lean`'s header now says what the file holds (`closedNbhd_cycle_subset`); `MC/Ear.lean`'s
+  header (the `of_openEar_of_cert` sentence, *Main definitions*' `certPicture`, the *Main results*
+  entry) and `MC/Flat.lean`'s (three mentions of the node, the two pins, `joinPicturePoly` and
+  `joinHeightPoly`; the section header now reads "The flat coordinates of a join"). The blueprint
+  node was already free of `\cref`s; its "next four lemmas" lead-in reads three. *For RESTRUCTURE*:
+  `lem:pencil-three-points` keeps its pin and its users; no other node of the section lost a pin.
 - [ ] **4. S7, the four-body step as a derivation** (`slice7-witness.lean`, its first example).
   *Lean*: `Graph.HasLiftedRank.of_openEar_four` leaves `MC/Short.lean` and is restated at the end
   of `Gr/Short.lean` with the witness's proof (`Graph.HasLiftedRankGrade.of_openEar_four
@@ -297,10 +304,8 @@ derivations of a few lines each.
 
 ## Hand-off / next phase
 
-**Next: item 3**, one commit (the helpers of the cycle and the long chain deleted). Then the items
-in order; each is one commit and one sitting, and its entry names its files, its witness and its
-pins. Item 3 also owns the docstrings that name the deleted helpers (`MC/Chain.lean`'s header and
-the "former proof" docstrings, `MC/Ear.lean`'s `of_openEar_of_cert` entry and ear-edge lead-ins).
+**Next: item 4**, one commit (the four-body step as a derivation). Then the items in order; each is
+one commit and one sitting, and its entry names its files, its witness and its pins.
 
 After the close (item 17): the open of RESTRUCTURE, design doc §9.3.
 `.claude/autopilot/queue.toml` still marks PENCIL-READ attended and names `notes/Phase45b.md`;

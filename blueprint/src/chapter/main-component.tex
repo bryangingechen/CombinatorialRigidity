@@ -2486,7 +2486,7 @@ heights~\cite[Definition~3.2]{whiteley1989}.
   possible since $k \ge 2$ makes $x_1 \neq x_k$. Then (1) applies.
 \end{proof}
 
-The next four lemmas give the independence of the hinges, starting from
+The next three lemmas give the independence of the hinges, starting from
 the coordinates of a join.
 
 \begin{lemma}[Joins in flat coordinates]
@@ -2516,31 +2516,6 @@ the coordinates of a join.
   Expand $p \vee p'$ in the basis $e_{ij}$: the coefficients on $W_\Pi$
   are the $2 \times 2$ minors of $\bar p$ and $\bar p'$, and those on
   $W'$ pair the heights with the planar parts.
-\end{proof}
-
-\begin{lemma}[Independence of joins is an open condition]
-  \label{lem:pencil-join-independence-open}
-  \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_linearIndependent_pointJoin_picture,
-    CombinatorialRigidity.Molecular.exists_mvPolynomial_linearIndependent_pointJoin_heights}
-  \leanok
-  \uses{def:pencil-configuration, def:extensor}
-  Let $(u_i, w_i)_{i \in I}$ be a finite family of pairs of bodies, and
-  write $p$ for the points of a configuration $(q, z)$. If the joins
-  $p_{u_i} \vee p_{w_i}$ are linearly independent at $(q_0, z)$, there
-  is a polynomial $P$ in the picture, nonzero at $q_0$, such that they
-  are linearly independent at $(q, z)$ whenever $P(q) \neq 0$. Likewise,
-  if they are independent at $(q, z_0)$, there is a polynomial $R$ in the
-  heights, nonzero at $z_0$, such that they are independent at $(q, z)$
-  whenever $R(z) \neq 0$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-join-flat}
-  By \cref{lem:pencil-join-flat} the coordinates of each join are
-  polynomials in the picture at fixed heights, and in the heights at a
-  fixed picture. A finite family of vectors is linearly independent
-  exactly when some maximal minor of its coordinate matrix is nonzero;
-  take for $P$, or $R$, one such minor.
 \end{proof}
 
 \begin{lemma}[Four closed polygons with independent joins]

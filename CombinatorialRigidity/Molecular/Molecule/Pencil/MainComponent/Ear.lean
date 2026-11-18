@@ -16,12 +16,11 @@ an ear use (`sec:main-component-chain`): the rank and the relative screws of a p
 along an open ear (`lem:block-rank-path`, `lem:relative-screws-path`, `lem:block-rank-ear`, of
 `sec:molecular-rigidity-matrix-blocks`), the deficiency along an ear (`lem:deficiency-ear`,
 `lem:deficiency-ear-merge`, of `sec:molecular-deficiency-rigid`), the heights of an ear
-(`lem:pencil-ear-fibre`), four closed
-polygons with independent joins (`lem:pencil-chain-span-certificates`) and the span of the hinges
-that independent joins give (`lem:pencil-ear-hinge-span`). Also the part that the steps at an open
-ear with at least five interior bodies share (`Graph.HasLiftedRank.of_openEar_of_cert`). The steps
-at four to one interior bodies are in `MainComponent/Short.lean` and `Orbit.lean`; the cycle and the
-open ear with at least five are derived from their every-dimension forms (`Grade/Chain.lean`).
+(`lem:pencil-ear-fibre`), four closed polygons with independent joins
+(`lem:pencil-chain-span-certificates`) and the span of the hinges that independent joins give
+(`lem:pencil-ear-hinge-span`). The steps at four to one interior bodies are in
+`MainComponent/Short.lean` and `Orbit.lean`; the cycle and the open ear with at least five are
+derived from their every-dimension forms (`Grade/Chain.lean`).
 
 An ear on `V₁` is a path `a − x 0 − ⋯ − x (k − 1) − b` with ends `a, b ∈ V₁` and interior bodies
 outside `V₁`, every other edge lying inside `V₁`; it is open when `a ≠ b` and closed when `a = b`
@@ -45,8 +44,6 @@ lowers the target.
 ## Main definitions
 
 * `certPt`: the six points `Y₀, …, Y₅` of `lem:pencil-chain-span-certificates`.
-* `certPicture` and `certHeights`: the picture and the heights that put each body `w` at the point
-  `Y (lab w)` of a labelling `lab : α → Fin 6`.
 
 ## Main results
 
@@ -79,11 +76,6 @@ lowers the target.
   the hinges at a family of links is the polar image of the span of the joins, so a bound on
   `dim(ρ + Λ)` is one on a span of joins (steps of `thm:pencil-lifted-open-ear-three`,
   `thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-two-orbit`).
-* `Graph.HasLiftedRank.of_openEar_of_cert`: the part of the former proof of
-  `thm:pencil-lifted-open-ear` that discharges the count (no theorem uses it now). `n` edges of an
-  open ear whose joins are independent at one configuration, with heights that are heights of `G` at
-  every admissible picture, and the count `(⋆)` at `n` give the general configuration of `G` from
-  that of `G[V₁]`.
 -/
 
 @[expose] public section
@@ -768,21 +760,6 @@ theorem ear_isLink_first {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : �
   rwa [h2, pathVertex_val_succ, show (Fin.castSucc (⟨0, (by omega)⟩ : Fin (k + 1))) = 0 from rfl,
     pathVertex_zero] at h
 
-/-- **An inner ear edge** (a step of `thm:pencil-lifted-cycle` and `thm:pencil-lifted-open-ear`): `e
-j`
-(`1 ≤ j < k`) joins `x (j − 1)` and `x j`. -/
-theorem ear_isLink_mid {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
-    (hpath : ∀ i : Fin (k + 1),
-      G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
-    (j : ℕ) (hj1 : 1 ≤ j) (hjk : j < k) :
-    G.IsLink (e ⟨j, by omega⟩) (x ⟨j - 1, by omega⟩) (x ⟨j, hjk⟩) := by
-  have h := hpath ⟨j, by omega⟩
-  have h1 : (Fin.castSucc (⟨j, (by omega)⟩ : Fin (k + 1)))
-      = (⟨(j - 1) + 1, (by omega)⟩ : Fin (k + 2)) :=
-    Fin.ext (by simp; omega)
-  have h2 : (Fin.succ (⟨j, (by omega)⟩ : Fin (k + 1))) = (⟨j + 1, (by omega)⟩ : Fin (k + 2)) := rfl
-  rwa [h1, h2, pathVertex_val_succ, pathVertex_val_succ] at h
-
 /-- **The last ear edge** (a step of `thm:pencil-lifted-open-ear-four` and
 `thm:pencil-lifted-open-ear-three`): `e k` joins `x (k − 1)`
 and
@@ -1019,45 +996,6 @@ theorem linearIndependent_pointJoin_certHexagon :
   fin_cases i <;> refine Prod.ext ?_ ?_ <;> funext j <;> fin_cases j <;>
     simp [certPt, planarProj_apply, cross_apply, one_add_one_eq_two]
 
-/-! ## Bodies at the points `Y₀, …, Y₅`
-
-The configurations of `thm:pencil-lifted-cycle` and `thm:pencil-lifted-open-ear` put each body at
-one of
-the points `certPt`, by a labelling `lab : α → Fin 6`. -/
-
-/-- **The picture of a labelling** `lab : α → Fin 6` (a step of `thm:pencil-lifted-cycle`
-and `thm:pencil-lifted-open-ear`): body `w` is placed at the planar part of `Y (lab w)` (`certPt`).
--/
-def certPicture (lab : α → Fin 6) : α × Fin 2 → K :=
-  fun p => certPt (lab p.1) ⟨p.2.val, (by omega)⟩
-
-/-- **The heights of a labelling** `lab : α → Fin 6` (a step of `thm:pencil-lifted-cycle`): the
-height
-of `Y (lab w)` at `w`. -/
-def certHeights (lab : α → Fin 6) : α → K := fun w => certPt (lab w) 2
-
-/-- **At the picture of `lab`, body `w` sits at `Y (lab w)`** (a step of `thm:pencil-lifted-cycle`
-and `thm:pencil-lifted-open-ear`), at any heights `z` whose value at `w` is
-the height of `Y (lab w)`. The steps at an open ear give their heights by their own formulas, not as
-`certHeights lab`. -/
-theorem pencilConfigPoint_certPicture (lab : α → Fin 6) (z : α → K) (w : α)
-    (hw : z w = certPt (lab w) 2) :
-    pencilConfigPoint (certPicture (K := K) lab) z w = certPt (lab w) := by
-  funext t
-  fin_cases t
-  · rfl
-  · rfl
-  · exact hw
-  · change (1 : K) = certPt (lab w) 3
-    generalize lab w = l
-    fin_cases l <;> rfl
-
-/-- **At the picture and heights of `lab`, body `w` sits at `Y (lab w)`** (a step of
-`thm:pencil-lifted-cycle`). -/
-theorem pencilConfigPoint_cert (lab : α → Fin 6) (w : α) :
-    pencilConfigPoint (certPicture (K := K) lab) (certHeights lab) w = certPt (lab w) :=
-  pencilConfigPoint_certPicture lab (certHeights lab) w rfl
-
 /-! ## Independent joins span the hinges (`lem:pencil-ear-hinge-span`)
 
 The polarity (`lem:polarity-join`) moves a span of these hinges to a span of joins, for the proofs
@@ -1181,109 +1119,5 @@ theorem span_supportExtensor_eq_top_of_linearIndependent {G : Graph α β} {ends
   · obtain ⟨j, hj⟩ := hE i
     rw [hj]
     exact Submodule.subset_span ⟨j, rfl⟩
-
-/-! ## An open ear from independent joins at one configuration -/
-
-/-- **An open ear from independent joins at one configuration** (a step of
-`thm:pencil-lifted-open-ear`): over an infinite field, let `G` satisfy the standing hypotheses, with
-an
-open ear `a − x 0 − ⋯ − x (k − 1) − b` on `V₁`, `k ≥ 2`, and let the general configuration of
-`G[V₁]` attain. If `n` edges `e (j i)` of the ear, linking `u i` and `v i`, have independent
-joins at one configuration `(q₀, zs)` (`hcert`), where `zs` is a height of `G` at every admissible
-picture (`hzs`), and the count `(⋆)` of `sec:main-component-short` holds with `n` in place of
-`dim(ρ + Λ)` (`hcount`), then the general configuration of `G` attains.
-`Graph.HasLiftedRank.of_openEar` (`k ≥ 5`, six edges) chose `n`, the edges and the configuration,
-and discharged `hzs` and `hcount`, before it became a derivation (`Grade/Chain.lean`).
-
-Proof. A picture `q` off the zero sets of the polynomial of the attainment at `G[V₁]`, of the
-main-picture polynomial of `G` and of a polynomial that keeps the joins independent at the heights
-`zs` (`exists_mvPolynomial_linearIndependent_pointJoin_picture`). The heights of `L_G(q)` whose
-restriction gives `G[V₁]` its target (`Graph.earExtend_mem_liftingSpace`) and those at which the
-joins stay independent, `zs` among them, meet (`MvPolynomial.exists_mem_eval_ne_zero₂`). At such a
-height the ear rank formula (`BodyHingeFramework.finrank_span_rigidityRows_ear_eq`), with
-`dim(ρ + Λ) ≥ n` (`card_le_finrank_of_linearIndependent_pointJoin`), gives the target
-(`Graph.hasLiftedRank_of_exists`). -/
-theorem _root_.Graph.HasLiftedRank.of_openEar_of_cert [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {k : ℕ} {x : Fin k → α}
-      {a b : α}
-    {e : Fin (k + 1) → β} (hk : 2 ≤ k) (hcover : V(G) = V₁ ∪ Set.range x)
-    (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
-    (hab : a ≠ b)
-    (hpath : ∀ i : Fin (k + 1),
-      G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
-    (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).HasLiftedRank K) {n : ℕ} (u v : Fin n → α) (j : Fin n → Fin (k + 1))
-    (hl : ∀ i, G.IsLink (e (j i)) (u i) (v i)) (q₀ : α × Fin 2 → K) (zs : α → K)
-    (hcert : LinearIndependent K
-      (fun i => pointJoin (pencilConfigPoint q₀ zs (u i)) (pencilConfigPoint q₀ zs (v i))))
-    (hzs : ∀ q, G.IsAdmissiblePicture q → zs ∈ G.liftingSpace q)
-    (hcount : (k : ℤ) + 1 + (G.induce V₁).deficiency 3 ≤ n + G.deficiency 3) :
-    G.HasLiftedRank K := by
-  classical
-  have : Fintype α := Fintype.ofFinite α
-  have hV : V(G).Nonempty := hG.connected.nonempty
-  have : Inhabited α := ⟨a⟩
-  have hle₁ : G.induce V₁ ≤ G := Graph.induce_le (hcover ▸ Set.subset_union_left)
-  obtain ⟨ends₁, P₁, hends₁, hP₁, hgood₁⟩ := h₁
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
-    hG.simple.toLoopless hG.three_le_ncard_closedNbhd
-  set ends := G.endsOf
-  have hends : Graph.RecordsLinks G ends := Graph.recordsLinks_endsOf G
-  -- the picture: generic for `G[V₁]`, main for `G`, the joins independent at `zs`
-  obtain ⟨Plam, hPlam₀, hPlam⟩ :=
-    exists_mvPolynomial_linearIndependent_pointJoin_picture zs u v hcert
-  have hPlamne : Plam ≠ 0 := fun h => hPlam₀ (by rw [h, map_zero])
-  obtain ⟨q, hq⟩ := MvPolynomial.exists_eval_ne_zero (mul_ne_zero (mul_ne_zero hP₁ hPm) hPlamne)
-  rw [map_mul, map_mul] at hq
-  obtain ⟨-, R₁, ⟨z₁, hz₁, hR₁⟩, hatt₁⟩ := hgood₁ q (left_ne_zero_of_mul (left_ne_zero_of_mul hq))
-  have hqmain := hmain q (right_ne_zero_of_mul (left_ne_zero_of_mul hq))
-  have hliq := hPlam q (right_ne_zero_of_mul hq)
-  obtain ⟨Rlam, hRlam₀, hRlam⟩ :=
-    exists_mvPolynomial_linearIndependent_pointJoin_heights q u v hliq
-  -- heights on which `G[V₁]` attains and the joins stay independent
-  have hex₁ : ∃ z ∈ G.liftingSpace q, MvPolynomial.eval z (restrictPoly V₁ R₁) ≠ 0 := by
-    obtain ⟨z, hz, hzr, -⟩ := G.earExtend_mem_liftingSpace hk hcover hinj hxV₁ ha hb hab
-      hpath hsep hqmain.1 hz₁ 0
-    exact ⟨z, hz, by rwa [eval_restrictPoly, hzr]⟩
-  obtain ⟨z, hz, hz₁', hzlam⟩ :=
-    MvPolynomial.exists_mem_eval_ne_zero₂ hex₁ ⟨zs, hzs q hqmain.1, hRlam₀⟩
-  rw [eval_restrictPoly] at hz₁'
-  have hr₁ := hatt₁ _ (Graph.liftingRestrict_mem_liftingSpace hle₁ hz) hz₁'
-  have hli := hRlam z hzlam
-  rw [Graph.vertexSet_induce G V₁] at hr₁
-  rw [PanelHingeFramework.finrank_span_rigidityRows_ofNormals_congr _
-    hends₁ (hends.induce V₁) (q' := fun p => pencilConfigPoint q z p.1 p.2)
-    (fun w hw t => pencilConfigPoint_liftingRestrict V₁ q z hw t)] at hr₁
-  -- the ear rank formula at `ofNormals G ends`, with `n` independent ear hinges
-  set F := (PanelHingeFramework.ofNormals (k := 2) G ends
-    (fun p => pencilConfigPoint q z p.1 p.2)).toBodyHinge
-  have hC : ∀ i, F.supportExtensor (e i) ≠ 0 :=
-    fun i => hqmain.1.supportExtensor_ne_zero hends z (hpath i)
-  have hear := BodyHingeFramework.finrank_span_rigidityRows_ear_eq F hinj hxV₁ ha hb hab hpath
-    hsep hC
-  have hdim := card_le_finrank_of_linearIndependent_pointJoin hends (pencilConfigPoint q z) u v
-    (e ∘ j) hl hli ((⟨F.graph.induce V₁, F.supportExtensor⟩ : BodyHingeFramework K 2 α β).relScrews
-      a b ⊔ Submodule.span K (Set.range (F.supportExtensor ∘ e)))
-    (fun i => Submodule.mem_sup_right (Submodule.subset_span ⟨j i, rfl⟩))
-  rw [Fintype.card_fin] at hdim
-  -- the body count
-  have hcard : (V(G).ncard : ℤ) = V₁.ncard + k := by
-    rw [hcover]; exact_mod_cast Set.ncard_union_range_of_injective hinj hxV₁
-  refine Graph.hasLiftedRank_of_exists hV ends hends hqmain hz ?_
-  have e1 : (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ)
-      = (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) (G.induce V₁)
-          ends (fun p => pencilConfigPoint q z p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)
-        + ((screwDim 2 : ℤ) - 1) * (k + 1)
-        + (Module.finrank K ↥((⟨F.graph.induce V₁, F.supportExtensor⟩ :
-              BodyHingeFramework K 2 α β).relScrews a b
-            ⊔ Submodule.span K (Set.range (F.supportExtensor ∘ e))) : ℤ)
-        - (screwDim 2 : ℤ) := hear
-  rw [e1, hr₁, hcard]
-  have hs : (screwDim 2 : ℤ) = 6 := rfl
-  rw [hs]
-  have hdim' : (n : ℤ) ≤ (Module.finrank K ↥((⟨F.graph.induce V₁, F.supportExtensor⟩ :
-      BodyHingeFramework K 2 α β).relScrews a b
-        ⊔ Submodule.span K (Set.range (F.supportExtensor ∘ e))) : ℤ) := by exact_mod_cast hdim
-  linarith
 
 end CombinatorialRigidity.Molecular
