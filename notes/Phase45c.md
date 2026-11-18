@@ -216,6 +216,10 @@ with the three-body step, whose range must be widened first.
   `pathEdge_injective`, `RecordsLinks.update_splitOff`); the helpers on the delete lists keep theirs.
   Headers of `MC/Short.lean`, `MC/Ear.lean`, `MC/EarGen.lean`, `MC/Coverage.lean` and
   `Gr/ShortThree.lean` reworded; the comment `(slice 7, finding 2)` is gone.
+  *Coordinator follow-up to item 6*: its B2 cut the count `(⋆)` from the lead-in of
+  `sec:main-component-short`, which `sec:main-component-orbit`, `sec:pencil-d-short` and
+  `MC/Orbit.lean` cite; the count is restored there (B2 cuts sentences on a removed *proof*, not a
+  display that other sections cite: grep a label or `(⋆)` before cutting its paragraph).
 - [ ] **7. The shared factoring of the short steps deleted** (decision 5 (a); block D's entries in
   `MC/Short.lean` and `MC/EarGen.lean`). *Delete*, 8 declarations: `splitOff_ear_four`,
   `splitOff_ear_three`, `linearIndependent_tetra_witness`, `Graph.exists_earBase_splitOff`,

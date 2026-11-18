@@ -336,6 +336,19 @@ declaration, all deleted, all from 1c's stems) and restored them. A rename's sco
 "mentions of declarations that exist at HEAD", and the check is each renamed name against the
 declaration heads, not the absence of the old stem (F19, F45).
 
+**MERGE (Phase 45c) row, 2026-11-18.** (1) The open (`04d19d9d`, Mythos) listed two docstring
+mentions for item 1's deleted theorem where the tree had eight live references; the coordinator's
+tree-wide grep before the dispatch caught it and the builder got the list. An open's "mentions"
+list is a sample: every deletion and derivation prompt since carries the grep as a `hygiene` block
+(F45). (2) Item 1 (`526815d1`, Sonnet): the deletion orphaned `pathVertex_shift` and left its
+docstring naming a use it no longer had; the full-diff read caught it, and `c9a72930` deleted it.
+Later prompts ask for the converse check (what the deletion leaves with no caller and no pin).
+(3) Item 6 (`18a23469`, Sonnet, all gates green): rule B2's cut of a section lead-in took the
+displayed count `(⋆)` with it, which another section, another chapter and a Lean header cite by
+symbol; no gate sees a cited display. The full-diff read and a grep for the symbol caught it; the
+coordinator restored the display. A cut paragraph is grepped for what it defines, not only for
+its labels.
+
 ## Findings
 
 (Distill recurring lessons here — one entry per lesson, rows cite it.

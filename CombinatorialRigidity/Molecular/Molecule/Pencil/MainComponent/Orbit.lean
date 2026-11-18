@@ -24,7 +24,7 @@ which the steps therefore do not assume. With one interior body the step also as
 relinked to `x 0 − b`, attains. The steps follow the scheme of `sec:main-component-cut`
 (`MainComponent/Cut.lean`), with the ear rank formula
 (`BodyHingeFramework.finrank_span_rigidityRows_ear_eq`, `lem:block-rank-ear`) for the count: they
-prove the inequality `(⋆)` of `sec:main-component-short` (`MainComponent/Short.lean`) at one and at
+prove the inequality `(⋆)` of `sec:main-component-short` at one and at
 two interior bodies, a lower bound on `dim(ρ + Λ)`, where `ρ` is the space of relative screws of `a`
 and `b` in `G[V₁]` and `Λ` the span of the joins of the ear.
 
