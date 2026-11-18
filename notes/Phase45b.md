@@ -1,12 +1,12 @@
 # Phase 45b — GROUNDWORK: the rebuild's mechanical part (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the second sub-phase of Phase 45
-(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 4,
-the third of package B. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
+(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 5,
+the fourth of package B. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
 
 ## Current state
 
-**Next concrete step: slice 4 (Lemma checklist), the identity as the proof of `lem:deficiency-singleton-bound`; the Lean only if it shortens (package B, item 3 of design doc §5.17; §6 S6).** Slices 1a, 1b, 1c (the Lean renames), 2 (the labels: 54 renamed, no `x0` left in a label), 3a (`lem:block-rank-contract` for every body-hinge framework) and 3b (`lem:deficiency-cut-vertex`, loops allowed) have landed. The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
+**Next concrete step: slice 5 (Lemma checklist), "lifted pictures lose nothing": a node beside the remark of the new chapter's section 4, red first, then its Lean proof (package B, item 5 of design doc §5.17).** Slices 1a, 1b, 1c (the Lean renames), 2 (the labels: 54 renamed, no `x0` left in a label), 3a (`lem:block-rank-contract` for every body-hinge framework), 3b (`lem:deficiency-cut-vertex`, loops allowed) and 4 (the identity as the proof of `lem:deficiency-singleton-bound`, Lean unchanged) have landed. The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
 and **RESTRUCTURE**, the three chapters put in one order, is scoped with the PI at 45b's close
 from 45b's inventory. 45b has three packages: **A**, the coined names out of the Lean and the
 labels, by a table the PI approved at the open; **B**, the changes the PI agreed at 45a's close;
@@ -53,7 +53,7 @@ of A and B except by name.
 **B. The changes agreed at 45a's close** (design doc §5.17, *For REBUILD*, by item)
 - [x] **3a.** `lem:block-rank-contract` for every body-hinge framework, node and Lean (item 2).
 - [x] **3b.** `lem:deficiency-cut-vertex` with loops allowed, node and Lean (item 2).
-- [ ] **4.** The identity as the proof of `lem:deficiency-singleton-bound`; the Lean only if it
+- [x] **4.** The identity as the proof of `lem:deficiency-singleton-bound`; the Lean only if it
   shortens (item 3; design doc §6, S6).
 - [ ] **5.** "Lifted pictures lose nothing": a node beside the remark of the new chapter's
   section 4, red first, then its Lean proof (item 5). Size not known: the PI's estimate is
@@ -88,8 +88,10 @@ introductions (item 10) and the open mathematical questions of design doc §7 (i
 
 ## Hand-off / next phase
 
-**Next: slice 4**, the third of package B (checklist above): the identity as the proof of
-`lem:deficiency-singleton-bound`; the Lean only if it shortens. After it the order is 5, 6, then 7 to 9.
+**Next: slice 5**, the fourth of package B (checklist above): "lifted pictures lose nothing", a node
+beside the remark of the new chapter's section 4, red first, then its Lean proof; size not known (the PI
+says "quick"; if the first attempt shows otherwise, the node stays red and goes to the close). After it
+the order is 6, then 7 to 9.
 
 A session picking this up should know two things. The sub-phase has no red node at its open, so
 the red-node gate of the phase open had nothing to read; slice 5 mints the only new node. And
@@ -98,31 +100,31 @@ to run 45b.
 
 ## Decisions made during this phase
 
+- **Slice 4: the identity proves `lem:deficiency-singleton-bound`; Lean not changed.** The proof is
+  `def(P) = s_D(V(G)) - Σ_{Y ∈ P} s_D(Y)` (splitting each part into bodies), as in the new chapter;
+  `\uses{lem:separated-partition-value}` dropped; statement unchanged. A new `fmlnote`
+  (`fmlnote:singleton-bound-split`) says the Lean splits off the one part `Z` and inducts. Lean not
+  changed: the identity needs a sum over the fibres of a labeling `f : α → α` (the parts) and a count
+  of the edges inside each, which costs more than the two present proofs (about 65 lines, using
+  `partitionDef_split_of_sides` and an induction); no build attempted.
+
 - **Slice 3b: the cut-vertex deficiency for multigraphs with loops.** `partitionDef_split_of_vertexTwoCut`
   takes `u ≠ v → ¬ G.Adj u v` (a loop is never a crossing edge); the two cut-vertex theorems drop
   `Loopless` (`(fun h => absurd rfl h)` at `u = v`); three callers lose their first argument, nothing
   else changed. Node, `fmlnote` and the restated lemma of `pencil-theorem.tex` follow.
 
-- **Slice 3a: the bound for every body-hinge framework.** `PanelHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le`
-  is replaced by `BodyHingeFramework.…` (`Coupling.lean`), at any supporting extensors, proof word
-  for word; no wrapper. Its two callers (the two `of_additiveContract` steps) keep their `hcouple`
-  by a type ascription. The node is restated, `\uses` `def:hinge-constraint`. In `pencil-theorem.tex`
-  the two sentences on the panel restriction are deleted (nothing replaces them: the restated lemma
-  now matches its node). `pencil-d.tex`'s "hold for panel-hinge frameworks in every dimension"
-  (proof of the graded contraction step) is still true and stays, for RESTRUCTURE's read.
+- **Slice 3a:** `BodyHinge`-general bound replaces the panel one (`Coupling.lean`), proof unchanged; node restated; `pencil-d.tex`'s "panel-hinge frameworks in every dimension" stays, for RESTRUCTURE's read.
 
-- **Slice 2: labels renamed by `notes/scripts/labels/rename_pencil_labels.py`.** Explicit 54-entry list, whole-label matching, collision check built in; 1121 replacements in 49 files (five blueprint `src` files, 44 `.lean` files (docstrings and comments), `ROADMAP.md` outside §45, `notes/BlueprintExposition.md`). The follow / history split is 1a's; closed notes, `notes/pencil*/`, `notes/scripts/` drivers and the Phase 45 design keep the old labels. 144 docstring lines pushed past 100 columns re-wrapped, whitespace only (compared whitespace-free). Gates: `lake build` (no warnings), `lake lint`, `blueprint/verify.sh`, `blueprint/lint.sh`, `scripts/check-docstring-labels.py`.
+- **Slice 2:** 54 labels renamed by `notes/scripts/labels/rename_pencil_labels.py` (whole-label matching, collision check); same follow / history split as 1a; all gates green.
 
-- **Slice 1c: same follow / history split.** Five substring substitutions on eight `.lean` files, the three pencil chapters, `formalization.yaml`, the live `.md` surfaces and `notes/FRICTION.md`; two lines re-wrapped; checked by whitespace-free comparison. File names and labels unchanged (slice 2).
+- **Slice 1c:** same follow / history split as 1a; file names and labels unchanged until slice 2.
 
 - **Renames: a deleted declaration keeps its old name (coordinator, after 1c).** A doc's mention
   of a declaration deleted before 45b (ten names, in `notes/FRICTION.md`, `TACTICS-QUIRKS.md`,
   `TACTICS-GOLF.md`, `DESIGN.md`, ROADMAP §39) is history and was restored to the name it had.
   Slice 2's labels follow the same rule: a label that no longer exists is not renamed in prose.
 
-- **Slice 1b: same follow / history split as 1a.** Eight substring substitutions, no other edit;
-  lines past 100 columns re-wrapped with whitespace only (checked by comparing old and new files
-  with all whitespace removed). ROADMAP outside §45 followed; §45's "becomes" sentence keeps the old name.
+- **Slice 1b:** same follow / history split as 1a.
 
 - **Slice 1a: which files follow the rename (coordinator, 2026-11-18).** Live reference surfaces
   follow (Lean, blueprint `.tex` pins and Lean-name mentions but not labels, `formalization.yaml`,

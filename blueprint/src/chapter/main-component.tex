@@ -3874,16 +3874,31 @@ a rigid set.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:separated-partition-value}
-  Both $P$ and the partition into singletons are separated by $Z$, so
-  each splits at $Z$ with the same cut term
-  (\cref{lem:separated-partition-value}). On $G[Z]$ the partition $P$ has
-  one part and value zero, and the singletons have value $s_D(Z)$. The
-  second statement follows by induction on the number of bodies, since
-  $s_D(Z) \ge 0$ and the rest is the statement at $G[V(G) \setminus
-  Z]$. The first follows from one such split and the second statement
-  at $G[V(G) \setminus Z]$.
+  Splitting a part $Y$ of a partition into single bodies adds $|Y| - 1$
+  parts and makes the $e(Y)$ edges inside $Y$ between distinct bodies
+  cross, so it raises the value by $D(|Y| - 1) - (D - 1)\,e(Y) =
+  s_D(Y)$. Doing this for every part of $P$ gives the partition into
+  singletons, of value $s_D(V(G))$. Hence
+  \[
+    \operatorname{def}_{\tilde G}(P) \;=\; s_D(V(G)) \;-\;
+    \sum_{Y \in P} s_D(Y),
+  \]
+  and so
+  \[
+    \operatorname{def}_{\tilde G}(P) + s_D(Z) \;=\; s_D(V(G)) \;-\;
+    \sum_{Y \in P,\, Y \ne Z} s_D(Y) \;\le\; s_D(V(G)),
+  \]
+  as each part $Y \ne Z$ is a nonempty subset of $V(G) \setminus Z$, and
+  so has $s_D(Y) \ge 0$. The second statement follows, since then every
+  $s_D(Y) \ge 0$ and the sum in the identity is nonnegative.
 \end{proof}
+\begin{fmlnote}
+  \label{fmlnote:singleton-bound-split}
+  The formalization does not sum over all the parts. It splits off the
+  one part $Z$, which has value zero in $P$ and $s_D(Z)$ in the
+  singletons, with the same crossing edges to the rest, and then
+  inducts on the number of bodies at the rest of the graph.
+\end{fmlnote}
 
 \begin{lemma}[Adding one body]
   \label{lem:deficiency-add-body}
