@@ -187,11 +187,11 @@ attended = true
 done = true
 
 # Attended throughout: the PI asked for it on 2026-11-15, ahead of ORIGAMI, and it opened the same
-# day as Phase 45. Sub-lettered; 45a (PAPER) is open, and its slices 2 and 8 are stops with the PI.
+# day as Phase 45. Sub-lettered; 45a (PAPER) closed 2026-11-18, and REBUILD opens with the PI.
 # Plan: notes/Phase45-design.md.
 [[item]]
 id = "PENCIL-READ"
-title = "PENCIL-READ: the pencil proof made readable (Phase 45; 45a open)"
+title = "PENCIL-READ: the pencil proof made readable (Phase 45; 45a closed, REBUILD to open)"
 note = "notes/Phase45a.md"
 attended = true
 done = false

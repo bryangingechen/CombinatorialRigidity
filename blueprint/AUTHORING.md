@@ -409,7 +409,7 @@ extend it rather than inventing a parallel list):
 | brick | rank-addition lemma / rank bound (KT §6.1 language) |
 | motive | induction statement / realization predicate (define once if kept at all) |
 | producer | realization lemma / existence lemma |
-| stratum, strata | drop (or "stage") |
+| stratum, strata (a stage of the project's plan) | drop (or "stage"); the mathematical sense, a stratum of a variety, is fine and `lint.sh` no longer matches the word (the PI, 2026-11-18) |
 | carry / adjudicated carry | rewritten away (a deferred hypothesis, named mathematically) |
 | the `hub` bound | the motion-space lower bound + `\cref` to its lemma |
 | arm / fire / route / spine / wire | plain mathematical prose |
@@ -513,7 +513,7 @@ addresses. Two mechanics this requires:
   2026-05-13 move to a standalone repository rewrote earlier history).
 
 **Vocabulary gate exemption.** `lint.sh`'s checks 5a (banned words:
-brick/motive/producer(s)/stratum/strata/green-modulo) and 5b (phase
+brick/motive/producer(s)/green-modulo) and 5b (phase
 self-description) both exempt `chapter/retrospective.tex` outright, the
 same style as `intro.tex`'s existing 5b-only exemption — see the checks'
 own header comments in `lint.sh` for the mechanics. This is not a loophole:

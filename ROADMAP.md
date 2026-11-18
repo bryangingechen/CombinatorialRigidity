@@ -190,7 +190,7 @@ to `<path>` here (with Lean sources rehomed under `CombinatorialRigidity/`).
 | ⋮ Cleanup round (ARREARS: what HOMES left) | the blueprint's dependency-graph debt, the friction log's archive sweep, the splits of four molecular files past the size cap, and `RecordsLinks` moved to `Graph` with its link hypotheses restated (Lean, blueprint edges and notes; no main result's statement) | ✓ Complete — the blueprint's missing dependency edges 16 to 0, the four files split, the link hypotheses in `RecordsLinks` terms (three weakened at the PI's word), no main result's statement changed (see `notes/Phase42-arrears.md`; round manual: `CLEANUP.md`) |
 | 43. A simpler pencil proof (post-program) — PENCIL-NATURAL | the pencil proof's route in `Molecular/Molecule/Pencil/` and its three chapters, no main result's statement (sub-lettered, 43a–43d) | ✓ Complete — one shape of proof in every dimension, the reduction on structural cases and a road map of the proof, no main result's statement changed (see `notes/Phase43d.md`; plan `notes/Phase43-design.md`) |
 | 44. The pencil proof against its sources (post-program) — PENCIL-SCENES | the exposition and citations of the three pencil chapters; in `Molecular/Molecule/Pencil/`, one rename, docstrings and the flat split in every dimension; no main result's statement | ✓ Complete — each classical piece of the three pencil chapters cites its source, the road map says what is classical and what is new, and the flat split is proved in every dimension; no main result's statement changed (see `notes/Phase44.md`; plan `notes/PencilScenes.md`) |
-| 45. The pencil proof made readable (post-program) — PENCIL-READ | the exposition of the pencil proof: one new chapter read start to finish, then the three pencil chapters rebuilt against it (sub-lettered, 45a open); no main result's statement | ◐ In progress — 45a, the new chapter, is written; its close, a stop with the PI, is next (see `notes/Phase45a.md`; plan `notes/Phase45-design.md`) |
+| 45. The pencil proof made readable (post-program) — PENCIL-READ | the exposition of the pencil proof: one new chapter read start to finish, then the three pencil chapters rebuilt against it (sub-lettered, 45a closed); no main result's statement | ◐ In progress — 45a, the new chapter, closed 2026-11-18; the rebuild's open, with the PI, is next (see `notes/Phase45a.md`; plan `notes/Phase45-design.md`) |
 
 The Status table is a **thin index**: each cell is a status marker plus
 at most one short scope clause and a `(see notes/PhaseN.md)` pointer —
@@ -1399,10 +1399,10 @@ and a general scene space, which is ORIGAMI's opening recon's to decide. Next: P
 opened 2026-11-15 as Phase 45 (§45), then ORIGAMI's open, with the PI. Detail →
 `notes/Phase44.md` + `notes/PencilScenes.md`.
 
-### Phase 45 — The pencil proof made readable (PENCIL-READ, post-program; sub-lettered, 45a open)
+### Phase 45 — The pencil proof made readable (PENCIL-READ, post-program; sub-lettered, 45a closed)
 
 **◐ In progress** (opened 2026-11-15 with the PI; plan, the PI's decisions (§1, verbatim) and the
-layers `notes/Phase45-design.md`; open work log `notes/Phase45a.md`). After Phase 44 the PI read
+layers `notes/Phase45-design.md`; 45a's work log `notes/Phase45a.md`). After Phase 44 the PI read
 the three pencil chapters and found them still difficult to follow, short of the goal that a
 mathematician working in rigidity theory can understand them, and asked for a phase to make them
 clear, with large rewrites allowed. The coordinator's read at the open put the trouble in the
@@ -1415,48 +1415,26 @@ with one section on what changes in dimension `d`; blueprint nodes may be merged
 or dropped and Lean declarations renamed, with every simplification found reported to the PI; and
 the reader is a rigidity theorist who has not studied Katoh and Tanigawa's proof or the earlier
 chapters. No main result's statement changes, and no Lean proof on the phase's own initiative. By
-stable code: **PAPER** (45a, open) writes the new chapter, which replaces the road map
+stable code: **PAPER** (45a, closed 2026-11-18) wrote the new chapter, which replaced the road map
 `sec:pencil-roadmap`: the theorem in plain words, preliminaries, examples with figures, lifting
 pictures, the proof in dimension three with its main steps argued and the rest sketched, every
 dimension, and a guide to the details. **REBUILD** (not open) rebuilds `pencil.tex`,
 `main-component.tex` and `pencil-d.tex` against it, and is scoped with the PI once the new chapter
 has been read. The result is tested by cold reads: fresh readers given the rendered text and the
 reader's brief only, at the open as a baseline, during the writing and at each layer's close
-(design doc §4). 45a's slice 1 landed the same day: two baseline cold reads confirmed the
-diagnosis and added nine findings (`notes/pencil-read/baseline.md`), and the blueprint has a
-method for figures and its first one. Slice 2 landed a proposed outline and glossary of the new
-chapter (design doc §5), from a partial read of the sources, its unchecked entries then checked by a
-second reader (§5.4). The PI answered its questions the same day (design
-doc §1 and §7). Slice 3 landed the chapter's first three sections, in
-`blueprint/src/chapter/pencil-theorem.tex`: the theorem in three plain claims, moved there from
-`pencil.tex`, the preliminaries and the examples, with figures (design doc §5.5). Slice 4 landed
-the fourth, lifting pictures: a lifted picture is a pencil realization, the rank at zero heights,
-the dimension of the space of heights, and the proposition the main induction proves (§5.6).
-A cold read of the four sections found one false statement and no error in a proof; its findings
-are fixed or recorded (`notes/pencil-read/sections-1-4.md`, §5.7). Slice 5's first half landed
-the fifth section, the reduction of the first two claims to simple two-edge-connected graphs,
-its cases argued (§5.8). The sixth section, the induction on lifted pictures, landed in two parts:
-its scheme, the cut vertex argued in full, the bridges, and the contraction in outline (§5.9);
-then the cycle, the longest chains argued in full, the shorter ones in outline, and the case
-analysis with a graph that reaches its last case (§5.10). With it the new chapter proves the
-first two claims in dimension three, citing the detail chapters for the steps it outlines.
-Slice 6's first commit landed the seventh section, on nondegenerate realizations: why the three
-conditions, and the third claim's own induction in dimension three, each step argued (§5.11).
-Its second landed the eighth, on every dimension: the theorem in dimension `d`, when the
-deficiency stops changing, and where the dimension enters each part of the proof (§5.12).
-A cold read of sections 5–8 found nothing false, one gap in a justification and one claim stated
-without its hypothesis; its findings are fixed or recorded (`notes/pencil-read/sections-5-8.md`,
-§5.13). Slice 7's first commit landed the ninth section: what is classical and whose, what is
-new as far as we have found, where each part is proved in dimension three and in every dimension,
-and a dictionary of the later chapters' terms (§5.14). Its second removed the road map,
-re-aimed its references, pointed the three chapters' introductions and the blueprint's
-introduction at the new chapter, and carried the road map's points the chapter lacked into it, or
-recorded them as dropped (§5.15). Slice 8's two cold reads of the whole chapter found nothing
-false; the one step neither reader could reconstruct, the chain with two interior bodies, was a
-sketch missing the source's argument, now given, and their other findings are fixed or listed
-for the PI (`notes/pencil-read/close.md`, §5.16). **Next:** 45a's close, a stop: the chapter
-and the reports to the PI, who scopes REBUILD from them. Detail →
-`notes/Phase45a.md` + `notes/Phase45-design.md`.
+(design doc §4). **45a, closed 2026-11-18.** The new chapter is
+`blueprint/src/chapter/pencil-theorem.tex`, in nine sections: the theorem in three plain claims,
+moved there from `pencil.tex`; preliminaries; examples; lifting pictures; the reduction of the
+first two claims to simple two-edge-connected graphs; the induction on lifted pictures; the third
+claim's own induction; every dimension; and what is classical and new, with a guide to the later
+chapters and a dictionary of their terms. It has eleven figures. Five cold reads are banked in
+`notes/pencil-read/`; the two at the close found nothing false. At the close, a stop, the PI
+settled the readers' structural points item by item: the proof under the theorem is a pointer,
+each restated statement names its source in its title, the comparison with Katoh and Tanigawa's
+cases is told once, the chapter argues with points throughout and says up front that the
+formalization uses panels, and the chapter says where the question came from (design doc §1 and
+§5.17). **Next:** the rebuild's open, with the PI, from the inputs listed in design doc §5.17.
+Detail → `notes/Phase45a.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 
@@ -1605,7 +1583,7 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
   and recon record `notes/PencilScenes.md`). **Next:** PENCIL-READ (below).
 - **PENCIL-READ** — the pencil proof made readable to a rigidity theorist: asked for by the PI on
   2026-11-15, ahead of ORIGAMI, and opened with the PI the same day as Phase 45 (§45 above; plan
-  `notes/Phase45-design.md`, open work log `notes/Phase45a.md`). In progress. **Next after it:**
+  `notes/Phase45-design.md`; 45a closed 2026-11-18, the rebuild's open next). In progress. **Next after it:**
   ORIGAMI's open (below), with the PI.
 - **ORIGAMI** — the planar-blocks / "molecular origami" conjecture
   (Chen–Cruickshank–Kitson, arXiv:2309.06804, §4.3): block-and-hole

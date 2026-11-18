@@ -150,6 +150,9 @@ obstruction from `d = 5` on (two three-dimensional subspaces may meet only in ze
 
 ## For the PI (recorded, not done)
 
+**Settled 2026-11-18, at 45a's close:** the PI's answers are design doc §1, and what was done for
+each of P1–P8 is §5.17. The list below is as it stood.
+
 These change the outline or the PI's settled decisions (design doc §1, §5.1, §5.3, §7), so they
 are listed together in design doc §5.16 for one pass.
 

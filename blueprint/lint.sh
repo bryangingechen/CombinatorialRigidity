@@ -14,7 +14,7 @@
 #      without a \lean{...} pin (an uncheckable "green" — checkdecls only
 #      verifies names that ARE pinned, so this class slips through it).
 #   5. Vocabulary gate (Phase 23-cleanup P1): no banned project-internal
-#      process vocabulary (brick/motive/producer/stratum/green-modulo,
+#      process vocabulary (brick/motive/producer/green-modulo,
 #      any Phase~N/Phase-N self-description outside chapter/intro.tex, raw
 #      Lean hypothesis names in a statement block) — see the check's own
 #      header comment below for the full rationale and carve-outs.
@@ -172,9 +172,13 @@ fi
 # (AUTHORING.md *Audience & vocabulary*, the terminology dictionary).
 # Three static sub-checks:
 #
-# 5a. Banned project-internal words: brick, motive, producer(s), stratum,
-#     strata, green-modulo (AUTHORING.md's terminology dictionary gives
-#     the plain-math replacement for each). Matched case-insensitively
+# 5a. Banned project-internal words: brick, motive, producer(s),
+#     green-modulo (AUTHORING.md's terminology dictionary gives
+#     the plain-math replacement for each). `stratum`/`strata` left the
+#     list on 2026-11-18 (the PI): the word has a mathematical sense, a
+#     stratum of a variety, and banning it made that prose awkward; its
+#     process sense ("third stratum" of a plan) stays barred by the
+#     dictionary, by eye. Matched case-insensitively
 #     (catches `GREEN-modulo`) and only when NOT immediately adjacent, on
 #     either side, to a word character, `-`, `_`, `:`, or `.` on the left
 #     / a word character, `-`, or `_` on the right --- the separators
@@ -231,7 +235,7 @@ fi
 APPENDIX_TEXFILE='chapter/retrospective.tex'
 NOAPPENDIX_TEXFILES="$(printf '%s\n' $TEXFILES | grep -v "^${APPENDIX_TEXFILE}\$" || true)"
 
-VOCAB_WORDS='brick|motive|producers?|stratum|strata|green-modulo'
+VOCAB_WORDS='brick|motive|producers?|green-modulo'
 # shellcheck disable=SC2086
 { grep -inE "(^|[^A-Za-z0-9_:.-])($VOCAB_WORDS)(\$|[^A-Za-z0-9_-])" $NOAPPENDIX_TEXFILES || true; } \
     > "$TMP/vocab-words.txt"
