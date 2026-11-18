@@ -81,12 +81,6 @@ of A and B except by name.
 
 Labels that read badly after slice 2, carried to the close for the PI (renamed by the table's rule, not improved): `fmlnote:pencil-lifted-main-picture-open` and `lem:pencil-lifted-main-picture-open` (the node is now named `min-lifting-picture` in Lean and in `def:pencil-min-lifting-picture`); `cor:pencil-flat-lifted` beside `cor:pencil-flat-lifted-rank` (two corollaries one suffix apart); `lem:pencil-lifted-one-witness` beside `lem:pencil-d-lifted-one-witness`; `lem:pencil-d-lifted-rank-of-le`, `-distinct`, `-three` (the rule's `x0-attains` → `lifted-rank` puts the suffix after the rank); `rem:pencil-lifted-main-component` and `thm:pencil-lifted-theorem-s` (the "lifted" is redundant with the chapter). Also: the scope-pin counted 58 old labels; the list has 54 (44 with `x0` and ten read by meaning), all present at HEAD.
 
-Left by slice 6, which changed no Lean: the docstring of `Graph.pencil_reduction`
-(`Grade/Reduction.lean`) still says the reduction plays "the role of the outer induction of Katoh
-and Tanigawa's Theorem 4.9", the sentence slice 6 corrected in `pencil.tex` (KT Theorem 4.9 is the
-statement for minimally rigid graphs, pp. 666–667; the outer cases are those of the proof of KT
-Theorem 5.5, p. 671). A docstring-only fix, for the next Lean-touching commit or RESTRUCTURE.
-
 Not 45b's to decide, and carried to its close: the point names that change
 between chapters (§5.17 item 1), the threshold `d + κ ≤ 6` (item 7), the rest of the three
 introductions (item 10) and the open mathematical questions of design doc §7 (item 11).
@@ -116,20 +110,10 @@ to run 45b.
 
 - **Slice 3a:** `BodyHinge`-general bound replaces the panel one (`Coupling.lean`), proof unchanged; node restated; `pencil-d.tex`'s "panel-hinge frameworks in every dimension" stays, for RESTRUCTURE's read.
 
-- **Slice 2:** 54 labels renamed by `notes/scripts/labels/rename_pencil_labels.py` (whole-label matching, collision check); same follow / history split as 1a; all gates green.
-
-- **Slice 1c:** same follow / history split as 1a; file names and labels unchanged until slice 2.
-
-- **Renames: a deleted declaration keeps its old name (coordinator, after 1c).** A doc's mention
-  of a declaration deleted before 45b (ten names, in `notes/FRICTION.md`, `TACTICS-QUIRKS.md`,
-  `TACTICS-GOLF.md`, `DESIGN.md`, ROADMAP §39) is history and was restored to the name it had.
-  Slice 2's labels follow the same rule: a label that no longer exists is not renamed in prose.
-
-- **Slice 1b:** same follow / history split as 1a.
-
-- **Slice 1a: which files follow the rename (coordinator, 2026-11-18).** Live reference surfaces
-  follow (Lean, blueprint pins, `formalization.yaml`, `DESIGN.md`, `TACTICS-QUIRKS.md`,
-  `notes/FRICTION.md`, ROADMAP outside §45); history keeps the old names.
+- **Slices 1a–2, the renames (coordinator, 2026-11-18).** Live reference surfaces follow a rename
+  (Lean, blueprint, `formalization.yaml`, `DESIGN.md`, `TACTICS-*.md`, `notes/FRICTION.md`, ROADMAP
+  outside §45); history keeps the old names, and so does a mention of a declaration or label
+  deleted before 45b. The 54 labels: `notes/scripts/labels/rename_pencil_labels.py`.
 
 - **The open (2026-11-18).** The PI's words: design doc §1, verbatim. The rebuild is split;
   45b is GROUNDWORK, packages A, B and C; RESTRUCTURE gets its letter at its open. The rename

@@ -58,10 +58,11 @@ hold of a nonempty multigraph `G` in each of five cases:
 Then `P` holds of every nonempty multigraph. The proof is an induction on `|V(G)|` and, for a fixed
 number of vertices, on `|E(G)|`. The cases are structural: none asks for a proper rigid subgraph or
 a vertex of degree two. In the pencil realization theorem this induction plays only the role of the
-outer induction of Katoh and Tanigawa's Theorem 4.9 (2011, pp. 666–667): the contraction of a
-proper rigid subgraph and the splitting off at a vertex of degree two have their counterparts in
-the main-component induction (`sec:main-component-coverage`), which takes a simple
-two-edge-connected multigraph whole. -/
+outer cases of Katoh and Tanigawa's proof of their Theorem 5.5, an induction on the number of
+vertices (2011, p. 671). The two operations of their combinatorial induction, the contraction of a
+proper rigid subgraph and the splitting off at a vertex of degree two (their Theorem 4.9,
+pp. 666–667), have their counterparts in the main-component induction
+(`sec:main-component-coverage`), which takes a simple two-edge-connected multigraph whole. -/
 theorem _root_.Graph.pencil_reduction {P : Graph α β → Prop}
     (hloop : ∀ G : Graph α β, (∃ e x, G.IsLoopAt e x) →
       (∀ G' : Graph α β, V(G').Nonempty →
