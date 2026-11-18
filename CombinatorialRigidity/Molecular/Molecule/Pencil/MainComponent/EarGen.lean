@@ -13,8 +13,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Line
 
 The ear data (`def:pencil-ear-data`, `sec:main-component-short`): the polynomial family of
 configurations from which the steps at an open ear with three and four interior bodies
-(`thm:pencil-lifted-open-ear-three`, `thm:pencil-lifted-open-ear-four`, `MainComponent/Short.lean`)
-and at
+(`thm:pencil-d-open-ear-three`, `thm:pencil-d-open-ear-four`, `Grade/ShortThree.lean`,
+`Grade/Short.lean`) and at
 an open ear with two interior bodies at non-adjacent ends (`thm:pencil-lifted-open-ear-two-orbit`,
 `MainComponent/Orbit.lean`) choose the configuration of the ear. The data on `V₁` are fixed first,
 the base data: a picture `q₁`, heights `z₁`, and planes `ha`, `hb` agreeing with `z₁` on the closed

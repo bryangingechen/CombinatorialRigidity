@@ -22,6 +22,8 @@ The step `thm:pencil-d-open-ear-three` (`blueprint/src/chapter/pencil-d.tex`,
 * `Graph.HasLiftedRankGrade.of_openEar_three`: the factoring through `G″` with the insertion
   hypothesis at the base data (`Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base`), the picture
   off glued-ends' polynomial for `G[V₁]` and the heights off planes-meet's for `G″`.
+* `Graph.HasLiftedRank.of_openEar_three` (`thm:pencil-lifted-open-ear-three`): the open ear with
+  three interior bodies at `d = 3`, derived from the last at one height (the last section).
 -/
 
 @[expose] public section
@@ -212,9 +214,9 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_three [Infinite K] [Finite α
     have hr3 : Module.finrank K ((G.induce V₁).liftingPlanesDiff q a b) ≤ 3 := by
       simpa using Submodule.finrank_le ((G.induce V₁).liftingPlanesDiff q a b)
     rcases Nat.lt_or_ge (Module.finrank K ((G.induce V₁).liftingPlanesDiff q a b)) 3 with hr | hr
-    -- at one height `κ ≤ 3`, so `d + κ ≤ 6` for every `ρ` (slice 7, finding 2)
     · rcases Nat.lt_or_ge m 2 with hm1 | hm2
-      · refine Or.inr ?_
+      · -- at one height `κ ≤ 3`, so `d + κ ≤ 6` for every `ρ`
+        refine Or.inr ?_
         have := Submodule.finrank_mono (inf_le_left :
           LinearMap.range (gradeSigma la) ⊓ LinearMap.range (gradeSigma lb) ≤
             LinearMap.range (gradeSigma la))
@@ -236,5 +238,29 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_three [Infinite K] [Finite α
     exists_mvPolynomial_earDataGrade_starsCond_three hinj hxV₁ _ hpa hpb hρκ
   exact ⟨g', hg'₀, fun s hs _ =>
     exists_insertion_earDataGrade hinj hxV₁ ha hb _ rfl rfl s (hg' s hs)⟩
+
+/-! ## The case `d = 3`: the open ear with three interior bodies at one height -/
+
+/-- **An open ear with three interior bodies** (`thm:pencil-lifted-open-ear-three`). Let `G` satisfy
+the standing hypotheses, with an open ear `a − x 0 − x 1 − x 2 − b` on `V₁` whose ends may be
+adjacent, and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed, the freed
+label `e 1` relinked to `x 0 − x 2`. If the general configurations of `G[V₁]` and of `G″` attain, so
+does that of `G`.
+
+This is `Graph.HasLiftedRankGrade.of_openEar_three` (`thm:pencil-d-open-ear-three`) at one height,
+`m = 1`, through `Graph.hasLiftedRankGrade_one_iff`. -/
+theorem _root_.Graph.HasLiftedRank.of_openEar_three [Infinite K] [Finite α] [Finite β]
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 3 → α} {a b : α}
+    {e : Fin 4 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
+    (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
+    (hpath : ∀ i : Fin 4,
+      G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
+    (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
+    (h₁ : (G.induce V₁).HasLiftedRank K)
+    (h₂ : (G.splitOff (x 1) (x 0) (x 2) (e 1)).HasLiftedRank K) : G.HasLiftedRank K :=
+  Graph.hasLiftedRankGrade_one_iff.1 <|
+    Graph.HasLiftedRankGrade.of_openEar_three (m := 1) hG le_rfl (by norm_num) hcover hinj hxV₁
+      ha hb hab hpath hsep (Graph.hasLiftedRankGrade_one_iff.2 h₁)
+      (Graph.hasLiftedRankGrade_one_iff.2 h₂)
 
 end CombinatorialRigidity.Molecular

@@ -1,18 +1,20 @@
 # Phase 45c — MERGE: the approved Lean merges of the rebuild (work log)
 
 **Status:** in progress, opened 2026-11-18; the third sub-phase of Phase 45 (PENCIL-READ). Runs
-without the PI. Seventeen items, one commit each; items 1 to 5 landed. Next: item 6, the three-body
-step (`d = 3`) as a derivation. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
+without the PI. Seventeen items, one commit each; items 1 to 6 landed. Next: item 7, the shared
+factoring of the short steps deleted. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.1, §9.2.
 
 ## Current state
 
-**Next concrete step: item 6 of the checklist.** Items 1 (the deletion of
+**Next concrete step: item 7 of the checklist.** Items 1 (the deletion of
 `Graph.HasLiftedRank.of_closedEar` with its node `thm:pencil-lifted-closed-ear`), 2 (the cycle and
 the long chain as derivations), 3 (their helpers deleted) and 4 (the four-body step as a
 derivation, `Graph.HasLiftedRank.of_openEar_four` at the end of `Gr/Short.lean`) and 5 (the range of
 `Gr/ShortThree.lean` widened to `1 ≤ m ≤ 4`; the caller `Gr/Coverage.lean` passes `by norm_num`; the blueprint
 node `thm:pencil-d-open-ear-three` reads `3 ≤ d ≤ 6`, with a paragraph for `d = 3`: the planes are
-three-dimensional in `K⁴`, so `κ ≤ 3`; the other two mentions of `4 ≤ d ≤ 6` are true as written and stay) have landed. MERGE makes the Lean
+three-dimensional in `K⁴`, so `κ ≤ 3`; the other two mentions of `4 ≤ d ≤ 6` are true as written and stay) and 6 (the three-body step as a
+derivation, `Graph.HasLiftedRank.of_openEar_three` at the end of `Gr/ShortThree.lean`; `MC/Short.lean` now
+holds only helpers) have landed. MERGE makes the Lean
 changes the PI approved at 45b's close (design doc §9.1, decisions 1, 2, 5 and 6): the `d = 3`
 steps and lemmas that have a compiled derivation from their every-dimension forms become those
 derivations, the three-body chain step is widened to `3 ≤ d ≤ 6`, and the Lean this leaves with
@@ -197,14 +199,23 @@ with the three-body step, whose range must be widened first.
   sentence that at `d = 3` two three-dimensional subspaces of `K⁴` meet in dimension at least
   two, so `d + κ ≤ 6` for every `ρ`. The two other mentions of `4 ≤ d ≤ 6` (the proof of
   `thm:pencil-d-coverage`; `pencil-theorem.tex`, section 8) stay true and stay: RESTRUCTURE's.
-- [ ] **6. S8, the three-body step as a derivation** (`slice8-three-from-one.lean`, its closing
+- [x] **6. S8, the three-body step as a derivation** (`slice8-three-from-one.lean`, its closing
   example). *Lean*: `Graph.HasLiftedRank.of_openEar_three` leaves `MC/Short.lean` and is restated
   at the end of `Gr/ShortThree.lean` (`Graph.HasLiftedRankGrade.of_openEar_three (m := 1)`).
   `MC/Coverage.lean` imports `Grade.ShortThree`. *Blueprint*: B1 and B2 at
   `thm:pencil-lifted-open-ear-three` (case of `thm:pencil-d-open-ear-three`); the closing
   paragraph of that proof describes the pairing proof and is cut to its first sentence. What the
   new chapter says of the pairing proof (decision 2) is RESTRUCTURE's. *Keep*: the pin; the
-  helpers, until items 7 to 9.
+  helpers, until items 7 to 9. *Landed* as planned. B1 replaced the whole proof (its `\uses` is
+  `thm:pencil-d-open-ear-three` alone); the closing paragraph of that node's proof is cut to its first
+  sentence; B2 also rewrote the lead-in of `sec:main-component-short` (it now says the steps at three
+  and four are the case `d = 3` of the every-dimension nodes) and the section lead-in of
+  `sec:pencil-d-short`, and tightened item 5's sentence on `d = 3` (`lem:pencil-d-stars-three`
+  gives the condition whatever `r` is). Live helpers lost the three-body mention (`induce_splitOff_ear`
+  re-aimed at the every-dimension nodes, `ear_isLink_first/last` likewise, the hinge-span lemmas,
+  `pathEdge_injective`, `RecordsLinks.update_splitOff`); the helpers on the delete lists keep theirs.
+  Headers of `MC/Short.lean`, `MC/Ear.lean`, `MC/EarGen.lean`, `MC/Coverage.lean` and
+  `Gr/ShortThree.lean` reworded; the comment `(slice 7, finding 2)` is gone.
 - [ ] **7. The shared factoring of the short steps deleted** (decision 5 (a); block D's entries in
   `MC/Short.lean` and `MC/EarGen.lean`). *Delete*, 8 declarations: `splitOff_ear_four`,
   `splitOff_ear_three`, `linearIndependent_tetra_witness`, `Graph.exists_earBase_splitOff`,
@@ -316,7 +327,7 @@ derivations of a few lines each.
 
 ## Hand-off / next phase
 
-**Next: item 6**, one commit (the three-body step at `d = 3` as a derivation). Then the items in order; each is
+**Next: item 7**, one commit (the shared factoring of the short steps deleted). Then the items in order; each is
 one commit and one sitting, and its entry names its files, its witness and its pins.
 
 After the close (item 17): the open of RESTRUCTURE, design doc §9.3.

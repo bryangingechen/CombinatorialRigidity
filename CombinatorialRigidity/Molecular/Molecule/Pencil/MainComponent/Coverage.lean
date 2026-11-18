@@ -9,6 +9,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Orbi
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Chain
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Chain
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Short
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.ShortThree
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Contract
 
 /-!
@@ -21,8 +22,8 @@ when it meets the further conditions of one step of the induction, with `P` at e
 attainment that step assumes. Each of the eleven constructors is one step: the case of equal
 deficiencies (`MainComponent/Bridge.lean`), the cut vertex and the chain of bridges
 (`MainComponent/Cut.lean`), the cycle and the open ear with at least five interior bodies
-(`Grade/Chain.lean`), the open ear with four interior bodies (`Grade/Short.lean`), with three
-(`MainComponent/Short.lean`) and with one or two at non-adjacent ends (`MainComponent/Orbit.lean`),
+(`Grade/Chain.lean`), the open ears with four interior bodies (`Grade/Short.lean`) and with three
+(`Grade/ShortThree.lean`), and with one or two at non-adjacent ends (`MainComponent/Orbit.lean`),
 and the two contractions (`MainComponent/Contract.lean`, `MainComponent/ContractAdditive.lean`).
 `Graph.StepApplies.hasLiftedRank` applies the step of the constructor. With `P` the property of
 being smaller than `G` (`Graph.FewerBodies`: satisfying the standing hypotheses, with fewer bodies),

@@ -8,81 +8,27 @@ module
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.EarGen
 
 /-!
-# Open ears with three or four interior bodies
+# Helpers for the open ears with three or four interior bodies
 
-The step of the induction on the general configuration at an open ear `a − x 0 − ⋯ − x (k − 1) − b`
-on `V₁` with three interior bodies, whose ends may be adjacent (`thm:pencil-lifted-open-ear-three`,
-`sec:main-component-short`), with the machinery it shares with the step at four, which
-`Graph.HasLiftedRank.of_openEar_four` is derived from the every-dimension form of
-(`Grade/Short.lean`, `thm:pencil-lifted-open-ear-four`). An ear
-is given as in `MainComponent/Ear.lean`. The steps follow the scheme of `sec:main-component-cut`
-(`MainComponent/Cut.lean`), with the ear rank formula
-(`BodyHingeFramework.finrank_span_rigidityRows_ear_eq`, `lem:block-rank-ear`) for the count: a
-configuration over a main picture of `G`, at which `G[V₁]` has its target, has rank at least the
-target of `G` once `dim(ρ + Λ) ≥ k + 1 + def₃(G[V₁]) − def₃(G)`, the inequality `(⋆)` of the
-section, where `ρ` is the space of relative screws of `a` and `b` in `G[V₁]` and `Λ` the span of the
-joins of the ear.
+The lemmas around `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)`, `G` with the second interior body of an
+open ear `a − x 0 − ⋯ − x (k − 1) − b` on `V₁` suppressed and the label `e 1` of `x 0 − x 1`
+relinked to `x 0 − x 2` (`sec:main-component-short`). An ear is given as in
+`MainComponent/Ear.lean`.
+`G″` has the same `G[V₁]`, an open ear on `V₁` with one interior body fewer, and a deficiency at
+most that of `G` (`Graph.splitOff_deficiency_le_of_eq_left`, `lem:splitoff-deficiency-reuse`). The
+steps at three and at four interior bodies themselves are
+`Graph.HasLiftedRank.of_openEar_three` (`Grade/ShortThree.lean`) and
+`Graph.HasLiftedRank.of_openEar_four` (`Grade/Short.lean`), derived from the every-dimension forms.
 
-With three or four interior bodies no bound on the deficiencies is assumed. The step also uses
-`G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)`, `G` with its second interior body suppressed and the
-label `e 1` of `x 0 − x 1` relinked to `x 0 − x 2`. It has the same `G[V₁]`, an open ear on `V₁`
-with one interior body fewer, and a deficiency at most that of `G`
-(`Graph.splitOff_deficiency_le_of_eq_left`, `lem:splitoff-deficiency-reuse`). The count is against
-`G″`. With `W` the span of `ρ` and the joins of the ear of `G″`, the ear rank formula at `G″` bounds
-`dim W` below where `G[V₁]` and `G″` have their targets, and `(⋆)` then asks for no more than
-`min(dim W + 1, 6)` (`Graph.deficiency_induce_add_le_of_ear`, `lem:deficiency-ear`). Putting `x 1`
-back on a line through the point of `x 0` or of `x 2` gains the dimension, unless `W` already
-contains the star of that point, every line through it (`lem:pencil-insertion`,
-`lem:pencil-two-stars`). So it suffices that a `W` containing both stars be the whole screw space
-`Λ²K⁴`, and then `x 1` goes to the point of `x 0` (`exists_insertion_four`,
-`exists_insertion_three`, `MainComponent/Lines.lean`).
-
-At four interior bodies a `W` containing both stars contains the six joins of the points of `x 0`,
-`x 2`, `x 3` and `b`, which span `Λ²K⁴` when the four points are independent
-(`lem:pencil-tetrahedron`, the case `d = 3` of KT 2011 Lemma 2.1, pp. 651–652); the ear data are
-asked for the span, which holds at one ear datum (`linearIndependent_tetra_witness`). At three
-interior bodies the case split on `ρ` comes before the ear data. Either every relative screw pairs
-to zero with every line joining the planes of `a` and of `b`, and then `W` has dimension at most
-three and cannot contain both stars, which span at least five dimensions (`lem:pencil-bilinear`,
-`lem:pencil-two-stars`); or some `c ∈ ρ` does not, and the ear data are also asked for
-`⟨c, y₁ ∧ y₃⟩ ≠ 0`, `y₁` and `y₃` the points of `x 0` and `x 2`, written as the span bound
-`dim(ker⟨c, ·⟩ + K (y₁ ∧ y₃)) ≥ 6` and met at a pair of affine points
-(`exists_klein_liftPlane_affine_ne_zero`). Then a `W` containing both stars contains `c`, which lies
-outside them, and is `Λ²K⁴`.
-
-The configuration is chosen in two stages, the base data and then the ear data
-(`def:pencil-ear-data`, `MainComponent/EarGen.lean`). The base data are fixed first
-(`Graph.exists_earBase_splitOff`): a picture off the polynomials of the attainment at `G[V₁]` and at
-`G″` and off the main-picture polynomial of `G`, and a height of `G″` at which both have their
-targets, whose restriction to `V₁` fixes `ρ` and the rank of `G[V₁]` at every ear datum. One space
-of ear data serves `G` and `G″`, and each condition the step asks of them holds off the zero set of
-a polynomial that is nonzero at one ear datum (`lem:pencil-ear-data-picture`,
-`lem:pencil-ear-data-open`). The ear data are taken twice
-(`Graph.HasLiftedRank.of_openEar_splitOff`): for `G″`, where it has at least its target rank and an
-admissible picture and `x 1` can be put back; then, with `x 1` put back, for `G`, off the zero sets
-of the span bound so reached and of the main-picture polynomial of `G`. The span bound asks no
-nonzero hinge of the ear datum where it holds, unlike the rank bound
-(`exists_mvPolynomial_le_finrank_sup_span_pointJoin`,
-`exists_mvPolynomial_le_finrank_ofNormals_bind`): the point where `x 1` is put back certifies
-`dim(ρ + Λ)`, not the rank of `G`, and may be the point of `x 0`, with a zero join.
-
-## Main results
-
-* `Graph.HasLiftedRank.of_openEar_three`: `thm:pencil-lifted-open-ear-three`, the same at three
-  interior bodies, with no bound on the deficiencies, when the general configurations of `G[V₁]` and
-  of `G″` attain. (`Graph.HasLiftedRank.of_openEar_four`, `thm:pencil-lifted-open-ear-four`, the
-  same at four, is derived in `Grade/Short.lean`.)
-* `splitOff_ear_four` and `splitOff_ear_three`: steps of the two, `G″` has the open ear
-  `a − x 0 − x 2 − x 3 − b`, resp. `a − x 0 − x 2 − b`, on `V₁`; `induce_splitOff_ear`, with the
-  same `G[V₁]`. A selector of `G`, relinked at the freed label, records the links of the split-off
+* `splitOff_ear_four` and `splitOff_ear_three`: `G″` has the open ear `a − x 0 − x 2 − x 3 − b`,
+  resp. `a − x 0 − x 2 − b`, on `V₁`; `induce_splitOff_ear`, with the same `G[V₁]`. A selector of
+  `G`, relinked at the freed label, records the links of the split-off
   (`Graph.RecordsLinks.update_splitOff`).
-* `Graph.exists_earBase_splitOff` and `Graph.HasLiftedRank.of_openEar_splitOff`: steps of the two,
-  the base data, and the two choices of ear data and the count, given that `x 1` can be put back off
-  a polynomial in the ear data.
-* `linearIndependent_tetra_witness`: a step of `thm:pencil-lifted-open-ear-four`, the four
-independent
-  points at the ear datum where the six joins of the points of `x 0`, `x 2`, `x 3` and `b` span
-  `Λ²K⁴`.
+* `Graph.exists_earBase_splitOff` and `Graph.HasLiftedRank.of_openEar_splitOff`: the base data
+  (`def:pencil-ear-data`, `MainComponent/EarGen.lean`), and the two choices of ear data and the
+  count, given that `x 1` can be put back off a polynomial in the ear data.
+* `linearIndependent_tetra_witness`: the four independent points at the ear datum where the six
+  joins of the points of `x 0`, `x 2`, `x 3` and `b` span `Λ²K⁴`.
 -/
 
 @[expose] public section
@@ -236,8 +182,9 @@ theorem splitOff_ear_three {G : Graph α β} {V₁ : Set α} {x : Fin 3 → α} 
       · exact hfe 2
     · exact absurd rfl (hfe 1)
 
-/-- **Splitting off an interior body keeps `G[V₁]`** (a step of `thm:pencil-lifted-open-ear-three`
-and `thm:pencil-lifted-open-ear-two-orbit`): if `v` is an
+/-- **Splitting off an interior body keeps `G[V₁]`** (a step of
+`thm:pencil-lifted-open-ear-two-orbit`,
+`thm:pencil-d-open-ear-three` and `thm:pencil-d-open-ear-four`): if `v` is an
 interior body
 of the ear, `u ∉ V₁`, and `e₀` links no two bodies of `V₁` in `G`, then `G[V₁]` is a subgraph of
 `G.splitOff v u w e₀`, and is its subgraph induced on `V₁`. -/
@@ -691,181 +638,5 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_splitOff [Infinite K] [Finite α] 
   have h₁ := Int.ofNat_le.mpr hspan₀
   push_cast at h₁ ⊢
   linarith
-
-/-! ## The open ear with three interior bodies (`thm:pencil-lifted-open-ear-three`) -/
-
-open Classical in
-/-- **An open ear with three interior bodies** (`thm:pencil-lifted-open-ear-three`). Let `G` satisfy
-the
-standing hypotheses, with an open ear `a − x 0 − x 1 − x 2 − b` on `V₁` whose ends may be adjacent,
-and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed, the freed label
-`e 1` relinked to `x 0 − x 2`. If the general configurations of `G[V₁]` and of `G″` attain, so does
-that of `G`.
-
-Proof. `Graph.HasLiftedRank.of_openEar_splitOff`, with the ear `a − x 0 − x 2 − b` of `G″`
-(`splitOff_ear_three`) and `def₃(G″) ≤ def₃(G)` (`Graph.splitOff_deficiency_le_of_eq_left`). `x 1`
-is put back at the point of `exists_insertion_three`, which asks that the span `W` of `ρ` and the
-joins of the ear of `G″` be `Λ²K⁴` whenever it contains every line through the point `y₁` of `x 0`
-and every line through the point `y₃` of `x 2`, the two stars. Over the base data, either every
-relative screw pairs to zero with every line joining the planes `la` at `a` and `lb` at `b`, and
-then `W` does not contain both stars (`not_star_sup_star_le_of_klein`); or some `c ∈ ρ` does not,
-and then `⟨c, y₁ ∧ y₃⟩ ≠ 0` is a further condition on the ear data, a span bound against the kernel
-of `⟨c, ·⟩` that holds at a pair of affine points (`exists_klein_liftPlane_affine_ne_zero`), under
-which a `W` containing both stars is `Λ²K⁴` (`eq_top_of_star_sup_star_le`). -/
-theorem _root_.Graph.HasLiftedRank.of_openEar_three [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 3 → α} {a b : α}
-    {e : Fin 4 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
-    (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
-    (hpath : ∀ i : Fin 4,
-      G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
-    (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).HasLiftedRank K)
-    (h₂ : (G.splitOff (x 1) (x 0) (x 2) (e 1)).HasLiftedRank K) : G.HasLiftedRank K := by
-  have hax : ∀ i, x i ≠ a := fun i h => hxV₁ i (h ▸ ha)
-  have hbx : ∀ i, x i ≠ b := fun i h => hxV₁ i (h ▸ hb)
-  have hx : ∀ i j, i ≠ j → x i ≠ x j := fun i j h h' => h (hinj h')
-  have l0 : G.IsLink (e 0) a (x 0) := hpath 0
-  have l1 : G.IsLink (e 1) (x 0) (x 1) := hpath 1
-  have l2 : G.IsLink (e 2) (x 1) (x 2) := hpath 2
-  have l3 : G.IsLink (e 3) (x 2) b := hpath 3
-  have x01 := hx 0 1 (by decide)
-  have x02 := hx 0 2 (by decide)
-  have x12 := hx 1 2 (by decide)
-  have hdeg2 : ∀ e' y, G.IsLink e' (x 1) y → e' = e 1 ∨ e' = e 2 := by
-    intro e' y hl
-    by_cases h : ∃ i, e' = e i
-    · obtain ⟨i, rfl⟩ := h
-      fin_cases i
-      · rcases hl.eq_and_eq_or_eq_and_eq l0 with ⟨h1, -⟩ | ⟨h1, -⟩
-        exacts [absurd h1 (hax 1), absurd h1 x01.symm]
-      · exact Or.inl rfl
-      · exact Or.inr rfl
-      · rcases hl.eq_and_eq_or_eq_and_eq l3 with ⟨h1, -⟩ | ⟨h1, -⟩
-        exacts [absurd h1 x12, absurd h1 (hbx 1)]
-    · exact absurd (hsep e' _ _ hl (fun i h' => h ⟨i, h'⟩)).1 (hxV₁ 1)
-  obtain ⟨hcover'', hinj'', hxV₁'', hpath'', hsep''⟩ :=
-    splitOff_ear_three hcover hinj hxV₁ ha hb hab hpath hsep
-  refine Graph.HasLiftedRank.of_openEar_splitOff hG le_rfl hcover hinj hxV₁ ha hb hab hpath
-    hsep hcover'' hinj'' hxV₁'' hpath'' hsep''
-    (by rintro _ ⟨i, rfl⟩; fin_cases i <;> exact ⟨_, rfl⟩) ⟨1, rfl⟩ (hxV₁ 0) l1 (hpath'' 1)
-    (Graph.splitOff_deficiency_le_of_eq_left (n := 3) (by decide) x01 x12.symm l1.symm l2 hdeg2)
-    (xf := x 0) (xl := x 2) rfl rfl x01.symm x12 (fun q z la lb ρ hza hzb => ?_) h₁ h₂
-  set cfg := earConfig V₁ q z (x 0) (x 2) (Set.range x) la lb
-  set P := earPointPoly (K := K) V₁ q z (x 0) (x 2) (Set.range x) la lb
-  -- the points of the ear data, on the planes `la` and `lb` at the ends
-  set pt : ((α × Fin 2) ⊕ α → K) → α → Fin 4 → K := fun s w j => cfg s (w, j) with hpt
-  have hevpt : ∀ s w, (fun j => MvPolynomial.eval s (P (w, j))) = pt s w :=
-    fun s w => funext fun j => eval_earPointPoly V₁ q z (x 0) (x 2) (Set.range x) la lb s (w, j)
-  have hcV₁ : ∀ s w, w ∈ V₁ → ∀ j, cfg s (w, j) = pencilConfigPoint q z w j :=
-    fun s w hw j => earConfig_of_mem s hw j
-  have hpta : ∀ s, pt s a = liftPlane la (pencilPicturePoint q a) := by
-    intro s; funext j; simp only [hpt, hcV₁ s a ha]
-    fin_cases j <;> simp [pencilConfigPoint, liftPlane, pencilPicturePoint, hza]
-  have hptb : ∀ s, pt s b = liftPlane lb (pencilPicturePoint q b) := by
-    intro s; funext j; simp only [hpt, hcV₁ s b hb]
-    fin_cases j <;> simp [pencilConfigPoint, liftPlane, pencilPicturePoint, hzb]
-  have hpt0 : ∀ s, pt s (x 0) = liftPlane la ![s (Sum.inl (x 0, 0)), s (Sum.inl (x 0, 1)), 1] :=
-    fun s => earConfig_first s (hxV₁ 0)
-  have hpt2 : ∀ s, pt s (x 2) = liftPlane lb ![s (Sum.inl (x 2, 0)), s (Sum.inl (x 2, 1)), 1] :=
-    fun s => earConfig_last s (hxV₁ 2) x02.symm
-  -- the case split on `ρ`, made before the ear data
-  have hextra : ∃ Qx : MvPolynomial ((α × Fin 2) ⊕ α) K, Qx ≠ 0 ∧
-      ∀ s, MvPolynomial.eval s Qx ≠ 0 → LinearIndependent K ![pt s (x 0), pt s (x 2)] →
-        star (pt s (x 0)) ⊔ star (pt s (x 2)) ≤ ρ ⊔ Submodule.span K
-          {pointJoin (pt s a) (pt s (x 0)), pointJoin (pt s (x 0)) (pt s (x 2)),
-            pointJoin (pt s (x 2)) (pt s b)} →
-        ρ ⊔ Submodule.span K {pointJoin (pt s a) (pt s (x 0)),
-          pointJoin (pt s (x 0)) (pt s (x 2)), pointJoin (pt s (x 2)) (pt s b)} = ⊤ := by
-    by_cases hB : ∀ c ∈ ρ, ∀ u v, kleinLin (pointJoin (liftPlane la u) (liftPlane lb v)) c = 0
-    · -- every relative screw pairs to zero with every line joining the two planes: `dim W ≤ 3`, so
-      -- `W` does not contain both stars
-      refine ⟨1, one_ne_zero, fun s _ hli hle => absurd hle ?_⟩
-      have hset : ({pointJoin (pt s a) (pt s (x 0)), pointJoin (pt s (x 0)) (pt s (x 2)),
-          pointJoin (pt s (x 2)) (pt s b)} : Set (ScrewSpace K 2)) = Set.range
-            ![pointJoin (pt s a) (pt s (x 0)), pointJoin (pt s (x 0)) (pt s (x 2)),
-              pointJoin (pt s (x 2)) (pt s b)] := by
-        simp only [Matrix.range_cons, Matrix.range_empty, Set.union_empty, Set.singleton_union]
-      rw [hset]
-      refine not_star_sup_star_le_of_klein hB _ (fun hl i => ?_) hli
-      fin_cases i
-      · change pointJoin (pt s a) (pt s (x 0)) ∈ _
-        rw [hpta, hpt0]; exact pointJoin_liftPlane_mem_planeLines _ _ _
-      · change pointJoin (pt s (x 0)) (pt s (x 2)) ∈ _
-        rw [hpt0, hpt2, ← hl]; exact pointJoin_liftPlane_mem_planeLines _ _ _
-      · change pointJoin (pt s (x 2)) (pt s b) ∈ _
-        rw [hpt2, hptb, ← hl]; exact pointJoin_liftPlane_mem_planeLines _ _ _
-    · -- some `c ∈ ρ` pairs to a nonzero value with a line joining the two planes: ask
-      -- `⟨c, y₁ ∧ y₃⟩ ≠ 0` of the ear data
-      push Not at hB
-      obtain ⟨c, hc, u₀, v₀, hne⟩ := hB
-      obtain ⟨u, v, hu, hv, hne'⟩ := exists_klein_liftPlane_affine_ne_zero hne
-      set sw : (α × Fin 2) ⊕ α → K := Sum.elim
-        (fun p => if p.1 = x 0 then ![u 0, u 1] p.2 else ![v 0, v 1] p.2) 0 with hsw
-      have hw0 : pt sw (x 0) = liftPlane la u := by
-        rw [hpt0]; congr 1; funext i; fin_cases i <;> simp [hsw, hu]
-      have hw2 : pt sw (x 2) = liftPlane lb v := by
-        rw [hpt2]; congr 1; funext i; fin_cases i <;> simp [hsw, x02.symm, hv]
-      have hker : pointJoin (liftPlane la u) (liftPlane lb v) ∉ LinearMap.ker (kleinLin c) := by
-        rw [LinearMap.mem_ker, ← kleinLin_comm]; exact hne'
-      have hkert : LinearMap.ker (kleinLin c) ≠ ⊤ := fun h => hker (h ▸ Submodule.mem_top)
-      have hjoin : ∀ s, (Set.range fun _ : Fin 1 =>
-          pointJoin (fun j => MvPolynomial.eval s (P (x 0, j)))
-            (fun j => MvPolynomial.eval s (P (x 2, j)))) =
-          {pointJoin (pt s (x 0)) (pt s (x 2))} := by
-        intro s; rw [hevpt, hevpt, Set.range_const]
-      have h6 : 6 ≤ Module.finrank K ↥(LinearMap.ker (kleinLin c) ⊔ Submodule.span K
-          (Set.range fun _ : Fin 1 => pointJoin (fun j => MvPolynomial.eval sw (P (x 0, j)))
-            (fun j => MvPolynomial.eval sw (P (x 2, j))))) := by
-        rw [hjoin, hw0, hw2, Submodule.finrank_sup_span_singleton hker]
-        have := LinearMap.finrank_range_add_finrank_ker (kleinLin c)
-        have h1 := Submodule.finrank_le (LinearMap.range (kleinLin c))
-        rw [Module.finrank_self] at h1
-        rw [finrank_screwSpace_two] at this
-        omega
-      obtain ⟨Qx, hQx₀, hQx⟩ := exists_mvPolynomial_le_finrank_sup_span_pointJoin
-        (LinearMap.ker (kleinLin c)) P (fun _ : Fin 1 => x 0) (fun _ => x 2) h6
-      refine ⟨Qx, fun h => hQx₀ (by rw [h, map_zero]), fun s hs hli hle => ?_⟩
-      have h6s := hQx s hs
-      rw [hjoin] at h6s
-      have hks : kleinLin c (pointJoin (pt s (x 0)) (pt s (x 2))) ≠ 0 := by
-        intro h0
-        rw [sup_eq_left.mpr ((Submodule.span_singleton_le_iff_mem _ _).mpr h0)] at h6s
-        have hlt := Submodule.finrank_lt hkert
-        rw [finrank_screwSpace_two] at hlt
-        omega
-      exact eq_top_of_star_sup_star_le hli (Submodule.mem_sup_left hc) hks hle
-  obtain ⟨Qx, hQx₀, hQx⟩ := hextra
-  -- `x 1` is put back next to `y₁` or `y₃`, or at `y₁` when `W = Λ²K⁴`
-  refine ⟨Qx, hQx₀, fun s hs hadm => ?_⟩
-  obtain ⟨x₂, hx₂3, hins⟩ := exists_insertion_three ρ (pt s a) (pt s (x 0)) (pt s (x 2))
-    (pt s b) rfl rfl (hQx s hs
-      (linearIndependent_pencilConfigPoint_pair _ (hadm.1 _ _ _ (hpath'' 1))))
-  refine ⟨x₂, hx₂3, fun p hp1 hpne => ?_⟩
-  have ha1 : a ≠ x 1 := (hax 1).symm
-  have hb1 : b ≠ x 1 := (hbx 1).symm
-  have e3 : (fun i : Fin (2 + 1) =>
-      pointJoin (fun j => cfg s (pathVertex a ![x 0, x 2] b i.castSucc, j))
-        (fun j => cfg s (pathVertex a ![x 0, x 2] b i.succ, j))) =
-      ![pointJoin (pt s a) (pt s (x 0)), pointJoin (pt s (x 0)) (pt s (x 2)),
-        pointJoin (pt s (x 2)) (pt s b)] := by
-    funext i; fin_cases i <;> rfl
-  have e4 : (fun i : Fin (2 + 2) =>
-      pointJoin (p (pathVertex a x b i.castSucc)) (p (pathVertex a x b i.succ))) =
-      ![pointJoin (pt s a) (pt s (x 0)), pointJoin (pt s (x 0)) x₂, pointJoin x₂ (pt s (x 2)),
-        pointJoin (pt s (x 2)) (pt s b)] := by
-    funext i
-    fin_cases i
-    · change pointJoin (p a) (p (x 0)) = _
-      rw [hpne _ ha1, hpne _ x01]; rfl
-    · change pointJoin (p (x 0)) (p (x 1)) = _
-      rw [hpne _ x01, hp1]; rfl
-    · change pointJoin (p (x 1)) (p (x 2)) = _
-      rw [hp1, hpne _ x12.symm]; rfl
-    · change pointJoin (p (x 2)) (p b) = _
-      rw [hpne _ x12.symm, hpne _ hb1]; rfl
-  rw [e3, e4]
-  repeat rw [Matrix.range_cons]
-  rw [Matrix.range_empty, Set.union_empty]
-  exact hins
 
 end CombinatorialRigidity.Molecular

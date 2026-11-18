@@ -18,10 +18,10 @@ along an open ear (`lem:block-rank-path`, `lem:relative-screws-path`, `lem:block
 `lem:deficiency-ear-merge`, of `sec:molecular-deficiency-rigid`), the heights of an ear
 (`lem:pencil-ear-fibre`), four closed polygons with independent joins
 (`lem:pencil-chain-span-certificates`) and the span of the hinges that independent joins give
-(`lem:pencil-ear-hinge-span`). The steps at three to one interior bodies are in
-`MainComponent/Short.lean` and `Orbit.lean`; the cycle, the open ear with at least five and the
-open ear with four are derived from their every-dimension forms (`Grade/Chain.lean`,
-`Grade/Short.lean`).
+(`lem:pencil-ear-hinge-span`). The steps at one or two interior bodies are in
+`MainComponent/Orbit.lean`; the cycle and the open ears with at least five, four and three
+interior bodies are derived from their every-dimension forms (`Grade/Chain.lean`,
+`Grade/Short.lean`, `Grade/ShortThree.lean`).
 
 An ear on `V₁` is a path `a − x 0 − ⋯ − x (k − 1) − b` with ends `a, b ∈ V₁` and interior bodies
 outside `V₁`, every other edge lying inside `V₁`; it is open when `a ≠ b` and closed when `a = b`
@@ -75,8 +75,7 @@ lowers the target.
   at links bound the span of the hinges there from below, and six of them span the screw space.
 * `span_supportExtensor_comp_eq_map_pointJoin` and `finrank_sup_map_screwComplementIso`: the span of
   the hinges at a family of links is the polar image of the span of the joins, so a bound on
-  `dim(ρ + Λ)` is one on a span of joins (steps of `thm:pencil-lifted-open-ear-three`
-  and `thm:pencil-lifted-open-ear-two-orbit`).
+  `dim(ρ + Λ)` is one on a span of joins (steps of `thm:pencil-lifted-open-ear-two-orbit`).
 -/
 
 @[expose] public section
@@ -746,11 +745,11 @@ theorem _root_.Graph.earExtend_mem_liftingSpace [Finite α] {G : Graph α β} {V
 
 /-! ## The edges of an ear
 
-The edges `e i` of an ear in terms of its bodies, read off `hpath`, which the proof of
-`thm:pencil-lifted-open-ear-three` uses. -/
+The edges `e i` of an ear in terms of its bodies, read off `hpath`, which the proofs of
+`thm:pencil-d-open-ear-long` and `thm:pencil-d-open-ear-four` use. -/
 
-/-- **The first ear edge** (a step of `thm:pencil-lifted-open-ear-three`): `e 0`
-joins `a` and `x 0`. -/
+/-- **The first ear edge** (a step of `thm:pencil-d-open-ear-long` and
+`thm:pencil-d-open-ear-four`): `e 0` joins `a` and `x 0`. -/
 theorem ear_isLink_first {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
     (hpath : ∀ i : Fin (k + 1),
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ)) (hk : 1 ≤ k) :
@@ -760,7 +759,8 @@ theorem ear_isLink_first {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : �
   rwa [h2, pathVertex_val_succ, show (Fin.castSucc (⟨0, (by omega)⟩ : Fin (k + 1))) = 0 from rfl,
     pathVertex_zero] at h
 
-/-- **The last ear edge** (a step of `thm:pencil-lifted-open-ear-three`): `e k` joins `x (k − 1)`
+/-- **The last ear edge** (a step of `thm:pencil-d-open-ear-long` and
+`thm:pencil-d-open-ear-four`): `e k` joins `x (k − 1)`
 and
 `b`. -/
 theorem ear_isLink_last {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
@@ -997,8 +997,8 @@ theorem linearIndependent_pointJoin_certHexagon :
 
 /-! ## Independent joins span the hinges (`lem:pencil-ear-hinge-span`)
 
-The polarity (`lem:polarity-join`) moves a span of these hinges to a span of joins, for the proofs
-of `thm:pencil-lifted-open-ear-three` and `thm:pencil-lifted-open-ear-two-orbit`. -/
+The polarity (`lem:polarity-join`) moves a span of these hinges to a span of joins, for the proof
+of `thm:pencil-lifted-open-ear-two-orbit`. -/
 
 /-- **The meet at a link lies on the `ofNormals` hinge there**, in either orientation (a step of
 `lem:pencil-ear-hinge-span` and of `span_supportExtensor_comp_eq_map_pointJoin`): the hinge spans
@@ -1021,7 +1021,7 @@ theorem screwComplementIso_pointJoin (p p' : Fin 4 → K) :
   rfl
 
 /-- **The hinges of `ofNormals` along a family of links are the polar images of the joins** (a step
-of `thm:pencil-lifted-open-ear-three` and `thm:pencil-lifted-open-ear-two-orbit`, which move
+of `thm:pencil-lifted-open-ear-two-orbit`, which moves
 `ρ + Λ` from hinges to joins): the span of the hinges at the labels `g i`, linking `u i` to `w i`,
 is the image under the polarity of the span of the
 joins `c (u i, ·) ∧ c (w i, ·)`. Each hinge is the meet at its recorded ends, which is `±` the polar
@@ -1061,7 +1061,7 @@ theorem span_supportExtensor_comp_eq_map_pointJoin {H : Graph α β} {ends : β 
     exact Submodule.span_mono (by rintro _ rfl; exact ⟨i, rfl⟩) this
 
 /-- **`dim(ρ + ι Λ) = dim(ι⁻¹ ρ + Λ)`** for the polarity `ι = screwComplementIso` (a step of
-`thm:pencil-lifted-open-ear-three` and `thm:pencil-lifted-open-ear-two-orbit`): the companion of
+`thm:pencil-lifted-open-ear-two-orbit`): the companion of
 `span_supportExtensor_comp_eq_map_pointJoin`
 that moves a bound on `ρ + (the hinge span)` to one on a span of joins. -/
 theorem finrank_sup_map_screwComplementIso (ρ Λ : Submodule K (ScrewSpace K 2)) :

@@ -759,8 +759,7 @@ theorem pathVertex_injective {k : ℕ} {x : Fin k → α} {a b : α} (hinj : Fun
   · exact Fin.ext (by omega)
 
 /-- **The edges of a path of distinct bodies are distinct** (a step of
-`thm:pencil-lifted-open-ear-three` and `thm:pencil-lifted-open-ear-two-orbit`, and of the
-structural coverage): the labels `e i` of the
+`thm:pencil-lifted-open-ear-two-orbit` and of the structural coverage): the labels `e i` of the
 path's
 `k + 1` edges are pairwise different, since their pairs of ends differ (`pathVertex_injective`). -/
 theorem pathEdge_injective {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α}

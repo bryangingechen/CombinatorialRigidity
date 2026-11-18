@@ -2609,59 +2609,13 @@ the coordinates of a join.
 \subsection{Open ears with three or four interior bodies}
 \label{sec:main-component-short}
 
-This subsection proves the ear step for an open ear
-$a - x_1 - \cdots - x_k - b$ on $V_1$ with $k = 3$, whose ends may
-be adjacent; the step with $k = 4$ is the case $d = 3$ of
-\cref{thm:pencil-d-open-ear-four}. We follow the scheme of \cref{sec:main-component-cut}, and
-we count with the ear rank formula of \cref{sec:main-component-chain}.
-The target of $G$ exceeds that of $G[V_1]$ by
-$6k - \operatorname{def}(\tilde G) + \operatorname{def}(\tilde G[V_1])$.
-So a configuration of $G$ over a main picture of $G$, at which $G[V_1]$
-has its target, has rank at least $\operatorname{tgt}(G)$ as soon as
-\[
-  \dim(\rho + \Lambda) \;\ge\; k + 1 + \operatorname{def}(\tilde G[V_1])
-  - \operatorname{def}(\tilde G). \qquad (\star)
-\]
+The ear steps for an open ear $a - x_1 - \cdots - x_k - b$ on $V_1$ with $k = 3$ and $k = 4$
+interior bodies, whose ends may be adjacent, are the case $d = 3$ of
+\cref{thm:pencil-d-open-ear-three} and of \cref{thm:pencil-d-open-ear-four}
+(\cref{sec:pencil-d-short}). This subsection holds the geometry of lines in the screw space
+$\bigwedge^2 K^4$ at $d = 3$.
 
-No bound on the deficiencies is assumed. Instead the step also uses the graph $G''$ obtained from $G$ by
-suppressing $x_2$: the splitting-off $G_{x_2}^{x_1 x_3}$ whose new edge
-$x_1 x_3$ carries the label of $x_1 x_2$ (\cref{def:graph-operations}).
-It has the same $G[V_1]$ and an open ear on $V_1$ with $k - 1$ interior
-bodies. Its deficiency is at most that of $G$
-(\cref{lem:splitoff-deficiency-reuse}).
-
-We count against $G''$. Let $W$ be the span of $\rho$ and the hinges of
-the ear of $G''$. Where $G[V_1]$ and $G''$ have their targets, the ear
-rank formula at $G''$ bounds $\dim W$ below, and $(\star)$ asks for at
-most one dimension more. To gain it we put $x_2$ back on a line through
-the point of $x_1$ or of $x_3$. This raises the span by one unless $W$
-already contains every line through that point
-(\cref{lem:pencil-insertion}). It therefore suffices that $W$ be the
-whole screw space whenever it contains every line through the points of
-$x_1$ and of $x_3$. Then $x_2$ is put at the point of $x_1$, and the span
-still contains $W$. With three interior bodies, the lines through the points
-of $x_1$ and of $x_3$ span at least five dimensions
-(\cref{lem:pencil-two-stars}). At a general ear, either some relative
-screw lies outside their span, and then such a $W$ is the whole screw
-space, or $W$ has dimension at most three and cannot contain them
-(\cref{lem:pencil-bilinear}).
-
-The configuration is chosen in two stages. First, the picture is chosen
-as in the scheme: general for $G[V_1]$ and for $G''$, and a main picture
-of $G$. At it we take one height of $G''$ at which both smaller graphs
-have their targets. Its restriction to $V_1$ fixes the data on $V_1$, and
-with them $\rho$ and the rank of $G[V_1]$. Second, the bodies of the ear
-move with their heights through a polynomial family of configurations of
-$G$ and of $G''$, the ear data (\cref{def:pencil-ear-data}), and we take
-a general member of this family. Each condition that the step needs is
-the non-vanishing of a polynomial in the ear data that is nonzero at one
-member (\cref{lem:pencil-ear-data-picture},
-\cref{lem:pencil-ear-data-open}).
-
-We first collect the geometry of lines that the count uses, then the ear
-data, and then prove the two steps.
-
-The step with three interior bodies computes ranks with the
+The geometry below computes ranks with the
 joins of the points as hinges (\cref{lem:pencil-config-point-join-rank}),
 in the screw space $\bigwedge^2 K^4$. For $c \in \bigwedge^2 K^4$ write
 $(\sigma(c), \tau(c)) \in K^3 \times K^3$ for its flat coordinates
@@ -3001,94 +2955,8 @@ condition on the ear data.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:block-rank-ear, lem:pencil-config-point-join-rank,
-        lem:pencil-ear-fibre, lem:pencil-lifting-restrict,
-        lem:pencil-rank-congr, lem:pencil-picture-local,
-        lem:pencil-lifted-fibre-intersection,
-        lem:pencil-lifted-main-picture-open, lem:pencil-lifted-one-witness,
-        def:pencil-ear-data, lem:pencil-ear-data, lem:pencil-ear-data-picture,
-        lem:pencil-ear-data-open, lem:pencil-insertion, lem:pencil-two-stars,
-        lem:pencil-bilinear, lem:pencil-plane-lines,
-        lem:splitoff-deficiency-reuse, lem:deficiency-ear,
-        thm:pencil-d-open-ear-four}
-  We follow the proof of \cref{thm:pencil-d-open-ear-four} at $d = 3$
-  (\texttt{Graph.HasLiftedRank.of\_openEar\_splitOff}), with the open ear
-  $a - x_1 - x_3 - b$ of $G''$. Write
-  $f = \operatorname{def}(\tilde G[V_1])$. The first stage gives the base
-  data, the ear datum $s^*$ and the relative screws $\rho$
-  (\texttt{Graph.exists\_earBase\_splitOff}). Write
-  $\hat\pi_a = \hat\pi_{h_a}$ and $\hat\pi_b = \hat\pi_{h_b}$ for the
-  homogeneous points of the planes of $a$ and $b$. At every ear datum,
-  $p_a$ and the point $y_1$ of $x_1$ lie in $\hat\pi_a$, and the point
-  $y_3$ of $x_3$ and $p_b$ lie in $\hat\pi_b$.
-
-  \emph{The case split on $\rho$}, made before the ear data are chosen.
-  In the first case $\langle c, u \vee v \rangle = 0$ for every
-  $c \in \rho$, $u \in \hat\pi_a$ and $v \in \hat\pi_b$. In the second,
-  some $c \in \rho$ pairs to a nonzero value with some $u_0 \vee v_0$.
-  We then ask one more condition of the ear data,
-  $\langle c, y_1 \vee y_3 \rangle \neq 0$. For $s, s' \in K^3$ let
-  $\hat s \in \hat\pi_a$ and $\hat s' \in \hat\pi_b$ be the points over
-  them. The map $(s, s') \mapsto \langle c, \hat s \vee \hat s' \rangle$
-  is bilinear and not zero. The vectors $(0, 0, 1)$, $(1, 0, 1)$ and
-  $(0, 1, 1)$ span $K^3$, so it is nonzero at a pair of them. The points
-  over them are affine, so some ear datum puts $x_1$ and $x_3$ there
-  (\texttt{exists\_klein\_liftPlane\_affine\_ne\_zero}). Let $c^\perp$ be
-  the hyperplane of screws pairing to zero with $c$. The condition says
-  $\dim\bigl(c^\perp + K\,(y_1 \vee y_3)\bigr) = 6$. So it holds off the
-  zero set of a polynomial in the ear data that is nonzero at that ear
-  datum (\cref{lem:pencil-ear-data-open}).
-
-  \emph{The second stage, for $G''$.} Take ear data $y$ off the zero sets
-  of the polynomials that ask the rank of $G''$ to be at least its target
-  and the picture to be admissible for $G''$. In the second case, take
-  $y$ also off the zero set for $\langle c, y_1 \vee y_3 \rangle$. As in
-  the proof of \cref{thm:pencil-d-open-ear-four}, the ear rank formula at $G''$
-  (\cref{lem:block-rank-ear}) shows that
-  \[
-    W = \rho + \operatorname{span}(p_a \vee y_1,\ y_1 \vee y_3,\
-    y_3 \vee p_b)
-  \]
-  has $\dim W \ge 3 + f - \operatorname{def}(\tilde G'')$. As $x_1 x_3$ is
-  an edge of $G''$ and the picture is admissible for $G''$, the pictures
-  of $x_1$ and $x_3$ differ. So $y_1$ and $y_3$ are linearly independent,
-  and $\operatorname{star}(y_1) + \operatorname{star}(y_3)$ has dimension
-  at least five and pairs to zero with $y_1 \vee y_3$
-  (\cref{lem:pencil-two-stars}).
-
-  \emph{A span containing both stars.} We show that $W$ contains both
-  stars only if $W = \bigwedge^2 K^4$. In the first case
-  $\dim W \le 3$ (\cref{lem:pencil-bilinear}). When $h_a = h_b$ this uses
-  that the three joins of the ear of $G''$ are lines of the one plane
-  $\hat\pi_a = \hat\pi_b$ (\cref{lem:pencil-plane-lines}). So $W$ does not
-  contain both stars (\texttt{not\_star\_sup\_star\_le\_of\_klein}). In
-  the second case $c$ lies in $W$, and outside $\operatorname{star}(y_1) +
-  \operatorname{star}(y_3)$, as it pairs to a nonzero value with $y_1
-  \vee y_3$. So a $W$ containing both stars has dimension six
-  (\texttt{eq\_top\_of\_star\_sup\_star\_le}).
-
-  \emph{Putting $x_2$ back, and the configuration of $G$.} We argue as
-  in the proof of \cref{thm:pencil-d-open-ear-four} at $d = 3$. Some affine point
-  $x$ for $x_2$ has $\dim(\rho + \Lambda) \ge \min(\dim W + 1, 6)$, where
-  $\Lambda = \operatorname{span}(p_a \vee y_1,\ y_1 \vee x,\
-  x \vee y_3,\ y_3 \vee p_b)$ (\texttt{exists\_insertion\_three}). It
-  lies on a line through $y_1$ or $y_3$ that is not in $W$
-  (\cref{lem:pencil-insertion}), or at $y_1$ when $W = \bigwedge^2 K^4$.
-  This bound and the main-picture condition are polynomial conditions on
-  the ear data of $G$ (\cref{lem:pencil-ear-data-picture},
-  \cref{lem:pencil-ear-data-open}). At a common non-root the picture is a
-  main picture of $G$, so the hinges are nonzero, and the heights lie in
-  $L_G$ (\cref{lem:pencil-ear-data}); $G[V_1]$ has its target and the
-  relative screws $\rho$.
-
-  \emph{The count.} $\operatorname{def}(\tilde G'') \le
-  \operatorname{def}(\tilde G)$ (\cref{lem:splitoff-deficiency-reuse}),
-  and $\operatorname{def}(\tilde G) \ge f + k - 5 = f - 2$
-  (\cref{lem:deficiency-ear}). So
-  $\min(\dim W + 1, 6) \ge 4 + f - \operatorname{def}(\tilde G)$, which
-  is $(\star)$ at $k = 3$. By \cref{lem:block-rank-ear} and
-  \cref{lem:pencil-lifted-one-witness} the general configuration of $G$
-  attains.
+  \uses{thm:pencil-d-open-ear-three}
+  This is \cref{thm:pencil-d-open-ear-three} at $d = 3$, with one height.
 \end{proof}
 
 \begin{remark}[$\theta$-graphs]
