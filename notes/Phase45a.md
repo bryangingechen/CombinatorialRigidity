@@ -1,13 +1,13 @@
 # Phase 45a — PAPER: the pencil theorem in one readable chapter (work log)
 
 **Status:** closed 2026-11-18, at its stop with the PI; the first sub-phase of Phase 45
-(PENCIL-READ). All eight slices landed. Next: REBUILD's open, with the PI, which mints its letter;
-its inputs are design doc §5.17's list. Plan, the PI's words and the outline:
+(PENCIL-READ). All eight slices landed. The rebuild opened the same day as 45b
+(`notes/Phase45b.md`), from design doc §5.17's list. Plan, the PI's words and the outline:
 `notes/Phase45-design.md`.
 
 ## Current state
 
-**Closed. Next concrete step: open REBUILD with the PI (Hand-off).**
+**Closed. The work continues in 45b (`notes/Phase45b.md`).**
 `blueprint/src/chapter/pencil-theorem.tex` (`sec:pencil-theorem`, before `pencil.tex`) is the new
 chapter, in nine sections: the theorem; preliminaries; examples; lifting pictures; the reduction;
 the induction on lifted pictures; nondegenerate realizations; every dimension; what is classical
@@ -67,8 +67,8 @@ place at REBUILD's open.
 
 ## Hand-off / next phase
 
-**Next: open REBUILD, with the PI** (`PHASE-BOUNDARIES.md` *When this commit opens a phase*; the
-letter 45b is minted then). The smallest first commit is the open itself: `notes/Phase45b.md` and
+**Done 2026-11-18: the rebuild opened as 45b, split in two** (`notes/Phase45b.md`; design doc §8).
+What follows is the hand-off as 45a left it. The smallest first commit is the open itself: `notes/Phase45b.md` and
 REBUILD's plan in the design doc, written from the new chapter as it stands, the five banked cold
 reads, design doc §6's list and §5.17's eleven inputs *For REBUILD*. Whether REBUILD is one
 sub-phase or several is not known and is the open's first question: it rebuilds `pencil.tex`,

@@ -2,14 +2,16 @@
 
 **Status:** in progress, opened 2026-11-15 with the PI. Sub-lettered. **45a** PAPER
 (`notes/Phase45a.md`) closed 2026-11-18 at its stop with the PI: one new chapter that a rigidity
-theorist reads start to finish. **REBUILD**, the three detail chapters rebuilt against it, is not
-open; its open, with the PI, is next, and its inputs are §5.17's list. No main result's statement
-changes.
+theorist reads start to finish. The rebuild of the three detail chapters against it is split.
+**45b** GROUNDWORK (`notes/Phase45b.md`), opened 2026-11-18 with the PI, is its mechanical part
+and runs without the PI: the renames, the changes agreed at 45a's close and an inventory (§8).
+**RESTRUCTURE**, the three chapters in one order, is not open; it is scoped with the PI at 45b's
+close. No main result's statement changes.
 
 This file is the phase's entry point: the target (§0), the PI's decisions (§1, verbatim), the
 diagnosis at the open (§2), the layers by stable code (§3), the test of the result (§4), the
-proposed outline and glossary of the new chapter (§5), the simplifications found on the way (§6) and the
-open questions (§7).
+proposed outline and glossary of the new chapter (§5), the simplifications found on the way (§6),
+the open questions (§7) and the plan of 45b with its rename table (§8).
 
 ## 0. Target
 
@@ -97,6 +99,15 @@ changes the structure. Existing text may be cut and rewritten freely (the PI, §
     in other places. The other decisions seem fine as is. No need for a summary of departures.
     Let's proceed with scoping REBUILD and finishing out the phase."
 
+- **The rebuild's open (2026-11-18).** The PI: "Let's work on opening 45b, REBUILD. I think I may
+  want to split this into multiple subphases; the first one should be mechanical work that can be
+  done independent of the PI." Asked which work packages go into 45b, among "A. Renames
+  (Recommended)", "B. Items you already agreed (Recommended)", "C. Inventory for the restructure
+  (Recommended)" and "D. Merge the Lean duplications", the PI chose **A, B and C** (§8.1 has each
+  package as it was put). Asked how the table of new names should be settled, among "Approve it in
+  this session (Recommended)", "Coordinator decides" and "A stop inside 45b", the PI chose
+  **"Approve it in this session"**. Shown the table of §8.2, the PI chose **"Approve as shown"**.
+
 What follows from them, as the coordinator reads them: no main result's statement changes, and no
 Lean proof changes on this phase's own initiative. A simplification found while writing is recorded
 in §6 and reported to the PI at the next stop; it is acted on only at the PI's word.
@@ -150,11 +161,15 @@ stays. Its audience clause changes with D4 (the open commit edits it).
   dimension, what is classical and what is new, and a guide to the detail chapters. It replaced the
   road map `sec:pencil-roadmap` (§5.15). Its close cold reads found nothing false (§5.16), and the
   PI settled their structural items at the stop (§5.17).
-- **REBUILD** (not open). The three detail chapters rebuilt against PAPER: one order, each idea
-  once where the mathematics allows, statements in geometric language, nodes merged, moved or
-  dropped under D3, the coined names renamed in the blueprint and in the Lean. Its plan is written
-  at its open, from PAPER's final outline, the cold reads of §4, §6's list and the inputs recorded
-  at 45a's close (§5.17, *For REBUILD*). Not planned further here, by D1.
+- **GROUNDWORK** (45b, opened 2026-11-18; `notes/Phase45b.md`). The part of the rebuild that
+  needs no decision of the PI: the coined names out of the Lean and the labels, the changes the
+  PI agreed at 45a's close, and a read-only inventory of the three chapters. Plan: §8.
+- **RESTRUCTURE** (not open). The three detail chapters rebuilt against PAPER: one order, each
+  idea once where the mathematics allows, statements in geometric language, nodes merged, moved
+  or dropped under D3, the prose terms of §5.2 replaced, the files and sections renamed. Its plan
+  is written at its open, with the PI, from 45b's inventory, the cold reads of §4, §6's list and
+  the items of §5.17 that 45b leaves (1, 7, 10, 11). Whether it is one sub-phase or several is
+  its open's first question. Not planned further here, by D1.
 
 ## 4. The test of the result
 
@@ -763,3 +778,66 @@ Settled earlier, kept for the record:
 - **The cold readers read stripped source, not rendered pages.** Good enough for the baseline;
   whether the reads of the new chapter should use the PDF is slice 4's to decide. *Decided in
   slice 4* (§5.6): the stripped source, with the figures as images.
+
+## 8. GROUNDWORK (45b): the plan and the rename table
+
+Written at 45b's open, 2026-11-18. The work log and the slices are `notes/Phase45b.md`.
+
+### 8.1 The packages, as put to the PI
+
+- **A. Renames** (chosen). "The coined names out of the Lean and the labels: X0Attains,
+  X0AttainsGrade, IsX0Graph, X0Reduces, X0Below, IsMainPicture, PencilHub, the conditioned pair,
+  and the 44 `x0` labels with their ~500 references. About 52 Lean files; no proof changes. File,
+  directory and section-label names (MainComponent/, sec:main-component-*) wait for the
+  restructure." The approved table (§8.2) keeps `PencilHub`.
+- **B. Items you already agreed** (chosen). §5.17's items 2, 3, 5, 6, 8 and 9.
+- **C. Inventory for the restructure** (chosen). "Read-only work whose output is what you scope
+  the next sub-phase from: the long proofs of sec:pencil-d-short and -long read whole; the
+  contraction told with points checked against sec:main-component-contract; the S2 check at
+  d = 4; the seven duplication leads between MainComponent/ and Grade/ verified; and a
+  node-by-node table of the three chapters (keep, merge with its d = 3 or every-d twin, move,
+  drop as plumbing)."
+- **D. Merge the Lean duplications** (not chosen). The leads are verified in C and the list goes
+  to the PI at 45b's close.
+
+### 8.2 The rename table (approved by the PI, 2026-11-18)
+
+The rule: a Lean name takes the new chapter's word where the chapter has one, and a short
+descriptive name where the chapter writes the notion out. Counts are of declarations in
+`Molecular/Molecule/Pencil/` at the open, by `grep` on declaration heads; each line carries its
+dependent lemma names with it (`x0Attains_of_exists` → `hasLiftedRank_of_exists`).
+
+| Now | New | What it says | Declarations |
+|---|---|---|---|
+| `Graph.X0Attains` | `Graph.HasLiftedRank` | the general lifted picture of `G` has the deficiency rank | about 30 |
+| `Graph.X0AttainsGrade` | `Graph.HasLiftedRankGrade` | the same with `m` heights | about 20 |
+| `LiftAttains` | `HasNondegLiftRank` | a general lift of a general nondegenerate realization has the deficiency rank | 14 |
+| `Graph.IsX0Graph` | `Graph.SimpleConnectedTwoLeDegree` | simple, connected, every degree at least two (its three fields) | about 40 |
+| `Graph.X0Reduces` | `Graph.StepApplies` | the table of cases: some step of the induction applies | about 12 |
+| `Graph.X0Below` | `Graph.FewerBodies` | satisfies the hypotheses and has fewer bodies | 4 |
+| `Graph.IsMainPicture` | `Graph.IsMinLiftingPicture` | admissible, with `dim L(q)` least | 7 |
+| `HasGenericPencilRealization`, `HasGradedGenericPencilRealization` | `HasNondegPencilRealization`, `HasGradedNondegPencilRealization` | a nondegenerate realization at the deficiency rank | 5 |
+| `PencilPair`, `Graph.graded_pencil_conditioned_pair` | `PencilClaims`, `Graph.graded_pencil_claims` | claims (b) and (c) together | 3, and two witnesses in `Nonvacuity.lean` |
+
+**Kept, on purpose.** `PencilNondegFeasible` (a nondegenerate realization exists, with no rank;
+it keeps its name so that it is not confused with `HasNondegPencilRealization`). `PencilHub`,
+`closedHubNbhd` and the hub lemmas (37): the prose writes "a body of degree at least three", the
+Lean needs a short predicate, and the name is not in the text. The "core" names (14), the ear
+names (212; `IsOpenEar` is the usual ear) and the "Config" names (64): none appears in the
+rebuilt prose. File and directory names and the `sec:main-component-*` labels: RESTRUCTURE's.
+
+**Labels.**
+- `pencil-x0-` → `pencil-lifted-` across the 44 labels that carry it, except those read by
+  meaning: `def:pencil-x0-attains` → `def:pencil-lifted-rank`, `def:pencil-d-x0-attains` →
+  `def:pencil-d-lifted-rank`, `def:pencil-x0-standing` → `def:pencil-lifted-hypotheses`,
+  `def:pencil-x0-reduces` → `def:pencil-step-applies`, `thm:pencil-x0-reduction-attains` →
+  `thm:pencil-step-induction`.
+- `-attains` → `-lifted-rank` in the other labels (`cor:pencil-flat-attains`,
+  `cor:pencil-d-flat-attains`, the `lem:pencil-d-x0-attains-*`); `def:pencil-d-lift-attains` →
+  `def:pencil-d-nondeg-lift-rank`.
+- `def:pencil-conditioned-pair` → `def:pencil-claims`, and its formalization note and
+  `cor:pencil-d-conditioned-pair` likewise; `def:pencil-generic-motive` →
+  `def:pencil-nondeg-realization`; `def:pencil-distinct-motive` and its `-d-` form →
+  `…-distinct-realization`; `def:pencil-main-picture` → `def:pencil-min-lifting-picture`.
+- The slice that renames the labels checks every new label against the existing ones first, and
+  writes the full old-to-new list into its script. A collision goes to the PI.

@@ -1,0 +1,106 @@
+# Phase 45b — GROUNDWORK: the rebuild's mechanical part (work log)
+
+**Status:** in progress, opened 2026-11-18 with the PI; the second sub-phase of Phase 45
+(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 1a,
+the first Lean rename. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
+
+## Current state
+
+**Next concrete step: slice 1a (Lemma checklist), the rename of `Graph.X0Attains`,
+`Graph.X0AttainsGrade` and `LiftAttains` by design doc §8.2's table.** Nothing has landed but the
+open. The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
+and **RESTRUCTURE**, the three chapters put in one order, is scoped with the PI at 45b's close
+from 45b's inventory. 45b has three packages: **A**, the coined names out of the Lean and the
+labels, by a table the PI approved at the open; **B**, the changes the PI agreed at 45a's close;
+**C**, a read-only inventory of the three chapters.
+
+## Architectural choices made up front
+
+- **The rename table is fixed** (design doc §8.2, approved by the PI). A name the table does not
+  list is not renamed; a collision or a name that reads badly once applied is a blocker for the
+  PI, not a builder's choice. Local hypothesis names (`hx0`) follow at the builder's discretion.
+- **A rename changes no proof and no statement.** Each rename commit moves the `\lean{...}` pins,
+  the Lean docstrings and `Nonvacuity.lean`'s witnesses with it, and is green on `lake build`,
+  `blueprint/verify.sh` and `blueprint/lint.sh`.
+- **Labels are renamed by a committed script** (`notes/scripts/`), which first checks that no new
+  label collides with an existing one.
+- **Prose terms do not change in 45b.** "Attains", "standing hypotheses" and "conditioned pair"
+  stay in the three chapters' text until RESTRUCTURE rewrites it. 45b keeps the new chapter's
+  dictionary (`sec:pencil-theorem-sources`) in step with the labels.
+- **File, directory and section-label names wait for RESTRUCTURE** (`MainComponent/`,
+  `Motive.lean`, `Pair.lean`, `sec:main-component-*`), which decides what the files are.
+- **Package B's Lean changes are the PI's** (design doc §1, 45a's close), not the phase's own
+  initiative. Package C changes no chapter and no Lean; a simplification it finds goes to design
+  doc §6 and to the PI at the close.
+- **One `lake build` at a time**: the Lean slices run in sequence.
+
+## Lemma checklist
+
+One commit each unless said. Order: A, then B, then C; C's slices are read-only and independent
+of A and B except by name.
+
+**A. Renames** (design doc §8.2)
+- [ ] **1a.** `Graph.X0Attains` → `Graph.HasLiftedRank`, `Graph.X0AttainsGrade` →
+  `Graph.HasLiftedRankGrade`, `LiftAttains` → `HasNondegLiftRank`, with their dependent lemma
+  names.
+- [ ] **1b.** `Graph.IsX0Graph` → `Graph.SimpleConnectedTwoLeDegree`, `Graph.X0Reduces` →
+  `Graph.StepApplies`, `Graph.X0Below` → `Graph.FewerBodies`, `Graph.IsMainPicture` →
+  `Graph.IsMinLiftingPicture`.
+- [ ] **1c.** `HasGenericPencilRealization` and its graded form → `HasNondeg…`; `PencilPair` →
+  `PencilClaims`; `Graph.graded_pencil_conditioned_pair` → `Graph.graded_pencil_claims`, with
+  the two witnesses of `Nonvacuity.lean` and any mention in `formalization.yaml`.
+- [ ] **2.** The labels: `pencil-x0-` → `pencil-lifted-` and the labels the table reads by
+  meaning, in the chapters, the Lean docstrings and the dictionary of the new chapter.
+
+**B. The changes agreed at 45a's close** (design doc §5.17, *For REBUILD*, by item)
+- [ ] **3a.** `lem:block-rank-contract` for every body-hinge framework, node and Lean (item 2).
+- [ ] **3b.** `lem:deficiency-cut-vertex` with loops allowed, node and Lean (item 2).
+- [ ] **4.** The identity as the proof of `lem:deficiency-singleton-bound`; the Lean only if it
+  shortens (item 3; design doc §6, S6).
+- [ ] **5.** "Lifted pictures lose nothing": a node beside the remark of the new chapter's
+  section 4, red first, then its Lean proof (item 5). Size not known: the PI's estimate is
+  "quick"; if the first attempt shows otherwise, the node stays red and goes to the close.
+- [ ] **6.** Blueprint only: `lem:deficiency-stable` moved to the deficiency chapter (item 6);
+  `pencil.tex`'s "outer induction of KT Theorem 4.9" made to agree with the new chapter's
+  section 9 (item 8); the rank of the fold argued in `ex:pencil-theta` (item 9, §5.6).
+
+**C. The inventory for RESTRUCTURE** (read-only; banked in `notes/pencil-read/rebuild/`)
+- [ ] **7.** `sec:pencil-d-short` and `sec:pencil-d-long` read whole, proofs included (45a never
+  did); the contraction as the new chapter tells it with points, checked against
+  `sec:main-component-contract` line by line (§5.17, P5).
+- [ ] **8.** The S2 check: whether `lem:pencil-d-stars-three`, `lem:pencil-d-glued-ends` and
+  `lem:pencil-d-planes-meet` shorten at `d = 4` alone (item 4). The seven duplication leads of
+  `notes/pencil-scenes/simplify-ii.md` (*Other duplicated developments*), each verified in the
+  Lean or refuted, with what a merge would cost.
+- [ ] **9.** The node table: every environment of `pencil.tex`, `main-component.tex` and
+  `pencil-d.tex`, with its twin in the other dimension if it has one, its users, and a proposed
+  fate (keep, merge with its twin, move, restate, drop from the blueprint as plumbing), against
+  the new chapter's sections.
+- [ ] **10. The close of 45b (a stop).** To the PI: what landed, the inventory, a proposed scope
+  and split for RESTRUCTURE, the verified duplications, and the items of §5.17 that 45b does not
+  touch (1, 7, 10, 11).
+
+## Blockers / open questions
+
+None at the open. Not 45b's to decide, and carried to its close: the point names that change
+between chapters (§5.17 item 1), the threshold `d + κ ≤ 6` (item 7), the rest of the three
+introductions (item 10) and the open mathematical questions of design doc §7 (item 11).
+
+## Hand-off / next phase
+
+**Next: slice 1a.** Rename `Graph.X0Attains`, `Graph.X0AttainsGrade` and `LiftAttains` with
+their dependent lemma names, across `Molecular/Molecule/Pencil/` and `Nonvacuity.lean`; move the
+pins and docstrings; build and run both blueprint gates. It is one commit of mechanical work
+across roughly fifty files. After package A the order is 3a, 3b, 4, 5, 6, then 7 to 9.
+
+A session picking this up should know two things. The sub-phase has no red node at its open, so
+the red-node gate of the phase open had nothing to read; slice 5 mints the only new node. And
+`.claude/autopilot/queue.toml` still marks PENCIL-READ attended: the PI flips it if the driver is
+to run 45b.
+
+## Decisions made during this phase
+
+- **The open (2026-11-18).** The PI's words: design doc §1, verbatim. The rebuild is split;
+  45b is GROUNDWORK, packages A, B and C; RESTRUCTURE gets its letter at its open. The rename
+  table is design doc §8.2. Merging the Lean duplications is not in 45b: slice 8 verifies the
+  leads and the PI sees the list first.
