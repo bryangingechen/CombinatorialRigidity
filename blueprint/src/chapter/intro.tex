@@ -323,18 +323,18 @@ realization. Their heights form a linear space $L(q)$, the lifting space
 (\cref{def:pencil-lifting-space}). The \emph{main component} is the
 closure of the part of the pencil configuration space over the main
 pictures, the admissible pictures at which $\dim L(q)$ is least
-(\cref{rem:pencil-x0-main-component}).
+(\cref{rem:pencil-lifted-main-component}).
 
 For every simple connected graph of minimum degree at least two, a
 general configuration in the main component has the deficiency rank
-(\cref{thm:pencil-x0-coverage}). The proof is a strong induction
+(\cref{thm:pencil-lifted-coverage}). The proof is a strong induction
 on the number of bodies. There are steps at cut vertices, bridges, cycles
 and ears, and steps by contraction. A case analysis, the structural
 coverage, shows that some step applies to every such graph. Over an
 admissible picture adjacent bodies have distinct points, so the first statement follows (in every
 dimension, \cref{lem:pencil-d-distinct-statement}). The second does not
 follow in this way. At $K_{2,3}$, no configuration over a general picture is
-nondegenerate (\cref{lem:pencil-x0-two-hubs-obstruction}). The second
+nondegenerate (\cref{lem:pencil-lifted-two-hubs-obstruction}). The second
 statement is instead the case of dimension three of the nondegenerate
 claim in every dimension (\cref{thm:pencil-d-generic}).
 
@@ -360,7 +360,7 @@ with at least one body has a pencil realization at the deficiency rank in
 dimension $d$. If it is simple, it has one in which adjacent bodies have
 distinct hyperplanes, and if it also has a nondegenerate pencil
 realization, it has a nondegenerate one at the deficiency rank
-(\cref{cor:pencil-d-conditioned-pair}). A pencil realization at the
+(\cref{cor:pencil-d-claims}). A pencil realization at the
 deficiency rank is in particular a hinge-coplanar one, so the theorem
 strengthens KT Theorem~5.6 in every dimension. Its proof runs the
 induction of \cref{sec:main-component} once with $d - 2$ heights, calling
@@ -388,15 +388,15 @@ and gave a Lean declaration to each claim the chapters made without one.
 Phase~43 made the proof of the pencil realization theorem simpler,
 without changing what it proves. The theorem in dimension three is the
 case $d = 3$ of the theorem in every dimension
-(\cref{cor:pencil-d-conditioned-pair}), with the cases of the reduction
+(\cref{cor:pencil-d-claims}), with the cases of the reduction
 proved once, in every dimension (\cref{sec:pencil-d-reduction}); a remark
 after \cref{thm:pencil-d-generic} notes the earlier route in dimension
 three. The reduction runs on structural cases (\cref{thm:pencil-reduction}),
 and the two cases of the three-dimensional case analysis that the proof
 does not need are gone: where no other step applies,
-\cref{thm:pencil-x0-theorem-s} finds a rigid set to contract. A remark
+\cref{thm:pencil-lifted-theorem-s} finds a rigid set to contract. A remark
 shows why the nondegenerate claim is not proved through the main
-component (\cref{rem:pencil-x0-flatness}). The two statements of
+component (\cref{rem:pencil-lifted-flatness}). The two statements of
 phase~39 are gone, as special cases of the theorem's claims that no
 proof used.
 Phase~44 set the proof against its sources in scene analysis: the

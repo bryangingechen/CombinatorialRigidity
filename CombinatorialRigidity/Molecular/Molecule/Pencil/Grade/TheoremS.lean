@@ -16,7 +16,7 @@ The lemmas that find a core in every dimension `d = n` (`sec:pencil-d-deficiency
 with no body outside `W` adjacent to two bodies of `W`, and a body `r ∈ W` with
 `def₂(G[W]) + def₂(G / G[W]) ≤ def₂(G)`: rigidity is read at `D`, additivity in the plane. At
 `n = 3` it is the core of `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore`
-(`thm:pencil-x0-theorem-s`, `MainComponent/CoverageTheoremS.lean`), whose proof finds it by the
+(`thm:pencil-lifted-theorem-s`, `MainComponent/CoverageTheoremS.lean`), whose proof finds it by the
 lemmas here at `n = 3`; they also give the core of
 `Graph.SimpleConnectedTwoLeDegree.exists_chain_or_core` (`thm:pencil-d-chain-or-core`,
 `Grade/Chains.lean`).
@@ -115,7 +115,7 @@ adjacent. If `def₃(G) > 0`, then `G` has a core at `n`. It is a set `W` of lea
 
 Each part of a tight partition `P` at `n = 3` is rigid at `n = 3`
 (`Graph.IsTightPartition.deficiency_induce_eq_zero`, `lem:deficiency-tight-part`), so at `n`. The
-singletons have value `6(|V(G)| − 1) − 5|E(G)| < 0` (the count of `lem:pencil-x0-sparse-count`),
+singletons have value `6(|V(G)| − 1) − 5|E(G)| < 0` (the count of `lem:pencil-lifted-sparse-count`),
 so some part `Z` has two or more bodies, and `s(Z) < s(V(G))`, as `P` has planar value at least one
 (`lem:deficiency-singleton-bound`). So `s(W) ≤ s(Z) < s(V(G))` and `W ≠ V(G)`. A set `X ⊇ W` with
 `s(X) < s(W)`, of least size, would be rigid at `n` (`Graph.deficiency_induce_eq_zero_of_le`,

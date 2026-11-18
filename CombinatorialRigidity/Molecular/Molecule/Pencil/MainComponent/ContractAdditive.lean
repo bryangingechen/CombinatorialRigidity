@@ -12,14 +12,15 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Brid
 # Contraction at an additive core
 
 The step of the induction on the general configuration at an additive core
-(`thm:pencil-x0-contract-additive`, `sec:main-component-contract`): Katoh and Tanigawa's contraction
+(`thm:pencil-lifted-contract-additive`, `sec:main-component-contract`): Katoh and Tanigawa's
+contraction
 case (KT 2011 §6.2, Lemma 6.3) read on configurations. Let `W ⊊ V(G)` with `|W| ≥ 2` induce a core
 `H = G[W]` with `def₃(H) = 0`, let `r ∈ W`, and let `G/H = G.rigidContract (G.induce W) r` be the
 contraction of `H` to `r`. Let no body outside `W` be adjacent to two bodies of `W` (`hatt`; for a
 simple `G`, the simplicity of `G/H`), and let the planar deficiencies of `H` and `G/H` add up to at
 most that of `G`, `def₂(H) + def₂(G/H) ≤ def₂(G)`. If the general configurations of `H` and of `G/H`
 attain, so does that of `G`. The step at a core of planar deficiency zero
-(`cor:pencil-x0-contract-rigid`, `MainComponent/Contract.lean`) is its corollary.
+(`cor:pencil-lifted-contract-rigid`, `MainComponent/Contract.lean`) is its corollary.
 
 The step follows the scheme of `sec:main-component-cut` (`MainComponent/Cut.lean`) in its picture
 and its count, and finds its height along the contraction curve `q(t)`, with the rescaled lifting
@@ -41,7 +42,7 @@ attains. The block-triangular rank bound
 
 ## Main results
 
-* `Graph.HasLiftedRank.of_additiveContract`: `thm:pencil-x0-contract-additive`.
+* `Graph.HasLiftedRank.of_additiveContract`: `thm:pencil-lifted-contract-additive`.
 -/
 
 @[expose] public section
@@ -129,7 +130,8 @@ theorem _root_.Graph.finrank_ker_contractLiftingMatrix_zero_eq_and_map_eq [Infin
       Module.finrank K (L.map (contractCoreRestrict W)) := by linarith
   exact_mod_cast h'
 
-/-- **Contraction at an additive core** (`thm:pencil-x0-contract-additive`): over an infinite field,
+/-- **Contraction at an additive core** (`thm:pencil-lifted-contract-additive`): over an infinite
+field,
 let `G` satisfy the standing hypotheses and be 2-edge-connected, let `W ⊊ V(G)` with `|W| ≥ 2` and
 `def₃(G[W]) = 0`, such that no body outside `W` is adjacent to two bodies of `W` (`hatt`), and let
 `G/H` be the contraction of `H = G[W]` to `r ∈ W`. If `def₂(H) + def₂(G/H) ≤ def₂(G)` and the
@@ -267,7 +269,7 @@ theorem _root_.Graph.HasLiftedRank.of_additiveContract [Infinite K] [Finite α] 
   obtain ⟨hdimL, honto⟩ := Graph.finrank_ker_contractLiftingMatrix_zero_eq_and_map_eq (K := K) hr hW
     hadd (hmain q hPmq).1 hqHadm hqcadm
     hqHdim hqcdim
-  -- two open conditions in `ker M(0)` (`lem:pencil-x0-fibre-intersection`)
+  -- two open conditions in `ker M(0)` (`lem:pencil-lifted-fibre-intersection`)
   set PA : MvPolynomial (α ⊕ (α × Fin 3)) K :=
     MvPolynomial.rename Sum.inl (restrictPoly W RH) with hPAdef
   have hPA : ∀ x, MvPolynomial.eval x PA = MvPolynomial.eval (contractCoreRestrict W x) RH := by

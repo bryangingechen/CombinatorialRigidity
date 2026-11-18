@@ -37,7 +37,7 @@ So the panel-hinge framework of `(q, z)` is that of `(q, z')` mapped along the s
   `(q, z)` is that of `(q, z')` plus `(D − D')(|V(G)| − 1)` (`lem:pencil-d-embed-config-rank`).
 * `Graph.padHeights_mem_liftingSpaceGrade`: heights in `L(q)^m'` pad to heights in `L(q)^m`.
 * `Graph.HasLiftedRankGrade.of_le`: attaining in dimension `m' + 2` gives attaining in `m + 2` when
-  the deficiencies agree (`lem:pencil-d-x0-attains-of-le`).
+  the deficiencies agree (`lem:pencil-d-lifted-rank-of-le`).
 -/
 
 @[expose] public section
@@ -127,7 +127,7 @@ theorem _root_.Graph.padHeights_mem_liftingSpaceGrade {G : Graph α β} {q : α 
   · simpa [padHeights, hi] using hz (i.castLT hi)
   · simp [padHeights, hi, ← Pi.zero_def]
 
-/-- **Attaining in a lower dimension** (`lem:pencil-d-x0-attains-of-le`): let `K` be infinite and
+/-- **Attaining in a lower dimension** (`lem:pencil-d-lifted-rank-of-le`): let `K` be infinite and
 `G` connected, `m' ≤ m` with `def_{m'+2}(G) = def_{m+2}(G)`. If the general configuration of `G`
 attains in dimension `m' + 2` (`Graph.HasLiftedRankGrade`), it attains in dimension `m + 2`.
 A non-root of `P` is admissible, so `G` is loopless with three members in each closed

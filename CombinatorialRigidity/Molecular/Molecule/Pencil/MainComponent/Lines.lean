@@ -11,7 +11,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Flat
 # The geometry of lines for the open-ear steps
 
 The geometry of lines that the steps at an open ear with three and four interior bodies use
-(`thm:pencil-x0-open-ear-three`, `thm:pencil-x0-open-ear-four`), collected in
+(`thm:pencil-lifted-open-ear-three`, `thm:pencil-lifted-open-ear-four`), collected in
 `sec:main-component-short`, and the insertion of the step at an open ear with two interior bodies at
 non-adjacent ends (`lem:pencil-insertion-two`, `sec:main-component-orbit`). Everything is read in
 the screw space `ScrewSpace K 2 = Λ²K⁴`, in the flat coordinates `(σ S, π S)` of
@@ -57,7 +57,8 @@ of `b`, along one of four curves (`exists_insertion_two_aux`), chosen by which j
 * `linearIndependent_pointJoin_tetra` and `span_pointJoin_tetra_eq_top`: `lem:pencil-tetrahedron`,
   the six joins of four independent points are independent, so they span `Λ²K⁴` (the case `d = 3` of
   KT 2011 Lemma 2.1).
-* `linearIndependent_pointJoin_pair`: a step of `thm:pencil-x0-open-ear-one`, the two joins through
+* `linearIndependent_pointJoin_pair`: a step of `thm:pencil-lifted-open-ear-one`, the two joins
+through
   the middle one of three independent points are independent.
 * `star_sup_star_le_ker_klein` and `five_le_finrank_star_sup_star`: `lem:pencil-two-stars`, every
   line through `y₁` or `y₂` pairs to zero with `y₁ ∧ y₂`, and the lines through two independent
@@ -72,16 +73,17 @@ of `b`, along one of four curves (`exists_insertion_two_aux`), chosen by which j
 * `exists_insertion_gain`: `lem:pencil-insertion`, putting a body back at `y + t u` between `y` and
   `y′` raises the span by one for some `t ≠ 0` when `y ∧ u` lies outside it.
 * `exists_notMem_pointJoin_of_not_star_le` and `exists_insertion_of_star_sup_star`: steps of
-  `thm:pencil-x0-open-ear-four` and `thm:pencil-x0-open-ear-three`. The star of an affine point not
+  `thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three`. The star of an affine
+  point not
   contained in `W` has a line `y ∧ u` outside `W` with `u` at infinity; so, with
   `W = R + K (y₁ ∧ y₃)` for affine `y₁` and `y₃`, if `W` is `Λ²K⁴` whenever it contains both stars,
   one affine point `x₂` put back between `y₁` and `y₃` gives `R + span(y₁ ∧ x₂, x₂ ∧ y₃)` dimension
   at least `min(dim W + 1, 6)`.
-* `exists_insertion_four`: a step of `thm:pencil-x0-open-ear-four`, where the six joins of `y₁`,
+* `exists_insertion_four`: a step of `thm:pencil-lifted-open-ear-four`, where the six joins of `y₁`,
   `y₃`, `y₄` and `p_b` give that hypothesis.
 * `eq_top_of_star_sup_star_le`, `exists_klein_liftPlane_affine_ne_zero`,
   `not_star_sup_star_le_of_klein` and `exists_insertion_three`: steps of
-  `thm:pencil-x0-open-ear-three`. A span containing both stars and a screw pairing to a nonzero
+  `thm:pencil-lifted-open-ear-three`. A span containing both stars and a screw pairing to a nonzero
   value with `y₁ ∧ y₃` is `Λ²K⁴`; a nonzero pairing with the lines joining two planes is nonzero at
   the join of two affine points; a span of dimension at most three, as `lem:pencil-bilinear` gives
   when every relative screw pairs to zero with every line joining the two planes, does not contain
@@ -197,7 +199,8 @@ theorem span_pointJoin_tetra_eq_top {p : Fin 4 → Fin 4 → K} (hp : LinearInde
     (by rw [Fintype.card_fin, screwSpace_finrank]; rfl)
 
 /-- **The two joins through the middle one of three independent points are independent** (a step of
-`thm:pencil-x0-open-ear-one`): extend `p, u, r` to a basis of `K⁴`; the joins `p ∧ u`, `u ∧ r` are
+`thm:pencil-lifted-open-ear-one`): extend `p, u, r` to a basis of `K⁴`; the joins `p ∧ u`, `u ∧ r`
+are
 two of the six joins of its tetrahedron. -/
 theorem linearIndependent_pointJoin_pair {p u r : Fin 4 → K}
     (h : LinearIndependent K ![p, u, r]) :
@@ -221,7 +224,8 @@ theorem pointJoin_mem_star (y u : Fin 4 → K) : pointJoin y u ∈ star y :=
   Submodule.subset_span ⟨u, rfl⟩
 
 /-- **Every line through an affine point is a join with a point at infinity** (a step of
-`thm:pencil-x0-open-ear-four` and `thm:pencil-x0-open-ear-three`): if the star of `y` (`y 3 = 1`) is
+`thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three`): if the star of `y` (`y 3
+= 1`) is
 not in `W`, some `u` with `u 3 = 0` has `y ∧ u ∉ W`, since `y ∧ v = y ∧ (v − v₃ y)`. -/
 theorem exists_notMem_pointJoin_of_not_star_le {y : Fin 4 → K} (hy : y 3 = 1)
     {W : Submodule K (ScrewSpace K 2)} (h : ¬ star y ≤ W) :
@@ -262,7 +266,8 @@ theorem five_le_finrank_star_sup_star {y₁ y₂ : Fin 4 → K} (hy : LinearInde
   · exact Submodule.mem_sup_right (pointJoin_mem_star y₂ _)
 
 /-- **A span containing both stars and a screw off them is everything** (a step of
-`thm:pencil-x0-open-ear-three`, in the case where some relative screw pairs to a nonzero value with
+`thm:pencil-lifted-open-ear-three`, in the case where some relative screw pairs to a nonzero value
+with
 the line `y₁ y₃`). If `y₁`, `y₃` are independent, `W` contains every line through `y₁` and every
 line through `y₃`, and some `c ∈ W` has `⟨c, y₁ ∧ y₃⟩ ≠ 0`, then `W = Λ²K⁴`: the two stars span at
 least five dimensions and pair to zero with `y₁ ∧ y₃`, so `c` lies outside them. -/
@@ -405,7 +410,7 @@ theorem finrank_sup_le_three_of_klein {h h' : Fin 3 → K} {ρ : Submodule K (Sc
     exact (finrank_range_le_card f).trans (by simp)
 
 /-- **The pairing with a line joining two planes, in coordinates** (a step of
-`thm:pencil-x0-open-ear-three`; the formula of `lem:pencil-bilinear`'s proof): for the points
+`thm:pencil-lifted-open-ear-three`; the formula of `lem:pencil-bilinear`'s proof): for the points
 `û = liftPlane h u` and `v̂ = liftPlane h' v` over `u, v ∈ K³`,
 `⟨û ∧ v̂, c⟩ = σ c ⬝ (u ×₃ v) + ((h ⬝ u) v − (h' ⬝ v) u) ⬝ π c`, bilinear in `(u, v)`. -/
 theorem kleinLin_pointJoin_liftPlane (h h' u v : Fin 3 → K) (c : ScrewSpace K 2) :
@@ -416,7 +421,8 @@ theorem kleinLin_pointJoin_liftPlane (h h' u v : Fin 3 → K) (c : ScrewSpace K 
   exact add_comm _ _
 
 /-- **A nonzero pairing with the lines joining two planes is nonzero at affine points** (a step of
-`thm:pencil-x0-open-ear-three`). If `c` pairs to a nonzero value with the join of the points over
+`thm:pencil-lifted-open-ear-three`). If `c` pairs to a nonzero value with the join of the points
+over
 `u₀` and `v₀` on the planes of `h` and `h'`, it does with the join of the points over some `u`, `v`
 with last coordinate `1`, which are affine: the pairing is bilinear in `(u, v)`
 (`kleinLin_pointJoin_liftPlane`), and `(0, 0, 1)`, `(1, 0, 1)`, `(0, 1, 1)` span `K³`. -/
@@ -449,7 +455,8 @@ theorem exists_klein_liftPlane_affine_ne_zero {h h' : Fin 3 → K} {c : ScrewSpa
     u₀ 0 * v₀ 1 * e12 + u₀ 1 * (v₀ 2 - v₀ 0 - v₀ 1) * e20 + u₀ 1 * v₀ 0 * e21 +
     u₀ 1 * v₀ 1 * e22
 
-/-- **The span does not contain both stars** (a step of `thm:pencil-x0-open-ear-three`, in the case
+/-- **The span does not contain both stars** (a step of `thm:pencil-lifted-open-ear-three`, in the
+case
 where every relative screw pairs to zero with every line joining the two planes). Under the
 hypotheses of `finrank_sup_le_three_of_klein`, `ρ ⊔ span f` has dimension at most three, and the
 lines through two independent points `y₁`, `y₃` span at least five. -/
@@ -528,7 +535,7 @@ theorem exists_insertion_gain [Infinite K] (ρ : Submodule K (ScrewSpace K 2)) {
     exact Submodule.finrank_mono (hle t ht)
 
 /-- **The insertion between two bodies whose stars fill the span** (a step of
-`thm:pencil-x0-open-ear-four` and `thm:pencil-x0-open-ear-three`, putting `x₂` back). Let
+`thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three`, putting `x₂` back). Let
 `W = R + K (y₁ ∧ y₃)`, with `y₁` and `y₃` affine. If `W` is `Λ²K⁴` as soon as it contains every line
 through `y₁` and every line through `y₃`, some affine point `x₂` put back between `y₁` and `y₃` has
 `dim(R + span(y₁ ∧ x₂, x₂ ∧ y₃)) ≥ min(dim W + 1, 6)`: next to `y₁` or `y₃` when `W` misses a line
@@ -565,7 +572,8 @@ theorem exists_insertion_of_star_sup_star [Infinite K] (R : Submodule K (ScrewSp
     obtain ⟨t, -, ht⟩ := gain y₁ y₃ u hu
     exact ⟨y₁ + t • u, by simp [hy₁, hu3], (min_le_left _ _).trans ht⟩
 
-/-- **The insertion at four interior bodies** (a step of `thm:pencil-x0-open-ear-four`, putting `x₂`
+/-- **The insertion at four interior bodies** (a step of `thm:pencil-lifted-open-ear-four`, putting
+`x₂`
 back). Let `W = ρ + span(p_a ∧ y₁, y₁ ∧ y₃, y₃ ∧ y₄, y₄ ∧ p_b)`, with `y₁` and `y₃` affine. If the
 six joins of `y₁, y₃, y₄, p_b` span `Λ²K⁴`, some affine point `x₂` put back between `y₁` and `y₃`
 has `dim(ρ + span(p_a ∧ y₁, y₁ ∧ x₂, x₂ ∧ y₃, y₃ ∧ y₄, y₄ ∧ p_b)) ≥ min(dim W + 1, 6)`
@@ -605,7 +613,8 @@ theorem exists_insertion_four [Infinite K] (ρ : Submodule K (ScrewSpace K 2))
   rw [sup_assoc, ← Submodule.span_union, Set.insert_union, Set.union_comm, Set.insert_union,
     Set.singleton_union]
 
-/-- **The insertion at three interior bodies** (a step of `thm:pencil-x0-open-ear-three`, putting
+/-- **The insertion at three interior bodies** (a step of `thm:pencil-lifted-open-ear-three`,
+putting
 `x₂` back). Let `W = ρ + span(p_a ∧ y₁, y₁ ∧ y₃, y₃ ∧ p_b)`, with `y₁` and `y₃` affine. If `W` is
 `Λ²K⁴` as soon as it contains every line through `y₁` and every line through `y₃`, some affine point
 `x₂` put back between `y₁` and `y₃` has

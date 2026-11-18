@@ -11,7 +11,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Flat
 # The flat rank
 
 The rank of a flat configuration `(q, 0)`, with all heights zero, in dimension three, and its
-corollaries (`thm:pencil-flat-rank`, `cor:pencil-flat-attains`, `cor:pencil-flat-x0`,
+corollaries (`thm:pencil-flat-rank`, `cor:pencil-flat-lifted-rank`, `cor:pencil-flat-lifted`,
 `sec:main-component-flat`). The rank is `6|V(G)| − 3 − dim L(q)` on a connected graph over an
 admissible picture: the flat rank in every dimension
 (`Graph.finrank_span_rigidityRows_ofNormals_flat_grade`, `thm:pencil-d-flat-rank`,
@@ -20,8 +20,9 @@ admissible picture: the flat rank in every dimension
 `dim L(q) ≥ 3 + def₂(G)` (`lem:pencil-lifting-space-deficiency`) and `def₃(G) ≤ def₂(G)` on a
 connected graph (`Graph.Connected.deficiency_three_le_deficiency_two`), an admissible picture with
 `dim L(q) ≤ 3 + def₃(G)` is a main picture whose flat configuration has rank at least
-`6(|V(G)| − 1) − def₃(G)`, and the general configuration of `G` attains (`cor:pencil-flat-attains`,
-`cor:pencil-flat-x0`).
+`6(|V(G)| − 1) − def₃(G)`, and the general configuration of `G` attains
+(`cor:pencil-flat-lifted-rank`,
+`cor:pencil-flat-lifted`).
 
 The file sits after `Grade/Flat.lean`, whose rank it specializes, and before
 `MainComponent/Bridge.lean`, which uses `Graph.hasLiftedRank_of_finrank_liftingSpace_le`.
@@ -32,8 +33,8 @@ The file sits after `Grade/Flat.lean`, whose rank it specializes, and before
   `Graph.finrank_span_rigidityRows_ofNormals_flat_le` and
   `Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff`: `thm:pencil-flat-rank`.
 * `Graph.finrank_liftingSpace_eq_three_add_deficiency_three_iff` and
-  `Graph.hasLiftedRank_of_finrank_liftingSpace_le`: `cor:pencil-flat-attains`.
-* `Graph.hasLiftedRank_of_finrank_liftingSpace_eq_three`: `cor:pencil-flat-x0`.
+  `Graph.hasLiftedRank_of_finrank_liftingSpace_le`: `cor:pencil-flat-lifted-rank`.
+* `Graph.hasLiftedRank_of_finrank_liftingSpace_eq_three`: `cor:pencil-flat-lifted`.
 -/
 
 @[expose] public section
@@ -88,7 +89,7 @@ theorem _root_.Graph.finrank_span_rigidityRows_ofNormals_flat_le [Finite α] [Fi
 
 /-- **The flat rank is `6(|V(G)| − 1) − def_n(G)` exactly when `dim L(q) = 3 + def_n(G)`**
 (`thm:pencil-flat-rank`, its equality case at `n = 2`; at `n = 3`, the first equivalence of
-`cor:pencil-flat-attains`), for every `n`, from the exact flat rank
+`cor:pencil-flat-lifted-rank`), for every `n`, from the exact flat rank
 (`Graph.finrank_span_rigidityRows_ofNormals_flat`). -/
 theorem _root_.Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff [Finite α] {G : Graph α β}
     (hG : G.Connected) {q : α × Fin 2 → K} (hq : G.IsAdmissiblePicture q)
@@ -104,7 +105,7 @@ theorem _root_.Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff [Finite α]
   constructor <;> intro h <;> linarith
 
 /-- **`dim L(q) = 3 + def₃(G)` exactly when `dim L(q) = 3 + def₂(G)` and `def₂(G) = def₃(G)`**
-(`cor:pencil-flat-attains`, its second equivalence): on a connected graph over an admissible
+(`cor:pencil-flat-lifted-rank`, its second equivalence): on a connected graph over an admissible
 picture, from `3 + def₂(G) ≤ dim L(q)` (`Graph.three_add_deficiency_le_finrank_liftingSpace`) and
 `def₃(G) ≤ def₂(G)` (`Graph.Connected.deficiency_three_le_deficiency_two`). -/
 theorem _root_.Graph.finrank_liftingSpace_eq_three_add_deficiency_three_iff [Finite α] [Finite β]
@@ -117,12 +118,14 @@ theorem _root_.Graph.finrank_liftingSpace_eq_three_add_deficiency_three_iff [Fin
   exact ⟨fun h => ⟨by linarith, by linarith⟩, fun ⟨h1, h2⟩ => by linarith⟩
 
 /-- **The general configuration attains when an admissible picture has `dim L(q) ≤ 3 + def₃(G)`**
-(`cor:pencil-flat-attains`, its last claim), on a connected graph. The picture is a main picture, as
+(`cor:pencil-flat-lifted-rank`, its last claim), on a connected graph. The picture is a main
+picture, as
 every admissible picture `q'` has `dim L(q') ≥ 3 + def₂(G) ≥ 3 + def₃(G)`
 (`Graph.three_add_deficiency_le_finrank_liftingSpace`,
 `Graph.Connected.deficiency_three_le_deficiency_two`), and its flat configuration has rank at least
 `6(|V(G)| − 1) − def₃(G)` (`Graph.finrank_span_rigidityRows_ofNormals_flat`), so
-`Graph.hasLiftedRank_of_exists` (`lem:pencil-x0-one-witness`) applies at the height `0 ∈ L(q)`. -/
+`Graph.hasLiftedRank_of_exists` (`lem:pencil-lifted-one-witness`) applies at the height `0 ∈ L(q)`.
+-/
 theorem _root_.Graph.hasLiftedRank_of_finrank_liftingSpace_le [Finite α] [Finite β] {G : Graph α β}
     (hG : G.Connected) {q : α × Fin 2 → K} (hq : G.IsAdmissiblePicture q)
     (hL : (Module.finrank K (G.liftingSpace q) : ℤ) ≤ 3 + G.deficiency 3) : G.HasLiftedRank K := by
@@ -141,7 +144,7 @@ theorem _root_.Graph.hasLiftedRank_of_finrank_liftingSpace_le [Finite α] [Finit
   push_cast; linarith
 
 /-- **The general configuration attains when the lifting space has dimension three**
-(`cor:pencil-flat-x0`): on a connected graph, if `dim L(q) = 3` at an admissible picture `q` (so
+(`cor:pencil-flat-lifted`): on a connected graph, if `dim L(q) = 3` at an admissible picture `q` (so
 that `ℓ₀ = 3`), then `def₂(G) = def₃(G) = 0` and the general configuration of `G` attains. By
 `Graph.three_add_deficiency_le_finrank_liftingSpace`, `def₂(G) ≤ 0`, and `0 ≤ def₃(G) ≤ def₂(G)`
 (`Graph.deficiency_nonneg`, `Graph.Connected.deficiency_three_le_deficiency_two`); then

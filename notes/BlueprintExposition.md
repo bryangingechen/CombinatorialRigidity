@@ -146,7 +146,7 @@ entry, not the blueprint, is now the record. The close checked every pointer of 
 and `main-component.tex` sections against the new text. Tasks 5, 6, 18 and 19 had updated theirs.
 The close updated the rest that had gone stale: the Phase-39 main-component entry (the
 introduction is now a roadmap, and the account has three homes), the remarks cut after
-`lem:pencil-bridge-fibre`, `thm:pencil-x0-open-ear`, the two SHORT theorems and
+`lem:pencil-bridge-fibre`, `thm:pencil-lifted-open-ear`, the two SHORT theorems and
 `thm:pencil-x0-splitoff`, the coverage's cut comparisons, and the 40p note on the introduction.
 **Result: unchanged, 0 pending / 50 done / 1 closed as superseded** (of 51).
 
@@ -317,13 +317,13 @@ sub-phase, are the `pencil-d.tex` sections below, the last 42m's with the judgme
 **CLEANUP-42 (closed 2026-11-05).** Round 1 audited `pencil-d.tex`'s proofs against their Lean
 and round 2 aligned each departing one with its Lean or kept both routes with a note
 (`notes/Phase42-cleanup.md`, `notes/Phase42-align.md`); round 4 (`notes/Phase42-fold.md`) proved
-five `d = 3` nodes' Lean as the `d = 3` case of the every-dimension Lean: `thm:pencil-x0-theorem-s`
+five `d = 3` nodes' Lean as the `d = 3` case of the every-dimension Lean: `thm:pencil-lifted-theorem-s`
 and the loop, cut-edge, base and nonsimple cases of `pencil.tex`, each now with a formalization
 note saying so (`d7e18795`). No entry is added: a proof restated to its Lean's route is not a
 reroute for difficulty, a fold is project-side (the `d = 3` Lean proved once), and each folded node
 keeps its `d = 3` argument. Round 4's task 2 (`e803c78d`) gave the 42h, 42i, 42k, 42l and 42m
 entries a closing sentence on what round 2 did to their route differences. The entries of
-`lem:pencil-cut-case`, `lem:pencil-nonsimple-case` and `thm:pencil-x0-theorem-s` describe the
+`lem:pencil-cut-case`, `lem:pencil-nonsimple-case` and `thm:pencil-lifted-theorem-s` describe the
 chapter's arguments, which stand; the first names `…_core`, which `273e824b` deleted, as a dated
 record. **Result: unchanged, 0 pending / 50 done / 1 closed as superseded** (of 51).
 
@@ -1207,8 +1207,8 @@ discharge point.
   retired 2026-11-08 with its pins (Phase 43b slice 3): it is `lem:pencil-d-cut-case`, in every
   dimension, whose move is `lem:pencil-d-cut-reposition`, `lem:pencil-cut-nondegeneracy` (kept)
   with the normals and the points exchanged; git keeps the entry's text]
-- **`def:pencil-nondegenerate` + `def:pencil-conditioned-pair` +
-  `def:pencil-distinct-motive`** — [done (the `sec:pencil-nondegenerate`
+- **`def:pencil-nondegenerate` + `def:pencil-claims` +
+  `def:pencil-distinct-realization`** — [done (the `sec:pencil-nondegenerate`
   prose around the three definitions; moved out of formalization notes at
   `40-exposition` task 6)] **(a)** the induction statement was
   reshaped twice: the generic conjunct conditioned on simplicity *and*
@@ -1239,7 +1239,7 @@ discharge point.
 - **`thm:pencil-conditional-realization-main-component`, with
   `def:pencil-main-component-statements`** — [done (Phase 40's close, and round 3 of the
   post-Phase-40 cleanup); retired 2026-11-08 with its pins (Phase 43b slice 2): the theorem is the
-  case `d = 3` of `cor:pencil-d-conditioned-pair` (`thm:pencil-realization-theorem`); the
+  case `d = 3` of `cor:pencil-d-claims` (`thm:pencil-realization-theorem`); the
   account of the main component it carried stays in `sec:pencil-main-component-route`'s opening and
   `sec:main-component`'s introduction; git keeps the entry's text. The definition node followed
   2026-11-08 (Phase 43d slice 2, at the PI's word), with `lem:pencil-x0-distinct-statement` and
@@ -1268,9 +1268,9 @@ degree-2 vertex (since PROSE round 3 task 2.15 the first is in the opening of *T
 **No new entries — judged at the sub-phase close (2026-09-26).** The chapter's source is the
 project's own informal proof (`notes/pencil/workbook/K-main.md` §(K-main), Steps MC1–MC3), not KT;
 the criterion transfers as in the `pencil.tex` section. Every node of `sec:main-component-carrier`
-is green with a terse proof. The one restatement, `thm:pencil-x0-main-component` (the
+is green with a terse proof. The one restatement, `thm:pencil-lifted-main-component` (the
 vector-bundle / irreducible-closure form cut to its formalized content, the geometry kept in
-`rem:pencil-x0-main-component`), is project-side: the formalization never forms `X₀` and replaces
+`rem:pencil-lifted-main-component`), is project-side: the formalization never forms `X₀` and replaces
 its irreducibility by a fibre-intersection lemma and products of picture polynomials. The node
 whose argument spans later sub-phases, `thm:pencil-x0-generic-attains` (red, in the stub
 subsection `sec:main-component-statements`), gets no exposition now: its account is the Phase-39
@@ -1366,7 +1366,7 @@ ledger is now **2 pending / 38 done** (of 40).
   translation argument arises either. Pointer: `notes/Phase40f.md`; `notes/Phase40-design.md` §3
   STEPS (the settled slice item). The flat-core argument left the chapter in round 4 of the
   post-Phase-40 cleanup (`notes/Phase40-simplify.md`, `7d` (ii)), 2026-10-04: the two core nodes
-  retired, and the theorem became `cor:pencil-x0-contract-rigid`, the 40k entry's corollary; git
+  retired, and the theorem became `cor:pencil-lifted-contract-rigid`, the 40k entry's corollary; git
   history keeps the exposited text.
 
 ### `main-component.tex` — Phase 40g (CHAIN: the ear steps and the cycle)
@@ -1382,7 +1382,7 @@ and asking (H) at `G` only are project-side. The account of the whole induction 
 Phase-39 entry `thm:pencil-conditional-realization-main-component` above, `[pending]` until Phase
 40's close. The ledger is now **2 pending / 39 done** (of 41).
 
-- **`thm:pencil-x0-open-ear` / `Graph.X0Attains.of_openEar`, with `lem:pencil-ear-fibre`** —
+- **`thm:pencil-lifted-open-ear` / `Graph.X0Attains.of_openEar`, with `lem:pencil-ear-fibre`** —
   [done (the theorem's proof and the remark after it, at the 40g close; round 3 of the
   post-Phase-40 cleanup cut the remark, a comparison with the informal step, and the subsection
   opening now states the one-configuration idea)] **(b)** the informal step
@@ -1410,14 +1410,14 @@ insertion half by a shorter proof: a vector off a subspace stays off it along a 
 two nonzero parameters. The two-body step is CHAIN's one-picture route with three joins of the
 closed hexagon. The fixed-base-data order is (MC-180)'s Steps 1–2, and the two deficiency bounds are
 direct per-partition extensions. Where the four-body step departs from (MC-180)'s Steps 3–4 (the
-collision witness, two rounds of genericity) was the remark after `thm:pencil-x0-open-ear-four`, a
+collision witness, two rounds of genericity) was the remark after `thm:pencil-lifted-open-ear-four`, a
 formalization detail, not an entry; round 3 of the post-Phase-40 cleanup cut it, and the
 theorem's proof gives its reasons. The account of the whole induction stays with the Phase-39
 entry `thm:pencil-conditional-realization-main-component` above, `[pending]` until Phase 40's close.
 The ledger is now **2 pending / 40 done** (of 42).
 
-- **`thm:pencil-x0-open-ear-four` / `Graph.X0Attains.of_openEar_four` and
-  `thm:pencil-x0-open-ear-three` / `Graph.X0Attains.of_openEar_three`, with
+- **`thm:pencil-lifted-open-ear-four` / `Graph.X0Attains.of_openEar_four` and
+  `thm:pencil-lifted-open-ear-three` / `Graph.X0Attains.of_openEar_three`, with
   `lem:pencil-insertion`** — [done (the subsection preamble, the two theorems' proofs and the remark
   after the three-body theorem, at the 40h close; round 3 of the post-Phase-40 cleanup cut the
   remark, a comparison with the informal route, and the count against `G″` now leads the
@@ -1452,7 +1452,7 @@ account of the whole induction stays with the Phase-39 entry
 `thm:pencil-conditional-realization-main-component` above, `[pending]` until Phase 40's close. The
 ledger is now **2 pending / 41 done** (of 43).
 
-- **`thm:pencil-x0-open-ear-two-orbit` / `Graph.X0Attains.of_openEar_two_of_splitOff`, with
+- **`thm:pencil-lifted-open-ear-two-orbit` / `Graph.X0Attains.of_openEar_two_of_splitOff`, with
   `lem:pencil-insertion-two` and `lem:pencil-one-ear-base`** — [done (the subsection preamble and the
   nodes' proofs, at the 40i close; round 3 of the post-Phase-40 cleanup folded the remark after the
   two-body theorem into the preamble)] **(b)** the informal proof first proved the `k = 2`, `a ≁ b`
@@ -1508,7 +1508,7 @@ split and the placement of the general pieces are project-side. The account of t
 induction stays with the Phase-39 entry `thm:pencil-conditional-realization-main-component` above,
 `[pending]` until Phase 40's close. The ledger is now **2 pending / 43 done** (of 45).
 
-- **`thm:pencil-x0-contract-additive` / `Graph.X0Attains.of_additiveContract`, with
+- **`thm:pencil-lifted-contract-additive` / `Graph.X0Attains.of_additiveContract`, with
   `lem:pencil-contract-kernel-bound` and `lem:pencil-contract-magnified-rank`** — [done (the
   subsection preamble and the theorem's proof, at the 40k close; round 3 of the post-Phase-40
   cleanup folded the remark after the theorem into the preamble)] **(b)** the
@@ -1528,7 +1528,7 @@ induction stays with the Phase-39 entry `thm:pencil-conditional-realization-main
   `L_H(q)`, and the configuration of `H` over `q(t)` is a collineation of `K⁴` applied to the one
   over the fixed `q`; the core's rank is read there, where `X₀(H)` attains. At `def₂(H) = 0` the
   core is additive and `X₀(H)` attains by the case of equal deficiencies, so CONTRACT-R is this
-  theorem's corollary (`cor:pencil-x0-contract-rigid`); since round 4 of the post-Phase-40 cleanup
+  theorem's corollary (`cor:pencil-lifted-contract-rigid`); since round 4 of the post-Phase-40 cleanup
   (2026-10-04) the chapter gives this argument once, in one contraction section, and no longer the
   flat-core variant of the 40f entry above. Pointer: `notes/Phase40k.md`;
   `notes/Phase40-design.md` §3 STEPS (*CONTRACT-A done*).
@@ -1574,7 +1574,7 @@ Phase-39 entry `thm:pencil-conditional-realization-main-component` above, `[pend
   Pointer: `notes/Phase40l.md`; `notes/Phase40-design.md` §3 COVERAGE (D3).
 - **`lem:deficiency-one-body-chain` / `Graph.deficiencyMerged_three_add_five_le`** — [done (40l's
   B3); retired 2026-11-08 with the node's part (2) and its pin (Phase 43c slice B): Theorem S′
-  (`thm:pencil-x0-theorem-s`) needs no bound at a one-body chain at `D = 6`, and the node keeps the
+  (`thm:pencil-lifted-theorem-s`) needs no bound at a one-body chain at `D = 6`, and the node keeps the
   planar bound, its former part (1); git keeps the entry's text]
 
 ### `main-component.tex` — Phase 40m (CHAINS + THEOREM-S: chains, cuts, Theorem S and the covering theorem)
@@ -1592,8 +1592,8 @@ the count of bodies of degree two and the planar-rigid contraction follow (MC-79
 `thm:pencil-conditional-realization-main-component` above, `[pending]` until Phase 40's close, at
 MOTIVES. The ledger is now **2 pending / 47 done** (of 49).
 
-- **`thm:pencil-x0-theorem-s` / `Graph.IsX0Graph.exists_additiveCore`, with
-  `thm:pencil-x0-coverage` and `rem:pencil-x0-theta`** — [done (the two nodes' proofs and the
+- **`thm:pencil-lifted-theorem-s` / `Graph.IsX0Graph.exists_additiveCore`, with
+  `thm:pencil-lifted-coverage` and `rem:pencil-lifted-theta`** — [done (the two nodes' proofs and the
   remark, at 40m's B5 and close; round 3 of the post-Phase-40 cleanup cut the comparisons with the
   informal case analysis, and the remark now ends with how the coverage reaches a θ-graph)]
   **(b)** the informal case analysis ((MC-89), step 5) sends
@@ -1602,7 +1602,7 @@ MOTIVES. The ledger is now **2 pending / 47 done** (of 49).
   `1 ≤ def₂(G[W]) < def₂(G)`. **Stable insight:** with the core produced by maximality, the core
   bound (D1) and additivity ((MC-87)), no step of Theorem S's proof uses that `G` is not a
   θ-graph, and the contraction step needs neither inequality; so θ-graphs fall under the covering
-  theorem's other cases and need no step of their own (`rem:pencil-x0-theta` keeps (MC-139)'s
+  theorem's other cases and need no step of their own (`rem:pencil-lifted-theta` keeps (MC-139)'s
   covering as a second one). Pointer: `notes/Phase40m.md`; `notes/Phase40-design.md` §3 COVERAGE
   (D4). Phase 43c's slice B (2026-11-08) restated the theorem as S′, with fewer usable chains, and
   its proof on the Lean's route, every core from `lem:pencil-d-maximal-rigid-core` at `d = 3` or
@@ -1622,8 +1622,8 @@ reduction's induction, belong to the Phase-39 entry `thm:pencil-conditional-real
 above, `[pending]` until Phase 40's close. The ledger is now **2 pending / 48 done** (of 50).
 
 - **`thm:pencil-x0-base-generic`** — [done (40n); retired 2026-11-08 with its pin (Phase 43b slice 1):
-  the case is the lift's, `lem:pencil-d-lift-no-rigid`, whose steps `lem:pencil-x0-planes-separate`
-  and `lem:pencil-x0-conjunct-three` keep their exposited proofs; git keeps the entry's text]
+  the case is the lift's, `lem:pencil-d-lift-no-rigid`, whose steps `lem:pencil-lifted-planes-separate`
+  and `lem:pencil-lifted-conjunct-three` keep their exposited proofs; git keeps the entry's text]
 
 ### `main-component.tex` — Phase 40o (MOTIVES-EARS: the steering and the two ear steps)
 
@@ -1942,7 +1942,7 @@ simplicity), and the two-body pin adds the ambient `[Nonempty α]`. The close's 
 of `sec:pencil-d-generic`, and of the frame of the rest, found no step that fails and no
 formalization aside. It made the chapter's opening state the theorem as proved (it said that such
 a theorem "would strengthen" KT Theorem 5.6, and that the restated objects are those a proof
-"would use"), named the headline `cor:pencil-d-conditioned-pair` at the end of the chapter's
+"would use"), named the headline `cor:pencil-d-claims` at the end of the chapter's
 overview and of the section's, and rewrapped three source lines.
 **Phase 42 as a whole** (42a–42m, the chapter's 99 dep-graph nodes): no node earned an entry. Its
 sources are the project's own (`notes/Strata.md`, the SHORT-CORE, CERT and NONDEG workbooks,
@@ -1959,7 +1959,7 @@ that fails. CLEANUP-42 round 2 (2026-11-05) aligned the chapter to the Lean's ro
 **No new entries — judged at the sub-phase close (2026-11-08).** The source is the project's own:
 the PENCIL-NATURAL recon's N1c (`notes/PencilNatural.md` §3) on Phase 42's chapter. The sub-phase
 added no argument. It read the generic conjunct at `d = 3` off the lift, and the whole theorem off
-`cor:pencil-d-conditioned-pair`, whose nodes keep the expositions judged in the `pencil-d.tex`
+`cor:pencil-d-claims`, whose nodes keep the expositions judged in the `pencil-d.tex`
 sections above, and deleted the route they replace (15 nodes); no node decomposed or rerouted for
 difficulty. Five entries' nodes left, and each entry is now a one-line retirement note, naming
 its successor in every dimension where it has one: the Phase-39 entries `lem:pencil-cut-case`,
@@ -1988,7 +1988,7 @@ the PENCIL-NATURAL recon's N2 and N3 (`notes/PencilNatural.md` §3), N3 confirme
 read. The sub-phase added no argument that a paper compresses. `thm:pencil-reduction` lost its two
 cases that needed a proper rigid subgraph or a vertex of degree two, as its one caller already
 settled both by one argument; `lem:pencil-min-degree-rigid` moved, whole, to the further-results
-appendix. Theorem S′ (`thm:pencil-x0-theorem-s`) counts fewer chains as usable, and its proof finds
+appendix. Theorem S′ (`thm:pencil-lifted-theorem-s`) counts fewer chains as usable, and its proof finds
 every core with lemmas that the chapters already prove in every dimension
 (`lem:pencil-d-maximal-rigid-core`, `lem:pencil-d-chain-core`,
 `lem:pencil-d-core-positive-deficiency`); the 40m entry's insight stands, and the entry says so. The
@@ -1998,10 +1998,10 @@ sub-phase touched were annotated as its slices landed: the Phase-39 entry of `th
 (restated), the 40j entry of `thm:pencil-x0-splitoff` and the 40l entry of
 `lem:deficiency-one-body-chain`'s part (2) (retirement notes), the 40l entry of
 `lem:deficiency-core-bound-d` (repointed: the argument written at the deleted `d = 3` node now lives
-in its proof) and the 40m entry of `thm:pencil-x0-theorem-s` (restated as S′). The close's re-read
+in its proof) and the 40m entry of `thm:pencil-lifted-theorem-s` (restated as S′). The close's re-read
 of the prose the sub-phase wrote (`pencil.tex`'s reduction, the appendix, `main-component.tex`'s
 coverage, `pencil-d.tex`'s deficiency and chains sections, `intro.tex`) found nothing to change; one
-sentence of `rem:pencil-x0-theta` was reworded at the coordinator's word. The account of the proof
+sentence of `rem:pencil-lifted-theta` was reworded at the coordinator's word. The account of the proof
 as a whole is EXPO's (`notes/Phase43-design.md` §2).
 **Result: unchanged, 0 pending / 50 done / 1 closed as superseded** (of 51); seven done entries now
 name retired nodes (two since 2026-10-04, four since 43b, one since this sub-phase), one more a
@@ -2014,17 +2014,17 @@ project's own: the PENCIL-NATURAL recon's road map and intuitions (`notes/Pencil
 re-derived against the chapters at the open, in the form of KT's own road map (KT §1.1,
 pp. 649–650). The sub-phase wrote two pieces of exposition, neither a node that rerouted or
 decomposed: the road map `sec:pencil-roadmap`, which is this account of the proof as a whole
-(the 43b and 43c sections above left it to EXPO), and the unpinned remark `rem:pencil-x0-flatness`,
+(the 43b and 43c sections above left it to EXPO), and the unpinned remark `rem:pencil-lifted-flatness`,
 whose argument (five landed lemmas and one step by hand, `lem:pencil-polynomial-section`'s, the
 doubled triangle counted out) is written in full in its body. Its slice 2 deleted three nodes at
 the PI's word and annotated the one entry naming them, the Phase-39 entry of
 `thm:pencil-conditional-realization-main-component`; the fold of `thm:pencil-x0-generic-attains`
-into `thm:pencil-x0-coverage` named no entry (the 40b section above mentions it as it stood then).
+into `thm:pencil-lifted-coverage` named no entry (the 40b section above mentions it as it stood then).
 The close's end-to-end re-read of the prose slices 1–5 wrote (the road map; `pencil.tex`'s
 introduction, reduction lead and main-component route; `main-component.tex`'s introduction, its
 *Nondegeneracy* lead and the remark; `pencil-d.tex`'s introduction, reduction section and coverage
 lead) checked each road-map claim against the node it cites (the open ears' conditions against
-`def:pencil-x0-reduces`, the coverage's order against its proof, the remark's pair against
+`def:pencil-step-applies`, the coverage's order against its proof, the remark's pair against
 `def:pencil-nondegenerate`'s hubs, its doubled-triangle count) and each cut in
 `sec:pencil-d-reduction` against the argument left (the parallel-edge contraction still proves its
 core rigid in place), and found nothing to change and no formalization aside.

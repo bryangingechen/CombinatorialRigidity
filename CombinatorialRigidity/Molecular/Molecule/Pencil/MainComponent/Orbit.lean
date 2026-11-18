@@ -13,7 +13,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Brid
 
 The steps of the induction on the general configuration at an open ear on `V₁` with one or two
 interior bodies, `a − x 0 − b` or `a − x 0 − x 1 − b`, whose ends `a` and `b` are not adjacent
-(`thm:pencil-x0-open-ear-one`, `thm:pencil-x0-open-ear-two-orbit`, `sec:main-component-orbit`). An
+(`thm:pencil-lifted-open-ear-one`, `thm:pencil-lifted-open-ear-two-orbit`,
+`sec:main-component-orbit`). An
 ear is given as in `MainComponent/Ear.lean`. Both steps assume
 `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`: every partition of `V₁` with `a` and `b` in one part falls at
 least two below the planar deficiency of `G[V₁]`, so `a ≠ b` (`Graph.ne_of_deficiencyMerged_lt`),
@@ -63,11 +64,12 @@ second stage of `sec:main-component-short`.
 
 ## Main results
 
-* `Graph.HasLiftedRank.of_openEar_one`: `thm:pencil-x0-open-ear-one`, if `G` satisfies the standing
+* `Graph.HasLiftedRank.of_openEar_one`: `thm:pencil-lifted-open-ear-one`, if `G` satisfies the
+standing
   hypotheses, with an open ear `a − x 0 − b` on `V₁` whose ends are not adjacent,
   `def₃(G[V₁]) ≤ def₃(G)` and `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`, the general configuration of
   `G` attains when that of `G[V₁]` does.
-* `Graph.HasLiftedRank.of_openEar_two_of_splitOff`: `thm:pencil-x0-open-ear-two-orbit`, the same
+* `Graph.HasLiftedRank.of_openEar_two_of_splitOff`: `thm:pencil-lifted-open-ear-two-orbit`, the same
   with two interior bodies, `a − x 0 − x 1 − b`, under the bound on the merged deficiency alone,
   when the general configurations of `G[V₁]` and of `G₁` attain.
 * `Graph.exists_oneEar_base`: `lem:pencil-one-ear-base`, the base configuration of a one-body ear;
@@ -76,7 +78,7 @@ second stage of `sec:main-component-short`.
   ear leaves `G[V₁]` with the edge `ab` added.
 * `exists_incidence`: `lem:pencil-one-ear-incidence`, an incidence meets two open conditions;
   `exists_dotProduct_eq_zero_ne_zero`, a step of it.
-* `splitOff_ear_two` and `splitOff_ear_two_simple`: steps of `thm:pencil-x0-open-ear-two-orbit`,
+* `splitOff_ear_two` and `splitOff_ear_two_simple`: steps of `thm:pencil-lifted-open-ear-two-orbit`,
   `G₁` has the open ear `a − x 0 − b` on `V₁`, and is simple with non-adjacent ends when `G` is.
 -/
 
@@ -184,7 +186,8 @@ coordinates of `σ`, nonzero somewhere on `L`, and `B` a nonzero polynomial on `
 `z ∈ L` and `q ∈ K²` have `D z · (q, 1) = 0`, `A(z) ≠ 0` and `B(q) ≠ 0`.
 
 Proof. Some `z₀ ∈ L` has `A(z₀) ≠ 0` and `D z₀` nonconstant
-(`MvPolynomial.exists_mem_eval_ne_zero₂`, `lem:pencil-x0-fibre-intersection`), and some `u ∈ L` has
+(`MvPolynomial.exists_mem_eval_ne_zero₂`, `lem:pencil-lifted-fibre-intersection`), and some `u ∈ L`
+has
 `D u` not a multiple of `D z₀`. For `q ∈ K²` and `s ∈ K`, the point `s (D u (q) z₀ − D z₀ (q) u)` of
 `L` and `q` lie on the incidence, and `A` at that point is a polynomial in `(q, s)`. It is nonzero
 at a `q` on the zero line of `D z₀` off that of `D u` (`exists_dotProduct_eq_zero_ne_zero`) and
@@ -564,10 +567,10 @@ theorem _root_.Graph.exists_oneEar_base [Infinite K] [Fintype α] [Finite β] {H
     rw [pencilConfigPoint_liftingRestrict V(G') q' _ hw t]
     fin_cases t <;> simp [pencilConfigPoint, hqV₁ w hw']
 
-/-! ## An open ear with one interior body (`thm:pencil-x0-open-ear-one`) -/
+/-! ## An open ear with one interior body (`thm:pencil-lifted-open-ear-one`) -/
 
 open Classical in
-/-- **An open ear with one interior body** (`thm:pencil-x0-open-ear-one`). Let `G` satisfy the
+/-- **An open ear with one interior body** (`thm:pencil-lifted-open-ear-one`). Let `G` satisfy the
 standing hypotheses, with an open ear `a − x 0 − b` on `V₁` whose ends are not adjacent, and let
 `def₃(G[V₁]) ≤ def₃(G)` and `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`. If the general configuration of
 `G[V₁]` attains, so does that of `G`.
@@ -579,7 +582,7 @@ the ear are independent (`linearIndependent_pointJoin_pair`) and `dim(ρ + Λ) �
 (`card_le_finrank_of_linearIndependent_pointJoin`, `lem:pencil-ear-hinge-span`). The ear rank
 formula then adds at least `5 · 2 + 2 − 6 = 6` to the rank, no less than the growth
 `6 − def₃(G) + def₃(G[V₁])` of the target, and `Graph.hasLiftedRank_of_exists`
-(`lem:pencil-x0-one-witness`) concludes. -/
+(`lem:pencil-lifted-one-witness`) concludes. -/
 theorem _root_.Graph.HasLiftedRank.of_openEar_one [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 1 → α} {a b : α}
     {e : Fin 2 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁)
@@ -660,7 +663,8 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_one [Infinite K] [Finite α] [Fini
 /-! ## Suppressing the second interior body of a two-body ear -/
 
 /-- **Suppressing the second interior body of a two-body ear** (a step of
-`thm:pencil-x0-open-ear-two-orbit`): suppressing `x 1` and relinking `e 1` to `x 0 − b` leaves the
+`thm:pencil-lifted-open-ear-two-orbit`): suppressing `x 1` and relinking `e 1` to `x 0 − b` leaves
+the
 ear `a − x 0 − b` on `V₁`, with the labels `e 0, e 1`. -/
 theorem splitOff_ear_two {G : Graph α β} {V₁ : Set α} {x : Fin 2 → α} {a b : α}
     {e : Fin 3 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
@@ -714,7 +718,8 @@ theorem splitOff_ear_two {G : Graph α β} {V₁ : Set α} {x : Fin 2 → α} {a
     · exact absurd rfl (hfe 1)
 
 /-- **Suppressing the second interior body of a two-body ear keeps the graph simple and the ends not
-adjacent** (a step of `thm:pencil-x0-open-ear-two-orbit`): if `G` is simple and `a` and `b` are not
+adjacent** (a step of `thm:pencil-lifted-open-ear-two-orbit`): if `G` is simple and `a` and `b` are
+not
 adjacent in it, the same holds of `G.splitOff (x 1) (x 0) b (e 1)`. -/
 theorem splitOff_ear_two_simple {G : Graph α β} (hS : G.Simple) {V₁ : Set α} {x : Fin 2 → α}
     {a b : α} {e : Fin 3 → β} (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
@@ -759,11 +764,11 @@ theorem splitOff_ear_two_simple {G : Graph α β} (hS : G.Simple) {V₁ : Set α
     · exact hab h
 
 
-/-! ## Two interior bodies at non-adjacent ends (`thm:pencil-x0-open-ear-two-orbit`) -/
+/-! ## Two interior bodies at non-adjacent ends (`thm:pencil-lifted-open-ear-two-orbit`) -/
 
 open Classical in
 /-- **An open ear with two interior bodies at non-adjacent ends**
-(`thm:pencil-x0-open-ear-two-orbit`). Let `G` satisfy the standing hypotheses, with an open ear
+(`thm:pencil-lifted-open-ear-two-orbit`). Let `G` satisfy the standing hypotheses, with an open ear
 `a − x 0 − x 1 − b` on `V₁` whose ends are not adjacent, let `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`,
 and let `G₁ = G.splitOff (x 1) (x 0) b (e 1)` be `G` with `x 1` suppressed, the freed label `e 1`
 relinked to `x 0 − b`. If the general configurations of `G[V₁]` and of `G₁` attain, so does that of

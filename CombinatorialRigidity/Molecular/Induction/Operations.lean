@@ -854,8 +854,8 @@ lemma removeVertex_le_splitOff {G : Graph α β} {v a b : α} {e₀ : β} (he₀
 
 open Classical in
 /-- **A selector of `G`, relinked at the new edge, records the links of the split-off** (a step of
-`thm:pencil-x0-open-ear-two-orbit`, `thm:pencil-x0-open-ear-three` and
-`thm:pencil-x0-open-ear-four`): if `ends` records the links of
+`thm:pencil-lifted-open-ear-two-orbit`, `thm:pencil-lifted-open-ear-three` and
+`thm:pencil-lifted-open-ear-four`): if `ends` records the links of
 `G` and `e₀` links `u` and `w` in `G.splitOff v u w e₀` (`hl₀`), then `ends` with `e₀` sent to
 `(u, w)` records the links of `G.splitOff v u w e₀`. Its other links are links of `G` that avoid
 `v`. -/

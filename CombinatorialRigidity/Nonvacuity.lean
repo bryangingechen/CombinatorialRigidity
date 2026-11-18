@@ -894,7 +894,7 @@ private theorem k23_deficiency_two : (K₂₃).deficiency 2 = 0 := by
   · exact Graph.deficiency_nonneg _ 2 ⟨Sum.inl 0, by simp⟩
 
 /-- **`K_{2,3}` satisfies the standing hypotheses** (`Graph.SimpleConnectedTwoLeDegree`,
-`def:pencil-x0-standing`): it is simple, connected as a `0`-dof-graph with a body
+`def:pencil-lifted-hypotheses`): it is simple, connected as a `0`-dof-graph with a body
 (`Graph.connected_of_isKDof_zero`), and each body has degree three or two (`k23_degree`). -/
 private theorem k23_simpleConnectedTwoLeDegree : (K₂₃).SimpleConnectedTwoLeDegree where
   simple := ofSimpleGraph_simple _

@@ -10,9 +10,12 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Ear
 /-!
 # Cycles and ears
 
-The steps of the induction on the general configuration at a cycle (`thm:pencil-x0-cycle`) and at an
-open ear with at least five interior bodies (`thm:pencil-x0-open-ear`), and the result at a closed
-ear (`thm:pencil-x0-closed-ear`), which the induction does not use (`sec:main-component-chain`). The
+The steps of the induction on the general configuration at a cycle (`thm:pencil-lifted-cycle`) and
+at an
+open ear with at least five interior bodies (`thm:pencil-lifted-open-ear`), and the result at a
+closed
+ear (`thm:pencil-lifted-closed-ear`), which the induction does not use (`sec:main-component-chain`).
+The
 lemmas on ears that they use are in `MainComponent/Ear.lean`, and an ear is given as there: its
 interior bodies `x : Fin k → α`, the sequence `pathVertex a x b` of its bodies, and its `k + 1`
 edges `e i`, linking consecutive members (`hpath`); `hsep` says that every edge off the path lies
@@ -41,12 +44,13 @@ vertex whose other side is a cycle, with the ear's first edge `e 0`, from `c` to
 
 ## Main results
 
-* `Graph.HasLiftedRank.of_cycle`: `thm:pencil-x0-cycle`, a cycle on `k + 2 ≥ 3` bodies attains, over
+* `Graph.HasLiftedRank.of_cycle`: `thm:pencil-lifted-cycle`, a cycle on `k + 2 ≥ 3` bodies attains,
+over
   every infinite field, with no further hypothesis.
-* `Graph.HasLiftedRank.of_openEar`: `thm:pencil-x0-open-ear`, if `G` satisfies the standing
+* `Graph.HasLiftedRank.of_openEar`: `thm:pencil-lifted-open-ear`, if `G` satisfies the standing
   hypotheses, with an open ear on `V₁` with `k ≥ 5` interior bodies, its ends possibly adjacent, the
   general configuration of `G` attains when that of `G[V₁]` does.
-* `Graph.HasLiftedRank.of_closedEar`: `thm:pencil-x0-closed-ear`, the same for a closed ear with
+* `Graph.HasLiftedRank.of_closedEar`: `thm:pencil-lifted-closed-ear`, the same for a closed ear with
   `k ≥ 2`, by the steps at a cut vertex (`Graph.HasLiftedRank.of_cutVertex`) and at a cycle.
 -/
 
@@ -58,10 +62,10 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {α β : Type*}
 
-/-! ## A cycle (`thm:pencil-x0-cycle`) -/
+/-! ## A cycle (`thm:pencil-lifted-cycle`) -/
 
 /-- **The closed neighbourhoods of the ends of the edge `ab` of a cycle** (a step of
-`thm:pencil-x0-cycle`): on the cycle `a − x 0 − ⋯ − x (k − 1) − b − a`, `k ≥ 1`, the closed
+`thm:pencil-lifted-cycle`): on the cycle `a − x 0 − ⋯ − x (k − 1) − b − a`, `k ≥ 1`, the closed
 neighbourhood of `a` lies in `{a, b, x 0}`, and that of `b` in `{b, a, x (k − 1)}`. -/
 theorem _root_.Graph.closedNbhd_cycle_subset {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α}
     {e : Fin (k + 1) → β} {f : β} (hk : 1 ≤ k) (hinj : Function.Injective x)
@@ -113,7 +117,7 @@ theorem _root_.Graph.closedNbhd_cycle_subset {G : Graph α β} {k : ℕ} {x : Fi
       · exact Or.inr (Or.inl h2)
 
 /-- **A cycle attains, given independent joins at one configuration** (a step of
-`thm:pencil-x0-cycle`): over an infinite field, the cycle `a − x 0 − ⋯ − x (k − 1) − b − a`
+`thm:pencil-lifted-cycle`): over an infinite field, the cycle `a − x 0 − ⋯ − x (k − 1) − b − a`
 (`k ≥ 1`, so `k + 2 ≥ 3` bodies) attains if `min (k + 2) 6` of its links have independent joins at
 one configuration `(q₀, zs)`.
 
@@ -366,7 +370,7 @@ theorem _root_.Graph.HasLiftedRank.of_cycle_of_certificate [Infinite K] [Finite 
     push_cast at this ⊢
     linarith
 
-/-- **A cycle** (`thm:pencil-x0-cycle`): over an infinite field, the cycle
+/-- **A cycle** (`thm:pencil-lifted-cycle`): over an infinite field, the cycle
 `a − x 0 − ⋯ − x (k − 1) − b − a` on `k + 2 ≥ 3` bodies attains, with no further hypothesis; its
 edges are the path edges `e i` and an edge `f` from `a` to `b`.
 
@@ -536,9 +540,10 @@ theorem _root_.Graph.HasLiftedRank.of_cycle [Infinite K] [Finite α] [Finite β]
         · change pointJoin (certPt (lab b)) (certPt (lab a)) = _; rw [lb, la]; rfl
       rw [heq]; exact linearIndependent_pointJoin_certTriangle
 
-/-! ## An open ear with at least five interior bodies (`thm:pencil-x0-open-ear`) -/
+/-! ## An open ear with at least five interior bodies (`thm:pencil-lifted-open-ear`) -/
 
-/-- **An open ear with at least five interior bodies** (`thm:pencil-x0-open-ear`): over an infinite
+/-- **An open ear with at least five interior bodies** (`thm:pencil-lifted-open-ear`): over an
+infinite
 field, let `G` satisfy the standing hypotheses, with `V(G) = V₁ ∪ {x 0, …, x (k − 1)}`, the interior
 bodies distinct and outside `V₁`, and let the path `a − x 0 − ⋯ − x (k − 1) − b` (`a ≠ b` in `V₁`,
 possibly adjacent) have `k + 1 ≥ 6` edges, every other edge lying inside `V₁`. If the general
@@ -700,16 +705,16 @@ theorem _root_.Graph.HasLiftedRank.of_openEar [Infinite K] [Finite α] [Finite �
     push_cast
     linarith
 
-/-! ## A closed ear (`thm:pencil-x0-closed-ear`) -/
+/-! ## A closed ear (`thm:pencil-lifted-closed-ear`) -/
 
-/-- **A closed ear** (`thm:pencil-x0-closed-ear`): over an infinite field, let `G` satisfy the
+/-- **A closed ear** (`thm:pencil-lifted-closed-ear`): over an infinite field, let `G` satisfy the
 standing hypotheses, with a closed ear `c − x 0 − ⋯ − x (k − 1) − c` on `V₁`, `k ≥ 2`. If the
 general configuration of `G[V₁]` attains, then the general configuration of `G` attains. The body
 `c` is a cut vertex whose other side `G[{c} ∪ range x]` is, as `G` has no loop, the cycle
 `x 0 − x 1 − ⋯ − x (k − 1) − c − x 0` closed by `e 0`; so the steps at a cut vertex
 (`Graph.HasLiftedRank.of_cutVertex`) and at a cycle (`Graph.HasLiftedRank.of_cycle`) give it. No
 declaration uses it: the structural coverage reduces a graph with a cut vertex at the cut vertex or
-along a chain of bridges (`lem:pencil-x0-cut-reduces`). -/
+along a chain of bridges (`lem:pencil-lifted-cut-reduces`). -/
 theorem _root_.Graph.HasLiftedRank.of_closedEar [Infinite K] [Finite α] [Finite β] {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {c : α}
       {e : Fin (k + 1) → β}

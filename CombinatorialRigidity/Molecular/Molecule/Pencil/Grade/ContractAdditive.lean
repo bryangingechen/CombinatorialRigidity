@@ -190,7 +190,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_additiveContract [Infinite K] [Finite
     intro X
     simp [hLm, Submodule.mem_iInf]
     rfl
-  -- two open conditions in `ker M(0)^m` (`lem:pencil-x0-fibre-intersection`)
+  -- two open conditions in `ker M(0)^m` (`lem:pencil-lifted-fibre-intersection`)
   set PA : MvPolynomial ((α ⊕ (α × Fin 3)) × Fin m) K :=
     MvPolynomial.rename (fun p : α × Fin m => (Sum.inl p.1, p.2))
       (restrictPoly (Prod.fst ⁻¹' W) RH) with hPAdef
@@ -409,7 +409,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_additiveContract [Infinite K] [Finite
 three members in every closed neighbourhood. The theorem on the dimension of the lifting space gives
 a main picture with `dim L(q) = 3 + def₂(G) = 3 + def_(m+2)(G)`
 (`Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq`), and
-`Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le` (`cor:pencil-d-flat-attains`) applies. -/
+`Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le` (`cor:pencil-d-flat-lifted-rank`) applies. -/
 theorem _root_.Graph.hasLiftedRankGrade_of_deficiency_two_eq [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.Connected) (hSimple : G.Simple)
     (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard)

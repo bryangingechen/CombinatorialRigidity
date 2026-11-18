@@ -1092,7 +1092,8 @@ theorem deficiencyMerged_le_deficiency [Finite α] (G : Graph α β) (n : ℕ) (
   exact ciSup_le fun w => G.partitionDef_le_deficiency n w.1
 
 /-- **A merged deficiency below the deficiency merges two distinct vertices** (a step of
-`lem:pencil-one-ear-base`, `thm:pencil-x0-open-ear-one` and `thm:pencil-x0-open-ear-two-orbit`): if
+`lem:pencil-one-ear-base`, `thm:pencil-lifted-open-ear-one` and
+`thm:pencil-lifted-open-ear-two-orbit`): if
 `def(G̃; u, v) < def(G̃)` then `u ≠ v`, as at `u = v` every labeling puts `u` and `v` in one part,
 so `def(G̃; u, u)` bounds the value of each. -/
 theorem ne_of_deficiencyMerged_lt [Finite α] {G : Graph α β} {n : ℕ} {u v : α}

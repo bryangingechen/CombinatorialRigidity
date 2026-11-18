@@ -33,7 +33,7 @@ other (`sec:pencil-extension`).
 * `HasPencilPanelRealization`: a pencil realization (`def:pencil-panel-realization`).
 * `HasPencilRealization` and `HasDistinctPencilRealization`: a pencil realization at the deficiency
   rank, and one whose points at the two ends of every link are independent
-  (`def:pencil-rank-hypothesis`, `def:pencil-distinct-motive`).
+  (`def:pencil-rank-hypothesis`, `def:pencil-distinct-realization`).
 
 ## Main results
 
@@ -97,7 +97,7 @@ def HasPencilPanelRealization {k : ℕ} (G : Graph α β) (F : BodyHingeFramewor
 realization (`HasPencilPanelRealization`) of `G` at grade `2` whose rigidity rows span a space of
 dimension `screwDim 2 * (|V(G)| - 1) - G.deficiency n`, in `ℤ`. At `n = 3` this is
 `6(|V(G)| - 1) - def(G̃)`, the rank of `thm:theorem-55-6-multigraph`; the realization is at grade
-`2` for every `n` (`fmlnote:pencil-conditioned-pair`). It is the statement that the induction of
+`2` for every `n` (`fmlnote:pencil-claims`). It is the statement that the induction of
 `sec:pencil-reduction` (`Graph.pencil_reduction`) proves. -/
 def HasPencilRealization (K : Type*) [Field K] (n : ℕ) (G : Graph α β) : Prop :=
   ∃ (F : BodyHingeFramework K 2 α β) (normal point : α → Fin 4 → K),
@@ -105,15 +105,16 @@ def HasPencilRealization (K : Type*) [Field K] (n : ℕ) (G : Graph α β) : Pro
     (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ)
       = screwDim 2 * ((V(G).ncard : ℤ) - 1) - G.deficiency n
 
-/-- **An adjacent-distinct pencil realization** (`def:pencil-distinct-motive`): a pencil realization
+/-- **An adjacent-distinct pencil realization** (`def:pencil-distinct-realization`): a pencil
+realization
 at the deficiency rank (`HasPencilRealization`) whose points at the two ends of every link are
 linearly independent, which is the condition of `IsNondegPencilRealization` (`Motive.lean`) on links
 and no other. So a generic pencil realization (`HasNondegPencilRealization`) is adjacent-distinct,
 and an adjacent-distinct one is at the deficiency rank (the remark after
-`def:pencil-distinct-motive`).
+`def:pencil-distinct-realization`).
 
 The condition is not one of `HasPencilPanelRealization`, for the two reasons the chapter gives after
-`def:pencil-generic-motive`. The polarity exchanges the normals and the points
+`def:pencil-nondeg-realization`. The polarity exchanges the normals and the points
 (`lem:pencil-self-dual`). And two bodies joined by two edges have no pencil realization at the
 deficiency rank with independent points: both hinges are then the line through the two points, and
 the rows span at most `screwDim 2 - 1` dimensions (the base case, `lem:pencil-d-base-case`, puts

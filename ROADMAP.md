@@ -1284,7 +1284,7 @@ panel theorem (KT Theorem 5.6) among them. `d = 2` (Jackson–Jordán's pin-coll
 `d = 3` (Phase 40) were formalized; the phase **proved the pencil realization theorem in every
 dimension `d ≥ 3` over every infinite field**, apparently new mathematics (no literature result was
 found), first on paper and then in Lean: `Graph.graded_pencil_claims`
-(`Pencil/Grade/Generic.lean`, `cor:pencil-d-conditioned-pair`) gives every multigraph with a body a
+(`Pencil/Grade/Generic.lean`, `cor:pencil-d-claims`) gives every multigraph with a body a
 pencil realization at the deficiency rank in dimension `d`, an adjacent-distinct one when it is
 simple, and a generic one when it is simple and nondegeneracy-feasible, Phase 40's three conjuncts
 at `d = 3`. By stable code: **PD-RECON** (42a) found most of Phase 40's induction and Phase 39's
@@ -1352,7 +1352,7 @@ step left the `d = 3` coverage. **EXPO** (43d) wrote the road map of the proof i
 §1.1 (`sec:pencil-roadmap`, opening `pencil.tex`: the three parts, KT's Cases I–III and Lemmas
 4.5–4.6 against them, why each split is forced, and the recon's intuitions as corrected) and an
 unpinned remark that a planar-rigid set lies in one plane over a main picture
-(`rem:pencil-x0-flatness`), which says why the generic conjunct leaves the main component; at the
+(`rem:pencil-lifted-flatness`), which says why the generic conjunct leaves the main component; at the
 PI's word it removed the two `d = 3` main-component statements, off every route since LIFT3
 (`X0Dist`, `X0Gen`, `x0Dist`, `x0Gen`, `Pencil/X0.lean`), and folded the duplicate attaining theorem
 into the coverage; the three chapters' introductions point at the road map. Across the phase 121
@@ -1442,7 +1442,8 @@ in general, a shorter proof of one deficiency bound, a node and a Lean proof tha
 lose nothing, three corrections to the chapters); and a read-only inventory of the three
 chapters, node by node, from which the PI scopes RESTRUCTURE. Slices 1a, 1b and 1c (the three
 Lean renames; 1c turned `HasGenericPencilRealization` into `HasNondegPencilRealization` and
-`PencilPair` into `PencilClaims`) have landed. **Next:** 45b's slice 2, the labels.
+`PencilPair` into `PencilClaims`) have landed. Slice 2 (the 54 label renames, by a committed script) has landed. **Next:** 45b's slice 3a,
+the first change the PI agreed at 45a's close.
 Detail → `notes/Phase45b.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)

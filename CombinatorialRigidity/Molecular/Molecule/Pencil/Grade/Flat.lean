@@ -37,7 +37,7 @@ uses it. The corollary that needs `Bridge`, the theorem on the dimension of the 
 * `Graph.finrank_span_rigidityRows_ofNormals_flat_grade`, `_flat_le_grade` and
   `_flat_eq_iff_grade`: `thm:pencil-d-flat-rank`.
 * `Graph.finrank_liftingSpace_eq_three_add_deficiency_iff` and
-  `Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le`: `cor:pencil-d-flat-attains`.
+  `Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le`: `cor:pencil-d-flat-lifted-rank`.
 -/
 
 @[expose] public section
@@ -102,7 +102,7 @@ theorem _root_.Graph.finrank_span_rigidityRows_ofNormals_flat_le_grade [Finite �
 
 /-- **The flat rank is `D(|V(G)| − 1) − def_n(G)` exactly when `dim L(q) = 3 + def_n(G)`**
 (`thm:pencil-d-flat-rank`, its equality case at `n = 2`; at `n = m + 2`, the first equivalence of
-`cor:pencil-d-flat-attains`), for every `n`, from the exact flat rank
+`cor:pencil-d-flat-lifted-rank`), for every `n`, from the exact flat rank
 (`Graph.finrank_span_rigidityRows_ofNormals_flat_grade`). -/
 theorem _root_.Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff_grade [Finite α]
     {G : Graph α β} (hG : G.Connected) {q : α × Fin 2 → K} (hq : G.IsAdmissiblePicture q)
@@ -116,10 +116,11 @@ theorem _root_.Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff_grade [Fini
   rw [Graph.finrank_span_rigidityRows_ofNormals_flat_grade hG hq hends]
   constructor <;> intro h <;> linarith
 
-/-! ## When the flat configuration has the target (`cor:pencil-d-flat-attains`) -/
+/-! ## When the flat configuration has the target (`cor:pencil-d-flat-lifted-rank`) -/
 
 /-- **`dim L(q) = 3 + def_n(G)` exactly when `dim L(q) = 3 + def₂(G)` and `def₂(G) = def_n(G)`**
-(`cor:pencil-d-flat-attains`, its second equivalence, at `n = m + 2`): on a connected graph over an
+(`cor:pencil-d-flat-lifted-rank`, its second equivalence, at `n = m + 2`): on a connected graph over
+an
 admissible picture, for `2 ≤ n`, from `3 + def₂(G) ≤ dim L(q)`
 (`Graph.three_add_deficiency_le_finrank_liftingSpace`) and `def_n(G) ≤ def₂(G)`
 (`Graph.Connected.deficiency_le_deficiency_of_le`). -/
@@ -134,12 +135,13 @@ theorem _root_.Graph.finrank_liftingSpace_eq_three_add_deficiency_iff [Finite α
   exact ⟨fun h => ⟨by linarith, by linarith⟩, fun ⟨h1, h2⟩ => by linarith⟩
 
 /-- **The general configuration attains in dimension `m + 2` when an admissible picture has
-`dim L(q) ≤ 3 + def_(m+2)(G)`** (`cor:pencil-d-flat-attains`, its last claim), on a connected
+`dim L(q) ≤ 3 + def_(m+2)(G)`** (`cor:pencil-d-flat-lifted-rank`, its last claim), on a connected
 graph. The picture is a main picture, as every admissible picture `q'` has
 `dim L(q') ≥ 3 + def₂(G) ≥ 3 + def_(m+2)(G)` (`Graph.three_add_deficiency_le_finrank_liftingSpace`,
 `Graph.Connected.deficiency_le_deficiency_of_le`), and its flat configuration has rank at least
 `D(|V(G)| − 1) − def_(m+2)(G)` (`Graph.finrank_span_rigidityRows_ofNormals_flat_grade`), so
-`Graph.hasLiftedRankGrade_of_exists` (`lem:pencil-d-x0-one-witness`) applies at the zero heights. -/
+`Graph.hasLiftedRankGrade_of_exists` (`lem:pencil-d-lifted-one-witness`) applies at the zero
+heights. -/
 theorem _root_.Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le [Finite α] [Finite β]
     {G : Graph α β} (hG : G.Connected) {q : α × Fin 2 → K} (hq : G.IsAdmissiblePicture q)
     (hL : (Module.finrank K (G.liftingSpace q) : ℤ) ≤ 3 + G.deficiency (m + 2)) :

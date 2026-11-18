@@ -11,7 +11,8 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # One attaining configuration forces the general one, in every dimension
 
-`lem:pencil-d-x0-one-witness` (`blueprint/src/chapter/pencil-d.tex`): if a configuration `(q₀, z₀)`
+`lem:pencil-d-lifted-one-witness` (`blueprint/src/chapter/pencil-d.tex`): if a configuration `(q₀,
+z₀)`
 over a main picture, with `m` heights `z₀ ∈ L(q₀)^m`, has the deficiency rank in dimension `m + 2`
 at least, then the general configuration attains (`Graph.HasLiftedRankGrade`).
 
@@ -31,7 +32,7 @@ namespace CombinatorialRigidity.Molecular
 variable {K : Type*} [Field K] {α β : Type*} {m : ℕ}
 
 /-- **The hinges of a configuration over an admissible picture are nonzero, at every grade** (a
-step of `lem:pencil-d-x0-one-witness`, whose proof names it): the extensor at a link is nonzero
+step of `lem:pencil-d-lifted-one-witness`, whose proof names it): the extensor at a link is nonzero
 exactly when the two endpoint points are independent
 (`PanelHingeFramework.toBodyHinge_supportExtensor_ne_zero_iff`), and adjacent picture points differ
 (`linearIndependent_pencilConfigPointGrade_pair`), as at one height
@@ -58,7 +59,7 @@ theorem map_vecCons_vecCons_snoc {R S : Type*} [CommSemiring R] [CommSemiring S]
   · simp only [Matrix.cons_val_succ, Fin.snoc_castSucc]
 
 /-- **One attaining configuration over a main picture makes the general configuration attain, in
-every dimension** (`lem:pencil-d-x0-one-witness`): let `G` have a body. If a configuration
+every dimension** (`lem:pencil-d-lifted-one-witness`): let `G` have a body. If a configuration
 `(q₀, z₀)` with `q₀` a main picture and `m` heights `z₀ ∈ L(q₀)^m` has row rank (of
 `PanelHingeFramework.ofNormals (k := m + 1)` at `pencilConfigPointGrade q₀ z₀`) at least
 `screwDim (m + 1) * (|V(G)| − 1) − def_{m+2}(G)`, then the general configuration of `G` attains in

@@ -709,7 +709,7 @@ In the next definition, generic names only the property stated, not an
 algebraic independence of coordinates.
 
 \begin{definition}[Generic pencil realization]
-  \label{def:pencil-generic-motive}
+  \label{def:pencil-nondeg-realization}
   \lean{CombinatorialRigidity.Molecular.HasNondegPencilRealization}
   \leanok
   \uses{def:pencil-nondegenerate, def:pencil-rank-hypothesis}
@@ -730,7 +730,7 @@ two independent hinges. At distinct points both hinges are the line
 through the two points, and the rank is $5$.
 
 \begin{definition}[Adjacent-distinct pencil realization]
-  \label{def:pencil-distinct-motive}
+  \label{def:pencil-distinct-realization}
   \lean{CombinatorialRigidity.Molecular.HasDistinctPencilRealization}
   \leanok
   \uses{def:pencil-rank-hypothesis, def:pencil-nondegenerate}
@@ -755,23 +755,23 @@ realizations attains the deficiency rank. So the statement asks for both
 conditions.
 
 \begin{definition}[The conditioned pair]
-  \label{def:pencil-conditioned-pair}
+  \label{def:pencil-claims}
   \lean{CombinatorialRigidity.Molecular.PencilClaims}
   \leanok
-  \uses{def:pencil-nondegenerate, def:pencil-generic-motive,
-        def:pencil-distinct-motive, def:pencil-rank-hypothesis}
+  \uses{def:pencil-nondegenerate, def:pencil-nondeg-realization,
+        def:pencil-distinct-realization, def:pencil-rank-hypothesis}
   A multigraph $G$ satisfies the \emph{conditioned pair} at $d$ when it
   has a pencil realization at the deficiency rank
   (\cref{def:pencil-rank-hypothesis}); when, if it is simple, it has an
-  adjacent-distinct one (\cref{def:pencil-distinct-motive}); and when, if
+  adjacent-distinct one (\cref{def:pencil-distinct-realization}); and when, if
   it is both simple and nondegeneracy-feasible
   (\cref{def:pencil-nondegenerate}), it has a generic one
-  (\cref{def:pencil-generic-motive}).
+  (\cref{def:pencil-nondeg-realization}).
 \end{definition}
 \begin{fmlnote}
-  \label{fmlnote:pencil-conditioned-pair}
+  \label{fmlnote:pencil-claims}
   In the Lean, this definition and \cref{def:pencil-rank-hypothesis},
-  \cref{def:pencil-generic-motive} and \cref{def:pencil-distinct-motive}
+  \cref{def:pencil-nondeg-realization} and \cref{def:pencil-distinct-realization}
   take the dimension $d$ of the deficiency (\cref{def:D-deficiency}, with
   $D = \binom{d+1}{2}$), which the formalization calls $n$, as an
   argument, while their realizations stay at $k = 2$, where the target has
@@ -784,7 +784,7 @@ conditions.
 This subsection sketches the idea of \cref{sec:main-component}. The
 pencil realization theorem (\cref{thm:pencil-realization-theorem}) is
 the case $d = 3$ of the conditioned pair in every dimension
-(\cref{cor:pencil-d-conditioned-pair}). \Cref{sec:pencil-theorem-lifting}
+(\cref{cor:pencil-d-claims}). \Cref{sec:pencil-theorem-lifting}
 sets out the idea below in dimension three, and
 \cref{sec:pencil-theorem-reduction} shows where it enters that proof.
 
@@ -810,11 +810,11 @@ incidence structure whose faces are the closed neighbourhoods of $G$
 
 Over the admissible pictures at which $\dim L(q)$ is least, these
 configurations form a vector bundle. Its closure is the main component
-of the configuration space (\cref{rem:pencil-x0-main-component}). In
+of the configuration space (\cref{rem:pencil-lifted-main-component}). In
 \cref{sec:main-component} we show that, at every simple connected
 multigraph whose bodies all have degree at least two, a general
 configuration of the main component has the deficiency rank
-(\cref{thm:pencil-x0-coverage}). The proof is a strong induction
+(\cref{thm:pencil-lifted-coverage}). The proof is a strong induction
 on the number of bodies. A lifted configuration at the deficiency rank
 is an adjacent-distinct pencil realization, in every dimension
 (\cref{lem:pencil-d-config-realization}). Nondegenerate realizations do

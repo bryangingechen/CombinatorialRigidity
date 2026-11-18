@@ -140,7 +140,7 @@ theorem isZariskiOpen_ne_zero {σ : Type*} {n : ℕ} (f : (σ → K) → Fin n �
   exact (linearIndependent_unique_iff (v := fun _ : (Set.univ : Set Unit) => f s)).symm
 
 /-- **Two nonempty Zariski-open sets meet**, over an infinite field
-(`lem:pencil-x0-fibre-intersection` in the ambient space). -/
+(`lem:pencil-lifted-fibre-intersection` in the ambient space). -/
 theorem IsZariskiOpen.exists_mem_inter [Infinite K] {σ : Type*} {U V : Set (σ → K)}
     (hU : IsZariskiOpen U) (hV : IsZariskiOpen V) {s₁ s₂ : σ → K} (h₁ : s₁ ∈ U) (h₂ : s₂ ∈ V) :
     ∃ s, s ∈ U ∧ s ∈ V := by

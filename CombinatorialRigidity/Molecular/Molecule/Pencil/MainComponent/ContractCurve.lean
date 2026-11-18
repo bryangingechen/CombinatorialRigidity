@@ -12,11 +12,12 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Conf
 # The contraction curve and the rescaled lifting system
 
 The lemmas of `sec:main-component-contract` that the step at an additive core
-(`thm:pencil-x0-contract-additive`, `MainComponent/ContractAdditive.lean`) uses, with the standing
+(`thm:pencil-lifted-contract-additive`, `MainComponent/ContractAdditive.lean`) uses, with the
+standing
 hypotheses at the core and at the contraction, which the structural coverage also uses
 (`sec:main-component-coverage`). The step reads Katoh and Tanigawa's contraction case (KT 2011 §6.2,
 Lemma 6.3) on configurations; the step at a core of planar deficiency zero
-(`cor:pencil-x0-contract-rigid`, `MainComponent/Contract.lean`) is its corollary.
+(`cor:pencil-lifted-contract-rigid`, `MainComponent/Contract.lean`) is its corollary.
 
 Let `r ∈ W`, let `H = G[W]` be the core, and let `G/H = G.rigidContract (G.induce W) r` be the
 contraction of `H` to `r` (`def:rigid-contraction`): it keeps every edge of `G` not inside `W`, with
@@ -313,7 +314,8 @@ theorem _root_.Graph.exists_contractHeight_eq [Fintype α] {G : Graph α β} {W 
     by_cases hwW : w ∈ W <;> simp [contractHeight_apply, hx, hwW, ht]
 
 /-- **At `t ≠ 0` the kernel of `M(t)` is at least `L_G(q(t))`** (the dimension bound of
-`lem:pencil-contract-lifting-kernel`, a step of `thm:pencil-x0-contract-additive`): `L_G(q(t))` lies
+`lem:pencil-contract-lifting-kernel`, a step of `thm:pencil-lifted-contract-additive`): `L_G(q(t))`
+lies
 in the image of `ker M(t)` under `contractHeight` (`Graph.exists_contractHeight_eq`), so
 `dim L_G(q(t)) ≤ dim ker M(t)`. -/
 theorem _root_.Graph.finrank_liftingSpace_le_finrank_ker_contractLiftingMatrix [Fintype α]
@@ -1035,7 +1037,7 @@ theorem _root_.Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero [Fi
 /-! ## The standing hypotheses at the contraction (`lem:pencil-contract-standing`) -/
 
 /-- **`G/H` is simple** (a step of `lem:pencil-contract-standing` and of
-`thm:pencil-x0-contract-additive`): if `G` is simple and no body outside `W` is adjacent to two
+`thm:pencil-lifted-contract-additive`): if `G` is simple and no body outside `W` is adjacent to two
 bodies of `W` (`hatt`), then `G.rigidContract (G.induce W) r` is simple. Otherwise some body outside
 `W` has edges to two distinct bodies of `W` (`Graph.exists_isLink_pair_of_rigidContract_not_simple`,
 from the proof of KT Claim 6.6, at `H = G[W]`), which `hatt` excludes. -/
@@ -1165,7 +1167,7 @@ theorem _root_.Graph.three_le_ncard_closedNbhd_rigidContract_pair [Finite α] {G
     rwa [collapseTo_of_not_mem hvW] at this
 
 /-- **Every closed neighbourhood of `G/H` has at least three members** (a step of
-`lem:pencil-contract-standing` and of `thm:pencil-x0-contract-additive`). At `r`: `G` is
+`lem:pencil-contract-standing` and of `thm:pencil-lifted-contract-additive`). At `r`: `G` is
 2-edge-connected, so at least two edges leave `W`, and their ends outside `W` are distinct, by
 `hatt` and as `G` has no parallel edges; with `r` itself, three members. At a body outside `W`: the
 collapse is injective on its closed neighbourhood in `G` (`hatt`), which has at least three members,
@@ -1276,7 +1278,8 @@ theorem _root_.Graph.simpleConnectedTwoLeDegree_rigidContract_induce [Finite α]
 /-! ## The curve as polynomials in `t` -/
 
 open Classical in
-/-- **The contraction curve as polynomials in `t`** (a step of `thm:pencil-x0-contract-additive`):
+/-- **The contraction curve as polynomials in `t`** (a step of
+`thm:pencil-lifted-contract-additive`):
 its value at `t` is `contractPicture` at `t` (`eval_contractPicturePoly`). -/
 noncomputable def contractPicturePoly (W : Set α) (r : α) (q : α × Fin 2 → K) :
     α × Fin 2 → MvPolynomial Unit K :=
@@ -1294,7 +1297,7 @@ theorem eval_contractPicturePoly (W : Set α) (r : α) (q : α × Fin 2 → K) (
 
 open Classical in
 /-- **The configurations along the curve as polynomials in `t`** (a step of
-`thm:pencil-x0-contract-additive`): the polynomial curve, and the heights `contractHeight` of a
+`thm:pencil-lifted-contract-additive`): the polynomial curve, and the heights `contractHeight` of a
 family `Z` of unknowns of `M(t)` polynomial in `t`. Its value at `t` is the configuration at
 `(q(t), z(t))` (`eval_contractConfigPoly`). -/
 noncomputable def contractConfigPoly (W : Set α) (r : α) (q : α × Fin 2 → K)

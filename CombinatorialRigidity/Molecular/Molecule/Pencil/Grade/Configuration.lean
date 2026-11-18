@@ -23,7 +23,7 @@ link. At the deficiency rank, `G` has an adjacent-distinct pencil realization in
 * `Graph.IsAdmissiblePicture.hasPencilPlaneRealization_ofNormals_pencilConfigPointGrade`: the
   first sentence of the chapter's statement, on `P.toPatchedBodyHinge`, with independence at links.
 * `Graph.HasLiftedRankGrade.hasGradedDistinctPencilRealization`: the attaining form
-  (`lem:pencil-d-x0-attains-distinct`).
+  (`lem:pencil-d-lifted-rank-distinct`).
 * `Graph.IsAdmissiblePicture.hasGradedDistinctPencilRealization`: the existential form at the
   deficiency rank.
 -/
@@ -182,7 +182,7 @@ theorem _root_.Graph.IsAdmissiblePicture.hasGradedDistinctPencilRealization {G :
   exact hrank
 
 /-- **The general configuration attaining gives an adjacent-distinct pencil realization, in every
-dimension** (`lem:pencil-d-x0-attains-distinct`): over an infinite field,
+dimension** (`lem:pencil-d-lifted-rank-distinct`): over an infinite field,
 `Graph.HasLiftedRankGrade K m G` gives `HasGradedDistinctPencilRealization K (m + 1) (m + 2) G`.
 The nonzero picture polynomial `P` has a non-root `q` (`MvPolynomial.exists_eval_ne_zero`), which
 is admissible, with heights `z ∈ L(q)^m` off the zero set of the height polynomial, where the rank

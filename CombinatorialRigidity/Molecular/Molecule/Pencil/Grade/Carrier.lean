@@ -34,7 +34,8 @@ are uncurried, as pictures, normals and the variables of the rank polynomials ar
 * `pencilConfigPointGrade`: the point `(x_w, y_w, z_w, 1) ∈ K^(m+3)` of the configuration `(q, z)`
   with `m` heights.
 * `Graph.liftingSpaceGrade` and `Graph.HasLiftedRankGrade`: the lifting space `L(q)^m` of `m`
-  heights, and the general configuration attaining in dimension `m + 2` (`def:pencil-d-x0-attains`).
+  heights, and the general configuration attaining in dimension `m + 2`
+  (`def:pencil-d-lifted-rank`).
 
 ## Main results
 
@@ -47,7 +48,7 @@ are uncurried, as pictures, normals and the variables of the rank polynomials ar
 * `Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts`: a linear change
   and affine shifts of the heights keep the rank (`lem:pencil-d-rank-scale-shift`).
 * `Graph.hasLiftedRankGrade_one_iff`: at one height, `Graph.HasLiftedRankGrade` is
-  `Graph.HasLiftedRank` (`lem:pencil-d-x0-attains-three`).
+  `Graph.HasLiftedRank` (`lem:pencil-d-lifted-rank-three`).
 -/
 
 @[expose] public section
@@ -344,7 +345,7 @@ theorem _root_.Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add
 
 /-! ## The general configuration attains -/
 
-/-- **The lifting space of `m` heights, `L(q)^m`** (`def:pencil-d-x0-attains`): the heights
+/-- **The lifting space of `m` heights, `L(q)^m`** (`def:pencil-d-lifted-rank`): the heights
 `z : α × Fin m → K` each of whose `m` columns `w ↦ z (w, i)` lies in the lifting space `L(q)` of the
 planar picture `q` (`Graph.liftingSpace`). -/
 def _root_.Graph.liftingSpaceGrade (G : Graph α β) (q : α × Fin 2 → K) (m : ℕ) :
@@ -357,7 +358,7 @@ theorem _root_.Graph.mem_liftingSpaceGrade {G : Graph α β} {q : α × Fin 2 �
   simp [Graph.liftingSpaceGrade, Submodule.mem_iInf]
   rfl
 
-/-- **The general configuration of `G` attains in dimension `m + 2`** (`def:pencil-d-x0-attains`,
+/-- **The general configuration of `G` attains in dimension `m + 2`** (`def:pencil-d-lifted-rank`,
 `m` heights): `Graph.HasLiftedRank` at `m` heights, `m = 1` being space
 (`Graph.hasLiftedRankGrade_one_iff`).
 There are a selector `ends` recording every link of `G` and a nonzero polynomial `P` in the picture
@@ -385,8 +386,8 @@ def _root_.Graph.HasLiftedRankGrade (K : Type*) [Field K] (m : ℕ) (G : Graph �
               (fun p => pencilConfigPointGrade q z p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)
             = screwDim (m + 1) * ((V(G).ncard : ℤ) - 1) - G.deficiency (m + 2)
 
-/-- **Attaining in dimension three** (`lem:pencil-d-x0-attains-three`): with one height,
-`Graph.HasLiftedRankGrade` is `Graph.HasLiftedRank` of `def:pencil-x0-attains`. The heights move
+/-- **Attaining in dimension three** (`lem:pencil-d-lifted-rank-three`): with one height,
+`Graph.HasLiftedRankGrade` is `Graph.HasLiftedRank` of `def:pencil-lifted-rank`. The heights move
 along `α × Fin 1 ≃ α` and the polynomials by `MvPolynomial.rename`. -/
 theorem _root_.Graph.hasLiftedRankGrade_one_iff {G : Graph α β} :
     G.HasLiftedRankGrade K 1 ↔ G.HasLiftedRank K := by

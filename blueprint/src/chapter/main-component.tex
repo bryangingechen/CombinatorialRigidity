@@ -4,7 +4,7 @@
 This section proves, over every infinite field, that at every simple
 connected multigraph of minimum degree at least two the general
 configuration of the main component attains the deficiency rank
-(\cref{thm:pencil-x0-coverage}). This is the proposition of
+(\cref{thm:pencil-lifted-coverage}). This is the proposition of
 \cref{sec:pencil-theorem-lifting}, and
 \cref{sec:pencil-theorem-induction} tells its proof in dimension three,
 some steps argued in full and the others sketched; the reader should
@@ -37,7 +37,7 @@ We fix the following notation and terms.
     $\operatorname{def}_3(G) = \operatorname{def}(\tilde G)$. We call
     $\operatorname{def}_2(G)$ the \emph{planar deficiency} of $G$.
   \item A graph satisfies the standing hypotheses
-    (\cref{def:pencil-x0-standing}) if it is finite, simple and connected,
+    (\cref{def:pencil-lifted-hypotheses}) if it is finite, simple and connected,
     with minimum degree at least two.
   \item The \emph{target} of $G$ is its deficiency rank
     $\operatorname{tgt}(G) = 6(|V(G)| - 1) - \operatorname{def}(\tilde G)$
@@ -55,11 +55,11 @@ We fix the following notation and terms.
     configurations $(q, z)$ with $z \in L(q)$
     (\cref{lem:pencil-condition-linear}). The \emph{main component} is the
     closure of the part of this space over the main pictures
-    (\cref{def:pencil-main-picture}). We never form it
-    (\cref{rem:pencil-x0-main-component}).
+    (\cref{def:pencil-min-lifting-picture}). We never form it
+    (\cref{rem:pencil-lifted-main-component}).
   \item \emph{General} means off the zero set of a nonzero polynomial: in
     the picture coordinates, and over each picture in the heights. The
-    general configuration of $G$ attains (\cref{def:pencil-x0-attains}) if
+    general configuration of $G$ attains (\cref{def:pencil-lifted-rank}) if
     a general configuration $(q, z)$ with $z \in L(q)$ is attaining.
   \item A \emph{flat configuration} is a configuration $(q, 0)$, with all
     heights zero.
@@ -87,7 +87,7 @@ We fix the following notation and terms.
     hypotheses and has fewer bodies than $G$. The \emph{structural
     coverage} is the case analysis by which every graph satisfying the
     standing hypotheses admits a step of the induction at graphs smaller
-    than it (\cref{thm:pencil-x0-coverage}).
+    than it (\cref{thm:pencil-lifted-coverage}).
   \item Let $a - x_1 - \cdots - x_k - b$ be an open ear of $G$ on $V_1$
     (\cref{def:open-ear}), and take a configuration of $G$
     whose hinges on the ear are nonzero. Then $\Lambda$ is the span of the
@@ -112,9 +112,9 @@ We fix the following notation and terms.
 \Cref{sec:main-component-carrier} defines the configurations and proves
 two lemmas used throughout. If one configuration $(q, z)$ with $q$ a main
 picture and $z \in L(q)$ has rank $\operatorname{tgt}(G)$, then the
-general configuration of $G$ attains (\cref{lem:pencil-x0-one-witness}).
+general configuration of $G$ attains (\cref{lem:pencil-lifted-one-witness}).
 Two nonempty Zariski-open subsets of a linear space meet
-(\cref{lem:pencil-x0-fibre-intersection}). \Cref{sec:main-component-flat}
+(\cref{lem:pencil-lifted-fibre-intersection}). \Cref{sec:main-component-flat}
 computes the rank of a flat configuration. \Cref{sec:main-component-jj}
 computes the dimension of the lifting space at a general picture. Over
 the reals, this dimension follows from a theorem of Jackson and
@@ -127,11 +127,11 @@ graphs whose two deficiencies agree (\cref{cor:pencil-jj-flat}).
 
 The general configuration of every graph satisfying the standing
 hypotheses attains. We prove this by strong induction on the number of
-bodies (\cref{thm:pencil-x0-reduction-attains}). Each step assumes that
+bodies (\cref{thm:pencil-step-induction}). Each step assumes that
 the general configuration attains at none, one or two graphs with fewer
 bodies, and proves it at $G$. Every step ends with
-\cref{lem:pencil-x0-one-witness}. Most steps also use
-\cref{lem:pencil-x0-fibre-intersection} to find the heights of the one
+\cref{lem:pencil-lifted-one-witness}. Most steps also use
+\cref{lem:pencil-lifted-fibre-intersection} to find the heights of the one
 configuration they need. \Cref{sec:main-component-cut} describes the
 scheme that the steps share, and proves the steps at a cut vertex and
 along a chain of bridges. The four subsections after it prove the other
@@ -149,13 +149,13 @@ steps:
 \end{itemize}
 \Cref{sec:main-component-sparse} proves the estimates on partitions that
 the structural coverage uses. \Cref{sec:main-component-coverage} gives the
-coverage, which completes the induction (\cref{thm:pencil-x0-coverage}).
+coverage, which completes the induction (\cref{thm:pencil-lifted-coverage}).
 
 \Cref{sec:main-component-statements} proves lemmas on nondegenerate
 realizations, for the generic conjunct in every dimension
 (\cref{thm:pencil-d-generic}). The general
 configuration need not be nondegenerate, as at $K_{2,3}$
-(\cref{lem:pencil-x0-two-hubs-obstruction}), so that conjunct is proved
+(\cref{lem:pencil-lifted-two-hubs-obstruction}), so that conjunct is proved
 in \cref{sec:pencil-d} by an induction of its own.
 
 \subsection{Planar pictures, the lifting space, and the main component}
@@ -163,9 +163,9 @@ in \cref{sec:pencil-d} by an induction of its own.
 
 This subsection introduces the configurations of the induction, and
 proves the lemma that each step of the induction uses
-(\cref{lem:pencil-x0-one-witness}). Throughout, $K$ is an infinite field
+(\cref{lem:pencil-lifted-one-witness}). Throughout, $K$ is an infinite field
 and $G$ satisfies the standing hypotheses
-(\cref{def:pencil-x0-standing}): it is finite, simple and connected, with
+(\cref{def:pencil-lifted-hypotheses}): it is finite, simple and connected, with
 minimum degree at least two. In a simple graph a body has as many
 distinct neighbours as its degree, so every closed neighbourhood of $G$
 has at least three members.
@@ -221,18 +221,18 @@ $z \in L(q)$, a scene of $S_G$, gives a pencil realization
 (\cref{lem:pencil-config-distinct-realization}). The general
 configuration of $G$ attains when, at a general picture and a general
 height in $L(q)$, this realization has the deficiency rank
-(\cref{def:pencil-x0-attains}). The main pictures are the admissible
+(\cref{def:pencil-lifted-rank}). The main pictures are the admissible
 pictures at which $\dim L(q)$ is least. If one configuration over a main
 picture has the deficiency rank, then the general configuration attains
-(\cref{lem:pencil-x0-one-witness}). We extend its height to heights
+(\cref{lem:pencil-lifted-one-witness}). We extend its height to heights
 $Z(q) \in L(q)$ at general pictures $q$, polynomial in $q$, and use that
 the rank is lower semicontinuous. The configurations over the main
 pictures form a vector bundle, whose closure is the main component of the
-configuration space (\cref{rem:pencil-x0-main-component}). Most steps of
+configuration space (\cref{rem:pencil-lifted-main-component}). Most steps of
 the induction also need one point of a linear space, such as $L(q)$, off
 the zero sets of two polynomials that are each nonzero somewhere on it.
 Such a point exists, as two nonempty Zariski-open subsets of a linear
-space meet (\cref{lem:pencil-x0-fibre-intersection}).
+space meet (\cref{lem:pencil-lifted-fibre-intersection}).
 
 \begin{definition}[Admissible planar picture]
   \label{def:pencil-admissible-picture}
@@ -378,7 +378,7 @@ coordinates of $n_v$ are polynomials in those of $q$ and $z$.
 \end{proof}
 
 \begin{definition}[The general configuration attains]
-  \label{def:pencil-x0-attains}
+  \label{def:pencil-lifted-rank}
   \lean{Graph.HasLiftedRank}
   \leanok
   \uses{def:pencil-configuration, def:panel-hinge-framework,
@@ -428,13 +428,13 @@ definition then holds vacuously.
         CombinatorialRigidity.Molecular.pencilConfigFramework,
         Graph.IsAdmissiblePicture.pencilConfigFramework_supportExtensor_ne_zero}
   \leanok
-  \uses{def:pencil-x0-attains, def:body-hinge-framework, def:extensor,
+  \uses{def:pencil-lifted-rank, def:body-hinge-framework, def:extensor,
         lem:polarity-join, lem:screw-map-rows}
   Let $p = (q, z)$ be a configuration of $G$, and let $F_p$ be the
   body-hinge framework on $G$ (\cref{def:body-hinge-framework}) whose
   hinge at each edge $uv$ is the line $p_u \vee p_v$
   (\cref{def:extensor}). Then the rigidity matrix of $F_p$ has the rank
-  of $p$ (\cref{def:pencil-x0-attains}). If $q$ is admissible, every
+  of $p$ (\cref{def:pencil-lifted-rank}). If $q$ is admissible, every
   hinge of $F_p$ is nonzero.
 \end{lemma}
 \begin{proof}
@@ -497,7 +497,7 @@ definition then holds vacuously.
 
 The next lemma proves the equivalence on which the lifting space rests.
 It also gives the plane of each body explicitly, in the form that
-\cref{lem:pencil-x0-conjunct-three} uses.
+\cref{lem:pencil-lifted-conjunct-three} uses.
 
 \begin{lemma}[Coplanarity is linear in the heights]
   \label{lem:pencil-condition-linear}
@@ -579,10 +579,10 @@ shrinks a core along the contraction curve
   \lean{Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts}
   \leanok
   \uses{def:pencil-lifting-space, lem:screw-map-rows,
-        def:pencil-x0-attains}
+        def:pencil-lifted-rank}
   Let $q$ be a picture of $G$, $z$ a height, $t \in K$ nonzero and
   $a \in \mathrm{Aff}(q)$. Then the configurations $(q, z)$ and
-  $(q, tz + a)$ have the same rank (\cref{def:pencil-x0-attains}).
+  $(q, tz + a)$ have the same rank (\cref{def:pencil-lifted-rank}).
 \end{lemma}
 \begin{proof}
   \leanok
@@ -676,13 +676,13 @@ parameter $t$ (\cref{def:pencil-contract-lifting-system}).
   $\ker M(s)$. And $X(s_0) = x_0$, as $S(s_0) = 1$.
 \end{proof}
 
-The proof of \cref{lem:pencil-x0-one-witness} extends a height in
+The proof of \cref{lem:pencil-lifted-one-witness} extends a height in
 $L(q_0)$, for a picture $q_0$, to heights at a general picture. For this
 it needs $\dim L(q) \ge \dim L(q_0)$ at a general picture $q$, which
 holds when $\dim L(q_0)$ is least.
 
 \begin{definition}[Main pictures]
-  \label{def:pencil-main-picture}
+  \label{def:pencil-min-lifting-picture}
   \lean{Graph.IsMinLiftingPicture}
   \leanok
   \uses{def:pencil-lifting-space}
@@ -701,7 +701,7 @@ form a space of dimension $\dim L(q)$
 (\cref{def:pencil-lifting-system}).
 
 \begin{remark}[The geometry of the main component]
-  \label{rem:pencil-x0-main-component}
+  \label{rem:pencil-lifted-main-component}
   Over the set $U$ of main pictures, $\dim L(q)$ is constant, equal to
   $\ell_0$. Moreover $L(q)$ is the projection to the heights of the
   solutions of a linear system whose coefficients are polynomials in $q$
@@ -713,23 +713,23 @@ form a space of dimension $\dim L(q)$
   form $X_0$ itself. In our statements, ``general'' means off the zero
   set of a nonzero polynomial in the picture coordinates and, over each
   picture, off the zero set of a nonzero polynomial in the heights
-  (\cref{def:pencil-x0-attains}). In place of the irreducibility of
+  (\cref{def:pencil-lifted-rank}). In place of the irreducibility of
   $X_0$ we use that of the space of pictures and of each fibre $L(q)$
-  (\cref{lem:pencil-x0-fibre-intersection}).
+  (\cref{lem:pencil-lifted-fibre-intersection}).
 \end{remark}
 
 \begin{lemma}[One attaining configuration forces the general one]
-  \label{lem:pencil-x0-one-witness}
+  \label{lem:pencil-lifted-one-witness}
   \lean{Graph.hasLiftedRank_of_exists}
   \leanok
-  \uses{def:pencil-main-picture, def:pencil-x0-attains,
+  \uses{def:pencil-min-lifting-picture, def:pencil-lifted-rank,
         def:panel-support-extensor, lem:rank-polynomial-of-le-finrank,
         lem:relative-deficiency-rank-bound}
   Let $G$ have at least one body, let $q_0$ be a main picture of $G$
-  (\cref{def:pencil-main-picture}) and $z_0 \in L(q_0)$, and suppose the
+  (\cref{def:pencil-min-lifting-picture}) and $z_0 \in L(q_0)$, and suppose the
   configuration $(q_0, z_0)$ has rank at least
   $6(|V(G)| - 1) - \operatorname{def}(\tilde G)$
-  (\cref{def:pencil-x0-attains}). Then the general configuration of $G$
+  (\cref{def:pencil-lifted-rank}). Then the general configuration of $G$
   attains.
 \end{lemma}
 \begin{proof}
@@ -794,11 +794,11 @@ of $G$ at $q$ (\cref{def:pencil-lifting-system}), and the heights of
 its solutions form $L(q)$.
 
 \begin{lemma}[The main pictures are nonempty and Zariski-open]
-  \label{lem:pencil-x0-main-picture-open}
+  \label{lem:pencil-lifted-main-picture-open}
   \lean{Graph.exists_isMinLiftingPicture, Graph.IsMinLiftingPicture.exists_mvPolynomial,
         Graph.exists_mvPolynomial_isMinLiftingPicture}
   \leanok
-  \uses{def:pencil-main-picture}
+  \uses{def:pencil-min-lifting-picture}
   There is a nonzero polynomial $P$ in the picture coordinates such that
   every picture $q$ with $P(q) \neq 0$ is a main picture. In particular
   the set $U$ of main pictures is nonempty and Zariski-open.
@@ -827,7 +827,7 @@ its solutions form $L(q)$.
   first paragraph, $\dim L(q_0) = \ell_0$, gives the claim.
 \end{proof}
 \begin{fmlnote}
-  \label{fmlnote:pencil-x0-main-picture-open}
+  \label{fmlnote:pencil-lifted-main-picture-open}
   In place of the standing hypotheses on $G$, the formal statements
   assume the two consequences the construction uses: $G$ has no loops,
   and every closed neighbourhood has at least three members. The third
@@ -838,7 +838,7 @@ its solutions form $L(q)$.
 \end{fmlnote}
 
 \begin{lemma}[Two open conditions on a fibre meet]
-  \label{lem:pencil-x0-fibre-intersection}
+  \label{lem:pencil-lifted-fibre-intersection}
   \lean{MvPolynomial.exists_mem_eval_ne_zero₂}
   \leanok
   Let $K$ be infinite and let $L$ be a linear subspace of $K^\sigma$
@@ -861,30 +861,30 @@ The next theorem states the main results of this subsection together.
 Later subsections cite the lemmas themselves.
 
 \begin{theorem}[The main component]
-  \label{thm:pencil-x0-main-component}
+  \label{thm:pencil-lifted-main-component}
   \lean{Graph.exists_mvPolynomial_isMinLiftingPicture,
         MvPolynomial.exists_mem_eval_ne_zero₂,
         Graph.hasLiftedRank_of_exists}
   \leanok
-  \uses{def:pencil-main-picture, def:pencil-x0-attains,
-        lem:pencil-x0-main-picture-open,
-        lem:pencil-x0-fibre-intersection, lem:pencil-x0-one-witness}
+  \uses{def:pencil-min-lifting-picture, def:pencil-lifted-rank,
+        lem:pencil-lifted-main-picture-open,
+        lem:pencil-lifted-fibre-intersection, lem:pencil-lifted-one-witness}
   Let $K$ be infinite, and let $G$ have at least one body, no loops, and
   at least three members in every closed neighbourhood. Then the main
-  pictures of $G$ (\cref{def:pencil-main-picture}) contain the non-roots
+  pictures of $G$ (\cref{def:pencil-min-lifting-picture}) contain the non-roots
   of a nonzero polynomial in the picture coordinates. Over any picture
   $q$, two polynomials in the heights that are each nonzero somewhere on
   $L(q)$ are nonzero together somewhere on $L(q)$. Moreover, if a single
   configuration $(q, z)$ with $q$ a main picture and $z \in L(q)$ has
   rank at least $6(|V(G)| - 1) - \operatorname{def}(\tilde G)$, then the
-  general configuration of $G$ attains (\cref{def:pencil-x0-attains}).
+  general configuration of $G$ attains (\cref{def:pencil-lifted-rank}).
 \end{theorem}
 \begin{proof}
   \leanok
-  The first claim is \cref{lem:pencil-x0-main-picture-open}. The second
-  is \cref{lem:pencil-x0-fibre-intersection}, applied to the linear
+  The first claim is \cref{lem:pencil-lifted-main-picture-open}. The second
+  is \cref{lem:pencil-lifted-fibre-intersection}, applied to the linear
   subspace $L(q)$ of the heights. The third is
-  \cref{lem:pencil-x0-one-witness}.
+  \cref{lem:pencil-lifted-one-witness}.
 \end{proof}
 
 \begin{fmlnote}
@@ -1055,8 +1055,8 @@ $\operatorname{def}_3(G) \le \operatorname{def}_2(G)$
 (\cref{lem:deficiency-antitone}), the flat
 configuration has the deficiency rank
 $6(|V(G)| - 1) - \operatorname{def}_3(G)$ only if the two deficiencies
-agree. When it has, it is a witness for \cref{lem:pencil-x0-one-witness}
-(\cref{cor:pencil-flat-attains}). The last corollary is the case
+agree. When it has, it is a witness for \cref{lem:pencil-lifted-one-witness}
+(\cref{cor:pencil-flat-lifted-rank}). The last corollary is the case
 $\dim L(q) = 3$.
 
 \begin{definition}[The lifting planes]
@@ -1224,10 +1224,10 @@ partition that attains it~\cite[Lemma~4.1]{jacksonJordan2006pin}.
         Graph.finrank_span_rigidityRows_ofNormals_flat_le,
         Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff}
   \leanok
-  \uses{def:pencil-x0-attains, def:pencil-lifting-space, def:D-deficiency}
+  \uses{def:pencil-lifted-rank, def:pencil-lifting-space, def:D-deficiency}
   Let $G$ be connected and let $q$ be admissible. Then the rank
   $\operatorname{rank} R(q, 0)$ of the flat configuration
-  (\cref{def:pencil-x0-attains}) is exactly
+  (\cref{def:pencil-lifted-rank}) is exactly
   $6|V(G)| - 3 - \dim L(q)$. Hence
   $\operatorname{rank} R(q, 0) \le 6(|V(G)| - 1) - \operatorname{def}_2(G)$,
   with equality if and only if $\dim L(q) = 3 + \operatorname{def}_2(G)$.
@@ -1257,11 +1257,11 @@ partition that attains it~\cite[Lemma~4.1]{jacksonJordan2006pin}.
 \end{proof}
 
 \begin{corollary}[When the flat configuration has the deficiency rank]
-  \label{cor:pencil-flat-attains}
+  \label{cor:pencil-flat-lifted-rank}
   \lean{Graph.finrank_liftingSpace_eq_three_add_deficiency_three_iff,
         Graph.hasLiftedRank_of_finrank_liftingSpace_le}
   \leanok
-  \uses{thm:pencil-flat-rank, def:pencil-x0-attains}
+  \uses{thm:pencil-flat-rank, def:pencil-lifted-rank}
   Let $G$ be connected and let $q$ be admissible. The flat configuration
   $(q, 0)$ has rank $6(|V(G)| - 1) - \operatorname{def}_3(G)$ if and only
   if $\dim L(q) = 3 + \operatorname{def}_3(G)$, and this holds if and
@@ -1273,7 +1273,7 @@ partition that attains it~\cite[Lemma~4.1]{jacksonJordan2006pin}.
 \begin{proof}
   \leanok
   \uses{lem:pencil-lifting-space-deficiency, lem:deficiency-antitone,
-        lem:pencil-x0-one-witness, def:pencil-main-picture}
+        lem:pencil-lifted-one-witness, def:pencil-min-lifting-picture}
   The first equivalence is the exact rank of \cref{thm:pencil-flat-rank}.
   By \cref{lem:pencil-lifting-space-deficiency} and
   \cref{lem:deficiency-antitone}, every admissible picture $q'$ has
@@ -1285,18 +1285,18 @@ partition that attains it~\cite[Lemma~4.1]{jacksonJordan2006pin}.
 
   Now suppose that $\dim L(q) \le 3 + \operatorname{def}_3(G)$. Then
   $\dim L(q') \ge \dim L(q)$ at every admissible picture $q'$, so $q$ is
-  a main picture (\cref{def:pencil-main-picture}). By the exact rank, the
+  a main picture (\cref{def:pencil-min-lifting-picture}). By the exact rank, the
   flat configuration $(q, 0)$ has rank at least
   $6(|V(G)| - 1) - \operatorname{def}_3(G)$, and its height $0$ lies in
-  $L(q)$. So it is a witness for \cref{lem:pencil-x0-one-witness}, and
+  $L(q)$. So it is a witness for \cref{lem:pencil-lifted-one-witness}, and
   the general configuration of $G$ attains.
 \end{proof}
 
 \begin{corollary}[The general configuration when the lifting space has dimension three]
-  \label{cor:pencil-flat-x0}
+  \label{cor:pencil-flat-lifted}
   \lean{Graph.hasLiftedRank_of_finrank_liftingSpace_eq_three}
   \leanok
-  \uses{cor:pencil-flat-attains, lem:pencil-lifting-space-affine}
+  \uses{cor:pencil-flat-lifted-rank, lem:pencil-lifting-space-affine}
   Let $G$ be connected, and suppose that $\dim L(q) = 3$ at some
   admissible picture $q$, so that $\ell_0 = 3$
   (\cref{lem:pencil-lifting-space-affine}). Then
@@ -1312,7 +1312,7 @@ partition that attains it~\cite[Lemma~4.1]{jacksonJordan2006pin}.
   and $\operatorname{def}_3(G) \le \operatorname{def}_2(G)$
   (\cref{lem:deficiency-antitone}), so both vanish. Then
   $\dim L(q) = 3 + \operatorname{def}_3(G)$, and
-  \cref{cor:pencil-flat-attains} applies.
+  \cref{cor:pencil-flat-lifted-rank} applies.
 \end{proof}
 
 \subsection{The dimension of the lifting space}
@@ -1471,7 +1471,7 @@ $\dim L(q) \le 3 + \operatorname{def}_2(G)$.
         Graph.isMinLiftingPicture_embedEdges_iff}
   \leanok
   \uses{def:pencil-embed-edges, def:pencil-lifting-space,
-        def:pencil-admissible-picture, def:pencil-main-picture}
+        def:pencil-admissible-picture, def:pencil-min-lifting-picture}
   Let $G'$ be $G$ with its edges relabelled injectively into a larger set
   of labels (\cref{def:pencil-embed-edges}). Then $G'$ has the lifting
   spaces $L(q)$ and the admissible and main pictures of $G$.
@@ -1496,7 +1496,7 @@ $\dim L(q) \le 3 + \operatorname{def}_2(G)$.
         Graph.IsMinLiftingPicture.finrank_liftingSpace_eq,
         Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq}
   \leanok
-  \uses{def:pencil-lifting-space, def:pencil-main-picture,
+  \uses{def:pencil-lifting-space, def:pencil-min-lifting-picture,
         def:D-deficiency}
   Let $K$ be infinite and let $G$ be simple, with at least one body and
   at least three members in every closed neighbourhood. There is a
@@ -1509,10 +1509,10 @@ $\dim L(q) \le 3 + \operatorname{def}_2(G)$.
 \begin{proof}
   \leanok
   \uses{lem:pencil-jj-chart, lem:embed-edges-simple-deficiency,
-        lem:pencil-jj-embed-edges, lem:pencil-x0-main-picture-open,
+        lem:pencil-jj-embed-edges, lem:pencil-lifted-main-picture-open,
         lem:pencil-lifting-planes-motions, lem:pencil-lifting-space-deficiency}
   Let $P$ be the product of two nonzero polynomials. The non-roots of the
-  first are main pictures (\cref{lem:pencil-x0-main-picture-open}). The
+  first are main pictures (\cref{lem:pencil-lifted-main-picture-open}). The
   second is the polynomial of \cref{lem:pencil-jj-chart}, which needs two
   bodies. Here $G$ has at least three, since a closed neighbourhood of a
   body lies in $V(G)$
@@ -1527,7 +1527,7 @@ $\dim L(q) \le 3 + \operatorname{def}_2(G)$.
   $\dim L(q) \le 3 + \operatorname{def}_2(G)$. The reverse inequality is
   \cref{lem:pencil-lifting-space-deficiency}. As $q$ is a main picture,
   $\ell_0 = \dim L(q) = 3 + \operatorname{def}_2(G)$
-  (\cref{def:pencil-main-picture}).
+  (\cref{def:pencil-min-lifting-picture}).
 \end{proof}
 
 \begin{remark}[A second derivation over the reals, by Whiteley's count]
@@ -1566,19 +1566,19 @@ $\dim L(q) \le 3 + \operatorname{def}_2(G)$.
   \label{cor:pencil-jj-flat}
   \lean{Graph.hasLiftedRank_of_deficiency_two_eq_three}
   \leanok
-  \uses{def:pencil-x0-attains, def:D-deficiency}
+  \uses{def:pencil-lifted-rank, def:D-deficiency}
   Let $K$ be infinite and let $G$ be connected and simple, with at least
   three members in every closed neighbourhood. If
   $\operatorname{def}_2(G) = \operatorname{def}_3(G)$, then the general
-  configuration of $G$ attains (\cref{def:pencil-x0-attains}).
+  configuration of $G$ attains (\cref{def:pencil-lifted-rank}).
 \end{corollary}
 \begin{proof}
   \leanok
-  \uses{thm:pencil-jj-equality, cor:pencil-flat-attains}
+  \uses{thm:pencil-jj-equality, cor:pencil-flat-lifted-rank}
   By \cref{thm:pencil-jj-equality}, some main picture $q$ has
   $\dim L(q) = 3 + \operatorname{def}_2(G) = 3 + \operatorname{def}_3(G)$.
   So the general configuration of $G$ attains
-  (\cref{cor:pencil-flat-attains}).
+  (\cref{cor:pencil-flat-lifted-rank}).
 \end{proof}
 
 \subsection{Cut vertices and bridges}
@@ -1587,7 +1587,7 @@ $\dim L(q) \le 3 + \operatorname{def}_2(G)$.
 This subsection and the five after it prove the steps of the induction,
 other than the case of equal deficiencies (\cref{cor:pencil-jj-flat}).
 In each step we show that the general configuration of a graph $G$
-satisfying the standing hypotheses (\cref{def:pencil-x0-standing})
+satisfying the standing hypotheses (\cref{def:pencil-lifted-hypotheses})
 attains, assuming the same of one or two smaller graphs (of none, for a
 cycle). This subsection proves the first two steps: at a cut vertex, and
 along a chain of bridges, a path of bridges whose interior bodies have
@@ -1603,16 +1603,16 @@ $D = 6$), and call it the \emph{target} of $G$. We end every step in the
 same way. We exhibit one configuration of $G$ over a main picture of
 $G$, with its heights in the lifting space, whose rank is at least
 $\operatorname{tgt}(G)$. Then the general configuration of $G$ attains
-(\cref{lem:pencil-x0-one-witness}). At a cut vertex and along a chain of
+(\cref{lem:pencil-lifted-one-witness}). At a cut vertex and along a chain of
 bridges we find this configuration $(q, z)$ in three parts.
 \begin{enumerate}
   \item \emph{The picture.} As $K$ is infinite, a product of nonzero
     polynomials has a non-root. So we can take $q$ off the zero sets of
     finitely many nonzero polynomials in the picture coordinates. One is
-    the polynomial of \cref{lem:pencil-x0-main-picture-open} for $G$, so
+    the polynomial of \cref{lem:pencil-lifted-main-picture-open} for $G$, so
     that $q$ is a main picture of $G$. The others are the polynomials of
     the attainment at the smaller graphs $G'$
-    (\cref{def:pencil-x0-attains}). Then for each $G'$, the heights in
+    (\cref{def:pencil-lifted-rank}). Then for each $G'$, the heights in
     $L_{G'}(q)$ at which $G'$ has its target contain a nonempty
     Zariski-open subset of $L_{G'}(q)$.
   \item \emph{The height.} Here each smaller graph $G'$ is a subgraph of
@@ -1622,7 +1622,7 @@ bridges we find this configuration $(q, z)$ in three parts.
     \cref{lem:pencil-rank-congr}). If the restriction maps $L_G(q)$ onto
     $L_{G'}(q)$, the heights $z \in L_G(q)$ at which $G'$ has its target
     therefore contain a nonempty Zariski-open subset of $L_G(q)$. Two
-    such subsets meet (\cref{lem:pencil-x0-fibre-intersection}).
+    such subsets meet (\cref{lem:pencil-lifted-fibre-intersection}).
   \item \emph{The count.} A rank-addition lemma bounds the rank of
     $(q, z)$ below through the ranks of the smaller graphs. A deficiency
     count shows that this bound is at least $\operatorname{tgt}(G)$.
@@ -1635,7 +1635,7 @@ $L_G(q)$. One of them may ask that the hinges of an ear be independent.
 Some steps also move some bodies, with their heights, through a
 polynomial family of configurations of $G$, and we take a general member
 of the family. In one step no two open conditions need to meet: the
-cycle (\cref{thm:pencil-x0-cycle}).
+cycle (\cref{thm:pencil-lifted-cycle}).
 
 At a cut vertex and along a chain of bridges, the restriction maps
 $L_G(q)$ onto the lifting spaces of the two sides, at every picture $q$.
@@ -1654,7 +1654,7 @@ We first record the hypotheses of the steps, and the two facts that let
 us read the rank of a subgraph at a height of $G$.
 
 \begin{definition}[The standing hypotheses]
-  \label{def:pencil-x0-standing}
+  \label{def:pencil-lifted-hypotheses}
   \lean{Graph.SimpleConnectedTwoLeDegree, Graph.three_le_ncard_closedNbhd,
     Graph.SimpleConnectedTwoLeDegree.three_le_ncard_closedNbhd}
   \leanok
@@ -1735,12 +1735,12 @@ us read the rank of a subgraph at a height of $G$.
 \end{proof}
 
 \begin{theorem}[A cut vertex]
-  \label{thm:pencil-x0-cut}
+  \label{thm:pencil-lifted-cut}
   \lean{Graph.HasLiftedRank.of_cutVertex}
   \leanok
-  \uses{def:pencil-x0-attains, def:pencil-x0-standing}
+  \uses{def:pencil-lifted-rank, def:pencil-lifted-hypotheses}
   Let $K$ be infinite and let $G$ satisfy the standing hypotheses
-  (\cref{def:pencil-x0-standing}), with $V(G) = V_1 \cup V_2$,
+  (\cref{def:pencil-lifted-hypotheses}), with $V(G) = V_1 \cup V_2$,
   $V_1 \cap V_2 = \{v\}$ and every edge of $G$ inside $V_1$ or inside
   $V_2$. If the general configurations of $G[V_1]$ and $G[V_2]$ attain,
   then the general configuration of $G$ attains.
@@ -1749,12 +1749,12 @@ us read the rank of a subgraph at a height of $G$.
   \leanok
   \uses{lem:pencil-cut-fibre, lem:block-rank-cut-vertex,
         lem:deficiency-cut-vertex, lem:pencil-lifting-restrict,
-        lem:pencil-rank-congr, lem:pencil-x0-fibre-intersection,
-        lem:pencil-x0-main-picture-open, lem:pencil-x0-one-witness}
+        lem:pencil-rank-congr, lem:pencil-lifted-fibre-intersection,
+        lem:pencil-lifted-main-picture-open, lem:pencil-lifted-one-witness}
   We follow the three parts above. Take a picture $q$ off the zero sets
   of the polynomials of the attainment at $G[V_1]$ and at $G[V_2]$, and
   of the main-picture polynomial of $G$
-  (\cref{lem:pencil-x0-main-picture-open}). For $i = 1, 2$ some
+  (\cref{lem:pencil-lifted-main-picture-open}). For $i = 1, 2$ some
   polynomial $R_i$ in the heights is nonzero somewhere on
   $L_{G[V_i]}(q)$, and $G[V_i]$ has its target at every height of
   $L_{G[V_i]}(q)$ off the zero set of $R_i$. Read at the restriction to
@@ -1762,7 +1762,7 @@ us read the rank of a subgraph at a height of $G$.
   (\cref{lem:pencil-lifting-restrict}). It is nonzero somewhere on
   $L_G(q)$, since the restriction is onto (\cref{lem:pencil-cut-fibre}).
   So some $z \in L_G(q)$ makes both nonzero
-  (\cref{lem:pencil-x0-fibre-intersection}).
+  (\cref{lem:pencil-lifted-fibre-intersection}).
 
   At $(q, z)$ the rank of each side is its target
   (\cref{lem:pencil-rank-congr}), and the rank of $G$ is their sum
@@ -1772,7 +1772,7 @@ us read the rank of a subgraph at a height of $G$.
     \operatorname{tgt}(G[V_1]) + \operatorname{tgt}(G[V_2]) \;=\;
     \operatorname{tgt}(G).
   \]
-  Hence \cref{lem:pencil-x0-one-witness} applies.
+  Hence \cref{lem:pencil-lifted-one-witness} applies.
 \end{proof}
 
 \begin{lemma}[The heights along a chain of bridges]
@@ -1811,11 +1811,11 @@ us read the rank of a subgraph at a height of $G$.
 \end{fmlnote}
 
 \begin{theorem}[A chain of bridges]
-  \label{thm:pencil-x0-bridge}
+  \label{thm:pencil-lifted-bridge}
   \lean{Graph.HasLiftedRank.of_bridgePath,
     Graph.deficiency_induce_union_range_of_bridgePath}
   \leanok
-  \uses{def:pencil-x0-attains, def:pencil-x0-standing}
+  \uses{def:pencil-lifted-rank, def:pencil-lifted-hypotheses}
   Let $K$ be infinite and let $G$ satisfy the standing hypotheses. Let
   $V(G)$ be the disjoint union of $V_1$, $V_2$ and path bodies
   $x_1, \dots, x_k$ ($k \ge 0$), with a path $a - x_1 - \cdots - x_k - b$
@@ -1827,9 +1827,9 @@ us read the rank of a subgraph at a height of $G$.
   \leanok
   \uses{lem:pencil-bridge-fibre, lem:block-rank-cut, lem:cut-edge-decomposition,
         lem:pencil-lifting-restrict, lem:pencil-rank-congr,
-        lem:pencil-x0-fibre-intersection, lem:pencil-x0-main-picture-open,
-        lem:pencil-x0-one-witness}
-  We find $q$ and $z$ as in the proof of \cref{thm:pencil-x0-cut}, with
+        lem:pencil-lifted-fibre-intersection, lem:pencil-lifted-main-picture-open,
+        lem:pencil-lifted-one-witness}
+  We find $q$ and $z$ as in the proof of \cref{thm:pencil-lifted-cut}, with
   \cref{lem:pencil-bridge-fibre} for the restrictions. For $G[V_2]$ we
   apply it from $b$, along the reversed path. We count the ranks and the
   deficiencies directly, rather than apply the step one bridge at a
@@ -1853,7 +1853,7 @@ us read the rank of a subgraph at a height of $G$.
     \operatorname{tgt}(G[V_2]) + 5(k + 1).
   \]
   The rank at $(q, z)$ is at least this, so
-  \cref{lem:pencil-x0-one-witness} applies.
+  \cref{lem:pencil-lifted-one-witness} applies.
 \end{proof}
 
 \subsection{Contraction at an additive core}
@@ -1887,7 +1887,7 @@ general configuration attains by the case of equal deficiencies. Such a
 core is additive, as contracting it does not change the planar
 deficiency. At such a core the step therefore assumes only that the
 general configuration of $G/H$ attains
-(\cref{cor:pencil-x0-contract-rigid}). The structural coverage contracts
+(\cref{cor:pencil-lifted-contract-rigid}). The structural coverage contracts
 both kinds of core (\cref{sec:main-component-coverage}).
 
 We follow the scheme of \cref{sec:main-component-cut}. The picture is
@@ -1914,7 +1914,7 @@ the shrinking. So its rows between bodies of the core do not depend on
 $t$. At $t = 0$ every body of $W$ has the point $(q_r, 0)$ of $r$, so on
 the edges outside the core the configuration of a solution of $M(0)$ is
 a configuration of $G/H$. In the panel-hinge framework whose normals are
-the points (the proof of \cref{lem:pencil-x0-one-witness}), every panel
+the points (the proof of \cref{lem:pencil-lifted-one-witness}), every panel
 of the core is then the panel of $r$. Katoh and Tanigawa make the same
 choice in the proof of KT Claim~6.4~\cite[p.~675]{katohTanigawa2011}.
 There the choice shows that every realization of the contracted graph is
@@ -1948,7 +1948,7 @@ It holds at a solution of $M(0)$ whose heights agree off $W$ with an
 attaining height of $G/H$ (\cref{lem:pencil-contract-limit}). So two
 open conditions meet in one linear space, as in the scheme, but in
 $\ker M(0)$ rather than in $L_G(q)$
-(\cref{lem:pencil-x0-fibre-intersection}).
+(\cref{lem:pencil-lifted-fibre-intersection}).
 
 Last, we read the rank of the core along the curve over the fixed
 picture $q$. At $t \neq 0$ the configuration of $H$ along the curve is
@@ -1968,7 +1968,7 @@ at $d = 2$.
   \label{lem:pencil-contract-standing-rigid}
   \lean{Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero}
   \leanok
-  \uses{def:pencil-x0-standing, def:D-deficiency}
+  \uses{def:pencil-lifted-hypotheses, def:D-deficiency}
   Let $G$ be simple and $W \subseteq V(G)$ with $|W| \ge 2$, and suppose
   $G[W]$ has deficiency zero at some $d \ge 1$
   (\cref{def:D-deficiency}). Then $G[W]$ satisfies the standing
@@ -1985,7 +1985,7 @@ at $d = 2$.
   \label{lem:pencil-contract-standing}
   \lean{Graph.simpleConnectedTwoLeDegree_rigidContract_induce}
   \leanok
-  \uses{def:pencil-x0-standing, def:cut-edges-2ec, def:rigid-contraction}
+  \uses{def:pencil-lifted-hypotheses, def:cut-edges-2ec, def:rigid-contraction}
   Let $G$ satisfy the standing hypotheses and be $2$-edge-connected. Let
   $W \subsetneq V(G)$ with $|W| \ge 2$, such that no body outside $W$ is
   adjacent to two bodies of $W$, and let $G/H$ be the contraction of
@@ -2184,7 +2184,7 @@ of the rank, so the step works over every infinite field.
   \label{lem:pencil-contract-magnified-rank}
   \lean{Graph.finrank_span_rigidityRows_induce_contractHeight_eq}
   \leanok
-  \uses{def:pencil-contract-lifting-system, def:pencil-x0-attains}
+  \uses{def:pencil-contract-lifting-system, def:pencil-lifted-rank}
   Let $r \in W$ and $H = G[W]$, let $q$ be a picture and $t \in K$
   nonzero, and let $(z, h)$ be any vector of unknowns of the rescaled
   lifting system. Then the rank of $H$ at the configuration
@@ -2206,10 +2206,10 @@ of the rank, so the step works over every infinite field.
 \end{proof}
 
 \begin{theorem}[Contraction at an additive core]
-  \label{thm:pencil-x0-contract-additive}
+  \label{thm:pencil-lifted-contract-additive}
   \lean{Graph.HasLiftedRank.of_additiveContract}
   \leanok
-  \uses{def:pencil-x0-attains, def:pencil-x0-standing, def:cut-edges-2ec,
+  \uses{def:pencil-lifted-rank, def:pencil-lifted-hypotheses, def:cut-edges-2ec,
         def:rigid-contraction, def:D-deficiency}
   Let $K$ be infinite and let $G$ satisfy the standing hypotheses and be
   $2$-edge-connected. Let $W \subsetneq V(G)$ with $|W| \ge 2$ and
@@ -2224,13 +2224,13 @@ of the rank, so the step works over every infinite field.
   \leanok
   \uses{lem:pencil-contract-standing-rigid, lem:pencil-contract-standing,
         lem:pencil-contraction-deficiency, thm:pencil-jj-equality,
-        lem:pencil-x0-main-picture-open, lem:pencil-rank-scale-shift,
-        lem:pencil-x0-one-witness, lem:pencil-polynomial-section,
+        lem:pencil-lifted-main-picture-open, lem:pencil-rank-scale-shift,
+        lem:pencil-lifted-one-witness, lem:pencil-polynomial-section,
         lem:pencil-lifting-space-deficiency,
         lem:pencil-contract-lifting-kernel,
         lem:pencil-contract-kernel-bound, lem:pencil-contract-limit,
         lem:pencil-contract-degenerate-rank,
-        lem:pencil-x0-fibre-intersection,
+        lem:pencil-lifted-fibre-intersection,
         lem:pencil-contract-magnified-rank, lem:pencil-rank-congr,
         lem:block-rank-contract, lem:reduction-measure,
         lem:pencil-lifting-restrict, lem:pencil-contract-additive-kernel}
@@ -2245,7 +2245,7 @@ of the rank, so the step works over every infinite field.
   (\cref{thm:pencil-jj-equality}). Take a picture $q$ off
   the zero sets of five nonzero polynomials: those of the attainment and
   of the equality at $H$ and at $G/H$, and the main-picture polynomial of
-  $G$ (\cref{lem:pencil-x0-main-picture-open}). Then $q$ is admissible for
+  $G$ (\cref{lem:pencil-lifted-main-picture-open}). Then $q$ is admissible for
   $H$ and for $G/H$, and both have attaining heights over $q$. Also
   $\dim L_H(q) = 3 + \operatorname{def}_2(H)$ and
   $\dim L_{G/H}(q) = 3 + \operatorname{def}_2(G/H)$. Subtracting the
@@ -2289,7 +2289,7 @@ of the rank, so the step works over every infinite field.
   (\cref{lem:pencil-contract-limit}), as the configuration of that
   solution at $t = 0$ is the collapsed placement of $(q, z')$. So some
   $x_0 \in \ker M(0)$ makes both polynomials nonzero
-  (\cref{lem:pencil-x0-fibre-intersection}).
+  (\cref{lem:pencil-lifted-fibre-intersection}).
 
   \emph{The curve.} Apply \cref{lem:pencil-polynomial-section} to $M(t)$,
   at $t = 0$ and $x_0$. It
@@ -2316,7 +2316,7 @@ of the rank, so the step works over every infinite field.
   $6(|W| - 1) + \operatorname{tgt}(G/H) = \operatorname{tgt}(G)$, since
   $|V(G/H)| = |V(G)| - |W| + 1$ (\cref{lem:reduction-measure}) and $G/H$
   has the deficiency of $G$. So
-  \cref{lem:pencil-x0-one-witness} applies.
+  \cref{lem:pencil-lifted-one-witness} applies.
 \end{proof}
 \begin{fmlnote}
   The formalization proves the step of the kernel at the end of the
@@ -2326,10 +2326,10 @@ of the rank, so the step works over every infinite field.
 \end{fmlnote}
 
 \begin{corollary}[Contraction at a core of planar deficiency zero]
-  \label{cor:pencil-x0-contract-rigid}
+  \label{cor:pencil-lifted-contract-rigid}
   \lean{Graph.HasLiftedRank.of_rigidContract}
   \leanok
-  \uses{def:pencil-x0-attains, def:pencil-x0-standing, def:cut-edges-2ec,
+  \uses{def:pencil-lifted-rank, def:pencil-lifted-hypotheses, def:cut-edges-2ec,
         def:rigid-contraction, def:D-deficiency}
   Let $K$ be infinite and let $G$ satisfy the standing hypotheses and be
   $2$-edge-connected. Let $W \subsetneq V(G)$ with $|W| \ge 2$ and
@@ -2340,7 +2340,7 @@ of the rank, so the step works over every infinite field.
 \end{corollary}
 \begin{proof}
   \leanok
-  \uses{thm:pencil-x0-contract-additive, lem:pencil-contract-standing-rigid,
+  \uses{thm:pencil-lifted-contract-additive, lem:pencil-contract-standing-rigid,
         lem:deficiency-antitone, cor:pencil-jj-flat,
         lem:pencil-contraction-deficiency}
   The core $H$ satisfies the standing hypotheses
@@ -2352,7 +2352,7 @@ of the rank, so the step works over every infinite field.
   zero does not change the planar deficiency
   (\cref{lem:pencil-contraction-deficiency}, at $d = 2$). So
   $\operatorname{def}_2(H) + \operatorname{def}_2(G/H) =
-  \operatorname{def}_2(G)$, and \cref{thm:pencil-x0-contract-additive}
+  \operatorname{def}_2(G)$, and \cref{thm:pencil-lifted-contract-additive}
   applies.
 \end{proof}
 
@@ -2383,7 +2383,7 @@ conditions with its two ends equal to one body $c \in V_1$.
 The rank along an open ear has an exact formula. Let $p$ be a
 configuration of $G$ whose hinges on the ear are nonzero. Write
 $R(H, p)$ for the rigidity matrix of a subgraph $H$ of $G$ with the
-hinges of $p$ (\cref{def:pencil-x0-attains}). Let $\Lambda$ be the span
+hinges of $p$ (\cref{def:pencil-lifted-rank}). Let $\Lambda$ be the span
 of the hinges of the ear. Let $\rho$ be the space of relative screws of
 $a$ and $b$ in $G[V_1]$: the differences $S(b) - S(a)$ over the
 infinitesimal motions $S$ of $G[V_1]$ with these hinges
@@ -2444,7 +2444,7 @@ No two open conditions need to meet. A closed ear makes its end a cut
 vertex whose other side is a cycle. So the closed ear follows from the
 cut-vertex step and the cycle. The induction does not use it: the
 structural coverage reduces every graph with a cut vertex at a cut vertex
-or along a chain of bridges (\cref{lem:pencil-x0-cut-reduces}).
+or along a chain of bridges (\cref{lem:pencil-lifted-cut-reduces}).
 
 We begin with the heights.
 
@@ -2591,13 +2591,13 @@ the coordinates of a join.
   \lean{CombinatorialRigidity.Molecular.span_supportExtensor_eq_top_of_linearIndependent,
     CombinatorialRigidity.Molecular.card_le_finrank_of_linearIndependent_pointJoin}
   \leanok
-  \uses{def:pencil-x0-attains, def:panel-support-extensor,
+  \uses{def:pencil-lifted-rank, def:panel-support-extensor,
     lem:pencil-join-flat}
   Let $p$ be the points of a configuration of $G$, and let
   $g_1, \dots, g_m$ be edges of $G$, with ends $u_i, w_i$, whose joins
   $p_{u_i} \vee p_{w_i}$ are linearly independent. Then the hinges at
   $g_1, \dots, g_m$ of the panel-hinge framework defining the rank of
-  $p$ (\cref{def:pencil-x0-attains}) span a space of dimension at least
+  $p$ (\cref{def:pencil-lifted-rank}) span a space of dimension at least
   $m$. In particular, if $m = 6$, the hinges at any set of edges
   containing $g_1, \dots, g_6$ span the whole screw space.
 \end{lemma}
@@ -2613,10 +2613,10 @@ the coordinates of a join.
 \end{proof}
 
 \begin{theorem}[A cycle]
-  \label{thm:pencil-x0-cycle}
+  \label{thm:pencil-lifted-cycle}
   \lean{Graph.HasLiftedRank.of_cycle}
   \leanok
-  \uses{def:pencil-x0-attains}
+  \uses{def:pencil-lifted-rank}
   Let $K$ be infinite and let $G$ be a cycle on $m \ge 3$ bodies:
   $V(G) = \{a, x_1, \dots, x_k, b\}$ with these bodies distinct and
   $k = m - 2$, and the edges of $G$ are those of the path
@@ -2629,7 +2629,7 @@ the coordinates of a join.
         lem:pencil-chain-span-certificates, lem:pencil-ear-hinge-span,
         lem:block-rank-ear, lem:block-rank-path, lem:relative-screws-path,
         def:D-deficiency, lem:pencil-lifting-restrict,
-        lem:pencil-x0-main-picture-open, lem:pencil-x0-one-witness}
+        lem:pencil-lifted-main-picture-open, lem:pencil-lifted-one-witness}
   \emph{The configuration.} Every closed neighbourhood of $G$ has three
   members, so at an admissible picture $q$ every height lies in $L_G(q)$
   (\cref{lem:pencil-three-points}). Put the bodies at the points of
@@ -2644,7 +2644,7 @@ the coordinates of a join.
   \cref{lem:pencil-join-independence-open} gives for these $\min(m, 6)$
   joins at the heights $z$. Take a picture $q$ off the zero sets of $P$
   and of the main-picture polynomial of $G$
-  (\cref{lem:pencil-x0-main-picture-open}). Then $q$ is a main picture of
+  (\cref{lem:pencil-lifted-main-picture-open}). Then $q$ is a main picture of
   $G$, and the joins are independent at $(q, z)$.
 
   \emph{The count.} The cycle is the edge $ab$ with the open ear
@@ -2660,17 +2660,17 @@ the coordinates of a join.
   (\cref{def:D-deficiency}), so
   $\operatorname{def}(\tilde G) \ge \max(0, m - 6)$. Hence
   $\operatorname{tgt}(G) \le \min(6m - 6, 5m) \le 5m - 6 + \lambda$, and
-  by \cref{lem:pencil-x0-one-witness} the general configuration of $G$
+  by \cref{lem:pencil-lifted-one-witness} the general configuration of $G$
   attains.
 \end{proof}
 
 \begin{theorem}[An open ear with at least five interior bodies]
-  \label{thm:pencil-x0-open-ear}
+  \label{thm:pencil-lifted-open-ear}
   \lean{Graph.HasLiftedRank.of_openEar}
   \leanok
-  \uses{def:pencil-x0-attains, def:pencil-x0-standing}
+  \uses{def:pencil-lifted-rank, def:pencil-lifted-hypotheses}
   Let $K$ be infinite and let $G$ satisfy the standing hypotheses
-  (\cref{def:pencil-x0-standing}), with an open ear
+  (\cref{def:pencil-lifted-hypotheses}), with an open ear
   $a - x_1 - \cdots - x_k - b$ on $V_1$ with $k \ge 5$, whose ends $a$
   and $b$ may be adjacent. If the general configuration of $G[V_1]$
   attains, then the general configuration of $G$ attains.
@@ -2680,8 +2680,8 @@ the coordinates of a join.
   \uses{lem:pencil-ear-fibre, lem:pencil-join-independence-open,
         lem:pencil-chain-span-certificates, lem:pencil-ear-hinge-span,
         lem:block-rank-ear, lem:deficiency-ear, lem:pencil-lifting-restrict,
-        lem:pencil-rank-congr, lem:pencil-x0-fibre-intersection,
-        lem:pencil-x0-main-picture-open, lem:pencil-x0-one-witness}
+        lem:pencil-rank-congr, lem:pencil-lifted-fibre-intersection,
+        lem:pencil-lifted-main-picture-open, lem:pencil-lifted-one-witness}
   \emph{The hexagon.} Let $q^*$ put every body of $V_1$ at $(1, 0)$, the
   bodies $x_1, x_2, x_3$ at $(0, -1)$, $(0, 0)$, $(-1, 0)$, the bodies
   $x_4, \dots, x_{k-1}$ at $(0, 0)$ and $x_k$ at $(-1, -1)$. Let $z^*$ be
@@ -2696,7 +2696,7 @@ the coordinates of a join.
 
   \emph{The picture and the height.} Take a picture $q$ off the zero sets
   of $P$, of the polynomial of the attainment at $G[V_1]$, and of the
-  main-picture polynomial of $G$ (\cref{lem:pencil-x0-main-picture-open}).
+  main-picture polynomial of $G$ (\cref{lem:pencil-lifted-main-picture-open}).
   The height $z^*$ vanishes on $V_1$ and at $x_1$ and $x_k$. So it lies
   in $L_G(q)$ (\cref{lem:pencil-ear-fibre}(1)), and the six joins are
   independent at $(q, z^*)$. The restriction maps $L_G(q)$ onto
@@ -2705,7 +2705,7 @@ the coordinates of a join.
   Zariski-open subset (\cref{lem:pencil-lifting-restrict}). So do the
   heights at which the six joins stay independent, as $z^*$ is one of
   them (\cref{lem:pencil-join-independence-open}, in the heights). The two
-  subsets meet (\cref{lem:pencil-x0-fibre-intersection}); let $z$ be a
+  subsets meet (\cref{lem:pencil-lifted-fibre-intersection}); let $z$ be a
   height in both.
 
   \emph{The count.} At $(q, z)$ the rank of $G[V_1]$ is its target
@@ -2715,15 +2715,15 @@ the coordinates of a join.
   $q$, so the rank of $G$ exceeds that of $G[V_1]$ by $5(k + 1)$
   (\cref{lem:block-rank-ear}). The target grows by at most $5(k + 1)$, as
   in the opening of this subsection (\cref{lem:deficiency-ear}). So by
-  \cref{lem:pencil-x0-one-witness} the general configuration of $G$
+  \cref{lem:pencil-lifted-one-witness} the general configuration of $G$
   attains.
 \end{proof}
 
 \begin{theorem}[A closed ear]
-  \label{thm:pencil-x0-closed-ear}
+  \label{thm:pencil-lifted-closed-ear}
   \lean{Graph.HasLiftedRank.of_closedEar}
   \leanok
-  \uses{def:pencil-x0-attains, def:pencil-x0-standing}
+  \uses{def:pencil-lifted-rank, def:pencil-lifted-hypotheses}
   Let $K$ be infinite and let $G$ satisfy the standing hypotheses, with a
   closed ear $c - x_1 - \cdots - x_k - c$ on $V_1$ with $k \ge 2$. If the
   general configuration of $G[V_1]$ attains, then the general
@@ -2731,25 +2731,25 @@ the coordinates of a join.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:pencil-x0-cut, thm:pencil-x0-cycle}
+  \uses{thm:pencil-lifted-cut, thm:pencil-lifted-cycle}
   The body $c$ is a cut vertex: the sides $V_1$ and
   $V_2 = \{c, x_1, \dots, x_k\}$ meet in $c$, and every edge of $G$ lies
   inside one of them. As $G$ has no loop, $G[V_2]$ is the cycle
   $c - x_1 - \cdots - x_k - c$ on $k + 1 \ge 3$ bodies. It attains by
-  \cref{thm:pencil-x0-cycle}, with the edge $x_1 c$ in the role of $ab$.
+  \cref{thm:pencil-lifted-cycle}, with the edge $x_1 c$ in the role of $ab$.
   So the general configuration of $G$ attains by
-  \cref{thm:pencil-x0-cut}.
+  \cref{thm:pencil-lifted-cut}.
 \end{proof}
 
 \begin{remark}[Graphs built from a cycle by ears]
-  \label{rem:pencil-x0-ear-class}
+  \label{rem:pencil-lifted-ear-class}
   By induction on the number of ears, the three theorems above show that
   the general configuration attains at every graph built from a cycle by
   adding, one at a time, closed ears with at least two interior bodies
   and open ears with at least five. Each graph along the way satisfies
   the standing hypotheses, and removing its last ear leaves the subgraph
   induced on the other bodies. The statement is not formalized
-  separately: it is a special case of \cref{thm:pencil-x0-coverage}.
+  separately: it is a special case of \cref{thm:pencil-lifted-coverage}.
 \end{remark}
 
 \subsection{Open ears with three or four interior bodies}
@@ -3025,7 +3025,7 @@ $x_2$ put back at $y + t u$.
 The ear data below parametrize the second stage of the configuration.
 They serve the steps with three and four interior bodies, and the step
 with two interior bodies at non-adjacent ends
-(\cref{thm:pencil-x0-open-ear-two-orbit}). In the steps with three and
+(\cref{thm:pencil-lifted-open-ear-two-orbit}). In the steps with three and
 four interior bodies, the same ear data also give configurations of
 $G''$, whose ear has the same first and last interior bodies.
 
@@ -3093,7 +3093,7 @@ condition on the ear data.
   \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_le_finrank_ofNormals_bind,
     CombinatorialRigidity.Molecular.exists_mvPolynomial_le_finrank_sup_span_pointJoin}
   \leanok
-  \uses{def:pencil-configuration, def:pencil-x0-attains}
+  \uses{def:pencil-configuration, def:pencil-lifted-rank}
   Let the points of a configuration be polynomial in a parameter $s$. If, at one parameter,
   every hinge of a graph $H$ is nonzero and the rank of $H$ is at least $r$, there is a
   polynomial in $s$, nonzero there, such that the rank of $H$ is at least $r$ wherever it does
@@ -3113,10 +3113,10 @@ condition on the ear data.
 \end{proof}
 
 \begin{theorem}[An open ear with four interior bodies]
-  \label{thm:pencil-x0-open-ear-four}
+  \label{thm:pencil-lifted-open-ear-four}
   \lean{Graph.HasLiftedRank.of_openEar_four}
   \leanok
-  \uses{def:pencil-x0-attains, def:pencil-x0-standing,
+  \uses{def:pencil-lifted-rank, def:pencil-lifted-hypotheses,
         def:graph-operations}
   Let $K$ be infinite and let $G$ satisfy the standing hypotheses, with
   an open ear $a - x_1 - x_2 - x_3 - x_4 - b$ on $V_1$ whose ends $a$ and
@@ -3131,8 +3131,8 @@ condition on the ear data.
   \uses{lem:block-rank-ear, lem:pencil-config-point-join-rank,
         lem:pencil-ear-fibre, lem:pencil-lifting-restrict,
         lem:pencil-rank-congr, lem:pencil-picture-local,
-        lem:pencil-x0-fibre-intersection,
-        lem:pencil-x0-main-picture-open, lem:pencil-x0-one-witness,
+        lem:pencil-lifted-fibre-intersection,
+        lem:pencil-lifted-main-picture-open, lem:pencil-lifted-one-witness,
         def:pencil-ear-data, lem:pencil-ear-data, lem:pencil-ear-data-picture,
         lem:pencil-ear-data-open, lem:pencil-insertion, lem:pencil-tetrahedron,
         lem:splitoff-deficiency-reuse, lem:deficiency-ear,
@@ -3142,20 +3142,20 @@ condition on the ear data.
   choose the configuration in the two stages of the opening of this
   subsection. The second stage takes a general ear datum twice: once for
   $G''$, and once for $G$ after $x_2$ is put back. The stages and the
-  count are the same in the proof of \cref{thm:pencil-x0-open-ear-three}
+  count are the same in the proof of \cref{thm:pencil-lifted-open-ear-three}
   (\texttt{Graph.HasLiftedRank.of\_openEar\_splitOff}). Only the third
   condition on the ear data, and its use in putting $x_2$ back, are
   specific to four interior bodies.
 
   \emph{The first stage: base data.} Take a picture $q^*$ off the zero
   sets of the main-picture polynomial of $G$
-  (\cref{lem:pencil-x0-main-picture-open}) and of the polynomials of the
+  (\cref{lem:pencil-lifted-main-picture-open}) and of the polynomials of the
   attainment at $G[V_1]$ and at $G''$. In $L_{G''}(q^*)$ the heights at
   which $G''$ has its target contain a nonempty Zariski-open subset. So
   do the heights whose restriction to $V_1$ gives $G[V_1]$ its target
   (\cref{lem:pencil-ear-fibre}(2) for the ear of $G''$,
   \cref{lem:pencil-lifting-restrict}). The two subsets meet
-  (\cref{lem:pencil-x0-fibre-intersection}); let $z^*$ be a height in
+  (\cref{lem:pencil-lifted-fibre-intersection}); let $z^*$ be a height in
   both. The base data (\cref{def:pencil-ear-data}) are the restriction
   $(q_1, z_1)$ of $(q^*, z^*)$ to $V_1$, and the affine functions $h_a$
   and $h_b$ with which $z^*$ agrees on the closed neighbourhoods of $a$
@@ -3229,15 +3229,15 @@ condition on the ear data.
   (\cref{lem:deficiency-ear}). So
   $\min(\dim W + 1, 6) \ge 5 + f - \operatorname{def}(\tilde G)$, which
   is $(\star)$ at $k = 4$. By \cref{lem:block-rank-ear} and
-  \cref{lem:pencil-x0-one-witness} the general configuration of $G$
+  \cref{lem:pencil-lifted-one-witness} the general configuration of $G$
   attains.
 \end{proof}
 
 \begin{theorem}[An open ear with three interior bodies]
-  \label{thm:pencil-x0-open-ear-three}
+  \label{thm:pencil-lifted-open-ear-three}
   \lean{Graph.HasLiftedRank.of_openEar_three}
   \leanok
-  \uses{def:pencil-x0-attains, def:pencil-x0-standing,
+  \uses{def:pencil-lifted-rank, def:pencil-lifted-hypotheses,
         def:graph-operations}
   Let $K$ be infinite and let $G$ satisfy the standing hypotheses, with
   an open ear $a - x_1 - x_2 - x_3 - b$ on $V_1$ whose ends $a$ and $b$
@@ -3252,13 +3252,13 @@ condition on the ear data.
   \uses{lem:block-rank-ear, lem:pencil-config-point-join-rank,
         lem:pencil-ear-fibre, lem:pencil-lifting-restrict,
         lem:pencil-rank-congr, lem:pencil-picture-local,
-        lem:pencil-x0-fibre-intersection,
-        lem:pencil-x0-main-picture-open, lem:pencil-x0-one-witness,
+        lem:pencil-lifted-fibre-intersection,
+        lem:pencil-lifted-main-picture-open, lem:pencil-lifted-one-witness,
         def:pencil-ear-data, lem:pencil-ear-data, lem:pencil-ear-data-picture,
         lem:pencil-ear-data-open, lem:pencil-insertion, lem:pencil-two-stars,
         lem:pencil-bilinear, lem:pencil-plane-lines,
         lem:splitoff-deficiency-reuse, lem:deficiency-ear}
-  We follow the proof of \cref{thm:pencil-x0-open-ear-four}
+  We follow the proof of \cref{thm:pencil-lifted-open-ear-four}
   (\texttt{Graph.HasLiftedRank.of\_openEar\_splitOff}), with the open ear
   $a - x_1 - x_3 - b$ of $G''$. Write
   $f = \operatorname{def}(\tilde G[V_1])$. The first stage gives the base
@@ -3315,7 +3315,7 @@ condition on the ear data.
   (\texttt{eq\_top\_of\_star\_sup\_star\_le}).
 
   \emph{Putting $x_2$ back, and the configuration of $G$.} We argue as
-  in the proof of \cref{thm:pencil-x0-open-ear-four}. Some affine point
+  in the proof of \cref{thm:pencil-lifted-open-ear-four}. Some affine point
   $x$ for $x_2$ has $\dim(\rho + \Lambda) \ge \min(\dim W + 1, 6)$, where
   $\Lambda = \operatorname{span}(p_a \vee y_1,\ y_1 \vee x,\
   x \vee y_3,\ y_3 \vee p_b)$ (\texttt{exists\_insertion\_three}). It
@@ -3334,27 +3334,27 @@ condition on the ear data.
   (\cref{lem:deficiency-ear}). So
   $\min(\dim W + 1, 6) \ge 4 + f - \operatorname{def}(\tilde G)$, which
   is $(\star)$ at $k = 3$. By \cref{lem:block-rank-ear} and
-  \cref{lem:pencil-x0-one-witness} the general configuration of $G$
+  \cref{lem:pencil-lifted-one-witness} the general configuration of $G$
   attains.
 \end{proof}
 
 \begin{remark}[$\theta$-graphs]
-  \label{rem:pencil-x0-theta}
+  \label{rem:pencil-lifted-theta}
   A $\theta$-graph has two branch bodies joined by three internally
   disjoint paths, of $p_1 \le p_2 \le p_3$ edges. It satisfies the
   standing hypotheses when $p_2 \ge 2$. Induction on the number of bodies
   shows that its general configuration attains, by the ear steps along
   its longest path where they apply. The
   two shorter paths form a cycle $C$ on $s = p_1 + p_2$ bodies, which
-  attains (\cref{thm:pencil-x0-cycle}). The longest path is
+  attains (\cref{thm:pencil-lifted-cycle}). The longest path is
   an open ear on $V(C)$ with $k = p_3 - 1$ interior bodies, whose ends
   are adjacent when $p_1 = 1$. For $k \ge 5$,
-  \cref{thm:pencil-x0-open-ear} applies. For $k = 3, 4$,
-  \cref{thm:pencil-x0-open-ear-three} and
-  \cref{thm:pencil-x0-open-ear-four} apply, since suppressing $x_2$
+  \cref{thm:pencil-lifted-open-ear} applies. For $k = 3, 4$,
+  \cref{thm:pencil-lifted-open-ear-three} and
+  \cref{thm:pencil-lifted-open-ear-four} apply, since suppressing $x_2$
   leaves the $\theta$-graph with paths of $p_1$, $p_2$ and $p_3 - 1$
   edges. For $k = 2$ the only ear step is
-  \cref{thm:pencil-x0-open-ear-two-orbit}, which asks that the ends not
+  \cref{thm:pencil-lifted-open-ear-two-orbit}, which asks that the ends not
   be adjacent and that $\operatorname{def}_2(C; a, b) + 2 \le
   \operatorname{def}_2(C)$, so the induction along the ear does not cover
   every $\theta$-graph with $k = 2$; the coverage reaches it, as below.
@@ -3362,12 +3362,12 @@ condition on the ear data.
   $K_{2,3}$, have both deficiencies zero, and \cref{cor:pencil-jj-flat}
   applies.
 
-  The structural coverage (\cref{thm:pencil-x0-coverage}) reaches a
+  The structural coverage (\cref{thm:pencil-lifted-coverage}) reaches a
   $\theta$-graph through its general cases: by \cref{cor:pencil-jj-flat}
   when its two deficiencies agree, by contraction when it has a
   planar-rigid set (\cref{sec:main-component-sparse}), and otherwise at a
-  usable chain (\cref{def:pencil-x0-usable-chain}), or at a core when no
-  chain is usable (\cref{thm:pencil-x0-theorem-s}). The last happens: for
+  usable chain (\cref{def:pencil-lifted-usable-chain}), or at a core when no
+  chain is usable (\cref{thm:pencil-lifted-theorem-s}). The last happens: for
   $p_1 = 1$ and $p_2 = p_3 = 3$ the two longer paths are chains with two
   interior bodies and adjacent ends, and neither is usable.
 \end{remark}
@@ -3512,12 +3512,12 @@ $(z, h)$ to $h_a - h_b$.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-x0-fibre-intersection}
+  \uses{lem:pencil-lifted-fibre-intersection}
   As $\dim D(L) \ge 2$ and the constant affine functions form a line, some
   $z_1 \in L$ has $D(z_1)$ nonconstant. One of the first two coefficients
   of $D(z)$ is a linear polynomial in $z$ nonzero at $z_1$. So some
   $z_0 \in L$ has both $A(z_0) \neq 0$ and $D(z_0)$ nonconstant
-  (\cref{lem:pencil-x0-fibre-intersection}). As $\dim D(L) \ge 2$, some
+  (\cref{lem:pencil-lifted-fibre-intersection}). As $\dim D(L) \ge 2$, some
   $u \in L$ has $D(u)$ not a multiple of $D(z_0)$.
 
   For $q \in K^2$ put $w(q) = D(u)(q)\, z_0 - D(z_0)(q)\, u \in L$; then
@@ -3533,13 +3533,13 @@ $(z, h)$ to $h_a - h_b$.
 We state the configuration of the one-body step for any simple graph $H$
 with such an ear and any polynomial $B$, so that the step with two
 interior bodies can apply it to $G_1$
-(\cref{thm:pencil-x0-open-ear-two-orbit}).
+(\cref{thm:pencil-lifted-open-ear-two-orbit}).
 
 \begin{lemma}[The base configuration of a one-body ear]
   \label{lem:pencil-one-ear-base}
   \lean{Graph.exists_oneEar_base}
   \leanok
-  \uses{def:pencil-x0-attains, def:pencil-admissible-picture,
+  \uses{def:pencil-lifted-rank, def:pencil-admissible-picture,
         def:deficiency-merged}
   Let $K$ be infinite and let $H$ be simple, with an open ear $a - x - b$
   on $V_1$ with one interior body, whose ends are not adjacent. Let
@@ -3556,7 +3556,7 @@ interior bodies can apply it to $G_1$
       $(h_a - h_b) \cdot (q_b, 1) \neq 0$: the point of $b$ lies off the
       plane of $a$, and the point of $a$ off the plane of $b$; and
     \item rank $6(|V_1| - 1) - \operatorname{def}(\tilde G')$ at $(q, z)$
-      as a configuration of $G'$ (\cref{def:pencil-x0-attains}).
+      as a configuration of $G'$ (\cref{def:pencil-lifted-rank}).
   \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -3564,7 +3564,7 @@ interior bodies can apply it to $G_1$
   \uses{def:graph-operations, lem:splitoff-deficiency-merged,
         thm:pencil-jj-equality, lem:pencil-lifting-space-deficiency,
         lem:pencil-flag-genericity, lem:pencil-one-ear-incidence,
-        lem:pencil-x0-fibre-intersection, lem:pencil-three-points,
+        lem:pencil-lifted-fibre-intersection, lem:pencil-three-points,
         lem:pencil-lifting-restrict, lem:pencil-picture-local,
         lem:pencil-rank-congr}
   \emph{The smaller graph.} Let $H'$ be $H$ with $x$ suppressed: the
@@ -3588,7 +3588,7 @@ interior bodies can apply it to $G_1$
   \cref{lem:pencil-one-ear-incidence} to this map. As $A$ take the product
   of the two functionals and the polynomial in the heights of the
   attainment at $G'$. Each factor is nonzero somewhere on the solutions,
-  so the product is too (\cref{lem:pencil-x0-fibre-intersection}). For the
+  so the product is too (\cref{lem:pencil-lifted-fibre-intersection}). For the
   polynomial on $K^2$ take $B$ as a polynomial in the picture point of $x$,
   with the picture fixed at $q'$ elsewhere; it is nonzero at $q'_x$. This
   gives a solution $(z', h')$ for $G'$ with $A(z', h') \neq 0$, and a
@@ -3610,13 +3610,13 @@ interior bodies can apply it to $G_1$
 \end{proof}
 
 \begin{theorem}[An open ear with one interior body]
-  \label{thm:pencil-x0-open-ear-one}
+  \label{thm:pencil-lifted-open-ear-one}
   \lean{Graph.HasLiftedRank.of_openEar_one}
   \leanok
-  \uses{def:pencil-x0-attains, def:pencil-x0-standing, def:D-deficiency,
+  \uses{def:pencil-lifted-rank, def:pencil-lifted-hypotheses, def:D-deficiency,
         def:deficiency-merged}
   Let $K$ be infinite and let $G$ satisfy the standing hypotheses
-  (\cref{def:pencil-x0-standing}), with an open ear $a - x_1 - b$ on
+  (\cref{def:pencil-lifted-hypotheses}), with an open ear $a - x_1 - b$ on
   $V_1$ whose ends $a$ and $b$ are not adjacent. Suppose
   $\operatorname{def}(\tilde G[V_1]) \le \operatorname{def}(\tilde G)$
   (\cref{def:D-deficiency}, at $d = 3$) and
@@ -3627,13 +3627,13 @@ interior bodies can apply it to $G_1$
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-one-ear-base, lem:pencil-x0-main-picture-open,
+  \uses{lem:pencil-one-ear-base, lem:pencil-lifted-main-picture-open,
         lem:pencil-ear-hinge-span, lem:block-rank-ear,
-        lem:pencil-rank-congr, lem:pencil-x0-one-witness,
+        lem:pencil-rank-congr, lem:pencil-lifted-one-witness,
         lem:pencil-tetrahedron}
   \emph{The configuration.} Apply \cref{lem:pencil-one-ear-base} to $G$,
   with $B$ the main-picture polynomial of $G$
-  (\cref{lem:pencil-x0-main-picture-open}). It gives a main picture $q$ of
+  (\cref{lem:pencil-lifted-main-picture-open}). It gives a main picture $q$ of
   $G$, and at $q$ a solution of the lifting system of $G$ with
   $A \neq 0$. Its heights $z \in L_G(q)$ give $G[V_1]$ its target
   (\cref{lem:pencil-rank-congr}).
@@ -3645,7 +3645,7 @@ interior bodies can apply it to $G_1$
   nonzero at $q$, and $\dim(\rho + \Lambda) \ge 2$
   (\cref{lem:pencil-ear-hinge-span}). By the hypothesis on the
   deficiencies this is $(\star)$ at $k = 1$, so \cref{lem:block-rank-ear}
-  and \cref{lem:pencil-x0-one-witness} apply.
+  and \cref{lem:pencil-lifted-one-witness} apply.
 \end{proof}
 
 In the step with two interior bodies, $\pi_a$ and $\pi_b$ are the planes
@@ -3711,10 +3711,10 @@ lemma are the new points of the two interior bodies.
 \end{proof}
 
 \begin{theorem}[An open ear with two interior bodies at non-adjacent ends]
-  \label{thm:pencil-x0-open-ear-two-orbit}
+  \label{thm:pencil-lifted-open-ear-two-orbit}
   \lean{Graph.HasLiftedRank.of_openEar_two_of_splitOff}
   \leanok
-  \uses{def:pencil-x0-attains, def:pencil-x0-standing,
+  \uses{def:pencil-lifted-rank, def:pencil-lifted-hypotheses,
         def:graph-operations, def:deficiency-merged}
   Let $K$ be infinite and let $G$ satisfy the standing hypotheses, with
   an open ear $a - x_1 - x_2 - b$ on $V_1$ whose ends $a$ and $b$ are not
@@ -3728,13 +3728,13 @@ lemma are the new points of the two interior bodies.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-one-ear-base, lem:pencil-x0-main-picture-open,
-        lem:pencil-x0-fibre-intersection, lem:block-rank-ear,
+  \uses{lem:pencil-one-ear-base, lem:pencil-lifted-main-picture-open,
+        lem:pencil-lifted-fibre-intersection, lem:block-rank-ear,
         lem:pencil-config-point-join-rank, lem:pencil-insertion-two,
         def:pencil-ear-data, lem:pencil-ear-data, lem:pencil-ear-data-picture,
         lem:pencil-ear-data-open, lem:pencil-rank-congr,
         lem:pencil-picture-local, lem:splitoff-deficiency-reuse,
-        lem:deficiency-ear, lem:pencil-x0-one-witness}
+        lem:deficiency-ear, lem:pencil-lifted-one-witness}
   Write $f = \operatorname{def}(\tilde G[V_1])$, and compute ranks with the
   joins as hinges (\cref{lem:pencil-config-point-join-rank}). The graph
   $G_1$ has the open ear $a - x_1 - b$ on $V_1$ and the same $G[V_1]$. It
@@ -3743,12 +3743,12 @@ lemma are the new points of the two interior bodies.
   \emph{The configuration of $G_1$.} Apply \cref{lem:pencil-one-ear-base}
   to $G_1$. As $B$ take the product of the polynomial of the attainment at
   $G_1$ and the main-picture polynomial of $G$
-  (\cref{lem:pencil-x0-main-picture-open}). At the picture $q$ that the
+  (\cref{lem:pencil-lifted-main-picture-open}). At the picture $q$ that the
   lemma gives, the non-roots of $A$ form a nonempty Zariski-open set of
   solutions of the lifting system of $G_1$. As $q$ is off the zero set of
   the polynomial of the attainment at $G_1$, the solutions whose heights
   give $G_1$ its target contain another such set. The two sets meet
-  (\cref{lem:pencil-x0-fibre-intersection}). Take a solution in both, with
+  (\cref{lem:pencil-lifted-fibre-intersection}). Take a solution in both, with
   heights $z$. Let $\pi_a$ and $\pi_b$ be the planes of its coefficient
   vectors at $a$ and $b$, and $y$ the point of $x_1$. Then
   $y \in \pi_a \cap \pi_b$, as $x_1$ is adjacent to $a$ and to $b$ in
@@ -3786,7 +3786,7 @@ lemma are the new points of the two interior bodies.
   (\cref{lem:deficiency-ear}). So
   $\min(s + 1, 6) \ge 3 + f - \operatorname{def}(\tilde G)$, which is
   $(\star)$ at $k = 2$. By \cref{lem:block-rank-ear} and
-  \cref{lem:pencil-x0-one-witness} the general configuration of $G$
+  \cref{lem:pencil-lifted-one-witness} the general configuration of $G$
   attains.
 \end{proof}
 
@@ -4076,30 +4076,30 @@ a rigid set.
 
 This subsection completes the induction on the number of bodies. Call a
 graph \emph{smaller than} $G$ if it satisfies the standing hypotheses
-(\cref{def:pencil-x0-standing}) and has fewer bodies than $G$. Each step
+(\cref{def:pencil-lifted-hypotheses}) and has fewer bodies than $G$. Each step
 of the preceding subsections applies to a graph $G$ that satisfies the
 standing hypotheses and some further conditions. It assumes that the
 general configurations of none, one or two graphs with fewer bodies
 attain. We say that $G$ \emph{reduces} to a property $\mathcal P$ of
 graphs if $G$ meets the further conditions of some step, and the graphs
 that this step assumes to attain satisfy $\mathcal P$
-(\cref{def:pencil-x0-reduces}). If every graph satisfying the standing
+(\cref{def:pencil-step-applies}). If every graph satisfying the standing
 hypotheses reduces to the graphs smaller than it, then the general
 configuration of every such graph attains, by strong induction on the
-number of bodies (\cref{thm:pencil-x0-reduction-attains}). The
+number of bodies (\cref{thm:pencil-step-induction}). The
 structural coverage proves that every such graph does reduce, by a case
-analysis (\cref{thm:pencil-x0-coverage}).
+analysis (\cref{thm:pencil-lifted-coverage}).
 
 The table below lists the cases. The proof tests the first five in
 order, so each of them assumes that those above it fail. Once all five
 fail, $G$ is 2-connected, sparse (\cref{sec:main-component-sparse}) and
 not a cycle. Its bodies of degree two then lie on \emph{chains}: paths
 of bodies of degree two between bodies of degree at least three
-(\cref{def:pencil-x0-chain}). We write a chain as an open ear
+(\cref{def:pencil-lifted-chain}). We write a chain as an open ear
 $a - x_1 - \cdots - x_k - b$ on $V_1$ (\cref{def:open-ear}).
 A chain is \emph{usable} if it meets the condition of one of the chain
-rows of the table (\cref{def:pencil-x0-usable-chain}), and then the step
-of that row applies (\cref{lem:pencil-x0-chain-reduces}). If no chain is
+rows of the table (\cref{def:pencil-lifted-usable-chain}), and then the step
+of that row applies (\cref{lem:pencil-lifted-chain-reduces}). If no chain is
 usable, the last row applies. For each case the table names the step
 that settles it, and the smaller graphs whose attainment that step
 assumes. In the first two rows $V_1$ and $V_2$ are the two sides of a
@@ -4112,51 +4112,51 @@ $W$ is the set contracted.
     & \raggedright \emph{Smaller graphs} \tabularnewline
   \hline
   \raggedright $G$ is not $2$-edge-connected
-    & \raggedright a chain of bridges (\cref{thm:pencil-x0-bridge})
+    & \raggedright a chain of bridges (\cref{thm:pencil-lifted-bridge})
     & \raggedright $G[V_1]$, $G[V_2]$ \tabularnewline
   \raggedright $G - v$ is disconnected for some body $v$
-    & \raggedright a cut vertex (\cref{thm:pencil-x0-cut})
+    & \raggedright a cut vertex (\cref{thm:pencil-lifted-cut})
     & \raggedright $G[V_1]$, $G[V_2]$ \tabularnewline
   \raggedright every body has degree two
-    & \raggedright a cycle (\cref{thm:pencil-x0-cycle})
+    & \raggedright a cycle (\cref{thm:pencil-lifted-cycle})
     & \raggedright none \tabularnewline
   \raggedright $\operatorname{def}_2(G) = \operatorname{def}_3(G)$
     & \raggedright equal deficiencies (\cref{cor:pencil-jj-flat})
     & \raggedright none \tabularnewline
   \raggedright a planar-rigid set
     & \raggedright contraction at a maximal planar-rigid set $W$
-      (\cref{cor:pencil-x0-contract-rigid})
+      (\cref{cor:pencil-lifted-contract-rigid})
     & \raggedright $G/G[W]$ \tabularnewline
   \raggedright a usable chain with $k = 3$
-    & \raggedright an open ear (\cref{thm:pencil-x0-open-ear-three})
+    & \raggedright an open ear (\cref{thm:pencil-lifted-open-ear-three})
     & \raggedright $G[V_1]$, and $G$ with $x_2$ suppressed \tabularnewline
   \raggedright a usable chain with $k = 4$
-    & \raggedright an open ear (\cref{thm:pencil-x0-open-ear-four})
+    & \raggedright an open ear (\cref{thm:pencil-lifted-open-ear-four})
     & \raggedright $G[V_1]$, and $G$ with $x_2$ suppressed \tabularnewline
   \raggedright a usable chain with $k \ge 5$
-    & \raggedright an open ear (\cref{thm:pencil-x0-open-ear})
+    & \raggedright an open ear (\cref{thm:pencil-lifted-open-ear})
     & \raggedright $G[V_1]$ \tabularnewline
   \raggedright a usable chain with $k = 2$, $a$ and $b$ not adjacent,
     and $\operatorname{def}_2(G[V_1]; a, b) + 2 \le
     \operatorname{def}_2(G[V_1])$
-    & \raggedright an open ear (\cref{thm:pencil-x0-open-ear-two-orbit})
+    & \raggedright an open ear (\cref{thm:pencil-lifted-open-ear-two-orbit})
     & \raggedright $G[V_1]$, and $G$ with $x_2$ suppressed \tabularnewline
   \raggedright a usable chain with $k = 1$ and
     $\operatorname{def}_3(G[V_1]; a, b) = \operatorname{def}_3(G[V_1])$
-    & \raggedright an open ear (\cref{thm:pencil-x0-open-ear-one})
+    & \raggedright an open ear (\cref{thm:pencil-lifted-open-ear-one})
     & \raggedright $G[V_1]$ \tabularnewline
   \raggedright no usable chain
     & \raggedright contraction at an additive core $W$
-      (\cref{thm:pencil-x0-contract-additive})
+      (\cref{thm:pencil-lifted-contract-additive})
     & \raggedright $G[W]$, $G/G[W]$ \tabularnewline
 \end{tabular}
 \end{center}
-The chain rows are the conditions of \cref{def:pencil-x0-usable-chain},
+The chain rows are the conditions of \cref{def:pencil-lifted-usable-chain},
 with $k \ge 3$ split by the step, so a chain meets at most one of them.
-\Cref{rem:pencil-x0-theta} follows these cases through the
+\Cref{rem:pencil-lifted-theta} follows these cases through the
 $\theta$-graphs.
 
-In the last row, \cref{thm:pencil-x0-theorem-s} finds the core. Every
+In the last row, \cref{thm:pencil-lifted-theorem-s} finds the core. Every
 chain has one or two interior bodies, as a chain with more is usable.
 The core is a set maximal among the rigid sets that contain a given
 rigid set and avoid at most one given body of degree two
@@ -4172,7 +4172,7 @@ are not adjacent and its $4$-cycle when they are, or, when $G$ is rigid,
 from the count of the bodies of degree two.
 
 \begin{definition}[One step of the induction]
-  \label{def:pencil-x0-reduces}
+  \label{def:pencil-step-applies}
   \lean{Graph.StepApplies}
   \leanok
   \uses{def:D-deficiency, def:deficiency-merged, def:graph-operations,
@@ -4183,13 +4183,13 @@ from the count of the bodies of degree two.
   \begin{enumerate}
     \item $\operatorname{def}_2(G) = \operatorname{def}_3(G)$.
     \item $G$ has a cut vertex with sides $V_1$ and $V_2$ as in
-      \cref{thm:pencil-x0-cut}, and $G[V_1]$ and $G[V_2]$ satisfy
+      \cref{thm:pencil-lifted-cut}, and $G[V_1]$ and $G[V_2]$ satisfy
       $\mathcal P$.
     \item $G$ has a chain of bridges between $V_1$ and $V_2$ as in
-      \cref{thm:pencil-x0-bridge}, and $G[V_1]$ and $G[V_2]$ satisfy
+      \cref{thm:pencil-lifted-bridge}, and $G[V_1]$ and $G[V_2]$ satisfy
       $\mathcal P$.
     \item $G$ is a cycle, given as an edge $ab$ and a path from $a$ to
-      $b$ through its other bodies, as in \cref{thm:pencil-x0-cycle}.
+      $b$ through its other bodies, as in \cref{thm:pencil-lifted-cycle}.
     \item $G$ has an open ear $a - x_1 - \cdots - x_k - b$ on $V_1$,
       $G[V_1]$ satisfies $\mathcal P$, and one of the following holds:
       $k \ge 5$; $k \in \{3, 4\}$ and $G$ with $x_2$ suppressed
@@ -4214,11 +4214,11 @@ from the count of the bodies of degree two.
 \end{definition}
 
 \begin{theorem}[The induction on the number of bodies]
-  \label{thm:pencil-x0-reduction-attains}
+  \label{thm:pencil-step-induction}
   \lean{Graph.StepApplies.hasLiftedRank, Graph.HasLiftedRank.of_simpleConnectedTwoLeDegree_of_stepApplies}
   \leanok
-  \uses{def:pencil-x0-reduces, def:pencil-x0-attains,
-        def:pencil-x0-standing}
+  \uses{def:pencil-step-applies, def:pencil-lifted-rank,
+        def:pencil-lifted-hypotheses}
   Let $K$ be infinite.
   \begin{enumerate}
     \item Let $G$ satisfy the standing hypotheses and reduce to
@@ -4232,24 +4232,24 @@ from the count of the bodies of degree two.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{cor:pencil-jj-flat, thm:pencil-x0-cut, thm:pencil-x0-bridge,
-        thm:pencil-x0-cycle, thm:pencil-x0-open-ear,
-        thm:pencil-x0-open-ear-four, thm:pencil-x0-open-ear-three,
-        thm:pencil-x0-open-ear-two-orbit, thm:pencil-x0-open-ear-one,
-        cor:pencil-x0-contract-rigid, thm:pencil-x0-contract-additive}
-  (1) Each clause of \cref{def:pencil-x0-reduces}, and each alternative
+  \uses{cor:pencil-jj-flat, thm:pencil-lifted-cut, thm:pencil-lifted-bridge,
+        thm:pencil-lifted-cycle, thm:pencil-lifted-open-ear,
+        thm:pencil-lifted-open-ear-four, thm:pencil-lifted-open-ear-three,
+        thm:pencil-lifted-open-ear-two-orbit, thm:pencil-lifted-open-ear-one,
+        cor:pencil-lifted-contract-rigid, thm:pencil-lifted-contract-additive}
+  (1) Each clause of \cref{def:pencil-step-applies}, and each alternative
   in clauses (5) and (6), states the further conditions of one step, with
   $\mathcal P$ at the graphs that the step assumes to attain. The steps
   are equal deficiencies (\cref{cor:pencil-jj-flat}), the cut vertex
-  and the chain of bridges (\cref{thm:pencil-x0-cut},
-  \cref{thm:pencil-x0-bridge}), the cycle (\cref{thm:pencil-x0-cycle}),
-  the open ears (\cref{thm:pencil-x0-open-ear},
-  \cref{thm:pencil-x0-open-ear-four},
-  \cref{thm:pencil-x0-open-ear-three},
-  \cref{thm:pencil-x0-open-ear-two-orbit},
-  \cref{thm:pencil-x0-open-ear-one}) and the two contractions
-  (\cref{cor:pencil-x0-contract-rigid},
-  \cref{thm:pencil-x0-contract-additive}). As every graph satisfying
+  and the chain of bridges (\cref{thm:pencil-lifted-cut},
+  \cref{thm:pencil-lifted-bridge}), the cycle (\cref{thm:pencil-lifted-cycle}),
+  the open ears (\cref{thm:pencil-lifted-open-ear},
+  \cref{thm:pencil-lifted-open-ear-four},
+  \cref{thm:pencil-lifted-open-ear-three},
+  \cref{thm:pencil-lifted-open-ear-two-orbit},
+  \cref{thm:pencil-lifted-open-ear-one}) and the two contractions
+  (\cref{cor:pencil-lifted-contract-rigid},
+  \cref{thm:pencil-lifted-contract-additive}). As every graph satisfying
   $\mathcal P$ attains, the step applies.
 
   (2) Strong induction on the number of bodies, by (1) with $\mathcal P$
@@ -4261,7 +4261,7 @@ table. We begin with the chains, and with the standing hypotheses at the
 smaller graphs that a chain gives.
 
 \begin{definition}[Chains]
-  \label{def:pencil-x0-chain}
+  \label{def:pencil-lifted-chain}
   \lean{Graph.IsChain}
   \leanok
   \uses{def:open-ear}
@@ -4271,10 +4271,10 @@ smaller graphs that a chain gives.
 \end{definition}
 
 \begin{lemma}[Every body of degree two lies on a chain]
-  \label{lem:pencil-x0-chain-exists}
+  \label{lem:pencil-lifted-chain-exists}
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_isChain}
   \leanok
-  \uses{def:pencil-x0-chain, def:pencil-x0-standing}
+  \uses{def:pencil-lifted-chain, def:pencil-lifted-hypotheses}
   Let $G$ satisfy the standing hypotheses, with $G - v$ connected for
   every body $v$ and some body of degree other than two. Then every body
   of degree two is an interior body of a chain.
@@ -4292,10 +4292,10 @@ smaller graphs that a chain gives.
 \end{proof}
 
 \begin{lemma}[The standing hypotheses at the smaller graphs of a chain]
-  \label{lem:pencil-x0-chain-standing}
+  \label{lem:pencil-lifted-chain-standing}
   \lean{Graph.IsChain.simpleConnectedTwoLeDegree_induce, Graph.SimpleConnectedTwoLeDegree.splitOff}
   \leanok
-  \uses{def:pencil-x0-chain, def:pencil-x0-standing,
+  \uses{def:pencil-lifted-chain, def:pencil-lifted-hypotheses,
         def:graph-operations}
   Let $G$ satisfy the standing hypotheses.
   \begin{enumerate}
@@ -4326,10 +4326,10 @@ smaller graphs that a chain gives.
 The next two lemmas settle the first three cases of the table.
 
 \begin{lemma}[A graph of degree two everywhere is a cycle]
-  \label{lem:pencil-x0-cycle-reduces}
+  \label{lem:pencil-lifted-cycle-reduces}
   \lean{Graph.SimpleConnectedTwoLeDegree.stepApplies_of_forall_degree_eq_two}
   \leanok
-  \uses{def:pencil-x0-reduces, def:pencil-x0-standing}
+  \uses{def:pencil-step-applies, def:pencil-lifted-hypotheses}
   Let $G$ satisfy the standing hypotheses, with every body of degree
   two. Then $G$ reduces to the graphs smaller than it.
 \end{lemma}
@@ -4343,11 +4343,11 @@ The next two lemmas settle the first three cases of the table.
 \end{proof}
 
 \begin{lemma}[Graphs that are not 2-connected]
-  \label{lem:pencil-x0-cut-reduces}
+  \label{lem:pencil-lifted-cut-reduces}
   \lean{Graph.SimpleConnectedTwoLeDegree.stepApplies_of_not_twoEdgeConnected,
     Graph.SimpleConnectedTwoLeDegree.stepApplies_of_not_connected}
   \leanok
-  \uses{def:pencil-x0-reduces, def:pencil-x0-standing,
+  \uses{def:pencil-step-applies, def:pencil-lifted-hypotheses,
         def:cut-edges-2ec}
   Let $G$ satisfy the standing hypotheses.
   \begin{enumerate}
@@ -4382,10 +4382,10 @@ The next two lemmas settle the first three cases of the table.
 \end{proof}
 
 \begin{definition}[Usable chains]
-  \label{def:pencil-x0-usable-chain}
+  \label{def:pencil-lifted-usable-chain}
   \lean{Graph.ChainUsable}
   \leanok
-  \uses{def:pencil-x0-chain, def:deficiency-merged}
+  \uses{def:pencil-lifted-chain, def:deficiency-merged}
   A chain $a - x_1 - \cdots - x_k - b$ on $V_1$ is \emph{usable} if
   $k \ge 3$; or $k = 2$, $a$ and $b$ are not adjacent and
   $\operatorname{def}_2(G[V_1]; a, b) + 2 \le
@@ -4394,22 +4394,22 @@ The next two lemmas settle the first three cases of the table.
 \end{definition}
 
 \begin{lemma}[A usable chain gives a reduction]
-  \label{lem:pencil-x0-chain-reduces}
+  \label{lem:pencil-lifted-chain-reduces}
   \lean{Graph.IsChain.stepApplies_of_chainUsable}
   \leanok
-  \uses{def:pencil-x0-usable-chain, def:pencil-x0-reduces}
+  \uses{def:pencil-lifted-usable-chain, def:pencil-step-applies}
   Let $G$ satisfy the standing hypotheses and be sparse, with $G - v$
   connected for every body $v$. If some chain of $G$ is usable, then $G$
   reduces to the graphs smaller than it.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-x0-chain-standing, lem:deficiency-ear-merge,
+  \uses{lem:pencil-lifted-chain-standing, lem:deficiency-ear-merge,
         lem:deficiency-one-body-chain, lem:reduction-measure}
-  By the ear clause of \cref{def:pencil-x0-reduces} at the usable chain,
+  By the ear clause of \cref{def:pencil-step-applies} at the usable chain,
   on $V_1$. The graph $G[V_1]$, and for $2 \le k \le 4$ the graph $G$
   with $x_2$ suppressed, have fewer bodies than $G$. Both satisfy the
-  standing hypotheses (\cref{lem:pencil-x0-chain-standing}). For the
+  standing hypotheses (\cref{lem:pencil-lifted-chain-standing}). For the
   second, the two neighbours of $x_2$ must not be adjacent: one of them
   is $x_1$, adjacent only to $a$ and $x_2$.
 
@@ -4424,10 +4424,10 @@ The next two lemmas settle the first three cases of the table.
 \end{proof}
 
 \begin{lemma}[Contraction at a maximal planar-rigid set]
-  \label{lem:pencil-x0-planar-rigid-reduces}
+  \label{lem:pencil-lifted-planar-rigid-reduces}
   \lean{Graph.SimpleConnectedTwoLeDegree.stepApplies_of_deficiency_two_rigid}
   \leanok
-  \uses{def:pencil-x0-reduces, def:pencil-x0-standing}
+  \uses{def:pencil-step-applies, def:pencil-lifted-hypotheses}
   Let $G$ satisfy the standing hypotheses and be 2-edge-connected, with
   $\operatorname{def}_2(G) > 0$ and a planar-rigid set. Then $G$
   reduces to the graphs smaller than it.
@@ -4443,16 +4443,16 @@ The next two lemmas settle the first three cases of the table.
   (\cref{lem:pencil-contract-standing}, \cref{lem:reduction-measure}).
 \end{proof}
 
-The proof of \cref{thm:pencil-x0-theorem-s} counts edges at the bodies
+The proof of \cref{thm:pencil-lifted-theorem-s} counts edges at the bodies
 of degree two. The count finds such bodies, and, when $G$ is rigid and
 no two of them are adjacent, a rigid set that avoids one of them.
 
 \begin{lemma}[Counting bodies of degree two]
-  \label{lem:pencil-x0-sparse-count}
+  \label{lem:pencil-lifted-sparse-count}
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_degree_eq_two_notMem,
         Graph.SimpleConnectedTwoLeDegree.partitionDef_three_induce_diff_nonpos}
   \leanok
-  \uses{def:pencil-x0-standing, def:D-deficiency}
+  \uses{def:pencil-lifted-hypotheses, def:D-deficiency}
   Let $G$ satisfy the standing hypotheses.
   \begin{enumerate}
     \item If $G$ is sparse, then at least four bodies of $G$ have degree
@@ -4476,10 +4476,10 @@ no two of them are adjacent, a rigid set that avoids one of them.
 \end{proof}
 
 \begin{theorem}[A core when no chain is usable]
-  \label{thm:pencil-x0-theorem-s}
+  \label{thm:pencil-lifted-theorem-s}
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_additiveCore}
   \leanok
-  \uses{def:pencil-x0-usable-chain, def:pencil-x0-standing,
+  \uses{def:pencil-lifted-usable-chain, def:pencil-lifted-hypotheses,
         def:rigid-contraction}
   Let $G$ satisfy the standing hypotheses, with $G - v$ connected for
   every body $v$, some body of degree other than two, and no
@@ -4494,8 +4494,8 @@ no two of them are adjacent, a rigid set that avoids one of them.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:deficiency-sparse, lem:pencil-x0-sparse-count,
-        lem:pencil-x0-chain-exists, lem:deficiency-two-body-chain,
+  \uses{lem:deficiency-sparse, lem:pencil-lifted-sparse-count,
+        lem:pencil-lifted-chain-exists, lem:deficiency-two-body-chain,
         lem:deficiency-tight-rigid, lem:deficiency-merge-rigid,
         lem:deficiency-zero-connected, lem:pencil-d-maximal-rigid-core,
         lem:pencil-d-chain-core, lem:pencil-d-core-positive-deficiency}
@@ -4507,8 +4507,8 @@ no two of them are adjacent, a rigid set that avoids one of them.
 
   \emph{The chains.} As $G$ has no planar-rigid set, it is sparse
   (\cref{lem:deficiency-sparse}). So it has bodies of degree two
-  (\cref{lem:pencil-x0-sparse-count}), and each of them lies on a chain
-  (\cref{lem:pencil-x0-chain-exists}). No chain has three or more
+  (\cref{lem:pencil-lifted-sparse-count}), and each of them lies on a chain
+  (\cref{lem:pencil-lifted-chain-exists}). No chain has three or more
   interior bodies, as such a chain is usable. Let a chain
   $a - x_1 - x_2 - b$ on $V_1$ have two. If $a$ and $b$ are not
   adjacent, then, as the chain is not usable,
@@ -4539,13 +4539,13 @@ no two of them are adjacent, a rigid set that avoids one of them.
   lie on a chain with two interior bodies, whose $4$-cycle is rigid. When
   $\operatorname{def}_3(G) > 0$ it gives a core. Otherwise the
   $4$-cycle contains two bodies of degree two, and at least four bodies
-  have degree two (\cref{lem:pencil-x0-sparse-count}). So some body $x$
+  have degree two (\cref{lem:pencil-lifted-sparse-count}). So some body $x$
   of degree two lies off it, and the $4$-cycle gives a core that avoids
   $x$.
 
   If no two bodies of degree two are adjacent and
   $\operatorname{def}_3(G) = 0$, let $x$ be any body of degree two. Then
-  $s_6(V(G) \setminus \{x\}) \le 0$ (\cref{lem:pencil-x0-sparse-count}),
+  $s_6(V(G) \setminus \{x\}) \le 0$ (\cref{lem:pencil-lifted-sparse-count}),
   so $V(G) \setminus \{x\}$ contains a rigid set
   (\cref{lem:deficiency-sparse}), which gives a core that avoids $x$.
   If no two bodies of degree two are adjacent and
@@ -4554,11 +4554,11 @@ no two of them are adjacent, a rigid set that avoids one of them.
 \end{proof}
 
 \begin{theorem}[The structural coverage]
-  \label{thm:pencil-x0-coverage}
+  \label{thm:pencil-lifted-coverage}
   \lean{Graph.SimpleConnectedTwoLeDegree.stepApplies, Graph.SimpleConnectedTwoLeDegree.hasLiftedRank}
   \leanok
-  \uses{def:pencil-x0-reduces, def:pencil-x0-standing,
-        def:pencil-x0-attains}
+  \uses{def:pencil-step-applies, def:pencil-lifted-hypotheses,
+        def:pencil-lifted-rank}
   Every graph satisfying the standing hypotheses reduces to the graphs
   smaller than it. Consequently, for $K$ infinite, the general
   configuration of every graph satisfying the standing hypotheses
@@ -4566,35 +4566,35 @@ no two of them are adjacent, a rigid set that avoids one of them.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:pencil-x0-reduction-attains, def:cut-edges-2ec,
-        lem:pencil-x0-cut-reduces,
-        lem:pencil-x0-cycle-reduces, lem:pencil-x0-planar-rigid-reduces,
-        lem:pencil-x0-chain-exists, lem:pencil-x0-chain-reduces,
-        thm:pencil-x0-theorem-s, lem:deficiency-sparse,
+  \uses{thm:pencil-step-induction, def:cut-edges-2ec,
+        lem:pencil-lifted-cut-reduces,
+        lem:pencil-lifted-cycle-reduces, lem:pencil-lifted-planar-rigid-reduces,
+        lem:pencil-lifted-chain-exists, lem:pencil-lifted-chain-reduces,
+        thm:pencil-lifted-theorem-s, lem:deficiency-sparse,
         lem:deficiency-antitone, lem:pencil-contract-standing,
         lem:pencil-contract-standing-rigid, lem:reduction-measure}
   Let $G$ satisfy the standing hypotheses. We take the cases of the
   table in order. If $G$ is not 2-edge-connected, or $G - v$ is
   disconnected for some body $v$, then $G$ reduces by
-  \cref{lem:pencil-x0-cut-reduces}. If every body has degree two, it
-  reduces by \cref{lem:pencil-x0-cycle-reduces}. If
+  \cref{lem:pencil-lifted-cut-reduces}. If every body has degree two, it
+  reduces by \cref{lem:pencil-lifted-cycle-reduces}. If
   $\operatorname{def}_2(G) = \operatorname{def}_3(G)$, it reduces by
-  clause (1) of \cref{def:pencil-x0-reduces}. Otherwise
+  clause (1) of \cref{def:pencil-step-applies}. Otherwise
   $\operatorname{def}_2(G) > 0$, as $\operatorname{def}_3(G) \le
   \operatorname{def}_2(G)$ (\cref{lem:deficiency-antitone}) and a
   deficiency is never negative. Then a planar-rigid set gives a
-  reduction (\cref{lem:pencil-x0-planar-rigid-reduces}).
+  reduction (\cref{lem:pencil-lifted-planar-rigid-reduces}).
 
   In the remaining case $G$ is sparse (\cref{lem:deficiency-sparse}),
   2-connected, and has a body of degree other than two. A usable chain
-  gives a reduction (\cref{lem:pencil-x0-chain-reduces}). If there is
-  none, \cref{thm:pencil-x0-theorem-s} gives a core $W$. Then $G[W]$ and
+  gives a reduction (\cref{lem:pencil-lifted-chain-reduces}). If there is
+  none, \cref{thm:pencil-lifted-theorem-s} gives a core $W$. Then $G[W]$ and
   $G/G[W]$ are smaller than $G$
   (\cref{lem:pencil-contract-standing-rigid},
   \cref{lem:pencil-contract-standing}, \cref{lem:reduction-measure}), and
   $G$ reduces by clause (6) at $W$.
 
-  The rest is \cref{thm:pencil-x0-reduction-attains}.
+  The rest is \cref{thm:pencil-step-induction}.
 \end{proof}
 
 \subsection{Nondegeneracy}
@@ -4602,10 +4602,10 @@ no two of them are adjacent, a rigid set that avoids one of them.
 
 When the general configuration attains, one attaining configuration is
 an adjacent-distinct realization at the deficiency rank, in every
-dimension (\cref{lem:pencil-d-x0-attains-distinct}). A generic
+dimension (\cref{lem:pencil-d-lifted-rank-distinct}). A generic
 realization does not follow in this way. When two pencil hubs have three
 common neighbours, as in $K_{2,3}$, no configuration over a general
-picture is nondegenerate (\cref{lem:pencil-x0-two-hubs-obstruction}).
+picture is nondegenerate (\cref{lem:pencil-lifted-two-hubs-obstruction}).
 
 The generic conjunct of the pencil realization theorem is instead the
 case $d = 3$ of the generic conjunct in every dimension
@@ -4616,8 +4616,8 @@ strong induction on the number of bodies at a simple
 nondegeneracy-feasible graph, which asks neither two-edge-connectivity
 nor a third body. From this subsection it uses the lemmas on a graph
 without a planar-rigid set (\cref{sec:main-component-sparse};
-\cref{lem:pencil-x0-planes-separate},
-\cref{lem:pencil-x0-conjunct-three}), \cref{lem:pencil-generic-steer},
+\cref{lem:pencil-lifted-planes-separate},
+\cref{lem:pencil-lifted-conjunct-three}), \cref{lem:pencil-generic-steer},
 and \cref{lem:pencil-rigid-good-ear}: in
 a graph with a planar-rigid set, a minimal one has a body of degree two
 whose neighbours are pencil hubs, or the graph has a pendant triangle,
@@ -4656,7 +4656,7 @@ part of the first is the bound noted after
 \end{proof}
 
 \begin{lemma}[Two hubs with three common neighbours]
-  \label{lem:pencil-x0-two-hubs-obstruction}
+  \label{lem:pencil-lifted-two-hubs-obstruction}
   \lean{CombinatorialRigidity.Molecular.not_isNondegPencilRealization_of_two_hubs_three_common,
         CombinatorialRigidity.Molecular.not_isNondeg_pencilConfigPoint_of_two_hubs_three_common}
   \leanok
@@ -4689,7 +4689,7 @@ picture points of $x$, $y$ and $z$ is a nonzero polynomial in the picture
 coordinates, as it is nonzero at the picture with $q_x = (0, 0)$,
 $q_y = (1, 0)$ and $q_z = (0, 1)$. Multiplied by it, a polynomial that
 witnesses that the general configuration of $G$ attains
-(\cref{def:pencil-x0-attains}) is still a witness. At each non-root of
+(\cref{def:pencil-lifted-rank}) is still a witness. At each non-root of
 the product, $q_x$, $q_y$ and $q_z$ are not collinear. So the attaining
 configurations over these general pictures are never nondegenerate. Such
 a graph $G$ has a planar-rigid set, the five bodies $a, b, x, y, z$.
@@ -4733,7 +4733,7 @@ $d = 3$). The point of $x$ lies on the line where the panels of $a$ and
 $b$ meet.
 
 \begin{remark}[Planar-rigid sets over a main picture]
-  \label{rem:pencil-x0-flatness}
+  \label{rem:pencil-lifted-flatness}
   The degeneracy at $K_{2,3}$ follows from a more general fact, which no
   proof uses. Let $K$ be infinite, let $G$ satisfy the standing
   hypotheses, and let $W$ be a planar-rigid set of bodies of $G$. Let $q$
@@ -4753,7 +4753,7 @@ $b$ meet.
   infinitesimally rigid~\cite[Corollary~4.2(i)]{whiteley1984}. We prove
   the claim over every infinite field, first at a general picture, and
   then at every main picture as in the proof of
-  \cref{lem:pencil-x0-one-witness}. The graph
+  \cref{lem:pencil-lifted-one-witness}. The graph
   $G[W]$ satisfies the standing hypotheses
   (\cref{lem:pencil-contract-standing-rigid}, at $d = 2$). Let $P_W$ be
   the polynomial of \cref{thm:pencil-jj-equality} for $G[W]$. Let $s$ be
@@ -4780,7 +4780,7 @@ $b$ meet.
   \cref{lem:pencil-polynomial-section}, for the lifting system at $q$ and
   $(z, h)$. Let $A$ be a polynomial in the picture coordinates, nonzero
   at $q$, whose non-roots are admissible for $G$, as in the proof of
-  \cref{lem:pencil-x0-one-witness}. At a non-root $s$ of $AD$, the
+  \cref{lem:pencil-lifted-one-witness}. At a non-root $s$ of $AD$, the
   solutions of $M(s)$ and of $M(q)$ form spaces of dimensions
   $\dim L(s) \ge \dim L(q)$, as $q$ is a main picture. So $X(s)$ solves
   $M(s)$. If moreover $P_W(s) \neq 0$, then $H_v(s) = H_w(s)$ for all
@@ -4810,7 +4810,7 @@ $b$ meet.
   Two pencil hubs with three common neighbours are such a pair, in the
   planar-rigid set of five bodies found above. Over a main picture, the
   remark thus gives the conclusion of
-  \cref{lem:pencil-x0-two-hubs-obstruction}. It also applies where that
+  \cref{lem:pencil-lifted-two-hubs-obstruction}. It also applies where that
   lemma does not. Let $G$ have three pencil hubs $h_1$, $h_2$ and $h_3$,
   and, for each pair $i < j$, two bodies of degree two adjacent to $h_i$
   and $h_j$. This graph has nine bodies and twelve edges, and no two of
@@ -4876,14 +4876,14 @@ to a scalar by its plane, the plane through the points of its closed
 neighbourhood (\cref{lem:pencil-condition-linear}). So over a picture in
 general position, the conditions of nondegeneracy on the normals reduce
 to conditions that certain planes differ
-(\cref{lem:pencil-x0-conjunct-three}). The planes of two bodies $u$ and
+(\cref{lem:pencil-lifted-conjunct-three}). The planes of two bodies $u$ and
 $w$ differ at a general configuration by \cref{thm:pencil-jj-equality},
 applied to $G$ and to the graph $G_{uw}$ of the next definition. Without
 a planar-rigid set, $G_{uw}$ has the smaller planar deficiency, so at a
 general picture its lifting space has the smaller dimension. The heights
 of $G$ whose planes at $u$ and $w$ agree extend, injectively, to heights
 of $G_{uw}$. So they form a proper subspace of $L(q)$
-(\cref{lem:pencil-x0-planes-separate}).
+(\cref{lem:pencil-lifted-planes-separate}).
 
 \begin{definition}[A new body joined to two bodies]
   \label{def:pencil-two-ear-graph}
@@ -4901,7 +4901,7 @@ of $G_{uw}$. So they form a proper subspace of $L(q)$
 \end{fmlnote}
 
 \begin{lemma}[The planes of two bodies separate without a planar-rigid set]
-  \label{lem:pencil-x0-planes-separate}
+  \label{lem:pencil-lifted-planes-separate}
   \lean{CombinatorialRigidity.Molecular.exists_planes_separate}
   \leanok
   \uses{def:pencil-lifting-space, def:D-deficiency,
@@ -4954,7 +4954,7 @@ of $G_{uw}$. So they form a proper subspace of $L(q)$
 \end{proof}
 
 \begin{lemma}[The hub normals of a configuration]
-  \label{lem:pencil-x0-conjunct-three}
+  \label{lem:pencil-lifted-conjunct-three}
   \lean{CombinatorialRigidity.Molecular.isNondeg_pencilConfig_of_planeDiff}
   \leanok
   \uses{def:pencil-nondegenerate, def:pencil-configuration,
@@ -5101,9 +5101,9 @@ consequences of nondegeneracy-feasibility in
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle,
         Graph.exists_eq_triple_of_minimal, Graph.closedEar_two_of_triangle}
   \leanok
-  \uses{def:pencil-x0-standing, def:D-deficiency, def:cut-edges-2ec,
+  \uses{def:pencil-lifted-hypotheses, def:D-deficiency, def:cut-edges-2ec,
         def:pencil-nondegenerate}
-  Let $G$ satisfy the standing hypotheses (\cref{def:pencil-x0-standing})
+  Let $G$ satisfy the standing hypotheses (\cref{def:pencil-lifted-hypotheses})
   and be two-edge-connected on at least four bodies, with every closed
   hub-neighbourhood of at most three members and no triangle containing
   two pencil hubs, and suppose $\operatorname{def}_2(G[Y]) = 0$ for some

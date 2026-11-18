@@ -819,7 +819,8 @@ theorem _root_.Graph.IsPencilGoodEar.rest [Finite α] {G : Graph α β} (hS : G.
 
 /-- **Plane normals on part of a closed neighbourhood are independent** (a step of
 `lem:pencil-d-ear-free`, the configuration in `Γ_L`, by the argument of
-`lem:pencil-x0-conjunct-three`): at a solution of the lifting system whose planes differ at any two
+`lem:pencil-lifted-conjunct-three`): at a solution of the lifting system whose planes differ at any
+two
 distinct bodies, over a picture with the picture points of any three distinct bodies independent,
 the plane normals of at most three members of the closed neighbourhood of `v` are independent, if
 `v` is one of them when there are three. Two distinct planes have independent normals

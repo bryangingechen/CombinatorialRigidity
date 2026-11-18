@@ -13,8 +13,9 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Line
 
 The ear data (`def:pencil-ear-data`, `sec:main-component-short`): the polynomial family of
 configurations from which the steps at an open ear with three and four interior bodies
-(`thm:pencil-x0-open-ear-three`, `thm:pencil-x0-open-ear-four`, `MainComponent/Short.lean`) and at
-an open ear with two interior bodies at non-adjacent ends (`thm:pencil-x0-open-ear-two-orbit`,
+(`thm:pencil-lifted-open-ear-three`, `thm:pencil-lifted-open-ear-four`, `MainComponent/Short.lean`)
+and at
+an open ear with two interior bodies at non-adjacent ends (`thm:pencil-lifted-open-ear-two-orbit`,
 `MainComponent/Orbit.lean`) choose the configuration of the ear. The data on `V₁` are fixed first,
 the base data: a picture `q₁`, heights `z₁`, and planes `ha`, `hb` agreeing with `z₁` on the closed
 neighbourhoods of the ends `a`, `b` in `G[V₁]`. The data of the ear come second, as a point `s` of
@@ -191,7 +192,8 @@ theorem earConfig_last (s : (α × Fin 2) ⊕ α → K) (hw : xl ∉ V₁) (hfl 
     pencilPicturePoint]
 
 /-- **The point of a body reads only that body's coordinates of the ear data** (a step of
-`thm:pencil-x0-open-ear-four` and `thm:pencil-x0-open-ear-three`): two ear data agreeing in the
+`thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three`): two ear data agreeing in
+the
 picture coordinates and the free height of `w` give `w` the same point. -/
 theorem earConfig_congr {s s' : (α × Fin 2) ⊕ α → K} {w : α}
     (hs : ∀ i, s (Sum.inl (w, i)) = s' (Sum.inl (w, i))) (hm : s (Sum.inr w) = s' (Sum.inr w))

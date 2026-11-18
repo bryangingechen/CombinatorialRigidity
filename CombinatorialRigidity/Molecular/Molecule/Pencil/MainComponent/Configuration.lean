@@ -12,7 +12,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Carr
 
 The lemmas of `sec:main-component-carrier` that read a configuration as a pencil realization, over
 the definitions of `Carrier.lean`, and the configuration form of
-`lem:pencil-x0-two-hubs-obstruction` (`sec:main-component-statements`). The plane normal of a body
+`lem:pencil-lifted-two-hubs-obstruction` (`sec:main-component-statements`). The plane normal of a
+body
 (`pencilNormalOfPicture`) is nonzero when its three bodies have independent configuration points,
 which they have at every height when their picture points are independent; at a height in `L(q)`,
 when its three bodies lie in the closed neighbourhood, it is orthogonal to the configuration points
@@ -63,7 +64,7 @@ welds its bodies (its hinge-row block is every functional).
 * `Graph.IsAdmissiblePicture.hasPencilPanelRealization_pencilConfigFramework`:
   `lem:pencil-config-distinct-realization`.
 * `not_isNondeg_pencilConfigPoint_of_two_hubs_three_common`: the configuration form of
-  `lem:pencil-x0-two-hubs-obstruction`.
+  `lem:pencil-lifted-two-hubs-obstruction`.
 * `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`:
   `lem:pencil-rank-collineation`.
 * `Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts`: `lem:pencil-rank-scale-shift`.
@@ -99,7 +100,7 @@ theorem pencilNormalOfPicture_ne_zero_iff (q : α × Fin 2 → K) (z : α → K)
 
 /-- **Independent picture points give independent configuration points, at every height** (a step of
 `lem:pencil-config-distinct-realization`, `lem:pencil-condition-linear`,
-`lem:pencil-x0-two-hubs-obstruction` and `lem:pencil-x0-conjunct-three`): the linear map
+`lem:pencil-lifted-two-hubs-obstruction` and `lem:pencil-lifted-conjunct-three`): the linear map
 `f : K⁴ →ₗ[K] K³` that drops the height coordinate (keeping the coordinates `0`, `1` and `3`) takes
 each configuration point `pencilConfigPoint q z w` to the picture point `pencilPicturePoint q w`, so
 a family of configuration points whose images are independent is independent
@@ -368,7 +369,8 @@ theorem _root_.Graph.IsAdmissiblePicture.hasPencilPanelRealization_pencilConfigF
     · exact ⟨(hkey e u v he).2.2.1, (hkey e u v he).2.2.2⟩
     · exact ⟨(hkey e v u he.symm).2.2.2, (hkey e v u he.symm).2.2.1⟩
 
-/-- **The configuration form of the two-hubs obstruction** (`lem:pencil-x0-two-hubs-obstruction`):
+/-- **The configuration form of the two-hubs obstruction**
+(`lem:pencil-lifted-two-hubs-obstruction`):
 let `a ≠ b` be pencil hubs of `G` with common neighbours `x`, `y` and `z`. Over a picture at which
 the picture points of `x`, `y` and `z` are not collinear, no height `h` gives a nondegenerate
 realization with the configuration points as concurrency points, whatever the framework and the

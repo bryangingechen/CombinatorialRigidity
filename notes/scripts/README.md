@@ -1562,6 +1562,17 @@ beside its exact-ℚ computation, as a cross-check of field generality, never in
 | `PYTHONHASHSEED=0 python3 notes/scripts/scenes/o3_check.py` | < 1 s | `notes/pencil-scenes/refs-liftings.md`, appendix, and `notes/PencilScenes.md` §4 O3: at θ(2,2,3) the face gradients of the scenes are motions of the bar framework (G, q); image of rank 3 in a 5-dimensional motion space, containing the translations and not the rotation. Written by the 2026-11-11 recon agent, banked with a docstring added |
 | `PYTHONHASHSEED=0 python3 notes/scripts/scenes/lift_cycles.py` | < 1 s | `notes/pencil-scenes/simplify-i.md`, Step 1: at general points of ℚ⁴ on C₄–C₇ and K₂, the dimension of Part C's lift space against the motions of the body-hinge structure in 3-space; C₅ and C₆ are rigid with non-trivial lifts, K₂ flexes with none; seed 7. Written by the 2026-11-11 simplification recon agent, banked with its docstring's run line changed |
 
+### `labels/` — the Phase-45b blueprint label rename (2026-11-18)
+
+Not a numerics driver: a one-shot, stdlib-only text rewrite, committed because every script the
+project runs is (`notes/Phase45b.md` slice 2). It holds the 54-entry old-to-new label list of
+`notes/Phase45-design.md` §8.2 explicitly, matches whole labels only, and refuses to run on a
+collision. It produces no figure.
+
+| invocation | ~time | cited by |
+|---|---|---|
+| `python3 notes/scripts/labels/rename_pencil_labels.py --check` | < 1 s | `notes/Phase45b.md` slice 2: lists the files and counts it would rewrite; without `--check` it rewrites them (already run, 1121 replacements in 49 files). |
+
 Per-driver prose — *what* each mode asserts — stays in the four per-directory
 READMEs (`escape/README.md`, `kbare/README.md`, `w4/README.md`,
 `m2/README.md`). This table is the canonical **invocation** list; those are the

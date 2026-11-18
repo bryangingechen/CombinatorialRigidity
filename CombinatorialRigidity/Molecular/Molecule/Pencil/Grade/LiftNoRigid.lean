@@ -301,9 +301,10 @@ shared with `lem:pencil-d-ear-free`): let `G` be simple, with at least three mem
 neighbourhood and `def₂(G[Y]) ≠ 0` for every set `Y` of at least two bodies. Off the zero set of a
 nonzero polynomial in the picture, some polynomial `ℓ` is nonzero at a solution of the lifting
 system, and at every non-root of `ℓ` the planes of any two distinct bodies differ. `P` is the
-product of the polynomials of `exists_planes_separate` (`lem:pencil-x0-planes-separate`), and `ℓ`
+product of the polynomials of `exists_planes_separate` (`lem:pencil-lifted-planes-separate`), and
+`ℓ`
 the product of one coordinate of `h_u − h_w` per pair, nonzero at one solution
-(`exists_mem_forall_eval_ne_zero`, `lem:pencil-x0-fibre-intersection`). -/
+(`exists_mem_forall_eval_ne_zero`, `lem:pencil-lifted-fibre-intersection`). -/
 theorem exists_planeDiff_ne_zero_poly [Infinite K] [Fintype α] [Finite β] {G : Graph α β}
     (hSimple : G.Simple) (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard)
     (hS : ∀ Y ⊆ V(G), 2 ≤ Y.ncard → (G.induce Y).deficiency 2 ≠ 0) :

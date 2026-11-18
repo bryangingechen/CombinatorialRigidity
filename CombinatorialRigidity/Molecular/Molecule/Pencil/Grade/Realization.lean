@@ -57,7 +57,8 @@ definition is hinge-coplanarity.
 * `HasGradedPencilRealization`: `def:pencil-d-rank-hypothesis`, the realization at the deficiency
   rank.
 * `hasGradedPencilRealization_two_iff`: the first equivalence of `lem:pencil-d-rank-agrees-three`.
-* `HasGradedDistinctPencilRealization`: `def:pencil-d-distinct-motive`, with independent normals at
+* `HasGradedDistinctPencilRealization`: `def:pencil-d-distinct-realization`, with independent
+normals at
   every link.
 * `hasGradedDistinctPencilRealization_two_iff`: the second equivalence of
   `lem:pencil-d-rank-agrees-three`.
@@ -676,7 +677,7 @@ theorem hasGradedPencilRealization_two_iff (n : ℕ) (G : Graph α β) :
     exact ⟨F, normal, plane, hplane, hrank⟩
 
 /-- **An adjacent-distinct pencil realization in every dimension**
-(`def:pencil-d-distinct-motive`): a pencil realization at the deficiency rank
+(`def:pencil-d-distinct-realization`): a pencil realization at the deficiency rank
 (`HasGradedPencilRealization`) whose normals `b_u` and `b_v` are linearly independent at every link
 `uv`: the same framework, normals and subspaces realize it, and the independence is asked of the
 normals of the link, in the order of `HasGradedPencilRealization` (`K`, `k`, `n`, `G`). At grade `2`

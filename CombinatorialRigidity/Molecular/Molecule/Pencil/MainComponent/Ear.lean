@@ -76,9 +76,9 @@ lowers the target.
   at links bound the span of the hinges there from below, and six of them span the screw space.
 * `span_supportExtensor_comp_eq_map_pointJoin` and `finrank_sup_map_screwComplementIso`: the span of
   the hinges at a family of links is the polar image of the span of the joins, so a bound on
-  `dim(ρ + Λ)` is one on a span of joins (steps of `thm:pencil-x0-open-ear-three`,
-  `thm:pencil-x0-open-ear-four` and `thm:pencil-x0-open-ear-two-orbit`).
-* `Graph.HasLiftedRank.of_openEar_of_cert`: the part of the proof of `thm:pencil-x0-open-ear`
+  `dim(ρ + Λ)` is one on a span of joins (steps of `thm:pencil-lifted-open-ear-three`,
+  `thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-two-orbit`).
+* `Graph.HasLiftedRank.of_openEar_of_cert`: the part of the proof of `thm:pencil-lifted-open-ear`
   that discharges the count. `n` edges of an open ear whose joins are independent at one
   configuration, with heights that are heights of `G` at every admissible picture, and the count
   `(⋆)` at `n` give the general configuration of `G` from that of `G[V₁]`.
@@ -552,7 +552,7 @@ freely in the middle (`lem:pencil-ear-fibre`). -/
 
 /-- **The closed neighbourhood of an interior body of an ear lies in the body and its two neighbours
 on the path** (a step of `lem:pencil-ear-fibre`, whose proof states it, and of
-`thm:pencil-x0-open-ear-one`). -/
+`thm:pencil-lifted-open-ear-one`). -/
 theorem _root_.Graph.closedNbhd_ear_subset {G : Graph α β} {V₁ : Set α} {k : ℕ}
     {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} (hinj : Function.Injective x)
     (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
@@ -579,7 +579,7 @@ theorem _root_.Graph.closedNbhd_ear_subset {G : Graph α β} {V₁ : Set α} {k 
   · exact absurd (hsep f _ _ hf (fun j h => hfe ⟨j, h⟩)).1 (hxV₁ i)
 
 /-- **An interior body of an ear has at most three members in its closed neighbourhood** (a step of
-`lem:pencil-ear-fibre`, `lem:pencil-one-ear-base` and `thm:pencil-x0-cycle`):
+`lem:pencil-ear-fibre`, `lem:pencil-one-ear-base` and `thm:pencil-lifted-cycle`):
 `Graph.closedNbhd_ear_subset`, counted. -/
 theorem _root_.Graph.ncard_closedNbhd_ear_le_three {G : Graph α β} {V₁ : Set α} {k : ℕ}
     {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} (hinj : Function.Injective x)
@@ -752,11 +752,12 @@ theorem _root_.Graph.earExtend_mem_liftingSpace [Finite α] {G : Graph α β} {V
 /-! ## The edges of an ear
 
 The edges `e i` of an ear in terms of its bodies, read off `hpath`, which the proofs of
-`thm:pencil-x0-cycle`, `thm:pencil-x0-open-ear`, `thm:pencil-x0-closed-ear`,
-`thm:pencil-x0-open-ear-four` and `thm:pencil-x0-open-ear-three` use. -/
+`thm:pencil-lifted-cycle`, `thm:pencil-lifted-open-ear`, `thm:pencil-lifted-closed-ear`,
+`thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three` use. -/
 
-/-- **The first ear edge** (a step of `thm:pencil-x0-cycle`, `thm:pencil-x0-open-ear`,
-`thm:pencil-x0-closed-ear`, `thm:pencil-x0-open-ear-four` and `thm:pencil-x0-open-ear-three`): `e 0`
+/-- **The first ear edge** (a step of `thm:pencil-lifted-cycle`, `thm:pencil-lifted-open-ear`,
+`thm:pencil-lifted-closed-ear`, `thm:pencil-lifted-open-ear-four` and
+`thm:pencil-lifted-open-ear-three`): `e 0`
 joins `a` and `x 0`. -/
 theorem ear_isLink_first {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
     (hpath : ∀ i : Fin (k + 1),
@@ -767,7 +768,8 @@ theorem ear_isLink_first {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : �
   rwa [h2, pathVertex_val_succ, show (Fin.castSucc (⟨0, (by omega)⟩ : Fin (k + 1))) = 0 from rfl,
     pathVertex_zero] at h
 
-/-- **An inner ear edge** (a step of `thm:pencil-x0-cycle` and `thm:pencil-x0-open-ear`): `e j`
+/-- **An inner ear edge** (a step of `thm:pencil-lifted-cycle` and `thm:pencil-lifted-open-ear`): `e
+j`
 (`1 ≤ j < k`) joins `x (j − 1)` and `x j`. -/
 theorem ear_isLink_mid {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
     (hpath : ∀ i : Fin (k + 1),
@@ -781,8 +783,9 @@ theorem ear_isLink_mid {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α}
   have h2 : (Fin.succ (⟨j, (by omega)⟩ : Fin (k + 1))) = (⟨j + 1, (by omega)⟩ : Fin (k + 2)) := rfl
   rwa [h1, h2, pathVertex_val_succ, pathVertex_val_succ] at h
 
-/-- **The last ear edge** (a step of `thm:pencil-x0-cycle`, `thm:pencil-x0-open-ear`,
-`thm:pencil-x0-open-ear-four` and `thm:pencil-x0-open-ear-three`): `e k` joins `x (k − 1)` and
+/-- **The last ear edge** (a step of `thm:pencil-lifted-cycle`, `thm:pencil-lifted-open-ear`,
+`thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three`): `e k` joins `x (k − 1)`
+and
 `b`. -/
 theorem ear_isLink_last {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
     (hpath : ∀ i : Fin (k + 1),
@@ -965,8 +968,8 @@ theorem linearIndependent_flat_hexagon :
   exacts [hg0, hg1, hg2, hg3, hg4, hg5]
 
 /-- **The six points `Y₀, …, Y₅` of `lem:pencil-chain-span-certificates`**, with heights
-`0, 0, 1, 1, 0, 0`, at which the configurations of `thm:pencil-x0-cycle` and
-`thm:pencil-x0-open-ear` put their bodies. -/
+`0, 0, 1, 1, 0, 0`, at which the configurations of `thm:pencil-lifted-cycle` and
+`thm:pencil-lifted-open-ear` put their bodies. -/
 def certPt : Fin 6 → Fin 4 → K :=
   ![![1, 0, 0, 1], ![0, -1, 0, 1], ![0, 0, 1, 1], ![-1, 0, 1, 1], ![0, 0, 0, 1], ![-1, -1, 0, 1]]
 
@@ -1018,20 +1021,23 @@ theorem linearIndependent_pointJoin_certHexagon :
 
 /-! ## Bodies at the points `Y₀, …, Y₅`
 
-The configurations of `thm:pencil-x0-cycle` and `thm:pencil-x0-open-ear` put each body at one of
+The configurations of `thm:pencil-lifted-cycle` and `thm:pencil-lifted-open-ear` put each body at
+one of
 the points `certPt`, by a labelling `lab : α → Fin 6`. -/
 
-/-- **The picture of a labelling** `lab : α → Fin 6` (a step of `thm:pencil-x0-cycle`
-and `thm:pencil-x0-open-ear`): body `w` is placed at the planar part of `Y (lab w)` (`certPt`). -/
+/-- **The picture of a labelling** `lab : α → Fin 6` (a step of `thm:pencil-lifted-cycle`
+and `thm:pencil-lifted-open-ear`): body `w` is placed at the planar part of `Y (lab w)` (`certPt`).
+-/
 def certPicture (lab : α → Fin 6) : α × Fin 2 → K :=
   fun p => certPt (lab p.1) ⟨p.2.val, (by omega)⟩
 
-/-- **The heights of a labelling** `lab : α → Fin 6` (a step of `thm:pencil-x0-cycle`): the height
+/-- **The heights of a labelling** `lab : α → Fin 6` (a step of `thm:pencil-lifted-cycle`): the
+height
 of `Y (lab w)` at `w`. -/
 def certHeights (lab : α → Fin 6) : α → K := fun w => certPt (lab w) 2
 
-/-- **At the picture of `lab`, body `w` sits at `Y (lab w)`** (a step of `thm:pencil-x0-cycle`
-and `thm:pencil-x0-open-ear`), at any heights `z` whose value at `w` is
+/-- **At the picture of `lab`, body `w` sits at `Y (lab w)`** (a step of `thm:pencil-lifted-cycle`
+and `thm:pencil-lifted-open-ear`), at any heights `z` whose value at `w` is
 the height of `Y (lab w)`. The steps at an open ear give their heights by their own formulas, not as
 `certHeights lab`. -/
 theorem pencilConfigPoint_certPicture (lab : α → Fin 6) (z : α → K) (w : α)
@@ -1047,7 +1053,7 @@ theorem pencilConfigPoint_certPicture (lab : α → Fin 6) (z : α → K) (w : �
     fin_cases l <;> rfl
 
 /-- **At the picture and heights of `lab`, body `w` sits at `Y (lab w)`** (a step of
-`thm:pencil-x0-cycle`). -/
+`thm:pencil-lifted-cycle`). -/
 theorem pencilConfigPoint_cert (lab : α → Fin 6) (w : α) :
     pencilConfigPoint (certPicture (K := K) lab) (certHeights lab) w = certPt (lab w) :=
   pencilConfigPoint_certPicture lab (certHeights lab) w rfl
@@ -1055,8 +1061,8 @@ theorem pencilConfigPoint_cert (lab : α → Fin 6) (w : α) :
 /-! ## Independent joins span the hinges (`lem:pencil-ear-hinge-span`)
 
 The polarity (`lem:polarity-join`) moves a span of these hinges to a span of joins, for the proofs
-of `thm:pencil-x0-open-ear-three`, `thm:pencil-x0-open-ear-four` and
-`thm:pencil-x0-open-ear-two-orbit`. -/
+of `thm:pencil-lifted-open-ear-three`, `thm:pencil-lifted-open-ear-four` and
+`thm:pencil-lifted-open-ear-two-orbit`. -/
 
 /-- **The meet at a link lies on the `ofNormals` hinge there**, in either orientation (a step of
 `lem:pencil-ear-hinge-span` and of `span_supportExtensor_comp_eq_map_pointJoin`): the hinge spans
@@ -1079,8 +1085,9 @@ theorem screwComplementIso_pointJoin (p p' : Fin 4 → K) :
   rfl
 
 /-- **The hinges of `ofNormals` along a family of links are the polar images of the joins** (a step
-of `thm:pencil-x0-open-ear-three`, `thm:pencil-x0-open-ear-four` and
-`thm:pencil-x0-open-ear-two-orbit`, which move `ρ + Λ` from hinges to joins): the span of the hinges
+of `thm:pencil-lifted-open-ear-three`, `thm:pencil-lifted-open-ear-four` and
+`thm:pencil-lifted-open-ear-two-orbit`, which move `ρ + Λ` from hinges to joins): the span of the
+hinges
 at the labels `g i`, linking `u i` to `w i`, is the image under the polarity of the span of the
 joins `c (u i, ·) ∧ c (w i, ·)`. Each hinge is the meet at its recorded ends, which is `±` the polar
 image of the join at `u i, w i` (`screwComplementIso_pointJoin`, `panelSupportExtensor_swap`). -/
@@ -1119,8 +1126,9 @@ theorem span_supportExtensor_comp_eq_map_pointJoin {H : Graph α β} {ends : β 
     exact Submodule.span_mono (by rintro _ rfl; exact ⟨i, rfl⟩) this
 
 /-- **`dim(ρ + ι Λ) = dim(ι⁻¹ ρ + Λ)`** for the polarity `ι = screwComplementIso` (a step of
-`thm:pencil-x0-open-ear-three`, `thm:pencil-x0-open-ear-four` and
-`thm:pencil-x0-open-ear-two-orbit`): the companion of `span_supportExtensor_comp_eq_map_pointJoin`
+`thm:pencil-lifted-open-ear-three`, `thm:pencil-lifted-open-ear-four` and
+`thm:pencil-lifted-open-ear-two-orbit`): the companion of
+`span_supportExtensor_comp_eq_map_pointJoin`
 that moves a bound on `ρ + (the hinge span)` to one on a span of joins. -/
 theorem finrank_sup_map_screwComplementIso (ρ Λ : Submodule K (ScrewSpace K 2)) :
     Module.finrank K ↥(ρ ⊔ Λ.map (screwComplementIso (K := K)).toLinearMap) =
@@ -1177,7 +1185,8 @@ theorem span_supportExtensor_eq_top_of_linearIndependent {G : Graph α β} {ends
 /-! ## An open ear from independent joins at one configuration -/
 
 /-- **An open ear from independent joins at one configuration** (a step of
-`thm:pencil-x0-open-ear`): over an infinite field, let `G` satisfy the standing hypotheses, with an
+`thm:pencil-lifted-open-ear`): over an infinite field, let `G` satisfy the standing hypotheses, with
+an
 open ear `a − x 0 − ⋯ − x (k − 1) − b` on `V₁`, `k ≥ 2`, and let the general configuration of
 `G[V₁]` attain. If `n` edges `e (j i)` of the ear, linking `u i` and `v i`, have independent
 joins at one configuration `(q₀, zs)` (`hcert`), where `zs` is a height of `G` at every admissible

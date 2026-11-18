@@ -12,9 +12,10 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Carr
 # Cut vertices and chains of bridges
 
 The lemmas of `sec:main-component-cut`: the first two steps of the induction on the general
-configuration, at a cut vertex (`thm:pencil-x0-cut`) and along a chain of bridges
-(`thm:pencil-x0-bridge`), a path of bridges whose interior bodies have degree two; the standing
-hypotheses of the steps (`def:pencil-x0-standing`); and the two facts that let a step read the rank
+configuration, at a cut vertex (`thm:pencil-lifted-cut`) and along a chain of bridges
+(`thm:pencil-lifted-bridge`), a path of bridges whose interior bodies have degree two; the standing
+hypotheses of the steps (`def:pencil-lifted-hypotheses`); and the two facts that let a step read the
+rank
 of a subgraph at a height of `G` (`lem:pencil-lifting-restrict`, `lem:pencil-rank-congr`). Also
 `lem:pencil-three-points` (`sec:main-component-chain`), and the sequence of bodies of a path
 (`pathVertex`) with the lemmas on it that the ear and cycle steps and the structural coverage
@@ -23,10 +24,11 @@ of a subgraph at a height of `G` (`lem:pencil-lifting-restrict`, `lem:pencil-ran
 Each step concludes that the general configuration of `G` attains (`Graph.HasLiftedRank K`) from the
 same at smaller graphs on the same bodies `α` and labels `β`, in the three parts the section
 describes. It takes a picture `q` off the zero sets of the polynomials of the attainment at the
-smaller graphs and of the main-picture polynomial of `G` (`lem:pencil-x0-main-picture-open`); it
+smaller graphs and of the main-picture polynomial of `G` (`lem:pencil-lifted-main-picture-open`); it
 finds heights in the lifting space `L_G(q)` where two nonempty Zariski-open conditions meet
-(`MvPolynomial.exists_mem_eval_ne_zero₂`, `lem:pencil-x0-fibre-intersection`); and it counts the
-rank and the deficiency, ending at `Graph.hasLiftedRank_of_exists` (`lem:pencil-x0-one-witness`). At
+(`MvPolynomial.exists_mem_eval_ne_zero₂`, `lem:pencil-lifted-fibre-intersection`); and it counts the
+rank and the deficiency, ending at `Graph.hasLiftedRank_of_exists`
+(`lem:pencil-lifted-one-witness`). At
 a cut vertex and along a chain of bridges each side meets the rest of `G` at one body, so
 restriction maps `L_G(q)` onto the lifting space of each side at every picture
 (`lem:pencil-cut-fibre`, `lem:pencil-bridge-fibre`).
@@ -53,16 +55,19 @@ admissible. It cuts once at the last bridge and adds up along the path; a single
 
 ## Main definitions
 
-* `Graph.SimpleConnectedTwoLeDegree`: the standing hypotheses (`def:pencil-x0-standing`): simple,
+* `Graph.SimpleConnectedTwoLeDegree`: the standing hypotheses (`def:pencil-lifted-hypotheses`):
+simple,
   connected, every degree at least two.
 * `Graph.liftingRestrict` and `restrictPoly`: a height restricted to a set of bodies, zero off it,
   and a polynomial in the heights read on the restriction (`lem:pencil-lifting-restrict`).
 * `pathVertex`: the sequence `a, x 0, …, x (k - 1), b` of the bodies of a path, by which the formal
-  statements of `lem:pencil-bridge-fibre`, `thm:pencil-x0-bridge` and `def:open-ear` give a path.
+  statements of `lem:pencil-bridge-fibre`, `thm:pencil-lifted-bridge` and `def:open-ear` give a
+  path.
 
 ## Main results
 
-* `Graph.SimpleConnectedTwoLeDegree.three_le_ncard_closedNbhd`: `def:pencil-x0-standing`, every
+* `Graph.SimpleConnectedTwoLeDegree.three_le_ncard_closedNbhd`: `def:pencil-lifted-hypotheses`,
+every
   closed neighbourhood of a graph satisfying the standing hypotheses has at least three members.
 * `Graph.liftingRestrict_mem_liftingSpace`, `pencilConfigPoint_liftingRestrict` and
   `eval_restrictPoly`: `lem:pencil-lifting-restrict`.
@@ -77,16 +82,17 @@ admissible. It cuts once at the last bridge and adds up along the path; a single
   `lem:pencil-three-points`, three points impose nothing: at an admissible picture every height
   agrees with an affine function on a closed neighbourhood with at most three members.
 * `Graph.exists_liftingRestrict_eq_of_cutVertex`: `lem:pencil-cut-fibre`.
-* `Graph.HasLiftedRank.of_cutVertex`: `thm:pencil-x0-cut`, from the rank identity
+* `Graph.HasLiftedRank.of_cutVertex`: `thm:pencil-lifted-cut`, from the rank identity
   `BodyHingeFramework.finrank_span_rigidityRows_cutVertex_eq` (`lem:block-rank-cut-vertex`) and the
   bound `Graph.deficiency_add_le_of_cutVertex` (`lem:deficiency-cut-vertex`).
 * `Graph.exists_liftingRestrict_eq_of_bridgePath`: `lem:pencil-bridge-fibre`.
 * `Graph.cutEdges_union_image_of_bridgePath`, `Graph.deficiency_induce_union_range_of_bridgePath` (a
-  pin of `thm:pencil-x0-bridge`) and
+  pin of `thm:pencil-lifted-bridge`) and
   `BodyHingeFramework.add_le_finrank_span_rigidityRows_induce_union_range_of_bridgePath` (also a
   step of `lem:block-rank-path`): the counts along the path. Each path body hangs from the bodies
   before it by one edge, so it adds `1` to the deficiency and at least `D − 1` to the rank.
-* `Graph.HasLiftedRank.of_bridgePath`: `thm:pencil-x0-bridge`, at a chain of `k + 1` bridges, any
+* `Graph.HasLiftedRank.of_bridgePath`: `thm:pencil-lifted-bridge`, at a chain of `k + 1` bridges,
+any
   `k ≥ 0`: the cut-edge rank lemma `BodyHingeFramework.le_finrank_span_rigidityRows_of_cut`
   (`lem:block-rank-cut`) and KT Lemma 3.6 `Graph.deficiency_eq_of_cutEdges_ncard_le_one`
   (`lem:cut-edge-decomposition`) at the last bridge, and the counts along the path, whose steps are
@@ -111,9 +117,10 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {α β : Type*}
 
-/-! ## The standing hypotheses (`def:pencil-x0-standing`) -/
+/-! ## The standing hypotheses (`def:pencil-lifted-hypotheses`) -/
 
-/-- **The standing hypotheses** (`def:pencil-x0-standing`) of the steps of the induction on the
+/-- **The standing hypotheses** (`def:pencil-lifted-hypotheses`) of the steps of the induction on
+the
 general configuration: `G` is simple and connected, and every body has degree at least two. -/
 structure _root_.Graph.SimpleConnectedTwoLeDegree (G : Graph α β) : Prop where
   simple : G.Simple
@@ -121,7 +128,8 @@ structure _root_.Graph.SimpleConnectedTwoLeDegree (G : Graph α β) : Prop where
   two_le_degree : ∀ v ∈ V(G), 2 ≤ G.degree v
 
 /-- **Every closed neighbourhood of a graph satisfying the standing hypotheses has at least three
-members** (`def:pencil-x0-standing`, its second sentence), by `Graph.three_le_ncard_closedNbhd`: in
+members** (`def:pencil-lifted-hypotheses`, its second sentence), by
+`Graph.three_le_ncard_closedNbhd`: in
 a simple graph a body has as many distinct neighbours as its degree. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.three_le_ncard_closedNbhd [Finite α] {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree) : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard :=
@@ -248,7 +256,7 @@ theorem _root_.Graph.IsAdmissiblePicture.exists_dotProduct_of_ncard_closedNbhd_l
   rw [← this, dotProduct_comm]
   rfl
 
-/-! ## A cut vertex (`lem:pencil-cut-fibre`, `thm:pencil-x0-cut`) -/
+/-! ## A cut vertex (`lem:pencil-cut-fibre`, `thm:pencil-lifted-cut`) -/
 
 /-- **Restriction is onto at a cut vertex** (`lem:pencil-cut-fibre`), at every picture. Extend
 `z₁ ∈ L_{G[V₁]}(q)` across `V₂` by the affine function of its closed neighbourhood at `v`; every
@@ -336,7 +344,8 @@ theorem _root_.Graph.exists_liftingRestrict_eq_of_cutVertex {G : Graph α β} {V
     · simp only [Graph.liftingRestrict_apply, ite_eq_right hw₁]
       exact (hz₁.1 w hw₁).symm
 
-/-- **A cut vertex** (`thm:pencil-x0-cut`): over an infinite field, if `G` satisfies the standing
+/-- **A cut vertex** (`thm:pencil-lifted-cut`): over an infinite field, if `G` satisfies the
+standing
 hypotheses, `V(G) = V₁ ∪ V₂` with `V₁ ∩ V₂ = {v}` and every link of `G` inside `V₁` or inside `V₂`,
 and the general configurations of `G[V₁]` and `G[V₂]` attain, then the general configuration of `G`
 attains.
@@ -435,7 +444,7 @@ A chain of bridges is given by explicit hypotheses, not by a structure: its inte
 of its bodies, whose consecutive terms its `k + 1` edges link in order. -/
 
 /-- **The sequence of bodies of a path** (the notation of the formal statement of
-`lem:pencil-bridge-fibre`, as the note after it says, and of those of `thm:pencil-x0-bridge` and
+`lem:pencil-bridge-fibre`, as the note after it says, and of those of `thm:pencil-lifted-bridge` and
 `def:open-ear`): `a`, the interior bodies `x 0, …, x (k - 1)`, then `b`, as one
 `Fin (k + 2) → α`. -/
 def pathVertex {k : ℕ} (a : α) (x : Fin k → α) (b : α) : Fin (k + 2) → α :=
@@ -476,7 +485,8 @@ theorem isLink_pathVertex_cons {G : Graph α β} {k : ℕ} {x : Fin k → α} {a
     exact hpath j
 
 /-- **The three kinds of position in the path sequence** (a step of `lem:pencil-bridge-fibre`,
-`thm:pencil-x0-bridge` and the ear and cycle steps): index `0` is `a`, an index of value `i + 1` is
+`thm:pencil-lifted-bridge` and the ear and cycle steps): index `0` is `a`, an index of value `i + 1`
+is
 the interior body `x i`, and index `k + 1` is `b`. Read off by value, so index arithmetic goes to
 `omega`. -/
 theorem pathVertex_cases {k : ℕ} (a : α) (x : Fin k → α) (b : α) (m : Fin (k + 2)) :
@@ -667,9 +677,10 @@ theorem _root_.Graph.exists_liftingRestrict_eq_of_bridgePath {G : Graph α β} {
     · simp only [Graph.liftingRestrict_apply, ite_eq_right hw1]
       exact (hz₁.1 w hw1).symm
 
-/-! ## A chain of bridges: the counts (`thm:pencil-x0-bridge`)
+/-! ## A chain of bridges: the counts (`thm:pencil-lifted-bridge`)
 
-`thm:pencil-x0-bridge` counts the rank and the deficiency directly along the path, rather than apply
+`thm:pencil-lifted-bridge` counts the rank and the deficiency directly along the path, rather than
+apply
 the step one bridge at a time, which would ask a graph whose only body is a path body to attain; no
 picture of such a graph is admissible. It cuts once at the last bridge, whose far side is `V₂`, and
 adds up along the prefixes `V₁ ∪ {x i | i < j}` of the path, from each of which the next body `x j`
@@ -708,7 +719,8 @@ theorem pathVertex_mem_insert_insert_range {k : ℕ} (a : α) (x : Fin k → α)
   · exact Or.inr (Or.inr ⟨i, rfl⟩)
   · exact Or.inl rfl
 
-/-- **An interior position, by value** (a step of `thm:pencil-x0-bridge` and of the ear and cycle
+/-- **An interior position, by value** (a step of `thm:pencil-lifted-bridge` and of the ear and
+cycle
 steps): an index of value `i + 1` is sent to the interior body `x i`. -/
 theorem pathVertex_eq_of_val_eq_succ {k : ℕ} (a : α) (x : Fin k → α) (b : α) {m : Fin (k + 2)}
     {i : Fin k} (h : m.val = i.val + 1) : pathVertex a x b m = x i := by
@@ -717,8 +729,9 @@ theorem pathVertex_eq_of_val_eq_succ {k : ℕ} (a : α) (x : Fin k → α) (b : 
   · rw [h', show i' = i from Fin.ext (by omega)]
   · omega
 
-/-- **An interior position, by index** (a step of `thm:pencil-x0-open-ear`,
-`thm:pencil-x0-closed-ear` and `thm:pencil-x0-cycle`): the index `j + 1` is sent to the interior
+/-- **An interior position, by index** (a step of `thm:pencil-lifted-open-ear`,
+`thm:pencil-lifted-closed-ear` and `thm:pencil-lifted-cycle`): the index `j + 1` is sent to the
+interior
 body `x j` (`pathVertex_eq_of_val_eq_succ` at a literal index). -/
 theorem pathVertex_val_succ {k : ℕ} (a : α) (x : Fin k → α) (b : α) (j : ℕ) (hj : j < k) :
     pathVertex a x b ⟨j + 1, by omega⟩ = x ⟨j, hj⟩ :=
@@ -746,8 +759,9 @@ theorem pathVertex_injective {k : ℕ} {x : Fin k → α} {a b : α} (hinj : Fun
   · exact Fin.ext (by omega)
 
 /-- **The edges of a path of distinct bodies are distinct** (a step of
-`thm:pencil-x0-open-ear-three`, `thm:pencil-x0-open-ear-four` and
-`thm:pencil-x0-open-ear-two-orbit`, and of the structural coverage): the labels `e i` of the path's
+`thm:pencil-lifted-open-ear-three`, `thm:pencil-lifted-open-ear-four` and
+`thm:pencil-lifted-open-ear-two-orbit`, and of the structural coverage): the labels `e i` of the
+path's
 `k + 1` edges are pairwise different, since their pairs of ends differ (`pathVertex_injective`). -/
 theorem pathEdge_injective {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α}
     {e : Fin (k + 1) → β} (hinj : Function.Injective x) (hax : ∀ i, x i ≠ a)
@@ -767,7 +781,7 @@ theorem pathEdge_injective {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b :
     omega
 
 /-- **The two interior bodies of a path in a loopless graph are distinct** (a step of
-`thm:pencil-x0-open-ear-two-orbit`): the middle edge of the path `a, x 0, x 1, b` links `x 0` to
+`thm:pencil-lifted-open-ear-two-orbit`): the middle edge of the path `a, x 0, x 1, b` links `x 0` to
 `x 1`, which are therefore distinct, so `x` is injective. -/
 theorem injective_of_isLink_pathVertex_two {G : Graph α β} (hG : G.Loopless) {x : Fin 2 → α}
     {a b : α} {e : Fin 3 → β}
@@ -791,9 +805,9 @@ theorem pathVertex_eq_x_iff {k : ℕ} {x : Fin k → α} {a b : α} (hinj : Func
       fun h' => congrArg x (Fin.ext (by omega))⟩
   · rw [h]; exact ⟨fun h' => absurd h'.symm (hbx i), fun h' => by omega⟩
 
-/-- **The path read from its other end** (a step of `thm:pencil-x0-bridge` and of the structural
+/-- **The path read from its other end** (a step of `thm:pencil-lifted-bridge` and of the structural
 coverage): `pathVertex b (x ∘ Fin.rev) a` is `pathVertex a x b` backwards. This is the path as seen
-from `b`'s side, where the proof of `thm:pencil-x0-bridge` applies
+from `b`'s side, where the proof of `thm:pencil-lifted-bridge` applies
 `Graph.exists_liftingRestrict_eq_of_bridgePath` a second time. -/
 theorem pathVertex_rev {k : ℕ} (a : α) (x : Fin k → α) (b : α) (m : Fin (k + 2)) :
     pathVertex b (x ∘ Fin.rev) a m = pathVertex a x b m.rev := by
@@ -831,7 +845,7 @@ theorem isLink_pathVertex_rev {G : Graph α β} {k : ℕ} {x : Fin k → α} {a 
   exact (hpath i.rev).symm
 
 /-- **Dropping the first interior body shifts the path sequence** (a step of
-`thm:pencil-x0-closed-ear`): the sequence from `x 0` through `x 1, …, x (k − 1)` to `d` is
+`thm:pencil-lifted-closed-ear`): the sequence from `x 0` through `x 1, …, x (k − 1)` to `d` is
 `pathVertex c x d` read from index `1` on. The closed ear reads its far side as a cycle through
 `x 0` with it. -/
 theorem pathVertex_shift {k : ℕ} (hk : 1 ≤ k) (c d : α) (x : Fin k → α) (m : Fin ((k - 1) + 2)) :
@@ -845,7 +859,7 @@ theorem pathVertex_shift {k : ℕ} (hk : 1 ≤ k) (c d : α) (x : Fin k → α) 
     have : (⟨m.val + 1, (by omega)⟩ : Fin (k + 2)) = Fin.last (k + 1) := Fin.ext (by simp; omega)
     rw [this, pathVertex_last]
 
-/-- **Which path positions lie in a prefix** (a step of `thm:pencil-x0-bridge` and of
+/-- **Which path positions lie in a prefix** (a step of `thm:pencil-lifted-bridge` and of
 `lem:block-rank-path`): for `j ≤ k`, the prefix `V₁ ∪ {x i | i < j}` contains exactly the path
 positions `0, …, j`, that is `a` and the first `j` interior bodies. This needs `a` in `V₁`, the
 interior bodies distinct and outside `V₁`, and `b` outside `V₁` and not an interior body. -/
@@ -873,7 +887,8 @@ theorem pathVertex_mem_union_image_iff {k : ℕ} {V₁ : Set α} {x : Fin k → 
       omega
 
 /-- **The only edge leaving a prefix of the path is the next path edge** (a step of
-`thm:pencil-x0-bridge` and of `lem:block-rank-path`): for `j ≤ k`, the one edge of `G` with exactly
+`thm:pencil-lifted-bridge` and of `lem:block-rank-path`): for `j ≤ k`, the one edge of `G` with
+exactly
 one end in `V₁ ∪ {x i | i < j}` is `e j`, from position `j` to position `j + 1`. Every other edge
 lies inside `V₁` or inside `V₂` (`hsep`), and a path edge `e i` with `i ≠ j` has both ends on one
 side of the prefix (`pathVertex_mem_union_image_iff`). At `j = k` this is the last bridge, into
@@ -913,7 +928,7 @@ theorem _root_.Graph.cutEdges_union_image_of_bridgePath {G : Graph α β} {V₁ 
     · rw [hmem]; simp
     · rw [hmem]; simp
 
-/-- **The full prefix is every interior body** (a step of `thm:pencil-x0-bridge` and of
+/-- **The full prefix is every interior body** (a step of `thm:pencil-lifted-bridge` and of
 `lem:block-rank-path`): `{x i | i < k} = range x` for `x : Fin k → α`. -/
 theorem image_val_lt_eq_range {k : ℕ} (x : Fin k → α) :
     x '' {i | i.val < k} = Set.range x := by
@@ -935,7 +950,7 @@ private theorem union_image_val_lt_succ {k : ℕ} (V₁ : Set α) (x : Fin k →
     · exact Or.inr ⟨i, by omega, rfl⟩
     · exact Or.inr ⟨_, by simp, rfl⟩
 
-/-- **Each path body adds one to the deficiency** (`thm:pencil-x0-bridge`, its count of the
+/-- **Each path body adds one to the deficiency** (`thm:pencil-lifted-bridge`, its count of the
 deficiency along the path): `def(G[V₁ ∪ {x 0, …, x (k − 1)}]) = def(G[V₁]) + k`. Adding the bodies
 one at a time, `x j` hangs from the prefix before it by the single edge `e j`
 (`Graph.cutEdges_union_image_of_bridgePath`), so KT Lemma 3.6 in its pendant form
@@ -976,7 +991,8 @@ theorem _root_.Graph.deficiency_induce_union_range_of_bridgePath [Finite α] [Fi
       ring
   simpa [image_val_lt_eq_range] using hstep k le_rfl
 
-/-- **Each path body adds at least `D − 1` to the rank** (a step of `thm:pencil-x0-bridge` and of
+/-- **Each path body adds at least `D − 1` to the rank** (a step of `thm:pencil-lifted-bridge` and
+of
 `lem:block-rank-path`): with every hinge nonzero,
 `finrank(G[V₁]) + (screwDim d − 1)·k ≤ finrank(G[V₁ ∪ {x 0, …, x (k − 1)}])`. As for the deficiency
 (`Graph.deficiency_induce_union_range_of_bridgePath`), with the pendant-body form of
@@ -1026,7 +1042,8 @@ theorem BodyHingeFramework.add_le_finrank_span_rigidityRows_induce_union_range_o
   have := hstep k le_rfl
   rwa [image_val_lt_eq_range] at this
 
-/-- **A chain of bridges** (`thm:pencil-x0-bridge`): over an infinite field, if `G` satisfies the
+/-- **A chain of bridges** (`thm:pencil-lifted-bridge`): over an infinite field, if `G` satisfies
+the
 standing hypotheses, `V(G)` is the disjoint union of `V₁`, `V₂` and the distinct interior bodies
 `x 0, …, x (k − 1)` of a path `a − x 0 − ⋯ − x (k − 1) − b` from `a ∈ V₁` to `b ∈ V₂` (`hpath`,
 along `pathVertex`; `k ≥ 0`), every other edge lies inside `V₁` or inside `V₂`, and the general

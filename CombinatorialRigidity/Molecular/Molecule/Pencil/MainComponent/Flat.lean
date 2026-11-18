@@ -570,7 +570,7 @@ theorem linearIndependent_pointJoin_of_flat {ι : Type*} {p p' : ι → Fin 4 �
   exact LinearIndependent.of_comp (flatScrewEquiv (K := K)).toLinearMap (hcomp ▸ hw)
 
 /-- **Three configuration points over independent picture points are independent** (a step of
-`thm:pencil-x0-open-ear-one`), at every height: the planar projection sends them to the picture
+`thm:pencil-lifted-open-ear-one`), at every height: the planar projection sends them to the picture
 points. -/
 theorem linearIndependent_pencilConfigPoint_triple {q : α × Fin 2 → K} (z : α → K) {u v w : α}
     (h : LinearIndependent K ![pencilPicturePoint q u, pencilPicturePoint q v,

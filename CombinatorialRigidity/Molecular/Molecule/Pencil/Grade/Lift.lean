@@ -29,7 +29,7 @@ The four nodes of `blueprint/src/chapter/pencil-d.tex` that open `sec:pencil-d-l
   scaling or transporting by an automorphism keeps `𝓛` and the rank
   (`liftSmul_mem_baseLiftSpace_iff`, `liftTransport_mem_baseLiftSpace_iff`,
   `finrank_span_rigidityRows_ofNormals_smul`, `finrank_liftNormal_transport`).
-* `def:pencil-d-lift-attains`: `HasNondegLiftRank`.
+* `def:pencil-d-nondeg-lift-rank`: `HasNondegLiftRank`.
 -/
 
 @[expose] public section
@@ -545,7 +545,8 @@ theorem finrank_liftNormal_transport {r : ℕ} {G : Graph α β} {ends : β → 
 
 /-! ## The general lift attains -/
 
-/-- **The general lift attains in dimension `r + 3`** (`def:pencil-d-lift-attains`): a polynomial
+/-- **The general lift attains in dimension `r + 3`** (`def:pencil-d-nondeg-lift-rank`): a
+polynomial
 `Q` in the coordinates of the normals `b⁰_v`, `v ∈ V(G)`, homogeneous in each, nonzero at the
 normals of some nondegenerate realization in dimension three, such that every nondegenerate
 realization in dimension three with `Q(b⁰) ≠ 0` has a lift of rank

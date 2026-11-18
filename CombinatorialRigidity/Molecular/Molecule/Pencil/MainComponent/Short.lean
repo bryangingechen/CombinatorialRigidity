@@ -12,7 +12,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.EarG
 
 The steps of the induction on the general configuration at an open ear `a − x 0 − ⋯ − x (k − 1) − b`
 on `V₁` with three or four interior bodies, whose ends may be adjacent
-(`thm:pencil-x0-open-ear-three`, `thm:pencil-x0-open-ear-four`, `sec:main-component-short`). An ear
+(`thm:pencil-lifted-open-ear-three`, `thm:pencil-lifted-open-ear-four`, `sec:main-component-short`).
+An ear
 is given as in `MainComponent/Ear.lean`. The steps follow the scheme of `sec:main-component-cut`
 (`MainComponent/Cut.lean`), with the ear rank formula
 (`BodyHingeFramework.finrank_span_rigidityRows_ear_eq`, `lem:block-rank-ear`) for the count: a
@@ -67,7 +68,8 @@ nonzero hinge of the ear datum where it holds, unlike the rank bound
 ## Main results
 
 * `Graph.HasLiftedRank.of_openEar_four` and `Graph.HasLiftedRank.of_openEar_three`:
-  `thm:pencil-x0-open-ear-four` and `thm:pencil-x0-open-ear-three`, the same at four and at three
+  `thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three`, the same at four and at
+  three
   interior bodies, with no bound on the deficiencies, when the general configurations of `G[V₁]` and
   of `G″` attain.
 * `splitOff_ear_four` and `splitOff_ear_three`: steps of the two, `G″` has the open ear
@@ -77,7 +79,8 @@ nonzero hinge of the ear datum where it holds, unlike the rank bound
 * `Graph.exists_earBase_splitOff` and `Graph.HasLiftedRank.of_openEar_splitOff`: steps of the two,
   the base data, and the two choices of ear data and the count, given that `x 1` can be put back off
   a polynomial in the ear data.
-* `linearIndependent_tetra_witness`: a step of `thm:pencil-x0-open-ear-four`, the four independent
+* `linearIndependent_tetra_witness`: a step of `thm:pencil-lifted-open-ear-four`, the four
+independent
   points at the ear datum where the six joins of the points of `x 0`, `x 2`, `x 3` and `b` span
   `Λ²K⁴`.
 -/
@@ -95,7 +98,8 @@ variable {K : Type*} [Field K] {α β : Type*}
 section Antecedent
 
 /-- **Suppressing the second interior body of a four-body ear** (a step of
-`thm:pencil-x0-open-ear-four`): suppressing `x 1` and relinking `e 1` to `x 0 − x 2` leaves the ear
+`thm:pencil-lifted-open-ear-four`): suppressing `x 1` and relinking `e 1` to `x 0 − x 2` leaves the
+ear
 `a − x 0 − x 2 − x 3 − b` on `V₁`, with the labels `e 0, e 1, e 3, e 4`. -/
 theorem splitOff_ear_four {G : Graph α β} {V₁ : Set α} {x : Fin 4 → α} {a b : α}
     {e : Fin 5 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
@@ -167,7 +171,8 @@ theorem splitOff_ear_four {G : Graph α β} {V₁ : Set α} {x : Fin 4 → α} {
     · exact absurd rfl (hfe 1)
 
 /-- **Suppressing the second interior body of a three-body ear** (a step of
-`thm:pencil-x0-open-ear-three`): suppressing `x 1` and relinking `e 1` to `x 0 − x 2` leaves the ear
+`thm:pencil-lifted-open-ear-three`): suppressing `x 1` and relinking `e 1` to `x 0 − x 2` leaves the
+ear
 `a − x 0 − x 2 − b` on `V₁`, with the labels `e 0, e 1, e 3`. -/
 theorem splitOff_ear_three {G : Graph α β} {V₁ : Set α} {x : Fin 3 → α} {a b : α}
     {e : Fin 4 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
@@ -231,8 +236,9 @@ theorem splitOff_ear_three {G : Graph α β} {V₁ : Set α} {x : Fin 3 → α} 
       · exact hfe 2
     · exact absurd rfl (hfe 1)
 
-/-- **Splitting off an interior body keeps `G[V₁]`** (a step of `thm:pencil-x0-open-ear-four`,
-`thm:pencil-x0-open-ear-three` and `thm:pencil-x0-open-ear-two-orbit`): if `v` is an interior body
+/-- **Splitting off an interior body keeps `G[V₁]`** (a step of `thm:pencil-lifted-open-ear-four`,
+`thm:pencil-lifted-open-ear-three` and `thm:pencil-lifted-open-ear-two-orbit`): if `v` is an
+interior body
 of the ear, `u ∉ V₁`, and `e₀` links no two bodies of `V₁` in `G`, then `G[V₁]` is a subgraph of
 `G.splitOff v u w e₀`, and is its subgraph induced on `V₁`. -/
 theorem induce_splitOff_ear {G : Graph α β} {V₁ : Set α} {k : ℕ} {x : Fin k → α}
@@ -262,9 +268,10 @@ theorem induce_splitOff_ear {G : Graph α β} {V₁ : Set α} {k : ℕ} {x : Fin
 
 end Antecedent
 
-/-! ## Four independent points (`thm:pencil-x0-open-ear-four`) -/
+/-! ## Four independent points (`thm:pencil-lifted-open-ear-four`) -/
 
-/-- **Four independent points** (a step of `thm:pencil-x0-open-ear-four`, the ear datum at which the
+/-- **Four independent points** (a step of `thm:pencil-lifted-open-ear-four`, the ear datum at which
+the
 six joins span `Λ²K⁴`): the points over the pictures `(b₀, b₁ + 1)`, `(b₀, b₁)` and `(b₀ + 1, b₁)`
 at the heights `γ`, `b₂ + 1` and `δ`, and `(b₀, b₁, b₂, 1)`, are linearly independent for every `γ`
 and `δ`. In the step they are the points of `x 0`, `x 2`, `x 3` and `b`, with `(b₀, b₁)` the picture
@@ -291,7 +298,7 @@ theorem linearIndependent_tetra_witness (b₀ b₁ b₂ γ δ : K) :
 
 open Classical in
 /-- **The base data of the steps at three and four interior bodies** (a step of
-`thm:pencil-x0-open-ear-four` and `thm:pencil-x0-open-ear-three`, their first stage). Let
+`thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three`, their first stage). Let
 `H = G.splitOff v u w e₀` have an open ear `a − y − b` on `V₁` with at least two interior bodies,
 with the same subgraph on `V₁` as `G`, and let the ear data read the planes at `xf ∈ N_H[a]` and
 `xl ∈ N_H[b]`. If `G[V₁]` and `H` attain, there are base data `(q, z₁, la, lb)` with:
@@ -487,7 +494,8 @@ theorem _root_.Graph.exists_earBase_splitOff [Infinite K] [Finite α] {G : Graph
 
 open Classical in
 /-- **The steps at three and four interior bodies, given that `v` can be put back** (a step of
-`thm:pencil-x0-open-ear-four` and `thm:pencil-x0-open-ear-three`). Let `G` satisfy the standing
+`thm:pencil-lifted-open-ear-four` and `thm:pencil-lifted-open-ear-three`). Let `G` satisfy the
+standing
 hypotheses, with an open ear `a − x 0 − ⋯ − x m − b` on `V₁`, `m ≥ 2`, and let
 `G″ = G.splitOff v u w e₀`, `G` with the interior body `v` suppressed and `e₀` relinked from `u − v`
 to `u − w`, have the open ear `a − y − b` on `V₁`, with `def₃(G″) ≤ def₃(G)`. Suppose that `v` can
@@ -684,10 +692,11 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_splitOff [Infinite K] [Finite α] 
   push_cast at h₁ ⊢
   linarith
 
-/-! ## The open ear with four interior bodies (`thm:pencil-x0-open-ear-four`) -/
+/-! ## The open ear with four interior bodies (`thm:pencil-lifted-open-ear-four`) -/
 
 open Classical in
-/-- **An open ear with four interior bodies** (`thm:pencil-x0-open-ear-four`). Let `G` satisfy the
+/-- **An open ear with four interior bodies** (`thm:pencil-lifted-open-ear-four`). Let `G` satisfy
+the
 standing hypotheses, with an open ear `a − x 0 − x 1 − x 2 − x 3 − b` on `V₁` whose ends may be
 adjacent, and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed, the freed
 label `e 1` relinked to `x 0 − x 2`. If the general configurations of `G[V₁]` and of `G″` attain, so
@@ -826,10 +835,11 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_four [Infinite K] [Finite α] [Fin
   rw [Matrix.range_empty, Set.union_empty]
   exact hins
 
-/-! ## The open ear with three interior bodies (`thm:pencil-x0-open-ear-three`) -/
+/-! ## The open ear with three interior bodies (`thm:pencil-lifted-open-ear-three`) -/
 
 open Classical in
-/-- **An open ear with three interior bodies** (`thm:pencil-x0-open-ear-three`). Let `G` satisfy the
+/-- **An open ear with three interior bodies** (`thm:pencil-lifted-open-ear-three`). Let `G` satisfy
+the
 standing hypotheses, with an open ear `a − x 0 − x 1 − x 2 − b` on `V₁` whose ends may be adjacent,
 and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed, the freed label
 `e 1` relinked to `x 0 − x 2`. If the general configurations of `G[V₁]` and of `G″` attain, so does

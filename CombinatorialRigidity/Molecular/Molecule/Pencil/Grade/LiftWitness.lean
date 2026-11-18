@@ -13,7 +13,7 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # One lift suffices, and lifts restrict to a subgraph
 
-The two nodes of `blueprint/src/chapter/pencil-d.tex` that follow `def:pencil-d-lift-attains`:
+The two nodes of `blueprint/src/chapter/pencil-d.tex` that follow `def:pencil-d-nondeg-lift-rank`:
 
 * `lem:pencil-d-lift-one-witness`: `HasNondegLiftRank` is homogeneous in each body (`bodyWeight`);
   one lift of least `dim L̃` (`baseLiftSpaceTilde`) of the target rank gives the general lift
@@ -36,7 +36,8 @@ variable {K : Type*} [Field K] {α β : Type*}
 /-! ## Homogeneous in each body -/
 
 /-- The weight of the variable `(v, i)` of the normals: its body `v`, so that a polynomial
-weighted homogeneous for it is homogeneous in each normal `b⁰_v` (`def:pencil-d-lift-attains`). -/
+weighted homogeneous for it is homogeneous in each normal `b⁰_v` (`def:pencil-d-nondeg-lift-rank`).
+-/
 noncomputable def bodyWeight : α × Fin 4 → (α →₀ ℕ) := fun p => Finsupp.single p.1 1
 
 /-- Scaling the normals by `c_v` scales a monomial by `c^(weight)`. -/
