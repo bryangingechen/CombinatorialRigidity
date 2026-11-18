@@ -852,6 +852,10 @@ that could be one of a lifted picture to one.
 
 \begin{lemma}[Lifted pictures lose nothing]
   \label{lem:pencil-lifted-lose-nothing}
+  \lean{CombinatorialRigidity.Molecular.HasPencilPanelRealization.exists_liftedPicture,
+        CombinatorialRigidity.Molecular.BodyHingeFramework.finrank_span_rigidityRows_eq_pointJoinFramework,
+        CombinatorialRigidity.Molecular.exists_linearEquiv_last_ne_zero_of_dotProduct}
+  \leanok
   \uses{def:pencil-panel-realization, def:pencil-admissible-picture,
         def:pencil-lifting-space, lem:pencil-config-point-join-rank}
   Let $K$ be infinite, and let $G$ be a finite multigraph. Let a pencil
@@ -870,6 +874,7 @@ that could be one of a lifted picture to one.
   (\cref{lem:pencil-config-point-join-rank}).
 \end{lemma}
 \begin{proof}
+  \leanok
   \uses{lem:decomposable-extensor-span-unique, def:rigidity-matrix,
         lem:two-pencil-extension-iff, lem:simultaneous-affine-position,
         lem:pencil-condition-linear,
@@ -926,8 +931,7 @@ picture, with its height in the lifting space, satisfies them, by
 \cref{rlem:pencil-theorem-lifting}. So does
 the realization of $K_{2,3}$ in \cref{fig:pencil-k23}. There the lemma
 gives a picture with $q_x$, $q_y$ and $q_z$ on a line, which is
-admissible. The proof of the theorem does not use this lemma, and it is
-not yet formalized.
+admissible. The proof of the theorem does not use this lemma.
 
 \emph{The two readings of a lifted picture.} The later chapters, and
 the formalization, read a lifted picture the other way, in the polar

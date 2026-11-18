@@ -3277,6 +3277,20 @@ to be re-derived by re-reading entries later.
   `Set.ncard_sdiff_singleton_of_mem`.
 - **Status:** idiom.
 
+### [idiom] A linear functional on `Fin n → K` as a dot product: `LinearMap.pi_apply_eq_sum_univ`
+- **Where it bit:** Phase 45b slice 5, `MainComponent/Configuration.lean`'s
+  `HasPencilPanelRealization.exists_liftedPicture`: the normal of a panel after a linear
+  equivalence `g` of the points is the vector `n` with `n ⬝ᵥ y = normal v ⬝ᵥ g.symm y`, the
+  inverse transpose of `g` at `normal v`, and the tree has no transpose of a `LinearEquiv` of
+  `Fin 4 → K` as a map of normals.
+- **Resolution:** no matrices. Take `ψ := dotProductBilin K K (normal v) ∘ₗ g.symm.toLinearMap` and
+  `n i := ψ (fun j => if i = j then 1 else 0)`; then `n ⬝ᵥ y = ψ y` is
+  `rw [LinearMap.pi_apply_eq_sum_univ ψ y]; simp only [dotProduct, smul_eq_mul, mul_comm]`.
+  One iteration. In the same proof, a family `fun i => f (![u, v] i)` against `![f u, f v]`
+  needed the known `convert … using 1; funext i; fin_cases i <;> rfl` three times (the idiom
+  entry on row literals above).
+- **Status:** idiom.
+
 ## Anti-patterns / known dead ends
 
 Tried-and-rejected approaches, deprecated patterns, and tactic

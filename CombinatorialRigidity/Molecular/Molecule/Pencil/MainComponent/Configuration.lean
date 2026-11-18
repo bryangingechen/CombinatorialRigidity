@@ -29,7 +29,10 @@ keeps the rank (`lem:pencil-rank-collineation`), and so do scaling the heights a
 globally affine height (`lem:pencil-rank-scale-shift`). Over an admissible picture, a height lies in
 `L(q)` exactly when the points of every closed neighbourhood lie in a plane, and if the heights
 there are `a x + b y + c`, every nonzero vector orthogonal to these points is a multiple of
-`(a, b, -1, c)` (`lem:pencil-condition-linear`).
+`(a, b, -1, c)` (`lem:pencil-condition-linear`). Conversely, a pencil realization with independent
+points at adjacent bodies and three independent points in every closed neighbourhood is taken by an
+invertible linear map of `K⁴` to such a configuration, of the same rank
+(`lem:pencil-lifted-lose-nothing`).
 
 The rank of a configuration is taken at `PanelHingeFramework.ofNormals G ends` of its points, not of
 its plane normals. Each body's point `p_v` is then the normal of the polar plane `p_v^⊥`, and the
@@ -70,6 +73,9 @@ welds its bodies (its hinge-row block is every functional).
 * `Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts`: `lem:pencil-rank-scale-shift`.
 * `Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar` and
   `Graph.IsAdmissiblePicture.exists_smul_eq_interpolant`: `lem:pencil-condition-linear`.
+* `HasPencilPanelRealization.exists_liftedPicture`, with
+  `BodyHingeFramework.finrank_span_rigidityRows_eq_pointJoinFramework` and
+  `exists_linearEquiv_last_ne_zero_of_dotProduct`: `lem:pencil-lifted-lose-nothing`.
 -/
 
 @[expose] public section
@@ -598,5 +604,312 @@ theorem _root_.Graph.IsAdmissiblePicture.exists_smul_eq_interpolant {G : Graph �
   rw [← hspan] at hnmem
   obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hnmem
   exact ⟨c, fun hc0 => hn (by rw [← hc, hc0, zero_smul]), hc.symm⟩
+
+/-! ## Lifted pictures lose nothing (`lem:pencil-lifted-lose-nothing`)
+
+A pencil realization with independent points at adjacent bodies and three independent points in
+every closed neighbourhood is, up to an invertible linear map of `K⁴` and a scalar at each body, the
+pencil realization of a configuration over an admissible picture with its height in `L(q)`, and it
+has that configuration's rank. -/
+
+/-- **A framework whose hinges pass through independent points has the rank of their joins** (a
+step of `lem:pencil-lifted-lose-nothing`): if every hinge of `F` is nonzero and, at every link
+`e = uv` of `G`, passes through the points `p u` and `p v` (`ExtensorThroughPoint`), which are
+linearly independent, then `F` has the row rank of the point-join framework of `p`
+(`pointJoinFramework`). The hinge at `e` is the extensor of two vectors whose span contains both
+points, so the join of the two points is a multiple of it
+(`exists_smul_extensor_eq_of_mem_span_range_grade`), nonzero as the points are independent. The
+motions read only the span of each hinge
+(`BodyHingeFramework.infinitesimalMotions_eq_of_isLink_span_supportExtensor`), and the row space is
+the annihilator of the motions
+(`BodyHingeFramework.span_rigidityRows_eq_of_infinitesimalMotions_eq`).
+It is asked of the pair `ends e` only, whatever the order in which `ends` records the two ends. -/
+theorem BodyHingeFramework.finrank_span_rigidityRows_eq_pointJoinFramework [Finite α]
+    {G : Graph α β} {F : BodyHingeFramework K 2 α β} (hgraph : F.graph = G)
+    (hne : ∀ e, F.supportExtensor e ≠ 0) {p : α → Fin 4 → K}
+    (hthrough : ∀ e u v, G.IsLink e u v →
+      ExtensorThroughPoint (F.supportExtensor e) (p u) ∧
+      ExtensorThroughPoint (F.supportExtensor e) (p v))
+    (hadj : ∀ e u v, G.IsLink e u v → LinearIndependent K ![p u, p v])
+    {ends : β → α × α} (hends : Graph.RecordsLinks G ends) :
+    Module.finrank K (Submodule.span K F.rigidityRows)
+      = Module.finrank K (Submodule.span K (pointJoinFramework G ends p).rigidityRows) := by
+  rw [BodyHingeFramework.span_rigidityRows_eq_of_infinitesimalMotions_eq F
+    (pointJoinFramework G ends p)
+    (BodyHingeFramework.infinitesimalMotions_eq_of_isLink_span_supportExtensor F _ hgraph.symm
+      fun e u v he => ?_)]
+  have he' : G.IsLink e (ends e).1 (ends e).2 := hends.isLink (hgraph ▸ he)
+  obtain ⟨⟨r, hr, hr1⟩, ⟨r', hr', hr2⟩⟩ := hthrough e _ _ he'
+  have hrne : extensor r ≠ 0 := fun h0 => hne e (ScrewSpace.ext (by rw [hr, h0]; rfl))
+  have hrLI : LinearIndependent K r := (extensor_ne_zero_iff_linearIndependent r).mp hrne
+  have hspan : Submodule.span K (Set.range r') = Submodule.span K (Set.range r) :=
+    span_range_eq_of_extensor_eq hrne (hr.symm.trans hr')
+  obtain ⟨c, hc⟩ := exists_smul_extensor_eq_of_mem_span_range_grade
+    ![p (ends e).1, p (ends e).2] r hrLI
+    (Fin.forall_fin_two.mpr ⟨hr1, hspan ▸ hr2⟩)
+  have hjne : extensor ![p (ends e).1, p (ends e).2] ≠ 0 :=
+    (extensor_ne_zero_iff_linearIndependent _).mpr (hadj e _ _ he')
+  have hc0 : c ≠ 0 := fun h0 => hjne (by rw [← hc, h0, zero_smul])
+  have heq : (pointJoinFramework G ends p).supportExtensor e = c • F.supportExtensor e := by
+    apply ScrewSpace.ext
+    rw [ScrewSpace.val_smul, hr, hc]
+    rfl
+  rw [heq]
+  exact Submodule.span_singleton_smul_eq hc0.isUnit _
+
+/-- **A vertical direction and a plane at infinity** (a step of `lem:pencil-lifted-lose-nothing`,
+the choice of the point `o` and the plane `H` of its proof): given finitely many nonzero points
+`p i` and nonzero normals `n i` of `K⁴` with `p i` in the plane `(n i)^⊥`, over an infinite field,
+there are a vector `o` in none of these planes and an invertible linear map `g` of `K⁴` such that
+every `g (p i)` has a nonzero last coordinate and `g x` has only its height coordinate nonzero
+(`g x 0 = g x 1 = g x 3 = 0`) only if `x` is a multiple of `o`.
+
+The vector `o` is a non-root of the product of the linear forms of the `n i` and of the height
+coordinate (`MvPolynomial.exists_eval_ne_zero`), so `o 2 ≠ 0`. The shear `f₀` subtracts from `x`
+the multiple `(x 2 / o 2) • o` and records `x 2 / o 2` as the height; its other three coordinates
+vanish only on the multiples of `o`. At a point `p i` they do not all vanish: `p i` would be a
+multiple of `o` and lie in `(n i)^⊥`, so it would be zero. So an invertible map `B` of `K³` gives
+all these triples a nonzero last coordinate
+(`BodyHingeFramework.exists_linearEquiv_forall_last_ne_zero`, `lem:simultaneous-affine-position`),
+and `g` applies `B` to the three coordinates and keeps the height. -/
+theorem exists_linearEquiv_last_ne_zero_of_dotProduct [Infinite K] {ι : Type*} [Finite ι]
+    (p n : ι → Fin 4 → K) (hp : ∀ i, p i ≠ 0) (hn : ∀ i, n i ≠ 0)
+    (hpn : ∀ i, p i ⬝ᵥ n i = 0) :
+    ∃ (g : (Fin 4 → K) ≃ₗ[K] (Fin 4 → K)) (o : Fin 4 → K),
+      (∀ i, g (p i) 3 ≠ 0) ∧ (∀ i, o ⬝ᵥ n i ≠ 0) ∧
+      ∀ x, g x 0 = 0 → g x 1 = 0 → g x 3 = 0 → ∃ s : K, x = s • o := by
+  classical
+  have : Fintype ι := Fintype.ofFinite ι
+  -- The direction `o`: a non-root of the product of the linear forms of the normals and of `e₂`.
+  set w : Option ι → Fin 4 → K := fun i => i.elim (Pi.single 2 1) n with hwdef
+  have hw : ∀ i, w i ≠ 0 := by
+    rintro (_ | i)
+    exacts [fun h0 => by simpa [hwdef] using congr_fun h0 2, hn i]
+  have hPne : (∏ i, BodyHingeFramework.linForm (k := 2) (w i)) ≠ 0 :=
+    Finset.prod_ne_zero_iff.mpr fun i _ => BodyHingeFramework.linForm_ne_zero (hw i)
+  obtain ⟨o, ho⟩ := MvPolynomial.exists_eval_ne_zero hPne
+  have hoe : ∀ i, w i ⬝ᵥ o ≠ 0 := by
+    intro i h0
+    apply ho
+    rw [map_prod]
+    refine Finset.prod_eq_zero (Finset.mem_univ i) ?_
+    rw [BodyHingeFramework.linForm_eval]
+    exact h0
+  have ho2 : o 2 ≠ 0 := by simpa [hwdef] using hoe none
+  have hon : ∀ i, o ⬝ᵥ n i ≠ 0 := fun i => by
+    rw [dotProduct_comm]
+    exact hoe (some i)
+  -- The shear `g₀` that takes `o` to `e₂` and keeps the other coordinates modulo `o`.
+  let f₀ : (Fin 4 → K) →ₗ[K] (Fin 4 → K) :=
+    { toFun := fun x => ![x 0 - x 2 * (o 2)⁻¹ * o 0, x 1 - x 2 * (o 2)⁻¹ * o 1, x 2 * (o 2)⁻¹,
+        x 3 - x 2 * (o 2)⁻¹ * o 3]
+      map_add' := fun b c => by funext i; fin_cases i <;> simp <;> ring
+      map_smul' := fun c b => by funext i; fin_cases i <;> simp <;> ring }
+  have hker₀ : ∀ x, f₀ x 0 = 0 → f₀ x 1 = 0 → f₀ x 3 = 0 → x = (x 2 * (o 2)⁻¹) • o := by
+    intro x h0 h1 h3
+    simp only [f₀, LinearMap.coe_mk, AddHom.coe_mk, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val] at h0 h1 h3
+    funext i
+    fin_cases i
+    · simpa using sub_eq_zero.mp h0
+    · simpa using sub_eq_zero.mp h1
+    · simp; field_simp
+    · simpa using sub_eq_zero.mp h3
+  -- The picture points before the change of the plane at infinity are nonzero.
+  let drop : (Fin 4 → K) →ₗ[K] (Fin 3 → K) :=
+    { toFun := fun a => ![a 0, a 1, a 3]
+      map_add' := fun a b => by funext i; fin_cases i <;> rfl
+      map_smul' := fun c a => by funext i; fin_cases i <;> rfl }
+  have hdrop : ∀ i, drop (f₀ (p i)) ≠ 0 := by
+    intro i h0
+    have hx := hker₀ (p i) (by simpa [drop] using congr_fun h0 0)
+      (by simpa [drop] using congr_fun h0 1) (by simpa [drop] using congr_fun h0 2)
+    have hs : p i 2 * (o 2)⁻¹ = 0 := by
+      have h := hpn i
+      rw [hx, smul_dotProduct, smul_eq_mul] at h
+      exact (mul_eq_zero.mp h).resolve_right (hon i)
+    exact hp i (by rw [hx, hs, zero_smul])
+  obtain ⟨B, hB⟩ := BodyHingeFramework.exists_linearEquiv_forall_last_ne_zero (k := 1)
+    (fun i => drop (f₀ (p i))) hdrop
+  let f : (Fin 4 → K) →ₗ[K] (Fin 4 → K) :=
+    { toFun := fun x => ![B (drop (f₀ x)) 0, B (drop (f₀ x)) 1, f₀ x 2, B (drop (f₀ x)) 2]
+      map_add' := fun b c => by funext i; fin_cases i <;> simp
+      map_smul' := fun c b => by funext i; fin_cases i <;> simp }
+  have hfapply : ∀ x, f x = ![B (drop (f₀ x)) 0, B (drop (f₀ x)) 1, f₀ x 2, B (drop (f₀ x)) 2] :=
+    fun _ => rfl
+  have hfker : ∀ x, f x 0 = 0 → f x 1 = 0 → f x 3 = 0 → ∃ s : K, x = s • o := by
+    intro x h0 h1 h3
+    rw [hfapply] at h0 h1 h3
+    have hBz : B (drop (f₀ x)) = 0 := by
+      funext i
+      fin_cases i
+      exacts [by simpa using h0, by simpa using h1, by simpa using h3]
+    have hdz : drop (f₀ x) = 0 := by simpa using hBz
+    exact ⟨_, hker₀ x (by simpa [drop] using congr_fun hdz 0)
+      (by simpa [drop] using congr_fun hdz 1) (by simpa [drop] using congr_fun hdz 2)⟩
+  have hfinj : LinearMap.ker f = ⊥ := by
+    rw [LinearMap.ker_eq_bot']
+    intro x hx
+    obtain ⟨s, rfl⟩ := hfker x (by rw [hx]; rfl) (by rw [hx]; rfl) (by rw [hx]; rfl)
+    have h2 : f (s • o) 2 = 0 := by rw [hx]; rfl
+    rw [hfapply] at h2
+    rw [show s = 0 by simpa [f₀, ho2] using h2, zero_smul]
+  refine ⟨LinearEquiv.ofInjectiveEndo f (LinearMap.ker_eq_bot.mp hfinj), o, fun i => ?_, hon, ?_⟩
+  · rw [LinearEquiv.coe_ofInjectiveEndo, hfapply]
+    exact hB i
+  · intro x
+    rw [LinearEquiv.coe_ofInjectiveEndo]
+    exact hfker x
+
+/-- **Lifted pictures lose nothing** (`lem:pencil-lifted-lose-nothing`): over an infinite field
+and with finitely many bodies, let a pencil realization of `G` have linearly independent points at
+the two ends of every link, and at every body three members of the closed neighbourhood with
+linearly independent points. Then an invertible linear map `g` of `K⁴` takes each point, up to a
+nonzero scalar `c v`, to the configuration point of a configuration `(q, z)` over an admissible
+picture `q` with `z ∈ L(q)`, and the realization has the row rank of the configuration framework
+`pencilConfigFramework G ends q z`, the pencil realization of the lifted picture `(q, z)`
+(`Graph.IsAdmissiblePicture.hasPencilPanelRealization_pencilConfigFramework`). The hypotheses hold
+at every such configuration framework, so they characterize the pencil realizations that a
+collineation takes to a lifted picture. They exclude loops; `G` need not be simple.
+
+`exists_linearEquiv_last_ne_zero_of_dotProduct` gives `g` and a vector `o` in no panel. The picture
+and the height are read off `g (point v)`, divided by its last coordinate `c v`. The points of a
+closed neighbourhood lie in the panel of its body (`dotProduct_normal_eq_zero_of_mem_closedNbhd`),
+on which forgetting the height of `g x` is injective, as it vanishes only on the multiples of `o`;
+so independent points of a closed neighbourhood have independent picture points
+(`LinearIndependent.map`), which gives both conditions of admissibility. The vector `n` with
+`n ⬝ᵥ y = normal v ⬝ᵥ g.symm y` is nonzero and orthogonal to the configuration points of the closed
+neighbourhood of `v`, so `z ∈ L(q)` (`Graph.IsAdmissiblePicture.mem_liftingSpace_of_coplanar`).
+Both frameworks have the rank of the joins of their points
+(`BodyHingeFramework.finrank_span_rigidityRows_eq_pointJoinFramework`; the hinges of the
+configuration framework pass through the vectors `g (point v)`, multiples of its points), and `g`
+takes one point-join framework to the other by an automorphism of the screw space
+(`pointJoinFramework_comp_eq_mapExtensor`,
+`BodyHingeFramework.finrank_span_rigidityRows_mapExtensor`). -/
+theorem HasPencilPanelRealization.exists_liftedPicture [Infinite K] [Finite α]
+    {G : Graph α β} {F : BodyHingeFramework K 2 α β} {normal point : α → Fin 4 → K}
+    (h : HasPencilPanelRealization G F normal point)
+    (hadj : ∀ e u v, G.IsLink e u v → LinearIndependent K ![point u, point v])
+    (hnbhd : ∀ v ∈ V(G), ∃ t : Fin 3 → α, (∀ i, t i ∈ G.closedNbhd v) ∧
+      LinearIndependent K (fun i => point (t i)))
+    {ends : β → α × α} (hends : Graph.RecordsLinks G ends) :
+    ∃ (g : (Fin 4 → K) ≃ₗ[K] (Fin 4 → K)) (c : α → K) (q : α × Fin 2 → K) (z : α → K),
+      G.IsAdmissiblePicture q ∧ z ∈ G.liftingSpace q ∧
+      (∀ v ∈ V(G), c v ≠ 0 ∧ g (point v) = c v • pencilConfigPoint q z v) ∧
+      Module.finrank K (Submodule.span K F.rigidityRows)
+        = Module.finrank K (Submodule.span K (pencilConfigFramework G ends q z).rigidityRows) := by
+  classical
+  obtain ⟨⟨hgraph, hnne, hCne, -⟩, hpne, hpn, hthrough⟩ := id h
+  obtain ⟨g, o, hg3, hon, hker⟩ := exists_linearEquiv_last_ne_zero_of_dotProduct
+    (fun i : V(G) => point i) (fun i : V(G) => normal i) (fun i => hpne i i.2)
+    (fun i => hnne i i.2) (fun i => hpn i i.2)
+  set c : α → K := fun v => g (point v) 3 with hcdef
+  set q : α × Fin 2 → K := fun x => (c x.1)⁻¹ * g (point x.1) (![0, 1] x.2) with hqdef
+  set z : α → K := fun v => if v ∈ V(G) then (c v)⁻¹ * g (point v) 2 else 0 with hzdef
+  have hc : ∀ v ∈ V(G), c v ≠ 0 := fun v hv => hg3 ⟨v, hv⟩
+  have hgp : ∀ v ∈ V(G), g (point v) = c v • pencilConfigPoint q z v := by
+    intro v hv
+    have h3 : g (point v) 3 ≠ 0 := hc v hv
+    funext i
+    fin_cases i <;> simp [pencilConfigPoint, hqdef, hzdef, hv, hcdef] <;> field_simp
+  -- Independent points of a closed neighbourhood have independent picture points.
+  let drop : (Fin 4 → K) →ₗ[K] (Fin 3 → K) :=
+    { toFun := fun a => ![a 0, a 1, a 3]
+      map_add' := fun a b => by funext i; fin_cases i <;> rfl
+      map_smul' := fun c a => by funext i; fin_cases i <;> rfl }
+  have hpic : ∀ w ∈ V(G), pencilPicturePoint q w = (drop ∘ₗ g.toLinearMap) ((c w)⁻¹ • point w) := by
+    intro w hw
+    have := hc w hw
+    rw [LinearMap.comp_apply, LinearEquiv.coe_coe, map_smul, hgp w hw, map_smul, map_smul,
+      smul_smul, inv_mul_cancel₀ this, one_smul]
+    funext i
+    fin_cases i <;> rfl
+  have hLI : ∀ v ∈ V(G), ∀ {m : ℕ} (t : Fin m → α), (∀ i, t i ∈ G.closedNbhd v) →
+      LinearIndependent K (fun i => point (t i)) →
+      LinearIndependent K (fun i => pencilPicturePoint q (t i)) := by
+    intro v hv m t ht hli
+    have htV : ∀ i, t i ∈ V(G) := fun i => Graph.closedNbhd_subset_vertexSet hv (ht i)
+    have hu : LinearIndependent K (fun i => (c (t i))⁻¹ • point (t i)) :=
+      hli.units_smul (fun i => (Units.mk0 (c (t i)) (hc _ (htV i)))⁻¹)
+    have hdisj : Disjoint (Submodule.span K (Set.range fun i => (c (t i))⁻¹ • point (t i)))
+        (LinearMap.ker (drop ∘ₗ g.toLinearMap)) := by
+      rw [Submodule.disjoint_def]
+      intro x hx hxk
+      have hxn : x ⬝ᵥ normal v = 0 := by
+        refine Submodule.span_induction ?_ ?_ ?_ ?_ hx
+        · rintro _ ⟨i, rfl⟩
+          rw [smul_dotProduct, dotProduct_normal_eq_zero_of_mem_closedNbhd h hv (ht i), smul_zero]
+        · exact zero_dotProduct _
+        · intro a b _ _ ha hb
+          rw [add_dotProduct, ha, hb, add_zero]
+        · intro a b _ hb
+          rw [smul_dotProduct, hb, smul_zero]
+      have hxk' : drop (g x) = 0 := hxk
+      obtain ⟨s, rfl⟩ := hker x (by simpa [drop] using congr_fun hxk' 0)
+        (by simpa [drop] using congr_fun hxk' 1) (by simpa [drop] using congr_fun hxk' 2)
+      rw [smul_dotProduct, smul_eq_mul] at hxn
+      rw [(mul_eq_zero.mp hxn).resolve_right (hon ⟨v, hv⟩), zero_smul]
+    have := hu.map hdisj
+    convert this using 1
+    funext i
+    exact hpic _ (htV i)
+  have hq : G.IsAdmissiblePicture q := by
+    refine ⟨fun e u v he huv => ?_, fun v hv => ?_⟩
+    · have hli : LinearIndependent K (fun i => point (![u, v] i)) := by
+        convert hadj e u v he using 1
+        funext i; fin_cases i <;> rfl
+      have := (hLI v he.right_mem ![u, v]
+        (Fin.forall_fin_two.mpr ⟨Or.inr ⟨e, he.symm⟩, Or.inl rfl⟩) hli).injective
+      exact absurd (this (a₁ := 0) (a₂ := 1) huv) (by decide)
+    · obtain ⟨t, ht, hli⟩ := hnbhd v hv
+      exact ⟨t, ht, hLI v hv t ht hli⟩
+  have hz : z ∈ G.liftingSpace q := by
+    refine hq.mem_liftingSpace_of_coplanar (fun w hw => by simp [hzdef, hw]) fun v hv => ?_
+    set ψ : (Fin 4 → K) →ₗ[K] K := (dotProductBilin K K (normal v)) ∘ₗ g.symm.toLinearMap
+      with hψdef
+    have hψ : ∀ y, ψ y = normal v ⬝ᵥ g.symm y := fun _ => rfl
+    set n : Fin 4 → K := fun i => ψ (fun j => if i = j then 1 else 0) with hndef
+    have hny : ∀ y, n ⬝ᵥ y = ψ y := by
+      intro y
+      rw [LinearMap.pi_apply_eq_sum_univ ψ y]
+      simp only [dotProduct, hndef, smul_eq_mul, mul_comm]
+    refine ⟨n, fun h0 => hnne v hv ?_, fun w hw => ?_⟩
+    · funext i
+      have := hny (g (Pi.single i 1))
+      rw [h0, zero_dotProduct, hψ, LinearEquiv.symm_apply_apply] at this
+      simpa using this.symm
+    · have hwV := Graph.closedNbhd_subset_vertexSet hv hw
+      have hcw := hc w hwV
+      have hP : pencilConfigPoint q z w = (c w)⁻¹ • g (point w) := by
+        rw [hgp w hwV, smul_smul, inv_mul_cancel₀ hcw, one_smul]
+      rw [hny, hP, map_smul, hψ, LinearEquiv.symm_apply_apply, dotProduct_comm,
+        dotProduct_normal_eq_zero_of_mem_closedNbhd h hv hw, smul_zero]
+  refine ⟨g, c, q, z, hq, hz, fun v hv => ⟨hc v hv, hgp v hv⟩, ?_⟩
+  -- The rank: both frameworks have the rank of the joins of their points, and `g` takes one family
+  -- of points to the other up to scalars.
+  have hsel : ∀ v ∈ V(G), ∃ t : Fin 3 → α, (∀ i, t i ∈ G.closedNbhd v) ∧
+      LinearIndependent K (fun i => pencilPicturePoint q (t i)) := hq.2
+  choose! sel hsel' using hsel
+  have hreal := hq.hasPencilPanelRealization_pencilConfigFramework hends hz (sel := sel) hsel'
+  have hthrough' : ∀ e u v, G.IsLink e u v →
+      ExtensorThroughPoint ((pencilConfigFramework G ends q z).supportExtensor e) (g (point u)) ∧
+      ExtensorThroughPoint ((pencilConfigFramework G ends q z).supportExtensor e)
+        (g (point v)) := by
+    intro e u v he
+    obtain ⟨⟨r, hr, hr1⟩, ⟨r', hr', hr2⟩⟩ := hreal.2.2.2 e u v he
+    rw [hgp u he.left_mem, hgp v he.right_mem]
+    exact ⟨⟨r, hr, Submodule.smul_mem _ _ hr1⟩, ⟨r', hr', Submodule.smul_mem _ _ hr2⟩⟩
+  have hadj' : ∀ e u v, G.IsLink e u v →
+      LinearIndependent K ![g (point u), g (point v)] := by
+    intro e u v he
+    have := (hadj e u v he).map' g.toLinearMap g.ker
+    convert this using 1
+    funext i; fin_cases i <;> rfl
+  rw [BodyHingeFramework.finrank_span_rigidityRows_eq_pointJoinFramework hgraph hCne hthrough hadj
+      hends,
+    BodyHingeFramework.finrank_span_rigidityRows_eq_pointJoinFramework
+      (pencilConfigFramework_graph G ends q z) hreal.1.2.2.1 hthrough' hadj' hends,
+    pointJoinFramework_comp_eq_mapExtensor,
+    BodyHingeFramework.finrank_span_rigidityRows_mapExtensor]
 
 end CombinatorialRigidity.Molecular

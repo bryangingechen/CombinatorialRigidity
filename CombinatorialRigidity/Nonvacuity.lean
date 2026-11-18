@@ -30,7 +30,8 @@ input (for an `iff`, the side the theorem derives there). Each is the closed dec
 `_witness` (`tay_witness`'s, whose name already ends so, is `tay_witness_nonvacuous`).
 `molecular_conjecture_witness` (`Molecular/AlgebraicInduction/Nonvacuity.lean`) is the one for
 `molecular_conjecture`. One theorem, `holdsGenerally_earFree_witness`, applies instead a lemma of
-a main result's induction, named after it in the same way.
+a main result's induction, named after it in the same way, and one,
+`exists_liftedPicture_witness`, a lemma beside that induction.
 
 ## The witnesses
 
@@ -112,6 +113,11 @@ a main result's induction, named after it in the same way.
   condition `holdsGenerally_earFree` gives at a simple, nondegeneracy-feasible graph. The complete
   bipartite graph `K_{2,3}`, two bodies of degree three each linked to the three of degree two, is
   such a graph, and it has a good ear, at which the ear's condition holds.
+* `exists_liftedPicture_witness`: the lemma that lifted pictures lose nothing
+  (`HasPencilPanelRealization.exists_liftedPicture`), also at `K_{2,3}` and also not a main
+  result. The flat configuration over an admissible picture of `K_{2,3}` is a pencil realization
+  with independent points at adjacent bodies and three independent points in every closed
+  neighbourhood, the lemma's two hypotheses on the points.
 * `molecule_rank_formula_witness`: Jackson and Jordán's molecule rank formula (Katoh and
   Tanigawa's Corollary 5.7) at the triangle `K₃`, the least simple graph of minimum degree two.
   Its multigraph is a triangle, `0`-dof, so the square `K₃² = K₃` has generic rank `3 · 3 - 6 = 3`.
@@ -691,7 +697,9 @@ comes from `holdsGenerally_earFree`, at a simple, nondegeneracy-feasible graph w
 complete bipartite graph `K_{2,3}`, two bodies of degree three each linked to the three of degree
 two, is the instance here, of that arm and not of a main result's hypothesis: it is simple
 (`ofSimpleGraph_simple`) and nondegeneracy-feasible (`k23_pencilNondegFeasible`), and it has a good
-ear, at which the ear's condition holds (`holdsGenerally_earFree_witness`). In this section `K₂₃`
+ear, at which the ear's condition holds (`holdsGenerally_earFree_witness`). The section ends
+with the lemma that lifted pictures lose nothing, at the same graph
+(`exists_liftedPicture_witness`). In this section `K₂₃`
 is local notation for the graph `Graph.OfSimpleGraph (completeBipartiteGraph (Fin 2) (Fin 3))`. -/
 
 section
@@ -944,6 +952,42 @@ theorem holdsGenerally_earFree_witness : ∃ W₀ x a b, (K₂₃).IsPencilGoodE
   obtain ⟨hubSel, nbrSel, hH, hN⟩ := exists_steer_selectors (K := ℝ) k23_pencilNondegFeasible
   exact ⟨W₀, x, a, b, hW, hubSel, nbrSel,
     (holdsGenerally_earFree (ofSimpleGraph_simple _) k23_pencilNondegFeasible hW hH hN).2⟩
+
+/-- **Lifted pictures lose nothing, at `K_{2,3}`**:
+`HasPencilPanelRealization.exists_liftedPicture` (`lem:pencil-lifted-lose-nothing`) over `ℝ` at the
+complete bipartite graph `K_{2,3}`, with every hypothesis discharged. `K_{2,3}` satisfies the
+standing hypotheses (`k23_simpleConnectedTwoLeDegree`), so it has an admissible picture
+(`Graph.exists_isAdmissiblePicture`), whose flat configuration is a pencil realization
+(`Graph.IsAdmissiblePicture.hasPencilPanelRealization_pencilConfigFramework`). Its points are
+independent at adjacent bodies (`linearIndependent_pencilConfigPoint_pair`), and three of them are
+independent in every closed neighbourhood
+(`linearIndependent_pencilConfigPoint_of_linearIndependent_pencilPicturePoint`): these two
+hypotheses of the lemma hold at the pencil realization of every configuration over an admissible
+picture. Like `holdsGenerally_earFree_witness`, this is an instance of a lemma, not of a main
+result's hypothesis. -/
+theorem exists_liftedPicture_witness :
+    ∃ (F : BodyHingeFramework ℝ 2 (Fin 2 ⊕ Fin 3) _) (normal point : Fin 2 ⊕ Fin 3 → Fin 4 → ℝ)
+      (ends : _ → (Fin 2 ⊕ Fin 3) × (Fin 2 ⊕ Fin 3)),
+      HasPencilPanelRealization (K₂₃) F normal point ∧
+      ∃ (g : (Fin 4 → ℝ) ≃ₗ[ℝ] (Fin 4 → ℝ)) (c : Fin 2 ⊕ Fin 3 → ℝ)
+        (q : (Fin 2 ⊕ Fin 3) × Fin 2 → ℝ) (z : Fin 2 ⊕ Fin 3 → ℝ),
+        (K₂₃).IsAdmissiblePicture q ∧ z ∈ (K₂₃).liftingSpace q ∧
+        (∀ v ∈ V(K₂₃), c v ≠ 0 ∧ g (point v) = c v • pencilConfigPoint q z v) ∧
+        Module.finrank ℝ (Submodule.span ℝ F.rigidityRows)
+          = Module.finrank ℝ
+            (Submodule.span ℝ (pencilConfigFramework (K₂₃) ends q z).rigidityRows) := by
+  obtain ⟨q₀, hq₀⟩ := (K₂₃).exists_isAdmissiblePicture (K := ℝ)
+    k23_simpleConnectedTwoLeDegree.simple.toLoopless
+    k23_simpleConnectedTwoLeDegree.three_le_ncard_closedNbhd
+  have hends := Graph.recordsLinks_endsOf (K₂₃)
+  choose! sel hsel using hq₀.2
+  have hreal := hq₀.hasPencilPanelRealization_pencilConfigFramework hends
+    (zero_mem ((K₂₃).liftingSpace q₀)) hsel
+  exact ⟨_, _, _, _, hreal, hreal.exists_liftedPicture
+    (fun e u v he => linearIndependent_pencilConfigPoint_pair 0 (hq₀.1 e u v he))
+    (fun v hv => ⟨sel v, (hsel v hv).1,
+      linearIndependent_pencilConfigPoint_of_linearIndependent_pencilPicturePoint 0 (hsel v hv).2⟩)
+    hends⟩
 
 end
 

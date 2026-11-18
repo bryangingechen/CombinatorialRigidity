@@ -1,12 +1,12 @@
 # Phase 45b — GROUNDWORK: the rebuild's mechanical part (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the second sub-phase of Phase 45
-(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 5-Lean,
-the Lean of the red node `lem:pencil-lifted-lose-nothing`, from a complete spike. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
+(PENCIL-READ) and the first of the rebuild. Runs without the PI until its close. Next: slice 6,
+the last of package B, blueprint only. Plan, the PI's words and the rename table: `notes/Phase45-design.md` §1, §8.
 
 ## Current state
 
-**Next concrete step: slice 5-Lean (Lemma checklist): land the Lean of the red node `lem:pencil-lifted-lose-nothing` from the spike `scratch/45b/LiftedLoseNothing.lean`, which compiles with no `sorry` (*Hand-off* has the signature and the steps).** Slice 5-node (the remark of the new chapter's section 4 made a lemma with its proof, red) has landed. Slices 1a, 1b, 1c (the Lean renames), 2 (the labels: 54 renamed, no `x0` left in a label), 3a (`lem:block-rank-contract` for every body-hinge framework), 3b (`lem:deficiency-cut-vertex`, loops allowed) and 4 (the identity as the proof of `lem:deficiency-singleton-bound`, Lean unchanged) have landed. The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
+**Next concrete step: slice 6 (Lemma checklist), blueprint only: `lem:deficiency-stable` moved to the deficiency chapter, `pencil.tex`'s "outer induction of KT Theorem 4.9" made to agree with the new chapter's section 9, and the rank of the fold argued in `ex:pencil-theta`.** Slice 5 (`lem:pencil-lifted-lose-nothing`, node and Lean, green) has landed. Slices 1a, 1b, 1c (the Lean renames), 2 (the labels: 54 renamed, no `x0` left in a label), 3a (`lem:block-rank-contract` for every body-hinge framework), 3b (`lem:deficiency-cut-vertex`, loops allowed) and 4 (the identity as the proof of `lem:deficiency-singleton-bound`, Lean unchanged) have landed. The rebuild is split (the PI, design doc §1): 45b does what needs no decision of the PI,
 and **RESTRUCTURE**, the three chapters put in one order, is scoped with the PI at 45b's close
 from 45b's inventory. 45b has three packages: **A**, the coined names out of the Lean and the
 labels, by a table the PI approved at the open; **B**, the changes the PI agreed at 45a's close;
@@ -55,10 +55,8 @@ of A and B except by name.
 - [x] **3b.** `lem:deficiency-cut-vertex` with loops allowed, node and Lean (item 2).
 - [x] **4.** The identity as the proof of `lem:deficiency-singleton-bound`; the Lean only if it
   shortens (item 3; design doc §6, S6).
-- [x] **5-node.** "Lifted pictures lose nothing" (item 5): the remark of the new chapter's
-  section 4 is the red node `lem:pencil-lifted-lose-nothing`, with its proof.
-- [ ] **5-Lean.** Its Lean proof, from the spike (*Hand-off*). Quick: the spike is complete,
-  about 290 lines with stub docstrings, three declarations, no new import.
+- [x] **5.** "Lifted pictures lose nothing" (item 5): `lem:pencil-lifted-lose-nothing` in the new
+  chapter's section 4, node and Lean (`HasPencilPanelRealization.exists_liftedPicture`).
 - [ ] **6.** Blueprint only: `lem:deficiency-stable` moved to the deficiency chapter (item 6);
   `pencil.tex`'s "outer induction of KT Theorem 4.9" made to agree with the new chapter's
   section 9 (item 8); the rank of the fold argued in `ex:pencil-theta` (item 9, §5.6).
@@ -89,63 +87,24 @@ introductions (item 10) and the open mathematical questions of design doc §7 (i
 
 ## Hand-off / next phase
 
-**Next: slice 5-Lean**, one commit: move the three declarations of
-`scratch/45b/LiftedLoseNothing.lean` (`lake lean`: no error, no warning, no `sorry`; axioms
-`propext`, `Classical.choice`, `Quot.sound`) to the end of `MainComponent/Configuration.lean`
-(602 lines; the spike imports only that file), with full docstrings; pin all three on
-`lem:pencil-lifted-lose-nothing`, add `\leanok` to statement and proof, and delete the clause
-"and it is not yet formalized" after the lemma. Then `lake build`, `lake lint`, the blueprint gates.
-The pinned statement, in `CombinatorialRigidity.Molecular`:
-
-```lean
-theorem HasPencilPanelRealization.exists_liftedPicture [Infinite K] [Finite α]
-    {G : Graph α β} {F : BodyHingeFramework K 2 α β} {normal point : α → Fin 4 → K}
-    (h : HasPencilPanelRealization G F normal point)
-    (hadj : ∀ e u v, G.IsLink e u v → LinearIndependent K ![point u, point v])
-    (hnbhd : ∀ v ∈ V(G), ∃ t : Fin 3 → α, (∀ i, t i ∈ G.closedNbhd v) ∧
-      LinearIndependent K (fun i => point (t i)))
-    {ends : β → α × α} (hends : Graph.RecordsLinks G ends) :
-    ∃ (g : (Fin 4 → K) ≃ₗ[K] (Fin 4 → K)) (c : α → K) (q : α × Fin 2 → K) (z : α → K),
-      G.IsAdmissiblePicture q ∧ z ∈ G.liftingSpace q ∧
-      (∀ v ∈ V(G), c v ≠ 0 ∧ g (point v) = c v • pencilConfigPoint q z v) ∧
-      Module.finrank K (Submodule.span K F.rigidityRows)
-        = Module.finrank K (Submodule.span K (pencilConfigFramework G ends q z).rigidityRows)
-```
-
-Its two helpers: `BodyHingeFramework.finrank_span_rigidityRows_eq_pointJoinFramework` (a framework
-whose hinges are nonzero and pass through independent points at the ends of each link has the rank
-of `pointJoinFramework`) and `exists_linearEquiv_last_ne_zero_of_dotProduct` (the choice of `o` and
-`H`: a `g` with `g (p i) 3 ≠ 0`, an `o` with `o ⬝ᵥ n i ≠ 0`, and `g x` vertical only for `x` a
-multiple of `o`). Residual goals: none. After it the order is 6, then 7 to 9.
+**Next: slice 6**, the last of package B (checklist above), blueprint only, in three parts that may
+be one commit or three: move `lem:deficiency-stable` to the deficiency chapter (item 6); make
+`pencil.tex`'s "outer induction of KT Theorem 4.9" agree with the new chapter's section 9 (item 8);
+argue the rank of the fold in `ex:pencil-theta` (item 9, design doc §5.6). No Lean changes. After it
+the order is 7 to 9, read-only, then the close.
 
 A session picking this up should know two things. The sub-phase has no red node at its open, so
-the red-node gate of the phase open had nothing to read; slice 5-node minted the only new node. And
+the red-node gate of the phase open had nothing to read; slice 5 minted the only new node, now green. And
 `.claude/autopilot/queue.toml` still marks PENCIL-READ attended: the PI flips it if the driver is
 to run 45b.
 
 ## Decisions made during this phase
 
-- **Slice 5-node: the statement and where the node lives.** Point form, as the remark: the Lean has
-  it (`pencilConfigFramework`, `lem:pencil-config-point-join-rank`), so no polar reading is needed.
-  The transformation is named (`g` and scalars `c v`), not only an equal rank: the proof builds it
-  anyway. Carrier needs beyond the remark: `K` infinite, finitely many bodies, a selector `ends`.
-  Not needed: `G` simple (the hypotheses exclude loops; parallel edges are allowed). The tree has
-  the invariance of the rank (`lem:screw-map-rows`). The node is in `pencil-theorem.tex`, where the
-  PI put it; RESTRUCTURE may move it to `sec:main-component-carrier`, where its Lean goes.
-  Instances: every lifted picture (the spike's `example`), and the `K_{2,3}` of `fig:pencil-k23`.
+- **Slice 5:** `HasPencilPanelRealization.exists_liftedPicture` (`Configuration.lean`), point form, naming the map; `K` infinite, bodies finite, `G` not asked simple. Node in `pencil-theorem.tex` (the PI's place; RESTRUCTURE may move it). Witness `exists_liftedPicture_witness`; no `formalization.yaml` or dictionary row.
 
-- **Slice 4: the identity proves `lem:deficiency-singleton-bound`; Lean not changed.** The proof is
-  `def(P) = s_D(V(G)) - Σ_{Y ∈ P} s_D(Y)` (splitting each part into bodies), as in the new chapter;
-  `\uses{lem:separated-partition-value}` dropped; statement unchanged. A new `fmlnote`
-  (`fmlnote:singleton-bound-split`) says the Lean splits off the one part `Z` and inducts. Lean not
-  changed: the identity needs a sum over the fibres of a labeling `f : α → α` (the parts) and a count
-  of the edges inside each, which costs more than the two present proofs (about 65 lines, using
-  `partitionDef_split_of_sides` and an induction); no build attempted.
+- **Slice 4:** the identity is the node's proof (`\uses{lem:separated-partition-value}` dropped, `fmlnote:singleton-bound-split` added); Lean not changed, as the identity needs fibre sums that cost more than the present 65 lines (no build attempted).
 
-- **Slice 3b: the cut-vertex deficiency for multigraphs with loops.** `partitionDef_split_of_vertexTwoCut`
-  takes `u ≠ v → ¬ G.Adj u v` (a loop is never a crossing edge); the two cut-vertex theorems drop
-  `Loopless` (`(fun h => absurd rfl h)` at `u = v`); three callers lose their first argument, nothing
-  else changed. Node, `fmlnote` and the restated lemma of `pencil-theorem.tex` follow.
+- **Slice 3b:** the two cut-vertex theorems drop `Loopless`; `partitionDef_split_of_vertexTwoCut` takes `u ≠ v → ¬ G.Adj u v`; three callers lose an argument.
 
 - **Slice 3a:** `BodyHinge`-general bound replaces the panel one (`Coupling.lean`), proof unchanged; node restated; `pencil-d.tex`'s "panel-hinge frameworks in every dimension" stays, for RESTRUCTURE's read.
 
@@ -161,10 +120,8 @@ to run 45b.
 - **Slice 1b:** same follow / history split as 1a.
 
 - **Slice 1a: which files follow the rename (coordinator, 2026-11-18).** Live reference surfaces
-  follow (Lean, blueprint `.tex` pins and Lean-name mentions but not labels, `formalization.yaml`,
-  `DESIGN.md`, `TACTICS-QUIRKS.md`, `notes/FRICTION.md`, ROADMAP outside the Phase 45 section);
-  history keeps the old names (closed notes, `notes/attacks/`, `notes/pencil*/`, the dispatch log,
-  the Phase 45 design and 45a notes).
+  follow (Lean, blueprint pins, `formalization.yaml`, `DESIGN.md`, `TACTICS-QUIRKS.md`,
+  `notes/FRICTION.md`, ROADMAP outside §45); history keeps the old names.
 
 - **The open (2026-11-18).** The PI's words: design doc §1, verbatim. The rebuild is split;
   45b is GROUNDWORK, packages A, B and C; RESTRUCTURE gets its letter at its open. The rename

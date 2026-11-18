@@ -1445,8 +1445,8 @@ Lean renames; 1c turned `HasGenericPencilRealization` into `HasNondegPencilReali
 `PencilPair` into `PencilClaims`) have landed. Slice 2 (the 54 label renames, by a committed script) has landed. Slice 3a (the
 block-triangular rank bound stated for every body-hinge framework) has landed. Slice 3b (the deficiency
 at a cut vertex, loops allowed) has landed. Slice 4 (the identity as the proof of the deficiency singleton bound;
-the Lean keeps its route) has landed. Slice 5-node (the remark that lifted pictures lose nothing
-is the red node `lem:pencil-lifted-lose-nothing`, with its proof) has landed. **Next:** 45b's slice 5-Lean, its Lean proof, from a complete spike.
+the Lean keeps its route) has landed. Slice 5 (the remark that lifted pictures lose nothing
+is the lemma `lem:pencil-lifted-lose-nothing`, with its proof and its Lean) has landed. **Next:** 45b's slice 6, three corrections to the chapters, blueprint only.
 Detail → `notes/Phase45b.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
