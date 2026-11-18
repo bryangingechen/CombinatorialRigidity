@@ -36,6 +36,8 @@ sources at the working tree (no build) and has five commands:
         file uses before the deletion (main results, blueprint leaves) are left out. With
         `--keep-pinned`, a pinned declaration counts as used (the blueprint keeps it), so only
         unpinned declarations follow the roots.
+        With `--keep <name>` (repeatable; added at the open of Phase 45c), the named
+        declaration counts as used whatever pins it, so it and what it uses stay.
 
 Modules are dotted names (`CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Chain`) or paths
 to `.lean` files. Written 2026-11-18 for slice 8; run from anywhere.
@@ -203,7 +205,11 @@ def main():
         args = sys.argv[2:]
         keep = "--keep-pinned" in args
         args = [a for a in args if a != "--keep-pinned"]
-        dead(Path(args[0]) if Path(args[0]).is_absolute() else ROOT / args[0], args[1:], keep)
+        kept = {args[i + 1] for i, a in enumerate(args) if a == "--keep"}
+        args = [a for i, a in enumerate(args)
+                if a != "--keep" and not (i and args[i - 1] == "--keep")]
+        dead(Path(args[0]) if Path(args[0]).is_absolute() else ROOT / args[0], args[1:], keep,
+             kept)
     else:
         sys.exit(__doc__)
 
@@ -216,7 +222,7 @@ def pins():
     return names
 
 
-def dead(scope, roots, keep_pinned=False):
+def dead(scope, roots, keep_pinned=False, kept=frozenset()):
     index = []  # (path, start, end, name)
     for p in sorted(scope.rglob("*.lean")):
         for start, end, _, name in decls(p):
@@ -227,6 +233,9 @@ def dead(scope, roots, keep_pinned=False):
         bare = name.removeprefix("_root_.")
         return any(pn == bare or pn.endswith("." + bare) for pn in pinned)
 
+    for kname in kept:
+        if not any(d[3].removeprefix("_root_.") == kname for d in index):
+            sys.exit(f"--keep {kname!r} matches no declaration")
     chosen = set()
     for r in roots:
         f, _, n = r.rpartition(":")
@@ -270,6 +279,8 @@ def dead(scope, roots, keep_pinned=False):
             changed = False
             for d in index:
                 if keep_pinned and is_pinned(d[3]):
+                    continue
+                if d[3].removeprefix("_root_.") in kept:
                     continue
                 if d not in out and uses_outside(d, out) == 0:
                     out.add(d)

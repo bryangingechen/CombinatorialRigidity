@@ -6,7 +6,8 @@ theorist reads start to finish. The rebuild of the three detail chapters against
 **45b** GROUNDWORK (`notes/Phase45b.md`), opened 2026-11-18 with the PI, is its mechanical part
 and runs without the PI: the renames, the changes agreed at 45a's close and an inventory (§8).
 **RESTRUCTURE**, the three chapters in one order, is not open; it is scoped with the PI at 45b's
-close. No main result's statement changes.
+close. **45c** MERGE (`notes/Phase45c.md`), opened 2026-11-18, makes the Lean changes the PI
+approved at 45b's close, without the PI (§9.2). No main result's statement changes.
 
 This file is the phase's entry point: the target (§0), the PI's decisions (§1, verbatim), the
 diagnosis at the open (§2), the layers by stable code (§3), the test of the result (§4), the
@@ -186,7 +187,7 @@ stays. Its audience clause changes with D4 (the open commit edits it).
   that needs no decision of the PI: the coined names out of the Lean and the labels, the changes
   the PI agreed at 45a's close, and a read-only inventory of the three chapters. Plan: §8. Its
   close, a stop, settled the rest of the rebuild in ten decisions (§9).
-- **MERGE** (not open; the next to open). The Lean changes the PI approved at 45b's close, each
+- **MERGE** (45c, opened 2026-11-18; `notes/Phase45c.md`). The Lean changes the PI approved at 45b's close, each
   with a compiled witness: the `d = 3` steps and lemmas derived from their every-dimension forms,
   the three-body step's range widened to `3 ≤ d ≤ 6`, the Lean this leaves without a caller or a
   node deleted, and the small removals. Runs without the PI. Scope: §9.2.
@@ -992,7 +993,7 @@ slice 9's node table, whose fates read with Q1 to Q4 answered yes, except where 
    in RESTRUCTURE; the first two stay out of the blueprint.
 10. **The scope and split: 9.2 to 9.4.**
 
-### 9.2 MERGE (the next sub-phase; its letter at its open)
+### 9.2 MERGE (45c, opened 2026-11-18; work log and checklist `notes/Phase45c.md`)
 
 The Lean changes of decisions 1, 2, 5 and 6, without the PI. Every merge has a compiled witness
 banked beside slice 8's report; a merge that needs more than its witness is a blocker for the PI.

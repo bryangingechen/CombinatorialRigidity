@@ -1,0 +1,214 @@
+Phase 45c (MERGE), the open: what the approved deletions take with them, at HEAD 3ac7afac.
+Generated; do not edit. Each block is the output of the command above it, run from the
+repository root (a source scan, no build). KEEP is the four polygon certificates of
+lem:pencil-chain-span-certificates (design doc section 9.1, decision 5):
+  KEEP = --keep linearIndependent_pointJoin_certTriangle --keep linearIndependent_pointJoin_certSquare --keep linearIndependent_pointJoin_certPentagon --keep linearIndependent_pointJoin_certHexagon
+Line spans are those of HEAD 3ac7afac and move as the merges land; the names do not.
+The lists must be taken from this file: once a step is a derivation its old helpers have no
+user at all, and the command leaves out declarations that had none before the deletion.
+
+== A. Everything: the four chain steps and the closed-ear step, polygons kept
+
+$ python3 notes/pencil-read/rebuild/slice8_lean_graph.py dead CombinatorialRigidity/Molecular/Molecule/Pencil _root_.Graph.HasLiftedRank.of_cycle _root_.Graph.HasLiftedRank.of_openEar _root_.Graph.HasLiftedRank.of_openEar_four _root_.Graph.HasLiftedRank.of_openEar_three _root_.Graph.HasLiftedRank.of_closedEar KEEP 
+MainComponent/Chain.lean:119-371 (253)  _root_.Graph.HasLiftedRank.of_cycle_of_certificate
+MainComponent/Chain.lean:373-543 (171)  _root_.Graph.HasLiftedRank.of_cycle  [pinned]
+MainComponent/Chain.lean:545-708 (164)  _root_.Graph.HasLiftedRank.of_openEar  [pinned]
+MainComponent/Chain.lean:710-818 (109)  _root_.Graph.HasLiftedRank.of_closedEar  [pinned]
+MainComponent/Ear.lean:771-784 (14)  ear_isLink_mid
+MainComponent/Ear.lean:1028-1032 (5)  certPicture
+MainComponent/Ear.lean:1034-1037 (4)  certHeights
+MainComponent/Ear.lean:1039-1053 (15)  pencilConfigPoint_certPicture
+MainComponent/Ear.lean:1055-1065 (11)  pencilConfigPoint_cert
+MainComponent/Ear.lean:1187-1287 (101)  _root_.Graph.HasLiftedRank.of_openEar_of_cert
+MainComponent/EarGen.lean:170-176 (7)  earConfig_of_mem_X
+MainComponent/EarGen.lean:194-203 (10)  earConfig_congr
+MainComponent/EarGen.lean:277-296 (20)  exists_mvPolynomial_le_finrank_ofNormals_bind  [pinned]
+MainComponent/Flat.lean:552-556 (5)  pointJoin_add_smul_self_right
+MainComponent/Flat.lean:620-626 (7)  joinPicturePoly
+MainComponent/Flat.lean:628-638 (11)  eval_joinPicturePoly
+MainComponent/Flat.lean:640-646 (7)  joinHeightPoly
+MainComponent/Flat.lean:648-658 (11)  eval_joinHeightPoly
+MainComponent/Flat.lean:660-685 (26)  exists_mvPolynomial_linearIndependent_pointJoin_picture  [pinned]
+MainComponent/Flat.lean:687-711 (25)  exists_mvPolynomial_linearIndependent_pointJoin_heights  [pinned]
+MainComponent/Lines.lean:120-122 (3)  kleinLin_comm
+MainComponent/Lines.lean:135-140 (6)  klein_pointJoin_same
+MainComponent/Lines.lean:222-224 (3)  pointJoin_mem_star
+MainComponent/Lines.lean:226-236 (11)  exists_notMem_pointJoin_of_not_star_le
+MainComponent/Lines.lean:238-245 (8)  star_sup_star_le_ker_klein  [pinned]
+MainComponent/Lines.lean:247-266 (20)  five_le_finrank_star_sup_star  [pinned]
+MainComponent/Lines.lean:268-288 (21)  eq_top_of_star_sup_star_le
+MainComponent/Lines.lean:294-296 (3)  planarProj_liftPlane
+MainComponent/Lines.lean:298-301 (4)  planeLines  [pinned]
+MainComponent/Lines.lean:303-307 (5)  mem_planeLines
+MainComponent/Lines.lean:309-319 (11)  finrank_planeLines_le  [pinned]
+MainComponent/Lines.lean:321-327 (7)  pointJoin_liftPlane_mem_planeLines  [pinned]
+MainComponent/Lines.lean:329-395 (67)  klein_liftPlane  [pinned]
+MainComponent/Lines.lean:397-410 (14)  finrank_sup_le_three_of_klein  [pinned]
+MainComponent/Lines.lean:412-421 (10)  kleinLin_pointJoin_liftPlane
+MainComponent/Lines.lean:423-456 (34)  exists_klein_liftPlane_affine_ne_zero
+MainComponent/Lines.lean:458-472 (15)  not_star_sup_star_le_of_klein
+MainComponent/Lines.lean:490-535 (46)  exists_insertion_gain  [pinned]
+MainComponent/Lines.lean:537-573 (37)  exists_insertion_of_star_sup_star
+MainComponent/Lines.lean:575-614 (40)  exists_insertion_four
+MainComponent/Lines.lean:616-645 (30)  exists_insertion_three
+MainComponent/Short.lean:100-171 (72)  splitOff_ear_four
+MainComponent/Short.lean:173-237 (65)  splitOff_ear_three
+MainComponent/Short.lean:273-299 (27)  linearIndependent_tetra_witness
+MainComponent/Short.lean:300-495 (196)  _root_.Graph.exists_earBase_splitOff
+MainComponent/Short.lean:496-697 (202)  _root_.Graph.HasLiftedRank.of_openEar_splitOff
+MainComponent/Short.lean:698-840 (143)  _root_.Graph.HasLiftedRank.of_openEar_four  [pinned]
+MainComponent/Short.lean:841-1012 (172)  _root_.Graph.HasLiftedRank.of_openEar_three  [pinned]
+total 48 declarations, 2248 lines
+
+== B. The same with the polygons going too (slice 8's measure, plus the closed-ear step)
+
+$ python3 notes/pencil-read/rebuild/slice8_lean_graph.py dead CombinatorialRigidity/Molecular/Molecule/Pencil _root_.Graph.HasLiftedRank.of_cycle _root_.Graph.HasLiftedRank.of_openEar _root_.Graph.HasLiftedRank.of_openEar_four _root_.Graph.HasLiftedRank.of_openEar_three _root_.Graph.HasLiftedRank.of_closedEar 
+MainComponent/Chain.lean:119-371 (253)  _root_.Graph.HasLiftedRank.of_cycle_of_certificate
+MainComponent/Chain.lean:373-543 (171)  _root_.Graph.HasLiftedRank.of_cycle  [pinned]
+MainComponent/Chain.lean:545-708 (164)  _root_.Graph.HasLiftedRank.of_openEar  [pinned]
+MainComponent/Chain.lean:710-818 (109)  _root_.Graph.HasLiftedRank.of_closedEar  [pinned]
+MainComponent/Ear.lean:771-784 (14)  ear_isLink_mid
+MainComponent/Ear.lean:810-842 (33)  linearIndependent_flat_triangle
+MainComponent/Ear.lean:844-880 (37)  linearIndependent_flat_square
+MainComponent/Ear.lean:882-922 (41)  linearIndependent_flat_pentagon
+MainComponent/Ear.lean:924-968 (45)  linearIndependent_flat_hexagon
+MainComponent/Ear.lean:970-974 (5)  certPt
+MainComponent/Ear.lean:976-985 (10)  linearIndependent_pointJoin_certTriangle  [pinned]
+MainComponent/Ear.lean:987-996 (10)  linearIndependent_pointJoin_certSquare  [pinned]
+MainComponent/Ear.lean:998-1007 (10)  linearIndependent_pointJoin_certPentagon  [pinned]
+MainComponent/Ear.lean:1009-1026 (18)  linearIndependent_pointJoin_certHexagon  [pinned]
+MainComponent/Ear.lean:1028-1032 (5)  certPicture
+MainComponent/Ear.lean:1034-1037 (4)  certHeights
+MainComponent/Ear.lean:1039-1053 (15)  pencilConfigPoint_certPicture
+MainComponent/Ear.lean:1055-1065 (11)  pencilConfigPoint_cert
+MainComponent/Ear.lean:1187-1287 (101)  _root_.Graph.HasLiftedRank.of_openEar_of_cert
+MainComponent/EarGen.lean:170-176 (7)  earConfig_of_mem_X
+MainComponent/EarGen.lean:194-203 (10)  earConfig_congr
+MainComponent/EarGen.lean:277-296 (20)  exists_mvPolynomial_le_finrank_ofNormals_bind  [pinned]
+MainComponent/Flat.lean:552-556 (5)  pointJoin_add_smul_self_right
+MainComponent/Flat.lean:558-570 (13)  linearIndependent_pointJoin_of_flat  [pinned]
+MainComponent/Flat.lean:620-626 (7)  joinPicturePoly
+MainComponent/Flat.lean:628-638 (11)  eval_joinPicturePoly
+MainComponent/Flat.lean:640-646 (7)  joinHeightPoly
+MainComponent/Flat.lean:648-658 (11)  eval_joinHeightPoly
+MainComponent/Flat.lean:660-685 (26)  exists_mvPolynomial_linearIndependent_pointJoin_picture  [pinned]
+MainComponent/Flat.lean:687-711 (25)  exists_mvPolynomial_linearIndependent_pointJoin_heights  [pinned]
+MainComponent/Lines.lean:120-122 (3)  kleinLin_comm
+MainComponent/Lines.lean:135-140 (6)  klein_pointJoin_same
+MainComponent/Lines.lean:222-224 (3)  pointJoin_mem_star
+MainComponent/Lines.lean:226-236 (11)  exists_notMem_pointJoin_of_not_star_le
+MainComponent/Lines.lean:238-245 (8)  star_sup_star_le_ker_klein  [pinned]
+MainComponent/Lines.lean:247-266 (20)  five_le_finrank_star_sup_star  [pinned]
+MainComponent/Lines.lean:268-288 (21)  eq_top_of_star_sup_star_le
+MainComponent/Lines.lean:294-296 (3)  planarProj_liftPlane
+MainComponent/Lines.lean:298-301 (4)  planeLines  [pinned]
+MainComponent/Lines.lean:303-307 (5)  mem_planeLines
+MainComponent/Lines.lean:309-319 (11)  finrank_planeLines_le  [pinned]
+MainComponent/Lines.lean:321-327 (7)  pointJoin_liftPlane_mem_planeLines  [pinned]
+MainComponent/Lines.lean:329-395 (67)  klein_liftPlane  [pinned]
+MainComponent/Lines.lean:397-410 (14)  finrank_sup_le_three_of_klein  [pinned]
+MainComponent/Lines.lean:412-421 (10)  kleinLin_pointJoin_liftPlane
+MainComponent/Lines.lean:423-456 (34)  exists_klein_liftPlane_affine_ne_zero
+MainComponent/Lines.lean:458-472 (15)  not_star_sup_star_le_of_klein
+MainComponent/Lines.lean:490-535 (46)  exists_insertion_gain  [pinned]
+MainComponent/Lines.lean:537-573 (37)  exists_insertion_of_star_sup_star
+MainComponent/Lines.lean:575-614 (40)  exists_insertion_four
+MainComponent/Lines.lean:616-645 (30)  exists_insertion_three
+MainComponent/Short.lean:100-171 (72)  splitOff_ear_four
+MainComponent/Short.lean:173-237 (65)  splitOff_ear_three
+MainComponent/Short.lean:273-299 (27)  linearIndependent_tetra_witness
+MainComponent/Short.lean:300-495 (196)  _root_.Graph.exists_earBase_splitOff
+MainComponent/Short.lean:496-697 (202)  _root_.Graph.HasLiftedRank.of_openEar_splitOff
+MainComponent/Short.lean:698-840 (143)  _root_.Graph.HasLiftedRank.of_openEar_four  [pinned]
+MainComponent/Short.lean:841-1012 (172)  _root_.Graph.HasLiftedRank.of_openEar_three  [pinned]
+total 58 declarations, 2470 lines
+
+== C. The cycle and the long chain alone (checklist item 3)
+
+$ python3 notes/pencil-read/rebuild/slice8_lean_graph.py dead CombinatorialRigidity/Molecular/Molecule/Pencil _root_.Graph.HasLiftedRank.of_cycle _root_.Graph.HasLiftedRank.of_openEar KEEP 
+MainComponent/Chain.lean:119-371 (253)  _root_.Graph.HasLiftedRank.of_cycle_of_certificate
+MainComponent/Chain.lean:373-543 (171)  _root_.Graph.HasLiftedRank.of_cycle  [pinned]
+MainComponent/Chain.lean:545-708 (164)  _root_.Graph.HasLiftedRank.of_openEar  [pinned]
+MainComponent/Ear.lean:771-784 (14)  ear_isLink_mid
+MainComponent/Ear.lean:1028-1032 (5)  certPicture
+MainComponent/Ear.lean:1034-1037 (4)  certHeights
+MainComponent/Ear.lean:1039-1053 (15)  pencilConfigPoint_certPicture
+MainComponent/Ear.lean:1055-1065 (11)  pencilConfigPoint_cert
+MainComponent/Ear.lean:1187-1287 (101)  _root_.Graph.HasLiftedRank.of_openEar_of_cert
+MainComponent/Flat.lean:620-626 (7)  joinPicturePoly
+MainComponent/Flat.lean:628-638 (11)  eval_joinPicturePoly
+MainComponent/Flat.lean:640-646 (7)  joinHeightPoly
+MainComponent/Flat.lean:648-658 (11)  eval_joinHeightPoly
+MainComponent/Flat.lean:660-685 (26)  exists_mvPolynomial_linearIndependent_pointJoin_picture  [pinned]
+MainComponent/Flat.lean:687-711 (25)  exists_mvPolynomial_linearIndependent_pointJoin_heights  [pinned]
+total 15 declarations, 825 lines
+
+== D. The four-body and three-body steps alone (checklist items 7, 8 and 9)
+
+$ python3 notes/pencil-read/rebuild/slice8_lean_graph.py dead CombinatorialRigidity/Molecular/Molecule/Pencil _root_.Graph.HasLiftedRank.of_openEar_four _root_.Graph.HasLiftedRank.of_openEar_three KEEP 
+MainComponent/EarGen.lean:170-176 (7)  earConfig_of_mem_X
+MainComponent/EarGen.lean:194-203 (10)  earConfig_congr
+MainComponent/EarGen.lean:277-296 (20)  exists_mvPolynomial_le_finrank_ofNormals_bind  [pinned]
+MainComponent/Flat.lean:552-556 (5)  pointJoin_add_smul_self_right
+MainComponent/Lines.lean:120-122 (3)  kleinLin_comm
+MainComponent/Lines.lean:135-140 (6)  klein_pointJoin_same
+MainComponent/Lines.lean:222-224 (3)  pointJoin_mem_star
+MainComponent/Lines.lean:226-236 (11)  exists_notMem_pointJoin_of_not_star_le
+MainComponent/Lines.lean:238-245 (8)  star_sup_star_le_ker_klein  [pinned]
+MainComponent/Lines.lean:247-266 (20)  five_le_finrank_star_sup_star  [pinned]
+MainComponent/Lines.lean:268-288 (21)  eq_top_of_star_sup_star_le
+MainComponent/Lines.lean:294-296 (3)  planarProj_liftPlane
+MainComponent/Lines.lean:298-301 (4)  planeLines  [pinned]
+MainComponent/Lines.lean:303-307 (5)  mem_planeLines
+MainComponent/Lines.lean:309-319 (11)  finrank_planeLines_le  [pinned]
+MainComponent/Lines.lean:321-327 (7)  pointJoin_liftPlane_mem_planeLines  [pinned]
+MainComponent/Lines.lean:329-395 (67)  klein_liftPlane  [pinned]
+MainComponent/Lines.lean:397-410 (14)  finrank_sup_le_three_of_klein  [pinned]
+MainComponent/Lines.lean:412-421 (10)  kleinLin_pointJoin_liftPlane
+MainComponent/Lines.lean:423-456 (34)  exists_klein_liftPlane_affine_ne_zero
+MainComponent/Lines.lean:458-472 (15)  not_star_sup_star_le_of_klein
+MainComponent/Lines.lean:490-535 (46)  exists_insertion_gain  [pinned]
+MainComponent/Lines.lean:537-573 (37)  exists_insertion_of_star_sup_star
+MainComponent/Lines.lean:575-614 (40)  exists_insertion_four
+MainComponent/Lines.lean:616-645 (30)  exists_insertion_three
+MainComponent/Short.lean:100-171 (72)  splitOff_ear_four
+MainComponent/Short.lean:173-237 (65)  splitOff_ear_three
+MainComponent/Short.lean:273-299 (27)  linearIndependent_tetra_witness
+MainComponent/Short.lean:300-495 (196)  _root_.Graph.exists_earBase_splitOff
+MainComponent/Short.lean:496-697 (202)  _root_.Graph.HasLiftedRank.of_openEar_splitOff
+MainComponent/Short.lean:698-840 (143)  _root_.Graph.HasLiftedRank.of_openEar_four  [pinned]
+MainComponent/Short.lean:841-1012 (172)  _root_.Graph.HasLiftedRank.of_openEar_three  [pinned]
+total 32 declarations, 1314 lines
+
+== E. The three-body step alone (checklist item 8, and item 7 for the one entry of Short.lean)
+
+$ python3 notes/pencil-read/rebuild/slice8_lean_graph.py dead CombinatorialRigidity/Molecular/Molecule/Pencil _root_.Graph.HasLiftedRank.of_openEar_three KEEP 
+MainComponent/Lines.lean:120-122 (3)  kleinLin_comm
+MainComponent/Lines.lean:135-140 (6)  klein_pointJoin_same
+MainComponent/Lines.lean:238-245 (8)  star_sup_star_le_ker_klein  [pinned]
+MainComponent/Lines.lean:247-266 (20)  five_le_finrank_star_sup_star  [pinned]
+MainComponent/Lines.lean:268-288 (21)  eq_top_of_star_sup_star_le
+MainComponent/Lines.lean:294-296 (3)  planarProj_liftPlane
+MainComponent/Lines.lean:298-301 (4)  planeLines  [pinned]
+MainComponent/Lines.lean:303-307 (5)  mem_planeLines
+MainComponent/Lines.lean:309-319 (11)  finrank_planeLines_le  [pinned]
+MainComponent/Lines.lean:321-327 (7)  pointJoin_liftPlane_mem_planeLines  [pinned]
+MainComponent/Lines.lean:329-395 (67)  klein_liftPlane  [pinned]
+MainComponent/Lines.lean:397-410 (14)  finrank_sup_le_three_of_klein  [pinned]
+MainComponent/Lines.lean:412-421 (10)  kleinLin_pointJoin_liftPlane
+MainComponent/Lines.lean:423-456 (34)  exists_klein_liftPlane_affine_ne_zero
+MainComponent/Lines.lean:458-472 (15)  not_star_sup_star_le_of_klein
+MainComponent/Lines.lean:616-645 (30)  exists_insertion_three
+MainComponent/Short.lean:173-237 (65)  splitOff_ear_three
+MainComponent/Short.lean:841-1012 (172)  _root_.Graph.HasLiftedRank.of_openEar_three  [pinned]
+total 18 declarations, 495 lines
+
+== F. S10 and S9 (checklist items 10 and 11)
+
+$ python3 notes/pencil-read/rebuild/slice8_lean_graph.py dead CombinatorialRigidity/Molecular/Molecule/Pencil polygonCollapseEdge_injective 
+Grade/Polygon.lean:475-484 (10)  polygonCollapseEdge_injective  [pinned]
+total 1 declarations, 10 lines
+
+$ python3 notes/pencil-read/rebuild/slice8_lean_graph.py dead CombinatorialRigidity/Molecular/Molecule/Pencil dualMap_exteriorPower_map_mkQ_injective 
+Grade/Stars.lean:189-194 (6)  dualMap_exteriorPower_map_mkQ_injective  [pinned]
+total 1 declarations, 6 lines
