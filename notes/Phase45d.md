@@ -2,16 +2,18 @@
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
 (PENCIL-READ). Item 1 of 13 landed: the reduction chapter, `pencil-reduction.tex`. Item 2, the
-first stop with the PI, is under way: the PI reads that chapter as the exemplar, the first
-comment is applied, and S18 and S19 are still to be asked. Plan and the PI's words:
+first stop with the PI, is under way: the PI reads that chapter as the exemplar, the first two
+comments are applied, and S18 and S19 are still to be asked. Plan and the PI's words:
 `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
 **The next concrete step is the rest of item 2, the first stop with the PI,** begun 2026-11-20.
-The PI's first comment is applied: `thm:pencil-reduction` states its two base cases first and its
-three steps after, and the overview follows (*Decisions*). The reduction chapter is
-written (`blueprint/src/chapter/pencil-reduction.tex`, 624 lines, nine nodes, section label
+The PI's first two comments are applied: `thm:pencil-reduction` states its two base cases first
+and its three steps after, and the overview follows; and the chapter has one subsection for each
+of the five cases, in that order, with the lemmas on moving one side inside the cut's
+(*Decisions*). The reduction chapter is
+written (`blueprint/src/chapter/pencil-reduction.tex`, 675 lines, nine nodes, section label
 `sec:pencil-reduction`), and no agent starts another chapter, S18, S19 or the moves of item 4
 before the PI has finished reading it. RESTRUCTURE replaces `pencil.tex`, `main-component.tex`
 and `pencil-d.tex` (12,154 lines now; 262 environments at 45b's close, six nodes fewer since
@@ -45,7 +47,9 @@ blueprint, and until the close the old chapters stand beside the rebuilt ones.
   rows it took by fate (keep, restate, move, merge, drop) and any row whose fate it changed, with
   the reason. A dropped node's Lean stays, unpinned (decision 3).
 - **Each chapter opens with two or three sentences** naming the section of the new chapter it
-  supports and what it adds, and uses that chapter's symbols (decision 8, items 1 and 10).
+  supports and what it adds, and uses that chapter's symbols (decision 8, items 1 and 10). A
+  paragraph on the order of its subsections follows, and each subsection opens with its place in
+  the argument (`blueprint/AUTHORING.md` principle F, *Where it is used*; *Decisions*).
 - **The new chapter's citations follow each merge in the same commit**, so the gates stay green;
   its new prose (section 6's paragraph, section 8's sentence, section 9's additions) is item 8.
 - **RESTRUCTURE has no red node.** Its two new nodes (decision 6) and the radical bound (decision
@@ -71,7 +75,8 @@ One commit each unless the item says otherwise. Sections are named by their labe
   realizations chapter is the slice's call, by which chapter first uses them.
 - [ ] **2. The first stop with the PI.** The reduction chapter read as the exemplar; S18 and S19
   (design doc §6); any pair slice 1 found not to be a case. *Under way* since 2026-11-20: the
-  induction restated, base cases first (*Decisions*); the read goes on.
+  induction restated, base cases first; the chapter laid out one subsection to a case
+  (*Decisions*); the read goes on.
 - [ ] **3. S18 and S19, if the PI approves them at the stop.** Lean. S19's change is unchecked:
   a compiled witness first.
 - [ ] **4. The moves of decision 4 that no chapter slice makes**: the ten partition lemmas and
@@ -170,3 +175,11 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   full sentence, with "smaller" said by `|V(G)|` and `|E(G)|`, plain `\item`s cited (1) to (5),
   and a table of case, lemma and smaller multigraphs. The overview's proof and figure follow,
   departing from design doc §5.3's order. The pattern for the later chapters' inductions.
+- **Item 2, the PI's second comment (2026-11-20): a reader can tell where each section is going.**
+  The PI: "The subsection "Moving one side of a cut" comes directly after the explanation of the
+  induction, however it's not clear where that is used" and "we should ensure that a reader can
+  tell where each section is going and how it fits into the whole." So the chapter has one
+  subsection for each case, titled and ordered as `thm:pencil-reduction` numbers them, each
+  opening with what its case uses and builds; the two moving lemmas sit in the cut's subsection,
+  and the chapter's opening gives the order. No node's text, pin or `\uses` changed, and the
+  overview needed no edit. The rule: `blueprint/AUTHORING.md` principle F, *Where it is used*.

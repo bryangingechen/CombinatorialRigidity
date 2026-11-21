@@ -375,7 +375,15 @@ term. *Once* (the PI, 2026-10-03). The orienting paragraph sketches the
 argument once, at overview depth. A lead-in before a node says only what
 the opening did not, such as why the node is stated in this generality;
 it never restates the node. No overview before a theorem repeats its
-proof's paragraphs.
+proof's paragraphs. *Where it is used* (the PI, 2026-11-20, at Phase 45d's
+first stop: "we should ensure that a reader can tell where each section is
+going and how it fits into the whole"). The chapter's opening gives the
+order of its subsections. A subsection's title and first paragraph say its
+place in the chapter's argument: which case or step it proves, or which
+later statement uses it. A lemma that one later node uses sits in that
+node's subsection, after a lead-in that names the use, not in a subsection
+of tools ahead of it. *Test:* open the chapter at any subsection; its first
+paragraph says what the subsection is for and where its result is used.
 
 **Revising an existing chapter (the R-task sweep order).** Statements
 first (B): run the deletion and standalone tests on every environment
