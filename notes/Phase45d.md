@@ -1,16 +1,19 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Item 1 of 13 landed: the reduction chapter, `pencil-reduction.tex`. Next: item 2,
-the first stop with the PI, who reads that chapter as the exemplar and is asked S18 and S19. Plan
-and the PI's words: `notes/Phase45-design.md` §1, §9.
+(PENCIL-READ). Item 1 of 13 landed: the reduction chapter, `pencil-reduction.tex`. Item 2, the
+first stop with the PI, is under way: the PI reads that chapter as the exemplar, the first
+comment is applied, and S18 and S19 are still to be asked. Plan and the PI's words:
+`notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is item 2, the first stop with the PI.** The reduction chapter is
-written (`blueprint/src/chapter/pencil-reduction.tex`, 577 lines, nine nodes, section label
+**The next concrete step is the rest of item 2, the first stop with the PI,** begun 2026-11-20.
+The PI's first comment is applied: `thm:pencil-reduction` states its two base cases first and its
+three steps after, and the overview follows (*Decisions*). The reduction chapter is
+written (`blueprint/src/chapter/pencil-reduction.tex`, 624 lines, nine nodes, section label
 `sec:pencil-reduction`), and no agent starts another chapter, S18, S19 or the moves of item 4
-before the PI has read it. RESTRUCTURE replaces `pencil.tex`, `main-component.tex`
+before the PI has finished reading it. RESTRUCTURE replaces `pencil.tex`, `main-component.tex`
 and `pencil-d.tex` (12,154 lines now; 262 environments at 45b's close, six nodes fewer since
 MERGE) by
 five chapters in the order of the sections of the new chapter `pencil-theorem.tex`, each result
@@ -67,7 +70,8 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `def:pencil-rank-hypothesis` and `lem:pencil-d-two-pencil-extension` sit here or wait for the
   realizations chapter is the slice's call, by which chapter first uses them.
 - [ ] **2. The first stop with the PI.** The reduction chapter read as the exemplar; S18 and S19
-  (design doc §6); any pair slice 1 found not to be a case.
+  (design doc §6); any pair slice 1 found not to be a case. *Under way* since 2026-11-20: the
+  induction restated, base cases first (*Decisions*); the read goes on.
 - [ ] **3. S18 and S19, if the PI approves them at the stop.** Lean. S19's change is unchecked:
   a compiled witness first.
 - [ ] **4. The moves of decision 4 that no chapter slice makes**: the ten partition lemmas and
@@ -108,7 +112,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
 
 ## Blockers / open questions
 
-None. No pair of item 1 failed to be a case. For the first stop (item 2), the PI is asked:
+No blocker. No pair of item 1 failed to be a case. For the first stop (item 2), the PI is asked:
 
 - **The exemplar.** `pencil-reduction.tex`, read as the pattern for the other four: its length;
   its opening (what it supports, what it adds, the change of reading said once); how much of the
@@ -121,14 +125,24 @@ None. No pair of item 1 failed to be a case. For the first stop (item 2), the PI
   is proved separately, by the same construction, and no proof calls it. Decision 1 keeps it
   ("both pins on one node"); deleting it, or deriving it from `exists_reposition_planes`, is the
   PI's to say.
+- **One hypothesis for the three steps of `thm:pencil-reduction`** (offered 2026-11-20, not
+  answered). The cut and parallel steps assume the property at fewer bodies, the loop step at
+  every smaller multigraph. The second form for all three reads more evenly and is a stronger
+  theorem, so it needs a small edit to `Graph.pencil_reduction` and its one caller.
+- **Lettered lists on the web.** plasTeX numbers a hand-labelled `enumerate` 1, 2, 3, so claims
+  (a), (b), (c) of `thm:pencil-realization-theorem` show as 1 to 3 while the prose cites them by
+  letter (`notes/FRICTION.md`, the `[blueprint]` entry). Renumbering the prose or a renderer that
+  keeps the label: the PI's to say.
 
 ## Hand-off / next phase
 
-**Next: item 2, the first stop with the PI**; no commit comes before it. The PI reads
-`blueprint/src/chapter/pencil-reduction.tex` as the pattern for the other four chapters and
-answers the three questions under *Blockers*. What the PI changes in the exemplar is applied to
-it first, in one commit. Then item 3 (S18 and S19, if approved; S19 needs a compiled witness
-first) and item 4 (the moves of decision 4), each one commit, and the realizations chapter
+**Next: the rest of item 2, the first stop with the PI**, in a fresh session. The PI reads on in
+`blueprint/src/chapter/pencil-reduction.tex`, the pattern for the other four chapters, and
+answers the five questions under *Blockers*. Each change the PI asks of the exemplar is applied
+before another chapter starts, and in the same commit to `pencil-theorem.tex` where that chapter
+tells the same thing (as it did the order of the cases). Then item 3 (S18 and S19, if approved;
+S19 needs a compiled witness first) and item 4 (the moves of decision 4), each one commit, and
+the realizations chapter
 (item 5), which takes the three nodes item 1 left for it: `def:pencil-rank-hypothesis`, now at
 the end of `sec:pencil-realization`; `lem:pencil-d-two-pencil-extension`, now at the end of
 `sec:pencil-d-realization`; and the merge of `lem:two-pencil-extension-iff` into it.
@@ -148,3 +162,11 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   in two pencils wait for the realizations chapter, where the new chapter first uses them (its
   sections 1 and 3). `lem:pencil-contraction-deficiency` sits after
   `lem:rigidContract-isMinimalKDof`, whose proof has the identity it needs.
+- **Item 2, the PI's first comment (2026-11-20): an induction states its base cases first.** The
+  PI: "usually when induction principles are stated, the base cases are put up front, right?" and
+  "Maybe it would help to use variables / symbols for the number of bodies and number of edges?
+  (Both here and throughout perhaps)". So `thm:pencil-reduction` has two base cases (at most two
+  bodies; simple and two-edge-connected), then three steps (loop, cut, parallel edges), each a
+  full sentence, with "smaller" said by `|V(G)|` and `|E(G)|`, plain `\item`s cited (1) to (5),
+  and a table of case, lemma and smaller multigraphs. The overview's proof and figure follow,
+  departing from design doc §5.3's order. The pattern for the later chapters' inductions.

@@ -1,28 +1,28 @@
-% The four cases of the reduction that are not the last one, as graphs:
-% (i) a loop e at v; (ii) two bodies, here joined by two edges; (iii) a
-% set V_1 joined to the rest by one edge uv, the side V_2 moved by g;
-% (iv) parallel edges e, f between u and w, contracted, a third edge e'
-% between them becoming a loop. Built by figures/build.sh.
+% The four cases of the reduction other than a simple two-edge-connected
+% graph, as graphs: (i) two bodies, here joined by two edges; (ii) a loop
+% e at v; (iii) a set V_1 joined to the rest by one edge uv, the side V_2
+% moved by g; (iv) parallel edges e, f between u and w, contracted, a
+% third edge e' between them becoming a loop. Built by figures/build.sh.
 \begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
-  % (i) a loop e at v, in a triangle v x y
-  \coordinate (v) at (0.9,0.6);
-  \coordinate (x) at (2.6,1.2);
-  \coordinate (y) at (2.6,0.0);
-  \draw (v) -- (x) -- (y) -- (v);
-  \draw[very thick] (v) .. controls (-0.4,1.6) and (-0.4,-0.4) .. (v);
-  \foreach \q in {v,x,y} \fill (\q) circle (2pt);
-  \node at (-0.45,0.6) {$e$};
-  \node at (1.05,0.95) {$v$};
-  \node at (1.4,-0.9) {(i) a loop};
-  % (ii) two bodies joined by two edges
-  \coordinate (u2) at (4.6,0.6);
-  \coordinate (v2) at (6.6,0.6);
+  % (i) two bodies joined by two edges
+  \coordinate (u2) at (0.4,0.6);
+  \coordinate (v2) at (2.4,0.6);
   \draw (u2) to[bend left=30] (v2);
   \draw (u2) to[bend right=30] (v2);
   \foreach \q in {u2,v2} \fill (\q) circle (2pt);
-  \node at (4.3,0.6) {$u$};
-  \node at (6.9,0.6) {$v$};
-  \node at (5.6,-0.9) {(ii) at most two bodies};
+  \node at (0.1,0.6) {$u$};
+  \node at (2.7,0.6) {$v$};
+  \node at (1.4,-0.9) {(i) at most two bodies};
+  % (ii) a loop e at v, in a triangle v x y
+  \coordinate (v) at (5.1,0.6);
+  \coordinate (x) at (6.8,1.2);
+  \coordinate (y) at (6.8,0.0);
+  \draw (v) -- (x) -- (y) -- (v);
+  \draw[very thick] (v) .. controls (3.8,1.6) and (3.8,-0.4) .. (v);
+  \foreach \q in {v,x,y} \fill (\q) circle (2pt);
+  \node at (3.75,0.6) {$e$};
+  \node at (5.25,0.95) {$v$};
+  \node at (5.6,-0.9) {(ii) a loop};
   % (iii) a cut edge uv between V_1 and V_2
   \draw[black!55] (1.0,-3.0) ellipse (1.05 and 0.8);
   \draw[black!55] (4.2,-3.0) ellipse (1.05 and 0.8);

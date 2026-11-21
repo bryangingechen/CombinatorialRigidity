@@ -1335,19 +1335,14 @@ picture (\cref{sec:pencil-theorem-lifting}).
   multigraph with at least one body, by induction on the number of
   bodies, and for a fixed number of bodies on the number of edges. Let
   $G$ have at least one body, and suppose that every smaller multigraph
-  with at least one body has $\mathcal P$. If $G$ has no loop and at
-  least three bodies, then it is not two-edge-connected, or it is
+  with at least one body has $\mathcal P$: every one with fewer bodies,
+  and every one with as many bodies and fewer edges. If $G$ has no loop
+  and at least three bodies, then it is not two-edge-connected, or it is
   two-edge-connected and not simple, or it is simple and
   two-edge-connected. So exactly one of the following five cases holds
-  (\cref{fig:pencil-reduction-cases}).
-
-  \emph{A loop.} Let $G$ have a loop $e$ at a body $v$. Then $G - e$ has
-  the bodies of $G$ and one edge fewer, so it has $\mathcal P$. A loop
-  joins no two parts of a partition, so $G - e$ and $G$ have the same
-  deficiency. Take a realization of $G - e$ at its deficiency rank, and
-  give $e$ any line through $p_v$ in $\pi_v$. A loop asks nothing of a
-  motion, as $S_v - S_v = 0$, so the rank does not change. As $G$ is
-  not simple, this is $\mathcal P$.
+  (\cref{fig:pencil-reduction-cases}). The first two are the base cases
+  of the induction, where nothing is assumed of smaller multigraphs.
+  The other three are its steps.
 
   \emph{At most two bodies.} Let $G$ be loopless with at most two
   bodies. With one body, every realization has rank zero, which is the
@@ -1366,6 +1361,19 @@ picture (\cref{sec:pencil-theorem-lifting}).
   and the rank is six, as in \cref{sec:pencil-theorem-examples}. A
   simple $G$ has $m \le 1$, and its realization above has adjacent
   points distinct.
+
+  \emph{A simple two-edge-connected graph.} Let $G$ be simple and
+  two-edge-connected, with at least three bodies. The hypothesis gives
+  it a pencil realization at its deficiency rank with adjacent points
+  distinct, and this is $\mathcal P$.
+
+  \emph{A loop.} Let $G$ have a loop $e$ at a body $v$. Then $G - e$ has
+  the bodies of $G$ and one edge fewer, so it has $\mathcal P$. A loop
+  joins no two parts of a partition, so $G - e$ and $G$ have the same
+  deficiency. Take a realization of $G - e$ at its deficiency rank, and
+  give $e$ any line through $p_v$ in $\pi_v$. A loop asks nothing of a
+  motion, as $S_v - S_v = 0$, so the rank does not change. As $G$ is
+  not simple, this is $\mathcal P$.
 
   \emph{A cut.} Let $G$ be loopless, with at least three bodies, and not
   two-edge-connected. Then a set $V_1$ of bodies, neither empty nor all
@@ -1445,12 +1453,6 @@ picture (\cref{sec:pencil-theorem-lifting}).
   \]
   the deficiency rank of $G$. As $G$ is not simple, this is
   $\mathcal P$.
-
-  \emph{A simple two-edge-connected graph.} Let $G$ be simple and
-  two-edge-connected, with at least three bodies. The hypothesis gives
-  it a pencil realization at its deficiency rank with adjacent points
-  distinct, and this is $\mathcal P$. This case uses no smaller
-  multigraph.
 \end{proof}
 
 The move of the cut case is the following.
@@ -1480,15 +1482,15 @@ and the move is chosen for that.
 \begin{figure}[ht]
   \centering
   \includegraphics[width=12cm]{figures/pencil-reduction-cases}
-  \caption{Four cases of the reduction, as graphs. (i) A loop $e$ at
-    $v$: its hinge is any line through $p_v$ in $\pi_v$. (ii) Two bodies,
-    here joined by two edges. (iii) A set $V_1$ joined to the rest by one
+  \caption{Four cases of the reduction, as graphs. (i) Two bodies, here
+    joined by two edges. (ii) A loop $e$ at $v$: its hinge is any line
+    through $p_v$ in $\pi_v$. (iii) A set $V_1$ joined to the rest by one
     edge $uv$: the side $V_2$ is moved by a projective transformation $g$
     so that the cross-incidences of $uv$ hold. (iv) Parallel edges $e$
     and $f$ between $u$ and $w$, contracted: $w$ is identified with $u$,
-    and a third edge $e'$ between them becomes a loop. The fifth case, a
-    simple two-edge-connected graph on at least three bodies, is the
-    hypothesis of \cref{rthm:pencil-theorem-reduction}.}
+    and a third edge $e'$ between them becomes a loop. The other base
+    case, a simple two-edge-connected graph on at least three bodies, is
+    the hypothesis of \cref{rthm:pencil-theorem-reduction}.}
   \label{fig:pencil-reduction-cases}
 \end{figure}
 
@@ -3831,14 +3833,16 @@ estimates on partitions that the case analysis cites.
 in dimension $d$.
 
 \emph{Where the cases of the reduction are proved.} The induction principle is
-\cref{thm:pencil-reduction}: a property of multigraphs that is closed
-under the five cases holds of every multigraph with a body. The later
-chapters prove the cases in every
+\cref{thm:pencil-reduction}: a property of multigraphs that holds in
+the two base cases, and is inherited from smaller multigraphs at a
+loop, at a cut and at parallel edges, holds of every multigraph with a
+body. The later chapters prove the cases in every
 dimension, in the first form of claim (b), with adjacent panels
-distinct: \cref{lem:pencil-d-loop-case}, \cref{lem:pencil-d-base-case},
+distinct: \cref{lem:pencil-d-base-case}, \cref{lem:pencil-d-loop-case},
 \cref{lem:pencil-d-cut-case} and \cref{lem:pencil-d-nonsimple-case}.
 \Cref{thm:pencil-d-realization-theorem} assembles them, and takes the
-last case from \cref{lem:pencil-d-distinct-statement}, so no result of
+case of a simple two-edge-connected graph from
+\cref{lem:pencil-d-distinct-statement}, so no result of
 the later chapters states the reduction as
 \cref{rthm:pencil-theorem-reduction} does, with its hypothesis. In
 dimension three each of these

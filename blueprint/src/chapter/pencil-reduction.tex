@@ -46,62 +46,105 @@ subspace $B$ exists exactly when the two cross-incidences of $uv$ hold
 
 \subsection{The induction}
 
-The reduction is an induction on the number of bodies and, for a fixed
-number of bodies, on the number of edges. We state the induction for an
-arbitrary property, and apply it in
-\cref{thm:pencil-d-realization-theorem}.
+The reduction is an induction on the number of bodies $|V(G)|$ and, for
+a fixed number of bodies, on the number of edges $|E(G)|$. It has two
+base cases, where nothing is assumed of smaller multigraphs, and three
+steps. The first base case is a loopless multigraph on at most two
+bodies. The second is not a small graph: it is a simple
+two-edge-connected graph on any number of bodies, which the reduction
+leaves whole. We state the induction for an arbitrary property, and
+apply it in \cref{thm:pencil-d-realization-theorem}.
 
 \begin{theorem}[The induction over all multigraphs]
   \label{thm:pencil-reduction}
   \lean{Graph.pencil_reduction}
   \leanok
   \uses{def:cut-edges-2ec}
-  Let $\mathcal P$ be a property of multigraphs. Suppose that a
-  multigraph $G$ with at least one body has $\mathcal P$ in each of the
-  following five cases.
+  Let $\mathcal P$ be a property of multigraphs with at least one body.
+  Say that $H$ is \emph{smaller} than $G$ if $|V(H)| < |V(G)|$, or
+  $|V(H)| = |V(G)|$ and $|E(H)| < |E(G)|$. Suppose that the following
+  hold: two base cases, (1) and (2), and three steps, (3), (4) and
+  (5).
   \begin{enumerate}
-    \item[(i)] \emph{A loop.} $G$ has a loop, and $\mathcal P$ holds for
-      every multigraph with at least one body that has fewer bodies than
-      $G$, or as many bodies as $G$ and fewer edges.
-    \item[(ii)] \emph{At most two bodies.} $G$ is loopless with at most
-      two bodies.
-    \item[(iii)] \emph{A cut.} $G$ is loopless with at least three
-      bodies and is not two-edge-connected (\cref{def:cut-edges-2ec}),
-      and $\mathcal P$ holds for every multigraph with at least one body
-      and fewer bodies than $G$.
-    \item[(iv)] \emph{Parallel edges.} $G$ is loopless,
-      two-edge-connected and not simple, with at least three bodies, and
-      $\mathcal P$ holds for every multigraph with at least one body and
-      fewer bodies than $G$.
-    \item[(v)] \emph{A simple two-edge-connected graph.} $G$ is simple
-      and two-edge-connected, with at least three bodies.
+    \item \emph{Base case: at most two bodies.} $\mathcal P$ holds
+      for every loopless multigraph $G$ with $|V(G)| \le 2$.
+    \item \emph{Base case: a simple two-edge-connected graph.}
+      $\mathcal P$ holds for every simple two-edge-connected multigraph $G$
+      (\cref{def:cut-edges-2ec}) with $|V(G)| \ge 3$.
+    \item \emph{Step: a loop.} If $G$ has a loop, and $\mathcal P$
+      holds for every multigraph smaller than $G$, then $\mathcal P$
+      holds for $G$.
+    \item \emph{Step: a cut.} If $G$ is loopless and not
+      two-edge-connected, with $|V(G)| \ge 3$, and $\mathcal P$ holds
+      for every multigraph $H$ with $|V(H)| < |V(G)|$, then
+      $\mathcal P$ holds for $G$.
+    \item \emph{Step: parallel edges.} If $G$ is loopless,
+      two-edge-connected and not simple, with $|V(G)| \ge 3$, and
+      $\mathcal P$ holds for every multigraph $H$ with
+      $|V(H)| < |V(G)|$, then $\mathcal P$ holds for $G$.
   \end{enumerate}
-  Then every multigraph with at least one body has $\mathcal P$.
+  Then $\mathcal P$ holds for every multigraph with at least one body.
 \end{theorem}
 \begin{proof}
   \leanok
-  We use induction on the number of bodies and, for a fixed number of
-  bodies, on the number of edges. Let $G$ have at least one body, and
-  suppose that $\mathcal P$ holds for every multigraph with at least one
-  body that has fewer bodies than $G$, or as many bodies and fewer
-  edges. If $G$ has a loop, case (i) applies. If $G$ is loopless with at
-  most two bodies, case (ii) applies. Otherwise $G$ is loopless with at
-  least three bodies. Then it is not two-edge-connected, or it is
-  two-edge-connected and not simple, or it is simple and
-  two-edge-connected, and case (iii), (iv) or (v) applies.
+  We use strong induction on the pair $(|V(G)|, |E(G)|)$, ordered by
+  the number of bodies first and the number of edges second. Let $G$
+  have at least one body, and suppose that $\mathcal P$ holds for every
+  multigraph smaller than $G$. Then it holds for every multigraph with
+  fewer bodies than $G$. Exactly one of the five cases applies to $G$,
+  as follows.
+  \begin{itemize}
+    \item $G$ has a loop. Then step~(3) applies.
+    \item $G$ is loopless and $|V(G)| \le 2$. Then base case~(1)
+      applies.
+    \item $G$ is loopless and $|V(G)| \ge 3$.
+      \begin{itemize}
+        \item $G$ is not two-edge-connected. Then step~(4) applies.
+        \item $G$ is two-edge-connected and not simple. Then step~(5)
+          applies.
+        \item $G$ is two-edge-connected and simple. Then base
+          case~(2) applies.
+      \end{itemize}
+  \end{itemize}
+  In each case $\mathcal P$ holds for $G$.
 \end{proof}
 
 We apply the induction to the following property of $G$: it has a pencil
 realization at the deficiency rank in dimension $d$, and one with
-linearly independent normals at adjacent bodies when it is simple. Case
-(i) is \cref{lem:pencil-d-loop-case}, case (ii) is
-\cref{lem:pencil-d-base-case}, case (iii) is \cref{lem:pencil-d-cut-case}
-and case (iv) is \cref{lem:pencil-d-nonsimple-case}. Case (v) assumes
-nothing of smaller multigraphs. It is the hypothesis of
-\cref{rthm:pencil-theorem-reduction}, which lifted pictures supply
-(\cref{lem:pencil-d-distinct-statement}).
-\Cref{sec:pencil-theorem-sources} compares the five cases with those of
-Katoh and Tanigawa's induction.
+linearly independent normals at adjacent bodies when it is simple. The
+table gives the lemma that proves each case, and the smaller multigraphs
+at which each step uses the property.
+\begin{center}
+\begin{tabular}{p{4.6cm}p{2.4cm}p{5.4cm}}
+  \raggedright \emph{Case}
+    & \raggedright \emph{Proved in}
+    & \raggedright \emph{Smaller multigraphs used} \tabularnewline
+  \hline
+  \raggedright (1) at most two bodies
+    & \raggedright \cref{lem:pencil-d-base-case}
+    & \raggedright none \tabularnewline
+  \raggedright (2) a simple two-edge-connected graph
+    & \raggedright \cref{lem:pencil-d-distinct-statement}
+    & \raggedright none \tabularnewline
+  \raggedright (3) a loop $e$
+    & \raggedright \cref{lem:pencil-d-loop-case}
+    & \raggedright $G - e$, with the same bodies and one edge
+      fewer \tabularnewline
+  \raggedright (4) a cut, with sides $V_1$ and $V_2$
+    & \raggedright \cref{lem:pencil-d-cut-case}
+    & \raggedright $G[V_1]$ and $G[V_2]$, each with fewer
+      bodies \tabularnewline
+  \raggedright (5) parallel edges $e$ and $f$
+    & \raggedright \cref{lem:pencil-d-nonsimple-case}
+    & \raggedright the contraction of $e$ and $f$, with one body
+      fewer \tabularnewline
+\end{tabular}
+\end{center}
+The number of edges matters only at a loop, whose deletion keeps the
+bodies. The other two steps lower the number of bodies. Base case~(2) is the
+hypothesis of \cref{rthm:pencil-theorem-reduction}, which lifted
+pictures supply. \Cref{sec:pencil-theorem-sources} compares the five
+cases with those of Katoh and Tanigawa's induction.
 
 \subsection{Moving one side of a cut}
 
@@ -207,41 +250,10 @@ realization of the same rank, and the second chooses the map.
   \cref{thm:pencil-d-realization-theorem} uses the first statement only.
 \end{fmlnote}
 
-\subsection{The first four cases}
+\subsection{The first base case and the three steps}
 
-The cases at a loop, on at most two bodies, at a cut and at parallel
-edges follow. The first, third and fourth give new edges their hinges in
-a realization of a smaller multigraph, and the second is the base of the
-induction.
-
-\begin{lemma}[A loop]
-  \label{lem:pencil-d-loop-case}
-  \lean{CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_isLoopAt}
-  \leanok
-  \uses{def:pencil-d-rank-hypothesis}
-  Let $d \ge 3$, and let $e$ be a loop of $G$ at a body $v$. If $G - e$
-  has a pencil realization at the deficiency rank in dimension $d$
-  (\cref{def:pencil-d-rank-hypothesis}), then so does $G$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-d-two-pencil-extension, def:hinge-constraint,
-        def:D-deficiency}
-  Keep the realization of $G - e$, with normals $b$ and subspaces $\Pi$.
-  Give $e$ the hinge $C_B$ of \cref{lem:pencil-d-two-pencil-extension},
-  with $u = v$ and a two-dimensional subspace $B$ of $\Pi_v$ containing
-  $b_v$. It is nonzero, lies in the panel of $v$ and passes through
-  $\Pi_v^{\perp}$. The hinge constraint of a loop asks $S(v) - S(v) = 0$
-  to lie in the span of its hinge (\cref{def:hinge-constraint}), so the
-  loop leaves the motions and the rank unchanged. A loop joins no two
-  parts of a partition, so deleting it leaves the deficiency unchanged
-  (\cref{def:D-deficiency}).
-
-  At $d = 3$ the hinge is a line of the panel through the point of $v$.
-  In dimension $d$ it is a
-  $(d-2)$-flat of the panel that contains the $(d-3)$-flat
-  $\Pi_v^{\perp}$. Such flats exist, as $\Pi_v$ has dimension three.
-\end{proof}
+Base case~(1) and the steps (3), (4) and (5) follow, in this order. Each is an explicit construction. A step gives the new edges
+their hinges in realizations of smaller multigraphs.
 
 \begin{lemma}[At most two bodies]
   \label{lem:pencil-d-base-case}
@@ -314,6 +326,35 @@ induction.
   not raise the deficiency and it is never negative, not from the
   motions and the partition into singletons.
 \end{fmlnote}
+
+\begin{lemma}[A loop]
+  \label{lem:pencil-d-loop-case}
+  \lean{CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_isLoopAt}
+  \leanok
+  \uses{def:pencil-d-rank-hypothesis}
+  Let $d \ge 3$, and let $e$ be a loop of $G$ at a body $v$. If $G - e$
+  has a pencil realization at the deficiency rank in dimension $d$
+  (\cref{def:pencil-d-rank-hypothesis}), then so does $G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-two-pencil-extension, def:hinge-constraint,
+        def:D-deficiency}
+  Keep the realization of $G - e$, with normals $b$ and subspaces $\Pi$.
+  Give $e$ the hinge $C_B$ of \cref{lem:pencil-d-two-pencil-extension},
+  with $u = v$ and a two-dimensional subspace $B$ of $\Pi_v$ containing
+  $b_v$. It is nonzero, lies in the panel of $v$ and passes through
+  $\Pi_v^{\perp}$. The hinge constraint of a loop asks $S(v) - S(v) = 0$
+  to lie in the span of its hinge (\cref{def:hinge-constraint}), so the
+  loop leaves the motions and the rank unchanged. A loop joins no two
+  parts of a partition, so deleting it leaves the deficiency unchanged
+  (\cref{def:D-deficiency}).
+
+  At $d = 3$ the hinge is a line of the panel through the point of $v$.
+  In dimension $d$ it is a
+  $(d-2)$-flat of the panel that contains the $(d-3)$-flat
+  $\Pi_v^{\perp}$. Such flats exist, as $\Pi_v$ has dimension three.
+\end{proof}
 
 \begin{lemma}[A cut]
   \label{lem:pencil-d-cut-case}
@@ -487,7 +528,7 @@ induction.
 
 \subsection{A simple two-edge-connected graph}
 
-The fifth case takes a simple two-edge-connected graph whole. Its
+Base case~(2) takes a simple two-edge-connected graph whole. Its
 realization is a lifted picture, and the proof that the general lifted
 picture has the deficiency rank is the induction of
 \cref{sec:pencil-theorem-induction}.
@@ -541,35 +582,41 @@ picture has the deficiency rank is the induction of
   Say that a multigraph has property $\mathcal P$ if it has a pencil
   realization at the deficiency rank in dimension $d$, and one with
   linearly independent normals at adjacent bodies when it is simple. We
-  apply the induction of
-  \cref{thm:pencil-reduction} to $\mathcal P$. Let $G$ be a multigraph with at least one body.
+  check the two base cases and the three steps of
+  \cref{thm:pencil-reduction} for $\mathcal P$. Let $G$ be a multigraph
+  with at least one body.
 
-  \emph{A loop.} Let $e$ be a loop of $G$. Then $G - e$ has the bodies of
-  $G$ and fewer edges, so it has $\mathcal P$, and
-  \cref{lem:pencil-d-loop-case} gives $G$ a realization at the
-  deficiency rank. As $G$ has a loop, it is not simple.
+  \emph{Base case~(1): at most two bodies.} If $G$ is loopless with at most two
+  bodies, \cref{lem:pencil-d-base-case} gives $\mathcal P$.
 
-  \emph{At most two bodies.} If $G$ is loopless with at most two bodies,
-  \cref{lem:pencil-d-base-case} gives $\mathcal P$.
-
-  \emph{A cut edge.} Let $G$ be loopless and not two-edge-connected, with
-  at least three bodies, and suppose that every multigraph with at least
-  one body and fewer bodies than $G$ has $\mathcal P$. Then
-  \cref{lem:pencil-d-cut-case} gives $\mathcal P$, in both of its forms.
-  Its two sides have at least one body and fewer bodies than $G$, and
-  they are simple when $G$ is.
-
-  \emph{Parallel edges.} Let $G$ be loopless, two-edge-connected and not
-  simple, with at least three bodies, and suppose that every multigraph
-  with at least one body and fewer bodies than $G$ has $\mathcal P$. Then
-  \cref{lem:pencil-d-nonsimple-case} gives a realization at the
-  deficiency rank. As $G$ is not simple, this is $\mathcal P$.
-
-  \emph{A simple two-edge-connected multigraph.} Let $G$ be simple and
+  \emph{Base case~(2): a simple two-edge-connected graph.} Let $G$ be simple and
   two-edge-connected, with at least three bodies. Then
   \cref{lem:pencil-d-distinct-statement} gives a realization at the
-  deficiency rank with independent normals at adjacent bodies. This
-  case uses $\mathcal P$ at no smaller multigraph.
+  deficiency rank with independent normals at adjacent bodies, and this
+  is $\mathcal P$.
+
+  \emph{Step~(3): a loop.} Let $e$ be a loop of $G$, and suppose that every
+  multigraph with at least one body that is smaller than $G$ has
+  $\mathcal P$. The multigraph $G - e$ has the bodies of $G$ and one
+  edge fewer, so it is smaller than $G$ and has $\mathcal P$. Then
+  \cref{lem:pencil-d-loop-case} gives $G$ a realization at the
+  deficiency rank. As $G$ has a loop, it is not simple, so this is
+  $\mathcal P$.
+
+  \emph{Step~(4): a cut.} Let $G$ be loopless and not two-edge-connected,
+  with at least three bodies, and suppose that every multigraph with at
+  least one body and fewer bodies than $G$ has $\mathcal P$. The two
+  sides of a cut have at least one body and fewer bodies than $G$, and
+  they are simple when $G$ is. So both have $\mathcal P$, and
+  \cref{lem:pencil-d-cut-case} gives $\mathcal P$ for $G$, in both of
+  its forms.
+
+  \emph{Step~(5): parallel edges.} Let $G$ be loopless, two-edge-connected
+  and not simple, with at least three bodies, and suppose that every
+  multigraph with at least one body and fewer bodies than $G$ has
+  $\mathcal P$. Then \cref{lem:pencil-d-nonsimple-case} gives a
+  realization at the deficiency rank. As $G$ is not simple, this is
+  $\mathcal P$.
 
   At $d = 3$ this gives claims (a) and (b) of
   \cref{thm:pencil-realization-theorem}
