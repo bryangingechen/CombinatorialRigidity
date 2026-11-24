@@ -1,7 +1,9 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Item 1 of 13 landed: the reduction chapter, `pencil-reduction.tex`. Item 2, the
+(PENCIL-READ). Item 1 of 14 landed: the reduction chapter, `pencil-reduction.tex`. Item 14, added
+by the PI on 2026-11-24, is the next agent task: two new results on how large the pencil
+realizations are among the molecular frameworks. Item 2, the
 first stop with the PI, is under way: the PI reads that chapter as the exemplar, and three rounds
 of comments are applied. The third, 2026-11-24, put "mutually incident" in place of
 "cross-incidences"; the PI has not read its recast sentences. S18 and S19 are still to be asked.
@@ -9,7 +11,13 @@ Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is the rest of item 2, the first stop with the PI,** begun 2026-11-20.
+**The next concrete step is item 14 (a),** in a fresh session. The PI added item 14 on
+2026-11-24 (*Decisions*): two Lean results and their nodes on how large the pencil realizations
+are among the molecular frameworks. It is none of the things the first stop holds back (another
+chapter, S18, S19, the moves of item 4), and it edits neither the exemplar nor the overview
+chapter. That it need not wait for the read is the coordinator's reading of the PI's words.
+
+**Beside it, the rest of item 2, the first stop with the PI,** begun 2026-11-20, goes on.
 It starts by putting to the PI the wording of the read of 2026-11-24, applied and described
 below.
 The PI's first two comments are applied: `thm:pencil-reduction` states its two base cases first
@@ -56,10 +64,11 @@ starts:
   steps at a chain one kind among several. *Left out*: that its smaller graphs need not be two-edge-connected (no checked
   example), and the words "ear" and "ear decomposition" (design doc §5.2 keeps "ear" out).
 
-The work is blueprint text, with four exceptions the PI has agreed or will be asked: pins that
+The work is blueprint text, with five exceptions the PI has agreed or will be asked: pins that
 move with their nodes; the two near-empty Lean files folded into neighbours (agreed at the open);
 S18 and S19 of design doc §6, put at the first stop; the one theorem renamed with the term
-(*Decisions*). No main result's statement changes.
+(*Decisions*); the new results and nodes of item 14, which the PI added. No main result's
+statement changes.
 
 **Not pushed.** The PI holds the push of master until RESTRUCTURE closes: a push publishes the
 blueprint, and until the close the old chapters stand beside the rebuilt ones.
@@ -88,7 +97,8 @@ blueprint, and until the close the old chapters stand beside the rebuilt ones.
   its new prose (section 6's paragraph, section 8's sentence, section 9's additions) is item 8.
 - **RESTRUCTURE has no red node.** Its two new nodes (decision 6) and the radical bound (decision
   5 (c)) are pinned on Lean that exists, so the red-node gate of a phase open has nothing to read;
-  the reading it would force is the reading of both proofs before each merge.
+  the reading it would force is the reading of both proofs before each merge. The nodes of item
+  14 land green, each in the commit that proves it.
 - **Gates per slice**: `blueprint/verify.sh`, `blueprint/lint.sh`, `scripts/blueprint-deps.py`
   (the moves of decision 4 re-checked with it), `notes/check-phase-note.py`; a slice that touches
   Lean adds a full `lake build` and `lake lint`.
@@ -147,6 +157,58 @@ One commit each unless the item says otherwise. Sections are named by their labe
   and the figure file that keep "cross-incidences" (`rlem:pencil-theorem-cross-incidences`,
   `fig:pencil-cross-incidences`, `figures/pencil-cross-incidences`), and then the word's entry in
   `blueprint/lint.sh`'s vocabulary check.
+- [ ] **14. How large the pencil realizations are among the molecular frameworks** (added by the
+  PI, 2026-11-24, *Decisions*; numbered after the close so that no item is renumbered, and landed
+  before it). New Lean and two nodes, each green in the commit that proves it: (a), then (b). No
+  main result's statement changes. Nothing below is written or compiled; (a) is read from the
+  bodies of the definitions, and (b) is a proof on paper.
+  - **(a) A general molecular framework is not a pencil realization.** In a pencil realization
+    (`HasPencilPanelRealization G F normal point`), `point w ⬝ᵥ normal v = 0` for every `w` in
+    `G.closedNbhd v`. At `w = v` it is a conjunct. At a link, the hinge is nonzero
+    (`HasCoplanarPanelRealization`), lies in the panel of `v` and passes through `point w`, and
+    `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint` (`Pencil/Statement.lean`)
+    gives it. As `normal v ≠ 0`, the points of `v` and of any three of its neighbours are
+    linearly dependent, and their `4 × 4` determinant is zero. So where a body has three
+    neighbours, the point families of pencil realizations lie in the zero set of a nonzero
+    polynomial, and a general molecular framework is not one. The first step is the lemma for
+    the incidence at a link that *Blockers* proposes; its use at the ten call sites of
+    `Pencil/Motive.lean` stays a question for the PI. The form of the last statement (the
+    determinant, or a polynomial `P ≠ 0` as in `Graph.IsAdmissiblePicture.exists_mvPolynomial`)
+    is the builder's to propose.
+  - **(b) The count of parameters.** Under the hypotheses of
+    `Graph.exists_mvPolynomial_finrank_liftingSpace_eq` (`G` simple, with a body, every closed
+    neighbourhood of at least three members): `3 + G.deficiency 2 ≤ V(G).ncard`, with equality
+    exactly when every closed neighbourhood has three members, that is, every body has degree
+    two. Proof: `L(q)` lies in the heights that vanish off `V(G)`, a space of dimension
+    `|V(G)|`. If every closed neighbourhood has three members, over an admissible picture their
+    picture points are a basis of `K^3`, so every such height is in `L(q)`. If `v` has three
+    neighbours, take `w` in its closed neighbourhood: at a general picture three other members
+    have independent picture points, an affine function that vanishes at them is zero, and the
+    height that is `1` at `w` and `0` elsewhere is not in `L(q)`. Then `thm:pencil-jj-equality`
+    at a general picture. Helpers: `Graph.mem_liftingSpace` and
+    `Graph.IsAdmissiblePicture.exists_mvPolynomial` (`MainComponent/Carrier.lean`).
+  - **Where.** Lean: a new file that imports `MainComponent/Bridge.lean`, so that no existing
+    file rebuilds. Nodes: (a) a lemma after `lem:two-pencil-extension-iff` in `pencil.tex`; (b) a
+    corollary after `thm:pencil-jj-equality` in `sec:main-component-jj`. Neither has a row in
+    slice 9's table: the chapter slice that takes its neighbour (item 5 for (a), item 6 for (b))
+    takes it with the fate keep, and says so in its message.
+  - **A remark with (b), prose only.** With `n = |V(G)|`, a molecular framework has `3n`
+    parameters and the lifted pictures over a general picture `2n + 3 + def_2(G)`. This is
+    `3n − Σ_v (deg v − 2)` when the partition into single bodies attains `def_2` (the count of
+    Whiteley's lower bound, cited after `rlem:pencil-theorem-lower-bound`), and `2n + 3`, the
+    frameworks with all points in one plane, when `def_2(G) = 0`. Examples (`3n`; over a general
+    picture; all in one plane): `C_5` 15, 15, 13; `K_4` 12, 11, 11; `K_{2,3}` 15, 13, 13; the
+    theta graph of the overview 18, 16, 15. The pencil realizations need not form one family:
+    those of `K_{2,3}` with `x`, `y` and `z` on a line have 13 parameters too, and those of
+    `K_{3,3}` not in one plane put each side on a line, 14 against 15. These are hand counts of
+    the session of 2026-11-24, to be re-derived before they are written. (`dim L(q) = 3 +
+    def_2(G)` at random rational pictures of ten small graphs, these among them: measured,
+    script not retained.)
+  - **Not in the item.** No statement on the dimension of a variety or on its irreducible
+    components: the Lean uses no such notion, and what mathlib has at the pinned version was not
+    checked. What the other families are, and which is largest, is open. It joins item 10's
+    paragraph of open questions, and the overview chapter's sentence on all this is item 10's,
+    as that chapter's prose is under the PI's read.
 - [ ] **13. The close of 45d and of Phase 45**, the second stop. Condition: the three old files
   gone; every row of the table placed by its fate or reported; lists (a) to (f) of MERGE's
   hand-off discharged; the gates green on a full build; the 21 main results of
@@ -174,13 +236,19 @@ No blocker. No pair of item 1 failed to be a case. For the first stop (item 2), 
 - **A lemma for the incidence at a link** (the coordinator's, 2026-11-24, untested, not asked).
   About ten calls in `Pencil/Motive.lean` build a closed-neighbourhood membership by hand
   (`Or.inr ⟨e, h⟩`) to read one incidence from `G.IsLink e u v`. One lemma, that linked bodies of
-  a pencil realization are mutually incident, would shorten them. The PI's own question
+  a pencil realization are mutually incident, would shorten them. Item 14 (a) proves that lemma
+  for its own use; the call sites are still the question. The PI's own question
   (2026-11-24: "I wonder if all those could actually be simplified with a def and some API
   lemmas") is answered for the definition: no node (*Decisions*).
 
 ## Hand-off / next phase
 
-**Next: the rest of item 2, the first stop with the PI**, in a fresh session. First the wording
+**Next: item 14 (a), in a fresh session** (the PI, 2026-11-24): the incidence at a link, the
+dependent points of a closed neighbourhood and the node, one commit with a full build. Then (b).
+Whether (b) is the same session's work is not known, as neither is compiled: assess it once (a)
+closes.
+
+**Beside it: the rest of item 2, the first stop with the PI**, in a fresh session. First the wording
 of the read of 2026-11-24, applied and not yet read by the PI, is put to the PI (*Current
 state*): the recast sentences, and the paragraph on why two-edge-connected. The PI reads on in
 `blueprint/src/chapter/pencil-reduction.tex`, the pattern for the other four chapters, and
@@ -240,6 +308,13 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   sentence replacing `pencil-theorem.tex:1297`: "OK, these are much clearer." The pin is used (the
   second statement of `lem:pencil-d-cut-reposition`, restated as `rlem:pencil-theorem-move`), so
   the theorem is `exists_reposition_mutually_incident`, with no alias.
+- **Item 14 added (the PI, 2026-11-24).** The PI asked, of the pencil and molecular theorems: "is
+  it easy to see that there are many molecular configurations that are non-pencil (e.g. do we
+  know the dimension of such configurations?)". Of the answer (a general one is not; `2n + 3 +
+  def_2(G)` parameters over a general picture): "I think it could be worth stating and
+  formalizing this." Of two Lean results and their nodes, with no statement on the dimension of
+  a variety: "Yes, let's add it as a new 45d item. I guess we can start it in a fresh session
+  rather than this one." So 45d has new mathematics, which its open did not plan.
 - **Item 2, the PI on the dictionary (2026-11-24).** "We can add the row in the terminology
   dictionary if it would be helpful for future agents." The row is in `blueprint/AUTHORING.md`:
   items 5 to 9 rebuild four chapters from text, notes and Lean history that keep the old word.
