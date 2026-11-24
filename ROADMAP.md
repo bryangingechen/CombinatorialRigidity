@@ -1461,8 +1461,7 @@ moved only as far as its checks required. **45d, RESTRUCTURE, opened 2026-11-18*
 old three shrinking to nothing; two stops, after the first rebuilt chapter and at the close; the
 push of master held until the close. The first chapter, the reduction, is written
 (`pencil-reduction.tex`). **Next:** the first stop with the PI, who reads it as the pattern for
-the other four and is asked two small Lean simplifications (S18, S19) and whether the dead
-`d = 3` form of the cut lemma stays. Detail →
+the other four and is asked two small Lean simplifications (S18, S19). Detail →
 `notes/Phase45d.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)

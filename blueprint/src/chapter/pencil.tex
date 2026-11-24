@@ -7,8 +7,9 @@ This chapter, \cref{sec:main-component} and \cref{sec:pencil-d} give
 the proof in full, in another order: dimension three first, the
 reduction before the induction that settles its last case, and then the
 whole proof again in every dimension $d \ge 3$, whose case $d = 3$
-gives the theorem. This chapter gives the definitions, the polarity and the
-cross-incidences in dimension three. The reduction
+gives the theorem. This chapter gives the definitions, the polarity and
+the lemma on mutually incident bodies (\cref{sec:pencil-extension}), in
+dimension three. The reduction
 (\cref{sec:pencil-theorem-reduction}) is proved in
 \cref{sec:pencil-reduction}. \Cref{sec:pencil-theorem-sources} says where each part of the
 proof is carried out, and gives a dictionary of the terms of these
@@ -419,8 +420,11 @@ exists, the pencil model asks for one through two prescribed points as
 well, and this constrains the two bodies: a hinge lying in both panels
 and passing through both points confines each point to the common perp,
 so each concurrency point must lie not only in its own panel but in the
-other body's panel too. The following existence step assumes exactly
-these two \emph{cross-incidences}.
+other body's panel too. Two bodies $u$ and $v$, with concurrency points
+$q_u$ and $q_v$ and panel normals $n_u$ and $n_v$, are \emph{mutually
+incident} if $q_u \cdot n_v = 0$ and $q_v \cdot n_u = 0$, that is, if
+the point of each lies in the panel of the other. The following
+existence step assumes exactly this.
 
 \begin{lemma}[Two-pencil extension hinge]
   \label{lem:two-pencil-extension}
@@ -430,9 +434,10 @@ these two \emph{cross-incidences}.
   Let $n_u, n_v \in K^4$ be panel normals and $q_u, q_v \in K^4$
   concurrency points with $q_u$ incident to its own panel
   ($q_u \cdot n_u = 0$) and $q_v$ to its own ($q_v \cdot n_v = 0$),
-  and suppose $q_u \ne 0$. If the two cross-incidences
-  $q_u \cdot n_v = 0$ and $q_v \cdot n_u = 0$ hold --- each
-  concurrency point lies in the other body's panel --- then there is a
+  and suppose $q_u \ne 0$. If
+  $q_u \cdot n_v = 0$ and $q_v \cdot n_u = 0$ --- each
+  concurrency point lies in the other body's panel, so that the two
+  bodies are mutually incident --- then there is a
   nonzero $C \in \bigwedge^{2} K^{4}$ lying in both panels
   (\cref{def:genuine-hinge-realization}) and passing through both points
   (\cref{def:extensor-through-point}).
@@ -452,9 +457,9 @@ these two \emph{cross-incidences}.
   hence also $q_v$.
 \end{proof}
 
-The two cross-incidences are not only sufficient but necessary, so the
-extension hinge exists precisely when the two bodies' concurrency points
-are mutually panel-incident.
+Mutual incidence is not only sufficient but necessary, so the
+extension hinge exists precisely when the two bodies are mutually
+incident.
 
 \begin{lemma}[Two-pencil extension biconditional]
   \label{lem:two-pencil-extension-iff}
@@ -465,7 +470,8 @@ are mutually panel-incident.
         def:extensor-through-point}
   With the hypotheses of \cref{lem:two-pencil-extension} --- the points
   $q_u, q_v$ incident to their own panels and $q_u \ne 0$ --- the two
-  cross-incidences $q_u \cdot n_v = 0$ and $q_v \cdot n_u = 0$ hold if and
+  bodies are mutually incident, that is, $q_u \cdot n_v = 0$ and
+  $q_v \cdot n_u = 0$, if and
   only if there is a nonzero screw element lying in both panels
   (\cref{def:genuine-hinge-realization}) and passing through both points
   (\cref{def:extensor-through-point}).
@@ -483,14 +489,14 @@ are mutually panel-incident.
   to $n_v$, giving $q_u \cdot n_v = 0$, and symmetrically $q_v \cdot n_u = 0$.
 \end{proof}
 
-These cross-incidences are the chapter's first condition that the
+Mutual incidence is the chapter's first condition that the
 coplanar model's extension step does not need, and three later
-arguments turn on them. Katoh--Tanigawa reach a graph that is not
+arguments turn on it. Katoh--Tanigawa reach a graph that is not
 minimal by adding edges to a realization of a minimal spanning subgraph.
-For pencil realizations the cross-incidences of the added edges cannot
-always be met, so we run the induction on every multigraph
-(\cref{sec:pencil-reduction}). The cut-edge case meets the
-cross-incidences of its crossing edge by first repositioning one side
+For pencil realizations the ends of the added edges cannot always be
+made mutually incident, so we run the induction on every multigraph
+(\cref{sec:pencil-reduction}). The cut-edge case makes the ends of its
+crossing edge mutually incident by first repositioning one side
 along a projective automorphism (\cref{lem:pencil-d-cut-reposition}).
 At $K_4$ the necessity direction
 of \cref{lem:two-pencil-extension-iff} forces every vertex's panel

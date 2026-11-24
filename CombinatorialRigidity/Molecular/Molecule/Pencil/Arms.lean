@@ -16,19 +16,20 @@ public import CombinatorialRigidity.Molecular.GenericLift.HingeGeneric
 The form in `K⁴` of `lem:pencil-d-cut-reposition`, with its lemmas. Two sides of a cut crossed
 by one edge `uv`, realized separately, are glued once the second is moved by a linear
 automorphism `g` of `K⁴`, with a contragredient `h` of it (`g x ⬝ᵥ h y = x ⬝ᵥ y`), after which
-the crossing edge's two cross-incidences hold (`lem:two-pencil-extension-iff`). Every linear
+`u` and `v` are mutually incident, the point of each in the panel of the other
+(`lem:two-pencil-extension-iff`). Every linear
 automorphism of `Kⁿ` has a contragredient, its inverse transpose
 (`exists_contragredient_linearEquiv`), which the cut-edge cases in every dimension use
-(`Grade/Arms.lean`, `Grade/LiftCutEdge.lean`). `exists_reposition_cross_incidences` chooses `g` in
+(`Grade/Arms.lean`, `Grade/LiftCutEdge.lean`). `exists_reposition_mutually_incident` chooses `g` in
 `K⁴`; its form in every dimension, with the normals and the points exchanged, is
 `exists_reposition_planes` (`lem:pencil-d-cut-reposition`).
 
 ## Main results
 
 * `exists_contragredient_linearEquiv`: every linear automorphism of `Kⁿ` has a contragredient.
-* `exists_reposition_cross_incidences`: an automorphism after which the two cross-incidences of a
-  crossing edge hold and its two points are independent (`lem:pencil-d-cut-reposition`, the
-  statement at `d = 3`).
+* `exists_reposition_mutually_incident`: an automorphism after which the two ends of a crossing
+  edge are mutually incident and their two points are independent (`lem:pencil-d-cut-reposition`,
+  the statement at `d = 3`).
 -/
 
 @[expose] public section
@@ -105,7 +106,7 @@ theorem exists_perp_linearIndependent (m p : Fin 4 → K) (hp : p ≠ 0) :
 and points at the two ends of a crossing edge `uv`, `n₁(u)` and `pt₁(u)` on the first side and
 `n₂(v)` and `pt₂(v)` on the second, with both points nonzero, there are a linear automorphism `g` of
 `K⁴` and a contragredient `h` of it (`g x ⬝ᵥ h y = x ⬝ᵥ y`) such that, once the second side is moved
-by `(g, h)`, the two cross-incidences of `exists_extensor_two_pencils_iff` hold,
+by `(g, h)`, `u` and `v` are mutually incident (`exists_extensor_two_pencils_iff`), that is,
 `pt₁(u) ⬝ᵥ h(n₂(v)) = 0` and `g(pt₂(v)) ⬝ᵥ n₁(u) = 0`, and the points `pt₁(u)` and `g(pt₂(v))` are
 linearly independent. Its form in every dimension, with the normals and the points exchanged, is
 `exists_reposition_planes` (`lem:pencil-d-cut-reposition`); the independence is what the
@@ -119,7 +120,7 @@ of two automorphisms of `exists_linearEquiv_basisFun_pair`), and take `h` from
 `g b = pt₁(u)` with the contragredient identity turns the first into `b ⬝ᵥ n₂(v) = 0`. The
 independence is that of `![a, pt₁(u)]`, read through `g(pt₂(v)) = a`
 (`LinearIndependent.pair_symm_iff`). -/
-theorem exists_reposition_cross_incidences (n₁u pt₁u n₂v pt₂v : Fin 4 → K)
+theorem exists_reposition_mutually_incident (n₁u pt₁u n₂v pt₂v : Fin 4 → K)
     (h1 : pt₁u ≠ 0) (h2 : pt₂v ≠ 0) :
     ∃ (g h : (Fin 4 → K) ≃ₗ[K] (Fin 4 → K)),
       (∀ x y : Fin 4 → K, g x ⬝ᵥ h y = x ⬝ᵥ y) ∧

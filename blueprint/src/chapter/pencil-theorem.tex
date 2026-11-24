@@ -536,7 +536,9 @@ each hinge, so by a point of $K^{8|E(G)|}$, and its hinges are \emph{in
 general position} when this point is general.
 
 \emph{Notation.} In this chapter the body $v$ of a pencil realization
-has the point $p_v$ and the panel $\pi_v$. From
+has the point $p_v$ and the panel $\pi_v$. Two bodies $u$ and $v$ are
+\emph{mutually incident} if $p_u \in \pi_v$ and $p_v \in \pi_u$; as each
+point lies in its own panel, both points then lie in both panels. From
 \cref{sec:pencil-theorem-lifting} on, $q$ is a picture in the plane and
 $q_v$ the picture point of $v$. The later chapters write otherwise;
 \cref{sec:pencil-theorem-sources} gives their notation.
@@ -604,28 +606,29 @@ meet.
   \label{fig:pencil-triangle}
 \end{figure}
 
-\emph{The cross-incidences.} An edge asks two incidences of the points
-and panels of its ends.
+\emph{Mutually incident bodies.} The hinge of an edge $uv$ is a line
+through $p_u$ and $p_v$ that lies in $\pi_u$ and in $\pi_v$. Such a line
+need not exist.
 
-\begin{restatedlemma}[The cross-incidences; \Cref{lem:two-pencil-extension-iff}]
+\begin{restatedlemma}[A hinge between mutually incident bodies; \Cref{lem:two-pencil-extension-iff}]
   \label{rlem:pencil-theorem-cross-incidences}
-  Let $p_u$ and $p_v$ be points, and let $\pi_u$ and $\pi_v$ be planes
-  with $p_u \in \pi_u$ and $p_v \in \pi_v$. There is a line through
-  $p_u$ and $p_v$ that lies in $\pi_u$ and in $\pi_v$ if and only if
-  $p_u \in \pi_v$ and $p_v \in \pi_u$.
+  Let two bodies $u$ and $v$ have points $p_u$ and $p_v$ and panels
+  $\pi_u$ and $\pi_v$, with $p_u \in \pi_u$ and $p_v \in \pi_v$. There
+  is a line through $p_u$ and $p_v$ that lies in $\pi_u$ and in $\pi_v$
+  if and only if $u$ and $v$ are mutually incident.
 \end{restatedlemma}
 \begin{proof}
   If such a line exists, it lies in $\pi_v$ and passes through $p_u$, so
-  $p_u \in \pi_v$. Likewise $p_v \in \pi_u$. Conversely, let
-  $p_u \in \pi_v$ and $p_v \in \pi_u$, so that both points lie in
-  $\pi_u$ and in $\pi_v$. If $\pi_u \neq \pi_v$, the two planes meet in
+  $p_u \in \pi_v$. Likewise $p_v \in \pi_u$, and $u$ and $v$ are
+  mutually incident. Conversely, let $u$ and $v$ be mutually incident,
+  so that both points lie in $\pi_u$ and in $\pi_v$. If $\pi_u \neq \pi_v$, the two planes meet in
   a line, which contains both points. If $\pi_u = \pi_v$ and
   $p_u \neq p_v$, the line through $p_u$ and $p_v$ lies in that plane.
   If $\pi_u = \pi_v$ and $p_u = p_v$, every line through $p_u$ in the
   plane will do.
 \end{proof}
 
-So in a pencil realization
+So in a pencil realization adjacent bodies are mutually incident:
 the point of each body lies in the panel of each of its neighbours. When
 the panels of an edge are distinct, both points lie on the line where
 the panels meet, which is the hinge (\cref{fig:pencil-cross-incidences}).
@@ -651,9 +654,10 @@ these panels are independent. This is the first of the two necessary
 conditions of \cref{lem:pencil-feasible-hub-conditions}. The second
 follows likewise. Let a triangle $x\,y\,z$ of a nondegenerate
 realization have $y$ and $z$ of degree at least three. By
-condition~(ii) at $y$, the panels $\pi_y$ and $\pi_z$ are distinct, and
-by the cross-incidences the points of $x$, $y$ and $z$ lie in both, so
-on the line where they meet. If $x$ has degree two, this is against
+condition~(ii) at $y$, the panels $\pi_y$ and $\pi_z$ are distinct. As
+adjacent bodies are mutually incident, the points of $x$, $y$ and $z$
+lie in both panels, so on the line where they meet. If $x$ has degree
+two, this is against
 condition~(iii) at $x$. Otherwise the panel of $x$ also contains that
 line, which passes through the distinct points $p_y$ and $p_z$, and the
 three panels are not independent, against condition~(ii) at $x$.
@@ -692,9 +696,11 @@ a plane have independent Pl\"ucker vectors unless they pass through one
 point, and no three of the four do. So its rank is $14 + 3 = 17$, short of
 $18$. This
 is forced. No pencil realization of a $4$-cycle at rank $18$ extends to
-$K_4$. By the cross-incidences of the two diagonals, together with those
-of the edges of the cycle, every panel contains all four points. So the
-points span at most a plane. If they span a plane, every panel is that
+$K_4$. In a pencil realization of $K_4$ every two bodies are mutually
+incident: the two pairs of opposite bodies of the cycle, which the
+diagonals join, as well as the pairs that its edges join. So every panel
+contains all four points, and the points span at most a plane. If they
+span a plane, every panel is that
 plane, and the hinges lie in the three-dimensional space of its lines.
 If they span a line, at least two edges of the cycle join bodies with
 different points, and both their hinges are that line. If the points
@@ -714,11 +720,11 @@ spanning subgraph with at most three edges has deficiency at least
 $18 - 15 = 3$, by the partition into singletons. One with four edges is
 a $4$-cycle or a triangle with a pendant edge, and the partition that
 separates the pendant body gives the latter deficiency at least
-$6 - 5 = 1$. One with five or six edges contains a $4$-cycle. For
-pencil realizations the added edges ask their
-cross-incidences of the smaller realization, and here they cannot be
-met at its deficiency rank. So the proof runs its induction over all
-multigraphs (\cref{sec:pencil-theorem-reduction}).
+$6 - 5 = 1$. One with five or six edges contains a $4$-cycle. An edge
+can be added to a pencil realization only between mutually incident
+bodies, and no realization of a $4$-cycle at its deficiency rank has
+both pairs of opposite bodies mutually incident. So the proof runs its
+induction over all multigraphs (\cref{sec:pencil-theorem-reduction}).
 
 $K_4$ has no nondegenerate pencil realization. Every body has degree
 three, so condition (ii) at a body asks four panels that all contain its
@@ -754,8 +760,10 @@ $18 + 10 + 2 - 6 = 24$.
 
 Every nondegenerate pencil realization of $K_{2,3}$ has $p_x$,
 $p_y$ and $p_z$ on a line. Condition (ii) at $x$ makes $\pi_a$ and
-$\pi_b$ distinct, and by the cross-incidences all three points lie in
-both. This is why a realization obtained by lifting a general picture
+$\pi_b$ distinct. Each of $x$, $y$ and $z$ is adjacent to $a$ and to
+$b$, and adjacent bodies are mutually incident, so all three points lie
+in both panels. This is why a realization obtained by lifting a general
+picture
 in the plane (\cref{sec:pencil-theorem-lifting}), which puts $x$, $y$
 and $z$ over three points not on a line, is never nondegenerate here,
 and why claim (c) has a proof of its own
@@ -1294,12 +1302,13 @@ of its bodies has degree at least two
 
 \emph{Why every multigraph.} \Cref{sec:pencil-theorem-examples} showed
 why the proof does not add edges to a realization of a smaller graph,
-as Katoh and Tanigawa do. An added edge asks its two cross-incidences
-of the realization, and at $K_4$ they cannot be met by a realization of
-a $4$-cycle at its deficiency rank. So the induction below runs over
-every multigraph, loops and parallel edges included. It adds an edge to
-a realization only where the cross-incidences can be arranged: a loop,
-whose two ends are one body; parallel edges, whose two ends it gives
+as Katoh and Tanigawa do. An edge can be added to a realization only
+between mutually incident bodies, and no realization of a $4$-cycle at
+its deficiency rank has both pairs of opposite bodies mutually
+incident. So the induction below runs over every multigraph, loops and
+parallel edges included. It adds an edge to a realization only where it
+can make the ends of the edge mutually incident: a loop, whose two ends
+are one body; parallel edges, whose two ends it gives
 one point and one panel; and a cut edge, where it first moves one side.
 A simple two-edge-connected graph on at least three bodies it realizes
 whole.
@@ -1308,14 +1317,16 @@ whole.
 $4$-cycle below that cycle's deficiency rank, at $17$, and the
 diagonals raised the rank to $18$. The proof does not take this route
 in general, realizing a smaller graph below its deficiency rank so that
-the cross-incidences of the added edges hold. An induction carries a
+the ends of each added edge are mutually incident. An induction carries
+a
 statement about the smaller graph alone, and the deficiency rank is the
 statement that Katoh and Tanigawa's induction carries. Which
 realizations below it the added edges raise back up is a question about
 the larger graph. The proof works with the larger graph from the start
-instead. A lifted picture realizes all of its edges at once, and every
-cross-incidence holds in it by construction, since the panel of each
-body is the plane of its closed neighbourhood. The realization of $K_4$
+instead. A lifted picture realizes all of its edges at once, and in it
+the point of each body lies in the panel of each of its neighbours by
+construction, since the panel of each body is the plane of its closed
+neighbourhood. The realization of $K_4$
 in \cref{sec:pencil-theorem-examples} is a lifted picture, its flat
 picture (\cref{sec:pencil-theorem-lifting}).
 
@@ -1486,7 +1497,7 @@ and the move is chosen for that.
     joined by two edges. (ii) A loop $e$ at $v$: its hinge is any line
     through $p_v$ in $\pi_v$. (iii) A set $V_1$ joined to the rest by one
     edge $uv$: the side $V_2$ is moved by a projective transformation $g$
-    so that the cross-incidences of $uv$ hold. (iv) Parallel edges $e$
+    so that $u$ and $v$ become mutually incident. (iv) Parallel edges $e$
     and $f$ between $u$ and $w$, contracted: $w$ is identified with $u$,
     and a third edge $e'$ between them becomes a loop. The other base
     case, a simple two-edge-connected graph on at least three bodies, is
@@ -2594,7 +2605,8 @@ induction step by step. Throughout, $K$ is infinite and $G$ is simple.
 \emph{What the conditions ask.} Condition~(i) makes the hinge of each
 edge the line through the points of its ends. The other two ask the
 points and the panels around each body to be as independent as the
-cross-incidences allow (\cref{rlem:pencil-theorem-cross-incidences};
+mutual incidence of adjacent bodies allows
+(\cref{rlem:pencil-theorem-cross-incidences};
 \cref{def:pencil-nondegenerate} and the paragraph after it). The panels
 of a body $v$ and of its neighbours all contain $p_v$, so at most three
 of them are independent (\cref{sec:pencil-theorem-examples}). Condition~(ii)
@@ -2608,9 +2620,10 @@ then it says that the two hinges at $v$ are different lines. The path on three b
 on a line, satisfies~(i) and not~(iii). Condition~(ii) is not asked of
 the panels of the bodies of degree at most two. If it were, the
 triangle would have no nondegenerate realization: by~(iii) its three
-points are not on a line, by the cross-incidences each of its panels
-contains all three, and so its three panels are one plane. From the
-cross-incidences and the three conditions,
+points are not on a line, each of its panels contains all three, as
+every two of its bodies are mutually incident, and so its three panels
+are one plane. From the mutual incidence of adjacent bodies and the
+three conditions,
 \cref{lem:pencil-feasible-hub-conditions} derives the two necessary
 conditions of \cref{sec:pencil-theorem-statement}. In the
 proof below the conditions do two things. They make the nondegenerate
@@ -2621,9 +2634,10 @@ meet in a line, and three points not on a line give two independent
 hinges.
 
 \emph{Points and panels.} Let a nondegenerate realization be given. By~(i)
-its hinges are the lines $p_u p_v$ of the edges $uv$, and by the
-cross-incidences $p_w \in \pi_v$ for every body $v$ and every $w$ in the
-closed neighbourhood of $v$. Conversely, points and panels with these
+its hinges are the lines $p_u p_v$ of the edges $uv$. The point of each
+body lies in its own panel and in the panel of each of its neighbours
+(\cref{sec:pencil-theorem-examples}), so $p_w \in \pi_v$ for every body
+$v$ and every $w$ in the closed neighbourhood of $v$. Conversely, points and panels with these
 incidences and with distinct points at adjacent bodies form a pencil
 realization with these hinges, as in the proof of
 \cref{rlem:pencil-theorem-lifting}. So we describe a nondegenerate
@@ -3246,7 +3260,7 @@ a hinge exists exactly when $b_u$ and $b_v$ lie in $\Pi_u \cap \Pi_v$
 and this intersection has dimension at least two
 (\cref{lem:pencil-d-two-pencil-extension}). At $d = 3$ two
 three-dimensional subspaces of $K^4$ meet in dimension at least two, and
-the condition is that of the cross-incidences
+the condition is that $u$ and $v$ are mutually incident
 (\cref{rlem:pencil-theorem-cross-incidences}). From $d = 4$ on they need
 not, and when $b_u$ and $b_v$ are linearly dependent the dimension of
 the intersection is a further condition. At a loop and at parallel
@@ -3727,7 +3741,7 @@ this proof hold over every infinite field.
 \emph{Where the details are.} The later chapters prove every step, in a
 different order. \Cref{sec:pencil-reduction} proves the reduction, in
 every dimension. \Cref{sec:pencil} gives the definitions, the polarity
-and the cross-incidences in dimension three.
+and the lemma on mutually incident bodies, in dimension three.
 \Cref{sec:main-component} proves the induction on lifted pictures in
 dimension three, and lemmas on nondegenerate realizations.
 \Cref{sec:pencil-d} proves the theorem in every dimension $d \ge 3$.
@@ -3761,7 +3775,7 @@ in every dimension.
     & \raggedright \cref{sec:pencil-cycle},
       \cref{sec:pencil-extension}; $K_{2,3}$ in
       \cref{sec:main-component-statements}
-    & \raggedright the cross-incidences,
+    & \raggedright mutually incident bodies,
       \cref{lem:pencil-d-two-pencil-extension} \tabularnewline
   \raggedright Lifted pictures, the lifting space, one lifted picture
     suffices (\cref{sec:pencil-theorem-lifting})

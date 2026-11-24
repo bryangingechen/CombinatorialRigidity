@@ -345,9 +345,9 @@ theorem cross₃_dotProduct_apply_self (f : Fin 3 → Fin 4 → K) (i : Fin 3) :
 /-- **The point of the chart is orthogonal to the hub normals of its closed hub-neighbourhood** (a
 step of `lem:pencil-generic-steer`): if `hubSel v` lists `G.closedHubNbhd v`, then
 `pencilChartPoint seed hubSel v ⬝ᵥ seed.hubNormal w = 0` for every `w` in it. At `w = v`, a hub,
-this is `point v ⬝ᵥ normal v = 0`; at a neighbour `w` it is a cross-incidence. The selector puts `w`
-in some slot, and `cross₃` is orthogonal to that slot (`cross₃_dotProduct_apply_self`), at any
-parameters. -/
+this is `point v ⬝ᵥ normal v = 0`; at a neighbour `w` it puts the point of `v` in the panel of `w`.
+The selector puts `w` in some slot, and `cross₃` is orthogonal to that slot
+(`cross₃_dotProduct_apply_self`), at any parameters. -/
 theorem dotProduct_pencilChartPoint_hubNormal_of_mem_closedHubNbhd {G : Graph α β} {v w : α}
     (seed : PencilSeed K α) {hubSel : α → Fin 3 → Option α}
     (hSel : IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v)) (hw : w ∈ G.closedHubNbhd v) :
@@ -361,9 +361,9 @@ theorem dotProduct_pencilChartPoint_hubNormal_of_mem_closedHubNbhd {G : Graph α
 /-- **The normal of the chart at a body that is not a hub is orthogonal to the points of its closed
 neighbourhood** (a step of `lem:pencil-generic-steer`): if `v` is not a hub and `nbrSel v` lists
 `G.closedNbhd v`, then the point of every `w` in it is orthogonal to the normal of `v`. At `w = v`
-this is `point v ⬝ᵥ normal v = 0`; at a neighbour `w` it is a cross-incidence. The selector puts `w`
-in some slot, and `cross₃` is orthogonal to that slot (`cross₃_dotProduct_apply_self`, after
-`dotProduct_comm`). -/
+this is `point v ⬝ᵥ normal v = 0`; at a neighbour `w` it puts the point of `w` in the panel of `v`.
+The selector puts `w` in some slot, and `cross₃` is orthogonal to that slot
+(`cross₃_dotProduct_apply_self`, after `dotProduct_comm`). -/
 theorem dotProduct_pencilChartPoint_pencilChartNormal_of_mem_closedNbhd {G : Graph α β} {v w : α}
     (seed : PencilSeed K α) {hubSel nbrSel : α → Fin 3 → Option α} (hv : ¬ G.PencilHub v)
     (hSel : IsFin3SelectorOf (G.closedNbhd v) (nbrSel v)) (hw : w ∈ G.closedNbhd v) :

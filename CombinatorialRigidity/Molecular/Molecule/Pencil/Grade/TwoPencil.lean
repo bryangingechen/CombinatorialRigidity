@@ -24,7 +24,7 @@ realization to one of the same rank, the normals and subspaces by `g` and the hi
 map of its inverse transpose (`lem:pencil-d-projective-transport`), and some `g` puts the normals
 `b_u` and `g b_v` of a cut edge, independent, in `Π_u ∩ gΠ_v` (`lem:pencil-d-cut-reposition`).
 At grade `2` the first and the last are `exists_extensor_two_pencils_iff` (`Pencil/Statement.lean`)
-and `exists_reposition_cross_incidences` (`Pencil/Arms.lean`), in the point form.
+and `exists_reposition_mutually_incident` (`Pencil/Arms.lean`), in the point form.
 
 ## Main definitions
 
@@ -306,7 +306,7 @@ automorphism `g` of `K^(k+2)` makes `b_u` and `g b_v` linearly independent and p
 `Π_u ∩ g Π_v`. Take `c ∈ Π_u` independent of `b_u` and `c' ∈ Π_v` independent of `b_v`
 (`exists_mem_linearIndependent_pair`), extend the pairs `b_v, c'` and `c, b_u` to bases
 (`exists_linearEquiv_basisFun_pair`), and let `g` map the first to the second: `g b_v = c` and
-`g c' = b_u`. At grade `2` this is `exists_reposition_cross_incidences`, with the normals and the
+`g c' = b_u`. At grade `2` this is `exists_reposition_mutually_incident`, with the normals and the
 points exchanged. -/
 theorem exists_reposition_planes {k : ℕ} {bu bv : Fin (k + 2) → K}
     {Pu Pv : Submodule K (Fin (k + 2) → K)} (hbu : bu ≠ 0) (hbv : bv ≠ 0)

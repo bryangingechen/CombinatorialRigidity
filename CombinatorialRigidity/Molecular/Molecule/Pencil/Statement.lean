@@ -506,8 +506,8 @@ theorem exists_coplanarPanelRealization_cycle
 
 /-- **The two-pencil extension hinge** (`lem:two-pencil-extension`; the pencil form of
 `exists_extensor_in_two_panels_grade`): let `n_u, n_v` be normals and `pt_u, pt_v` points with
-`pt_u ≠ 0`, `pt_u ⬝ᵥ n_u = 0` and `pt_v ⬝ᵥ n_v = 0`. If the two cross-incidences `pt_u ⬝ᵥ n_v = 0`
-and `pt_v ⬝ᵥ n_u = 0` hold, each point lying in the other panel, then some nonzero
+`pt_u ≠ 0`, `pt_u ⬝ᵥ n_u = 0` and `pt_v ⬝ᵥ n_v = 0`. If `pt_u ⬝ᵥ n_v = 0` and `pt_v ⬝ᵥ n_u = 0`,
+each point lying in the other panel, so that the two bodies are mutually incident, then some nonzero
 `C : ScrewSpace K 2` lies in both panels (`ExtensorInPanel`) and passes through both points
 (`ExtensorThroughPoint`). Katoh and Tanigawa give each edge they add to a realization of a minimal
 spanning subgraph a hinge in the panels of both its ends (KT p. 670); a pencil realization asks that
@@ -614,12 +614,12 @@ theorem dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint
   exact dotProduct_eq_zero_of_mem_span (fun j => by rw [dotProduct_comm]; exact hp'perp j) hq'
 
 /-- **The two-pencil extension step and its converse** (`lem:two-pencil-extension-iff`): let
-`pt_u ≠ 0`, `pt_u ⬝ᵥ n_u = 0` and `pt_v ⬝ᵥ n_v = 0`. The cross-incidences `pt_u ⬝ᵥ n_v = 0` and
-`pt_v ⬝ᵥ n_u = 0` hold iff some nonzero `C : ScrewSpace K 2` lies in both panels and passes through
-both points. The forward direction is `exists_extensor_two_pencils`, and the backward one is
-`dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint` at each cross pair. So an edge
-between two bodies of a pencil realization can be given a hinge exactly when the point of each lies
-in the panel of the other. -/
+`pt_u ≠ 0`, `pt_u ⬝ᵥ n_u = 0` and `pt_v ⬝ᵥ n_v = 0`. The two bodies are mutually incident, that is,
+`pt_u ⬝ᵥ n_v = 0` and `pt_v ⬝ᵥ n_u = 0`, iff some nonzero `C : ScrewSpace K 2` lies in both panels
+and passes through both points. The forward direction is `exists_extensor_two_pencils`, and the
+backward one is `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint` at each cross pair.
+So an edge between two bodies of a pencil realization can be given a hinge exactly when the point of
+each lies in the panel of the other. -/
 theorem exists_extensor_two_pencils_iff {n_u n_v pt_u pt_v : Fin 4 → K} (hu_ne : pt_u ≠ 0)
     (hu_inc : pt_u ⬝ᵥ n_u = 0) (hv_inc : pt_v ⬝ᵥ n_v = 0) :
     (pt_u ⬝ᵥ n_v = 0 ∧ pt_v ⬝ᵥ n_u = 0) ↔

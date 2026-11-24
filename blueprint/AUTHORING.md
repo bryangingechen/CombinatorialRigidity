@@ -427,6 +427,7 @@ extend it rather than inventing a parallel list):
 | re-aim, and other Lean-verb coinages (`reaim`, `splice`, …) | describe the operation mathematically; the Lean helper name parenthetically at most (principle A) |
 | parallel | edges: only the multigraph sense (two edges on one vertex pair). KT's panel term is "nonparallel" (KT §5.1) — gloss at first use. Extensors: "linearly independent", never "parallel" |
 | green / red / leaf-most / live to-do list | only in `intro.tex`'s one dep-graph note |
+| cross-incidences (of an edge, of two bodies) | two bodies are "mutually incident": the point of each lies in the panel of the other (the PI's term, 2026-11-24; defined in the notation paragraph of `pencil-theorem.tex`, `sec:pencil-theorem-prelim`). The noun "mutual incidence" where a noun is needed. A single incidence, of one body's point with another body's panel, is named as that incidence. Two labels and a figure's file name keep the old word until Phase 45d's label round, so `lint.sh` does not match it yet |
 | Lean hypothesis names (e.g. `h622`, `hsplit`, `hsplitGP`, `hcontract`, `hcSimple`, `hgen`, `hcut`, `hD`, `h65`, `M4`) | never in prose (principle A) |
 
 Lean file/section names (e.g. `Bricks.lean`) are invisible to blueprint

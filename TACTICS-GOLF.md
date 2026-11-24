@@ -1545,8 +1545,8 @@ supplied by the `rfl`-lemma that names the bundled form), and `Submodule.span_eq
 ## 23. Build a GL automorphism mapping one independent pair to another — compose two frame maps
 
 To produce `g : (Fin (k+2) → K) ≃ₗ[K] (Fin (k+2) → K)` sending prescribed independent vectors
-`x₀ ↦ y₀`, `x₁ ↦ y₁` (a positioning/repositioning argument — cut-arm cross-incidences in Phase 39,
-Case-I glue in W4), don't hand-roll `Module.Basis.span` + `Basis.equiv` +
+`x₀ ↦ y₀`, `x₁ ↦ y₁` (a positioning/repositioning argument — making the two ends of a cut edge
+mutually incident in Phase 39, Case-I glue in W4), don't hand-roll `Module.Basis.span` + `Basis.equiv` +
 `Submodule.exists_linearEquiv_restrict_eq` (subtype/index bookkeeping). Use the landed
 `exists_linearEquiv_basisFun_pair` (`MeetHyperplanes.lean`) twice — it maps the *standard* basis
 `e₀, e₁ ↦ n 0, n 1` — and compose:
@@ -1565,7 +1565,7 @@ your independence fact is the other way round, swap with `LinearIndependent.pair
 contragredient of `g` (the `h` with `g x ⬝ᵥ h y = x ⬝ᵥ y`, packaged as an `≃ₗ`) is
 `Matrix.toLinearEquiv' ((toMatrix' g)⁻¹ᵀ)`; get its `Invertible` instance via
 `Matrix.invertibleOfIsUnitDet` + the field fact `isUnit_iff_ne_zero` (no `IsUnit.ring_inverse`
-lemma). All from `exists_reposition_cross_incidences` / `exists_contragredient_linearEquiv`
+lemma). All from `exists_reposition_mutually_incident` / `exists_contragredient_linearEquiv`
 (`Molecule/Pencil.lean`, Phase 39 W3-L4).
 
 ## 24. Need a conjunction hypothesis both destructured *and* passed whole to a sibling lemma — use `.1`/`.2.1`/… projections, not `obtain`

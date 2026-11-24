@@ -298,7 +298,7 @@ The chapter speaks of dimension three in one picture, the lifted one, and never 
 | planar-rigid, planar deficiency | **kept**, defined: `def_2`, and `def_2(G[W]) = 0` | 2 |
 | lifting space, scene, lifting | **kept** (the sources' words), defined | 4 |
 | lifting planes `F(q)` | "the panels of a scene" | 4 |
-| cross-incidences | **kept**, defined by a figure | 3 |
+| cross-incidences | **replaced** (the PI, 2026-11-24; `notes/Phase45d.md` *Decisions*): two bodies are "mutually incident", defined in the notation paragraph of the preliminaries | 3 |
 | chain; open ear | **chain** kept, defined; "ear" not used | 6 |
 | usable chain | dropped; the conditions are in the table | 6 |
 | value, singleton value of a partition | dropped; the deficiency is a maximum over partitions | 2 |

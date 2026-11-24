@@ -56,8 +56,10 @@ $\Pi_u \cap \Pi_v$ that contains $b_u$ and $b_v$. Its extensor $C_B$ is
 the extensor of a basis of $B^{\perp}$, and distinct subspaces $B$ give
 linearly independent extensors
 (\cref{lem:pencil-d-two-pencil-extension}). At $d = 3$ the subspace $B$
-exists exactly when the two cross-incidences of $uv$ hold
-(\cref{rlem:pencil-theorem-cross-incidences}).
+exists exactly when $u$ and $v$ are mutually incident, that is, when the
+point of each lies in the panel of the other
+(\cref{rlem:pencil-theorem-cross-incidences}; the term is defined in
+\cref{sec:pencil-theorem-prelim}).
 
 \subsection{The induction}
 
@@ -253,6 +255,18 @@ chapters. So the lemma here has a short proof, from their results. This
 is the one case of the five that uses general position, and so the one
 that asks $K$ to be infinite.
 
+Two-edge-connectedness is the hypothesis here because of step~(4), the
+case of a cut crossed by at most one edge: a multigraph with no such cut
+is two-edge-connected, by definition (\cref{def:cut-edges-2ec}). The
+induction on lifted pictures assumes less: it runs over all simple
+connected graphs whose bodies have degree at least two, among them the
+simple two-edge-connected graphs on at least three bodies
+(\cref{thm:pencil-d-coverage}). In that induction a graph that is not
+two-edge-connected is the first case, and the steps at a chain, a path
+whose interior bodies have degree two, are one kind of step among
+several (the table of \cref{sec:pencil-theorem-induction};
+\cref{lem:pencil-lifted-chain-exists}).
+
 \begin{lemma}[A simple two-edge-connected graph]
   \label{lem:pencil-d-distinct-statement}
   \lean{Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected}
@@ -375,7 +389,7 @@ pencil realization of the same rank.
 \begin{lemma}[Moving one side of a cut edge]
   \label{lem:pencil-d-cut-reposition}
   \lean{CombinatorialRigidity.Molecular.exists_reposition_planes,
-        CombinatorialRigidity.Molecular.exists_reposition_cross_incidences,
+        CombinatorialRigidity.Molecular.exists_reposition_mutually_incident,
         CombinatorialRigidity.Molecular.exists_contragredient_linearEquiv,
         CombinatorialRigidity.Molecular.exists_perp_linearIndependent}
   \leanok
@@ -414,8 +428,8 @@ pencil realization of the same rank.
   The first statement, read at $d = 3$ for the normals $b_v$ and the
   planes $\Pi_v = p_v^{\perp}$, is the same move with the points and
   the panels exchanged by the polarity (\cref{lem:pencil-self-dual}):
-  the incidences $g b_v \in \Pi_u$ and $b_u \in g\Pi_v$ are the two
-  cross-incidences of $uv$ after the move.
+  the incidences $g b_v \in \Pi_u$ and $b_u \in g\Pi_v$ say that the
+  ends $u$ and $v$ of the cut edge are mutually incident after the move.
 \end{proof}
 
 \begin{fmlnote}
@@ -490,9 +504,10 @@ pencil realization of the same rank.
   of $G[V_2]$, and at $e$ the normals $b_u$ and $g b_v$ are independent.
 
   At $d = 3$, where $\Pi_w = p_w^{\perp}$ for the point $p_w$ of each
-  body $w$, the incidences $g b_v \in \Pi_u$ and $b_u \in g\Pi_v$ are
-  the two cross-incidences of $e$ after the move, and $e$ gets the line
-  where the panels of its ends meet, which passes through both points.
+  body $w$, the incidences $g b_v \in \Pi_u$ and $b_u \in g\Pi_v$ say
+  that $u$ and $v$ are mutually incident after the move, and $e$ gets
+  the line where the panels of its ends meet, which passes through both
+  points.
   This is the cut case of \cref{rthm:pencil-theorem-reduction} with the
   points and the panels exchanged.
 \end{proof}
