@@ -335,6 +335,21 @@ fresh-edge-label supply (an ambient label-type artifact with no analogue
 in KT, satisfied by any large-enough label type; `\cref` its
 satisfiability lemma and witness). *Test:* delete the note; if the pin
 links already gave it all, it stays deleted.
+*A note is prose, not a slot* (the PI, 2026-11-24, of the note after
+`lem:pencil-d-base-case`: "really hard to understand"). A note has the
+sentences its content needs, and principle A's one idea per sentence
+holds inside it. Where the Lean takes another route, say first what the
+proof above does at that step, then what the formalization does, one
+departure at a time, each reason and its `\cref` in a sentence of its
+own. A plan or a round that orders a batch of notes fixes their content
+(which departures, which nodes to cite), never a count of sentences or a
+sentence frame. (CLEANUP-42 round 2 allowed "one sentence per kept part",
+in the frame "The formalization proves ⟨the step⟩ by ⟨the Lean's
+route⟩, not ⟨the chapter's⟩". That note had two departures, so it became
+one sentence of 71 words and three `\cref`s that named the proof's own
+route in its last clause.) A note moved with its node is re-read against
+this, not carried. *Test:* read the note alone; its first sentence says
+what differs, and every later one says one thing.
 
 **E. Fidelity & anchoring.** Never re-group the source's case structure
 or labels: each case KT states separately gets its own node, `\cref`,

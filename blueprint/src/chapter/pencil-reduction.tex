@@ -235,14 +235,23 @@ case.
 \end{proof}
 
 \begin{fmlnote}
-  The formalization reads the rank with one edge from two bounds, at
-  least the $D - 1$ linearly independent rows of the nonzero hinge
-  (\cref{lem:edge-rows-independent}) and at most the deficiency rank
-  (\cref{lem:relative-deficiency-rank-bound}), and the deficiency $0$
-  with $m \ge 2$ edges from the subgraph of two of them
-  (\cref{lem:two-vertex-zero-dof}), as more edges on the same bodies do
-  not raise the deficiency and it is never negative, not from the
-  motions and the partition into singletons.
+  The formalization finds the same ranks and deficiencies, by a
+  different argument at two steps.
+
+  With one edge, the proof above computes the rank from the motions. The
+  formalization bounds it on both sides instead. The rank is at least
+  $D - 1$, as the $D - 1$ rows of an edge with a nonzero hinge are
+  linearly independent (\cref{lem:edge-rows-independent}). It is at most
+  $D - 1$, as the rank of a framework with nonzero hinges is at most the
+  deficiency rank (\cref{lem:relative-deficiency-rank-bound}), which is
+  $D - 1$ here.
+
+  With $m \ge 2$ edges, the proof above computes the deficiency from the
+  partition into singletons. The formalization takes two of the edges
+  instead. The two bodies with these two edges form a multigraph of
+  deficiency $0$ (\cref{lem:two-vertex-zero-dof}). Further edges on the
+  same bodies do not raise the deficiency, and a deficiency is never
+  negative, so the deficiency of the whole multigraph is $0$.
 \end{fmlnote}
 
 \subsection{Base case (2): a simple two-edge-connected graph}
