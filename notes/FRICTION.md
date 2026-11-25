@@ -110,6 +110,18 @@ moment you resolve the entry) is what makes the sweep a pure
 to be re-derived by re-reading entries later.
 
 ## Open
+### [open] [process] The prose-related gates have no evidence that they work; review them before adding another
+
+The PI, 2026-11-24, declining a count in `blueprint/lint.sh` of long sentences in formalization
+notes (Phase 45d item 2, fourth round): "I'm a little hesitant to add prose-related gates without
+evidence that they work (in fact, we should probably review the existing ones at some point).
+Let's avoid the gate for now." Which gates the review covers is the PI's to say. The candidates
+this session read (the agent's list): `blueprint/lint.sh` check 5 (banned vocabulary, a phase's
+self-description, raw hypothesis names) and the caps of `notes/check-phase-note.py`. The case that
+prompted it: a round's "one sentence per kept part" was itself a rule on prose by count, and it
+produced a sentence of 71 words (`blueprint/AUTHORING.md` principle D, *A note is prose, not a
+slot*). No date is set: a question for a cleanup round's open, or a session with the PI.
+
 ### [open] [blueprint] Hand-labelled `\item[…]`s recur though the pitfall is documented; the main theorem's claims (a) to (c) show as 1 to 3 on the web
 - **Where it bit:** Phase 45d item 2, restating `thm:pencil-reduction`. `pencil-reduction.tex`,
   written two days before, labelled its five cases `\item[(i)]` to `\item[(v)]`.
