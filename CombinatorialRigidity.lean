@@ -106,6 +106,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Gene
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.GoodEar
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Lines
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Orbit
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Parameters
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Short
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.SparseCount
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Statements

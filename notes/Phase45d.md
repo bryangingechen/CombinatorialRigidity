@@ -2,8 +2,8 @@
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
 (PENCIL-READ). Item 1 of 14 landed: the reduction chapter, `pencil-reduction.tex`. Item 14, added
-by the PI on 2026-11-24, is the next agent task: two new results on how large the pencil
-realizations are among the molecular frameworks. Item 2, the
+by the PI on 2026-11-24, is two new results on how large the pencil realizations are among the
+molecular frameworks: (a) is landed, (b) is the next agent task. Item 2, the
 first stop with the PI, is under way: the PI reads that chapter as the exemplar, and three rounds
 of comments are applied. The third, 2026-11-24, put "mutually incident" in place of
 "cross-incidences"; the PI has not read its recast sentences. S18 and S19 are still to be asked.
@@ -11,9 +11,10 @@ Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is item 14 (a),** in a fresh session. The PI added item 14 on
-2026-11-24 (*Decisions*): two Lean results and their nodes on how large the pencil realizations
-are among the molecular frameworks. It is none of the things the first stop holds back (another
+**The next concrete step is item 14 (b),** in a fresh session, not yet assessed or compiled.
+The PI added item 14 on 2026-11-24 (*Decisions*): two Lean results and their nodes on how large
+the pencil realizations are among the molecular frameworks. (a) is landed
+(`MainComponent/Parameters.lean`, node `lem:pencil-closed-nbhd-det`). It is none of the things the first stop holds back (another
 chapter, S18, S19, the moves of item 4), and it edits neither the exemplar nor the overview
 chapter. That it need not wait for the read is the coordinator's reading of the PI's words.
 
@@ -157,11 +158,20 @@ One commit each unless the item says otherwise. Sections are named by their labe
   and the figure file that keep "cross-incidences" (`rlem:pencil-theorem-cross-incidences`,
   `fig:pencil-cross-incidences`, `figures/pencil-cross-incidences`), and then the word's entry in
   `blueprint/lint.sh`'s vocabulary check.
-- [ ] **14. How large the pencil realizations are among the molecular frameworks** (added by the
+- [ ] **14. ((a) landed, (b) open.) How large the pencil realizations are among the molecular frameworks** (added by the
   PI, 2026-11-24, *Decisions*; numbered after the close so that no item is renumbered, and landed
   before it). New Lean and two nodes, each green in the commit that proves it: (a), then (b). No
   main result's statement changes. Nothing below is written or compiled; (a) is read from the
   bodies of the definitions, and (b) is a proof on paper.
+  - **(a) LANDED.** `det_point_eq_zero_of_mem_closedNbhd` (the determinant) and
+    `Graph.exists_mvPolynomial_eval_point_eq_zero_of_hasPencilPanelRealization` (the polynomial
+    `P ≠ 0`, with `4 ≤ ncard` and no `v ∈ V(G)`), both in the new `MainComponent/Parameters.lean`,
+    which (b) joins; node `lem:pencil-closed-nbhd-det` after `lem:two-pencil-extension-iff`.
+    The determinant is three lines on `dotProduct_normal_eq_zero_of_mem_closedNbhd`, already in
+    `Pencil/Motive.lean`. The sub-clause of the text below, that (a)'s first step is a lemma for
+    the incidence at a link, was found stale (the closed-neighbourhood form is landed and (a) uses
+    it) and is *not delivered*: no link lemma was added, and the question of one stays under
+    *Blockers*. The text is as written before.
   - **(a) A general molecular framework is not a pencil realization.** In a pencil realization
     (`HasPencilPanelRealization G F normal point`), `point w ⬝ᵥ normal v = 0` for every `w` in
     `G.closedNbhd v`. At `w = v` it is a conjunct. At a link, the hinge is nonzero
@@ -236,17 +246,17 @@ No blocker. No pair of item 1 failed to be a case. For the first stop (item 2), 
 - **A lemma for the incidence at a link** (the coordinator's, 2026-11-24, untested, not asked).
   About ten calls in `Pencil/Motive.lean` build a closed-neighbourhood membership by hand
   (`Or.inr ⟨e, h⟩`) to read one incidence from `G.IsLink e u v`. One lemma, that linked bodies of
-  a pencil realization are mutually incident, would shorten them. Item 14 (a) proves that lemma
-  for its own use; the call sites are still the question. The PI's own question
+  a pencil realization are mutually incident, would shorten them. Item 14 (a) was to prove that lemma
+  for its own use, but found the closed-neighbourhood form already landed and added none; the
+  lemma and its call sites are still the question. The PI's own question
   (2026-11-24: "I wonder if all those could actually be simplified with a def and some API
   lemmas") is answered for the definition: no node (*Decisions*).
 
 ## Hand-off / next phase
 
-**Next: item 14 (a), in a fresh session** (the PI, 2026-11-24): the incidence at a link, the
-dependent points of a closed neighbourhood and the node, one commit with a full build. Then (b).
-Whether (b) is the same session's work is not known, as neither is compiled: assess it once (a)
-closes.
+**Next: item 14 (b), in a fresh session** (the PI, 2026-11-24): the parameter count and its
+corollary node after `thm:pencil-jj-equality`, in `Parameters.lean`, with the prose remark. It is
+still unassessed and uncompiled: assess whether it is one commit before starting.
 
 **Beside it: the rest of item 2, the first stop with the PI**, in a fresh session. First the wording
 of the read of 2026-11-24, applied and not yet read by the PI, is put to the PI (*Current
