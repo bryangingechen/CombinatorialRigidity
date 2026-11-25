@@ -1,25 +1,27 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Item 1 of 14 landed: the reduction chapter, `pencil-reduction.tex`. Item 14, added
+(PENCIL-READ). Items 1 and 14 of 14 landed: the reduction chapter, `pencil-reduction.tex`. Item 14, added
 by the PI on 2026-11-24, is two new results on how large the pencil realizations are among the
-molecular frameworks: (a) is landed, (b) is the next agent task. Item 2, the
-first stop with the PI, is under way: the PI reads that chapter as the exemplar, and three rounds
+molecular frameworks, and both halves are landed ((a), then (b)). The next agent task is the rest
+of item 2. Item 2, the first stop with the PI, is under way: the PI reads that chapter as the exemplar, and three rounds
 of comments are applied. The third, 2026-11-24, put "mutually incident" in place of
 "cross-incidences"; the PI has not read its recast sentences. S18 and S19 are still to be asked.
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is item 14 (b),** one commit: its statements are pinned in the item
-and its proofs compiled in a coordinator spike (2026-11-24).
-The PI added item 14 on 2026-11-24 (*Decisions*): two Lean results and their nodes on how large
-the pencil realizations are among the molecular frameworks. (a) is landed
-(`MainComponent/Parameters.lean`, node `lem:pencil-closed-nbhd-det`). It is none of the things the first stop holds back (another
-chapter, S18, S19, the moves of item 4), and it edits neither the exemplar nor the overview
-chapter. That it need not wait for the read is the coordinator's reading of the PI's words.
+**Item 14 is landed** (both halves, 2026-11-24; the PI added it, *Decisions*): two Lean results and
+their nodes on how large the pencil realizations are among the molecular frameworks, all in
+`MainComponent/Parameters.lean`. (a), node `lem:pencil-closed-nbhd-det`, is a lemma on four members
+of a closed neighbourhood. (b), in `sec:main-component-jj` after `cor:pencil-jj-flat`, is the lemma
+`lem:pencil-lifting-space-dim-le`, the corollary `cor:pencil-deficiency-count`
+(`3 + def_2(G) ≤ |V(G)|`) and the remark `rem:pencil-parameter-count`, which counts parameters by
+hand. None is one of the things the first stop holds back (another chapter, S18, S19, the moves of
+item 4), and it edits neither the exemplar nor the overview chapter. The PI has not read the prose
+of its three nodes and its remark (*Hand-off*).
 
-**Beside it, the rest of item 2, the first stop with the PI,** begun 2026-11-20, goes on.
+**The next concrete step is the rest of item 2, the first stop with the PI,** begun 2026-11-20.
 It starts by putting to the PI the wording of the read of 2026-11-24, applied and described
 below.
 The PI's first two comments are applied: `thm:pencil-reduction` states its two base cases first
@@ -159,59 +161,52 @@ One commit each unless the item says otherwise. Sections are named by their labe
   and the figure file that keep "cross-incidences" (`rlem:pencil-theorem-cross-incidences`,
   `fig:pencil-cross-incidences`, `figures/pencil-cross-incidences`), and then the word's entry in
   `blueprint/lint.sh`'s vocabulary check.
-- [ ] **14. How large the pencil realizations are among the molecular frameworks** ((a) landed,
-  (b) open; added by the PI, 2026-11-24, *Decisions*; numbered after the close so that no item
-  is renumbered, and landed before it). New Lean and two nodes, each green in the commit that
-  proves it: (a), then (b). No main result's statement changes.
-  - **(a) A general molecular framework is not a pencil realization: landed.**
+- [x] **14. How large the pencil realizations are among the molecular frameworks** (landed, (a) and
+  (b), 2026-11-24; added by the PI, *Decisions*; numbered after the close so that no item is
+  renumbered, and landed before it). No main result's statement changes. Lean: all in
+  `MainComponent/Parameters.lean`.
+  - **(a) A general molecular framework is not a pencil realization.**
     `det_point_eq_zero_of_mem_closedNbhd`: in a pencil realization the points of four members
-    of a closed neighbourhood have determinant zero, as all are orthogonal to `normal v ≠ 0`
-    (`dotProduct_normal_eq_zero_of_mem_closedNbhd`, already in `Pencil/Motive.lean`).
+    of a closed neighbourhood have determinant zero.
     `Graph.exists_mvPolynomial_eval_point_eq_zero_of_hasPencilPanelRealization`: where
     `4 ≤ (G.closedNbhd v).ncard`, one polynomial `P ≠ 0` vanishes at the point family of every
-    pencil realization. Both are in the new `MainComponent/Parameters.lean`. The node is
-    `lem:pencil-closed-nbhd-det`, after the remark that follows `def:pencil-nondegenerate`,
-    which defines the closed neighbourhood (the item had put it before that definition).
-    *Not delivered*: the item's lemma for the incidence at a link. (a) has no use for one, as
-    the closed-neighbourhood form was landed; none was added, and the question stays under
-    *Blockers*.
-  - **(b) The count of parameters: statements pinned, proofs compiled in a coordinator spike
-    (2026-11-24, not in the tree).** Under the hypotheses of
-    `Graph.exists_mvPolynomial_finrank_liftingSpace_eq` (`G` simple, with a body, every closed
-    neighbourhood of at least three members; `[Finite α] [Finite β]`):
-    `3 + G.deficiency 2 ≤ (V(G).ncard : ℤ)`, and
-    `3 + G.deficiency 2 = (V(G).ncard : ℤ) ↔ ∀ v ∈ V(G), (G.closedNbhd v).ncard = 3`, that is,
-    every body has degree two. Three steps, each a lemma over every field. Restricting a height
-    of `L(q)` to `V(G)` is injective, so `finrank K (G.liftingSpace q) ≤ V(G).ncard` at every
-    picture. Equality holds exactly when every height that vanishes off `V(G)` is in `L(q)`.
-    At an admissible picture that is exactly when every closed neighbourhood has three members:
-    with three, the picture points of the admissible triple are a basis of `K^3`; with four,
-    the height that is `1` at a member off the admissible triple and `0` elsewhere is not in
-    `L(q)`, so no further condition of general position is needed. Then
-    `thm:pencil-jj-equality` at a non-root over `ℚ`.
-  - **Where.** Lean: `MainComponent/Parameters.lean`. Node of (b): a corollary after
-    `thm:pencil-jj-equality` in `sec:main-component-jj`. Neither node has a row in slice 9's
-    table: the chapter slice that takes its neighbour (item 5 for (a), item 6 for (b)) takes it
-    with the fate keep, and says so in its message.
-  - **A remark with (b), prose only.** With `n = |V(G)|`, a molecular framework has `3n`
-    parameters and the lifted pictures over a general picture `2n + 3 + def_2(G)`. This is
-    `3n − Σ_v (deg v − 2)` when the partition into single bodies attains `def_2` (the count of
-    Whiteley's lower bound, cited after `rlem:pencil-theorem-lower-bound`), and `2n + 3`, the
-    frameworks with all points in one plane, when `def_2(G) = 0`. Examples (`3n`; over a general
-    picture; all in one plane): `C_5` 15, 15, 13; `K_4` 12, 11, 11; `K_{2,3}` 15, 13, 13; the
-    theta graph of the overview 18, 16, 15. The pencil realizations need not form one family:
-    those of `K_{2,3}` with `x`, `y` and `z` on a line have 13 parameters too, and those of
-    `K_{3,3}` not in one plane put each side on a line, 14 against 15. These are hand counts of
-    the session of 2026-11-24, re-derived by hand the same day by the coordinator that landed
-    (a), the theta graph's with `def_2 = 1`; the builder of (b) derives them once more before
-    writing them. (`dim L(q) = 3 +
-    def_2(G)` at random rational pictures of ten small graphs, these among them: measured,
-    script not retained.)
-  - **Not in the item.** No statement on the dimension of a variety or on its irreducible
-    components: the Lean uses no such notion, and what mathlib has at the pinned version was not
-    checked. What the other families are, and which is largest, is open. It joins item 10's
-    paragraph of open questions, and the overview chapter's sentence on all this is item 10's,
-    as that chapter's prose is under the PI's read.
+    pencil realization. Node `lem:pencil-closed-nbhd-det`, after the remark that follows
+    `def:pencil-nondegenerate`. *Not delivered*: the item's lemma for the incidence at a link,
+    for which (a) had no use; the question stays under *Blockers*.
+  - **(b) The count of parameters.** `Graph.injective_funLeft_domRestrict_liftingSpace` (helper),
+    `Graph.finrank_liftingSpace_le_ncard` (`dim L(q) ≤ |V(G)|`, every picture, every field),
+    `Graph.finrank_liftingSpace_eq_ncard_iff` (equality exactly when every height vanishing off
+    `V(G)` is in `L(q)`) and `Graph.IsAdmissiblePicture.finrank_liftingSpace_eq_ncard_iff`
+    (at an admissible picture, exactly when every closed neighbourhood has three members); then
+    `Graph.three_add_deficiency_le_ncard` and `Graph.three_add_deficiency_eq_ncard_iff`
+    (`3 + def_2(G) ≤ |V(G)|`, equality exactly when every body has degree two), by
+    `thm:pencil-jj-equality` at a non-root over `ℚ`. Axioms: `propext`, `Classical.choice`,
+    `Quot.sound`.
+  - **Nodes of (b)**, in `sec:main-component-jj` after `cor:pencil-jj-flat` (not after
+    `thm:pencil-jj-equality`: the corollary and the remark read after the flat corollary, and a
+    sentence in the subsection's opening points to them): the lemma
+    `lem:pencil-lifting-space-dim-le`, **added to the item** (the coordinator's call: its
+    statements hold at every picture and over every field, so the corollary's node did not fit
+    them), pinning the three `finrank_liftingSpace` declarations; the corollary
+    `cor:pencil-deficiency-count`, pinning the two `three_add_deficiency` declarations; and the
+    remark `rem:pencil-parameter-count`, prose only. Neither (a)'s nor (b)'s nodes has a row in
+    slice 9's table: the chapter slice that takes its neighbour (item 5 for (a), item 6 for (b))
+    takes it with the fate keep, and says so in its message.
+  - **The remark** counts parameters (stated as not formalized): `3n` for the point families,
+    `2n + 3 + def_2(G)` for the lifted pictures over a general picture (at most `3n`, equal
+    exactly when every body has degree two), `2n + 3` for the families with all points in one
+    plane, and `3n − Σ_v (deg v − 2)` where single bodies attain `def_2` (Whiteley's lower bound,
+    cited as after `rlem:pencil-theorem-lower-bound`, no new reference). Examples (the three
+    counts): `C_5` 15, 15, 13; `K_4` 12, 11, 11; `K_{2,3}` 15, 13, 13; the theta graph of the
+    overview 18, 16, 15. The pencil realizations need not form one family: `K_{2,3}` with `x`,
+    `y`, `z` on a line has 13 too; `K_{3,3}` not in one plane puts each side on a line, 14
+    against 15. **These are hand counts**, derived by the coordinator and re-derived by the
+    builder of (b); not machine-checked. (`dim L(q) = 3 + def_2(G)` at random rational pictures of
+    ten small graphs: measured, script not retained.) *Not in it*: any statement on the dimension
+    of a variety or its irreducible components (the Lean uses no such notion, and what mathlib has
+    at the pinned version was not checked); what the other families are, and which is largest, is
+    open, and joins item 10's paragraph of open questions. The overview chapter's sentence on all
+    this is item 10's, as that chapter's prose is under the PI's read.
 - [ ] **13. The close of 45d and of Phase 45**, the second stop. Condition: the three old files
   gone; every row of the table placed by its fate or reported; lists (a) to (f) of MERGE's
   hand-off discharged; the gates green on a full build; the 21 main results of
@@ -247,13 +242,10 @@ No blocker. No pair of item 1 failed to be a case. For the first stop (item 2), 
 
 ## Hand-off / next phase
 
-**Next: item 14 (b), in a fresh session** (the PI, 2026-11-24): the parameter count and its
-corollary node after `thm:pencil-jj-equality`, in `Parameters.lean`, with the prose remark. It is
-one commit: the statements and the route are in item 14 (b), compiled in a coordinator spike.
-
-**Beside it: the rest of item 2, the first stop with the PI**, in a fresh session. First the wording
+**Next: the rest of item 2, the first stop with the PI**, in a fresh session. First the wording
 of the read of 2026-11-24, applied and not yet read by the PI, is put to the PI (*Current
-state*): the recast sentences, and the paragraph on why two-edge-connected. The PI reads on in
+state*): the recast sentences, and the paragraph on why two-edge-connected; and, one line more,
+that the prose of item 14's three nodes and its remark is new and the PI has not read it. The PI reads on in
 `blueprint/src/chapter/pencil-reduction.tex`, the pattern for the other four chapters, and
 answers the questions under *Blockers*. Each change the PI asks of the exemplar is applied
 before another chapter starts, and in the same commit to `pencil-theorem.tex` where that chapter

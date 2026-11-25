@@ -1347,7 +1347,8 @@ bound $\dim L(q) \ge 3 + \operatorname{def}_2(G)$ of
 \cref{lem:pencil-lifting-space-deficiency} is then an equality. With the
 flat rank, the equality settles the case of equal deficiencies
 (\cref{cor:pencil-jj-flat}). The contraction and ear steps use
-it at the smaller graphs they compare with $G$.
+it at the smaller graphs they compare with $G$. The subsection ends with a count of the bodies
+against $\dim L(q)$ (\cref{cor:pencil-deficiency-count}).
 
 In the language of scene analysis, $\dim L(q)$ is the dimension of the
 space of scenes of $S_G$ over $q$ (\cref{sec:main-component-carrier}),
@@ -1601,6 +1602,120 @@ $\dim L(q) \le 3 + \operatorname{def}_2(G)$.
   So the general configuration of $G$ attains
   (\cref{cor:pencil-flat-lifted-rank}).
 \end{proof}
+
+The dimension of the lifting space is also at most the number of bodies,
+and the next lemma says when it is equal. It holds at every picture, over
+every field.
+
+\begin{lemma}[The lifting space has at most one dimension per body]
+  \label{lem:pencil-lifting-space-dim-le}
+  \lean{Graph.finrank_liftingSpace_le_ncard,
+        Graph.finrank_liftingSpace_eq_ncard_iff,
+        Graph.IsAdmissiblePicture.finrank_liftingSpace_eq_ncard_iff}
+  \leanok
+  \uses{def:pencil-lifting-space, def:pencil-admissible-picture,
+        def:pencil-nondegenerate}
+  Let $G$ be finite and let $q$ be a planar picture of $G$, over any
+  field. Then $\dim L(q) \le |V(G)|$, with equality exactly when every
+  height that vanishes off $V(G)$ lies in $L(q)$. If $q$ is admissible,
+  equality holds exactly when every closed neighbourhood of a body of $G$
+  has three members.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The heights of $L(q)$ vanish off $V(G)$, so restricting them to
+  $V(G)$ is injective, and $L(q)$ embeds in the space $K^{V(G)}$ of
+  dimension $|V(G)|$. The embedding is onto exactly when every height
+  that vanishes off $V(G)$ lies in $L(q)$, which is the equality.
+
+  Let $q$ be admissible, and let $N$ be the closed neighbourhood of a body
+  $v$. It has at least three members, as three of them have linearly
+  independent homogeneous picture points
+  (\cref{def:pencil-admissible-picture}). Suppose first that $N$ has more
+  than three, and take three of them with independent homogeneous picture
+  points and another member $w$. The height that is $1$ at $w$ and $0$
+  elsewhere vanishes off $V(G)$. It is not in $L(q)$: on $N$ it would
+  agree with an affine function of the picture that vanishes at the
+  three, which is zero, as their homogeneous picture points are a basis of
+  $K^3$, and this contradicts the value $1$ at $w$. Suppose now that every
+  closed neighbourhood has three members. Then on each the homogeneous
+  picture points are a basis of $K^3$, so every assignment of values on
+  it is that of an affine function of the picture, and every height that
+  vanishes off $V(G)$ is in $L(q)$.
+\end{proof}
+
+\begin{corollary}[A count of bodies]
+  \label{cor:pencil-deficiency-count}
+  \lean{Graph.three_add_deficiency_le_ncard,
+        Graph.three_add_deficiency_eq_ncard_iff}
+  \leanok
+  \uses{def:D-deficiency, def:pencil-nondegenerate}
+  Let $G$ be finite and simple, with at least one body and at least three
+  members in every closed neighbourhood. Then
+  $3 + \operatorname{def}_2(G) \le |V(G)|$, with equality exactly when
+  every closed neighbourhood has three members, that is, every body has
+  degree two.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:pencil-jj-equality, lem:pencil-lifting-space-dim-le}
+  The theorem is stated for an infinite field and the corollary names no
+  field; take $\mathbb{Q}$. By \cref{thm:pencil-jj-equality} there is a
+  nonzero polynomial such that every picture $q$ at which it is nonzero is
+  a main picture with $\dim L(q) = 3 + \operatorname{def}_2(G)$, and a
+  nonzero polynomial over $\mathbb{Q}$ has a non-root. Take such a picture,
+  which is admissible. \Cref{lem:pencil-lifting-space-dim-le} then gives
+  the inequality and the case of equality.
+\end{proof}
+
+\begin{remark}[Counts of parameters]
+  \label{rem:pencil-parameter-count}
+  This remark counts parameters by hand; the Lean does not state the
+  counts. Let $n = |V(G)|$. A family of points, one point of projective
+  $3$-space for each body, has $3n$ parameters. The lifted pictures over a
+  general picture have $2n + \dim L(q) = 2n + 3 + \operatorname{def}_2(G)$
+  (\cref{thm:pencil-jj-equality}): two for each picture point and
+  $\dim L(q)$ for the heights. By \cref{cor:pencil-deficiency-count} this
+  is at most $3n$, with equality exactly when every body has degree two.
+  The families with all the points in one plane have $2n + 3$: three for
+  the plane and two for each point. So the lifted count exceeds the flat
+  count by $\operatorname{def}_2(G) \ge 0$. When the partition into
+  single bodies attains $\operatorname{def}_2(G)$, the lifted count is
+  $2n + 3 + 3(n - 1) - 2|E(G)| = 3n - \sum_v (\deg v - 2)$. This is the count
+  of Whiteley's lower bound
+  $\dim L(q) \ge 3n - 2|E(G)|$~\cite[p.~273]{whiteley1984}, which
+  \cref{lem:pencil-lifting-space-deficiency} generalizes to every
+  partition.
+
+  The counts are as follows, in the order: all point families, the lifted
+  pictures over a general picture, the families with all points in one
+  plane.
+  \begin{itemize}
+    \item $C_5$: $\operatorname{def}_2 = 2$ (single bodies, $12 - 10$).
+      The counts are $15$, $15$, $13$.
+    \item $K_4$: $\operatorname{def}_2 = 0$ (single bodies, $9 - 12$).
+      The counts are $12$, $11$, $11$.
+    \item $K_{2,3}$: $\operatorname{def}_2 = 0$ (single bodies,
+      $12 - 12$). The counts are $15$, $13$, $13$.
+    \item The $\theta$-graph with six bodies and seven edges, with paths
+      $a\,1\,b$, $a\,2\,b$ and $a\,3\,4\,b$: $\operatorname{def}_2 = 1$
+      (single bodies, $15 - 14$; no partition does better, as each of $a$
+      and $b$ costs at least one). The counts are $18$, $16$, $15$.
+  \end{itemize}
+
+  The pencil realizations need not form one family. Let $K_{2,3}$ have
+  sides $\{a, b\}$ and $\{x, y, z\}$. The planes of $a$ and $b$ each
+  contain $x$, $y$ and $z$. If $x$, $y$, $z$ are not on a line, all five
+  points are in one plane, with $13$ parameters. If they are on a line,
+  then $a$ and $b$ are free, and $4 + 3 + 6 = 13$ again: the line, the
+  three points on it, and the two free points. So there are two families
+  with the same count. For $K_{3,3}$, if one side is not on a line, the
+  other lies in its plane, and all six points are in one plane, with
+  $2n + 3 = 15$ parameters. Otherwise each side is on a line, with
+  $4 + 4 + 3 + 3 = 14$. We state nothing on the dimension of a variety or
+  of its irreducible components. What the other families are, and which is
+  the largest, is open.
+\end{remark}
 
 \subsection{Cut vertices and bridges}
 \label{sec:main-component-cut}

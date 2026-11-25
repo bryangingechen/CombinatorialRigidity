@@ -136,6 +136,16 @@ to be re-derived by re-reading entries later.
   structure, and the four sites rewritten to it (left out of item 15 to keep the edit to the
   declarations it named).
 - **Status:** open.
+### [idiom] 45d item 14 (b): `rw [hz.1 w hw]` cannot see `z w` under `↑⟨z, hz⟩ w`, and `if_pos`/`if_neg` are deprecated
+
+Two snags in the spike of the lifting-space dimension count, both fixed in the landed proofs.
+Where a subtype element `⟨z, hz⟩ : ↥(G.liftingSpace q)` is applied (`↑⟨z, hz⟩ w`), `rw` with an
+equation about `z w` finds no instance, as the coercion has not reduced; state the two sides as
+terms and join them, `exact (hz.1 w hw).trans (hz'.1 w hw).symm`. At the pinned mathlib `if_pos`
+and `if_neg` are deprecated; `Pi.single_eq_same` and `Pi.single_eq_of_ne` read the value of
+`Pi.single w 1` directly (the form already indexed at `TACTICS-QUIRKS.md` § 49). Not lifted: one
+occurrence each.
+
 ### [idiom] A total-form selector hypothesis is load-bearing when a row family ranges over every label; mask the rows to `0` off `E(G)`
 - **Where it bit:** ARREARS task 19: `exists_good_realization_ofParam`, its two callers
   (`GenericityDevice.lean`) and `span_panelRow_eq_rigidityRows` (`Pinning.lean`, now deleted) took
