@@ -2373,16 +2373,26 @@ in dimension $d$ (\cref{lem:pencil-d-lifted-rank-of-le}).
 \end{proof}
 
 \begin{fmlnote}
-  The formalization counts without segments: it takes as classes the
-  sets of interior bodies of the chains, which partition the $T$ bodies
-  of degree two, as two chains that share an interior body have the same
-  interior bodies; with $c$ classes, the edges at the interior bodies of
-  a chain, at least one more than these bodies and disjoint for distinct
-  classes, give $T + c \le |E(G)|$, the bound on the chains gives
-  $T + \ell \le k + \ell c$, the degrees, two at the $T$ bodies and at
-  least three at the others, give $3|V(G)| - T \le 2|E(G)|$ in place of
-  $3|B| \le 2e$, and with $e(V_1) \ge |E(G)| - (k + 1)$ these
-  inequalities reach the same last line, with $c$ in place of $e$.
+  The proof above partitions the edges of $G$ into segments, and counts
+  the bodies and the edges exactly. The formalization uses no segments,
+  and it counts by inequalities.
+
+  In place of the segments it takes classes, the sets of interior bodies
+  of the chains. Two chains that share an interior body have the same
+  interior bodies, so the classes partition the bodies of degree two.
+  Let $T$ be the number of bodies of degree two, and $c$ the number of
+  classes.
+
+  A chain with $j$ interior bodies has at least $j + 1$ edges at these
+  bodies, and no edge is at the interior bodies of two classes. So
+  $T + c \le |E(G)|$. The chain on $V_1$ has $k$ interior bodies and
+  every other chain has at most $\ell$, so $T + \ell \le k + \ell c$.
+  Every body has degree two or at least three, and the degrees sum to
+  $2|E(G)|$, so $3|V(G)| - T \le 2|E(G)|$. This inequality takes the
+  place of $3|B| \le 2e$. The chain on $V_1$ has $k + 1$ edges, and
+  every other edge of $G$ lies inside $V_1$, so
+  $e(V_1) \ge |E(G)| - (k + 1)$. These four inequalities give the last
+  display of the proof above, with $c$ in place of $e$.
 \end{fmlnote}
 
 % Source: SHORT-CORE workbook (notes/attacks/short-core/workbook.md), S53 (b),
@@ -2617,15 +2627,24 @@ of the $x \in V$ with $\varphi(x \wedge u) = 0$ for every $u \in V$.
 \end{proof}
 
 \begin{fmlnote}
-  The formalization proves (1) with a linear section $s$ of the quotient
-  map, not a basis: for $P(x) = s(\bar x)$ the identity
-  $u \vee w - Pu \vee Pw = (u - Pu) \vee w - (w - Pw) \vee Pu$, with
-  $u - Pu$ and $w - Pw$ in $\langle y, y' \rangle$, puts
-  $\omega - \bigwedge^2 P(\omega)$ in the sum of the stars for every
-  $\omega \in \bigwedge^2 K^{d+1}$, as the joins span, the map
-  $\bigwedge^2 P$ that $P$ induces factors through $\pi$ and so vanishes
-  on its kernel, and the dimensions follow by rank--nullity, as $\pi$ is
-  onto $\bigwedge^2 Q$.
+  For (1), the proof above extends $y$ and $y'$ to a basis of $K^{d+1}$,
+  and finds the kernel of $\pi$ and the dimensions from the basis
+  vectors $e_i \wedge e_j$. The formalization uses no basis. It takes a
+  linear section $s$ of the quotient map $K^{d+1} \to Q$, and writes
+  $P(x) = s(\bar x)$.
+
+  For $u, w \in K^{d+1}$ we have
+  $u \vee w - Pu \vee Pw = (u - Pu) \vee w - (w - Pw) \vee Pu$. Here
+  $u - Pu$ and $w - Pw$ lie in $\langle y, y' \rangle$, so the right-hand
+  side lies in the sum of the stars. Let $\bigwedge^2 P$ be the map that
+  $P$ induces. As the joins span $\bigwedge^2 K^{d+1}$, the difference
+  $\omega - \bigwedge^2 P(\omega)$ lies in the sum of the stars for
+  every $\omega \in \bigwedge^2 K^{d+1}$. The map $\bigwedge^2 P$
+  factors through $\pi$, so it vanishes on the kernel of $\pi$. Hence
+  every element of the kernel of $\pi$ lies in the sum of the stars.
+
+  The dimensions follow by rank--nullity, as $\pi$ is onto
+  $\bigwedge^2 Q$.
 \end{fmlnote}
 
 % Source: SHORT-CORE workbook, S19 (c), parts I1 and I2. The Lean runs the proof of
@@ -3047,15 +3066,22 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
 \end{proof}
 
 \begin{fmlnote}
-  The formalization proves (3) without the components $f_\alpha$: it
-  takes for $g$ a nonzero coefficient of
+  For (3), the proof above takes a nonzero multihomogeneous component
+  $f_\alpha$ of $f$, and sets $g(s) = f_\alpha(y(s))$. The formalization
+  does not use the components $f_\alpha$. It takes
   $h(\lambda, s) = f((\lambda_x y_x(s))_x)$, read as a polynomial in
-  $\lambda \in K^X$ whose coefficients are polynomials in $s$; $h$ is
-  nonzero, as it does not vanish where $\lambda$ holds the last
-  coordinates of a non-root of $f$ with nonzero last coordinates and $s$
-  is the ear datum whose points are its vectors divided by their last
-  coordinates (by (2)); and as the coefficient of $\lambda^\alpha$ in $h$
-  is $f_\alpha(y(s))$, the two proofs take the same polynomial.
+  $\lambda \in K^X$ whose coefficients are polynomials in $s$. For $g$
+  it takes a nonzero coefficient of $h$.
+
+  The polynomial $h$ is nonzero. Indeed, take a family as in (3) at
+  which $f$ does not vanish and whose vectors have nonzero last
+  coordinates. Let $\lambda$ hold these last coordinates. By (2) there
+  is an ear datum $s$ whose points are the vectors of the family divided
+  by their last coordinates. Then $h(\lambda, s)$ is the value of $f$ at
+  the family.
+
+  The coefficient of $\lambda^\alpha$ in $h$ is $f_\alpha(y(s))$, so the
+  two proofs take the same polynomial.
 \end{fmlnote}
 
 \begin{lemma}[Openness along a polynomial parametrization, in every dimension]
@@ -3237,17 +3263,24 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
 \end{proof}
 
 \begin{fmlnote}
-  The formalization proves this in a factored order, not in the one pass
-  above: a step it shares with \cref{thm:pencil-d-open-ear-three} makes
-  the two stages and the count for an ear with at least three interior
-  bodies, taking as a hypothesis that $x_2$ can be put back (at the base
-  data, some nonzero polynomial in the ear data has, at each non-root
-  whose picture is admissible for $G''$, a point $x$ with last
-  coordinate $1$ with $\dim(\rho + \Lambda) \ge \min(\dim W + 1, D)$),
-  and the hypothesis is discharged afterwards, for all base data and
-  every subspace $\rho$, by \cref{lem:pencil-d-stars-four}, moved to the
-  ear data by \cref{lem:pencil-d-ear-data} (3), and
-  \cref{lem:pencil-d-insertion}.
+  The proof above is in one pass. The formalization proves the theorem
+  in a factored order, in two parts.
+
+  The first part is a step that it shares with
+  \cref{thm:pencil-d-open-ear-three}. This step makes the two stages and
+  the count for an ear with at least three interior bodies. It takes as
+  a hypothesis that $x_2$ can be put back: at the base data, there is a
+  nonzero polynomial in the ear data with the following property. At
+  each of its non-roots whose picture is admissible for $G''$, some
+  point $x$ with last coordinate $1$ has
+  $\dim(\rho + \Lambda) \ge \min(\dim W + 1, D)$.
+
+  The second part proves this hypothesis afterwards, for all base data
+  and every subspace $\rho$. By \cref{lem:pencil-d-stars-four}, off the
+  zero set of a nonzero polynomial in the points, $W$ is everything
+  whenever it contains both stars. This condition is moved to the ear
+  data by \cref{lem:pencil-d-ear-data} (3). The point $x$ is then given
+  by \cref{lem:pencil-d-insertion}.
 \end{fmlnote}
 
 % Source: SHORT-CORE workbook, S28 (the gluing), S29 (the dichotomy) and S30 (Case 1);
