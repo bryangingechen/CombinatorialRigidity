@@ -1,11 +1,12 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1 and 14 of 15 landed: the reduction chapter, `pencil-reduction.tex`. Item 14, added
+(PENCIL-READ). Items 1, 14 and 15 of 15 landed. Item 1 is the reduction chapter, `pencil-reduction.tex`. Item 14, added
 by the PI on 2026-11-24, is two new results on how large the pencil realizations are among the
 molecular frameworks, and both halves are landed ((a), then (b)). Item 15 is the thirteen
-one-sentence formalization notes of `pencil-d.tex`: commits (i) and (ii) are landed, nine notes
-rewritten, and the next agent task is commit (iii), the last four. Item 2, the first stop with the PI, is under way: the PI reads that chapter as the exemplar, and four rounds
+one-sentence formalization notes of `pencil-d.tex`, all rewritten as prose (three commits,
+2026-11-24); the PI has read none. The next step is the PI's, in item 2, and no agent task is
+queued ahead of it. Item 2, the first stop with the PI, is under way: the PI reads that chapter as the exemplar, and four rounds
 of comments are applied. The third, 2026-11-24, put "mutually incident" in place of
 "cross-incidences"; the fourth, the same day, rewrote the formalization note of base case (1), which
 the PI approved; the third's recast sentences are not read. S18 and S19 are still to be asked.
@@ -23,15 +24,15 @@ hand. None is one of the things the first stop holds back (another chapter, S18,
 item 4), and it edits neither the exemplar nor the overview chapter. The PI has not read the prose
 of its three nodes and its remark (*Hand-off*).
 
-**The next concrete step for an agent is commit (iii) of item 15**, in a fresh session: the four
-notes after `lem:pencil-d-lift-transfer`, `lem:pencil-d-lift-small`,
-`lem:pencil-d-lift-pendant-triangle` and `lem:pencil-d-good-ear`, by the recipe at the item. It
-asks nothing of the PI. **Commits (i) and (ii) are landed** (2026-11-24): the notes after
+**Item 15 is landed**, in three commits (2026-11-24). Commit (iii) took the notes after
+`lem:pencil-d-lift-transfer`, `lem:pencil-d-lift-small`, `lem:pencil-d-lift-pendant-triangle` and
+`lem:pencil-d-good-ear`. With them the notes after
 `lem:pencil-d-chain-count`, `lem:pencil-d-two-stars`, `lem:pencil-d-ear-data`,
 `thm:pencil-d-open-ear-four`, `lem:pencil-d-glued-ends`, `lem:pencil-d-planes-meet`,
 `lem:pencil-d-polygon-normal`, `lem:pencil-d-polygons` and `thm:pencil-d-cycle` are prose now,
-each read against its pin's body and found true. **The PI has read none of the nine.**
-**The first stop with the PI, item 2, goes on beside it,** begun 2026-11-20.
+each read against its pin's body and found true. **The PI has read none of the thirteen.**
+**The next step is the PI's: the first stop, item 2,** begun 2026-11-20, goes on. No agent task
+is queued ahead of it (*Hand-off* names one an agent could take beside the read).
 It starts by putting to the PI the wording of the read of 2026-11-24, applied and described
 below.
 The PI's first two comments are applied: `thm:pencil-reduction` states its two base cases first
@@ -83,8 +84,8 @@ formalization note after `lem:pencil-d-base-case` was one sentence of 71 words; 
 opening sentence and a paragraph for each of its two departures (the rank with one edge, the
 deficiency with `m ≥ 2` edges), each saying what the proof does and then what the Lean does. Its
 content and its three `\cref`s are unchanged. The rule it broke, and why it was written so, are in
-`blueprint/AUTHORING.md` principle D, *A note is prose, not a slot* (*Decisions*). Of the thirteen
-notes of the same shape in `pencil-d.tex`, four are left (item 15, the next agent task). No gate
+`blueprint/AUTHORING.md` principle D, *A note is prose, not a slot* (*Decisions*). The thirteen
+notes of the same shape in `pencil-d.tex` are rewritten on its pattern (item 15, landed). No gate
 is added.
 
 The work is blueprint text, with five exceptions the PI has agreed or will be asked: pins that
@@ -232,8 +233,8 @@ One commit each unless the item says otherwise. Sections are named by their labe
     at the pinned version was not checked); what the other families are, and which is largest, is
     open, and joins item 10's paragraph of open questions. The overview chapter's sentence on all
     this is item 10's, as that chapter's prose is under the PI's read.
-- [ ] **15. The thirteen one-sentence formalization notes of `pencil-d.tex`: the next agent task**
-  (found 2026-11-24; numbered as item 14 was; the PI approved the pattern and asked for a fresh
+- [x] **15. The thirteen one-sentence formalization notes of `pencil-d.tex`, rewritten as prose**
+  (landed 2026-11-24, three commits; found the same day; numbered as item 14 was; the PI approved the pattern and asked for a fresh
   session, *Decisions*). Each is one sentence of 51 to 107 words, written under CLEANUP-42 round
   2's "one sentence per kept part". **The pattern** is the note after `lem:pencil-d-base-case` in
   `pencil-reduction.tex` (before and after: `git show 97668559`). The rule is
@@ -247,8 +248,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
     `\uses` or `\leanok` is edited. A note found false against the Lean is reported, not
     patched in passing.
 
-  **Three commits, in the chapter's order**, each a clean stop (whether all three fit one session
-  is not known):
+  **Three commits, in the chapter's order**:
   - [x] (i) `lem:pencil-d-chain-count` (R-17), `lem:pencil-d-two-stars` (R-11),
     `lem:pencil-d-ear-data` (R-10), `thm:pencil-d-open-ear-four` (R-12). *Landed* 2026-11-24, no
     note false against its pin. *Seen, not changed*: the note of `-two-stars` gives only the
@@ -261,8 +261,16 @@ One commit each unless the item says otherwise. Sections are named by their labe
     `lem:pencil-d-polygon-normal` (R-3), `lem:pencil-d-polygons` (R-4), `thm:pencil-d-cycle` (R-5).
     *Landed* 2026-11-24, no note false against its pin. The note of `-glued-ends` has four
     departures, so it has an opening sentence and a paragraph for each;
-  - [ ] (iii) `lem:pencil-d-lift-transfer` (R-23), `lem:pencil-d-lift-small` (R-27, R-28),
-    `lem:pencil-d-lift-pendant-triangle` (R-29), `lem:pencil-d-good-ear` (R-31, R-53).
+  - [x] (iii) `lem:pencil-d-lift-transfer` (R-23), `lem:pencil-d-lift-small` (R-27, R-28),
+    `lem:pencil-d-lift-pendant-triangle` (R-29), `lem:pencil-d-good-ear` (R-31, R-53). *Landed*
+    2026-11-24, no note false against its pin. The notes of `-lift-small` and `-good-ear` have two
+    and four departures, so each has an opening sentence and a paragraph for each. *Seen, not
+    changed*: the last paragraph of the proof of `-good-ear` says that the statement of
+    `lem:pencil-rigid-good-ear` gives `|X| ≥ 3` and `s(X) ≤ 1`, and part (iii) of the same proof
+    derives both another way, so the proof has both routes that the note's first and fourth
+    paragraphs compare. For the slice that takes the node (item 9, by its row of the table). The
+    table also merges `lem:pencil-rigid-good-ear` into this node (row 126), and the note cites
+    that lemma twice, so the merge rewrites the note.
 
   Gates: `blueprint/lint.sh`, `blueprint/verify.sh`, `notes/check-phase-note.py`. None reads a
   sentence's shape (the PI declined a gate), so the check is the re-read against the pattern.
@@ -294,7 +302,8 @@ No blocker. No pair of item 1 failed to be a case. For the first stop (item 2), 
   keeps the label: the PI's to say.
 - **Cold reads of prose a slice keeps** (offered 2026-11-24, not answered). Item 11's cold reads
   are of new prose, so a note or a proof carried with the fate "keep" has no reader due. Item 15
-  covers the thirteen notes known; whether item 11 widens to the rest is the PI's to say.
+  rewrote the thirteen notes known (new prose now, so item 11's as it stands: the coordinator's
+  reading); whether item 11 widens to the rest is the PI's to say.
 - **A lemma for the incidence at a link** (the coordinator's, 2026-11-24, untested, not asked).
   About ten calls in `Pencil/Motive.lean` build a closed-neighbourhood membership by hand
   (`Or.inr ⟨e, h⟩`) to read one incidence from `G.IsLink e u v`. One lemma, that linked bodies of
@@ -306,11 +315,13 @@ No blocker. No pair of item 1 failed to be a case. For the first stop (item 2), 
 
 ## Hand-off / next phase
 
-**Next, for an agent: item 15, commit (iii)**, in a fresh session (the notes after
-`lem:pencil-d-lift-transfer`, `lem:pencil-d-lift-small`, `lem:pencil-d-lift-pendant-triangle` and
-`lem:pencil-d-good-ear`), by the recipe at the item; it closes the item. The nine notes item 15
-has rewritten are new prose the PI has not read (*Current state*). **With the PI: the rest of item 2,
-the first stop.** First the wording
+**Next, with the PI: the rest of item 2, the first stop.** Item 15 is landed, and its thirteen
+notes are new prose the PI has not read (*Current state*). No agent task is queued ahead of the
+stop: the other open items wait on it, on the PI or on the chapters. One that may not is item 8
+(the two near-empty Lean files folded: agreed at the open, not among what the stop holds back,
+one commit with a full build and lint). An agent could take it beside the read if the PI wants
+that (the coordinator's reading, not asked, and not checked against the moves of items 6 and 7).
+First the wording
 of the read of 2026-11-24, applied and not yet read by the PI, is put to the PI (*Current
 state*): the recast sentences, and the paragraph on why two-edge-connected; and, one line more,
 that the prose of item 14's three nodes and its remark is new and the PI has not read it. The PI reads on in

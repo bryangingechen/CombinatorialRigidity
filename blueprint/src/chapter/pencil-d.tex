@@ -5145,15 +5145,20 @@ one (\cref{lem:pencil-d-lift-realization}).
 \end{proof}
 
 \begin{fmlnote}
-  The formalization proves the openness by a rank polynomial at each
-  point of the set, not as a preimage under the restriction, and uses
-  (T2) only for the nonemptiness: at each $\lambda$ of the set, the
-  polynomial of \cref{lem:rank-polynomial-of-le-finrank} for the
-  panel-hinge framework on $H$ with the normals of the lift by
-  $\lambda$, read as a polynomial in the values of the maps $\zeta^i$,
-  is nonzero at $\lambda$, and off its zero set the rank on $H$ is at
-  least, and so equal to, $\operatorname{tgt}_d(H)$
-  (\cref{lem:relative-deficiency-rank-bound}).
+  The proof above shows in one step that the set of $\lambda$ of the
+  statement is nonempty and Zariski-open. It is the preimage of a
+  nonempty Zariski-open set under the restriction to $V'$, which is onto
+  by (T2). The formalization uses (T2) only for the nonemptiness. It
+  proves the openness at each point $\lambda$ of the set, by a rank
+  polynomial. The polynomial is that of
+  \cref{lem:rank-polynomial-of-le-finrank} for the panel-hinge framework
+  on $H$ with the normals of the lift by $\lambda$, read as a polynomial
+  in the values of the maps $\zeta^i$. It is nonzero at $\lambda$, and
+  off its zero set the rank on $H$ is at least
+  $\operatorname{tgt}_d(H)$. The rank on $H$ is also at most
+  $\operatorname{tgt}_d(H)$
+  (\cref{lem:relative-deficiency-rank-bound}), so off the zero set it
+  equals $\operatorname{tgt}_d(H)$.
 \end{fmlnote}
 
 \subsection{The generic conjunct in every dimension}
@@ -5241,16 +5246,23 @@ the conditioned pair in every dimension
 \end{proof}
 
 \begin{fmlnote}
-  The formalization proves that the triangle's rank $2D$ is the target
-  without the values of the partitions: the rank $D(|V(G)| - 1)$ of the
-  rigid lift is at most the target
-  (\cref{lem:relative-deficiency-rank-bound}), which is at most
-  $D(|V(G)| - 1)$ as the deficiency is never negative, so the two agree.
-  It proves (2) by gluing, body by body, lifts of the restrictions of a
-  realization of $G$ to the two sides, each body keeping the value of the
-  map and the form of its own side, as its closed neighbourhood lies in
-  that side, not by naming the lift space of $G$ as the product of those
-  of the sides.
+  The formalization departs from the proof above at two steps, one in
+  each part.
+
+  At the triangle, the proof above finds that the rank $2D$ is the
+  target from the values of the partitions. The formalization does not
+  compute these values. The rank $D(|V(G)| - 1)$ of the rigid lift is at
+  most the target (\cref{lem:relative-deficiency-rank-bound}). The
+  target is at most $D(|V(G)| - 1)$, as the deficiency is never
+  negative. So the rank and the target agree.
+
+  In (2), the proof above names the lift space of $G$ as the product of
+  those of the sides. The formalization does not. It restricts a
+  realization of $G$ to the two sides, takes a lift of each restriction,
+  and glues the two lifts body by body. Each body keeps the value of the
+  map and the form of its own side. The result is a lift of the
+  realization of $G$, as the closed neighbourhood of each body lies in
+  its side.
 \end{fmlnote}
 
 % Source: NONDEG workbook, S21 (restriction, (T2) and the rank count), with S32 for (T1),
@@ -5559,11 +5571,13 @@ the conditioned pair in every dimension
 \end{proof}
 
 \begin{fmlnote}
-  The formalization proves that the triangle's deficiency is zero
-  without the values of the partitions, as it does for the triangle of
-  \cref{lem:pencil-d-lift-small}: the rank $2D$ of the rigid triangle is
-  at most its target (\cref{lem:relative-deficiency-rank-bound}), which
-  is at most $2D$ as the deficiency is never negative, so the two agree.
+  The proof above uses that the triangle has deficiency zero. The proof
+  of \cref{lem:pencil-d-lift-small} finds this from the values of the
+  partitions. The formalization does not compute these values, here or
+  at the triangle of that lemma. The rank $2D$ of the rigid triangle is
+  at most its target (\cref{lem:relative-deficiency-rank-bound}). The
+  target is at most $2D$, as the deficiency is never negative. So the
+  rank and the target agree, and the deficiency is zero.
 \end{fmlnote}
 
 % Source: NONDEG workbook, S25 (with S13 and S14's corollary). The fresh read of the
@@ -5785,21 +5799,34 @@ the conditioned pair in every dimension
 \end{proof}
 
 \begin{fmlnote}
-  The formalization proves (iii) with $s(X) \le 1$ read off
-  \cref{lem:pencil-rigid-good-ear}, as the first paragraph reads (i) and
-  (ii) off it; with $\operatorname{def}_2(G[X]) \le 1$ by the case split
-  above on the partitions of $X$, stated as a lemma of its own beside
-  \cref{lem:deficiency-tight-rigid}, which runs the same split for
-  $\operatorname{def}_3$; and with $G[X]$ connected through the
-  deficiency, not the singleton value: were $G[X]$ the disjoint union of
-  $G[X_1]$ and $G[X_2]$ with no edge between, then
+  The formalization departs from the proof above at four steps of (iii).
+
+  The proof above finds $s(X) \le 1$ by removing $x$ from $W_0$ with its
+  two edges into $X$. The formalization reads $s(X) \le 1$ off
+  \cref{lem:pencil-rigid-good-ear}, as the first paragraph of the proof
+  reads (i) and (ii) off it.
+
+  The proof above bounds $\operatorname{def}_2(G[X])$ by a case split on
+  the partitions of $X$. The formalization runs the same case split, and
+  states the bound $\operatorname{def}_2(G[X]) \le 1$ as a lemma of its
+  own, beside \cref{lem:deficiency-tight-rigid}. That lemma runs the
+  same split for $\operatorname{def}_3$.
+
+  The proof above shows that $G[X]$ is connected through the singleton
+  value. The formalization uses the deficiency instead. Were $G[X]$ the
+  disjoint union of $G[X_1]$ and $G[X_2]$ with no edge between, then
   $\operatorname{def}_2(G[X]) = \operatorname{def}_2(G[X_1]) +
-  \operatorname{def}_2(G[X_2]) + 3 \ge 3$ (part~(1) of
-  \cref{lem:cut-edge-decomposition}, as a deficiency is never negative),
-  against $\operatorname{def}_2(G[X]) = 1$. It reads $|X| \ge 3$ off that
-  lemma too, before the minimum degree, not as $G$ is simple: were
-  $X = \{a, b\}$, $s(X) \le 1$ would need the edge $ab$, and $x a b$
-  would be a triangle with two hubs.
+  \operatorname{def}_2(G[X_2]) + 3$ (part~(1) of
+  \cref{lem:cut-edge-decomposition}). This is at least $3$, as a
+  deficiency is never negative, against
+  $\operatorname{def}_2(G[X]) = 1$.
+
+  The proof above obtains $|X| \ge 3$ from the minimum degree of $G[X]$,
+  as $G$ is simple. The formalization reads $|X| \ge 3$ off
+  \cref{lem:pencil-rigid-good-ear} too, before it shows the minimum
+  degree. The argument there is that, were $X = \{a, b\}$, the bound
+  $s(X) \le 1$ would need the edge $ab$, and $x a b$ would be a triangle
+  with two hubs.
 \end{fmlnote}
 
 % Source: NONDEG workbook, S24 (1)-(4). Part (3)'s identification of the lifts of G with
