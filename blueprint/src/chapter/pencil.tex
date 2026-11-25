@@ -489,26 +489,6 @@ incident.
   to $n_v$, giving $q_u \cdot n_v = 0$, and symmetrically $q_v \cdot n_u = 0$.
 \end{proof}
 
-\begin{lemma}[Four members of a closed neighbourhood have dependent points]
-  \label{lem:pencil-closed-nbhd-det}
-  \lean{CombinatorialRigidity.Molecular.det_point_eq_zero_of_mem_closedNbhd,
-        Graph.exists_mvPolynomial_eval_point_eq_zero_of_hasPencilPanelRealization}
-  \leanok
-  \uses{def:pencil-panel-realization, lem:two-pencil-extension-iff}
-  In a pencil realization, the points of four members of a closed neighbourhood, a body and three
-  of its neighbours when it has three, have determinant zero. So where a closed neighbourhood has
-  at least four members, the point families of pencil realizations lie in the zero set of one
-  nonzero polynomial in the coordinates of the points.
-\end{lemma}
-\begin{proof}
-  \leanok
-  The point of every member of the closed neighbourhood of $v$ is orthogonal to the nonzero normal
-  $n_v$ (\cref{lem:two-pencil-extension-iff} at a link, and the incidence of $v$ with its own
-  panel), so the four points lie in a $3$-dimensional subspace and their $4 \times 4$ determinant
-  vanishes. The polynomial is that determinant in the coordinates of four distinct members; it is
-  nonzero, as it takes the value $1$ where the four points are the standard basis.
-\end{proof}
-
 Mutual incidence is the chapter's first condition that the
 coplanar model's extension step does not need, and three later
 arguments turn on it. Katoh--Tanigawa reach a graph that is not
@@ -588,6 +568,31 @@ that the two hinges at the body be distinct lines. The first two
 conditions do not imply this. The path on three bodies has a pencil
 realization whose three points are distinct but collinear, and both of its
 hinges are then the same line.
+
+That the points of a closed neighbourhood lie in the panel of its body is,
+where the neighbourhood has four members, one polynomial equation in the
+coordinates of the points. The next lemma records it.
+
+\begin{lemma}[Four members of a closed neighbourhood have dependent points]
+  \label{lem:pencil-closed-nbhd-det}
+  \lean{CombinatorialRigidity.Molecular.det_point_eq_zero_of_mem_closedNbhd,
+        Graph.exists_mvPolynomial_eval_point_eq_zero_of_hasPencilPanelRealization}
+  \leanok
+  \uses{def:pencil-panel-realization, def:pencil-nondegenerate}
+  In a pencil realization, the points of four members of a closed neighbourhood, a body and three
+  of its neighbours when it has three, have determinant zero. So where a closed neighbourhood has
+  at least four members, the point families of pencil realizations lie in the zero set of one
+  nonzero polynomial in the coordinates of the points.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:two-pencil-extension-iff}
+  The point of every member of the closed neighbourhood of $v$ is orthogonal to the nonzero normal
+  $n_v$ (\cref{lem:two-pencil-extension-iff} at a link, and the incidence of $v$ with its own
+  panel), so the four points lie in a $3$-dimensional subspace and their $4 \times 4$ determinant
+  vanishes. The polynomial is that determinant in the coordinates of four distinct members; it is
+  nonzero, as it takes the value $1$ where the four points are the standard basis.
+\end{proof}
 
 In the next definition, generic names only the property stated, not an
 algebraic independence of coordinates.

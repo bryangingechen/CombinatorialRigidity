@@ -356,6 +356,15 @@ its return. The phase: seventeen items, fifteen dispatches (two Mythos, one Opus
 no BLOCKED return, no escalation, two coordinator follow-ups (`c9a72930`, `5a48efa2`), and item
 16 done by the coordinator.
 
+**RESTRUCTURE (Phase 45d) row, 2026-11-24.** Item 14 (a) (`19df4f14`, Sonnet, dispatched by hand
+with no `/coordinate-phase` loop, on a compiled coordinator spike): the new node used "closed
+neighbourhood" with no `\uses` edge to the definition, and sat before it in the chapter.
+`scripts/blueprint-deps.py`, a per-slice gate of the note that the builder neither ran nor named,
+shows the edge (missing edges 28 to 29); the coordinator's re-run caught it, and the follow-up
+commit moved the node and added the edge. The placement was the item's, and the prompt repeated
+it unchecked (F19). The prompt asked that each gate run be named and did not list the gates, as
+at MERGE's (4): the next prompt lists them.
+
 ## Findings
 
 (Distill recurring lessons here — one entry per lesson, rows cite it.

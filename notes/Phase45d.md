@@ -11,7 +11,8 @@ Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is item 14 (b),** in a fresh session, not yet assessed or compiled.
+**The next concrete step is item 14 (b),** one commit: its statements are pinned in the item
+and its proofs compiled in a coordinator spike (2026-11-24).
 The PI added item 14 on 2026-11-24 (*Decisions*): two Lean results and their nodes on how large
 the pencil realizations are among the molecular frameworks. (a) is landed
 (`MainComponent/Parameters.lean`, node `lem:pencil-closed-nbhd-det`). It is none of the things the first stop holds back (another
@@ -158,50 +159,40 @@ One commit each unless the item says otherwise. Sections are named by their labe
   and the figure file that keep "cross-incidences" (`rlem:pencil-theorem-cross-incidences`,
   `fig:pencil-cross-incidences`, `figures/pencil-cross-incidences`), and then the word's entry in
   `blueprint/lint.sh`'s vocabulary check.
-- [ ] **14. ((a) landed, (b) open.) How large the pencil realizations are among the molecular frameworks** (added by the
-  PI, 2026-11-24, *Decisions*; numbered after the close so that no item is renumbered, and landed
-  before it). New Lean and two nodes, each green in the commit that proves it: (a), then (b). No
-  main result's statement changes. Nothing below is written or compiled; (a) is read from the
-  bodies of the definitions, and (b) is a proof on paper.
-  - **(a) LANDED.** `det_point_eq_zero_of_mem_closedNbhd` (the determinant) and
-    `Graph.exists_mvPolynomial_eval_point_eq_zero_of_hasPencilPanelRealization` (the polynomial
-    `P ≠ 0`, with `4 ≤ ncard` and no `v ∈ V(G)`), both in the new `MainComponent/Parameters.lean`,
-    which (b) joins; node `lem:pencil-closed-nbhd-det` after `lem:two-pencil-extension-iff`.
-    The determinant is three lines on `dotProduct_normal_eq_zero_of_mem_closedNbhd`, already in
-    `Pencil/Motive.lean`. The sub-clause of the text below, that (a)'s first step is a lemma for
-    the incidence at a link, was found stale (the closed-neighbourhood form is landed and (a) uses
-    it) and is *not delivered*: no link lemma was added, and the question of one stays under
-    *Blockers*. The text is as written before.
-  - **(a) A general molecular framework is not a pencil realization.** In a pencil realization
-    (`HasPencilPanelRealization G F normal point`), `point w ⬝ᵥ normal v = 0` for every `w` in
-    `G.closedNbhd v`. At `w = v` it is a conjunct. At a link, the hinge is nonzero
-    (`HasCoplanarPanelRealization`), lies in the panel of `v` and passes through `point w`, and
-    `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint` (`Pencil/Statement.lean`)
-    gives it. As `normal v ≠ 0`, the points of `v` and of any three of its neighbours are
-    linearly dependent, and their `4 × 4` determinant is zero. So where a body has three
-    neighbours, the point families of pencil realizations lie in the zero set of a nonzero
-    polynomial, and a general molecular framework is not one. The first step is the lemma for
-    the incidence at a link that *Blockers* proposes; its use at the ten call sites of
-    `Pencil/Motive.lean` stays a question for the PI. The form of the last statement (the
-    determinant, or a polynomial `P ≠ 0` as in `Graph.IsAdmissiblePicture.exists_mvPolynomial`)
-    is the builder's to propose.
-  - **(b) The count of parameters.** Under the hypotheses of
+- [ ] **14. How large the pencil realizations are among the molecular frameworks** ((a) landed,
+  (b) open; added by the PI, 2026-11-24, *Decisions*; numbered after the close so that no item
+  is renumbered, and landed before it). New Lean and two nodes, each green in the commit that
+  proves it: (a), then (b). No main result's statement changes.
+  - **(a) A general molecular framework is not a pencil realization: landed.**
+    `det_point_eq_zero_of_mem_closedNbhd`: in a pencil realization the points of four members
+    of a closed neighbourhood have determinant zero, as all are orthogonal to `normal v ≠ 0`
+    (`dotProduct_normal_eq_zero_of_mem_closedNbhd`, already in `Pencil/Motive.lean`).
+    `Graph.exists_mvPolynomial_eval_point_eq_zero_of_hasPencilPanelRealization`: where
+    `4 ≤ (G.closedNbhd v).ncard`, one polynomial `P ≠ 0` vanishes at the point family of every
+    pencil realization. Both are in the new `MainComponent/Parameters.lean`. The node is
+    `lem:pencil-closed-nbhd-det`, after the remark that follows `def:pencil-nondegenerate`,
+    which defines the closed neighbourhood (the item had put it before that definition).
+    *Not delivered*: the item's lemma for the incidence at a link. (a) has no use for one, as
+    the closed-neighbourhood form was landed; none was added, and the question stays under
+    *Blockers*.
+  - **(b) The count of parameters: statements pinned, proofs compiled in a coordinator spike
+    (2026-11-24, not in the tree).** Under the hypotheses of
     `Graph.exists_mvPolynomial_finrank_liftingSpace_eq` (`G` simple, with a body, every closed
-    neighbourhood of at least three members): `3 + G.deficiency 2 ≤ V(G).ncard`, with equality
-    exactly when every closed neighbourhood has three members, that is, every body has degree
-    two. Proof: `L(q)` lies in the heights that vanish off `V(G)`, a space of dimension
-    `|V(G)|`. If every closed neighbourhood has three members, over an admissible picture their
-    picture points are a basis of `K^3`, so every such height is in `L(q)`. If `v` has three
-    neighbours, take `w` in its closed neighbourhood: at a general picture three other members
-    have independent picture points, an affine function that vanishes at them is zero, and the
-    height that is `1` at `w` and `0` elsewhere is not in `L(q)`. Then `thm:pencil-jj-equality`
-    at a general picture. Helpers: `Graph.mem_liftingSpace` and
-    `Graph.IsAdmissiblePicture.exists_mvPolynomial` (`MainComponent/Carrier.lean`).
-  - **Where.** Lean: a new file that imports `MainComponent/Bridge.lean`, so that no existing
-    file rebuilds. Nodes: (a) a lemma after `lem:two-pencil-extension-iff` in `pencil.tex`; (b) a
-    corollary after `thm:pencil-jj-equality` in `sec:main-component-jj`. Neither has a row in
-    slice 9's table: the chapter slice that takes its neighbour (item 5 for (a), item 6 for (b))
-    takes it with the fate keep, and says so in its message.
+    neighbourhood of at least three members; `[Finite α] [Finite β]`):
+    `3 + G.deficiency 2 ≤ (V(G).ncard : ℤ)`, and
+    `3 + G.deficiency 2 = (V(G).ncard : ℤ) ↔ ∀ v ∈ V(G), (G.closedNbhd v).ncard = 3`, that is,
+    every body has degree two. Three steps, each a lemma over every field. Restricting a height
+    of `L(q)` to `V(G)` is injective, so `finrank K (G.liftingSpace q) ≤ V(G).ncard` at every
+    picture. Equality holds exactly when every height that vanishes off `V(G)` is in `L(q)`.
+    At an admissible picture that is exactly when every closed neighbourhood has three members:
+    with three, the picture points of the admissible triple are a basis of `K^3`; with four,
+    the height that is `1` at a member off the admissible triple and `0` elsewhere is not in
+    `L(q)`, so no further condition of general position is needed. Then
+    `thm:pencil-jj-equality` at a non-root over `ℚ`.
+  - **Where.** Lean: `MainComponent/Parameters.lean`. Node of (b): a corollary after
+    `thm:pencil-jj-equality` in `sec:main-component-jj`. Neither node has a row in slice 9's
+    table: the chapter slice that takes its neighbour (item 5 for (a), item 6 for (b)) takes it
+    with the fate keep, and says so in its message.
   - **A remark with (b), prose only.** With `n = |V(G)|`, a molecular framework has `3n`
     parameters and the lifted pictures over a general picture `2n + 3 + def_2(G)`. This is
     `3n − Σ_v (deg v − 2)` when the partition into single bodies attains `def_2` (the count of
@@ -211,7 +202,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
     theta graph of the overview 18, 16, 15. The pencil realizations need not form one family:
     those of `K_{2,3}` with `x`, `y` and `z` on a line have 13 parameters too, and those of
     `K_{3,3}` not in one plane put each side on a line, 14 against 15. These are hand counts of
-    the session of 2026-11-24, to be re-derived before they are written. (`dim L(q) = 3 +
+    the session of 2026-11-24, re-derived by hand the same day by the coordinator that landed
+    (a), the theta graph's with `def_2 = 1`; the builder of (b) derives them once more before
+    writing them. (`dim L(q) = 3 +
     def_2(G)` at random rational pictures of ten small graphs, these among them: measured,
     script not retained.)
   - **Not in the item.** No statement on the dimension of a variety or on its irreducible
@@ -256,7 +249,7 @@ No blocker. No pair of item 1 failed to be a case. For the first stop (item 2), 
 
 **Next: item 14 (b), in a fresh session** (the PI, 2026-11-24): the parameter count and its
 corollary node after `thm:pencil-jj-equality`, in `Parameters.lean`, with the prose remark. It is
-still unassessed and uncompiled: assess whether it is one commit before starting.
+one commit: the statements and the route are in item 14 (b), compiled in a coordinator spike.
 
 **Beside it: the rest of item 2, the first stop with the PI**, in a fresh session. First the wording
 of the read of 2026-11-24, applied and not yet read by the PI, is put to the PI (*Current
