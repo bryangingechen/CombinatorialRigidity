@@ -1,12 +1,13 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 14 and 15 of 15 landed. Item 1 is the reduction chapter, `pencil-reduction.tex`. Item 14, added
+(PENCIL-READ). Items 1, 14 and 15 of 16 landed. Item 1 is the reduction chapter, `pencil-reduction.tex`. Item 14, added
 by the PI on 2026-11-24, is two new results on how large the pencil realizations are among the
 molecular frameworks, and both halves are landed ((a), then (b)). Item 15 is the thirteen
 one-sentence formalization notes of `pencil-d.tex`, all rewritten as prose (three commits,
-2026-11-24); the PI has read none. The next step is the PI's, in item 2, and no agent task is
-queued ahead of it. Item 2, the first stop with the PI, is under way: the PI reads that chapter as the exemplar, and four rounds
+2026-11-24); the PI has read none. **The next agent task is item 16**, added by the PI on
+2026-11-24 for a fresh session: the reduction's induction over loopless multigraphs, the loops
+handled once at the end (Lean and blueprint, one commit; its recipe is under the item). Item 2, the first stop with the PI, is under way beside it: the PI reads that chapter as the exemplar, and four rounds
 of comments are applied. The third, 2026-11-24, put "mutually incident" in place of
 "cross-incidences"; the fourth, the same day, rewrote the formalization note of base case (1), which
 the PI approved; the third's recast sentences are not read. S18 and S19 are still to be asked.
@@ -31,8 +32,8 @@ of its three nodes and its remark (*Hand-off*).
 `thm:pencil-d-open-ear-four`, `lem:pencil-d-glued-ends`, `lem:pencil-d-planes-meet`,
 `lem:pencil-d-polygon-normal`, `lem:pencil-d-polygons` and `thm:pencil-d-cycle` are prose now,
 each read against its pin's body and found true. **The PI has read none of the thirteen.**
-**The next step is the PI's: the first stop, item 2,** begun 2026-11-20, goes on. No agent task
-is queued ahead of it (*Hand-off* names one an agent could take beside the read).
+**The next agent task is item 16**, in a fresh session (the PI's choice, *Decisions*). **The
+first stop, item 2,** begun 2026-11-20, goes on beside it.
 It starts by putting to the PI the wording of the read of 2026-11-24, applied and described
 below.
 The PI's first two comments are applied: `thm:pencil-reduction` states its two base cases first
@@ -88,11 +89,11 @@ content and its three `\cref`s are unchanged. The rule it broke, and why it was 
 notes of the same shape in `pencil-d.tex` are rewritten on its pattern (item 15, landed). No gate
 is added.
 
-The work is blueprint text, with five exceptions the PI has agreed or will be asked: pins that
+The work is blueprint text, with six exceptions the PI has agreed or will be asked: pins that
 move with their nodes; the two near-empty Lean files folded into neighbours (agreed at the open);
 S18 and S19 of design doc §6, put at the first stop; the one theorem renamed with the term
-(*Decisions*); the new results and nodes of item 14, which the PI added. No main result's
-statement changes.
+(*Decisions*); the new results and nodes of item 14, and the reduction's Lean of item 16, both
+added by the PI. No main result's statement changes.
 
 **Not pushed.** The PI holds the push of master until RESTRUCTURE closes: a push publishes the
 blueprint, and until the close the old chapters stand beside the rebuilt ones.
@@ -276,6 +277,56 @@ One commit each unless the item says otherwise. Sections are named by their labe
   sentence's shape (the PI declined a gate), so the check is the re-read against the pattern.
   Each commit lists its notes under *Current state* as not read by the PI. Items 6, 7 and 9 then
   carry the thirteen as they are.
+- [ ] **16. The reduction over loopless multigraphs, the loops handled once** (added by the PI
+  2026-11-24, *Decisions*; numbered as items 14 and 15 were; one commit, in a fresh session).
+  **Why.** Inside the induction a loop comes from one place: the parallel step contracts `e` and
+  `f` alone, so a third edge between `u` and `w` becomes a loop at `u` (KT Lemma 6.2 never meets
+  one: a minimal k-dof-graph has at most two edges on two vertices,
+  `edgeSet_ncard_le_two_of_isMinimalKDof_of_ncard_two`). Contracting every `u`–`w` edge leaves no
+  loop, so the induction needs no loop step and no count of edges. **Kept:** every main result's
+  statement. The theorems still cover every multigraph, loops included, the project's convention
+  since `body-bar.tex` (`rem:coplanar-conventions`; KT's multigraphs have none, §2.5, p. 654).
+  - **Lean.** `Graph.pencil_reduction` (`Pencil/Grade/Reduction.lean`): no `hloop`; the
+    conclusion and the hypotheses of `hcut` and `hparallel` are about loopless multigraphs; one
+    strong induction on `V(G).ncard`. `hasGradedPencilRealization_of_not_simple`
+    (`Pencil/Grade/Arms.lean`): contract `H' := G.induce {a, b}`; it is rigid by the argument
+    inline in `hasGradedPencilRealization_of_ncard_le_two` (`isKDof_zero_of_parallel_pair` at two
+    edges, then `deficiency_le_deficiency_of_le_vertexSet_eq`), one lemma for both if it extracts
+    cleanly; one new lemma, that contracting an induced subgraph of a loopless graph leaves it
+    loopless; hinges `e ↦ C_{B₁}`, every other edge of `H'` `↦ C_{B₂}` (base case (1)'s
+    realization at `m ≥ 2` edges), the rest from the contraction; `hIH` asks looplessness. The
+    loops lemma: `hasGradedPencilRealization_of_isLoopAt` and
+    `deficiency_deleteEdges_singleton_eq_of_isLoopAt` (`Deficiency.lean`) taken from one loop to
+    the set `L` of all loops, same proofs; `G ＼ L` is loopless, with the bodies of `G`. Names are
+    the builder's call (a renamed pin re-aimed in the commit, and the docstring at
+    `RigidityMatrix/Basic.lean:500`). `Graph.graded_pencil_realization_theorem`: the reduction at
+    `G ＼ L`, then the loops lemma; a simple `G` is loopless, so the distinct conjunct takes `G`
+    itself.
+  - **`pencil-reduction.tex`.** The opening's count of cases and subsections; `thm:pencil-reduction`
+    with two base cases and two steps, "smaller" gone, and its proof; the table and the paragraph
+    after it ("The number of edges matters only at a loop"); the steps renumbered, cut (3) and
+    parallel edges (4), at every "step (4)" and "step (5)" (base case (2)'s paragraph on why
+    two-edge-connected among them). The parallel step contracts `G[{u, w}]`: its value at the
+    partition into singletons is `D − m(D − 1) < 0`, read as base case (1) reads it (its
+    formalization note has the Lean's departure; point to it, do not repeat it); `G/{u, w}` is
+    loopless; the rank of `F_H` is base case (1)'s. The subsection "Step (3): a loop" becomes a
+    subsection on loops before "The theorem": `lem:pencil-d-loop-case` keeps its label (item 12
+    renames labels), retitled and stated for all loops at once, its one idea cited from
+    `rem:coplanar-conventions`; its opening says where it is used (principle F). The theorem's
+    proof applies it to `G − L`.
+  - **`pencil-theorem.tex`.** The proof of `rthm:pencil-theorem-reduction` (its statement is
+    unchanged); "Why every multigraph", whose list of where an edge is added loses the loop, **the
+    PI's sentence in that paragraph kept word for word** (*Decisions*, third round); the figure's
+    caption and `figures/pencil-reduction-cases.tex`, panels (ii) and (iv) (rebuilt with
+    `figures/build.sh`, the PDF and SVG committed); the sentence "At a loop and at parallel edges"
+    in the overview in dimension `d`; "Where the cases of the reduction are proved". Also
+    `pencil-d.tex`'s paragraph "The reduction of `sec:pencil-reduction` gives a new edge a hinge at
+    a loop, …". `formalization.yaml` and `README.md` name the five cases as Phase 44's record, and
+    stay.
+  - **It settles** the question of one hypothesis for the steps (offered 2026-11-20): both steps
+    assume the property at loopless multigraphs with fewer bodies. Gates: a full `lake build` and
+    `lake lint`, `blueprint/verify.sh`, `blueprint/lint.sh`, `scripts/blueprint-deps.py`,
+    `notes/check-phase-note.py`. The new prose joins what the PI reads in item 2.
 - [ ] **13. The close of 45d and of Phase 45**, the second stop. Condition: the three old files
   gone; every row of the table placed by its fate or reported; lists (a) to (f) of MERGE's
   hand-off discharged; the gates green on a full build; the 21 main results of
@@ -292,10 +343,6 @@ No blocker. No pair of item 1 failed to be a case. For the first stop (item 2), 
   merged lemma); titles without "in every dimension"; "adjacent-distinct" and "target" written
   out.
 - **S18 and S19** (design doc §6), as written there.
-- **One hypothesis for the three steps of `thm:pencil-reduction`** (offered 2026-11-20, not
-  answered). The cut and parallel steps assume the property at fewer bodies, the loop step at
-  every smaller multigraph. The second form for all three reads more evenly and is a stronger
-  theorem, so it needs a small edit to `Graph.pencil_reduction` and its one caller.
 - **Lettered lists on the web.** plasTeX numbers a hand-labelled `enumerate` 1, 2, 3, so claims
   (a), (b), (c) of `thm:pencil-realization-theorem` show as 1 to 3 while the prose cites them by
   letter (`notes/FRICTION.md`, the `[blueprint]` entry). Renumbering the prose or a renderer that
@@ -315,9 +362,12 @@ No blocker. No pair of item 1 failed to be a case. For the first stop (item 2), 
 
 ## Hand-off / next phase
 
-**Next, with the PI: the rest of item 2, the first stop.** Item 15 is landed, and its thirteen
-notes are new prose the PI has not read (*Current state*). No agent task is queued ahead of the
-stop: the other open items wait on it, on the PI or on the chapters. One that may not is item 8
+**Next agent task: item 16, in a fresh session**, one commit by its recipe (the reduction over
+loopless multigraphs, the loops handled once; Lean and blueprint). It edits the exemplar at the
+PI's request, as the rounds of item 2 did, so the first stop does not hold it back.
+**With the PI: the rest of item 2, the first stop.** Item 15 is landed, and its thirteen
+notes are new prose the PI has not read (*Current state*). The other open items wait on the
+stop, on the PI or on the chapters. One that may not is item 8
 (the two near-empty Lean files folded: agreed at the open, not among what the stop holds back,
 one commit with a full build and lint). An agent could take it beside the read if the PI wants
 that (the coordinator's reading, not asked, and not checked against the moves of items 6 and 7).
@@ -407,3 +457,10 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   dictionary if it would be helpful for future agents." The row is in `blueprint/AUTHORING.md`:
   items 5 to 9 rebuild four chapters from text, notes and Lean history that keep the old word.
   `blueprint/lint.sh` takes the word once item 12 has renamed the labels that carry it.
+- **Item 16 added (the PI, 2026-11-24).** Asked how loops reach step (3), the PI was shown the
+  parallel step's third edge, and a loopless induction. The PI: "Yes, I think dealing with loops
+  all at once rather than carrying them through the induction is better." Asked whether to state
+  everything for loopless multigraphs, shown that the earlier chapters admit loops throughout:
+  "Great, let's go with the project convention so far then. Let's add it as a new item, but
+  we'll do the commit in a fresh session." So the main results keep loops, and item 16 has its
+  recipe.
