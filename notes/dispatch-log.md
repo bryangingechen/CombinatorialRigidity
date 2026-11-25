@@ -363,7 +363,10 @@ neighbourhood" with no `\uses` edge to the definition, and sat before it in the 
 shows the edge (missing edges 28 to 29); the coordinator's re-run caught it, and the follow-up
 commit moved the node and added the edge. The placement was the item's, and the prompt repeated
 it unchecked (F19). The prompt asked that each gate run be named and did not list the gates, as
-at MERGE's (4): the next prompt lists them.
+at MERGE's (4): the next prompt listed them, and item 14 (b) (`be77689a`, Sonnet) ran them all
+green. Its remark shortened a route line into a witness that is none (`K_4`, where single
+bodies give `-3` and do not attain `def_2 = 0`) and dropped the item's tie to molecular
+frameworks; the full read of the prose caught both, and the coordinator's follow-up restored them.
 
 ## Findings
 

@@ -133,10 +133,14 @@ One commit each unless the item says otherwise. Sections are named by their labe
   their own subsection there; `lem:deficiency-additive-core` to `molecular-induction.tex`;
   `lem:deficiency-merge-rigid` after `lem:partitionDef-merge`, or left in place if neither home
   is clean; the other rows of the eighteen as the table has them.
-- [ ] **5. Pencil realizations** (`pencil-realizations.tex`; sections 1 to 3).
+- [ ] **5. Pencil realizations** (`pencil-realizations.tex`; sections 1 to 3). Item 14's node
+  `lem:pencil-closed-nbhd-det` goes, with the fate keep, to the slice that takes
+  `def:pencil-nondegenerate`, this one or item 9.
 - [ ] **6. Lifting pictures** (`pencil-lifting.tex`; section 4 and section 8's embedding). With
   it the four pairs of MERGE's list (a), and the mark on `lem:pencil-d-lift-realization` if that
-  node lands here and not in item 9.
+  node lands here and not in item 9. Also item 14's three nodes of `sec:main-component-jj`
+  (`lem:pencil-lifting-space-dim-le`, `cor:pencil-deficiency-count`,
+  `rem:pencil-parameter-count`), with the fate keep.
 - [ ] **7. The induction on lifted pictures** (`pencil-induction.tex`; section 6). It may be two
   commits, the steps and then the case analysis, or two chapters if it runs long. With it: the
   four derived chain-step nodes merged (list (b)); the radical bound as its own lemma (list (c));
@@ -153,7 +157,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
   additions (that the pairing proof existed, its idea, a link to the last commit that formalized
   it; the paragraph of open questions, decision 9; the Maxwell–Cremona and Whiteley's-count
   remarks the table moves there); its guide to the details re-aimed at five chapters. Decision 9's
-  five entries of `notes/IdeaBacklog.md`, checked present or added.
+  five entries of `notes/IdeaBacklog.md`, checked present or added. From item 14: one sentence
+  on how large the pencil realizations are among the molecular frameworks, and in the
+  paragraph of open questions, what the other families of pencil realizations are.
 - [ ] **11. Cold reads** of what is new prose, banked in `notes/pencil-read/`, and their fixes.
 - [ ] **12. The table of labels and names** (decision 7), put to the PI and applied by a
   committed script: the labels 45b's rule left reading badly, the `-d-` infix where the twin is
@@ -190,7 +196,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
     them), pinning the three `finrank_liftingSpace` declarations; the corollary
     `cor:pencil-deficiency-count`, pinning the two `three_add_deficiency` declarations; and the
     remark `rem:pencil-parameter-count`, prose only. Neither (a)'s nor (b)'s nodes has a row in
-    slice 9's table: the chapter slice that takes its neighbour (item 5 for (a), item 6 for (b))
+    slice 9's table: the chapter slice that takes its neighbour (that of `def:pencil-nondegenerate` for (a), item 6 for (b))
     takes it with the fate keep, and says so in its message.
   - **The remark** counts parameters (stated as not formalized): `3n` for the point families,
     `2n + 3 + def_2(G)` for the lifted pictures over a general picture (at most `3n`, equal

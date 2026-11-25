@@ -1671,8 +1671,13 @@ every field.
 \begin{remark}[Counts of parameters]
   \label{rem:pencil-parameter-count}
   This remark counts parameters by hand; the Lean does not state the
-  counts. Let $n = |V(G)|$. A family of points, one point of projective
-  $3$-space for each body, has $3n$ parameters. The lifted pictures over a
+  counts. Let $n = |V(G)|$. A molecular framework on $G$ is given by the
+  centres of its atoms, one point of projective $3$-space for each body,
+  so the molecular frameworks have $3n$ parameters. Where a body has three
+  neighbours, the points of a pencil realization satisfy a polynomial
+  equation (\cref{lem:pencil-closed-nbhd-det}), so a general molecular
+  framework is not a pencil realization. The counts below compare the
+  two. The lifted pictures over a
   general picture have $2n + \dim L(q) = 2n + 3 + \operatorname{def}_2(G)$
   (\cref{thm:pencil-jj-equality}): two for each picture point and
   $\dim L(q)$ for the heights. By \cref{cor:pencil-deficiency-count} this
@@ -1693,8 +1698,9 @@ every field.
   \begin{itemize}
     \item $C_5$: $\operatorname{def}_2 = 2$ (single bodies, $12 - 10$).
       The counts are $15$, $15$, $13$.
-    \item $K_4$: $\operatorname{def}_2 = 0$ (single bodies, $9 - 12$).
-      The counts are $12$, $11$, $11$.
+    \item $K_4$: $\operatorname{def}_2 = 0$, attained by the partition
+      into one part (single bodies give $9 - 12 = -3$). The counts are
+      $12$, $11$, $11$.
     \item $K_{2,3}$: $\operatorname{def}_2 = 0$ (single bodies,
       $12 - 12$). The counts are $15$, $13$, $13$.
     \item The $\theta$-graph with six bodies and seven edges, with paths
