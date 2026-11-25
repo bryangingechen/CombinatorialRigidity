@@ -295,29 +295,30 @@ theorem exists_normalized_labeling [Finite α] (G : Graph α β) (f : α → α)
       ncard_union_eq (disjoint_compl_right.mono_left hsub)]
     exact congrArg (· + V(G)ᶜ.ncard) hnp
 
-/-- **Deleting a loop leaves the deficiency unchanged** (`def:D-deficiency`): for a loop `e` at
-`v`, the deficiency of `G ＼ {e}` is that of `G`, with no finiteness hypothesis and for every `n`. A
-loop crosses no partition (`G.IsLink e x y` forces `x = y`, `IsLoopAt.eq_of_isLink`), so
-`crossingEdges`, and with it `partitionDef`, agrees between `G` and `G ＼ {e}` at every labeling;
-deleting an edge keeps the vertex set, so `numParts` agrees too. -/
-theorem deficiency_deleteEdges_singleton_eq_of_isLoopAt {G : Graph α β} {n : ℕ} {e : β} {v : α}
-    (he : G.IsLoopAt e v) :
-    (G ＼ ({e} : Set β)).deficiency n = G.deficiency n := by
-  have hnotcross : ∀ f : α → α, e ∉ G.crossingEdges f := by
-    rintro f ⟨-, x, y, hlink, hxy⟩
-    obtain ⟨hvx, hvy⟩ := he.eq_of_isLink hlink
+/-- **Deleting loops leaves the deficiency unchanged** (`def:D-deficiency`): if every edge of `L`
+is a loop of `G`, the deficiency of `G ＼ L` is that of `G`, with no finiteness hypothesis and for
+every `n`. A loop crosses no partition (`G.IsLink e x y` forces `x = y`, `IsLoopAt.eq_of_isLink`),
+so `crossingEdges`, and with it `partitionDef`, agrees between `G` and `G ＼ L` at every labeling;
+deleting edges keeps the vertex set, so `numParts` agrees too. -/
+theorem deficiency_deleteEdges_eq_of_forall_isLoopAt {G : Graph α β} {n : ℕ} {L : Set β}
+    (hL : ∀ e ∈ L, ∃ v, G.IsLoopAt e v) :
+    (G ＼ L).deficiency n = G.deficiency n := by
+  have hnotcross : ∀ f : α → α, ∀ e ∈ L, e ∉ G.crossingEdges f := by
+    rintro f e he ⟨-, x, y, hlink, hxy⟩
+    obtain ⟨v, hv⟩ := hL e he
+    obtain ⟨hvx, hvy⟩ := hv.eq_of_isLink hlink
     exact hxy (congrArg f (hvx.symm.trans hvy))
-  have hpart : ∀ f : α → α, (G ＼ ({e} : Set β)).partitionDef n f = G.partitionDef n f := by
+  have hpart : ∀ f : α → α, (G ＼ L).partitionDef n f = G.partitionDef n f := by
     intro f
-    have hcross : (G ＼ ({e} : Set β)).crossingEdges f = G.crossingEdges f := by
+    have hcross : (G ＼ L).crossingEdges f = G.crossingEdges f := by
       ext e'
       simp only [crossingEdges, Set.mem_ofPred_eq, edgeSet_deleteEdges, Set.mem_sdiff,
-        Set.mem_singleton_iff, deleteEdges_isLink]
+        deleteEdges_isLink]
       constructor
       · rintro ⟨⟨he'G, -⟩, x, y, ⟨hlink, -⟩, hxy⟩
         exact ⟨he'G, x, y, hlink, hxy⟩
       · rintro ⟨he'G, x, y, hlink, hxy⟩
-        have hne : e' ≠ e := by rintro rfl; exact hnotcross f ⟨he'G, x, y, hlink, hxy⟩
+        have hne : e' ∉ L := fun h => hnotcross f e' h ⟨he'G, x, y, hlink, hxy⟩
         exact ⟨⟨he'G, hne⟩, x, y, ⟨hlink, hne⟩, hxy⟩
     rw [partitionDef, partitionDef, hcross, numParts, numParts, vertexSet_deleteEdges]
   rw [deficiency, deficiency]
@@ -781,6 +782,30 @@ theorem deficiency_le_deficiency_of_le_vertexSet_eq [Finite α] [Finite β]
     linarith [mul_le_mul_of_nonneg_left hle_z hD1]
   -- Step 4: `⨆ f, partitionDef H' n f ≤ H.deficiency n` via `partitionDef_le_deficiency`.
   exact hpd.trans (H.partitionDef_le_deficiency n f)
+
+/-- **Two bodies joined by two edges or more are rigid** (a step of `lem:pencil-d-base-case` and
+`lem:pencil-d-nonsimple-case`): if `V(G) = {x, y}` with `x ≠ y` and two distinct edges `e₁, e₂`
+join `x` and `y`, then `def(G̃) = 0`, for `D = bodyBarDim n ≥ 2`. The restriction to `{e₁, e₂}` is
+a `0`-dof-graph (`isKDof_zero_of_parallel_pair`, `lem:two-vertex-zero-dof`), more edges on the
+same vertices do not raise the deficiency (`deficiency_le_deficiency_of_le_vertexSet_eq`), and a
+deficiency is never negative (`deficiency_nonneg`). -/
+theorem isKDof_zero_of_vertexSet_eq_pair [Finite α] [Finite β] {G : Graph α β} {n : ℕ}
+    (hD : 2 ≤ bodyBarDim n) {x y : α} {e₁ e₂ : β} (hxy : x ≠ y)
+    (hl₁ : G.IsLink e₁ x y) (hl₂ : G.IsLink e₂ x y) (hne : e₁ ≠ e₂) (hVG : V(G) = {x, y}) :
+    G.IsKDof n 0 := by
+  have hVH : V(G ↾ ({e₁, e₂} : Set β)) = {x, y} := by rw [vertexSet_restrict, hVG]
+  have hEH : E(G ↾ ({e₁, e₂} : Set β)) = {e₁, e₂} := by
+    rw [edgeSet_restrict]
+    exact Set.inter_eq_right.mpr
+      (Set.insert_subset_iff.mpr ⟨hl₁.edge_mem, Set.singleton_subset_iff.mpr hl₂.edge_mem⟩)
+  have hH0 : (G ↾ ({e₁, e₂} : Set β)).deficiency n = 0 := isKDof_zero_of_parallel_pair hD hxy
+    ((restrict_isLink ..).mpr ⟨Set.mem_insert _ _, hl₁⟩)
+    ((restrict_isLink ..).mpr ⟨Set.mem_insert_of_mem _ rfl, hl₂⟩) hne hVH hEH
+  have hle := deficiency_le_deficiency_of_le_vertexSet_eq (n := n) (by omega)
+    (restrict_le : G ↾ ({e₁, e₂} : Set β) ≤ G) (by rw [hVH, hVG])
+  have := G.deficiency_nonneg n (hVG ▸ Set.insert_nonempty x {y})
+  rw [IsKDof]
+  omega
 
 /-- **An induced proper rigid subgraph with the most vertices** (a step of `lem:claim-6-6`;
 Katoh–Tanigawa 2011, Claim 6.6, p. 676): if `G` has a proper rigid subgraph, then it has one, `G'`,

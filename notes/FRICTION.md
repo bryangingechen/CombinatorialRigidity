@@ -5838,6 +5838,15 @@ limitations. Worth a once-over so future agents don't re-litigate.
   evaluate.
 - **Status:** idiom (resolved in-proof; one lint cycle).
 
+### [idiom] Two known rescues recurred in `Graph.isKDof_zero_of_vertexSet_eq_pair`
+- **Where it bit:** Phase 45d item 16, `Molecular/Deficiency.lean`.
+- **Friction:** `deficiency_le_deficiency_of_le_vertexSet_eq (by omega) …` left omega the goal
+  `1 ≤ bodyBarDim ?n`, as the lemma's `n` occurs only in its conclusion (TACTICS-QUIRKS § 94; the
+  Phase-39 entry above names this lemma). And `set H := G ↾ {e₁, e₂}` made `omega` see
+  `H.deficiency n` and the unfolded term in the monotonicity bound as two atoms (§ 1).
+- **Fix:** `(n := n)` at the call; the restriction written out, with no `set`.
+- **Status:** idiom (resolved in-proof, one editor cycle each; no new pattern).
+
 ## Archived: Resolved (project-internal)
 
 The body of this section was moved to

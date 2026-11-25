@@ -1,8 +1,9 @@
-% The four cases of the reduction other than a simple two-edge-connected
-% graph, as graphs: (i) two bodies, here joined by two edges; (ii) a loop
-% e at v; (iii) a set V_1 joined to the rest by one edge uv, the side V_2
-% moved by g; (iv) parallel edges e, f between u and w, contracted, a
-% third edge e' between them becoming a loop. Built by figures/build.sh.
+% The reduction, as graphs, without its base case of a simple
+% two-edge-connected graph: (i) two bodies, here joined by two edges;
+% (ii) a loop e at v, added last; (iii) a set V_1 joined to the rest by
+% one edge uv, the side V_2 moved by g; (iv) parallel edges e, f between
+% u and w, contracted with a third edge e' between them, leaving no
+% loop. Built by figures/build.sh.
 \begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
   % (i) two bodies joined by two edges
   \coordinate (u2) at (0.4,0.6);
@@ -22,7 +23,7 @@
   \foreach \q in {v,x,y} \fill (\q) circle (2pt);
   \node at (3.75,0.6) {$e$};
   \node at (5.25,0.95) {$v$};
-  \node at (5.6,-0.9) {(ii) a loop};
+  \node at (5.6,-0.9) {(ii) a loop, last};
   % (iii) a cut edge uv between V_1 and V_2
   \draw[black!55] (1.0,-3.0) ellipse (1.05 and 0.8);
   \draw[black!55] (4.2,-3.0) ellipse (1.05 and 0.8);
@@ -43,14 +44,14 @@
   \draw[->, black!70] (3.7,-4.05) to[bend right=25] (4.7,-4.05);
   \node[black!70] at (4.2,-4.35) {$g$};
   \node at (2.6,-4.9) {(iii) a cut edge};
-  % (iv) parallel edges e, f between u and w, and their contraction
+  % (iv) parallel edges e, f between u and w, contracted with e'; no loop left
   \coordinate (u4) at (6.0,-2.8);
   \coordinate (w4) at (8.0,-2.8);
   \coordinate (x4) at (7.0,-4.2);
   \draw (u4) -- (x4) -- (w4);
   \draw[very thick] (u4) to[bend left=18] (w4);
   \draw[very thick] (u4) to[bend right=18] (w4);
-  \draw (u4) to[bend left=80, looseness=1.6] (w4);
+  \draw[very thick] (u4) to[bend left=80, looseness=1.6] (w4);
   \foreach \q in {u4,w4,x4} \fill (\q) circle (2pt);
   \node at (5.7,-2.8) {$u$};
   \node at (8.3,-2.8) {$w$};
@@ -63,10 +64,8 @@
   \coordinate (x5) at (10.2,-4.2);
   \draw (u5) to[bend left=30] (x5);
   \draw (u5) to[bend right=30] (x5);
-  \draw (u5) .. controls (11.0,-1.6) and (9.4,-1.6) .. (u5);
   \foreach \q in {u5,x5} \fill (\q) circle (2pt);
   \node at (9.8,-2.75) {$u$};
   \node at (10.2,-4.5) {$x$};
-  \node at (10.75,-1.75) {$e'$};
   \node at (8.1,-4.9) {(iv) parallel edges};
 \end{tikzpicture}

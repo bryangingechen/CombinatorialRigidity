@@ -986,4 +986,25 @@ lemma edgeSet_rigidContract (G H : Graph α β) (r : α) :
     E(G.rigidContract H r) = E(G) \ E(H) := by
   simp [rigidContract, edgeSet_deleteEdges]
 
+/-- **Contracting an induced subgraph keeps a graph loopless** (a step of
+`lem:pencil-d-nonsimple-case`): if `G` is loopless and `r ∈ X`, the contraction of `G[X]` to `r`
+is loopless. Its edges are the edges of `G` not in `G[X]`, each with an end outside `X`. That end
+is fixed by `collapseTo r X`, and the other goes to `r ∈ X` or is fixed, so the two stay distinct.
+Contracting a subgraph that leaves out an edge with both ends in it makes that edge a loop
+(`def:rigid-contraction`). -/
+lemma Loopless.rigidContract_induce {G : Graph α β} (hG : G.Loopless) {X : Set α} {r : α}
+    (hr : r ∈ X) : (G.rigidContract (G.induce X) r).Loopless := by
+  rw [loopless_iff_forall_ne_of_adj]
+  rintro x _ ⟨e, he⟩ rfl
+  rw [rigidContract, map_isLink] at he
+  obtain ⟨u, v, huv, hu, hv⟩ := he
+  rw [deleteEdges_isLink] at huv
+  obtain ⟨hl, heX⟩ := huv
+  simp only [vertexSet_induce, collapseTo] at hu hv
+  split_ifs at hu hv with huX hvX hvX
+  · exact heX ((induce_isLink G X e u v).mpr ⟨hl, huX, hvX⟩).edge_mem
+  · exact hvX (by rw [← hv, hu]; exact hr)
+  · exact huX (by rw [← hu, hv]; exact hr)
+  · exact hl.ne (hu.symm.trans hv)
+
 end Graph

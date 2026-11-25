@@ -9,24 +9,26 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.TwoPencil
 public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
 /-!
-# The loop, base, cut-edge and nonsimple cases of the reduction, in every dimension
+# The loops, and the base, cut-edge and nonsimple cases of the reduction, in every dimension
 
-The four cases of the reduction in every dimension (`sec:pencil-reduction`,
+The lemma on loops and three cases of the reduction in every dimension (`sec:pencil-reduction`,
 `blueprint/src/chapter/pencil-reduction.tex`), for pencil realizations at the deficiency rank
 (`HasGradedPencilRealization`) and adjacent-distinct ones (`HasGradedDistinctPencilRealization`):
-at a loop, on at most two bodies, at a cut crossed by at most one edge, and at parallel edges.
-Each hinge they place is the hinge `C_B` of a two-dimensional subspace (`perpExtensor`,
-`Grade/TwoPencil.lean`): at a loop at `v`, of a `B ⊆ Π_v` through `b_v`; on two bodies, two
-independent ones through one normal; at a cut edge, of the span of `b_u` and `g b_v` once the
-second side has been moved by the `g` of `exists_reposition_planes`. The case at parallel edges
-contracts two of them and splices the rows. The theorem is `Grade/Reduction.lean`. They serve
+the loops of a multigraph, given their hinges once its loopless part is realized; on at most two
+bodies; at a cut crossed by at most one edge; and at parallel edges. Each hinge they place is the
+hinge `C_B` of a two-dimensional subspace (`perpExtensor`, `Grade/TwoPencil.lean`): at a loop at
+`v`, of a `B ⊆ Π_v` through `b_v`; on two bodies, two independent ones through one normal; at a
+cut edge, of the span of `b_u` and `g b_v` once the second side has been moved by the `g` of
+`exists_reposition_planes`. The case at parallel edges contracts the subgraph induced on the two
+ends of two of them, which leaves no loop, and splices the rows. The theorem is
+`Grade/Reduction.lean`. They serve
 every `d ≥ 3`, `d = 3` included (grade `2`, read through `hasGradedPencilRealization_two_iff` and
 `hasGradedDistinctPencilRealization_two_iff`, `lem:pencil-d-rank-agrees-three`).
 
 ## Main results
 
 * `hasGradedPencilRealization_of_not_simple`: `lem:pencil-d-nonsimple-case`.
-* `hasGradedPencilRealization_of_isLoopAt`: `lem:pencil-d-loop-case`.
+* `hasGradedPencilRealization_of_forall_isLoopAt`: `lem:pencil-d-loop-case`.
 * `hasGradedPencilRealization_of_ncard_le_two`,
   `hasGradedDistinctPencilRealization_of_ncard_le_two`: `lem:pencil-d-base-case`, both forms.
 * `hasGradedPencilRealization_of_cutEdges`, `hasGradedDistinctPencilRealization_of_cutEdges`:
@@ -43,84 +45,88 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {α β : Type*}
 
-/-! ## The loop case -/
+/-! ## The loops -/
 
-
-/-- **The loop case, in every dimension** (`lem:pencil-d-loop-case`): let `e` be a loop of `G` at
-`v`. If `G ＼ {e}` has a pencil realization at the deficiency rank (`HasGradedPencilRealization`),
-so does `G`. Keep the realization of `G ＼ {e}`, and give `e` the hinge `C_B` of
+/-- **The loops, in every dimension** (`lem:pencil-d-loop-case`): let every edge of `L` be a loop
+of `G`. If `G ＼ L` has a pencil realization at the deficiency rank (`HasGradedPencilRealization`),
+so does `G`. Keep the realization of `G ＼ L`, and give a loop of `L` at `v` the hinge `C_B` of
 `B = span {b_v, c}` for some `c ∈ Π_v` independent of `b_v` (`exists_mem_linearIndependent_pair`):
 nonzero, in the panel of `v` and through `Π_v^⊥` (`perpExtensor_two_pencils`). The rows of a loop
-are zero (`BodyHingeFramework.hingeRow_self`), so the rows span the same space, and deleting a loop
+are zero (`BodyHingeFramework.hingeRow_self`), so the rows span the same space, and deleting loops
 changes neither the bodies nor the deficiency
-(`Graph.deficiency_deleteEdges_singleton_eq_of_isLoopAt`). It holds at every grade `k` and every
-`n`. -/
-theorem hasGradedPencilRealization_of_isLoopAt {k n : ℕ} {G : Graph α β} {e : β}
-    {v : α} (hloop : G.IsLoopAt e v)
-    (hrec : HasGradedPencilRealization K k n (G ＼ ({e} : Set β))) :
+(`Graph.deficiency_deleteEdges_eq_of_forall_isLoopAt`). `Graph.graded_pencil_realization_theorem`
+applies it once, with `L` the set of all loops of `G`, to the realization of the loopless `G ＼ L`
+that the reduction gives. It holds at every grade `k` and every `n`. -/
+theorem hasGradedPencilRealization_of_forall_isLoopAt {k n : ℕ} {G : Graph α β} {L : Set β}
+    (hL : ∀ e ∈ L, ∃ v, G.IsLoopAt e v)
+    (hrec : HasGradedPencilRealization K k n (G ＼ L)) :
     HasGradedPencilRealization K k n G := by
   classical
+  have hdef := Graph.deficiency_deleteEdges_eq_of_forall_isLoopAt (n := n) hL
   obtain ⟨F', normal, plane, hreal', hrank'⟩ := hrec
   obtain ⟨⟨hF'g, hnormal_nz, hF'nz, hF'panel⟩, hdim, hmem, hF'through⟩ := hreal'
-  have hV : V(G ＼ ({e} : Set β)) = V(G) := Graph.vertexSet_deleteEdges _ _
-  have hvG' : v ∈ V(G ＼ ({e} : Set β)) := hV ▸ hloop.left_mem
-  -- The hinge of `e`: `C_B` for a two-dimensional `B` with `b_v ∈ B ≤ Π_v`.
-  obtain ⟨c, hc, hli⟩ := exists_mem_linearIndependent_pair (hnormal_nz v hvG')
-    (by rw [hdim v hvG']; norm_num)
-  have hBle : Submodule.span K {normal v, c} ≤ plane v := by
-    rw [Submodule.span_le, Set.insert_subset_iff, Set.singleton_subset_iff]
-    exact ⟨hmem v hvG', hc⟩
-  obtain ⟨hCne, hCpanel, -, hCthrough, -⟩ := perpExtensor_two_pencils
-    (finrank_span_pair_eq_two hli) (Submodule.subset_span (Set.mem_insert _ _))
-    (Submodule.subset_span (Set.mem_insert _ _)) hBle hBle
-  set C := perpExtensor (Submodule.span K {normal v, c})
+  have hV : V(G ＼ L) = V(G) := Graph.vertexSet_deleteEdges _ _
+  -- At each body `v`, a hinge `C v = C_B` for a two-dimensional `B` with `b_v ∈ B ≤ Π_v`.
+  have hC : ∀ v ∈ V(G), ∃ C : ScrewSpace K k, C ≠ 0 ∧ ExtensorInPanel C (normal v) ∧
+      ExtensorThroughSubspace C (dotPerp (plane v)) := by
+    intro v hv
+    have hvG' : v ∈ V(G ＼ L) := hV ▸ hv
+    obtain ⟨c, hc, hli⟩ := exists_mem_linearIndependent_pair (hnormal_nz v hvG')
+      (by rw [hdim v hvG']; norm_num)
+    have hBle : Submodule.span K {normal v, c} ≤ plane v := by
+      rw [Submodule.span_le, Set.insert_subset_iff, Set.singleton_subset_iff]
+      exact ⟨hmem v hvG', hc⟩
+    obtain ⟨hCne, hCpanel, -, hCthrough, -⟩ := perpExtensor_two_pencils
+      (finrank_span_pair_eq_two hli) (Submodule.subset_span (Set.mem_insert _ _))
+      (Submodule.subset_span (Set.mem_insert _ _)) hBle hBle
+    exact ⟨_, hCne, hCpanel, hCthrough⟩
+  choose! C hCne hCpanel hCthrough using hC
+  -- The body of each loop of `L`.
+  choose w hw using hL
   set F : BodyHingeFramework K k α β :=
-    { graph := G, supportExtensor := Function.update F'.supportExtensor e C } with hFdef
-  have hFe : F.supportExtensor e = C := by simp [hFdef]
-  have hFne : ∀ e', e' ≠ e → F.supportExtensor e' = F'.supportExtensor e' := by
-    intro e' hne; simp [hFdef, Function.update_of_ne hne]
-  have hlink' : ∀ e' u' v', G.IsLink e' u' v' → e' ≠ e → (G ＼ ({e} : Set β)).IsLink e' u' v' :=
-    fun e' u' v' hl h => by rw [Graph.deleteEdges_isLink]; exact ⟨hl, by simpa using h⟩
+    { graph := G, supportExtensor := fun e => if h : e ∈ L then C (w e h)
+        else F'.supportExtensor e } with hFdef
+  have hFL : ∀ e (h : e ∈ L), F.supportExtensor e = C (w e h) := by
+    intro e h; simp [hFdef, h]
+  have hFne : ∀ e, e ∉ L → F.supportExtensor e = F'.supportExtensor e := by
+    intro e h; simp [hFdef, h]
+  have hlink' : ∀ e u v, G.IsLink e u v → e ∉ L → (G ＼ L).IsLink e u v :=
+    fun e u v hl h => by rw [Graph.deleteEdges_isLink]; exact ⟨hl, h⟩
   have hreal : HasPencilPlaneRealization G F normal plane := by
-    refine ⟨⟨rfl, fun v' hv' => hnormal_nz v' (hV ▸ hv'), fun e' => ?_, fun e' u' v' hl => ?_⟩,
-      fun v' hv' => hdim v' (hV ▸ hv'), fun v' hv' => hmem v' (hV ▸ hv'),
-      fun e' u' v' hl => ?_⟩
-    · by_cases h : e' = e
-      · subst h; rw [hFe]; exact hCne
-      · rw [hFne e' h]; exact hF'nz e'
-    · by_cases h : e' = e
-      · subst h
-        obtain ⟨rfl, rfl⟩ := hloop.eq_of_isLink hl
-        rw [hFe]; exact ⟨hCpanel, hCpanel⟩
-      · rw [hFne e' h]; exact hF'panel e' u' v' (hlink' e' u' v' hl h)
-    · by_cases h : e' = e
-      · subst h
-        obtain ⟨rfl, rfl⟩ := hloop.eq_of_isLink hl
-        rw [hFe]; exact ⟨hCthrough, hCthrough⟩
-      · rw [hFne e' h]; exact hF'through e' u' v' (hlink' e' u' v' hl h)
-  -- The rank: the rows of the loop are zero, so the span of the rows is unchanged.
+    refine ⟨⟨rfl, fun v hv => hnormal_nz v (hV ▸ hv), fun e => ?_, fun e u v hl => ?_⟩,
+      fun v hv => hdim v (hV ▸ hv), fun v hv => hmem v (hV ▸ hv), fun e u v hl => ?_⟩
+    · by_cases h : e ∈ L
+      · rw [hFL e h]; exact hCne _ (hw e h).left_mem
+      · rw [hFne e h]; exact hF'nz e
+    · by_cases h : e ∈ L
+      · obtain ⟨rfl, rfl⟩ := (hw e h).eq_of_isLink hl
+        rw [hFL e h]; exact ⟨hCpanel _ (hw e h).left_mem, hCpanel _ (hw e h).left_mem⟩
+      · rw [hFne e h]; exact hF'panel e u v (hlink' e u v hl h)
+    · by_cases h : e ∈ L
+      · obtain ⟨rfl, rfl⟩ := (hw e h).eq_of_isLink hl
+        rw [hFL e h]; exact ⟨hCthrough _ (hw e h).left_mem, hCthrough _ (hw e h).left_mem⟩
+      · rw [hFne e h]; exact hF'through e u v (hlink' e u v hl h)
+  -- The rank: the rows of a loop are zero, so the span of the rows is unchanged.
   have hspan_eq : Submodule.span K F.rigidityRows = Submodule.span K F'.rigidityRows := by
     apply le_antisymm
     · rw [Submodule.span_le]
-      rintro φ ⟨e'', u', v', hlink, r, hr, rfl⟩
-      by_cases h : e'' = e
-      · subst h
-        obtain ⟨hvu, hvv⟩ := hloop.eq_of_isLink hlink
+      rintro φ ⟨e, u, v, hlink, r, hr, rfl⟩
+      by_cases h : e ∈ L
+      · obtain ⟨hvu, hvv⟩ := (hw e h).eq_of_isLink hlink
         rw [← hvu, ← hvv, BodyHingeFramework.hingeRow_self]
         exact Submodule.zero_mem _
-      · have hr' : r ∈ F'.hingeRowBlock e'' := by
-          rwa [BodyHingeFramework.hingeRowBlock, ← hFne e'' h]
-        exact Submodule.subset_span ⟨e'', u', v', hF'g ▸ hlink' e'' u' v' hlink h, r, hr', rfl⟩
+      · have hr' : r ∈ F'.hingeRowBlock e := by
+          rwa [BodyHingeFramework.hingeRowBlock, ← hFne e h]
+        exact Submodule.subset_span ⟨e, u, v, hF'g ▸ hlink' e u v hlink h, r, hr', rfl⟩
     · rw [Submodule.span_le]
-      rintro φ ⟨e'', u', v', hlink, r, hr, rfl⟩
-      have hlinkG'' : (G ＼ ({e} : Set β)).IsLink e'' u' v' := hF'g ▸ hlink
-      rw [Graph.deleteEdges_isLink] at hlinkG''
-      have hne : e'' ≠ e := by simpa using hlinkG''.2
-      have hr' : r ∈ F.hingeRowBlock e'' := by
-        rwa [BodyHingeFramework.hingeRowBlock, hFne e'' hne]
-      exact Submodule.subset_span ⟨e'', u', v', hlinkG''.1, r, hr', rfl⟩
+      rintro φ ⟨e, u, v, hlink, r, hr, rfl⟩
+      have hlinkGL : (G ＼ L).IsLink e u v := hF'g ▸ hlink
+      rw [Graph.deleteEdges_isLink] at hlinkGL
+      have hr' : r ∈ F.hingeRowBlock e := by
+        rwa [BodyHingeFramework.hingeRowBlock, hFne e hlinkGL.2]
+      exact Submodule.subset_span ⟨e, u, v, hlinkGL.1, r, hr', rfl⟩
   refine ⟨F, normal, plane, hreal, ?_⟩
-  rw [hspan_eq, hrank', hV, Graph.deficiency_deleteEdges_singleton_eq_of_isLoopAt hloop]
+  rw [hspan_eq, hrank', hV, hdef]
 
 /-! ## The base case -/
 
@@ -172,8 +178,8 @@ of two different planes through `b` in `Π` (`exists_two_planes_of_mem`), which 
 `linearIndependent_perpExtensor_pair`). With no edge, the rank and the target are `0`
 (`Graph.deficiency_of_edgeSet_empty`). With one edge, which gets `C₁`, the rank is `D − 1`
 (`finrank_span_rigidityRows_of_single_edge`). With two edges or more, one gets `C₁` and the others
-`C₂`: the deficiency is `0`, as that of two of the edges is (`Graph.isKDof_zero_of_parallel_pair`)
-and adding edges on the same bodies does not raise it, and the two bodies are rigid
+`C₂`: the deficiency is `0`, as that of two of the edges is and adding edges on the same bodies
+does not raise it (`Graph.isKDof_zero_of_vertexSet_eq_pair`), and the two bodies are rigid
 (`BodyHingeFramework.theorem_55_base`, `lem:theorem-55-base`), so the rank is `D`. It holds at every
 `m`, that is in every dimension `d ≥ 2`. -/
 theorem hasGradedPencilRealization_of_ncard_le_two [Finite α] [Finite β] {m : ℕ}
@@ -232,25 +238,10 @@ theorem hasGradedPencilRealization_of_ncard_le_two [Finite α] [Finite β] {m : 
     have hFf : F.supportExtensor f = C₂ := by simp [F, hfe]
     have hl_e := hlinks e he
     have hl_f := hlinks f hf
-    have hdef0 : G.deficiency (m + 2) = 0 := by
-      set H := G ↾ ({e, f} : Set β) with hH_def
-      have hHl_e : H.IsLink e x y := by
-        rw [hH_def, Graph.restrict_isLink]; exact ⟨Set.mem_insert e _, hl_e⟩
-      have hHl_f : H.IsLink f x y := by
-        rw [hH_def, Graph.restrict_isLink]; exact ⟨Set.mem_insert_of_mem _ rfl, hl_f⟩
-      have hVH : V(H) = {x, y} := by rw [hH_def, Graph.vertexSet_restrict, hVG]
-      have hEH : E(H) = {e, f} := by
-        rw [hH_def, Graph.edgeSet_restrict]
-        exact Set.inter_eq_right.mpr
-          (Set.insert_subset_iff.mpr ⟨he, Set.singleton_subset_iff.mpr hf⟩)
-      have hD := Graph.three_le_bodyBarDim_of_two_le (n := m + 2) (by omega)
-      have hH0 : H.IsKDof (m + 2) 0 :=
-        Graph.isKDof_zero_of_parallel_pair (by omega) hxy hHl_e hHl_f hfe.symm hVH hEH
-      have hdle := Graph.deficiency_le_deficiency_of_le_vertexSet_eq (n := m + 2) (by omega)
-        (Graph.restrict_le : H ≤ G) (by rw [hVH, hVG])
-      have := G.deficiency_nonneg (m + 2) hne
-      have h0 : (G ↾ ({e, f} : Set β)).deficiency (m + 2) = 0 := hH0.deficiency_eq
-      omega
+    have hdef0 : G.deficiency (m + 2) = 0 :=
+      Graph.isKDof_zero_of_vertexSet_eq_pair (by
+        have := Graph.three_le_bodyBarDim_of_two_le (n := m + 2) (by omega); omega)
+        hxy hl_e hl_f hfe.symm hVG
     have hgen : LinearIndependent K ![F.supportExtensor e, F.supportExtensor f] := by
       rw [hFe, hFf]; exact hli
     have hrigV : F.IsInfinitesimallyRigidOn F.graph.vertexSet := by
@@ -558,22 +549,24 @@ theorem hasGradedDistinctPencilRealization_of_cutEdges [Finite α] [Finite β] {
 
 /-- **A multigraph with parallel edges, in every dimension** (`lem:pencil-d-nonsimple-case`; cf.
 Katoh and Tanigawa 2011, Lemma 6.2, p. 673): let `G` be a loopless multigraph on at least three
-bodies that is not simple. If every multigraph with a body and fewer bodies than `G` has a pencil
-realization at the deficiency rank (`HasGradedPencilRealization`), so does `G`. Two edges `e ≠ f`
-join two bodies `a ≠ b`; the subgraph `H'` on `{a, b}` with `e` and `f` is a proper rigid subgraph
-(`Graph.isKDof_zero_of_parallel_pair`), and its contraction `G.rigidContract H' a` has one body
-fewer and the deficiency of `G` (`Graph.rigidContract_deficiency_eq`), so it has a realization.
-Give `b` the normal and subspace of `a` there (`Graph.collapseTo`), `e` and `f` the independent
-hinges `C_{B₁}` and `C_{B₂}` of two planes through that normal (`exists_two_planes_of_mem`,
-`perpExtensor_two_pencils`, `linearIndependent_perpExtensor_pair`), and every other edge its
-hinge in the contraction's realization. The rank is at least `D` (the rows of `e` and `f`, rigid
-on `{a, b}` by `BodyHingeFramework.theorem_55_base`) plus that of the contraction, by the splice
+bodies that is not simple. If every loopless multigraph with a body and fewer bodies than `G` has a
+pencil realization at the deficiency rank (`HasGradedPencilRealization`), so does `G`. Two edges
+`e ≠ f` join two bodies `a ≠ b`; the subgraph `H' = G[{a, b}]`, with every edge joining `a` and
+`b`, is a proper rigid subgraph (`Graph.isKDof_zero_of_vertexSet_eq_pair`), and its contraction
+`G.rigidContract H' a` is loopless (`Graph.Loopless.rigidContract_induce`), has one body fewer and
+the deficiency of `G` (`Graph.rigidContract_deficiency_eq`), so it has a realization. Give `b` the
+normal and subspace of `a` there (`Graph.collapseTo`), `e` and every other edge of `H'` the
+independent hinges `C_{B₁}` and `C_{B₂}` of two planes through that normal
+(`exists_two_planes_of_mem`, `perpExtensor_two_pencils`, `linearIndependent_perpExtensor_pair`),
+and every edge not in `H'` its hinge in the contraction's realization. The rank is at least `D`
+(the rows of `H'`, rigid on `{a, b}` by `BodyHingeFramework.theorem_55_base` at `e` and `f`) plus
+that of the contraction, by the splice
 (`BodyHingeFramework.le_finrank_span_rigidityRows_of_splice`), and at most the deficiency rank
 (`BodyHingeFramework.finrank_span_rigidityRows_add_deficiency_le`), which `D` plus the
 contraction's rank is. It holds at every `m`. -/
 theorem hasGradedPencilRealization_of_not_simple [Finite α] [Finite β] {m : ℕ}
     (G : Graph α β) (hloop : G.Loopless) (hV : 3 ≤ V(G).ncard) (hs : ¬ G.Simple)
-    (hIH : ∀ G' : Graph α β, V(G').Nonempty → V(G').ncard < V(G).ncard →
+    (hIH : ∀ G' : Graph α β, G'.Loopless → V(G').Nonempty → V(G').ncard < V(G).ncard →
       HasGradedPencilRealization K (m + 1) (m + 2) G') :
     HasGradedPencilRealization K (m + 1) (m + 2) G := by
   classical
@@ -591,52 +584,31 @@ theorem hasGradedPencilRealization_of_not_simple [Finite α] [Finite β] {m : �
       obtain ⟨e, f, x, y, hlex, hlfy, hef⟩ := hnotAll
       exact ⟨e, f, x, y, hlex, hlfy, hef⟩
   have hab : a ≠ b := hle.ne
-  -- the subgraph `H'` on `{a, b}` with the edges `e_edge` and `f_edge`
-  set H' : Graph α β := G.induce {a, b} ↾ {e_edge, f_edge} with hH'_def
-  have hVH' : V(H') = {a, b} := by
-    simp only [hH'_def, Graph.vertexSet_restrict, Graph.vertexSet_induce]
-  have hH'a : a ∈ V(H') := by rw [hVH']; exact Set.mem_insert a _
-  have hH'b : b ∈ V(H') := by rw [hVH']; simp
-  have hH'le : H'.IsLink e_edge a b := by
-    simp only [hH'_def, Graph.restrict_isLink, Graph.induce_isLink]
-    exact ⟨Set.mem_insert _ _, hle, Set.mem_insert a _, by simp⟩
-  have hH'lf : H'.IsLink f_edge a b := by
-    simp only [hH'_def, Graph.restrict_isLink, Graph.induce_isLink]
-    exact ⟨by simp, hlf, Set.mem_insert a _, by simp⟩
-  have he_in_ind : e_edge ∈ E(G.induce {a, b}) :=
-    ((Graph.induce_isLink G {a, b} e_edge a b).mpr
-      ⟨hle, Set.mem_insert a _, by simp⟩).edge_mem
-  have hf_in_ind : f_edge ∈ E(G.induce {a, b}) :=
-    ((Graph.induce_isLink G {a, b} f_edge a b).mpr
-      ⟨hlf, Set.mem_insert a _, by simp⟩).edge_mem
-  have hEH' : E(H') = {e_edge, f_edge} := by
-    rw [hH'_def, Graph.edgeSet_restrict]
-    ext e; simp only [Set.mem_inter_iff, Set.mem_insert_iff, Set.mem_singleton_iff]
-    constructor
-    · intro ⟨_, he⟩; exact he
-    · rintro (rfl | rfl)
-      · exact ⟨he_in_ind, Or.inl rfl⟩
-      · exact ⟨hf_in_ind, Or.inr rfl⟩
-  have hH'leG : H' ≤ G := by
-    refine ⟨?_, ?_⟩
-    · rw [hVH']; intro v hv; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hv
-      rcases hv with rfl | rfl
-      · exact hle.left_mem
-      · exact hle.right_mem
-    · intro e u v hlink
-      have hrl := (Graph.restrict_isLink _ _ e u v).mp (hH'_def ▸ hlink)
-      exact ((Graph.induce_isLink G {a, b} e u v).mp hrl.2).1
+  -- the subgraph `H'` induced on `{a, b}`, with every edge joining `a` and `b`
+  set H' : Graph α β := G.induce {a, b} with hH'_def
+  have hVH' : V(H') = {a, b} := rfl
+  have hH'a : a ∈ V(H') := Set.mem_insert a _
+  have hH'b : b ∈ V(H') := Set.mem_insert_of_mem a rfl
+  have hHsub : V(H') ⊆ V(G) :=
+    Set.insert_subset_iff.mpr ⟨hle.left_mem, Set.singleton_subset_iff.mpr hle.right_mem⟩
+  have hH'leG : H' ≤ G := Graph.induce_le hHsub
+  have hH'le : H'.IsLink e_edge a b := (Graph.induce_isLink G _ _ a b).mpr ⟨hle, hH'a, hH'b⟩
+  have hH'lf : H'.IsLink f_edge a b := (Graph.induce_isLink G _ _ a b).mpr ⟨hlf, hH'a, hH'b⟩
+  -- the ends of an edge of `H'` lie in `{a, b}`
+  have hends : ∀ e u v, G.IsLink e u v → e ∈ E(H') → u ∈ V(H') ∧ v ∈ V(H') := by
+    intro e u v hl he
+    obtain ⟨x, y, hxy⟩ := H'.exists_isLink_of_mem_edgeSet he
+    exact ⟨mem_of_induce_isLink_left hl hxy, mem_of_induce_isLink_right hl hxy⟩
   -- `H'` is a proper rigid subgraph
   have hVH'ncard : V(H').ncard = 2 := by rw [hVH', Set.ncard_pair hab]
   have hH'rigid : H'.IsKDof (m + 2) 0 :=
-    Graph.isKDof_zero_of_parallel_pair hD hab hH'le hH'lf hef hVH' hEH'
-  have hHsub : V(H') ⊆ V(G) := hH'leG.vertexSet_mono
+    Graph.isKDof_zero_of_vertexSet_eq_pair hD hab hH'le hH'lf hef hVH'
   have hH'proper : H'.IsProperRigidSubgraph G (m + 2) := by
     refine ⟨⟨hH'leG, hH'rigid⟩, by rw [hVH'ncard], ?_⟩
     refine ⟨hHsub, fun hrev => ?_⟩
     have : V(G).ncard ≤ V(H').ncard := Set.ncard_le_ncard hrev (Set.toFinite _)
     rw [hVH'ncard] at this; omega
-  -- the hypothesis at the contraction, which has the deficiency of `G`
+  -- the hypothesis at the contraction, which is loopless and has the deficiency of `G`
   have hKlt : V(G.rigidContract H' a).ncard < V(G).ncard :=
     Graph.rigidContract_vertexSet_ncard_lt hHsub (by rw [hVH'ncard])
   have hKne : V(G.rigidContract H' a).Nonempty := by
@@ -646,7 +618,7 @@ theorem hasGradedPencilRealization_of_not_simple [Finite α] [Finite β] {m : �
     Graph.rigidContract_deficiency_eq hH'proper hH'a
   obtain ⟨Fc, Fc_normal, Fc_plane,
       ⟨⟨hFcg, hFcnz, hFcSnz, hFclink⟩, hFcdim, hFcmem, hFcthru⟩, hFcrank⟩ :=
-    hIH (G.rigidContract H' a) hKne hKlt
+    hIH (G.rigidContract H' a) (hloop.rigidContract_induce hH'a) hKne hKlt
   have hKcard : V(G.rigidContract H' a).ncard = V(G).ncard - 1 := by
     rw [Graph.rigidContract_vertexSet_ncard hH'a hHsub, hVH'ncard]; omega
   -- the normals and subspaces of the contraction's realization
@@ -655,10 +627,10 @@ theorem hasGradedPencilRealization_of_not_simple [Finite α] [Finite β] {m : �
     fun v => Fc_plane (Graph.collapseTo a V(H') v)
   have hmemK : ∀ v ∈ V(G), Graph.collapseTo a V(H') v ∈ V(G.rigidContract H' a) := by
     intro v hv; simp only [Graph.vertexSet_rigidContract]; exact ⟨v, hv, rfl⟩
-  have hn_b_eq : normal b = normal a := by
-    simp only [normal, Graph.collapseTo, hH'b, hH'a, ↓reduceIte]
-  have hp_b_eq : plane b = plane a := by
-    simp only [plane, Graph.collapseTo, hH'b, hH'a, ↓reduceIte]
+  have hn_eq : ∀ v ∈ V(H'), normal v = normal a := by
+    intro v hv; simp only [normal, Graph.collapseTo, hv, hH'a, ↓reduceIte]
+  have hp_eq : ∀ v ∈ V(H'), plane v = plane a := by
+    intro v hv; simp only [plane, Graph.collapseTo, hv, hH'a, ↓reduceIte]
   -- two independent hinges `C_{B₁}`, `C_{B₂}` in the panel of `a`, through `Π_a^⊥`
   have haG : a ∈ V(G) := hle.left_mem
   obtain ⟨B₁, B₂, hB₁, hB₂, hb₁, hb₂, hB₁P, hB₂P, hB₁₂⟩ :=
@@ -671,43 +643,39 @@ theorem hasGradedPencilRealization_of_not_simple [Finite α] [Finite β] {m : �
   set Cf := perpExtensor (k := m + 1) B₂
   -- the frameworks `F` on `G` and `FH` on `H'`
   set extF : β → ScrewSpace K (m + 1) := fun e =>
-    if e = e_edge then Ce else if e = f_edge then Cf else Fc.supportExtensor e
+    if e = e_edge then Ce else if e ∈ E(H') then Cf else Fc.supportExtensor e
   set F : BodyHingeFramework K (m + 1) α β := { graph := G, supportExtensor := extF }
   set FH : BodyHingeFramework K (m + 1) α β := { graph := H', supportExtensor := extF }
   have hFg : F.graph = G := rfl
   have hFHg : FH.graph = H' := rfl
   have hFe : extF e_edge = Ce := by simp [extF]
-  have hFf : extF f_edge = Cf := by simp [extF, hef.symm]
-  have hextF_surv : ∀ e' : β, e' ≠ e_edge → e' ≠ f_edge → extF e' = Fc.supportExtensor e' := by
-    intro e' hne1 hne2; simp [extF, hne1, hne2]
+  have hFf : extF f_edge = Cf := by simp [extF, hef.symm, hH'lf.edge_mem]
+  have hextF_surv : ∀ e' : β, e' ∉ E(H') → extF e' = Fc.supportExtensor e' := by
+    intro e' he'
+    have hne : e' ≠ e_edge := fun h => he' (h ▸ hH'le.edge_mem)
+    simp [extF, hne, he']
   have hextF_ne : ∀ e, extF e ≠ 0 := by
     intro e; simp only [extF]; split_ifs
     · exact hCe_ne
     · exact hCf_ne
     · exact hFcSnz e
-  have hclink : ∀ e u v, G.IsLink e u v → e ≠ e_edge → e ≠ f_edge →
+  have hclink : ∀ e u v, G.IsLink e u v → e ∉ E(H') →
       (G.rigidContract H' a).IsLink e (Graph.collapseTo a V(H') u)
         (Graph.collapseTo a V(H') v) := by
-    intro e u v hl h1 h2
+    intro e u v hl he
     rw [Graph.rigidContract, Graph.map_isLink]
-    refine ⟨u, v, ?_, rfl, rfl⟩
-    rw [Graph.deleteEdges_isLink]
-    refine ⟨hl, ?_⟩
-    rw [hEH']; simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or]; exact ⟨h1, h2⟩
+    exact ⟨u, v, (Graph.deleteEdges_isLink ..).mpr ⟨hl, he⟩, rfl, rfl⟩
   -- the rows of `FH` have rank `D` (`theorem_55_base`)
   have hFH_li : LinearIndependent K ![FH.supportExtensor e_edge, FH.supportExtensor f_edge] := by
     simp only [FH]
     rw [hFe, hFf]; exact hCEF_li
   have hFHne : FH.graph.vertexSet.Nonempty := by
-    rw [hFHg, hVH']; exact ⟨a, Set.mem_insert a _⟩
+    rw [hFHg]; exact ⟨a, hH'a⟩
   have hFH_rig : FH.IsInfinitesimallyRigidOn {a, b} :=
     FH.theorem_55_base hFH_li (hFHg ▸ hH'le) (hFHg ▸ hH'lf)
-  have hFH_rigV : FH.IsInfinitesimallyRigidOn FH.graph.vertexSet := by
-    rw [hFHg, hVH']; exact hFH_rig
   have hFH_finrank_nat : Module.finrank K (Submodule.span K FH.rigidityRows)
       = screwDim (m + 1) * (V(H').ncard - 1) :=
-    (FH.isInfinitesimallyRigidOn_vertexSet_iff_finrank_span_rigidityRows hFHne).mp
-      (hFHg ▸ hFH_rigV)
+    (FH.isInfinitesimallyRigidOn_vertexSet_iff_finrank_span_rigidityRows hFHne).mp hFH_rig
   have hFH_finrank :
       (Module.finrank K (Submodule.span K FH.rigidityRows) : ℤ) = screwDim (m + 1) := by
     rw [hFH_finrank_nat, hVH'ncard]; push_cast; ring
@@ -747,18 +715,14 @@ theorem hasGradedPencilRealization_of_not_simple [Finite α] [Finite β] {m : �
     obtain ⟨u, v, hGdel, rfl, rfl⟩ := hlink'
     rw [Graph.deleteEdges_isLink] at hGdel
     obtain ⟨hGlink, hnotEH'⟩ := hGdel
-    rw [hEH'] at hnotEH'
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at hnotEH'
-    obtain ⟨hne1, hne2⟩ := hnotEH'
-    have hextEq : extF e' = Fc.supportExtensor e' := hextF_surv e' hne1 hne2
+    have hextEq : extF e' = Fc.supportExtensor e' := hextF_surv e' hnotEH'
     have hr'F : r' ∈ (F : BodyHingeFramework K (m + 1) α β).hingeRowBlock e' := by
       simpa [BodyHingeFramework.hingeRowBlock, F, hextEq] using hr'
-    have ha_t : a ∈ t := hH'a
     have hrow_eq : Dmap (BodyHingeFramework.hingeRow (Graph.collapseTo a t u)
           (Graph.collapseTo a t v) r') =
         Dmap (BodyHingeFramework.hingeRow u v r') := by
       simp only [Dmap, LinearMap.dualMap_apply']
-      exact hingeRow_collapseTo_comp_extProj_eq ha_t u v r'
+      exact hingeRow_collapseTo_comp_extProj_eq hH'a u v r'
     have hrowF : BodyHingeFramework.hingeRow u v r' ∈ F.rigidityRows := by
       simp only [BodyHingeFramework.rigidityRows, Set.mem_ofPred_eq]
       exact ⟨e', u, v, hFg ▸ hGlink, r', hr'F, rfl⟩
@@ -787,32 +751,25 @@ theorem hasGradedPencilRealization_of_not_simple [Finite α] [Finite β] {m : �
     rw [hFH_finrank, hFcfinrank] at hbrickZ
     rw [hVcard] at hB2' ⊢
     linarith
-  -- each hinge in the panels of its ends and through their subspaces' orthogonals
+  -- each hinge in the panels of its ends and through their subspaces' orthogonals: an edge of
+  -- `H'` has both ends in `{a, b}`, which have the normal and the subspace of `a`
   refine ⟨F, normal, plane, ⟨⟨rfl, fun v hv => hFcnz _ (hmemK v hv), hextF_ne, ?_⟩,
     fun v hv => hFcdim _ (hmemK v hv), fun v hv => hFcmem _ (hmemK v hv), ?_⟩, hrank_eq⟩
   · intro e u v hl
     simp only [F, extF]
     split_ifs with h1 h2
-    · subst h1
-      rcases hl.eq_and_eq_or_eq_and_eq hle with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-      · exact ⟨hCe_in, hn_b_eq ▸ hCe_in⟩
-      · exact ⟨hn_b_eq ▸ hCe_in, hCe_in⟩
-    · subst h2
-      rcases hl.eq_and_eq_or_eq_and_eq hlf with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-      · exact ⟨hCf_in, hn_b_eq ▸ hCf_in⟩
-      · exact ⟨hn_b_eq ▸ hCf_in, hCf_in⟩
-    · exact hFclink e _ _ (hclink e u v hl h1 h2)
+    · obtain ⟨hu, hv⟩ := hends e u v hl (h1 ▸ hH'le.edge_mem)
+      rw [hn_eq u hu, hn_eq v hv]; exact ⟨hCe_in, hCe_in⟩
+    · obtain ⟨hu, hv⟩ := hends e u v hl h2
+      rw [hn_eq u hu, hn_eq v hv]; exact ⟨hCf_in, hCf_in⟩
+    · exact hFclink e _ _ (hclink e u v hl h2)
   · intro e u v hl
     simp only [F, extF]
     split_ifs with h1 h2
-    · subst h1
-      rcases hl.eq_and_eq_or_eq_and_eq hle with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-      · exact ⟨hCe_thru, hp_b_eq ▸ hCe_thru⟩
-      · exact ⟨hp_b_eq ▸ hCe_thru, hCe_thru⟩
-    · subst h2
-      rcases hl.eq_and_eq_or_eq_and_eq hlf with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-      · exact ⟨hCf_thru, hp_b_eq ▸ hCf_thru⟩
-      · exact ⟨hp_b_eq ▸ hCf_thru, hCf_thru⟩
-    · exact hFcthru e _ _ (hclink e u v hl h1 h2)
+    · obtain ⟨hu, hv⟩ := hends e u v hl (h1 ▸ hH'le.edge_mem)
+      rw [hp_eq u hu, hp_eq v hv]; exact ⟨hCe_thru, hCe_thru⟩
+    · obtain ⟨hu, hv⟩ := hends e u v hl h2
+      rw [hp_eq u hu, hp_eq v hv]; exact ⟨hCf_thru, hCf_thru⟩
+    · exact hFcthru e _ _ (hclink e u v hl h2)
 
 end CombinatorialRigidity.Molecular
