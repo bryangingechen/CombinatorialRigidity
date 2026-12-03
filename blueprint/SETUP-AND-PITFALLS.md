@@ -111,11 +111,12 @@ pip install -r requirements.txt          # plastex, leanblueprint, invoke
   becomes `<li class="labelled"><span class="item-label">…</span>`, and
   `extra_styles.css` drops the list number and puts the label where it
   stood. An unlabelled item renders as before. So a list may skip
-  numbers or be lettered by hand, and the prose may cite `(a)`. What
-  still fails: a label is set where the number was, so a label wider
-  than about two characters spills into the text (the style gives it
-  one `min-width`); nothing checks that the prose cites the label the
-  list prints. Older workarounds (`meet.tex`'s part~(1), `intro.tex`'s
+  numbers or be lettered by hand, and the prose may cite `(a)`. The label is
+  taken out of the flow and set just left of the text column, as a
+  native marker is, so the paragraph is the item's first line and a
+  wide label grows leftwards. What still fails: nothing checks that the
+  prose cites the label the list prints. The layout was derived from
+  the CSS rules and not seen in a browser, by either agent. Older workarounds (`meet.tex`'s part~(1), `intro.tex`'s
   per-phase items, `pencil.tex`'s road map) stay as they are.
 - **`\lean{Name1, Name2}` with multiple names** is fine for the
   HTML build (each links separately) but produces only one link

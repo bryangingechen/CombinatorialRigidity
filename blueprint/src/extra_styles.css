@@ -46,7 +46,12 @@ body::before {
 }
 
 /* A hand-labelled \item[...] (blueprint/src/templates/Lists.jinja2s, via
-   plastex.cfg extra-templates): the label sits where the list number
-   would, and the browser's own number is dropped. Web only. */
-ol.enumerate > li.labelled, ul.itemize > li.labelled { list-style: none; }
-li.labelled > span.item-label { margin-left: -2.2rem; display: inline-block; min-width: 2.2rem; }
+   plastex.cfg extra-templates): the label leaves the flow and sits just
+   left of the text column, as a native marker does, so the paragraph is
+   the item's first line and a wide label grows leftwards. The paragraph's
+   top margin moves to the item. Web only. */
+ol.enumerate > li.labelled, ul.itemize > li.labelled {
+  list-style: none; position: relative; margin-top: .28rem; }
+li.labelled > span.item-label {
+  position: absolute; top: 0; right: 100%; margin-right: .5rem; white-space: nowrap; }
+li.labelled > span.item-label + p { margin-top: 0; }

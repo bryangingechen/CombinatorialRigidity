@@ -208,7 +208,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
 - [x] **18. Lettered lists on the web** (the PI, 2026-12-02; landed 2026-12-03, one commit).
   `blueprint/src/templates/Lists.jinja2s`, named by `extra-templates=templates` in `plastex.cfg`,
   prints a labelled item's label for `enumerate` and `itemize`; all 24 show as written, the prose
-  is untouched, unlabelled lists render as before. No `lint.sh` check: no form is left to forbid
+  is untouched, unlabelled lists render as before (layout not seen). No `lint.sh` check: no form is left to forbid
   (`blueprint/SETUP-AND-PITFALLS.md` *Pitfalls*; the `[blueprint]` entry is resolved).
 - [ ] **19. A lemma for the incidence at a link** (the coordinator's, 2026-11-24; queued
   2026-12-02 at the PI's word, *Decisions*). About ten calls in `Pencil/Motive.lean` build a
@@ -234,6 +234,10 @@ One commit each unless the item says otherwise. Sections are named by their labe
 ## Blockers / open questions
 
 No blocker. The first stop is passed. Put to the PI on 2026-12-02 and not answered:
+
+- **The labelled lists' layout on the web has not been seen by anyone** (no browser renders on
+  the agents' machine; item 18's CSS is by the rules). The PI's eye at the next stop (item 21), on
+  `thm:pencil-realization-theorem`.
 
 - **Three points the sign-off did not speak to.** The coordinator reads them as settled as the
   text has them; that reading is the coordinator's, not the PI's words. The exemplar's length,
