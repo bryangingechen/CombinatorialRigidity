@@ -14,7 +14,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Realization
 
 The three lemmas of linear algebra that the cases of the reduction in every dimension use
 (`sec:pencil-reduction`, `blueprint/src/chapter/pencil-reduction.tex`; the first is stated in
-`sec:pencil-d-realization`, `blueprint/src/chapter/pencil-d.tex`), at grade `k`, in
+`sec:pencil-extension`, `blueprint/src/chapter/pencil-realizations.tex`), at grade `k`, in
 `K^(k+2)`. In the polar form of a pencil realization (`HasPencilPlaneRealization`), a
 hinge at a link `uv` that lies in the panels of `u` and `v` and passes through the orthogonals of
 their three-dimensional subspaces `Π_u`, `Π_v` is the hinge `C_B` of a two-dimensional subspace

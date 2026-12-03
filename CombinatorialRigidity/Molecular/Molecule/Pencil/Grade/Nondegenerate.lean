@@ -10,7 +10,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Embedding
 /-!
 # Nondegenerate pencil realizations in every dimension
 
-`def:pencil-d-nondegenerate`, `lem:pencil-d-nondegenerate-three` and
+`def:pencil-d-nondegenerate` and `lem:pencil-d-nondegenerate-three`
+(`blueprint/src/chapter/pencil-realizations.tex`, `sec:pencil-nondegenerate`), and
 `lem:pencil-d-nondegenerate-maps` (`blueprint/src/chapter/pencil-d.tex`,
 `sec:pencil-d-nondegenerate`). A pencil realization in grade `k` (dimension `d = k + 1`) is
 *nondegenerate* (`IsNondegPencilPlaneRealization`) when its normals and subspaces satisfy

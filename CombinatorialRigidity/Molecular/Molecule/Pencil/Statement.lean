@@ -12,14 +12,16 @@ public import CombinatorialRigidity.Molecular.Molecule.Duality
 /-!
 # Pencil realizations
 
-The definitions of `sec:pencil`, and the results of its subsections on the polarity, cycles and the
-extension step. A pencil realization is a hinge-coplanar panel realization with a point in the panel
+The definitions of `sec:pencil-realization` in the form with points, and the results of its
+subsections on the polarity, cycles and the hinge in two pencils. A pencil realization is a
+hinge-coplanar panel realization with a point in the panel
 of each body, through which every hinge at the body passes, so that the hinges at a body form a
 pencil of lines through a point in a plane.
 
-The file defines a screw element through a point (`sec:pencil-through-point`), pencil realizations
-(`sec:pencil-realization`), those at the deficiency rank (in the same section) and those whose
-adjacent points are distinct (`sec:pencil-nondegenerate`). It proves that the polarity
+The file defines a screw element through a point (`def:extensor-through-flat`), pencil realizations
+with points (`sec:pencil-d-realization`), those at the deficiency rank and those whose adjacent
+points are distinct (the subsection of `sec:pencil-realization` on the deficiency rank). It proves
+that the polarity
 `screwComplementIso` exchanges lying in a panel with passing through a point, and so takes a pencil
 realization to one with the normals and the points exchanged (`sec:pencil-duality`); that two
 hinges in one panel pass through a common point of it, so that the cycles on three and four bodies
@@ -29,11 +31,11 @@ other (`sec:pencil-extension`).
 
 ## Main definitions
 
-* `ExtensorThroughPoint`: a screw element passes through a point (`def:extensor-through-point`).
+* `ExtensorThroughPoint`: a screw element passes through a point (`def:extensor-through-flat`).
 * `HasPencilPanelRealization`: a pencil realization (`def:pencil-panel-realization`).
 * `HasPencilRealization` and `HasDistinctPencilRealization`: a pencil realization at the deficiency
   rank, and one whose points at the two ends of every link are independent
-  (`def:pencil-rank-hypothesis`, `def:pencil-distinct-realization`).
+  (`def:pencil-d-rank-hypothesis`, in its form with points, and `def:pencil-distinct-realization`).
 
 ## Main results
 
@@ -42,15 +44,15 @@ other (`sec:pencil-extension`).
 * `extensorInPanel_screwComplementIso_of_extensorThroughPoint` and
   `extensorThroughPoint_screwComplementIso_of_extensorInPanel`: the polarity sends a screw element
   through `q` into the panel with normal `q`, and one in that panel through `q`
-  (`lem:pencil-transport-through-to-in`, `lem:pencil-transport-in-to-through`).
+  (the two halves of the proof of `lem:pencil-self-dual`).
 * `hasPencilPanelRealization_mapExtensor_screwComplementIso`: the self-duality of pencil
   realizations (`lem:pencil-self-dual`).
 * `exists_concurrency_point_of_extensorInPanel_pair`: two nonzero hinges in one panel pass through a
-  common point of it (`lem:coplanar-hinges-concurrent`).
+  common point of it (a step of `lem:cycle-pencil-realization`).
 * `exists_pencilPanelRealization_cycle`: the cycles on three and four bodies have pencil
   realizations rigid on their bodies (`lem:cycle-pencil-realization`).
 * `exists_extensor_two_pencils_iff`: the two-pencil extension step and its converse
-  (`lem:two-pencil-extension-iff`).
+  (`lem:pencil-d-two-pencil-extension`, part (2) at `d = 3`, for points).
 -/
 
 @[expose] public section
@@ -65,7 +67,7 @@ variable {α β : Type*}
 
 /-! ## Extensors through a point and pencil realizations -/
 
-/-- **A screw element passes through a point** (`def:extensor-through-point`): a `k`-extensor
+/-- **A screw element passes through a point** (`def:extensor-through-flat`): a `k`-extensor
 `C ∈ ScrewSpace K k` passes through the homogeneous point `q` when it is the extensor of `k` vectors
 whose span contains `q`. This is the projective dual of `ExtensorInPanel`
 (`RigidityMatrix/Basic.lean`), with the same form of witness, so a screw element that passes through
@@ -93,7 +95,7 @@ def HasPencilPanelRealization {k : ℕ} (G : Graph α β) (F : BodyHingeFramewor
     ExtensorThroughPoint (F.supportExtensor e) (point u) ∧
     ExtensorThroughPoint (F.supportExtensor e) (point v))
 
-/-- **A pencil realization at the deficiency rank** (`def:pencil-rank-hypothesis`): a pencil
+/-- **A pencil realization at the deficiency rank** (`def:pencil-d-rank-hypothesis`): a pencil
 realization (`HasPencilPanelRealization`) of `G` at grade `2` whose rigidity rows span a space of
 dimension `screwDim 2 * (|V(G)| - 1) - G.deficiency n`, in `ℤ`. At `n = 3` this is
 `6(|V(G)| - 1) - def(G̃)`, the rank of `thm:theorem-55-6-multigraph`; the realization is at grade
@@ -110,11 +112,10 @@ realization
 at the deficiency rank (`HasPencilRealization`) whose points at the two ends of every link are
 linearly independent, which is the condition of `IsNondegPencilRealization` (`Motive.lean`) on links
 and no other. So a generic pencil realization (`HasNondegPencilRealization`) is adjacent-distinct,
-and an adjacent-distinct one is at the deficiency rank (the remark after
-`def:pencil-distinct-realization`).
+and an adjacent-distinct one is at the deficiency rank.
 
 The condition is not one of `HasPencilPanelRealization`, for the two reasons the chapter gives after
-`def:pencil-nondeg-realization`. The polarity exchanges the normals and the points
+`def:pencil-distinct-realization`. The polarity exchanges the normals and the points
 (`lem:pencil-self-dual`). And two bodies joined by two edges have no pencil realization at the
 deficiency rank with independent points: both hinges are then the line through the two points, and
 the rows span at most `screwDim 2 - 1` dimensions (the base case, `lem:pencil-d-base-case`, puts
@@ -130,7 +131,7 @@ def HasDistinctPencilRealization (K : Type*) [Field K] (n : ℕ) (G : Graph α �
 /-! ## The dot product and spans -/
 
 /-- **A vector orthogonal to two vectors is orthogonal to their span** (a step of
-`lem:pencil-transport-through-to-in` and `lem:two-pencil-extension-iff`): if `w ⬝ᵥ p j = 0` for
+`lem:pencil-self-dual` and `lem:pencil-d-two-pencil-extension`): if `w ⬝ᵥ p j = 0` for
 `j = 0, 1`, then `w ⬝ᵥ q = 0` for every `q` in the span of `p 0` and `p 1`, as `x ↦ w ⬝ᵥ x` is
 linear. -/
 theorem dotProduct_eq_zero_of_mem_span {w : Fin 4 → K} {p : Fin 2 → Fin 4 → K}
@@ -147,7 +148,7 @@ theorem piBasisFun_toDual_eq_dotProduct {n : ℕ} (w v : Fin n → K) :
   rw [piBasisFun_toDual_eq_sum]; rfl
 
 /-- **A vector orthogonal to an independent pair lies in the span of any independent pair orthogonal
-to it** (a step of `lem:pencil-transport-in-to-through`): in `K⁴`, let `v` and `p'` be independent
+to it** (a step of `lem:pencil-self-dual`): in `K⁴`, let `v` and `p'` be independent
 pairs with each `p' i` orthogonal to `v 0` and `v 1`. The vectors orthogonal to `v 0` and `v 1` form
 a space of dimension `2` (`finrank_toDualPerp_pair_eq`), which contains the span of `p'`, also of
 dimension `2`; so the two are equal, and every `q` orthogonal to `v 0` and `v 1` lies in the span of
@@ -194,7 +195,8 @@ theorem screwComplementIso_mk_extensor (v : Fin 2 → Fin 4 → K) :
 /-! ## Transport along the polarity -/
 
 /-- **Passing through a point transports to lying in a panel**
-(`lem:pencil-transport-through-to-in`): if the screw element `C` passes through the point `q`
+(`lem:pencil-self-dual`, the first half of its proof): if the screw element `C` passes through the
+point `q`
 (`ExtensorThroughPoint`), its image under the polarity lies in the panel with normal `q`
 (`ExtensorInPanel`). If `C = 0` its image is `0`. Otherwise `C` is the extensor of an independent
 pair `v` with `q` in its span. The polarity sends it to `panelSupportExtensor (v 0) (v 1)`
@@ -226,7 +228,8 @@ theorem extensorInPanel_screwComplementIso_of_extensorThroughPoint
       (fun j => by fin_cases j; exacts [(hp'perp i).1, (hp'perp i).2]) hq
 
 /-- **Lying in a panel transports to passing through a point**
-(`lem:pencil-transport-in-to-through`): if the screw element `C` lies in the panel with normal `q`
+(`lem:pencil-self-dual`, the second half of its proof): if the screw element `C` lies in the panel
+with normal `q`
 (`ExtensorInPanel`), its image under the polarity passes through `q` (`ExtensorThroughPoint`). If
 `C = 0` its image is `0`, the extensor of the constant family at `q`. Otherwise `C` is the extensor
 of an independent pair `v` orthogonal to `q`, and its image is the extensor of an independent pair
@@ -306,7 +309,8 @@ theorem finrank_toDualPerp_single_eq {n : Fin 4 → K} (hn : n ≠ 0) :
   rw [iInf_const, Set.range_const, finrank_span_singleton hn] at this
   omega
 
-/-- **Two coplanar hinges share a point** (`lem:coplanar-hinges-concurrent`): if two nonzero screw
+/-- **Two coplanar hinges share a point** (a step of `lem:cycle-pencil-realization`): if two
+nonzero screw
 elements `C₁, C₂ : ScrewSpace K 2` lie in the panel with normal `n ≠ 0` (`ExtensorInPanel`), there
 is a nonzero `q` with `q ⬝ᵥ n = 0` through which both pass (`ExtensorThroughPoint`). So at a body of
 degree at most two the pencil condition adds nothing to hinge-coplanarity.
@@ -491,7 +495,8 @@ theorem exists_pencilPanelRealization_cycle
       (F := { graph := G, supportExtensor := supp }) cy.vtx cy.edge hlink hgen
     rwa [cy.range_vtx] at hrig
 
-/-- **A hinge-coplanar realization of a cycle** (`lem:cycle-coplanar-realization`): a graph `G`
+/-- **A hinge-coplanar realization of a cycle** (a corollary of `lem:cycle-pencil-realization`): a
+graph `G`
 given as a cycle (`Graph.CycleData`) on `cy.m ≤ 4` bodies has a hinge-coplanar panel realization
 (`HasCoplanarPanelRealization`) that is infinitesimally rigid on `V(G)`: the pencil realization of
 `exists_pencilPanelRealization_cycle` without its points. -/
@@ -504,8 +509,9 @@ theorem exists_coplanarPanelRealization_cycle
 
 /-! ## The two-pencil extension step -/
 
-/-- **The two-pencil extension hinge** (`lem:two-pencil-extension`; the pencil form of
-`exists_extensor_in_two_panels_grade`): let `n_u, n_v` be normals and `pt_u, pt_v` points with
+/-- **The two-pencil extension hinge** (a step of `lem:pencil-d-two-pencil-extension` at `d = 3`;
+the pencil form of `exists_extensor_in_two_panels_grade`): let `n_u, n_v` be normals and
+`pt_u, pt_v` points with
 `pt_u ≠ 0`, `pt_u ⬝ᵥ n_u = 0` and `pt_v ⬝ᵥ n_v = 0`. If `pt_u ⬝ᵥ n_v = 0` and `pt_v ⬝ᵥ n_u = 0`,
 each point lying in the other panel, so that the two bodies are mutually incident, then some nonzero
 `C : ScrewSpace K 2` lies in both panels (`ExtensorInPanel`) and passes through both points
@@ -593,7 +599,8 @@ theorem exists_extensor_two_pencils {n_u n_v pt_u pt_v : Fin 4 → K}
 /-! ## The converse of the extension step -/
 
 /-- **A nonzero hinge in a panel and through a point puts the point in the panel**
-(`lem:two-pencil-extension-iff`, its backward direction): if a nonzero `C : ScrewSpace K 2` lies in
+(`lem:pencil-d-two-pencil-extension`, the necessity in its part (2) at `d = 3`): if a nonzero
+`C : ScrewSpace K 2` lies in
 the panel with normal `n` (`ExtensorInPanel`) and passes through `q` (`ExtensorThroughPoint`), then
 `q ⬝ᵥ n = 0`. The two predicates give families `p'`, with each `p' i ⬝ᵥ n = 0`, and `p''`, with `q`
 in its span, whose extensors are both `C`. As `C ≠ 0` they span the same subspace
@@ -613,7 +620,8 @@ theorem dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint
   rw [dotProduct_comm]
   exact dotProduct_eq_zero_of_mem_span (fun j => by rw [dotProduct_comm]; exact hp'perp j) hq'
 
-/-- **The two-pencil extension step and its converse** (`lem:two-pencil-extension-iff`): let
+/-- **The two-pencil extension step and its converse** (`lem:pencil-d-two-pencil-extension`, part
+(2) at `d = 3`, for points): let
 `pt_u ≠ 0`, `pt_u ⬝ᵥ n_u = 0` and `pt_v ⬝ᵥ n_v = 0`. The two bodies are mutually incident, that is,
 `pt_u ⬝ᵥ n_v = 0` and `pt_v ⬝ᵥ n_u = 0`, iff some nonzero `C : ScrewSpace K 2` lies in both panels
 and passes through both points. The forward direction is `exists_extensor_two_pencils`, and the

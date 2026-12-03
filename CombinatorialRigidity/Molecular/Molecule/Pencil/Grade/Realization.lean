@@ -15,11 +15,12 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 /-!
 # Pencil realizations in every dimension
 
-The realization chain of `sec:pencil-d` (`blueprint/src/chapter/pencil-d.tex`). Its leaf is
+The realization chain of `sec:pencil-d-realization`
+(`blueprint/src/chapter/pencil-realizations.tex`). Its leaf is
 `def:extensor-through-flat`: a screw element passes through a subspace `A` of `K^(k+2)` when it is
 the extensor of `k` vectors whose span contains `A`. This is `ExtensorThroughPoint`
 (`Pencil/Statement.lean`) with a subspace in place of the point, and it agrees with it on the span
-of one vector (`lem:extensor-through-flat-point`).
+of one vector (the last clause of `def:extensor-through-flat`).
 
 A pencil realization in dimension `d = k + 1` (`def:pencil-d-realization`) is a hinge-coplanar
 panel realization with a three-dimensional subspace `Π_v ∋ b_v` of `K^(k+2)` at each body `v`, every
@@ -39,7 +40,7 @@ definition is hinge-coplanarity.
 
 ## Main results
 
-* `extensorThroughSubspace_span_singleton_iff`: `lem:extensor-through-flat-point`.
+* `extensorThroughSubspace_span_singleton_iff`: the last clause of `def:extensor-through-flat`.
 * `exists_hasPencilPlaneRealization_one_iff`: at grade `1` a pencil realization is a hinge-coplanar
   panel realization (`def:pencil-d-realization`).
 * `hasPencilPlaneRealization_two_iff` and `exists_hasPencilPlaneRealization_two_iff`:
@@ -202,7 +203,8 @@ def ExtensorThroughSubspace {k : ℕ} (C : ScrewSpace K k) (A : Submodule K (Fin
   ∃ p : Fin k → Fin (k + 2) → K,
     C.val = extensor p ∧ A ≤ Submodule.span K (Set.range p)
 
-/-- **Through the span of one vector** (`lem:extensor-through-flat-point`): a screw element passes
+/-- **Through the span of one vector** (`def:extensor-through-flat`, its last clause): a screw
+element passes
 through the span of `q` exactly when it passes through the point `q`. -/
 theorem extensorThroughSubspace_span_singleton_iff {k : ℕ} (C : ScrewSpace K k)
     (q : Fin (k + 2) → K) :

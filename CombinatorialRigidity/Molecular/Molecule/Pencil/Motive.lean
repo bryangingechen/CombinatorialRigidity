@@ -21,7 +21,7 @@ among each body and its neighbours are independent, and, at each body that is no
 of the body and its neighbours are independent (`def:pencil-nondegenerate`). The conditioned pair
 asks of a multigraph a pencil realization at the deficiency rank, an adjacent-distinct one when it
 is simple, and a nondegenerate one at the deficiency rank when it is also nondegeneracy-feasible
-(`def:pencil-nondeg-realization`, `def:pencil-claims`).
+(`def:pencil-nondegenerate`, `thm:pencil-realization-theorem`).
 
 The file also proves that a nondegenerate realization restricts to a subgraph, except at a hub of
 the graph that is not one of the subgraph; that the point of a body is orthogonal to the normals of
@@ -38,8 +38,9 @@ far end of the crossing edge, and a side that no edge leaves.
 * `Graph.PencilHub`, `Graph.closedHubNbhd`, `Graph.closedNbhd`, `IsNondegPencilRealization` and
   `PencilNondegFeasible`: pencil hubs, closed hub-neighbourhoods, closed neighbourhoods,
   nondegenerate pencil realizations and nondegeneracy-feasibility (`def:pencil-nondegenerate`).
-* `HasNondegPencilRealization`: a generic pencil realization (`def:pencil-nondeg-realization`).
-* `PencilClaims`: the conditioned pair (`def:pencil-claims`).
+* `HasNondegPencilRealization`: a generic pencil realization, a nondegenerate one at the
+  deficiency rank (`def:pencil-nondegenerate`).
+* `PencilClaims`: the conditioned pair, the three claims of `thm:pencil-realization-theorem`.
 
 ## Main results
 
@@ -66,8 +67,8 @@ variable {α β : Type*}
 
 /-! ## Nondegenerate realizations and the conditioned pair
 
-The definitions of `def:pencil-nondegenerate`, `def:pencil-nondeg-realization` and
-`def:pencil-claims`, and the bound on closed neighbourhoods behind the standing hypotheses
+The definitions of `def:pencil-nondegenerate`, the statement of `thm:pencil-realization-theorem`,
+and the bound on closed neighbourhoods behind the standing hypotheses
 of `sec:main-component` (`def:pencil-lifted-hypotheses`). -/
 
 /-- **A pencil hub** (`def:pencil-nondegenerate`): a body of `G` of degree at least three. The
@@ -156,7 +157,8 @@ def PencilNondegFeasible (K : Type*) [Field K] (G : Graph α β) : Prop :=
   ∃ (F : BodyHingeFramework K 2 α β) (normal point : α → Fin 4 → K),
     IsNondegPencilRealization G F normal point
 
-/-- **A generic pencil realization** (`def:pencil-nondeg-realization`): a nondegenerate pencil
+/-- **A generic pencil realization** (`def:pencil-nondegenerate`, its last sentence): a
+nondegenerate pencil
 realization (`IsNondegPencilRealization`) of `G` whose rigidity rows span a space of dimension
 `screwDim 2 * (|V(G)| - 1) - G.deficiency n`, in `ℤ`, as in `HasPencilRealization`; the pencil form
 of `HasGenericFullRankRealization`. Generic names the property, not an algebraic independence of the
@@ -167,7 +169,8 @@ def HasNondegPencilRealization (K : Type*) [Field K] (n : ℕ) (G : Graph α β)
     (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ)
       = screwDim 2 * ((V(G).ncard : ℤ) - 1) - G.deficiency n
 
-/-- **The conditioned pair** (`def:pencil-claims`): `G` has a pencil realization at the
+/-- **The conditioned pair** (the statement of `thm:pencil-realization-theorem`): `G` has a pencil
+realization at the
 deficiency rank (`HasPencilRealization`); if `G` is simple, an adjacent-distinct one
 (`HasDistinctPencilRealization`); and if `G` is simple and nondegeneracy-feasible
 (`PencilNondegFeasible`), a generic one (`HasNondegPencilRealization`). It has the form of the
@@ -288,7 +291,7 @@ theorem PencilNondegFeasible.mono {G H : Graph α β} [G.LocallyFinite]
 
 The point of a body is orthogonal to the normal of every member of its closed neighbourhood, by the
 incidences of a pencil realization (`dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`,
-`lem:two-pencil-extension-iff`). So the normals of a closed hub-neighbourhood lie in a space of
+`lem:pencil-d-two-pencil-extension`). So the normals of a closed hub-neighbourhood lie in a space of
 dimension `3`, and a nondegenerate realization has at most three members in each, as the chapter
 notes after `def:pencil-nondegenerate`. A body that is not a hub has at most three members in its
 closed neighbourhood. -/

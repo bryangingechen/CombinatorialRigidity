@@ -13,8 +13,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Motive
 Two bodies joined by two edges are nondegeneracy-feasible
 (`exists_isNondegPencilRealization_parallel_pair`), and none of their nondegenerate realizations
 attains the deficiency rank. So the conditioned pair asks for a generic realization only of a graph
-that is simple, the condition of KT Theorem 5.5, as well as nondegeneracy-feasible (the remark
-before `def:pencil-claims`).
+that is simple, the condition of KT Theorem 5.5, as well as nondegeneracy-feasible (the paragraph
+on claim (c) after `thm:pencil-realization-theorem`).
 
 ## Main results
 
@@ -46,8 +46,8 @@ at `d = 3` one panel and one point. So feasibility alone does not give a generic
 `PencilClaims` asks for one only of a graph that is also simple, which two bodies joined by two
 edges are not (`Graph.Simple.eq_of_isLink`). -/
 
-/-- **Two bodies joined by two edges are nondegeneracy-feasible** (the remark before
-`def:pencil-claims`): if `V(G) = {x, y}` and `E(G) = {e, f}`, with `x ≠ y`, `e ≠ f` and
+/-- **Two bodies joined by two edges are nondegeneracy-feasible** (the paragraph on claim (c) after
+`thm:pencil-realization-theorem`): if `V(G) = {x, y}` and `E(G) = {e, f}`, with `x ≠ y`, `e ≠ f` and
 both edges linking `x` and `y`, then `G` has a nondegenerate pencil realization. The normals at `x`
 and `y` are `n₀ = Pi.single 0 1` and `n₁ = Pi.single 1 1`, the points `q₀ = Pi.single 2 1` and
 `q₁ = Pi.single 3 1`, each orthogonal to both normals, and both edges get the nonzero hinge `C` of

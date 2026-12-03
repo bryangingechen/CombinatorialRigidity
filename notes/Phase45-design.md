@@ -774,6 +774,23 @@ From RESTRUCTURE's first stop (45d), each adjudicated by the PI on 2026-12-02
   followed the block-triangular count of KT eqs. (6.3) to (6.5), where the overview's argument by
   motions is eight lines and gives equality. Adopted, the Lean with the prose: 45d's item 17.
 
+From RESTRUCTURE's item 5 (45d, the realizations chapter, 2026-12-03; each not yet seen by the
+PI, for item 21's stop):
+- **S22.** The `d = 3` biconditional on a hinge in two pencils, `exists_extensor_two_pencils_iff`
+  (`Pencil/Statement.lean`), is part (2) of `lem:pencil-d-two-pencil-extension` at `d = 3` with
+  `Π = p^⊥` (`exists_extensor_two_pencils_iff_grade`), proved a second time by a dimension count
+  in `K⁴`. It has no caller, and it and the every-dimension part (2) are outside every main
+  result's closure. Its forward half, `exists_extensor_two_pencils` (about 85 lines with its
+  docstring), is called by the witnesses of `Nonvacuity.lean` and `Pair.lean`. It would follow
+  from the every-dimension biconditional where the normal of `u` is nonzero, which the `d = 3`
+  statement does not assume. The half the proofs use,
+  `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`, stays. Read, not compiled:
+  whether a derivation shortens the file is unchecked.
+- **S23.** `exists_coplanarPanelRealization_cycle` (`Pencil/Statement.lean`, six lines) has
+  neither a caller nor a node since item 5 dropped `lem:cycle-coplanar-realization` (the table's
+  fate). Decision 5 (a) of §9.1 deletes such Lean; item 5 left it, as the work log has a dropped
+  node's Lean stay. Checked by a search of the Lean tree.
+
 Phase 44 left two candidates on record, not this phase's findings: the `x0` in names and
 labels (D3 now covers the names) and the six duplications between `MainComponent/` and `Grade/`
 (`notes/pencil-scenes/simplify-ii.md`), which REBUILD's open should weigh. Slice 8 verified or

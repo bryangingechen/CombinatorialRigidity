@@ -563,8 +563,7 @@ theorem exists_extensor_eq_panelSupportExtensor_gen [NeZero k] {n₁ n₂ : Fin 
 
 /-- **The panel support extensor as a join, in `K⁴`**: the case `k = 2` of
 `exists_extensor_eq_panelSupportExtensor_gen`. Its users are two lemmas of
-`Molecule/Pencil/Statement.lean` (`lem:pencil-transport-in-to-through`,
-`lem:pencil-transport-through-to-in`). -/
+`Molecule/Pencil/Statement.lean` (the two halves of the proof of `lem:pencil-self-dual`). -/
 theorem exists_extensor_eq_panelSupportExtensor {n₁ n₂ : Fin 4 → K}
     (h : LinearIndependent K ![n₁, n₂]) :
     ∃ p : Fin 2 → Fin 4 → K,

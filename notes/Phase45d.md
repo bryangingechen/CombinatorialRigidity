@@ -1,24 +1,25 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 2, 3, 4, 8, 14, 15, 16, 17, 18 and 19 (the last not adopted) of 21 closed. **The first stop is passed: on
+(PENCIL-READ). Items 1, 2, 3, 4, 5, 8, 14, 15, 16, 17, 18 and 19 (the last not adopted) of 21 closed. **The first stop is passed: on
 2026-12-02 the PI signed off the reduction chapter, `pencil-reduction.tex`, as the exemplar**,
 after six rounds of comments (*Decisions*). The pattern for the other four chapters is that file
-with `blueprint/AUTHORING.md` principles A to F, which hold the rule of each round. **The next
-commit is item 5**, the realizations chapter; then its two reads (item 11) and the PI's short
-stop (item 21). On 2026-12-03 the PI adopted the coordinator's
-three proposals on how the four chapters are written and read (*Decisions*): a short stop after
-the realizations chapter (item 21), the three long chapters in several commits each
+with `blueprint/AUTHORING.md` principles A to F, which hold the rule of each round. **The
+realizations chapter, `pencil-realizations.tex`, landed 2026-12-03 (item 5)**, the first written
+from the pattern alone. **The next step is the coordinator's: item 11's two reads** of it and of
+the reduction chapter; then the PI's short stop (item 21). On 2026-12-03 the PI adopted the
+coordinator's three proposals on how the four chapters are written and read (*Decisions*): a short
+stop after the realizations chapter (item 21), the three long chapters in several commits each
 (*Architectural choices*), and two reads of each chapter at its completion (item 11). Plan and
 the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is an agent's: item 5**, the realizations chapter (*Hand-off*). The
-exemplar is signed off (item 2; *Decisions*), so nothing waits on the PI before item 21. Item 5
-comes first, then its reads (item 11) and the PI's short stop (item 21), and then the three long
-chapters. The moves of decision 4 are done (item 4), but for one node that has no clean home
-(*Blockers*).
+**The next concrete step is the coordinator's: item 11's two reads** of `pencil-realizations.tex`
+(item 5, landed 2026-12-03) and of `pencil-reduction.tex` (*Hand-off*). Then the PI's short stop
+(item 21), and then the three long chapters, item 6 first. The moves of decision 4 are done
+(item 4), but for one node that has no clean home (*Blockers*). Item 5 left three things for the
+PI's stop (*Blockers*).
 
 **The exemplar as signed off** has six rounds in it, each with its rule (*Decisions*;
 `blueprint/AUTHORING.md` principles A, D and F): an induction states its base cases first, with
@@ -42,6 +43,17 @@ bridge is by inspection.
   `pencil.tex` and `pencil-d.tex`; the thirteen notes of item 15; item 14's three nodes and its
   remark. Item 11's cold reads take these with their chapters, and item 13 puts the list to the
   PI.
+
+- of `pencil-realizations.tex` (item 5), the whole chapter. New: its opening and its two
+  paragraphs of notation, each subsection's opening and each lead-in, the four formalization
+  notes, the paragraph after `lem:pencil-d-two-pencil-extension`, the closing paragraph on the
+  cycles. Rewritten: every statement but those of `lem:pencil-d-point-configuration` and
+  `lem:pencil-d-two-pencil-extension` (carried, the second with a clause at `d = 3`), and the
+  proofs of `lem:pencil-self-dual`, `lem:pencil-closed-nbhd-det`,
+  `lem:pencil-feasible-hub-conditions` and `lem:cycle-pencil-realization`. Of
+  `pencil-theorem.tex` with it: the theorem's Lean note, "Where the details are" with three rows
+  of its table, the sentence before the dictionary. Of the old chapters: the openings of
+  `pencil.tex` and of `sec:pencil-d-nondegenerate`.
 
 RESTRUCTURE replaces `pencil.tex`, `main-component.tex` and `pencil-d.tex` by five chapters in
 the order of the sections of `pencil-theorem.tex`, each result told once. The inputs are slice
@@ -120,10 +132,20 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `lem:pencil-contraction-deficiency`. `sec:pencil-d-deficiency` keeps its three core lemmas,
   retitled. The other rows of the eighteen: one moved by item 1, `lem:screw-embedding-rank` waits
   (*Blockers*), item 5 has one, item 10 two. The two dead pins went on 2026-11-08 (`f0c2f898`).
-- [ ] **5. Pencil realizations** (`pencil-realizations.tex`; sections 1 to 3). Item 14's node
-  `lem:pencil-closed-nbhd-det` goes, with the fate keep, to the slice that takes
-  `def:pencil-nondegenerate`, this one or item 9. One commit; its reads (item 11) and the PI's
-  stop (item 21) follow it, before item 6.
+- [x] **5. Pencil realizations** (`pencil-realizations.tex`, label `sec:pencil-realization`;
+  sections 1 to 3; landed 2026-12-03, one commit). Seventeen nodes in six subsections: the
+  realizations in dimension `d` and with points; the polarity; the deficiency rank and the two
+  forms of claim (b); a hinge in two pencils, with item 14's `lem:pencil-closed-nbhd-det` (fate
+  keep); nondegenerate realizations (both definitions, the two necessary conditions, the
+  comparison at `d = 3`); the cycles. Merged, each after reading
+  both: `def:extensor-through-point` and `lem:extensor-through-flat-point` into
+  `def:extensor-through-flat`; `def:pencil-rank-hypothesis` into `def:pencil-d-rank-hypothesis`;
+  the two transport lemmas into `lem:pencil-self-dual`; `lem:two-pencil-extension` and `-iff` into
+  `lem:pencil-d-two-pencil-extension`; `def:pencil-nondeg-realization` into
+  `def:pencil-nondegenerate`. Dropped: `lem:coplanar-hinges-concurrent`,
+  `lem:cycle-coplanar-realization`, `def:pencil-claims`. Not merged:
+  `def:pencil-distinct-realization` (*Blockers*). Left for item 9:
+  `lem:pencil-d-nondegenerate-maps` and `-feasible`, which use the embedding.
 - [ ] **21. The stop at the realizations chapter**, a short one (the PI, 2026-12-03,
   *Decisions*). The PI reads `pencil-realizations.tex` after item 5 and its two reads, before
   the three long chapters are written: it is the first chapter written from the pattern with no
@@ -134,6 +156,10 @@ One commit each unless the item says otherwise. Sections are named by their labe
   node lands here and not in item 9. Also item 14's three nodes of `sec:main-component-jj`
   (`lem:pencil-lifting-space-dim-le`, `cor:pencil-deficiency-count`,
   `rem:pencil-parameter-count`), with the fate keep.
+  *From item 5*: `pencil.tex` is one subsection, the sketch of lifting
+  (`sec:pencil-main-component-route`); the note after `lem:pencil-d-point-configuration`, on
+  labels that are not edges (row 7 of `sec:pencil-d-realization`), merges into the note on the
+  ambient sets when this item writes it.
 - [ ] **7. The induction on lifted pictures** (`pencil-induction.tex`; section 6), in several
   commits (*Architectural choices*), or two chapters, the steps and then the case analysis, if
   it runs long. With it: the
@@ -157,6 +183,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `|X| ≥ 3` and `s(X) ≤ 1`, and part (iii) of the same proof derives both another way. The
   table merges `lem:pencil-rigid-good-ear` into this node (row 126), and the node's note cites
   that lemma twice, so the merge rewrites the note.
+  *From item 5*: `lem:pencil-d-nondegenerate-maps` and `-feasible` (rows 92 and 93, fate keep)
+  are left in `sec:pencil-d-nondegenerate`, as they use the embedding of item 6's chapter; their
+  statements still say "nondegeneracy-feasible".
 - [ ] **10. The new chapter's own edits**: section 6's paragraph on three or four interior bodies
   by the radical argument; section 8's sentences on the range and on `d = 7`; section 9's
   additions (that the pairing proof existed, its idea, a link to the last commit that formalized
@@ -267,19 +296,43 @@ No blocker. The first stop is passed. Open, for the PI:
   decomposition", once, in the paragraph on why two-edge-connected, against design doc §5.2.
   Item 20 and the slices follow the exemplar on all three.
 
+- **`def:pencil-distinct-realization` is not a case of `def:pencil-d-distinct-realization`**
+  (item 5; the table merges the pair under Q1). The first requires independent points at every
+  edge and the second independent normals. On one framework these are two conditions, and the
+  two existence statements are equivalent only by the polarity
+  (`lem:pencil-d-rank-agrees-three`). So they are two nodes, as the two definitions of
+  nondegeneracy are. The PI's call at item 21: two nodes, or one that defines both forms of
+  claim (b).
+
+- **Round five's "one statement to a lemma" against decision 1's "both pins on one node"**
+  (item 5). `def:pencil-d-rank-hypothesis` states its definition twice, in dimension `d` and
+  with points at `d = 3`, and `def:extensor-through-flat` for a subspace and for a vector;
+  `lem:pencil-d-two-pencil-extension` keeps its three parts, with a clause at `d = 3` in part
+  (2), and has eight pins. The PI's eye at item 21.
+
+- **Two simplifications seen in item 5**, recorded and not acted on (design doc §6, S22 and
+  S23): the `d = 3` biconditional on a hinge in two pencils is a second proof with no caller,
+  and `exists_coplanarPanelRealization_cycle` has neither a caller nor a node.
+
 ## Hand-off / next phase
 
-**The next commit is item 5**, the realizations chapter, in one commit. Items 3, 4, 8, 18 landed
-and 19 closed (not adopted). Item 5 takes the three nodes item 1 left for it:
-`def:pencil-rank-hypothesis`, now at the end of `sec:pencil-realization`;
-`lem:pencil-d-two-pencil-extension`, now at the end of `sec:pencil-d-realization`; and the
-merge of `lem:two-pencil-extension-iff` into it.
+**The next step is item 11's two reads, the coordinator's to run**: of `pencil-realizations.tex`
+(item 5, landed), by the cold reader of design doc §4 and by a second reader given the exemplar
+and `notes/pencil-read/exemplar-rounds.md`; and of the reduction chapter beside it. The smallest
+next commit is the fixes of the first read that reports, banked with it in `notes/pencil-read/`.
+Then the PI's short stop (item 21): the realizations chapter, the layout of the labelled lists on
+the web, item 19's verdict, and the three *Blockers* of item 5. Then item 6, in several commits
+(*Architectural choices*).
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole and `blueprint/AUTHORING.md`
 principles A to F, and where the chapter tells what `pencil-theorem.tex` tells, changes both in
-one commit. Item 20 no longer waits: the PI has read the pattern of the sixth round in the
-exemplar. After item 5 come its two reads (item 11) and the PI's short stop (item 21), and
-then item 6, in several commits (*Architectural choices*).
+one commit. **What item 5 leaves the later builders**: `pencil.tex` is one subsection, the
+sketch of lifting (`sec:pencil-main-component-route`), for item 6. The note after
+`lem:pencil-d-point-configuration`, on labels that are not edges, merges into the note on the
+ambient sets when item 6 writes it. `sec:pencil-d-nondegenerate` keeps
+`lem:pencil-d-nondegenerate-maps` and `-feasible` under a short lead-in, for item 9; their
+statements, and the rest of the old chapters, still say "nondegeneracy-feasible", "generic" and
+"hub", which the dictionary of the overview's section 9 carries until item 10.
 
 After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4; the queue).
 
@@ -327,3 +380,11 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   changes: item 21; items 6, 7 and 9 in several commits (*Architectural choices*); item 11 at
   each chapter's completion, with a second reader. That item 5's reads precede the stop, and
   that the reduction chapter is read beside it, are the coordinator's.
+- **Item 5, the builder's calls (2026-12-03).** Nondegeneracy is defined in the realizations
+  chapter, in both forms, with the two necessary conditions and the comparison at `d = 3`: the
+  theorem's statement and the examples of section 3 are its first users, and
+  `lem:pencil-d-point-configuration` uses the closed neighbourhood. The conditions of
+  `def:pencil-d-nondegenerate` are numbered (i) to (iii) as the overview's section 8 numbers
+  them, and five ordinal citations in `pencil-d.tex` follow. `fmlnote:pencil-claims` sits at the
+  definition of the deficiency rank, cited from the theorem's Lean note (the table: in that
+  note). The subsections keep the old labels that other chapters and docstrings cite.

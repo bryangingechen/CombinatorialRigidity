@@ -1193,7 +1193,9 @@ discharge point.
   case (v) is free (a parallel pair spans a proper rigid subgraph, KT
   p. 673). Pointer: `notes/Phase39-design.md` § *W3–W5 route recon*.
 - **`lem:two-pencil-extension-iff` / `exists_extensor_two_pencils_iff`** —
-  [done (the `sec:pencil-extension` preamble + proofs)] **(a)** the coplanar
+  [done (the `sec:pencil-extension` preamble + proofs); merged into
+  `lem:pencil-d-two-pencil-extension` 2026-12-03 (Phase 45d, item 5), as its part (2) at
+  `d = 3`] **(a)** the coplanar
   strip-and-re-add move (KT p. 670) always has a hinge in the meet of two
   panels; the pencil analogue asks for one through two prescribed points, and
   it exists iff each concurrency point lies in the other body's panel.
@@ -1211,7 +1213,8 @@ discharge point.
 - **`def:pencil-nondegenerate` + `def:pencil-claims` +
   `def:pencil-distinct-realization`** — [done (the `sec:pencil-nondegenerate`
   prose around the three definitions; moved out of formalization notes at
-  `40-exposition` task 6)] **(a)** the induction statement was
+  `40-exposition` task 6); `def:pencil-claims` left the blueprint 2026-12-03 (Phase 45d,
+  item 5), and the other two are in `pencil-realizations.tex`] **(a)** the induction statement was
   reshaped twice: the generic conjunct conditioned on simplicity *and*
   nondegeneracy-feasibility (`K₄` refutes simplicity alone; a parallel class
   refutes feasibility alone), then an adjacent-distinct conjunct added under

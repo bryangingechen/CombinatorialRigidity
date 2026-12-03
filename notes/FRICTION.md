@@ -135,6 +135,20 @@ to be re-derived by re-reading entries later.
   `hcard.ge`, which closes the goal up to definitional unfolding.
 - **Status:** idiom (one editor cycle each; no new pattern).
 
+### [open] [blueprint] The closed neighbourhood is pinned on the definition of nondegeneracy, so nodes that use only the neighbourhood depend on that definition
+- **Where it bit:** Phase 45d item 5 (2026-12-03), ordering `pencil-realizations.tex`:
+  `lem:pencil-d-point-configuration`, in the first subsection, has `\uses{def:pencil-nondegenerate}`,
+  which is in the fifth, for `Graph.closedNbhd` alone.
+- **Friction:** `def:pencil-nondegenerate` pins `Graph.PencilHub`, `Graph.closedHubNbhd` and
+  `Graph.closedNbhd` beside the definition itself. More than ten nodes name it in their `\uses`,
+  some (the lemma above, `lem:pencil-closed-nbhd-det`, `cor:pencil-deficiency-count`) for the
+  closed neighbourhood only, and dropping the edge would show as a missing one in
+  `scripts/blueprint-deps.py`. The graph draws those nodes as depending on nondegeneracy.
+- **Fix (not made):** a definition node for the closed neighbourhood, with that pin, where the
+  chapter's notation paragraph defines the term; no label is renamed. It is a new node, so it is
+  the PI's (Phase 45d's label round, or item 21's stop).
+- **Status:** open.
+
 ### [open] [blueprint] Objects that act: "asks", "gets", "keeps", "waits" with a mathematical object as the subject, through the chapters
 - **Where it bit:** Phase 45d item 2, the PI's sixth round (2026-12-02), reading "The loops" of
   `pencil-reduction.tex`: "A loop asks nothing of a motion … it joins no two parts of a partition".

@@ -33,9 +33,10 @@ induction of its own. \Cref{sec:pencil-theorem-every-dimension} states
 the theorem in every dimension $d \ge 3$, and says where the dimension
 enters its proof. \Cref{sec:pencil-theorem-sources} says which parts of
 the proof are classical and which are new, and guides the reader
-through the later chapters. These, \cref{sec:pencil-reduction},
-\cref{sec:pencil}, \cref{sec:main-component} and \cref{sec:pencil-d},
-carry out the whole proof.
+through the later chapters. These, \cref{sec:pencil-realization},
+\cref{sec:pencil-reduction}, \cref{sec:pencil},
+\cref{sec:main-component} and \cref{sec:pencil-d}, carry out the whole
+proof.
 
 \subsection{The theorem}
 \label{sec:pencil-theorem-statement}
@@ -144,8 +145,8 @@ The hinge of an edge $uv$ passes through $p_u$ and $p_v$ and lies in
 $\pi_u$ and $\pi_v$. If $p_u \neq p_v$, it is the line through $p_u$
 and $p_v$. If $\pi_u \neq \pi_v$, it is the line where $\pi_u$ and
 $\pi_v$ meet. At a body with at most two hinges the point asks nothing
-that the panel does not, since two lines in a plane always meet
-(\cref{lem:coplanar-hinges-concurrent}). So the condition has content
+that the panel does not, since two lines in a plane always meet. So
+the condition has content
 only at the bodies with at least three hinges, which in a simple graph
 are the bodies of degree at least three.
 
@@ -169,7 +170,8 @@ The third claim of the theorem uses one more definition
   \lean{CombinatorialRigidity.Molecular.pencil_realization_theorem,
         CombinatorialRigidity.Molecular.pencilClaims_of_nonempty}
   \leanok
-  \uses{def:pencil-claims}
+  \uses{def:pencil-d-rank-hypothesis, def:pencil-distinct-realization,
+        def:pencil-nondegenerate}
   Let $K$ be an infinite field, and let $G$ be a finite multigraph with
   at least one body.
   \begin{enumerate}
@@ -203,13 +205,15 @@ The third claim of the theorem uses one more definition
 \end{proof}
 
 \begin{fmlnote}
-  In Lean the theorem is stated through
-  \cref{def:pencil-claims}, which joins claim (a), claim (b) in
-  the second form, with adjacent points distinct, which the proof above
-  derives from the first by the polarity, and claim (c). In Lean
-  the bodies of a multigraph are drawn from a fixed set. The second Lean
-  statement asks only that $G$ have a body. The first asks that the
-  bodies of $G$ be the whole of that set, and follows from the second.
+  In Lean the three claims are joined in one proposition. It has claim
+  (a), claim (b) in the second form, with adjacent points distinct,
+  which the proof above derives from the first by the polarity, and
+  claim (c). Its definitions take the dimension of the deficiency as an
+  argument of their own, which the theorem takes to be three
+  (\cref{fmlnote:pencil-claims}). In Lean the bodies of a multigraph
+  are drawn from a fixed set. The second Lean statement requires only
+  that $G$ have a body. The first requires that the bodies of $G$ be the
+  whole of that set, and follows from the second.
 
   The formalization, and the later chapters with it, prove the theorem
   in the form with distinct panels throughout, dimension three included:
@@ -613,7 +617,7 @@ meet.
 through $p_u$ and $p_v$ that lies in $\pi_u$ and in $\pi_v$. Such a line
 need not exist.
 
-\begin{restatedlemma}[A hinge between mutually incident bodies; \Cref{lem:two-pencil-extension-iff}]
+\begin{restatedlemma}[A hinge between mutually incident bodies; \Cref{lem:pencil-d-two-pencil-extension}]
   \label{rlem:pencil-theorem-cross-incidences}
   Let two bodies $u$ and $v$ have points $p_u$ and $p_v$ and panels
   $\pi_u$ and $\pi_v$, with $p_u \in \pi_u$ and $p_v \in \pi_v$. There
@@ -888,7 +892,7 @@ that could be one of a lifted picture to one.
 \begin{proof}
   \leanok
   \uses{lem:decomposable-extensor-span-unique, def:rigidity-matrix,
-        lem:two-pencil-extension-iff, lem:simultaneous-affine-position,
+        lem:pencil-d-two-pencil-extension, lem:simultaneous-affine-position,
         lem:pencil-condition-linear,
         lem:pencil-config-distinct-realization, def:induced-screw-map,
         lem:screw-map-rows}
@@ -900,7 +904,7 @@ that could be one of a lifted picture to one.
   framework of the joins $p_u \vee p_v$, and the same holds of every
   framework on $G$ whose hinges pass through independent points at the
   ends of each edge. The panel $\pi_v$ contains the points of the closed
-  neighbourhood of $v$ (\cref{lem:two-pencil-extension-iff}).
+  neighbourhood of $v$ (\cref{lem:pencil-d-two-pencil-extension}).
 
   As $K$ is infinite and $G$ is finite, some point $o$ lies in none of
   the panels. No point $p_v$ is $o$, as $p_v$ lies in $\pi_v$. So the
@@ -3746,8 +3750,13 @@ this proof hold over every infinite field.
 
 \emph{Where the details are.} The later chapters prove every step, in a
 different order. \Cref{sec:pencil-reduction} proves the reduction, in
-every dimension. \Cref{sec:pencil} gives the definitions, the polarity
-and the lemma on mutually incident bodies, in dimension three.
+every dimension. \Cref{sec:pencil-realization} gives the definitions,
+the polarity and the lemma on mutually incident bodies, in every
+dimension and in the form of this chapter at $d = 3$, and compares the
+two forms of claims (b) and (c) at $d = 3$
+(\cref{lem:pencil-d-rank-agrees-three},
+\cref{lem:pencil-d-nondegenerate-three}). \Cref{sec:pencil} sketches
+the idea of lifting pictures.
 \Cref{sec:main-component} proves the induction on lifted pictures in
 dimension three, and lemmas on nondegenerate realizations.
 \Cref{sec:pencil-d} proves the theorem in every dimension $d \ge 3$.
@@ -3756,9 +3765,7 @@ every dimension: the flat split (\cref{lem:pencil-flat-split}), which
 is the argument of the proof of the flat rank in
 \cref{sec:pencil-theorem-lifting}, and the flat rank in every dimension,
 from which \cref{thm:pencil-flat-rank} is proved; several of the estimates on partitions behind the additive
-set; the induction for claim (c); and the comparison of the two forms
-of claims (b) and (c) at $d = 3$ (\cref{lem:pencil-d-rank-agrees-three},
-\cref{lem:pencil-d-nondegenerate-three}). The table gives, for each part
+set; and the induction for claim (c). The table gives, for each part
 of this chapter, where its proof is carried out in dimension three and
 in every dimension.
 \begin{center}
@@ -3769,20 +3776,22 @@ in every dimension.
   \hline
   \raggedright Pencil realizations, nondegeneracy and the theorem
     (\cref{sec:pencil-theorem-statement})
-    & \raggedright \cref{sec:pencil-realization},
-      \cref{sec:pencil-nondegenerate}
     & \raggedright \cref{sec:pencil-d-realization},
+      \cref{sec:pencil-nondegenerate}, at $d = 3$
+    & \raggedright \cref{sec:pencil-d-realization},
+      \cref{sec:pencil-nondegenerate},
       \cref{sec:pencil-d-nondegenerate}; the theorem,
       \cref{cor:pencil-d-claims} \tabularnewline
   \raggedright The polarity (\cref{sec:pencil-theorem-prelim})
     & \raggedright \cref{sec:pencil-duality}
-    & \raggedright the opening of \cref{sec:pencil-d} \tabularnewline
+    & \raggedright the polar form, \cref{sec:pencil-d-realization}
+      \tabularnewline
   \raggedright The examples (\cref{sec:pencil-theorem-examples})
     & \raggedright \cref{sec:pencil-cycle},
-      \cref{sec:pencil-extension}; $K_{2,3}$ in
+      \cref{sec:pencil-extension} at $d = 3$; $K_{2,3}$ in
       \cref{sec:main-component-statements}
     & \raggedright mutually incident bodies,
-      \cref{lem:pencil-d-two-pencil-extension} \tabularnewline
+      \cref{sec:pencil-extension} \tabularnewline
   \raggedright Lifted pictures, the lifting space, one lifted picture
     suffices (\cref{sec:pencil-theorem-lifting})
     & \raggedright \cref{sec:main-component-carrier}
@@ -3954,19 +3963,16 @@ Through the polarity, $b^0_v$ is the point $p_v$ of this chapter and
 $\Pi^0_v$ its panel $\pi_v$ (\cref{lem:pencil-d-nondegenerate-three}).
 The lemmas of \cref{sec:main-component-statements} use points and the
 normal vectors of panels, as \cref{sec:pencil-theorem-nondegenerate}
-does. \Cref{sec:pencil} writes the point of $v$ as $q_v$ and its panel
-as $n_v^{\perp}$, so that its $q$ is not a picture, and states some
-results at the grade $k = d - 1$, the number of points that span a
-hinge, in $K^{k+2}$. The terms of the later
-chapters that differ from ours are these.
+does. \Cref{sec:pencil-realization} uses the symbols of this chapter,
+and writes $n_v$ for a normal vector of the panel $\pi_v$. The terms of
+the later chapters that differ from ours are these.
 \begin{center}
 \begin{tabular}{p{6.0cm}p{6.8cm}}
   \raggedright \emph{In this chapter}
     & \raggedright \emph{In the later chapters} \tabularnewline
   \hline
   \raggedright claims (a)--(c) together; claim (c)
-    & \raggedright the conditioned pair
-      (\cref{def:pencil-claims}); the generic conjunct
+    & \raggedright the conditioned pair; the generic conjunct
       \tabularnewline
   \raggedright a pencil realization at the deficiency rank with adjacent
     points distinct
@@ -3974,7 +3980,8 @@ chapters that differ from ours are these.
       (\cref{def:pencil-distinct-realization}) \tabularnewline
   \raggedright a nondegenerate pencil realization at the deficiency rank
     & \raggedright a generic pencil realization
-      (\cref{def:pencil-nondeg-realization}) \tabularnewline
+      (\cref{def:pencil-nondegenerate},
+      \cref{def:pencil-d-nondegenerate}) \tabularnewline
   \raggedright $G$ has a nondegenerate pencil realization
     & \raggedright $G$ is nondegeneracy-feasible
       (\cref{def:pencil-nondegenerate}) \tabularnewline

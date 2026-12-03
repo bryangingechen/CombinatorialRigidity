@@ -22,7 +22,7 @@ the independent case are classical, and
 \cref{sec:pencil-theorem-sources} names their sources. It also gives a
 dictionary from the terms below to those of \cref{sec:pencil-theorem}.
 Besides
-\cref{sec:pencil}, the reader needs the deficiency and the merged deficiency of
+\cref{sec:pencil-realization}, the reader needs the deficiency and the merged deficiency of
 \cref{sec:molecular-deficiency}, the rank-addition lemmas of \cref{sec:molecular-rigidity-matrix-blocks},
 and two rank lemmas of Case~I of the algebraic induction
 (\cref{lem:block-rank-contract}, \cref{lem:rank-polynomial-proj-eval}).
@@ -41,7 +41,7 @@ We fix the following notation and terms.
     with minimum degree at least two.
   \item The \emph{target} of $G$ is its deficiency rank
     $\operatorname{tgt}(G) = 6(|V(G)| - 1) - \operatorname{def}(\tilde G)$
-    (\cref{def:pencil-rank-hypothesis}, at $D = 6$). We say that $G$
+    (\cref{def:pencil-d-rank-hypothesis}, at $D = 6$). We say that $G$
     \emph{has its target} at a configuration of rank
     $\operatorname{tgt}(G)$ (\cref{def:pencil-configuration}).
   \item $L_G(q)$ is the lifting space of $G$ at a picture $q$
@@ -1743,7 +1743,7 @@ Write
 \[
   \operatorname{tgt}(G) \;=\; 6(|V(G)| - 1) - \operatorname{def}(\tilde G)
 \]
-for the deficiency rank of $G$ (\cref{def:pencil-rank-hypothesis}, with
+for the deficiency rank of $G$ (\cref{def:pencil-d-rank-hypothesis}, with
 $D = 6$), and call it the \emph{target} of $G$. We end every step in the
 same way. We exhibit one configuration of $G$ over a main picture of
 $G$, with its heights in the lifting space, whose rank is at least
@@ -3995,37 +3995,11 @@ a graph with a planar-rigid set, a minimal one has a body of degree two
 whose neighbours are pencil hubs, or the graph has a pendant triangle,
 two adjacent bodies of degree two with a common neighbour.
 
-We record two lemmas for the proof of the generic conjunct. The first
-part of the first is the bound noted after
-\cref{def:pencil-nondegenerate}.
-
-\begin{lemma}[Feasibility bounds the hub neighbourhoods]
-  \label{lem:pencil-feasible-hub-conditions}
-  \lean{CombinatorialRigidity.Molecular.PencilNondegFeasible.hub_conditions}
-  \leanok
-  \uses{def:pencil-nondegenerate}
-  If a finite multigraph is nondegeneracy-feasible
-  (\cref{def:pencil-nondegenerate}), then every closed
-  hub-neighbourhood has at most three members, and no triangle contains
-  two pencil hubs.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:two-pencil-extension-iff}
-  At a nondegenerate realization the normals of a closed
-  hub-neighbourhood of $v$ are independent and all orthogonal to the
-  nonzero point of $v$, so there are at most three of them.
-
-  Let $x$, $y$, $z$ be a triangle with hubs $y$ and $z$. At a
-  nondegenerate realization the normals of $y$ and $z$ are independent.
-  The points of $x$, $y$ and $z$ are orthogonal to both, so they lie in a
-  two-dimensional space $W$, which the independent points of $y$ and $z$
-  span. If $x$ is not a hub, its closed neighbourhood is $\{x, y, z\}$,
-  and its three points cannot be independent. If $x$ is a hub, its normal
-  is orthogonal to $W$, so it lies in the span of the normals of $y$ and
-  $z$, and the closed hub-neighbourhood of $x$, which contains $x$, $y$
-  and $z$, has dependent normals.
-\end{proof}
+The proof of the generic conjunct also uses the two necessary
+conditions for a nondegenerate realization
+(\cref{lem:pencil-feasible-hub-conditions}): every closed
+hub-neighbourhood has at most three members, and no triangle contains
+two pencil hubs. The next lemma is the obstruction at $K_{2,3}$.
 
 \begin{lemma}[Two hubs with three common neighbours]
   \label{lem:pencil-lifted-two-hubs-obstruction}
@@ -4042,7 +4016,7 @@ part of the first is the bound noted after
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:two-pencil-extension-iff}
+  \uses{lem:pencil-d-two-pencil-extension}
   At a nondegenerate realization the normals of $a$ and $b$ are linearly
   independent, since both lie in the closed hub-neighbourhood of $x$. The
   point of a body lies in the panel of each of its neighbours, as noted
