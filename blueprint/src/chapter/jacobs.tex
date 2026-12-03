@@ -164,52 +164,16 @@ have at most one common neighbor. Apart from the existence of these
 partitions (\cref{lem:exists-tight-partition}), all of this follows from
 one identity, which gives the change in the value
 $\operatorname{def}_{\tilde G}(P)$ when several
-parts of $P$ are merged into one (\cref{lem:partitionDef-merge}). The
+parts of $P$ are merged into one (\cref{lem:partitionDef-merge}). Both
+are proved in the chapter on the deficiency. The
 arguments are the same for every $D$. So we state the lemmas for the
 $D$-deficiency of \cref{def:D-deficiency} at every $D$, and each lemma
 names the bound on $D$ that it needs. The chapter applies them at
 $D = 6$.
 
-\begin{definition}[Edges between the members of a family of parts]
-  \label{def:crossing-edges-within}
-  \lean{Graph.crossingEdgesWithin}
-  \leanok
-  Let $G$ be a multigraph, let $P$ be a partition of $V(G)$, and let
-  $Q \subseteq P$. We write $e_G(Q)$ for the number of edges of $G$ that
-  join distinct members of $Q$.
-\end{definition}
-
-\begin{lemma}[Deficiency under coarsening]
-  \label{lem:partitionDef-merge}
-  \lean{Graph.partitionDef_merge}
-  \leanok
-  \uses{def:D-deficiency, def:crossing-edges-within}
-  Let $G$ be a multigraph, let $P$ be a partition of $V(G)$, and let
-  $Q \subseteq P$ be nonempty. Let $P'$ be the partition obtained from
-  $P$ by merging the members of $Q$ into a single part. Then
-  \[
-    \operatorname{def}_{\tilde G}(P') \;=\;
-    \operatorname{def}_{\tilde G}(P)
-      \;-\; \bigl( D\,(|Q| - 1) - (D-1)\,e_G(Q) \bigr),
-  \]
-  where $e_G(Q)$ is the number of edges of $G$ that join distinct
-  members of $Q$ (\cref{def:crossing-edges-within}).
-\end{lemma}
-\begin{proof}
-  \leanok
-  The partition $P'$ has $|Q| - 1$ fewer parts than $P$. An edge joins
-  different parts of $P'$ exactly when it joins different parts of $P$
-  and does not join two members of $Q$, so
-  $d_G(P') = d_G(P) - e_G(Q)$. The identity follows from the definition
-  of the value (\cref{def:D-deficiency}); when $|Q| = 1$, it says that
-  $P' = P$ has the value of $P$. Read from right to left, it
-  gives the change in value when a part is split into several: if a
-  part of $P'$ is split into the members of $Q$, the value rises by
-  $D(|Q| - 1) - (D-1)\,e_G(Q)$.
-\end{proof}
-
-JJ state their Lemma~3.2(a), with $D = 6$, for the subgraph $H$ of $G$
-induced by the union of the members of $Q$: as a partition of $V(H)$,
+JJ state their Lemma~3.2(a), with $D = 6$, for a tight partition $P$, a
+family $Q \subseteq P$ of at least two of its parts, and the subgraph $H$
+of $G$ induced by the union of the members of $Q$: as a partition of $V(H)$,
 $Q$ has $\operatorname{def}_{\tilde H}(Q) \ge 0$. An edge of $H$ joins
 two members of $Q$ exactly when it is an edge of $G$ that does, so this
 is the following inequality.

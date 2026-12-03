@@ -61,7 +61,9 @@ eq.~(2.4). By KT Lemma~3.5, contracting a rigid subgraph of a minimal
 $k$-dof-graph gives a minimal $k$-dof-graph. We define the contraction,
 and prove the deficiency and minimality statements of KT Lemma~3.5 for
 the corresponding contraction of the matroid $M(\tilde G)$, then for the
-graph, the form that the algebraic induction uses.
+graph, the form that the algebraic induction uses. The subsection ends
+with two lemmas on the contraction that the pencil chapters use, at
+multigraphs that need not be minimal.
 
 \begin{definition}[The subgraph induced by the ends of a set of edges]
   \label{def:induced-span}
@@ -425,6 +427,49 @@ are not minimal (\cref{sec:pencil-reduction},
       - \operatorname{rank}\bigl(M(\tilde G)/E(\tilde H)\bigr)
     \;=\; \operatorname{def}(\tilde G).
   \]
+\end{proof}
+
+The induction on lifted pictures also contracts a set $W$ of bodies of a
+sparse graph, in its case analysis, and that step is proved when the
+planar deficiencies of $G[W]$ and of the contraction add up to at most
+that of $G$ (\cref{sec:main-component-contract}). The next lemma gives
+this inequality at a set $W$ of least singleton value among the sets
+that contain it. Bodies, the values of partitions, singleton values and
+sparse graphs are those of \cref{sec:main-component-sparse}.
+
+\begin{lemma}[The planar deficiencies of a core and its contraction add up to at most that of the graph]
+  \label{lem:deficiency-additive-core}
+  \lean{Graph.partitionDef_map, Graph.deficiency_induce_add_deficiency_rigidContract_le}
+  \leanok
+  \uses{def:D-deficiency, def:rigid-contraction}
+  \begin{enumerate}
+    \item For a map $c$ of the bodies, the value of a partition of the
+      image graph $c(G)$ equals the value of its pull-back along $c$ to
+      a partition of $V(G)$.
+    \item Let $G$ be sparse, let $r \in W \subseteq V(G)$, and suppose
+      $s(W) \le s(X)$ for every $X$ with $W \subseteq X \subseteq V(G)$.
+      Let $G/G[W]$ collapse $W$ to $r$ (\cref{def:rigid-contraction}).
+      Then
+      \[
+        \operatorname{def}_2(G[W]) + \operatorname{def}_2(G/G[W]) \;\le\;
+        \operatorname{def}_2(G).
+      \]
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:deficiency-singleton-bound}
+  (1) The parts and the crossing edges correspond under $c$.
+
+  (2) By \cref{lem:deficiency-singleton-bound} and sparsity,
+  $\operatorname{def}_2(G[W]) \le s(W)$. Also $s(V(G)) \le
+  \operatorname{def}_2(G)$, as $s(V(G))$ is the value of the singletons.
+  A partition of $G/G[W]$ pulls back by (1) to a partition of $V(G)$
+  with $W$ inside one part $Z$. The deleted edges of $G[W]$ lie inside
+  $Z$, so the pull-back has the same value in $G$. That value is at most
+  $s(V(G)) - s(Z) \le s(V(G)) - s(W)$
+  (\cref{lem:deficiency-singleton-bound}). Adding the three bounds gives
+  the claim.
 \end{proof}
 
 \subsection{Removal, splitting off and edge-splitting}

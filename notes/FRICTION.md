@@ -178,9 +178,10 @@ used: answer two questions, with the commands, not one. Does any Lean declaratio
 (`grep -rn '<name>' --include='*.lean' CombinatorialRigidity`, docstrings set aside)? Does any
 *other* node's proof or any chapter's prose rely on the statement that pins it? A statement kept
 only because a pin exists, with a pin kept only because the statement exists, goes. Of the six
-"dead pins" kept on 2026-11-05 (`notes/Cleanup42.md`), two are still in the tree and are not
-re-asked here: `partitionDef_induce_id_le_of_maximal` and `deficiencyMerged_two_add_two_le`.
-Phase 45d's item 4, which moves the partition lemmas, asks it of each.
+"dead pins" kept on 2026-11-05 (`notes/Cleanup42.md`), none is in the tree: the two this entry
+thought left, `partitionDef_induce_id_le_of_maximal` and `deficiencyMerged_two_add_two_le`, went
+on 2026-11-08 with 43c's slice B (`f0c2f898`), before this entry was written (Phase 45d item 4,
+by `git log -S`; `grep -rnw` finds neither in `CombinatorialRigidity`).
 
 ### [open] [process] The prose-related gates have no evidence that they work; review them before adding another
 

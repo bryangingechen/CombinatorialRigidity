@@ -15,7 +15,7 @@ The deficiency `def(G̃)` of `Molecular/Deficiency.lean` at a cut of the multigr
 Discrete Comput. Geom. **45**, Lemma 3.1), the deficiency at a cut of at most one edge (KT
 Lemma 3.6), the merged deficiency and the value of a partition at a vertex 2-cut, and the
 deficiency at a cut vertex. The blueprint presents the file in `sec:molecular-deficiency`, except
-`partitionDef_map` and `deficiencyMerged_le_deficiency` (`sec:main-component-sparse`), and
+`partitionDef_map` (`lem:deficiency-additive-core`, in `sec:molecular-induction-inherited`), and
 `ne_of_deficiencyMerged_lt`, a step of the open-ear steps
 (`sec:main-component-orbit`).
 

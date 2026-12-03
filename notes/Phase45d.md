@@ -1,12 +1,12 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 2, 3, 8, 14, 15, 16, 17, 18 and 19 (the last not adopted) of 21 closed. **The first stop is passed: on
+(PENCIL-READ). Items 1, 2, 3, 4, 8, 14, 15, 16, 17, 18 and 19 (the last not adopted) of 21 closed. **The first stop is passed: on
 2026-12-02 the PI signed off the reduction chapter, `pencil-reduction.tex`, as the exemplar**,
 after six rounds of comments (*Decisions*). The pattern for the other four chapters is that file
 with `blueprint/AUTHORING.md` principles A to F, which hold the rule of each round. **The next
-commit is item 4** (the moves of decision 4); then
-the realizations chapter (item 5). On 2026-12-03 the PI adopted the coordinator's
+commit is item 5**, the realizations chapter; then its two reads (item 11) and the PI's short
+stop (item 21). On 2026-12-03 the PI adopted the coordinator's
 three proposals on how the four chapters are written and read (*Decisions*): a short stop after
 the realizations chapter (item 21), the three long chapters in several commits each
 (*Architectural choices*), and two reads of each chapter at its completion (item 11). Plan and
@@ -14,10 +14,11 @@ the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is an agent's: item 4** (*Hand-off*). The exemplar is
-signed off (item 2; *Decisions*), so nothing waits on the PI before item 21. Item
-4 comes first, then the realizations chapter (item 5), its
-reads (item 11) and the PI's short stop (item 21), and then the three long chapters.
+**The next concrete step is an agent's: item 5**, the realizations chapter (*Hand-off*). The
+exemplar is signed off (item 2; *Decisions*), so nothing waits on the PI before item 21. Item 5
+comes first, then its reads (item 11) and the PI's short stop (item 21), and then the three long
+chapters. The moves of decision 4 are done (item 4), but for one node that has no clean home
+(*Blockers*).
 
 **The exemplar as signed off** has six rounds in it, each with its rule (*Decisions*;
 `blueprint/AUTHORING.md` principles A, D and F): an induction states its base cases first, with
@@ -110,13 +111,15 @@ One commit each unless the item says otherwise. Sections are named by their labe
   each: S18 the lemma `Graph.SimpleConnectedTwoLeDegree.of_twoEdgeConnected` at its four sites;
   S19 the two contraction corollaries take `G.Simple`, not the standing hypotheses (statements and
   blueprint nodes restated; the proofs used `hG.simple` alone).
-- [ ] **4. The moves of decision 4 that no chapter slice makes**: the ten partition lemmas and
-  the note to a closing subsection of `deficiency.tex`; the one- and two-body chain lemmas to
-  their own subsection there; `lem:deficiency-additive-core` to `molecular-induction.tex`;
-  `lem:deficiency-merge-rigid` after `lem:partitionDef-merge`, or left in place if neither home
-  is clean; the other rows of the eighteen as the table has them. With them, whether anything
-  uses the two "dead pins" of 2026-11-05 still in the tree, `partitionDef_induce_id_le_of_maximal`
-  and `deficiencyMerged_two_add_two_le` (`notes/FRICTION.md`, the `[process]` entry on pins).
+- [x] **4. The moves of decision 4 that no chapter slice makes** (landed 2026-12-03). In
+  `deficiency.tex`, two closing subsections: `sec:main-component-sparse` (the label moved with
+  it) has nine partition lemmas and the note, with `def:crossing-edges-within` and
+  `lem:partitionDef-merge` brought from `jacobs.tex` so that `lem:deficiency-merge-rigid`, and
+  `lem:deficiency-core-bound-d` which uses it, sit there too; `sec:molecular-deficiency-chains`
+  (new) has the two chain lemmas. `lem:deficiency-additive-core` follows
+  `lem:pencil-contraction-deficiency`. `sec:pencil-d-deficiency` keeps its three core lemmas,
+  retitled. The other rows of the eighteen: one moved by item 1, `lem:screw-embedding-rank` waits
+  (*Blockers*), item 5 has one, item 10 two. The two dead pins went on 2026-11-08 (`f0c2f898`).
 - [ ] **5. Pencil realizations** (`pencil-realizations.tex`; sections 1 to 3). Item 14's node
   `lem:pencil-closed-nbhd-det` goes, with the fate keep, to the slice that takes
   `def:pencil-nondegenerate`, this one or item 9. One commit; its reads (item 11) and the PI's
@@ -233,6 +236,18 @@ One commit each unless the item says otherwise. Sections are named by their labe
 
 No blocker. The first stop is passed. Open, for the PI:
 
+- **`lem:screw-embedding-rank` has no clean home of the two the table names** (item 4). Its proof
+  and its pin use `lem:case-II-placement-old-rows-extract` (`genericity-and-count.tex`, in the
+  algebraic induction), which comes after `body-hinge.tex` and `rigidity-matrix.tex`. It stays in
+  `sec:pencil-d-stable`. The choices: after that lemma; with its four users in the lifting chapter
+  (item 6); or `rigidity-matrix.tex`, with that step (the screw assignments constant on a connected
+  `V(G)`) counted directly, in the text and the Lean.
+
+- **A finding of principle D** (*The simpler argument wins*), from re-reading
+  `fmlnote:singleton-bound-split` as it moved: the proof sums singleton values over the parts, and
+  the Lean splits off one part and inducts on the rest. Whether the text's argument is the simpler
+  one, and so a Lean change, is the PI's call. The note now gives one idea a sentence.
+
 - **Item 19's verdict rests on a test the item did not state.** The item's condition was that
   the lemma shorten the calls; the coordinator's prompt had the builder count the file's lines.
   The calls did get shorter (13 lines to 11, each without its hand-built `Or.inr ⟨e, h⟩`), and
@@ -254,8 +269,8 @@ No blocker. The first stop is passed. Open, for the PI:
 
 ## Hand-off / next phase
 
-**The next commit is item 4** (the moves of decision 4). Items 3, 8, 18 landed and 19 closed
-(not adopted). Then the realizations chapter (item 5), which takes the three nodes item 1 left for it:
+**The next commit is item 5**, the realizations chapter, in one commit. Items 3, 4, 8, 18 landed
+and 19 closed (not adopted). Item 5 takes the three nodes item 1 left for it:
 `def:pencil-rank-hypothesis`, now at the end of `sec:pencil-realization`;
 `lem:pencil-d-two-pencil-extension`, now at the end of `sec:pencil-d-realization`; and the
 merge of `lem:two-pencil-extension-iff` into it.

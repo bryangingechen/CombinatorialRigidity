@@ -45,9 +45,10 @@ variable {α β : Type*}
 /-! ## Tight partitions (`def:tight-partition`, `sec:jacobs-tight-partitions`)
 
 A partition of `V(G)` is *tight* when its value is the deficiency (`def:tight-partition`, after
-Jackson and Jordán 2008, §2), and tight partitions exist (`lem:exists-tight-partition`). The rest of
-the section is `sec:jacobs-tight-partitions`: the change in value when several parts are merged into
-one (`lem:partitionDef-merge`), and from it Jackson and Jordán's Lemma 3.2(a)
+Jackson and Jordán 2008, §2), and tight partitions exist (`lem:exists-tight-partition`). The change
+in value when several parts are merged into one (`lem:partitionDef-merge`) is in
+`sec:main-component-sparse`. The rest of the section is `sec:jacobs-tight-partitions`: from that
+identity Jackson and Jordán's Lemma 3.2(a)
 (`lem:tight-partition-subfamily`), a consequence of its part (b) (`lem:tight-partition-parts`), and
 two consequences of part (a) that they draw in the proofs of their Theorems 3.4 and 5.3: two parts
 are joined by at most one edge (`lem:tight-partition-cross-pair-mult`), and two vertices in distinct

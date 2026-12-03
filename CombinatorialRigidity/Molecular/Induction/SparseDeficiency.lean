@@ -11,8 +11,11 @@ public import CombinatorialRigidity.Mathlib.Combinatorics.Graph.Delete
 /-!
 # The deficiency of a sparse graph
 
-Estimates on the values of partitions (`def:D-deficiency`) that the main-component induction uses
-(`sec:main-component-sparse`), stated with `partitionDef` (`Molecular/Deficiency.lean`). For
+Estimates on the values of partitions (`def:D-deficiency`) that the main-component induction uses,
+stated with `partitionDef` (`Molecular/Deficiency.lean`). The blueprint presents them in
+`sec:main-component-sparse` and `sec:molecular-deficiency-chains`, except
+`lem:deficiency-additive-core`, which follows the contraction
+(`sec:molecular-induction-inherited`). For
 `X ⊆ V(G)`, the *singleton value* `s_D(X) = (G.induce X).partitionDef n id` is the value
 `D(|X| - 1) - (D - 1)e(X)` of the partition of `G[X]` into single vertices, and `s = s_3` is its
 case `n = 2`. We write `def₂` and `def₃` for `deficiency 2` and `deficiency 3`, and `def₂(G; a, b)`
@@ -45,7 +48,7 @@ if `def₃(G[W]) = 0`, and `G` is *sparse* if `s(X) ≥ 1` for every `X ⊆ V(G)
   (`lem:deficiency-two-body-chain`): two vertices that are not adjacent, at which the planar merged
   deficiency falls less than two below `def₂`, lie in a rigid set of three or more vertices.
 
-Further estimates hold at every `n` (`sec:pencil-d-deficiency`), with *rigid at `n`* meaning
+Further estimates hold at every `n`, with *rigid at `n`* meaning
 `def(G̃[W]) = 0` at `n`:
 
 * `Graph.three_mul_partitionDef_eq`, `Graph.partitionDef_nonpos_of_partitionDef_two_nonpos`

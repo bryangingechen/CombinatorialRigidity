@@ -39,6 +39,14 @@ the deficiency at cuts, cut vertices and ears. The combinatorial
 induction of the next chapter (\cref{sec:molecular-induction}) uses
 these results.
 
+The last two subsections prove estimates that the induction on lifted
+pictures uses, in the proof of the pencil realization theorem
+(\cref{sec:pencil-theorem-induction}). \Cref{sec:main-component-sparse}
+bounds the values of the partitions of a sparse graph, one with few
+edges on every set of vertices, in every dimension.
+\Cref{sec:molecular-deficiency-chains} applies these bounds at the two
+ends of a path whose interior vertices have degree two.
+
 \subsection{The matroid \texorpdfstring{$M(\tilde G)$}{M(G~)}, the deficiency and \texorpdfstring{$k$}{k}-dof-graphs}
 \label{sec:molecular-deficiency-matroid}
 
@@ -1168,4 +1176,473 @@ $k$-dof-graphs with two vertices, and with one.
   and the three computations give (i), (ii) and (iii). Katoh and
   Tanigawa deduce that $G$ has at most two edges from their Lemma~3.2: a
   minimal $k$-dof-graph is not $3$-edge-connected.
+\end{proof}
+
+\subsection{The deficiency of a sparse graph}
+\label{sec:main-component-sparse}
+
+This subsection and the next prove estimates on partitions that the
+pencil chapters use in their induction on lifted pictures
+(\cref{sec:pencil-theorem-induction}). In both we call the vertices of
+$G$ \emph{bodies}, as those chapters do. The induction ends with a case
+analysis, which shows that one of its steps applies to every simple
+connected graph whose bodies all have degree at least two. In its last
+case we contract a set of bodies that we find by counting edges, at
+$d = 3$ (\cref{thm:pencil-lifted-theorem-s}) and in every dimension
+$d \ge 3$ (\cref{thm:pencil-d-chain-or-core}). This subsection proves
+the estimates that the case analysis uses. The lemmas on nondegenerate
+realizations use some of them too (\cref{sec:main-component-statements}).
+
+Let $d$ be a dimension, and $D = \binom{d+1}{2}$. We call the
+$D$-deficiency $\operatorname{def}_{\tilde G}(P)$ of a partition $P$ of
+$V(G)$ its \emph{value} (\cref{def:D-deficiency}). When $d$ varies we
+write $v_d(P)$ for it, as we write $\operatorname{def}_d(G)$ for the
+deficiency. We call $v_2(P)$ the \emph{planar value} of $P$, and
+$\operatorname{def}_2(G)$ the \emph{planar deficiency} of $G$. For bodies $a$ and $b$,
+$\operatorname{def}_d(G; a, b)$ is the merged deficiency at this $D$
+(\cref{def:deficiency-merged}). For $X \subseteq V(G)$ let $e(X)$ be the
+number of edges of $G$ joining two distinct bodies of $X$, and let
+\[
+  s_D(X) \;=\; D\,(|X| - 1) \;-\; (D - 1)\,e(X),
+\]
+the value of the partition of $G[X]$ into singletons. We call $s_D(X)$
+the \emph{singleton value} of $X$, and write $s = s_3$ for its case
+$d = 2$. A set $W$ of at least two bodies is \emph{rigid in dimension
+$d$} if $\operatorname{def}_d(G[W]) = 0$, that is, if $G[W]$ is a rigid
+subgraph at this $D$ (\cref{def:rigid-subgraph}). It is \emph{rigid} if
+it is rigid in dimension three, and \emph{planar-rigid} if it is rigid in
+dimension two.
+
+The graph $G$ is \emph{sparse} if $s(X) \ge 1$ for every set $X$ of at
+least two bodies, that is, if every such set spans at most
+$\frac12(3|X| - 4)$ edges. For a graph without loops, sparsity says that
+the multigraph $2G$, with every edge of $G$ doubled, is $(3, 4)$-sparse
+(\cref{def:graph-sparse}). Sparsity is the absence of planar-rigid sets.
+Indeed, $\operatorname{def}_2(G[X])$ is at least the value $s(X)$ of the
+singletons, which is positive in a sparse graph. Conversely, a graph with
+no planar-rigid set is sparse (\cref{lem:deficiency-sparse}). A set $X$
+of at least three bodies is \emph{tight} if $G[X]$ is sparse and
+$s(X) = 1$, so that $X$ spans as many edges as sparsity allows. For
+example, a set inducing a $4$-cycle is tight. This sense of the word is
+not that of a tight partition (\cref{def:tight-partition}).
+
+The lemmas come in four groups. The first compares the values of
+partitions with singleton values. In a sparse graph a partition with a
+part $Z$ has planar value at most $s(V(G)) - s(Z)$
+(\cref{lem:deficiency-singleton-bound}). As $s(Z) \ge 0$, the partition
+into singletons attains the planar deficiency:
+$\operatorname{def}_2(G) = s(V(G))$. The second group compares the
+dimensions, so that planar counts can show that a set is rigid. In the
+third, merging the parts of a partition that meet a set of deficiency
+zero does not lower its value (\cref{lem:deficiency-merge-rigid}). The
+fourth shows that in a sparse graph a maximal set rigid in dimension $d$
+has the least singleton value among the sets that contain it
+(\cref{lem:deficiency-core-bound-d}). In the case analysis we contract
+such a set $W$. The step of the induction that contracts $W$ is proved
+when the planar deficiencies of $G[W]$ and of the contraction add up to
+at most that of $G$ (\cref{sec:main-component-contract}). At a set of least
+singleton value they do. The lemma that shows it is stated with the
+contraction of a subgraph, and so it is in the next chapter
+(\cref{lem:deficiency-additive-core}).
+
+\begin{lemma}[The singletons bound the partitions of a sparse graph]
+  \label{lem:deficiency-singleton-bound}
+  \lean{Graph.partitionDef_add_partitionDef_induce_id_le, Graph.partitionDef_le_partitionDef_id}
+  \leanok
+  \uses{def:D-deficiency}
+  Let $P$ be a partition of $V(G)$ with a part $Z$, and suppose
+  $s_D(Y) \ge 0$ for every nonempty $Y \subseteq V(G) \setminus Z$.
+  Then
+  \[
+    \operatorname{def}_{\tilde G}(P) + s_D(Z) \;\le\; s_D(V(G)).
+  \]
+  In particular, if $s_D(Y) \ge 0$ for every nonempty $Y \subseteq
+  V(G)$, then $\operatorname{def}_{\tilde G}(P) \le s_D(V(G))$ for every
+  partition $P$ of $V(G)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Splitting a part $Y$ of a partition into single bodies adds $|Y| - 1$
+  parts and makes the $e(Y)$ edges inside $Y$ between distinct bodies
+  cross, so it raises the value by $D(|Y| - 1) - (D - 1)\,e(Y) =
+  s_D(Y)$. Doing this for every part of $P$ gives the partition into
+  singletons, of value $s_D(V(G))$. Hence
+  \[
+    \operatorname{def}_{\tilde G}(P) \;=\; s_D(V(G)) \;-\;
+    \sum_{Y \in P} s_D(Y),
+  \]
+  and so
+  \[
+    \operatorname{def}_{\tilde G}(P) + s_D(Z) \;=\; s_D(V(G)) \;-\;
+    \sum_{Y \in P,\, Y \ne Z} s_D(Y) \;\le\; s_D(V(G)),
+  \]
+  as each part $Y \ne Z$ is a nonempty subset of $V(G) \setminus Z$, and
+  so has $s_D(Y) \ge 0$. The second statement follows, since then every
+  $s_D(Y) \ge 0$ and the sum in the identity is nonnegative.
+\end{proof}
+\begin{fmlnote}
+  \label{fmlnote:singleton-bound-split}
+  The formalization does not sum over all the parts. It splits off the
+  part $Z$ from $P$ and from the partition into singletons alike, by the
+  value of a separated partition (\cref{lem:separated-partition-value}).
+  On $G[Z]$ the first has value zero and the second $s_D(Z)$, and the
+  edges between $Z$ and the rest of the graph join different parts in
+  both. On the rest of the graph, the singletons bound $P$ by induction
+  on the number of bodies.
+\end{fmlnote}
+
+The next lemma gives the change in value when one body is added to a
+set.
+
+\begin{lemma}[Adding one body]
+  \label{lem:deficiency-add-body}
+  \lean{Graph.partitionDef_induce_insert, Graph.deficiency_induce_insert_eq_zero,
+        Graph.partitionDef_two_induce_insert_id}
+  \leanok
+  \uses{def:D-deficiency}
+  Let $X \subseteq V(G)$ and $u \notin X$, and let $P$ be a partition of
+  $X \cup \{u\}$. Let $t$ be the number of edges of $G$ from $u$ to a
+  body of $X$ in a part of $P$ other than the part of $u$, and let
+  $\epsilon = 1$ if $u$ is alone in its part and $\epsilon = 0$
+  otherwise. Then
+  \[
+    \operatorname{def}_{\tilde G[X \cup \{u\}]}(P) \;=\;
+    \operatorname{def}_{\tilde G[X]}(P|_X) + \epsilon D - (D - 1)\,t.
+  \]
+  Consequently, if $D \ge 3$, $\operatorname{def}(\tilde G[W]) = 0$ and
+  a body $u \notin W$ is adjacent to two distinct bodies of $W$, then
+  $\operatorname{def}(\tilde G[W \cup \{u\}]) = 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The number of parts grows by one exactly when $u$ is alone, and the
+  crossing edges gain the $t$ edges at $u$. For the consequence, let $P$
+  partition $W \cup \{u\}$. If $u$ shares a part, the value of $P$ is at
+  most that of $P|_W$, which is at most zero. If $u$ is alone, both of
+  its edges into $W$ cross, and the value is at most
+  $0 + D - 2(D - 1) < 0$.
+\end{proof}
+
+\begin{lemma}[A set of nonpositive singleton value contains a set of deficiency zero]
+  \label{lem:deficiency-sparse}
+  \lean{Graph.exists_deficiency_induce_eq_zero_of_partitionDef_id_nonpos,
+        Graph.one_le_partitionDef_induce_id}
+  \leanok
+  \uses{def:D-deficiency}
+  Let $X \subseteq V(G)$ with $|X| \ge 2$ and $s_D(X) \le 0$. Then some
+  $Y \subseteq X$ with $|Y| \ge 2$ has $\operatorname{def}(\tilde G[Y])
+  = 0$. Hence, if no set of at least two bodies has deficiency zero,
+  then $s_D(X) \ge 1$ for every $X$ with $|X| \ge 2$; at $d = 2$, a
+  graph with no planar-rigid set is sparse.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:deficiency-singleton-bound}
+  Take $Y \subseteq X$ minimal with $|Y| \ge 2$ and $s_D(Y) \le 0$.
+  Every nonempty proper subset of $Y$ then has nonnegative singleton
+  value, a singleton having value zero. A partition of $Y$ other than
+  $\{Y\}$ has a part $Z \subsetneq Y$, and its value is at most $s_D(Y)
+  - s_D(Z) \le 0$ (\cref{lem:deficiency-singleton-bound}); the partition
+  $\{Y\}$ has value zero.
+\end{proof}
+
+The second group compares the dimensions. In the next lemma $d_G(P)$ is
+the number of edges of $G$ that join different parts of $P$
+(\cref{def:D-deficiency}).
+
+\begin{lemma}[A planar value at most zero is at most zero in every dimension]
+  \label{lem:deficiency-planar-nonpos}
+  \lean{Graph.three_mul_partitionDef_eq,
+        Graph.partitionDef_nonpos_of_partitionDef_two_nonpos}
+  \leanok
+  \uses{def:D-deficiency}
+  Let $d \ge 2$, let $D = \binom{d+1}{2}$, and let $P$ be a partition of
+  $V(G)$. Then
+  \[
+    3\,v_d(P) \;=\; D\,v_2(P) - (D - 3)\,d_G(P).
+  \]
+  In particular, if $v_2(P) \le 0$, then $v_d(P) \le 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  As $v_2(P) = 3(|P| - 1) - 2\,d_G(P)$, both sides equal
+  $3D(|P| - 1) - 3(D - 1)\,d_G(P)$. The second claim follows, as
+  $D \ge 3$ and $d_G(P) \ge 0$.
+\end{proof}
+
+At $d = 3$, where $D = 6$, the identity of the lemma reads
+\[
+  v_3(P) \;=\; 2\,v_2(P) - d_G(P).
+\]
+
+\begin{lemma}[A graph of deficiency zero has deficiency zero in every higher dimension]
+  \label{lem:deficiency-rigid-higher}
+  \lean{Graph.deficiency_eq_zero_of_deficiency_eq_zero_of_le}
+  \leanok
+  \uses{def:D-deficiency}
+  Let $1 \le d \le d'$, and let $G$ have a body. If
+  $\operatorname{def}_d(G) = 0$, then $\operatorname{def}_{d'}(G) = 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:deficiency-zero-connected, lem:deficiency-antitone}
+  At $d \ge 1$ we have $D \ge 1$, so $G$ is connected
+  (\cref{lem:deficiency-zero-connected}). Hence
+  $\operatorname{def}_{d'}(G) \le \operatorname{def}_d(G) = 0$
+  (\cref{lem:deficiency-antitone}), and the deficiency of a graph with a
+  body is nonnegative.
+\end{proof}
+
+So planar counts can show that a set is rigid, and then it is rigid in
+every dimension $d \ge 3$. By such a count, a tight set is rigid.
+
+\begin{lemma}[A tight set is rigid]
+  \label{lem:deficiency-tight-rigid}
+  \lean{Graph.deficiency_three_induce_eq_zero_of_tight}
+  \leanok
+  \uses{def:D-deficiency}
+  Let $X \subseteq V(G)$ with $|X| \ge 3$, and suppose $s(Z) \ge 1$ for
+  every $Z \subseteq X$ with $|Z| \ge 2$. If $s(X) \le 1$, then
+  $\operatorname{def}_3(G[X]) = 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:deficiency-singleton-bound}
+  Let $P$ be a partition of $X$, with values $v_2(P)$ and $v_3(P)$ in
+  $G[X]$. If $P$ has a part $Z$ with $2 \le |Z| < |X|$, then
+  $v_2(P) \le s(X) - s(Z) \le 0$
+  (\cref{lem:deficiency-singleton-bound}), so $v_3(P) \le 0$. The
+  partition $\{X\}$ has $v_3 = 0$. For the partition into singletons,
+  $v_2 = s(X) \le 1$ gives $2e(X) \ge 3|X| - 4 \ge 5$, so $e(X) \ge 3$
+  and $v_3 = 2s(X) - e(X) < 0$.
+\end{proof}
+
+In the third group we merge parts. Merging several parts of a partition
+into one changes its value by an amount that depends only on the merged
+parts and on the edges between them (\cref{lem:partitionDef-merge}). The
+lemmas on tight partitions in the chapter on Jacobs' conjecture are
+proved from the same identity (\cref{sec:jacobs-tight-partitions}). We
+count these edges with Jackson and Jord\'an's
+notation~\cite[\S2]{jacksonJordan2008}.
+
+\begin{definition}[Edges between the members of a family of parts]
+  \label{def:crossing-edges-within}
+  \lean{Graph.crossingEdgesWithin}
+  \leanok
+  Let $G$ be a multigraph, let $P$ be a partition of $V(G)$, and let
+  $Q \subseteq P$. We write $e_G(Q)$ for the number of edges of $G$ that
+  join distinct members of $Q$.
+\end{definition}
+
+\begin{lemma}[Deficiency under coarsening]
+  \label{lem:partitionDef-merge}
+  \lean{Graph.partitionDef_merge}
+  \leanok
+  \uses{def:D-deficiency, def:crossing-edges-within}
+  Let $G$ be a multigraph, let $P$ be a partition of $V(G)$, and let
+  $Q \subseteq P$ be nonempty. Let $P'$ be the partition obtained from
+  $P$ by merging the members of $Q$ into a single part. Then
+  \[
+    \operatorname{def}_{\tilde G}(P') \;=\;
+    \operatorname{def}_{\tilde G}(P)
+      \;-\; \bigl( D\,(|Q| - 1) - (D-1)\,e_G(Q) \bigr),
+  \]
+  where $e_G(Q)$ is the number of edges of $G$ that join distinct
+  members of $Q$ (\cref{def:crossing-edges-within}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  The partition $P'$ has $|Q| - 1$ fewer parts than $P$. An edge joins
+  different parts of $P'$ exactly when it joins different parts of $P$
+  and does not join two members of $Q$, so
+  $d_G(P') = d_G(P) - e_G(Q)$. The identity follows from the definition
+  of the value (\cref{def:D-deficiency}); when $|Q| = 1$, it says that
+  $P' = P$ has the value of $P$. Read from right to left, it
+  gives the change in value when a part is split into several: if a
+  part of $P'$ is split into the members of $Q$, the value rises by
+  $D(|Q| - 1) - (D-1)\,e_G(Q)$.
+\end{proof}
+
+\begin{lemma}[Merging along a set of deficiency zero]
+  \label{lem:deficiency-merge-rigid}
+  \lean{Graph.exists_partitionDef_le_mergeOn, Graph.deficiencyMerged_le_deficiency,
+        Graph.deficiencyMerged_eq_deficiency_of_mem}
+  \leanok
+  \uses{def:D-deficiency, def:deficiency-merged}
+  Let $D \ge 1$ and let $W \subseteq V(G)$ be nonempty with
+  $\operatorname{def}(\tilde G[W]) = 0$.
+  \begin{enumerate}
+    \item For every partition $P$ of $V(G)$, some partition $P'$ coarser
+      than $P$, with $W$ inside one of its parts, has
+      $\operatorname{def}_{\tilde G}(P) \le \operatorname{def}_{\tilde
+      G}(P')$.
+    \item For all bodies $a$ and $b$, $\operatorname{def}(\tilde G; a, b)
+      \le \operatorname{def}(\tilde G)$, with equality if $a, b \in W$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:partitionDef-merge, lem:exists-tight-partition}
+  (1) Let $P'$ merge the parts of $P$ that meet $W$ into one part. If $m$
+  parts of $P$ meet $W$ and $e$ edges join distinct ones among them,
+  merging them lowers the value by $D(m - 1) - (D - 1)e$
+  (\cref{lem:partitionDef-merge}). The $e$ edges include the edges of
+  $G[W]$ crossing $P|_W$, so this quantity is at most the value of
+  $P|_W$ in $G[W]$, which is at most zero.
+
+  (2) The merged deficiency is a maximum over fewer partitions. For the
+  equality, merge a partition attaining $\operatorname{def}(\tilde G)$
+  along $W$ by (1); the result has $a$ and $b$ in one part.
+\end{proof}
+
+Jackson and Jord\'an~\cite[Lemma~3.2(b)]{jacksonJordan2008} state the
+next lemma at $D = 6$. In the case analysis it gives rigid sets, as the
+parts of a tight partition (\cref{lem:pencil-d-core-positive-deficiency}).
+
+\begin{lemma}[A part of a tight partition has deficiency zero]
+  \label{lem:deficiency-tight-part}
+  \lean{Graph.IsTightPartition.deficiency_induce_eq_zero}
+  \leanok
+  \uses{def:tight-partition}
+  Let $P$ be a partition of $V(G)$ of value
+  $\operatorname{def}_d(G)$ (\cref{def:tight-partition}). Then
+  $\operatorname{def}_d(G[Z]) = 0$ for every part $Z$ of $P$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:separated-partition-value}
+  If $Z = V(G)$, then $P$ has the one part $V(G)$ and value $0$, so
+  $\operatorname{def}_d(G) = 0$. Otherwise let $R$ be a partition of
+  $Z$, and let $P'$ be $P$ with $Z$ replaced by the parts of $R$. Both
+  $P$ and $P'$ have each part inside $Z$ or inside $V(G) \setminus Z$,
+  and they agree outside $Z$. So their values differ by the values of
+  $R$ and of $\{Z\}$ in $G[Z]$ (\cref{lem:separated-partition-value}),
+  and the second is zero. As $P$ attains the deficiency, the value of
+  $R$ in $G[Z]$ is at most zero, and $\{Z\}$ attains it.
+\end{proof}
+
+The fourth group is one lemma. In the case analysis we apply its
+part~(2) with $X_0$ empty, or with $X_0$ a body of degree at most two
+that the set to be contracted must avoid (\cref{lem:pencil-d-maximal-rigid-core}).
+
+\begin{lemma}[A maximal rigid set bounds the singleton values above it, in every dimension]
+  \label{lem:deficiency-core-bound-d}
+  \lean{Graph.deficiency_induce_eq_zero_of_le,
+        Graph.partitionDef_induce_id_le_of_maximal_of_three_le_bodyBarDim}
+  \leanok
+  \uses{def:D-deficiency}
+  Let $d \ge 2$, and let $G$ be sparse.
+  \begin{enumerate}
+    \item Let $W \subseteq Y \subseteq V(G)$ with $W$ nonempty and
+      $\operatorname{def}_d(G[W]) = 0$. If $s(Y) \le s(W)$, and
+      $s(W) \le s(Q)$ for every $Q$ with $W \subseteq Q \subsetneq Y$,
+      then $\operatorname{def}_d(G[Y]) = 0$.
+    \item Let $W \subseteq V(G)$ be nonempty with
+      $\operatorname{def}_d(G[W]) = 0$, and let $X_0$ be empty or a
+      single body outside $W$ that sends at most two edges into every
+      set avoiding it and at most one into $W$. Suppose $W$ is maximal
+      among the sets $W' \supseteq W$ in $V(G) \setminus X_0$ with
+      $\operatorname{def}_d(G[W']) = 0$. Then $s(W) \le s(X)$ for every
+      $X$ with $W \subseteq X \subseteq V(G)$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:deficiency-merge-rigid, lem:deficiency-singleton-bound,
+        lem:deficiency-add-body, lem:deficiency-planar-nonpos}
+  (1) Let $P$ be a partition of $Y$, with values taken in $G[Y]$. Let
+  $P'$ be a partition coarser than $P$ with $W$ inside one part $Q$ and
+  $v_d(P) \le v_d(P')$ (\cref{lem:deficiency-merge-rigid}). If $Q = Y$
+  then $v_d(P') = 0$. Otherwise $v_2(P') \le s(Y) - s(Q) \le 0$
+  (\cref{lem:deficiency-singleton-bound}), so $v_d(P') \le 0$
+  (\cref{lem:deficiency-planar-nonpos}).
+
+  (2) Suppose not, and take $X \subseteq V(G)$ with $W \subseteq X$ and
+  $s(X) < s(W)$, of least size. Then $X \ne W$, and $s(W) \le s(Q)$ for
+  every $Q \supseteq W$ with fewer bodies than $X$. If $X$ avoids $X_0$,
+  then (1) at $Y = X$ gives $\operatorname{def}_d(G[X]) = 0$, against
+  the maximality of $W$. Otherwise $X_0 = \{x\}$ with $x \in X$; put
+  $Y = X \setminus \{x\}$, which contains $W$. Adding $x$ to $Y$ changes
+  the singleton value by $3 - 2t$, where $t \le 2$ is the number of edges
+  from $x$ into $Y$ (\cref{lem:deficiency-add-body}), and $t \le 1$ if
+  $Y = W$. So $Y \ne W$, since otherwise $s(X) \ge s(W) + 1$. Then
+  $s(Y) \ge s(W)$, as $Y$ has fewer bodies than $X$. Also
+  $s(X) \ge s(Y) - 1$, so $s(X) = s(W) - 1$ and $s(Y) = s(W)$. Now (1)
+  at $Y$ gives $\operatorname{def}_d(G[Y]) = 0$, for a set $Y$ that
+  avoids $X_0$ and strictly contains $W$, against the maximality of
+  $W$.
+\end{proof}
+
+\subsection{The ends of a chain with one or two interior bodies}
+\label{sec:molecular-deficiency-chains}
+
+The two lemmas of this subsection are for the step of the induction on
+lifted pictures that removes a chain (\cref{def:open-ear}) with one
+interior body, and for its case analysis at a chain with two. The first
+lemma gives two hypotheses of that step
+(\cref{lem:pencil-lifted-chain-reduces}). The second gives a rigid set
+in the case analysis (\cref{thm:pencil-lifted-theorem-s}).
+
+Let $V_1$ be a set of bodies of $G$. A chain on $V_1$ is a path
+$a - x_1 - \cdots - x_k - b$ as in \cref{lem:deficiency-ear}, with
+$a \neq b$. Its ends lie in $V_1$, its interior bodies
+$x_1, \dots, x_k$ are the bodies outside $V_1$, and every edge of $G$ off
+the path lies inside $V_1$. The steps that remove a chain with one or
+two interior bodies are proved for a chain whose ends are not adjacent
+and satisfy
+\[
+  \operatorname{def}_2(G[V_1]; a, b) + 2 \;\le\;
+  \operatorname{def}_2(G[V_1]),
+\]
+in the notation of \cref{sec:main-component-sparse}. With one interior
+body, both conditions hold when $G$ is sparse
+(\cref{lem:deficiency-one-body-chain}). With two, the inequality need
+not hold. If the ends are not adjacent and it fails, they lie in a rigid
+set of at least three bodies inside $V_1$
+(\cref{lem:deficiency-two-body-chain}).
+
+\begin{lemma}[The planar merged deficiency at a body of degree two]
+  \label{lem:deficiency-one-body-chain}
+  \lean{Graph.not_adj_and_deficiencyMerged_two_add_two_le}
+  \leanok
+  \uses{def:D-deficiency, def:deficiency-merged}
+  Let $G$ be sparse, let $V_1 \subseteq V(G)$ and $x \in V(G) \setminus
+  V_1$, and let $a \neq b$ in $V_1$ be joined to $x$ by edges. Then $a$
+  and $b$ are not adjacent, and $\operatorname{def}_2(G[V_1]; a, b) + 2
+  \le \operatorname{def}_2(G[V_1])$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:deficiency-singleton-bound, lem:deficiency-add-body}
+  An edge $ab$ would give the triangle $\{x, a, b\}$ singleton value
+  zero. Let a partition of $V_1$ with $a$ and $b$ in one part $Z$ attain
+  the merged deficiency. Its value plus $s(Z)$ is at most
+  $s(V_1) \le \operatorname{def}_2(G[V_1])$
+  (\cref{lem:deficiency-singleton-bound}), so it suffices that
+  $s(Z) \ge 2$. Adding $x$ to $Z$ lowers the singleton value by at least
+  one, as $x$ has at least two edges into $Z$
+  (\cref{lem:deficiency-add-body}). As $s(Z \cup \{x\}) \ge 1$ by
+  sparsity, $s(Z) \ge 2$.
+\end{proof}
+
+\begin{lemma}[A non-adjacent pair with a small planar drop lies in a rigid set]
+  \label{lem:deficiency-two-body-chain}
+  \lean{Graph.exists_deficiency_three_induce_eq_zero_of_deficiency_two_lt}
+  \leanok
+  \uses{def:D-deficiency, def:deficiency-merged}
+  Let $G$ be sparse, and let $a \neq b$ be bodies of $G$ that are not
+  adjacent. If $\operatorname{def}_2(G) < \operatorname{def}_2(G; a, b) +
+  2$, then $a$ and $b$ lie in a set $Z$ of at least three bodies with
+  $\operatorname{def}_3(G[Z]) = 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:deficiency-singleton-bound, lem:deficiency-add-body,
+        lem:deficiency-tight-rigid}
+  The part $Z$ of $a$ and $b$ in a partition attaining the planar
+  merged deficiency has $s(Z) \le 1$
+  (\cref{lem:deficiency-singleton-bound}). The pair $\{a, b\}$ has
+  singleton value $3$, as $a$ and $b$ are not adjacent
+  (\cref{lem:deficiency-add-body}), so $|Z| \ge 3$, and $Z$ is rigid
+  (\cref{lem:deficiency-tight-rigid}).
 \end{proof}
