@@ -100,16 +100,23 @@ pip install -r requirements.txt          # plastex, leanblueprint, invoke
   `\raggedright` and end each row with `\tabularnewline`, not `\\`;
   plasTeX renders such a cell as a left-aligned `div`
   (`sec:main-component-coverage`'s table, 2026-10-03).
-- **plasTeX drops an `\item[…]` label in an `enumerate`.** The web
-  build renders every item of an `enumerate` as a plain `<li>` of one
-  `<ol>`, numbered 1, 2, …, whatever its optional label; the PDF keeps
-  the label. So a list that must skip numbers cannot be labelled by
-  hand, and items labelled `(i)`, `(ii)` show as 1 and 2 on the web.
-  Use plain `\item`s and cite them as part~(1), part~(2) (`meet.tex`'s
-  last `\item[(i)]`, PROSE round 5, task 6). `intro.tex`'s per-phase
-  list gives each phase its own item instead (PROSE round 4, task
-  2.13). An `itemize` loses the label too, and shows a bullet: name
-  the items in the text instead (`pencil.tex`'s road map, Phase 43d).
+- **A hand-labelled `\item[…]` in an `enumerate` or `itemize` keeps its
+  label on the web, through a template override (Phase 45d item 18).**
+  Stock plasTeX renders every item of both as a plain `<li>` and never
+  reads the item's optional argument, so `(i)`, `(ii)` showed as 1, 2
+  (the PDF always kept the label). `blueprint/src/templates/Lists.jinja2s`
+  redefines `enumerate` and `itemize`, named in `plastex.cfg` by
+  `extra-templates=templates` (a later template of the same name
+  replaces the stock one; CI reads the same file): an item with a label
+  becomes `<li class="labelled"><span class="item-label">…</span>`, and
+  `extra_styles.css` drops the list number and puts the label where it
+  stood. An unlabelled item renders as before. So a list may skip
+  numbers or be lettered by hand, and the prose may cite `(a)`. What
+  still fails: a label is set where the number was, so a label wider
+  than about two characters spills into the text (the style gives it
+  one `min-width`); nothing checks that the prose cites the label the
+  list prints. Older workarounds (`meet.tex`'s part~(1), `intro.tex`'s
+  per-phase items, `pencil.tex`'s road map) stay as they are.
 - **`\lean{Name1, Name2}` with multiple names** is fine for the
   HTML build (each links separately) but produces only one link
   target in the PDF. Reserve multi-name `\lean{}` for closely-

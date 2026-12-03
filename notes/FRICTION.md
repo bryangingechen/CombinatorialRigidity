@@ -194,7 +194,7 @@ prompted it: a round's "one sentence per kept part" was itself a rule on prose b
 produced a sentence of 71 words (`blueprint/AUTHORING.md` principle D, *A note is prose, not a
 slot*). No date is set: a question for a cleanup round's open, or a session with the PI.
 
-### [open] [blueprint] Hand-labelled `\item[…]`s recur though the pitfall is documented; the main theorem's claims (a) to (c) show as 1 to 3 on the web
+### [resolved] [blueprint] Hand-labelled `\item[…]`s recur though the pitfall is documented; the main theorem's claims (a) to (c) show as 1 to 3 on the web
 - **Where it bit:** Phase 45d item 2, restating `thm:pencil-reduction`. `pencil-reduction.tex`,
   written two days before, labelled its five cases `\item[(i)]` to `\item[(v)]`.
 - **Friction:** plasTeX drops the label (`blueprint/SETUP-AND-PITFALLS.md` *Pitfalls*), so the web
@@ -202,10 +202,11 @@ slot*). No date is set: a question for a cleanup round's open, or a session with
   sees it. 24 labelled items remain: 12 in `pencil-theorem.tex`, 9 in `pencil-d.tex`, 3 in
   `generic-lift.tex`, among them claims (a), (b), (c) of `thm:pencil-realization-theorem`, which
   the prose cites by letter throughout.
-- **Proposed fix:** a `lint.sh` check for `\item[` in an `enumerate` or `itemize`; for the 24, the
-  PI's choice between renumbering the prose ("claim (1)") and a renderer that keeps the label
-  (`notes/Phase45d.md` *Blockers*).
-- **Status:** open
+- **Resolution (Phase 45d item 18):** the PI chose the renderer. `blueprint/src/templates/Lists.jinja2s`
+  (`extra-templates` in `plastex.cfg`) prints a labelled item's label for `enumerate` and `itemize`;
+  all 24 show as written, the prose is untouched. No `lint.sh` check: no form is left that must not
+  be written (`blueprint/SETUP-AND-PITFALLS.md` *Pitfalls* names what still fails).
+- **Status:** resolved
 
 ### [resolved] The standing hypotheses from simplicity and 2-edge-connectivity are built inline four times
 - **Where it bit:** Phase 45c item 15, the two contraction theorems

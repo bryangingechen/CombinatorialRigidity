@@ -1,0 +1,13 @@
+name: itemize
+<ul class="itemize">
+{% for item in obj %}
+  {% if item.attributes.term -%}<li class="labelled"><span class="item-label">{{ item.attributes.term }}</span> {{ item }}</li>{%- else -%}<li>{{ item }}</li>{%- endif %}
+{% endfor %}
+</ul>
+
+name: enumerate
+<ol class="enumerate">
+{% for item in obj %}
+  {% if item.attributes.term -%}<li class="labelled"><span class="item-label">{{ item.attributes.term }}</span> {{ item }}</li>{%- else -%}<li>{{ item }}</li>{%- endif %}
+{% endfor %}
+</ol>

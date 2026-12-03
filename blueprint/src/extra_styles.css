@@ -44,3 +44,9 @@ body::before {
     font-size: 1.1rem;
     text-align: center;
 }
+
+/* A hand-labelled \item[...] (blueprint/src/templates/Lists.jinja2s, via
+   plastex.cfg extra-templates): the label sits where the list number
+   would, and the browser's own number is dropped. Web only. */
+ol.enumerate > li.labelled, ul.itemize > li.labelled { list-style: none; }
+li.labelled > span.item-label { margin-left: -2.2rem; display: inline-block; min-width: 2.2rem; }

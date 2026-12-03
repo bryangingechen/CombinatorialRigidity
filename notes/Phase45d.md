@@ -1,11 +1,11 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 2, 3, 8, 14, 15, 16 and 17 of 21 landed. **The first stop is passed: on
+(PENCIL-READ). Items 1, 2, 3, 8, 14, 15, 16, 17 and 18 of 21 landed. **The first stop is passed: on
 2026-12-02 the PI signed off the reduction chapter, `pencil-reduction.tex`, as the exemplar**,
 after six rounds of comments (*Decisions*). The pattern for the other four chapters is that file
 with `blueprint/AUTHORING.md` principles A to F, which hold the rule of each round. **The next
-commit is item 18** (the renderer), then item 19, one commit each; then
+commit is item 19** (the incidence lemma, a witness first); then
 item 4 and the realizations chapter (item 5). On 2026-12-03 the PI adopted the coordinator's
 three proposals on how the four chapters are written and read (*Decisions*): a short stop after
 the realizations chapter (item 21), the three long chapters in several commits each
@@ -14,9 +14,9 @@ the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is an agent's: item 18** (*Hand-off*). The exemplar is
-signed off (item 2; *Decisions*), so nothing waits on the PI before item 21. Items
-18 and 19 come first, one commit each, then item 4, the realizations chapter (item 5), its
+**The next concrete step is an agent's: item 19** (*Hand-off*). The exemplar is
+signed off (item 2; *Decisions*), so nothing waits on the PI before item 21. Item
+19 comes first, then item 4, the realizations chapter (item 5), its
 reads (item 11) and the PI's short stop (item 21), and then the three long chapters.
 
 **The exemplar as signed off** has six rounds in it, each with its rule (*Decisions*;
@@ -83,7 +83,7 @@ blueprint, and until the close the old chapters stand beside the rebuilt ones.
   paragraph on the order of its subsections follows, and each subsection opens with its place in
   the argument (`blueprint/AUTHORING.md` principle F, *Where it is used*; *Decisions*).
 - **The new chapter's citations follow each merge in the same commit**, so the gates stay green;
-  its new prose (section 6's paragraph, section 8's sentence, section 9's additions) is item 8.
+  its new prose (section 6's paragraph, section 8's sentence, section 9's additions) is item 10.
 - **RESTRUCTURE has no red node.** Its two new nodes (decision 6) and the radical bound (decision
   5 (c)) are pinned on Lean that exists, so the red-node gate of a phase open has nothing to read;
   the reading it would force is the reading of both proofs before each merge. The nodes of item
@@ -205,13 +205,11 @@ One commit each unless the item says otherwise. Sections are named by their labe
   of the contraction; its rank is an equality, by
   `BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify` (its home:
   `notes/FRICTION.md`'s `mirror-candidate` entry). The node's proof is told by motions.
-- [ ] **18. Lettered lists on the web** (the PI, 2026-12-02: "Yes, we should fix the renderer").
-  plasTeX numbers a hand-labelled `enumerate` 1, 2, 3, so claims (a), (b), (c) of
-  `thm:pencil-realization-theorem` show as 1 to 3 while the prose cites them by letter; 24 such
-  items (`notes/FRICTION.md`, the `[blueprint]` entry). The renderer is to keep the label; the
-  prose is not renumbered. Not priced: read `blueprint/SETUP-AND-PITFALLS.md` *Pitfalls* and
-  the plasTeX templates first. One commit, with the entry's `lint.sh` check if the fix leaves a
-  form to forbid. It does not wait on the sign-off.
+- [x] **18. Lettered lists on the web** (the PI, 2026-12-02; landed 2026-12-03, one commit).
+  `blueprint/src/templates/Lists.jinja2s`, named by `extra-templates=templates` in `plastex.cfg`,
+  prints a labelled item's label for `enumerate` and `itemize`; all 24 show as written, the prose
+  is untouched, unlabelled lists render as before. No `lint.sh` check: no form is left to forbid
+  (`blueprint/SETUP-AND-PITFALLS.md` *Pitfalls*; the `[blueprint]` entry is resolved).
 - [ ] **19. A lemma for the incidence at a link** (the coordinator's, 2026-11-24; queued
   2026-12-02 at the PI's word, *Decisions*). About ten calls in `Pencil/Motive.lean` build a
   closed-neighbourhood membership by hand (`Or.inr ⟨e, h⟩`) to read one incidence from
@@ -247,8 +245,7 @@ No blocker. The first stop is passed. Put to the PI on 2026-12-02 and not answer
 
 ## Hand-off / next phase
 
-**The next commit is item 18** (the renderer). Items 3 and 8 landed. Then item 19 (a witness
-first), one commit each. Then item 4 (the moves of decision
+**The next commit is item 19** (a witness first). Items 3, 8 and 18 landed. Then item 4 (the moves of decision
 4), and the realizations chapter (item 5), which takes the three nodes item 1 left for it:
 `def:pencil-rank-hypothesis`, now at the end of `sec:pencil-realization`;
 `lem:pencil-d-two-pencil-extension`, now at the end of `sec:pencil-d-realization`; and the
