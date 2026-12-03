@@ -381,6 +381,11 @@ not one rung up: no rung can render here. The layout is still unseen, and the no
 asks the PI's eye. The same return quoted the wrong list as evidence (a definition's (i) to (iii)
 for the theorem's (a) to (c)); the coordinator's rebuild read the right one. A quote offered as
 evidence is checked against the source lines it names.
+(3) Item 19 (`c7278607`, Sonnet): the item's condition was "no commit if it does not shorten
+them", the calls. The coordinator's prompt added "(count the file's lines before and after)", and
+the builder closed the item as not adopted on that count (the calls 13 lines to 11, the file
+longer by eight) and reported both figures. The proxy was the coordinator's, unchecked against
+the item (F19); the verdict is left as landed and put to the PI in the note's *Blockers*.
 
 ## Findings
 

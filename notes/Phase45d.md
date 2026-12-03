@@ -233,6 +233,12 @@ One commit each unless the item says otherwise. Sections are named by their labe
 
 No blocker. The first stop is passed. Open, for the PI:
 
+- **Item 19's verdict rests on a test the item did not state.** The item's condition was that
+  the lemma shorten the calls; the coordinator's prompt had the builder count the file's lines.
+  The calls did get shorter (13 lines to 11, each without its hand-built `Or.inr ⟨e, h⟩`), and
+  the file longer by eight (the lemma and its docstring). Whether to adopt it after all is the
+  PI's, at item 21's stop; it is one small commit, and the witness is in `c7278607`'s message.
+
 - **The labelled lists' layout on the web has not been seen by anyone** (no browser renders on
   the agents' machine; item 18's CSS is by the rules). The PI's eye at the next stop (item 21), on
   `thm:pencil-realization-theorem`.
