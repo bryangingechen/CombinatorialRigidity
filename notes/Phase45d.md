@@ -1,79 +1,40 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 14, 15, 16 and 17 of 20 landed. Item 2, the first stop with the PI, is
-under way: the PI reads the reduction chapter, `pencil-reduction.tex`, as the exemplar, and six
-rounds of comments are applied. The fifth, 2026-12-02, dropped the second statement of the lemma
-on moving one side of a cut edge, with the two Lean declarations it pinned; rewrote the paragraph
-on why two-edge-connected; and fixed seven small things. At it the PI also approved S18 and S19,
-a renderer fix for lettered lists, cold reads of whole chapters, and item 17's change to the
-parallel-edges step. The sixth, the same day, reworded the sentences in which a mathematical
-object acts ("a loop asks nothing of a motion"), in the exemplar and in the overview's
-subsection on the reduction; the other chapters are item 20 and the slices. **The next step is
-the PI's: the sign-off of the exemplar**, whose prose of the fifth and sixth rounds and of item
-17 the PI has not read. Beside it, not waiting on it, an agent takes items 3, 8, 18 and 19, one commit
-each, S18 first. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
+(PENCIL-READ). Items 1, 2, 14, 15, 16 and 17 of 20 landed. **The first stop is passed: on
+2026-12-02 the PI signed off the reduction chapter, `pencil-reduction.tex`, as the exemplar**,
+after six rounds of comments (*Decisions*). The pattern for the other four chapters is that file
+with `blueprint/AUTHORING.md` principles A to F, which hold the rule of each round. **The next
+commit is S18** (item 3's first half), then S19 and items 8, 18 and 19, one commit each; then
+item 4 and the realizations chapter (item 5). The PI asked how to proceed; the coordinator's
+three proposals on how the four chapters are written and read are put and not answered
+(*Blockers*), and none holds up S18 to item 4. Plan and the PI's words:
+`notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is the PI's: the sign-off of the exemplar** (*Blockers*), the chapter
-read as the pattern for the other four. Items 3 (S18, S19), 8, 18 and 19 do not wait on it: an
-agent takes them beside the read, one commit each, in that order (*Hand-off*). Item 4 and the
-chapters (items 5 to 9) wait on the sign-off.
+**The next concrete step is an agent's: S18** (item 3's first half; *Hand-off*). The exemplar is
+signed off (item 2; *Decisions*), so nothing waits on the PI. S18, S19 and items 8, 18 and 19
+come first, one commit each, then item 4 and the chapters (items 5 to 9).
 
-**Item 17 is landed** (2026-12-02, one commit). `lem:pencil-d-nonsimple-case` assumes two edges
-between `u ≠ w` and a realization of the contraction `G/{u, w}`, and its rank is an equality, by
-motions. The Lean is `hasGradedPencilRealization_of_parallel` with
-`BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify` (*Lemma checklist*). The
-theorem's proof finds the two edges and says why the contraction is loopless. The PI left the
-timing to the coordinator, who took it before the sign-off so that the PI reads step (4) once.
+**The exemplar as signed off** has six rounds in it, each with its rule (*Decisions*;
+`blueprint/AUTHORING.md` principles A, D and F): an induction states its base cases first, with
+symbols for its sizes; one subsection to a case, each opening with where its result is used;
+"mutually incident"; a formalization note is prose; one statement to a lemma, and the Lean
+follows the text's simpler argument (item 17); objects do not act. One fact of it rests on a
+command: the example in its paragraph on why two-edge-connected (two 5-cycles joined by an edge
+and by a chain with five interior bodies) is in the class where the first five rows of the table
+fail, by `printf 'Nhc?HC@@K??@?@??__G\n' | PYTHONHASHSEED=0 python3
+notes/scripts/natural/shortrows.py --g6 --show 2`. The chain row then removes the chain, and the
+bridge is by inspection.
 
-**The fifth round, 2026-12-02: applied.** The coordinator read the exemplar whole against the
-PI's four rounds and put eleven points; the PI answered each (*Decisions*). In
-`pencil-reduction.tex`:
+**Prose the PI has not read**, for the second stop (the exemplar is read):
 
-- `lem:pencil-d-cut-reposition` has one statement and one pin. Its second statement (the move
-  for points and planes at `d = 3`), the paragraph of its proof on it and its formalization note
-  are gone; the proof closes with three sentences on `d = 3`.
-  `exists_reposition_mutually_incident` and `exists_perp_linearIndependent` are deleted (no
-  caller; `Pencil/Arms.lean`, now one declaration, is item 8's), and
-  `exists_contragredient_linearEquiv` is unpinned, a helper.
-- The paragraph on why two-edge-connected is rewritten: step (3) leaves exactly the
-  two-edge-connected graphs; the induction on lifted pictures needs a larger class because its
-  steps leave them; an example; and that it is not an induction along an ear decomposition. The
-  example, two 5-cycles joined by an edge and by a chain with five interior bodies, is checked:
-  `printf 'Nhc?HC@@K??@?@??__G\n' | PYTHONHASHSEED=0 python3 notes/scripts/natural/shortrows.py
-  --g6 --show 2` counts it in the class where the first five rows of the table fail. The chain
-  row then removes the chain, and the bridge is by inspection.
-- Seven small things: `V(G)` for an unexplained `U` in base case (1); where lifted and admissible
-  pictures are defined; a missing noun in the opening; "the first part of …, which writes
-  `def(G̃)`" for "at `D`"; "in both of its forms" written out; one spelling of
-  "two-edge-connected"; "contains the flats" for "the orthogonals of their subspaces". And one
-  sentence of `pencil-theorem.tex`'s guide to the details, split in three.
-
-**The sixth round, 2026-12-02: applied.** The PI, reading "The loops": sentences in which a
-mathematical object acts, as in "A loop asks nothing of a motion" (*Decisions*). The habit is in
-every chapter (`notes/FRICTION.md`, the open `[blueprint]` entry: "asks" 171 times, "requires"
-17). The rule is `blueprint/AUTHORING.md` principle A, *Objects do not act*. Reworded to it:
-`pencil-reduction.tex` whole, twenty passages ("asks", "gets", "keeps", "waits", "needs",
-"takes", "says", "supplies", and a step or a lemma as the subject of an action); "The reduction"
-of `pencil-theorem.tex`, with the sentence on loops in its preliminaries. No statement, pin or
-`\uses` changed. The rest of `pencil-theorem.tex` is item 20, and the four chapters to come take
-the rule in their slices.
-
-**Prose the PI has not read**, for the sign-off and the second stop:
-
-- of the exemplar: the sixth round's rewording, in every subsection; the fifth round's edits above; step (4) as item 17 left it (its opening, its
-  lemma and proof, and step (4) of the theorem's proof); item 16's other prose (the opening's
-  count, `thm:pencil-reduction` and its proof, the table and the paragraph after, "The loops",
-  the rest of the theorem's proof), which the coordinator read on 2026-12-02 and would pass; the
-  recast "mutually incident" sentences;
 - of `pencil-theorem.tex`: the sixth round's rewording of "The reduction" ("Why every
   multigraph" and its next paragraph, the case "The loops"); "Mutually incident bodies" and its
-  lemma, the reduction's proof with
-  its case "The loops", the figure's caption, the dimension-`d` paragraph, "Where the cases of
-  the reduction are proved", "What is new" (read by the coordinator the same day, who would pass
-  them);
+  lemma, the reduction's proof with its case "The loops", the figure's caption, the
+  dimension-`d` paragraph, "Where the cases of the reduction are proved", "What is new" (read
+  by the coordinator on 2026-12-02, who would pass them);
 - elsewhere, not read by the coordinator on 2026-12-02 either: about thirty recast sentences of
   `pencil.tex` and `pencil-d.tex`; the thirteen notes of item 15; item 14's three nodes and its
   remark. Item 11's cold reads take these with their chapters, and item 13 puts the list to the
@@ -135,12 +96,10 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `molecular-induction.tex` beside `lem:contract-deficiency-conservation`. Whether
   `def:pencil-rank-hypothesis` and `lem:pencil-d-two-pencil-extension` sit here or wait for the
   realizations chapter is the slice's call, by which chapter first uses them.
-- [ ] **2. The first stop with the PI.** The reduction chapter read as the exemplar. *Under way*
-  since 2026-11-20, six rounds applied (*Decisions*): the induction restated, base cases first;
-  one subsection to a case; "mutually incident"; the base case's formalization note as prose;
-  the fifth, 2026-12-02, with item 17; and the sixth, the same day, objects that act (*Current
-  state*). *Left*: the PI's sign-off of the
-  chapter as the pattern, with the new prose listed under *Current state*.
+- [x] **2. The first stop with the PI.** The reduction chapter read as the exemplar, 2026-11-20
+  to 2026-12-02, in six rounds (*Decisions*): the induction restated, base cases first; one
+  subsection to a case; "mutually incident"; the base case's formalization note as prose; the
+  fifth, with item 17; the sixth, objects that act. **Signed off by the PI 2026-12-02.**
 - [ ] **3. S18 and S19** (design doc §6), **approved by the PI 2026-12-02** (*Decisions*). Lean,
   one commit each. S19's change is unchecked: a compiled witness first. Neither waits on the
   sign-off.
@@ -270,41 +229,46 @@ One commit each unless the item says otherwise. Sections are named by their labe
 
 ## Blockers / open questions
 
-No blocker. No pair of item 1 failed to be a case. Left for the PI at the first stop (item 2):
+No blocker. The first stop is passed. Put to the PI on 2026-12-02 and not answered:
 
-- **The exemplar, signed off as the pattern.** Item 17 is landed, so the chapter is ready for
-  it. The PI is reading its paragraph on the change of reading (the opening's "One reading
-  changes …": normals and subspaces here, points and panels in the overview), which every later
-  chapter inherits. The coordinator's read, put to the PI on 2026-12-02 and not answered: its
-  length is right; the one-paragraph "At `d = 3`" closings stay; the theorem's title keeps "in
-  every dimension".
-- **Where *Objects do not act* draws its line** (the sixth round). Kept, as verbs a textbook
-  uses of these subjects: a map takes, an edge joins its ends, a lemma gives, a step of an
-  induction removes or applies, a section proves or treats, "the formalization bounds" in the
-  note after `lem:pencil-d-base-case`. Reworded though "joins" is kept: "joins no two parts of a
-  partition", now "both ends of a loop are in one part of every partition". The PI's to move,
-  with the read; item 20 and the slices follow the answer.
-- **"Ear decomposition"** is in the exemplar once, in the paragraph on why two-edge-connected
-  (the induction on lifted pictures "is not one along an ear decomposition"). Design doc §5.2
-  keeps "ear" out of the text; the PI's question used the word. The PI's to say, with the
-  paragraph ("easier to evaluate after you make the proposed edits").
+- **Three points the sign-off did not speak to.** The coordinator reads them as settled as the
+  text has them; that reading is the coordinator's, not the PI's words. The exemplar's length,
+  its one-paragraph "At `d = 3`" closings, and "in every dimension" in the theorem's title.
+  The line of *Objects do not act* as principle A draws it (a map takes, an edge joins its
+  ends, a lemma gives, a step of an induction removes or applies, a section proves). And "ear
+  decomposition", once, in the paragraph on why two-edge-connected, against design doc §5.2.
+  Item 20 and the slices follow the exemplar on all three.
+- **How the four chapters are written and read**: three proposals of the coordinator, each a
+  change to the plan of design doc §9.3. Until answered, the plan of record stands (a chapter
+  to a slice, two stops, the cold reads at item 11).
+  (a) *A third, short stop*: the PI reads the realizations chapter (item 5) before the three
+  long ones. It is the first chapter written from the pattern with no round of the PI's, and
+  the smallest: about 800 lines of the old text, against about 2,400, 5,000 and 2,500 for
+  items 6, 7 and 9. The exemplar is 700 lines and took six rounds.
+  (b) *Items 6, 7 and 9 in commits of one group of subsections each*, after a first commit, by
+  one hand, with the chapter's opening and each subsection's first paragraph (principle F).
+  (c) *Item 11's cold reads at each chapter's completion*, so that a read's findings reach the
+  next chapter's builder, and with them a second reader given the exemplar and the PI's six
+  rounds. The five cold reads banked for `pencil-theorem.tex` did not report what rounds three
+  and six found in it: the readers used "cross-incidences" in their own summaries, and none
+  remarked on a verb.
 
 ## Hand-off / next phase
 
-**The next concrete step is the PI's: the sign-off of the exemplar** (*Blockers*). Each change
-the PI asks of it is applied before another chapter starts, in the same commit to
-`pencil-theorem.tex` where that chapter tells the same thing. Item 20 waits for the PI's read
-of the sixth round's pattern (*Blockers*).
+**The next commit is S18** (item 3's first half): one lemma that gives the standing hypotheses
+from simplicity, two-edge-connectedness and three bodies, used at its four sites (design doc §6;
+the open entry of `notes/FRICTION.md` names the lemma; about five lines at each site, read and
+not compiled). Then S19 (a compiled witness first), item 8 (three files), item 18 (the
+renderer) and item 19 (a witness first), one commit each. Then item 4 (the moves of decision
+4), and the realizations chapter (item 5), which takes the three nodes item 1 left for it:
+`def:pencil-rank-hypothesis`, now at the end of `sec:pencil-realization`;
+`lem:pencil-d-two-pencil-extension`, now at the end of `sec:pencil-d-realization`; and the
+merge of `lem:two-pencil-extension-iff` into it.
 
-**Beside the PI's read, an agent's next commit is S18** (item 3's first half): one lemma that
-gives the standing hypotheses from simplicity, two-edge-connectedness and three bodies, used at
-its four sites (design doc §6; the open entry of `notes/FRICTION.md` names the lemma; about five
-lines at each site, read and not compiled). Then S19 (a compiled witness first), item 8 (three
-files), item 18 (the renderer) and item 19 (a witness first), one commit each. After the
-sign-off: item 4 (the moves of decision 4), and the realizations chapter (item 5), which takes
-the three nodes item 1 left for it: `def:pencil-rank-hypothesis`, now at the end of
-`sec:pencil-realization`; `lem:pencil-d-two-pencil-extension`, now at the end of
-`sec:pencil-d-realization`; and the merge of `lem:two-pencil-extension-iff` into it.
+**A chapter's builder reads first** `pencil-reduction.tex` whole and `blueprint/AUTHORING.md`
+principles A to F, and where the chapter tells what `pencil-theorem.tex` tells, changes both in
+one commit. Item 20 no longer waits: the PI has read the pattern of the sixth round in the
+exemplar. The proposals under *Blockers* change how items 5 to 11 run, not what comes next.
 
 After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4; the queue).
 
@@ -427,3 +391,9 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   occurs in lots of other places in the blueprint". It does, in every chapter. So the rule is
   principle A's *Objects do not act*; the exemplar and the overview's "The reduction" are
   reworded to it; the rest is item 20, the slices, and `notes/FRICTION.md`'s open entry.
+- **Item 2, the sign-off (the PI, 2026-12-02).** "I've finished going over pencil-reduction.tex
+  and it is in much better shape than we started. I think we can now use this as the exemplar
+  and proceed. How should we proceed?" So the first stop is passed, with the chapter as the
+  tree has it after the sixth round and item 17. The PI did not speak to the three points left
+  open at the stop, and the coordinator's answer to the question is three proposals
+  (*Blockers*).
