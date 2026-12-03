@@ -1,11 +1,11 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 2, 14, 15, 16 and 17 of 21 landed. **The first stop is passed: on
+(PENCIL-READ). Items 1, 2, 14, 15, 16 and 17 of 21 landed, and S18 (item 3's first half). **The first stop is passed: on
 2026-12-02 the PI signed off the reduction chapter, `pencil-reduction.tex`, as the exemplar**,
 after six rounds of comments (*Decisions*). The pattern for the other four chapters is that file
 with `blueprint/AUTHORING.md` principles A to F, which hold the rule of each round. **The next
-commit is S18** (item 3's first half), then S19 and items 8, 18 and 19, one commit each; then
+commit is S19** (item 3's second half), then items 8, 18 and 19, one commit each; then
 item 4 and the realizations chapter (item 5). On 2026-12-03 the PI adopted the coordinator's
 three proposals on how the four chapters are written and read (*Decisions*): a short stop after
 the realizations chapter (item 21), the three long chapters in several commits each
@@ -14,8 +14,8 @@ the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is an agent's: S18** (item 3's first half; *Hand-off*). The exemplar is
-signed off (item 2; *Decisions*), so nothing waits on the PI before item 21. S18, S19 and items
+**The next concrete step is an agent's: S19** (item 3's second half; *Hand-off*). The exemplar is
+signed off (item 2; *Decisions*), so nothing waits on the PI before item 21. S19 and items
 8, 18 and 19 come first, one commit each, then item 4, the realizations chapter (item 5), its
 reads (item 11) and the PI's short stop (item 21), and then the three long chapters.
 
@@ -107,7 +107,8 @@ One commit each unless the item says otherwise. Sections are named by their labe
   subsection to a case; "mutually incident"; the base case's formalization note as prose; the
   fifth, with item 17; the sixth, objects that act. **Signed off by the PI 2026-12-02.**
 - [ ] **3. S18 and S19** (design doc §6), **approved by the PI 2026-12-02** (*Decisions*). Lean,
-  one commit each. S19's change is unchecked: a compiled witness first. Neither waits on the
+  one commit each; S18 landed (the lemma `Graph.SimpleConnectedTwoLeDegree.of_twoEdgeConnected`,
+  the four sites rewritten). S19's change is unchecked: a compiled witness first. Neither waits on the
   sign-off.
 - [ ] **4. The moves of decision 4 that no chapter slice makes**: the ten partition lemmas and
   the note to a closing subsection of `deficiency.tex`; the one- and two-body chain lemmas to
@@ -249,10 +250,9 @@ No blocker. The first stop is passed. Put to the PI on 2026-12-02 and not answer
 
 ## Hand-off / next phase
 
-**The next commit is S18** (item 3's first half): one lemma that gives the standing hypotheses
-from simplicity, two-edge-connectedness and three bodies, used at its four sites (design doc §6;
-the open entry of `notes/FRICTION.md` names the lemma; about five lines at each site, read and
-not compiled). Then S19 (a compiled witness first), item 8 (three files), item 18 (the
+**The next commit is S19** (item 3's second half; a compiled witness first). S18 landed:
+`Graph.SimpleConnectedTwoLeDegree.of_twoEdgeConnected` (`MainComponent/Cut.lean`; it asks
+`2 ≤ V(G).ncard`) at its four sites. Then item 8 (three files), item 18 (the
 renderer) and item 19 (a witness first), one commit each. Then item 4 (the moves of decision
 4), and the realizations chapter (item 5), which takes the three nodes item 1 left for it:
 `def:pencil-rank-hypothesis`, now at the end of `sec:pencil-realization`;

@@ -128,6 +128,18 @@ structure _root_.Graph.SimpleConnectedTwoLeDegree (G : Graph α β) : Prop where
   connected : G.Connected
   two_le_degree : ∀ v ∈ V(G), 2 ≤ G.degree v
 
+/-- **The standing hypotheses from simplicity and 2-edge-connectedness**
+(`def:pencil-lifted-hypotheses`): a simple 2-edge-connected graph on at least two bodies is
+connected (`Graph.preconnected_of_twoEdgeConnected`) and every body has degree at least two
+(`Graph.two_le_degree_of_twoEdgeConnected`). -/
+theorem _root_.Graph.SimpleConnectedTwoLeDegree.of_twoEdgeConnected [Finite β] {G : Graph α β}
+    (hS : G.Simple) (htec : G.TwoEdgeConnected) (hV : 2 ≤ V(G).ncard) :
+    G.SimpleConnectedTwoLeDegree :=
+  { simple := hS
+    connected := Graph.connected_iff.mpr ⟨Set.nonempty_of_ncard_ne_zero (by omega),
+      Graph.preconnected_of_twoEdgeConnected htec⟩
+    two_le_degree := fun _ hv => Graph.two_le_degree_of_twoEdgeConnected htec hv hV }
+
 /-- **Every closed neighbourhood of a graph satisfying the standing hypotheses has at least three
 members** (`def:pencil-lifted-hypotheses`, its second sentence), by
 `Graph.three_le_ncard_closedNbhd`: in

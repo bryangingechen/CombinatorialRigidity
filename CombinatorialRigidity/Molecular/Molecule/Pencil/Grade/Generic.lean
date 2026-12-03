@@ -156,13 +156,9 @@ theorem hasNondegLiftRank_of_simple [Infinite K] [Finite α] [Finite β] (r : �
       rw [Set.union_singleton, Set.ncard_insert_of_notMem hv]; omega
     · change (V₂ ∪ {u}).ncard < _
       rw [Set.union_singleton, Set.ncard_insert_of_notMem hu₂]; omega
-  have hconn : G.Connected :=
-    Graph.connected_iff.mpr ⟨hne, Graph.preconnected_of_twoEdgeConnected htec⟩
   -- two-edge-connected: the standing hypotheses
   have hG : G.SimpleConnectedTwoLeDegree :=
-    { simple := hS
-      connected := hconn
-      two_le_degree := fun v hv => Graph.two_le_degree_of_twoEdgeConnected htec hv (by omega) }
+    Graph.SimpleConnectedTwoLeDegree.of_twoEdgeConnected hS htec (by omega)
   by_cases h3 : V(G).ncard = 3
   · exact hasNondegLiftRank_of_triangle r hS hfeas h3
       (adj_of_twoEdgeConnected_ncard_eq_three hS htec h3)

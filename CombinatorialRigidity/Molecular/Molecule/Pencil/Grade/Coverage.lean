@@ -135,10 +135,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_twoEdgeConnected [Infinite K] [Finite
     {m : ℕ} {G : Graph α β} (hS : G.Simple) (hV : 3 ≤ V(G).ncard)
     (htec : G.TwoEdgeConnected) (hm : 1 ≤ m) : G.HasLiftedRankGrade K m :=
   Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade
-    { simple := hS
-      connected := Graph.connected_iff.mpr ⟨Set.nonempty_of_ncard_ne_zero (by omega),
-        Graph.preconnected_of_twoEdgeConnected htec⟩
-      two_le_degree := fun v hv => Graph.two_le_degree_of_twoEdgeConnected htec hv (by omega) } hm
+    (Graph.SimpleConnectedTwoLeDegree.of_twoEdgeConnected hS htec (by omega)) hm
 
 /-! ## Adjacent-distinct realizations (`lem:pencil-d-distinct-statement`) -/
 

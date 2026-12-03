@@ -184,10 +184,7 @@ theorem _root_.Graph.HasLiftedRank.of_additiveContract [Infinite K] [Finite α] 
   -- the standing hypotheses of `G`: it is 2-edge-connected, with `|V(G)| > |W| ≥ 2`
   have hVW := Set.ncard_lt_ncard hWss (Set.toFinite _)
   have hG : G.SimpleConnectedTwoLeDegree :=
-    { simple := hS
-      connected := Graph.connected_iff.mpr ⟨⟨r, hW hr⟩,
-        Graph.preconnected_of_twoEdgeConnected htec⟩
-      two_le_degree := fun v hv => Graph.two_le_degree_of_twoEdgeConnected htec hv (by omega) }
+    Graph.SimpleConnectedTwoLeDegree.of_twoEdgeConnected hS htec (by omega)
   have hWne : W.Nonempty := ⟨r, hr⟩
   have hV : V(G).Nonempty := hG.connected.nonempty
   -- standing facts at the core and at the contraction

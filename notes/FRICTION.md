@@ -207,7 +207,7 @@ slot*). No date is set: a question for a cleanup round's open, or a session with
   (`notes/Phase45d.md` *Blockers*).
 - **Status:** open
 
-### [open] The standing hypotheses from simplicity and 2-edge-connectivity are built inline four times
+### [resolved] The standing hypotheses from simplicity and 2-edge-connectivity are built inline four times
 - **Where it bit:** Phase 45c item 15, the two contraction theorems
   (`Graph.HasLiftedRank.of_additiveContract`, `Graph.HasLiftedRankGrade.of_additiveContract`), which
   now take `G.Simple` and build `G.SimpleConnectedTwoLeDegree` in the proof; the same five-line
@@ -219,7 +219,9 @@ slot*). No date is set: a question for a cleanup round's open, or a session with
   (htec : G.TwoEdgeConnected) (hV : 2 ≤ V(G).ncard)` in `MainComponent/Cut.lean`, beside the
   structure, and the four sites rewritten to it (left out of item 15 to keep the edit to the
   declarations it named).
-- **Status:** open.
+- **Status:** resolved (Phase 45d, S18): `Graph.SimpleConnectedTwoLeDegree.of_twoEdgeConnected` in
+  `MainComponent/Cut.lean`, at the four sites; it asks `2 ≤ V(G).ncard`, which is all
+  `two_le_degree_of_twoEdgeConnected` needs.
 ### [idiom] 45d item 14 (b): `rw [hz.1 w hw]` cannot see `z w` under `↑⟨z, hz⟩ w`, and `if_pos`/`if_neg` are deprecated
 
 Two snags in the spike of the lifting-space dimension count, both fixed in the landed proofs.
