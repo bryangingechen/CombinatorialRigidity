@@ -391,6 +391,17 @@ wrote a file; the tree was clean at `5fddd03e`. When that limit reset the weekly
 99% with over four hours to its own reset, so the coordinator did not resume at once (the
 playbook's wait case: a far reset and a limit that would cut the dispatch) and set a one-shot
 wake-up for after the weekly reset, to resume the same agent (rescue §3).
+The resume landed `db7746ce` in one pass, with every gate green (610k tokens over both halves).
+(5) Item 5 is the map's first Mythos build. What no gate saw, each caught by a read-only Opus
+audit of the 17 statements against their pins, which the coordinator commissioned beside item
+11's reads because 15 statements were rewritten: a pin lost in a merge and missing from the
+commit's own account (`exists_extensor_two_pencils`, with callers), a formalization note ending
+in a false sentence, and one statement stronger than its pin ("infinitesimally rigid" for rigid
+on `V(G)`). Sixteen of seventeen statements were faithful. The second reader, given the PI's six
+rounds, found 20 breaks of their rules; the Mythos fix pass (`3f496ad4`) fixed or recorded each.
+A merge slice's prompt now asks that the pinned names be compared before and after.
+(6) The coordinator's briefs gave both cold readers one scratch folder, and one deleted a script
+of the same name as the other's; no report was affected. A reader gets a folder of its own.
 
 ## Findings
 
