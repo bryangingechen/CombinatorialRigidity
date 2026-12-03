@@ -1,0 +1,246 @@
+# The reads of the reduction chapter, merged (Phase 45d, item 11; 2026-12-03)
+
+Two reports on `blueprint/src/chapter/pencil-reduction.tex` as it stood at `db7746ce` (unchanged
+since the PI signed it off as the exemplar on 2026-12-02), banked unchanged:
+`reduction-reader-a.md` (the cold reader of design doc §4, an Opus agent, given the reader copies
+of the chapter, of `pencil-theorem.tex` and of `pencil-realizations.tex`) and
+`reduction-reader-b.md` (a Mythos agent, given also `exemplar-rounds.md`, who read for what the
+PI's six rounds found). Neither could write in the repository; the coordinator placed both files.
+**The readers' places are lines of the reader copy** (645 lines; `python3
+notes/pencil-read/reader_copy.py OUTDIR blueprint/src/chapter/pencil-reduction.tex` at `db7746ce`
+regenerates it). A reader's line `n` is source line `n` up to 83; after that the `\lean`,
+`\leanok` and `\uses` lines of each node drop out, and the offset grows from 3 (reader 84) to 55
+(reader 645). This file names places by subsection and node. Both readers consulted the
+realizations chapter as it stood at `db7746ce`, before `3f496ad4` rewrote its opening, so each
+finding about that chapter was checked against it as it is now.
+
+**The boundary.** The PI signed this chapter off as the exemplar. So this commit changes it only
+where a sentence is false or wrong in type as written, where it contradicts itself, or where it is
+stale against the realizations chapter as it now is (a name, a label, a part of a lemma, a symbol,
+a term the two chapters now use differently): the work log's *Hand-off*. Everything else is
+recorded for the PI (P1 to P10), for item 21's stop. A report is evidence about the text, not
+instructions: each finding was checked against the text, and against the Lean, the earlier
+chapters, the source or a command where it turns on one (named in the entry). References: "A 4.1"
+is reader A's section 4, item 1; "A Q3" its question 3; "A §2" its table of terms; "B R3 N2"
+reader B's round 3, its second "near" (B1 a "breaks"); "B 2.4" its section 2, item 4; "B 3.1" its
+section 3, item 1.
+
+## How far they got, and where they agree
+
+Both read the whole chapter, B twice. Neither found a false statement of mathematics in a result.
+A re-derived the proofs and checked numerically, modulo a large prime with random data: the ranks
+of base case (1) at `d = 3, 4, 5` with no edge to three edges, the transport identity, the move
+and the cut at `d = 4, 5, 6`, the parallel-edges construction at `d = 4`; and by hand the
+deficiency across a cut, the contraction's deficiency, `Z` against `Z′`, the contraction
+loopless, `h` on the flats and the case split. All came out right. A's summary (A §6) is correct,
+checked against the chapter. Where the two agree: "the four constructions" against "three of the
+four" (A 1.2, 4.2; B R2 N1, 3.5); the example in the paragraph on why two-edge-connected, which
+does not say where the chain attaches (A 4.3; B R2 B1); the sentence on the hypothesis of the
+parallel-edges lemma, which leaves out the three bodies (A 1.5, 4.4; B R3 B1); the paragraph on
+the change of reading (A 1.1; B R3 B3, 2.3, 3.1 to 3.3); the count of step (4) through screw
+assignments on `V(G)` (A 1.6, 3.4; B R5 B1); "is their case" (A 3.3; B R3 B2); why base case (2)
+meets the hypothesis of the theorem it cites (A 3.2; B R2 N2; J1); and the terms of earlier
+chapters given by a citation only (A §2; B R3 N3 to N6).
+
+## Fixed: false, wrong in type, contradicting itself, or stale
+
+Ten places in nine entries. Each fix is a clause or a sentence; nothing else in the chapter moved.
+
+- **F1. "`S(x) − S(y)` in the span of the hinge"** (the proof of `lem:pencil-d-base-case`) **and
+  "lies in the span of its hinge"** (the proof of `lem:pencil-d-loop-case`; A 4.1). Wrong in type.
+  Checked: the realizations chapter defines a hinge as a `(d − 2)`-flat, a subspace of `K^{d+1}`,
+  and a motion by "`S(u) − S(v)` is a multiple of `C_e`" (its notation paragraph, since
+  `3f496ad4`); `S` takes values in the screw space. The base case's own third item writes
+  `S(u) − S(v) ∈ K C_1`. **Fixed**: "a multiple of the extensor `C_e` of the hinge of every edge
+  `e` with ends `x` and `y`", and at the loop "is a multiple of `C_B`".
+- **F2. "In each of the four constructions"** (the preliminaries) **against "Three of the four are
+  explicit constructions"** (the opening; A 1.2, 4.2, Q1; B R2 N1, 3.5). Everywhere else in the
+  chapter "the four" are the four cases. The four meant are those the realizations chapter lists
+  (`sec:pencil-extension`: on two bodies, across a cut, at parallel edges, at a loop). **Fixed**:
+  "In each construction of this chapter, on two bodies, across a cut, at parallel edges and at a
+  loop,".
+- **F3. The example of the paragraph on why two-edge-connected** (A 4.3, 1.3, Q2; B R2 B1).
+  Checked with the committed command behind it (the work log's *Current state*: `printf
+  'Nhc?HC@@K??@?@??__G\n' | PYTHONHASHSEED=0 python3 notes/scripts/natural/shortrows.py --g6
+  --show 2`). Its graph has 15 bodies and 17 edges: the cycles `0-1-2-3-4` and `5-6-7-8-9`, the
+  edge `2-7`, and the chain `0-10-11-12-13-14-5`. So the ends of the chain (0 and 5) are bodies of
+  the cycles other than the ends of the edge (2 and 7). The script puts the graph in its class C
+  (the first five rows of the `d = 3` table fail) and not in its residual; the chain has five
+  interior bodies. With an end of the chain at an end of the edge, that body is a cut vertex, and
+  the cut-vertex row comes first (A, checked by hand). **Fixed**: the clause "the ends of the chain
+  being bodies of the cycles other than the ends of the edge". The rest of the paragraph, and the
+  dimension of the claim, are P1.
+- **F4. "Of `G` itself, only the two edges are assumed"** (the opening of step (4); A 1.5, 4.4;
+  B R3 B1). False: the statement also assumes at least three bodies, and so does the pin
+  (`hasGradedPencilRealization_of_parallel`, `hV : 3 ≤ V(G).ncard`). **Fixed**: "only the two
+  edges and at least three bodies are assumed". Whether the hypothesis is needed (A Q5): P7.
+- **F5. "Base case (2) is the hypothesis of `rthm:pencil-theorem-reduction`"** (the paragraph
+  after the table; A 4.5). False in dimension `d ≥ 4`; and at `d = 3` that hypothesis is the
+  second form of claim (b), base case (2) its first. **Fixed**: "At `d = 3` and in the second form
+  of claim (b), base case (2) is the hypothesis of …". The proof of
+  `lem:pencil-d-distinct-statement` already says how the two meet.
+- **F6. "Contains the flats `Π^⊥` of both"** (the proof of `lem:pencil-d-cut-case`; A 4.6). After
+  the move the flats of the bodies of `V_2` are `(gΠ_w)^⊥`, and the proof wrote `Π` for the
+  subspaces before the move. **Fixed**: "contains the flats of both".
+- **F7. "Each case of the reduction is a lemma of its own, with the count of its rank in full"**
+  (the opening; B R3 N1), against the next paragraph, by which base case (2) only derives its
+  statement from the later chapters. **Fixed**: "and the rank of each construction is counted in
+  full".
+- **F8. "A simple two-edge-connected graph on any number of bodies"** (the lead-in of the
+  induction; B R1 N3), against item (2) of the theorem, `|V(G)| ≥ 3`. **Fixed**: "on any number
+  `|V(G)| ≥ 3` of bodies".
+- **F9. The paragraph on the change of reading, in the realizations chapter's terms** (A 1.1;
+  B R3 B3, 3.1, 3.2, 3.6). Checked against the realizations chapter as it now is. Its opening has
+  a paragraph "One reading changes between `sec:pencil-theorem` and the later chapters", on the
+  lifted point, read at `d = 3` as the point and in the later chapters as the normal. It calls the
+  two conditions of claim (b) its first form (independent normals) and its second (distinct
+  points). And a realization described at `d = 3` by normals and points is a "pencil realization
+  with points", one unbroken term since its T4. This chapter's paragraph opened with the same phrase
+  and never said what is read, called the two forms "conditions", and wrote "a pencil realization
+  as in `sec:pencil-theorem-statement`". **Fixed**: the opener names the reading ("the lifted point
+  of a body is read as its normal, not as its point") and cites the realizations chapter, which
+  the chapter now cites for the first time (B 3.6; the three pointers B lists are true and stay);
+  "a pencil realization with points"; "The second form of claim (b) in
+  `sec:pencil-theorem-reduction`, …, is replaced here by the first, …"; "exchanges the two forms".
+  The paragraph's order (B 2.3) is P8. The proof of `lem:pencil-d-distinct-statement` ("to those
+  with distinct points at adjacent bodies", B 3.2's second place) uses no name, and stays.
+
+## Checked, and not a fault
+
+- **C1.** `g` and `h` (A 1.4): the statement of `lem:pencil-d-projective-transport` says which map
+  acts on what, and its closing says that at `d = 3` the points move by `h`, as the hinges do. A
+  calls it a slow spot.
+- **C2.** `lem:relative-deficiency-rank-bound`, where the overview cites `lem:deficiency-rank-bound`
+  (A §2, 4.7, Q4). Checked in `deficiency.tex`: the first, for screw assignments on a set
+  `B ⊇ V(G)`, is the second at `B = V(G)`; both ask nonzero hinges at the edges that are not loops.
+  Two labels for one bound in two chapters, both true.
+- **C3.** `lem:pencil-d-lifted-rank-distinct`, where the overview cites
+  `lem:pencil-d-config-realization` (A §2). Checked in `pencil-d.tex`: the first is the statement
+  the proof uses (a general lifted picture at the deficiency rank gives a realization with
+  independent normals at adjacent bodies), and its proof uses the second.
+- **C4.** The content of `lem:theorem-55-base` (A 3.7): stated in `panel-layer.tex`, a file the
+  reader did not have.
+- **C5.** KT Lemma 6.2 at "p. 673", where the overview has "pp. 673–674" (A 4.8). Checked in the
+  PDF: the statement and the construction (6.2) are on p. 673, and the proof ends on p. 674. The
+  chapter cites the construction, the overview the lemma.
+- **C6.** "With `u = v`" in the proof of `lem:pencil-d-loop-case` (B R3 N8): it names the instance
+  of the cited lemma, both ends `v`.
+- **C7.** A lemma cited for a count (B R5 N4): `lem:reduction-measure` states it, and the pin uses
+  it.
+- **C8.** One fact, two citations (B R5 N6). Checked: `lem:theorem-55-base` is stated for the
+  motions of a framework, as base case (1) uses it, and `lem:rank-parallel-full` for the screw
+  assignments that satisfy the constraints at two edges, as step (4) uses it. Each is true at its
+  site.
+- **C9.** "The formalization finds" (B R6 N5): B's own verdict is that the idiom is accepted, and
+  the realizations chapter's notes use it.
+- **C10.** The citation for the polarity (B 3.3), checked against the realizations chapter as it
+  now is: its table cites `lem:pencil-d-rank-agrees-three` for the two forms "exchanged by the
+  polarity", and that lemma's proof is the polarity. At `db7746ce`, which B read, the chapter cited
+  it for the equivalence alone.
+- **C11.** No part of `lem:pencil-d-two-pencil-extension` is cited (B 3.4). A citation of the whole
+  lemma is true at each site, and the realizations chapter says which parts the reduction uses.
+  B found no part number cited wrongly.
+- **C12.** "Deficiency rank" defined in both chapters (B 3.7): one definition, there of what a
+  multigraph has, here of a realization of it.
+
+## Judged wrong
+
+- **J1. "The proof of base case (2) does not say why the cited theorem applies"** (A 3.2, Q8;
+  B R2 N2). `thm:pencil-d-coverage` (`pencil-d.tex`) states the case: "In particular, so does that
+  of every simple 2-edge-connected graph on at least three bodies", with a pin of its own
+  (`Graph.HasLiftedRankGrade.of_twoEdgeConnected`). Neither reader had that file.
+- **J2. "`lem:block-rank-cut` is stated for a crossing edge, not for `c = 0`"** (A 3.5). It is
+  stated for a set `C` of at most one crossing edge (`rigidity-matrix.tex`), `|C| = 0` included.
+- **J3. "`lem:pencil-contraction-deficiency` is stated at `d = 3` and `d = 2` only"** (A 3.6,
+  Q9). It is stated for every `D ≥ 2` (`molecular-induction.tex`); the overview restates it at
+  `D = 6` and `D = 3`.
+
+## For the PI (recorded, not done)
+
+Each is a rule of the six rounds applied further than the PI applied it, a proof told more
+simply, a question of a term or of structure, or a formalization note that records a longer Lean
+argument. They are the last bullet of `notes/pencil-read/item21-for-the-pi.md`, for item 21.
+
+- **P1. The paragraph on why two-edge-connected** (A 1.3, 3.1, Q2; B R2 B1, 2.6). The PI put it
+  off at the fifth round ("OK, I think this will be easier to evaluate after you make the proposed
+  edits", `exemplar-rounds.md`), and it has had no word since. Its example now says where the
+  chain attaches (F3). Left: (a) it turns from this induction to the induction on lifted pictures
+  and to ear decompositions, which nothing in the chapter uses (B: its first two sentences belong
+  here, the rest in the overview's subsection on the induction); (b) the dimension of its claim:
+  the command checks the `d = 3` table; at `d ≥ 4` the graph has `def_4 = 0 ≠ def_3 = 1` (A), and
+  which step applies there is unchecked, while the paragraph cites `thm:pencil-d-coverage` in
+  dimension `d`; (c) "bridge", "chain of bridges" and "ear decomposition" are not defined in the
+  chapter. "Ear decomposition" is also one of *Blockers*' three points the sign-off did not speak
+  to.
+- **P2. The count of step (4)** (A 1.6, 3.4, Q6; B R5 B1). The proof compares motions as screw
+  assignments on `V(G)`, with `S(w)` free in `Z′`, and "the body `w` is on no edge of
+  `G/{u, w}`" reads as if `w` were a body of the contraction. The overview argues by restriction
+  to the bodies other than `w`, in two sentences. A proof told more simply; whether the Lean
+  (item 17's `finrank_span_rigidityRows_eq_add_of_identify`) then follows the text is principle
+  D's question.
+- **P3. The base case's formalization note** (B R4 N2; R3 N7, the same as R4 N1). It records two
+  places where the Lean argues longer than the text, and gives no reason. By principle D a
+  finding: S25 of design doc §6, with both arguments named. The note is principle D's pattern of a
+  note in prose (item 15), so a change of it changes the pattern. Its "at two steps", where the
+  chapter's steps are (3) and (4), goes with it.
+- **P4. The closings "At `d = 3`" inside each proof** (B 2.5, 2.4, 2.1, R5 N5). B would put them
+  after the proof, as the realizations chapter places its comparisons. They have drawn in notes on
+  use (in the proof of the move, "defines the hinge of the cut edge", in a lemma with no cut), a
+  sentence repeated at the cut, and a step of the loops' proof that the proof itself skips (that
+  such a `B` exists, as `Π_v` has dimension three). Their shape is one of *Blockers*' three points.
+- **P5. The rules of the rounds applied further** (B R1 B1, B2, N1, N2; R3 N2, N9, N10; R6 N1 to
+  N4). "Fewer bodies than `G`" in words in the theorem's proof and in the application, where the
+  items say `|V(H)| < |V(G)|`, and sizes in words in the lemmas' statements; the proof's case
+  split lists base case (2) last; `m` named only for `m ≥ 2`; "its proof" and "its subsection" of
+  a graph; `G` not introduced in two statements (`lem:pencil-d-loop-case`,
+  `lem:pencil-d-projective-transport`); "the cut step", "the cut case"; a subsection, an
+  application, a lemma and a step as agents (round 6, all "near").
+- **P6. Terms of earlier chapters given by a citation and no gloss** (A §2; B R3 N3 to N6):
+  two-edge-connected (cited; the overview defines it), cut, side and crossing; the value of a
+  partition and `def_d`; `def(G̃)`; `Λ_h` and the screw map; minimality; the panel as `b_v^⊥`;
+  that multigraphs are finite. The realizations merge's L3 (3) asks this of a later chapter's
+  notation paragraph; the exemplar does not do it.
+- **P7. Statements and proofs that carry more than their use** (B R5 N1, N2, N3; A Q5). The
+  parallel-edges lemma admits loops and is applied once, to a loopless `G`; whether its
+  `|V(G)| ≥ 3` is needed beyond making `H` proper (A); the contraction's looplessness is told three
+  times, the third in four lines; `lem:pencil-d-projective-transport` says "whose rigidity rows
+  span a space of the same dimension", where its lead-in says "of the same rank", as the
+  realizations chapter now does (its W8).
+- **P8. Repetition and the order of paragraphs** (B 2.1, 2.2, 2.3; A Q7). Four pairs of the same
+  sentence within sixty lines; the loops' opener gives the whole proof; the paragraph on the
+  reading states its point fourth (its terms are fixed, F9; its order is the one the PI read at
+  the fifth round); a sentence saying that at `d = 3` the cut is the polar of the overview's
+  construction and the other three are the same (A).
+- **P9. Wording that needs another chapter** (A 3.3, Q3; B R3 B2, 2.6). "Here for pencil
+  realizations and without minimality (`lem:case-I-realization-nonsimple` is their case)":
+  checked, that lemma is KT Lemma 6.2 for minimal `k`-dof-graphs and panel realizations.
+  Sentences about the text's past ("of `G` itself, only … are assumed"; "either"). "The term is
+  defined in `sec:pencil-theorem-prelim`" after the sentence that defines it.
+- **P10. Names and places** (B 2.7, 2.8). The subsections have no labels and are named by position
+  (item 12's table). One thing under two names: the cut edge `uv` and `e`; the generic body `v`
+  and `w`; `D − (D − 1)m` and `D − m(D − 1)`; "graph" in a title, "multigraph" in its statement.
+  "Hinge" for its extensor ("give `e` the hinge `C_B`", "the hinges are linearly independent"),
+  where the realizations chapter's definitions keep the two apart, though it too writes "with
+  hinges `C_e`" in `lem:pencil-self-dual`. "Let `d ≥ 3`" in every statement after "Throughout".
+  Three unrelated remarks in the paragraph after the table.
+
+## For later builders
+
+- **L1.** Nothing here changes the pattern until the PI has answered P1 to P10. What B would have
+  a later chapter copy, and what not, is B §4.
+
+## Counts
+
+| Report | Findings | Fixed | Fixed, half for the PI | For the PI | Not a fault | Judged wrong |
+|---|---|---|---|---|---|---|
+| Reader A (6 lost threads, the table of terms and its 3 citations, 7 steps, 8 misstatements, 9 questions) | 34 | 9 | 4 | 9 | 7 | 5 |
+| Reader B, section 1 (the six rounds: 5, 3, 13, 2, 7, 5) | 35 | 4 | 2 | 24 | 4 | 1 |
+| Reader B, section 2 (eight items) | 8 | 0 | 0 | 8 | 0 | 0 |
+| Reader B, section 3 (seven citations of the realizations chapter) | 7 | 4 | 0 | 0 | 3 | 0 |
+
+Reader A: fixed 1.2, 1.5, 4.1 to 4.6, Q1; half for the PI 1.1, 1.3, 3.1, Q2; for the PI 1.6, the
+table of terms, the citation of `lem:case-I-realization-nonsimple`, 3.3, 3.4, Q3, Q5, Q6, Q7; not
+a fault 1.4, the two other citations, 3.7, 4.7, 4.8, Q4; judged wrong 3.2, 3.5, 3.6, Q8, Q9.
+Reader B, section 1: fixed R1 N3, R3 B1, B3, N1; half R2 B1, N1; not a fault R3 N8, R5 N4, N6,
+R6 N5; judged wrong R2 N2; the rest for the PI. Section 3: fixed 3.1, 3.2, 3.5, 3.6; not a fault
+3.3, 3.4, 3.7.

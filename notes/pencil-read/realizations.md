@@ -296,7 +296,8 @@ gives"). Also "which the chapter keeps apart", written and removed in this commi
 ## For the PI (recorded, not done)
 
 Each changes the set of nodes, a statement, a pinned passage or a term, or replaces a proof where
-the Lean has the longer one. They are in `notes/Phase45d.md` *Blockers* for item 21's stop.
+the Lean has the longer one. They are in `notes/pencil-read/item21-for-the-pi.md`
+(from `notes/Phase45d.md` *Blockers*), for item 21's stop.
 
 - **P1. The term "pencil realization with points"** (B 3.4). The wording is fixed (T4); whether
   the kind keeps this name is the PI's, as "mutually incident" was.

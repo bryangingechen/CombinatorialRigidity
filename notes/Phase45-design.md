@@ -809,6 +809,21 @@ From item 11's merge of the reads of the realizations chapter (45d, 2026-12-03;
   transport lemmas are stated for every extensor. Read, not compiled: whether the Lean shortens is
   unchecked.
 
+From item 11's merge of the reads of the reduction chapter (45d, 2026-12-03;
+`notes/pencil-read/reduction.md`, P3; not yet seen by the PI, for item 21's stop):
+- **S25.** The note after `lem:pencil-d-base-case` records two places where the Lean argues
+  longer than the text, and gives no reason. With one edge the text counts motions
+  (`dim Z = D + 1`); the Lean bounds the rank below by the `D − 1` independent rows of an edge
+  (`lem:edge-rows-independent`) and above by the deficiency rank
+  (`lem:relative-deficiency-rank-bound`), through `finrank_span_rigidityRows_of_single_edge`
+  (`AlgebraicInduction/GenericityDevice.lean`). With `m ≥ 2` edges the text takes the deficiency
+  from the partition into singletons (value `D − (D − 1)m < 0`); the Lean takes it from two of the
+  edges (`Graph.isKDof_zero_of_vertexSet_eq_pair`, `lem:two-vertex-zero-dof`), further edges not
+  raising it. By principle D the simpler argument wins unless there is a reason. One there may be
+  at one edge: the lemma used has another caller (`Grade/LiftSmall.lean`). None was seen at two
+  edges. The note is principle D's pattern of a note in prose (item 15), so a change of it changes
+  the pattern. Read, not compiled: whether the Lean shortens is unchecked.
+
 Phase 44 left two candidates on record, not this phase's findings: the `x0` in names and
 labels (D3 now covers the names) and the six duplications between `MainComponent/` and `Grade/`
 (`notes/pencil-scenes/simplify-ii.md`), which REBUILD's open should weigh. Slice 8 verified or

@@ -5,9 +5,10 @@ This chapter gives the details of \cref{sec:pencil-theorem-reduction},
 which reduces claims (a) and (b) of
 \cref{thm:pencil-realization-theorem} to simple two-edge-connected
 graphs. It adds two things. Each case of the reduction is a lemma of its
-own, with the count of its rank in full. And the reduction is proved in
-every dimension $d \ge 3$ (\cref{thm:pencil-d-realization-theorem}),
-where \cref{sec:pencil-theorem-reduction} treats the case $d = 3$.
+own, and the rank of each construction is counted in full. And the
+reduction is proved in every dimension $d \ge 3$
+(\cref{thm:pencil-d-realization-theorem}), where
+\cref{sec:pencil-theorem-reduction} treats the case $d = 3$.
 
 The chapter is in the order of the induction. Its first subsection
 states the induction as a theorem about an arbitrary property of
@@ -40,21 +41,24 @@ $D(|V(G)| - 1) - \operatorname{def}_d(G)$, and a pencil realization at
 the deficiency rank is one of this rank
 (\cref{def:pencil-d-rank-hypothesis}).
 
-One reading changes from \cref{sec:pencil-theorem-reduction}. The
+One reading changes from \cref{sec:pencil-theorem-reduction}: the
+lifted point of a body is read as its normal, not as its point
+(\cref{sec:pencil-realization}). The
 statements below are about the normals $b_v$ and the subspaces $\Pi_v$,
 which are the polars of the panels and of the flats. At $d = 3$ the flat
 $\Pi_v^{\perp}$ is a point $p_v$ of the panel $\pi_v$ of $v$, and the
-realization is a pencil realization as in
-\cref{sec:pencil-theorem-statement} (\cref{lem:pencil-d-agrees-three}).
-The condition of \cref{sec:pencil-theorem-reduction} that adjacent
-bodies have distinct points is replaced here by the condition that they
-have linearly independent normals, that is, distinct panels
-(\cref{def:pencil-d-distinct-realization}). At $d = 3$ the polarity
-exchanges the two conditions and preserves the rank
+realization is a pencil realization with points
+(\cref{lem:pencil-d-agrees-three}).
+The second form of claim (b) in \cref{sec:pencil-theorem-reduction},
+that adjacent bodies have distinct points, is replaced here by the
+first, that they have linearly independent normals, that is, distinct
+panels (\cref{def:pencil-d-distinct-realization}). At $d = 3$ the
+polarity exchanges the two forms and preserves the rank
 (\cref{lem:pencil-d-rank-agrees-three}). The proof of each case ends
 with a paragraph on its construction at $d = 3$.
 
-In each of the four constructions, the hinge of an edge $uv$ lies
+In each construction of this chapter, on two bodies, across a cut, at
+parallel edges and at a loop, the hinge of an edge $uv$ lies
 in the panels of $u$ and $v$ and contains the flats of both. Such a
 hinge corresponds to a two-dimensional subspace $B$ of
 $\Pi_u \cap \Pi_v$ that contains $b_u$ and $b_v$. Its extensor $C_B$ is
@@ -72,8 +76,8 @@ The reduction is an induction on the number of bodies $|V(G)|$, over
 loopless multigraphs. It has two base cases, where nothing is assumed
 of multigraphs with fewer bodies, and two steps. The first base case
 is a multigraph on at most two bodies. The second is not a small graph:
-it is a simple two-edge-connected graph on any number of bodies, to
-which neither step applies. The loops of a multigraph are added at the
+it is a simple two-edge-connected graph on any number $|V(G)| \ge 3$
+of bodies, to which neither step applies. The loops of a multigraph are added at the
 end, each with a hinge at its body
 (\cref{lem:pencil-d-loop-case}). We state the induction for an
 arbitrary property, and apply it in
@@ -156,7 +160,8 @@ prove the lemmas in the order of the table.
 In both steps the smaller multigraphs have fewer bodies than $G$ and
 are loopless: the sides of a cut of a loopless multigraph are loopless,
 and in step~(4) every edge between $u$ and $w$ is contracted, so that
-none becomes a loop. Base case~(2) is the hypothesis of
+none becomes a loop. At $d = 3$ and in the second form of claim (b),
+base case~(2) is the hypothesis of
 \cref{rthm:pencil-theorem-reduction}, and its realizations are lifted
 pictures.
 \Cref{sec:pencil-theorem-sources} compares these cases with those of
@@ -189,8 +194,9 @@ case.
   Let $D = \binom{d+1}{2}$, and let $G$ be the multigraph. We read
   ranks off the motions: the rank of a framework on $G$ is
   $D|V(G)| - \dim Z$, where $Z$ is the space of motions, the screw
-  assignments $S$ with $S(x) - S(y)$ in the span of the hinge of every
-  edge $xy$ (\cref{def:rigidity-matrix}, \cref{def:hinge-constraint}).
+  assignments $S$ with $S(x) - S(y)$ a multiple of the extensor $C_e$ of
+  the hinge of every edge $e$ with ends $x$ and $y$
+  (\cref{def:rigidity-matrix}, \cref{def:hinge-constraint}).
   As $G$ is loopless, its edges, if any, join its two bodies $u$ and
   $v$.
 
@@ -278,8 +284,9 @@ two-edge-connected graphs are not closed under its steps. One of them
 removes the interior bodies of a chain, a path whose interior bodies
 have degree two, and the graph that is left can have a bridge. Take two
 cycles of length five, joined by one edge and by a chain with five
-interior bodies. This graph is two-edge-connected, and the step of the
-induction at it removes the chain. The two cycles are left, joined by a
+interior bodies, the ends of the chain being bodies of the cycles other
+than the ends of the edge. This graph is two-edge-connected, and the
+step of the induction at it removes the chain. The two cycles are left, joined by a
 bridge. The induction is not one along
 an ear decomposition either: removing a chain is one kind of step among
 several, beside the contractions and the steps at a cut vertex and at a
@@ -440,7 +447,7 @@ uses both.
   \cref{lem:pencil-d-two-pencil-extension}. It is nonzero, lies in the
   panels of $b_u$ and $g b_v$, and passes through $\Pi_u^{\perp}$ and
   $(g\Pi_v)^{\perp}$. Every hinge of $G$ now lies in the panels of its
-  two ends and contains the flats $\Pi^{\perp}$ of both. So this is a
+  two ends and contains the flats of both. So this is a
   pencil realization of $G$ in dimension $d$.
 
   \emph{The rank.} Let $c \in \{0, 1\}$ be the number of edges crossing
@@ -482,7 +489,7 @@ the body $w$ has the normal and the subspace of $u$, and the hinge of
 $e$ and the hinge of the other edges between $u$ and $w$ are linearly
 independent, so that $u$ and $w$ have the same screw in every motion.
 The hypothesis of the lemma is a realization of the contraction; of $G$
-itself, only the two edges are assumed.
+itself, only the two edges and at least three bodies are assumed.
 
 \begin{lemma}[Parallel edges; cf.\ KT Lemma~6.2]
   \label{lem:pencil-d-nonsimple-case}
@@ -610,8 +617,8 @@ at its deficiency rank is one of $G$ once every loop has a hinge.
   \cref{lem:pencil-d-two-pencil-extension}, with $u = v$ and a
   two-dimensional subspace $B$ of $\Pi_v$ containing $b_v$. It is
   nonzero, lies in the panel of $v$ and passes through $\Pi_v^{\perp}$.
-  The hinge constraint of a loop at $v$ is that $S(v) - S(v) = 0$ lies
-  in the span of its hinge (\cref{def:hinge-constraint}), which holds
+  The hinge constraint of a loop at $v$ is that $S(v) - S(v) = 0$ is a
+  multiple of $C_B$ (\cref{def:hinge-constraint}), which holds
   for every screw assignment $S$. So $G$ and $G - L$ have the same
   motions and the same rank. Both ends of a loop are in one part of
   every partition, so the edges that join different parts of a

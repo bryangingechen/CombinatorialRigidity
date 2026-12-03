@@ -6,9 +6,10 @@
 after six rounds of comments (*Decisions*). The pattern for the other four chapters is that file
 with `blueprint/AUTHORING.md` principles A to F, which hold the rule of each round. **The
 realizations chapter, `pencil-realizations.tex`, landed 2026-12-03 (item 5)**, the first written
-from the pattern alone, and its two reads and a Lean audit are merged and acted on (item 11;
-`notes/pencil-read/realizations.md`). **The next step is the merge of the reduction chapter's two
-reads (item 11)**, whose reports the coordinator places; then the PI's short stop (item 21). On
+from the pattern alone. The two reads of each of the two are merged and acted on (item 11;
+`notes/pencil-read/realizations.md`, with a Lean audit, and `reduction.md`). **The next step is
+the PI's short stop (item 21)**: the PI reads the realizations chapter and decides what items 5
+and 11 recorded, gathered in `notes/pencil-read/item21-for-the-pi.md` (*Hand-off*). On
 2026-12-03 the PI adopted the
 coordinator's three proposals on how the four chapters are written and read (*Decisions*): a short
 stop after the realizations chapter (item 21), the three long chapters in several commits each
@@ -17,15 +18,16 @@ the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is the merge of the reduction chapter's two reads** (item 11): the
-reports `notes/pencil-read/reduction-reader-a.md` and `reduction-reader-b.md`, which the
-coordinator places, banked, merged and acted on in one commit (*Hand-off*). The realizations
-chapter's two reads and its Lean audit are merged (`notes/pencil-read/realizations.md`,
-2026-12-03): the chapter's opening, notation and lead-ins are rewritten, the audit's three
-corrections are made, and one lost pin is restored. Then the PI's short stop
-(item 21), and then the three long chapters, item 6 first. The moves of decision 4 are done
-(item 4), but for one node that has no clean home (*Blockers*). Items 5 and 11 left eleven things
-for the PI's stop (*Blockers*).
+**The next concrete step is the PI's short stop (item 21)**: what the PI reads and decides is in
+*Hand-off*, the questions in `notes/pencil-read/item21-for-the-pi.md`. Both chapters' reads are
+merged (2026-12-03). Of the realizations chapter's two reads and its Lean audit
+(`notes/pencil-read/realizations.md`): the chapter's opening, notation and lead-ins are
+rewritten, the audit's three corrections are made, and one lost pin is restored. Of the
+reduction chapter's two reads (`notes/pencil-read/reduction.md`): as the PI had signed it off,
+ten places changed, each false, wrong in type, self-contradictory or stale against the
+realizations chapter, and ten things went to the PI. After the stop, the three long chapters,
+item 6 first. The moves of decision 4 are done (item 4), but for one node that has no clean home
+(*Blockers*).
 
 **The exemplar as signed off** has six rounds in it, each with its rule (*Decisions*;
 `blueprint/AUTHORING.md` principles A, D and F): an induction states its base cases first, with
@@ -33,8 +35,9 @@ symbols for its sizes; one subsection to a case, each opening with where its res
 "mutually incident"; a formalization note is prose; one statement to a lemma, and the Lean
 follows the text's simpler argument (item 17); objects do not act. One fact of it rests on a
 command: the example in its paragraph on why two-edge-connected (two 5-cycles joined by an edge
-and by a chain with five interior bodies) is in the class where the first five rows of the table
-fail, by `printf 'Nhc?HC@@K??@?@??__G\n' | PYTHONHASHSEED=0 python3
+and by a chain with five interior bodies, whose ends are not the edge's: item 11 added that
+clause from the graph the command names) is in the class where the first five rows of the
+`d = 3` table fail, by `printf 'Nhc?HC@@K??@?@??__G\n' | PYTHONHASHSEED=0 python3
 notes/scripts/natural/shortrows.py --g6 --show 2`. The chain row then removes the chain, and the
 bridge is by inspection.
 
@@ -67,6 +70,8 @@ bridge is by inspection.
   definition of nondegeneracy, the proof of `lem:pencil-lifted-lose-nothing` (`∧` for `∨`), the
   sentence on the bound `4 - |S|` (item 11). Of the old chapters: the openings of `pencil.tex`
   and of `sec:pencil-d-nondegenerate`.
+- of `pencil-reduction.tex`, read and signed off: the ten places that item 11's merge of its
+  reads changed (`notes/pencil-read/reduction.md`, F1 to F9).
 
 RESTRUCTURE replaces `pencil.tex`, `main-component.tex` and `pencil-d.tex` by five chapters in
 the order of the sections of `pencil-theorem.tex`, each result told once. The inputs are slice
@@ -157,7 +162,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `lem:pencil-d-two-pencil-extension`; `def:pencil-nondeg-realization` into
   `def:pencil-nondegenerate`. Dropped: `lem:coplanar-hinges-concurrent`,
   `lem:cycle-coplanar-realization`, `def:pencil-claims`. Not merged:
-  `def:pencil-distinct-realization` (*Blockers*). Left for item 9:
+  `def:pencil-distinct-realization` (`notes/pencil-read/item21-for-the-pi.md`). Left for item 9:
   `lem:pencil-d-nondegenerate-maps` and `-feasible`, which use the embedding.
 - [ ] **21. The stop at the realizations chapter**, a short one (the PI, 2026-12-03,
   *Decisions*). The PI reads `pencil-realizations.tex` after item 5 and its two reads, before
@@ -220,8 +225,10 @@ One commit each unless the item says otherwise. Sections are named by their labe
   *Done for the realizations chapter (2026-12-03)*: the two reads and a Lean audit of its
   statements against their pins, banked with their merge, `notes/pencil-read/realizations.md`,
   in which each finding is fixed or recorded; the fixes are in the chapter and, where it tells
-  the same thing, the overview. *Open*: the reduction chapter's two reads (*Hand-off*); the
-  reads of the three long chapters, each at its completion.
+  the same thing, the overview. *Done for the reduction chapter (2026-12-03)*: the two reads,
+  banked with their merge, `notes/pencil-read/reduction.md`; as the chapter is signed off, ten
+  places are fixed and the rest is recorded for item 21. *Open*: the reads of the three long
+  chapters, each at its completion.
 - [ ] **12. The table of labels and names** (decision 7), put to the PI and applied by a
   committed script: the labels 45b's rule left reading badly, the `-d-` infix where the twin is
   gone, the `sec:main-component-*` labels, the file and directory names. With them the two labels
@@ -295,16 +302,6 @@ No blocker. The first stop is passed. Open, for the PI:
   the Lean splits off one part and inducts on the rest. Whether the text's argument is the simpler
   one, and so a Lean change, is the PI's call. The note now gives one idea a sentence.
 
-- **Item 19's verdict rests on a test the item did not state.** The item's condition was that
-  the lemma shorten the calls; the coordinator's prompt had the builder count the file's lines.
-  The calls did get shorter (13 lines to 11, each without its hand-built `Or.inr ⟨e, h⟩`), and
-  the file longer by eight (the lemma and its docstring). Whether to adopt it after all is the
-  PI's, at item 21's stop; it is one small commit, and the witness is in `c7278607`'s message.
-
-- **The labelled lists' layout on the web has not been seen by anyone** (no browser renders on
-  the agents' machine; item 18's CSS is by the rules). The PI's eye at the next stop (item 21), on
-  `thm:pencil-realization-theorem`.
-
 - **Three points the sign-off did not speak to** (put on 2026-12-02, not answered). The
   coordinator reads them as settled as the
   text has them; that reading is the coordinator's, not the PI's words. The exemplar's length,
@@ -314,71 +311,35 @@ No blocker. The first stop is passed. Open, for the PI:
   decomposition", once, in the paragraph on why two-edge-connected, against design doc §5.2.
   Item 20 and the slices follow the exemplar on all three.
 
-- **`def:pencil-distinct-realization` is not a case of `def:pencil-d-distinct-realization`**
-  (item 5; the table merges the pair under Q1). The first requires independent points at every
-  edge and the second independent normals. On one framework these are two conditions, and the
-  two existence statements are equivalent only by the polarity
-  (`lem:pencil-d-rank-agrees-three`). So they are two nodes, as the two definitions of
-  nondegeneracy are. The PI's call at item 21: two nodes, or one that defines both forms of
-  claim (b).
-
-- **Round five's "one statement to a lemma" against decision 1's "both pins on one node"**
-  (item 5). `def:pencil-d-rank-hypothesis` states its definition twice, in dimension `d` and
-  with points at `d = 3`, and `def:extensor-through-flat` for a subspace and for a vector;
-  `lem:pencil-d-two-pencil-extension` keeps its three parts, with a clause at `d = 3` in part
-  (2), and has nine pins (item 11 put back the one that the merge lost). The PI's eye at item 21.
-
-- **Two simplifications seen in item 5**, recorded and not acted on (design doc §6, S22 and
-  S23): the `d = 3` biconditional on a hinge in two pencils is a second proof with no caller,
-  and `exists_coplanarPanelRealization_cycle` has neither a caller nor a node. S22 is corrected
-  by item 11: the half with callers is pinned again, and the node's note tells the two proofs
-  apart.
-
-- **Eight things from the reads of the realizations chapter** (item 11;
-  `notes/pencil-read/realizations.md`, P1 to P8, with the readers' places). Each would change a
-  node, a statement, a pinned passage or a term, so the wording is fixed and the rest is the
-  PI's, at item 21:
-  1. The term "pencil realization with points". The kind-name is now one phrase, set off from
-     its data; whether it keeps this name is the PI's, as "mutually incident" was.
-  2. Mutual incidence at adjacent bodies has no numbered statement. Part (2) of
-     `lem:pencil-d-point-configuration` states `b_w ∈ Π_v` under independent normals, which
-     neither its pin nor its proof needs. To choose: restate the part, or a lemma of its own.
-  3. The proof of `lem:pencil-self-dual`, a finding of principle D (design doc §6, S24): it
-     factors extensors, as the Lean does, where the polar form gives the lemma in two lines for
-     hinges as subspaces.
-  4. S22: the clause at `d = 3` of the lemma on a hinge in two pencils is proved beside the
-     general part (2), and neither is derived from the other.
-  5. Pinned material that no proof uses, six places: the cycles lemma; the lemma on four points
-     of a closed neighbourhood, and its polynomial; the reading at `d = 2`; the remark's second
-     paragraph; the remark and one passage that defend the definitions; two statements in the
-     Lean's shape. Nine of the chapter's 51 pins are outside every main result's closure, the
-     restored one among them: its callers are the formalized examples.
-  6. Order within the chapter: `lem:pencil-d-point-configuration` is 200 lines before the
-     definition whose realizations it describes, and the chapter ends on an example.
-  7. Symbols: one for the closed neighbourhood and one for its bodies of degree at least
-     three, in the chapter and the overview; `S` in two senses.
-  8. A node for "a nonzero extensor determines its hinge" in every dimension, which the Lean
-     has, unpinned.
+- **The seven bullets for item 21's stop are in `notes/pencil-read/item21-for-the-pi.md`**, six
+  moved there on 2026-12-03 as they were (item 19's verdict; the labelled lists' layout;
+  `def:pencil-distinct-realization`; round five against decision 1; S22 and S23; the eight things
+  from the realizations chapter's reads) and the ten things from the reduction chapter's reads.
 
 ## Hand-off / next phase
 
-**The next commit is the merge of the reduction chapter's two reads (item 11)**: the reports
-`notes/pencil-read/reduction-reader-a.md` and `reduction-reader-b.md`, which the coordinator
-places unchanged, are banked, merged in a file `notes/pencil-read/reduction.md` and acted on, in
-one commit, on the pattern of `notes/pencil-read/realizations.md`. The exemplar is signed off. So
-that commit fixes only what is false as written, or stale against the realizations chapter as
-item 11 left it, and records the rest for the PI. Then the PI's short stop (item 21): the
-realizations chapter, the layout of the labelled lists on the web, item 19's verdict, and the
-*Blockers* of items 5 and 11. Then item 6, in several commits (*Architectural choices*).
+**The next step is the PI's short stop (item 21)**, a stop with the PI and not a builder's commit.
+The PI is given to read: `pencil-realizations.tex` whole, the first chapter written from the
+pattern with no round of the PI's (*Current state* lists its prose, none of it read by the PI);
+the ten places that item 11 changed in the signed-off `pencil-reduction.tex`
+(`notes/pencil-read/reduction.md`, F1 to F9); and `thm:pencil-realization-theorem` on the web,
+for the labelled lists' layout. The PI is asked to decide the seven bullets of
+`notes/pencil-read/item21-for-the-pi.md`: item 19's verdict; two nodes or one for the two forms
+of claim (b); round five's "one statement to a lemma" against decision 1; S22 and S23; the eight
+things from the realizations chapter's reads and the ten from the reduction chapter's, with S24
+and S25 of design doc §6. The other three bullets of *Blockers* are open too, and the coordinator
+may put them at the same stop. The PI's answers go under *Decisions* in the PI's words; those that
+change text or Lean become items. Then item 6, in several commits (*Architectural choices*).
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, `blueprint/AUTHORING.md`
 principles A to F, and what the reads of the realizations chapter found most
 (`notes/pencil-read/realizations.md`, L3: eight rules, among them a kind-name in one phrase, the
 terms of earlier chapters glossed in the notation paragraph, a table where definitions run in
-parallel, and the pinned names compared before and after a merge). Where the chapter tells what
+parallel, and the pinned names compared before and after a merge). The reads of the reduction
+chapter change nothing in the pattern until the PI has answered them (`reduction.md`, L1). Where the chapter tells what
 `pencil-theorem.tex` tells, the builder changes both in one commit. **What items 5 and 11 leave
 the later builders**: item 6's note on the ambient sets also takes three ambient points of the
-audit (the merge file, L1). `pencil.tex` is one subsection, the
+audit (`realizations.md`, L1). `pencil.tex` is one subsection, the
 sketch of lifting (`sec:pencil-main-component-route`), for item 6. The note after
 `lem:pencil-d-point-configuration`, on labels that are not edges, merges into the note on the
 ambient sets when item 6 writes it. `sec:pencil-d-nondegenerate` keeps
@@ -447,3 +408,11 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   pin is back on `lem:pencil-d-two-pencil-extension`. The cycle lemma says "rigid on `V(G)`"
   now, and does not wait for item 6's note. Four findings were judged wrong in their reason and
   fixed in their sentence (the merge file, J1 to J4). The overview's four `∨` are `∧`.
+- **Item 11, the reduction chapter's merge: the builder's calls (2026-12-03).** The chapter is
+  the signed-off exemplar, so ten places changed and the rest went to the PI (the merge file's
+  header has the boundary). "Stale" was read as a name, label, part, symbol or term the
+  realizations chapter now has: the paragraph on the reading names it as that chapter does, with
+  "form" and "pencil realization with points". "Hinge" for its extensor and "of the same
+  dimension" for "of rank" stayed, as phrasings and not terms (P10, P7). The example's clause is
+  from the graph the committed command names. The bullets of *Blockers* for item 21 moved to
+  `notes/pencil-read/item21-for-the-pi.md`, as the note neared 480 lines.
