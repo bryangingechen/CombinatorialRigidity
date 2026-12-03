@@ -756,10 +756,12 @@ From MERGE (45c; `notes/Phase45c.md`; each not yet seen by the PI, for RESTRUCTU
 - **S18.** The standing hypotheses are built from simplicity and two-edge-connectivity inline at
   four places: the two contraction theorems since item 15, `Graph.HasLiftedRankGrade.of_twoEdgeConnected`
   and the proof in `Grade/Generic.lean`. One lemma would package them (the open entry of
-  `notes/FRICTION.md`, which names it). About five lines at each site (read; not compiled).
+  `notes/FRICTION.md`, which names it). About five lines at each site (read; not compiled). Landed in 45d (item 3); the FRICTION entry is
+  resolved.
 - **S19.** The two contraction corollaries (`cor:pencil-lifted-contract-rigid`,
   `cor:pencil-d-contract-rigid`) still ask the standing hypotheses beside two-edge-connectivity,
-  which the theorem they call no longer does (read; the Lean change unchecked).
+  which the theorem they call no longer does (read; the Lean change unchecked). Landed in 45d
+  (item 3): they take `G.Simple`; the proofs used it alone.
 
 From RESTRUCTURE's first stop (45d), each adjudicated by the PI on 2026-12-02
 (`notes/Phase45d.md` *Decisions*, the fifth round):

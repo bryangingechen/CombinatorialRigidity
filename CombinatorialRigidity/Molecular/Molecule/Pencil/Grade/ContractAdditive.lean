@@ -432,18 +432,17 @@ theorem _root_.Graph.hasLiftedRankGrade_of_deficiency_two_eq [Infinite K] [Finit
 (`cor:pencil-d-contract-rigid`) -/
 
 /-- **Contraction at a core of planar deficiency zero, in every dimension**
-(`cor:pencil-d-contract-rigid`): a core of planar deficiency zero is `X0` and has
-`(m + 2)`-deficiency zero, so contracting it preserves the planar deficiency and
-`thm:pencil-d-contract-additive` applies, the core attaining by
+(`cor:pencil-d-contract-rigid`): for `G` simple and 2-edge-connected, a core of planar deficiency
+zero is `X0` and has `(m + 2)`-deficiency zero, so contracting it preserves the planar deficiency
+and `thm:pencil-d-contract-additive` applies, the core attaining by
 `Graph.hasLiftedRankGrade_of_deficiency_two_eq`. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_rigidContract [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected) {W : Set α}
-      {r : α}
+    {G : Graph α β} (hS : G.Simple) (htec : G.TwoEdgeConnected) {W : Set α} {r : α}
     (hr : r ∈ W) (hWss : W ⊂ V(G)) (hW2 : 2 ≤ W.ncard) (hdef : (G.induce W).deficiency 2 = 0)
     (hatt : ∀ u ∉ W, ∀ c₁ ∈ W, ∀ c₂ ∈ W, G.Adj u c₁ → G.Adj u c₂ → c₁ = c₂)
     (hc : (G.rigidContract (G.induce W) r).HasLiftedRankGrade K m) : G.HasLiftedRankGrade K m := by
   have hW : W ⊆ V(G) := hWss.subset
-  have hHX := Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero hG.simple hW hW2
+  have hHX := Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero hS hW hW2
     (n := 2)
     (by rw [Graph.bodyBarDim_two]; norm_num) hdef
   have hdefd : (G.induce W).deficiency (m + 2) = 0 :=
@@ -452,7 +451,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_rigidContract [Infinite K] [Finite α
   have hdefc2 : (G.rigidContract (G.induce W) r).deficiency 2 = G.deficiency 2 := by
     have : NeZero (Graph.bodyHingeMult 2) := ⟨by decide⟩
     exact Graph.rigidContract_deficiency_eq ⟨⟨Graph.induce_le hW, hdef⟩, hW2, hWss⟩ hr
-  exact Graph.HasLiftedRankGrade.of_additiveContract hG.simple htec hr hWss hW2 hdefd
+  exact Graph.HasLiftedRankGrade.of_additiveContract hS htec hr hWss hW2 hdefd
     (by rw [hdef, hdefc2, zero_add]) hatt
     (Graph.hasLiftedRankGrade_of_deficiency_two_eq hHX.connected hHX.simple
       hHX.three_le_ncard_closedNbhd (by rw [hdef, hdefd])) hc

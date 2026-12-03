@@ -431,7 +431,7 @@ theorem _root_.Graph.StepApplies.hasLiftedRank [Infinite K] [Finite α] [Finite 
     exact Graph.HasLiftedRank.of_openEar_one hG hear.cover hear.notMem hear.left_mem hear.right_mem
       hear.isLink hear.sep hnadj (hP _ h₁) hdef hδ₂
   | rigidContract htec hr hWss hW2 hdef hatt hc =>
-    exact Graph.HasLiftedRank.of_rigidContract hG htec hr hWss hW2 hdef hatt (hP _ hc)
+    exact Graph.HasLiftedRank.of_rigidContract hG.simple htec hr hWss hW2 hdef hatt (hP _ hc)
   | additiveContract htec hr hWss hW2 hdef3 hadd hatt hH hc =>
     exact Graph.HasLiftedRank.of_additiveContract hG.simple htec hr hWss hW2 hdef3 hadd hatt
       (hP _ hH) (hP _ hc)

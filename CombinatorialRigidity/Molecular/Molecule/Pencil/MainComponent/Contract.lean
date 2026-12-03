@@ -62,8 +62,8 @@ theorem _root_.Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_two_eq_zero
 
 /-- **Contraction at a core of planar deficiency zero** (`cor:pencil-lifted-contract-rigid`; after
 Katoh
-and Tanigawa's contraction case, KT 2011 §6.2, Lemma 6.3): over an infinite field, let `G` satisfy
-the standing hypotheses and be 2-edge-connected, let `W ⊊ V(G)` with `|W| ≥ 2` and `def₂(G[W]) = 0`,
+and Tanigawa's contraction case, KT 2011 §6.2, Lemma 6.3): over an infinite field, let `G` be simple
+and 2-edge-connected, let `W ⊊ V(G)` with `|W| ≥ 2` and `def₂(G[W]) = 0`,
 such that no body outside `W` is adjacent to two bodies of `W` (`hatt`), and let `G/H` be the
 contraction of `H = G[W]` to `r ∈ W`. If the general configuration of `G/H` attains, then the
 general configuration of `G` attains.
@@ -76,22 +76,20 @@ Proof. `H` satisfies the standing hypotheses
 change the planar deficiency (`Graph.rigidContract_deficiency_eq`), so
 `def₂(H) + def₂(G/H) = def₂(G)`, and `Graph.HasLiftedRank.of_additiveContract` applies. -/
 theorem _root_.Graph.HasLiftedRank.of_rigidContract [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected) {W : Set α}
-      {r : α}
+    {G : Graph α β} (hS : G.Simple) (htec : G.TwoEdgeConnected) {W : Set α} {r : α}
     (hr : r ∈ W) (hWss : W ⊂ V(G)) (hW2 : 2 ≤ W.ncard) (hdef : (G.induce W).deficiency 2 = 0)
     (hatt : ∀ u ∉ W, ∀ c₁ ∈ W, ∀ c₂ ∈ W, G.Adj u c₁ → G.Adj u c₂ → c₁ = c₂)
     (hc : (G.rigidContract (G.induce W) r).HasLiftedRank K) : G.HasLiftedRank K := by
   classical
   have hW : W ⊆ V(G) := hWss.subset
-  have hHX := Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_two_eq_zero hG.simple hW hW2
-    hdef
+  have hHX := Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_two_eq_zero hS hW hW2 hdef
   have hdef3 : (G.induce W).deficiency 3 = 0 :=
     le_antisymm (hHX.connected.deficiency_three_le_deficiency_two.trans hdef.le)
       ((G.induce W).deficiency_nonneg 3 ⟨r, hr⟩)
   have hdefc2 : (G.rigidContract (G.induce W) r).deficiency 2 = G.deficiency 2 := by
     have : NeZero (Graph.bodyHingeMult 2) := ⟨by decide⟩
     exact Graph.rigidContract_deficiency_eq ⟨⟨Graph.induce_le hW, hdef⟩, hW2, hWss⟩ hr
-  exact Graph.HasLiftedRank.of_additiveContract hG.simple htec hr hWss hW2 hdef3
+  exact Graph.HasLiftedRank.of_additiveContract hS htec hr hWss hW2 hdef3
     (by rw [hdef, hdefc2, zero_add]) hatt
     (Graph.hasLiftedRank_of_deficiency_two_eq_three hHX.connected hHX.simple
       hHX.three_le_ncard_closedNbhd (by rw [hdef, hdef3])) hc

@@ -88,7 +88,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade [Infinite K] 
   · obtain ⟨Y, hY, hY2, hYd⟩ := hrig
     obtain ⟨W, r, hr, hWss, hW2, hWd, hatt⟩ :=
       G.exists_rigidCore_of_deficiency_two_pos hpos hY hY2 hYd
-    exact Graph.HasLiftedRankGrade.of_rigidContract hG htec hr hWss hW2 hWd hatt
+    exact Graph.HasLiftedRankGrade.of_rigidContract hG.simple htec hr hWss hW2 hWd hatt
       (ih' _ ⟨Graph.simpleConnectedTwoLeDegree_rigidContract_induce hG htec hr hWss hatt,
         Graph.rigidContract_vertexSet_ncard_lt hWss.subset hW2⟩)
   push Not at hrig
