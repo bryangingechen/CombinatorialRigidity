@@ -386,6 +386,11 @@ them", the calls. The coordinator's prompt added "(count the file's lines before
 the builder closed the item as not adopted on that count (the calls 13 lines to 11, the file
 longer by eight) and reported both figures. The proxy was the coordinator's, unchecked against
 the item (F19); the verdict is left as landed and put to the PI in the note's *Blockers*.
+(4) Item 5 (Mythos, no commit): killed by the 5-hour usage limit about an hour in, before it
+wrote a file; the tree was clean at `5fddd03e`. When that limit reset the weekly limit stood at
+99% with over four hours to its own reset, so the coordinator did not resume at once (the
+playbook's wait case: a far reset and a limit that would cut the dispatch) and set a one-shot
+wake-up for after the weekly reset, to resume the same agent (rescue §3).
 
 ## Findings
 
