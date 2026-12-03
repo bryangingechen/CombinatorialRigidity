@@ -135,6 +135,36 @@ to be re-derived by re-reading entries later.
   `hcard.ge`, which closes the goal up to definitional unfolding.
 - **Status:** idiom (one editor cycle each; no new pattern).
 
+### [open] [blueprint] Objects that act: "asks", "gets", "keeps", "waits" with a mathematical object as the subject, through the chapters
+- **Where it bit:** Phase 45d item 2, the PI's sixth round (2026-12-02), reading "The loops" of
+  `pencil-reduction.tex`: "A loop asks nothing of a motion … it joins no two parts of a partition".
+  The PI: "phrasing which makes inanimate mathematical objects or ideas seem like they're taking
+  actions", "presumably this occurs in lots of other places in the blueprint".
+- **Friction:** it does. The marker is "asks" for a requirement: 171 uses in the chapters against
+  17 of "requires". After the two passages below, 162 are left: `pencil-theorem.tex` 52,
+  `algebraic-induction/panel-layer.tex` 27, `pencil-d.tex` 24, `pencil.tex` 12,
+  `main-component.tex` 8, `generic-lift.tex` 6, and 33 over fifteen other chapters. About 27 of
+  the 162 have a person as the subject ("we ask", "Katoh and Tanigawa ask") and stay. The same
+  habit, with counts that include plain uses: "keeps" for "preserves" (150),
+  "needs" (92), "leaves" (55), "supplies" (44), "gets" (18), and a step, a proof or an induction
+  as the subject of "takes", "realizes", "carries", "works with". The phrases of the PI's example
+  recur: "asks nothing" in `pencil-theorem.tex` (eight), `panel-layer.tex` (two) and
+  `generic-lift.tex`; "a loop joins no two parts" three times in `deficiency.tex`. No rule named
+  it: principle A banned mechanism metaphors and an abstract subject standing in for the author,
+  and the prose rounds wrote short active verbs in their place.
+- **Done:** the rule, `blueprint/AUTHORING.md` principle A, *Objects do not act*, with a row of
+  the dictionary; `pencil-reduction.tex` whole (twenty passages) and "The reduction" of
+  `pencil-theorem.tex`, with the sentence on loops in its preliminaries.
+- **Proposed fix:** a sweep, one chapter to a commit, each sentence re-derived and not replaced by
+  pattern ("condition (ii) asks nothing at $x_i$" is "is vacuous at", "holds at" or "does not
+  apply at", by the mathematics). The chapters that Phase 45d rebuilds take it in their slices
+  (its items 5 to 9), `pencil-theorem.tex` is its item 20, and the other chapters wait for the
+  PI's word on when. To list candidates:
+  `grep -rnE '\basks?\b|\basked\b|\bgets?\b|\bkeeps?\b|\bwaits?\b|\bneeds\b|\bsuppl(y|ies|ied)\b' blueprint/src/chapter`.
+  No gate: the list has plain uses (a map takes, we keep the notation, "need not"), and the PI
+  declined prose gates without evidence (the entry below the next).
+- **Status:** open
+
 ### [open] [process] "Is the pin used?" was answered by the statement that existed to hold the pin
 
 Phase 45d item 2. On 2026-11-24 the PI asked of `exists_reposition_cross_incidences`: "Is the pin

@@ -400,8 +400,10 @@ map $S$ from the bodies to $\bigwedge^2 K^4$ such that
 $S_u - S_v$ is a multiple of $C_e$ at each edge $e$ with ends $u$ and
 $v$. The rigidity matrix has, for each edge, five rows that express
 this condition, and its rank is $6|V(G)| - \dim Z$, where $Z$ is the
-space of motions (\cref{def:rigidity-matrix}; KT \S\S2.2--2.4). A loop
-asks nothing. For a set $W$ of bodies, $G[W]$ is the subgraph induced on
+space of motions (\cref{def:rigidity-matrix}; KT \S\S2.2--2.4). At a
+loop, whose two ends are one body $v$, the condition holds for every
+$S$, as $S_v - S_v = 0$. For a set
+$W$ of bodies, $G[W]$ is the subgraph induced on
 $W$, and $\operatorname{rank} G[W]$ is the rank of the rows of its
 edges.
 
@@ -1303,29 +1305,28 @@ of its bodies has degree at least two
 (\cref{lem:two-edge-connected-degree}).
 
 \emph{Why every multigraph.} \Cref{sec:pencil-theorem-examples} showed
-why the proof does not add edges to a realization of a smaller graph,
+why we do not add edges to a realization of a smaller graph,
 as Katoh and Tanigawa do. An edge can be added to a realization only
 between mutually incident bodies, and no realization of a $4$-cycle at
 its deficiency rank has both pairs of opposite bodies mutually
-incident. So the induction below runs over every loopless multigraph,
-parallel edges included. It adds an edge to a realization only where it
-can make the ends of the edge mutually incident: parallel edges, whose
-two ends it gives one point and one panel, and a cut edge, where it
-first moves one side. A simple two-edge-connected graph on at least
-three bodies it realizes whole. The loops come last: the two ends of a
-loop are one body.
+incident. So the induction below is over every loopless multigraph,
+parallel edges included. In it an edge is added to a realization only
+where its ends can be made mutually incident: at parallel edges, whose
+two ends are given one point and one panel, and at a cut edge, after
+one side is moved. A simple two-edge-connected graph on at least three
+bodies is not reduced to smaller graphs. The loops are added last: the
+two ends of a loop are one body.
 
-\Cref{sec:pencil-theorem-examples} did realize $K_4$ through a
+In \cref{sec:pencil-theorem-examples} we did realize $K_4$ through a
 $4$-cycle below that cycle's deficiency rank, at $17$, and the
-diagonals raised the rank to $18$. The proof does not take this route
+diagonals raised the rank to $18$. We do not take this route
 in general, realizing a smaller graph below its deficiency rank so that
-the ends of each added edge are mutually incident. An induction carries
-a
-statement about the smaller graph alone, and the deficiency rank is the
-statement that Katoh and Tanigawa's induction carries. Which
-realizations below it the added edges raise back up is a question about
-the larger graph. The proof works with the larger graph from the start
-instead. A lifted picture realizes all of its edges at once, and in it
+the ends of each added edge are mutually incident. The hypothesis of an
+induction is a statement about the smaller graph alone, and in Katoh
+and Tanigawa's induction it is the deficiency rank. Which
+realizations below that rank the added edges raise back up is a question about
+the larger graph. We work with the larger graph from the start
+instead. In a lifted picture all the edges are realized at once, and
 the point of each body lies in the panel of each of its neighbours by
 construction, since the panel of each body is the plane of its closed
 neighbourhood. The realization of $K_4$
@@ -1374,8 +1375,8 @@ picture (\cref{sec:pencil-theorem-lifting}).
   points distinct.
 
   \emph{A simple two-edge-connected graph.} Let $G$ be simple and
-  two-edge-connected, with at least three bodies. The hypothesis gives
-  it a pencil realization at its deficiency rank with adjacent points
+  two-edge-connected, with at least three bodies. By the hypothesis it
+  has a pencil realization at its deficiency rank with adjacent points
   distinct, and this is $\mathcal P$.
 
   \emph{A cut.} Let $G$ have at least three bodies, and not be
@@ -1384,7 +1385,7 @@ picture (\cref{sec:pencil-theorem-lifting}).
   edges. The graphs $G[V_1]$ and $G[V_2]$ have fewer bodies than $G$,
   and they are loopless, and simple if $G$ is, so they have
   $\mathcal P$. The
-  deficiency adds across the cut:
+  deficiency is additive across the cut:
   \[
     \operatorname{def}_3(G) \;=\; \operatorname{def}_3(G[V_1]) +
     \operatorname{def}_3(G[V_2]) + 6 - 5c
@@ -1409,7 +1410,7 @@ picture (\cref{sec:pencil-theorem-lifting}).
   realizations need not satisfy. So move the realization of $G[V_2]$ by
   the projective transformation $g$ of \cref{rlem:pencil-theorem-move}
   below, applied to its points, its panels and its hinges. It is still
-  a pencil realization of $G[V_2]$, as $g$ keeps incidence, and its rank
+  a pencil realization of $G[V_2]$, as $g$ preserves incidence, and its rank
   does not change, as $g$ acts on the Pl\"ucker vectors of lines by a
   linear automorphism of $\bigwedge^2 K^4$, taking $a \wedge b$ to
   $g(a) \wedge g(b)$ (\cref{lem:screw-map-rows}). Now the point
@@ -1438,7 +1439,7 @@ picture (\cref{sec:pencil-theorem-lifting}).
   parts of $u$ and $w$ lowers the number of parts by one and the number
   of edges between parts by at least $m \ge 2$, which raises the value
   by at least $10 - 6$. So the deficiency of $G$ is the largest value of a
-  partition that keeps $u$ and $w$ together, and these are the
+  partition with $u$ and $w$ in one part, and these are the
   partitions of $G/\{u, w\}$, with the same values. By the induction,
   $G/\{u, w\}$ has a pencil realization at its deficiency rank. Give
   $w$ the point $p_u$ and the panel $\pi_u$ of $u$, give $e$ one line
@@ -1461,11 +1462,12 @@ picture (\cref{sec:pencil-theorem-lifting}).
 
   \emph{The loops.} Now let $G$ be any multigraph with at least one
   body, and $L$ its set of loops. Then $G - L$ is loopless, with the
-  bodies of $G$, so it has $\mathcal P$. A loop joins no two parts of a
-  partition, so $G - L$ and $G$ have the same deficiency. Take a
-  realization of $G - L$ at its deficiency rank, and give a loop at a
-  body $v$ any line through $p_v$ in $\pi_v$. A loop asks nothing of a
-  motion, as $S_v - S_v = 0$, so the rank does not change. If $G$ is
+  bodies of $G$, so it has $\mathcal P$. Both ends of a loop are in one
+  part of every partition, so $G - L$ and $G$ have the same deficiency.
+  Take a realization of $G - L$ at its deficiency rank, and give a loop
+  at a body $v$ any line through $p_v$ in $\pi_v$. The condition at
+  this loop, that $S_v - S_v$ be a multiple of the Pl\"ucker vector of
+  the line, holds for every $S$, so the rank does not change. If $G$ is
   simple, it has no loop, and has $\mathcal P$ itself.
 \end{proof}
 

@@ -1,16 +1,17 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 14, 15, 16 and 17 of 19 landed. Item 2, the first stop with the PI, is
-under way: the PI reads the reduction chapter, `pencil-reduction.tex`, as the exemplar, and five
+(PENCIL-READ). Items 1, 14, 15, 16 and 17 of 20 landed. Item 2, the first stop with the PI, is
+under way: the PI reads the reduction chapter, `pencil-reduction.tex`, as the exemplar, and six
 rounds of comments are applied. The fifth, 2026-12-02, dropped the second statement of the lemma
 on moving one side of a cut edge, with the two Lean declarations it pinned; rewrote the paragraph
-on why two-edge-connected, with a checked example; and fixed seven small things. At it the PI
-also approved S18 and S19, a renderer fix for lettered lists, cold reads of whole chapters, and
-the change to the parallel-edges step that item 17 made the same day: its lemma assumes only the
-contraction, and its rank is proved by motions, in the Lean as in the text. **The next step is
-the PI's: the sign-off of the exemplar**, whose prose of the fifth round and of item 17 the PI
-has not read. Beside it, not waiting on it, an agent takes items 3, 8, 18 and 19, one commit
+on why two-edge-connected; and fixed seven small things. At it the PI also approved S18 and S19,
+a renderer fix for lettered lists, cold reads of whole chapters, and item 17's change to the
+parallel-edges step. The sixth, the same day, reworded the sentences in which a mathematical
+object acts ("a loop asks nothing of a motion"), in the exemplar and in the overview's
+subsection on the reduction; the other chapters are item 20 and the slices. **The next step is
+the PI's: the sign-off of the exemplar**, whose prose of the fifth and sixth rounds and of item
+17 the PI has not read. Beside it, not waiting on it, an agent takes items 3, 8, 18 and 19, one commit
 each, S18 first. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -50,14 +51,26 @@ PI's four rounds and put eleven points; the PI answered each (*Decisions*). In
   "two-edge-connected"; "contains the flats" for "the orthogonals of their subspaces". And one
   sentence of `pencil-theorem.tex`'s guide to the details, split in three.
 
+**The sixth round, 2026-12-02: applied.** The PI, reading "The loops": sentences in which a
+mathematical object acts, as in "A loop asks nothing of a motion" (*Decisions*). The habit is in
+every chapter (`notes/FRICTION.md`, the open `[blueprint]` entry: "asks" 171 times, "requires"
+17). The rule is `blueprint/AUTHORING.md` principle A, *Objects do not act*. Reworded to it:
+`pencil-reduction.tex` whole, twenty passages ("asks", "gets", "keeps", "waits", "needs",
+"takes", "says", "supplies", and a step or a lemma as the subject of an action); "The reduction"
+of `pencil-theorem.tex`, with the sentence on loops in its preliminaries. No statement, pin or
+`\uses` changed. The rest of `pencil-theorem.tex` is item 20, and the four chapters to come take
+the rule in their slices.
+
 **Prose the PI has not read**, for the sign-off and the second stop:
 
-- of the exemplar: the fifth round's edits above; step (4) as item 17 left it (its opening, its
+- of the exemplar: the sixth round's rewording, in every subsection; the fifth round's edits above; step (4) as item 17 left it (its opening, its
   lemma and proof, and step (4) of the theorem's proof); item 16's other prose (the opening's
   count, `thm:pencil-reduction` and its proof, the table and the paragraph after, "The loops",
   the rest of the theorem's proof), which the coordinator read on 2026-12-02 and would pass; the
   recast "mutually incident" sentences;
-- of `pencil-theorem.tex`: "Mutually incident bodies" and its lemma, the reduction's proof with
+- of `pencil-theorem.tex`: the sixth round's rewording of "The reduction" ("Why every
+  multigraph" and its next paragraph, the case "The loops"); "Mutually incident bodies" and its
+  lemma, the reduction's proof with
   its case "The loops", the figure's caption, the dimension-`d` paragraph, "Where the cases of
   the reduction are proved", "What is new" (read by the coordinator the same day, who would pass
   them);
@@ -123,9 +136,10 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `def:pencil-rank-hypothesis` and `lem:pencil-d-two-pencil-extension` sit here or wait for the
   realizations chapter is the slice's call, by which chapter first uses them.
 - [ ] **2. The first stop with the PI.** The reduction chapter read as the exemplar. *Under way*
-  since 2026-11-20, five rounds applied (*Decisions*): the induction restated, base cases first;
+  since 2026-11-20, six rounds applied (*Decisions*): the induction restated, base cases first;
   one subsection to a case; "mutually incident"; the base case's formalization note as prose;
-  and the fifth, 2026-12-02, with item 17 (*Current state*). *Left*: the PI's sign-off of the
+  the fifth, 2026-12-02, with item 17; and the sixth, the same day, objects that act (*Current
+  state*). *Left*: the PI's sign-off of the
   chapter as the pattern, with the new prose listed under *Current state*.
 - [ ] **3. S18 and S19** (design doc §6), **approved by the PI 2026-12-02** (*Decisions*). Lean,
   one commit each. S19's change is unchecked: a compiled witness first. Neither waits on the
@@ -239,6 +253,14 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `G.IsLink e u v`. One lemma, that linked bodies of a pencil realization are mutually incident,
   would shorten them. Untested: a compiled witness at two call sites first, and no commit if it
   does not shorten them. After item 3; it does not wait on the sign-off.
+- [ ] **20. Objects that act, in the rest of `pencil-theorem.tex`** (the PI's sixth round,
+  2026-12-02; the scope is the coordinator's, *Blockers*). The rule: `blueprint/AUTHORING.md`
+  principle A, *Objects do not act*. The pattern: the exemplar and "The reduction". Left in the
+  chapter: 52 uses of "asks", eight of them "asks nothing", and the verbs beside it
+  (`notes/FRICTION.md`, the open `[blueprint]` entry, has the counts and the grep). One commit,
+  each sentence re-derived from its mathematics and not replaced by pattern, after the PI has
+  read the pattern. Items 5 to 9 apply the rule to the prose they carry, and item 11's cold reads
+  check it. The chapters outside Phase 45 are that entry's, at the PI's word.
 - [ ] **13. The close of 45d and of Phase 45**, the second stop. Condition: the three old files
   gone; every row of the table placed by its fate or reported; lists (a) to (f) of MERGE's
   hand-off discharged; the gates green on a full build; the 21 main results of
@@ -256,6 +278,12 @@ No blocker. No pair of item 1 failed to be a case. Left for the PI at the first 
   chapter inherits. The coordinator's read, put to the PI on 2026-12-02 and not answered: its
   length is right; the one-paragraph "At `d = 3`" closings stay; the theorem's title keeps "in
   every dimension".
+- **Where *Objects do not act* draws its line** (the sixth round). Kept, as verbs a textbook
+  uses of these subjects: a map takes, an edge joins its ends, a lemma gives, a step of an
+  induction removes or applies, a section proves or treats, "the formalization bounds" in the
+  note after `lem:pencil-d-base-case`. Reworded though "joins" is kept: "joins no two parts of a
+  partition", now "both ends of a loop are in one part of every partition". The PI's to move,
+  with the read; item 20 and the slices follow the answer.
 - **"Ear decomposition"** is in the exemplar once, in the paragraph on why two-edge-connected
   (the induction on lifted pictures "is not one along an ear decomposition"). Design doc §5.2
   keeps "ear" out of the text; the PI's question used the word. The PI's to say, with the
@@ -265,7 +293,8 @@ No blocker. No pair of item 1 failed to be a case. Left for the PI at the first 
 
 **The next concrete step is the PI's: the sign-off of the exemplar** (*Blockers*). Each change
 the PI asks of it is applied before another chapter starts, in the same commit to
-`pencil-theorem.tex` where that chapter tells the same thing.
+`pencil-theorem.tex` where that chapter tells the same thing. Item 20 waits for the PI's read
+of the sixth round's pattern (*Blockers*).
 
 **Beside the PI's read, an agent's next commit is S18** (item 3's first half): one lemma that
 gives the standing hypotheses from simplicity, two-edge-connectedness and three bodies, used at
@@ -391,3 +420,10 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   would leave for later: "For the items to look at later, let's make sure they are indeed queued
   for an appropriate time." (items 11, 13 and 19). Of the paragraph on the change of reading:
   "I'll read 41-53 while you work."
+- **Item 2, the PI's sixth round (2026-12-02): objects do not act.** The PI, reading "The
+  loops": "one AI-writing quirk sticks out to me" and "The issue is phrasing which makes
+  inanimate mathematical objects or ideas seem like they're taking actions, so things like "A
+  loop asks nothing of a motion ... it joins no two parts of a partition""; "presumably this
+  occurs in lots of other places in the blueprint". It does, in every chapter. So the rule is
+  principle A's *Objects do not act*; the exemplar and the overview's "The reduction" are
+  reworded to it; the rest is item 20, the slices, and `notes/FRICTION.md`'s open entry.

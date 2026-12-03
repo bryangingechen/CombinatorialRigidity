@@ -268,6 +268,28 @@ parenthetical `\cref`, and give every "this" or "it" a referent in the
 sentence before. Do not answer a question the reader has not asked: a
 negative remark ("X is not needed", "the hypothesis enters only here")
 stays only where a reader would expect X.
+*Objects do not act* (the PI, 2026-12-02, at Phase 45d's first stop, of
+"A loop asks nothing of a motion … it joins no two parts of a partition":
+"phrasing which makes inanimate mathematical objects or ideas seem like
+they're taking actions"). A mathematical object, a condition, a statement
+or a step is not the subject of a verb of human action. It does not ask,
+want, need, get, take (in the sense of receive), keep, wait, tell, choose,
+supply or leave. Say what is true of it: the constraint holds for every
+$S$; both ends of a loop are in one part; the hinge of $e$ is a line
+through $p$; $K$ must be infinite. Or give the action to "we": "we give
+$e$ the hinge", "in step (3) we realize the two sides". The verbs that
+mathematicians use of these subjects stay: a map takes, sends and
+preserves; an edge joins its ends; lines meet; a condition holds, implies
+or requires; a lemma or a theorem gives, shows, states or says; an
+operation or a step of an induction removes, contracts or applies; a
+section proves, states or treats. *Test:* would Katoh and Tanigawa, or a
+textbook, use this verb of this subject? The commonest case is "asks" for
+a requirement, 171 times in the chapters at the PI's comment against 17
+for "requires": write "requires", "must", "the condition is that", or
+state the condition. Two passages are the pattern
+(`chapter/pencil-reduction.tex`, and "The reduction" in
+`chapter/pencil-theorem.tex`); the other chapters are not yet swept
+(`../notes/FRICTION.md`, the open `[blueprint]` entry on objects that act).
 *Algorithmic-chapter carve-out* (the DFS / pebble-game / executable
 chapters — Phase 28 calibration): a step that terminates, visits, marks,
 returns, accepts, or searches is plain computational English and **stays**
@@ -447,6 +469,7 @@ extend it rather than inventing a parallel list):
 | the `hub` bound | the motion-space lower bound + `\cref` to its lemma |
 | arm / fire / route / spine / wire | plain mathematical prose |
 | threads / feeds / carries (as a verb) | mechanism metaphor (principle A); the ban applies inside Formalization notes as well as prose |
+| asks / gets / keeps / waits / needs / takes (receives), of an object, a condition, a statement or a step | what is true of it ("holds for every $S$", "the hinge of $e$ is", "$K$ must be infinite"), "requires", "preserves", or "we" as the subject (principle A, *Objects do not act*). `lint.sh` does not match these: a map takes, and "need not" is plain English |
 | honest form / honesty (of a statement) | epistemic process vocabulary — name the math ("the rank form", "the form KT actually uses"); the *honesty gate* keeps its name in the manuals, never in chapter prose |
 | genuine (hinge, realization) | nondegenerate — nondegeneracy is definitional in KT's body-hinge framework, and "genuine" appears nowhere in KT |
 | re-aim, and other Lean-verb coinages (`reaim`, `splice`, …) | describe the operation mathematically; the Lean helper name parenthetically at most (principle A) |
