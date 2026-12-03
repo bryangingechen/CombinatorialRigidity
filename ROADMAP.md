@@ -1473,7 +1473,10 @@ text. At the sixth round, the same day, the PI pointed at sentences in which a m
 acts ("a loop asks nothing of a motion"); the reduction chapter and the overview's subsection on
 the reduction are reworded, the rule is in `blueprint/AUTHORING.md`, and the other chapters are
 queued (item 20, and an open entry of `notes/FRICTION.md`). The PI signed off the reduction chapter the same day, as the
-pattern for the other four. **Next:** the two Lean simplifications, three near-empty Lean files
+pattern for the other four. On 2026-12-03 the PI changed how those four are written and read: a
+third, short stop after the realizations chapter; the three long chapters in several commits
+each, an opening commit and then one to a group of subsections; and two reads of each chapter at
+its completion, a cold reader's and one against the PI's six rounds. **Next:** the two Lean simplifications, three near-empty Lean files
 folded, the web's lettered lists and one more Lean tidy; then the lemmas that move to the
 deficiency chapter, and the four chapters, pencil realizations first. Detail →
 `notes/Phase45d.md` + `notes/Phase45-design.md`.

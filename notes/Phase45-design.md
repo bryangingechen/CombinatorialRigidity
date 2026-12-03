@@ -8,7 +8,7 @@ and runs without the PI: the renames, the changes agreed at 45a's close and an i
 **45c** MERGE (`notes/Phase45c.md`), opened and closed 2026-11-18, made the Lean changes the PI
 approved at 45b's close, without the PI (§9.2). **45d** RESTRUCTURE (`notes/Phase45d.md`), the
 three chapters rebuilt as five, opened 2026-11-18 with the PI; it was scoped at 45b's close
-(§9.3) and has two stops. No main result's statement changes.
+(§9.3) with two stops, and has three since 2026-12-03. No main result's statement changes.
 
 This file is the phase's entry point: the target (§0), the PI's decisions (§1, verbatim), the
 diagnosis at the open (§2), the layers by stable code (§3), the test of the result (§4), the
@@ -204,11 +204,11 @@ stays. Its audience clause changes with D4 (the open commit edits it).
   with a compiled witness: the `d = 3` steps and lemmas derived from their every-dimension forms,
   the three-body step's range widened to `3 ≤ d ≤ 6`, the Lean this leaves without a caller or a
   node deleted, and the small removals. Runs without the PI. Scope: §9.2.
-- **RESTRUCTURE** (not open; after MERGE). The three detail chapters rebuilt against PAPER as five,
+- **RESTRUCTURE** (45d, opened 2026-11-18; `notes/Phase45d.md`). The three detail chapters rebuilt against PAPER as five,
   in the order of its sections, each result once: nodes merged, moved or dropped by the node
   table as the PI answered it, statements in the new chapter's symbols and the terms of §5.2, the
-  new chapter's edits, then one table of labels and file names for the PI. Two stops with the PI.
-  Scope: §9.3.
+  new chapter's edits, then one table of labels and file names for the PI. Three stops with the
+  PI (two at its open). Scope: §9.3.
 - **Queued behind Phase 45, ahead of ORIGAMI** (the PI, §1; ROADMAP's queue): figures for the
   chain steps, and a research phase on which graphs have a nondegenerate pencil realization (§9.4).
 
@@ -1081,6 +1081,14 @@ witness.
   - S18 and S19 of §6 go to the PI at the first stop.
 - **Two stops with the PI**: after the first rebuilt chapter, read as the exemplar for the rest;
   and the close, with the cold reads and the table of decision 7.
+- **Changed by the PI on 2026-12-03** (`notes/Phase45d.md` *Decisions*, with the question as it
+  was put). A third, short stop: the PI reads the realizations chapter before the three long
+  chapters are written. Those three (lifting pictures, the induction, nondegenerate
+  realizations) land in several commits each: an opening commit, by one hand, with the
+  chapter's opening and each subsection's first paragraph, then one commit to a group of
+  subsections. And each chapter is read at its completion, the whole chapter (the PI,
+  2026-12-02) and by two readers: the cold reader of §4, and a second given the exemplar and the
+  PI's six rounds. The first stop was passed on 2026-12-02.
 
 ### 9.4 Queued behind Phase 45, ahead of ORIGAMI
 
