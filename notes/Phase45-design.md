@@ -761,6 +761,17 @@ From MERGE (45c; `notes/Phase45c.md`; each not yet seen by the PI, for RESTRUCTU
   `cor:pencil-d-contract-rigid`) still ask the standing hypotheses beside two-edge-connectivity,
   which the theorem they call no longer does (read; the Lean change unchecked).
 
+From RESTRUCTURE's first stop (45d), each adjudicated by the PI on 2026-12-02
+(`notes/Phase45d.md` *Decisions*, the fifth round):
+- **S20.** The second statement of `lem:pencil-d-cut-reposition`, the move for points and planes
+  at `d = 3`, pinned two declarations that nothing called; the first statement, read at `d = 3`
+  for points and planes, is the overview's move. Adopted: the statement, its two pins and the Lean
+  are gone.
+- **S21.** The parallel-edges lemma (`lem:pencil-d-nonsimple-case`) assumed the property at every
+  loopless multigraph with fewer bodies and used it at the contraction alone; and its rank
+  followed the block-triangular count of KT eqs. (6.3) to (6.5), where the overview's argument by
+  motions is eight lines and gives equality. Adopted, the Lean with the prose: 45d's item 17.
+
 Phase 44 left two candidates on record, not this phase's findings: the `x0` in names and
 labels (D3 now covers the names) and the six duplications between `MainComponent/` and `Grade/`
 (`notes/pencil-scenes/simplify-ii.md`), which REBUILD's open should weigh. Slice 8 verified or

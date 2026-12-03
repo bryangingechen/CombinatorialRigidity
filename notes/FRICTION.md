@@ -110,6 +110,23 @@ moment you resolve the entry) is what makes the sweep a pure
 to be re-derived by re-reading entries later.
 
 ## Open
+### [open] [process] "Is the pin used?" was answered by the statement that existed to hold the pin
+
+Phase 45d item 2. On 2026-11-24 the PI asked of `exists_reposition_cross_incidences`: "Is the pin
+unused in the exposition as well? If so, then we can delete it." The answer recorded was that it
+was used, as the second statement of `lem:pencil-d-cut-reposition`. That statement was there to
+carry the pin (item 1 kept it from the merged `d = 3` node), nothing in the Lean called the
+declaration, and no other node's proof cited the statement: the first statement, read at `d = 3`,
+already gave the overview's lemma. The fifth round (2026-12-02) dropped both. **Proposed check**,
+for a slice that merges a `d = 3` node into its every-dimension form or is asked whether a pin is
+used: answer two questions, with the commands, not one. Does any Lean declaration call it
+(`grep -rn '<name>' --include='*.lean' CombinatorialRigidity`, docstrings set aside)? Does any
+*other* node's proof or any chapter's prose rely on the statement that pins it? A statement kept
+only because a pin exists, with a pin kept only because the statement exists, goes. Of the six
+"dead pins" kept on 2026-11-05 (`notes/Cleanup42.md`), two are still in the tree and are not
+re-asked here: `partitionDef_induce_id_le_of_maximal` and `deficiencyMerged_two_add_two_le`.
+Phase 45d's item 4, which moves the partition lemmas, asks it of each.
+
 ### [open] [process] The prose-related gates have no evidence that they work; review them before adding another
 
 The PI, 2026-11-24, declining a count in `blueprint/lint.sh` of long sentences in formalization

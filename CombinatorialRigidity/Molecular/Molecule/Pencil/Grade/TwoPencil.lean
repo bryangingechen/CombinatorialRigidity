@@ -23,8 +23,9 @@ their three-dimensional subspaces `Π_u`, `Π_v` is the hinge `C_B` of a two-dim
 realization to one of the same rank, the normals and subspaces by `g` and the hinges by the screw
 map of its inverse transpose (`lem:pencil-d-projective-transport`), and some `g` puts the normals
 `b_u` and `g b_v` of a cut edge, independent, in `Π_u ∩ gΠ_v` (`lem:pencil-d-cut-reposition`).
-At grade `2` the first and the last are `exists_extensor_two_pencils_iff` (`Pencil/Statement.lean`)
-and `exists_reposition_mutually_incident` (`Pencil/Arms.lean`), in the point form.
+At grade `2` the first is `exists_extensor_two_pencils_iff` (`Pencil/Statement.lean`), in the point
+form, and the last, read for points `b` and planes `Π`, is the move of the cut case in dimension
+three (`sec:pencil-theorem-reduction`).
 
 ## Main definitions
 
@@ -306,8 +307,8 @@ automorphism `g` of `K^(k+2)` makes `b_u` and `g b_v` linearly independent and p
 `Π_u ∩ g Π_v`. Take `c ∈ Π_u` independent of `b_u` and `c' ∈ Π_v` independent of `b_v`
 (`exists_mem_linearIndependent_pair`), extend the pairs `b_v, c'` and `c, b_u` to bases
 (`exists_linearEquiv_basisFun_pair`), and let `g` map the first to the second: `g b_v = c` and
-`g c' = b_u`. At grade `2` this is `exists_reposition_mutually_incident`, with the normals and the
-points exchanged. -/
+`g c' = b_u`. At grade `2`, read for points `b` and planes `Π`, this is the move of the cut case
+in dimension three (`sec:pencil-theorem-reduction`). -/
 theorem exists_reposition_planes {k : ℕ} {bu bv : Fin (k + 2) → K}
     {Pu Pv : Submodule K (Fin (k + 2) → K)} (hbu : bu ≠ 0) (hbv : bv ≠ 0)
     (hPu : Module.finrank K Pu = 3) (hPv : Module.finrank K Pv = 3) (hu : bu ∈ Pu) (hv : bv ∈ Pv) :

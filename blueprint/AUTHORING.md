@@ -350,6 +350,16 @@ one sentence of 71 words and three `\cref`s that named the proof's own
 route in its last clause.) A note moved with its node is re-read against
 this, not carried. *Test:* read the note alone; its first sentence says
 what differs, and every later one says one thing.
+*The simpler argument wins* (the PI, 2026-12-02, at Phase 45d's first
+stop, of a proof that verified the three hypotheses of a rank lemma where
+the overview argued by motions in eight lines): "If the informal text has
+a simpler argument than the Lean then we should replace the Lean argument
+with the informal one unless there's a good reason." So a note that says
+"the proof above does X, the formalization does Y" is first a finding: if
+X is the simpler one, it is reported to the PI and scheduled as a Lean
+change, and the note goes when the Lean follows. A note of that kind
+stays only with its reason (the Lean's route is shorter there, or serves
+other callers).
 
 **E. Fidelity & anchoring.** Never re-group the source's case structure
 or labels: each case KT states separately gets its own node, `\cref`,

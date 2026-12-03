@@ -1,117 +1,72 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 14, 15 and 16 of 16 landed. Item 1 is the reduction chapter, `pencil-reduction.tex`. Item 14, added
-by the PI on 2026-11-24, is two new results on how large the pencil realizations are among the
-molecular frameworks, and both halves are landed ((a), then (b)). Item 15 is the thirteen
-one-sentence formalization notes of `pencil-d.tex`, all rewritten as prose (three commits,
-2026-11-24); the PI has read none. Item 16, added by the PI the same day, is landed: the
-reduction's induction runs over loopless multigraphs, and the loops get their hinges once, at the
-end (Lean and blueprint); the PI has not read its prose. **The next step is the PI's, in item 2**,
-and no agent task is queued ahead of it. Item 2, the first stop with the PI, is under way: the PI reads that chapter as the exemplar, and four rounds
-of comments are applied. The third, 2026-11-24, put "mutually incident" in place of
-"cross-incidences"; the fourth, the same day, rewrote the formalization note of base case (1), which
-the PI approved; the third's recast sentences are not read. S18 and S19 are still to be asked.
-Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
+(PENCIL-READ). Items 1, 14, 15 and 16 of 19 landed. Item 2, the first stop with the PI, is under
+way: the PI reads the reduction chapter, `pencil-reduction.tex`, as the exemplar, and five rounds
+of comments are applied. The fifth, 2026-12-02, dropped the second statement of the lemma on
+moving one side of a cut edge, with the two Lean declarations it pinned; rewrote the paragraph on
+why two-edge-connected, with a checked example; and fixed seven small things. At it the PI also
+approved S18 and S19, a renderer fix for lettered lists, cold reads of whole chapters, and two
+changes to the parallel-edges step, which are the new item 17. **The next step is item 17**, one
+commit, Lean and blueprint: the lemma assumes only the contraction, and its rank is proved by
+motions. Then the PI signs off the exemplar: the fifth round's edits and item 17's are new prose
+the PI has not read, with the prose of items 14 to 16. Plan and the PI's words:
+`notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**Item 14 is landed** (both halves, 2026-11-24; the PI added it, *Decisions*): two Lean results and
-their nodes on how large the pencil realizations are among the molecular frameworks, all in
-`MainComponent/Parameters.lean`. (a), node `lem:pencil-closed-nbhd-det`, is a lemma on four members
-of a closed neighbourhood. (b), in `sec:main-component-jj` after `cor:pencil-jj-flat`, is the lemma
-`lem:pencil-lifting-space-dim-le`, the corollary `cor:pencil-deficiency-count`
-(`3 + def_2(G) ≤ |V(G)|`) and the remark `rem:pencil-parameter-count`, which counts parameters by
-hand. None is one of the things the first stop holds back (another chapter, S18, S19, the moves of
-item 4), and it edits neither the exemplar nor the overview chapter. The PI has not read the prose
-of its three nodes and its remark (*Hand-off*).
+**The next concrete step is item 17** (the parallel-edges step: its lemma assumes only the
+contraction, its rank is proved by motions; Lean and blueprint, one commit; *Lemma checklist*).
+The PI left its timing to the coordinator, who puts it before the sign-off so that the PI reads
+step (4) once (*Decisions*). After it the PI signs off the exemplar (*Blockers*). Items 3, 8, 18
+and 19 do not wait on the sign-off; item 4 and the chapters (items 5 to 9) do.
 
-**Item 15 is landed**, in three commits (2026-11-24). Commit (iii) took the notes after
-`lem:pencil-d-lift-transfer`, `lem:pencil-d-lift-small`, `lem:pencil-d-lift-pendant-triangle` and
-`lem:pencil-d-good-ear`. With them the notes after
-`lem:pencil-d-chain-count`, `lem:pencil-d-two-stars`, `lem:pencil-d-ear-data`,
-`thm:pencil-d-open-ear-four`, `lem:pencil-d-glued-ends`, `lem:pencil-d-planes-meet`,
-`lem:pencil-d-polygon-normal`, `lem:pencil-d-polygons` and `thm:pencil-d-cycle` are prose now,
-each read against its pin's body and found true. **The PI has read none of the thirteen.**
+**The fifth round, 2026-12-02: applied.** The coordinator read the exemplar whole against the
+PI's four rounds and put eleven points; the PI answered each (*Decisions*). In
+`pencil-reduction.tex`:
 
-**Item 16 is landed** (2026-11-24, one commit). `Graph.pencil_reduction` is an induction on the
-number of bodies over loopless multigraphs, with two base cases and two steps; the parallel step
-contracts `G[{u, w}]`, which leaves no loop; `Graph.graded_pencil_realization_theorem` realizes
-`G ＼ L`, for the set `L` of loops, and then gives the loops their hinges
-(`hasGradedPencilRealization_of_forall_isLoopAt`). No main result's statement changed; the
-theorem's axioms are the standard three. **New prose the PI has not read**, to put to the PI with
-the rest of item 2: in `pencil-reduction.tex`, the opening's count, `thm:pencil-reduction` and its
-proof, the table and the paragraph after it, the parallel step's subsection, lemma and proof, the
-new subsection "The loops" and its lemma, and the theorem's proof; in `pencil-theorem.tex`, the
-proof of `rthm:pencil-theorem-reduction` (a new case "The loops" at its end), the end of "Why every
-multigraph" (the PI's sentence kept word for word), the figure and its caption, the
-dimension-`d` paragraph, "Where the cases of the reduction are proved", and "What is new"; and
-the paragraph of `pencil-d.tex` on where the reduction places hinges. Four passages that said the
-induction runs over every multigraph now say every loopless multigraph: two of
-`pencil-theorem.tex`, one of `intro.tex`, one of `pencil.tex` (*Decisions*).
+- `lem:pencil-d-cut-reposition` has one statement and one pin. Its second statement (the move
+  for points and planes at `d = 3`), the paragraph of its proof on it and its formalization note
+  are gone; the proof closes with three sentences on `d = 3`.
+  `exists_reposition_mutually_incident` and `exists_perp_linearIndependent` are deleted (no
+  caller; `Pencil/Arms.lean`, now one declaration, is item 8's), and
+  `exists_contragredient_linearEquiv` is unpinned, a helper.
+- The paragraph on why two-edge-connected is rewritten: step (3) leaves exactly the
+  two-edge-connected graphs; the induction on lifted pictures needs a larger class because its
+  steps leave them; an example; and that it is not an induction along an ear decomposition. The
+  example, two 5-cycles joined by an edge and by a chain with five interior bodies, is checked:
+  `printf 'Nhc?HC@@K??@?@??__G\n' | PYTHONHASHSEED=0 python3 notes/scripts/natural/shortrows.py
+  --g6 --show 2` counts it in the class where the first five rows of the table fail. The chain
+  row then removes the chain, and the bridge is by inspection.
+- Seven small things: `V(G)` for an unexplained `U` in base case (1); where lifted and admissible
+  pictures are defined; a missing noun in the opening; "the first part of …, which writes
+  `def(G̃)`" for "at `D`"; "in both of its forms" written out; one spelling of
+  "two-edge-connected"; "contains the flats" for "the orthogonals of their subspaces". And one
+  sentence of `pencil-theorem.tex`'s guide to the details, split in three.
 
-**The next concrete step is the PI's: the first stop, item 2,** begun 2026-11-20, goes on. No agent task is
-queued ahead of it (*Hand-off* names one an agent could take beside the read).
-It starts by putting to the PI the wording of the read of 2026-11-24, applied and described
-below.
-The PI's first two comments are applied: `thm:pencil-reduction` states its two base cases first
-and its three steps after, and the overview follows; and the chapter has one subsection for each
-of the five cases, in that order, with the lemmas on moving one side inside the cut's
-(*Decisions*). The reduction chapter is
-written (`blueprint/src/chapter/pencil-reduction.tex`, 699 lines, nine nodes, section label
-`sec:pencil-reduction`), and no agent starts another chapter, S18, S19 or the moves of item 4
-before the PI has finished reading it. RESTRUCTURE replaces `pencil.tex`, `main-component.tex`
-and `pencil-d.tex` (12,154 lines now; 262 environments at 45b's close, six nodes fewer since
-MERGE) by
-five chapters in the order of the sections of the new chapter `pencil-theorem.tex`, each result
-told once. The inputs are slice 9's node table (`notes/pencil-read/rebuild/slice9-node-table.md`,
-its fates read with the PI's answers of design doc §9.1), the list MERGE left
-(`notes/Phase45c.md` *Hand-off*, (a) to (g)), and the ten decisions of §9.1.
+**Prose the PI has not read**, for the sign-off and the second stop:
 
-**The read of 2026-11-24: applied, its wording not yet read by the PI.** The PI chose the term
-"mutually incident" and approved two sentences: the definition, and the sentence that replaces
-the one the PI could not parse (*Decisions*). Every other sentence of the four edits is the
-builder's. They are the diff of the commit that applied the read, over `pencil-theorem.tex`,
-`pencil-reduction.tex`, `pencil.tex` and `pencil-d.tex`, to put to the PI before another chapter
-starts:
+- of the exemplar: the fifth round's edits above; item 16's (the opening's count,
+  `thm:pencil-reduction` and its proof, the table and the paragraph after, the parallel step,
+  "The loops", the theorem's proof), which the coordinator read on 2026-12-02 and would pass but
+  for step (4), item 17's; the recast "mutually incident" sentences;
+- of `pencil-theorem.tex`: "Mutually incident bodies" and its lemma, the reduction's proof with
+  its case "The loops", the figure's caption, the dimension-`d` paragraph, "Where the cases of
+  the reduction are proved", "What is new" (read by the coordinator the same day, who would pass
+  them);
+- elsewhere, not read by the coordinator on 2026-12-02 either: about thirty recast sentences of
+  `pencil.tex` and `pencil-d.tex`; the thirteen notes of item 15; item 14's three nodes and its
+  remark. Item 11's cold reads take these with their chapters, and item 13 puts the list to the
+  PI.
 
-- [x] **The definition**, the PI's sentence, in the overview's notation paragraph
-  (`sec:pencil-theorem-prelim`), with no `def:` node. *Not read*: the paragraph "Mutually
-  incident bodies" and its restated lemma, retitled and stated with the term; the definition in
-  `pencil.tex`'s own notation, before `lem:two-pencil-extension` (item 5 takes that chapter); the
-  pointer at the exemplar's first use.
-- [x] **The sweep.** No prose use of "cross-incidence" is left in `blueprint/src` or in the Lean.
-  Nine hits stay, all labels, `\cref`s and the figure's file name (item 12). *Not read*: about
-  thirty recast sentences. Two bodies "are", "become" or are "made" mutually incident; the noun
-  is "the mutual incidence of adjacent bodies"; a use of one incidence names it (the point of a
-  body in the panel of a neighbour). With them the docstrings of four Lean files,
-  `TACTICS-GOLF.md` §23 and the row of design doc §5.2's glossary.
-- [x] **The sentence the PI could not read** is the PI's sentence, in "Why every multigraph". Its
-  twin before it, in the examples, reads the same with "a pencil realization". Lines 238 and 342
-  ("asks two incidences …") are unchanged.
-- [x] **Why two-edge-connected**, a second paragraph of the exemplar's subsection "Base case
-  (2)", three sentences, *not read*. The PI had asked: "Is the reason why 2-edge-connected graphs
-  appear as a base case because we later use an ear decomposition on them?" The paragraph says
-  that the hypothesis is two-edge-connectedness because step (4) is the case of a cut crossed by
-  at most one edge; that the induction on lifted pictures runs over all simple connected graphs
-  of minimum degree two; and that a graph that is not two-edge-connected is its first case, the
-  steps at a chain one kind among several. *Left out*: that its smaller graphs need not be two-edge-connected (no checked
-  example), and the words "ear" and "ear decomposition" (design doc §5.2 keeps "ear" out).
-
-**The fourth round, 2026-11-24: one note rewritten, and approved by the PI as the pattern.** The
-formalization note after `lem:pencil-d-base-case` was one sentence of 71 words; it is now an
-opening sentence and a paragraph for each of its two departures (the rank with one edge, the
-deficiency with `m ≥ 2` edges), each saying what the proof does and then what the Lean does. Its
-content and its three `\cref`s are unchanged. The rule it broke, and why it was written so, are in
-`blueprint/AUTHORING.md` principle D, *A note is prose, not a slot* (*Decisions*). The thirteen
-notes of the same shape in `pencil-d.tex` are rewritten on its pattern (item 15, landed). No gate
-is added.
-
-The work is blueprint text, with six exceptions the PI has agreed or will be asked: pins that
-move with their nodes; the two near-empty Lean files folded into neighbours (agreed at the open);
-S18 and S19 of design doc §6, put at the first stop; the one theorem renamed with the term
-(*Decisions*); the new results and nodes of item 14, and the reduction's Lean of item 16, both
-added by the PI. No main result's statement changes.
+RESTRUCTURE replaces `pencil.tex`, `main-component.tex` and `pencil-d.tex` by five chapters in
+the order of the sections of `pencil-theorem.tex`, each result told once. The inputs are slice
+9's node table (`notes/pencil-read/rebuild/slice9-node-table.md`, its fates read with the PI's
+answers of design doc §9.1), the list MERGE left (`notes/Phase45c.md` *Hand-off*, (a) to (g)),
+and the ten decisions of §9.1. The work is blueprint text, with these exceptions, each agreed by
+the PI: pins that move with their nodes; the near-empty Lean files folded (item 8); S18 and S19;
+the theorem renamed with "mutually incident"; items 14 and 16; the fifth round's deletion; and
+item 17. No main result's statement changes.
 
 **Not pushed.** The PI holds the push of master until RESTRUCTURE closes: a push publishes the
 blueprint, and until the close the old chapters stand beside the rebuilt ones.
@@ -160,18 +115,21 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `molecular-induction.tex` beside `lem:contract-deficiency-conservation`. Whether
   `def:pencil-rank-hypothesis` and `lem:pencil-d-two-pencil-extension` sit here or wait for the
   realizations chapter is the slice's call, by which chapter first uses them.
-- [ ] **2. The first stop with the PI.** The reduction chapter read as the exemplar; S18 and S19
-  (design doc §6); any pair slice 1 found not to be a case. *Under way* since 2026-11-20: the
-  induction restated, base cases first; the chapter laid out one subsection to a case
-  (*Decisions*); the four edits of the read of 2026-11-24 applied, their wording to put to the
-  PI (*Current state*); the read goes on.
-- [ ] **3. S18 and S19, if the PI approves them at the stop.** Lean. S19's change is unchecked:
-  a compiled witness first.
+- [ ] **2. The first stop with the PI.** The reduction chapter read as the exemplar. *Under way*
+  since 2026-11-20, five rounds applied (*Decisions*): the induction restated, base cases first;
+  one subsection to a case; "mutually incident"; the base case's formalization note as prose;
+  and the fifth, 2026-12-02 (*Current state*). *Left*: item 17, then the PI's sign-off of the
+  chapter as the pattern, with the new prose listed under *Current state*.
+- [ ] **3. S18 and S19** (design doc §6), **approved by the PI 2026-12-02** (*Decisions*). Lean,
+  one commit each. S19's change is unchecked: a compiled witness first. Neither waits on the
+  sign-off.
 - [ ] **4. The moves of decision 4 that no chapter slice makes**: the ten partition lemmas and
   the note to a closing subsection of `deficiency.tex`; the one- and two-body chain lemmas to
   their own subsection there; `lem:deficiency-additive-core` to `molecular-induction.tex`;
   `lem:deficiency-merge-rigid` after `lem:partitionDef-merge`, or left in place if neither home
-  is clean; the other rows of the eighteen as the table has them.
+  is clean; the other rows of the eighteen as the table has them. With them, whether anything
+  uses the two "dead pins" of 2026-11-05 still in the tree, `partitionDef_induce_id_le_of_maximal`
+  and `deficiencyMerged_two_add_two_le` (`notes/FRICTION.md`, the `[process]` entry on pins).
 - [ ] **5. Pencil realizations** (`pencil-realizations.tex`; sections 1 to 3). Item 14's node
   `lem:pencil-closed-nbhd-det` goes, with the fate keep, to the slice that takes
   `def:pencil-nondegenerate`, this one or item 9.
@@ -185,12 +143,26 @@ One commit each unless the item says otherwise. Sections are named by their labe
   four derived chain-step nodes merged (list (b)); the radical bound as its own lemma (list (c));
   the two new nodes of decision 6; the sentences of list (d) that live in these sections; why
   `d + κ ≤ 6`, in three sentences, at the stars-three node (decision 8, item 7).
-- [ ] **8. The two near-empty Lean files folded** (agreed at the open): `MainComponent/Chain.lean`
+  *From item 15, seen and not changed*: the note of `lem:pencil-d-two-stars` gives only the
+  inclusion of the kernel in the sum of the stars (the Lean proves the other from
+  `ȳ ∧ ū = 0`); the third condition in the proof of `thm:pencil-d-open-ear-four` asks that
+  `y_1`, `y_3` be independent, which the Lean's condition does not, and no later step of that
+  proof uses it.
+- [ ] **8. The near-empty Lean files folded** (agreed at the open; the PI, 2026-12-02, of doing
+  it beside the read: *Decisions*): `MainComponent/Chain.lean`
   (`Graph.closedNbhd_cycle_subset`) and `MainComponent/Short.lean` (`induce_splitOff_ear`) into
-  the file of each declaration's caller, the imports following. `MainComponent/Lines.lean` keeps
-  its contents; its name is decision 7's.
+  the file of each declaration's caller, the imports following; and, since the fifth round,
+  `Pencil/Arms.lean`, left with `exists_contragredient_linearEquiv` alone (callers in
+  `Grade/Arms.lean` and `Grade/LiftCutEdge.lean`; `Pencil/Motive.lean` imports the file).
+  `MainComponent/Lines.lean` keeps its contents; its name is decision 7's. One commit, with a
+  full build and lint. It does not wait on the sign-off.
 - [ ] **9. Nondegenerate realizations** (`pencil-nondegenerate.tex`; section 7 and section 8's
   lifts). The old three files are empty after it and are deleted here, with their `main.tex` lines.
+  *From item 15, seen and not changed*: the last paragraph of the proof of
+  `lem:pencil-d-good-ear` says that the statement of `lem:pencil-rigid-good-ear` gives
+  `|X| ≥ 3` and `s(X) ≤ 1`, and part (iii) of the same proof derives both another way. The
+  table merges `lem:pencil-rigid-good-ear` into this node (row 126), and the node's note cites
+  that lemma twice, so the merge rewrites the note.
 - [ ] **10. The new chapter's own edits**: section 6's paragraph on three or four interior bodies
   by the radical argument; section 8's sentences on the range and on `d = 7`; section 9's
   additions (that the pairing proof existed, its idea, a link to the last commit that formalized
@@ -199,182 +171,111 @@ One commit each unless the item says otherwise. Sections are named by their labe
   five entries of `notes/IdeaBacklog.md`, checked present or added. From item 14: one sentence
   on how large the pencil realizations are among the molecular frameworks, and in the
   paragraph of open questions, what the other families of pencil realizations are.
-- [ ] **11. Cold reads** of what is new prose, banked in `notes/pencil-read/`, and their fixes.
+- [ ] **11. Cold reads, one for each rebuilt chapter, of the whole chapter** (the PI,
+  2026-12-02, *Decisions*; they were of new prose only), banked in `notes/pencil-read/`, and
+  their fixes. A carried note or proof is read with the rest: the thirteen notes of item 15,
+  item 14's three nodes and its remark, and the exemplar's prose of the fifth round and of item
+  17 among them.
 - [ ] **12. The table of labels and names** (decision 7), put to the PI and applied by a
   committed script: the labels 45b's rule left reading badly, the `-d-` infix where the twin is
   gone, the `sec:main-component-*` labels, the file and directory names. With them the two labels
   and the figure file that keep "cross-incidences" (`rlem:pencil-theorem-cross-incidences`,
   `fig:pencil-cross-incidences`, `figures/pencil-cross-incidences`), and then the word's entry in
   `blueprint/lint.sh`'s vocabulary check.
-- [x] **14. How large the pencil realizations are among the molecular frameworks** (landed, (a) and
-  (b), 2026-11-24; added by the PI, *Decisions*; numbered after the close so that no item is
-  renumbered, and landed before it). No main result's statement changes. Lean: all in
-  `MainComponent/Parameters.lean`.
-  - **(a) A general molecular framework is not a pencil realization.**
-    `det_point_eq_zero_of_mem_closedNbhd`: in a pencil realization the points of four members
-    of a closed neighbourhood have determinant zero.
-    `Graph.exists_mvPolynomial_eval_point_eq_zero_of_hasPencilPanelRealization`: where
-    `4 ≤ (G.closedNbhd v).ncard`, one polynomial `P ≠ 0` vanishes at the point family of every
-    pencil realization. Node `lem:pencil-closed-nbhd-det`, after the remark that follows
-    `def:pencil-nondegenerate`. *Not delivered*: the item's lemma for the incidence at a link,
-    for which (a) had no use; the question stays under *Blockers*.
-  - **(b) The count of parameters.** `Graph.injective_funLeft_domRestrict_liftingSpace` (helper),
-    `Graph.finrank_liftingSpace_le_ncard` (`dim L(q) ≤ |V(G)|`, every picture, every field),
-    `Graph.finrank_liftingSpace_eq_ncard_iff` (equality exactly when every height vanishing off
-    `V(G)` is in `L(q)`) and `Graph.IsAdmissiblePicture.finrank_liftingSpace_eq_ncard_iff`
-    (at an admissible picture, exactly when every closed neighbourhood has three members); then
-    `Graph.three_add_deficiency_le_ncard` and `Graph.three_add_deficiency_eq_ncard_iff`
-    (`3 + def_2(G) ≤ |V(G)|`, equality exactly when every body has degree two), by
-    `thm:pencil-jj-equality` at a non-root over `ℚ`. Axioms: `propext`, `Classical.choice`,
-    `Quot.sound`.
-  - **Nodes of (b)**, in `sec:main-component-jj` after `cor:pencil-jj-flat` (not after
-    `thm:pencil-jj-equality`: the corollary and the remark read after the flat corollary, and a
-    sentence in the subsection's opening points to them): the lemma
-    `lem:pencil-lifting-space-dim-le`, **added to the item** (the coordinator's call: its
-    statements hold at every picture and over every field, so the corollary's node did not fit
-    them), pinning the three `finrank_liftingSpace` declarations; the corollary
-    `cor:pencil-deficiency-count`, pinning the two `three_add_deficiency` declarations; and the
-    remark `rem:pencil-parameter-count`, prose only. Neither (a)'s nor (b)'s nodes has a row in
-    slice 9's table: the chapter slice that takes its neighbour (that of `def:pencil-nondegenerate` for (a), item 6 for (b))
-    takes it with the fate keep, and says so in its message.
-  - **The remark** counts parameters (stated as not formalized): `3n` for the point families,
-    `2n + 3 + def_2(G)` for the lifted pictures over a general picture (at most `3n`, equal
-    exactly when every body has degree two), `2n + 3` for the families with all points in one
-    plane, and `3n − Σ_v (deg v − 2)` where single bodies attain `def_2` (Whiteley's lower bound,
-    cited as after `rlem:pencil-theorem-lower-bound`, no new reference). Examples (the three
-    counts): `C_5` 15, 15, 13; `K_4` 12, 11, 11; `K_{2,3}` 15, 13, 13; the theta graph of the
-    overview 18, 16, 15. The pencil realizations need not form one family: `K_{2,3}` with `x`,
-    `y`, `z` on a line has 13 too; `K_{3,3}` not in one plane puts each side on a line, 14
-    against 15. **These are hand counts**, derived by the coordinator and re-derived by the
-    builder of (b); not machine-checked. (`dim L(q) = 3 + def_2(G)` at random rational pictures of
-    ten small graphs: measured, script not retained.) *Not in it*: any statement on the dimension
-    of a variety or its irreducible components (the Lean uses no such notion, and what mathlib has
-    at the pinned version was not checked); what the other families are, and which is largest, is
-    open, and joins item 10's paragraph of open questions. The overview chapter's sentence on all
-    this is item 10's, as that chapter's prose is under the PI's read.
+- [x] **14. How large the pencil realizations are among the molecular frameworks** (added by the
+  PI, landed 2026-11-24 in two halves; *Decisions*). Lean, all in
+  `MainComponent/Parameters.lean`. (a) `det_point_eq_zero_of_mem_closedNbhd` and
+  `Graph.exists_mvPolynomial_eval_point_eq_zero_of_hasPencilPanelRealization`: the node
+  `lem:pencil-closed-nbhd-det`, after the remark that follows `def:pencil-nondegenerate`. (b)
+  The `finrank_liftingSpace` and `three_add_deficiency` declarations (`dim L(q) ≤ |V(G)|`;
+  `3 + def_2(G) ≤ |V(G)|`, equality exactly when every body has degree two): the lemma
+  `lem:pencil-lifting-space-dim-le`, the corollary `cor:pencil-deficiency-count` and the remark
+  `rem:pencil-parameter-count`, in `sec:main-component-jj` after `cor:pencil-jj-flat`. None has
+  a row in slice 9's table: item 5 or 9 (for (a)) and item 6 (for (b)) take them with the fate
+  keep. The remark's counts are hand counts, stated as not formalized (`dim L(q) = 3 + def_2(G)`
+  at random rational pictures of ten small graphs: measured, script not retained). It makes no
+  statement on the dimension of a variety; what the other families are is open, and joins item
+  10's paragraph of open questions.
 - [x] **15. The thirteen one-sentence formalization notes of `pencil-d.tex`, rewritten as prose**
-  (landed 2026-11-24, three commits; found the same day; numbered as item 14 was; the PI approved the pattern and asked for a fresh
-  session, *Decisions*). Each is one sentence of 51 to 107 words, written under CLEANUP-42 round
-  2's "one sentence per kept part". **The pattern** is the note after `lem:pencil-d-base-case` in
-  `pencil-reduction.tex` (before and after: `git show 97668559`). The rule is
-  `blueprint/AUTHORING.md` principle D, *A note is prose, not a slot*. **For each note:**
-  - read the node's proof, then its row of `notes/Cleanup42.md` §2 (*Chapter:* and *Lean:*; the
-    row numbers are below), then the pin's body, not its docstring;
-  - write what the proof above does at the step, then what the formalization does, one departure
-    at a time, each reason and its `\cref` in a sentence of its own, with an opening sentence
-    only where there are two departures or more;
-  - keep the content: no claim or `\cref` is added or dropped, and no statement, proof, pin,
-    `\uses` or `\leanok` is edited. A note found false against the Lean is reported, not
-    patched in passing.
-
-  **Three commits, in the chapter's order**:
-  - [x] (i) `lem:pencil-d-chain-count` (R-17), `lem:pencil-d-two-stars` (R-11),
-    `lem:pencil-d-ear-data` (R-10), `thm:pencil-d-open-ear-four` (R-12). *Landed* 2026-11-24, no
-    note false against its pin. *Seen, not changed*: the note of `-two-stars` gives only the
-    inclusion of the kernel in the sum of the stars, as it did (the Lean proves the other from
-    `ȳ ∧ ū = 0`); the third condition in the proof of `-open-ear-four` asks that `y_1`, `y_3` be
-    independent, which the Lean's condition does not (it moves only "`W` is everything whenever
-    it contains both stars" to the ear data), and no later step of that proof uses it. Both are
-    for the slice that takes the node (item 7);
-  - [x] (ii) `lem:pencil-d-glued-ends` (R-16), `lem:pencil-d-planes-meet` (R-15),
-    `lem:pencil-d-polygon-normal` (R-3), `lem:pencil-d-polygons` (R-4), `thm:pencil-d-cycle` (R-5).
-    *Landed* 2026-11-24, no note false against its pin. The note of `-glued-ends` has four
-    departures, so it has an opening sentence and a paragraph for each;
-  - [x] (iii) `lem:pencil-d-lift-transfer` (R-23), `lem:pencil-d-lift-small` (R-27, R-28),
-    `lem:pencil-d-lift-pendant-triangle` (R-29), `lem:pencil-d-good-ear` (R-31, R-53). *Landed*
-    2026-11-24, no note false against its pin. The notes of `-lift-small` and `-good-ear` have two
-    and four departures, so each has an opening sentence and a paragraph for each. *Seen, not
-    changed*: the last paragraph of the proof of `-good-ear` says that the statement of
-    `lem:pencil-rigid-good-ear` gives `|X| ≥ 3` and `s(X) ≤ 1`, and part (iii) of the same proof
-    derives both another way, so the proof has both routes that the note's first and fourth
-    paragraphs compare. For the slice that takes the node (item 9, by its row of the table). The
-    table also merges `lem:pencil-rigid-good-ear` into this node (row 126), and the note cites
-    that lemma twice, so the merge rewrites the note.
-
-  Gates: `blueprint/lint.sh`, `blueprint/verify.sh`, `notes/check-phase-note.py`. None reads a
-  sentence's shape (the PI declined a gate), so the check is the re-read against the pattern.
-  Each commit lists its notes under *Current state* as not read by the PI. Items 6, 7 and 9 then
-  carry the thirteen as they are.
-- [x] **16. The reduction over loopless multigraphs, the loops handled once** (added by the PI
-  2026-11-24, *Decisions*; numbered as items 14 and 15 were; landed 2026-11-24, one commit).
-  **Why.** Inside the induction a loop came from one place: the parallel step contracted `e` and
-  `f` alone, so a third edge between `u` and `w` became a loop at `u`. Contracting every `u`–`w`
-  edge leaves none, so the induction needs no loop step and no count of edges. Every main result
-  still covers every multigraph, loops included (`rem:coplanar-conventions`).
-  - **Lean.** `Graph.pencil_reduction`: four cases, the conclusion and the steps' hypotheses over
-    loopless multigraphs, one strong induction on `V(G).ncard`.
-    `hasGradedPencilRealization_of_not_simple` contracts `H' = G.induce {a, b}` (`e ↦ C_{B₁}`, the
-    other edges of `H'` `↦ C_{B₂}`), its `hIH` asking looplessness. New:
-    `Graph.isKDof_zero_of_vertexSet_eq_pair` (`Deficiency.lean`; two bodies with two parallel edges
-    or more are rigid, now also the base case's step) and `Graph.Loopless.rigidContract_induce`
-    (`Induction/ReducibleVertex.lean`). Renamed and taken to a set `L` of loops:
-    `hasGradedPencilRealization_of_forall_isLoopAt` (pin of `lem:pencil-d-loop-case` re-aimed) and
-    `Graph.deficiency_deleteEdges_eq_of_forall_isLoopAt`; no alias, closed logs keep the old names.
-    `Graph.graded_pencil_realization_theorem`: the reduction at `G ＼ L`, then the loops; a simple
-    `G` takes the distinct conjunct itself.
-  - **Blueprint.** As the recipe had it (`pencil-reduction.tex`, `pencil-theorem.tex`, the figure,
-    `pencil-d.tex`'s paragraph), the new prose listed under *Current state*. `lem:pencil-d-loop-case`
-    keeps its label in a subsection "The loops" before "The theorem". The figure keeps its four
-    panels: (ii) is "a loop, last", (iv) contracts `e`, `f` and `e'` and leaves no loop.
-  - **It settled** the question of one hypothesis for the steps (offered 2026-11-20): both assume
-    the property at loopless multigraphs with fewer bodies. Gates: full `lake build` (warning-free)
-    and `lake lint`, `blueprint/verify.sh`, `blueprint/lint.sh`, `scripts/blueprint-deps.py` (28
-    missing edges, as before, none through these nodes), `notes/check-phase-note.py`.
+  (landed 2026-11-24, three commits). The pattern is the note after `lem:pencil-d-base-case`
+  (`git show 97668559`), the rule `blueprint/AUTHORING.md` principle D, *A note is prose, not a
+  slot*; no gate reads a sentence's shape (the PI declined one). Each note was read against its
+  pin's body, and none was false. What the read saw and did not change is with items 7 and 9.
+- [x] **16. The reduction over loopless multigraphs, the loops handled once** (added by the PI,
+  landed 2026-11-24, one commit; *Decisions*). `Graph.pencil_reduction` is one strong induction
+  on `V(G).ncard` over loopless multigraphs, with two base cases and two steps; the parallel
+  step contracts `G.induce {a, b}`, which leaves no loop;
+  `Graph.graded_pencil_realization_theorem` realizes `G ＼ L` and gives the loops their hinges
+  (`hasGradedPencilRealization_of_forall_isLoopAt`, the pin of `lem:pencil-d-loop-case`). New:
+  `Graph.isKDof_zero_of_vertexSet_eq_pair`, `Graph.Loopless.rigidContract_induce`. No main
+  result's statement changed.
+- [ ] **17. The parallel-edges step: the contraction alone, and the rank by motions** (added at
+  the fifth round, 2026-12-02; S21 of design doc §6). One commit, Lean and blueprint, before the
+  PI signs off the exemplar. **Lean** (`Grade/Arms.lean`, `Grade/Reduction.lean`):
+  `hasGradedPencilRealization_of_not_simple` takes two edges `e ≠ f` joining `a ≠ b` and a
+  realization of `G.rigidContract (G.induce {a, b}) a`, in place of looplessness, `¬ G.Simple`
+  and the property at every smaller loopless multigraph; its one caller finds the pair and
+  applies the induction. The rank is an equality, by motions: a motion of the framework on `G`
+  has `S a = S b` (`eq_of_hingeConstraint_two_parallel`), such motions are those of the
+  contraction's framework with `S a = S b`, the body `b` is free in the latter, and
+  `finrank_span_rigidityRows_add_finrank_infinitesimalMotions` then gives `D` more rows. The
+  splice (`le_finrank_span_rigidityRows_of_splice`, whose other caller is
+  `AlgebraicInduction/Theorem55.lean`) and the upper bound leave this proof. *Read, not
+  compiled.* **Blueprint**: `lem:pencil-d-nonsimple-case` restated and its proof told by
+  motions, as `pencil-theorem.tex` tells it; the looplessness of the contraction moves to the
+  theorem's proof; the map called `π`, the chapter's letter for panels, goes; the overview's
+  sentence "At parallel edges … give the same count" follows.
+- [ ] **18. Lettered lists on the web** (the PI, 2026-12-02: "Yes, we should fix the renderer").
+  plasTeX numbers a hand-labelled `enumerate` 1, 2, 3, so claims (a), (b), (c) of
+  `thm:pencil-realization-theorem` show as 1 to 3 while the prose cites them by letter; 24 such
+  items (`notes/FRICTION.md`, the `[blueprint]` entry). The renderer is to keep the label; the
+  prose is not renumbered. Not priced: read `blueprint/SETUP-AND-PITFALLS.md` *Pitfalls* and
+  the plasTeX templates first. One commit, with the entry's `lint.sh` check if the fix leaves a
+  form to forbid. It does not wait on the sign-off.
+- [ ] **19. A lemma for the incidence at a link** (the coordinator's, 2026-11-24; queued
+  2026-12-02 at the PI's word, *Decisions*). About ten calls in `Pencil/Motive.lean` build a
+  closed-neighbourhood membership by hand (`Or.inr ⟨e, h⟩`) to read one incidence from
+  `G.IsLink e u v`. One lemma, that linked bodies of a pencil realization are mutually incident,
+  would shorten them. Untested: a compiled witness at two call sites first, and no commit if it
+  does not shorten them. After item 3; it does not wait on the sign-off.
 - [ ] **13. The close of 45d and of Phase 45**, the second stop. Condition: the three old files
   gone; every row of the table placed by its fate or reported; lists (a) to (f) of MERGE's
   hand-off discharged; the gates green on a full build; the 21 main results of
   `formalization.yaml` printing the axioms of Phase 44's close; `intro.tex`, `README.md` and
   `home_page/index.md` re-summarized; the queue row's `done` set, the row the PI's to flip.
+  At the stop the PI is given the list of prose not yet read (*Current state*).
 
 ## Blockers / open questions
 
-No blocker. No pair of item 1 failed to be a case. For the first stop (item 2), the PI is asked:
+No blocker. No pair of item 1 failed to be a case. Left for the PI at the first stop (item 2):
 
-- **The exemplar.** `pencil-reduction.tex`, read as the pattern for the other four: its length;
-  its opening (what it supports, what it adds, the change of reading said once); how much of the
-  `d = 3` telling survives (one closing paragraph in each proof, and the second statement of the
-  merged lemma); titles without "in every dimension"; "adjacent-distinct" and "target" written
-  out.
-- **S18 and S19** (design doc §6), as written there.
-- **Lettered lists on the web.** plasTeX numbers a hand-labelled `enumerate` 1, 2, 3, so claims
-  (a), (b), (c) of `thm:pencil-realization-theorem` show as 1 to 3 while the prose cites them by
-  letter (`notes/FRICTION.md`, the `[blueprint]` entry). Renumbering the prose or a renderer that
-  keeps the label: the PI's to say.
-- **Cold reads of prose a slice keeps** (offered 2026-11-24, not answered). Item 11's cold reads
-  are of new prose, so a note or a proof carried with the fate "keep" has no reader due. Item 15
-  rewrote the thirteen notes known (new prose now, so item 11's as it stands: the coordinator's
-  reading); whether item 11 widens to the rest is the PI's to say.
-- **A lemma for the incidence at a link** (the coordinator's, 2026-11-24, untested, not asked).
-  About ten calls in `Pencil/Motive.lean` build a closed-neighbourhood membership by hand
-  (`Or.inr ⟨e, h⟩`) to read one incidence from `G.IsLink e u v`. One lemma, that linked bodies of
-  a pencil realization are mutually incident, would shorten them. Item 14 (a) was to prove that lemma
-  for its own use, but found the closed-neighbourhood form already landed and added none; the
-  lemma and its call sites are still the question. The PI's own question
-  (2026-11-24: "I wonder if all those could actually be simplified with a def and some API
-  lemmas") is answered for the definition: no node (*Decisions*).
+- **The exemplar, signed off as the pattern**, once item 17 lands. The PI is reading its
+  paragraph on the change of reading (the opening's "One reading changes …": normals and
+  subspaces here, points and panels in the overview), which every later chapter inherits. The
+  coordinator's read, put to the PI on 2026-12-02 and not answered: its length is right; the
+  one-paragraph "At `d = 3`" closings stay; the theorem's title keeps "in every dimension".
+- **"Ear decomposition"** is in the exemplar once, in the paragraph on why two-edge-connected
+  (the induction on lifted pictures "is not one along an ear decomposition"). Design doc §5.2
+  keeps "ear" out of the text; the PI's question used the word. The PI's to say, with the
+  paragraph ("easier to evaluate after you make the proposed edits").
 
 ## Hand-off / next phase
 
-**The next concrete step is the PI's: the rest of item 2, the first stop.** Items 15 and 16 are landed: the
-thirteen notes of item 15, and item 16's prose in the exemplar and the overview, are new prose
-the PI has not read (*Current state*). No agent task is queued ahead of the stop: the other open
-items wait on it, on the PI or on the chapters. One that may not is item 8
-(the two near-empty Lean files folded: agreed at the open, not among what the stop holds back,
-one commit with a full build and lint). An agent could take it beside the read if the PI wants
-that (the coordinator's reading, not asked, and not checked against the moves of items 6 and 7).
-First the wording
-of the read of 2026-11-24, applied and not yet read by the PI, is put to the PI (*Current
-state*): the recast sentences, and the paragraph on why two-edge-connected; and, one line more,
-that the prose of item 14's three nodes and its remark is new and the PI has not read it, and
-item 16's (*Current state* lists it). The PI reads on in
-`blueprint/src/chapter/pencil-reduction.tex`, the pattern for the other four chapters, and
-answers the questions under *Blockers*. Each change the PI asks of the exemplar is applied
-before another chapter starts, and in the same commit to `pencil-theorem.tex` where that chapter
-tells the same thing (as it did the order of the cases). Then item 3 (S18 and S19, if approved;
-S19 needs a compiled witness first) and item 4 (the moves of decision 4), each one commit, and
-the realizations chapter
-(item 5), which takes the three nodes item 1 left for it: `def:pencil-rank-hypothesis`, now at
-the end of `sec:pencil-realization`; `lem:pencil-d-two-pencil-extension`, now at the end of
+**The next concrete step is item 17**, one commit: in `Grade/Arms.lean`,
+`hasGradedPencilRealization_of_not_simple` restated at two parallel edges and a realization of
+the contraction, its rank proved by motions; its caller in `Grade/Reduction.lean`; and
+`lem:pencil-d-nonsimple-case` with its proof in `pencil-reduction.tex` (*Lemma checklist*, item
+17, has the route, which is read and not compiled). Gates: a full `lake build` and `lake lint`,
+`blueprint/verify.sh`, `blueprint/lint.sh`, `scripts/blueprint-deps.py`,
+`scripts/check-docstring-labels.py`, `notes/check-phase-note.py`.
+
+Then the PI signs off the exemplar (*Blockers*), and each change the PI asks of it is applied
+before another chapter starts, in the same commit to `pencil-theorem.tex` where that chapter
+tells the same thing. Beside the PI's read, one commit each and in this order: item 3 (S18, then
+S19 after a compiled witness), item 8 (three files), item 18 (the renderer), item 19 (a witness
+first). After the sign-off: item 4 (the moves of decision 4), and the realizations chapter (item
+5), which takes the three nodes item 1 left for it: `def:pencil-rank-hypothesis`, now at the end
+of `sec:pencil-realization`; `lem:pencil-d-two-pencil-extension`, now at the end of
 `sec:pencil-d-realization`; and the merge of `lem:two-pencil-extension-iff` into it.
 
 After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4; the queue).
@@ -464,3 +365,30 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   of `intro.tex` and `pencil.tex`), and the parallel step's proof says why the contraction leaves
   no loop; it does not claim that KT's minimal graphs never meet a third edge (the Lean bound,
   `edgeSet_ncard_le_two_of_isMinimalKDof_of_ncard_two`, is for two-vertex graphs only).
+- **Item 2, the PI's fifth round (2026-12-02): the lemma on moving one side.** The coordinator
+  put eleven points from a read of the exemplar against the first four rounds. Of the sentence
+  "It uses … only for the two incidences …, which the second statement does not claim", and of
+  that second statement, whose pin nothing called: "Yes, this also is incomprehensible to me.
+  Let's drop that second statement as you suggested." So the statement and its Lean are gone.
+  For these two declarations this overrides the PI's "Keep them" of 2026-11-05
+  (`notes/Cleanup42.md`), given while the `d = 3` chapter's own proofs were kept.
+- **Item 2, the fifth round: the Lean follows the simpler argument.** Of step (4)'s proof, which
+  follows the Lean where the overview argues by motions: "If the informal text has a simpler
+  argument than the Lean then we should replace the Lean argument with the informal one unless
+  there's a good reason. I'm not sure if we want to do it for this case here in a quick session
+  before signing off on the chapter or hold it for later though. I'll leave that timing to your
+  best judgment on what would be most efficient." The rule: `blueprint/AUTHORING.md` principle
+  D, *The simpler argument wins*. The case: item 17.
+- **Item 2, the fifth round: three things to schedule.** Of the parallel-edges lemma's
+  hypothesis: "This is also worth cleaning up, but I'm also not sure when we should do it so
+  I'll leave it to you to schedule." Of S18 and S19: "Yes, I view these as being similar to
+  3+4." Of folding the near-empty Lean files beside the read: "Yes, we should do this at some
+  point; as above, please put this in the plan at an appropriate point." So item 17 takes the
+  hypothesis with the proof, before the sign-off; items 3 and 8 follow it, beside the PI's read.
+- **Item 2, the fifth round: the rest.** Of the paragraph on why two-edge-connected: "OK, I
+  think this will be easier to evaluate after you make the proposed edits." Of the small things:
+  "Good catches; please fix them." Of the lettered lists: "Yes, we should fix the renderer."
+  (item 18). Of cold reads of whole chapters: "Good idea." (item 11). Of what the coordinator
+  would leave for later: "For the items to look at later, let's make sure they are indeed queued
+  for an appropriate time." (items 11, 13 and 19). Of the paragraph on the change of reading:
+  "I'll read 41-53 while you work."

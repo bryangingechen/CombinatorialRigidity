@@ -12,8 +12,9 @@ where \cref{sec:pencil-theorem-reduction} tells the case $d = 3$.
 The chapter is in the order of the induction. Its first subsection
 states the induction as a theorem about an arbitrary property of
 loopless multigraphs, with two base cases and two steps
-(\cref{thm:pencil-reduction}). The next four subsections prove the four
-for pencil realizations, one in each, in the order of the theorem: at
+(\cref{thm:pencil-reduction}). The next four subsections prove these
+four cases for pencil realizations, one in each, in the order of the
+theorem: at
 most two bodies, a simple two-edge-connected graph, a cut, parallel
 edges. Three of the four are explicit constructions, given here in
 full. The exception is the simple two-edge-connected graph. Its proof
@@ -183,12 +184,13 @@ case.
   \leanok
   \uses{lem:pencil-d-two-pencil-extension, lem:theorem-55-base,
         def:rigidity-matrix, def:hinge-constraint, def:D-deficiency, lem:case-II-placement-old-rows-extract, lem:edge-rows-independent, lem:isInfRigidOn-of-relative-count, lem:relative-deficiency-rank-bound, lem:two-vertex-zero-dof}
-  Let $D = \binom{d+1}{2}$. We read ranks off the motions: on a set $U$
-  of bodies the rank is $D|U| - \dim Z$, where $Z$ is the space of
-  screw assignments $S$ with $S(x) - S(y)$ in the span of the hinge of
-  every edge $xy$ (\cref{def:rigidity-matrix},
-  \cref{def:hinge-constraint}). As the multigraph is loopless, its
-  edges, if any, join its two bodies $u$ and $v$.
+  Let $D = \binom{d+1}{2}$, and let $G$ be the multigraph. We read
+  ranks off the motions: the rank of a framework on $G$ is
+  $D|V(G)| - \dim Z$, where $Z$ is the space of motions, the screw
+  assignments $S$ with $S(x) - S(y)$ in the span of the hinge of every
+  edge $xy$ (\cref{def:rigidity-matrix}, \cref{def:hinge-constraint}).
+  As $G$ is loopless, its edges, if any, join its two bodies $u$ and
+  $v$.
 
   Take a nonzero $b \in K^{d+1}$ and a three-dimensional subspace
   $\Pi \ni b$, and give every body the normal $b$ and the subspace $\Pi$.
@@ -203,13 +205,14 @@ case.
       body, and $D$ on two bodies, attained by the partition into
       singletons. Either way the deficiency rank is zero.
     \item With one edge, give it the hinge $C_1$. The motions are the
-      $S$ with $S(u) - S(v) \in K C_1$, so $\dim Z = D|U| - (D - 1)$ and
-      the rank is $D - 1$. The partition into singletons has value
+      $S$ with $S(u) - S(v) \in K C_1$, so $\dim Z = D + 1$ and the rank
+      is $2D - (D + 1) = D - 1$. The partition into singletons has value
       $D - (D - 1) = 1$, so the deficiency is $1$, and the deficiency rank is
       $D - 1$.
     \item With $m \ge 2$ edges, give one the hinge $C_1$ and the others
       $C_2$. Every motion has $S(u) = S(v)$ (\cref{lem:theorem-55-base}),
-      and every $S$ with $S(u) = S(v)$ is a motion, so the rank is $D$.
+      and every $S$ with $S(u) = S(v)$ is a motion, so $\dim Z = D$ and
+      the rank is $2D - D = D$.
       The partition into singletons has value $D - (D - 1)m < 0$, so the
       deficiency is $0$, and the deficiency rank is $D$.
   \end{itemize}
@@ -251,31 +254,38 @@ case.
 \subsection{Base case (2): a simple two-edge-connected graph}
 
 Base case~(2) takes a simple two-edge-connected graph whole. Its
-realization is a lifted picture, and the proof that the general lifted
-picture has the deficiency rank is the induction of
-\cref{sec:pencil-theorem-induction}, whose details are in the later
+realization is a lifted picture. Lifted pictures, the admissible
+pictures in the plane that they lift, and the rank of the general lifted
+picture are defined in \cref{sec:pencil-theorem-lifting}, and in
+dimension $d$ in \cref{sec:pencil-theorem-every-dimension}. The proof
+that the general lifted picture has the deficiency rank is the induction
+of \cref{sec:pencil-theorem-induction}, whose details are in the later
 chapters. So the lemma here has a short proof, from their results. This
 is the one case of the four that uses general position, and so the one
 that asks $K$ to be infinite.
 
-Two-edge-connectedness is the hypothesis here because of step~(3), the
-case of a cut crossed by at most one edge: a multigraph with no such cut
-is two-edge-connected, by definition (\cref{def:cut-edges-2ec}). The
-induction on lifted pictures assumes less: it runs over all simple
-connected graphs whose bodies have degree at least two, among them the
-simple two-edge-connected graphs on at least three bodies
-(\cref{thm:pencil-d-coverage}). In that induction a graph that is not
-two-edge-connected is the first case, and the steps at a chain, a path
-whose interior bodies have degree two, are one kind of step among
-several (the table of \cref{sec:pencil-theorem-induction};
-\cref{lem:pencil-lifted-chain-exists}).
+Base case~(2) asks two-edge-connectedness because of step~(3). That
+step applies to every multigraph with a cut crossed by at most one
+edge, and a multigraph with no such cut is two-edge-connected, by
+definition (\cref{def:cut-edges-2ec}). The induction on lifted pictures
+runs over a larger class, the simple connected graphs whose bodies all
+have degree at least two (\cref{thm:pencil-d-coverage}), because its
+steps leave the two-edge-connected graphs. One of them removes the
+interior bodies of a chain, a path whose interior bodies have degree
+two, and what is left can have a bridge. Take two cycles of length five,
+joined by one edge and by a chain with five interior bodies. This graph
+is two-edge-connected, the induction removes the chain from it, and the
+two cycles are left, joined by a bridge. The induction is not one along
+an ear decomposition either: removing a chain is one kind of step among
+several, beside the contractions and the steps at a cut vertex and at a
+chain of bridges (the table of \cref{sec:pencil-theorem-induction}).
 
 \begin{lemma}[A simple two-edge-connected graph]
   \label{lem:pencil-d-distinct-statement}
   \lean{Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected}
   \leanok
   \uses{def:pencil-d-distinct-realization, def:cut-edges-2ec}
-  Let $K$ be infinite and $d \ge 3$. Every simple $2$-edge-connected
+  Let $K$ be infinite and $d \ge 3$. Every simple two-edge-connected
   multigraph on at least three bodies has a pencil realization at the
   deficiency rank in dimension $d$ with linearly independent normals at
   adjacent bodies (\cref{def:pencil-d-distinct-realization}).
@@ -355,21 +365,13 @@ pencil realization of the same rank.
 
 \begin{lemma}[Moving one side of a cut edge]
   \label{lem:pencil-d-cut-reposition}
-  \lean{CombinatorialRigidity.Molecular.exists_reposition_planes,
-        CombinatorialRigidity.Molecular.exists_reposition_mutually_incident,
-        CombinatorialRigidity.Molecular.exists_contragredient_linearEquiv,
-        CombinatorialRigidity.Molecular.exists_perp_linearIndependent}
+  \lean{CombinatorialRigidity.Molecular.exists_reposition_planes}
   \leanok
   Let $d \ge 3$, let $b_u, b_v \in K^{d+1}$ be nonzero, and let
   $\Pi_u \ni b_u$ and $\Pi_v \ni b_v$ be three-dimensional subspaces of
   $K^{d+1}$. There is an invertible linear map $g$ of $K^{d+1}$ such that
   $b_u$ and $g b_v$ are linearly independent and both lie in
   $\Pi_u \cap g\Pi_v$.
-
-  At $d = 3$, for points and planes: let $p_u$ and $p_v$ be points of
-  projective space, and let $\pi_u$ and $\pi_v$ be planes. There is a
-  projective transformation $g$ with $g(p_v) \in \pi_u$,
-  $p_u \in g(\pi_v)$ and $g(p_v) \neq p_u$.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -384,32 +386,14 @@ pencil realization of the same rank.
   $g b_v$ is the two-dimensional subspace of $\Pi_u \cap g\Pi_v$ that the
   hinge of the cut edge needs (\cref{lem:pencil-d-two-pencil-extension}).
 
-  At $d = 3$ a three-dimensional subspace of $K^4$ is a plane of
-  projective space. Take $b_u = p_u$, $b_v = p_v$, $\Pi_u = \pi_u$ and
-  $\Pi_v = \pi_v$. The construction above chooses $c$ in $\pi_u$ and
-  $c'$ in $\pi_v$, and gives $g(p_v) = c \in \pi_u$,
-  $p_u = g(c') \in g(\pi_v)$ and $g(p_v) \neq p_u$. It uses
-  $p_u \in \pi_u$ and $p_v \in \pi_v$ only for the two incidences
-  $p_u \in \pi_u$ and $g(p_v) \in g(\pi_v)$, which the second statement
-  does not claim. This is the move of \cref{rlem:pencil-theorem-move}.
-  The first statement, read at $d = 3$ for the normals $b_v$ and the
-  planes $\Pi_v = p_v^{\perp}$, is the same move with the points and
-  the panels exchanged by the polarity (\cref{lem:pencil-self-dual}):
-  the incidences $g b_v \in \Pi_u$ and $b_u \in g\Pi_v$ say that the
-  ends $u$ and $v$ of the cut edge are mutually incident after the move.
+  At $d = 3$, read with $b_u$ and $b_v$ as points and $\Pi_u$ and
+  $\Pi_v$ as planes through them, this is
+  \cref{rlem:pencil-theorem-move}. The cut step applies it to the
+  normals $b_v$ and the subspaces $\Pi_v = p_v^{\perp}$, the polars of
+  the panels and the points. There the incidences $g b_v \in \Pi_u$ and
+  $b_u \in g\Pi_v$ say that $u$ and $v$ are mutually incident after the
+  move.
 \end{proof}
-
-\begin{fmlnote}
-  The formalization proves the two statements separately, each by the
-  construction above. It states the second for vectors of $K^4$: the
-  points are nonzero vectors $p_u, p_v$, the planes are $n_u^{\perp}$
-  and $n_v^{\perp}$ for arbitrary vectors $n_u, n_v$, and the plane
-  $g(\pi_v)$ is $(h n_v)^{\perp}$, where $h$ is the inverse transpose of
-  $g$, so that $g x \cdot h y = x \cdot y$. Every invertible linear map
-  of $K^{n}$ has an inverse transpose, which the cut-edge cases use to
-  move the hinges of one side. The proof of
-  \cref{thm:pencil-d-realization-theorem} uses the first statement only.
-\end{fmlnote}
 
 \begin{lemma}[A cut]
   \label{lem:pencil-d-cut-case}
@@ -450,16 +434,17 @@ pencil realization of the same rank.
   \cref{lem:pencil-d-two-pencil-extension}. It is nonzero, lies in the
   panels of $b_u$ and $g b_v$, and passes through $\Pi_u^{\perp}$ and
   $(g\Pi_v)^{\perp}$. Every hinge of $G$ now lies in the panels of its
-  two ends and passes through the orthogonals of their subspaces. So this
-  is a pencil realization of $G$ in dimension $d$.
+  two ends and contains the flats $\Pi^{\perp}$ of both. So this is a
+  pencil realization of $G$ in dimension $d$.
 
   \emph{The rank.} Let $c \in \{0, 1\}$ be the number of edges crossing
   $V_1$. Every hinge is nonzero, so the rank of $G$ is at least the sum
   of the ranks of $G[V_1]$ and $G[V_2]$ and $(D - 1)c$
   (\cref{lem:block-rank-cut}). Also
   $\operatorname{def}_d(G) = \operatorname{def}_d(G[V_1]) +
-  \operatorname{def}_d(G[V_2]) + D - (D - 1)c$ (part~(1) of
-  \cref{lem:cut-edge-decomposition}, at $D$). As
+  \operatorname{def}_d(G[V_2]) + D - (D - 1)c$ (the first part of
+  \cref{lem:cut-edge-decomposition}, which writes
+  $\operatorname{def}(\tilde G)$ for $\operatorname{def}_d(G)$). As
   $|V(G)| - 1 = (|V_1| - 1) + (|V_2| - 1) + 1$, the deficiency rank of
   $G$ is the sum of the deficiency ranks of $G[V_1]$ and $G[V_2]$, plus
   $(D - 1)c$. So the rank of $G$ is at least its deficiency rank. It is
@@ -550,8 +535,8 @@ the same screw in every motion.
   $H$ keeps its hinge in $G/\{u, w\}$. An edge of $G$ with an end at $w$
   has that end at $u$ in $G/\{u, w\}$, and $w$ now has the normal and
   the subspace of $u$. So every hinge is nonzero, lies in the panels of
-  its two ends and passes through the orthogonals of their subspaces,
-  and this is a pencil realization of $G$ in dimension $d$.
+  its two ends and contains the flats $\Pi'^{\perp}$ of both, and this
+  is a pencil realization of $G$ in dimension $d$.
 
   \emph{The rank.} Let $U$ be the set of bodies, so that $w \in U$ lies
   on no edge of $G/\{u, w\}$, and take the screw assignments on $U$. Let
@@ -686,9 +671,11 @@ then to add the loops (\cref{lem:pencil-d-loop-case}).
   least three bodies, and suppose that every loopless multigraph with at
   least one body and fewer bodies than $G$ has $\mathcal P$. The two
   sides of a cut have at least one body and fewer bodies than $G$, and
-  they are loopless, and simple when $G$ is. So both have $\mathcal P$,
-  and \cref{lem:pencil-d-cut-case} gives $\mathcal P$ for $G$, in both
-  of its forms.
+  they are loopless, and simple when $G$ is. So both have $\mathcal P$.
+  Then \cref{lem:pencil-d-cut-case} gives $G$ a realization at the
+  deficiency rank, and one with independent normals at adjacent bodies
+  when $G$ is simple, since both sides then have one. This is
+  $\mathcal P$ for $G$.
 
   \emph{Step~(4): parallel edges.} Let $G$ be two-edge-connected and not
   simple, with at least three bodies, and suppose that every loopless
