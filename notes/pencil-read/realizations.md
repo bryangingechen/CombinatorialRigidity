@@ -1,0 +1,381 @@
+# The reads of the realizations chapter, merged (Phase 45d, item 11; 2026-12-03)
+
+Three reports on `blueprint/src/chapter/pencil-realizations.tex` as it stood at `db7746ce` (item 5),
+banked unchanged: `realizations-reader-a.md` (the cold reader of design doc §4, an Opus agent, given
+the reader copies of the chapter and of `pencil-theorem.tex` and nothing else),
+`realizations-reader-b.md` (a Mythos agent, given also `pencil-reduction.tex` and
+`exemplar-rounds.md`, who read for what the PI's six rounds found) and
+`realizations-lean-audit.md` (a read-only Opus recon: each node's statement against the bodies and
+signatures of its pins). None could write in the repository; the coordinator placed the three
+files. **The two readers' places are lines of the reader copy** (996 lines;
+`python3 notes/pencil-read/reader_copy.py OUTDIR blueprint/src/chapter/pencil-realizations.tex`
+at `db7746ce` regenerates it). A reader's line `n` is source line `n` up to 107; after that the
+`\lean`, `\leanok` and `\uses` lines of each node drop out, and the offset grows from 5 (reader
+108) to 110 (reader 961 on). The fixes below move the source further, so this file names places
+by subsection and node.
+
+This file is the builder's merge. A report is evidence about the text, not instructions. Each
+finding was checked against the text, and against the Lean, the earlier chapters or the source
+where it turns on one of them (named in the entry), before it was acted on. Each is **fixed**
+(where) or **recorded** (why, and for whom). References are to the reports: "A 4.1" is reader A's
+section 4, item 1; "A Q3" its question 3; "B 3.4" reader B's round 3, item 4; "B 2A" its section
+2, group A; "B §3" its table of departures.
+
+## How far they got, and where they agree
+
+Both readers read the whole chapter. A re-derived every proof and checked eight computations
+numerically (the two facts of `lem:pencil-self-dual`, the cycles at `n_i = e_i`, the planes of
+`K⁵`, the rank `(D − 1)(|V| − 1)`, the meet `max(0, 5 − d)`, both halves of the two necessary
+conditions, the path on three bodies); all came out right. Its summary (A §6) is correct, checked
+against the chapter. The audit found 15 of 17 nodes faithful to their pins, no failure of the
+honesty gate, and no pin that assumes `K` infinite. **One sentence of the chapter was false as
+mathematics** (F1); two more were false about the formalization (N1, N3) and four about the text
+(F2 to F5). Where the two readers agree: the false sentence of the remark (A 4.1, B 2A); the order
+sentence (A 4.4, B 2.1); "every case of the reduction" (A 4.3, B 2A); the paragraph on the two
+comparisons at `d = 3` (A 1.1, B 3.1, B §4), which B expects to be the PI's first comment; `C(x, y)`
+and the other terms of earlier chapters (A 2.1 to 2.3, B 3.9, 3.10); "polar" in several senses
+(A 2.6, B 3.5); the degree in a multigraph (A 2.5, B 3.11); the incidence stated under a
+hypothesis that its own lead-in disowns (A 4.2, B 5.2); the lemma on closed neighbourhoods and the
+cycles, whose use neither could see (A 1.4, A Q3, B 2.4, B 5.7).
+
+## Not true as written
+
+- **F1. "Such realizations do not reach the deficiency rank"** (`rem:pencil-d-strongest`; A 1.3,
+  4.1; B 2A, 6.5). Checked: the remark's own count gives the rank `(D − 1)(|V(G)| − 1)` when all
+  hinges are one flat, and a tree has `def_d = |V(G)| − 1` (the partition into singletons has
+  value `D(n − 1) − (D − 1)(n − 1)`, and no partition of a connected graph does better), so for a
+  tree that is the deficiency rank. **Fixed**: "does not in general have the deficiency rank",
+  the count, then "the deficiency rank only when `def_d(G) = |V(G)| − 1`, as for a tree".
+- **F2. "The chapter is in the order in which the overview uses its results"** (the opening;
+  A 4.4, B 2.1, B §3). Checked against `pencil-theorem.tex`: there nondegeneracy precedes the
+  polarity, and the cycles the lemma on mutually incident bodies. **Fixed**: "in the order of
+  dependence: no proof uses a subsection after its own", with each subsection's content.
+- **F3. "Every case of the reduction uses this description"** (the opening; A 4.3, B 2A). Base
+  case (2) gives no edge a hinge. **Fixed**: "each construction of the reduction", as the
+  subsection itself and the exemplar say.
+- **F4. "Each definition … with the definition of the statement as its form at `d = 3`"** (the
+  opening; B 2A, 3.1, 3.2). True of the pencil realization, not of the condition of claim (b) or
+  of nondegeneracy, which at `d = 3` are the statement's with the points and the panels
+  exchanged. **Fixed**: the first paragraph now says which comparison is which, and no longer
+  has "the polars of those of the theorem in every dimension at `d = 3`".
+- **F5. "The induction that proves claim (c) is in the later chapters
+  (`sec:pencil-theorem-nondegenerate`)"** (A 4.5): the reference is to the overview. **Fixed**:
+  sketched there, its details in the later chapters.
+- **F6. "The symbols are those of the overview"** (B 2A; A 2.4). The overview writes `∧`,
+  "Plücker vector" and `S_u`; the chapter `∨`, "extensor" and `S(u)`. **Fixed**: the notation
+  paragraphs say each difference. The overview itself wrote `p_u ∨ p_v` and "joins" in one proof
+  (of `lem:pencil-lifted-lose-nothing`); **fixed there** to `∧`, and its paragraph on the later
+  chapters' notation now has a sentence on `∨`, "extensor" and `S(u)`.
+
+## The two comparisons at `d = 3`, and the words for them
+
+- **T1. The paragraph "the two forms are related in two different ways"** (A 1.1; B 3.1, 2E,
+  §3, §4). It was the middle of a paragraph that opened on symbols and closed on "mutually
+  incident". **Fixed**: its own paragraph in the opening, after the notation. It names the data
+  of the two definitions, then the two comparisons: one framework with two descriptions
+  (`lem:pencil-d-agrees-three`), and a second framework, the polar (`lem:pencil-self-dual`). **A
+  table** follows, as B §3 asks: four rows (a pencil realization, at the deficiency rank, the
+  condition of claim (b), nondegenerate), the definition in dimension `d`, the definition with
+  points, and the lemma that compares the two. Then one sentence on which statements are at
+  `d = 3` (B §3, "the reader meets 'Let `d = 3`' nine times without having been told"). The
+  change of reading of the lifted point is the next paragraph, as in the exemplar (B 2D).
+- **T2. "form", in five senses** (B 3.1). **Fixed**: the word is now used for two things, both
+  the overview's: the two forms of claim (b), and the polar form. The other three uses are
+  "definition" or "description". The lemma titled "The two forms in dimension three"
+  (`lem:pencil-d-rank-agrees-three`), which proves one equivalence of each kind, is retitled
+  "Claims (a) and (b) in dimension three". The overview's "the two forms of claims (b) and (c)"
+  is now "the two forms of claim (b) and the two definitions of nondegeneracy".
+- **T3. "polar", in three senses, used 260 lines before its definition** (A 2.6; B 3.5, 3.6).
+  **Fixed**: the notation paragraph defines the polar of a subspace; "polar form" is defined
+  where the pencils of lines are found (after `def:pencil-d-realization`), with the sentence that
+  from `d = 4` on it is not a framework; the polar of a realization, after `lem:pencil-self-dual`,
+  is said to have the polars of the given hinges. "We describe a pencil realization by its
+  polar" and "in the polar form, these are the lines" are reworded.
+- **T4. "pencil realization with points"** (B 3.4). The definition had the term in two halves,
+  and "with" also names the data. **Fixed in wording**: one unbroken term in the definition and
+  where the opening introduces it; a statement writes the kind and then the data ("a pencil
+  realization with points, with normals `n_v` and points `p_v`"); the four sentences B quotes
+  are recast ("…with points, at the deficiency rank, with distinct points at adjacent bodies").
+  **The term itself is the PI's** (P1).
+- **T5. Terms of earlier chapters with a reference and no gloss** (A 2.1, 2.2, 2.3, Q1; B 3.9,
+  3.10, 5.3). Checked in `panel-layer.tex`: `C(n_1, n_2) = *(n_1 ∨ n_2)`, zero exactly when the
+  two are dependent, and for independent ones the extensor of a basis of `n_1^⊥ ∩ n_2^⊥`; a
+  hinge-coplanar panel realization is a framework with a nonzero normal at each body and a
+  nonzero hinge at each edge in the panels of its ends; the panel-hinge framework with normals
+  `n` has the hinges `C(n_u, n_v)`. **Fixed**: the last notation paragraph defines the three,
+  with the value of `C` at dependent vectors, which the cycle's proof uses (A 2.2).
+- **T6. The degree in a multigraph** (A 2.5, Q5; B 3.11; audit, node 13). Checked: the pin
+  `Graph.PencilHub` is `3 ≤ G.degree v`, and `Graph.degree` sums the incidences, a loop twice.
+  **Fixed** in the notation paragraph and in the overview, before its definition of
+  nondegeneracy.
+- **T7. `C(b_u, b_v)` against `C_B`** (B 3.9, 2G). **Fixed**: the paragraph after the lemma on a
+  hinge in two pencils says that for independent normals `B` is their span and `C_B` a nonzero
+  multiple of `C(b_u, b_v)`.
+- **T8. The flat of a body, used in the order paragraph before the text has it** (B 3.16).
+  **Fixed**: the order paragraph says "normals and subspaces"; the comparison paragraph defines
+  the flat.
+- **T9. "A hinge in two pencils": "pencil" as a noun the text never uses** (B 3.15). **Fixed**:
+  the subsection's opening finds the two pencils of lines in the polar form, and a hinge of the
+  edge is a line of both.
+- **T10. Symbols used for two things** (B 2G). **Fixed**: the vectors of the proof of
+  `lem:pencil-self-dual` are `y_1, y_2, z_1, z_2`, no longer `v_0, v_1, w_0, w_1` beside bodies
+  `v, w`; a lead-in before `lem:pencil-d-nondegenerate-three` says why `Π_v = n_v^⊥` there,
+  where the reader has learned `Π_v = p_v^⊥` (also A 1.5); the paragraph before
+  `def:pencil-d-nondegenerate` writes `m_w` for the vectors of its last sentence, which were
+  `n_w` in a second sense; the formalization note no longer writes `e_0, e_1` for vectors in a
+  sentence about edges. `S` for a screw assignment and for a set of bodies: P7.
+
+## Where a result is used
+
+- **U1. `rem:pencil-d-strongest` opens with no sentence before it** (B 2.2, 2E; A 1.3).
+  **Fixed**: the subsection's opening announces it, a lead-in says what it shows and that no
+  proof uses it, and its second paragraph now ends on its point (three hinges at `d = 4` in a
+  panel and through a point with no common line). Whether it stays: P5.
+- **U2. `lem:pencil-closed-nbhd-det`** (A 1.4, Q4; B 2.4, 3.13; A 4.6). Its lead-in named a
+  remark of another chapter and not what the remark concludes. Checked in `main-component.tex`:
+  `rem:pencil-parameter-count` uses it to say that a general molecular framework is not a pencil
+  realization. **Fixed**: the opening's order paragraph and the subsection's opening name the
+  lemma; the lead-in says what the remark concludes, has "at least four members", and says that
+  no proof uses the lemma. Where the node lives: P5.
+- **U3. The conditions are open: what uses it, and in which coordinates** (A 3.3, 4.8, Q8;
+  B 2.3). Checked in `pencil-d.tex`: `lem:pencil-d-steer` cites "the remarks after
+  `def:pencil-d-nondegenerate`" for the openness of its set of parameters, and its subspaces are
+  `n_v^⊥`, given by the vector that spans the flat. **Fixed**: "open in the normals and the
+  flats", bases of the flats `Π_w^⊥` in both sentences, and the use; the subsection's opening
+  announces it.
+- **U4. The clause on the rows of the panel-hinge framework** (B 5.3; audit, node 5). Checked:
+  the pin states that the two row spaces are equal, and `def:pencil-d-configuration` defines the
+  rank of a lifted picture as that of the panel-hinge framework. **Fixed**: the statement says
+  that the hinges are those of the panel-hinge framework and that the rows span the same space;
+  the lead-in says what uses it. In the text the two are one framework; only the formalization
+  has two (P5 (f)).
+- **U5. The Whiteley paragraph** (B 2.5, 2D, 2E; A Q10). **Fixed**: it opens on its point, and
+  "the comparison is as follows" is gone. The three pointers were checked in the PDF
+  (`whiteley1987`, pp. 344–345): the quotation is verbatim, Definition 4.1 asks `P^i ∧ p_j = 0`
+  at each incident pair, which the text paraphrases, and Definition 4.3 and Theorem 4.1 are as
+  cited.
+- **U6. "The subspaces `Π_v` are part of the data"** (A 1.2; B 2.7, 2E, 3.18, 2C). The claim of
+  the paragraph was to be assembled from its last sentence. **Fixed**: it opens "The subspaces
+  cannot be left out of the definition", says that only they restrict a hinge in a common panel
+  and that such edges cannot be avoided, and gives the weaker definition as the one that agrees
+  with ours at independent normals.
+- **U7. The cycles** (A Q3; B 5.7, 6.6). Checked: `lem:cycle-normals` has `3 ≤ m ≤ d + 1`, with
+  `n_i = e_i`. **Fixed**: the lead-in says why the lemma has at most four bodies and that it
+  does not treat five and six. Whether the lemma stays, and in which terms: P5.
+
+## Sentences
+
+- **W1. "The polarity exchanges hinges only at `d = 3`"** (B 3.3): "takes hinges to hinges".
+- **W2. Two pronouns** (B 3.7) in the proofs of `lem:pencil-self-dual` ("It lies in the panel")
+  and `lem:pencil-d-point-configuration` ("Its hinges"): each has its noun.
+- **W3. "The rank of their statements"** (B 3.8); **"Conditions (ii) and (iii) can hold only for
+  few bodies"** (A 4.7, B 3.12); **"an equation on the points wherever … four members"** (A 4.6,
+  B 3.13); **"the subspaces of four of them"**, without "of degree at least three" (B 3.14);
+  **"Containing a flat is the dual condition"** and "its span" of an extensor (B 3.17); **"in
+  two distinct panels"** (B 3.18): each reworded to say what was meant.
+- **W4. The dimension-`d` conditions "are the conditions (i) to (iii) on the polar of the
+  realization at `d = 3`"** (B 3.6; A 1.5): "They are chosen so that at `d = 3` they are
+  conditions (i) to (iii) for the polar realization", with the lemma.
+- **W5. "Both cases" after a split on `C = 0`** (B 1.1): the two facts are (a) and (b).
+- **W6. One thing said several times** (B 2B). "A nonzero extensor determines the span of its
+  vectors (the argument of … with `d − 1` vectors in place of two)", three times: **stated once**
+  in the notation paragraph, "a nonzero extensor determines its hinge", and used by that name (a
+  node for it: P8; also A 3.1). One framework with two descriptions, four times: the sentence
+  after `lem:pencil-d-agrees-three` is cut to what is new. Two bodies joined by two edges,
+  worked out three times: the third refers to the first. The loop, three times word for word:
+  once, and "by (i)" after. Two lines of a plane meet, three times: once, in the proof.
+- **W7. "At `d = 3`" and "in dimension three" in one clause; "the first part" and "part (2)";
+  no "Let `d = 3`" in `lem:pencil-feasible-hub-conditions`** (B 2H). **Fixed**: after "Let
+  `d = 3`" a statement says "in dimension `d`"; parts are "part (1)", "part (2)"; the lemma opens
+  "Let `d = 3`".
+- **W8. "Whose rigidity rows span a space of dimension", four times** (B 5.12). **Fixed**: the
+  notation paragraph says that the rank is that of the rigidity matrix, and the four
+  definitions say "of rank".
+- **W9. `x^⊥` was defined for nonzero `x`, and `lem:pencil-d-agrees-three` takes any `p_v`**
+  (B 5.9; audit, node 4). **Fixed**: `x^⊥` is defined for every vector. The statement keeps
+  `p_v` arbitrary, as its pin does (P5 (f)).
+- **W10. `thm:projective-invariance` cited in the middle of a construction** (A 3.4, Q7;
+  B 5.11). Checked: the theorem's first pin is the framework with the hinges `ΛC_e`. **Fixed**:
+  "which is the framework of [the theorem] for the automorphism `*`".
+- **W11. "(b, Π)", which does not recur in the chapter** (B 5.15): "as the later chapters do"
+  (checked: `pencil-d.tex` writes `(b^0, Π^0)`).
+- **W12. Two passages that defend a definition without saying why one would want the other**
+  (B 2C, the first and the last). **Fixed**: the definition by the normals alone is the one
+  that agrees with ours at independent normals; the bound that falls with `d` is the dimension
+  in which two general subspaces meet.
+
+## Objects that act
+
+**Fixed**, each sentence re-derived (B 6.1 to 6.6): "a bound of that size would exclude every
+edge" (and the overview's "a bound that fell with `d` would exclude them", in both: "under a
+bound that fell with `d`, no nondegenerate realization would have two adjacent bodies of degree at
+least three"); "as a hinge-coplanar panel realization requires" (the definition requires); "it
+says", four times of a condition or an incidence ("is that"); "a framework gives each edge", "a
+lifted picture gives", "a sheetwork gives", "its polar exchanges" (what is true of each); "do not
+reach" (F1); "the last realizes", "the lemma realizes" ("in the last we realize", "the lemma
+gives"). Also "which the chapter keeps apart", written and removed in this commit.
+
+## The formalization notes and the pins (the audit)
+
+- **N1. `fmlnote:pencil-claims`, "Every theorem takes `d' = d`": false** (audit, fix 1; B 4.3,
+  5.8). Checked: `hasGradedPencilRealization_of_le` (`Grade/Embedding.lean`, pinned at
+  `lem:pencil-d-embed-realization`) keeps the deficiency index `n` while the grade goes from
+  `k'` to `k`; the main theorems are at `n = k + 1` (`pencilClaims_of_nonempty` is
+  `PencilClaims K 3 G`). **Fixed**: the main theorems are stated with `d' = d`; the embedding of
+  a lower dimension is stated for every `d'`; the comparisons at `d = 3` are formalized for
+  every `d'`. The two notes no longer both say "this definition … in every dimension" of
+  different definitions.
+- **N2. `lem:cycle-pencil-realization`, "infinitesimally rigid"** (audit, fix 2; B 5.7).
+  Checked: the pin concludes `F.IsInfinitesimallyRigidOn V(G)`. **Fixed**: "infinitesimally
+  rigid on `V(G)`: every motion of it has the same screw at all the bodies of `G`", in the
+  statement, the proof's last sentence and the sentence after it. Not left for item 6's note.
+- **N3. The note after `lem:pencil-d-two-pencil-extension`, "proves the statement at `d = 3`
+  twice"** (audit, fix 3; B 4.1, 5.5). Checked in `Grade/TwoPencil.lean` and
+  `Pencil/Statement.lean`: the general part (2) is `exists_eq_smul_perpExtensor` and
+  `exists_extensor_two_pencils_iff_grade`, which at grade 2 still conclude membership and a
+  bound on a dimension; the clause at `d = 3` is `exists_extensor_two_pencils_iff`, proved
+  directly from its two halves; nothing formal derives the second from the first, and neither
+  general theorem has a caller. **Fixed**: the note says first what the proof above does (it
+  derives the clause from part (2)), then that the formalization proves both and derives
+  neither from the other, then each half and who uses it. The duplicate is S22, the PI's (P4).
+- **N4. The pin that item 5's merge lost** (audit, "The four drops"). `exists_extensor_two_pencils`
+  was the pin of `lem:two-pencil-extension` and is called by `Nonvacuity.lean` and `Pair.lean`.
+  **Fixed**: it is pinned on `lem:pencil-d-two-pencil-extension`, as decision 1 keeps both pins
+  on one node; its docstring already names that node. Its callers are witnesses and an example,
+  outside every main result's closure, so `blueprint-deps.py` counts it a dead pin, the
+  chapter's ninth. S22 of design doc §6 is corrected. How a merge can lose a pin unseen is an
+  entry of `notes/FRICTION.md`.
+- **N5. The note after `lem:pencil-d-point-configuration`** (B 4.2, 6.2, 2G): "including the
+  labels", and why every hinge must be nonzero, said before the patch.
+- **N6. The zero extensor** (B 5.1). The paragraph after `def:extensor-through-flat` is not about
+  the Lean alone (J2). What was wrong was the opening, which made every extensor of a hinge
+  nonzero, and "the definitions below require separately", which they do only through another
+  definition. **Fixed**: the notation paragraph says that `C_e` can be zero in a panel-hinge
+  framework and is nonzero in a pencil realization; the paragraph says where the requirement is
+  made. The zero case in the proof of `lem:pencil-self-dual` goes with P3.
+
+## Checked, and not a fault
+
+- **C1.** "On two bodies … the two ends have the same subspace" (A 3.2, Q6): true in every
+  dimension, by the proof of `lem:pencil-d-base-case`, which the reader did not have. The
+  sentence now cites the three lemmas.
+- **C2.** Pointers to other chapters that a reader of two files cannot follow (A 2.7): pointers;
+  the one that carried a lemma's whole purpose is U2.
+- **C3.** "lifted point", "infinitesimally rigid", "rigidity rows" with a reference only
+  (B 3.19): B's own verdict is that each passes; the third is gone (W8).
+- **C4.** Five of six subsections open "This subsection defines" (B 2H, §3): each says where its
+  result is used, which is what round 2 asked; B does not call it a fault.
+- **C5.** "The polar of the polar has the normals and the points of the given realization"
+  (B 5.15): kept; a reader expects to be told that the polar taken twice gives back the
+  realization.
+- **C6.** The source comments that name a workbook (A's aside; B 2C): not rendered. Left for the
+  close (item 13).
+- **C7.** The audit's notes on nodes 9 and 16: two nodes for the two forms of claim (b) is the
+  entry of *Blockers* already; `b_v ≠ 0`, which the Lean does not use, makes the text claim
+  less.
+
+## Judged wrong
+
+- **J1. "A generality that no theorem uses"** (B 5.8, of the argument `d'`). The embedding lemma
+  uses it (N1). The reader took it from the note's own last sentence, which was the false one.
+- **J2. "The paragraph is about the Lean"** (B 5.1, of the zero extensor). The blueprint's own
+  definitions admit it: `def:extensor` allows the zero product, as KT do, and the panel-hinge
+  frameworks of the earlier chapters have degenerate hinges with `C(p(e)) = 0`
+  (`def:panel-hinge-framework`). The chapter cites both. The fault was the chapter's opening
+  (N6).
+- **J3. "Nothing uses it"** (B 5.13, of the reading at `d = 2`; B 2.3 and 5.3, of the openness
+  and of the rows clause, as far as they suggest removal). `lem:pencil-d-embed-realization` is
+  stated for `2 ≤ d' ≤ d`, so the reading at `d = 2` is in a later statement's range; the
+  openness and the rows clause are used by `lem:pencil-d-steer` and by the rank of a lifted
+  picture. Each lacked its pointer, which is fixed (U3, U4, and a sentence at `d = 2`). The pin
+  of the comparison at `d = 2` is dead, which is P5 (c).
+- **J4. "A statement to drop or to schedule"** (B 5.5, of the theorem at `d = 3`). Its existence
+  half has two callers, the formalized examples, so it is not to drop as a whole; S22 has the
+  account.
+
+## For the PI (recorded, not done)
+
+Each changes the set of nodes, a statement, a pinned passage or a term, or replaces a proof where
+the Lean has the longer one. They are in `notes/Phase45d.md` *Blockers* for item 21's stop.
+
+- **P1. The term "pencil realization with points"** (B 3.4). The wording is fixed (T4); whether
+  the kind keeps this name is the PI's, as "mutually incident" was.
+- **P2. Mutual incidence at adjacent bodies has no numbered statement** (A 4.2, Q2; B 5.2, 2F).
+  Part (2) of `lem:pencil-d-point-configuration` states `b_w ∈ Π_v` under independent normals,
+  and its pin and its proof need none; the general fact is prose after
+  `lem:pencil-d-two-pencil-extension`, cited from five places by its subsection or as that lemma
+  "at `d = 3`". The commentary no longer claims more than the statement. To choose: restate part (2), or give the incidence a
+  lemma.
+- **P3. The proof of `lem:pencil-self-dual`** (B 5.4, 5.1; principle D). The text, as the Lean
+  (two transport lemmas, each with a zero case), factors `C = y_1 ∨ y_2` and `*C = z_1 ∨ z_2`.
+  The chapter's polar form gives the lemma in two lines for hinges as subspaces: a hinge `A` at
+  `v` has `Kp_v ⊆ A ⊆ n_v^⊥`, so its polar has `Kn_v ⊆ A^⊥ ⊆ p_v^⊥`, and `*` takes the extensor
+  of a line to that of its polar. Behind it is B's root finding: "lies in the panel" and "passes
+  through" are defined on extensors by a factorization, as the Lean has them, and the prose
+  argues with subspaces. S24 of design doc §6.
+- **P4. S22** (B 5.5; audit): the clause at `d = 3` proved beside the general part (2). The note
+  is rewritten (N3) and the pin restored (N4).
+- **P5. Pinned material that no proof uses** (B's round-five list; A Q3, Q4, Q9), six places:
+  (a) `lem:cycle-pencil-realization` (no later proof; stops at four bodies; concludes rigidity
+  on `V(G)` where the chapter speaks of the deficiency rank); (b) `lem:pencil-closed-nbhd-det`,
+  used only by a remark of another chapter, and its second sentence, the polynomial (B 5.14,
+  2.4); (c) the reading at `d = 2` after `def:pencil-d-realization`, whose pin is dead (B 5.13);
+  (d) the second paragraph of `rem:pencil-d-strongest`, on a definition that only the
+  formalization reads in dimension `d` (B 5.6; A Q9); (e) the remark itself and the passage on
+  why neither condition of claim (b) is in the definition (B 2C); (f) two statements in the
+  Lean's shape: `p_v = 0` allowed in `lem:pencil-d-agrees-three` (B 5.9), and the rows clause of
+  `lem:pencil-d-point-configuration`, which in the text compares a framework with itself
+  (B 5.3). Nine of the chapter's 51 pins are outside every main result's closure
+  (`scripts/blueprint-deps.py --chapter pencil-realizations`), the restored one among them.
+- **P6. Order within the chapter** (B 2.6, 2F, §3): `lem:pencil-d-point-configuration` is in the
+  first subsection, 200 lines before `def:pencil-d-distinct-realization`, whose realizations it
+  describes; the remark stands between `lem:pencil-d-agrees-three` and it; the chapter ends on an
+  example.
+- **P7. Symbols** (B 1.2, 2G): one for the closed neighbourhood and one for its bodies of degree
+  at least three, so that condition (ii) reads alike in the two definitions (B counted 32 and 12
+  uses in words; the overview has them in words too); `S` for a screw assignment and for a set of
+  bodies.
+- **P8. A lemma for "a nonzero extensor determines its hinge"** in every dimension (A 3.1,
+  B 2B): the text cites the lemma for two vectors and says that its argument applies; the Lean
+  has the general fact (`span_range_eq_of_extensor_eq_grade`), with no node.
+
+## For later builders
+
+- **L1. Item 6's note on the ambient sets** takes: "finite" in `lem:pencil-feasible-hub-conditions`
+  (`[Finite α]`, as the lemma counts; B 5.10; audit, node 14); "at least four members", counted
+  by `ncard` (audit, node 12); `|V(G)|` in the definitions of the rank for an infinite `G`
+  (audit, nits).
+- **L2. Item 12's table of labels**: the third subsection has no `\label` (A's aside); no
+  reference wants one yet.
+- **L3. What the reads found most, for the builders of items 6, 7 and 9.** (1) A kind-name is
+  one unbroken phrase, and not built with a word that also names data. (2) A word with a
+  standard sense ("polar", "form", "pencil") is defined in the notation paragraph in the sense
+  the chapter uses, once. (3) Every term or symbol of an earlier chapter that a statement uses
+  is glossed in the notation paragraph, with its value in the degenerate case. (4) Where
+  several definitions run in parallel, a table of them with the lemma that relates each pair.
+  (5) A lemma whose user is in another chapter says what that user concludes. (6) A sentence
+  about what "every theorem" or "every case" does is checked against all of them. (7) A fact
+  used three times is stated once and named. (8) At a merge, the set of pinned names is
+  compared before and after, and each name that goes is accounted for.
+
+## Counts
+
+By report, with a finding that is fixed in wording and has a structural half for the PI counted
+once, as "fixed, half for the PI".
+
+| Report | Findings | Fixed | Fixed, half for the PI | For the PI | Not a fault | For a later item |
+|---|---|---|---|---|---|---|
+| Reader A (24 items, 10 questions, 2 asides) | 36 | 25 | 5 | 2 | 3 | 1 |
+| Reader B, section 1 (the six rounds) | 52 | 36 | 10 | 4 | 1 | 1 |
+| Reader B, section 2 (eight groups) | 32 | 25 | 1 | 5 | 1 | 0 |
+| Reader B, section 3 (ten elements) | 10 | 7 | 1 | 1 | 1 | 0 |
+| The audit (3 fixes, the lost pin, 5 nits, S22) | 10 | 7 | 0 | 0 | 0 | 3 |
+
+Reader A: half for the PI are 1.4, 3.1, 4.2, Q3, Q4; for the PI, Q2 and Q9; not a fault, 2.7,
+Q10 and the source comments; later, the missing label. Reader B, section 1: half for the PI are
+2.4, 3.4, 5.1, 5.2, 5.3, 5.5, 5.6, 5.7, 5.9, 5.13; for the PI, 1.2, 2.6, 5.4, 5.14; not a fault,
+3.19; later, 5.10. Section 2: half for the PI, the fact said three times; for the PI, two of the
+four defended definitions, both places of 2F, and `S`; not a fault, the signpost frame. Section 3:
+for the PI, the chapter's end; half, the content of the notes; not a fault, the subsection
+openings. Four of the findings counted as fixed rest on a judgment that the reader's reason was
+wrong (J1 to J4): the sentence was fixed, not removed.

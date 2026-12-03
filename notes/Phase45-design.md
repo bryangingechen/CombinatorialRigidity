@@ -785,11 +785,29 @@ PI, for item 21's stop):
   from the every-dimension biconditional where the normal of `u` is nonzero, which the `d = 3`
   statement does not assume. The half the proofs use,
   `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`, stays. Read, not compiled:
-  whether a derivation shortens the file is unchecked.
+  whether a derivation shortens the file is unchecked. *Corrected 2026-12-03 (item 11, from the
+  audit `notes/pencil-read/realizations-lean-audit.md`)*: the forward half was the pin of
+  `lem:two-pencil-extension`, and item 5's merge left it pinned by no node, which its commit
+  message did not report. It is pinned again, on `lem:pencil-d-two-pencil-extension` (decision 1:
+  both pins on one node). And "proved a second time" is exact only of the mathematics: the Lean
+  has one proof of the `d = 3` statement and one of the general part (2), and derives neither from
+  the other; the node's note now says so.
 - **S23.** `exists_coplanarPanelRealization_cycle` (`Pencil/Statement.lean`, six lines) has
   neither a caller nor a node since item 5 dropped `lem:cycle-coplanar-realization` (the table's
   fate). Decision 5 (a) of §9.1 deletes such Lean; item 5 left it, as the work log has a dropped
   node's Lean stay. Checked by a search of the Lean tree.
+
+From item 11's merge of the reads of the realizations chapter (45d, 2026-12-03;
+`notes/pencil-read/realizations.md`, P3; not yet seen by the PI, for item 21's stop):
+- **S24.** The polarity lemma (`lem:pencil-self-dual`) is proved, in the text and in the Lean, by
+  factoring an extensor and its image (`extensorInPanel_screwComplementIso_of_extensorThroughPoint`
+  and its twin, `Pencil/Statement.lean`, about 70 lines with their docstrings, each with a zero case). The chapter's
+  polar form gives it in two lines for a hinge as a subspace `A`: `Kp_v ⊆ A ⊆ n_v^⊥` exactly when
+  `Kn_v ⊆ A^⊥ ⊆ p_v^⊥`, and `*` takes the extensor of a line to that of its polar. By principle D
+  the simpler argument wins unless there is a reason. The reason there may be: "lies in the panel"
+  and "passes through" are defined on extensors by a factorization, zero included, and both
+  transport lemmas are stated for every extensor. Read, not compiled: whether the Lean shortens is
+  unchecked.
 
 Phase 44 left two candidates on record, not this phase's findings: the `x0` in names and
 labels (D3 now covers the names) and the six duplications between `MainComponent/` and `Grade/`

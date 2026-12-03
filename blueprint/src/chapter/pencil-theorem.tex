@@ -151,8 +151,9 @@ only at the bodies with at least three hinges, which in a simple graph
 are the bodies of degree at least three.
 
 The third claim of the theorem uses one more definition
-(\cref{def:pencil-nondegenerate}). A pencil realization is
-\emph{nondegenerate} when
+(\cref{def:pencil-nondegenerate}). The \emph{degree} of a body of a
+multigraph is the number of edges at it, with a loop counted twice. A
+pencil realization is \emph{nondegenerate} when
 \begin{enumerate}
   \item[(i)] adjacent bodies have distinct points;
   \item[(ii)] at every body $v$, the panels of the bodies of degree at
@@ -897,11 +898,12 @@ that could be one of a lifted picture to one.
         lem:pencil-config-distinct-realization, def:induced-screw-map,
         lem:screw-map-rows}
   The hinge of an edge $uv$ is nonzero and passes through $p_u$ and
-  $p_v$, which are independent, so it is a nonzero multiple of the line
-  $p_u \vee p_v$ (\cref{lem:decomposable-extensor-span-unique}). The
+  $p_v$, which are independent, so it is the line through them, with
+  Pl\"ucker vector a nonzero multiple of $p_u \wedge p_v$
+  (\cref{lem:decomposable-extensor-span-unique}). The
   motions of a framework read only the span of each hinge
   (\cref{def:rigidity-matrix}). So the realization has the rank of the
-  framework of the joins $p_u \vee p_v$, and the same holds of every
+  framework with the hinges $p_u \wedge p_v$, and the same holds of every
   framework on $G$ whose hinges pass through independent points at the
   ends of each edge. The panel $\pi_v$ contains the points of the closed
   neighbourhood of $v$ (\cref{lem:pencil-d-two-pencil-extension}).
@@ -934,9 +936,10 @@ that could be one of a lifted picture to one.
   through the lifted points (\cref{lem:pencil-config-distinct-realization}),
   and so through the vectors $g(p_v)$, their multiples. These are
   independent at adjacent bodies. By the first paragraph, the lifted
-  picture has the rank of the framework of the joins
-  $g(p_u) \vee g(p_v)$. That framework is the image of the framework of
-  the joins $p_u \vee p_v$ under the invertible map of the screw space
+  picture has the rank of the framework with the hinges
+  $g(p_u) \wedge g(p_v)$. That framework is the image of the framework
+  with the hinges $p_u \wedge p_v$ under the invertible map of the screw
+  space
   that $g$ induces (\cref{def:induced-screw-map}), which keeps the rank
   (\cref{lem:screw-map-rows}).
 \end{proof}
@@ -3154,8 +3157,9 @@ $S$ are linearly independent. So at $d = 3$ the three conditions are
 the panels exchanged (\cref{lem:pencil-d-nondegenerate-three}). The
 bound $4 - |S|$ is the same in every dimension. Two adjacent bodies of
 degree at least three have both their normals in both of their
-subspaces, which therefore meet in dimension at least two, so a bound
-that fell with $d$ would exclude them.
+subspaces, which therefore meet in dimension at least two. So under a
+bound that fell with $d$, a nondegenerate realization could not have
+two adjacent bodies of degree at least three.
 
 \begin{restatedtheorem}[The pencil realization theorem in every dimension; \Cref{cor:pencil-d-claims}]
   \label{rthm:pencil-theorem-every-dimension}
@@ -3752,10 +3756,11 @@ this proof hold over every infinite field.
 different order. \Cref{sec:pencil-reduction} proves the reduction, in
 every dimension. \Cref{sec:pencil-realization} gives the definitions,
 the polarity and the lemma on mutually incident bodies, in every
-dimension and in the form of this chapter at $d = 3$, and compares the
-two forms of claims (b) and (c) at $d = 3$
-(\cref{lem:pencil-d-rank-agrees-three},
-\cref{lem:pencil-d-nondegenerate-three}). \Cref{sec:pencil} sketches
+dimension and as this chapter has them at $d = 3$, and compares the two
+at $d = 3$: the two forms of claim (b)
+(\cref{lem:pencil-d-rank-agrees-three}) and the two definitions of
+nondegeneracy (\cref{lem:pencil-d-nondegenerate-three}). It opens with
+a table of these definitions. \Cref{sec:pencil} sketches
 the idea of lifting pictures.
 \Cref{sec:main-component} proves the induction on lifted pictures in
 dimension three, and lemmas on nondegenerate realizations.
@@ -3964,8 +3969,11 @@ $\Pi^0_v$ its panel $\pi_v$ (\cref{lem:pencil-d-nondegenerate-three}).
 The lemmas of \cref{sec:main-component-statements} use points and the
 normal vectors of panels, as \cref{sec:pencil-theorem-nondegenerate}
 does. \Cref{sec:pencil-realization} uses the symbols of this chapter,
-and writes $n_v$ for a normal vector of the panel $\pi_v$. The terms of
-the later chapters that differ from ours are these.
+and writes $n_v$ for a normal vector of the panel $\pi_v$. The later
+chapters write $\vee$ for the product $\wedge$ of the exterior algebra,
+call the Pl\"ucker vector of a hinge its extensor at $d = 3$ as well,
+and write $S(u)$ for the screw $S_u$ of a body $u$ in a motion. The
+terms of the later chapters that differ from ours are these.
 \begin{center}
 \begin{tabular}{p{6.0cm}p{6.8cm}}
   \raggedright \emph{In this chapter}

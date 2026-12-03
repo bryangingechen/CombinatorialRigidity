@@ -197,6 +197,23 @@ thought left, `partitionDef_induce_id_le_of_maximal` and `deficiencyMerged_two_a
 on 2026-11-08 with 43c's slice B (`f0c2f898`), before this entry was written (Phase 45d item 4,
 by `git log -S`; `grep -rnw` finds neither in `CombinatorialRigidity`).
 
+### [open] [process] A merge of two nodes can drop a pin, and no gate sees it
+
+Phase 45d, items 5 and 11. Item 5 merged `lem:two-pencil-extension` and
+`lem:two-pencil-extension-iff` into `lem:pencil-d-two-pencil-extension` and kept three of their
+four pins. `exists_extensor_two_pencils`, which two Lean files call, was pinned by no node
+afterwards. `checkdecls` reads only the names that are pinned. `blueprint/lint.sh` check 9 reads
+the labels in docstrings, and this docstring's label was still a live node.
+`scripts/blueprint-deps.py --summary` showed 1231 pins against 1235, and the commit message
+accounted for the difference by three dropped nodes. A read-only audit found the fourth name by
+comparing every `\lean{...}` name before and after the commit. **Proposed check**, for a commit
+that merges or drops nodes: list the pinned names at the parent and in the tree, compare them, and
+account in the message for each name that goes (dropped with its node, and by which decision, or
+moved to which node). `blueprint/lean_decls`, which `blueprint/verify.sh` regenerates, is the list
+in the tree; an option of `blueprint-deps.py` that prints the names lost since a revision would
+make the check one command. The pin was restored in item 11's merge
+(`notes/pencil-read/realizations.md`, N4).
+
 ### [open] [process] The prose-related gates have no evidence that they work; review them before adding another
 
 The PI, 2026-11-24, declining a count in `blueprint/lint.sh` of long sentences in formalization
