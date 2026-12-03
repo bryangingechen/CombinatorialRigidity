@@ -1,12 +1,12 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 2, 3, 8, 14, 15, 16, 17 and 18 of 21 landed. **The first stop is passed: on
+(PENCIL-READ). Items 1, 2, 3, 8, 14, 15, 16, 17, 18 and 19 (the last not adopted) of 21 closed. **The first stop is passed: on
 2026-12-02 the PI signed off the reduction chapter, `pencil-reduction.tex`, as the exemplar**,
 after six rounds of comments (*Decisions*). The pattern for the other four chapters is that file
 with `blueprint/AUTHORING.md` principles A to F, which hold the rule of each round. **The next
-commit is item 19** (the incidence lemma, a witness first); then
-item 4 and the realizations chapter (item 5). On 2026-12-03 the PI adopted the coordinator's
+commit is item 4** (the moves of decision 4); then
+the realizations chapter (item 5). On 2026-12-03 the PI adopted the coordinator's
 three proposals on how the four chapters are written and read (*Decisions*): a short stop after
 the realizations chapter (item 21), the three long chapters in several commits each
 (*Architectural choices*), and two reads of each chapter at its completion (item 11). Plan and
@@ -14,9 +14,9 @@ the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is an agent's: item 19** (*Hand-off*). The exemplar is
+**The next concrete step is an agent's: item 4** (*Hand-off*). The exemplar is
 signed off (item 2; *Decisions*), so nothing waits on the PI before item 21. Item
-19 comes first, then item 4, the realizations chapter (item 5), its
+4 comes first, then the realizations chapter (item 5), its
 reads (item 11) and the PI's short stop (item 21), and then the three long chapters.
 
 **The exemplar as signed off** has six rounds in it, each with its rule (*Decisions*;
@@ -210,12 +210,10 @@ One commit each unless the item says otherwise. Sections are named by their labe
   prints a labelled item's label for `enumerate` and `itemize`; all 24 show as written, the prose
   is untouched, unlabelled lists render as before (layout not seen). No `lint.sh` check: no form is left to forbid
   (`blueprint/SETUP-AND-PITFALLS.md` *Pitfalls*; the `[blueprint]` entry is resolved).
-- [ ] **19. A lemma for the incidence at a link** (the coordinator's, 2026-11-24; queued
-  2026-12-02 at the PI's word, *Decisions*). About ten calls in `Pencil/Motive.lean` build a
-  closed-neighbourhood membership by hand (`Or.inr ⟨e, h⟩`) to read one incidence from
-  `G.IsLink e u v`. One lemma, that linked bodies of a pencil realization are mutually incident,
-  would shorten them. Untested: a compiled witness at two call sites first, and no commit if it
-  does not shorten them. After item 3; it does not wait on the sign-off.
+- [x] **19. A lemma for the incidence at a link**: not adopted (2026-12-03). Witness: `theorem
+  dotProduct_point_eq_zero_of_isLink` (the one-line proof elaborates) at all eleven calls of the
+  shape in `Pencil/Motive.lean` built clean, but the calls fell from 13 lines to 11 and the file
+  grew from 936 to 944 lines (the lemma and its docstring cost ten); Lean put back, no pin.
 - [ ] **20. Objects that act, in the rest of `pencil-theorem.tex`** (the PI's sixth round,
   2026-12-02; the scope is the coordinator's, *Blockers*). The rule: `blueprint/AUTHORING.md`
   principle A, *Objects do not act*. The pattern: the exemplar and "The reduction". Left in the
@@ -250,8 +248,8 @@ No blocker. The first stop is passed. Open, for the PI:
 
 ## Hand-off / next phase
 
-**The next commit is item 19** (a witness first). Items 3, 8 and 18 landed. Then item 4 (the moves of decision
-4), and the realizations chapter (item 5), which takes the three nodes item 1 left for it:
+**The next commit is item 4** (the moves of decision 4). Items 3, 8, 18 landed and 19 closed
+(not adopted). Then the realizations chapter (item 5), which takes the three nodes item 1 left for it:
 `def:pencil-rank-hypothesis`, now at the end of `sec:pencil-realization`;
 `lem:pencil-d-two-pencil-extension`, now at the end of `sec:pencil-d-realization`; and the
 merge of `lem:two-pencil-extension-iff` into it.
