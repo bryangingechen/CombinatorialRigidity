@@ -6,7 +6,6 @@ Authors: Bryan Gin-ge Chen
 module
 
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Orbit
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Chain
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Chain
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Short
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.ShortThree

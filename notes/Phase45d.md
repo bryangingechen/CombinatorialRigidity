@@ -1,11 +1,11 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 2, 3, 14, 15, 16 and 17 of 21 landed. **The first stop is passed: on
+(PENCIL-READ). Items 1, 2, 3, 8, 14, 15, 16 and 17 of 21 landed. **The first stop is passed: on
 2026-12-02 the PI signed off the reduction chapter, `pencil-reduction.tex`, as the exemplar**,
 after six rounds of comments (*Decisions*). The pattern for the other four chapters is that file
 with `blueprint/AUTHORING.md` principles A to F, which hold the rule of each round. **The next
-commit is item 8** (the near-empty Lean files folded), then items 18 and 19, one commit each; then
+commit is item 18** (the renderer), then item 19, one commit each; then
 item 4 and the realizations chapter (item 5). On 2026-12-03 the PI adopted the coordinator's
 three proposals on how the four chapters are written and read (*Decisions*): a short stop after
 the realizations chapter (item 21), the three long chapters in several commits each
@@ -14,9 +14,9 @@ the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is an agent's: item 8** (*Hand-off*). The exemplar is
+**The next concrete step is an agent's: item 18** (*Hand-off*). The exemplar is
 signed off (item 2; *Decisions*), so nothing waits on the PI before item 21. Items
-8, 18 and 19 come first, one commit each, then item 4, the realizations chapter (item 5), its
+18 and 19 come first, one commit each, then item 4, the realizations chapter (item 5), its
 reads (item 11) and the PI's short stop (item 21), and then the three long chapters.
 
 **The exemplar as signed off** has six rounds in it, each with its rule (*Decisions*;
@@ -142,14 +142,10 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `ȳ ∧ ū = 0`); the third condition in the proof of `thm:pencil-d-open-ear-four` asks that
   `y_1`, `y_3` be independent, which the Lean's condition does not, and no later step of that
   proof uses it.
-- [ ] **8. The near-empty Lean files folded** (agreed at the open; the PI, 2026-12-02, of doing
-  it beside the read: *Decisions*): `MainComponent/Chain.lean`
-  (`Graph.closedNbhd_cycle_subset`) and `MainComponent/Short.lean` (`induce_splitOff_ear`) into
-  the file of each declaration's caller, the imports following; and, since the fifth round,
-  `Pencil/Arms.lean`, left with `exists_contragredient_linearEquiv` alone (callers in
-  `Grade/Arms.lean` and `Grade/LiftCutEdge.lean`; `Pencil/Motive.lean` imports the file).
-  `MainComponent/Lines.lean` keeps its contents; its name is decision 7's. One commit, with a
-  full build and lint. It does not wait on the sign-off.
+- [x] **8. The near-empty Lean files folded.** `Graph.closedNbhd_cycle_subset` into
+  `Grade/Chain.lean`, `induce_splitOff_ear` into `MainComponent/Ear.lean` (a new section),
+  `exists_contragredient_linearEquiv` into `Grade/Arms.lean`; each moved unchanged, the three files
+  deleted, imports and live pointers re-aimed; `Motive.lean` now imports what `Arms` gave it.
 - [ ] **9. Nondegenerate realizations** (`pencil-nondegenerate.tex`; section 7 and section 8's
   lifts), in several commits (*Architectural choices*). The old three files are empty after its
   last commit and are deleted there, with their `main.tex` lines.
@@ -251,8 +247,8 @@ No blocker. The first stop is passed. Put to the PI on 2026-12-02 and not answer
 
 ## Hand-off / next phase
 
-**The next commit is item 8** (three files folded; one commit, full build and lint). S18 and S19
-landed (item 3). Then item 18 (the renderer) and item 19 (a witness first), one commit each. Then item 4 (the moves of decision
+**The next commit is item 18** (the renderer). Items 3 and 8 landed. Then item 19 (a witness
+first), one commit each. Then item 4 (the moves of decision
 4), and the realizations chapter (item 5), which takes the three nodes item 1 left for it:
 `def:pencil-rank-hypothesis`, now at the end of `sec:pencil-realization`;
 `lem:pencil-d-two-pencil-extension`, now at the end of `sec:pencil-d-realization`; and the

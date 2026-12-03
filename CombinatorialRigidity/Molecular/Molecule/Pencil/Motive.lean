@@ -7,7 +7,9 @@ module
 
 public import CombinatorialRigidity.Mathlib.Combinatorics.Graph.Delete
 public import CombinatorialRigidity.Molecular.MeetHyperplanes
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Arms
+public import CombinatorialRigidity.Mathlib.Algebra.Module.Submodule.Union
+public import CombinatorialRigidity.Molecular.GenericLift.HingeGeneric
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Statement
 
 /-!
 # Nondegenerate pencil realizations and the conditioned pair

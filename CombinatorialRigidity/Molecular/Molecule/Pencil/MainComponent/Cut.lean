@@ -107,7 +107,8 @@ any
   `pathEdge_injective` (a path of distinct bodies has distinct edges),
   `injective_of_isLink_pathVertex_two` (the two interior bodies of a path in a loopless graph are
   distinct) and the other lemmas on `pathVertex`, they serve the ear and cycle steps
-  (`MainComponent/Ear.lean`, `Chain.lean`, `Short.lean`, `Orbit.lean`) and the structural coverage.
+  (`MainComponent/Ear.lean`, `MainComponent/Orbit.lean`, `Grade/Chain.lean`) and the structural
+  coverage.
 -/
 
 @[expose] public section

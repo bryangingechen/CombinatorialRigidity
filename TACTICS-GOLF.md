@@ -1566,7 +1566,7 @@ contragredient of `g` (the `h` with `g x ⬝ᵥ h y = x ⬝ᵥ y`, packaged as a
 `Matrix.toLinearEquiv' ((toMatrix' g)⁻¹ᵀ)`; get its `Invertible` instance via
 `Matrix.invertibleOfIsUnitDet` + the field fact `isUnit_iff_ne_zero` (no `IsUnit.ring_inverse`
 lemma). All from `exists_reposition_planes` (`Pencil/Grade/TwoPencil.lean`) and
-`exists_contragredient_linearEquiv` (`Pencil/Arms.lean`); first met in Phase 39 W3-L4, in a
+`exists_contragredient_linearEquiv` (`Pencil/Grade/Arms.lean`); first met in Phase 39 W3-L4, in a
 `K⁴` form of the first that Phase 45d deleted with its node's second statement.
 
 ## 24. Need a conjunction hypothesis both destructured *and* passed whole to a sibling lemma — use `.1`/`.2.1`/… projections, not `obtain`

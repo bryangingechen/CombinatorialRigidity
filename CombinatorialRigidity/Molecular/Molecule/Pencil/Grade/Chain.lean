@@ -8,7 +8,7 @@ module
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Polygon
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Cut
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.JoinIndependence
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Chain
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Ear
 public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
 /-!
@@ -41,6 +41,8 @@ isomorphism from the joins to the hinges.
 * `Graph.HasLiftedRank.of_cycle`, `Graph.HasLiftedRank.of_openEar`: `thm:pencil-lifted-cycle` and
   `thm:pencil-lifted-open-ear`, the cycle and the long open ear at `d = 3`, derived from the two
   above at one height (the last section).
+* `Graph.closedNbhd_cycle_subset`: the closed neighbourhoods of the ends of the edge `ab` of a
+  cycle have at most three members.
 * `card_le_finrank_of_linearIndependent_normalsJoin`, `three_le_screwDim_succ`: the helpers
   (`pencilConfigPointGrade_ofPoints` is in `Grade/Carrier.lean`).
 -/
@@ -85,6 +87,62 @@ theorem card_le_finrank_of_linearIndependent_normalsJoin {α β : Type*} {G : Gr
 /-! ## A cycle, in every dimension (`thm:pencil-d-cycle`) -/
 
 variable {α β : Type*}
+
+/-- **The closed neighbourhoods of the ends of the edge `ab` of a cycle** (a step of
+`thm:pencil-d-cycle`, `sec:main-component-chain`): on the cycle `a − x 0 − ⋯ − x (k − 1) − b − a`,
+`k ≥ 1`, the closed neighbourhood of `a` lies in `{a, b, x 0}`, and that of `b` in
+`{b, a, x (k − 1)}`. The cycle is given as an edge `f` from `a` to `b` and the path
+`a − x 0 − ⋯ − x (k − 1) − b`, an open ear on `{a, b}` as in `MainComponent/Ear.lean`: its interior
+bodies `x : Fin k → α`, the sequence `pathVertex a x b` of its bodies, and its `k + 1` edges `e i`,
+linking consecutive members (`hpath`). -/
+theorem _root_.Graph.closedNbhd_cycle_subset {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α}
+    {e : Fin (k + 1) → β} {f : β} (hk : 1 ≤ k) (hinj : Function.Injective x)
+    (hxa : ∀ i, x i ≠ a) (hxb : ∀ i, x i ≠ b) (hab : a ≠ b) (hf : G.IsLink f a b)
+    (hpath : ∀ i : Fin (k + 1),
+      G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
+    (honly : ∀ g u w, G.IsLink g u w → (∀ i, g ≠ e i) → g = f) :
+    G.closedNbhd a ⊆ {a, b, x ⟨0, (by omega)⟩} ∧
+      G.closedNbhd b ⊆ {b, a, x ⟨k - 1, (by omega)⟩} := by
+  have hpv := pathVertex_injective hinj hxa hxb hab
+  constructor
+  · rintro w (rfl | ⟨g, hg⟩)
+    · exact Or.inl rfl
+    by_cases hge : ∃ i, g = e i
+    · obtain ⟨i, rfl⟩ := hge
+      rcases hg.eq_and_eq_or_eq_and_eq (hpath i) with ⟨h1, h2⟩ | ⟨h1, h2⟩
+      · have : i.castSucc = 0 := hpv (by rw [← h1, pathVertex_zero])
+        have hi : i = 0 := Fin.castSucc_eq_zero_iff.mp this
+        subst hi
+        right; right
+        rw [h2]
+        exact pathVertex_eq_of_val_eq_succ a x b (by simp)
+      · have : i.succ = 0 := hpv (by rw [← h1, pathVertex_zero])
+        exact absurd this (Fin.succ_ne_zero i)
+    · have hgf := honly g _ _ hg (fun i h => hge ⟨i, h⟩)
+      subst hgf
+      rcases hg.eq_and_eq_or_eq_and_eq hf with ⟨-, h2⟩ | ⟨h1, -⟩
+      · exact Or.inr (Or.inl h2)
+      · exact absurd h1 hab
+  · rintro w (rfl | ⟨g, hg⟩)
+    · exact Or.inl rfl
+    by_cases hge : ∃ i, g = e i
+    · obtain ⟨i, rfl⟩ := hge
+      rcases hg.eq_and_eq_or_eq_and_eq (hpath i) with ⟨h1, h2⟩ | ⟨h1, h2⟩
+      · have : i.castSucc = Fin.last (k + 1) := hpv (by rw [← h1, pathVertex_last])
+        exact absurd (congrArg Fin.val this) (by simp; omega)
+      · have : i.succ = Fin.last (k + 1) := hpv (by rw [← h1, pathVertex_last])
+        have hi : i.val = k := by
+          have := congrArg Fin.val this
+          simp only [Fin.val_succ, Fin.val_last] at this
+          omega
+        right; right
+        rw [h2]
+        exact pathVertex_eq_of_val_eq_succ a x b (by simp; omega)
+    · have hgf := honly g _ _ hg (fun i h => hge ⟨i, h⟩)
+      subst hgf
+      rcases hg.eq_and_eq_or_eq_and_eq hf with ⟨h1, -⟩ | ⟨-, h2⟩
+      · exact absurd h1.symm hab
+      · exact Or.inr (Or.inl h2)
 
 /-- **A cycle attains once `min (k + 2) D` of its edges have independent joins at some picture and
 heights** (`thm:pencil-d-cycle`, the picture, the heights and the count): the cycle is the edge `f`

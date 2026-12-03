@@ -4533,7 +4533,7 @@ before `Set` did (FRICTION [idiom] *Two small elaboration traps re-proving the 2
    `partitionDef_add_one_le_of_eq` (`MainComponent/GenericBase.lean`), or `(s := …)` by name. If
    `linter.unusedVariables` then flags the point binder, write it `_`.
 3. **An ascribed binder**: `fun g' (hg' : g' ∈ G.crossingEdges id) => hg'.1` in
-   `Graph.HasLiftedRank.of_cycle_of_certificate` (`MainComponent/Chain.lean`), the same with `f` in
+   `Graph.HasLiftedRankGrade.of_cycle_of_certificate` (`Grade/Chain.lean`), the same with `f` in
    `Connected.numParts_le_ncard_crossingEdges_add_one` (`Molecular/Deficiency/Corank.lean`), and
    `fun (h : w ∈ N(G, y) \ {v}) => hnadj h.1` with its `u` twin in `Graph.SimpleConnectedTwoLeDegree.splitOff`
    (`MainComponent/CoverageCut.lean`).

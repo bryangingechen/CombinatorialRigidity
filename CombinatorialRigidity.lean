@@ -91,7 +91,6 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Conf
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Cut
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Ear
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.EarGen
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Chain
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.ContractCurve
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Contract
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.ContractAdditive
@@ -107,7 +106,6 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Good
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Lines
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Orbit
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Parameters
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Short
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.SparseCount
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Statements
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Reseed
