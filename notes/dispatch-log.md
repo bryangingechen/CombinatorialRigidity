@@ -368,6 +368,20 @@ green. Its remark shortened a route line into a witness that is none (`K_4`, whe
 bodies give `-3` and do not attain `def_2 = 0`) and dropped the item's tie to molecular
 frameworks; the full read of the prose caught both, and the coordinator's follow-up restored them.
 
+**RESTRUCTURE (Phase 45d) row, 2026-12-03.** (1) S18 (`d839635b`, Sonnet) built its four modules
+and skipped the full build and `lake lint`, "since no statement changed", and said so; the
+coordinator's re-run was green. The session's first prompt had not listed the gates by name
+(MERGE's (4) again); the later ones did, and each ran them all.
+(2) Item 18 (`68df1962`, Sonnet, every gate green): the template set a labelled item's label in an
+inline box before the item's block paragraph, so the label takes a line of its own. No gate reads
+layout, and no browser renders on the agents' machine (headless Chromium crashes, Quick Look is
+blocked); the coordinator's read of the generated HTML against the theme's CSS caught it. The
+corrective (`cd31697e`) was a continuation of the same Sonnet agent with the three rules pinned,
+not one rung up: no rung can render here. The layout is still unseen, and the note's *Blockers*
+asks the PI's eye. The same return quoted the wrong list as evidence (a definition's (i) to (iii)
+for the theorem's (a) to (c)); the coordinator's rebuild read the right one. A quote offered as
+evidence is checked against the source lines it names.
+
 ## Findings
 
 (Distill recurring lessons here — one entry per lesson, rows cite it.

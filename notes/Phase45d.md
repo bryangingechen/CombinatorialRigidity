@@ -233,13 +233,14 @@ One commit each unless the item says otherwise. Sections are named by their labe
 
 ## Blockers / open questions
 
-No blocker. The first stop is passed. Put to the PI on 2026-12-02 and not answered:
+No blocker. The first stop is passed. Open, for the PI:
 
 - **The labelled lists' layout on the web has not been seen by anyone** (no browser renders on
   the agents' machine; item 18's CSS is by the rules). The PI's eye at the next stop (item 21), on
   `thm:pencil-realization-theorem`.
 
-- **Three points the sign-off did not speak to.** The coordinator reads them as settled as the
+- **Three points the sign-off did not speak to** (put on 2026-12-02, not answered). The
+  coordinator reads them as settled as the
   text has them; that reading is the coordinator's, not the PI's words. The exemplar's length,
   its one-paragraph "At `d = 3`" closings, and "in every dimension" in the theorem's title.
   The line of *Objects do not act* as principle A draws it (a map takes, an edge joins its
