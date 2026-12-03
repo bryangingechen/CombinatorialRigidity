@@ -110,6 +110,31 @@ moment you resolve the entry) is what makes the sweep a pure
 to be re-derived by re-reading entries later.
 
 ## Open
+### [mirror-candidate] The rank after two bodies are identified sits with its one caller
+- **Where it bit:** Phase 45d item 17, `Molecule/Pencil/Grade/Arms.lean`
+  (`BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify`).
+- **Friction:** the lemma is about any two body-hinge frameworks `F`, `Fc` on the same bodies: if
+  the motions of `F` are those of `Fc` with `S b = S a`, and `b` is free in `Fc`, the rows of `F`
+  have rank `screwDim k` more. Its proof needs
+  `finrank_span_rigidityRows_add_finrank_infinitesimalMotions`, so its home is beside that lemma,
+  in `AlgebraicInduction/GenericityDevice.lean`.
+- **Proposed fix:** move it there, signature unchanged. Not done now: one call site, and a new
+  declaration in that file rebuilds every importer from Case I on. Lift it when that file is next
+  edited, or at a second caller.
+- **Status:** mirror-candidate.
+
+### [idiom] `LinearMap.proj b - LinearMap.proj a` does not elaborate without its family
+- **Where it bit:** Phase 45d item 17, the lemma of the entry above and its caller.
+- **Friction:** `(LinearMap.proj b - LinearMap.proj a).comp p.subtype` failed with "typeclass
+  instance problem is stuck … `(i : α) → Module ?R (?φ i)`", and a type ascription on the
+  difference did not reach the `.comp`. A hypothesis stated with `Function.update` would have put
+  `DecidableEq α` in the statement. In `Grade/Reduction.lean`, `by rw [hcard]` did not find
+  `V(G[{a, b}]).ncard` in `2 ≤ V(G[V(G[{a, b}])]).ncard`, the form the lemma's `H` took.
+- **Fix:** `LinearMap.proj (R := K) (φ := fun _ : α => M) b` at both; the hypothesis stated as
+  "`T` agrees with `S` off `b`", `Function.update` only inside the proof, under `classical`;
+  `hcard.ge`, which closes the goal up to definitional unfolding.
+- **Status:** idiom (one editor cycle each; no new pattern).
+
 ### [open] [process] "Is the pin used?" was answered by the statement that existed to hold the pin
 
 Phase 45d item 2. On 2026-11-24 the PI asked of `exists_reposition_cross_incidences`: "Is the pin

@@ -102,7 +102,9 @@ conjunction over loopless multigraphs: on at most two bodies by
 `hasGradedPencilRealization_of_ncard_le_two` and its distinct form; at a cut by
 `hasGradedPencilRealization_of_cutEdges` and its distinct form, at the cut that
 `¬ TwoEdgeConnected` gives, whose sides are loopless, and simple when `G` is; at parallel edges by
-`hasGradedPencilRealization_of_not_simple`; and at a simple two-edge-connected `G` by the distinct
+`hasGradedPencilRealization_of_parallel`, at two of them, which a loopless `G` that is not simple
+has, and at the contraction of their two ends, which is loopless
+(`Graph.Loopless.rigidContract_induce`); and at a simple two-edge-connected `G` by the distinct
 statement (`Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected`), with no induction
 hypothesis. For the set `L` of loops of `G`, `G ＼ L` is loopless with the bodies of `G`, and
 `hasGradedPencilRealization_of_forall_isLoopAt` gives `G` the realization of `G ＼ L` with its
@@ -138,10 +140,28 @@ theorem _root_.Graph.graded_pencil_realization_theorem [Infinite K] [Finite α] 
       hasGradedDistinctPencilRealization_of_cutEdges hssub hne₁ hcut'
         (hd₁ (hS.mono (Graph.induce_le hssub.subset)))
         (hd₂ (hS.mono (Graph.induce_le Set.sdiff_subset)))⟩
-  · -- parallel edges
+  · -- parallel edges: two of them, as `G` has no loop, and the contraction of their two ends
     intro G hloop hV _ hS IH
-    exact ⟨hasGradedPencilRealization_of_not_simple G hloop hV hS
-      fun G' h0 h1 h2 => (IH G' h0 h1 h2).1, fun h => absurd h hS⟩
+    obtain ⟨e, f, a, b, hle, hlf, hef⟩ : ∃ e f : β, ∃ a b : α,
+        G.IsLink e a b ∧ G.IsLink f a b ∧ e ≠ f := by
+      have hS' := hS
+      simp only [Graph.simple_iff, not_and_or] at hS'
+      rcases hS' with hloopFalse | hnotAll
+      · exact absurd hloop hloopFalse
+      · push Not at hnotAll
+        obtain ⟨e, f, x, y, hlex, hlfy, hef⟩ := hnotAll
+        exact ⟨e, f, x, y, hlex, hlfy, hef⟩
+    have hab : a ≠ b := hle.ne
+    have ha : a ∈ V(G.induce {a, b}) := Set.mem_insert a _
+    have hsub : V(G.induce {a, b}) ⊆ V(G) :=
+      Set.insert_subset_iff.mpr ⟨hle.left_mem, Set.singleton_subset_iff.mpr hle.right_mem⟩
+    have hcard : V(G.induce {a, b}).ncard = 2 := Set.ncard_pair hab
+    have hKne : V(G.rigidContract (G.induce {a, b}) a).Nonempty := by
+      apply (Set.ncard_pos (Set.toFinite _)).mp
+      rw [Graph.rigidContract_vertexSet_ncard ha hsub, hcard]; omega
+    exact ⟨hasGradedPencilRealization_of_parallel hle hlf hef hab hV
+      (IH _ (hloop.rigidContract_induce ha) hKne
+        (Graph.rigidContract_vertexSet_ncard_lt hsub hcard.ge)).1, fun h => absurd h hS⟩
   · -- simple and two-edge-connected: an adjacent-distinct realization, with no induction hypothesis
     intro G hS hV htec
     have hd := Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected (K := K) hS hV htec hm

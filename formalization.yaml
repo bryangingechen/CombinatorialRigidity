@@ -973,7 +973,7 @@ alignment:
         least one body (pencilClaims_of_nonempty). Since phase 43 the route is the case d = 3 of the
         theorem in every dimension (the entry below), through the four d = 3 bridges named there;
         its non-simple bare case is Katoh-Tanigawa Lemma 6.2's parallel-edge contraction, without
-        minimality (CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_not_simple).
+        minimality (CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_parallel).
         Phase 40's induction on the main component at d = 3 (Graph.SimpleConnectedTwoLeDegree.hasLiftedRank) enters
         through the coverage in every dimension, which embeds dimension three.
 

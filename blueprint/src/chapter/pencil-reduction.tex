@@ -467,62 +467,57 @@ pencil realization of the same rank.
 \subsection{Step (4): parallel edges}
 
 Step~(4) takes two parallel edges $e$ and $f$, with ends $u$ and $w$,
-and contracts to the body $u$ the subgraph $G[\{u, w\}]$, which has
-every edge between $u$ and $w$. It uses the property at the contraction
-$G/\{u, w\}$, which is loopless and has one body fewer than $G$ and the
-same deficiency. In the realization of $G$, the body $w$ takes the
-normal and the subspace of $u$, and $e$ and the other edges between $u$
-and $w$ take two linearly independent hinges, so that $u$ and $w$ have
-the same screw in every motion.
+and contracts the two ends to one body: it deletes every edge with both
+ends in $\{u, w\}$ and identifies $w$ with $u$. The contraction
+$G/\{u, w\}$
+has one body fewer than $G$ and the same deficiency, and it is loopless
+when $G$ is, so the induction applies to it. In the realization of $G$,
+the body $w$ takes the normal and the subspace of $u$, and $e$ and the
+other edges between $u$ and $w$ take two linearly independent hinges, so
+that $u$ and $w$ have the same screw in every motion. The lemma assumes
+a realization of the contraction, and nothing of $G$ but the two edges.
 
 \begin{lemma}[Parallel edges; cf.\ KT Lemma~6.2]
   \label{lem:pencil-d-nonsimple-case}
-  \lean{CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_not_simple}
+  \lean{CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_parallel}
   \leanok
-  \uses{def:pencil-d-rank-hypothesis}
-  Let $d \ge 3$, and let $G$ be a loopless multigraph on at least three
-  bodies that is not simple. If every loopless multigraph with at least
-  one body and fewer bodies than $G$ has a pencil realization at the
-  deficiency rank in dimension $d$ (\cref{def:pencil-d-rank-hypothesis}),
-  then so does $G$.
+  \uses{def:pencil-d-rank-hypothesis, def:rigid-contraction}
+  Let $d \ge 3$, and let $G$ be a multigraph on at least three bodies in
+  which at least two edges join two bodies $u \neq w$. Let $G/\{u, w\}$
+  be the contraction of the subgraph $G[\{u, w\}]$ to $u$
+  (\cref{def:rigid-contraction}). If $G/\{u, w\}$ has a pencil
+  realization at the deficiency rank in dimension $d$
+  (\cref{def:pencil-d-rank-hypothesis}), then so does $G$.
 \end{lemma}
 \begin{proof}
   \leanok
   \uses{def:D-deficiency, def:rigid-subgraph, def:rigid-contraction,
         lem:pencil-contraction-deficiency, lem:reduction-measure,
-        lem:pencil-d-two-pencil-extension, lem:theorem-55-base,
+        lem:pencil-d-two-pencil-extension, lem:rank-parallel-full,
         def:rigidity-matrix, def:hinge-constraint,
-        lem:rigidityRows-splice-rank-add,
-        lem:extProj-preserves-rank-of-inter,
-        lem:case-II-placement-old-rows-extract,
-        lem:relative-deficiency-rank-bound, lem:isInfRigidOn-of-relative-count, lem:two-vertex-zero-dof}
-  We follow the proof of KT Lemma~6.2~\cite[p.~673]{katohTanigawa2011},
-  as in \cref{lem:case-I-realization-nonsimple}, for pencil realizations
-  and without minimality. Let
-  $D = \binom{d+1}{2}$. As $G$ is loopless and not simple, two edges $e$
-  and $f$ join two bodies $u$ and $w$. Other edges may join $u$ and $w$
-  too, and the contraction below takes them all, so that it has no
-  loop.
+        lem:two-vertex-zero-dof}
+  The construction is that of KT
+  Lemma~6.2~\cite[p.~673]{katohTanigawa2011}, here for pencil
+  realizations and without minimality
+  (\cref{lem:case-I-realization-nonsimple} is their case). Let
+  $D = \binom{d+1}{2}$, and let $e$ and $f$ be two edges that join $u$
+  and $w$.
 
-  \emph{The contraction.} Let $H = G[\{u, w\}]$, the subgraph on
-  $\{u, w\}$ with the $m \ge 2$ edges joining $u$ and $w$, among them
-  $e$ and $f$. Its partition into singletons has value
+  \emph{The contraction.} Let $H = G[\{u, w\}]$, the subgraph induced
+  on $\{u, w\}$. Its edges are the $m \ge 2$ edges joining $u$ and $w$,
+  among them $e$ and $f$, and the loops of $G$ at $u$ and at $w$, if
+  there are any. Its partition into singletons has value
   $D - m(D - 1) < 0$, so $\operatorname{def}_d(H) = 0$
   (\cref{def:D-deficiency}), as in base case~(1)
-  (\cref{lem:pencil-d-base-case}, whose formalization note gives the
-  formalization's reading). So $H$ is a rigid subgraph
+  (\cref{lem:pencil-d-base-case}). So $H$ is a rigid subgraph
   (\cref{def:rigid-subgraph}), proper as $G$ has at least three bodies.
-  Let $G/\{u, w\}$ be the contraction of $H$ to $u$
-  (\cref{def:rigid-contraction}). Its edges are those of $G$ that do not
-  join $u$ and $w$, with the end $w$ replaced by $u$. It is loopless:
-  each of its edges has an end outside $\{u, w\}$, which the contraction
-  keeps, and its other end is either kept, and distinct from the first
-  as $G$ is loopless, or replaced by $u$. It has $|V(G)| - 1$ bodies
+  The edges of $G/\{u, w\}$ are those of $G$ that are not in $H$, with
+  the end $w$ replaced by $u$. It has $|V(G)| - 1$ bodies
   (\cref{lem:reduction-measure}), and
   $\operatorname{def}_d(G/\{u, w\}) = \operatorname{def}_d(G)$
-  (\cref{lem:pencil-contraction-deficiency}). By hypothesis
-  $G/\{u, w\}$ has a pencil realization at the deficiency rank in
-  dimension $d$, with normals $b'$ and subspaces $\Pi'$.
+  (\cref{lem:pencil-contraction-deficiency}). Take a pencil realization
+  of $G/\{u, w\}$ at the deficiency rank in dimension $d$, with normals
+  $b'$ and subspaces $\Pi'$.
 
   \emph{The realization.} Give every body $x \neq w$ of $G$ the normal
   $b'_x$ and the subspace $\Pi'_x$, and give $w$ the normal $b'_u$ and
@@ -538,48 +533,36 @@ the same screw in every motion.
   its two ends and contains the flats $\Pi'^{\perp}$ of both, and this
   is a pencil realization of $G$ in dimension $d$.
 
-  \emph{The rank.} Let $U$ be the set of bodies, so that $w \in U$ lies
-  on no edge of $G/\{u, w\}$, and take the screw assignments on $U$. Let
-  $F$ be the realization of $G$ just built, $F_H$ the framework on $H$
-  with the hinges of $F$, and $F_c$ the realization of $G/\{u, w\}$. Let $\pi$ delete
-  the columns of $u$ and $w$ from a linear form $\varphi$ on screw
-  assignments: $\pi(\varphi)$ is $S \mapsto \varphi(S')$, where $S'$
-  agrees with $S$ off $\{u, w\}$ and vanishes on it. The three
-  hypotheses of \cref{lem:rigidityRows-splice-rank-add} hold for $F$,
-  $F_H$, $F_c$ and $\pi$.
-  \begin{itemize}
-    \item The rows of $F_H$ are the rows of the edges of $H$ in $F$.
-      Each reads only the screws at $u$ and $w$, so $\pi$ maps it to
-      $0$.
-    \item An edge of $G/\{u, w\}$ is an edge of $G$ not in $H$, with the
-      same hinge, and its ends $x', y'$ in $G/\{u, w\}$ are its ends
-      $x, y$ in $G$ with $w$ replaced by $u$. For each of its rows
-      $S \mapsto r \cdot (S(x') - S(y'))$ in $F_c$, the form
-      $S \mapsto r \cdot (S(x) - S(y))$ is a row of $F$. The two differ
-      only in the columns of $u$ and $w$, so $\pi$ maps them to the same
-      form. Hence $\pi$ maps the row space of $F_c$ into the image of
-      that of $F$.
-    \item The bodies of $G/\{u, w\}$ meet $\{u, w\}$ only in $u$, so
-      $\pi$ is injective on the row space of $F_c$
-      (\cref{lem:extProj-preserves-rank-of-inter}).
-  \end{itemize}
-  The rows of $F_H$ have rank $D$, as in base case~(1). Every motion of
-  $F_H$ has $S(u) = S(w)$, as the hinges of $e$ and $f$ are linearly
-  independent (\cref{lem:theorem-55-base}). So its motions are constant
-  on $V(H) = \{u, w\}$, and its rows have rank $D(|V(H)| - 1) = D$
-  (\cref{lem:case-II-placement-old-rows-extract}). The rows of $F_c$
-  have rank
-  $D(|V(G/\{u, w\})| - 1) - \operatorname{def}_d(G/\{u, w\}) =
-  D(|V(G)| - 2) - \operatorname{def}_d(G)$. By the block-triangular
-  count of KT eqs.~(6.3)--(6.5)
-  (\cref{lem:rigidityRows-splice-rank-add}), the rank of $G$ is
-  therefore at least
+  \emph{The rank.} We compare the motions of the two realizations, as
+  screw assignments on $V(G)$. Let $Z$ be the space of motions of the
+  realization of $G$, and $Z'$ the space of the screw assignments on
+  $V(G)$ that satisfy the hinge constraints of the realization of
+  $G/\{u, w\}$ (\cref{def:hinge-constraint}). The body $w$ is on no
+  edge of $G/\{u, w\}$, so these constraints leave $S(w)$ free. The
+  ranks of the two realizations are $D|V(G)| - \dim Z$ and
+  $D|V(G)| - \dim Z'$ (\cref{def:rigidity-matrix}).
+
+  Every $S \in Z$ has $S(u) = S(w)$, as the hinges of $e$ and $f$ are
+  linearly independent (\cref{lem:rank-parallel-full}). Now let $S$ be
+  any screw assignment with $S(u) = S(w)$. An edge of $H$ asks nothing
+  of $S$, as both of its ends are $u$ or $w$. An edge of $G$ not in $H$,
+  with ends $x$ and $y$, has the same hinge in $G/\{u, w\}$, and its
+  ends there are $x$ and $y$ with $w$ replaced by $u$, where $S$ takes
+  the same values. So $S$ lies in $Z$ exactly when it lies in $Z'$, and
+  \[
+    Z \;=\; \{\, S \in Z' : S(w) = S(u) \,\}.
+  \]
+  The map $S \mapsto S(w) - S(u)$ takes $Z'$ onto the space of screws,
+  of dimension $D$, since $S(w)$ is free in $Z'$, and its kernel is $Z$.
+  So $\dim Z = \dim Z' - D$, and the rank of $G$ is that of
+  $G/\{u, w\}$ plus $D$:
   \[
     D + D\bigl(|V(G)| - 2\bigr) - \operatorname{def}_d(G) \;=\;
     D\bigl(|V(G)| - 1\bigr) - \operatorname{def}_d(G),
   \]
-  the deficiency rank of $G$. It is at most the deficiency rank
-  (\cref{lem:relative-deficiency-rank-bound}), as every hinge is nonzero.
+  the deficiency rank of $G$. Katoh and Tanigawa read the same count off
+  the block-triangular shape of the rigidity matrix (KT
+  eqs.~(6.3)--(6.5)).
 
   At $d = 3$, where $\Pi'_u = p^{\perp}$ for the point $p$ of the
   contracted body, $e$ gets one line through $p$ in its panel and the
@@ -680,9 +663,14 @@ then to add the loops (\cref{lem:pencil-d-loop-case}).
   \emph{Step~(4): parallel edges.} Let $G$ be two-edge-connected and not
   simple, with at least three bodies, and suppose that every loopless
   multigraph with at least one body and fewer bodies than $G$ has
-  $\mathcal P$. Then \cref{lem:pencil-d-nonsimple-case} gives a
-  realization at the deficiency rank. As $G$ is not simple, this is
-  $\mathcal P$.
+  $\mathcal P$. As $G$ is loopless and not simple, at least two edges
+  join two bodies $u \neq w$. The contraction $G/\{u, w\}$ has one body
+  fewer than $G$. It is loopless: an edge of $G$ that does not join $u$
+  and $w$ has an end $x$ outside $\{u, w\}$, which the contraction
+  keeps, and its other end is distinct from $x$ in $G$ and stays so, as
+  it is kept or replaced by $u$. So $G/\{u, w\}$ has $\mathcal P$, and
+  \cref{lem:pencil-d-nonsimple-case} gives $G$ a realization at the
+  deficiency rank. As $G$ is not simple, this is $\mathcal P$.
 
   \emph{The loops.} Now let $G$ be any multigraph with at least one
   body, and $L$ its set of loops. Then $G - L$ is loopless, with the

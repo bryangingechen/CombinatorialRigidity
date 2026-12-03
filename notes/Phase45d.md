@@ -1,25 +1,31 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 14, 15 and 16 of 19 landed. Item 2, the first stop with the PI, is under
-way: the PI reads the reduction chapter, `pencil-reduction.tex`, as the exemplar, and five rounds
-of comments are applied. The fifth, 2026-12-02, dropped the second statement of the lemma on
-moving one side of a cut edge, with the two Lean declarations it pinned; rewrote the paragraph on
-why two-edge-connected, with a checked example; and fixed seven small things. At it the PI also
-approved S18 and S19, a renderer fix for lettered lists, cold reads of whole chapters, and two
-changes to the parallel-edges step, which are the new item 17. **The next step is item 17**, one
-commit, Lean and blueprint: the lemma assumes only the contraction, and its rank is proved by
-motions. Then the PI signs off the exemplar: the fifth round's edits and item 17's are new prose
-the PI has not read, with the prose of items 14 to 16. Plan and the PI's words:
-`notes/Phase45-design.md` §1, §9.
+(PENCIL-READ). Items 1, 14, 15, 16 and 17 of 19 landed. Item 2, the first stop with the PI, is
+under way: the PI reads the reduction chapter, `pencil-reduction.tex`, as the exemplar, and five
+rounds of comments are applied. The fifth, 2026-12-02, dropped the second statement of the lemma
+on moving one side of a cut edge, with the two Lean declarations it pinned; rewrote the paragraph
+on why two-edge-connected, with a checked example; and fixed seven small things. At it the PI
+also approved S18 and S19, a renderer fix for lettered lists, cold reads of whole chapters, and
+the change to the parallel-edges step that item 17 made the same day: its lemma assumes only the
+contraction, and its rank is proved by motions, in the Lean as in the text. **The next step is
+the PI's: the sign-off of the exemplar**, whose prose of the fifth round and of item 17 the PI
+has not read. Beside it, not waiting on it, an agent takes items 3, 8, 18 and 19, one commit
+each, S18 first. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is item 17** (the parallel-edges step: its lemma assumes only the
-contraction, its rank is proved by motions; Lean and blueprint, one commit; *Lemma checklist*).
-The PI left its timing to the coordinator, who puts it before the sign-off so that the PI reads
-step (4) once (*Decisions*). After it the PI signs off the exemplar (*Blockers*). Items 3, 8, 18
-and 19 do not wait on the sign-off; item 4 and the chapters (items 5 to 9) do.
+**The next concrete step is the PI's: the sign-off of the exemplar** (*Blockers*), the chapter
+read as the pattern for the other four. Items 3 (S18, S19), 8, 18 and 19 do not wait on it: an
+agent takes them beside the read, one commit each, in that order (*Hand-off*). Item 4 and the
+chapters (items 5 to 9) wait on the sign-off.
+
+**Item 17 is landed** (2026-12-02, one commit). `lem:pencil-d-nonsimple-case` assumes two edges
+between `u ≠ w` and a realization of the contraction `G/{u, w}`, and its rank is an equality, by
+motions. The Lean is `hasGradedPencilRealization_of_parallel` with
+`BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify` (*Lemma checklist*). The
+theorem's proof finds the two edges and says why the contraction is loopless. The PI left the
+timing to the coordinator, who took it before the sign-off so that the PI reads step (4) once.
 
 **The fifth round, 2026-12-02: applied.** The coordinator read the exemplar whole against the
 PI's four rounds and put eleven points; the PI answered each (*Decisions*). In
@@ -46,10 +52,11 @@ PI's four rounds and put eleven points; the PI answered each (*Decisions*). In
 
 **Prose the PI has not read**, for the sign-off and the second stop:
 
-- of the exemplar: the fifth round's edits above; item 16's (the opening's count,
-  `thm:pencil-reduction` and its proof, the table and the paragraph after, the parallel step,
-  "The loops", the theorem's proof), which the coordinator read on 2026-12-02 and would pass but
-  for step (4), item 17's; the recast "mutually incident" sentences;
+- of the exemplar: the fifth round's edits above; step (4) as item 17 left it (its opening, its
+  lemma and proof, and step (4) of the theorem's proof); item 16's other prose (the opening's
+  count, `thm:pencil-reduction` and its proof, the table and the paragraph after, "The loops",
+  the rest of the theorem's proof), which the coordinator read on 2026-12-02 and would pass; the
+  recast "mutually incident" sentences;
 - of `pencil-theorem.tex`: "Mutually incident bodies" and its lemma, the reduction's proof with
   its case "The loops", the figure's caption, the dimension-`d` paragraph, "Where the cases of
   the reduction are proved", "What is new" (read by the coordinator the same day, who would pass
@@ -118,7 +125,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
 - [ ] **2. The first stop with the PI.** The reduction chapter read as the exemplar. *Under way*
   since 2026-11-20, five rounds applied (*Decisions*): the induction restated, base cases first;
   one subsection to a case; "mutually incident"; the base case's formalization note as prose;
-  and the fifth, 2026-12-02 (*Current state*). *Left*: item 17, then the PI's sign-off of the
+  and the fifth, 2026-12-02, with item 17 (*Current state*). *Left*: the PI's sign-off of the
   chapter as the pattern, with the new prose listed under *Current state*.
 - [ ] **3. S18 and S19** (design doc §6), **approved by the PI 2026-12-02** (*Decisions*). Lean,
   one commit each. S19's change is unchecked: a compiled witness first. Neither waits on the
@@ -209,22 +216,16 @@ One commit each unless the item says otherwise. Sections are named by their labe
   (`hasGradedPencilRealization_of_forall_isLoopAt`, the pin of `lem:pencil-d-loop-case`). New:
   `Graph.isKDof_zero_of_vertexSet_eq_pair`, `Graph.Loopless.rigidContract_induce`. No main
   result's statement changed.
-- [ ] **17. The parallel-edges step: the contraction alone, and the rank by motions** (added at
-  the fifth round, 2026-12-02; S21 of design doc §6). One commit, Lean and blueprint, before the
-  PI signs off the exemplar. **Lean** (`Grade/Arms.lean`, `Grade/Reduction.lean`):
-  `hasGradedPencilRealization_of_not_simple` takes two edges `e ≠ f` joining `a ≠ b` and a
-  realization of `G.rigidContract (G.induce {a, b}) a`, in place of looplessness, `¬ G.Simple`
-  and the property at every smaller loopless multigraph; its one caller finds the pair and
-  applies the induction. The rank is an equality, by motions: a motion of the framework on `G`
-  has `S a = S b` (`eq_of_hingeConstraint_two_parallel`), such motions are those of the
-  contraction's framework with `S a = S b`, the body `b` is free in the latter, and
-  `finrank_span_rigidityRows_add_finrank_infinitesimalMotions` then gives `D` more rows. The
-  splice (`le_finrank_span_rigidityRows_of_splice`, whose other caller is
-  `AlgebraicInduction/Theorem55.lean`) and the upper bound leave this proof. *Read, not
-  compiled.* **Blueprint**: `lem:pencil-d-nonsimple-case` restated and its proof told by
-  motions, as `pencil-theorem.tex` tells it; the looplessness of the contraction moves to the
-  theorem's proof; the map called `π`, the chapter's letter for panels, goes; the overview's
-  sentence "At parallel edges … give the same count" follows.
+- [x] **17. The parallel-edges step: the contraction alone, and the rank by motions** (added at
+  the fifth round and landed 2026-12-02, one commit; S21 of design doc §6; *Decisions*).
+  `hasGradedPencilRealization_of_parallel` (`Grade/Arms.lean`; it was `…_of_not_simple`, with no
+  alias, and closed logs keep the old name) takes two edges `e₁ ≠ e₂` joining `a ≠ b` and a
+  realization of `G.rigidContract (G.induce {a, b}) a`; it asks neither looplessness nor
+  two-edge-connectedness. Its rank is an equality, by
+  `BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify` (new, in the same file; its
+  home is `notes/FRICTION.md`'s `mirror-candidate` entry). The caller in `Grade/Reduction.lean`
+  finds the two edges and applies the induction at the contraction. The node is restated and
+  its proof told by motions; the splice and the upper bound left the proof and its `\uses`.
 - [ ] **18. Lettered lists on the web** (the PI, 2026-12-02: "Yes, we should fix the renderer").
   plasTeX numbers a hand-labelled `enumerate` 1, 2, 3, so claims (a), (b), (c) of
   `thm:pencil-realization-theorem` show as 1 to 3 while the prose cites them by letter; 24 such
@@ -249,11 +250,12 @@ One commit each unless the item says otherwise. Sections are named by their labe
 
 No blocker. No pair of item 1 failed to be a case. Left for the PI at the first stop (item 2):
 
-- **The exemplar, signed off as the pattern**, once item 17 lands. The PI is reading its
-  paragraph on the change of reading (the opening's "One reading changes …": normals and
-  subspaces here, points and panels in the overview), which every later chapter inherits. The
-  coordinator's read, put to the PI on 2026-12-02 and not answered: its length is right; the
-  one-paragraph "At `d = 3`" closings stay; the theorem's title keeps "in every dimension".
+- **The exemplar, signed off as the pattern.** Item 17 is landed, so the chapter is ready for
+  it. The PI is reading its paragraph on the change of reading (the opening's "One reading
+  changes …": normals and subspaces here, points and panels in the overview), which every later
+  chapter inherits. The coordinator's read, put to the PI on 2026-12-02 and not answered: its
+  length is right; the one-paragraph "At `d = 3`" closings stay; the theorem's title keeps "in
+  every dimension".
 - **"Ear decomposition"** is in the exemplar once, in the paragraph on why two-edge-connected
   (the induction on lifted pictures "is not one along an ear decomposition"). Design doc §5.2
   keeps "ear" out of the text; the PI's question used the word. The PI's to say, with the
@@ -261,21 +263,18 @@ No blocker. No pair of item 1 failed to be a case. Left for the PI at the first 
 
 ## Hand-off / next phase
 
-**The next concrete step is item 17**, one commit: in `Grade/Arms.lean`,
-`hasGradedPencilRealization_of_not_simple` restated at two parallel edges and a realization of
-the contraction, its rank proved by motions; its caller in `Grade/Reduction.lean`; and
-`lem:pencil-d-nonsimple-case` with its proof in `pencil-reduction.tex` (*Lemma checklist*, item
-17, has the route, which is read and not compiled). Gates: a full `lake build` and `lake lint`,
-`blueprint/verify.sh`, `blueprint/lint.sh`, `scripts/blueprint-deps.py`,
-`scripts/check-docstring-labels.py`, `notes/check-phase-note.py`.
+**The next concrete step is the PI's: the sign-off of the exemplar** (*Blockers*). Each change
+the PI asks of it is applied before another chapter starts, in the same commit to
+`pencil-theorem.tex` where that chapter tells the same thing.
 
-Then the PI signs off the exemplar (*Blockers*), and each change the PI asks of it is applied
-before another chapter starts, in the same commit to `pencil-theorem.tex` where that chapter
-tells the same thing. Beside the PI's read, one commit each and in this order: item 3 (S18, then
-S19 after a compiled witness), item 8 (three files), item 18 (the renderer), item 19 (a witness
-first). After the sign-off: item 4 (the moves of decision 4), and the realizations chapter (item
-5), which takes the three nodes item 1 left for it: `def:pencil-rank-hypothesis`, now at the end
-of `sec:pencil-realization`; `lem:pencil-d-two-pencil-extension`, now at the end of
+**Beside the PI's read, an agent's next commit is S18** (item 3's first half): one lemma that
+gives the standing hypotheses from simplicity, two-edge-connectedness and three bodies, used at
+its four sites (design doc §6; the open entry of `notes/FRICTION.md` names the lemma; about five
+lines at each site, read and not compiled). Then S19 (a compiled witness first), item 8 (three
+files), item 18 (the renderer) and item 19 (a witness first), one commit each. After the
+sign-off: item 4 (the moves of decision 4), and the realizations chapter (item 5), which takes
+the three nodes item 1 left for it: `def:pencil-rank-hypothesis`, now at the end of
+`sec:pencil-realization`; `lem:pencil-d-two-pencil-extension`, now at the end of
 `sec:pencil-d-realization`; and the merge of `lem:two-pencil-extension-iff` into it.
 
 After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4; the queue).

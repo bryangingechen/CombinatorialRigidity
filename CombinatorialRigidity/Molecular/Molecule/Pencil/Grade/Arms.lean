@@ -20,14 +20,16 @@ hinge `C_B` of a two-dimensional subspace (`perpExtensor`, `Grade/TwoPencil.lean
 `v`, of a `B ⊆ Π_v` through `b_v`; on two bodies, two independent ones through one normal; at a
 cut edge, of the span of `b_u` and `g b_v` once the second side has been moved by the `g` of
 `exists_reposition_planes`. The case at parallel edges contracts the subgraph induced on the two
-ends of two of them, which leaves no loop, and splices the rows. The theorem is
-`Grade/Reduction.lean`. They serve
+ends of two of them, and reads the rank off the motions. The theorem is `Grade/Reduction.lean`.
+They serve
 every `d ≥ 3`, `d = 3` included (grade `2`, read through `hasGradedPencilRealization_two_iff` and
 `hasGradedDistinctPencilRealization_two_iff`, `lem:pencil-d-rank-agrees-three`).
 
 ## Main results
 
-* `hasGradedPencilRealization_of_not_simple`: `lem:pencil-d-nonsimple-case`.
+* `hasGradedPencilRealization_of_parallel`: `lem:pencil-d-nonsimple-case`, with
+  `BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify`, the rank after two bodies are
+  identified.
 * `hasGradedPencilRealization_of_forall_isLoopAt`: `lem:pencil-d-loop-case`.
 * `hasGradedPencilRealization_of_ncard_le_two`,
   `hasGradedDistinctPencilRealization_of_ncard_le_two`: `lem:pencil-d-base-case`, both forms.
@@ -545,45 +547,80 @@ theorem hasGradedDistinctPencilRealization_of_cutEdges [Finite α] [Finite β] {
     exists_hasPencilPlaneRealization_of_cutEdges hssub hne hcut h₁ hr₁ h₂ hr₂
   exact ⟨F, normal, plane, h, hd hd₁ hd₂, hr⟩
 
-/-! ## The nonsimple case -/
+/-! ## Parallel edges -/
 
-/-- **A multigraph with parallel edges, in every dimension** (`lem:pencil-d-nonsimple-case`; cf.
-Katoh and Tanigawa 2011, Lemma 6.2, p. 673): let `G` be a loopless multigraph on at least three
-bodies that is not simple. If every loopless multigraph with a body and fewer bodies than `G` has a
-pencil realization at the deficiency rank (`HasGradedPencilRealization`), so does `G`. Two edges
-`e ≠ f` join two bodies `a ≠ b`; the subgraph `H' = G[{a, b}]`, with every edge joining `a` and
-`b`, is a proper rigid subgraph (`Graph.isKDof_zero_of_vertexSet_eq_pair`), and its contraction
-`G.rigidContract H' a` is loopless (`Graph.Loopless.rigidContract_induce`), has one body fewer and
-the deficiency of `G` (`Graph.rigidContract_deficiency_eq`), so it has a realization. Give `b` the
-normal and subspace of `a` there (`Graph.collapseTo`), `e` and every other edge of `H'` the
+/-- **The rank after two bodies are identified** (a step of `lem:pencil-d-nonsimple-case`): let
+`F` and `Fc` be frameworks on the bodies `α`, and `a ≠ b` two bodies, such that the motions of `F`
+are the motions of `Fc` with `S b = S a` (`hF`), and a motion of `Fc` stays one when its value at
+`b` is changed (`hfree`, as when `b` is on no edge of `Fc`). Then the rows of `F` have rank `D` more
+than those of `Fc`. The difference `S ↦ S b − S a` maps the motions of `Fc` onto the screw space,
+with kernel the motions of `F`, so `F` has `D` fewer motions, and the rank is `D |α|` less the
+dimension of the motions (`finrank_span_rigidityRows_add_finrank_infinitesimalMotions`). It serves
+the step at parallel edges, where `Fc` realizes the contraction of the two ends. -/
+theorem BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify {k : ℕ} [Finite α]
+    (F Fc : BodyHingeFramework K k α β) {a b : α} (hab : a ≠ b)
+    (hF : ∀ S : α → ScrewSpace K k, F.IsInfinitesimalMotion S ↔
+      Fc.IsInfinitesimalMotion S ∧ S b = S a)
+    (hfree : ∀ S T : α → ScrewSpace K k, Fc.IsInfinitesimalMotion S →
+      (∀ x, x ≠ b → T x = S x) → Fc.IsInfinitesimalMotion T) :
+    Module.finrank K (Submodule.span K F.rigidityRows) =
+      Module.finrank K (Submodule.span K Fc.rigidityRows) + screwDim k := by
+  classical
+  -- the difference `S b - S a`, on the motions of `Fc`
+  set φ : Fc.infinitesimalMotions →ₗ[K] ScrewSpace K k :=
+    ((LinearMap.proj (R := K) (φ := fun _ : α => ScrewSpace K k) b) -
+      (LinearMap.proj (R := K) (φ := fun _ : α => ScrewSpace K k) a)).comp
+      Fc.infinitesimalMotions.subtype with hφ
+  have hφa : ∀ S : Fc.infinitesimalMotions, φ S = (S : α → ScrewSpace K k) b - S.1 a :=
+    fun S => rfl
+  have hsurj : LinearMap.range φ = ⊤ := by
+    refine LinearMap.range_eq_top.mpr fun c => ?_
+    refine ⟨⟨Function.update 0 b c, hfree 0 _ Fc.infinitesimalMotions.zero_mem
+      fun x hx => by rw [Function.update_of_ne hx]⟩, ?_⟩
+    simp [hφa, hab]
+  have hmap : (LinearMap.ker φ).map Fc.infinitesimalMotions.subtype = F.infinitesimalMotions := by
+    ext S
+    simp only [Submodule.mem_map, LinearMap.mem_ker, Submodule.subtype_apply, Subtype.exists,
+      exists_and_right, exists_eq_right, BodyHingeFramework.mem_infinitesimalMotions, hF S, hφa,
+      sub_eq_zero]
+    exact ⟨fun ⟨h, hba⟩ => ⟨h, hba⟩, fun ⟨h, hba⟩ => ⟨h, hba⟩⟩
+  have hker : Module.finrank K (LinearMap.ker φ) = Module.finrank K F.infinitesimalMotions := by
+    rw [← hmap, Submodule.finrank_map_subtype_eq]
+  have h1 := φ.finrank_range_add_finrank_ker
+  rw [hsurj, finrank_top, hker] at h1
+  have h2 := F.finrank_span_rigidityRows_add_finrank_infinitesimalMotions
+  have h3 := Fc.finrank_span_rigidityRows_add_finrank_infinitesimalMotions
+  have hS : Module.finrank K (ScrewSpace K k) = screwDim k := screwSpace_finrank k
+  omega
+
+/-- **Parallel edges, in every dimension** (`lem:pencil-d-nonsimple-case`; cf. Katoh and Tanigawa
+2011, Lemma 6.2, p. 673): let two edges `e₁ ≠ e₂` join two bodies `a ≠ b` of a multigraph `G` on at
+least three bodies, and let `H' = G[{a, b}]`, the subgraph with every edge joining `a` and `b`. If
+the contraction `G.rigidContract H' a` has a pencil realization at the deficiency rank
+(`HasGradedPencilRealization`), so does `G`. `H'` is a proper rigid subgraph
+(`Graph.isKDof_zero_of_vertexSet_eq_pair`), so the contraction has one body fewer and the
+deficiency of `G` (`Graph.rigidContract_deficiency_eq`). Give `b` the normal and subspace of `a` in
+the contraction's realization (`Graph.collapseTo`), `e₁` and every other edge of `H'` the
 independent hinges `C_{B₁}` and `C_{B₂}` of two planes through that normal
 (`exists_two_planes_of_mem`, `perpExtensor_two_pencils`, `linearIndependent_perpExtensor_pair`),
-and every edge not in `H'` its hinge in the contraction's realization. The rank is at least `D`
-(the rows of `H'`, rigid on `{a, b}` by `BodyHingeFramework.theorem_55_base` at `e` and `f`) plus
-that of the contraction, by the splice
-(`BodyHingeFramework.le_finrank_span_rigidityRows_of_splice`), and at most the deficiency rank
-(`BodyHingeFramework.finrank_span_rigidityRows_add_deficiency_le`), which `D` plus the
-contraction's rank is. It holds at every `m`. -/
-theorem hasGradedPencilRealization_of_not_simple [Finite α] [Finite β] {m : ℕ}
-    (G : Graph α β) (hloop : G.Loopless) (hV : 3 ≤ V(G).ncard) (hs : ¬ G.Simple)
-    (hIH : ∀ G' : Graph α β, G'.Loopless → V(G').Nonempty → V(G').ncard < V(G).ncard →
-      HasGradedPencilRealization K (m + 1) (m + 2) G') :
+and every edge not in `H'` its hinge in the contraction's realization. The rank is that of the
+contraction plus `D`, read off the motions
+(`BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify`): a motion has `S a = S b`, as
+the hinges of `e₁` and `e₂` are independent
+(`BodyHingeFramework.eq_of_hingeConstraint_two_parallel`), and the motions with `S a = S b` are
+those of the contraction's realization, in which `b` is on no edge. Katoh and Tanigawa read the
+count off the block-triangular shape of the rigidity matrix (their eqs. (6.3)–(6.5), the route of
+`BodyHingeFramework.le_finrank_span_rigidityRows_of_splice`). The statement asks neither that `G`
+be loopless nor that it be two-edge-connected, and it holds at every `m`. -/
+theorem hasGradedPencilRealization_of_parallel [Finite α] [Finite β] {m : ℕ}
+    {G : Graph α β} {e₁ e₂ : β} {a b : α} (hle : G.IsLink e₁ a b)
+    (hlf : G.IsLink e₂ a b) (hef : e₁ ≠ e₂) (hab : a ≠ b) (hV : 3 ≤ V(G).ncard)
+    (hc : HasGradedPencilRealization K (m + 1) (m + 2) (G.rigidContract (G.induce {a, b}) a)) :
     HasGradedPencilRealization K (m + 1) (m + 2) G := by
   classical
   have hD3 := Graph.three_le_bodyBarDim_of_two_le (n := m + 2) (by omega)
   have hD : 2 ≤ Graph.bodyBarDim (m + 2) := by omega
-  have hn : Graph.bodyBarDim (m + 2) = screwDim (m + 1) := Graph.bodyBarDim_add_one_eq_screwDim _
   have : NeZero (Graph.bodyHingeMult (m + 2)) := ⟨by rw [Graph.bodyHingeMult]; omega⟩
-  -- two parallel edges, as `G` has no loop
-  obtain ⟨e_edge, f_edge, a, b, hle, hlf, hef⟩ : ∃ e_edge f_edge : β, ∃ a b : α,
-      G.IsLink e_edge a b ∧ G.IsLink f_edge a b ∧ e_edge ≠ f_edge := by
-    simp only [Graph.simple_iff, not_and_or] at hs
-    rcases hs with hloopFalse | hnotAll
-    · exact absurd hloop hloopFalse
-    · push Not at hnotAll
-      obtain ⟨e, f, x, y, hlex, hlfy, hef⟩ := hnotAll
-      exact ⟨e, f, x, y, hlex, hlfy, hef⟩
-  have hab : a ≠ b := hle.ne
   -- the subgraph `H'` induced on `{a, b}`, with every edge joining `a` and `b`
   set H' : Graph α β := G.induce {a, b} with hH'_def
   have hVH' : V(H') = {a, b} := rfl
@@ -592,8 +629,8 @@ theorem hasGradedPencilRealization_of_not_simple [Finite α] [Finite β] {m : �
   have hHsub : V(H') ⊆ V(G) :=
     Set.insert_subset_iff.mpr ⟨hle.left_mem, Set.singleton_subset_iff.mpr hle.right_mem⟩
   have hH'leG : H' ≤ G := Graph.induce_le hHsub
-  have hH'le : H'.IsLink e_edge a b := (Graph.induce_isLink G _ _ a b).mpr ⟨hle, hH'a, hH'b⟩
-  have hH'lf : H'.IsLink f_edge a b := (Graph.induce_isLink G _ _ a b).mpr ⟨hlf, hH'a, hH'b⟩
+  have hH'le : H'.IsLink e₁ a b := (Graph.induce_isLink G _ _ a b).mpr ⟨hle, hH'a, hH'b⟩
+  have hH'lf : H'.IsLink e₂ a b := (Graph.induce_isLink G _ _ a b).mpr ⟨hlf, hH'a, hH'b⟩
   -- the ends of an edge of `H'` lie in `{a, b}`
   have hends : ∀ e u v, G.IsLink e u v → e ∈ E(H') → u ∈ V(H') ∧ v ∈ V(H') := by
     intro e u v hl he
@@ -608,17 +645,11 @@ theorem hasGradedPencilRealization_of_not_simple [Finite α] [Finite β] {m : �
     refine ⟨hHsub, fun hrev => ?_⟩
     have : V(G).ncard ≤ V(H').ncard := Set.ncard_le_ncard hrev (Set.toFinite _)
     rw [hVH'ncard] at this; omega
-  -- the hypothesis at the contraction, which is loopless and has the deficiency of `G`
-  have hKlt : V(G.rigidContract H' a).ncard < V(G).ncard :=
-    Graph.rigidContract_vertexSet_ncard_lt hHsub (by rw [hVH'ncard])
-  have hKne : V(G.rigidContract H' a).Nonempty := by
-    apply (Set.ncard_pos (Set.toFinite _)).mp
-    rw [Graph.rigidContract_vertexSet_ncard hH'a hHsub, hVH'ncard]; omega
+  -- the contraction has one body fewer and the deficiency of `G`
   have hKdef : (G.rigidContract H' a).deficiency (m + 2) = G.deficiency (m + 2) :=
     Graph.rigidContract_deficiency_eq hH'proper hH'a
   obtain ⟨Fc, Fc_normal, Fc_plane,
-      ⟨⟨hFcg, hFcnz, hFcSnz, hFclink⟩, hFcdim, hFcmem, hFcthru⟩, hFcrank⟩ :=
-    hIH (G.rigidContract H' a) (hloop.rigidContract_induce hH'a) hKne hKlt
+      ⟨⟨hFcg, hFcnz, hFcSnz, hFclink⟩, hFcdim, hFcmem, hFcthru⟩, hFcrank⟩ := hc
   have hKcard : V(G.rigidContract H' a).ncard = V(G).ncard - 1 := by
     rw [Graph.rigidContract_vertexSet_ncard hH'a hHsub, hVH'ncard]; omega
   -- the normals and subspaces of the contraction's realization
@@ -641,18 +672,16 @@ theorem hasGradedPencilRealization_of_not_simple [Finite α] [Finite β] {m : �
   have hCEF_li := linearIndependent_perpExtensor_pair hB₁ hB₂ hB₁₂
   set Ce := perpExtensor (k := m + 1) B₁
   set Cf := perpExtensor (k := m + 1) B₂
-  -- the frameworks `F` on `G` and `FH` on `H'`
+  -- the framework `F` on `G`
   set extF : β → ScrewSpace K (m + 1) := fun e =>
-    if e = e_edge then Ce else if e ∈ E(H') then Cf else Fc.supportExtensor e
+    if e = e₁ then Ce else if e ∈ E(H') then Cf else Fc.supportExtensor e
   set F : BodyHingeFramework K (m + 1) α β := { graph := G, supportExtensor := extF }
-  set FH : BodyHingeFramework K (m + 1) α β := { graph := H', supportExtensor := extF }
   have hFg : F.graph = G := rfl
-  have hFHg : FH.graph = H' := rfl
-  have hFe : extF e_edge = Ce := by simp [extF]
-  have hFf : extF f_edge = Cf := by simp [extF, hef.symm, hH'lf.edge_mem]
+  have hFe : extF e₁ = Ce := by simp [extF]
+  have hFf : extF e₂ = Cf := by simp [extF, hef.symm, hH'lf.edge_mem]
   have hextF_surv : ∀ e' : β, e' ∉ E(H') → extF e' = Fc.supportExtensor e' := by
     intro e' he'
-    have hne : e' ≠ e_edge := fun h => he' (h ▸ hH'le.edge_mem)
+    have hne : e' ≠ e₁ := fun h => he' (h ▸ hH'le.edge_mem)
     simp [extF, hne, he']
   have hextF_ne : ∀ e, extF e ≠ 0 := by
     intro e; simp only [extF]; split_ifs
@@ -665,92 +694,55 @@ theorem hasGradedPencilRealization_of_not_simple [Finite α] [Finite β] {m : �
     intro e u v hl he
     rw [Graph.rigidContract, Graph.map_isLink]
     exact ⟨u, v, (Graph.deleteEdges_isLink ..).mpr ⟨hl, he⟩, rfl, rfl⟩
-  -- the rows of `FH` have rank `D` (`theorem_55_base`)
-  have hFH_li : LinearIndependent K ![FH.supportExtensor e_edge, FH.supportExtensor f_edge] := by
-    simp only [FH]
-    rw [hFe, hFf]; exact hCEF_li
-  have hFHne : FH.graph.vertexSet.Nonempty := by
-    rw [hFHg]; exact ⟨a, hH'a⟩
-  have hFH_rig : FH.IsInfinitesimallyRigidOn {a, b} :=
-    FH.theorem_55_base hFH_li (hFHg ▸ hH'le) (hFHg ▸ hH'lf)
-  have hFH_finrank_nat : Module.finrank K (Submodule.span K FH.rigidityRows)
-      = screwDim (m + 1) * (V(H').ncard - 1) :=
-    (FH.isInfinitesimallyRigidOn_vertexSet_iff_finrank_span_rigidityRows hFHne).mp hFH_rig
-  have hFH_finrank :
-      (Module.finrank K (Submodule.span K FH.rigidityRows) : ℤ) = screwDim (m + 1) := by
-    rw [hFH_finrank_nat, hVH'ncard]; push_cast; ring
-  -- the hypotheses of `le_finrank_span_rigidityRows_of_splice`
-  set t := V(H') with ht_def
-  set Dmap := (extProj (K := K) (k := m + 1) t).dualMap
-  have hFH_le : Submodule.span K FH.rigidityRows ≤ Submodule.span K F.rigidityRows := by
-    apply Submodule.span_mono
-    intro φ hφ
-    simp only [BodyHingeFramework.rigidityRows, Set.mem_ofPred_eq] at hφ ⊢
-    obtain ⟨e, u, v, hlink, r, hr, rfl⟩ := hφ
-    exact ⟨e, u, v, hH'leG.isLink_mono hlink, r,
-      by simpa [BodyHingeFramework.hingeRowBlock, FH, F] using hr, rfl⟩
-  have hFH_ker : Submodule.span K FH.rigidityRows ≤ LinearMap.ker Dmap := by
-    apply Submodule.span_le.mpr
-    intro φ hφ
-    simp only [BodyHingeFramework.rigidityRows, Set.mem_ofPred_eq] at hφ
-    obtain ⟨e, u, v, hlink, r, hr, rfl⟩ := hφ
-    have hu : u ∈ t := by simp only [ht_def]; exact hFHg ▸ hlink.left_mem
-    have hv : v ∈ t := by simp only [ht_def]; exact hFHg ▸ hlink.right_mem
-    simp only [SetLike.mem_coe, LinearMap.mem_ker, Dmap, LinearMap.dualMap_apply']
-    exact hingeRow_comp_extProj_eq_zero hu hv r
-  have hFcg_inter : Fc.graph.vertexSet ∩ t = {a} := by
-    rw [ht_def, hFcg]
-    exact Graph.rigidContract_vertexSet_inter_eq_singleton G H' hH'a hHsub
-  have hInj : Module.finrank K ↥(Submodule.span K Fc.rigidityRows) =
-      Module.finrank K ↥((Submodule.span K Fc.rigidityRows).map Dmap) :=
-    Fc.finrank_span_rigidityRows_map_extProj_dualMap_of_inter_eq_singleton hFcg_inter
-  have hFc_surv_le : (Submodule.span K Fc.rigidityRows).map Dmap ≤
-      (Submodule.span K F.rigidityRows).map Dmap := by
-    rw [Submodule.map_span, Submodule.map_span]
-    apply Submodule.span_mono
-    intro ψ hψ
-    simp only [Set.mem_image, BodyHingeFramework.rigidityRows, Set.mem_ofPred_eq] at hψ
-    obtain ⟨φ, ⟨e', u', v', hlink', r', hr', rfl⟩, rfl⟩ := hψ
-    rw [hFcg, Graph.rigidContract, Graph.map_isLink] at hlink'
-    obtain ⟨u, v, hGdel, rfl, rfl⟩ := hlink'
-    rw [Graph.deleteEdges_isLink] at hGdel
-    obtain ⟨hGlink, hnotEH'⟩ := hGdel
-    have hextEq : extF e' = Fc.supportExtensor e' := hextF_surv e' hnotEH'
-    have hr'F : r' ∈ (F : BodyHingeFramework K (m + 1) α β).hingeRowBlock e' := by
-      simpa [BodyHingeFramework.hingeRowBlock, F, hextEq] using hr'
-    have hrow_eq : Dmap (BodyHingeFramework.hingeRow (Graph.collapseTo a t u)
-          (Graph.collapseTo a t v) r') =
-        Dmap (BodyHingeFramework.hingeRow u v r') := by
-      simp only [Dmap, LinearMap.dualMap_apply']
-      exact hingeRow_collapseTo_comp_extProj_eq hH'a u v r'
-    have hrowF : BodyHingeFramework.hingeRow u v r' ∈ F.rigidityRows := by
-      simp only [BodyHingeFramework.rigidityRows, Set.mem_ofPred_eq]
-      exact ⟨e', u, v, hFg ▸ hGlink, r', hr'F, rfl⟩
-    exact ⟨BodyHingeFramework.hingeRow u v r', hrowF, hrow_eq.symm⟩
-  -- the lower bound, and the upper bound as every hinge is nonzero
-  have hbrick := BodyHingeFramework.le_finrank_span_rigidityRows_of_splice F FH Fc Dmap
-    hFH_le hFH_ker hFc_surv_le hInj
-  have hFVne : V(F.graph).Nonempty := by
-    rw [hFg]; exact (Set.ncard_pos (Set.toFinite _)).mp (by omega)
-  have hB2 := F.finrank_span_rigidityRows_add_deficiency_le hn hFVne
-    (fun e _ _ _ _ => hextF_ne e)
-  have hFcfinrank : (Module.finrank K (Submodule.span K Fc.rigidityRows) : ℤ)
-      = screwDim (m + 1) * ((V(G.rigidContract H' a).ncard : ℤ) - 1)
-        - G.deficiency (m + 2) := by
-    rw [hFcrank, hKdef]
+  -- a screw assignment with `S b = S a` reads the same at a body and at its image
+  have hcol : ∀ S : α → ScrewSpace K (m + 1), S b = S a →
+      ∀ v, S (Graph.collapseTo a V(H') v) = S v := by
+    intro S hS v
+    by_cases hv : v ∈ V(H')
+    · rcases hv with rfl | rfl
+      · simp [Graph.collapseTo, hH'a]
+      · simp [Graph.collapseTo, hH'b, hS]
+    · simp [Graph.collapseTo, hv]
+  -- the rank: the motions of `F` are the motions of `Fc` with `S b = S a`, and `b` is free in `Fc`
+  have hrank : Module.finrank K (Submodule.span K F.rigidityRows) =
+      Module.finrank K (Submodule.span K Fc.rigidityRows) + screwDim (m + 1) := by
+    refine BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify F Fc hab
+      (fun S => ⟨fun hS => ?_, fun ⟨hS, hba⟩ => ?_⟩) (fun S T hS hT => ?_)
+    · have hba : S b = S a := (F.eq_of_hingeConstraint_two_parallel S
+        (by simp only [F]; rw [hFe, hFf]; exact hCEF_li) (hS _ a b hle) (hS _ a b hlf)).symm
+      refine ⟨fun e' x y hl => ?_, hba⟩
+      rw [hFcg, Graph.rigidContract, Graph.map_isLink] at hl
+      obtain ⟨u, v, hGdel, rfl, rfl⟩ := hl
+      rw [Graph.deleteEdges_isLink] at hGdel
+      have := hS e' u v hGdel.1
+      rw [BodyHingeFramework.hingeConstraint] at this ⊢
+      rwa [hcol S hba u, hcol S hba v, ← hextF_surv e' hGdel.2]
+    · intro e' u v hl
+      rw [BodyHingeFramework.hingeConstraint]
+      by_cases he' : e' ∈ E(H')
+      · obtain ⟨hu, hv⟩ := hends e' u v hl he'
+        rw [← hcol S hba u, ← hcol S hba v]
+        simp [Graph.collapseTo, hu, hv]
+      · have := hS e' _ _ (hFcg ▸ hclink e' u v hl he')
+        rw [BodyHingeFramework.hingeConstraint, hcol S hba u, hcol S hba v] at this
+        simpa only [F, hextF_surv e' he'] using this
+    · intro e' x y hl
+      have hl' := hl
+      rw [hFcg, Graph.rigidContract, Graph.map_isLink] at hl'
+      obtain ⟨u, v, -, rfl, rfl⟩ := hl'
+      have hne_b : ∀ w, Graph.collapseTo a V(H') w ≠ b := by
+        intro w
+        by_cases hw : w ∈ V(H')
+        · simpa [Graph.collapseTo, hw] using hab
+        · simp only [Graph.collapseTo, hw, ↓reduceIte]; rintro rfl; exact hw hH'b
+      have := hS e' _ _ hl
+      rw [BodyHingeFramework.hingeConstraint] at this ⊢
+      rwa [hT _ (hne_b u), hT _ (hne_b v)]
   have hVcard : (V(G).ncard : ℤ) = (V(G.rigidContract H' a).ncard : ℤ) + 1 := by
     have := hKcard; omega
   have hrank_eq : (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ)
       = screwDim (m + 1) * ((V(G).ncard : ℤ) - 1) - G.deficiency (m + 2) := by
-    have hbrickZ : (Module.finrank K (Submodule.span K FH.rigidityRows) : ℤ) +
-        (Module.finrank K (Submodule.span K Fc.rigidityRows) : ℤ) ≤
-        (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ) := by
-      exact_mod_cast hbrick
-    have hB2' : (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ)
-        ≤ screwDim (m + 1) * ((V(G).ncard : ℤ) - 1) - G.deficiency (m + 2) := hB2
-    rw [hFH_finrank, hFcfinrank] at hbrickZ
-    rw [hVcard] at hB2' ⊢
-    linarith
+    rw [hrank, Nat.cast_add, hFcrank, hKdef, hVcard]; ring
   -- each hinge in the panels of its ends and through their subspaces' orthogonals: an edge of
   -- `H'` has both ends in `{a, b}`, which have the normal and the subspace of `a`
   refine ⟨F, normal, plane, ⟨⟨rfl, fun v hv => hFcnz _ (hmemK v hv), hextF_ne, ?_⟩,
