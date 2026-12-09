@@ -474,6 +474,43 @@ later statement uses it. A lemma that one later node uses sits in that
 node's subsection, after a lead-in that names the use, not in a subsection
 of tools ahead of it. *Test:* open the chapter at any subsection; its first
 paragraph says what the subsection is for and where its result is used.
+*The opening, and where the rest goes* (the PI, 2026-12-08, at the read of
+the second versions of `chapter/pencil-reduction.tex` and
+`chapter/pencil-realizations.tex`, whose openings had grown to 101 and 205
+source lines: "the text just seems to be a long list of conventions,
+notations, and other side notes and details, which is distracting from text
+which should be explaining the overall logic and organization of the
+chapter", and "at some point we started writing more *about* the
+exposition than actual exposition"; on trial, "Yes, let's try that.";
+`../notes/pencil-read/item30-the-pi-read.md`). Three rules, taken from how
+Katoh and Tanigawa 2011, Jackson and Jordán 2010 and Jordán 2016 open
+their sections.
+(1) *The opening is the roadmap and nothing else*: what the chapter proves,
+in what order, and what uses it. A section opener of KT's is three to
+twelve lines (KT §4: "Our goal of this section is to show Lemma 4.8, which
+states that … We use this result in the proof of the Molecular Conjecture
+for applying the induction.").
+(2) *Notation has one home, and a term is defined where it is first used.*
+The conventions that most statements of a chapter use (the field, $d$ and
+$D$, what a multigraph is) are one short paragraph after the opening; KT's
+is one sentence. The pencil chapters cite the preliminaries of
+`chapter/pencil-theorem.tex` and do not repeat them. Every other term or
+symbol, of this chapter or of an earlier one, is defined or recalled, with
+its `\cref`, in the paragraph that first uses it (KT §5: "Recall the
+notation given in Sect. 2.4"; KT §4 defines a proper rigid subgraph in the
+sentence that uses it). A comparison of two definitions follows the
+definitions it compares. So principle E's backward test is met at the place
+of use, not in the opening, and a gloss no longer goes in "Throughout" (the
+short stop of 2026-12-08 had allowed it there).
+(3) *The text does not describe itself.* A convention of exposition is
+followed, not announced: no sentence on how the statements are worded ("a
+statement … opens by saying so"), and no "reading" of an object. Where two
+chapters differ in a convention (the overview argues with points, the later
+chapters with normals), the mathematical relation between the two is stated
+once, where it is used. *Tests:* the opening fits in half a page, and each
+of its sentences says what is proved, where, or what uses it; and for any
+sentence, delete it: if no mathematical fact and no pointer is lost, it
+stays deleted.
 
 **Revising an existing chapter (the R-task sweep order).** Statements
 first (B): run the deletion and standalone tests on every environment

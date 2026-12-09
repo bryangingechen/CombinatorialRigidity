@@ -445,6 +445,17 @@ correct) reworded the work log's "next concrete step" as "Next, two things at on
 `notes/phasenote.py 45d --next` then found no next-task sentence. The coordinator did not run it
 at that return; it ran it at item 22's (`92d66d32`, Opus, gates green on re-run) and restored the
 sentence in the next commit. `--next` is run at every return, with the gates.
+(7) The PI's read (item 30) found what no gate and no reader had reported: the two openings had
+grown from 47 and 85 source lines to 101 and 205, each stop's rule having been met by sentences
+added to the opening, some of them about the text. One, the PI's example, was lengthened this
+session by item 31 at the audit's fix 8, which the coordinator passed with the rest. A proposed
+sentence is read for what it adds to the reader's load as well as for its truth; the rule is
+now AUTHORING principle F, *The opening, and where the rest goes*, on trial (item 32).
+(8) Item 22's builder edited a docstring in a file the scope-pin did not name
+(`Pencil/Statement.lean`), as the moved pin required, and said so; accepted. Item 25's builder
+(`63a592c8`, Opus, gates green on re-run) measured the PI's test four ways with a script it left
+in `scratch/`; the coordinator banked it (`notes/pencil-read/item25-measure.py`). A trial's
+prompt says that the measuring script is committed.
 
 ## Findings
 
