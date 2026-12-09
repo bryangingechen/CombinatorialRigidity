@@ -7,15 +7,14 @@ near its ~500-line tripwire. The first six are unchanged; a section named in the
 what the PI is given to read and to decide; *Blockers* there keeps the open points that are not
 for this stop.
 
-**Where the stop stands (2026-12-08, handed off mid-stop).** The PI and the coordinator went
-through the bullets one at a time. Each answer is under its bullet, as an entry that opens
+**Where the stop stands (2026-12-08): finished, in two sessions.** The PI and the coordinator
+went through the bullets one at a time. Each answer is under its bullet, as an entry that opens
 `**PI, 2026-12-08:**`, with what the PI was shown, the question as put, and the PI's words in
-quotation marks; what follows "So" or stands in parentheses is the coordinator's. **Answered:**
-bullets 1 to 6 (all eight parts of the sixth) and parts 1 to 4 of the seventh. **Put and not
-answered:** parts 5 to 10 of the seventh, as one table with three calls (the block after part
-10). **Not yet put:** the three other bullets of the work log's *Blockers*, and two questions
-of the coordinator's (the work log's *Hand-off*). The work the answers make is items 22 to 28
-of the work log.
+quotation marks; what follows "So" or stands in parentheses is the coordinator's. The first
+session answered bullets 1 to 6 (all eight parts of the sixth) and parts 1 to 4 of the
+seventh. The second answered parts 5 to 10 of the seventh, three bullets of the work log's
+*Blockers* and two questions of the coordinator's (the last section). The work the answers
+make is items 22 to 30 of the work log.
 
 - **Item 19's verdict rests on a test the item did not state.** The item's condition was that
   the lemma shorten the calls; the coordinator's prompt had the builder count the file's lines.
@@ -269,3 +268,111 @@ of the work log.
   stated abuse, said once in "Throughout"; **"Let `d ≥ 3`" in every statement** stays, as a
   statement is read alone in the dependency graph. The PI was told that 7.1 to 7.10 make a
   second version of the exemplar, to be on the list of prose the PI reads at the close.
+
+  **PI, 2026-12-08, in a second session (parts 5 to 10):** shown the six parts again as a
+  table, each with sentences of the chapter and the recommendation above, sharpened in three
+  places: (5) symbols wherever a sentence is matched against an item of the theorem (its
+  proof, its application, the statements of the four lemmas), base case (2) first in the case
+  split, here and in the overview, and `m = 0`, `m = 1`, `m ≥ 2`; (6) a term used across the
+  chapter glossed in "Throughout", one used once glossed at its use; (7) the parallel-edges
+  lemma's `|V(G)| ≥ 3` stays (the Lean read: `hV` is used only to make the two-body subgraph
+  proper, which `rigidContract_deficiency_eq` requires), the looplessness is told once, where
+  the theorem applies the lemma, and "of the same rank". With them the three calls: (A) the
+  line of principle A stays, and two sentences beyond it are reworded ("The last subsection
+  applies the theorem to the four lemmas and adds the loops", with "we"; "to apply the
+  induction to the lemmas of its four cases, which realizes every loopless multigraph", as an
+  induction is applied to a property); (B) "hinge" for its extensor, a stated abuse, said once
+  in "Throughout"; (C) "Let `d ≥ 3`" in every statement. Asked "go with the six
+  recommendations and calls A, B and C as put, or which would you change?": "Yes, let's go
+  with all of these." So parts 5 to 10 are the work log's item 28, and the line of *Objects do
+  not act* is as principle A has it: the second of the three points the sign-off did not speak
+  to is settled.
+
+## Put at the same stop, from the work log's *Blockers*
+
+Three bullets of `notes/Phase45d.md` *Blockers* that were not for item 21 when this file was
+made, put to the PI in the second session of 2026-12-08, with two questions of the
+coordinator's. Each bullet is as *Blockers* had it.
+
+- **`lem:screw-embedding-rank` has no clean home of the two the table names** (item 4). Its proof
+  and its pin use `lem:case-II-placement-old-rows-extract` (`genericity-and-count.tex`, in the
+  algebraic induction), which comes after `body-hinge.tex` and `rigidity-matrix.tex`. It stays in
+  `sec:pencil-d-stable`. The choices: after that lemma; with its four users in the lifting chapter
+  (item 6); or `rigidity-matrix.tex`, with that step (the screw assignments constant on a connected
+  `V(G)`) counted directly, in the text and the Lean.
+
+  **PI, 2026-12-08, in a second session:** shown the statement, decision 4's "Yes, let's move
+  these all", the obstacle, and the three choices as a table with their costs ((a) after the
+  lemma it cites, no cost, a lemma on changing dimension inside KT's Case II; (b) with its
+  users, no cost, the row's fate from move to keep; (c) `rigidity-matrix.tex`, a direct proof
+  of the count and about 110 lines of Lean moved out of `Pencil/Grade/Embedding.lean`, not
+  tried and not priced), and the recommendation of (b) (the two lemmas that cite it are beside
+  it, and two of the nondegenerate chapter reach it through their Lean; decision 4's record
+  has the fallback "stays in the pencil chapters if neither is clean" for
+  `lem:deficiency-merge-rigid`, the coordinator's wording; principle F), and asked "(b), or
+  would you rather (a) or (c)?": "Yes, let's go with (b)." So the lemma stays with the
+  embedding, in item 6's chapter, with the fate keep.
+
+- **A finding of principle D** (*The simpler argument wins*), from re-reading
+  `fmlnote:singleton-bound-split` as it moved: the proof sums singleton values over the parts, and
+  the Lean splits off one part and inducts on the rest. Whether the text's argument is the simpler
+  one, and so a Lean change, is the PI's call. The note now gives one idea a sentence.
+
+  **PI, 2026-12-08, in a second session:** shown the lemma, the text's proof (eight lines, the
+  identity `def(P) = s(V(G)) − Σ s(Y)` over the parts), the Lean's (two theorems of 30 and 23
+  lines, `Induction/SparseDeficiency.lean`, read and not compiled: one part split off by
+  `partitionDef_split_of_sides`, which has 15 other call sites in three files, and an induction
+  on the number of bodies), the coordinator's reason for the difference (a partition is a
+  labelling `f : α → α`, so there is no family of parts to sum over, and the identity would be
+  a further lemma proved by the same induction), three choices (keep both, with the reason in
+  the note; "a trial under your test for S22 and S24: one builder commit that states the
+  identity as a sum and derives both theorems from it, landing only if the result is shorter
+  and the build is clean", with "I expect it not to land"; retell the text by the Lean's
+  induction), the recommendation of the first, and that the two theorems share their first
+  nine lines, which the coordinator would leave; asked "keep both with the reason in the note
+  (1), or run the trial (2)?": "Let's go with the trial, but I suspect that the reason it may
+  end up long is because there are missing API lemmas here causing the more natural informal
+  argument to be difficult to formalize. If that is indeed the case, then we should put any
+  reusable lemmas in the mirror and then see if the result is shorter then." So the trial is a
+  new item of the work log, by a test that is the PI's: the reusable lemmas the natural
+  argument lacks are landed first, and the comparison is made with them in place. The
+  coordinator's reading, not the PI's words: a reusable lemma about mathlib's objects goes to
+  the mirror (`CombinatorialRigidity/Mathlib/`), one about the project's (the value of a
+  labelling) to the file of its definition, and neither is counted against the proof.
+
+- **Of the three points the sign-off did not speak to** (put on 2026-12-02), the two parts that
+  were left after 7.1, 7.4 and parts 5 to 10: the exemplar's length, and "in every dimension"
+  in the theorem's title; until the PI speaks, the slices follow the exemplar on both, which is
+  the coordinator's reading.
+
+  **PI, 2026-12-08, in a second session:** shown, of the length: the chapter's 577 lines as
+  first written and 707 after the six rounds, against about 230 for the same reduction in the
+  overview; that neither rebuilt chapter is shorter than what it replaced (item 1: 834 lines
+  added, 765 removed; item 5: 1,398 and 1,341); that about 10,200 lines of the old chapters
+  are left, so the three long chapters come out about that long; and the recommendation (the
+  length is right, no length target for the builders, the second versions trim a little, the
+  induction chapter may split). Of the title: that about forty titles of the old `pencil-d.tex`
+  end ", in every dimension", to tell a node from its `d = 3` twin; that the exemplar dropped
+  the suffix from every lemma and kept it on the theorem alone, where it tells the theorem
+  from the overview's at `d = 3`; that the realizations chapter does the same; and the
+  recommendation of that as the rule (a title says "in every dimension" only where a separate
+  statement at `d = 3` exists to tell it from; the statement gives the range `d ≥ 3`). Asked
+  "are both right as they stand, or would you change either?": "Yes, these look right." So
+  all three points are settled, and the rule for titles joins the pattern.
+
+- **Two questions of the coordinator's** (the work log's *Hand-off*, 2026-12-08): whether the
+  PI has read `pencil-realizations.tex` whole, which the stop was for and its first session did
+  not ask; and whether the three long chapters wait for the PI's read of the two second
+  versions (items 26 and 28) or only for the versions.
+
+  **PI, 2026-12-08, in a second session:** asked "Have you read `pencil-realizations.tex`
+  whole?", with the recommendation, if not, to skip the current version and read the second
+  (item 26 rewrites much of it); and "Do the three long chapters wait for your read of the two
+  second versions, or only for the versions to land?", with the recommendation to wait (the
+  builders copy the reduction chapter, and the stop has changed the pattern; the exemplar took
+  six rounds; the text lands first, and the Lean items run while the PI reads; the read is the
+  realizations chapter whole and the reduction chapter's changed places): "1. I have not read
+  it whole yet. 2. Sure, let's have them wait for the read." So the long chapters wait for the
+  PI's read of the second versions (a new item of the work log). That the PI reads the second
+  version of the realizations chapter and not the current one is the coordinator's
+  recommendation, to which the PI did not speak.

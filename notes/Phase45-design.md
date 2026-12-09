@@ -824,6 +824,19 @@ From item 11's merge of the reads of the reduction chapter (45d, 2026-12-03;
   edges. The note is principle D's pattern of a note in prose (item 15), so a change of it changes
   the pattern. Read, not compiled: whether the Lean shortens is unchecked.
 
+From item 21's stop (45d, 2026-12-08; the PI's words in
+`notes/pencil-read/item21-for-the-pi.md`). S22: a trial (work log item 24). S23: deleted
+(item 23). S24: the text's proof shortened (item 26), and a trial for the Lean (item 25). S25:
+the Lean kept, with its reason in the note (item 28). The incidence lemma of item 19: adopted
+(item 22). New at the stop:
+- **S26.** `lem:deficiency-singleton-bound` (`Induction/SparseDeficiency.lean`:
+  `partitionDef_le_partitionDef_id` and `partitionDef_add_partitionDef_induce_id_le`, 30 and 23
+  lines, their first nine shared). The text proves `def(P) = s(V(G)) − Σ s(Y)` over the parts,
+  in eight lines; the Lean splits off one part (`partitionDef_split_of_sides`) and inducts on
+  the number of bodies, as a partition is a labelling `f : α → α`, with no family of parts to
+  sum over. Read, not compiled. The PI: a trial, with the reusable lemmas that the text's
+  argument lacks landed first (item 29).
+
 Phase 44 left two candidates on record, not this phase's findings: the `x0` in names and
 labels (D3 now covers the names) and the six duplications between `MainComponent/` and `Grade/`
 (`notes/pencil-scenes/simplify-ii.md`), which REBUILD's open should weigh. Slice 8 verified or
