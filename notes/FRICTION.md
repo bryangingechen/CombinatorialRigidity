@@ -147,6 +147,28 @@ to be re-derived by re-reading entries later.
 - **Fix (not made):** a definition node for the closed neighbourhood, with that pin, where the
   chapter's notation paragraph defines the term; no label is renamed. It is a new node, so it is
   the PI's (Phase 45d's label round, or item 21's stop).
+- **Since item 26 (2026-12-08):** three statements of that chapter have the edge, the new
+  `lem:pencil-d-mutual-incidence` in the first subsection among them, and the definition is in
+  the sixth. The symbols `N[v]` and `N_{≥3}[v]` get their definition in the overview's
+  preliminaries (item 10), which is where the node would stand.
+- **Status:** open.
+
+### [open] [process] A text commit that restates a node cannot move a pin off it, as the docstring names the node
+- **Where it bit:** Phase 45d item 26 (2026-12-08), a commit of text with no Lean. The PI gave
+  the incidence `b_w ∈ Π_v` a lemma of its own, and part (2) of
+  `lem:pencil-d-point-configuration` lost it. The pin
+  `HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd` belongs on the new node alone.
+- **Friction:** its docstring's lead names the old node, so moving the pin is a finding of
+  `scripts/check-docstring-labels.py`, and `blueprint/lint.sh` check 9 fails. The docstring is
+  Lean, which the commit could not touch. So the pin is on both nodes, one of which no longer
+  states it, and no gate sees that. The same holds for the `d = 3` facts
+  (`dotProduct_point_eq_zero_of_mem_closedNbhd`, unpinned, and
+  `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`, pinned on a later node),
+  whose docstrings name other nodes.
+- **Fix (not made):** the next Lean commit at these declarations re-aims the docstrings and
+  the pins (Phase 45d item 22, whose entry lists them). For a coordinator: a text item that
+  moves a statement between nodes is scheduled with a docstring edit, or after the Lean item
+  that touches the same declarations.
 - **Status:** open.
 
 ### [open] [blueprint] Objects that act: "asks", "gets", "keeps", "waits" with a mathematical object as the subject, through the chapters

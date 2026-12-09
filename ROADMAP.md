@@ -190,7 +190,7 @@ to `<path>` here (with Lean sources rehomed under `CombinatorialRigidity/`).
 | ⋮ Cleanup round (ARREARS: what HOMES left) | the blueprint's dependency-graph debt, the friction log's archive sweep, the splits of four molecular files past the size cap, and `RecordsLinks` moved to `Graph` with its link hypotheses restated (Lean, blueprint edges and notes; no main result's statement) | ✓ Complete — the blueprint's missing dependency edges 16 to 0, the four files split, the link hypotheses in `RecordsLinks` terms (three weakened at the PI's word), no main result's statement changed (see `notes/Phase42-arrears.md`; round manual: `CLEANUP.md`) |
 | 43. A simpler pencil proof (post-program) — PENCIL-NATURAL | the pencil proof's route in `Molecular/Molecule/Pencil/` and its three chapters, no main result's statement (sub-lettered, 43a–43d) | ✓ Complete — one shape of proof in every dimension, the reduction on structural cases and a road map of the proof, no main result's statement changed (see `notes/Phase43d.md`; plan `notes/Phase43-design.md`) |
 | 44. The pencil proof against its sources (post-program) — PENCIL-SCENES | the exposition and citations of the three pencil chapters; in `Molecular/Molecule/Pencil/`, one rename, docstrings and the flat split in every dimension; no main result's statement | ✓ Complete — each classical piece of the three pencil chapters cites its source, the road map says what is classical and what is new, and the flat split is proved in every dimension; no main result's statement changed (see `notes/Phase44.md`; plan `notes/PencilScenes.md`) |
-| 45. The pencil proof made readable (post-program) — PENCIL-READ | the exposition of the pencil proof: one new chapter read start to finish, then the three pencil chapters rebuilt against it (sub-lettered, 45a to 45c closed, 45d open); no main result's statement | ◐ In progress — 45d (RESTRUCTURE, the three chapters rebuilt as five) opened 2026-11-18; its first chapter, the reduction, is written, and on 2026-12-02, after six rounds of comments, the PI signed it off as the pattern for the other four; the work log's small agent tasks queued before the chapters are done (the Lean file fold, S18, S19, the lettered-list renderer and the moves of decision 4, which put the partition lemmas in the deficiency chapter, landed; the incidence lemma tried and not adopted); the second chapter, pencil realizations, is written (2026-12-03), the first from the pattern alone; the two reads of each of the two chapters, with an audit of the second against the Lean, are merged and acted on; the PI's short stop was held 2026-12-08, and the reduction chapter is rewritten by its answers; next, the same for the realizations chapter, and some Lean, then the PI's read of the two rewritten chapters, then the three long chapters (see `notes/Phase45d.md`; plan `notes/Phase45-design.md` §9.3) |
+| 45. The pencil proof made readable (post-program) — PENCIL-READ | the exposition of the pencil proof: one new chapter read start to finish, then the three pencil chapters rebuilt against it (sub-lettered, 45a to 45c closed, 45d open); no main result's statement | ◐ In progress — 45d (RESTRUCTURE, the three chapters rebuilt as five) opened 2026-11-18; its first chapter, the reduction, is written, and on 2026-12-02, after six rounds of comments, the PI signed it off as the pattern for the other four; the work log's small agent tasks queued before the chapters are done (the Lean file fold, S18, S19, the lettered-list renderer and the moves of decision 4, which put the partition lemmas in the deficiency chapter, landed; the incidence lemma tried and not adopted); the second chapter, pencil realizations, is written (2026-12-03), the first from the pattern alone; the two reads of each of the two chapters, with an audit of the second against the Lean, are merged and acted on; the PI's short stop was held 2026-12-08, and both chapters are rewritten by its answers; next, the PI's read of the two rewritten chapters, with some Lean changes beside it, then the three long chapters (see `notes/Phase45d.md`; plan `notes/Phase45-design.md` §9.3) |
 
 The Status table is a **thin index**: each cell is a status marker plus
 at most one short scope clause and a `(see notes/PhaseN.md)` pointer —
@@ -1492,11 +1492,14 @@ questions on its nodes and terms wait for the PI. The reduction chapter's two re
 same day (`notes/pencil-read/reduction.md`): as the PI had signed that chapter off, only ten
 sentences and clauses changed, those that were false or inconsistent, within the chapter or with
 the terms of the realizations chapter, and ten questions on its structure and wording wait for
-the PI. The PI's short stop was held on 2026-12-08. Its answers, of which the last two are
-written so far: in
+the PI. The PI's short stop was held on 2026-12-08. Its answers, of which the text is written
+and the Lean is not: in
 dimension three a pencil realization has one name, with its points as data; the mutual
-incidence of adjacent bodies gets a lemma of its own; the paragraph on dimension three follows
-each proof; the closed neighbourhood gets a symbol; one Lean corollary with no caller goes,
+incidence of adjacent bodies has a lemma of its own; the paragraph on dimension three follows
+each proof; the closed neighbourhood has a symbol (these landed 2026-12-08 in the realizations
+chapter, with a shorter proof that the polarity exchanges points and panels, and with three
+of its passages moved, so that it ends on nondegenerate realizations); one Lean corollary
+with no caller goes,
 the incidence lemma is adopted after all, and three shorter Lean proofs are tried, each by a
 test the PI set; the lemma of `meet.tex` that equal nonzero extensors span the same
 subspace is stated for any number of vectors, where it had two (landed 2026-12-08); and the
@@ -1504,9 +1507,8 @@ reduction chapter is revised where its two readers found it unclear (landed 2026
 count at parallel edges is told as the overview tells it, each paragraph on dimension three
 follows its proof, sizes are given in symbols, the terms of earlier chapters are explained, and
 four rules from the stop are in `blueprint/AUTHORING.md`). The PI
-reads the two rewritten chapters before the three long ones are written. **Next:** the
-realizations chapter's rewrite and the Lean changes, then that read, then
-the three long chapters (`notes/Phase45d.md`). Detail →
+reads the two rewritten chapters before the three long ones are written. **Next:** that read,
+and beside it the Lean changes, then the three long chapters (`notes/Phase45d.md`). Detail →
 `notes/Phase45d.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)

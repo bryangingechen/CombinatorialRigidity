@@ -636,8 +636,9 @@ need not exist.
   plane will do.
 \end{proof}
 
-So in a pencil realization adjacent bodies are mutually incident:
-the point of each body lies in the panel of each of its neighbours. When
+So in a pencil realization adjacent bodies are mutually incident
+(\cref{lem:pencil-d-mutual-incidence}): the point of each body lies in
+the panel of each of its neighbours. When
 the panels of an edge are distinct, both points lie on the line where
 the panels meet, which is the hinge (\cref{fig:pencil-cross-incidences}).
 A panel-hinge framework asks no such thing of its hinges. Two panels
@@ -893,7 +894,8 @@ that could be one of a lifted picture to one.
 \begin{proof}
   \leanok
   \uses{lem:decomposable-extensor-span-unique, def:rigidity-matrix,
-        lem:pencil-d-two-pencil-extension, lem:simultaneous-affine-position,
+        lem:pencil-d-mutual-incidence, lem:pencil-d-two-pencil-extension,
+        lem:simultaneous-affine-position,
         lem:pencil-condition-linear,
         lem:pencil-config-distinct-realization, def:induced-screw-map,
         lem:screw-map-rows}
@@ -906,7 +908,7 @@ that could be one of a lifted picture to one.
   framework with the hinges $p_u \wedge p_v$, and the same holds of every
   framework on $G$ whose hinges pass through independent points at the
   ends of each edge. The panel $\pi_v$ contains the points of the closed
-  neighbourhood of $v$ (\cref{lem:pencil-d-two-pencil-extension}).
+  neighbourhood of $v$ (\cref{lem:pencil-d-mutual-incidence}).
 
   As $K$ is infinite and $G$ is finite, some point $o$ lies in none of
   the panels. No point $p_v$ is $o$, as $p_v$ lies in $\pi_v$. So the
@@ -3137,7 +3139,8 @@ adjacent bodies $u$ and $v$ have linearly independent normals, the hinge
 of $uv$ is the $(d-2)$-flat where their panels meet, the polar of the
 line through $b_u$ and $b_v$. The condition at $v$ then says that
 $b_w \in \Pi_v$ for every $w$ in the closed neighbourhood of $v$
-(\cref{lem:pencil-d-point-configuration}).
+(\cref{lem:pencil-d-mutual-incidence},
+\cref{lem:pencil-d-point-configuration}).
 
 \emph{Nondegeneracy in dimension $d$.} A pencil realization in
 dimension $d$ is \emph{nondegenerate} (\cref{def:pencil-d-nondegenerate})
@@ -3792,10 +3795,12 @@ in every dimension.
     & \raggedright the polar form, \cref{sec:pencil-d-realization}
       \tabularnewline
   \raggedright The examples (\cref{sec:pencil-theorem-examples})
-    & \raggedright \cref{sec:pencil-cycle},
+    & \raggedright \cref{sec:pencil-cycle};
+      \cref{lem:pencil-d-mutual-incidence} and
       \cref{sec:pencil-extension} at $d = 3$; $K_{2,3}$ in
       \cref{sec:main-component-statements}
     & \raggedright mutually incident bodies,
+      \cref{lem:pencil-d-mutual-incidence} and
       \cref{sec:pencil-extension} \tabularnewline
   \raggedright Lifted pictures, the lifting space, one lifted picture
     suffices (\cref{sec:pencil-theorem-lifting})

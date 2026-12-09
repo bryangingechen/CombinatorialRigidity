@@ -3912,7 +3912,8 @@ lemmas use the embedding of a lower dimension
 \begin{proof}
   \leanok
   \uses{lem:pencil-d-nondegenerate-three, lem:pencil-d-nondegenerate-maps,
-        lem:pencil-d-embed-realization, lem:pencil-d-point-configuration}
+        lem:pencil-d-embed-realization, lem:pencil-d-point-configuration,
+        lem:pencil-d-mutual-incidence}
   At $d = 3$ this is \cref{lem:pencil-d-nondegenerate-three}. Let
   $d \ge 4$. If $G$ is nondegeneracy-feasible, it has a nondegenerate
   realization in dimension three (\cref{lem:pencil-d-nondegenerate-three}),
@@ -3931,7 +3932,7 @@ lemmas use the embedding of a lower dimension
   \end{enumerate}
   Then $\pi b_v$ is nonzero and lies in the three-dimensional subspace
   $\pi\Pi_v$, and $\pi b_w \in \pi \Pi_v$ for every $w$ in the closed
-  neighbourhood of $v$ (\cref{lem:pencil-d-point-configuration}). The
+  neighbourhood of $v$ (\cref{lem:pencil-d-mutual-incidence}). The
   normals of a link, or of a closed neighbourhood, lie in one subspace
   $\Pi_v$, where $\pi$ is injective, so they stay linearly independent.
   So part~(1) of \cref{lem:pencil-d-point-configuration} gives a pencil
@@ -4128,7 +4129,8 @@ the points of the realization.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-generic-steer, lem:pencil-d-point-configuration}
+  \uses{lem:pencil-generic-steer, lem:pencil-d-point-configuration,
+        lem:pencil-d-mutual-incidence}
   A body that is not a hub has at most three members in its closed
   neighbourhood, so, like every closed hub-neighbourhood, it has an
   assignment of places. The point $b^0_v$ is computed from the vectors
@@ -4153,7 +4155,7 @@ the points of the realization.
   every hub. At every body $v$ the vectors $n'_w$, $w$ in the closed
   hub-neighbourhood of $v$, are linearly independent
   (\cref{lem:pencil-d-nondegenerate-three}) and orthogonal to $b^0_v$
-  (\cref{lem:pencil-d-point-configuration}). Choose the first three
+  (\cref{lem:pencil-d-mutual-incidence}). Choose the first three
   auxiliary vectors of $v$ so that those at the places left empty complete
   them to a basis of $b^{0\perp}_v$. Then $y_1 \times y_2 \times y_3$ is
   nonzero and orthogonal to $b^{0\perp}_v$, so it is a nonzero multiple

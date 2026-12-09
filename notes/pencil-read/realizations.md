@@ -380,3 +380,99 @@ four defended definitions, both places of 2F, and `S`; not a fault, the signpost
 for the PI, the chapter's end; half, the content of the notes; not a fault, the subsection
 openings. Four of the findings counted as fixed rest on a judgment that the reader's reason was
 wrong (J1 to J4): the sentence was fixed, not removed.
+
+## The second version (item 26, 2026-12-08)
+
+The PI answered P1 to P8 at item 21's stop (`item21-for-the-pi.md`, the bullet "Eight things from
+the reads of the realizations chapter"). Item 26 applied parts 1, 2, 3, 5, 6 and 7 in one commit
+(P4 is item 24's trial, and P8 was item 27), with the pattern as the stop changed it, which is
+the coordinator's reading. No Lean changed. One node is new, no label is renamed, and the pinned
+names are the 51 of the parent, one of them now on two nodes (P2). Places are by subsection and
+node. "The builder's call" marks a wording or a place that the entry left open.
+
+- **P1 (6.1). One name.** The term is gone from the chapter (29 uses at the parent, counted with
+  the line breaks removed; the PI's entry has 20). At `d = 3` both
+  definitions define a "pencil realization", and a statement gives the data: "with normals `b_v`
+  and subspaces `Π_v`" or "with normals `n_v` and points `p_v`"; an existence statement says
+  "given by its normals and points". `def:pencil-panel-realization` stays a node, retitled
+  "Pencil realization in dimension three, by points", and `lem:pencil-d-agrees-three` is "The two
+  definitions in dimension three" (the builder's call). The notes that the PI asked for: the
+  opening's paragraph on the two comparisons; a sentence before `lem:pencil-d-agrees-three`;
+  after the two forms of claim (b), that at `d = 3` they are two conditions on one realization;
+  at nondegeneracy, where the second definition's term is now "nondegenerate in dimension `d`",
+  at `d = 3` too (the builder's call; the overview says "in the exchanged sense"); and the
+  formalization note after the definition by points, which says that there are two predicates.
+  `def:pencil-d-rank-hypothesis` keeps its clause at `d = 3` (decision 1) as a gloss, "for a
+  pencil realization given by its normals and points, this is the rank `6(|V(G)| − 1) −
+  def_3(G)`", and the sentence after it says that the condition is one. The first subsection
+  is "The definition of a pencil realization" (the builder's call, by *Titles and the
+  dimension*).
+- **P2 (6.2). The lemma.** `lem:pencil-d-mutual-incidence`, "Mutual incidence at adjacent
+  bodies": `b_w ∈ Π_v` for every `w ∈ N[v]`, and at `d = 3` the mutual incidence of adjacent
+  bodies. It follows `lem:pencil-d-agrees-three` (the builder's call: its clause at `d = 3` is
+  stated with points, so it comes after both definitions and their comparison). Its proof is
+  the pin's, by the hinge as a subspace. Part (2) of `lem:pencil-d-point-configuration` keeps its
+  claim on the extensor. The chapter cites the new lemma in eleven places, where it cited the
+  fifth subsection, the lemma on a hinge in two pencils "at `d = 3`" or part (2), or gave no
+  citation. Re-aimed with them: four places of the overview (after its lemma on mutually incident bodies, the proof of
+  `lem:pencil-lifted-lose-nothing`, the paragraph on dimension `d`, one row of "Where the details
+  are") and two proofs of `pencil-d.tex`. `lem:pencil-closed-nbhd-det` stays at the close of the
+  fifth subsection, where the PI saw it (P5 (b)), with its lead-in re-aimed.
+  **Three things here are for item 22, as they need a docstring changed** (the work log's entry
+  has them): the pin `HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd` is on the new
+  node and still on `lem:pencil-d-point-configuration`, which no longer states it; the `d = 3`
+  clause has no pin of its own; and the Lean derives the incidence at `d = 3` from a fact pinned
+  on the lemma on a hinge in two pencils, so the two proofs that cite the new lemma for it keep
+  that lemma in their `\uses`.
+- **P3 (6.3). The polarity lemma's proof** is by the hinge as a subspace: `K p_v ⊆ A ⊆ n_v^⊥`,
+  so `K n_v ⊆ A^⊥ ⊆ p_v^⊥`, and `*C_e` is the extensor of `A^⊥`. A formalization note follows
+  the paragraph on the polar: what the proof does, what the formalization does (two statements
+  on an element of the screw space, each proved from one product, the zero element included),
+  and why (the formalization has no hinge as a subspace: both conditions are on a product of
+  vectors). The three pins stay, for item 25. The proof's `\uses` gains
+  `lem:decomposable-extensor-span-unique`, which the Lean does not use there.
+- **P5 (6.5).** Rows (a), (b), (c) and (e) are kept. (d) The remark's second paragraph: "One of
+  them requires only a common point, as at `d = 3`: the hinges at each body lie in its panel and
+  pass through one point of it", with the example in `K⁵`; **"requires" where the recommendation
+  had "asking"** (principle A; the builder's call). The note after the definition by points
+  keeps its sentence on `d ≥ 4`. (f) `p_v` is nonzero in `lem:pencil-d-agrees-three`; part (1)
+  of `lem:pencil-d-point-configuration` says "the panel-hinge framework", and the note beside it
+  has the rows clause, in the three parts of *A note's reason*. The five lines of TeX comments
+  are gone.
+- **P6 (6.6). The three moves.** The subsections are: the definition; the polarity; the
+  deficiency rank and the two forms of claim (b); the cycles; a hinge in two pencils;
+  nondegenerate realizations. (1) `lem:pencil-d-point-configuration`, with its lead-in and its
+  note, follows the two definitions of the third subsection; the passage on dependent normals
+  follows its note, joined to the paragraph on why neither condition is in the definition. (2)
+  `rem:pencil-d-strongest` closes the first subsection; the passage on the definition by the
+  normals alone is its third paragraph, and now cites the new lemma for "every pencil
+  realization is one". (3) The cycles are the fourth subsection. Two bodies joined by two edges
+  are counted once, in the remark, and the third subsection refers to it.
+  **The check, on the tree**: no proof cites or `\uses` a node of a later subsection. What
+  points forward: three statements `\uses{def:pencil-nondegenerate}`, where `Graph.closedNbhd`
+  is pinned (two did before; `notes/FRICTION.md` has the entry); the remark's third paragraph
+  cites `lem:pencil-d-point-configuration`; `fmlnote:pencil-claims` lists the two definitions of
+  nondegeneracy; and openers say where a result is used.
+- **P7 (6.7). The symbols.** `N[v]` and `N_{≥3}[v]` are defined in "Throughout", until item 10
+  defines them in the overview, and as a gloss in `def:pencil-nondegenerate`, which pins their
+  Lean (the builder's call). They are in the statements, the conditions (ii) and (iii) of both
+  definitions and the proofs; "closed neighbourhood" in words stays in titles, in openers and
+  where a statement glosses the symbol. The set of bodies is `T` wherever it was `S`, and `S` is
+  a motion.
+- **The pattern** (the coordinator's reading). "Let `d ≥ 3`" in the six statements in dimension
+  `d` that lacked it. "Hinge" for its extensor is said once, in the notation. `def_d` is glossed
+  there, as the exemplar does. The paragraph "At `d = 3`" follows the proof of the lemma on a
+  hinge in two pencils, before its note; the clause of part (2) at `d = 3` is proved inside, as
+  the statement claims it. The new lemma has such a paragraph too. Sizes are in symbols where a
+  sentence is matched against a statement (`|N_{≥3}[v]| ≤ 3`, `|N[v]| ≥ 4`).
+- **Not changed.** The note after `lem:pencil-d-two-pencil-extension` gives no reason for the
+  second proof at `d = 3`: the PI's answer on S22 gives it one only if item 24's trial does not
+  land. L1's three points wait for item 6's note. **For the PI's read (item 30)**: whether
+  `lem:pencil-closed-nbhd-det` should follow the new lemma, of which it is now a consequence;
+  its Lean reaches the fifth subsection's node until item 22 moves a pin.
+
+`scripts/blueprint-deps.py`, against the parent: 757 nodes for 756 and 1234 pins for 1233 (1219
+distinct in both); no new missing edge; eleven more implied edges; seven more `\uses` with no
+Lean basis, which are the new lemma's clause at `d = 3` (two), the citations of the new lemma
+where the Lean derives the incidence at `d = 3` another way (four) and the polarity proof's use
+of the span lemma (one).

@@ -21,32 +21,38 @@ pencil realizations in dimension three to those of claim (c)
 (\cref{lem:pencil-d-nondegenerate-three}).
 
 The subsections are in the order of dependence: no proof uses a
-subsection after its own. The first defines pencil realizations,
-in dimension $d$ and with a point at each body as in
+subsection after its own. The first defines pencil realizations, in
+dimension $d$ and, at $d = 3$, by a point at each body as in
 \cref{sec:pencil-theorem-statement}, and shows that at $d = 3$ the two
-definitions describe the same frameworks. The second proves that at
+definitions describe the same frameworks. It then proves that adjacent
+bodies are mutually incident (\cref{lem:pencil-d-mutual-incidence}).
+The second proves that at
 $d = 3$ the polarity exchanges the points and the panels of a pencil
 realization. The third defines the deficiency rank and the two forms of
-claim (b), and derives their equivalence from the polarity. The fourth
+claim (b), describes the realizations of the first form
+(\cref{lem:pencil-d-point-configuration}), and derives the equivalence
+of the two forms from the polarity. In the fourth we realize the cycles
+on three and four bodies, an example of
+\cref{sec:pencil-theorem-examples} that no later proof uses. The fifth
 describes the hinges that an edge can have once its two ends have their
 normals and subspaces. Each construction of the reduction uses this
 description (\cref{sec:pencil-reduction}), and at $d = 3$ it is the
-lemma on mutually incident bodies. The fourth subsection ends with an
+lemma on mutually incident bodies. The fifth subsection ends with an
 equation on the points of a closed neighbourhood
 (\cref{lem:pencil-closed-nbhd-det}), which
-\cref{rem:pencil-parameter-count} uses. The fifth defines nondegenerate
-realizations, with points as in claim (c) and in dimension $d$, proves
+\cref{rem:pencil-parameter-count} uses. The last defines nondegenerate
+realizations, by points as in claim (c) and in dimension $d$, proves
 the two necessary conditions of \cref{sec:pencil-theorem-statement},
-and compares the two definitions at $d = 3$. In the last we realize the
-cycles on three and four bodies, an example of
-\cref{sec:pencil-theorem-examples} that no later proof uses.
+and compares the two definitions at $d = 3$.
 
 Throughout, $K$ is a field, $d \ge 3$ and $D = \binom{d+1}{2}$. No
 result of this chapter requires $K$ to be infinite. A multigraph $G$
 may have parallel edges and loops, and its vertices are its bodies. The
 \emph{degree} of a body is the number of edges at it, with a loop
-counted twice. The \emph{closed neighbourhood} of a body $v$ consists
-of $v$ and its neighbours.
+counted twice. The \emph{closed neighbourhood} $N[v]$ of a body $v$
+consists of $v$ and its neighbours, and $N_{\ge 3}[v]$ is the set of
+the bodies of degree at least three in $N[v]$. A body $w$ lies in
+$N[v]$ exactly when $v$ lies in $N[w]$.
 
 For a vector $x \in K^{d+1}$ we write $x^{\perp}$ for the space of the
 vectors $y$ with $x \cdot y = 0$, a hyperplane when $x \neq 0$. For a
@@ -73,12 +79,20 @@ A body-hinge framework on $G$ has an element $C_e$ of the screw space
 at each edge $e$, the extensor of the hinge of $e$
 (\cref{def:hinge-constraint}). It can be zero in the panel-hinge
 frameworks defined below, and it is nonzero in every pencil
-realization. A motion of the framework is a map $S$ from the bodies to
-the screw space such that $S(u) - S(v)$ is a multiple of $C_e$ at every
-edge $e$ with ends $u$ and $v$; \cref{sec:pencil-theorem} writes $S_u$
-for $S(u)$. The rank of the framework is the rank of its rigidity
-matrix, which is $D|V(G)|$ minus the dimension of the space of motions
-(\cref{def:rigidity-matrix}). When every $C_e$ is nonzero, the rank is
+realization. We also say hinge for the extensor of a hinge: a framework
+has the hinges $C_e$, and a hinge is nonzero when its extensor is. A
+motion of the framework is a map $S$ from the bodies to the screw space
+such that $S(u) - S(v)$ is a multiple of $C_e$ at every edge $e$ with
+ends $u$ and $v$; \cref{sec:pencil-theorem} writes $S_u$ for $S(u)$.
+The rank of the framework is the rank of its rigidity matrix, which is
+$D|V(G)|$ minus the dimension of the space of motions
+(\cref{def:rigidity-matrix}). For a partition $P$ of $V(G)$, let
+$d_G(P)$ be the number of edges of $G$ that join different parts of
+$P$. The deficiency $\operatorname{def}_d(G)$ is the largest value
+$D(|P| - 1) - (D - 1)\,d_G(P)$ of a partition $P$ of $V(G)$
+(\cref{def:D-deficiency}; the earlier chapters write
+$\operatorname{def}(\tilde G)$ for it, where $\tilde G$ repeats each
+edge of $G$ $D - 1$ times). When every $C_e$ is nonzero, the rank is
 at most $D(|V(G)| - 1) - \operatorname{def}_d(G)$, the
 \emph{deficiency rank} of $G$ in dimension $d$
 (\cref{sec:pencil-theorem-every-dimension}).
@@ -114,32 +128,33 @@ $\Pi_v^{\perp}$, the \emph{flat} of $v$
 \cref{sec:pencil-theorem-statement}, where $d = 3$, a body $v$ has a
 point $p_v$ and a panel $\pi_v$ through it. We write $n_v$ for a normal
 vector of $\pi_v$, so that $\pi_v = n_v^{\perp}$ and
-$p_v \cdot n_v = 0$, and we call a realization so described a
-\emph{pencil realization with points}. First, at $d = 3$ the two
-definitions
-describe the same frameworks. A pencil realization in dimension three
-with normals $b_v$ and subspaces $\Pi_v$ is a pencil realization with
-points, with the normals $n_v = b_v$ and with the points $p_v$ that
-span the flats, so that $\Pi_v = p_v^{\perp}$
-(\cref{lem:pencil-d-agrees-three}). Second, the polarity takes a pencil
-realization with normals $n_v$ and points $p_v$ to another framework,
-its polar, whose hinges are the polars of the given hinges. The polar
-is a pencil realization with normals $p_v$ and points $n_v$, and it has
-the same rank (\cref{lem:pencil-self-dual}). In the condition of claim
-(b) and in the three conditions of nondegeneracy, the panels of
-dimension $d$ have the role of the points of
-\cref{sec:pencil-theorem-statement}, and the flats have the role of its
-panels. So at $d = 3$ the two
-definitions of each are different conditions on one framework, and the
-polarity takes the frameworks that satisfy one to those that satisfy
-the other. The table gives each definition, and the lemma that compares
-the two at $d = 3$.
+$p_v \cdot n_v = 0$. First, at $d = 3$ the two definitions describe the
+same frameworks. A framework is a pencil realization with normals $b_v$
+and subspaces $\Pi_v$ exactly when it is one with the normals
+$n_v = b_v$ and with the points $p_v$ that span the flats, so that
+$\Pi_v = p_v^{\perp}$ (\cref{lem:pencil-d-agrees-three}). So at $d = 3$
+we say pencil realization for both, and a statement gives the data of
+the realization: its normals and subspaces, or its normals and points.
+Second, the polarity takes a pencil realization with normals $n_v$ and
+points $p_v$ to another framework, its polar, whose hinges are the
+polars of the given hinges. The polar is a pencil realization with
+normals $p_v$ and points $n_v$, and it has the same rank
+(\cref{lem:pencil-self-dual}). In the condition of claim (b) and in the
+three conditions of nondegeneracy, the panels of dimension $d$ have the
+role of the points of \cref{sec:pencil-theorem-statement}, and the
+flats have the role of its panels. So at $d = 3$ the two definitions of
+each are different conditions on one framework, and the polarity takes
+the frameworks that satisfy one to those that satisfy the other. Here
+the two definitions have different names: independent normals and
+distinct points at adjacent bodies, for the condition of claim (b), and
+nondegenerate in dimension $d$ and nondegenerate. The table gives each
+definition, and the lemma that compares the two at $d = 3$.
 \begin{center}
 \begin{tabular}{p{2.5cm}p{3.2cm}p{3.2cm}p{3.5cm}}
   & \raggedright \emph{In dimension $d$, with normals $b_v$ and
       subspaces $\Pi_v$}
-    & \raggedright \emph{With points, at $d = 3$, with normals $n_v$
-      and points $p_v$}
+    & \raggedright \emph{At $d = 3$, with normals $n_v$ and points
+      $p_v$}
     & \raggedright \emph{The two at $d = 3$} \tabularnewline
   \hline
   \raggedright A pencil realization
@@ -166,8 +181,9 @@ the two at $d = 3$.
       (\cref{lem:pencil-d-nondegenerate-three}) \tabularnewline
 \end{tabular}
 \end{center}
-A statement about a pencil realization with points is at $d = 3$, and
-opens by saying so. Every other statement holds for all $d \ge 3$.
+A statement about a pencil realization given by its normals and points
+is at $d = 3$, and opens by saying so. Every other statement holds for
+all $d \ge 3$.
 
 One reading changes between \cref{sec:pencil-theorem} and the later
 chapters. In \cref{sec:pencil-theorem} the lifted point of a body $v$
@@ -177,28 +193,28 @@ realization of one reading is the polar of the realization of the
 other, so the two have the same rank
 (\cref{sec:pencil-theorem-every-dimension}).
 
-Two bodies $u$ and $v$ of a pencil realization with points are
-\emph{mutually incident} if the point of each lies in the panel of the
-other, that is, if $p_u \cdot n_v = 0$ and $p_v \cdot n_u = 0$
-(\cref{sec:pencil-theorem-prelim}).
+At $d = 3$, two bodies $u$ and $v$ with points $p_u$ and $p_v$ and
+normals $n_u$ and $n_v$ are \emph{mutually incident} if the point of
+each lies in the panel of the other, that is, if $p_u \cdot n_v = 0$
+and $p_v \cdot n_u = 0$ (\cref{sec:pencil-theorem-prelim}).
 
-\subsection{Pencil realizations in every dimension}
+\subsection{The definition of a pencil realization}
 \label{sec:pencil-d-realization}
 
 This subsection defines the realizations of the theorem. The definition
 in dimension $d$ is the one of
 \cref{sec:pencil-theorem-every-dimension}, and the later chapters work
-with it. The definition with points is the one of
+with it. The definition by points, at $d = 3$, is the one of
 \cref{sec:pencil-theorem-statement}, in which
 \cref{thm:pencil-realization-theorem} is stated. At $d = 3$ the two
-describe the same frameworks (\cref{lem:pencil-d-agrees-three}). A
-remark then compares the definition in dimension $d$ with the stronger
-and the weaker conditions of its kind (\cref{rem:pencil-d-strongest}).
-The subsection ends with the pencil realizations in which adjacent
-bodies have linearly independent normals
-(\cref{lem:pencil-d-point-configuration}). The realizations obtained by
-lifting pictures are of this kind
-(\cref{sec:pencil-theorem-every-dimension}).
+describe the same frameworks (\cref{lem:pencil-d-agrees-three}). We
+then prove the incidence that every pencil realization satisfies at
+adjacent bodies (\cref{lem:pencil-d-mutual-incidence}). The examples of
+\cref{sec:pencil-theorem-examples} and the two necessary conditions of
+a nondegenerate realization (\cref{lem:pencil-feasible-hub-conditions})
+use it. The subsection ends with a remark that compares the definition
+in dimension $d$ with stronger and weaker ones
+(\cref{rem:pencil-d-strongest}).
 
 The hinges at a body of a pencil realization lie in its panel and
 contain its flat. The first condition is that their extensors lie in
@@ -211,11 +227,12 @@ the panel. The second is the condition of the next definition.
         CombinatorialRigidity.Molecular.extensorThroughSubspace_span_singleton_iff}
   \leanok
   \uses{def:screw-space, def:extensor}
-  An extensor $C \in \bigwedge^{d-1} K^{d+1}$ \emph{passes through} a
-  subspace $A$ of $K^{d+1}$ if $C = x_1 \vee \cdots \vee x_{d-1}$ for
-  vectors $x_1, \dots, x_{d-1}$ whose span contains $A$. It
-  \emph{passes through} a vector $p \in K^{d+1}$ if it passes through
-  the span of $p$, that is, if the span of the $x_i$ contains $p$.
+  Let $d \ge 3$. An extensor $C \in \bigwedge^{d-1} K^{d+1}$
+  \emph{passes through} a subspace $A$ of $K^{d+1}$ if
+  $C = x_1 \vee \cdots \vee x_{d-1}$ for vectors $x_1, \dots, x_{d-1}$
+  whose span contains $A$. It \emph{passes through} a vector
+  $p \in K^{d+1}$ if it passes through the span of $p$, that is, if the
+  span of the $x_i$ contains $p$.
 \end{definition}
 
 A nonzero extensor determines its hinge. So it passes through $A$
@@ -234,9 +251,9 @@ edge. The definitions below require it through that definition.
         CombinatorialRigidity.Molecular.exists_hasPencilPlaneRealization_one_iff}
   \leanok
   \uses{def:coplanar-panel-realization, def:extensor-through-flat}
-  A \emph{pencil realization} of a multigraph $G$ in dimension $d$ is a
-  hinge-coplanar panel realization of $G$ in dimension $d$
-  (\cref{def:coplanar-panel-realization}), with normal
+  Let $d \ge 3$. A \emph{pencil realization} of a multigraph $G$ in
+  dimension $d$ is a hinge-coplanar panel realization of $G$ in
+  dimension $d$ (\cref{def:coplanar-panel-realization}), with normal
   $b_v \in K^{d+1}$ at each body $v$, together with a three-dimensional
   subspace $\Pi_v$ of $K^{d+1}$ containing $b_v$ at each body $v$, such
   that the extensor $C_e$ of the hinge of every edge $e$ passes through
@@ -272,39 +289,19 @@ pencil realization, by the polars of its panels, flats and hinges, its
 \emph{polar form}. From $d = 4$ on the lines are not hinges, so the
 polar form is not a framework (\cref{sec:pencil-duality}).
 
-The subspaces $\Pi_v$ cannot be left out of the definition, although at
-many edges the normals determine the hinge. At an edge $uv$ whose two
-normals are linearly independent, the hinge is the $(d-2)$-flat
-$b_u^{\perp} \cap b_v^{\perp}$ where the two panels meet, and the
-condition at the edge is that each normal lies in the subspace of the
-other end (\cref{lem:pencil-d-point-configuration}). At an edge whose
-two normals are dependent, the two panels coincide. The hinge can then
-be any $(d-2)$-flat of the common panel that contains the flats of both
-ends, and only the subspaces restrict it. Such edges cannot be avoided.
-If two bodies joined by two edges have distinct panels, both hinges are
-the flat where the panels meet. The rank is then $D - 1$, and the
-deficiency rank is $D$ (\cref{sec:pencil-theorem-statement}). Now
-consider the weaker definition by the normals alone: a hinge-coplanar
-panel realization in which the normals of each closed neighbourhood lie
-in a three-dimensional subspace. Where adjacent bodies have independent
-normals it agrees with ours (\cref{lem:pencil-d-point-configuration}).
-But it does not restrict the hinges in a common panel. Under it, at
-$d = 3$, two bodies with one panel, joined by three edges whose hinges
-are three lines of that panel with no common point, would form a pencil
-realization.
-
 At $d = 3$ the flat $\Pi_v^{\perp}$ is spanned by one vector, and a
 pencil realization can be given by a point at each body in place of the
 subspace. This is the definition of
 \cref{sec:pencil-theorem-statement}.
 
-\begin{definition}[Pencil realization with points]
+\begin{definition}[Pencil realization in dimension three, by points]
   \label{def:pencil-panel-realization}
   \lean{CombinatorialRigidity.Molecular.HasPencilPanelRealization}
   \leanok
   \uses{def:coplanar-panel-realization, def:extensor-through-flat}
-  Let $d = 3$. A \emph{pencil realization with points} of a multigraph
-  $G$ is a hinge-coplanar panel realization of $G$ in dimension three
+  Let $d = 3$. A \emph{pencil realization} of a multigraph $G$
+  \emph{with normals $n_v$ and points $p_v$} is a hinge-coplanar panel
+  realization of $G$ in dimension three
   (\cref{def:coplanar-panel-realization}), with normal $n_v \in K^4$ at
   each body $v$, together with a nonzero vector $p_v \in K^4$ with
   $p_v \cdot n_v = 0$ at each body $v$, such that the extensor $C_e$ of
@@ -315,11 +312,12 @@ subspace. This is the definition of
 \end{definition}
 
 \begin{fmlnote}
-  The formalization states the definition of a pencil realization with
-  points in every dimension $d$, with $n_v$ and $p_v$ in $K^{d+1}$.
-  Every result uses it at $d = 3$. From $d = 4$ on its condition is
-  weaker than that of \cref{def:pencil-d-realization}
-  (\cref{rem:pencil-d-strongest}).
+  The two definitions of a pencil realization are two predicates in the
+  formalization, one for normals and subspaces and one for normals and
+  points. The formalization states the second in every dimension $d$,
+  with $n_v$ and $p_v$ in $K^{d+1}$, and every result uses it at
+  $d = 3$. From $d = 4$ on its condition is weaker than that of
+  \cref{def:pencil-d-realization} (\cref{rem:pencil-d-strongest}).
 \end{fmlnote}
 
 Every hinge at $v$ is then a line through the point $p_v$ in the panel
@@ -328,48 +326,94 @@ $p_v \cdot n_v = 0$ follows from the other conditions: the hinge of the
 edge is spanned by vectors of $n_v^{\perp}$, and $p_v$ lies in their
 span. We require it at every body, so that the normals and the points
 have symmetric roles under the polarity (\cref{sec:pencil-duality}).
+The next lemma shows that these are the pencil realizations in
+dimension three, which is why the two definitions have one name.
 
-\begin{lemma}[Pencil realizations in dimension three]
+\begin{lemma}[The two definitions in dimension three]
   \label{lem:pencil-d-agrees-three}
   \lean{CombinatorialRigidity.Molecular.hasPencilPlaneRealization_two_iff,
         CombinatorialRigidity.Molecular.exists_hasPencilPlaneRealization_two_iff}
   \leanok
   \uses{def:pencil-d-realization, def:pencil-panel-realization}
-  Let $d = 3$, and at each body $v$ of $G$ let $p_v \in K^4$ and
-  $\Pi_v = p_v^{\perp}$. A body-hinge framework on $G$, with a vector
-  $b_v \in K^4$ at each body $v$, is a pencil realization in dimension
-  $d$ with normals $b_v$ and subspaces $\Pi_v$
+  Let $d = 3$, and at each body $v$ of $G$ let $p_v \in K^4$ be nonzero
+  and $\Pi_v = p_v^{\perp}$. A body-hinge framework on $G$, with a
+  vector $b_v \in K^4$ at each body $v$, is a pencil realization in
+  dimension $d$ with normals $b_v$ and subspaces $\Pi_v$
   (\cref{def:pencil-d-realization}) exactly when it is a pencil
-  realization with points, with normals $b_v$ and points $p_v$
+  realization with normals $b_v$ and points $p_v$
   (\cref{def:pencil-panel-realization}). Consequently it is a pencil
   realization in dimension $d$ with normals $b_v$ and some subspaces
-  exactly when it is a pencil realization with points, with normals
-  $b_v$ and some points.
+  exactly when it is a pencil realization with normals $b_v$ and some
+  points.
 \end{lemma}
 \begin{proof}
   \leanok
   Both definitions require a hinge-coplanar panel realization with
-  normals $b_v$. As the dot product of $K^4$ is nondegenerate,
-  $\Pi_v^{\perp}$ is the span of $p_v$, and
-  $\dim \Pi_v = 4 - \dim \Pi_v^{\perp}$. So $\Pi_v$ is
-  three-dimensional exactly when $p_v \neq 0$. The condition
-  $b_v \in \Pi_v$ is the incidence $p_v \cdot b_v = 0$. An extensor
-  passes through $\Pi_v^{\perp}$ exactly when it passes through $p_v$
-  (\cref{def:extensor-through-flat}). This proves the first statement.
-  The second follows, as every three-dimensional subspace of $K^4$ is
-  $p^{\perp}$ for a nonzero vector $p$.
+  normals $b_v$. As the dot product of $K^4$ is nondegenerate and
+  $p_v \neq 0$, the subspace $\Pi_v = p_v^{\perp}$ is
+  three-dimensional, and $\Pi_v^{\perp}$ is the span of $p_v$. The
+  condition $b_v \in \Pi_v$ is the incidence $p_v \cdot b_v = 0$. An
+  extensor passes through $\Pi_v^{\perp}$ exactly when it passes
+  through $p_v$ (\cref{def:extensor-through-flat}). This proves the
+  first statement. The second follows, as every three-dimensional
+  subspace of $K^4$ is $p^{\perp}$ for a nonzero vector $p$, and the
+  points of a pencil realization are nonzero.
 \end{proof}
 
-So at $d = 3$ a pencil realization in dimension $d$ and a pencil
-realization with points are two descriptions of one framework, with the
-same panels $b_v^{\perp}$ and the same rank. The point $p_v$ spans the
-flat $\Pi_v^{\perp}$, and the plane $\Pi_v$ is the polar of the point.
+So at $d = 3$ the two definitions describe one framework, with the same
+panels $b_v^{\perp}$ and the same rank. The point $p_v$ spans the flat
+$\Pi_v^{\perp}$, and the plane $\Pi_v$ is the polar of the point.
 
-The remark that follows places the condition of
-\cref{def:pencil-d-realization} among the conditions of its kind. Under
-a stronger one the hinges at a body cannot differ, and the condition of
-\cref{def:pencil-panel-realization}, read in dimension $d$, is weaker
-from $d = 4$ on. No proof uses the remark.
+At an edge, the conditions at its two ends imply an incidence between
+them, whatever their normals: the normal of each end lies in the
+subspace of the other.
+
+\begin{lemma}[Mutual incidence at adjacent bodies]
+  \label{lem:pencil-d-mutual-incidence}
+  \lean{CombinatorialRigidity.Molecular.HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd}
+  \leanok
+  \uses{def:pencil-d-realization, def:pencil-panel-realization,
+        def:pencil-nondegenerate}
+  Let $d \ge 3$. In a pencil realization of a multigraph $G$ in
+  dimension $d$ with normals $b_v$ and subspaces $\Pi_v$
+  (\cref{def:pencil-d-realization}), we have $b_w \in \Pi_v$ for every
+  body $v$ and every $w \in N[v]$, the closed neighbourhood of $v$. In
+  particular, at $d = 3$, in a pencil realization with normals $n_v$
+  and points $p_v$ (\cref{def:pencil-panel-realization}), adjacent
+  bodies are mutually incident: $p_u \cdot n_v = 0$ and
+  $p_v \cdot n_u = 0$ at every edge $uv$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:decomposable-extensor-span-unique, def:extensor-through-flat,
+        def:genuine-hinge-realization, lem:pencil-d-agrees-three}
+  Let $w \in N[v]$. If $w = v$, then $b_v \in \Pi_v$ by definition.
+  Otherwise an edge $e$ joins $v$ and $w$. Its extensor $C_e$ is
+  nonzero, so it determines the hinge $A$ of $e$
+  (\cref{lem:decomposable-extensor-span-unique}). As $C_e$ passes
+  through $\Pi_v^{\perp}$ and lies in the panel with normal $b_w$, we
+  have $\Pi_v^{\perp} \subseteq A \subseteq b_w^{\perp}$
+  (\cref{def:extensor-through-flat},
+  \cref{def:genuine-hinge-realization}). So $b_w$ is orthogonal to
+  $\Pi_v^{\perp}$, that is, $b_w \in (\Pi_v^{\perp})^{\perp} = \Pi_v$.
+
+  At $d = 3$, a pencil realization with normals $n_v$ and points $p_v$
+  is a pencil realization in dimension three with normals $n_v$ and
+  subspaces $\Pi_v = p_v^{\perp}$ (\cref{lem:pencil-d-agrees-three}).
+  So $n_w \in p_v^{\perp}$, that is, $p_v \cdot n_w = 0$, for every
+  $w \in N[v]$. At an edge $uv$ this holds at $v$ with $w = u$, and at
+  $u$ with $w = v$.
+\end{proof}
+
+At $d = 3$, as also $p_v \cdot n_v = 0$, the panels of the bodies of
+$N[v]$ all pass through the point $p_v$, and the panel $\pi_v$ contains
+the points of the bodies of $N[v]$.
+
+The subsection closes with a remark on the definition in dimension
+$d$, which compares its condition with stronger and weaker ones. Under
+a stronger condition of its kind the hinges at a body cannot differ. A
+weaker one requires only a common point at each body, as at $d = 3$.
+And the subspaces $\Pi_v$ cannot be left out. No proof uses the remark.
 
 \begin{remark}[Weaker and stronger conditions]
   \label{rem:pencil-d-strongest}
@@ -399,11 +443,10 @@ from $d = 4$ on. No proof uses the remark.
 
   A pencil realization satisfies the weaker conditions of this kind:
   its hinges at each body lie in a hyperplane, and they contain a
-  common $j$-flat for every $j \le d - 3$. One of these is the
-  condition of \cref{def:pencil-panel-realization} read in dimension
-  $d$, that the hinges at each body lie in its panel and pass through
-  one point of it. For $d \ge 4$ it is weaker than the condition of
-  \cref{def:pencil-d-realization}. In
+  common $j$-flat for every $j \le d - 3$. One of them requires only a
+  common point, as at $d = 3$: the hinges at each body lie in its panel
+  and pass through one point of it. For $d \ge 4$ it is weaker than the
+  condition of \cref{def:pencil-d-realization}. In
   $K^5$, with basis $e_0, \dots, e_4$, the three-dimensional subspaces
   spanned by $e_1, e_2, e_3$, by $e_1, e_2, e_4$ and by $e_1, e_3, e_4$
   are planes of projective $4$-space that lie in the hyperplane
@@ -411,98 +454,20 @@ from $d = 4$ on. No proof uses the remark.
   all three. So at $d = 4$ three hinges at a body can lie in its panel
   and pass through one point of it without containing a common line,
   which is what the flat of the body is at $d = 4$.
+
+  The subspaces $\Pi_v$ cannot be left out of the definition. Consider
+  the definition by the normals alone: a hinge-coplanar panel
+  realization in which the normals of the bodies of each closed
+  neighbourhood $N[v]$ lie in a three-dimensional subspace. Every
+  pencil realization is one, with the subspace $\Pi_v$
+  (\cref{lem:pencil-d-mutual-incidence}), and where adjacent bodies
+  have linearly independent normals the two definitions agree
+  (\cref{lem:pencil-d-point-configuration}). But the definition by the
+  normals alone does not restrict the hinges of two bodies with a
+  common panel. Under it, at $d = 3$, two bodies with one panel, joined
+  by three edges whose hinges are three lines of that panel with no
+  common point, would form a pencil realization.
 \end{remark}
-
-The next lemma is on the pencil realizations in which adjacent bodies
-have linearly independent normals, that is, distinct panels. The hinge
-of an edge $uv$ is then the flat where the panels of its two ends meet,
-and its extensor is a nonzero multiple of $C(b_u, b_v)$. By part~(1), a
-lifted
-picture over an admissible picture is a pencil realization
-(\cref{lem:pencil-d-config-realization}). The rank of a lifted picture
-is defined as the rank of the panel-hinge framework whose normals are
-the lifted points, and by part~(1) it is the rank of this realization.
-Part~(2) is the converse. Its incidence, that the normal of each body
-lies in the subspace of each of its neighbours, holds in every pencil
-realization, whatever its normals. The lemma states it under the
-hypothesis of independent normals, and \cref{sec:pencil-extension}
-derives it without. At $d = 3$ the incidence is that adjacent bodies
-are mutually incident.
-
-\begin{lemma}[Realizations with independent adjacent normals]
-  \label{lem:pencil-d-point-configuration}
-  \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.toPatchedBodyHinge,
-        CombinatorialRigidity.Molecular.PanelHingeFramework.span_rigidityRows_toPatchedBodyHinge,
-        CombinatorialRigidity.Molecular.PanelHingeFramework.hasPencilPlaneRealization_toPatchedBodyHinge,
-        CombinatorialRigidity.Molecular.HasPencilPlaneRealization.supportExtensor_eq_smul_panelSupportExtensor,
-        CombinatorialRigidity.Molecular.HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd}
-  \leanok
-  \uses{def:pencil-d-realization, def:panel-support-extensor,
-        def:panel-hinge-framework, def:rigidity-matrix, def:pencil-nondegenerate}
-  Let a nonzero $b_v \in K^{d+1}$ and a three-dimensional subspace
-  $\Pi_v$ containing $b_v$ be given at each body $v$ of $G$, with $b_u$
-  and $b_v$ linearly independent at every edge $uv$.
-  \begin{enumerate}
-    \item If $b_w \in \Pi_v$ for every body $v$ and every $w$ in the
-          closed neighbourhood of $v$, the framework on $G$ whose hinge
-          at each edge $uv$ is the panel-support extensor $C(b_u, b_v)$
-          (\cref{def:panel-support-extensor}) is, with the normals $b$
-          and the subspaces $\Pi$, a pencil realization of $G$ in
-          dimension $d$. Its hinges are those of the panel-hinge
-          framework on $G$ with normals $b$
-          (\cref{def:panel-hinge-framework}), and the rows of the two
-          rigidity matrices (\cref{def:rigidity-matrix}) span the same
-          space.
-    \item Conversely, in a pencil realization of $G$ in dimension $d$
-          with normals $b$ and subspaces $\Pi$, the extensor of the
-          hinge of every edge $uv$ is a nonzero multiple of
-          $C(b_u, b_v)$, and $b_w \in \Pi_v$ for every $w$ in the closed
-          neighbourhood of every body $v$.
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:panel-support-extensor-join, lem:meet-two-hyperplanes,
-        lem:decomposable-extensor-span-unique}
-  Let $uv$ be an edge. As $b_u$ and $b_v$ are independent, $C(b_u, b_v)$
-  is the extensor of a basis of the $(d-1)$-dimensional subspace
-  $b_u^{\perp} \cap b_v^{\perp}$ (\cref{lem:panel-support-extensor-join}),
-  and it is nonzero. So it lies in both panels. When $b_u$ and $b_v$ lie
-  in $\Pi_v$, we have
-  $\Pi_v^{\perp} \subseteq b_u^{\perp} \cap b_v^{\perp}$, so
-  $C(b_u, b_v)$ passes through $\Pi_v^{\perp}$. Under the hypothesis of
-  (1) this holds at $v$, as $u$ and $v$ lie in the closed neighbourhood
-  of $v$, and likewise at $u$. So the framework of (1) is a pencil
-  realization. At every edge its hinge is that of the panel-hinge
-  framework with normals $b$. The rows of an edge in the rigidity
-  matrix depend only on its hinge, so the rows of the two matrices span
-  the same space.
-
-  For (2), the extensor of the hinge of $uv$ is nonzero and lies in both
-  panels. As a nonzero extensor determines its hinge, it is the extensor
-  of $d - 1$ independent vectors that are orthogonal to both $b_u$ and
-  $b_v$, and so a nonzero multiple of $C(b_u, b_v)$
-  (\cref{lem:meet-two-hyperplanes},
-  \cref{lem:decomposable-extensor-span-unique}). It also passes through
-  $\Pi_v^{\perp}$, so $\Pi_v^{\perp}$ lies in the span of these vectors,
-  which are orthogonal to $b_u$. Hence
-  $b_u \in (\Pi_v^{\perp})^{\perp} = \Pi_v$. This step does not use the
-  independence of $b_u$ and $b_v$. As also $b_v \in \Pi_v$, the
-  incidence holds for every member of the closed neighbourhood of $v$,
-  which consists of $v$ and the other ends of the edges at $v$.
-\end{proof}
-
-\begin{fmlnote}
-  In the formalization a body-hinge framework has a hinge at every
-  label of a fixed set of edge labels, including the labels that are
-  not edges of $G$, and the definition of a hinge-coplanar panel
-  realization requires all of these hinges to be nonzero
-  (\cref{def:coplanar-panel-realization}). So at the labels that are
-  not edges of $G$, the framework of (1) has a fixed nonzero hinge, the
-  panel-support extensor of the first two standard basis vectors of
-  $K^{d+1}$. No row of the rigidity matrix depends on the hinge at such
-  a label.
-\end{fmlnote}
 
 \subsection{The polarity in dimension three}
 \label{sec:pencil-duality}
@@ -510,8 +475,8 @@ are mutually incident.
 At $d = 3$ the hinges are lines, and the polarity $x \mapsto x^{\perp}$
 of projective $3$-space takes lines to lines
 (\cref{sec:pencil-theorem-prelim}). This subsection proves that it
-takes a pencil realization with points to another, in which the points
-and the panels are exchanged (\cref{lem:pencil-self-dual}). The lemma
+takes a pencil realization to another, in which the points and the
+panels are exchanged (\cref{lem:pencil-self-dual}). The lemma
 is used twice. In the next subsection it shows that the two forms of
 claim (b) of \cref{thm:pencil-realization-theorem} are equivalent. In
 \cref{sec:pencil-nondegenerate} it relates the nondegenerate
@@ -539,43 +504,37 @@ a line to the extensor of its polar.
   \uses{def:pencil-panel-realization, lem:polarity-join,
         thm:projective-invariance}
   Let $d = 3$, and let a body-hinge framework on $G$ with hinges $C_e$
-  be a pencil realization with points, with normals $n_v$ and points
-  $p_v$ (\cref{def:pencil-panel-realization}). Let $*$ be the polarity
+  be a pencil realization with normals $n_v$ and points $p_v$
+  (\cref{def:pencil-panel-realization}). Let $*$ be the polarity
   of $\bigwedge^2 K^4$ (\cref{lem:polarity-join}). Then the framework
   on $G$ with the hinges $*C_e$, which is the framework of
   \cref{thm:projective-invariance} for the automorphism $*$, is a
-  pencil realization with points, with normals $p_v$ and points $n_v$.
+  pencil realization with normals $p_v$ and points $n_v$.
 \end{lemma}
 \begin{proof}
   \leanok
   \uses{def:genuine-hinge-realization, def:extensor-through-flat,
-        lem:panel-support-extensor-join, def:panel-support-extensor}
-  We first show two facts about an extensor $C \in \bigwedge^2 K^4$ and
-  a vector $x \in K^4$: (a) if $C$ passes through $x$, then $*C$ lies
-  in the panel with normal $x$; (b) if $C$ lies in the panel with
-  normal $x$, then $*C$ passes through $x$. If $C = 0$, then $*C = 0$,
-  which lies in every panel and passes through every vector. Let
-  $C \neq 0$. In (a) and in (b), $C = y_1 \vee y_2$ for two vectors
-  $y_1$ and $y_2$, which are linearly independent as $C \neq 0$. In (a)
-  $x$ lies in their span, and in (b) they lie in $x^{\perp}$. The
-  extensor $*C = C(y_1, y_2)$ (\cref{lem:polarity-join}) is
-  $z_1 \vee z_2$ for a basis $z_1, z_2$ of the two-dimensional space
-  $y_1^{\perp} \cap y_2^{\perp}$ (\cref{def:panel-support-extensor},
-  \cref{lem:panel-support-extensor-join}). In (a), $z_1$ and $z_2$ are
-  orthogonal to $x$, as they are orthogonal to $y_1$ and $y_2$. So $*C$
-  lies in the panel with normal $x$. In (b), $x$ lies in
-  $y_1^{\perp} \cap y_2^{\perp}$, the span of $z_1$ and $z_2$. So $*C$
-  passes through $x$.
-
-  Now let the framework be a pencil realization with points, with
-  normals $n$ and points $p$. Every $*C_e$ is nonzero, as $*$ is
-  injective. The vectors $p_v$ and $n_v$ are nonzero, and
-  $n_v \cdot p_v = p_v \cdot n_v = 0$. Let $v$ be an end of an edge
-  $e$. The extensor $C_e$ passes through $p_v$, so $*C_e$ lies in the
-  panel with normal $p_v$, by (a). The extensor $C_e$ also lies in the
-  panel with normal $n_v$, so $*C_e$ passes through $n_v$, by (b). So
-  the framework with the hinges $*C_e$ is a pencil realization with
-  points, with normals $p$ and points $n$.
+        lem:panel-support-extensor-join, def:panel-support-extensor,
+        lem:decomposable-extensor-span-unique}
+  Let $v$ be an end of an edge $e$, and let $A$ be the hinge of $e$,
+  the two-dimensional subspace of $K^4$ that the nonzero extensor $C_e$
+  determines (\cref{lem:decomposable-extensor-span-unique}). As $C_e$
+  passes through $p_v$ and lies in the panel with normal $n_v$, the
+  hinge contains $p_v$ and lies in $n_v^{\perp}$
+  (\cref{def:extensor-through-flat},
+  \cref{def:genuine-hinge-realization}):
+  \[
+    K p_v \;\subseteq\; A \;\subseteq\; n_v^{\perp}.
+  \]
+  A subspace lies in another exactly when its polar contains the polar
+  of the other, so
+  $K n_v \subseteq A^{\perp} \subseteq p_v^{\perp}$. The extensor
+  $*C_e$ is the extensor of the line $A^{\perp}$
+  (\cref{lem:polarity-join}, \cref{lem:panel-support-extensor-join}).
+  So it is nonzero, lies in the panel with normal $p_v$ and passes
+  through $n_v$. The vectors $p_v$ and $n_v$ are nonzero, and
+  $n_v \cdot p_v = p_v \cdot n_v = 0$. So the framework with the hinges
+  $*C_e$ is a pencil realization with normals $p_v$ and points $n_v$.
 \end{proof}
 
 We call the realization of the lemma the \emph{polar} of the given one.
@@ -584,6 +543,28 @@ polars of the given points, and its points span the polars of the given
 panels. It has the same rank, as $*$ is a linear automorphism of the
 screw space (\cref{lem:screw-map-rows}). The polar of the polar has the
 normals and the points of the given realization.
+
+\begin{fmlnote}
+  The proof above argues with the hinge of an edge as a subspace $A$,
+  and takes its polar. The formalization has no such subspace. In it a
+  framework has the element $C_e$ of the screw space at each edge, and
+  the two conditions on a hinge are conditions on $C_e$: that it is a
+  product of vectors orthogonal to the normal, and that it is a product
+  of vectors whose span contains the point
+  (\cref{def:genuine-hinge-realization},
+  \cref{def:extensor-through-flat}). So the formalization proves two
+  statements about an element $C$ of $\bigwedge^2 K^4$ and a vector
+  $x$. If $C$ passes through $x$, then $*C$ lies in the panel with
+  normal $x$. If $C$ lies in the panel with normal $x$, then $*C$
+  passes through $x$. For $C \neq 0$ each is proved from one product
+  $C = y_1 \vee y_2$, with $*C = C(y_1, y_2)$ the extensor of a basis
+  $z_1, z_2$ of $y_1^{\perp} \cap y_2^{\perp}$. In the first, $x$ lies
+  in the span of $y_1$ and $y_2$, so $z_1$ and $z_2$ are orthogonal to
+  $x$. In the second, $y_1$ and $y_2$ are orthogonal to $x$, so $x$
+  lies in the span of $z_1$ and $z_2$. Both statements are made for
+  every $C$, the zero element included, and the lemma applies them to
+  the nonzero hinges $C_e$.
+\end{fmlnote}
 
 Whiteley has a theorem of the same kind for jointed sheetworks, which
 is about the statics of another kind of structure
@@ -594,11 +575,10 @@ sheet has a plane and each joint a point, and every joint lies on the
 sheets attached to it (Definition~4.1). In its polar the sheets and the
 joints are exchanged (Definition~4.3, p.~345). The panels and the
 points of a pencil realization form a jointed sheetwork, in which the
-panel of each body contains the points of its closed neighbourhood
-(\cref{sec:pencil-extension}). In the polar sheetwork, the plane
-$p_w^{\perp}$ contains the point $n_v$ when $w$ lies in the closed
-neighbourhood of $v$, that is, when $v$ lies in the closed
-neighbourhood of $w$. So the polar sheetwork is the one formed by the
+panel of each body $v$ contains the points of the bodies of $N[v]$
+(\cref{lem:pencil-d-mutual-incidence}). In the polar sheetwork, the
+plane $p_w^{\perp}$ contains the point $n_v$ when $w \in N[v]$, that
+is, when $v \in N[w]$. So the polar sheetwork is the one formed by the
 panels and the points of the polar realization. Whiteley proves that a
 jointed sheetwork and each of its polars have identical static
 properties (Theorem~4.1, p.~345). His theorem is about the statics of
@@ -610,12 +590,15 @@ rank.
 
 Claims (a) and (b) of \cref{thm:pencil-realization-theorem} are about
 pencil realizations at the deficiency rank. This subsection defines
-them, in dimension $d$ and with points, and then the condition of claim
-(b) in its two forms. The first form is that adjacent bodies have
-linearly independent normals, that is, distinct panels. It is stated in
-every dimension, and the reduction and the induction on lifted pictures
-prove claim (b) in this form
-(\cref{thm:pencil-d-realization-theorem}). The second form is that
+them, and then the condition of claim (b) in its two forms. The first
+form is that adjacent bodies have linearly independent normals, that
+is, distinct panels. It is stated in every dimension, and the reduction
+and the induction on lifted pictures prove claim (b) in this form
+(\cref{thm:pencil-d-realization-theorem}). In a realization of this
+form the normals determine the hinges
+(\cref{lem:pencil-d-point-configuration}), and the realizations
+obtained by lifting pictures are of this kind
+(\cref{sec:pencil-theorem-every-dimension}). The second form is that
 adjacent bodies have distinct points, and it is stated at $d = 3$. At
 $d = 3$ the two forms are equivalent
 (\cref{lem:pencil-d-rank-agrees-three}), and the proof of
@@ -634,16 +617,19 @@ $G$ in dimension $d$ has a larger rank
   \leanok
   \uses{def:pencil-d-realization, def:pencil-panel-realization,
         def:D-deficiency, def:rigidity-matrix}
-  A multigraph $G$ has a \emph{pencil realization at the deficiency
-  rank} in dimension $d$ if it has a pencil realization in dimension
-  $d$ (\cref{def:pencil-d-realization}) of rank
+  Let $d \ge 3$. A multigraph $G$ has a \emph{pencil realization at the
+  deficiency rank} in dimension $d$ if it has a pencil realization in
+  dimension $d$ (\cref{def:pencil-d-realization}) of rank
   $D(|V(G)| - 1) - \operatorname{def}_d(G)$
-  (\cref{def:rigidity-matrix}, \cref{def:D-deficiency}). At $d = 3$, it
-  has a pencil realization with points \emph{at the deficiency rank} if
-  it has a pencil realization with points
-  (\cref{def:pencil-panel-realization}) of rank
+  (\cref{def:rigidity-matrix}, \cref{def:D-deficiency}). At $d = 3$,
+  for a pencil realization given by its normals and points
+  (\cref{def:pencil-panel-realization}), this is the rank
   $6(|V(G)| - 1) - \operatorname{def}_3(G)$.
 \end{definition}
+
+At $d = 3$ the condition on $G$ is the same whether the realization is
+given by subspaces or by points, as the two definitions describe the
+same frameworks (\cref{lem:pencil-d-rank-agrees-three}).
 
 \begin{fmlnote}
   \label{fmlnote:pencil-claims}
@@ -655,7 +641,7 @@ $G$ in dimension $d$ has a larger rank
   \cref{def:pencil-nondegenerate}, \cref{def:pencil-d-nondegenerate}).
   So a realization in dimension $d$ can be compared with the deficiency
   in another dimension $d'$, and the rank required is then
-  $D(|V(G)| - 1) - \operatorname{def}_{d'}(G)$. In the definitions with
+  $D(|V(G)| - 1) - \operatorname{def}_{d'}(G)$. In the definitions by
   points $d = 3$, and $d'$ is arbitrary. The main theorems are stated
   with $d' = d$, which is the definition above
   (\cref{thm:pencil-d-realization-theorem}, \cref{cor:pencil-d-claims}).
@@ -670,11 +656,12 @@ $G$ in dimension $d$ has a larger rank
   \lean{CombinatorialRigidity.Molecular.HasGradedDistinctPencilRealization}
   \leanok
   \uses{def:pencil-d-rank-hypothesis}
-  A multigraph $G$ has a pencil realization at the deficiency rank in
-  dimension $d$ \emph{with linearly independent normals at adjacent
-  bodies} if it has a pencil realization in dimension $d$ at the
-  deficiency rank (\cref{def:pencil-d-rank-hypothesis}) whose normals
-  $b_u$ and $b_v$ are linearly independent at every edge $uv$.
+  Let $d \ge 3$. A multigraph $G$ has a pencil realization at the
+  deficiency rank in dimension $d$ \emph{with linearly independent
+  normals at adjacent bodies} if it has a pencil realization in
+  dimension $d$ at the deficiency rank
+  (\cref{def:pencil-d-rank-hypothesis}) whose normals $b_u$ and $b_v$
+  are linearly independent at every edge $uv$.
 \end{definition}
 
 \begin{definition}[Distinct points at adjacent bodies]
@@ -682,33 +669,118 @@ $G$ in dimension $d$ has a larger rank
   \lean{CombinatorialRigidity.Molecular.HasDistinctPencilRealization}
   \leanok
   \uses{def:pencil-d-rank-hypothesis}
-  Let $d = 3$. A multigraph $G$ has a pencil realization with points,
-  at the deficiency rank, \emph{with distinct points at adjacent
-  bodies} if it has a pencil realization with points, at the deficiency
-  rank (\cref{def:pencil-d-rank-hypothesis}), whose points $p_u$ and
-  $p_v$ are linearly independent at every edge $uv$.
+  Let $d = 3$. A multigraph $G$ has a pencil realization at the
+  deficiency rank \emph{with distinct points at adjacent bodies} if it
+  has a pencil realization with normals $n_v$ and points $p_v$, at the
+  deficiency rank (\cref{def:pencil-d-rank-hypothesis}), whose points
+  $p_u$ and $p_v$ are linearly independent at every edge $uv$.
 \end{definition}
 
 Two normals are linearly independent exactly when their panels are
 distinct, and two points of projective space are distinct exactly when
 their vectors are linearly independent. A loop is an edge whose two
 ends are one body, so a multigraph with a loop has a realization of
-neither kind. In a realization with independent normals at adjacent
-bodies, the hinge of each edge is the flat where the panels of its ends
-meet (\cref{lem:pencil-d-point-configuration}). So the normals
-determine the hinges, up to a nonzero scalar on each extensor, which
-does not change the rank.
+neither kind. At $d = 3$ the two are different conditions on one
+pencil realization: its adjacent bodies can have distinct panels and
+one point, or distinct points and one panel.
+
+The next lemma describes the realizations of the first form. By
+part~(2), the hinge of an edge $uv$ is the flat where the panels of its
+two ends meet, and its extensor is a nonzero multiple of
+$C(b_u, b_v)$. Part~(1) gives the realizations of this form: normals
+and subspaces that satisfy the incidence of
+\cref{lem:pencil-d-mutual-incidence}, with independent normals at
+adjacent bodies, are those of a pencil realization, the panel-hinge
+framework. By part~(1), the panel-hinge framework whose normals are the
+lifted points of a lifted picture over an admissible picture is a
+pencil realization (\cref{lem:pencil-d-config-realization}). The rank
+of a lifted picture is defined as the rank of that framework
+(\cref{def:pencil-d-configuration}).
+
+\begin{lemma}[Realizations with independent adjacent normals]
+  \label{lem:pencil-d-point-configuration}
+  \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.toPatchedBodyHinge,
+        CombinatorialRigidity.Molecular.PanelHingeFramework.span_rigidityRows_toPatchedBodyHinge,
+        CombinatorialRigidity.Molecular.PanelHingeFramework.hasPencilPlaneRealization_toPatchedBodyHinge,
+        CombinatorialRigidity.Molecular.HasPencilPlaneRealization.supportExtensor_eq_smul_panelSupportExtensor,
+        CombinatorialRigidity.Molecular.HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd}
+  \leanok
+  \uses{def:pencil-d-realization, def:panel-support-extensor,
+        def:panel-hinge-framework, def:rigidity-matrix, def:pencil-nondegenerate}
+  Let $d \ge 3$. Let a nonzero $b_v \in K^{d+1}$ and a
+  three-dimensional subspace $\Pi_v$ containing $b_v$ be given at each
+  body $v$ of a multigraph $G$, with $b_u$ and $b_v$ linearly
+  independent at every edge $uv$.
+  \begin{enumerate}
+    \item If $b_w \in \Pi_v$ for every body $v$ and every $w \in N[v]$,
+          the closed neighbourhood of $v$, then the panel-hinge
+          framework on $G$ with normals $b$
+          (\cref{def:panel-hinge-framework}), whose hinge at each edge
+          $uv$ is the panel-support extensor $C(b_u, b_v)$
+          (\cref{def:panel-support-extensor}), is a pencil realization
+          of $G$ in dimension $d$ with normals $b$ and subspaces $\Pi$.
+    \item In every pencil realization of $G$ in dimension $d$ with
+          normals $b$ and subspaces $\Pi$, the extensor of the hinge of
+          every edge $uv$ is a nonzero multiple of $C(b_u, b_v)$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:panel-support-extensor-join, lem:meet-two-hyperplanes,
+        lem:decomposable-extensor-span-unique}
+  Let $uv$ be an edge. As $b_u$ and $b_v$ are independent, $C(b_u, b_v)$
+  is the extensor of a basis of the $(d-1)$-dimensional subspace
+  $b_u^{\perp} \cap b_v^{\perp}$ (\cref{lem:panel-support-extensor-join}),
+  and it is nonzero. So it lies in both panels. When $b_u$ and $b_v$ lie
+  in $\Pi_v$, we have
+  $\Pi_v^{\perp} \subseteq b_u^{\perp} \cap b_v^{\perp}$, so
+  $C(b_u, b_v)$ passes through $\Pi_v^{\perp}$. Under the hypothesis of
+  (1) this holds at $v$, as $u, v \in N[v]$, and likewise at $u$. So
+  the panel-hinge framework is a pencil realization.
+
+  For (2), the extensor of the hinge of $uv$ is nonzero and lies in both
+  panels. As a nonzero extensor determines its hinge, it is the extensor
+  of $d - 1$ independent vectors that are orthogonal to both $b_u$ and
+  $b_v$, and so a nonzero multiple of $C(b_u, b_v)$
+  (\cref{lem:meet-two-hyperplanes},
+  \cref{lem:decomposable-extensor-span-unique}).
+\end{proof}
+
+\begin{fmlnote}
+  In the proof above the framework of part~(1) is the panel-hinge
+  framework. In the formalization it is a second framework, with the
+  same hinges at the edges of $G$. The reason is that a body-hinge
+  framework there has a hinge at every label of a fixed set of edge
+  labels, including the labels that are not edges of $G$, and the
+  definition of a hinge-coplanar panel realization requires all of
+  these hinges to be nonzero (\cref{def:coplanar-panel-realization}).
+  The panel-hinge framework can have a zero hinge at a label that is
+  not an edge of $G$. The second framework has a fixed nonzero hinge at
+  such a label, the panel-support extensor of the first two standard
+  basis vectors of $K^{d+1}$. No row of the rigidity matrix depends on
+  the hinge at such a label, so the rows of the two rigidity matrices
+  span the same space (\cref{def:rigidity-matrix}), and the two
+  frameworks have the same rank.
+\end{fmlnote}
+
+A nonzero scalar on the extensor of a hinge does not change the rank,
+so a realization of the first form is given by its normals and
+subspaces. At an edge whose two normals are dependent, the two panels
+coincide, and the normals do not determine the hinge. It can be any
+$(d-2)$-flat of the common panel that contains the flats of both ends,
+and only the subspaces restrict it.
 
 Neither of the two conditions is part of the definition of a pencil
 realization, for two reasons. The polarity exchanges the normals and
 the points (\cref{lem:pencil-self-dual}), so a definition with one of
 the two conditions would not be closed under the polarity. And some
 multigraphs would then have no pencil realization at the deficiency
-rank. Two bodies joined by two edges have deficiency rank $D$, and rank
-$D - 1$ when their normals are independent, as shown after
-\cref{def:pencil-d-realization}. At $d = 3$ with distinct points, both
-hinges are the line through the two points, and the rank is again
-$D - 1 = 5$ (\cref{sec:pencil-theorem-statement}).
+rank. Two bodies joined by two edges have deficiency rank $D$
+(\cref{sec:pencil-theorem-statement}). When their normals are
+independent, both hinges are the flat where the two panels meet, and
+the rank is $D - 1$, as in \cref{rem:pencil-d-strongest}. At $d = 3$
+with distinct points, both hinges are the line through the two points,
+and the rank is again $D - 1 = 5$.
 
 \begin{lemma}[Claims (a) and (b) in dimension three]
   \label{lem:pencil-d-rank-agrees-three}
@@ -718,36 +790,109 @@ $D - 1 = 5$ (\cref{sec:pencil-theorem-statement}).
   \uses{def:pencil-d-rank-hypothesis, def:pencil-d-distinct-realization,
         def:pencil-distinct-realization}
   Let $d = 3$. A multigraph has a pencil realization at the deficiency
-  rank in dimension $d$ exactly when it has a pencil realization with
-  points, at the deficiency rank (\cref{def:pencil-d-rank-hypothesis}).
-  It has one in dimension $d$ with linearly independent normals at
-  adjacent bodies (\cref{def:pencil-d-distinct-realization}) exactly
-  when it has one with points, with distinct points at adjacent bodies
+  rank in dimension $d$, given by its normals and subspaces, exactly
+  when it has one given by its normals and points
+  (\cref{def:pencil-d-rank-hypothesis}). It has one in dimension $d$
+  with linearly independent normals at adjacent bodies
+  (\cref{def:pencil-d-distinct-realization}) exactly when it has one
+  with distinct points at adjacent bodies
   (\cref{def:pencil-distinct-realization}).
 \end{lemma}
 \begin{proof}
   \leanok
   \uses{lem:pencil-d-agrees-three, lem:pencil-self-dual, lem:screw-map-rows}
   A body-hinge framework is a pencil realization in dimension three for
-  some subspaces exactly when it is a pencil realization with points
-  for some points, with the same normals
-  (\cref{lem:pencil-d-agrees-three}). It is one framework, with one
-  rank, which gives the first equivalence.
+  some subspaces exactly when it is one for some points, with the same
+  normals (\cref{lem:pencil-d-agrees-three}). It is one framework, with
+  one rank, which gives the first equivalence.
 
   For the second, let a pencil realization in dimension three at the
   deficiency rank have normals $b$ that are independent at adjacent
-  bodies. It is a pencil realization with points, with normals $b$ and
-  some points $p$. Its polar is a pencil realization with points, with
-  normals $p$ and points $b$ (\cref{lem:pencil-self-dual}), of the same
-  rank (\cref{lem:screw-map-rows}), and its points $b$ are distinct at
-  adjacent bodies. Conversely, let a pencil realization with points,
-  with normals $n$ and points $p$, be at the deficiency rank and have
-  distinct points at adjacent bodies. Its polar has normals $p$ and
-  points $n$, and the same rank. The polar is a pencil realization in
-  dimension three with normals $p$ and subspaces $n_v^{\perp}$
+  bodies. It is a pencil realization with normals $b$ and some points
+  $p$ (\cref{lem:pencil-d-agrees-three}). Its polar is a pencil
+  realization with normals $p$ and points $b$
+  (\cref{lem:pencil-self-dual}), of the same rank
+  (\cref{lem:screw-map-rows}), and its points $b$ are distinct at
+  adjacent bodies. Conversely, let a pencil realization with normals
+  $n$ and points $p$ be at the deficiency rank and have distinct points
+  at adjacent bodies. Its polar has normals $p$ and points $n$, and the
+  same rank. So the polar is a pencil realization in dimension three
+  with normals $p$ and subspaces $n_v^{\perp}$
   (\cref{lem:pencil-d-agrees-three}), and its normals $p$ are
   independent at adjacent bodies.
 \end{proof}
+
+\subsection{The cycles on three and four bodies}
+\label{sec:pencil-cycle}
+
+The triangle and the $4$-cycle are among the examples of
+\cref{sec:pencil-theorem-examples}. By the count made there, a cycle on
+$m \le 6$ bodies has deficiency zero, and a framework on it has the
+deficiency rank $6(m - 1)$ exactly when the extensors of its $m$ hinges
+are linearly independent. The lemma of this subsection gives the two
+shortest cycles pencil realizations of this rank, in the first form of
+claim (b), with distinct panels at adjacent bodies. Its hinges are
+those of Katoh and Tanigawa's realization of a cycle
+(\cref{lem:cycle-realization}, KT Lemma~5.4). The normals of that
+realization are distinct standard basis vectors of $K^4$, so the cycle
+has at most four bodies, and the lemma does not treat the cycles on
+five and six bodies. Every body of a cycle has two hinges, and its
+point is a common point of the two. No later proof uses the lemma. The
+induction on lifted pictures has a step of its own for cycles
+(\cref{sec:pencil-theorem-induction}).
+
+\begin{lemma}[Pencil realizations of the triangle and the $4$-cycle]
+  \label{lem:cycle-pencil-realization}
+  \lean{CombinatorialRigidity.Molecular.exists_pencilPanelRealization_cycle}
+  \leanok
+  \uses{def:cycle-data, def:pencil-panel-realization}
+  Let $d = 3$, and let $G$ be a cycle on $m$ bodies
+  (\cref{def:cycle-data}) with $3 \le m \le 4$. Then $G$ has a pencil
+  realization, given by its normals and points
+  (\cref{def:pencil-panel-realization}), that is infinitesimally rigid
+  on $V(G)$: every motion of it has the same screw at all the bodies of
+  $G$ (\cref{def:trivial-motions-rigid}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:cycle-normals, lem:cycle-realization-rigid,
+        def:panel-support-extensor, def:genuine-hinge-realization, def:extensor-through-flat,
+        lem:panel-support-extensor-join}
+  Let $v_0, \dots, v_{m-1}$ be the bodies of $G$ in cyclic order, with
+  indices modulo $m$. As $m \le 4$, there are vectors
+  $n_0, \dots, n_{m-1} \in K^4$ such that the $m$ extensors
+  $C(n_i, n_{i+1})$ are linearly independent
+  (\cref{lem:cycle-normals}). In particular $n_i$ and $n_{i+1}$ are
+  linearly independent. Give the body $v_i$ the normal $n_i$, and the
+  edge $v_i v_{i+1}$ the hinge with extensor $C(n_i, n_{i+1})$
+  (\cref{def:panel-support-extensor}). The hinge is the line where the
+  planes $n_i^{\perp}$ and $n_{i+1}^{\perp}$ meet, so its extensor is
+  nonzero and lies in the panels of both of its ends
+  (\cref{lem:panel-support-extensor-join},
+  \cref{def:genuine-hinge-realization}).
+
+  The two hinges at $v_i$ are lines of the plane $n_i^{\perp}$, that
+  is, two-dimensional subspaces of the three-dimensional space
+  $n_i^{\perp}$, so they meet in dimension at least $2 + 2 - 3 = 1$.
+  Let $p_i$ be a nonzero vector of both. Then $p_i \cdot n_i = 0$, and
+  both hinges at $v_i$ pass through $p_i$
+  (\cref{def:extensor-through-flat}). So every hinge passes through the
+  points of both of its ends, and this is a pencil realization with
+  normals $n_i$ and points $p_i$. The extensors of its $m$
+  hinges are linearly independent, so every motion has the same screw
+  at all the bodies of $G$ (\cref{lem:cycle-realization-rigid}).
+\end{proof}
+
+A framework on $m$ bodies whose motions are all constant has rank
+$6(m - 1)$, which is the deficiency rank of the cycle. With the normals
+$n_i = e_i$ of the proof of \cref{lem:cycle-normals}, where
+$e_0, \dots, e_3$ is the standard basis of $K^4$, the hinge of
+$v_i v_{i+1}$ is the line spanned by the two other basis vectors. At
+$m = 3$ the three hinges pass through the point $e_3$, which is the
+point of every body. This is the realization of the triangle with three
+panels through one point (\cref{fig:pencil-triangle}). At $m = 4$ the
+point of $v_i$ is $e_{i+2}$, with indices modulo $4$, and adjacent
+bodies have distinct points.
 
 \subsection{A hinge in two pencils}
 \label{sec:pencil-extension}
@@ -769,8 +914,9 @@ $B$ have linearly independent extensors. Part (2) shows that there are
 no other hinges. At $d = 3$ it is the lemma on mutually incident bodies
 (\cref{rlem:pencil-theorem-cross-incidences}), which
 \cref{sec:pencil-theorem-examples} uses at $K_4$ and at $K_{2,3}$. The
-subsection ends with a consequence of part (2) for the points of a
-closed neighbourhood (\cref{lem:pencil-closed-nbhd-det}).
+subsection ends with a consequence of the mutual incidence of adjacent
+bodies for the points of a closed neighbourhood
+(\cref{lem:pencil-closed-nbhd-det}).
 
 A subspace $B$ as above exists exactly when $b_u$ and $b_v$ lie in
 $\Pi_u \cap \Pi_v$ and this intersection has dimension at least two. At
@@ -861,21 +1007,23 @@ which they hold (\cref{lem:pencil-d-cut-reposition}).
   vectors have different spans. By the argument of (2), neither is a
   multiple of the other, so they are linearly independent.
 
-  At $d = 3$ write $\Pi_u = p_u^{\perp}$ and $\Pi_v = p_v^{\perp}$, as
-  in \cref{lem:pencil-d-agrees-three}. Passing through $\Pi_v^{\perp}$
-  is then passing through the point $p_v$, and $b_u \in \Pi_v$ is the
-  incidence $p_v \cdot b_u = 0$ of the point of $v$ with the panel of
-  $u$. The incidences $p_u \cdot b_u = 0$ and $p_v \cdot b_v = 0$ hold
-  by hypothesis, and two three-dimensional subspaces of $K^4$ meet in
-  dimension at least two. So the condition of (2) is that
-  $p_u \cdot b_v = 0$ and $p_v \cdot b_u = 0$, that is, that $u$ and
-  $v$ are mutually incident (\cref{sec:pencil-theorem-prelim}). This is
-  \cref{rlem:pencil-theorem-cross-incidences}. For a two-dimensional
-  subspace $B \subseteq \Pi_v$ containing $b_v$, the subspace
-  $B^{\perp}$ contains $p_v$ and lies in $b_v^{\perp}$. So $C_B$ is the
-  extensor of a line through $p_v$ in the panel of $v$, and by (3) two
-  distinct such lines have linearly independent extensors.
+  For the clause of (2) at $d = 3$, write $\Pi_u = p_u^{\perp}$ and
+  $\Pi_v = p_v^{\perp}$, as in \cref{lem:pencil-d-agrees-three}. Passing
+  through $\Pi_v^{\perp}$ is then passing through the point $p_v$, and
+  $b_u \in \Pi_v$ is the incidence $p_v \cdot b_u = 0$ of the point of
+  $v$ with the panel of $u$. The incidences $p_u \cdot b_u = 0$ and
+  $p_v \cdot b_v = 0$ hold by hypothesis, and two three-dimensional
+  subspaces of $K^4$ meet in dimension at least two. So the condition
+  of (2) is that $p_u \cdot b_v = 0$ and $p_v \cdot b_u = 0$.
 \end{proof}
+
+At $d = 3$ the condition of part~(2) is that $u$ and $v$ are mutually
+incident, and part~(2) is \cref{rlem:pencil-theorem-cross-incidences}.
+For a two-dimensional subspace $B \subseteq \Pi_v$ containing $b_v$,
+the subspace $B^{\perp}$ contains $p_v$ and lies in $b_v^{\perp}$. So
+$C_B$ is the extensor of a line through $p_v$ in the panel of $v$, and
+by part~(3) two distinct such lines have linearly independent
+extensors.
 
 \begin{fmlnote}
   The clause of part (2) at $d = 3$ is a theorem of its own in the
@@ -893,25 +1041,18 @@ which they hold (\cref{lem:pencil-d-cut-reposition}).
   half, and none cites the general statement of part (2).
 \end{fmlnote}
 
-Every edge of a pencil realization has a hinge, so part~(2) applies at
-every edge, whatever the normals of its ends. In dimension $d$ it gives
-$b_u \in \Pi_v$ and $b_v \in \Pi_u$ at adjacent bodies $u$ and $v$.
-This is the incidence of part~(2) of
-\cref{lem:pencil-d-point-configuration}, without the hypothesis of
-independent normals. When $b_u$ and $b_v$ are independent, the subspace
-$B$ is their span, and $C_B$ is a nonzero multiple of the panel-support
-extensor $C(b_u, b_v)$, as both are extensors of bases of
-$b_u^{\perp} \cap b_v^{\perp}$. At $d = 3$, in a pencil realization
-with normals $n$ and points $p$, adjacent bodies are mutually incident:
-$p_u \cdot n_v = 0$ and $p_v \cdot n_u = 0$. As also
-$p_v \cdot n_v = 0$, the panel $\pi_v$ contains the points of the
-bodies of the closed neighbourhood of $v$, and the panels of these
-bodies all pass through $p_v$.
+Every edge of a pencil realization has a hinge, so the condition of
+part~(2) holds at every edge: $b_u$ and $b_v$ lie in
+$\Pi_u \cap \Pi_v$. This is the incidence of
+\cref{lem:pencil-d-mutual-incidence}. When $b_u$ and $b_v$ are
+independent, the subspace $B$ is their span, and $C_B$ is a nonzero
+multiple of the panel-support extensor $C(b_u, b_v)$, as both are
+extensors of bases of $b_u^{\perp} \cap b_v^{\perp}$.
 
-So the points of the bodies of a closed neighbourhood lie in a plane.
-Where a closed neighbourhood has at least four members, this is a
-polynomial equation that the points of every pencil realization
-satisfy, and the next lemma states it.
+By the incidence, at $d = 3$ the points of the bodies of $N[v]$ lie in
+the panel $\pi_v$, a plane (\cref{lem:pencil-d-mutual-incidence}).
+Where $|N[v]| \ge 4$, this is a polynomial equation that the points of
+every pencil realization satisfy, and the next lemma states it.
 \Cref{rem:pencil-parameter-count} uses the lemma. A molecular framework
 on a simple graph is given by one point at each body, with no condition
 on the points, so on a graph with a body of degree at least three a
@@ -925,39 +1066,40 @@ the lemma.
   \leanok
   \uses{def:pencil-panel-realization, def:pencil-nondegenerate}
   Let $d = 3$, and let $p_w$ be the points of a pencil realization of
-  $G$ with points (\cref{def:pencil-panel-realization}). If
-  $w_1, \dots, w_4$ are
-  bodies of the closed neighbourhood of a body $v$, then
+  $G$ (\cref{def:pencil-panel-realization}). If
+  $w_1, \dots, w_4 \in N[v]$ for a body $v$, where $N[v]$ is the closed
+  neighbourhood of $v$, then
   \[
     \det(p_{w_1}, p_{w_2}, p_{w_3}, p_{w_4}) = 0.
   \]
-  So if some closed neighbourhood of $G$ has at least four members,
-  there is a nonzero polynomial in the coordinates of the vectors $p_w$
-  that vanishes at the points of every pencil realization of $G$ with
-  points.
+  So if $|N[v]| \ge 4$ for some body $v$, there is a nonzero polynomial
+  in the coordinates of the vectors $p_w$ that vanishes at the points
+  of every pencil realization of $G$.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-two-pencil-extension}
-  The point of every body of the closed neighbourhood of $v$ is
-  orthogonal to the nonzero normal $n_v$: the point $p_v$ by
-  definition, and the point of a neighbour of $v$ because adjacent
-  bodies are mutually incident (\cref{lem:pencil-d-two-pencil-extension}
-  at $d = 3$). So the four points lie in the three-dimensional space
-  $n_v^{\perp}$, and their determinant is zero. For the polynomial,
-  take the determinant at four distinct members of a closed
-  neighbourhood. It is nonzero, as its value is $1$ where the four
-  vectors are the standard basis of $K^4$.
+  \uses{lem:pencil-d-mutual-incidence, lem:pencil-d-two-pencil-extension}
+  The point of every body of $N[v]$ is orthogonal to the nonzero normal
+  $n_v$: the point $p_v$ by definition, and the point of a neighbour of
+  $v$ because adjacent bodies are mutually incident
+  (\cref{lem:pencil-d-mutual-incidence}). So the four points lie in the
+  three-dimensional space $n_v^{\perp}$, and their determinant is zero.
+  For the polynomial, take the determinant at four distinct members of
+  $N[v]$. It is nonzero, as its value is $1$ where the four vectors are
+  the standard basis of $K^4$.
 \end{proof}
 
 \subsection{Nondegenerate realizations}
 \label{sec:pencil-nondegenerate}
 
 Claim (c) of \cref{thm:pencil-realization-theorem} is about
-nondegenerate realizations. This subsection defines them, first with
+nondegenerate realizations. This subsection defines them, first by
 points, as in \cref{sec:pencil-theorem-statement}, and then in
-dimension $d$, as in \cref{sec:pencil-theorem-every-dimension}. It
-proves two statements that \cref{sec:pencil-theorem} uses. The first is
+dimension $d$, as in \cref{sec:pencil-theorem-every-dimension}. At
+$d = 3$ the two definitions are different conditions on one pencil
+realization. So we say nondegenerate for the first, and nondegenerate
+in dimension $d$ for the second, at $d = 3$ too. The subsection proves
+two statements that \cref{sec:pencil-theorem} uses. The first is
 that a multigraph with a nondegenerate realization satisfies two
 conditions on its bodies of degree at least three
 (\cref{lem:pencil-feasible-hub-conditions}). The second is that at
@@ -979,18 +1121,19 @@ nondegeneracy are open, which is shown after
         CombinatorialRigidity.Molecular.HasNondegPencilRealization}
   \leanok
   \uses{def:pencil-panel-realization, def:pencil-d-rank-hypothesis}
-  Let $d = 3$. A pencil realization of a multigraph $G$ with points,
-  with normals $n_v$ and points $p_v$
-  (\cref{def:pencil-panel-realization}), is \emph{nondegenerate} if
+  Let $d = 3$. For a body $v$ of a multigraph $G$, let $N[v]$ be the
+  closed neighbourhood of $v$, the set of $v$ and its neighbours, and
+  let $N_{\ge 3}[v]$ be the set of the bodies of degree at least three
+  in $N[v]$. A pencil realization of $G$ with normals $n_v$ and points
+  $p_v$ (\cref{def:pencil-panel-realization}) is \emph{nondegenerate}
+  if
   \begin{enumerate}
     \item[(i)] the points $p_u$ and $p_v$ are linearly independent at
       every edge $uv$;
-    \item[(ii)] at every body $v$, the normals $n_w$ of the bodies $w$
-      of degree at least three in the closed neighbourhood of $v$ are
-      linearly independent;
+    \item[(ii)] at every body $v$, the normals $n_w$ with
+      $w \in N_{\ge 3}[v]$ are linearly independent;
     \item[(iii)] at every body $v$ of degree at most two, the points
-      $p_w$ of the bodies $w$ of the closed neighbourhood of $v$ are
-      linearly independent.
+      $p_w$ with $w \in N[v]$ are linearly independent.
   \end{enumerate}
   The multigraph $G$ has a \emph{nondegenerate pencil realization at
   the deficiency rank} if it has a nondegenerate pencil realization of
@@ -1013,15 +1156,15 @@ hinges.
 
 Each of conditions (ii) and (iii) can hold at a body $v$ only if it is
 about at most three bodies, because adjacent bodies are mutually
-incident. In a pencil realization with points, the normals of the
-bodies of the closed neighbourhood of $v$ lie in the three-dimensional
-space $p_v^{\perp}$, and their points lie in the panel $n_v^{\perp}$,
-also of dimension three (\cref{sec:pencil-extension}). So at most three
-of the points are linearly independent, and at most three of the
-normals. A body of degree at least three of a simple graph has at least
-four members in its closed neighbourhood, which is why condition (iii)
-is stated for the bodies of degree at most two. For the normals, the
-same count gives the first of the two conditions of the next lemma.
+incident. In a pencil realization, the normals of the bodies of $N[v]$
+lie in the three-dimensional space $p_v^{\perp}$, and their points lie
+in the panel $n_v^{\perp}$, also of dimension three
+(\cref{lem:pencil-d-mutual-incidence}). So at most three of the points
+are linearly independent, and at most three of the normals. A body $v$
+of degree at least three of a simple graph has $|N[v]| \ge 4$, which is
+why condition (iii) is stated for the bodies of degree at most two. For
+the normals, the same count gives the first of the two conditions of
+the next lemma.
 
 \begin{lemma}[Two necessary conditions]
   \label{lem:pencil-feasible-hub-conditions}
@@ -1029,40 +1172,37 @@ same count gives the first of the two conditions of the next lemma.
   \leanok
   \uses{def:pencil-nondegenerate}
   Let $d = 3$, and let $G$ be a finite multigraph that has a
-  nondegenerate pencil realization with points
-  (\cref{def:pencil-nondegenerate}). Then at every body $v$, at most
-  three bodies of the closed neighbourhood of $v$ have degree at least
-  three, and no triangle of $G$ contains two bodies of degree at least
-  three.
+  nondegenerate pencil realization (\cref{def:pencil-nondegenerate}).
+  Then $|N_{\ge 3}[v]| \le 3$ at every body $v$, and no triangle of $G$
+  contains two bodies of degree at least three.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-two-pencil-extension}
+  \uses{lem:pencil-d-mutual-incidence, lem:pencil-d-two-pencil-extension}
   Take a nondegenerate realization, with normals $n$ and points $p$.
   Adjacent bodies are mutually incident
-  (\cref{lem:pencil-d-two-pencil-extension} at $d = 3$), and
-  $p_v \cdot n_v = 0$. So $n_w$ lies in $p_v^{\perp}$ for every $w$ in
-  the closed neighbourhood of $v$. By (ii), the normals of the bodies of
-  degree at least three among them are linearly independent vectors of
-  the three-dimensional space $p_v^{\perp}$. So there are at most
-  three.
+  (\cref{lem:pencil-d-mutual-incidence}), and $p_v \cdot n_v = 0$. So
+  $n_w$ lies in $p_v^{\perp}$ for every $w \in N[v]$. By (ii), the
+  normals $n_w$ with $w \in N_{\ge 3}[v]$ are linearly independent
+  vectors of the three-dimensional space $p_v^{\perp}$. So
+  $|N_{\ge 3}[v]| \le 3$.
 
   Let $x$, $y$ and $z$ be the bodies of a triangle, with $y$ and $z$ of
   degree at least three. By (ii) at $y$, the normals $n_y$ and $n_z$
-  are linearly independent. Each of $x$, $y$ and $z$ lies in the closed
-  neighbourhoods of $y$ and of $z$, so the points $p_x$, $p_y$ and
-  $p_z$ are orthogonal to $n_y$ and to $n_z$. So they lie in the
+  are linearly independent. Each of $x$, $y$ and $z$ lies in $N[y]$ and
+  in $N[z]$, so the points $p_x$, $p_y$ and $p_z$ are orthogonal to
+  $n_y$ and to $n_z$. So they lie in the
   two-dimensional space $W = n_y^{\perp} \cap n_z^{\perp}$, which $p_y$
-  and $p_z$ span, by (i). If $x$ has degree at most two, its closed
-  neighbourhood is $\{x, y, z\}$, and its three points are linearly
+  and $p_z$ span, by (i). If $x$ has degree at most two, then
+  $N[x] = \{x, y, z\}$, and its three points are linearly
   dependent, against (iii). If $x$ has degree at least three, its
   normal $n_x$ is orthogonal to $p_y$ and $p_z$, so to $W$. Then $n_x$
   lies in $W^{\perp}$, the span of $n_y$ and $n_z$, against (ii) at
   $x$.
 \end{proof}
 
-At $K_4$ every body has degree three and every closed neighbourhood has
-four members, so $K_4$ has no nondegenerate realization
+At $K_4$ every body $v$ has degree three and $|N_{\ge 3}[v]| = 4$, so
+$K_4$ has no nondegenerate realization
 (\cref{sec:pencil-theorem-examples}). We do not know whether the two
 conditions are sufficient (\cref{sec:pencil-theorem-statement}).
 
@@ -1075,14 +1215,10 @@ conditions (i) and (iii), which are on the points of the polar, are
 conditions on the normals $b_v$. Condition (ii) is on the normals of
 the polar, the vectors that span the flats $\Pi_w^{\perp}$. In
 dimension $d$ a flat is not spanned by one vector, and the condition is
-stated for the subspaces $\Pi_w$: for a set $S$ of bodies, vectors
-$m_w \in K^4$ with $w \in S$ are linearly independent exactly when the
-subspaces $m_w^{\perp}$ meet in dimension $4 - |S|$.
+stated for the subspaces $\Pi_w$: for a set $T$ of bodies, vectors
+$m_w \in K^4$ with $w \in T$ are linearly independent exactly when the
+subspaces $m_w^{\perp}$ meet in dimension $4 - |T|$.
 
-% Source: NONDEG workbook (notes/attacks/nondeg/workbook.md), S7: the candidate C2-same,
-% the PI's choice after session 1 (notes/attacks/nondeg/brief.md, header), with S7 (c)
-% for the openness of the three conditions. An edge includes a loop, as in the formalized
-% definition at d = 3, with which this one agrees (lem:pencil-d-nondegenerate-three).
 \begin{definition}[Nondegenerate pencil realization in every dimension]
   \label{def:pencil-d-nondegenerate}
   \lean{CombinatorialRigidity.Molecular.PencilNondegConditions,
@@ -1092,51 +1228,50 @@ subspaces $m_w^{\perp}$ meet in dimension $4 - |S|$.
   \leanok
   \uses{def:pencil-d-realization, def:pencil-nondegenerate,
         def:pencil-d-rank-hypothesis}
-  A pencil realization of a multigraph $G$ in dimension $d$
-  (\cref{def:pencil-d-realization}), with normals $b_v$ and subspaces
-  $\Pi_v$, is \emph{nondegenerate} if
+  Let $d \ge 3$. A pencil realization of a multigraph $G$ in dimension
+  $d$ (\cref{def:pencil-d-realization}), with normals $b_v$ and
+  subspaces $\Pi_v$, is \emph{nondegenerate in dimension $d$} if
   \begin{enumerate}
     \item[(i)] the normals $b_u$ and $b_v$ are linearly independent at
       every edge $uv$;
-    \item[(ii)] at every body $v$, every set $S$ of at least two bodies
-      of degree at least three in the closed neighbourhood of $v$ has
+    \item[(ii)] at every body $v$, every set $T \subseteq N_{\ge 3}[v]$
+      with $|T| \ge 2$ has
       \[
-        \dim \bigcap_{w \in S} \Pi_w \;\le\; 4 - |S|;
+        \dim \bigcap_{w \in T} \Pi_w \;\le\; 4 - |T|;
       \]
     \item[(iii)] at every body $v$ of degree at most two, the normals
-      $b_w$ of the bodies $w$ of the closed neighbourhood of $v$ are
-      linearly independent.
+      $b_w$ with $w \in N[v]$ are linearly independent.
   \end{enumerate}
-  The multigraph $G$ has a \emph{nondegenerate pencil realization at
-  the deficiency rank in dimension $d$} if it has a nondegenerate
-  pencil realization in dimension $d$ of rank
-  $D(|V(G)| - 1) - \operatorname{def}_d(G)$
+  Here $N[v]$ and $N_{\ge 3}[v]$ are as in
+  \cref{def:pencil-nondegenerate}. The multigraph $G$ has a
+  \emph{nondegenerate pencil realization at the deficiency rank in
+  dimension $d$} if it has a pencil realization that is nondegenerate
+  in dimension $d$, of rank $D(|V(G)| - 1) - \operatorname{def}_d(G)$
   (\cref{def:pencil-d-rank-hypothesis}).
 \end{definition}
 
-As at $d = 3$, a multigraph with a loop has no nondegenerate
-realization in dimension $d$, by condition (i). By
+As at $d = 3$, a multigraph with a loop has no realization that is
+nondegenerate in dimension $d$, by condition (i). By
 \cref{lem:pencil-d-point-configuration}, the extensor of the hinge of
-every edge $uv$ of a nondegenerate realization is a nonzero multiple of
+every edge $uv$ of such a realization is a nonzero multiple of
 $C(b_u, b_v)$. These scalars change neither the three conditions nor
-the rank, so we describe a nondegenerate realization by its normals and
+the rank, so we describe the realization by its normals and
 subspaces, and write $(b, \Pi)$ for it, as the later chapters do. Every
-member $w$ of the closed neighbourhood of $v$ has $b_v \in \Pi_w$
-(\cref{lem:pencil-d-point-configuration}). So if four of them had
-degree at least three, their subspaces would meet in the nonzero vector
-$b_v$, against (ii), whose bound for four bodies is zero. So in a
-nondegenerate realization at most three bodies of each closed
-neighbourhood have degree at least three, as at $d = 3$
+$w \in N[v]$ has $b_v \in \Pi_w$
+(\cref{lem:pencil-d-mutual-incidence}). So if $|N_{\ge 3}[v]| \ge 4$,
+the subspaces of four of its bodies would meet in the nonzero vector
+$b_v$, against (ii), whose bound at $|T| = 4$ is zero. So
+$|N_{\ge 3}[v]| \le 3$ at every body $v$, as at $d = 3$
 (\cref{lem:pencil-feasible-hub-conditions}).
 
-The bound $4 - |S|$ does not depend on $d$, although two general
+The bound $4 - |T|$ does not depend on $d$, although two general
 three-dimensional subspaces of $K^{d+1}$ meet in dimension
 $\max(0, 5 - d)$, which is less than two from $d = 4$ on. The subspaces
 of adjacent bodies are not general. Two adjacent bodies $v$ and $w$ of
-a nondegenerate realization have independent normals, and
-$b_v, b_w \in \Pi_v \cap \Pi_w$, so their subspaces meet in dimension
-at least two in every dimension $d$. So under a bound that fell with
-$d$, no nondegenerate realization would have two adjacent bodies of
+a realization that is nondegenerate in dimension $d$ have independent
+normals, and $b_v, b_w \in \Pi_v \cap \Pi_w$, so their subspaces meet
+in dimension at least two in every dimension $d$. So under a bound that
+fell with $d$, no such realization would have two adjacent bodies of
 degree at least three, from $d = 4$ on.
 
 Each of the three conditions is \emph{open} in the normals and the
@@ -1145,19 +1280,18 @@ normals $b_v$ and of bases of the flats $\Pi_w^{\perp}$ such that the
 condition holds exactly where at least one of them is nonzero. Indeed,
 a family of vectors is linearly independent exactly when some maximal
 minor of its coordinate matrix is nonzero. As
-$\bigcap_{w \in S} \Pi_w = (\sum_{w \in S} \Pi_w^{\perp})^{\perp}$,
-condition (ii) at $S$ is that the bases of the flats $\Pi_w^{\perp}$,
-$w \in S$, together span a space of dimension at least $d - 3 + |S|$,
+$\bigcap_{w \in T} \Pi_w = (\sum_{w \in T} \Pi_w^{\perp})^{\perp}$,
+condition (ii) at $T$ is that the bases of the flats $\Pi_w^{\perp}$,
+$w \in T$, together span a space of dimension at least $d - 3 + |T|$,
 which is a condition on the minors of that size. The induction for
 claim (c) chooses the normals and the flats at a general point of a
 space of parameters, and uses this (\cref{lem:pencil-d-steer}).
 
 In the next lemma the subspaces of a realization in dimension three are
 written $\Pi_v = n_v^{\perp}$. The vector $n_v$ spans the flat of $v$,
-so it is the point of $v$ when the realization is read with points
+so it is the point of $v$ when the realization is given by its points
 (\cref{lem:pencil-d-agrees-three}), and the normal of $v$ in the polar.
 
-% Source: NONDEG workbook, S7 (a).
 \begin{lemma}[Nondegeneracy in dimension three]
   \label{lem:pencil-d-nondegenerate-three}
   \lean{CombinatorialRigidity.Molecular.finrank_iInf_dotPerp_add_card_le_iff,
@@ -1171,13 +1305,14 @@ so it is the point of $v$ when the realization is read with points
   Let $d = 3$, and let $b_v, n_v \in K^4$ be nonzero with
   $\Pi_v = n_v^{\perp}$ at every body $v$ of $G$. A pencil realization
   of $G$ in dimension $d$ with normals $b$ and subspaces $\Pi$ is
-  nondegenerate (\cref{def:pencil-d-nondegenerate}) exactly when its
-  polar, a pencil realization with points, with normals $n$ and points
-  $b$, is nondegenerate (\cref{def:pencil-nondegenerate}), and the two
-  have the same rank. So $G$ has a nondegenerate pencil realization in
-  dimension $d$ exactly when it has a nondegenerate pencil realization
-  with points, and it has one at the deficiency rank in dimension $d$
-  exactly when it has one with points at the deficiency rank.
+  nondegenerate in dimension $d$ (\cref{def:pencil-d-nondegenerate})
+  exactly when its polar, a pencil realization with normals $n$ and
+  points $b$, is nondegenerate (\cref{def:pencil-nondegenerate}), and
+  the two have the same rank. So $G$ has a pencil realization that is
+  nondegenerate in dimension $d$ exactly when it has a nondegenerate
+  pencil realization, and it has a nondegenerate pencil realization at
+  the deficiency rank in dimension $d$ exactly when it has a
+  nondegenerate pencil realization at the deficiency rank.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -1197,93 +1332,22 @@ so it is the point of $v$ when the realization is read with points
   Conditions (i) and (iii) of \cref{def:pencil-nondegenerate} for the
   polar are on its points $b$. They are conditions (i) and (iii) of
   \cref{def:pencil-d-nondegenerate}, which are on the normals $b$. For a
-  set $S$ of bodies, $\bigcap_{w \in S} n_w^{\perp}$ is the orthogonal
-  of the span of the vectors $n_w$, $w \in S$, and its dimension is $4$
+  set $T$ of bodies, $\bigcap_{w \in T} n_w^{\perp}$ is the orthogonal
+  of the span of the vectors $n_w$, $w \in T$, and its dimension is $4$
   minus the dimension of that span. So it has dimension at most
-  $4 - |S|$ exactly when these vectors are linearly independent. Hence
+  $4 - |T|$ exactly when these vectors are linearly independent. Hence
   condition (ii) of \cref{def:pencil-d-nondegenerate} at a body $v$
   is that the normals $n_w$ of the polar are linearly independent on
-  every set of at least two bodies of degree at least three in the
-  closed neighbourhood of $v$. As each $n_w$ is nonzero, this is
-  condition (ii) of \cref{def:pencil-nondegenerate}. Both definitions
+  every set $T \subseteq N_{\ge 3}[v]$ with $|T| \ge 2$. As each $n_w$
+  is nonzero, this is condition (ii) of
+  \cref{def:pencil-nondegenerate}. Both definitions
   of a realization at the deficiency rank require the rank
   $6(|V(G)| - 1) - \operatorname{def}_3(G)$.
 \end{proof}
 
 At $d = 3$ this is how claim (c) of
 \cref{thm:pencil-realization-theorem} follows from the theorem in every
-dimension (\cref{cor:pencil-d-claims}). That a multigraph has a
-nondegenerate realization in dimension $d$ exactly when it has one in
-dimension three is \cref{lem:pencil-d-nondegenerate-feasible}, in the
-last chapter.
-
-\subsection{The cycles on three and four bodies}
-\label{sec:pencil-cycle}
-
-The triangle and the $4$-cycle are among the examples of
-\cref{sec:pencil-theorem-examples}. By the count made there, a cycle on
-$m \le 6$ bodies has deficiency zero, and a framework on it has the
-deficiency rank $6(m - 1)$ exactly when the extensors of its $m$ hinges
-are linearly independent. The lemma of this subsection gives the two
-shortest cycles pencil realizations of this rank, in the first form of
-claim (b), with distinct panels at adjacent bodies. Its hinges are
-those of Katoh and Tanigawa's realization of a cycle
-(\cref{lem:cycle-realization}, KT Lemma~5.4). The normals of that
-realization are distinct standard basis vectors of $K^4$, so the cycle
-has at most four bodies, and the lemma does not treat the cycles on
-five and six bodies. Every body of a cycle has two hinges, and its
-point is a common point of the two. No later proof uses the lemma. The
-induction on lifted pictures has a step of its own for cycles
-(\cref{sec:pencil-theorem-induction}).
-
-\begin{lemma}[Pencil realizations of the triangle and the $4$-cycle]
-  \label{lem:cycle-pencil-realization}
-  \lean{CombinatorialRigidity.Molecular.exists_pencilPanelRealization_cycle}
-  \leanok
-  \uses{def:cycle-data, def:pencil-panel-realization}
-  Let $d = 3$, and let $G$ be a cycle on $m$ bodies
-  (\cref{def:cycle-data}) with $3 \le m \le 4$. Then $G$ has a pencil
-  realization with points (\cref{def:pencil-panel-realization}) that is
-  infinitesimally rigid on $V(G)$: every motion of it has the same
-  screw at all the bodies of $G$ (\cref{def:trivial-motions-rigid}).
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:cycle-normals, lem:cycle-realization-rigid,
-        def:panel-support-extensor, def:genuine-hinge-realization, def:extensor-through-flat,
-        lem:panel-support-extensor-join}
-  Let $v_0, \dots, v_{m-1}$ be the bodies of $G$ in cyclic order, with
-  indices modulo $m$. As $m \le 4$, there are vectors
-  $n_0, \dots, n_{m-1} \in K^4$ such that the $m$ extensors
-  $C(n_i, n_{i+1})$ are linearly independent
-  (\cref{lem:cycle-normals}). In particular $n_i$ and $n_{i+1}$ are
-  linearly independent. Give the body $v_i$ the normal $n_i$, and the
-  edge $v_i v_{i+1}$ the hinge with extensor $C(n_i, n_{i+1})$
-  (\cref{def:panel-support-extensor}). The hinge is the line where the
-  planes $n_i^{\perp}$ and $n_{i+1}^{\perp}$ meet, so its extensor is
-  nonzero and lies in the panels of both of its ends
-  (\cref{lem:panel-support-extensor-join},
-  \cref{def:genuine-hinge-realization}).
-
-  The two hinges at $v_i$ are lines of the plane $n_i^{\perp}$, that
-  is, two-dimensional subspaces of the three-dimensional space
-  $n_i^{\perp}$, so they meet in dimension at least $2 + 2 - 3 = 1$.
-  Let $p_i$ be a nonzero vector of both. Then $p_i \cdot n_i = 0$, and
-  both hinges at $v_i$ pass through $p_i$
-  (\cref{def:extensor-through-flat}). So every hinge passes through the
-  points of both of its ends, and this is a pencil realization with
-  points, with normals $n_i$ and points $p_i$. The extensors of its $m$
-  hinges are linearly independent, so every motion has the same screw
-  at all the bodies of $G$ (\cref{lem:cycle-realization-rigid}).
-\end{proof}
-
-A framework on $m$ bodies whose motions are all constant has rank
-$6(m - 1)$, which is the deficiency rank of the cycle. With the normals
-$n_i = e_i$ of the proof of \cref{lem:cycle-normals}, where
-$e_0, \dots, e_3$ is the standard basis of $K^4$, the hinge of
-$v_i v_{i+1}$ is the line spanned by the two other basis vectors. At
-$m = 3$ the three hinges pass through the point $e_3$, which is the
-point of every body. This is the realization of the triangle with three
-panels through one point (\cref{fig:pencil-triangle}). At $m = 4$ the
-point of $v_i$ is $e_{i+2}$, with indices modulo $4$, and adjacent
-bodies have distinct points.
+dimension (\cref{cor:pencil-d-claims}). That a multigraph has a pencil
+realization that is nondegenerate in dimension $d$ exactly when it has
+a nondegenerate pencil realization is
+\cref{lem:pencil-d-nondegenerate-feasible}, in the last chapter.
