@@ -418,6 +418,13 @@ row, (1)); a prompt for a chapter rewrite now says so in one line. The same buil
 reader's sentence that the PI had accepted with the rest of P8 (false of two bodies joined by
 one edge) and reported it; its note at step (4) is eight sentences against the "one or two" of
 7.2's recommendation, which the coordinator recorded for the PI's read.
+(3) Item 26 (`535f9f0c`, Mythos, every gate green): the coordinator's prompt named the new
+node's pin without its namespace, from a grep of the bare `theorem` line, and did not say that
+the name was already pinned on another node, whose docstring holds it there (`lint.sh` check
+9); the builder found both and left three debts under item 22. A pin named in a prompt is
+given in full and grepped in `blueprint/src` first (F19). The PI's entry has 20 uses of a term
+where the tree had 29 (F57); the entry stands, and the merge file has both. The coordinator
+stopped at the PI's word before the full read: the note's *Hand-off* says what was checked.
 
 ## Findings
 

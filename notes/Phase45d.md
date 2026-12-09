@@ -24,7 +24,8 @@ answers in it (6.1, 6.2, 6.3, 6.5, 6.6 and 6.7) and the pattern as the stop chan
 What changed in each, place by place, with the builders' calls:
 `notes/pencil-read/realizations.md` and `reduction.md`, *The second version*.
 **The next concrete step is item 23**, the first of the Lean items (23, 22, 25, 24, 29, one
-build at a time), and beside them the PI reads both second versions (item 30; *Hand-off*).
+build at a time), and beside them the PI reads both second versions (item 30; *Hand-off*,
+which also has the coordinator's advice of an audit of item 26's statements first).
 The Lean is as item 11 left it (2026-12-03), and the stop's answers for it are items 22 to 25
 and 29. Every answer of the
 stop (item 21) is in the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The three
@@ -144,9 +145,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
 
 - [x] **1. The reduction** (`pencil-reduction.tex`; the new chapter's section 5). Landed:
   `lem:pencil-cut-nondegeneracy` merged into `lem:pencil-d-cut-reposition` as its case at
-  `d = 3`; `lem:pencil-contraction-deficiency` moved to `molecular-induction.tex`;
-  `def:pencil-rank-hypothesis` and `lem:pencil-d-two-pencil-extension` left for item 5
-  (*Hand-off*).
+  `d = 3`; `lem:pencil-contraction-deficiency` moved to `molecular-induction.tex`.
 - [x] **2. The first stop with the PI.** The reduction chapter read as the exemplar, 2026-11-20
   to 2026-12-02, in six rounds (*Decisions*): the induction restated, base cases first; one
   subsection to a case; "mutually incident"; the base case's formalization note as prose; the
@@ -163,16 +162,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
   lemmas. Of the other rows of the eighteen, item 1 moved one, item 5 has one, item 10 two, and
   `lem:screw-embedding-rank` stays with its users (item 6).
 - [x] **5. Pencil realizations** (`pencil-realizations.tex`, label `sec:pencil-realization`;
-  sections 1 to 3; landed 2026-12-03, one commit). Seventeen nodes in six subsections, with
-  item 14's `lem:pencil-closed-nbhd-det` (fate keep); eighteen nodes, and the subsections in
-  another order, since item 26. Merged, each after reading
-  both: `def:extensor-through-point` and `lem:extensor-through-flat-point` into
-  `def:extensor-through-flat`; `def:pencil-rank-hypothesis` into `def:pencil-d-rank-hypothesis`;
-  the two transport lemmas into `lem:pencil-self-dual`; `lem:two-pencil-extension` and `-iff` into
-  `lem:pencil-d-two-pencil-extension`; `def:pencil-nondeg-realization` into
-  `def:pencil-nondegenerate`. Dropped: `lem:coplanar-hinges-concurrent`,
-  `lem:cycle-coplanar-realization`, `def:pencil-claims`. Not merged:
-  `def:pencil-distinct-realization` (`notes/pencil-read/item21-for-the-pi.md`). Left for item 9:
+  sections 1 to 3; landed 2026-12-03, one commit; its second version is item 26's, eighteen
+  nodes). The merges, the three dropped nodes and the pair not merged are in `db7746ce`'s
+  message and `notes/pencil-read/realizations.md`. Left for item 9:
   `lem:pencil-d-nondegenerate-maps` and `-feasible`, which use the embedding.
 - [x] **21. The stop at the realizations chapter**, a short one (the PI, 2026-12-03,
   *Decisions*), held 2026-12-08 in two sessions. Every bullet of
@@ -269,10 +261,8 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `ȳ ∧ ū = 0`); the third condition in the proof of `thm:pencil-d-open-ear-four` asks that
   `y_1`, `y_3` be independent, which the Lean's condition does not, and no later step of that
   proof uses it.
-- [x] **8. The near-empty Lean files folded.** `Graph.closedNbhd_cycle_subset` into
-  `Grade/Chain.lean`, `induce_splitOff_ear` into `MainComponent/Ear.lean` (a new section),
-  `exists_contragredient_linearEquiv` into `Grade/Arms.lean`; each moved unchanged, the three files
-  deleted, imports and live pointers re-aimed; `Motive.lean` now imports what `Arms` gave it.
+- [x] **8. The near-empty Lean files folded** (`e06f2946`): three declarations moved unchanged
+  into `Grade/Chain.lean`, `MainComponent/Ear.lean` and `Grade/Arms.lean`, their files deleted.
 - [ ] **9. Nondegenerate realizations** (`pencil-nondegenerate.tex`; section 7 and section 8's
   lifts), in several commits (*Architectural choices*). The old three files are empty after its
   last commit and are deleted there, with their `main.tex` lines.
@@ -338,17 +328,13 @@ One commit each unless the item says otherwise. Sections are named by their labe
   note is prose, not a slot*). Each note was read against its pin's body, and none was false.
   What the read saw and did not change is with items 7 and 9.
 - [x] **16. The reduction over loopless multigraphs, the loops handled once** (added by the PI,
-  landed 2026-11-24, one commit; *Decisions*). `Graph.pencil_reduction` is one strong induction
-  on `V(G).ncard` over loopless multigraphs; `Graph.graded_pencil_realization_theorem` realizes
-  `G ＼ L` and gives the loops their hinges (the pin of `lem:pencil-d-loop-case`). No main
-  result's statement changed.
+  landed 2026-11-24, one commit; *Decisions*): `Graph.pencil_reduction`, and
+  `Graph.graded_pencil_realization_theorem` for the loops. No main result's statement changed.
 - [x] **17. The parallel-edges step: the contraction alone, and the rank by motions** (added at
   the fifth round, landed 2026-12-02, one commit; S21 of design doc §6; *Decisions*).
-  `hasGradedPencilRealization_of_parallel` (`Grade/Arms.lean`; it was `…_of_not_simple`, with no
-  alias, and closed logs keep the old name) takes two edges joining `a ≠ b` and a realization
-  of the contraction; its rank is an equality, by
-  `BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify` (its home:
-  `notes/FRICTION.md`'s `mirror-candidate` entry). The node's proof is told by motions.
+  `hasGradedPencilRealization_of_parallel` (`Grade/Arms.lean`; it was `…_of_not_simple`, and
+  closed logs keep the old name); its rank is an equality, by
+  `BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify` (`notes/FRICTION.md`).
 - [x] **18. Lettered lists on the web** (the PI, 2026-12-02; landed 2026-12-03, one commit).
   `blueprint/src/templates/Lists.jinja2s` prints a labelled item's label for `enumerate` and
   `itemize`; no `lint.sh` check (`blueprint/SETUP-AND-PITFALLS.md` *Pitfalls*). The PI passed
@@ -396,6 +382,23 @@ of item 26's that go with its commit. A trial's builder is given its test in the
 from `notes/pencil-read/item21-for-the-pi.md`, and no count beside it (item 19's verdict
 rested on a count that the item did not state). **After the read**: what it finds, then item
 6, in several commits (*Architectural choices*).
+
+**Where the coordinating session of 2026-12-08 stopped** (at the PI's word, for its context).
+Of item 26's commit `535f9f0c` the coordinator checked the gates, the chapter's pinned names
+before and after (the same 51), the new node against its pin and the polarity lemma's new
+proof; it did not read the other changed lines (1,110), and nobody has compared the second
+version's statements with their pins. The first version's audit found three defects that no
+gate saw (dispatch log, 2026-12-03 (5)). So the coordinator's advice, not the PI's word: a
+read-only audit of the chapter's statements against their pins is the next session's first
+dispatch, beside item 23. **For the Lean items**, checked at `05c4434f` (the Lean has not
+changed since), rungs to be rated again at dispatch: item 23, Sonnet (the declaration is
+`Pencil/Statement.lean:503`, no caller and no pin; its one live mention is the design doc's
+S23); item 22, Opus with its three debts (the eleven calls are lines 338, 497, 498, 501, 503,
+530, 532, 536, 538, 609 and 610 of `Pencil/Motive.lean`, each
+`dotProduct_point_eq_zero_of_mem_closedNbhd h _ (Or.inr ⟨e, hlink⟩)`); items 25 and 24, Opus
+(both edit screw-space Lean in `Pencil/Statement.lean`; item 24's theorem is at line 531, its
+callers `Nonvacuity.lean:779` and `:788`, `Pencil/Pair.lean:76` and line 639); item 29,
+Mythos (its lemmas' shapes are designed in it).
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, `blueprint/AUTHORING.md`
 principles A to F, what item 21's stop has changed in the pattern (*Current state*), and what
