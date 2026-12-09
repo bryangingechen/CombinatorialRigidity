@@ -1,7 +1,7 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 2, 3, 4, 5, 8, 14, 15, 16, 17, 18, 19 and 21 of 30 closed (the PI reopened
+(PENCIL-READ). Items 1, 2, 3, 4, 5, 8, 14, 15, 16, 17, 18, 19, 21 and 27 of 30 closed (the PI reopened
 19 as item 22). **The first stop is passed: on
 2026-12-02 the PI signed off the reduction chapter, `pencil-reduction.tex`, as the exemplar**,
 after six rounds of comments (*Decisions*). The pattern for the other four chapters is that file
@@ -10,17 +10,21 @@ realizations chapter, `pencil-realizations.tex`, landed 2026-12-03 (item 5)**, t
 from the pattern alone. The two reads of each of the two are merged and acted on (item 11).
 **Item 21, the PI's short stop, is finished (2026-12-08)**: every question is answered, each in
 the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The answers change both written
-chapters, one earlier chapter and some Lean (items 22 to 29), none of it written yet. **The next
-step is item 27** (*Hand-off*), then the second versions of the two written chapters (items 26
+chapters, one earlier chapter and some Lean (items 22 to 29); item 27, the earlier chapter's
+node, is written. **The next
+step is items 26 and 28** (*Hand-off*), the second versions of the two written chapters (items 26
 and 28), which the PI reads (item 30) before the three long chapters are written. Plan and the
 PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
-**The next concrete step is item 27**, a text commit (one node of `meet.tex` restated), then
-items 26 and 28, the second versions of the two written chapters (*Hand-off*). The PI's short
+**Item 27 landed (2026-12-08): `lem:decomposable-extensor-span-unique` in `meet.tex` is stated
+for `j` vectors, pinned on `span_range_eq_of_extensor_eq_grade` and `span_range_eq_of_extensor_eq`,
+the chapter's three mentions and the Lean docstrings follow, and "its argument applies" is out of
+the realizations chapter's two caveats (the other six citations had none). The next concrete step
+is items 26 and 28**, the second versions of the two written chapters (*Hand-off*). The PI's short
 stop (item 21) is finished: its questions, with every answer in the PI's words, are in
-`notes/pencil-read/item21-for-the-pi.md`. Nothing the PI decided is written into a chapter or
+`notes/pencil-read/item21-for-the-pi.md`. Apart from item 27, nothing the PI decided is written into a chapter or
 the Lean yet: the text and the Lean are as item 11 left them (2026-12-03), and the answers are
 items 22 to 29. The three long chapters wait for the PI's read of the two second versions
 (item 30). The moves of decision 4 are done (item 4); the one node that had no clean home stays
@@ -194,7 +198,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
   lemma proved by the hinge as a subspace; the remark's second paragraph reworded, `p_v ≠ 0`,
   the rows clause to its note, the TeX comments on a workbook removed; the three moves; the
   symbols. With it the one use of the term in `pencil-reduction.tex`.
-- [ ] **27. `lem:decomposable-extensor-span-unique` restated for `j` vectors** (6.8;
+- [x] **27. `lem:decomposable-extensor-span-unique` restated for `j` vectors** (6.8;
   `meet.tex`), both Lean names pinned, and "its argument applies" out of the pencil chapters'
   eight citations. Text and a pin; one commit.
 - [ ] **28. The reduction chapter, its second version** (text; 7.1 to 7.10, each as the PI's
@@ -368,9 +372,8 @@ scheduled:
 
 ## Hand-off / next phase
 
-**The next step is item 27**, a text commit: `lem:decomposable-extensor-span-unique`
-(`meet.tex`) restated for `j` vectors, both Lean names pinned, and "its argument applies" out
-of the pencil chapters' eight citations. **Then** items 26 and 28, the second versions of the
+**Item 27 is done** (`lem:decomposable-extensor-span-unique` restated for `j` vectors, both
+Lean names pinned). **The next step is items 26 and 28**, the second versions of the
 two written chapters, which the long chapters copy; whether item 26 is one commit or one to a
 group of its six parts is not assessed, and its builder says. **Then two things at once**: the
 PI reads the second versions (item 30), and the Lean items run, one build at a time: 23, 22,

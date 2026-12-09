@@ -38,8 +38,8 @@ two hyperplanes is an extensor of their intersection
 (\cref{lem:meet-two-hyperplanes}). The second
 subsection takes $d = 3$ and proves the agreement of meet and join
 (\cref{lem:case-III-claim612-line-in-panel-union}). It ends with the
-converse fact that a nonzero $2$-extensor determines its plane
-(\cref{lem:decomposable-extensor-span-unique}). The remark at the start
+converse fact that a nonzero $j$-extensor determines the subspace
+spanned by its vectors (\cref{lem:decomposable-extensor-span-unique}). The remark at the start
 of the second subsection (\cref{rem:meet-kt-steps}) says which of these
 results the formal proof of KT Theorem~5.5 does not use, and what it
 uses instead.
@@ -570,27 +570,34 @@ signs~\cite[\S2]{white1994}. By the formula for $*e_S$ after
 \cref{lem:complement-iso-toDual}, the complement isomorphism performs the
 reordering.
 
-Conversely, a nonzero $2$-extensor determines the plane spanned by its
-vectors. This is the case $j = 2$ of the proposition of Barnabei, Brini
-and Rota recalled after \cref{def:join}, here for every $d$.
+Conversely, a nonzero $j$-extensor determines the subspace spanned by
+its vectors. This is the proposition of Barnabei, Brini and Rota recalled
+after \cref{def:join}, here for every $d$ and $j$. The lemma below proves
+it; the case $j = 2$, where the vectors span a plane, is the one used
+in this subsection.
 
-\begin{lemma}[Equal nonzero $2$-extensors span the same plane]
+\begin{lemma}[Equal nonzero extensors span the same subspace]
   \label{lem:decomposable-extensor-span-unique}
-  \lean{CombinatorialRigidity.Molecular.span_range_eq_of_extensor_eq}
+  \lean{CombinatorialRigidity.Molecular.span_range_eq_of_extensor_eq_grade,
+         CombinatorialRigidity.Molecular.span_range_eq_of_extensor_eq}
   \leanok
   \uses{def:extensor, def:join}
-  Let $p_0, p_1, p_0', p_1' \in K^{d+1}$ with
-  $p_0 \vee p_1 = p_0' \vee p_1' \neq 0$. Then
-  $\operatorname{span}\{p_0, p_1\} = \operatorname{span}\{p_0', p_1'\}$.
+  Let $p_1, \dots, p_j, p_1', \dots, p_j' \in K^{d+1}$ with
+  $p_1 \vee \cdots \vee p_j = p_1' \vee \cdots \vee p_j' \neq 0$. Then
+  $\operatorname{span}\{p_1, \dots, p_j\} =
+  \operatorname{span}\{p_1', \dots, p_j'\}$.
 \end{lemma}
 \begin{proof}
   \leanok
-  Let $x \in K^{d+1}$. The join $x \vee p_0 \vee p_1$ depends on $p_0$
-  and $p_1$ only through $p_0 \vee p_1$ (\cref{def:join}), so
-  $x \vee p_0 \vee p_1 = x \vee p_0' \vee p_1'$. The vectors $p_0$ and
-  $p_1$ are linearly independent, as their join is nonzero, so
-  $x \vee p_0 \vee p_1 = 0$ exactly when
-  $x \in \operatorname{span}\{p_0, p_1\}$ (the remark after
-  \cref{def:extensor}). The same holds for $p_0'$ and $p_1'$. So the two
-  spans have the same elements.
+  Let $x \in K^{d+1}$. The join $x \vee p_1 \vee \cdots \vee p_j$
+  depends on the vectors $p_1, \dots, p_j$ only through
+  $p_1 \vee \cdots \vee p_j$ (\cref{def:join}), so
+  $x \vee p_1 \vee \cdots \vee p_j =
+  x \vee p_1' \vee \cdots \vee p_j'$. The vectors $p_1, \dots, p_j$
+  are linearly independent, as their join is nonzero, so
+  $x \vee p_1 \vee \cdots \vee p_j = 0$ exactly when
+  $x \in \operatorname{span}\{p_1, \dots, p_j\}$ (the remark after
+  \cref{def:extensor}). The same holds for $p_1', \dots, p_j'$. So the
+  two spans have the same elements. The Lean pins the case $j = 2$ as
+  well.
 \end{proof}

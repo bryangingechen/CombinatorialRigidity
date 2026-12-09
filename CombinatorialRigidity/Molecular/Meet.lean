@@ -30,7 +30,7 @@ Geom. **45**, §2.1); they use the join and not the meet. Here `V = K^(k+2)` and
   `lem:complement-iso-toDual`); the meet `A ∧ B = *(*A ∨ *B)` (`def:meet`);
 * the facts on `⋀² W` for a plane `W` that identify the line of `⋀² K⁴` on which two planes lie
   (`lem:complement-iso-line-one-dim`, `lem:complement-iso-exterior-map-injective`), and that equal
-  nonzero `2`-extensors span the same plane (`lem:decomposable-extensor-span-unique`).
+  nonzero extensors span the same subspace (`lem:decomposable-extensor-span-unique`).
 
 The rest of `sec:molecular-meet` is in `MeetHyperplanes.lean`, which imports this file: the
 `2`-extensors `a ∨ v`, the coordinate pairing and the dot product (which `Molecule/Pencil/` uses),
@@ -612,19 +612,19 @@ theorem exists_smul_extensor_eq_of_mem_span_range_grade {d j : ℕ}
   obtain ⟨c, hc⟩ := hxu
   exact ⟨c, congrArg Subtype.val hc⟩
 
-/-! ## Equal nonzero `2`-extensors span the same plane (`lem:decomposable-extensor-span-unique`)
+/-! ## Equal nonzero extensors span the same subspace (`lem:decomposable-extensor-span-unique`)
 
-A converse of `exists_smul_extensor_eq_of_mem_span_range_grade`: a nonzero `2`-extensor determines
-the plane spanned by its two vectors. -/
+A converse of `exists_smul_extensor_eq_of_mem_span_range_grade`: a nonzero `j`-extensor determines
+the subspace spanned by its vectors. -/
 
-/-- **Equal nonzero extensors span the same subspace, in every grade** (the argument of
-`lem:decomposable-extensor-span-unique` with `j` vectors in place of two): if
-`extensor p = extensor p' ≠ 0` for `p p' : Fin j → K^(d+1)`, then the two families have the same
-span. For every `x`, the extensor of `x` followed by `p` is `ι x * extensor p`
+/-- **Equal nonzero extensors span the same subspace, in every grade**
+(`lem:decomposable-extensor-span-unique`): if `extensor p = extensor p' ≠ 0` for
+`p p' : Fin j → K^(d+1)`, then the two families have the same span.
+For every `x`, the extensor of `x` followed by `p` is `ι x * extensor p`
 (`ExteriorAlgebra.ιMulti_succ_apply`), so it equals that of `x` followed by `p'`; and as `p` is
 linearly independent, `x` lies in its span exactly when this extensor is `0`
 (`extensor_ne_zero_iff_linearIndependent`, `linearIndependent_finCons`). The case `j = 2` is
-`span_range_eq_of_extensor_eq`. -/
+`span_range_eq_of_extensor_eq`, which the node pins as well. -/
 theorem span_range_eq_of_extensor_eq_grade {d j : ℕ} {p p' : Fin j → Fin (d + 1) → K}
     (hp : extensor p ≠ 0) (heq : extensor p = extensor p') :
     Submodule.span K (Set.range p') = Submodule.span K (Set.range p) := by
@@ -643,13 +643,11 @@ theorem span_range_eq_of_extensor_eq_grade {d j : ℕ} {p p' : Fin j → Fin (d 
   ext x
   rw [hmem p' hp'li, hmem p hpli, hcons, hcons, heq]
 
-/-- **Equal nonzero `2`-extensors span the same plane** (`lem:decomposable-extensor-span-unique`):
-if `extensor p = extensor p' ≠ 0`, then `span (range p') = span (range p)`. It is the case
-`j = 2` of `span_range_eq_of_extensor_eq_grade`, whose argument is the chapter's: for every `x`,
-the join of `x` with `extensor p` (`def:join`) is their product `ι x * extensor p`, the extensor
-of `x` followed by `p`, so it equals the join of `x` with `extensor p'`, and `x` lies in either
-plane exactly when this join is `0`. It is the case `j = 2` of the proposition of Barnabei, Brini
-and Rota recalled after `def:join`. -/
+/-- **Equal nonzero `2`-extensors span the same plane**
+(`lem:decomposable-extensor-span-unique`, which pins it with the general form): if
+`extensor p = extensor p' ≠ 0`, then `span (range p') = span (range p)`. It is the case `j = 2` of
+`span_range_eq_of_extensor_eq_grade`, and of the proposition of Barnabei, Brini and Rota recalled
+after `def:join`. -/
 theorem span_range_eq_of_extensor_eq {d : ℕ} {p p' : Fin 2 → Fin (d + 1) → K}
     (hp : extensor p ≠ 0) (heq : extensor p = extensor p') :
     Submodule.span K (Set.range p') = Submodule.span K (Set.range p) := by
