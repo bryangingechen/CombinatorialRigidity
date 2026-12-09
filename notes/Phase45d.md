@@ -12,9 +12,9 @@ from the pattern alone. The two reads of each of the two are merged and acted on
 the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The answers change both written
 chapters, one earlier chapter and some Lean (items 22 to 29); the text is written (items 26, 27
 and 28), both chapters have their second versions, and the realizations chapter has the
-wording fixes of its audit (item 31), with the incidence lemma since item 22. **Next, two things
-at once**: the PI's read of the two second versions (item 30), and the Lean items, from item 25
-(*Hand-off*); the three long chapters wait for the read. Plan and the PI's words:
+wording fixes of its audit (item 31), with the incidence lemma since item 22. **The next
+concrete step is item 25**, the next of the Lean items, beside the PI's read of the two second
+versions (item 30; *Hand-off*); the three long chapters wait for the read. Plan and the PI's words:
 `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -28,8 +28,8 @@ What changed in each, place by place, with the builders' calls:
 day** (read-only; `notes/pencil-read/realizations-lean-audit-2.md`): every pinned statement
 says what its pins state, or less; of its twelve fixes, item 31 made nine the same day (that
 file's last section) and item 22 two, with the incidence lemma (4 and 5; 9 is the PI's).
-**Next**: the PI's read of both second versions (item 30), and beside it the Lean items (25,
-24, 29, one build at a time), the stop's answers for the Lean that are left. Every answer of the
+**The next concrete step is item 25**, the first of the Lean items left (25, 24, 29, one build
+at a time), beside the PI's read of both second versions (item 30). Every answer of the
 stop (item 21) is in the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The three
 long chapters wait for the PI's read.
 
@@ -377,7 +377,7 @@ scheduled:
 (`notes/pencil-read/realizations.md` and `reduction.md`, *The second version*), which the long
 chapters copy, and the realizations chapter has the wording fixes of its audit (item 31;
 `realizations-lean-audit-2.md`, *The fixes as written*) and the incidence lemma (item 22).
-**Next, two things run at once**: the PI reads the second versions (item 30),
+**The next concrete step is item 25**, and two things run at once: the PI reads the second versions (item 30),
 `pencil-realizations.tex` whole and the changed places of `pencil-reduction.tex`; and the Lean
 items run, one build at a time: 25, 24, 29. The next is item 25. A trial's builder is given its
 test in the PI's words, from `notes/pencil-read/item21-for-the-pi.md`, and no count beside it

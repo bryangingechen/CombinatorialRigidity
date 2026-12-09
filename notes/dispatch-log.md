@@ -439,6 +439,12 @@ faithful. What no gate saw is three sentences of prose, one of them ("No step of
 uses it") in the chapter since item 5, past the first audit, and quoted with approval by the
 second cold reader. The coordinator
 checked the three in the source and compiled the two witnesses before acting on them.
+(6) Item 31 (`8b6d1541`, Opus, on a Sonnet-mapped text slice: the day's Sonnet text slice had
+needed a corrective, and the PI reads this chapter next; every sentence read, nothing to
+correct) reworded the work log's "next concrete step" as "Next, two things at once", and
+`notes/phasenote.py 45d --next` then found no next-task sentence. The coordinator did not run it
+at that return; it ran it at item 22's (`92d66d32`, Opus, gates green on re-run) and restored the
+sentence in the next commit. `--next` is run at every return, with the gates.
 
 ## Findings
 
