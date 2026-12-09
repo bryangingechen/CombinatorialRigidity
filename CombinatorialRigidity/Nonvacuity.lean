@@ -776,7 +776,7 @@ private theorem k23_pencilNondegFeasible : PencilNondegFeasible ℝ (K₂₃) :=
   have hhub : ∀ v, (Graph.OfSimpleGraph H).PencilHub v ↔ v.isLeft := by
     rintro (i | j) <;> simp [Graph.PencilHub, hH, k23_degree]
   -- a hinge at every pair of bodies: a nonzero one through both points at an edge
-  obtain ⟨C₀, hC₀, -⟩ := exists_extensor_two_pencils (hpt (Sum.inl 0)) (hself (Sum.inl 0))
+  obtain ⟨C₀, hC₀, -⟩ := exists_extensor_two_pencils (hnorm (Sum.inl 0)) (hself (Sum.inl 0))
     (hself (Sum.inr 0)) (hinc _ _ (by simp [hH])) (hinc _ _ (by simp [hH]))
   have hC : ∀ e : Sym2 (Fin 2 ⊕ Fin 3), ∃ C : ScrewSpace ℝ 2, C ≠ 0 ∧
       ∀ u v, (Graph.OfSimpleGraph H).IsLink e u v →
@@ -785,7 +785,7 @@ private theorem k23_pencilNondegFeasible : PencilNondegFeasible ℝ (K₂₃) :=
     intro e
     induction e using Sym2.ind with | h a b => ?_
     by_cases hab : H.Adj a b
-    · obtain ⟨C, hC0, h1, h2, h3, h4⟩ := exists_extensor_two_pencils (hpt a) (hself a) (hself b)
+    · obtain ⟨C, hC0, h1, h2, h3, h4⟩ := exists_extensor_two_pencils (hnorm a) (hself a) (hself b)
         (hinc a b hab) (hinc b a hab.symm)
       refine ⟨C, hC0, fun u v huv => ?_⟩
       rcases Sym2.eq_iff.mp huv.2 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩

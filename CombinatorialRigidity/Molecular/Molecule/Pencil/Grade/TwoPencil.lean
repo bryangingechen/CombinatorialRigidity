@@ -23,9 +23,9 @@ their three-dimensional subspaces `Π_u`, `Π_v` is the hinge `C_B` of a two-dim
 realization to one of the same rank, the normals and subspaces by `g` and the hinges by the screw
 map of its inverse transpose (`lem:pencil-d-projective-transport`), and some `g` puts the normals
 `b_u` and `g b_v` of a cut edge, independent, in `Π_u ∩ gΠ_v` (`lem:pencil-d-cut-reposition`).
-At grade `2` the first is `exists_extensor_two_pencils_iff` (`Pencil/Statement.lean`), in the point
-form, and the last, read for points `b` and planes `Π`, is the move of the cut case in dimension
-three (`sec:pencil-theorem-reduction`).
+At grade `2` the first, in the point form, is `exists_extensor_two_pencils_iff`, whose forward half
+is the general one with `Π = q^⊥`, and the last, read for points `b` and planes `Π`, is the move of
+the cut case in dimension three (`sec:pencil-theorem-reduction`).
 
 ## Main definitions
 
@@ -36,6 +36,8 @@ three (`sec:pencil-theorem-reduction`).
 * `perpExtensor_two_pencils`, `exists_eq_smul_perpExtensor`,
   `exists_extensor_two_pencils_iff_grade`, `linearIndependent_perpExtensor_pair`: the three parts of
   `lem:pencil-d-two-pencil-extension`.
+* `exists_extensor_two_pencils_iff`, with its forward half `exists_extensor_two_pencils`: part (2)
+  at `d = 3`, for points.
 * `hasPencilPlaneRealization_mapExtensor_screwEquivOfLinearEquiv`:
   `lem:pencil-d-projective-transport`.
 * `exists_reposition_planes`: `lem:pencil-d-cut-reposition`.
@@ -188,6 +190,60 @@ theorem exists_extensor_two_pencils_iff_grade {k : ℕ} {bu bv : Fin (k + 2) →
       (Submodule.subset_span (Set.mem_insert _ _)) hvmem (hBle.trans inf_le_left)
       (hBle.trans inf_le_right)
     exact ⟨_, hne, h1, h2, h3, h4⟩
+
+/-- **A hinge in two pencils, at `d = 3`** (`lem:pencil-d-two-pencil-extension`, the existence half
+of the clause of part (2) at `d = 3`; the pencil form of `exists_extensor_in_two_panels_grade`): let
+`n_u, n_v` be normals and `pt_u, pt_v` points with `n_u ≠ 0`, `pt_u ⬝ᵥ n_u = 0` and
+`pt_v ⬝ᵥ n_v = 0`. If `pt_u ⬝ᵥ n_v = 0` and `pt_v ⬝ᵥ n_u = 0`, each point lying in the other panel,
+so that the two bodies are mutually incident, then some nonzero `C : ScrewSpace K 2` lies in both
+panels (`ExtensorInPanel`) and passes through both points (`ExtensorThroughPoint`). Katoh and
+Tanigawa give each edge they add to a realization of a minimal spanning subgraph a hinge in the
+panels of both its ends (KT p. 670); a pencil realization asks that the hinge also pass through the
+points of both ends.
+
+It is `exists_extensor_two_pencils_iff_grade` with `Π_u = pt_u^⊥` and `Π_v = pt_v^⊥`, which contain
+both normals and meet in dimension at least `4 - 2 = 2` (`finrank_dotPerp`). Passing through
+`(pt^⊥)^⊥`, the span of `pt`, is passing through `pt`
+(`extensorThroughSubspace_span_singleton_iff`). This is the forward direction of
+`exists_extensor_two_pencils_iff`. -/
+theorem exists_extensor_two_pencils {n_u n_v pt_u pt_v : Fin 4 → K}
+    (hu_ne : n_u ≠ 0)
+    (hu_inc : pt_u ⬝ᵥ n_u = 0) (hv_inc : pt_v ⬝ᵥ n_v = 0)
+    (hcu : pt_u ⬝ᵥ n_v = 0) (hcv : pt_v ⬝ᵥ n_u = 0) :
+    ∃ C : ScrewSpace K 2, C ≠ 0 ∧
+      ExtensorInPanel C n_u ∧ ExtensorInPanel C n_v ∧
+      ExtensorThroughPoint C pt_u ∧ ExtensorThroughPoint C pt_v := by
+  have hdim : 2 ≤ Module.finrank K ↥(dotPerp (K ∙ pt_u) ⊓ dotPerp (K ∙ pt_v)) := by
+    have := finrank_range_le_card (R := K) ![pt_u, pt_v]
+    rw [Matrix.range_cons_cons_empty, Fintype.card_fin, Set.finrank] at this
+    rw [← dotPerp_sup, finrank_dotPerp, ← Submodule.span_insert]
+    omega
+  have hmem {p n : Fin 4 → K} (h : p ⬝ᵥ n = 0) : n ∈ dotPerp (K ∙ p) :=
+    mem_dotPerp_span_singleton.2 ((dotProduct_comm _ _).trans h)
+  simpa only [dotPerp_dotPerp, extensorThroughSubspace_span_singleton_iff] using
+    (exists_extensor_two_pencils_iff_grade (Pu := dotPerp (K ∙ pt_u))
+      (Pv := dotPerp (K ∙ pt_v)) hu_ne).2 ⟨⟨hmem hu_inc, hmem hcv⟩, ⟨hmem hcu, hmem hv_inc⟩, hdim⟩
+
+/-- **The two-pencil extension step and its converse** (`lem:pencil-d-two-pencil-extension`, part
+(2) at `d = 3`, for points): let
+`n_u ≠ 0`, `pt_u ⬝ᵥ n_u = 0` and `pt_v ⬝ᵥ n_v = 0`. The two bodies are mutually incident, that is,
+`pt_u ⬝ᵥ n_v = 0` and `pt_v ⬝ᵥ n_u = 0`, iff some nonzero `C : ScrewSpace K 2` lies in both panels
+and passes through both points. The forward direction is `exists_extensor_two_pencils`, and the
+backward one is `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint` at each cross pair.
+So an edge between two bodies of a pencil realization can be given a hinge exactly when the point of
+each lies in the panel of the other. -/
+theorem exists_extensor_two_pencils_iff {n_u n_v pt_u pt_v : Fin 4 → K} (hu_ne : n_u ≠ 0)
+    (hu_inc : pt_u ⬝ᵥ n_u = 0) (hv_inc : pt_v ⬝ᵥ n_v = 0) :
+    (pt_u ⬝ᵥ n_v = 0 ∧ pt_v ⬝ᵥ n_u = 0) ↔
+      ∃ C : ScrewSpace K 2, C ≠ 0 ∧
+        ExtensorInPanel C n_u ∧ ExtensorInPanel C n_v ∧
+        ExtensorThroughPoint C pt_u ∧ ExtensorThroughPoint C pt_v := by
+  constructor
+  · rintro ⟨hcu, hcv⟩
+    exact exists_extensor_two_pencils hu_ne hu_inc hv_inc hcu hcv
+  · rintro ⟨C, hC, h_nu, h_nv, h_tu, h_tv⟩
+    exact ⟨dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint hC h_nv h_tu,
+           dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint hC h_nu h_tv⟩
 
 /-- **The hinges of two different subspaces are independent** (`lem:pencil-d-two-pencil-extension`,
 part (3)), for `k ≥ 1`: if `B ≠ B'` both have dimension two, `C_B` and `C_{B'}` are linearly

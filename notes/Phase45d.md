@@ -1,8 +1,8 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 2, 3, 4, 5, 8, 14, 15, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 28 and 31 of
-32 closed (the PI reopened 19 as item 22). **The first stop is passed: on
+(PENCIL-READ). Items 1, 2, 3, 4, 5, 8, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28 and 31
+of 32 closed (the PI reopened 19 as item 22). **The first stop is passed: on
 2026-12-02 the PI signed off the reduction chapter, `pencil-reduction.tex`, as the exemplar**,
 after six rounds of comments (*Decisions*). The pattern for the other four chapters is that file
 with `blueprint/AUTHORING.md` principles A to F, which hold the rule of each round. **The
@@ -12,11 +12,12 @@ from the pattern alone. The two reads of each of the two are merged and acted on
 the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The answers change both written
 chapters, one earlier chapter and some Lean (items 22 to 29); the text is written (items 26, 27
 and 28), both chapters have their second versions, and the realizations chapter has the
-wording fixes of its audit (item 31), the incidence lemma (item 22) and S24's trial (item 25).
+wording fixes of its audit (item 31), the incidence lemma (item 22) and the trials of S24 and
+S22 (items 25 and 24).
 The PI has begun the read (item 30) and found the two openings hard to follow; a rule for
 openings is on trial (item 32), and the reduction chapter's opening is rewritten by it as the
 sample (32 (b)). **The PI reads the sample (32 (c)); the next concrete step for an agent is
-item 24**, S22's trial, then item 29, while the PI reads; the chapters' text, the three long
+item 29**, the singleton bound's trial, while the PI reads; the chapters' text, the three long
 chapters among it, waits for the PI's word on the sample. Plan and the PI's words:
 `notes/Phase45-design.md` §1, §9.
 
@@ -27,7 +28,7 @@ place in `notes/pencil-read/realizations.md` and `reduction.md`, *The second ver
 day: S23 deleted (item 23); the audit of item 26's statements, which found every pinned
 statement faithful and twelve wordings to fix, of which item 31 made nine and item 22 two, with
 the incidence lemma (`notes/pencil-read/realizations-lean-audit-2.md`; fix 9 is the PI's); and
-S24's trial, which passed the PI's test (item 25).
+S24's trial, which passed the PI's test (item 25), and S22's, which passed it too (item 24).
 **The PI has read the two openings (item 30, begun 2026-12-08)**: a list of conventions and of
 sentences about the text, where the chapter's logic should be. A rule is on trial for it, from
 how the reference papers open their sections (item 32; `blueprint/AUTHORING.md` principle F),
@@ -35,9 +36,9 @@ how the reference papers open their sections (item 32; `blueprint/AUTHORING.md` 
 is its purpose, the order of its subsections and three sentences of conventions, and every
 other term is recalled where the chapter first uses it (`reduction.md`, *The opening by
 principle F*). **The PI reads the sample (32 (c)). The next concrete step for an agent is
-item 24**, then item 29, while the PI reads (*Hand-off*). Every answer of the stop (item 21)
-is in the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The chapters' text, the three
-long chapters among it, waits for the PI's word on the sample and then for the rest of the read.
+item 29**, while the PI reads (*Hand-off*). Every answer of the stop (item 21) is in the PI's
+words in `notes/pencil-read/item21-for-the-pi.md`. The chapters' text, the three long chapters
+among it, waits for the PI's word on the sample and then for the rest of the read.
 
 **What the stop has changed in the pattern**, for every chapter's builder, beside the exemplar
 (which shows those that apply to it, since item 28; the realizations chapter shows the one
@@ -182,12 +183,13 @@ One commit each unless the item says otherwise. Sections are named by their labe
   and 5; the pins and `\uses` moved are in *Decisions*).
 - [x] **23. S23: `exists_coplanarPanelRealization_cycle` deleted** (bullet 5; six lines, no
   caller, no node). One Lean commit, with the deletion gate's grep; landed 2026-12-08.
-- [ ] **24. S22, a trial** (bullet 5): the forward half `exists_extensor_two_pencils` derived
-  from `exists_extensor_two_pencils_iff_grade`. The PI's test: one builder commit that lands
-  only if the derived proof is shorter than the one it replaces and the examples
-  (`Nonvacuity.lean`, `Pencil/Pair.lean`) still build. Known before it: the `d = 3` theorem
-  assumes the point of `u` nonzero and the general one the normal, and its file is upstream of
-  the general one's. If it does not land, the node's note gives these as its reason.
+- [x] **24. S22, a trial** (bullet 5): the forward half `exists_extensor_two_pencils` derived
+  from `exists_extensor_two_pencils_iff_grade`. **Passed the PI's test; landed 2026-12-08, one
+  Lean commit** (its message has the counts: the proof 60 lines to 10). The two `d = 3`
+  theorems moved to `Grade/TwoPencil.lean`, and **their hypothesis changed**: the normal of `u`
+  nonzero, where it was the point, as the text's derivation and the node have it (the builder's
+  call; the polar route kept the old one and came out longer). The callers pass the normal; the
+  node's note says it.
 - [x] **25. S24, a trial** (6.3; `Pencil/Statement.lean`). **Passed the PI's test; landed
   2026-12-08, one Lean commit** (`63a592c8`, whose message has the counts: 97 lines to 75). The
   two transport lemmas of `lem:pencil-self-dual` take `C ≠ 0`, which the polarity lemma, their
@@ -375,18 +377,17 @@ scheduled:
 `blueprint/AUTHORING.md` principle F, *The opening, and where the rest goes*, as the sample;
 `notes/pencil-read/reduction.md`, *The opening by principle F*, says where each sentence of the
 old opening went, and lists the builder's calls. **Open with the PI: the stop 32 (c)**, the
-read of the sample. **The next concrete step for an agent is item 24**, S22's trial, then item
-29, one build at a time, while the PI reads (the PI, 2026-12-08, *Decisions*). A trial's
-builder is given its test in the PI's words, from `notes/pencil-read/item21-for-the-pi.md`,
-and no count beside it (item 25's builder measured four ways and all agreed). **The chapters'
-text waits for the PI's word on the sample**: then the realizations chapter's opening
-(32 (d)), the rest of the read (item 30), then item 6, in several commits.
+read of the sample. **Item 24, S22's trial, passed (2026-12-08). The next concrete step for an
+agent is item 29**, the singleton bound's trial, while the PI reads (the PI, 2026-12-08,
+*Decisions*). A trial's builder is given its test in the PI's words, from
+`notes/pencil-read/item21-for-the-pi.md`, and no count beside it (item 25's builder measured
+four ways and all agreed). **The chapters' text waits for the PI's word on the sample**: then
+the realizations chapter's opening (32 (d)), the rest of the read (item 30), then item 6, in
+several commits.
 
-**For the Lean items**, checked at `63a592c8`, rungs to be rated again at dispatch: item 24,
-Opus (it edits screw-space Lean in `Pencil/Statement.lean`; its theorem is at line 498, its
-callers `Nonvacuity.lean:779` and `:788`, `Pencil/Pair.lean:76` and line 607); item 29, Mythos
-(its lemmas' shapes are designed in it). The audit of item 26's chapter and what the
-coordinator checked of it: `notes/pencil-read/realizations-lean-audit-2.md`.
+**For item 29**, checked at `63a592c8`, its rung to be rated again at dispatch: Mythos (its
+lemmas' shapes are designed in it). The audit of item 26's chapter and what the coordinator
+checked of it: `notes/pencil-read/realizations-lean-audit-2.md`.
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, `blueprint/AUTHORING.md`
 principles A to F, what item 21's stop has changed in the pattern (*Current state*), and what

@@ -791,7 +791,9 @@ PI, for item 21's stop):
   message did not report. It is pinned again, on `lem:pencil-d-two-pencil-extension` (decision 1:
   both pins on one node). And "proved a second time" is exact only of the mathematics: the Lean
   has one proof of the `d = 3` statement and one of the general part (2), and derives neither from
-  the other; the node's note now says so.
+  the other; the node's note now says so. Tried in work log item 24 (2026-12-08) and landed: the
+  forward half is derived, with the normal of `u` nonzero in place of the point, and moved with
+  the biconditional to `Grade/TwoPencil.lean`; its proof went from 60 lines to 10.
 - **S23.** `exists_coplanarPanelRealization_cycle` (`Pencil/Statement.lean`, six lines) has
   neither a caller nor a node since item 5 dropped `lem:cycle-coplanar-realization` (the table's
   fate). Decision 5 (a) of §9.1 deletes such Lean; item 5 left it, as the work log has a dropped
@@ -826,7 +828,7 @@ From item 11's merge of the reads of the reduction chapter (45d, 2026-12-03;
   the pattern. Read, not compiled: whether the Lean shortens is unchecked.
 
 From item 21's stop (45d, 2026-12-08; the PI's words in
-`notes/pencil-read/item21-for-the-pi.md`). S22: a trial (work log item 24). S23: deleted
+`notes/pencil-read/item21-for-the-pi.md`). S22: a trial (work log item 24), passed 2026-12-08. S23: deleted
 (item 23). S24: the text's proof shortened (item 26), and a trial for the Lean (item 25). S25:
 the Lean kept, with its reason in the note (item 28). The incidence lemma of item 19: adopted
 (item 22). New at the stop:

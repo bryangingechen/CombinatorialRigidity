@@ -110,6 +110,22 @@ moment you resolve the entry) is what makes the sweep a pure
 to be re-derived by re-reading entries later.
 
 ## Open
+### [mirror-candidate] Two vectors span at most a plane: no lemma, the second time
+- **Where it bit:** Phase 45d item 24, `Pencil/Grade/TwoPencil.lean` (`exists_extensor_two_pencils`:
+  `pt_u^⊥ ∩ pt_v^⊥` has dimension at least `2`). The first time was the ear insertion of 42m
+  (`FRICTION-archive.md`, "`finrank_range_le_card` states `Set.finrank`").
+- **Friction:** mathlib has no `finrank (span {x, y}) ≤ 2`. `finrank_span_le_card` on the set
+  `{x, y}` wants a `Fintype` instance it cannot find without `classical`, and
+  `finrank_range_le_card ![x, y]` states `Set.finrank`, an atom `omega` keeps apart from
+  `finrank (span …)`. What worked: `finrank_range_le_card ![x, y]`, then `rw
+  [Matrix.range_cons_cons_empty, Fintype.card_fin, Set.finrank] at this`. Also, a `simp only
+  [← dotPerp_dotPerp _]` loops (the reverse of an involution); use it forward, in `simpa … using`.
+- **Proposed fix:** `theorem finrank_span_pair_le_two (x y : M) : Module.finrank K (span K {x, y})
+  ≤ 2` beside `finrank_span_pair_eq_two` (`Mathlib/LinearAlgebra/LinearIndependent/Basic.lean`).
+  Not mirrored now: that file is imported by `RigidityMatrix/Basic.lean`, so a new declaration
+  rebuilds the whole molecular tree, for one line at one call site. A cleanup round.
+- **Status:** mirror-candidate.
+
 ### [mirror-candidate] The rank after two bodies are identified sits with its one caller
 - **Where it bit:** Phase 45d item 17, `Molecule/Pencil/Grade/Arms.lean`
   (`BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify`).

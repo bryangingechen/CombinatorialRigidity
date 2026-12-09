@@ -5,7 +5,7 @@ Authors: Bryan Gin-ge Chen
 -/
 module
 
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Motive
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.TwoPencil
 
 /-!
 # Two bodies joined by two edges
@@ -74,7 +74,7 @@ theorem exists_isNondegPencilRealization_parallel_pair
   have h10 : q₁ ⬝ᵥ n₀ = 0 := by simp [hq₁def, hn₀def]
   obtain ⟨C, hCne, hCn0, hCn1, hCq0, hCq1⟩ :=
     exists_extensor_two_pencils (K := K) (n_u := n₀) (n_v := n₁) (pt_u := q₀) (pt_v := q₁)
-      hq₀_ne h00 h11 h01 h10
+      hn₀_ne h00 h11 h01 h10
   set normal : α → Fin 4 → K := fun v' => if v' = x then n₀ else n₁ with hnormaldef
   set point : α → Fin 4 → K := fun v' => if v' = x then q₀ else q₁ with hpointdef
   have hnormalx : normal x = n₀ := ite_eq_left rfl

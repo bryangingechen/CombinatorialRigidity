@@ -1043,23 +1043,21 @@ extensors.
 \begin{fmlnote}
   The clause of part (2) at $d = 3$ is a theorem of its own in the
   formalization, stated for the vectors $p_u$ and $p_v$. The last
-  paragraph of the proof above derives the clause from the general
-  statement of part (2). The formalization does not. It proves the
-  general statement, and beside it the clause at $d = 3$, each half
-  directly. For the existence of the hinge, a line through both points
-  in $b_u^{\perp} \cap b_v^{\perp}$ is found as in the proof of
-  \cref{rlem:pencil-theorem-cross-incidences}. This half is a theorem
-  of its own, and the formalized examples use it. The other half is
-  that a nonzero extensor that lies in the panel with normal $n$ and
-  passes through a vector $p$ has $p \cdot n = 0$. The formal proofs
-  that use the mutual incidence of adjacent bodies in a pencil
-  realization given by its normals and points rest on this half,
-  through the clause of \cref{lem:pencil-d-mutual-incidence} at
+  paragraph of the proof above derives both halves of the clause from
+  the general statement of part (2). The formalization derives the
+  existence of the hinge in this way, as a theorem of its own, which
+  the formalized examples use. Of the four vectors, that theorem asks
+  only that $b_u$ be nonzero, as the formal statement of part (2) does.
+  The other half is proved directly: a nonzero extensor that lies in
+  the panel with normal $n$ and passes through a vector $p$ has
+  $p \cdot n = 0$. This step is a lemma of its own because other proofs
+  use it. The formal proofs that use the mutual incidence of adjacent
+  bodies in a pencil realization given by its normals and points rest
+  on it, through the clause of \cref{lem:pencil-d-mutual-incidence} at
   $d = 3$, in the form $p_v \cdot n_w = 0$ for every $w \in N[v]$. The
   formal proofs about a realization in dimension three given by its
   normals and subspaces, such as the polar of one given by its points,
-  use the first statement of that lemma instead. None of them cites
-  the general statement of part (2).
+  use the first statement of that lemma instead.
 \end{fmlnote}
 
 Every edge of a pencil realization has a hinge, so the condition of
