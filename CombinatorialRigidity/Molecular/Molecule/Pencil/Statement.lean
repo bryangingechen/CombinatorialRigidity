@@ -42,8 +42,8 @@ other (`sec:pencil-extension`).
 * `screwComplementIso_mk_extensor`: the polarity sends the extensor of two vectors `v 0, v 1` of
   `K⁴` to the panel support extensor `C(v 0, v 1)` (`lem:polarity-join`).
 * `extensorInPanel_screwComplementIso_of_extensorThroughPoint` and
-  `extensorThroughPoint_screwComplementIso_of_extensorInPanel`: the polarity sends a screw element
-  through `q` into the panel with normal `q`, and one in that panel through `q`
+  `extensorThroughPoint_screwComplementIso_of_extensorInPanel`: the polarity sends a nonzero screw
+  element through `q` into the panel with normal `q`, and one in that panel through `q`
   (the two halves of the proof of `lem:pencil-self-dual`).
 * `hasPencilPanelRealization_mapExtensor_screwComplementIso`: the self-duality of pencil
   realizations (`lem:pencil-self-dual`).
@@ -180,9 +180,9 @@ theorem mem_span_of_dotProduct_perp_pair {v p' : Fin 2 → Fin 4 → K}
 /-- **The polarity sends the join of two vectors to the meet of their planes** (`lem:polarity-join`,
 at any two vectors of `K⁴`): for `v : Fin 2 → Fin 4 → K`,
 `screwComplementIso (mk (extensor v) _) = panelSupportExtensor (v 0) (v 1)`.
-`screwComplementIso_lineExtensor` is the case of two homogenized points of `ℝ³`; the transport
-lemmas below use this form, at the vectors whose extensor `ExtensorThroughPoint` or
-`ExtensorInPanel` gives. -/
+`screwComplementIso_lineExtensor` is the case of two homogenized points of `ℝ³`; the step that the
+transport lemmas below share (`exists_extensor_eq_screwComplementIso`) uses this form, at the
+vectors whose extensor `ExtensorThroughPoint` or `ExtensorInPanel` gives. -/
 theorem screwComplementIso_mk_extensor (v : Fin 2 → Fin 4 → K) :
     screwComplementIso (ScrewSpace.mk (extensor v) (extensor_mem_exteriorPower v))
       = panelSupportExtensor (v 0) (v 1) := by
@@ -194,78 +194,55 @@ theorem screwComplementIso_mk_extensor (v : Fin 2 → Fin 4 → K) :
 
 /-! ## Transport along the polarity -/
 
+/-- **The polar of a nonzero extensor of two vectors** (the step that the two halves of the proof
+of `lem:pencil-self-dual` share): if `C ≠ 0` is the extensor of `v`, then `v` is independent, and
+`screwComplementIso C` is the extensor of an independent pair `p'` with each `p' i` orthogonal to
+`v 0` and `v 1`. The polarity sends `C` to `panelSupportExtensor (v 0) (v 1)`
+(`screwComplementIso_mk_extensor`), which is nonzero as the polarity is injective, and so is the
+extensor of such a pair (`exists_extensor_eq_panelSupportExtensor`). -/
+theorem exists_extensor_eq_screwComplementIso {C : ScrewSpace K 2} (hC : C ≠ 0)
+    {v : Fin 2 → Fin 4 → K} (hCv : C.val = extensor v) :
+    LinearIndependent K v ∧ ∃ p' : Fin 2 → Fin 4 → K, LinearIndependent K p' ∧
+      (screwComplementIso C).val = extensor p' ∧ ∀ i j, p' i ⬝ᵥ v j = 0 := by
+  have hli {D : ScrewSpace K 2} {w : Fin 2 → Fin 4 → K} (hD : D ≠ 0) (hDw : D.val = extensor w) :
+      LinearIndependent K w :=
+    (extensor_ne_zero_iff_linearIndependent w).1 (hDw ▸ ScrewSpace.val_injective.ne hD)
+  have hne : screwComplementIso C ≠ 0 := (map_ne_zero_iff _ screwComplementIso.injective).2 hC
+  have hC' : screwComplementIso C = panelSupportExtensor (v 0) (v 1) := by
+    rw [← screwComplementIso_mk_extensor]; congr; exact ScrewSpace.ext hCv
+  obtain ⟨p', hp', hperp⟩ :=
+    exists_extensor_eq_panelSupportExtensor ((panelSupportExtensor_ne_zero_iff _ _).1 (hC' ▸ hne))
+  rw [← hC'] at hp'
+  exact ⟨hli hC hCv, p', hli hne hp', hp', fun i j => by
+    fin_cases j; exacts [(hperp i).1, (hperp i).2]⟩
+
 /-- **Passing through a point transports to lying in a panel**
-(`lem:pencil-self-dual`, the first half of its proof): if the screw element `C` passes through the
-point `q`
-(`ExtensorThroughPoint`), its image under the polarity lies in the panel with normal `q`
-(`ExtensorInPanel`). If `C = 0` its image is `0`. Otherwise `C` is the extensor of an independent
-pair `v` with `q` in its span. The polarity sends it to `panelSupportExtensor (v 0) (v 1)`
-(`screwComplementIso_mk_extensor`), the extensor of a pair `p'` orthogonal to `v 0` and `v 1`
-(`exists_extensor_eq_panelSupportExtensor`), and each `p' i` is then orthogonal to `q`
-(`dotProduct_eq_zero_of_mem_span`). -/
+(`lem:pencil-self-dual`, the first half of its proof): if a nonzero screw element `C` passes
+through the point `q` (`ExtensorThroughPoint`), its image under the polarity lies in the panel with
+normal `q` (`ExtensorInPanel`). Here `C` is the extensor of a pair `v` with `q` in its span, and its
+image that of a pair `p'` orthogonal to `v 0` and `v 1` (`exists_extensor_eq_screwComplementIso`),
+so each `p' i` is orthogonal to `q` (`dotProduct_eq_zero_of_mem_span`). -/
 theorem extensorInPanel_screwComplementIso_of_extensorThroughPoint
-    {C : ScrewSpace K 2} {q : Fin 4 → K} (h : ExtensorThroughPoint C q) :
+    {C : ScrewSpace K 2} (hC : C ≠ 0) {q : Fin 4 → K} (h : ExtensorThroughPoint C q) :
     ExtensorInPanel (screwComplementIso C) q := by
   obtain ⟨v, hCv, hq⟩ := h
-  by_cases hC : C = 0
-  · subst hC
-    rw [map_zero]
-    refine ⟨fun _ => 0, ?_, fun i => by simp⟩
-    rw [ScrewSpace.val_zero,
-      extensor_eq_zero_of_eq (fun _ => (0 : Fin (2 + 2) → K)) (a := 0) (b := 1) rfl (by decide)]
-  · have hCval : C.val ≠ 0 := fun h0 => hC (ScrewSpace.ext (h0.trans ScrewSpace.val_zero.symm))
-    have hvne : extensor v ≠ 0 := hCv ▸ hCval
-    have hvli : LinearIndependent K v := (extensor_ne_zero_iff_linearIndependent v).1 hvne
-    have hvli2 : LinearIndependent K ![v 0, v 1] := by
-      rw [show ![v 0, v 1] = v from by funext i; fin_cases i <;> rfl]; exact hvli
-    obtain ⟨p', hp'val, hp'perp⟩ := exists_extensor_eq_panelSupportExtensor hvli2
-    have hCmk : C = ScrewSpace.mk (extensor v) (extensor_mem_exteriorPower v) :=
-      ScrewSpace.ext (by rw [ScrewSpace.val_mk]; exact hCv)
-    have hbridge : screwComplementIso C = panelSupportExtensor (v 0) (v 1) := by
-      rw [hCmk, screwComplementIso_mk_extensor]
-    refine ⟨p', by rw [hbridge]; exact hp'val, fun i => ?_⟩
-    exact dotProduct_eq_zero_of_mem_span
-      (fun j => by fin_cases j; exacts [(hp'perp i).1, (hp'perp i).2]) hq
+  obtain ⟨-, p', -, hp', hperp⟩ := exists_extensor_eq_screwComplementIso hC hCv
+  exact ⟨p', hp', fun i => dotProduct_eq_zero_of_mem_span (hperp i) hq⟩
 
 /-- **Lying in a panel transports to passing through a point**
-(`lem:pencil-self-dual`, the second half of its proof): if the screw element `C` lies in the panel
-with normal `q`
-(`ExtensorInPanel`), its image under the polarity passes through `q` (`ExtensorThroughPoint`). If
-`C = 0` its image is `0`, the extensor of the constant family at `q`. Otherwise `C` is the extensor
-of an independent pair `v` orthogonal to `q`, and its image is the extensor of an independent pair
-`p'` orthogonal to `v 0` and `v 1` (`screwComplementIso_mk_extensor`,
-`exists_extensor_eq_panelSupportExtensor`); so `q` lies in the span of `p'`
+(`lem:pencil-self-dual`, the second half of its proof): if a nonzero screw element `C` lies in the
+panel with normal `q` (`ExtensorInPanel`), its image under the polarity passes through `q`
+(`ExtensorThroughPoint`). Here `C` is the extensor of an independent pair `v` orthogonal to `q`,
+and its image that of an independent pair `p'` orthogonal to `v 0` and `v 1`
+(`exists_extensor_eq_screwComplementIso`), so `q` lies in the span of `p'`
 (`mem_span_of_dotProduct_perp_pair`). -/
 theorem extensorThroughPoint_screwComplementIso_of_extensorInPanel
-    {C : ScrewSpace K 2} {q : Fin 4 → K} (h : ExtensorInPanel C q) :
+    {C : ScrewSpace K 2} (hC : C ≠ 0) {q : Fin 4 → K} (h : ExtensorInPanel C q) :
     ExtensorThroughPoint (screwComplementIso C) q := by
-  obtain ⟨v, hCv, hvperp⟩ := h
-  by_cases hC : C = 0
-  · subst hC
-    rw [map_zero]
-    refine ⟨fun _ => q, ?_, Submodule.subset_span ⟨0, rfl⟩⟩
-    rw [ScrewSpace.val_zero,
-      extensor_eq_zero_of_eq (fun _ => q) (a := 0) (b := 1) rfl (by decide)]
-  · have hCval : C.val ≠ 0 := fun h0 => hC (ScrewSpace.ext (h0.trans ScrewSpace.val_zero.symm))
-    have hvne : extensor v ≠ 0 := hCv ▸ hCval
-    have hvli : LinearIndependent K v := (extensor_ne_zero_iff_linearIndependent v).1 hvne
-    have hvli2 : LinearIndependent K ![v 0, v 1] := by
-      rw [show ![v 0, v 1] = v from by funext i; fin_cases i <;> rfl]; exact hvli
-    obtain ⟨p', hp'val, hp'perp⟩ := exists_extensor_eq_panelSupportExtensor hvli2
-    have hCmk : C = ScrewSpace.mk (extensor v) (extensor_mem_exteriorPower v) :=
-      ScrewSpace.ext (by rw [ScrewSpace.val_mk]; exact hCv)
-    have hbridge : screwComplementIso C = panelSupportExtensor (v 0) (v 1) := by
-      rw [hCmk, screwComplementIso_mk_extensor]
-    have hp'ne : extensor p' ≠ 0 := by
-      have hpsne : panelSupportExtensor (v 0) (v 1) ≠ 0 :=
-        (panelSupportExtensor_ne_zero_iff (v 0) (v 1)).2 hvli2
-      exact hp'val ▸ fun h0 =>
-        hpsne (ScrewSpace.ext (h0.trans ScrewSpace.val_zero.symm))
-    have hp'li : LinearIndependent K p' := (extensor_ne_zero_iff_linearIndependent p').1 hp'ne
-    refine ⟨p', by rw [hbridge]; exact hp'val, ?_⟩
-    exact mem_span_of_dotProduct_perp_pair hvli hp'li
-      (fun i j => by fin_cases j; exacts [(hp'perp i).1, (hp'perp i).2])
-      (fun j => by rw [dotProduct_comm]; exact hvperp j)
+  obtain ⟨v, hCv, hq⟩ := h
+  obtain ⟨hv, p', hp'li, hp', hperp⟩ := exists_extensor_eq_screwComplementIso hC hCv
+  exact ⟨p', hp', mem_span_of_dotProduct_perp_pair hv hp'li hperp fun j =>
+    (dotProduct_comm _ _).trans (hq j)⟩
 
 /-! ## Self-duality of pencil realizations -/
 
@@ -275,8 +252,8 @@ realization `(F, normal, point)` of `G` along the polarity `screwComplementIso`
 `(F.mapExtensor screwComplementIso, point, normal)` of `G`, with the normals and the points
 exchanged. At each link the polarity sends a hinge through `point v` into the panel with normal
 `point v`, and a hinge in the panel with normal `normal v` through `normal v` (the two transport
-lemmas). It keeps the hinges nonzero, as it is injective, and the incidence
-`point v ⬝ᵥ normal v = 0` reads the other way by `dotProduct_comm`. -/
+lemmas, as the hinges are nonzero). It keeps the hinges nonzero, as it is injective, and the
+incidence `point v ⬝ᵥ normal v = 0` reads the other way by `dotProduct_comm`. -/
 theorem hasPencilPanelRealization_mapExtensor_screwComplementIso
     {G : Graph α β} {F : BodyHingeFramework K 2 α β} {normal point : α → Fin 4 → K}
     (h : HasPencilPanelRealization G F normal point) :
@@ -288,13 +265,15 @@ theorem hasPencilPanelRealization_mapExtensor_screwComplementIso
     exact (BodyHingeFramework.supportExtensor_mapExtensor_ne_zero F screwComplementIso e).2 (hSnz e)
   · intro e u w hlk
     rw [BodyHingeFramework.mapExtensor_supportExtensor]
-    exact ⟨extensorInPanel_screwComplementIso_of_extensorThroughPoint (hthrough e u w hlk).1,
-           extensorInPanel_screwComplementIso_of_extensorThroughPoint (hthrough e u w hlk).2⟩
+    exact (hthrough e u w hlk).imp
+      (extensorInPanel_screwComplementIso_of_extensorThroughPoint (hSnz e))
+      (extensorInPanel_screwComplementIso_of_extensorThroughPoint (hSnz e))
   · intro v hv; rw [dotProduct_comm]; exact hincid v hv
   · intro e u w hlk
     rw [BodyHingeFramework.mapExtensor_supportExtensor]
-    exact ⟨extensorThroughPoint_screwComplementIso_of_extensorInPanel (hlink e u w hlk).1,
-           extensorThroughPoint_screwComplementIso_of_extensorInPanel (hlink e u w hlk).2⟩
+    exact (hlink e u w hlk).imp
+      (extensorThroughPoint_screwComplementIso_of_extensorInPanel (hSnz e))
+      (extensorThroughPoint_screwComplementIso_of_extensorInPanel (hSnz e))
 
 /-! ## Two hinges in one panel pass through a common point -/
 

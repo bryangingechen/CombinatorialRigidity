@@ -637,6 +637,13 @@ occurrence each.
 - **Friction:** none once known: `ScrewSpace.val_zero` is `rfl`, so `val_injective.ne hC`, of type
   `C.val ≠ (0 : ScrewSpace K k).val`, is accepted where `C.val ≠ 0` is expected.
 - **Status:** idiom.
+- **Its sibling** (Phase 45d item 25, `exists_extensor_eq_screwComplementIso`,
+  `Pencil/Statement.lean`): from `hCv : C.val = extensor v`, the step `C = mk (extensor v) _` is
+  `ScrewSpace.ext hCv` (`val_mk` is `rfl`), but `rw [← ScrewSpace.ext hCv]` fails ("the pattern
+  … is a metavariable": nothing fixes the `mk` side). After `rw [← screwComplementIso_mk_extensor]`,
+  `congr; exact ScrewSpace.ext hCv` closes it. The same lemma proves "`C ≠ 0` and
+  `C.val = extensor v` give `v` independent" as a local `have`, twice; a named lemma would also
+  serve the two inline copies in `exists_concurrency_point_of_extensorInPanel_pair` (not made).
 
 ### [idiom] `simp [h, annihRow_apply_self]` does not fire: the `@[simp]` `annihRow_apply` unfolds the row first
 - **Where it bit:** Phase 41e, item U12's spike (`case_II_placement_rank`, `CaseII.lean`, the rows of

@@ -807,7 +807,8 @@ From item 11's merge of the reads of the realizations chapter (45d, 2026-12-03;
   the simpler argument wins unless there is a reason. The reason there may be: "lies in the panel"
   and "passes through" are defined on extensors by a factorization, zero included, and both
   transport lemmas are stated for every extensor. Read, not compiled: whether the Lean shortens is
-  unchecked.
+  unchecked. Tried in work log item 25 (2026-12-08), by the PI's test, and landed: stated for
+  `C ≠ 0`, with the shared step a lemma of its own, the three lemmas went from 97 lines to 75.
 
 From item 11's merge of the reads of the reduction chapter (45d, 2026-12-03;
 `notes/pencil-read/reduction.md`, P3; not yet seen by the PI, for item 21's stop):

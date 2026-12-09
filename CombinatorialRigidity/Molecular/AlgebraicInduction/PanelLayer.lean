@@ -562,8 +562,9 @@ theorem exists_extensor_eq_panelSupportExtensor_gen [NeZero k] {n₁ n₂ : Fin 
     · rw [Function.update_of_ne hi]; exact hq_perp i
 
 /-- **The panel support extensor as a join, in `K⁴`**: the case `k = 2` of
-`exists_extensor_eq_panelSupportExtensor_gen`. Its users are two lemmas of
-`Molecule/Pencil/Statement.lean` (the two halves of the proof of `lem:pencil-self-dual`). -/
+`exists_extensor_eq_panelSupportExtensor_gen`. Its user is `exists_extensor_eq_screwComplementIso`
+(`Molecule/Pencil/Statement.lean`), the step that the two halves of the proof of
+`lem:pencil-self-dual` share. -/
 theorem exists_extensor_eq_panelSupportExtensor {n₁ n₂ : Fin 4 → K}
     (h : LinearIndependent K ![n₁, n₂]) :
     ∃ p : Fin 2 → Fin 4 → K,

@@ -1,8 +1,8 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 2, 3, 4, 5, 8, 14, 15, 16, 17, 18, 19, 21, 22, 23, 26, 27, 28 and 31 of 31
-closed (the PI reopened 19 as item 22). **The first stop is passed: on
+(PENCIL-READ). Items 1, 2, 3, 4, 5, 8, 14, 15, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 28 and 31 of
+31 closed (the PI reopened 19 as item 22). **The first stop is passed: on
 2026-12-02 the PI signed off the reduction chapter, `pencil-reduction.tex`, as the exemplar**,
 after six rounds of comments (*Decisions*). The pattern for the other four chapters is that file
 with `blueprint/AUTHORING.md` principles A to F, which hold the rule of each round. **The
@@ -13,7 +13,7 @@ the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The answers change b
 chapters, one earlier chapter and some Lean (items 22 to 29); the text is written (items 26, 27
 and 28), both chapters have their second versions, and the realizations chapter has the
 wording fixes of its audit (item 31), with the incidence lemma since item 22. **The next
-concrete step is item 25**, the next of the Lean items, beside the PI's read of the two second
+concrete step is item 24**, the next of the Lean items, beside the PI's read of the two second
 versions (item 30; *Hand-off*); the three long chapters wait for the read. Plan and the PI's words:
 `notes/Phase45-design.md` §1, §9.
 
@@ -28,7 +28,8 @@ What changed in each, place by place, with the builders' calls:
 day** (read-only; `notes/pencil-read/realizations-lean-audit-2.md`): every pinned statement
 says what its pins state, or less; of its twelve fixes, item 31 made nine the same day (that
 file's last section) and item 22 two, with the incidence lemma (4 and 5; 9 is the PI's).
-**The next concrete step is item 25**, the first of the Lean items left (25, 24, 29, one build
+**Item 25 landed (2026-12-08): S24's trial passed the PI's test** (the figures: its entry).
+**The next concrete step is item 24**, the first of the Lean items left (24, 29, one build
 at a time), beside the PI's read of both second versions (item 30). Every answer of the
 stop (item 21) is in the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The three
 long chapters wait for the PI's read.
@@ -186,10 +187,14 @@ One commit each unless the item says otherwise. Sections are named by their labe
   (`Nonvacuity.lean`, `Pencil/Pair.lean`) still build. Known before it: the `d = 3` theorem
   assumes the point of `u` nonzero and the general one the normal, and its file is upstream of
   the general one's. If it does not land, the node's note gives these as its reason.
-- [ ] **25. S24, a trial** (6.3): the two transport lemmas of `lem:pencil-self-dual` stated for
+- [x] **25. S24, a trial** (6.3): the two transport lemmas of `lem:pencil-self-dual` stated for
   nonzero extensors, their common first step shared (`Pencil/Statement.lean`; the polarity
   lemma is their one caller). The PI's test: lands only if the three lemmas together come out
   shorter and the build is clean. The statements change, so the node is restated with it.
+  **Passed; landed 2026-12-08, one Lean commit.** Both take `C ≠ 0`, which the polarity lemma
+  has of every hinge; the shared step is `exists_extensor_eq_screwComplementIso`, unpinned
+  (principle D: a fourth pin). Counted with it, 97 lines to 75 and 5,072 non-blank characters to
+  4,372 (the commit message has the rest); the node's note says `C ≠ 0` in its last sentence.
 - [x] **26. The realizations chapter, its second version** (text; 6.1, 6.2, 6.3, 6.5, 6.6 and
   6.7, each as the PI's entry has it; landed 2026-12-08, one commit, place by place in
   `notes/pencil-read/realizations.md`, *The second version*). One name for a pencil realization
@@ -373,13 +378,14 @@ scheduled:
 
 ## Hand-off / next phase
 
-**Items 26, 27, 28, 31 and 22 are done**: both written chapters have their second versions
+**Items 26, 27, 28, 31, 22 and 25 are done**: both written chapters have their second versions
 (`notes/pencil-read/realizations.md` and `reduction.md`, *The second version*), which the long
 chapters copy, and the realizations chapter has the wording fixes of its audit (item 31;
-`realizations-lean-audit-2.md`, *The fixes as written*) and the incidence lemma (item 22).
-**The next concrete step is item 25**, and two things run at once: the PI reads the second versions (item 30),
+`realizations-lean-audit-2.md`, *The fixes as written*), the incidence lemma (item 22) and the
+note of S24's trial (item 25, one sentence, which the PI's read takes with the rest).
+**The next concrete step is item 24**, and two things run at once: the PI reads the second versions (item 30),
 `pencil-realizations.tex` whole and the changed places of `pencil-reduction.tex`; and the Lean
-items run, one build at a time: 25, 24, 29. The next is item 25. A trial's builder is given its
+items run, one build at a time: 24, 29. The next is item 24. A trial's builder is given its
 test in the PI's words, from `notes/pencil-read/item21-for-the-pi.md`, and no count beside it
 (item 19's verdict rested on a count that the item did not state). **After the read**: what it
 finds, then item 6, in several commits (*Architectural choices*).
@@ -389,11 +395,11 @@ chapter's pinned names before and after (the same 51), the new node against its 
 polarity lemma's new proof, and the audit's fixes 1 to 3 with its two witnesses. The audit:
 the 18 pinned statements against their pins, the notes, the three moves and the six citations
 outside the chapter. Its fixes 6 to 12 were checked by it, and by item 31's builder before
-writing them. **For the Lean items**, checked at `ce744df0` (item 22 moved Statement.lean's
-line 627 to 628), rungs to be rated again at dispatch: items 25 and 24, Opus (both edit
-screw-space Lean in `Pencil/Statement.lean`; item 24's theorem is at line 519, its callers
-`Nonvacuity.lean:779` and `:788`, `Pencil/Pair.lean:76` and line 628); item 29, Mythos (its
-lemmas' shapes are designed in it).
+writing them. **For the Lean items**, checked at `ce744df0` (items 22 and 25 moved
+Statement.lean's line 627 to 607), rungs to be rated again at dispatch: item 24, Opus (it edits
+screw-space Lean in `Pencil/Statement.lean`; its theorem is at line 498 since item 25, its
+callers `Nonvacuity.lean:779` and `:788`, `Pencil/Pair.lean:76` and line 607); item 29, Mythos
+(its lemmas' shapes are designed in it).
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, `blueprint/AUTHORING.md`
 principles A to F, what item 21's stop has changed in the pattern (*Current state*), and what
