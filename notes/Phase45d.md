@@ -1,8 +1,8 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 2, 3, 4, 5, 8, 14, 15, 16, 17, 18, 19, 21, 23, 26, 27 and 28 of 31 closed (the
-PI reopened 19 as item 22). **The first stop is passed: on
+(PENCIL-READ). Items 1, 2, 3, 4, 5, 8, 14, 15, 16, 17, 18, 19, 21, 23, 26, 27, 28 and 31 of 31 closed
+(the PI reopened 19 as item 22). **The first stop is passed: on
 2026-12-02 the PI signed off the reduction chapter, `pencil-reduction.tex`, as the exemplar**,
 after six rounds of comments (*Decisions*). The pattern for the other four chapters is that file
 with `blueprint/AUTHORING.md` principles A to F, which hold the rule of each round. **The
@@ -11,11 +11,10 @@ from the pattern alone. The two reads of each of the two are merged and acted on
 **Item 21, the PI's short stop, is finished (2026-12-08)**: every question is answered, each in
 the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The answers change both written
 chapters, one earlier chapter and some Lean (items 22 to 29); the text is written (items 26, 27
-and 28), and both chapters have their second versions. **The next concrete step is item
-31**, the wording fixes of an audit of the realizations chapter, before the PI reads it; then
-the Lean items, from item 22, beside the PI's read of the two second versions (item
-30; *Hand-off*); the three long chapters wait for the read. Plan and the PI's words: `notes/Phase45-design.md` §1,
-§9.
+and 28), both chapters have their second versions, and the realizations chapter has the
+wording fixes of its audit (item 31). **Next, two things at once**: the PI's read of the two
+second versions (item 30), and the Lean items, from item 22 (*Hand-off*); the three long
+chapters wait for the read. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
@@ -26,10 +25,9 @@ What changed in each, place by place, with the builders' calls:
 `notes/pencil-read/realizations.md` and `reduction.md`, *The second version*.
 **Item 23 landed (2026-12-08): S23 deleted.** **The audit of item 26's statements ran the same
 day** (read-only; `notes/pencil-read/realizations-lean-audit-2.md`): every pinned statement
-says what its pins state, or less; three sentences of prose are false or misleading, and nine
-smaller wordings are to fix. **Next is item 31**, those fixes in one text commit, before the PI
-reads the chapter (item 30); then the Lean items (22, 25, 24, 29, one build at a time), beside
-the read.
+says what its pins state, or less; of its twelve fixes, item 31 made nine the same day (that
+file's last section; 4 and 5 are item 22's, 9 the PI's). **Next**: the PI's read of both
+second versions (item 30), and beside it the Lean items (22, 25, 24, 29, one build at a time).
 The Lean is as item 23 left it, and the stop's answers for it are items 22, 24, 25
 and 29. Every answer of the
 stop (item 21) is in the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The three
@@ -76,9 +74,9 @@ the overview (its entry has where the cut sentences are).
   remark. Item 11's cold reads take these with their chapters, and item 13 puts the list to the
   PI.
 
-- of `pencil-realizations.tex`, the whole chapter, in its second version (item 26;
-  `notes/pencil-read/realizations.md`, *The second version*, lists the places): the PI has read
-  it in no version (2026-12-08), and reads it at item 30.
+- of `pencil-realizations.tex`, the whole chapter, read by the PI in no version: its second
+  version (item 26; `notes/pencil-read/realizations.md`, *The second version*) and item 31's
+  fixed sentences (`realizations-lean-audit-2.md`, *The fixes as written*), read at item 30.
   Of `pencil-theorem.tex` with it: the theorem's Lean note, "Where the details are" with three
   rows of its table, the sentences before the dictionary (item 5); the degree, before the
   definition of nondegeneracy, the proof of `lem:pencil-lifted-lose-nothing` (`∧` for `∨`), the
@@ -241,13 +239,13 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `pencil-reduction.tex`. Items 6, 7 and 9 wait on it; the Lean items (22 to 25 and 29) do
   not, and run while the PI reads. With it, the audit's fix 9 (item 31): the wording of the
   gloss at `d = 3` in `def:pencil-d-rank-hypothesis`, which is the PI's.
-- [ ] **31. The audit of the realizations chapter's second version, and its wording fixes**
-  (the coordinator's, 2026-12-08; `notes/pencil-read/realizations-lean-audit-2.md`). The audit
-  is done: the pinned statements say what their pins state. One text commit applies its fixes
-  1 to 3 (the polarity subsection's "No step of the inductions uses it"; "the lemma on
-  mutually incident bodies" at the opening; one sentence of the note after
-  `lem:pencil-d-two-pencil-extension`) and 6, 7, 8, 10, 11 and 12, each checked against the
-  tree first. Fixes 4 and 5 are item 22's, and fix 9 is the PI's wording (item 30).
+- [x] **31. The audit of the realizations chapter's second version, and its wording fixes**
+  (the coordinator's, 2026-12-08; `notes/pencil-read/realizations-lean-audit-2.md`). The audit:
+  the pinned statements say what their pins state. Its fixes 1 to 3 (the polarity subsection's
+  "No step of the inductions uses it"; "the lemma on mutually incident bodies"; a sentence of
+  the note after `lem:pencil-d-two-pencil-extension`) and 6, 7, 8, 10, 11 and 12 landed
+  2026-12-08, one text commit, each checked first; the sentences and the builder's calls are
+  that file's last section. Fixes 4 and 5 are item 22's, fix 9 the PI's wording (item 30).
 - [ ] **6. Lifting pictures** (`pencil-lifting.tex`; section 4 and section 8's embedding), in
   several commits (*Architectural choices*). With
   it the four pairs of MERGE's list (a), and the mark on `lem:pencil-d-lift-realization` if that
@@ -386,13 +384,13 @@ scheduled:
 
 ## Hand-off / next phase
 
-**Items 26, 27 and 28 are done**: both written chapters have their second versions
+**Items 26, 27, 28 and 31 are done**: both written chapters have their second versions
 (`notes/pencil-read/realizations.md` and `reduction.md`, *The second version*), which the long
-chapters copy. **First item 31**: the wording fixes of the audit of the realizations chapter
-(`notes/pencil-read/realizations-lean-audit-2.md`), one text commit, so that the PI reads the
-chapter with them in it. **Then two things run at once**: the PI reads the second versions
-(item 30), `pencil-realizations.tex` whole and the changed places of `pencil-reduction.tex`;
-and the Lean items run, one build at a time: 22, 25, 24, 29. Item 22's entry has three debts
+chapters copy, and the realizations chapter has the wording fixes of its audit (item 31;
+`realizations-lean-audit-2.md`, *The fixes as written*). **Next, two things run at once**: the
+PI reads the second versions (item 30), `pencil-realizations.tex` whole and the changed places
+of `pencil-reduction.tex`; and the Lean items run, one build at a time: 22, 25, 24, 29. Item
+22's entry has three debts
 of item 26's that go with its commit. A trial's builder is given its test in the PI's words,
 from `notes/pencil-read/item21-for-the-pi.md`, and no count beside it (item 19's verdict
 rested on a count that the item did not state). **After the read**: what it finds, then item
@@ -402,8 +400,8 @@ rested on a count that the item did not state). **After the read**: what it find
 chapter's pinned names before and after (the same 51), the new node against its pin, the
 polarity lemma's new proof, and the audit's fixes 1 to 3 with its two witnesses. The audit:
 the 18 pinned statements against their pins, the notes, the three moves and the six citations
-outside the chapter. Its fixes 6 to 12 are checked by it alone, and item 31's builder checks
-each before writing it. **For the Lean items**, checked at `ce744df0`, rungs to be rated again
+outside the chapter. Its fixes 6 to 12 were checked by it, and by item 31's builder before
+writing them. **For the Lean items**, checked at `ce744df0`, rungs to be rated again
 at dispatch: item 22, Opus with its three debts (the eleven calls are lines 338, 497, 498, 501,
 503, 530, 532, 536, 538, 609 and 610 of `Pencil/Motive.lean`, each
 `dotProduct_point_eq_zero_of_mem_closedNbhd h _ (Or.inr ⟨e, hlink⟩)`); items 25 and 24, Opus

@@ -4,7 +4,7 @@ The audit of item 26's chapter (`535f9f0c`), commissioned by the coordinator bef
 read (work log item 31). The first version's audit is `realizations-lean-audit.md`. The report
 is the reader's, as returned, with one local path removed. The harness refused the reader a
 report file, so the coordinator wrote this one from the return message. What the coordinator
-checked is the last section.
+checked is *The coordinator's checks*, and the sentences item 31 wrote are the last section.
 
 **Verdict: every pinned statement says what its pins state, or less, and the honesty gate holds
 at all 18 pinned nodes.** The rewrite introduced no mismatch between a statement and its pins.
@@ -285,3 +285,80 @@ Fix 1 needs no witness: the call chain is in the source at `Grade/LiftCases.lean
   `Pencil/Motive.lean`.
 - **Not checked by the coordinator**: fixes 6 to 12, and the per-node list. The builder of item
   31 checks each of its fixes against the tree before writing it.
+
+## The fixes as written (item 31)
+
+Item 31's builder, 2026-12-08: fixes 1, 2, 3, 6, 7, 8, 10, 11 and 12, in one text commit, each
+checked against the tree before it was written. No pin, label or `\uses` changed. Lines are of
+`pencil-realizations.tex` after the commit. The reader's "Should say" sentences were proposals:
+where the sentence as written differs, the entry says why.
+
+- **Fix 1, the polarity subsection's opening (lines 485 to 497).** Checked: `lem:pencil-self-dual`
+  is in the `\uses` of two proofs, `lem:pencil-d-rank-agrees-three` and
+  `lem:pencil-d-nondegenerate-three`, both of this chapter. By a walk back along every chapter's
+  `\uses`, each other node that reaches it does so through one of these two: among them the steer
+  lemma, the lift steps and `thm:pencil-d-generic` of `pencil-d.tex`, `cor:pencil-d-claims`, and
+  the overview's theorem; no node of `pencil-reduction.tex` or `main-component.tex`. So "is used
+  twice" is true of the direct uses only, and is now "Two proofs of this chapter use the lemma",
+  with the claim-(c) use after it. In place of "No step of the inductions uses it": "The steps
+  of the induction for claim (c) use the lemma through that comparison
+  (`lem:pencil-d-nondegenerate-three`). By the comparison, the polar of a nondegenerate
+  realization given by its normals and points is nondegenerate in dimension three, and these
+  steps lift such realizations to dimension `d` (`sec:pencil-d-lift`). The reduction and the
+  induction on lifted pictures do not use the lemma." The overview says nothing of the kind.
+- **Fix 2 (lines 7 to 9 and 40 to 42).** Line 8's list is now "the polarity, the mutual
+  incidence of adjacent bodies, and the lemma on a hinge between mutually incident bodies".
+  Line 40: "Each construction of the reduction uses this description (`sec:pencil-reduction`).
+  At `d = 3` it is the lemma on a hinge between mutually incident bodies
+  (`rlem:pencil-theorem-cross-incidences`)." The builder's call: line 928, which had the
+  citation, takes the same name, as the bare one now fits two lemmas. The overview's "Where the
+  details are" (`pencil-theorem.tex`, line 3761) gave line 8's list, and gives the new one.
+  Left: `pencil.tex` line 6 has the old phrase; both lemmas are in this chapter, so it is true
+  under either reading, and that file is item 6's.
+- **Fix 3, the note after `lem:pencil-d-two-pencil-extension` (lines 1053 to 1060).** Checked in
+  the Lean: the half `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint` has one
+  caller outside its own iff, `dotProduct_point_eq_zero_of_mem_closedNbhd`, through which (or
+  `dotProduct_normal_eq_zero_of_mem_closedNbhd`, derived from it) every proof on a realization
+  given by its points gets the incidence. The proofs on a realization given by its subspaces, the
+  lift steps at grade 2 in `Grade/` among them, use `normal_mem_plane_of_mem_closedNbhd`,
+  directly or through `IsNondegPencilPlaneRealization.dotProduct_eq_zero`, some after passing to
+  the polar (`toPlane`, `LiftCases.lean:1103`). `exists_eq_smul_perpExtensor` and `exists_extensor_two_pencils_iff_grade`
+  have no caller outside `Grade/TwoPencil.lean`. Now: "The formal proofs that use the mutual
+  incidence of adjacent bodies in a pencil realization given by its normals and points rest on
+  this half, through the statement that `p_v · n_w = 0` for every `w ∈ N[v]`. The formal proofs
+  about a realization in dimension three given by its normals and subspaces, such as the polar
+  of one given by its points, use `lem:pencil-d-mutual-incidence` instead. None of them cites the
+  general statement of part (2)." The reader's "most" is not written: the sentences sort the
+  proofs by the form of the realization, and count none.
+- **Fixes 4 and 5**: left, item 22's, as they change a pin and docstrings.
+- **Fix 6, the cycles' lead-in (lines 846 to 848).** Checked: the pin concludes a pencil
+  realization rigid on `V(G)` and nothing on its normals; the proof makes adjacent normals
+  independent. Now: "The lemma of this subsection gives the two shortest cycles pencil
+  realizations of this rank. In its proof adjacent bodies have distinct panels, as in the first
+  form of claim (b)." The overview's sentence (`pencil-theorem.tex`, line 598) already puts this
+  in the proof, and is unchanged; its verb is item 20's.
+- **Fix 7, "Throughout" (lines 142 to 144).** Checked: the lemma states no rank, and
+  `lem:screw-map-rows` states the equality. Now: "The polar is a pencil realization with normals
+  `p_v` and points `n_v` (`lem:pencil-self-dual`). It has the same rank (`lem:screw-map-rows`)."
+  The overview's sentences on the polar's rank cite `lem:screw-map-rows` already.
+- **Fix 8, "Throughout" (lines 187 to 190).** Checked: three statements open "Let `d ≥ 3`" and
+  carry a clause at `d = 3`, `lem:pencil-d-mutual-incidence`, `def:pencil-d-rank-hypothesis`
+  and `lem:pencil-d-two-pencil-extension`; the reader named the first two, and the third's
+  clause is on vectors, not on a realization. Now: "A statement about a pencil realization given
+  by its normals and points is at `d = 3`, and opens by saying so. Every other statement holds
+  for all `d ≥ 3`, and a clause of it at `d = 3` says so where the clause begins."
+- **Fix 9**: left, the PI's wording (item 30).
+- **Fix 10, `fmlnote:pencil-claims` (lines 660 to 664).** Checked: in
+  `lem:pencil-d-embed-realization` `d'` is the lower dimension of the realization and `d''` the
+  deficiency's. Now: "The embedding of a lower dimension is stated for the deficiency in every
+  dimension, written `d''` there (`lem:pencil-d-embed-realization`). It takes a realization to a
+  higher dimension, and the dimension of the deficiency does not change."
+- **Fix 11, lines 20 to 22.** Now: "And it takes the pencil realizations that are nondegenerate in
+  dimension three to those of claim (c)". The overview does not use the phrase.
+- **Fix 12, the remark's third paragraph (lines 467 to 471).** Checked: part (2) is stated for
+  pencil realizations, but its argument, like its pin's, uses only that the hinges are nonzero
+  and lie in both panels, and part (1)'s argument then puts the flats in the hinges. Now:
+  "Where adjacent bodies have linearly independent normals, the two definitions agree, by the
+  proof of `lem:pencil-d-point-configuration`. The argument for its part (2) uses only that the
+  hinges are nonzero and lie in the panels, so it applies under the definition by the normals
+  alone."

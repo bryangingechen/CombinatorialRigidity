@@ -4,8 +4,9 @@
 This chapter gives the details of \cref{sec:pencil-theorem-statement},
 \cref{sec:pencil-theorem-prelim} and \cref{sec:pencil-theorem-examples}:
 the definitions in the statement of
-\cref{thm:pencil-realization-theorem}, the polarity, and the lemma on
-mutually incident bodies. It adds two things. Pencil realizations, the
+\cref{thm:pencil-realization-theorem}, the polarity, the mutual
+incidence of adjacent bodies, and the lemma on a hinge between mutually
+incident bodies. It adds two things. Pencil realizations, the
 condition of claim (b) and nondegeneracy are also defined in every
 dimension $d \ge 3$, as \cref{sec:pencil-theorem-every-dimension}
 states them. And at $d = 3$ the definitions in dimension $d$ are
@@ -16,9 +17,9 @@ pencil realization to a pencil realization with the points and the
 panels exchanged (\cref{lem:pencil-self-dual}). It takes the
 realizations of the first form of claim (b), with distinct panels at
 adjacent bodies, to those of the second form, with distinct points
-(\cref{lem:pencil-d-rank-agrees-three}). And it takes the nondegenerate
-pencil realizations in dimension three to those of claim (c)
-(\cref{lem:pencil-d-nondegenerate-three}).
+(\cref{lem:pencil-d-rank-agrees-three}). And it takes the pencil
+realizations that are nondegenerate in dimension three to those of
+claim (c) (\cref{lem:pencil-d-nondegenerate-three}).
 
 The subsections are in the order of dependence: no proof uses a
 subsection after its own. The first defines pencil realizations, in
@@ -36,9 +37,10 @@ on three and four bodies, an example of
 \cref{sec:pencil-theorem-examples} that no later proof uses. The fifth
 describes the hinges that an edge can have once its two ends have their
 normals and subspaces. Each construction of the reduction uses this
-description (\cref{sec:pencil-reduction}), and at $d = 3$ it is the
-lemma on mutually incident bodies. The fifth subsection ends with an
-equation on the points of a closed neighbourhood
+description (\cref{sec:pencil-reduction}). At $d = 3$ it is the lemma
+on a hinge between mutually incident bodies
+(\cref{rlem:pencil-theorem-cross-incidences}). The fifth subsection
+ends with an equation on the points of a closed neighbourhood
 (\cref{lem:pencil-closed-nbhd-det}), which
 \cref{rem:pencil-parameter-count} uses. The last defines nondegenerate
 realizations, by points as in claim (c) and in dimension $d$, proves
@@ -138,10 +140,11 @@ the realization: its normals and subspaces, or its normals and points.
 Second, the polarity takes a pencil realization with normals $n_v$ and
 points $p_v$ to another framework, its polar, whose hinges are the
 polars of the given hinges. The polar is a pencil realization with
-normals $p_v$ and points $n_v$, and it has the same rank
-(\cref{lem:pencil-self-dual}). In the condition of claim (b) and in the
-three conditions of nondegeneracy, the panels of dimension $d$ have the
-role of the points of \cref{sec:pencil-theorem-statement}, and the
+normals $p_v$ and points $n_v$ (\cref{lem:pencil-self-dual}). It has
+the same rank (\cref{lem:screw-map-rows}). In the condition of claim
+(b) and in the three conditions of nondegeneracy, the panels of
+dimension $d$ have the role of the points of
+\cref{sec:pencil-theorem-statement}, and the
 flats have the role of its panels. So at $d = 3$ the two definitions of
 each are different conditions on one framework, and the polarity takes
 the frameworks that satisfy one to those that satisfy the other. Here
@@ -183,7 +186,8 @@ definition, and the lemma that compares the two at $d = 3$.
 \end{center}
 A statement about a pencil realization given by its normals and points
 is at $d = 3$, and opens by saying so. Every other statement holds for
-all $d \ge 3$.
+all $d \ge 3$, and a clause of it at $d = 3$ says so where the clause
+begins.
 
 One reading changes between \cref{sec:pencil-theorem} and the later
 chapters. In \cref{sec:pencil-theorem} the lifted point of a body $v$
@@ -460,13 +464,15 @@ And the subspaces $\Pi_v$ cannot be left out. No proof uses the remark.
   realization in which the normals of the bodies of each closed
   neighbourhood $N[v]$ lie in a three-dimensional subspace. Every
   pencil realization is one, with the subspace $\Pi_v$
-  (\cref{lem:pencil-d-mutual-incidence}), and where adjacent bodies
-  have linearly independent normals the two definitions agree
-  (\cref{lem:pencil-d-point-configuration}). But the definition by the
-  normals alone does not restrict the hinges of two bodies with a
-  common panel. Under it, at $d = 3$, two bodies with one panel, joined
-  by three edges whose hinges are three lines of that panel with no
-  common point, would form a pencil realization.
+  (\cref{lem:pencil-d-mutual-incidence}). Where adjacent bodies have
+  linearly independent normals, the two definitions agree, by the proof
+  of \cref{lem:pencil-d-point-configuration}. The argument for its
+  part~(2) uses only that the hinges are nonzero and lie in the panels,
+  so it applies under the definition by the normals alone. But the
+  definition by the normals alone does not restrict the hinges of two
+  bodies with a common panel. Under it, at $d = 3$, two bodies with one
+  panel, joined by three edges whose hinges are three lines of that
+  panel with no common point, would form a pencil realization.
 \end{remark}
 
 \subsection{The polarity in dimension three}
@@ -476,13 +482,19 @@ At $d = 3$ the hinges are lines, and the polarity $x \mapsto x^{\perp}$
 of projective $3$-space takes lines to lines
 (\cref{sec:pencil-theorem-prelim}). This subsection proves that it
 takes a pencil realization to another, in which the points and the
-panels are exchanged (\cref{lem:pencil-self-dual}). The lemma
-is used twice. In the next subsection it shows that the two forms of
-claim (b) of \cref{thm:pencil-realization-theorem} are equivalent. In
-\cref{sec:pencil-nondegenerate} it relates the nondegenerate
-realizations of claim (c) to those of the theorem in every dimension
-(\cref{rthm:pencil-theorem-every-dimension}). No step of the inductions
-uses it.
+panels are exchanged (\cref{lem:pencil-self-dual}). Two proofs of
+this chapter use the lemma. In the next subsection it shows that the
+two forms of claim (b) of \cref{thm:pencil-realization-theorem} are
+equivalent. In \cref{sec:pencil-nondegenerate} it relates the
+nondegenerate realizations of claim (c) to those of the theorem in
+every dimension (\cref{rthm:pencil-theorem-every-dimension}). The
+steps of the induction for claim (c) use the lemma through that
+comparison (\cref{lem:pencil-d-nondegenerate-three}). By the
+comparison, the polar of a nondegenerate realization given by its
+normals and points is nondegenerate in dimension three, and these steps
+lift such realizations to dimension $d$ (\cref{sec:pencil-d-lift}).
+The reduction and the induction on lifted pictures do not use the
+lemma.
 
 The polarity takes hinges to hinges only at $d = 3$, as Tay and
 Whiteley observe~\cite[p.~34]{tayWhiteley1984}. The polar of a hinge in
@@ -645,10 +657,12 @@ same frameworks (\cref{lem:pencil-d-rank-agrees-three}).
   points $d = 3$, and $d'$ is arbitrary. The main theorems are stated
   with $d' = d$, which is the definition above
   (\cref{thm:pencil-d-realization-theorem}, \cref{cor:pencil-d-claims}).
-  The embedding of a lower dimension is stated for every $d'$: a
-  realization moves to a higher dimension, and $d'$ does not change
-  (\cref{lem:pencil-d-embed-realization}). The comparisons of this
-  chapter at $d = 3$ are also formalized for every $d'$.
+  The embedding of a lower dimension is stated for the deficiency in
+  every dimension, written $d''$ there
+  (\cref{lem:pencil-d-embed-realization}). It takes a realization to a
+  higher dimension, and the dimension of the deficiency does not
+  change. The comparisons of this chapter at $d = 3$ are also
+  formalized for every $d'$.
 \end{fmlnote}
 
 \begin{definition}[Independent normals at adjacent bodies]
@@ -830,9 +844,9 @@ The triangle and the $4$-cycle are among the examples of
 $m \le 6$ bodies has deficiency zero, and a framework on it has the
 deficiency rank $6(m - 1)$ exactly when the extensors of its $m$ hinges
 are linearly independent. The lemma of this subsection gives the two
-shortest cycles pencil realizations of this rank, in the first form of
-claim (b), with distinct panels at adjacent bodies. Its hinges are
-those of Katoh and Tanigawa's realization of a cycle
+shortest cycles pencil realizations of this rank. In its proof adjacent
+bodies have distinct panels, as in the first form of claim (b). Its
+hinges are those of Katoh and Tanigawa's realization of a cycle
 (\cref{lem:cycle-realization}, KT Lemma~5.4). The normals of that
 realization are distinct standard basis vectors of $K^4$, so the cycle
 has at most four bodies, and the lemma does not treat the cycles on
@@ -911,8 +925,8 @@ that is, a two-dimensional subspace $B$ of $\Pi_u \cap \Pi_v$ that
 contains $b_u$ and $b_v$. The reduction uses parts (1) and (3) of the
 lemma: every such $B$ is the polar of a hinge, and distinct subspaces
 $B$ have linearly independent extensors. Part (2) shows that there are
-no other hinges. At $d = 3$ it is the lemma on mutually incident bodies
-(\cref{rlem:pencil-theorem-cross-incidences}), which
+no other hinges. At $d = 3$ it is the lemma on a hinge between mutually
+incident bodies (\cref{rlem:pencil-theorem-cross-incidences}), which
 \cref{sec:pencil-theorem-examples} uses at $K_4$ and at $K_{2,3}$. The
 subsection ends with a consequence of the mutual incidence of adjacent
 bodies for the points of a closed neighbourhood
@@ -1037,8 +1051,13 @@ extensors.
   of its own, and the formalized examples use it. The other half is
   that a nonzero extensor that lies in the panel with normal $n$ and
   passes through a vector $p$ has $p \cdot n = 0$. The formal proofs
-  that use the mutual incidence of adjacent bodies at $d = 3$ cite this
-  half, and none cites the general statement of part (2).
+  that use the mutual incidence of adjacent bodies in a pencil
+  realization given by its normals and points rest on this half,
+  through the statement that $p_v \cdot n_w = 0$ for every
+  $w \in N[v]$. The formal proofs about a realization in dimension
+  three given by its normals and subspaces, such as the polar of one
+  given by its points, use \cref{lem:pencil-d-mutual-incidence}
+  instead. None of them cites the general statement of part (2).
 \end{fmlnote}
 
 Every edge of a pencil realization has a hinge, so the condition of
