@@ -317,3 +317,75 @@ marks a wording or a place that the entry left open.
 With them `blueprint/AUTHORING.md` has four rules, each with the PI's words or their date:
 *Sizes in symbols* (principle B), *Where a proof ends* (C), *A note's reason* (D), *Titles and the
 dimension* (E).
+
+## The opening by principle F (item 32 (b), 2026-12-08)
+
+The opening of the second version (lines 1 to 100 at `d23fdba5`) is rewritten by
+`blueprint/AUTHORING.md` principle F, *The opening, and where the rest goes*, as the sample for
+the PI (`item30-the-pi-read.md`). The first subsection is at source line 44, where it was at
+101, after 332 words, where there were 848: the purpose (121 words), the order of the
+subsections (164, as signed off) and three sentences of conventions (47). The chapter is 733
+lines, where it was 737, and "The induction" 128, where it was 94. No statement, pin, label or
+`\uses` changed. Places are by subsection. "The builder's call" marks what the rule or the
+hand-off left open.
+
+- **The purpose.** "It adds two things." is folded into the sentence it introduced. Two
+  sentences are new, as rule (1) asks what the chapter proves and what uses it: the result in
+  words (`thm:pencil-d-realization-theorem`), and its use (`cor:pencil-d-claims`, and at
+  `d = 3` the overview's theorem).
+- **The order of the subsections**: unchanged.
+- **The conventions**, one paragraph: the field, `d` and `D`, a multigraph and a simple graph,
+  and a pointer to `sec:pencil-theorem-prelim` for `def_d(G)` and the value of a partition. The
+  three sentences that defined `d_G(P)`, the value and `def_d`, with `def(G̃)`, are cut: the
+  preliminaries have the last two, with the same parenthesis on `def(G̃)`, and the chapter
+  does not use `d_G(P)` again.
+- **To "The induction", a paragraph of its own before the theorem**: a cut, its sides,
+  "crosses" and two-edge-connected, as written.
+- **To "The induction", the paragraph after the theorem's proof, which states the property**:
+  the pencil realizations in dimension `d`, with `b_v`, the panel, `Π_v` and the flat; the
+  deficiency rank; and "that is, distinct panels", with `def:pencil-d-distinct-realization`.
+  The sentences on the table are now a paragraph of their own.
+- **To "The induction", the paragraph after the table**, where one sentence already compared
+  base case (2) with the overview: the two forms of claim (b) and the polarity; at `d = 3` the
+  flat as a point `p_v`, with `lem:pencil-d-agrees-three`; the two sentences on which
+  constructions are the polars of the overview's. The symbol `π_v` is dropped from them, as the
+  chapter does not use it.
+- **To "Base case (1)", a second paragraph before the lemma**: the subspace `B`, the hinge as
+  its polar, `C_B` and `lem:pencil-d-two-pencil-extension`, as written; and "hinge" for its
+  extensor, said once, here, before the proof that first uses it (the PI's call B of item 21
+  had it in "Throughout", where the rule no longer puts a gloss).
+- **To "Step (3)", the last sentence of its first paragraph**: at `d = 3` two bodies have such
+  a subspace exactly when they are mutually incident, with the gloss and
+  `rlem:pencil-theorem-cross-incidences`.
+- **Cut, as a "reading" or a sentence about the text** (rule (3)): "Correspondingly, the lifted
+  point of a body is read here as its normal, and in … as its point", whose fact is in base
+  case (2), in its proof and in the paragraph after it (the opening's pointer to
+  `sec:pencil-realization` goes with it); "The statements below are about the normals `b_v` and
+  the subspaces `Π_v`, which are the polars of the panels and of the flats", whose fact is in
+  the recalled definition (`b_v^⊥` is the panel, `Π_v^⊥` the flat); "A paragraph on the
+  construction at `d = 3` follows the proof of each case."
+- **Two "readings" outside the opening, reworded** (the builder's call: the hand-off names the
+  opening). After base case (2): "the lifted points are the points of the bodies from the
+  start", for "are read as". After `lem:pencil-d-cut-reposition`: "the vectors `b_u` and `b_v`
+  span points of projective 3-space and `Π_u` and `Π_v` are planes through them, and for these
+  points and planes the statement is that of", for "read with `b_u` and `b_v` as points and
+  `Π_u` and `Π_v` as planes through them, the statement is that of".
+- **Left, outside the opening**: "The four subsections that follow prove the lemmas in the
+  order of the table", a sentence about the text that the opening's second paragraph also
+  says; it was in the signed-off text.
+
+**The builder's calls, for the PI's read of the sample.** (1) The roadmap names terms that it
+does not define (two-edge-connected, the deficiency rank): a term is recalled at its first use
+after the opening. (2) A family of terms moves together, to a paragraph between the
+subsection's first paragraph and the theorem that states its cases by them; the first paragraph
+is as signed off, and says "two-edge-connected" before that paragraph. (3) The relation with
+the overview at `d = 3` is one paragraph, after the property and the table, and not a sentence
+at each construction. (4) Three of the five moves are to "The induction", which is 34 lines
+longer for them.
+
+**For the builders that copy the sample.** A pointer to `sec:pencil-theorem-prelim` covers
+`def_d(G)`, the value of a partition, rigid sets, contraction and "mutually incident". It does
+not cover a cut, its sides and "crosses" (the overview defines none of them),
+"two-edge-connected" (defined in the overview's subsection on the reduction), the deficiency
+rank in dimension `d` (in its subsection on every dimension; its first subsection has `d = 3`)
+or `d_G(P)` (its first subsection).

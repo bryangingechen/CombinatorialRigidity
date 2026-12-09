@@ -4,11 +4,17 @@
 This chapter gives the details of \cref{sec:pencil-theorem-reduction},
 which reduces claims (a) and (b) of
 \cref{thm:pencil-realization-theorem} to simple two-edge-connected
-graphs. It adds two things. Each case of the reduction is a lemma of its
-own, and the rank of each construction is counted in full. And the
-reduction is proved in every dimension $d \ge 3$
-(\cref{thm:pencil-d-realization-theorem}), where
-\cref{sec:pencil-theorem-reduction} treats the case $d = 3$.
+graphs. Here each case of the reduction is a lemma of its own, the rank
+of each construction is counted in full, and the reduction is proved in
+every dimension $d \ge 3$, where \cref{sec:pencil-theorem-reduction}
+treats the case $d = 3$. The result is
+\cref{thm:pencil-d-realization-theorem}: over an infinite field, every
+multigraph with at least one body has a pencil realization at the
+deficiency rank in dimension $d$, and a simple graph has one in which
+adjacent bodies have distinct panels. These are claims (a) and (b) of
+the pencil realization theorem in every dimension
+(\cref{cor:pencil-d-claims}), and at $d = 3$ those of
+\cref{thm:pencil-realization-theorem}.
 
 The chapter is in the order of the induction. Its first subsection
 states the induction as a theorem about an arbitrary property of
@@ -31,72 +37,9 @@ four cases, and add the loops
 
 Throughout, $K$ is a field, $d \ge 3$ and $D = \binom{d+1}{2}$. A
 multigraph is finite, and may have parallel edges and loops; a simple
-graph is a multigraph with neither. We use
-the pencil realizations in dimension $d$ of
-\cref{sec:pencil-theorem-every-dimension}. Each body $v$ has a normal
-vector $b_v \in K^{d+1}$, whose hyperplane $b_v^{\perp}$ is its panel,
-and a three-dimensional subspace
-$\Pi_v$ of $K^{d+1}$ containing $b_v$, and every hinge at $v$ lies in
-the panel and contains the $(d-3)$-flat $\Pi_v^{\perp}$
-(\cref{def:pencil-d-realization}). We also say hinge for the extensor
-of a hinge: we give an edge the hinge $C$, and a hinge is nonzero, or
-two hinges are linearly independent, when their extensors are.
-
-For a partition $P$ of the bodies of a multigraph $G$, let $d_G(P)$ be
-the number of edges of
-$G$ that join different parts of $P$. The \emph{value} of $P$ in
-dimension $d$ is $D(|P| - 1) - (D - 1)\,d_G(P)$, and the deficiency
-$\operatorname{def}_d(G)$ is the largest value of a partition of $V(G)$
-(\cref{def:D-deficiency}; the earlier chapters write
-$\operatorname{def}(\tilde G)$ for it, where $\tilde G$ repeats each
-edge of $G$ $D - 1$ times). The \emph{deficiency rank} of a
-multigraph $G$ in dimension $d$ is
-$D(|V(G)| - 1) - \operatorname{def}_d(G)$, and a pencil realization at
-the deficiency rank is one of this rank
-(\cref{def:pencil-d-rank-hypothesis}). A \emph{cut} of $G$ is a
-nonempty proper subset $V_1$ of $V(G)$. Its \emph{sides} are $V_1$ and
-$V_2 = V(G) \setminus V_1$, and also the subgraphs $G[V_1]$ and
-$G[V_2]$ induced on them, and an edge \emph{crosses} the cut if it
-joins a body of $V_1$ to a body of $V_2$. A multigraph is
-\emph{two-edge-connected} if at least two edges cross every cut
-(\cref{def:cut-edges-2ec}).
-
-This chapter proves claim (b) in its first form, that adjacent bodies
-have linearly independent normals, that is, distinct panels
-(\cref{def:pencil-d-distinct-realization}). The reduction of
-\cref{sec:pencil-theorem-reduction} is in the second form, that they
-have distinct points, and at $d = 3$ the polarity exchanges the two
-forms and preserves the rank (\cref{lem:pencil-d-rank-agrees-three}).
-Correspondingly, the lifted point of a body is read here as its normal,
-and in \cref{sec:pencil-theorem-reduction} as its point
-(\cref{sec:pencil-realization}). The
-statements below are about the normals $b_v$ and the subspaces $\Pi_v$,
-which are the polars of the panels and of the flats. At $d = 3$ the flat
-$\Pi_v^{\perp}$ is a point $p_v$ of the panel $\pi_v$ of $v$, and a
-pencil realization in dimension $d$ is a pencil realization as
-\cref{sec:pencil-theorem-statement} defines it, with the points $p_v$
-(\cref{lem:pencil-d-agrees-three}). The constructions here across a
-cut, and with independent normals on two bodies joined by one edge, are
-then the polars of those of \cref{sec:pencil-theorem-reduction}, with
-the points and the panels exchanged. In the other constructions the two
-ends of an edge have one point and one panel, as they do in the polar.
-A paragraph on the construction at $d = 3$ follows the proof of each
-case.
-
-In each construction of this chapter, on two bodies, across a cut, at
-parallel edges and at a loop, the hinge of an edge $uv$ lies
-in the panels of $u$ and $v$ and contains the flats of both. Such a
-hinge corresponds to a two-dimensional subspace $B$ of
-$\Pi_u \cap \Pi_v$ that contains $b_u$ and $b_v$. The hinge is the
-polar $B^{\perp}$ of $B$, and in projective terms $B$ is a line through
-the points $b_u$ and $b_v$ in the planes $\Pi_u$ and $\Pi_v$. The
-extensor $C_B$ of the hinge is
-the extensor of a basis of $B^{\perp}$, and distinct subspaces $B$ give
-linearly independent extensors
-(\cref{lem:pencil-d-two-pencil-extension}). At $d = 3$ the subspace $B$
-exists exactly when $u$ and $v$ are mutually incident, that is, when the
-point of each lies in the panel of the other
-(\cref{rlem:pencil-theorem-cross-incidences}).
+graph is a multigraph with neither. The deficiency
+$\operatorname{def}_d(G)$ and the value of a partition in dimension $d$
+are those of \cref{sec:pencil-theorem-prelim}.
 
 \subsection{The induction}
 
@@ -110,6 +53,13 @@ end, each with a hinge at its body
 (\cref{lem:pencil-d-loop-case}). We state the induction for an
 arbitrary property, and apply it in
 \cref{thm:pencil-d-realization-theorem}, at the end of the chapter.
+
+A \emph{cut} of a multigraph $G$ is a nonempty proper subset $V_1$ of
+$V(G)$. Its \emph{sides} are $V_1$ and $V_2 = V(G) \setminus V_1$, and
+also the subgraphs $G[V_1]$ and $G[V_2]$ induced on them, and an edge
+\emph{crosses} the cut if it joins a body of $V_1$ to a body of $V_2$.
+A multigraph is \emph{two-edge-connected} if at least two edges cross
+every cut (\cref{def:cut-edges-2ec}).
 
 \begin{theorem}[The induction over loopless multigraphs]
   \label{thm:pencil-reduction}
@@ -157,12 +107,25 @@ arbitrary property, and apply it in
   In each case $\mathcal P$ holds for $G$.
 \end{proof}
 
-We apply the induction to the following property of $G$: it has a pencil
-realization at the deficiency rank in dimension $d$, and one with
-linearly independent normals at adjacent bodies when it is simple. The
-table gives the lemma that proves each case, and the smaller multigraphs
-at which each step uses the property. The four subsections that follow
-prove the lemmas in the order of the table.
+We apply the induction to the pencil realizations in dimension $d$ of
+\cref{sec:pencil-theorem-every-dimension}. In such a realization each
+body $v$ has a normal vector $b_v \in K^{d+1}$, whose hyperplane
+$b_v^{\perp}$ is its panel, and a three-dimensional subspace $\Pi_v$ of
+$K^{d+1}$ containing $b_v$, and every hinge at $v$ lies in the panel
+and contains the $(d-3)$-flat $\Pi_v^{\perp}$
+(\cref{def:pencil-d-realization}). The \emph{deficiency rank} of a
+multigraph $G$ in dimension $d$ is
+$D(|V(G)| - 1) - \operatorname{def}_d(G)$, and a pencil realization at
+the deficiency rank is one of this rank
+(\cref{def:pencil-d-rank-hypothesis}). The property of $G$ is the
+following: it has a pencil realization at the deficiency rank in
+dimension $d$, and one with linearly independent normals at adjacent
+bodies, that is, distinct panels
+(\cref{def:pencil-d-distinct-realization}), when it is simple.
+
+The table gives the lemma that proves each case, and the smaller
+multigraphs at which each step uses the property. The four subsections
+that follow prove the lemmas in the order of the table.
 \begin{center}
 \begin{tabular}{p{4.6cm}p{2.4cm}p{5.4cm}}
   \raggedright \emph{Case}
@@ -185,10 +148,24 @@ prove the lemmas in the order of the table.
       $u$ and $w$, with one body fewer \tabularnewline
 \end{tabular}
 \end{center}
-At $d = 3$ and in the second form of claim (b),
-base case~(2) is the hypothesis of
-\cref{rthm:pencil-theorem-reduction}, and its realizations are lifted
-pictures.
+
+In this property, claim (b) of \cref{thm:pencil-realization-theorem} is
+in its first form, that adjacent bodies have distinct panels. The
+reduction of \cref{sec:pencil-theorem-reduction} is in the second form,
+that they have distinct points, and at $d = 3$ the polarity exchanges
+the two forms and preserves the rank
+(\cref{lem:pencil-d-rank-agrees-three}). At $d = 3$ the flat
+$\Pi_v^{\perp}$ is a point $p_v$ of the panel of $v$, and a pencil
+realization in dimension $d$ is a pencil realization as
+\cref{sec:pencil-theorem-statement} defines it, with the points $p_v$
+(\cref{lem:pencil-d-agrees-three}). The constructions here across a
+cut, and with independent normals on two bodies joined by one edge, are
+then the polars of those of \cref{sec:pencil-theorem-reduction}, with
+the points and the panels exchanged. In the other constructions the two
+ends of an edge have one point and one panel, as they do in the polar.
+At $d = 3$ and in the second form of claim (b), base case~(2) is the
+hypothesis of \cref{rthm:pencil-theorem-reduction}, and its
+realizations are lifted pictures.
 \Cref{sec:pencil-theorem-sources} compares these cases with those of
 Katoh and Tanigawa's induction.
 
@@ -200,6 +177,21 @@ $m$ be the number of its edges. Its
 deficiency rank is $0$, $D - 1$ or $D$, as $m = 0$, $m = 1$ or
 $m \ge 2$, and the lemma gives a realization of that rank in each
 case.
+
+In each construction of this chapter, on two bodies, across a cut, at
+parallel edges and at a loop, the hinge of an edge $uv$ lies
+in the panels of $u$ and $v$ and contains the flats of both. Such a
+hinge corresponds to a two-dimensional subspace $B$ of
+$\Pi_u \cap \Pi_v$ that contains $b_u$ and $b_v$. The hinge is the
+polar $B^{\perp}$ of $B$, and in projective terms $B$ is a line through
+the points $b_u$ and $b_v$ in the planes $\Pi_u$ and $\Pi_v$. The
+extensor $C_B$ of the hinge is
+the extensor of a basis of $B^{\perp}$, and distinct subspaces $B$ give
+linearly independent extensors
+(\cref{lem:pencil-d-two-pencil-extension}). We also say hinge for the
+extensor of a hinge: we give an edge the hinge $C_B$, and a hinge is
+nonzero, or two hinges are linearly independent, when their extensors
+are.
 
 \begin{lemma}[At most two bodies]
   \label{lem:pencil-d-base-case}
@@ -337,8 +329,8 @@ two-edge-connected, by definition (\cref{def:cut-edges-2ec}).
 At $d = 3$ the polarity takes these realizations to those with
 distinct points at adjacent bodies
 (\cref{lem:pencil-d-rank-agrees-three}), which is the hypothesis of
-\cref{rthm:pencil-theorem-reduction}. There the lifted points are read
-as the points of the bodies from the start
+\cref{rthm:pencil-theorem-reduction}. There the lifted points are the
+points of the bodies from the start
 (\cref{rlem:pencil-theorem-lifting}).
 
 \subsection{Step (3): a cut}
@@ -351,7 +343,10 @@ $u \in V_1$ and $v \in V_2$, a hinge for $e$ corresponds to a
 two-dimensional subspace of $\Pi_u \cap \Pi_v$ that contains $b_u$ and
 $b_v$, and there need not be one. So we first move the realization of
 $G[V_2]$ by an invertible linear map $g$ of $K^{d+1}$, after which $b_u$
-and $g b_v$ span such a subspace of $\Pi_u \cap g\Pi_v$.
+and $g b_v$ span such a subspace of $\Pi_u \cap g\Pi_v$. At $d = 3$
+two bodies have such a subspace exactly when they are mutually
+incident, that is, when the point of each lies in the panel of the
+other (\cref{rlem:pencil-theorem-cross-incidences}).
 
 The step uses two lemmas. By \cref{lem:pencil-d-projective-transport},
 a pencil realization moved by an invertible linear map is a pencil
@@ -423,8 +418,9 @@ $h$, as the hinges do, and the normals by $g$.
   $c = g b_v$ with $b_v, c' \in \Pi_v$.
 \end{proof}
 
-At $d = 3$, read with $b_u$ and $b_v$ as points and $\Pi_u$ and
-$\Pi_v$ as planes through them, the statement is that of
+At $d = 3$ the vectors $b_u$ and $b_v$ span points of projective
+$3$-space and $\Pi_u$ and $\Pi_v$ are planes through them, and for
+these points and planes the statement is that of
 \cref{rlem:pencil-theorem-move}. In step~(3) the lemma is applied to the
 normals and the subspaces $\Pi_u = p_u^{\perp}$ and
 $\Pi_v = p_v^{\perp}$ of the two ends of the edge that crosses the
