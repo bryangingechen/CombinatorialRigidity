@@ -425,6 +425,20 @@ the name was already pinned on another node, whose docstring holds it there (`li
 given in full and grepped in `blueprint/src` first (F19). The PI's entry has 20 uses of a term
 where the tree had 29 (F57); the entry stands, and the merge file has both. The coordinator
 stopped at the PI's word before the full read: the note's *Hand-off* says what was checked.
+(4) Item 23 (`ce744df0`, Sonnet, gates green on re-run) ran beside the read-only Opus audit of
+item 26's chapter: a deviation from one dispatch at a time, advised in the hand-off and approved
+by the PI. The audit was barred from `lake` and the lean-lsp tools and read `Statement.lean`
+through `git show`; nothing interfered. The prompt gave the declaration as lines 498 to 507 (it
+ends at 508; F19), and the builder's note said "498 to 508, up 11 lines" where the diff removes
+twelve, and left one cited line unmoved. The full-diff read caught both; the coordinator's next
+commit fixed them.
+(5) The audit (`notes/pencil-read/realizations-lean-audit-2.md`): the harness refused the reader
+a report file, so the report came in the return message and the coordinator banked it; a
+read-only reader's prompt asks for the report in the message. Every pinned statement is
+faithful. What no gate saw is three sentences of prose, one of them ("No step of the inductions
+uses it") in the chapter since item 5, past the first audit, and quoted with approval by the
+second cold reader. The coordinator
+checked the three in the source and compiled the two witnesses before acting on them.
 
 ## Findings
 
