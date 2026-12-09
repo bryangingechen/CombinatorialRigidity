@@ -495,18 +495,6 @@ theorem exists_pencilPanelRealization_cycle
       (F := { graph := G, supportExtensor := supp }) cy.vtx cy.edge hlink hgen
     rwa [cy.range_vtx] at hrig
 
-/-- **A hinge-coplanar realization of a cycle** (a corollary of `lem:cycle-pencil-realization`): a
-graph `G`
-given as a cycle (`Graph.CycleData`) on `cy.m ≤ 4` bodies has a hinge-coplanar panel realization
-(`HasCoplanarPanelRealization`) that is infinitesimally rigid on `V(G)`: the pencil realization of
-`exists_pencilPanelRealization_cycle` without its points. -/
-theorem exists_coplanarPanelRealization_cycle
-    {G : Graph α β} (cy : G.CycleData) (hm4 : cy.m ≤ 4) :
-    ∃ (F : BodyHingeFramework K 2 α β) (normal : α → Fin 4 → K),
-      HasCoplanarPanelRealization G F normal ∧ F.IsInfinitesimallyRigidOn V(G) := by
-  obtain ⟨F, normal, _point, hpencil, hrig⟩ := exists_pencilPanelRealization_cycle (K := K) cy hm4
-  exact ⟨F, normal, hpencil.1, hrig⟩
-
 /-! ## The two-pencil extension step -/
 
 /-- **The two-pencil extension hinge** (a step of `lem:pencil-d-two-pencil-extension` at `d = 3`;

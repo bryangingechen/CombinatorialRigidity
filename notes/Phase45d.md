@@ -1,7 +1,7 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 2, 3, 4, 5, 8, 14, 15, 16, 17, 18, 19, 21, 26, 27 and 28 of 30 closed (the
+(PENCIL-READ). Items 1, 2, 3, 4, 5, 8, 14, 15, 16, 17, 18, 19, 21, 23, 26, 27 and 28 of 30 closed (the
 PI reopened 19 as item 22). **The first stop is passed: on
 2026-12-02 the PI signed off the reduction chapter, `pencil-reduction.tex`, as the exemplar**,
 after six rounds of comments (*Decisions*). The pattern for the other four chapters is that file
@@ -12,7 +12,7 @@ from the pattern alone. The two reads of each of the two are merged and acted on
 the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The answers change both written
 chapters, one earlier chapter and some Lean (items 22 to 29); the text is written (items 26, 27
 and 28), and both chapters have their second versions. **The next concrete step is item
-23**, the first of the Lean items, and beside them the PI reads the two second versions (item
+22**, the next of the Lean items, and beside them the PI reads the two second versions (item
 30; *Hand-off*); the three long chapters wait for the read. Plan and the PI's words: `notes/Phase45-design.md` §1,
 §9.
 
@@ -23,10 +23,10 @@ answers in it (6.1, 6.2, 6.3, 6.5, 6.6 and 6.7) and the pattern as the stop chan
 28, the reduction chapter's, landed the same day, with four rules in `blueprint/AUTHORING.md`.
 What changed in each, place by place, with the builders' calls:
 `notes/pencil-read/realizations.md` and `reduction.md`, *The second version*.
-**The next concrete step is item 23**, the first of the Lean items (23, 22, 25, 24, 29, one
+**Item 23 landed (2026-12-08): S23 deleted.** **Next is item 22**, of the Lean items (22, 25, 24, 29, one
 build at a time), and beside them the PI reads both second versions (item 30; *Hand-off*,
 which also has the coordinator's advice of an audit of item 26's statements first).
-The Lean is as item 11 left it (2026-12-03), and the stop's answers for it are items 22 to 25
+The Lean is as item 23 left it, and the stop's answers for it are items 22, 24, 25
 and 29. Every answer of the
 stop (item 21) is in the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The three
 long chapters wait for the PI's read.
@@ -187,8 +187,8 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `scripts/blueprint-deps.py` reports a missing edge that points forward, unless that pin
   moves to the new node. The three proofs that cite the new lemma for the incidence at
   `d = 3` keep the later node in their `\uses` until then.
-- [ ] **23. S23: `exists_coplanarPanelRealization_cycle` deleted** (bullet 5; six lines, no
-  caller, no node). One Lean commit, with the deletion gate's grep.
+- [x] **23. S23: `exists_coplanarPanelRealization_cycle` deleted** (bullet 5; six lines, no
+  caller, no node). One Lean commit, with the deletion gate's grep; landed 2026-12-08.
 - [ ] **24. S22, a trial** (bullet 5): the forward half `exists_extensor_two_pencils` derived
   from `exists_extensor_two_pencils_iff_grade`. The PI's test: one builder commit that lands
   only if the derived proof is shorter than the one it replaces and the examples
@@ -377,7 +377,7 @@ scheduled:
 (`notes/pencil-read/realizations.md` and `reduction.md`, *The second version*), which the long
 chapters copy. **Two things run at once**: the PI reads the second versions (item 30),
 `pencil-realizations.tex` whole and the changed places of `pencil-reduction.tex`; and the
-Lean items run, one build at a time: 23, 22, 25, 24, 29, so the next concrete step is item 23. Item 22's entry has three debts
+Lean items run, one build at a time: 22, 25, 24, 29, so the next is item 22. Item 22's entry has three debts
 of item 26's that go with its commit. A trial's builder is given its test in the PI's words,
 from `notes/pencil-read/item21-for-the-pi.md`, and no count beside it (item 19's verdict
 rested on a count that the item did not state). **After the read**: what it finds, then item
@@ -390,13 +390,11 @@ proof; it did not read the other changed lines (1,110), and nobody has compared 
 version's statements with their pins. The first version's audit found three defects that no
 gate saw (dispatch log, 2026-12-03 (5)). So the coordinator's advice, not the PI's word: a
 read-only audit of the chapter's statements against their pins is the next session's first
-dispatch, beside item 23. **For the Lean items**, checked at `05c4434f` (the Lean has not
-changed since), rungs to be rated again at dispatch: item 23, Sonnet (the declaration is
-`Pencil/Statement.lean:503`, no caller and no pin; its one live mention is the design doc's
-S23); item 22, Opus with its three debts (the eleven calls are lines 338, 497, 498, 501, 503,
+dispatch, beside item 22. **For the Lean items**, checked at `05c4434f` (item 23 then deleted
+`Pencil/Statement.lean`'s lines 498 to 508, moving what follows up 11 lines), rungs to be rated again at dispatch: item 22, Opus with its three debts (the eleven calls are lines 338, 497, 498, 501, 503,
 530, 532, 536, 538, 609 and 610 of `Pencil/Motive.lean`, each
 `dotProduct_point_eq_zero_of_mem_closedNbhd h _ (Or.inr ⟨e, hlink⟩)`); items 25 and 24, Opus
-(both edit screw-space Lean in `Pencil/Statement.lean`; item 24's theorem is at line 531, its
+(both edit screw-space Lean in `Pencil/Statement.lean`; item 24's theorem is at line 519, its
 callers `Nonvacuity.lean:779` and `:788`, `Pencil/Pair.lean:76` and line 639); item 29,
 Mythos (its lemmas' shapes are designed in it).
 

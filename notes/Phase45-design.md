@@ -795,7 +795,7 @@ PI, for item 21's stop):
 - **S23.** `exists_coplanarPanelRealization_cycle` (`Pencil/Statement.lean`, six lines) has
   neither a caller nor a node since item 5 dropped `lem:cycle-coplanar-realization` (the table's
   fate). Decision 5 (a) of §9.1 deletes such Lean; item 5 left it, as the work log has a dropped
-  node's Lean stay. Checked by a search of the Lean tree.
+  node's Lean stay. Checked by a search of the Lean tree. Deleted in work log item 23 (2026-12-08).
 
 From item 11's merge of the reads of the realizations chapter (45d, 2026-12-03;
 `notes/pencil-read/realizations.md`, P3; not yet seen by the PI, for item 21's stop):
