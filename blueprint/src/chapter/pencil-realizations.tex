@@ -374,7 +374,10 @@ subspace of the other.
 
 \begin{lemma}[Mutual incidence at adjacent bodies]
   \label{lem:pencil-d-mutual-incidence}
-  \lean{CombinatorialRigidity.Molecular.HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd}
+  \lean{CombinatorialRigidity.Molecular.HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd,
+        CombinatorialRigidity.Molecular.dotProduct_point_eq_zero_of_isLink,
+        CombinatorialRigidity.Molecular.dotProduct_point_eq_zero_of_mem_closedNbhd,
+        CombinatorialRigidity.Molecular.dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint}
   \leanok
   \uses{def:pencil-d-realization, def:pencil-panel-realization,
         def:pencil-nondegenerate}
@@ -716,8 +719,7 @@ of a lifted picture is defined as the rank of that framework
   \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.toPatchedBodyHinge,
         CombinatorialRigidity.Molecular.PanelHingeFramework.span_rigidityRows_toPatchedBodyHinge,
         CombinatorialRigidity.Molecular.PanelHingeFramework.hasPencilPlaneRealization_toPatchedBodyHinge,
-        CombinatorialRigidity.Molecular.HasPencilPlaneRealization.supportExtensor_eq_smul_panelSupportExtensor,
-        CombinatorialRigidity.Molecular.HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd}
+        CombinatorialRigidity.Molecular.HasPencilPlaneRealization.supportExtensor_eq_smul_panelSupportExtensor}
   \leanok
   \uses{def:pencil-d-realization, def:panel-support-extensor,
         def:panel-hinge-framework, def:rigidity-matrix, def:pencil-nondegenerate}
@@ -954,8 +956,7 @@ which they hold (\cref{lem:pencil-d-cut-reposition}).
         CombinatorialRigidity.Molecular.exists_extensor_two_pencils_iff_grade,
         CombinatorialRigidity.Molecular.linearIndependent_perpExtensor_pair,
         CombinatorialRigidity.Molecular.exists_extensor_two_pencils_iff,
-        CombinatorialRigidity.Molecular.exists_extensor_two_pencils,
-        CombinatorialRigidity.Molecular.dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint}
+        CombinatorialRigidity.Molecular.exists_extensor_two_pencils}
   \leanok
   \uses{def:genuine-hinge-realization, def:extensor-through-flat, def:pencil-d-realization}
   Let $d \ge 3$, let $b_u, b_v \in K^{d+1}$ be nonzero, and let
@@ -983,7 +984,8 @@ which they hold (\cref{lem:pencil-d-cut-reposition}).
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{def:extensor, lem:decomposable-extensor-span-unique}
+  \uses{def:extensor, lem:decomposable-extensor-span-unique,
+        lem:pencil-d-mutual-incidence}
   As the dot product of $K^{d+1}$ is nondegenerate, $B^{\perp}$ has
   dimension $d - 1$ and $(B^{\perp})^{\perp} = B$. The extensor of
   linearly independent vectors is nonzero (\cref{def:extensor}). The
@@ -1053,11 +1055,12 @@ extensors.
   passes through a vector $p$ has $p \cdot n = 0$. The formal proofs
   that use the mutual incidence of adjacent bodies in a pencil
   realization given by its normals and points rest on this half,
-  through the statement that $p_v \cdot n_w = 0$ for every
-  $w \in N[v]$. The formal proofs about a realization in dimension
-  three given by its normals and subspaces, such as the polar of one
-  given by its points, use \cref{lem:pencil-d-mutual-incidence}
-  instead. None of them cites the general statement of part (2).
+  through the clause of \cref{lem:pencil-d-mutual-incidence} at
+  $d = 3$, in the form $p_v \cdot n_w = 0$ for every $w \in N[v]$. The
+  formal proofs about a realization in dimension three given by its
+  normals and subspaces, such as the polar of one given by its points,
+  use the first statement of that lemma instead. None of them cites
+  the general statement of part (2).
 \end{fmlnote}
 
 Every edge of a pencil realization has a hinge, so the condition of
@@ -1097,7 +1100,7 @@ the lemma.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-mutual-incidence, lem:pencil-d-two-pencil-extension}
+  \uses{lem:pencil-d-mutual-incidence}
   The point of every body of $N[v]$ is orthogonal to the nonzero normal
   $n_v$: the point $p_v$ by definition, and the point of a neighbour of
   $v$ because adjacent bodies are mutually incident
@@ -1197,7 +1200,7 @@ the next lemma.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-mutual-incidence, lem:pencil-d-two-pencil-extension}
+  \uses{lem:pencil-d-mutual-incidence}
   Take a nondegenerate realization, with normals $n$ and points $p$.
   Adjacent bodies are mutually incident
   (\cref{lem:pencil-d-mutual-incidence}), and $p_v \cdot n_v = 0$. So

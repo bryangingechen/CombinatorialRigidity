@@ -153,7 +153,7 @@ to be re-derived by re-reading entries later.
   preliminaries (item 10), which is where the node would stand.
 - **Status:** open.
 
-### [open] [process] A text commit that restates a node cannot move a pin off it, as the docstring names the node
+### [resolved] [process] A text commit that restates a node cannot move a pin off it, as the docstring names the node
 - **Where it bit:** Phase 45d item 26 (2026-12-08), a commit of text with no Lean. The PI gave
   the incidence `b_w ∈ Π_v` a lemma of its own, and part (2) of
   `lem:pencil-d-point-configuration` lost it. The pin
@@ -165,11 +165,13 @@ to be re-derived by re-reading entries later.
   (`dotProduct_point_eq_zero_of_mem_closedNbhd`, unpinned, and
   `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`, pinned on a later node),
   whose docstrings name other nodes.
-- **Fix (not made):** the next Lean commit at these declarations re-aims the docstrings and
-  the pins (Phase 45d item 22, whose entry lists them). For a coordinator: a text item that
-  moves a statement between nodes is scheduled with a docstring edit, or after the Lean item
-  that touches the same declarations.
-- **Status:** open.
+- **Fix:** the next Lean commit at these declarations re-aims the docstrings and the pins. For
+  a coordinator: a text item that moves a statement between nodes is scheduled with a docstring
+  edit, or after the Lean item that touches the same declarations.
+- **Resolution (Phase 45d item 22, 2026-12-08):** the three declarations are pinned on
+  `lem:pencil-d-mutual-incidence` alone, the half moved there from the later node, and their
+  docstrings, with the header of `Grade/Realization.lean`, name it.
+- **Status:** resolved
 
 ### [open] [blueprint] Objects that act: "asks", "gets", "keeps", "waits" with a mathematical object as the subject, through the chapters
 - **Where it bit:** Phase 45d item 2, the PI's sixth round (2026-12-02), reading "The loops" of

@@ -587,8 +587,9 @@ theorem exists_extensor_two_pencils {n_u n_v pt_u pt_v : Fin 4 → K}
 /-! ## The converse of the extension step -/
 
 /-- **A nonzero hinge in a panel and through a point puts the point in the panel**
-(`lem:pencil-d-two-pencil-extension`, the necessity in its part (2) at `d = 3`): if a nonzero
-`C : ScrewSpace K 2` lies in
+(`lem:pencil-d-mutual-incidence`, the step of its proof at `d = 3`, where the flat of a body is the
+span of its point; also the necessity in part (2) of `lem:pencil-d-two-pencil-extension` at
+`d = 3`): if a nonzero `C : ScrewSpace K 2` lies in
 the panel with normal `n` (`ExtensorInPanel`) and passes through `q` (`ExtensorThroughPoint`), then
 `q ⬝ᵥ n = 0`. The two predicates give families `p'`, with each `p' i ⬝ᵥ n = 0`, and `p''`, with `q`
 in its span, whose extensors are both `C`. As `C ≠ 0` they span the same subspace

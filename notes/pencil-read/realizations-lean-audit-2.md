@@ -362,3 +362,24 @@ where the sentence as written differs, the entry says why.
   proof of `lem:pencil-d-point-configuration`. The argument for its part (2) uses only that the
   hinges are nonzero and lie in the panels, so it applies under the definition by the normals
   alone."
+
+## Fixes 4 and 5 as made (item 22)
+
+Item 22's builder, 2026-12-08, one Lean commit with the incidence lemma
+`dotProduct_point_eq_zero_of_isLink`.
+
+- **Fix 4.** `lem:pencil-d-mutual-incidence` is pinned by the new lemma and by
+  `dotProduct_point_eq_zero_of_mem_closedNbhd`, whose docstrings name it; the stale "as the remark
+  after `def:pencil-nondegenerate` derives it" is gone.
+  `dotProduct_normal_eq_zero_of_mem_closedNbhd` is not pinned: it is the sentence after the lemma,
+  and the node has four pins without it. The
+  fourth pin is the half `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`, moved
+  from `lem:pencil-d-two-pencil-extension`, through which the new pins reach it: pinned on the
+  later node, it gave the new node an edge that points forward (`scripts/blueprint-deps.py`).
+  The note after the later node keeps its sentences but two: "through the statement that
+  `p_v · n_w = 0` for every `w ∈ N[v]`" is now "through the clause of
+  `lem:pencil-d-mutual-incidence` at `d = 3`, in the form `p_v · n_w = 0` for every `w ∈ N[v]`",
+  and "use `lem:pencil-d-mutual-incidence` instead" is now "use the first statement of that
+  lemma instead", as the first group now uses the lemma too.
+- **Fix 5.** `normal_mem_plane_of_mem_closedNbhd` is off `lem:pencil-d-point-configuration`; its
+  docstring and the header of `Grade/Realization.lean` name the new node.

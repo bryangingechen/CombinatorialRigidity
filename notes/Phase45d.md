@@ -1,8 +1,8 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 2, 3, 4, 5, 8, 14, 15, 16, 17, 18, 19, 21, 23, 26, 27, 28 and 31 of 31 closed
-(the PI reopened 19 as item 22). **The first stop is passed: on
+(PENCIL-READ). Items 1, 2, 3, 4, 5, 8, 14, 15, 16, 17, 18, 19, 21, 22, 23, 26, 27, 28 and 31 of 31
+closed (the PI reopened 19 as item 22). **The first stop is passed: on
 2026-12-02 the PI signed off the reduction chapter, `pencil-reduction.tex`, as the exemplar**,
 after six rounds of comments (*Decisions*). The pattern for the other four chapters is that file
 with `blueprint/AUTHORING.md` principles A to F, which hold the rule of each round. **The
@@ -12,9 +12,10 @@ from the pattern alone. The two reads of each of the two are merged and acted on
 the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The answers change both written
 chapters, one earlier chapter and some Lean (items 22 to 29); the text is written (items 26, 27
 and 28), both chapters have their second versions, and the realizations chapter has the
-wording fixes of its audit (item 31). **Next, two things at once**: the PI's read of the two
-second versions (item 30), and the Lean items, from item 22 (*Hand-off*); the three long
-chapters wait for the read. Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
+wording fixes of its audit (item 31), with the incidence lemma since item 22. **Next, two things
+at once**: the PI's read of the two second versions (item 30), and the Lean items, from item 25
+(*Hand-off*); the three long chapters wait for the read. Plan and the PI's words:
+`notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
@@ -26,10 +27,9 @@ What changed in each, place by place, with the builders' calls:
 **Item 23 landed (2026-12-08): S23 deleted.** **The audit of item 26's statements ran the same
 day** (read-only; `notes/pencil-read/realizations-lean-audit-2.md`): every pinned statement
 says what its pins state, or less; of its twelve fixes, item 31 made nine the same day (that
-file's last section; 4 and 5 are item 22's, 9 the PI's). **Next**: the PI's read of both
-second versions (item 30), and beside it the Lean items (22, 25, 24, 29, one build at a time).
-The Lean is as item 23 left it, and the stop's answers for it are items 22, 24, 25
-and 29. Every answer of the
+file's last section) and item 22 two, with the incidence lemma (4 and 5; 9 is the PI's).
+**Next**: the PI's read of both second versions (item 30), and beside it the Lean items (25,
+24, 29, one build at a time), the stop's answers for the Lean that are left. Every answer of the
 stop (item 21) is in the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The three
 long chapters wait for the PI's read.
 
@@ -173,23 +173,11 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `notes/pencil-read/item21-for-the-pi.md` is answered there, in the PI's words, with three
   points of this log's *Blockers* and two questions of the coordinator's. The work it made is
   items 22 to 30. The PI has not read `pencil-realizations.tex` whole: that read is item 30.
-- [ ] **22. The incidence lemma, adopted** (the PI, 2026-12-08, bullet 1; item 19's witness is
-  in `c7278607`'s message). `dotProduct_point_eq_zero_of_isLink` at the eleven calls of
-  `Pencil/Motive.lean`; one Lean commit. Its node is `lem:pencil-d-mutual-incidence` (item 26),
-  whose clause at `d = 3` takes its pin.
-  *From item 26, three debts that need a docstring changed, so they are this commit's*: (a)
-  `HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd` is pinned on that node and
-  still on `lem:pencil-d-point-configuration`, which no longer states it, as its docstring and
-  the header of `Grade/Realization.lean` name the old node (`blueprint/lint.sh` check 9):
-  re-aim both and drop the old pin. (b) `dotProduct_point_eq_zero_of_mem_closedNbhd`
-  (`Motive.lean`) is the clause at `d = 3` over a closed neighbourhood; it exists, unpinned,
-  and its docstring names two other nodes; the audit confirms it as the clause's pin (its fix
-  4; witness W2 compiled) and finds a stale phrase in that docstring. (c) The Lean derives the
-  incidence at `d = 3` from `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`,
-  pinned on `lem:pencil-d-two-pencil-extension`, a later node. If the new node's pins reach it,
-  `scripts/blueprint-deps.py` reports a missing edge that points forward, unless that pin
-  moves to the new node. The three proofs that cite the new lemma for the incidence at
-  `d = 3` keep the later node in their `\uses` until then.
+- [x] **22. The incidence lemma, adopted** (the PI, 2026-12-08, bullet 1; landed 2026-12-08, one
+  Lean commit). `dotProduct_point_eq_zero_of_isLink` (`Pencil/Motive.lean`) at the eleven
+  calls; with `dotProduct_point_eq_zero_of_mem_closedNbhd` it pins the clause at `d = 3` of
+  `lem:pencil-d-mutual-incidence`. Item 26's three debts are paid with it (the audit's fixes 4
+  and 5; the pins and `\uses` moved are in *Decisions*).
 - [x] **23. S23: `exists_coplanarPanelRealization_cycle` deleted** (bullet 5; six lines, no
   caller, no node). One Lean commit, with the deletion gate's grep; landed 2026-12-08.
 - [ ] **24. S22, a trial** (bullet 5): the forward half `exists_extensor_two_pencils` derived
@@ -207,7 +195,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `notes/pencil-read/realizations.md`, *The second version*). One name for a pencil realization
   at `d = 3`; a lemma of its own for mutual incidence at adjacent bodies, after the two
   definitions (`lem:pencil-d-mutual-incidence`; pin: `normal_mem_plane_of_mem_closedNbhd`, and
-  at `d = 3` the lemma of item 22, when it exists); the polarity lemma proved by the hinge as a
+  at `d = 3` the lemma of item 22, since it landed); the polarity lemma proved by the hinge as a
   subspace; the remark's second paragraph reworded, `p_v ≠ 0`, the rows clause in its note, the
   TeX comments on a workbook removed; the three moves; the symbols. With it the pattern as the
   stop changed it (a closing after its proof, sizes in symbols, the glosses, "Let `d ≥ 3`",
@@ -245,7 +233,8 @@ One commit each unless the item says otherwise. Sections are named by their labe
   "No step of the inductions uses it"; "the lemma on mutually incident bodies"; a sentence of
   the note after `lem:pencil-d-two-pencil-extension`) and 6, 7, 8, 10, 11 and 12 landed
   2026-12-08, one text commit, each checked first; the sentences and the builder's calls are
-  that file's last section. Fixes 4 and 5 are item 22's, fix 9 the PI's wording (item 30).
+  that file's last section. Fixes 4 and 5 landed with item 22; fix 9 is the PI's wording (item
+  30).
 - [ ] **6. Lifting pictures** (`pencil-lifting.tex`; section 4 and section 8's embedding), in
   several commits (*Architectural choices*). With
   it the four pairs of MERGE's list (a), and the mark on `lem:pencil-d-lift-realization` if that
@@ -384,30 +373,27 @@ scheduled:
 
 ## Hand-off / next phase
 
-**Items 26, 27, 28 and 31 are done**: both written chapters have their second versions
+**Items 26, 27, 28, 31 and 22 are done**: both written chapters have their second versions
 (`notes/pencil-read/realizations.md` and `reduction.md`, *The second version*), which the long
 chapters copy, and the realizations chapter has the wording fixes of its audit (item 31;
-`realizations-lean-audit-2.md`, *The fixes as written*). **Next, two things run at once**: the
-PI reads the second versions (item 30), `pencil-realizations.tex` whole and the changed places
-of `pencil-reduction.tex`; and the Lean items run, one build at a time: 22, 25, 24, 29. Item
-22's entry has three debts
-of item 26's that go with its commit. A trial's builder is given its test in the PI's words,
-from `notes/pencil-read/item21-for-the-pi.md`, and no count beside it (item 19's verdict
-rested on a count that the item did not state). **After the read**: what it finds, then item
-6, in several commits (*Architectural choices*).
+`realizations-lean-audit-2.md`, *The fixes as written*) and the incidence lemma (item 22).
+**Next, two things run at once**: the PI reads the second versions (item 30),
+`pencil-realizations.tex` whole and the changed places of `pencil-reduction.tex`; and the Lean
+items run, one build at a time: 25, 24, 29. The next is item 25. A trial's builder is given its
+test in the PI's words, from `notes/pencil-read/item21-for-the-pi.md`, and no count beside it
+(item 19's verdict rested on a count that the item did not state). **After the read**: what it
+finds, then item 6, in several commits (*Architectural choices*).
 
 **What has been checked of item 26's commit `535f9f0c`.** The coordinator: the gates, the
 chapter's pinned names before and after (the same 51), the new node against its pin, the
 polarity lemma's new proof, and the audit's fixes 1 to 3 with its two witnesses. The audit:
 the 18 pinned statements against their pins, the notes, the three moves and the six citations
 outside the chapter. Its fixes 6 to 12 were checked by it, and by item 31's builder before
-writing them. **For the Lean items**, checked at `ce744df0`, rungs to be rated again
-at dispatch: item 22, Opus with its three debts (the eleven calls are lines 338, 497, 498, 501,
-503, 530, 532, 536, 538, 609 and 610 of `Pencil/Motive.lean`, each
-`dotProduct_point_eq_zero_of_mem_closedNbhd h _ (Or.inr ⟨e, hlink⟩)`); items 25 and 24, Opus
-(both edit screw-space Lean in `Pencil/Statement.lean`; item 24's theorem is at line 519, its
-callers `Nonvacuity.lean:779` and `:788`, `Pencil/Pair.lean:76` and line 627); item 29,
-Mythos (its lemmas' shapes are designed in it).
+writing them. **For the Lean items**, checked at `ce744df0` (item 22 moved Statement.lean's
+line 627 to 628), rungs to be rated again at dispatch: items 25 and 24, Opus (both edit
+screw-space Lean in `Pencil/Statement.lean`; item 24's theorem is at line 519, its callers
+`Nonvacuity.lean:779` and `:788`, `Pencil/Pair.lean:76` and line 628); item 29, Mythos (its
+lemmas' shapes are designed in it).
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, `blueprint/AUTHORING.md`
 principles A to F, what item 21's stop has changed in the pattern (*Current state*), and what
@@ -493,5 +479,13 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   `notes/pencil-read/realizations.md`, *The second version*: the new lemma follows the
   comparison of the two definitions; the second definition's term is "nondegenerate in
   dimension `d`"; "requires" for the recommendation's "asking" (6.5 (d)); the symbols are
-  glossed in "Throughout" and in `def:pencil-nondegenerate` until item 10. One pin is on two
-  nodes, and `lem:pencil-closed-nbhd-det` did not move, as no Lean could change (item 22).
+  glossed in "Throughout" and in `def:pencil-nondegenerate` until item 10. One pin was on two
+  nodes until item 22, and `lem:pencil-closed-nbhd-det` did not move, as no Lean could change.
+- **Item 22, the builder's calls (2026-12-08).** `lem:pencil-d-mutual-incidence` has four pins:
+  `normal_mem_plane_of_mem_closedNbhd` (off `lem:pencil-d-point-configuration`), the new lemma,
+  `dotProduct_point_eq_zero_of_mem_closedNbhd`, and the half
+  `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`, moved from
+  `lem:pencil-d-two-pencil-extension` so that no edge of the new node points forward (debt (c));
+  `dotProduct_normal_eq_zero_of_mem_closedNbhd` stays unpinned. The new node replaces the later
+  one in four proofs' `\uses` and joins two (the commit message names them); the note after the
+  later node rewords two sentences, whose "instead" the new pins made misleading.

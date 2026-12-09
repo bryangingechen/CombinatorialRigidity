@@ -50,10 +50,12 @@ definition is hinge-coplanarity.
 * `extensorInPanel_panelSupportExtensor_iff`, `extensorThroughSubspace_panelSupportExtensor_iff`
   and `exists_eq_panelSupportExtensor_of_ne_zero`: the panels and the orthogonals of a hinge of two
   panels, and every nonzero extensor is one (steps of `lem:pencil-d-embed-realization`).
+* `HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd`: the subspace of a body contains
+  the normals of its closed neighbourhood, so adjacent bodies are mutually incident
+  (`lem:pencil-d-mutual-incidence`).
 * `PanelHingeFramework.hasPencilPlaneRealization_toPatchedBodyHinge`,
-  `PanelHingeFramework.span_rigidityRows_toPatchedBodyHinge`,
-  `HasPencilPlaneRealization.supportExtensor_eq_smul_panelSupportExtensor` and
-  `HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd`:
+  `PanelHingeFramework.span_rigidityRows_toPatchedBodyHinge` and
+  `HasPencilPlaneRealization.supportExtensor_eq_smul_panelSupportExtensor`:
   `lem:pencil-d-point-configuration`.
 * `HasGradedPencilRealization`: `def:pencil-d-rank-hypothesis`, the realization at the deficiency
   rank.
@@ -622,7 +624,7 @@ theorem supportExtensor_eq_smul_panelSupportExtensor
     (h.1.2.2.2 e u v huv).2 hind
 
 /-- **In a pencil realization, the subspace of a body contains the normals of its closed
-neighbourhood** (`lem:pencil-d-point-configuration`, part (2)): for `v ∈ V(G)` and `w` in the closed
+neighbourhood** (`lem:pencil-d-mutual-incidence`): for `v ∈ V(G)` and `w` in the closed
 neighbourhood `G.closedNbhd v`, `normal w ∈ plane v`. For `w = v` this is part of the definition.
 For a link `e` from `v` to `w`, the hinge passes through `plane v`'s orthogonal, the extensor of a
 family `p` whose span contains it, and lies in the panel of `w`, the extensor of a family `p'`

@@ -46,6 +46,9 @@ far end of the crossing edge, and a side that no edge leaves.
 
 * `Graph.three_le_ncard_closedNbhd`: in a simple graph, a body of degree at least two has at least
   three members in its closed neighbourhood (`def:pencil-lifted-hypotheses`).
+* `dotProduct_point_eq_zero_of_mem_closedNbhd` and `dotProduct_point_eq_zero_of_isLink`: the point
+  of a body is orthogonal to the normals of its closed neighbourhood, so the two ends of a link are
+  mutually incident (`lem:pencil-d-mutual-incidence`, its clause at `d = 3`).
 * `PencilNondegFeasible.hub_conditions`: a feasible graph has at most three members in each closed
   hub-neighbourhood, and no triangle with two pencil hubs (`lem:pencil-feasible-hub-conditions`).
 * `not_isNondegPencilRealization_of_two_hubs_three_common`: two hubs with three common neighbours
@@ -290,19 +293,20 @@ theorem PencilNondegFeasible.mono {G H : Graph α β} [G.LocallyFinite]
 /-! ## Incidences and counts at a nondegenerate realization
 
 The point of a body is orthogonal to the normal of every member of its closed neighbourhood, by the
-incidences of a pencil realization (`dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`,
-`lem:pencil-d-two-pencil-extension`). So the normals of a closed hub-neighbourhood lie in a space of
-dimension `3`, and a nondegenerate realization has at most three members in each, as the chapter
-notes after `def:pencil-nondegenerate`. A body that is not a hub has at most three members in its
-closed neighbourhood. -/
+incidences of a pencil realization
+(`dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`), and the two ends of a link are
+mutually incident (`lem:pencil-d-mutual-incidence`, its clause at `d = 3`). So the normals of a
+closed hub-neighbourhood lie in a space of dimension `3`, and a nondegenerate realization has at
+most three members in each, as the chapter notes after `def:pencil-nondegenerate`. A body that is
+not a hub has at most three members in its closed neighbourhood. -/
 
-/-- **The point of a body is orthogonal to the normals of its closed neighbourhood** (a step of
-`lem:pencil-feasible-hub-conditions` and `lem:pencil-lifted-two-hubs-obstruction`): at a pencil
-realization (`HasPencilPanelRealization`), as the remark after `def:pencil-nondegenerate` derives
-it, for `v ∈ V(G)` and `w ∈ G.closedNbhd v`, `point v ⬝ᵥ normal w = 0`. At `w = v` it is the
-incidence of the point of `v` in its panel. For a link `e` from `v` to `w`, the nonzero hinge of `e`
-lies in the panel of `w` and passes through the point of `v`
-(`dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`). -/
+/-- **The point of a body is orthogonal to the normals of its closed neighbourhood**
+(`lem:pencil-d-mutual-incidence`, its clause at `d = 3` over the closed neighbourhood, as its proof
+states it): at a pencil realization (`HasPencilPanelRealization`), for `v ∈ V(G)` and
+`w ∈ G.closedNbhd v`, `point v ⬝ᵥ normal w = 0`. At `w = v` it is the incidence of the point of `v`
+in its panel. For a link `e` from `v` to `w`, the nonzero hinge of `e` lies in the panel of `w` and
+passes through the point of `v` (`dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`).
+-/
 theorem dotProduct_point_eq_zero_of_mem_closedNbhd
     {G : Graph α β} {F : BodyHingeFramework K 2 α β}
     {normal point : α → Fin 4 → K} (h : HasPencilPanelRealization G F normal point)
@@ -314,6 +318,18 @@ theorem dotProduct_point_eq_zero_of_mem_closedNbhd
   · exact hself w hv
   · exact dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint (hCne e)
       (hpanel e v w hlink).2 (hthru e v w hlink).1
+
+/-- **The ends of a link are mutually incident** (`lem:pencil-d-mutual-incidence`, its clause at
+`d = 3`): at a pencil realization (`HasPencilPanelRealization`), for a link `e` from `v` to `w`,
+`point v ⬝ᵥ normal w = 0`, the point of `v` lies in the panel of `w`. With the link reversed
+(`Graph.IsLink.symm`) it gives `point w ⬝ᵥ normal v = 0`, so the two together are the clause. It is
+`dotProduct_point_eq_zero_of_mem_closedNbhd` at the neighbour `w` of `v`. -/
+theorem dotProduct_point_eq_zero_of_isLink
+    {G : Graph α β} {F : BodyHingeFramework K 2 α β}
+    {normal point : α → Fin 4 → K} (h : HasPencilPanelRealization G F normal point)
+    {e : β} {v w : α} (hlink : G.IsLink e v w) :
+    point v ⬝ᵥ normal w = 0 :=
+  dotProduct_point_eq_zero_of_mem_closedNbhd h hlink.left_mem (Or.inr ⟨e, hlink⟩)
 
 /-- **The point of a body is orthogonal to the normals of its closed hub-neighbourhood**:
 `dotProduct_point_eq_zero_of_mem_closedNbhd`, as the closed hub-neighbourhood lies in the closed
@@ -327,7 +343,7 @@ theorem dotProduct_point_eq_zero_of_mem_closedHubNbhd
 
 /-- **The normal of a body is orthogonal to the points of its closed neighbourhood**: for `v ∈ V(G)`
 and `w ∈ G.closedNbhd v`, `point w ⬝ᵥ normal v = 0`, by `dotProduct_point_eq_zero_of_mem_closedNbhd`
-at `w = v`, or at `(w, v)` along the reversed link, as `w ∈ V(G)` and `v ∈ G.closedNbhd w`. -/
+at `w = v`, or by `dotProduct_point_eq_zero_of_isLink` along the reversed link. -/
 theorem dotProduct_normal_eq_zero_of_mem_closedNbhd
     {G : Graph α β} {F : BodyHingeFramework K 2 α β}
     {normal point : α → Fin 4 → K} (h : HasPencilPanelRealization G F normal point)
@@ -335,7 +351,7 @@ theorem dotProduct_normal_eq_zero_of_mem_closedNbhd
     point w ⬝ᵥ normal v = 0 := by
   rcases hw with rfl | ⟨e, hlink⟩
   · exact dotProduct_point_eq_zero_of_mem_closedNbhd h hv (Or.inl rfl)
-  · exact dotProduct_point_eq_zero_of_mem_closedNbhd h hlink.right_mem (Or.inr ⟨e, hlink.symm⟩)
+  · exact dotProduct_point_eq_zero_of_isLink h hlink.symm
 
 /-- **A nondegenerate realization has at most three members in each closed hub-neighbourhood** (a
 step of `lem:pencil-feasible-hub-conditions`, its first part): for `v ∈ V(G)`, the normals of
@@ -472,7 +488,7 @@ theorem not_linearIndependent_of_dotProduct_eq_zero_pair {na nb : Fin 4 → K}
 `lem:pencil-feasible-hub-conditions`, its second part): let `x, y, z` be the triangle, with `y` and
 `z` hubs. At a nondegenerate realization the normals of `y` and `z` are independent, both lying in
 the closed hub-neighbourhood of `y`, and the three points of the triangle are orthogonal to both
-(`dotProduct_point_eq_zero_of_mem_closedNbhd`, along its edges). If `x` is not a hub, the points of
+(`dotProduct_point_eq_zero_of_isLink`, along its edges). If `x` is not a hub, the points of
 its closed neighbourhood, which contains `x, y, z`, are independent: three independent vectors
 orthogonal to two independent ones (`not_linearIndependent_of_dotProduct_eq_zero_pair`). If `x` is
 a hub, the normals of `x, y, z` are independent, so the points of `x` and `y` lie in a space of
@@ -494,13 +510,12 @@ theorem not_pencilNondegFeasible_of_triangle_two_hubs {G : Graph α β}
   -- Every point of the triangle is orthogonal to `normal y` and `normal z` (the incidences along
   -- its three edges).
   have hxV : point x ⬝ᵥ normal y = 0 ∧ point x ⬝ᵥ normal z = 0 :=
-    ⟨dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₁.left_mem (Or.inr ⟨e₁, h₁⟩),
-      dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₁.left_mem (Or.inr ⟨e₃, h₃.symm⟩)⟩
+    ⟨dotProduct_point_eq_zero_of_isLink hnd.1 h₁, dotProduct_point_eq_zero_of_isLink hnd.1 h₃.symm⟩
   have hyV : point y ⬝ᵥ normal y = 0 ∧ point y ⬝ᵥ normal z = 0 :=
     ⟨dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₁.right_mem (Or.inl rfl),
-      dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₁.right_mem (Or.inr ⟨e₂, h₂⟩)⟩
+      dotProduct_point_eq_zero_of_isLink hnd.1 h₂⟩
   have hzV : point z ⬝ᵥ normal y = 0 ∧ point z ⬝ᵥ normal z = 0 :=
-    ⟨dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₂.right_mem (Or.inr ⟨e₂, h₂.symm⟩),
+    ⟨dotProduct_point_eq_zero_of_isLink hnd.1 h₂.symm,
       dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₂.right_mem (Or.inl rfl)⟩
   by_cases hx : G.PencilHub x
   · -- `x` is a hub too: `normal x, normal y, normal z` are independent (the closed
@@ -527,15 +542,13 @@ theorem not_pencilNondegFeasible_of_triangle_two_hubs {G : Graph α β}
     have hxV3 : point x ∈ Vxyz := by
       rw [hmemxyz]; intro j; fin_cases j
       · simpa using dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₁.left_mem (Or.inl rfl)
-      · simpa using dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₁.left_mem (Or.inr ⟨e₁, h₁⟩)
-      · simpa using
-          dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₁.left_mem (Or.inr ⟨e₃, h₃.symm⟩)
+      · simpa using dotProduct_point_eq_zero_of_isLink hnd.1 h₁
+      · simpa using dotProduct_point_eq_zero_of_isLink hnd.1 h₃.symm
     have hyV3 : point y ∈ Vxyz := by
       rw [hmemxyz]; intro j; fin_cases j
-      · simpa using
-          dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₁.right_mem (Or.inr ⟨e₁, h₁.symm⟩)
+      · simpa using dotProduct_point_eq_zero_of_isLink hnd.1 h₁.symm
       · simpa using dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₁.right_mem (Or.inl rfl)
-      · simpa using dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₁.right_mem (Or.inr ⟨e₂, h₂⟩)
+      · simpa using dotProduct_point_eq_zero_of_isLink hnd.1 h₂
     have hLIxy : LinearIndependent K ![point x, point y] := hnd.2.1 e₁ x y h₁
     have hsub2 : Submodule.span K (Set.range ![point x, point y]) ≤ Vxyz := by
       rw [Submodule.span_le]
@@ -587,7 +600,7 @@ part): if `a ≠ b` are pencil hubs of `G` with common neighbours `x, y, z` whos
 independent, the realization is not nondegenerate. Its normals at `a` and `b` would be independent,
 both lying in the closed hub-neighbourhood of `x`, and the three independent points would each be
 orthogonal to both normals, along its links to `a` and `b`
-(`dotProduct_point_eq_zero_of_mem_closedNbhd`), which three independent vectors cannot be
+(`dotProduct_point_eq_zero_of_isLink`), which three independent vectors cannot be
 (`not_linearIndependent_of_dotProduct_eq_zero_pair`). -/
 theorem not_isNondegPencilRealization_of_two_hubs_three_common
     {G : Graph α β} {F : BodyHingeFramework K 2 α β} {normal point : α → Fin 4 → K}
@@ -606,8 +619,7 @@ theorem not_isNondegPencilRealization_of_two_hubs_three_common
     (LinearIndepOn.pair_iff_linearIndependent hab).1 ((hnd.2.2.1 x hxa.left_mem).mono hsub)
   have hin : ∀ {w : α} {e f : β}, G.IsLink e w a → G.IsLink f w b →
       point w ⬝ᵥ normal a = 0 ∧ point w ⬝ᵥ normal b = 0 := fun he hf =>
-    ⟨dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 he.left_mem (Or.inr ⟨_, he⟩),
-      dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 hf.left_mem (Or.inr ⟨_, hf⟩)⟩
+    ⟨dotProduct_point_eq_zero_of_isLink hnd.1 he, dotProduct_point_eq_zero_of_isLink hnd.1 hf⟩
   refine not_linearIndependent_of_dotProduct_eq_zero_pair hLIab _ (fun i => ?_) hLI
   fin_cases i
   exacts [hin hxa hxb, hin hya hyb, hin hza hzb]
