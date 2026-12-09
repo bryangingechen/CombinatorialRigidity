@@ -456,6 +456,25 @@ now AUTHORING principle F, *The opening, and where the rest goes*, on trial (ite
 (`63a592c8`, Opus, gates green on re-run) measured the PI's test four ways with a script it left
 in `scratch/`; the coordinator banked it (`notes/pencil-read/item25-measure.py`). A trial's
 prompt says that the measuring script is committed.
+(9) Item 32 (b) (`e8fd62be`, Mythos, gates green on re-run; the full read found nothing to
+correct): the coordinator's scope-pin said that the overview's preliminaries define `d_G(P)`.
+They use it, and its definition is in the overview's first subsection. The pin asked that its
+claims be checked; the builder did, and wrote the correction where the next builders read (F19).
+(10) Item 24 (`0300b2b8`, Opus, gates green on re-run): the prompt allowed a changed hypothesis
+if the derivation needed one. The builder changed it by its own call (the normal of `u`
+nonzero, as the node has it), though a route that kept the statement compiled (the
+coordinator's hypothesis, tried: 15 lines against 10), and said so in the return, the commit
+and the note; accepted, and told to the PI at the return. A trial's prompt says who decides a
+change of statement that the derivation does not force.
+(11) Item 29 (`0ee234f4`, Mythos; build, both linters and the blueprint gates green on re-run):
+the outcome turns on the work log's reading of the PI's test (a project lemma goes to its
+definition's file, uncounted): 31 lines against 53 without the lemma on `crossingEdges`, 60
+with it. The builder landed by the reading, as the prompt said, and put the question in
+*Blockers*; the coordinator stopped for the PI. What a test counts is asked of the PI before
+the trial runs (F57). Two of the builder's calls ran past 180 s and were backgrounded despite
+the `timeout` parameter (F6); it waited for each. It ran `git stash` to run a script on the
+parent's tree: the user's stash is intact (one entry, as before), and the prompt lacked the
+line that (2) promised.
 
 ## Findings
 
