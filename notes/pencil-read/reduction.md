@@ -227,7 +227,8 @@ argument. They are the last bullet of `notes/pencil-read/item21-for-the-pi.md`, 
 ## For later builders
 
 - **L1.** Nothing here changes the pattern until the PI has answered P1 to P10. What B would have
-  a later chapter copy, and what not, is B §4.
+  a later chapter copy, and what not, is B §4. *The PI answered on 2026-12-08, and item 28
+  applied the answers: the last section of this file.*
 
 ## Counts
 
@@ -244,3 +245,72 @@ a fault 1.4, the two other citations, 3.7, 4.7, 4.8, Q4; judged wrong 3.2, 3.5, 
 Reader B, section 1: fixed R1 N3, R3 B1, B3, N1; half R2 B1, N1; not a fault R3 N8, R5 N4, N6,
 R6 N5; judged wrong R2 N2; the rest for the PI. Section 3: fixed 3.1, 3.2, 3.5, 3.6; not a fault
 3.3, 3.4, 3.7.
+
+## The second version (item 28, 2026-12-08)
+
+The PI answered P1 to P10 at item 21's stop (`item21-for-the-pi.md`, the bullet "Ten things from
+the reads of the reduction chapter", parts 1 to 10), and item 28 applied the answers in one
+commit, with part 1 of the realizations chapter's list where it names this chapter (6.1). No pin,
+label or `\uses` changed, and no Lean. Places are by subsection and node. "The builder's call"
+marks a wording or a place that the entry left open.
+
+- **P1.** The paragraph on why two-edge-connected is its first two sentences. The rest is cut,
+  for item 10 to move as written (`notes/Phase45d.md`, item 10, has the commit and the lines).
+- **P2.** "The rank" in the proof of `lem:pencil-d-nonsimple-case` is told by restriction to the
+  bodies other than `w` and by extension, as the overview tells it. A formalization note after
+  the proof says what the formalization does (motions on one fixed set of bodies, the screw at
+  `w` arbitrary, the map `S ↦ S(w) − S(u)`) and why. It cites
+  `sec:molecular-rigidity-matrix-blocks` for the fixed set. The pointer to item 6's note on the
+  ambient sets is a debt (the work log, item 6).
+- **P3.** The note after `lem:pencil-d-base-case`: "in two places"; its second sentence is the
+  reason; each place ends with the other proof that uses the same Lean lemma
+  (`lem:pencil-d-lift-small`, `lem:pencil-d-nonsimple-case`; the calls are in
+  `Grade/LiftSmall.lean` and `Grade/Arms.lean`).
+- **P4.** The eight paragraphs "At `d = 3`" follow their proofs, before a formalization note
+  where there is one (the builder's call), and the opening says so. Of what they had collected:
+  the loops' step is in its proof; "defines the hinge of the cut edge" is cut from the proof of
+  the move; the three sentences on dimension `d` are one sentence of the preliminaries, on `B`
+  as a line and the hinge as its polar (the builder's call).
+- **P5.** Symbols in the proof of `thm:pencil-reduction` and in its conclusion, in the
+  application, and in the statements of the base case, the two-edge-connected case and the
+  parallel edges; `m` in the base case and its note, `c` from the start of the cut's proof. The
+  main theorem's statement and the paragraph on the loops keep "at least one body", as the
+  overview's theorem has it (the builder's call). Base case (2) is first in the case split, here
+  and in the overview. `G` is introduced in the two statements. "Step (3)" for "the cut step".
+  The two sentences of call A: "In the last subsection we apply the theorem to pencil
+  realizations, with the four lemmas as its four cases, and add the loops"; "to the property
+  that the four lemmas prove in its four cases".
+- **P6.** In "Throughout": finite; the panel as `b_v^⊥`; the value of a partition and `def_d`,
+  with `def(G̃)` there and no longer in the cut's proof (the builder's call: every cited lemma on
+  the deficiency writes it); cut, side, crossing, two-edge-connected. At its one use: the screw
+  map, in the statement of `lem:pencil-d-projective-transport`; a minimal graph, in the proof of
+  step (4).
+- **P7.** `lem:pencil-d-nonsimple-case` is stated for a loopless `G` with `|V(G)| ≥ 3` and
+  `m ≥ 2` edges between `u` and `w`, and its proof has no loops. The contraction's looplessness
+  is told once, in the theorem's proof; the sentence after the table and the clause of step
+  (4)'s opener are cut. "Of the same rank" in `lem:pencil-d-projective-transport`.
+- **P8.** Each of the four pairs is told once (mutual incidence after the cut's proof; the ends
+  of a loop in the loops' proof; independent normals under their heading; the looplessness as in
+  P7). The loops' opener says what is built. The paragraph on the reading opens with the form of
+  claim (b). Reader A's sentence on the polar is two sentences there, **and corrected**: the
+  constructions across a cut and, with independent normals, on two bodies joined by one edge
+  are the polars of the overview's; in the others the two ends of an edge have one point and one
+  panel. "The other three are the same" (A Q7, P8) is not true of two bodies joined by one edge,
+  where the overview has distinct points in one panel. With it the paragraph after the cut's
+  proof lost "This is the cut case of … with the points and the panels exchanged", said once, up
+  front (the builder's call).
+- **P9.** "Katoh and Tanigawa state that lemma for panel-hinge realizations of minimal graphs,
+  the graphs in which deleting any edge raises the deficiency
+  (`lem:case-I-realization-nonsimple`)": the statement checked in the PDF, p. 673; the gloss is
+  the overview's. The sentence on what the lemma assumes of `G`, "either", and the pointer after
+  the definition of "mutually incident" are gone.
+- **P10.** The cut edge is `e`; the letter `v` is not a generic body where it is an end; one
+  form `D − (D − 1)m`; "graph" for a simple one in item (2) and in the lemma, with a gloss in
+  "Throughout". "Hinge" for its extensor is said once, in "Throughout". "Let `d ≥ 3`" stays in
+  every statement. The subsections' labels wait for item 12's table.
+- **6.1.** "A pencil realization in dimension `d` is a pencil realization as
+  `sec:pencil-theorem-statement` defines it, with the points `p_v`."
+
+With them `blueprint/AUTHORING.md` has four rules, each with the PI's words or their date:
+*Sizes in symbols* (principle B), *Where a proof ends* (C), *A note's reason* (D), *Titles and the
+dimension* (E).

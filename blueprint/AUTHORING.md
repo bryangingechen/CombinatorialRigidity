@@ -322,6 +322,18 @@ such as `Option V`, a constructor applied to its arguments, a
 dot-notation predicate) is restated as the construction in words, 'let
 G′ be obtained from G by …', and the encoding is explained once, in the
 formalization note at the definition.
+*Sizes in symbols* (the PI, 2026-11-20, at Phase 45d's first stop, of the
+induction of `chapter/pencil-reduction.tex`: "Maybe it would help to use
+variables / symbols for the number of bodies and number of edges? (Both
+here and throughout perhaps)"; applied further at the short stop of
+2026-12-08). An induction stated as a theorem with numbered cases, base
+cases first, gives its sizes in symbols: $1 \le |V(H)| < |V(G)|$, not
+"fewer bodies". Every sentence that a reader matches against an item of
+that theorem uses the same symbols: the theorem's proof, its
+application, and the statements of the lemmas that prove its cases. A
+number that a proof splits into cases has its symbol before the split
+($m = 0$, $m = 1$, $m \ge 2$). Prose matched against no item, such as a
+title or a subsection's opener, may keep words.
 
 **C. Proofs.** A proof is a mathematical narrative in KT's vocabulary,
 with `\cref`s as parenthetical anchors, never grammatical subjects; an
@@ -337,6 +349,16 @@ indexes every load-bearing declaration (helpers stay unpinned). The test
 is for proofs, where the index is what links the prose to the Lean. An
 overview or a preamble cites only what the reader needs to find, not
 every sentence's source.
+*Where a proof ends* (the PI, 2026-12-08, at Phase 45d's short stop, of
+the paragraphs "At $d = 3$" that closed each proof of
+`chapter/pencil-reduction.tex`: "Let's move the closings out."). A proof
+ends where its argument ends. A paragraph that reads the construction in
+another setting, at $d = 3$ say, follows the proof as text of its own,
+before the node's formalization note if it has one. It is not the
+proof's last paragraph. Inside the proof it collects what is not proof (a
+note on where the lemma is used, a sentence said elsewhere, a statement
+about another dimension), it can hide a step that the argument needs,
+and the web build folds it away with the proof.
 
 **D. Formalization notes & pins.** Lean-encoding detail goes in a
 *Formalization note* — the `fmlnote` environment (`\begin{fmlnote} …
@@ -382,6 +404,19 @@ X is the simpler one, it is reported to the PI and scheduled as a Lean
 change, and the note goes when the Lean follows. A note of that kind
 stays only with its reason (the Lean's route is shorter there, or serves
 other callers).
+*A note's reason* (the PI, 2026-12-08, at Phase 45d's short stop, of the
+note after `lem:pencil-d-base-case`: "let's keep the Lean and give the
+note its reason"; the note after `lem:pencil-d-nonsimple-case` is the
+second case). A note on a departure says three things, in
+this order: what the proof above does, what the formalization does, and
+why. The reason is a fact that a reader can check. Either the
+formalization calls a lemma that another proof also uses, and the note
+cites that proof's node. Or the formalization's definitions do not have
+what the proof's argument uses, and the note says which definition and
+how (there, screw assignments are maps on one fixed set of bodies, where
+the proof restricts a motion to fewer bodies). The text tells the
+simpler argument in both cases. A departure for which no reason can be
+written is a finding, as above.
 
 **E. Fidelity & anchoring.** Never re-group the source's case structure
 or labels: each case KT states separately gets its own node, `\cref`,
@@ -408,6 +443,14 @@ when no standard term exists, and then define it where the reader cannot
 miss it: a definition node, or the chapter's notation paragraph, not a
 parenthetical or a lead-in. A Lean-side device with no mathematical
 content (an endpoint selector, say) stays out of statements.
+*Titles and the dimension* (the PI, 2026-12-08, at Phase 45d's short
+stop). A title says "in every dimension" only where a separate statement
+at $d = 3$ stands beside it, to tell the two apart
+(`thm:pencil-d-realization-theorem` beside the overview's theorem; no
+lemma of `chapter/pencil-reduction.tex` has the suffix). Otherwise the
+statement gives the range. Every statement says "Let $d \ge 3$" itself,
+also in a chapter whose notation paragraph fixes $d$, as a statement is
+read alone in the dependency graph.
 
 **F. Chapter flow.** A chapter opens with a half-page mathematical
 roadmap — what is proved, in what order, what the reader needs — with no
