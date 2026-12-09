@@ -262,6 +262,9 @@ marks a wording or a place that the entry left open.
   `w` arbitrary, the map `S ↦ S(w) − S(u)`) and why. It cites
   `sec:molecular-rigidity-matrix-blocks` for the fixed set. The pointer to item 6's note on the
   ambient sets is a debt (the work log, item 6).
+  *The coordinator's read (2026-12-08)*: the note is eight sentences, where the recommendation
+  the PI accepted at 7.2 said "a formalization note of one or two sentences"; it has the three
+  parts of *A note's reason*, one idea to a sentence. Its length is for the PI's read (item 30).
 - **P3.** The note after `lem:pencil-d-base-case`: "in two places"; its second sentence is the
   reason; each place ends with the other proof that uses the same Lean lemma
   (`lem:pencil-d-lift-small`, `lem:pencil-d-nonsimple-case`; the calls are in

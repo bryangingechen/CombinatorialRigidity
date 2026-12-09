@@ -410,6 +410,14 @@ node of `meet.tex` uses the lemma, and its proof ended "The Lean pins the case `
 caught both. The return said ROADMAP's §45 was left unedited, with "none yet written" standing
 in it. The coordinator's follow-up, the next commit, fixed the three. A sentence a builder adds
 to account for a second pin is a claim about the tree, and is checked as one.
+(2) Item 28 (`7b020e83`, Mythos, every gate green; the full read found nothing to correct): a
+`git stash` and `git stash pop` "slipped into" one of the builder's commands, and the return
+said so. The user's stash of 2026-11-15 is intact (`git stash list`, one entry, as before), and
+the builder re-ran `verify.sh` after the timestamps changed. The stash is the user's (the 45a
+row, (1)); a prompt for a chapter rewrite now says so in one line. The same builder corrected a
+reader's sentence that the PI had accepted with the rest of P8 (false of two bodies joined by
+one edge) and reported it; its note at step (4) is eight sentences against the "one or two" of
+7.2's recommendation, which the coordinator recorded for the PI's read.
 
 ## Findings
 
