@@ -1,8 +1,8 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1, 2, 3, 4, 5, 8, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28 and 31
-of 32 closed (the PI reopened 19 as item 22). **The first stop is passed: on
+(PENCIL-READ). Items 1, 2, 3, 4, 5, 8, 14, 15, 16, 17, 18, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29 and
+31 of 32 closed (the PI reopened 19 as item 22). **The first stop is passed: on
 2026-12-02 the PI signed off the reduction chapter, `pencil-reduction.tex`, as the exemplar**,
 after six rounds of comments (*Decisions*). The pattern for the other four chapters is that file
 with `blueprint/AUTHORING.md` principles A to F, which hold the rule of each round. **The
@@ -12,13 +12,13 @@ from the pattern alone. The two reads of each of the two are merged and acted on
 the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The answers change both written
 chapters, one earlier chapter and some Lean (items 22 to 29); the text is written (items 26, 27
 and 28), both chapters have their second versions, and the realizations chapter has the
-wording fixes of its audit (item 31), the incidence lemma (item 22) and the trials of S24 and
-S22 (items 25 and 24).
+wording fixes of its audit (item 31), the incidence lemma (item 22) and the three Lean trials,
+all passed (items 25, 24 and 29).
 The PI has begun the read (item 30) and found the two openings hard to follow; a rule for
 openings is on trial (item 32), and the reduction chapter's opening is rewritten by it as the
-sample (32 (b)). **The PI reads the sample (32 (c)); the next concrete step for an agent is
-item 29**, the singleton bound's trial, while the PI reads; the chapters' text, the three long
-chapters among it, waits for the PI's word on the sample. Plan and the PI's words:
+sample (32 (b)). **The PI reads the sample (32 (c)); the next concrete step for an agent,
+32 (d), follows the PI's word on it**, as do the rest of the chapters' text and the three long
+chapters. Plan and the PI's words:
 `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -28,7 +28,8 @@ place in `notes/pencil-read/realizations.md` and `reduction.md`, *The second ver
 day: S23 deleted (item 23); the audit of item 26's statements, which found every pinned
 statement faithful and twelve wordings to fix, of which item 31 made nine and item 22 two, with
 the incidence lemma (`notes/pencil-read/realizations-lean-audit-2.md`; fix 9 is the PI's); and
-S24's trial, which passed the PI's test (item 25), and S22's, which passed it too (item 24).
+the three Lean trials, S24's, S22's and the singleton bound's, which passed the PI's tests
+(items 25, 24 and 29; the last as the coordinator read its test, *Blockers*).
 **The PI has read the two openings (item 30, begun 2026-12-08)**: a list of conventions and of
 sentences about the text, where the chapter's logic should be. A rule is on trial for it, from
 how the reference papers open their sections (item 32; `blueprint/AUTHORING.md` principle F),
@@ -36,7 +37,7 @@ how the reference papers open their sections (item 32; `blueprint/AUTHORING.md` 
 is its purpose, the order of its subsections and three sentences of conventions, and every
 other term is recalled where the chapter first uses it (`reduction.md`, *The opening by
 principle F*). **The PI reads the sample (32 (c)). The next concrete step for an agent is
-item 29**, while the PI reads (*Hand-off*). Every answer of the stop (item 21) is in the PI's
+32 (d), after the PI's word on it** (*Hand-off*). Every answer of the stop (item 21) is in the PI's
 words in `notes/pencil-read/item21-for-the-pi.md`. The chapters' text, the three long chapters
 among it, waits for the PI's word on the sample and then for the rest of the read.
 
@@ -160,8 +161,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
   fifth, with item 17; the sixth, objects that act. **Signed off by the PI 2026-12-02.**
 - [x] **3. S18 and S19** (design doc §6), approved by the PI 2026-12-02. Landed, one Lean commit
   each: S18 the lemma `Graph.SimpleConnectedTwoLeDegree.of_twoEdgeConnected` at its four sites;
-  S19 the two contraction corollaries take `G.Simple`, not the standing hypotheses (statements and
-  blueprint nodes restated; the proofs used `hG.simple` alone).
+  S19 the two contraction corollaries, restated with their nodes, take `G.Simple`.
 - [x] **4. The moves of decision 4 that no chapter slice makes** (landed 2026-12-03). In
   `deficiency.tex`: `sec:main-component-sparse` (nine partition lemmas and the note) and
   `sec:molecular-deficiency-chains` (the two chain lemmas). Of the other rows of the eighteen,
@@ -179,22 +179,18 @@ One commit each unless the item says otherwise. Sections are named by their labe
 - [x] **22. The incidence lemma, adopted** (the PI, 2026-12-08, bullet 1; landed 2026-12-08, one
   Lean commit). `dotProduct_point_eq_zero_of_isLink` (`Pencil/Motive.lean`) at the eleven
   calls; with `dotProduct_point_eq_zero_of_mem_closedNbhd` it pins the clause at `d = 3` of
-  `lem:pencil-d-mutual-incidence`. Item 26's three debts are paid with it (the audit's fixes 4
-  and 5; the pins and `\uses` moved are in *Decisions*).
+  `lem:pencil-d-mutual-incidence`. Item 26's three debts are paid with it (*Decisions*).
 - [x] **23. S23: `exists_coplanarPanelRealization_cycle` deleted** (bullet 5; six lines, no
   caller, no node). One Lean commit, with the deletion gate's grep; landed 2026-12-08.
 - [x] **24. S22, a trial** (bullet 5): the forward half `exists_extensor_two_pencils` derived
   from `exists_extensor_two_pencils_iff_grade`. **Passed the PI's test; landed 2026-12-08, one
-  Lean commit** (its message has the counts: the proof 60 lines to 10). The two `d = 3`
-  theorems moved to `Grade/TwoPencil.lean`, and **their hypothesis changed**: the normal of `u`
-  nonzero, where it was the point, as the text's derivation and the node have it (the builder's
-  call; the polar route kept the old one and came out longer). The callers pass the normal; the
-  node's note says it.
+  Lean commit** (`0300b2b8`, whose message has the counts: the proof 60 lines to 10). The two
+  `d = 3` theorems are in `Grade/TwoPencil.lean`, and **their hypothesis changed**: the normal
+  of `u` nonzero, where it was the point, as the node has it (the builder's call).
 - [x] **25. S24, a trial** (6.3; `Pencil/Statement.lean`). **Passed the PI's test; landed
   2026-12-08, one Lean commit** (`63a592c8`, whose message has the counts: 97 lines to 75). The
-  two transport lemmas of `lem:pencil-self-dual` take `C ≠ 0`, which the polarity lemma, their
-  one caller, has of every hinge; their shared step is `exists_extensor_eq_screwComplementIso`,
-  unpinned (principle D: a fourth pin); the node's note says `C ≠ 0` in its last sentence.
+  two transport lemmas of `lem:pencil-self-dual` take `C ≠ 0`; their shared step is
+  `exists_extensor_eq_screwComplementIso`, unpinned (principle D: a fourth pin).
 - [x] **26. The realizations chapter, its second version** (text; 6.1, 6.2, 6.3, 6.5, 6.6 and
   6.7, each as the PI's entry has it; landed 2026-12-08, one commit, place by place in
   `notes/pencil-read/realizations.md`, *The second version*): one name at `d = 3`, the lemma
@@ -209,7 +205,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `notes/pencil-read/reduction.md`, *The second version*; no pin, label or `\uses` changed).
   With it four rules of `blueprint/AUTHORING.md` and base case (2) first in the overview's case
   split. The PI reads it at item 30; its opening has been item 32 (b)'s since.
-- [ ] **29. The singleton bound, a trial** (the PI, 2026-12-08;
+- [x] **29. The singleton bound, a trial** (the PI, 2026-12-08;
   `lem:deficiency-singleton-bound`, `Induction/SparseDeficiency.lean`; S26 of design doc §6).
   The text proves the identity `def(P) = s(V(G)) − Σ s(Y)` over the parts; the Lean's two
   theorems (30 and 23 lines, their first nine shared) split off one part and induct. The PI's
@@ -219,7 +215,12 @@ One commit each unless the item says otherwise. Sections are named by their labe
   from the identity; the proof lands if, with those lemmas in place, it is shorter than the
   two theorems now and the build is clean. If it lands, `fmlnote:singleton-bound-split` goes;
   if not, the note states its reason (*Blockers* has what is then asked). One commit or two,
-  the builder says.
+  the builder says. **Landed 2026-12-08, one commit, by that reading** (its message has the
+  counts): the identity is `Graph.partitionDef_eq_partitionDef_id_sub_finsum`, and the two
+  theorems, statements unchanged, are 18 lines, 31 with it. It lacked
+  `Set.Finite.ncard_eq_finsum_ncard_image` (the mirror, 8 lines) and
+  `Graph.ncard_crossingEdges_eq_add_finsum` (`Molecular/Deficiency.lean`, 29 lines; counted,
+  the total is 60: *Blockers*). The note is deleted (row 97 of slice 9's table).
 - [ ] **30. The PI's read of the two second versions**, a stop (the PI, 2026-12-08: "Sure,
   let's have them wait for the read."). After items 26 and 28: `pencil-realizations.tex`
   whole, which the PI has read in no version, and what item 28 changes in
@@ -340,8 +341,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
 - [x] **18. Lettered lists on the web** (landed 2026-12-03): `Lists.jinja2s` prints a labelled
   item's label; no `lint.sh` check. The PI passed the layout on 2026-12-08 (item 21).
 - [x] **19. A lemma for the incidence at a link**: tried and not adopted on 2026-12-03 (the
-  witness and its counts are in `c7278607`'s message; Lean put back, no pin). **Adopted by the
-  PI on 2026-12-08: item 22.**
+  witness and its counts: `c7278607`'s message). **Adopted by the PI on 2026-12-08: item 22.**
 - [ ] **20. Objects that act, in the rest of `pencil-theorem.tex`** (the PI's sixth round,
   2026-12-02; the scope is the coordinator's). The rule: `blueprint/AUTHORING.md`
   principle A, *Objects do not act*, whose line the PI confirmed on 2026-12-08 (item 21). The
@@ -368,8 +368,11 @@ scheduled:
   someday given that we also care about spaces of stresses in this area, but we can dea with
   that later." Not scheduled; item 13 puts it at the close.
 
-- **Item 29's lemmas, if its proof does not land.** The PI's answer does not say whether a
-  reusable lemma with no caller lands. The coordinator asks when the case arises.
+- **Item 29 landed on the coordinator's reading of the PI's test**, for the PI to confirm or
+  reverse (one commit). The PI: "put any reusable lemmas in the mirror and then see if the
+  result is shorter then". One of the two lemmas is not the mirror's: the count of the edges
+  across a labeling by the parts of a coarser one is about the project's `crossingEdges`, and
+  is in that definition's file, not counted. Counted, the result is 60 lines against 53.
 
 ## Hand-off / next phase
 
@@ -377,17 +380,12 @@ scheduled:
 `blueprint/AUTHORING.md` principle F, *The opening, and where the rest goes*, as the sample;
 `notes/pencil-read/reduction.md`, *The opening by principle F*, says where each sentence of the
 old opening went, and lists the builder's calls. **Open with the PI: the stop 32 (c)**, the
-read of the sample. **Item 24, S22's trial, passed (2026-12-08). The next concrete step for an
-agent is item 29**, the singleton bound's trial, while the PI reads (the PI, 2026-12-08,
-*Decisions*). A trial's builder is given its test in the PI's words, from
-`notes/pencil-read/item21-for-the-pi.md`, and no count beside it (item 25's builder measured
-four ways and all agreed). **The chapters' text waits for the PI's word on the sample**: then
-the realizations chapter's opening (32 (d)), the rest of the read (item 30), then item 6, in
-several commits.
-
-**For item 29**, checked at `63a592c8`, its rung to be rated again at dispatch: Mythos (its
-lemmas' shapes are designed in it). The audit of item 26's chapter and what the coordinator
-checked of it: `notes/pencil-read/realizations-lean-audit-2.md`.
+read of the sample, and with it the reading on which item 29 landed (*Blockers*). **The three
+Lean trials are done (items 25, 24 and 29, 2026-12-08). The next concrete step for an agent is
+32 (d)**, the opening of `pencil-realizations.tex` by what the PI says of the sample; then the
+rest of the read (item 30), then item 6, in several commits. No other item is an agent's
+before that word, unless the coordinator finds item 20 free (its entry: "after the PI has read
+the pattern"). The audit of item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, `blueprint/AUTHORING.md`
 principles A to F, what item 21's stop has changed in the pattern (*Current state*), and what
@@ -475,9 +473,8 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   glossed in "Throughout" and in `def:pencil-nondegenerate` until item 10.
 - **Item 22, the builder's calls (2026-12-08).** `lem:pencil-d-mutual-incidence` has four pins
   (AUTHORING principle D reads four as a node that bundles results: for the PI's read). The half
-  `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint` moved to it from
-  `lem:pencil-d-two-pencil-extension`, so that no edge of the new node points forward; the
-  `\uses` changed are in `92d66d32`'s message.
+  `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint` moved to it, so that no edge
+  of the new node points forward; the `\uses` changed are in `92d66d32`'s message.
 - **Item 30, the openings (the PI, 2026-12-08).** The PI's words, what the coordinator found in
   the reference papers and the growth of the two openings are in
   `notes/pencil-read/item30-the-pi-read.md`. Decided, on trial: the rule of item 32 (a), and
@@ -489,6 +486,11 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   description was "I tell you when the sample is ready, then dispatch item 24 and item 29 one
   at a time while you read; the chapters' text waits for your word on the sample." So the next
   step for an agent is item 24, then 29, with 32 (c) open beside them.
+- **Item 29, the builder's calls (2026-12-08).** The sum is over the labels `f` takes on `V(G)`
+  (over every label it is false: the empty set has singleton value `-D`). The count of edges is
+  for a labeling that refines another, and `mem_crossingEdges_induce` moved with it. The
+  identity is not pinned: the node's statement does not state it. The measure:
+  `notes/pencil-read/item29-measure.py`.
 - **Item 32 (b), the builder's calls (2026-12-08)**: each is marked in
   `notes/pencil-read/reduction.md`, *The opening by principle F*. The roadmap is not counted as
   a term's first use; the cut, its sides, "crosses" and two-edge-connected move together, to a

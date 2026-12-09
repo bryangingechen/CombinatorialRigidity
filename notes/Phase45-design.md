@@ -838,7 +838,12 @@ the Lean kept, with its reason in the note (item 28). The incidence lemma of ite
   in eight lines; the Lean splits off one part (`partitionDef_split_of_sides`) and inducts on
   the number of bodies, as a partition is a labelling `f : α → α`, with no family of parts to
   sum over. Read, not compiled. The PI: a trial, with the reusable lemmas that the text's
-  argument lacks landed first (item 29).
+  argument lacks landed first (item 29). Tried and landed 2026-12-08: the identity is a sum
+  over the labels on `V(G)`, and the two theorems follow from it in 18 lines, 31 with the
+  identity. It lacked a count of a finite set by the fibres of a map (the mirror, 8 lines) and
+  a count of the edges across a labeling by the parts of a coarser one
+  (`Molecular/Deficiency.lean`, 29 lines). That the second is not counted is item 29's reading
+  of the PI's test; counted, the result is 60 lines (the work log's *Blockers*).
 
 Phase 44 left two candidates on record, not this phase's findings: the `x0` in names and
 labels (D3 now covers the names) and the six duplications between `MainComponent/` and `Grade/`

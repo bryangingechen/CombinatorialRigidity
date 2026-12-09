@@ -40,6 +40,8 @@ two vertices, fresh edge labels and relabelling).
 
 * `Graph.matroidMG_indep_iff` — a set `F` is independent in `M(G̃)` iff `F ⊆ E(G̃)` and `G̃ ↾ F` is
   `(D, D)`-sparse (`def:matroid-MG`).
+* `Graph.ncard_crossingEdges_eq_add_finsum` — the edges across a refinement of a labeling `f` are
+  those across `f` and, for each part of `f`, those across the refinement inside the part.
 * `Graph.subgraph_minimality` — KT Lemma 3.3 (`lem:subgraph-minimality`).
 * `Graph.isSparse_diff_singleton_of_isCircuit` — the first step of KT Lemma 3.4
   (`lem:circuit-rigid`).
@@ -323,6 +325,56 @@ theorem deficiency_deleteEdges_eq_of_forall_isLoopAt {G : Graph α β} {n : ℕ}
     rw [partitionDef, partitionDef, hcross, numParts, numParts, vertexSet_deleteEdges]
   rw [deficiency, deficiency]
   simp only [hpart]
+
+/-! ## The edges across a labeling, inside a set and by the parts of a coarser one -/
+
+/-- **The edges of `G[S]` across a labeling**: an edge of `G` with both ends in `S` whose ends have
+different labels under `g`. -/
+lemma mem_crossingEdges_induce {G : Graph α β} {S : Set α} {g : α → α} {e : β} :
+    e ∈ (G.induce S).crossingEdges g ↔ ∃ x y, G.IsLink e x y ∧ x ∈ S ∧ y ∈ S ∧ g x ≠ g y := by
+  constructor
+  · rintro ⟨-, x, y, hl, hne⟩
+    rw [induce_isLink] at hl
+    exact ⟨x, y, hl.1, hl.2.1, hl.2.2, hne⟩
+  · rintro ⟨x, y, hl, hx, hy, hne⟩
+    have hl' : (G.induce S).IsLink e x y := by rw [induce_isLink]; exact ⟨hl, hx, hy⟩
+    exact ⟨hl'.edge_mem, x, y, hl', hne⟩
+
+/-- **The edges across a refinement**: let the labeling `g` refine `f` on `V(G)`, that is, let two
+vertices of `G` with the same label under `g` have the same label under `f`. Then the edges across
+`g` are the edges across `f` together with, for each part `Y = {w ∈ V(G) | f w = c}` of `f`, the
+edges of `G[Y]` across `g`, and these sets are pairwise disjoint, as the two ends of an edge are
+determined. So their numbers add. At `g = id` the edges of `G[Y]` across `g` are the edges of `G`
+that join two distinct vertices of `Y`. -/
+lemma ncard_crossingEdges_eq_add_finsum [Finite α] [Finite β] {G : Graph α β} {f g : α → α}
+    (hfg : ∀ x ∈ V(G), ∀ y ∈ V(G), g x = g y → f x = f y) :
+    (G.crossingEdges g).ncard = (G.crossingEdges f).ncard +
+      ∑ᶠ c ∈ f '' V(G), ((G.induce {w ∈ V(G) | f w = c}).crossingEdges g).ncard := by
+  rw [← (Set.toFinite (f '' V(G))).ncard_biUnion (fun _ _ => Set.toFinite _),
+    ← Set.ncard_union_eq _ (Set.toFinite _) (Set.toFinite _)]
+  · congr 1
+    ext e
+    simp only [Set.mem_union, Set.mem_iUnion₂, mem_crossingEdges_induce]
+    constructor
+    · rintro ⟨he, x, y, hl, hne⟩
+      by_cases h : f x = f y
+      · exact .inr ⟨f x, ⟨x, hl.left_mem, rfl⟩, x, y, hl, ⟨hl.left_mem, rfl⟩,
+          ⟨hl.right_mem, h.symm⟩, hne⟩
+      · exact .inl ⟨he, x, y, hl, h⟩
+    · rintro (⟨he, x, y, hl, hne⟩ | ⟨c, -, x, y, hl, -, -, hne⟩)
+      · exact ⟨he, x, y, hl, fun h => hne (hfg x hl.left_mem y hl.right_mem h)⟩
+      · exact ⟨hl.edge_mem, x, y, hl, hne⟩
+  · refine Set.disjoint_iUnion₂_right.2 fun c _ => Set.disjoint_left.2 ?_
+    rintro e ⟨-, x, y, hl, hne⟩ he
+    obtain ⟨x', y', hl', hx', hy', -⟩ := mem_crossingEdges_induce.1 he
+    obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ := hl.eq_and_eq_or_eq_and_eq hl'
+    exacts [hne (hx'.2.trans hy'.2.symm), hne (hy'.2.trans hx'.2.symm)]
+  · intro c _ c' _ hcc'
+    refine Set.disjoint_left.2 fun e he he' => ?_
+    obtain ⟨x, y, hl, hx, -, -⟩ := mem_crossingEdges_induce.1 he
+    obtain ⟨x', y', hl', hx', hy', -⟩ := mem_crossingEdges_induce.1 he'
+    rcases hl.left_eq_or_eq hl' with rfl | rfl
+    exacts [hcc' (hx.2.symm.trans hx'.2), hcc' (hx.2.symm.trans hy'.2)]
 
 /-! ## `k`-dof and minimal `k`-dof graphs (`def:k-dof`)
 

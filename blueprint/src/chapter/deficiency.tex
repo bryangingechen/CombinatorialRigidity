@@ -1280,16 +1280,6 @@ contraction of a subgraph, and so it is in the next chapter
   so has $s_D(Y) \ge 0$. The second statement follows, since then every
   $s_D(Y) \ge 0$ and the sum in the identity is nonnegative.
 \end{proof}
-\begin{fmlnote}
-  \label{fmlnote:singleton-bound-split}
-  The formalization does not sum over all the parts. It splits off the
-  part $Z$ from $P$ and from the partition into singletons alike, by the
-  value of a separated partition (\cref{lem:separated-partition-value}).
-  On $G[Z]$ the first has value zero and the second $s_D(Z)$, and the
-  edges between $Z$ and the rest of the graph join different parts in
-  both. On the rest of the graph, the singletons bound $P$ by induction
-  on the number of bodies.
-\end{fmlnote}
 
 The next lemma gives the change in value when one body is added to a
 set.

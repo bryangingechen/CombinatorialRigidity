@@ -27,7 +27,9 @@ if `def₃(G[W]) = 0`, and `G` is *sparse* if `s(X) ≥ 1` for every `X ⊆ V(G)
 
 * `Graph.partitionDef_le_partitionDef_id`, `Graph.partitionDef_add_partitionDef_induce_id_le`
   (`lem:deficiency-singleton-bound`): when the singleton values are nonnegative, the singletons
-  bound every partition, and a part `Z` splits off with the value `s_D(Z)`.
+  bound every partition, and a part `Z` splits off with the value `s_D(Z)`. Both follow from
+  `Graph.partitionDef_eq_partitionDef_id_sub_finsum`: the value of a partition is `s_D(V(G))` less
+  the singleton values of its parts.
 * `Graph.partitionDef_induce_insert`, `Graph.deficiency_induce_insert_eq_zero`,
   `Graph.partitionDef_two_induce_insert_id` (`lem:deficiency-add-body`): the value after adding a
   vertex, and a vertex with two neighbours in a set of deficiency zero joins it when `D ≥ 3`.
@@ -77,77 +79,64 @@ variable {α β : Type*}
 
 /-! ## The singletons bound the partitions (`lem:deficiency-singleton-bound`) -/
 
-/-- **A constant labeling has value zero** (a step of `lem:deficiency-singleton-bound`): if
-`f w = f v` for every `w ∈ V(G)` and `v ∈ V(G)`, then `G.partitionDef n f = 0`. -/
-lemma partitionDef_eq_zero_of_forall_eq {G : Graph α β} {n : ℕ} {f : α → α} {v : α}
-    (hv : v ∈ V(G)) (hf : ∀ w ∈ V(G), f w = f v) : G.partitionDef n f = 0 := by
-  rw [partitionDef_congr (g := fun _ => f v) (fun w hw => hf w hw)]
-  exact partitionDef_one G n (f v) ⟨v, hv⟩
+/-- **The value of a partition from the singleton values of its parts** (the identity in the proof
+of `lem:deficiency-singleton-bound`): `def(P) = s_D(V(G)) - ∑ s_D(Y)`, the sum over the parts `Y`
+of `P`. For a labeling `f` the parts are the sets `{w ∈ V(G) | f w = c}`, one for each label `c`
+that `f` takes on `V(G)`. The parts count the vertices of `G`
+(`Set.Finite.ncard_eq_finsum_ncard_image`), and an edge that joins two distinct vertices joins two
+parts or lies in one (`ncard_crossingEdges_eq_add_finsum`). When `V(G)` is empty the sum is empty
+and both sides are `-D`. -/
+theorem partitionDef_eq_partitionDef_id_sub_finsum [Finite α] [Finite β] (G : Graph α β) (n : ℕ)
+    (f : α → α) :
+    G.partitionDef n f = G.partitionDef n id -
+      ∑ᶠ c ∈ f '' V(G), (G.induce {w ∈ V(G) | f w = c}).partitionDef n id := by
+  have hV := (Set.toFinite V(G)).ncard_eq_finsum_ncard_image f
+  have hE := ncard_crossingEdges_eq_add_finsum (G := G) (f := f) (g := id)
+    fun _ _ _ _ h => congrArg f h
+  simp only [partitionDef, numParts, vertexSet_induce, Set.image_id, hV, hE,
+    finsum_mem_eq_finite_toFinset_sum _ (Set.toFinite (f '' V(G))),
+    Set.ncard_eq_toFinset_card (f '' V(G)), Finset.sum_sub_distrib, ← Finset.mul_sum,
+    Finset.sum_const, nsmul_eq_mul, mul_one]
+  push_cast
+  ring
 
 /-- **The singletons are optimal when no singleton value is negative**
 (`lem:deficiency-singleton-bound`): if every nonempty `Z ⊆ V(G)` has `s_D(Z) ≥ 0`, then every
-labeling `f` has value at most `s_D(V(G))`. By induction on `|V(G)|`: the part `Z₀` of a vertex `v`
-splits off both partitions (`partitionDef_split_of_sides`), with the values `0` and `s_D(Z₀) ≥ 0` on
-`G[Z₀]`. -/
+labeling `f` has value at most `s_D(V(G))`. Each part of `f` is such a `Z`, so the sum in
+`partitionDef_eq_partitionDef_id_sub_finsum` is nonnegative. -/
 theorem partitionDef_le_partitionDef_id [Finite α] [Finite β] {n : ℕ} :
     ∀ {G : Graph α β}, (∀ Z ⊆ V(G), Z.Nonempty → 0 ≤ (G.induce Z).partitionDef n id) →
       ∀ f : α → α, G.partitionDef n f ≤ G.partitionDef n id := by
-  intro G
-  induction h : V(G).ncard using Nat.strong_induction_on generalizing G with
-  | _ m ih =>
-  intro hS f
-  rcases V(G).eq_empty_or_nonempty with hV | ⟨v, hv⟩
-  · exact (partitionDef_congr (by rw [hV]; exact Set.eqOn_empty _ _)).le
-  set Z₀ : Set α := {w ∈ V(G) | f w = f v} with hZ₀
-  have hZ₀V : Z₀ ⊆ V(G) := fun w hw => hw.1
-  have hsf : ∀ x ∈ Z₀, ∀ y ∈ V(G) \ Z₀, f x ≠ f y := by
-    rintro x ⟨-, hx⟩ y ⟨hy, hyZ⟩ hxy
-    exact hyZ ⟨hy, hxy ▸ hx⟩
-  have hsi : ∀ x ∈ Z₀, ∀ y ∈ V(G) \ Z₀, id x ≠ id y := by
-    rintro x hx y ⟨-, hyZ⟩ rfl
-    exact hyZ hx
-  rw [partitionDef_split_of_sides hZ₀V hsf, partitionDef_split_of_sides hZ₀V hsi]
-  have h0 : (G.induce Z₀).partitionDef n f = 0 :=
-    partitionDef_eq_zero_of_forall_eq (G := G.induce Z₀) (v := v) ⟨hv, rfl⟩
-      fun w hw => hw.2
-  have hlt : V(G.induce (V(G) \ Z₀)).ncard < m := by
-    rw [← h]
-    exact Set.ncard_lt_ncard (Set.sdiff_ssubset_left_iff.mpr ⟨v, hv, hv, rfl⟩)
-  have hIH := ih _ hlt rfl (G := G.induce (V(G) \ Z₀)) (fun Z hZ hne => by
-    have hZ' : Z ⊆ V(G) \ Z₀ := hZ
-    rw [induce_induce_of_subset G hZ']
-    exact hS Z (hZ'.trans Set.sdiff_subset) hne) f
-  have hZ := hS Z₀ hZ₀V ⟨v, hv, rfl⟩
-  linarith
+  intro G hS f
+  rw [partitionDef_eq_partitionDef_id_sub_finsum]
+  exact sub_le_self _ (finsum_nonneg fun c => finsum_nonneg fun ⟨v, hv, hc⟩ =>
+    hS _ (fun w hw => hw.1) ⟨v, hv, hc⟩)
 
 /-- **A part splits off with its singleton value** (`lem:deficiency-singleton-bound`): let `Z₀` be
 the part of `v ∈ V(G)` under `f`. If every nonempty set of vertices outside `Z₀` has nonnegative
-singleton value, then `G.partitionDef n f + s_D(Z₀) ≤ s_D(V(G))`. -/
+singleton value, then `G.partitionDef n f + s_D(Z₀) ≤ s_D(V(G))`. In
+`partitionDef_eq_partitionDef_id_sub_finsum` the term of the label `f v` is `s_D(Z₀)`, and every
+other part lies outside `Z₀`. -/
 theorem partitionDef_add_partitionDef_induce_id_le [Finite α] [Finite β] {G : Graph α β}
     {n : ℕ} (f : α → α) {v : α} (hv : v ∈ V(G))
     (hS : ∀ Z ⊆ V(G) \ {w | f w = f v}, Z.Nonempty → 0 ≤ (G.induce Z).partitionDef n id) :
     G.partitionDef n f + (G.induce {w ∈ V(G) | f w = f v}).partitionDef n id ≤
       G.partitionDef n id := by
-  set Z₀ : Set α := {w ∈ V(G) | f w = f v} with hZ₀
-  have hZ₀V : Z₀ ⊆ V(G) := fun w hw => hw.1
-  have hsf : ∀ x ∈ Z₀, ∀ y ∈ V(G) \ Z₀, f x ≠ f y := by
-    rintro x ⟨-, hx⟩ y ⟨hy, hyZ⟩ hxy
-    exact hyZ ⟨hy, hxy ▸ hx⟩
-  have hsi : ∀ x ∈ Z₀, ∀ y ∈ V(G) \ Z₀, id x ≠ id y := by
-    rintro x hx y ⟨-, hyZ⟩ rfl
-    exact hyZ hx
-  rw [partitionDef_split_of_sides hZ₀V hsf, partitionDef_split_of_sides hZ₀V hsi]
-  have h0 : (G.induce Z₀).partitionDef n f = 0 :=
-    partitionDef_eq_zero_of_forall_eq (G := G.induce Z₀) (v := v) ⟨hv, rfl⟩
-      fun w hw => hw.2
-  have hIH := partitionDef_le_partitionDef_id (n := n) (G := G.induce (V(G) \ Z₀))
-    (fun Z hZ hne => by
-    have hZ : Z ⊆ V(G) \ Z₀ := hZ
-    rw [induce_induce_of_subset G hZ]
-    refine hS Z (fun z hz => ⟨(hZ hz).1, fun hfz => (hZ hz).2 ⟨(hZ hz).1, hfz⟩⟩) hne) f
+  rw [partitionDef_eq_partitionDef_id_sub_finsum, ← finsum_mem_add_sdiff
+    (Set.singleton_subset_iff.2 (Set.mem_image_of_mem f hv)) (Set.toFinite _), finsum_mem_singleton]
+  have h0 : 0 ≤ ∑ᶠ c ∈ f '' V(G) \ {f v}, (G.induce {w ∈ V(G) | f w = c}).partitionDef n id :=
+    finsum_nonneg fun c => finsum_nonneg fun ⟨⟨u, hu, hc⟩, hcv⟩ =>
+      hS _ (fun w hw => ⟨hw.1, fun h => hcv (hw.2.symm.trans h)⟩) ⟨u, hu, hc⟩
   linarith
 
 /-! ## A set of nonpositive singleton value (`lem:deficiency-sparse`) -/
+
+/-- **A constant labeling has value zero** (a step of `lem:deficiency-sparse`): if `f w = f v` for
+every `w ∈ V(G)` and `v ∈ V(G)`, then `G.partitionDef n f = 0`. -/
+lemma partitionDef_eq_zero_of_forall_eq {G : Graph α β} {n : ℕ} {f : α → α} {v : α}
+    (hv : v ∈ V(G)) (hf : ∀ w ∈ V(G), f w = f v) : G.partitionDef n f = 0 := by
+  rw [partitionDef_congr (g := fun _ => f v) (fun w hw => hf w hw)]
+  exact partitionDef_one G n (f v) ⟨v, hv⟩
 
 /-- **A single vertex has singleton value zero** (a step of `lem:deficiency-sparse`):
 `(G.induce {v}).partitionDef n id = 0`. -/
@@ -325,18 +314,6 @@ theorem deficiency_eq_zero_of_deficiency_eq_zero_of_le [Finite α] [Finite β] {
     (deficiency_nonneg _ m hV)
 
 /-! ## Adding one vertex (`lem:deficiency-add-body`) -/
-
-/-- **The edges of `G[S]` across a labeling** (a step of `lem:deficiency-add-body`): an edge of `G`
-with both ends in `S` whose ends have different labels under `g`. -/
-lemma mem_crossingEdges_induce {G : Graph α β} {S : Set α} {g : α → α} {e : β} :
-    e ∈ (G.induce S).crossingEdges g ↔ ∃ x y, G.IsLink e x y ∧ x ∈ S ∧ y ∈ S ∧ g x ≠ g y := by
-  constructor
-  · rintro ⟨-, x, y, hl, hne⟩
-    rw [induce_isLink] at hl
-    exact ⟨x, y, hl.1, hl.2.1, hl.2.2, hne⟩
-  · rintro ⟨x, y, hl, hx, hy, hne⟩
-    have hl' : (G.induce S).IsLink e x y := by rw [induce_isLink]; exact ⟨hl, hx, hy⟩
-    exact ⟨hl'.edge_mem, x, y, hl', hne⟩
 
 open Classical in
 /-- **Adding one vertex** (`lem:deficiency-add-body`): for `u ∉ X` and a labeling `g`,

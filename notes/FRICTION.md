@@ -110,6 +110,37 @@ moment you resolve the entry) is what makes the sweep a pure
 to be re-derived by re-reading entries later.
 
 ## Open
+### [mirror-candidate] `finsum_mem`: no nonnegativity lemma, and none that takes one term out
+- **Where it bit:** Phase 45d item 29, the two theorems of `lem:deficiency-singleton-bound`
+  (`Molecular/Induction/SparseDeficiency.lean`), derived from the identity.
+- **Friction:** mathlib has `finsum_nonneg` and no `finsum_mem_nonneg`: a sum over a set is
+  `finsum_nonneg fun c => finsum_nonneg fun hc => …` (the membership is the inner index, and an
+  anonymous-constructor pattern on it works). And `∑ᶠ i ∈ s, f i = f a + ∑ᶠ i ∈ s \ {a}, f i` for
+  `a ∈ s` is two rewrites, `← finsum_mem_add_sdiff (Set.singleton_subset_iff.2 ha) hs` and
+  `finsum_mem_singleton`; the `Finset` form is one, `Finset.add_sum_erase`.
+- **Proposed fix:** `finsum_mem_nonneg {s : Set α} {f : α → M} (hf : ∀ i ∈ s, 0 ≤ f i) :
+  0 ≤ ∑ᶠ i ∈ s, f i` and `finsum_mem_eq_add_finsum_mem_sdiff_singleton (ha : a ∈ s)
+  (hs : s.Finite) : ∑ᶠ i ∈ s, f i = f a + ∑ᶠ i ∈ s \ {a}, f i`, in a mirror of
+  `Mathlib/Algebra/BigOperators/Finprod.lean`. Not mirrored now: the first has two call sites,
+  each one line as written, the second one; that file has no mirror yet.
+- **Status:** mirror-candidate.
+
+### [idiom] 45d item 29: two elaboration snags and a known one, in the identity of the singleton bound
+- **Where it bit:** Phase 45d item 29: `Set.Finite.ncard_eq_finsum_ncard_image` (the mirror) and
+  `Graph.partitionDef_eq_partitionDef_id_sub_finsum` (`Molecular/Induction/SparseDeficiency.lean`).
+- **Friction:** (1) `rw [← (hs.image f).ncard_biUnion (fun i _ => hs.subset fun a ha => ha.1) …]`
+  fails with "Invalid projection" at `ha.1`: the family of sets is still a metavariable when
+  the finiteness argument is elaborated. (2) `Graph.ncard_crossingEdges_eq_add_finsum`, whose
+  hypothesis is `∀ x ∈ V(G), ∀ y ∈ V(G), g x = g y → f x = f y`, applied at `g := id` with
+  `fun _ _ _ _ h => congrArg f h`, elaborates at `f := fun x => f (id x)`, and the `simp only`
+  after it leaves the goal open. (3) The cast of a `∑ᶠ c ∈ s` of naturals to `ℤ` stays on the
+  outer `finsum` (TACTICS-QUIRKS § 72).
+- **Fix:** (1) name the family: `(s := fun i => {a ∈ s | f a = i})`. (2) `(f := f) (g := id)` at
+  the call. (3) § 72's: `finsum_mem_eq_finite_toFinset_sum _ (Set.toFinite s)` first, with
+  `Set.ncard_eq_toFinset_card s` for `s.ncard`; then `Finset.sum_sub_distrib`,
+  `← Finset.mul_sum` and `Finset.sum_const` in the same `simp only`, and `push_cast; ring`.
+- **Status:** idiom (resolved in-proof, one editor cycle each; (3) is § 72 again).
+
 ### [mirror-candidate] Two vectors span at most a plane: no lemma, the second time
 - **Where it bit:** Phase 45d item 24, `Pencil/Grade/TwoPencil.lean` (`exists_extensor_two_pencils`:
   `pt_u^⊥ ∩ pt_v^⊥` has dimension at least `2`). The first time was the ear insertion of 42m
@@ -3784,6 +3815,24 @@ limitations. Worth a once-over so future agents don't re-litigate.
   sites, so a named lemma saves no line; the sites keep it.
 
 ## Mirrored
+
+### [mirrored] `Set.Finite.ncard_eq_finsum_ncard_image` — a finite set counted by the fibres of a map
+- **Where it bit:** Phase 45d item 29, the identity in the proof of
+  `lem:deficiency-singleton-bound` (`Graph.partitionDef_eq_partitionDef_id_sub_finsum`,
+  `Molecular/Induction/SparseDeficiency.lean`): the vertices of a graph counted by the parts of
+  a labeling, `|V(G)| = ∑ |{w ∈ V(G) | f w = c}|` over the labels `c` that `f` takes on `V(G)`.
+- **Friction:** mathlib has the count for a `Finset` (`Finset.card_eq_sum_card_image`) and for a
+  partition given as a set of sets (`Setoid.IsPartition.ncard_eq_finsum`), and not for
+  `Set.ncard` and the fibres of a map (`lean_loogle`, `Set.ncard _ = finsum _`: that lemma,
+  `Set.Finite.ncard_biUnion` and `Set.ncard_iUnion_of_finite`).
+- **Resolution:** mirrored `Set.Finite.ncard_eq_finsum_ncard_image {s : Set α} (hs : s.Finite)
+  (f : α → ι) : s.ncard = ∑ᶠ i ∈ f '' s, {a ∈ s | f a = i}.ncard`, which is
+  `Set.Finite.ncard_biUnion` at the fibres. One call site. Its companion for the edges,
+  `Graph.ncard_crossingEdges_eq_add_finsum`, is about the project's `crossingEdges` and is in
+  `Molecular/Deficiency.lean`.
+- **Status:** mirrored.
+- **Mirror file:** `Mathlib/Data/Set/Card/Arithmetic.lean`, below `Set.ncard_iUnion_of_fintype`;
+  upstream it goes below `Set.Finite.ncard_biUnion`.
 
 ### [mirrored] `Graph.RecordsLinks` — an endpoint selector that records the links of a multigraph (was `PanelHingeFramework.RecordsLinks`)
 - **Where it bit:** Phase 41b, item 10a: `BodyHingeFramework.IsGenericHingePoints`
