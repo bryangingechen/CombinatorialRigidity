@@ -39,7 +39,8 @@ two hyperplanes is an extensor of their intersection
 subsection takes $d = 3$ and proves the agreement of meet and join
 (\cref{lem:case-III-claim612-line-in-panel-union}). It ends with the
 converse fact that a nonzero $j$-extensor determines the subspace
-spanned by its vectors (\cref{lem:decomposable-extensor-span-unique}). The remark at the start
+spanned by its vectors
+(\cref{lem:decomposable-extensor-span-unique}). The remark at the start
 of the second subsection (\cref{rem:meet-kt-steps}) says which of these
 results the formal proof of KT Theorem~5.5 does not use, and what it
 uses instead.
@@ -572,9 +573,8 @@ reordering.
 
 Conversely, a nonzero $j$-extensor determines the subspace spanned by
 its vectors. This is the proposition of Barnabei, Brini and Rota recalled
-after \cref{def:join}, here for every $d$ and $j$. The lemma below proves
-it; the case $j = 2$, where the vectors span a plane, is the one used
-in this subsection.
+after \cref{def:join}, here for every $d$ and $j$. For $j = 2$ the
+subspace is the plane spanned by the two vectors.
 
 \begin{lemma}[Equal nonzero extensors span the same subspace]
   \label{lem:decomposable-extensor-span-unique}
@@ -598,6 +598,5 @@ in this subsection.
   $x \vee p_1 \vee \cdots \vee p_j = 0$ exactly when
   $x \in \operatorname{span}\{p_1, \dots, p_j\}$ (the remark after
   \cref{def:extensor}). The same holds for $p_1', \dots, p_j'$. So the
-  two spans have the same elements. The Lean pins the case $j = 2$ as
-  well.
+  two spans have the same elements.
 \end{proof}

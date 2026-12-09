@@ -11,9 +11,9 @@ from the pattern alone. The two reads of each of the two are merged and acted on
 **Item 21, the PI's short stop, is finished (2026-12-08)**: every question is answered, each in
 the PI's words in `notes/pencil-read/item21-for-the-pi.md`. The answers change both written
 chapters, one earlier chapter and some Lean (items 22 to 29); item 27, the earlier chapter's
-node, is written. **The next
-step is items 26 and 28** (*Hand-off*), the second versions of the two written chapters (items 26
-and 28), which the PI reads (item 30) before the three long chapters are written. Plan and the
+node, is written. **The next step is item 28, then item 26** (*Hand-off*), the second versions
+of the two written chapters, which the PI reads (item 30) before the three long chapters are
+written. Plan and the
 PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -22,7 +22,9 @@ PI's words: `notes/Phase45-design.md` §1, §9.
 for `j` vectors, pinned on `span_range_eq_of_extensor_eq_grade` and `span_range_eq_of_extensor_eq`,
 the chapter's three mentions and the Lean docstrings follow, and "its argument applies" is out of
 the realizations chapter's two caveats (the other six citations had none). The next concrete step
-is items 26 and 28**, the second versions of the two written chapters (*Hand-off*). The PI's short
+is item 28, then item 26**, the second versions of the two written chapters (*Hand-off*): the
+reduction chapter first, so that the realizations chapter's builder reads the exemplar with the
+stop's changes in it (the coordinator's order, 2026-12-08). The PI's short
 stop (item 21) is finished: its questions, with every answer in the PI's words, are in
 `notes/pencil-read/item21-for-the-pi.md`. Apart from item 27, nothing the PI decided is written into a chapter or
 the Lean yet: the text and the Lean are as item 11 left them (2026-12-03), and the answers are
@@ -197,7 +199,11 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `normal_mem_plane_of_mem_closedNbhd`, and at `d = 3` the lemma of item 22); the polarity
   lemma proved by the hinge as a subspace; the remark's second paragraph reworded, `p_v ≠ 0`,
   the rows clause to its note, the TeX comments on a workbook removed; the three moves; the
-  symbols. With it the one use of the term in `pencil-reduction.tex`.
+  symbols. The one use of the term in `pencil-reduction.tex` goes with item 28, which lands
+  first. *The coordinator's reading (2026-12-08), not the PI's words*: the second version also
+  follows the pattern as the stop changed it (*Current state*: a closing after its proof, sizes
+  in symbols, the glosses, "Let `d ≥ 3`", the titles), as the PI reads the chapter whole at
+  item 30.
 - [x] **27. `lem:decomposable-extensor-span-unique` restated for `j` vectors** (6.8;
   `meet.tex`), both Lean names pinned, and "its argument applies" out of the pencil chapters'
   eight citations. Text and a pin; one commit.
@@ -214,7 +220,8 @@ One commit each unless the item says otherwise. Sections are named by their labe
   sentences beyond principle A's line reworded. With it `blueprint/AUTHORING.md`: the
   closing's place, a note's reason, sizes in symbols where a sentence is matched against an
   item, and "in every dimension" in a title, in the principles that hold the rounds' rules.
-  The PI reads it at item 30.
+  With it too the chapter's one use of "pencil realization with points" (6.1), as this item
+  lands before item 26. The PI reads it at item 30.
 - [ ] **29. The singleton bound, a trial** (the PI, 2026-12-08;
   `lem:deficiency-singleton-bound`, `Induction/SparseDeficiency.lean`; S26 of design doc §6).
   The text proves the identity `def(P) = s(V(G)) − Σ s(Y)` over the parts; the Lean's two
@@ -373,8 +380,9 @@ scheduled:
 ## Hand-off / next phase
 
 **Item 27 is done** (`lem:decomposable-extensor-span-unique` restated for `j` vectors, both
-Lean names pinned). **The next step is items 26 and 28**, the second versions of the
-two written chapters, which the long chapters copy; whether item 26 is one commit or one to a
+Lean names pinned). **The next step is item 28, then item 26**, the second versions of the
+two written chapters, which the long chapters copy (the order and its reason: *Current
+state*); whether item 26 is one commit or one to a
 group of its six parts is not assessed, and its builder says. **Then two things at once**: the
 PI reads the second versions (item 30), and the Lean items run, one build at a time: 23, 22,
 25, 24, 29. A trial's builder is given its test in the PI's words, from

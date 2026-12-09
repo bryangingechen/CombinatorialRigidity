@@ -403,6 +403,14 @@ A merge slice's prompt now asks that the pinned names be compared before and aft
 (6) The coordinator's briefs gave both cold readers one scratch folder, and one deleted a script
 of the same name as the other's; no report was affected. A reader gets a folder of its own.
 
+**RESTRUCTURE (Phase 45d) row, 2026-12-08.** (1) Item 27 (`7cc21948`, Sonnet, every gate green):
+the restated node's lead-in said the case `j = 2` "is the one used in this subsection", where no
+node of `meet.tex` uses the lemma, and its proof ended "The Lean pins the case `j = 2` as well"
+(principle D: the pin already links). The full-diff read and a grep of the label's `\uses`
+caught both. The return said ROADMAP's §45 was left unedited, with "none yet written" standing
+in it. The coordinator's follow-up, the next commit, fixed the three. A sentence a builder adds
+to account for a second pin is a claim about the tree, and is checked as one.
+
 ## Findings
 
 (Distill recurring lessons here — one entry per lesson, rows cite it.
