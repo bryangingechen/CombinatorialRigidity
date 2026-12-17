@@ -10,11 +10,11 @@ hold the rule of each round. **The realizations chapter, `pencil-realizations.te
 rewrote both chapters and some Lean (items 22 to 29, all landed; the PI's words in
 `notes/pencil-read/item21-for-the-pi.md`). The PI has begun the read (item 30) and found the two
 openings hard to follow; a rule for openings is on trial (item 32), and the reduction chapter's
-opening is rewritten by it as the sample. **On 2026-12-17 the PI read the sample's opening (its
-lines 1 to 43) and settled three points** (*Decisions*). **Open with the PI: the paragraphs
-that took the opening's sentences (32 (c)), then the rest of the reduction chapter; and two
-splits of item 33 (*Blockers*). The next concrete step for an agent is item 20 if the PI has
-said yes, else 32 (d) after the PI's word on those paragraphs.** Plan and the PI's words:
+opening is rewritten by it as the sample. **On 2026-12-17 the PI passed the sample's opening (its
+lines 1 to 43)**, approved item 33's two splits and released item 20 (*Decisions*). **Open with
+the PI: the paragraphs that took the opening's sentences (32 (c)), then the rest of the
+reduction chapter. The next concrete step for an agent is item 34, the splits, then item 20,
+while the PI reads**; 32 (d) follows the PI's word on those paragraphs. Plan and the PI's words:
 `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -228,23 +228,27 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `pencil-reduction.tex` rewritten by it, as the sample; one text commit; **landed
   2026-12-08**: its first subsection is at source line 44, where it was at 101, and
   `notes/pencil-read/reduction.md`, *The opening by principle F*, has where each sentence went.
-  (c) A stop: the PI reads the sample. The opening, lines 1 to 43, read 2026-12-17 (the PI's
+  (c) A stop: the PI reads the sample. The opening, lines 1 to 43, passed 2026-12-17 (the PI's
   words: `item30-the-pi-read.md`), and the sentence left outside it on the text cut; open: the
   paragraphs that took its sentences. (d) The opening of `pencil-realizations.tex`, by what
   the PI then says; the three long chapters (items 6, 7, 9) copy the sample.
 - [x] **31. The audit of the realizations chapter's second version, and its wording fixes**
-  (the coordinator's, 2026-12-08; `notes/pencil-read/realizations-lean-audit-2.md`). The pinned
-  statements say what their pins state. Fixes 1 to 3, 6, 7, 8, 10, 11 and 12 landed 2026-12-08,
-  one text commit (the sentences and the builder's calls are that file's last section); fixes
-  4 and 5 landed with item 22; fix 9, the audit's wording by the PI's choice, 2026-12-17.
+  (`notes/pencil-read/realizations-lean-audit-2.md`): the pinned statements are faithful; nine
+  fixes landed 2026-12-08, fixes 4 and 5 with item 22, fix 9 (the PI's choice) 2026-12-17.
 - [x] **33. The nodes of `pencil-realizations.tex` with four or more pins** (the PI,
-  2026-12-17: "Let's fix all of them."; *Decisions*; principle D). **Landed 2026-12-17, one Lean
-  commit** (docstrings only): helpers unpinned, each kept name's role in its node's note.
-  `lem:pencil-d-mutual-incidence` 4 to 3, `lem:pencil-d-point-configuration` 4 to 3,
-  `def:pencil-d-nondegenerate` 4 to 3, `lem:pencil-d-nondegenerate-three` 5 to 3. Left as they
-  are, four or more names stating parts of the statement: `lem:pencil-d-two-pencil-extension` 8
-  and `def:pencil-nondegenerate` 6, each with a split proposed (*Blockers*). The calls:
-  `notes/pencil-read/realizations.md`, *The pins (item 33, 2026-12-17)*.
+  2026-12-17: "Let's fix all of them."; principle D). **Landed 2026-12-17, one Lean commit**
+  (docstrings only): four nodes to three pins; the two left, with four or more names stating
+  parts of the statement, are item 34. The calls: `notes/pencil-read/realizations.md`, *The
+  pins (item 33, 2026-12-17)*.
+- [ ] **34. The two splits of item 33** (the PI, 2026-12-17: "The suggested splits look
+  reasonable."). One Lean commit (docstrings only), with the full build; pins, labels and
+  citations as `realizations.md`, *The pins*, proposes them. (a) `lem:pencil-d-two-pencil-extension`
+  keeps `C_B` and parts (1) and (3), renumbered (1) and (2); a new
+  `lem:pencil-d-two-pencil-hinges` after it takes part (2) with its clause at `d = 3`. (b) A new
+  `def:pencil-closed-nbhd` for `N[v]` and `N_{≥3}[v]`, in `pencil-realizations.tex` before its
+  first use, not in the overview's preliminaries, which pin no definition (the coordinator's
+  call; item 10 cites it from there); the ten `\uses` re-aimed; `def:pencil-nondegenerate`
+  keeps two names. The FRICTION entry on the closed neighbourhood closes with it.
 - [ ] **6. Lifting pictures** (`pencil-lifting.tex`; section 4 and section 8's embedding), in
   several commits (*Architectural choices*). With
   it the four pairs of MERGE's list (a), and the mark on `lem:pencil-d-lift-realization` if that
@@ -349,7 +353,8 @@ One commit each unless the item says otherwise. Sections are named by their labe
   chapter: 52 uses of "asks", eight of them "asks nothing", and the verbs beside it
   (`notes/FRICTION.md`, the open `[blueprint]` entry, has the counts and the grep). One commit,
   each sentence re-derived from its mathematics and not replaced by pattern, after the PI has
-  read the pattern. Items 5 to 9 apply the rule to the prose they carry, and item 11's cold reads
+  read the pattern. **Released by the PI on 2026-12-17**, to run while the PI reads, after
+  item 34. Items 5 to 9 apply the rule to the prose they carry, and item 11's cold reads
   check it. The chapters outside Phase 45 are that entry's, at the PI's word.
 - [ ] **13. The close of 45d and of Phase 45**, the last stop. Condition: the three old files
   gone; every row of the table placed by its fate or reported; lists (a) to (f) of MERGE's
@@ -367,26 +372,21 @@ scheduled:
 - **`S` for motions** (the PI, 2026-12-08, at 6.7): "S standing for motions might be confusing
   someday given that we also care about spaces of stresses in this area, but we can dea with
   that later." Not scheduled; item 13 puts it at the close.
-- **Two splits, for the PI's word (item 33)**: `lem:pencil-d-two-pencil-extension` as (a) `C_B`
-  with parts (1) and (3) and (b) a new `lem:pencil-d-two-pencil-hinges`, part (2); and a new
-  `def:pencil-closed-nbhd` for `N[v]` and `N_{≥3}[v]`, ten `\uses` re-aimed from
-  `def:pencil-nondegenerate` (the open `[blueprint]` FRICTION entry). Pins, labels and citations:
-  `notes/pencil-read/realizations.md`, *The pins*.
 
 ## Hand-off / next phase
 
 **Item 32 (b) is done (2026-12-08)**: the opening of `pencil-reduction.tex` is rewritten by
 `blueprint/AUTHORING.md` principle F, *The opening, and where the rest goes*, as the sample;
 `notes/pencil-read/reduction.md`, *The opening by principle F*, says where each sentence of the
-old opening went, and lists the builder's calls. **The PI read the opening on 2026-12-17**;
-open with the PI: the paragraphs that took its sentences (32 (c)), about 70 lines of
-"The induction", base case (1) and step (3); then the rest of that chapter, lines 44 to the
-end, of which about 290 changed since the sign-off. Item 33, the pins, landed 2026-12-17; its
-two splits wait on the PI (*Blockers*). **The next concrete step for an agent is item 20 if the
-PI has said yes** (the coordinator read the PI's "OK" of 2026-12-17 as one, and asked), **else
-32 (d)**, the opening of `pencil-realizations.tex` by what the PI says of those paragraphs; then
-the rest of the read (item 30), then item 6, in several commits. The audit of item 26's chapter:
-`notes/pencil-read/realizations-lean-audit-2.md`.
+old opening went, and lists the builder's calls. **The PI passed the opening on 2026-12-17**; open
+with the PI: the paragraphs that took its sentences (32 (c)), about 70 lines of "The induction",
+base case (1) and step (3); then the rest of that chapter, lines 44 to the end, of which about 290
+changed since the sign-off. Item 33, the pins, landed 2026-12-17; its two splits, which the PI
+approved, are item 34. **The next concrete step for an agent is item 34**, one Lean commit, **then
+item 20**, one text commit; both while the PI reads (the PI: "Let's also run item 20 while I read
+as well."). Then 32 (d), the opening of `pencil-realizations.tex` by what the PI says of those
+paragraphs; then the rest of the read (item 30), then item 6, in several commits. The audit of
+item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, `blueprint/AUTHORING.md`
 principles A to F, what item 21's stop has changed in the pattern (*Current state*), and what
@@ -495,5 +495,5 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   put: `notes/pencil-read/item30-the-pi-read.md`, *The sample, and the points left open*). The
   sentence of "The induction" on the order of the table is cut; item 29 stands as landed; fix 9
   is the audit's wording. Told principle D's answer for the four pins, and that five more nodes
-  of the chapter have four to eight, the PI: "Let's fix all of them." (item 33). The
-  coordinator's two readings (the opening passed, item 20 released) are put to the PI.
+  of the chapter have four to eight, the PI: "Let's fix all of them." (item 33). Then the PI
+  passed the opening, approved item 33's two splits (item 34) and released item 20.

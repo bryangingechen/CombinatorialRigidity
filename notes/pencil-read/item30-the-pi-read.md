@@ -118,3 +118,20 @@ realizations chapter after 32 (d). The two readings were put again.
 So the six nodes are work log item 33. The rest of the reduction chapter is lines 44 to the end,
 about 290 of whose lines changed since the sign-off, in every subsection; the coordinator gave the
 ranges by subsection. The two readings are still open.
+
+Item 33 landed (four nodes to three pins), and the coordinator put its two splits
+(`realizations.md`, *The pins*), recommending the overview's preliminaries for the new definition
+of the closed neighbourhoods, and the two readings again.
+
+**PI, 2026-12-17:**
+
+> The suggested splits look reasonable.
+>
+> The opening is a pass.
+> Let's also run item 20 while I read as well.
+
+So the splits are work log item 34, and item 20 runs after it, both while the PI reads; 32 (c)
+is open for the paragraphs that took the opening's sentences. The coordinator withdrew its
+recommendation of the preliminaries, which the PI did not address: the overview pins only its
+main theorem and one lemma, so the new definition is a node of the realizations chapter, before
+its first use, and item 10 cites it from the preliminaries.
