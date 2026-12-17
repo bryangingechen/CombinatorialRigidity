@@ -1,8 +1,8 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1 to 5, 8, 14 to 19, 21 to 29, 31, 33 and 34 of 34 closed (the PI reopened 19
-as item 22). **The first stop is passed: on 2026-12-02 the PI signed off the reduction chapter,
+(PENCIL-READ). Items 1 to 5, 8, 14 to 29, 31, 33 and 34 of 34 closed (the PI reopened 19 as
+item 22). **The first stop is passed: on 2026-12-02 the PI signed off the reduction chapter,
 `pencil-reduction.tex`, as the exemplar**, after six rounds of comments (*Decisions*). The pattern
 for the other four chapters is that file with `blueprint/AUTHORING.md` principles A to F, which
 hold the rule of each round. **The realizations chapter, `pencil-realizations.tex`, landed
@@ -12,9 +12,9 @@ rewrote both chapters and some Lean (items 22 to 29, all landed; the PI's words 
 openings hard to follow; a rule for openings is on trial (item 32), and the reduction chapter's
 opening is rewritten by it as the sample. **On 2026-12-17 the PI passed the sample's opening (its
 lines 1 to 43)**, approved item 33's two splits, which item 34 made that day, and released item
-20 (*Decisions*). **Open with the PI: the paragraphs that took the opening's sentences (32 (c)),
-then the rest of the reduction chapter. The next concrete step for an agent is item 20, while the
-PI reads**; 32 (d) follows the PI's word on those paragraphs. Plan and the PI's words:
+20, which landed that day too (*Decisions*). **Open with the PI: the paragraphs that took the
+opening's sentences (32 (c)), then the rest of the reduction chapter. The next concrete step for
+an agent is 32 (d), after the PI's word on those paragraphs.** Plan and the PI's words:
 `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -36,10 +36,11 @@ sentences of conventions, and every other term is recalled where the chapter fir
 paragraphs that took the opening's sentences (32 (c)); 32 (d) waits on that word** (*Hand-off*).
 **Items 33 and 34 landed (2026-12-17)**: no node of the realizations chapter has more than three
 pins; the two-pencil lemma is two nodes, and `N[v]` and `N_{≥3}[v]` have their own definition,
-`def:pencil-closed-nbhd`. The next step for an agent is item 20, then 32 (d) after the PI's word.
-Every answer of the stop (item 21) is in the PI's words in
-`notes/pencil-read/item21-for-the-pi.md`. The chapters' text, the three long chapters among it,
-waits for the PI's word on the sample and then for the rest of the read.
+`def:pencil-closed-nbhd`. **Item 20 landed (2026-12-17)**: no sentence of the overview has an
+object that asks, needs or keeps (`notes/pencil-read/item20-objects.md`). The next step for an
+agent is 32 (d), after the PI's word on 32 (c). Every answer of the stop (item 21) is in the
+PI's words in `notes/pencil-read/item21-for-the-pi.md`. The chapters' text, the three long
+chapters among it, waits for the PI's word on the sample and then for the rest of the read.
 
 **What the stop has changed in the pattern**, for every chapter's builder, beside the exemplar
 (which shows those that apply to it, since item 28; the realizations chapter shows the one
@@ -97,6 +98,7 @@ the overview (its entry has where the cut sentences are).
   opening by principle F*). With
   it: one sentence of `pencil-theorem.tex`, the order of the three cases on at least three
   bodies in the reduction's proof; and the four rules of `blueprint/AUTHORING.md` as worded.
+- of `pencil-theorem.tex`, item 20's 105 rewritten places: `notes/pencil-read/item20-objects.md`.
 
 RESTRUCTURE replaces `pencil.tex`, `main-component.tex` and `pencil-d.tex` by five chapters in
 the order of the sections of `pencil-theorem.tex`, each result told once. The inputs are slice
@@ -237,13 +239,10 @@ One commit each unless the item says otherwise. Sections are named by their labe
   (docstrings only): four nodes to three pins, the other two split by item 34. The calls:
   `notes/pencil-read/realizations.md`, *The pins (item 33, 2026-12-17)*.
 - [x] **34. The two splits of item 33** (the PI, 2026-12-17: "The suggested splits look
-  reasonable."). **Landed 2026-12-17, one Lean commit** (docstrings only), as `realizations.md`,
-  *The pins*, proposed them: (a) `lem:pencil-d-two-pencil-extension` keeps `C_B` and parts (1)
-  and (3), now (1) and (2), and the new `lem:pencil-d-two-pencil-hinges` after it takes part (2)
-  with its clause at `d = 3`; (b) the new `def:pencil-closed-nbhd`, before
-  `lem:pencil-d-mutual-incidence` and not in the overview's preliminaries (the coordinator's
-  call; item 10 cites it from there), takes `N[v]`, `N_{≥3}[v]` and the ten `\uses`. The
-  FRICTION entry is closed. The calls: `realizations.md`, *The splits (item 34, 2026-12-17)*.
+  reasonable."). **Landed 2026-12-17, one Lean commit** (docstrings only): the new
+  `lem:pencil-d-two-pencil-hinges` takes part (2) of `lem:pencil-d-two-pencil-extension`, and the
+  new `def:pencil-closed-nbhd` (`N[v]`, `N_{≥3}[v]`, ten `\uses`) stands before
+  `lem:pencil-d-mutual-incidence`. The calls: `realizations.md`, *The splits (item 34)*.
 - [ ] **6. Lifting pictures** (`pencil-lifting.tex`; section 4 and section 8's embedding), in
   several commits (*Architectural choices*). With
   it the four pairs of MERGE's list (a), and the mark on `lem:pencil-d-lift-realization` if that
@@ -341,16 +340,14 @@ One commit each unless the item says otherwise. Sections are named by their labe
   item's label; no `lint.sh` check. The PI passed the layout on 2026-12-08 (item 21).
 - [x] **19. A lemma for the incidence at a link**: tried and not adopted on 2026-12-03 (the
   witness and its counts: `c7278607`'s message). **Adopted by the PI on 2026-12-08: item 22.**
-- [ ] **20. Objects that act, in the rest of `pencil-theorem.tex`** (the PI's sixth round,
-  2026-12-02; the scope is the coordinator's). The rule: `blueprint/AUTHORING.md`
-  principle A, *Objects do not act*, whose line the PI confirmed on 2026-12-08 (item 21). The
-  pattern: the exemplar and "The reduction". Left in the
-  chapter: 52 uses of "asks", eight of them "asks nothing", and the verbs beside it
-  (`notes/FRICTION.md`, the open `[blueprint]` entry, has the counts and the grep). One commit,
-  each sentence re-derived from its mathematics and not replaced by pattern, after the PI has
-  read the pattern. **Released by the PI on 2026-12-17**, to run while the PI reads, after
-  item 34. Items 5 to 9 apply the rule to the prose they carry, and item 11's cold reads
-  check it. The chapters outside Phase 45 are that entry's, at the PI's word.
+- [x] **20. Objects that act, in the rest of `pencil-theorem.tex`** (the PI's sixth round,
+  2026-12-02; released 2026-12-17). **Landed 2026-12-17, one text commit**, each sentence
+  re-derived by principle A, *Objects do not act*, at 105 places: "ask", "asks", "asked" 53 to 1
+  (the author's), "ask(s) nothing" 8 to 0, "keep(s)" 35 to 4, "need(s)" 11 to 4, those left with
+  a person as the subject or in a table. Eight places changed in content, one false as worded
+  (the homothety of the contraction). Every place, before and after, and the calls:
+  `notes/pencil-read/item20-objects.md`. Items 6, 7 and 9 apply the rule to the prose they
+  carry, and item 11's reads check it; the chapters outside Phase 45 are the FRICTION entry's.
 - [ ] **13. The close of 45d and of Phase 45**, the last stop. Condition: the three old files
   gone; every row of the table placed by its fate or reported; lists (a) to (f) of MERGE's
   hand-off discharged; the gates green on a full build; the 21 main results of
@@ -377,11 +374,12 @@ old opening went, and lists the builder's calls. **The PI passed the opening on 
 with the PI: the paragraphs that took its sentences (32 (c)), about 70 lines of "The induction",
 base case (1) and step (3); then the rest of that chapter, lines 44 to the end, of which about 290
 changed since the sign-off. Items 33 and 34, the pins and the two splits that the PI approved,
-landed 2026-12-17. **The next concrete step for an agent is item 20**, one text commit, while the
-PI reads (the PI: "Let's also run item 20 while I read as well."). Then 32 (d), the opening of
-`pencil-realizations.tex` by what the PI says of those paragraphs; then the rest of the read (item
-30), then item 6, in several commits. The audit of item 26's chapter:
-`notes/pencil-read/realizations-lean-audit-2.md`.
+landed 2026-12-17, and so did item 20, one text commit while the PI reads (the PI: "Let's also
+run item 20 while I read as well."); its 105 places wait for the PI's read
+(`notes/pencil-read/item20-objects.md`). **The next concrete step for an agent is 32 (d), after
+the PI's word on those paragraphs**: the opening of `pencil-realizations.tex` by what the PI says
+of them, one text commit; then the rest of the read (item 30), then item 6, in several commits.
+The audit of item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, `blueprint/AUTHORING.md`
 principles A to F, what item 21's stop has changed in the pattern (*Current state*), and what

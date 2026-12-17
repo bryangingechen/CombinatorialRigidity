@@ -236,7 +236,8 @@ to be re-derived by re-reading entries later.
   The PI: "phrasing which makes inanimate mathematical objects or ideas seem like they're taking
   actions", "presumably this occurs in lots of other places in the blueprint".
 - **Friction:** it does. The marker is "asks" for a requirement: 171 uses in the chapters against
-  17 of "requires". After the two passages below, 162 are left: `pencil-theorem.tex` 52,
+  17 of "requires". After the two passages below, 162 are left: `pencil-theorem.tex` 52 (0 since
+  Phase 45d item 20),
   `algebraic-induction/panel-layer.tex` 27, `pencil-d.tex` 24, `pencil.tex` 12,
   `main-component.tex` 8, `generic-lift.tex` 6, and 33 over fifteen other chapters. About 27 of
   the 162 have a person as the subject ("we ask", "Katoh and Tanigawa ask") and stay. The same
@@ -249,12 +250,22 @@ to be re-derived by re-reading entries later.
   and the prose rounds wrote short active verbs in their place.
 - **Done:** the rule, `blueprint/AUTHORING.md` principle A, *Objects do not act*, with a row of
   the dictionary; `pencil-reduction.tex` whole (twenty passages) and "The reduction" of
-  `pencil-theorem.tex`, with the sentence on loops in its preliminaries.
+  `pencil-theorem.tex`, with the sentence on loops in its preliminaries. **The rest of
+  `pencil-theorem.tex`: Phase 45d item 20 (2026-12-17)**, at 105 places, each re-derived; its 52
+  uses of "asks" with an object as the subject are all rewritten (one "asked", the author's, is
+  left), "keeps" 35 to 4 and "needs" 11 to 4, those left with a person as the subject or in a
+  table (`notes/pencil-read/item20-objects.md`). `pencil.tex`, `pencil-realizations.tex` and
+  `pencil-reduction.tex` have no "asks" now. Item 20 swept principle A's list and its two tells
+  ("the proof reaches", "the step assumes"); a step that places, moves, finds or settles, which
+  the list does not name, was left for the PI's read (that file, *What was left*), and a later
+  sweep can take the same line.
 - **Proposed fix:** a sweep, one chapter to a commit, each sentence re-derived and not replaced by
   pattern ("condition (ii) asks nothing at $x_i$" is "is vacuous at", "holds at" or "does not
-  apply at", by the mathematics). The chapters that Phase 45d rebuilds take it in their slices
-  (its items 5 to 9), `pencil-theorem.tex` is its item 20, and the other chapters wait for the
-  PI's word on when. To list candidates:
+  apply at", by the mathematics). Of Phase 45's chapters, `pencil-d.tex` (16, four of them in
+  comments and one "we ask") and `main-component.tex` (8) are left, and Phase 45d's items 6, 7
+  and 9 take them with the prose they move. So the entry does not yet cover only the chapters
+  outside Phase 45, and it stays open: no greppable artifact resolves it, and the chapters
+  outside Phase 45 wait for the PI's word on when. To list candidates:
   `grep -rnE '\basks?\b|\basked\b|\bgets?\b|\bkeeps?\b|\bwaits?\b|\bneeds\b|\bsuppl(y|ies|ied)\b' blueprint/src/chapter`.
   No gate: the list has plain uses (a map takes, we keep the notation, "need not"), and the PI
   declined prose gates without evidence (the entry below the next).
