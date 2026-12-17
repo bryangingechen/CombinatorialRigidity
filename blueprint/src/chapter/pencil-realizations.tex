@@ -376,8 +376,7 @@ subspace of the other.
   \label{lem:pencil-d-mutual-incidence}
   \lean{CombinatorialRigidity.Molecular.HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd,
         CombinatorialRigidity.Molecular.dotProduct_point_eq_zero_of_isLink,
-        CombinatorialRigidity.Molecular.dotProduct_point_eq_zero_of_mem_closedNbhd,
-        CombinatorialRigidity.Molecular.dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint}
+        CombinatorialRigidity.Molecular.dotProduct_point_eq_zero_of_mem_closedNbhd}
   \leanok
   \uses{def:pencil-d-realization, def:pencil-panel-realization,
         def:pencil-nondegenerate}
@@ -415,6 +414,12 @@ subspace of the other.
 At $d = 3$, as also $p_v \cdot n_v = 0$, the panels of the bodies of
 $N[v]$ all pass through the point $p_v$, and the panel $\pi_v$ contains
 the points of the bodies of $N[v]$.
+
+\begin{fmlnote}
+  The three pins are, in order, the statement in dimension $d$, the
+  incidence $p_v \cdot n_u = 0$ at an edge $uv$, and the incidence
+  $p_v \cdot n_w = 0$ for every $w \in N[v]$, the last two at $d = 3$.
+\end{fmlnote}
 
 The subsection closes with a remark on the definition in dimension
 $d$, which compares its condition with stronger and weaker ones. Under
@@ -716,10 +721,9 @@ of a lifted picture is defined as the rank of that framework
 
 \begin{lemma}[Realizations with independent adjacent normals]
   \label{lem:pencil-d-point-configuration}
-  \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.toPatchedBodyHinge,
-        CombinatorialRigidity.Molecular.PanelHingeFramework.span_rigidityRows_toPatchedBodyHinge,
-        CombinatorialRigidity.Molecular.PanelHingeFramework.hasPencilPlaneRealization_toPatchedBodyHinge,
-        CombinatorialRigidity.Molecular.HasPencilPlaneRealization.supportExtensor_eq_smul_panelSupportExtensor}
+  \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.hasPencilPlaneRealization_toPatchedBodyHinge,
+        CombinatorialRigidity.Molecular.HasPencilPlaneRealization.supportExtensor_eq_smul_panelSupportExtensor,
+        CombinatorialRigidity.Molecular.PanelHingeFramework.span_rigidityRows_toPatchedBodyHinge}
   \leanok
   \uses{def:pencil-d-realization, def:panel-support-extensor,
         def:panel-hinge-framework, def:rigidity-matrix, def:pencil-nondegenerate}
@@ -776,7 +780,9 @@ of a lifted picture is defined as the rank of that framework
   basis vectors of $K^{d+1}$. No row of the rigidity matrix depends on
   the hinge at such a label, so the rows of the two rigidity matrices
   span the same space (\cref{def:rigidity-matrix}), and the two
-  frameworks have the same rank.
+  frameworks have the same rank. The three pins are, in order,
+  part~(1) for the second framework, part~(2), and the equality of the
+  spaces spanned by the rows of the two rigidity matrices.
 \end{fmlnote}
 
 A nonzero scalar on the extensor of a hinge does not change the rank,
@@ -984,8 +990,7 @@ which they hold (\cref{lem:pencil-d-cut-reposition}).
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{def:extensor, lem:decomposable-extensor-span-unique,
-        lem:pencil-d-mutual-incidence}
+  \uses{def:extensor, lem:decomposable-extensor-span-unique}
   As the dot product of $K^{d+1}$ is nondegenerate, $B^{\perp}$ has
   dimension $d - 1$ and $(B^{\perp})^{\perp} = B$. The extensor of
   linearly independent vectors is nonzero (\cref{def:extensor}). The
@@ -1243,7 +1248,6 @@ subspaces $m_w^{\perp}$ meet in dimension $4 - |T|$.
   \label{def:pencil-d-nondegenerate}
   \lean{CombinatorialRigidity.Molecular.PencilNondegConditions,
         CombinatorialRigidity.Molecular.IsNondegPencilPlaneRealization,
-        CombinatorialRigidity.Molecular.GradedPencilNondegFeasible,
         CombinatorialRigidity.Molecular.HasGradedNondegPencilRealization}
   \leanok
   \uses{def:pencil-d-realization, def:pencil-nondegenerate,
@@ -1269,6 +1273,12 @@ subspaces $m_w^{\perp}$ meet in dimension $4 - |T|$.
   in dimension $d$, of rank $D(|V(G)| - 1) - \operatorname{def}_d(G)$
   (\cref{def:pencil-d-rank-hypothesis}).
 \end{definition}
+
+\begin{fmlnote}
+  The three pins are, in order, conditions (i) to (iii), stated on the
+  normals and the subspaces alone, a pencil realization that is
+  nondegenerate in dimension $d$, and one at the deficiency rank.
+\end{fmlnote}
 
 As at $d = 3$, a multigraph with a loop has no realization that is
 nondegenerate in dimension $d$, by condition (i). By
@@ -1314,9 +1324,7 @@ so it is the point of $v$ when the realization is given by its points
 
 \begin{lemma}[Nondegeneracy in dimension three]
   \label{lem:pencil-d-nondegenerate-three}
-  \lean{CombinatorialRigidity.Molecular.finrank_iInf_dotPerp_add_card_le_iff,
-        CombinatorialRigidity.Molecular.pencilNondegConditions_dotPerp_iff,
-        CombinatorialRigidity.Molecular.isNondegPencilPlaneRealization_two_iff,
+  \lean{CombinatorialRigidity.Molecular.isNondegPencilPlaneRealization_two_iff,
         CombinatorialRigidity.Molecular.gradedPencilNondegFeasible_two_iff,
         CombinatorialRigidity.Molecular.hasGradedNondegPencilRealization_two_iff}
   \leanok
@@ -1364,6 +1372,12 @@ so it is the point of $v$ when the realization is given by its points
   of a realization at the deficiency rank require the rank
   $6(|V(G)| - 1) - \operatorname{def}_3(G)$.
 \end{proof}
+
+\begin{fmlnote}
+  The first pin is the equivalence of the first statement, without the
+  ranks, which are equal by \cref{lem:screw-map-rows}. The second and
+  third pins are its two consequences, in this order.
+\end{fmlnote}
 
 At $d = 3$ this is how claim (c) of
 \cref{thm:pencil-realization-theorem} follows from the theorem in every

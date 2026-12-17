@@ -198,6 +198,10 @@ to be re-derived by re-reading entries later.
   `lem:pencil-d-mutual-incidence` in the first subsection among them, and the definition is in
   the sixth. The symbols `N[v]` and `N_{≥3}[v]` get their definition in the overview's
   preliminaries (item 10), which is where the node would stand.
+- **Since item 33 (2026-12-17):** measured with `scripts/blueprint-deps.py`, unpinning the two
+  neighbourhoods leaves ten nodes' `\uses{def:pencil-nondegenerate}` with no Lean basis, so the
+  definition keeps its six pins, and this fix is put to the PI as a split, with its labels and
+  the ten nodes (`notes/pencil-read/realizations.md`, *The pins (item 33, 2026-12-17)*).
 - **Status:** open.
 
 ### [resolved] [process] A text commit that restates a node cannot move a pin off it, as the docstring names the node

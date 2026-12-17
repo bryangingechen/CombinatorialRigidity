@@ -478,9 +478,9 @@ theorem exists_pencilPanelRealization_cycle
 /-! ## A nonzero hinge in a panel and through a point -/
 
 /-- **A nonzero hinge in a panel and through a point puts the point in the panel**
-(`lem:pencil-d-mutual-incidence`, the step of its proof at `d = 3`, where the flat of a body is the
-span of its point; also the necessity in part (2) of `lem:pencil-d-two-pencil-extension` at
-`d = 3`): if a nonzero `C : ScrewSpace K 2` lies in
+(the step at `d = 3` of the formal proof of `lem:pencil-d-mutual-incidence`, where the flat of a
+body is the span of its point; also the necessity in part (2) of
+`lem:pencil-d-two-pencil-extension` at `d = 3`): if a nonzero `C : ScrewSpace K 2` lies in
 the panel with normal `n` (`ExtensorInPanel`) and passes through `q` (`ExtensorThroughPoint`), then
 `q ⬝ᵥ n = 0`. The two predicates give families `p'`, with each `p' i ⬝ᵥ n = 0`, and `p''`, with `q`
 in its span, whose extensors are both `C`. As `C ≠ 0` they span the same subspace

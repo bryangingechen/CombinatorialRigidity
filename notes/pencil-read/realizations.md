@@ -476,3 +476,98 @@ distinct in both); no new missing edge; eleven more implied edges; seven more `\
 Lean basis, which are the new lemma's clause at `d = 3` (two), the citations of the new lemma
 where the Lean derives the incidence at `d = 3` another way (four) and the polarity proof's use
 of the span lemma (one).
+
+## The pins (item 33, 2026-12-17)
+
+The PI, 2026-12-17: "Let's fix all of them." The rule is `blueprint/AUTHORING.md` principle D: one
+name to a node ideally, two or three each with a one-clause role, and four or more a node that
+bundles results, to split or to trim by leaving helpers unpinned. Each node's statement and proof
+were read against the bodies and statements of its pins. **A helper**, here, is a name the reader
+need not open: a step of the Lean's route that the statement does not state, or the existence
+form of a defined predicate that the node does not define. **A name stays pinned when another
+node's `\uses` rests on it**, measured by unpinning it and running `scripts/blueprint-deps.py`
+(the builder's criterion; it decided two of the nodes below). No node is split, no statement or
+label changed, and each trimmed node's formalization note ends with its pins' roles, in the form
+the blueprint already uses ("The three pins are, in order, …"; `deficiency.tex`, `meet.tex`,
+`main-component.tex`). Pins per node, before and after: 8 and 8, 6 and 6, 5 and 3, 4 and 3, 4
+and 3, 4 and 3 (the chapter's 53 to 48).
+
+- **`lem:pencil-d-mutual-incidence`, 4 to 3.** Unpinned: the half-step
+  `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`. The text proves the clause at
+  `d = 3` from the statement in dimension `d`, through `lem:pencil-d-agrees-three`; only the
+  formal proof (`dotProduct_point_eq_zero_of_mem_closedNbhd`) takes the half-step. Kept: the
+  statement in dimension `d`, the incidence `p_v · n_u = 0` at an edge `uv`, and the form for
+  every `w ∈ N[v]`, the proof's last step, which other proofs cite. A new note, after the
+  paragraph that follows the proof, gives the roles. The half-step's docstring now calls it the
+  step at `d = 3` of the formal proof (check 9). **One `\uses` goes with it**: the proof of
+  `lem:pencil-d-two-pencil-extension` named this node only because its pin
+  `exists_extensor_two_pencils_iff` used the half-step while it was pinned here (item 22's
+  message); unpinned, the edge has no Lean basis, and that proof's prose does not cite the lemma.
+- **`lem:pencil-d-point-configuration`, 4 to 3.** Unpinned: `PanelHingeFramework.toPatchedBodyHinge`,
+  the second framework of the node's note, which is in the statement of part (1)'s pin, one link
+  away. Kept: part (1), part (2), and `span_rigidityRows_toPatchedBodyHinge`, the equal rows that
+  the note gives as the reason the second framework may stand for the first. Unpinned, the
+  statement's `\uses{def:rigidity-matrix}` lost its Lean basis (measured), and part (1)'s pin
+  would state a fact of another framework with nothing on the node to give its rank. The roles
+  are the note's last sentence; the pins are reordered to part (1), part (2), the rows.
+- **`def:pencil-d-nondegenerate`, 4 to 3.** Unpinned: `GradedPencilNondegFeasible`, "`G` has a
+  realization nondegenerate in dimension `d`", which the definition does not define (the
+  lemma at `d = 3` states it). Kept: the three conditions, on the normals and subspaces alone;
+  the nondegenerate realization; the one at the deficiency rank. A new note gives the roles; the
+  docstring is reworded (check 9).
+- **`lem:pencil-d-nondegenerate-three`, 5 to 3.** Unpinned: `finrank_iInf_dotPerp_add_card_le_iff`
+  and `pencilNondegConditions_dotPerp_iff`, the two steps of the proof's second paragraph (the
+  dimension of an intersection of orthogonals; the conditions without the realization), which no
+  sentence of the statement states. Kept: the equivalence and its two consequences. The equal
+  ranks of the first statement are `lem:screw-map-rows`'s, which the new note says. The second
+  step's docstring now says "a step of" (check 9). Five lift lemmas of `pencil-d.tex`
+  (`lem:pencil-d-lift-cut-edge`, `-ear`, `-no-rigid`, `-pendant`, `-pendant-triangle`) called
+  that step, so their `\uses` of the node is now reached only through another pinned node
+  ("transitive").
+- **`lem:pencil-d-two-pencil-extension`, 8: left as it is, for the PI.** Helpers:
+  `exists_extensor_eq_perpExtensor` (that `C_B` is the extensor of a basis of `B^⊥`, the bridge
+  from the definition to the text's description, which every part's proof uses) and
+  `exists_extensor_two_pencils` (the forward half of `exists_extensor_two_pencils_iff`, which the
+  formalized examples call). Six names stay, the definition of `C_B` (`perpExtensor`) and five
+  theorems, each a part of the statement: part (1) `perpExtensor_two_pencils`; part (2)'s first
+  claim `exists_eq_smul_perpExtensor`, its second `exists_extensor_two_pencils_iff_grade` and its
+  clause at `d = 3` `exists_extensor_two_pencils_iff`; part (3)
+  `linearIndependent_perpExtensor_pair`. **The proposal**: two nodes. (a)
+  `lem:pencil-d-two-pencil-extension` keeps `C_B` and parts (1) and (3), numbered (1) and (2):
+  what the reduction uses, as its six citations in `pencil-reduction.tex` (the base case, the cut
+  edge, the parallel edges, the loops) and the subsection's opener say. Pins `perpExtensor`,
+  `perpExtensor_two_pencils`, `linearIndependent_perpExtensor_pair`. (b) A new
+  `lem:pencil-d-two-pencil-hinges`, "Every hinge in two pencils", after (a) and using it: part (2)
+  with its clause at `d = 3`. Pins `exists_eq_smul_perpExtensor`,
+  `exists_extensor_two_pencils_iff_grade`, `exists_extensor_two_pencils_iff`. Re-aimed at (b): the
+  title of `rlem:pencil-theorem-cross-incidences` and the existence criterion in the paragraph in
+  dimension `d` of `pencil-theorem.tex`, and here the sentences that name part (2); the note
+  after the node goes with (b). The two helpers unpinned, the
+  docstrings of the theorems re-aimed (check 9).
+- **`def:pencil-nondegenerate`, 6: left as it is, for the PI.** Helpers: `Graph.PencilHub` (the
+  predicate "degree at least three", which the text does not name, and which `closedHubNbhd`
+  reaches) and `PencilNondegFeasible` ("`G` has a nondegenerate pencil realization", which the
+  definition does not define; the hypothesis of `lem:pencil-feasible-hub-conditions`). Four
+  names stay, each a part of the statement: `N[v]` (`Graph.closedNbhd`), `N_{≥3}[v]`
+  (`Graph.closedHubNbhd`), nondegenerate (`IsNondegPencilRealization`) and at the deficiency rank
+  (`HasNondegPencilRealization`). The statement defines the two symbols, and
+  `def:pencil-d-nondegenerate` takes them "as in" this node. Measured: with the two neighbourhoods
+  unpinned, ten nodes' `\uses{def:pencil-nondegenerate}` have no Lean basis
+  (`cor:pencil-deficiency-count`, `def:pencil-admissible-picture`, `def:pencil-d-nondegenerate`,
+  `def:pencil-lifted-hypotheses`, `lem:pencil-closed-nbhd-det`, `lem:pencil-d-good-ear`,
+  `lem:pencil-d-mutual-incidence`, `lem:pencil-d-point-configuration`,
+  `lem:pencil-lifting-space-dim-le`, `lem:pencil-rigid-good-ear`). **The proposal**, the fix of
+  the open `[blueprint]` entry of `notes/FRICTION.md` on the closed neighbourhood: a new
+  definition node `def:pencil-closed-nbhd`, "Closed neighbourhoods", for `N[v]` and `N_{≥3}[v]`,
+  pinned to `Graph.closedNbhd` and `Graph.closedHubNbhd`, where the symbols are defined (the
+  overview's preliminaries once item 10 moves them, or meanwhile the sentence of "Throughout"
+  here); the ten `\uses` re-aimed at it; this node keeps `IsNondegPencilRealization` and
+  `HasNondegPencilRealization`, the two helpers unpinned, their docstrings re-aimed. Of the
+  chapter's edges that point forward, it removes the three (`lem:pencil-d-mutual-incidence`,
+  `lem:pencil-d-point-configuration`, `lem:pencil-closed-nbhd-det`).
+
+`scripts/blueprint-deps.py`, against the parent: 1230 pins for 1235; nodes with four or more, 38
+for 42; no new missing edge (26 and 26), so none points forward; `\uses` with no Lean basis 177
+and 177; reached only through another pinned node, 109 for 104 (the five lift lemmas); the built
+graph 1689 edges for 1686, as the dropped `\uses` was an edge of its transitive reduction. The
+docstring-label report is 0 before and after.

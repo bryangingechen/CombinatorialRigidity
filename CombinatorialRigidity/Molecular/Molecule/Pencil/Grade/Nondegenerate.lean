@@ -61,7 +61,9 @@ def IsNondegPencilPlaneRealization {k : ℕ} (G : Graph α β) (F : BodyHingeFra
     (normal : α → Fin (k + 2) → K) (plane : α → Submodule K (Fin (k + 2) → K)) : Prop :=
   HasPencilPlaneRealization G F normal plane ∧ PencilNondegConditions G normal plane
 
-/-- **Nondegeneracy-feasibility in dimension `k + 1`** (`def:pencil-d-nondegenerate`). -/
+/-- **Nondegeneracy-feasibility in dimension `k + 1`** (the existence form of
+`def:pencil-d-nondegenerate`): `G` has a pencil realization that is nondegenerate in dimension
+`k + 1` (`IsNondegPencilPlaneRealization`). -/
 def GradedPencilNondegFeasible (K : Type*) [Field K] (k : ℕ) (G : Graph α β) : Prop :=
   ∃ (F : BodyHingeFramework K k α β) (normal : α → Fin (k + 2) → K)
     (plane : α → Submodule K (Fin (k + 2) → K)), IsNondegPencilPlaneRealization G F normal plane
@@ -108,7 +110,7 @@ theorem finrank_iInf_dotPerp_add_card_le_iff {N : ℕ} (n : α → Fin N → K) 
   rw [hiff]
   omega
 
-/-- **The conditions in dimension three** (`lem:pencil-d-nondegenerate-three`): with
+/-- **The conditions in dimension three** (a step of `lem:pencil-d-nondegenerate-three`): with
 `Π_v = n_v^⊥` and `n_v ≠ 0`, the three conditions on `b` and `Π` are those of
 `IsNondegPencilRealization` on the points `b` and the normals `n`, without the realization. -/
 theorem pencilNondegConditions_dotPerp_iff {G : Graph α β} {b n : α → Fin 4 → K}
