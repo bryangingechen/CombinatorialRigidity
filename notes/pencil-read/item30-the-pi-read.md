@@ -103,3 +103,18 @@ in them; the paragraphs that took the opening's sentences, where the builder's c
 are, lie outside those lines and are read next, so 32 (c) is open for them. The "OK" of point 5
 is read as releasing item 20 to run while the PI reads. Both readings are the coordinator's,
 put to the PI with the answer to points 4 and 5.
+
+The coordinator answered: principle D's answer for the four pins is to leave the helper, the
+half-step, unpinned, which rewords its docstring (a Lean commit with a full build); five more
+nodes of the realizations chapter have four to eight pins. For the read: the paragraphs that took
+the opening's sentences, by line range, then the rest of the reduction chapter, then the
+realizations chapter after 32 (d). The two readings were put again.
+
+**PI, 2026-12-17:**
+
+> 4. Let's fix all of them.
+> 5. What lines of pencil-reduction.tex?
+
+So the six nodes are work log item 33. The rest of the reduction chapter is lines 44 to the end,
+about 290 of whose lines changed since the sign-off, in every subsection; the coordinator gave the
+ranges by subsection. The two readings are still open.

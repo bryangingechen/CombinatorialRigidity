@@ -12,9 +12,9 @@ rewrote both chapters and some Lean (items 22 to 29, all landed; the PI's words 
 openings hard to follow; a rule for openings is on trial (item 32), and the reduction chapter's
 opening is rewritten by it as the sample. **On 2026-12-17 the PI read the sample's opening (its
 lines 1 to 43) and settled three points** (*Decisions*). **Open with the PI: the paragraphs
-that took the opening's sentences (32 (c)) and the pins of the mutual-incidence lemma
-(*Blockers*). The next concrete step for an agent is item 20, while the PI reads**; 32 (d)
-follows the PI's word on those paragraphs. Plan and the PI's words:
+that took the opening's sentences (32 (c)), then the rest of the reduction chapter. The next
+concrete step for an agent is item 33, the pins, while the PI reads**; 32 (d) follows the PI's
+word on those paragraphs. Plan and the PI's words:
 `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -235,6 +235,17 @@ One commit each unless the item says otherwise. Sections are named by their labe
   statements say what their pins state. Fixes 1 to 3, 6, 7, 8, 10, 11 and 12 landed 2026-12-08,
   one text commit (the sentences and the builder's calls are that file's last section); fixes
   4 and 5 landed with item 22; fix 9, the audit's wording by the PI's choice, 2026-12-17.
+- [ ] **33. The nodes of `pencil-realizations.tex` with four or more pins** (the PI,
+  2026-12-17: "Let's fix all of them."; *Decisions*). Principle D: one name ideally, two or three
+  each with a one-clause role, four or more a node that bundles results: split it, or leave
+  helpers unpinned. The six, with their pins: `lem:pencil-d-two-pencil-extension` 8,
+  `def:pencil-nondegenerate` 6, `lem:pencil-d-nondegenerate-three` 5,
+  `lem:pencil-d-mutual-incidence` 4 (the helper: the half-step
+  `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`, which the text's proof does not
+  take), `lem:pencil-d-point-configuration` 4, `def:pencil-d-nondegenerate` 4. An unpinned
+  helper whose docstring's lead names the node as its own is reworded (`blueprint/lint.sh` check
+  9): Lean docstrings, a full build. A node still over three without its helpers goes to the PI
+  with a proposal, not split. One commit.
 - [ ] **6. Lifting pictures** (`pencil-lifting.tex`; section 4 and section 8's embedding), in
   several commits (*Architectural choices*). With
   it the four pairs of MERGE's list (a), and the mark on `lem:pencil-d-lift-realization` if that
@@ -360,24 +371,17 @@ scheduled:
   someday given that we also care about spaces of stresses in this area, but we can dea with
   that later." Not scheduled; item 13 puts it at the close.
 
-- **The four pins of `lem:pencil-d-mutual-incidence`** (item 22's call), put to the PI
-  2026-12-17. Principle D: four pins mean a node that bundles results; split it or leave
-  helpers unpinned. The helper is the fourth pin,
-  `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`, a step of the Lean's route at
-  `d = 3` that the text's proof does not take. Unpinning it rewords its docstring's lead,
-  which names the node as its own (`blueprint/lint.sh` check 9): a docstring commit, with a
-  full build. Five other nodes of the chapter have four to eight pins.
-
 ## Hand-off / next phase
 
 **Item 32 (b) is done (2026-12-08)**: the opening of `pencil-reduction.tex` is rewritten by
 `blueprint/AUTHORING.md` principle F, *The opening, and where the rest goes*, as the sample;
 `notes/pencil-read/reduction.md`, *The opening by principle F*, says where each sentence of the
 old opening went, and lists the builder's calls. **The PI read the opening on 2026-12-17**;
-open with the PI: the paragraphs that took its sentences (32 (c)), about 55 lines of
-"The induction", base case (1) and step (3), and the pins of *Blockers*. **The next concrete
-step for an agent is item 20**, one commit, which the PI's "OK" of 2026-12-17 releases while the
-PI reads (the coordinator's reading, put to the PI). Then 32 (d), the opening of
+open with the PI: the paragraphs that took its sentences (32 (c)), about 70 lines of
+"The induction", base case (1) and step (3); then the rest of that chapter, lines 44 to the
+end, of which about 290 changed since the sign-off. **The next concrete step for an agent is
+item 33**, the pins, one commit, while the PI reads. Item 20 waits for the PI's yes (the
+coordinator read the PI's "OK" of 2026-12-17 as one, and asked). Then 32 (d), the opening of
 `pencil-realizations.tex` by what the PI says of those paragraphs; then the rest of the read
 (item 30), then item 6, in several commits. The audit of item 26's chapter:
 `notes/pencil-read/realizations-lean-audit-2.md`.
@@ -461,15 +465,10 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   `notes/pencil-read/reduction.md`, *The second version*. One was a correction: reader A's
   sentence on the polar was false of two bodies joined by one edge, and is written as the tree
   has it. AUTHORING's four rules sit in principles B to E.
-- **Item 26, the builder's calls (2026-12-08).** Each is marked in
-  `notes/pencil-read/realizations.md`, *The second version*: the new lemma follows the
-  comparison of the two definitions; the second definition's term is "nondegenerate in
-  dimension `d`"; "requires" for the recommendation's "asking" (6.5 (d)); the symbols are
-  glossed in "Throughout" and in `def:pencil-nondegenerate` until item 10.
-- **Item 22, the builder's calls (2026-12-08).** `lem:pencil-d-mutual-incidence` has four pins
-  (AUTHORING principle D reads four as a node that bundles results: for the PI's read). The half
-  `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint` moved to it, so that no edge
-  of the new node points forward; the `\uses` changed are in `92d66d32`'s message.
+- **Items 26 and 22, the builder's calls (2026-12-08)**: item 26's are marked in
+  `notes/pencil-read/realizations.md`, *The second version*. Item 22 moved the half-step to
+  `lem:pencil-d-mutual-incidence`, so that no edge of the new node points forward (item 33 trims
+  its pins); the `\uses` changed are in `92d66d32`'s message.
 - **Item 30, the openings (the PI, 2026-12-08).** The PI's words, what the coordinator found in
   the reference papers and the growth of the two openings are in
   `notes/pencil-read/item30-the-pi-read.md`. Decided, on trial: the rule of item 32 (a), and
@@ -494,6 +493,6 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
 - **The PI's answers of 2026-12-17**, at the open of a session (words and the questions as
   put: `notes/pencil-read/item30-the-pi-read.md`, *The sample, and the points left open*). The
   sentence of "The induction" on the order of the table is cut; item 29 stands as landed; fix 9
-  is the audit's wording. Asked of the four pins (*Blockers*) and of what to read, the PI asked
-  back; the coordinator's two readings (the opening read and passed, item 20 released) are put
-  to the PI with the answers.
+  is the audit's wording. Told principle D's answer for the four pins, and that five more nodes
+  of the chapter have four to eight, the PI: "Let's fix all of them." (item 33). The
+  coordinator's two readings (the opening passed, item 20 released) are put to the PI.
