@@ -347,7 +347,10 @@ where the sentence as written differs, the entry says why.
   clause is on vectors, not on a realization. Now: "A statement about a pencil realization given
   by its normals and points is at `d = 3`, and opens by saying so. Every other statement holds
   for all `d ≥ 3`, and a clause of it at `d = 3` says so where the clause begins."
-- **Fix 9**: left, the PI's wording (item 30).
+- **Fix 9, `def:pencil-d-rank-hypothesis`.** The audit's wording, the PI's choice on 2026-12-17
+  (`item30-the-pi-read.md`, *The sample, and the points left open*). Now: "At `d = 3`, `G` has
+  one given by its normals and points if it has a pencil realization with normals `n_v` and
+  points `p_v` of rank `6(|V(G)| − 1) − def_3(G)`."
 - **Fix 10, `fmlnote:pencil-claims` (lines 660 to 664).** Checked: in
   `lem:pencil-d-embed-realization` `d'` is the lower dimension of the realization and `d''` the
   deficiency's. Now: "The embedding of a lower dimension is stated for the deficiency in every

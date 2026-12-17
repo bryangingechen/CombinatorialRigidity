@@ -71,3 +71,35 @@ So the rule is in `blueprint/AUTHORING.md` principle F, *The opening, and where 
 on trial; the reduction chapter's opening is rewritten as the sample (work log item 32); the PI
 reads the sample; the realizations chapter's opening and the three long chapters follow what
 the PI then says.
+
+## The sample, and the points left open (2026-12-17)
+
+**PI, 2026-12-17:** at the open of a session: "I've reviewed the sample paragraphs that were
+suggested at the end of the last session. What else do we need to settle before continuing with
+the phase?"
+
+The coordinator put five points, in brief: (1) the verdict on the sample, with the builder's four
+calls (`reduction.md`, *The opening by principle F*), and whether to cut the sentence left
+outside the opening, "The four subsections that follow prove the lemmas in the order of the
+table"; (2) item 29: keep the singleton bound's proof (31 lines against 53 with the lemma on
+`crossingEdges`, 29 lines in `Molecular/Deficiency.lean`, not counted; 60 against 53 with it;
+each new lemma has one caller), or revert it; (3) fix 9 of the audit: the gloss as it stands, or
+the audit's wording; (4) the four pins of `lem:pencil-d-mutual-incidence`, which principle D
+reads as a node that bundles results: keep one node, or trim it; (5) item 20: run it while the PI
+reads, or wait.
+
+**PI, 2026-12-17:**
+
+> 1. We can cut that sentence: it was outside the set of lines that I was asked to review which
+> was 1-43.
+> 2. Yes, let's keep it.
+> 3. The audt's suggestion reads better. Let's go with that.
+> 4. What's the suggestion according to the rule? Drop the half-step?
+> 5. OK, which sections should I read now?
+
+So the sentence is cut, item 29 stands as landed, and fix 9 is the audit's wording (one text
+commit). The PI read lines 1 to 43 of `pencil-reduction.tex`, the opening, and raised nothing
+in them; the paragraphs that took the opening's sentences, where the builder's calls (2) to (4)
+are, lie outside those lines and are read next, so 32 (c) is open for them. The "OK" of point 5
+is read as releasing item 20 to run while the PI reads. Both readings are the coordinator's,
+put to the PI with the answer to points 4 and 5.
