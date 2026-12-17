@@ -1195,7 +1195,8 @@ discharge point.
 - **`lem:two-pencil-extension-iff` / `exists_extensor_two_pencils_iff`** —
   [done (the `sec:pencil-extension` preamble + proofs); merged into
   `lem:pencil-d-two-pencil-extension` 2026-12-03 (Phase 45d, item 5), as its part (2) at
-  `d = 3`] **(a)** the coplanar
+  `d = 3`; since 2026-12-17 (item 34) the clause at `d = 3` of
+  `lem:pencil-d-two-pencil-hinges`] **(a)** the coplanar
   strip-and-re-add move (KT p. 670) always has a hinge in the meet of two
   panels; the pencil analogue asks for one through two prescribed points, and
   it exists iff each concurrency point lies in the other body's panel.

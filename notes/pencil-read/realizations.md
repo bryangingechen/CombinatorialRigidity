@@ -571,3 +571,73 @@ for 42; no new missing edge (26 and 26), so none points forward; `\uses` with no
 and 177; reached only through another pinned node, 109 for 104 (the five lift lemmas); the built
 graph 1689 edges for 1686, as the dropped `\uses` was an edge of its transitive reduction. The
 docstring-label report is 0 before and after.
+
+## The splits (item 34, 2026-12-17)
+
+The PI, 2026-12-17: "The suggested splits look reasonable." Both splits are made as *The pins*
+proposes them, with no label renamed and no Lean statement or proof changed. The builder's calls
+are marked (call).
+
+- **`lem:pencil-d-two-pencil-extension`, 8 pins to 3, and `lem:pencil-d-two-pencil-hinges`, 3.**
+  The first keeps `C_B` and parts (1) and (3), now (1) and (2); the second, "Every hinge in two
+  pencils", right after it, takes part (2) with its clause at `d = 3`, its statement taking `C_B`
+  "as in" the first. Unpinned: `exists_extensor_eq_perpExtensor` and `exists_extensor_two_pencils`.
+  The proof splits with the statement. The old proof of part (3) said "by the argument of (2)";
+  it now says the argument (call): a nonzero multiple of `C_B` is the extensor of a basis of
+  `B^⊥`, and a nonzero extensor determines the span of its vectors. The paragraph after the old
+  proof is split (call): its sentences on the lines through `p_v` and part (3) follow the first
+  lemma, with `Π_v = p_v^⊥` now stated; the one on mutual incidence follows the second. The note
+  goes with the second, re-read: "part (2)" becomes "the second statement", one "asks" becomes
+  "requires", and it ends with the roles of the three pins. The first gets a note of its roles
+  (call: item 33's form for a node of three pins).
+- **Its citations.** In `pencil-theorem.tex`, the title of `rlem:pencil-theorem-cross-incidences`
+  and the existence criterion of the paragraph in dimension `d` cite the second. In this chapter,
+  the subsection's opener names the two lemmas, the reduction's use of the first and what the
+  second shows, and the paragraph on every edge of a pencil realization cites the second. The six
+  citations of `pencil-reduction.tex` are of parts (1) and (3), by content and not by number, and
+  stay on the first; none said "part (3)". The chapter's opening is left for 32 (d). `\uses`:
+  the second's statement uses the first, `def:genuine-hinge-realization` and
+  `def:extensor-through-flat`; both proofs use `def:extensor` and
+  `lem:decomposable-extensor-span-unique`; the reduction's four proofs reach the first and not
+  the second (measured), so they keep their edge.
+- **`def:pencil-closed-nbhd`, "Closed neighbourhoods", 2 pins**: `Graph.closedNbhd`,
+  `Graph.closedHubNbhd`. It stands before `lem:pencil-d-mutual-incidence`, the first statement
+  that uses `N[v]` (`N_{≥3}[v]` comes first in `def:pencil-nondegenerate`), after a lead-in
+  sentence, and the subsection's opener names it. "Throughout" no longer glosses the two symbols,
+  as the node precedes every use outside the opening's roadmap; its sentence on the degree stays,
+  as a convention of the chapter (call). The sentence that `w ∈ N[v]` exactly when `v ∈ N[w]`
+  follows the definition. **The definition-faithfulness audit found one divergence**, and the
+  node's note gives it (call): the degree of the formalization is a natural number, zero at a body
+  where infinitely many edges meet, which is then not in `N_{≥3}[v]`; the two agree on a finite
+  multigraph. The note ends with the roles of the two pins.
+- **`def:pencil-nondegenerate`, 6 pins to 2** (`IsNondegPencilRealization`,
+  `HasNondegPencilRealization`), with `Graph.PencilHub` and `PencilNondegFeasible` unpinned. It
+  and `def:pencil-d-nondegenerate` take the symbols "as in" the new node, and both `\uses` it.
+  The ten `\uses` of *The pins* are re-aimed at the new node. None keeps
+  `def:pencil-nondegenerate` (call): the good-ear lemmas state the two consequences of
+  nondegeneracy as hypotheses, not nondegeneracy, and `def:pencil-d-nondegenerate` uses the
+  symbols, not the definition at `d = 3`. Two `\cref`s of `main-component.tex` that cited the
+  definition for a closed neighbourhood, in `def:pencil-admissible-picture` and in the proof on
+  two hubs, cite the new node. Measured: no `\uses` rests on the two unpinned names (the good-ear
+  lemmas reach the new node through `closedHubNbhd` in their hypotheses, and
+  `lem:pencil-feasible-hub-conditions` reaches the definition through the body of
+  `PencilNondegFeasible`).
+- **One edge added** (call): `lem:pencil-d-chain-count` takes `\uses{def:D-deficiency}`. Its pin
+  reaches `Graph.partitionDef`, and the deficiency was its ancestor only through
+  `def:pencil-lifted-hypotheses` and `def:pencil-nondegenerate`; with that edge gone,
+  `scripts/blueprint-deps.py` reported two missing edges, which this one closes.
+- **Lean, docstrings only** (check 9): in `Grade/TwoPencil.lean` the module docstring, the
+  section header and the leads of the three moved theorems and of `exists_extensor_two_pencils`
+  name the second node, and `linearIndependent_perpExtensor_pair` says part (2); in
+  `Statement.lean` three docstrings name the second node for the half at `d = 3`; in
+  `Motive.lean` the module docstring, the section docstring and the leads of the two
+  neighbourhoods name the new node, `Graph.PencilHub` is "the degree condition of `N_{≥3}[v]`"
+  of it and `PencilNondegFeasible` "the existence form of" `def:pencil-nondegenerate`.
+
+`scripts/blueprint-deps.py`, against the parent: nodes 757 to 759 (the chapter 18 to 20); pins
+1230 to 1226 (the chapter 48 to 44); nodes with four or more 38 to 36 (the chapter 2 to 0);
+missing edges 26 and 26, `\uses` with no Lean basis 177 and 177, reached only through another
+pinned node 109 and 109, each list the same edge for edge; the built graph 1689 to 1707 edges.
+In document order the `\uses` edges that point forward are 71 to 68: the three named in *The
+pins* are gone, and none is new; the realizations chapter has none. The docstring-label report
+is 0 before and after.

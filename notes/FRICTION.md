@@ -182,7 +182,7 @@ to be re-derived by re-reading entries later.
   `hcard.ge`, which closes the goal up to definitional unfolding.
 - **Status:** idiom (one editor cycle each; no new pattern).
 
-### [open] [blueprint] The closed neighbourhood is pinned on the definition of nondegeneracy, so nodes that use only the neighbourhood depend on that definition
+### [resolved] [blueprint] The closed neighbourhood is pinned on the definition of nondegeneracy, so nodes that use only the neighbourhood depend on that definition
 - **Where it bit:** Phase 45d item 5 (2026-12-03), ordering `pencil-realizations.tex`:
   `lem:pencil-d-point-configuration`, in the first subsection, has `\uses{def:pencil-nondegenerate}`,
   which is in the fifth, for `Graph.closedNbhd` alone.
@@ -202,7 +202,13 @@ to be re-derived by re-reading entries later.
   neighbourhoods leaves ten nodes' `\uses{def:pencil-nondegenerate}` with no Lean basis, so the
   definition keeps its six pins, and this fix is put to the PI as a split, with its labels and
   the ten nodes (`notes/pencil-read/realizations.md`, *The pins (item 33, 2026-12-17)*).
-- **Status:** open.
+- **Resolution (Phase 45d item 34, 2026-12-17):** the PI approved the split; the new node
+  `def:pencil-closed-nbhd`, pinned on `Graph.closedNbhd` and `Graph.closedHubNbhd`, stands before
+  `lem:pencil-d-mutual-incidence` in `pencil-realizations.tex`, and the ten `\uses` cite it, so
+  the chapter has no edge that points forward. `def:pencil-nondegenerate` keeps two pins. One
+  edge the old ancestry hid, `lem:pencil-d-chain-count` to `def:D-deficiency`, showed as missing
+  and was added (`realizations.md`, *The splits (item 34, 2026-12-17)*).
+- **Status:** resolved.
 
 ### [resolved] [process] A text commit that restates a node cannot move a pin off it, as the docstring names the node
 - **Where it bit:** Phase 45d item 26 (2026-12-08), a commit of text with no Lean. The PI gave

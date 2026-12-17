@@ -242,13 +242,13 @@ space meet (\cref{lem:pencil-lifted-fibre-intersection}).
   \lean{Graph.IsAdmissiblePicture,
         CombinatorialRigidity.Molecular.pencilPicturePoint}
   \leanok
-  \uses{def:pencil-nondegenerate}
+  \uses{def:pencil-closed-nbhd}
   A \emph{planar picture} of $G$ is a map $q \colon V(G) \to K^2$,
   written $q_v = (x_v, y_v)$; its \emph{homogeneous picture points} are
   the vectors $(x_v, y_v, 1) \in K^3$. The picture is \emph{admissible}
   if $q_u \neq q_v$ for every edge $uv$ and, for every body $v$, three
   members of the closed neighbourhood of $v$
-  (\cref{def:pencil-nondegenerate}) have linearly independent homogeneous
+  (\cref{def:pencil-closed-nbhd}) have linearly independent homogeneous
   picture points, that is, the points $q_w$ of the closed neighbourhood
   do not lie on one line.
 \end{definition}
@@ -1617,7 +1617,7 @@ every field.
         Graph.IsAdmissiblePicture.finrank_liftingSpace_eq_ncard_iff}
   \leanok
   \uses{def:pencil-lifting-space, def:pencil-admissible-picture,
-        def:pencil-nondegenerate}
+        def:pencil-closed-nbhd}
   Let $G$ be finite and let $q$ be a planar picture of $G$, over any
   field. Then $\dim L(q) \le |V(G)|$, with equality exactly when every
   height that vanishes off $V(G)$ lies in $L(q)$. If $q$ is admissible,
@@ -1652,7 +1652,7 @@ every field.
   \lean{Graph.three_add_deficiency_le_ncard,
         Graph.three_add_deficiency_eq_ncard_iff}
   \leanok
-  \uses{def:D-deficiency, def:pencil-nondegenerate}
+  \uses{def:D-deficiency, def:pencil-closed-nbhd}
   Let $G$ be finite and simple, with at least one body and at least three
   members in every closed neighbourhood. Then
   $3 + \operatorname{def}_2(G) \le |V(G)|$, with equality exactly when
@@ -1802,7 +1802,7 @@ us read the rank of a subgraph at a height of $G$.
   \lean{Graph.SimpleConnectedTwoLeDegree, Graph.three_le_ncard_closedNbhd,
     Graph.SimpleConnectedTwoLeDegree.three_le_ncard_closedNbhd}
   \leanok
-  \uses{def:pencil-nondegenerate}
+  \uses{def:pencil-closed-nbhd}
   A graph $G$ satisfies the \emph{standing hypotheses} if it is finite,
   simple and connected, with minimum degree at least two. Then every
   closed neighbourhood of $G$ has at least three members: in a simple
@@ -4141,7 +4141,7 @@ $b$ meet.
 
   Suppose now that $W$ contains two pencil hubs $u \neq w$ that are
   adjacent or have a common neighbour, so that both lie in one closed
-  hub-neighbourhood (\cref{def:pencil-nondegenerate}). Then no pencil
+  hub-neighbourhood (\cref{def:pencil-closed-nbhd}). Then no pencil
   realization of $G$ whose concurrency points are the points of $(q, z)$
   is nondegenerate. Indeed, at a nondegenerate realization the point of a
   body lies in the panel of each of its neighbours, as noted after
@@ -4448,7 +4448,7 @@ consequences of nondegeneracy-feasibility in
         Graph.exists_eq_triple_of_minimal, Graph.closedEar_two_of_triangle}
   \leanok
   \uses{def:pencil-lifted-hypotheses, def:D-deficiency, def:cut-edges-2ec,
-        def:pencil-nondegenerate}
+        def:pencil-closed-nbhd}
   Let $G$ satisfy the standing hypotheses (\cref{def:pencil-lifted-hypotheses})
   and be two-edge-connected on at least four bodies, with every closed
   hub-neighbourhood of at most three members and no triangle containing

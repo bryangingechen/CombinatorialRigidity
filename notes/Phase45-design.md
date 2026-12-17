@@ -793,7 +793,9 @@ PI, for item 21's stop):
   has one proof of the `d = 3` statement and one of the general part (2), and derives neither from
   the other; the node's note now says so. Tried in work log item 24 (2026-12-08) and landed: the
   forward half is derived, with the normal of `u` nonzero in place of the point, and moved with
-  the biconditional to `Grade/TwoPencil.lean`; its proof went from 60 lines to 10.
+  the biconditional to `Grade/TwoPencil.lean`; its proof went from 60 lines to 10. Since work log
+  item 34 (2026-12-17), part (2) with its clause at `d = 3` is `lem:pencil-d-two-pencil-hinges`,
+  and the forward half is unpinned (principle D).
 - **S23.** `exists_coplanarPanelRealization_cycle` (`Pencil/Statement.lean`, six lines) has
   neither a caller nor a node since item 5 dropped `lem:cycle-coplanar-realization` (the table's
   fate). Decision 5 (a) of §9.1 deletes such Lean; item 5 left it, as the work log has a dropped

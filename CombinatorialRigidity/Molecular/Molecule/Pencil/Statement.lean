@@ -52,8 +52,8 @@ through a point puts the point in the panel, the converse half of the hinge in t
 * `exists_pencilPanelRealization_cycle`: the cycles on three and four bodies have pencil
   realizations rigid on their bodies (`lem:cycle-pencil-realization`).
 * `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`: a nonzero hinge in the panel with
-  normal `n` and through `q` has `q ⬝ᵥ n = 0` (the necessity in part (2) of
-  `lem:pencil-d-two-pencil-extension` at `d = 3`).
+  normal `n` and through `q` has `q ⬝ᵥ n = 0` (the necessity in the clause at `d = 3` of
+  `lem:pencil-d-two-pencil-hinges`).
 -/
 
 @[expose] public section
@@ -132,7 +132,7 @@ def HasDistinctPencilRealization (K : Type*) [Field K] (n : ℕ) (G : Graph α �
 /-! ## The dot product and spans -/
 
 /-- **A vector orthogonal to two vectors is orthogonal to their span** (a step of
-`lem:pencil-self-dual` and `lem:pencil-d-two-pencil-extension`): if `w ⬝ᵥ p j = 0` for
+`lem:pencil-self-dual` and `lem:pencil-d-two-pencil-hinges`): if `w ⬝ᵥ p j = 0` for
 `j = 0, 1`, then `w ⬝ᵥ q = 0` for every `q` in the span of `p 0` and `p 1`, as `x ↦ w ⬝ᵥ x` is
 linear. -/
 theorem dotProduct_eq_zero_of_mem_span {w : Fin 4 → K} {p : Fin 2 → Fin 4 → K}
@@ -479,8 +479,8 @@ theorem exists_pencilPanelRealization_cycle
 
 /-- **A nonzero hinge in a panel and through a point puts the point in the panel**
 (the step at `d = 3` of the formal proof of `lem:pencil-d-mutual-incidence`, where the flat of a
-body is the span of its point; also the necessity in part (2) of
-`lem:pencil-d-two-pencil-extension` at `d = 3`): if a nonzero `C : ScrewSpace K 2` lies in
+body is the span of its point; also the necessity in the clause at `d = 3` of
+`lem:pencil-d-two-pencil-hinges`): if a nonzero `C : ScrewSpace K 2` lies in
 the panel with normal `n` (`ExtensorInPanel`) and passes through `q` (`ExtensorThroughPoint`), then
 `q ⬝ᵥ n = 0`. The two predicates give families `p'`, with each `p' i ⬝ᵥ n = 0`, and `p''`, with `q`
 in its span, whose extensors are both `C`. As `C ≠ 0` they span the same subspace

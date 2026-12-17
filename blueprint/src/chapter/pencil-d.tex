@@ -1798,7 +1798,7 @@ in dimension $d$ (\cref{lem:pencil-d-lifted-rank-of-le}).
   \label{lem:pencil-d-chain-count}
   \lean{Graph.IsChain.partitionDef_induce_le}
   \leanok
-  \uses{def:pencil-lifted-chain, def:pencil-lifted-hypotheses}
+  \uses{def:pencil-lifted-chain, def:pencil-lifted-hypotheses, def:D-deficiency}
   Let $d \ge 3$ and $D = \binom{d+1}{2}$, and let $\ell \ge 1$ with
   $3(\ell + 1) \le D$. Let $G$ satisfy the standing hypotheses
   (\cref{def:pencil-lifted-hypotheses}), with $G - v$ connected for every body
@@ -5107,7 +5107,7 @@ the conditioned pair in every dimension
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle, Graph.IsPencilGoodEar}
   \leanok
   \uses{def:pencil-lifted-hypotheses, def:D-deficiency, def:cut-edges-2ec,
-        def:pencil-nondegenerate}
+        def:pencil-closed-nbhd}
   Let $G$ satisfy the standing hypotheses (\cref{def:pencil-lifted-hypotheses})
   and be two-edge-connected on at least four bodies, with every closed
   hub-neighbourhood of at most three members and no triangle containing

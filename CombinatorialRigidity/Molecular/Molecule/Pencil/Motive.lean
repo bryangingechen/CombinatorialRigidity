@@ -35,9 +35,11 @@ far end of the crossing edge, and a side that no edge leaves.
 
 ## Main definitions
 
-* `Graph.PencilHub`, `Graph.closedHubNbhd`, `Graph.closedNbhd`, `IsNondegPencilRealization` and
-  `PencilNondegFeasible`: pencil hubs, closed hub-neighbourhoods, closed neighbourhoods,
-  nondegenerate pencil realizations and nondegeneracy-feasibility (`def:pencil-nondegenerate`).
+* `Graph.closedNbhd` and `Graph.closedHubNbhd`: the closed neighbourhood `N[v]` and its bodies of
+  degree at least three `N_{≥3}[v]` (`def:pencil-closed-nbhd`), with `Graph.PencilHub`, a body of
+  degree at least three.
+* `IsNondegPencilRealization` and `PencilNondegFeasible`: nondegenerate pencil realizations and
+  nondegeneracy-feasibility (`def:pencil-nondegenerate`).
 * `HasNondegPencilRealization`: a generic pencil realization, a nondegenerate one at the
   deficiency rank (`def:pencil-nondegenerate`).
 * `PencilClaims`: the conditioned pair, the three claims of `thm:pencil-realization-theorem`.
@@ -70,29 +72,30 @@ variable {α β : Type*}
 
 /-! ## Nondegenerate realizations and the conditioned pair
 
-The definitions of `def:pencil-nondegenerate`, the statement of `thm:pencil-realization-theorem`,
-and the bound on closed neighbourhoods behind the standing hypotheses
-of `sec:main-component` (`def:pencil-lifted-hypotheses`). -/
+The definitions of `def:pencil-closed-nbhd` and `def:pencil-nondegenerate`, the statement of
+`thm:pencil-realization-theorem`, and the bound on closed neighbourhoods behind the standing
+hypotheses of `sec:main-component` (`def:pencil-lifted-hypotheses`). -/
 
-/-- **A pencil hub** (`def:pencil-nondegenerate`): a body of `G` of degree at least three. The
-pencil condition constrains the hinges at a body only at a hub: two nonzero hinges in one panel pass
-through a common nonzero point of it (`exists_concurrency_point_of_extensorInPanel_pair`). -/
+/-- **A pencil hub** (the degree condition of `N_{≥3}[v]` in `def:pencil-closed-nbhd`): a body of
+`G` of degree at least three. The pencil condition constrains the hinges at a body only at a hub:
+two nonzero hinges in one panel pass through a common nonzero point of it
+(`exists_concurrency_point_of_extensorInPanel_pair`). -/
 def _root_.Graph.PencilHub (G : Graph α β) (v : α) : Prop :=
   v ∈ V(G) ∧ 3 ≤ G.degree v
 
-/-- **The closed hub-neighbourhood of `v`** (`def:pencil-nondegenerate`): the pencil hubs among `v`
-and the bodies linked to it. At a pencil realization the point of a body `v` is orthogonal to the
-normal of each of them, as to that of every member of the closed neighbourhood `G.closedNbhd v`
-(`dotProduct_point_eq_zero_of_mem_closedNbhd`), so that at a nondegenerate one each closed
-hub-neighbourhood has at most three members
+/-- **The closed hub-neighbourhood of `v`** (`def:pencil-closed-nbhd`, `N_{≥3}[v]`): the pencil hubs
+among `v` and the bodies linked to it. At a pencil realization the point of a body `v` is orthogonal
+to the normal of each of them, as to that of every member of the closed neighbourhood
+`G.closedNbhd v` (`dotProduct_point_eq_zero_of_mem_closedNbhd`), so that at a nondegenerate one each
+closed hub-neighbourhood has at most three members
 (`ncard_closedHubNbhd_le_three_of_isNondegPencilRealization`). -/
 def _root_.Graph.closedHubNbhd (G : Graph α β) (v : α) : Set α :=
   {w | G.PencilHub w ∧ (w = v ∨ ∃ e, G.IsLink e v w)}
 
-/-- **The closed neighbourhood of `v`** (`def:pencil-nondegenerate`): `v` and the bodies linked to
-it, hubs or not (`G.closedHubNbhd v` keeps the hubs among them). `IsNondegPencilRealization` asks
-for independent points on it at each body that is not a hub, where it has at most three members
-(`ncard_closedNbhd_le_three_of_not_pencilHub`). -/
+/-- **The closed neighbourhood of `v`** (`def:pencil-closed-nbhd`, `N[v]`): `v` and the bodies
+linked to it, hubs or not (`G.closedHubNbhd v` keeps the hubs among them).
+`IsNondegPencilRealization` asks for independent points on it at each body that is not a hub, where
+it has at most three members (`ncard_closedNbhd_le_three_of_not_pencilHub`). -/
 def _root_.Graph.closedNbhd (G : Graph α β) (v : α) : Set α :=
   {w | w = v ∨ ∃ e, G.IsLink e v w}
 
@@ -148,8 +151,9 @@ def IsNondegPencilRealization (G : Graph α β) (F : BodyHingeFramework K 2 α �
   (∀ v ∈ V(G), LinearIndepOn K normal (G.closedHubNbhd v)) ∧
   (∀ v ∈ V(G), ¬ G.PencilHub v → LinearIndepOn K point (G.closedNbhd v))
 
-/-- **Nondegeneracy-feasibility** (`def:pencil-nondegenerate`): `G` has a nondegenerate pencil
-realization (`IsNondegPencilRealization`) over `K`. With `G.Simple`, it is the condition under which
+/-- **Nondegeneracy-feasibility** (the existence form of `def:pencil-nondegenerate`, the hypothesis
+of `lem:pencil-feasible-hub-conditions`): `G` has a nondegenerate pencil realization
+(`IsNondegPencilRealization`) over `K`. With `G.Simple`, it is the condition under which
 `PencilClaims` asks for a generic realization, and neither condition can be dropped. `K₄` is simple
 and not feasible, as each of its closed hub-neighbourhoods has four members
 (`ncard_closedHubNbhd_le_three_of_isNondegPencilRealization`). Two bodies joined by two edges are
