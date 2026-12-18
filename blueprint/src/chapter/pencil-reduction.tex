@@ -44,8 +44,7 @@ are those of \cref{sec:pencil-theorem-prelim}.
 \subsection{The induction}
 
 The reduction is an induction on the number of bodies $|V(G)|$, over
-loopless multigraphs. It has two base cases, where nothing is assumed
-of multigraphs with fewer bodies, and two steps. The first base case
+loopless multigraphs. It has two base cases, and two steps. The first base case
 is a multigraph on at most two bodies. The second is not a small graph:
 it is a simple two-edge-connected graph on any number $|V(G)| \ge 3$
 of bodies, to which neither step applies. The loops of a multigraph are added at the
@@ -108,16 +107,19 @@ every cut (\cref{def:cut-edges-2ec}).
 \end{proof}
 
 We apply the induction to the pencil realizations in dimension $d$ of
-\cref{sec:pencil-theorem-every-dimension}. In such a realization each
-body $v$ has a normal vector $b_v \in K^{d+1}$, whose hyperplane
+\cref{sec:pencil-theorem-every-dimension}. We write such a realization
+of a multigraph $G$ as $(C, b, \Pi)$ (\cref{def:pencil-d-realization}).
+Each edge $e$ has a nonzero extensor $C_e$, the extensor of its hinge.
+Each body $v$ has a normal vector $b_v \in K^{d+1}$, whose hyperplane
 $b_v^{\perp}$ is its panel, and a three-dimensional subspace $\Pi_v$ of
-$K^{d+1}$ containing $b_v$, and every hinge at $v$ lies in the panel
-and contains the $(d-3)$-flat $\Pi_v^{\perp}$
-(\cref{def:pencil-d-realization}). The \emph{deficiency rank} of a
-multigraph $G$ in dimension $d$ is
+$K^{d+1}$ containing $b_v$. Every hinge at $v$ lies in the panel and
+contains the $(d-3)$-flat $\Pi_v^{\perp}$. The rank of the realization
+is the rank of the rigidity matrix $R(G, C)$ of the body-hinge
+framework with the hinges $C_e$ (\cref{def:rigidity-matrix}). The
+\emph{deficiency rank} of $G$ in dimension $d$ is
 $D(|V(G)| - 1) - \operatorname{def}_d(G)$, and a pencil realization at
-the deficiency rank is one of this rank
-(\cref{def:pencil-d-rank-hypothesis}). The property of $G$ is the
+the deficiency rank is one with $\operatorname{rank} R(G, C)$ equal to
+it (\cref{def:pencil-d-rank-hypothesis}). The property of $G$ is the
 following: it has a pencil realization at the deficiency rank in
 dimension $d$, and one with linearly independent normals at adjacent
 bodies, that is, distinct panels
@@ -180,7 +182,7 @@ deficiency rank is $0$, $D - 1$ or $D$, as $m = 0$, $m = 1$ or
 $m \ge 2$, and the lemma gives a realization of that rank in each
 case.
 
-In a pencil realization in dimension $d$, the hinge of an edge $uv$ is
+In a pencil realization in dimension $d$, the \emph{hinge} of an edge $uv$ is
 a subspace $A$ of $K^{d+1}$ of dimension $d - 1$. Its extensor is the
 extensor of a basis of $A$, determined up to a nonzero scalar
 (\cref{sec:pencil-realization}). The hinge lies in the panels of $u$
@@ -219,36 +221,39 @@ extensors are.
   \uses{lem:pencil-d-two-pencil-extension, lem:theorem-55-base,
         def:rigidity-matrix, def:hinge-constraint, def:D-deficiency, lem:case-II-placement-old-rows-extract, lem:edge-rows-independent, lem:isInfRigidOn-of-relative-count, lem:relative-deficiency-rank-bound, lem:two-vertex-zero-dof}
   Let $D = \binom{d+1}{2}$, and let $m$ be the number of edges of $G$.
-  We read
-  ranks off the motions: the rank of a framework on $G$ is
-  $D|V(G)| - \dim Z$, where $Z$ is the space of motions, the screw
-  assignments $S$ with $S(x) - S(y)$ a multiple of the extensor $C_e$ of
-  the hinge of every edge $e$ with ends $x$ and $y$
-  (\cref{def:rigidity-matrix}, \cref{def:hinge-constraint}).
+  We read ranks off the motions. For a pencil realization $(C, b, \Pi)$
+  of $G$, let $Z(G, C)$ be its space of motions, the screw assignments
+  $S$ with $S(x) - S(y)$ a multiple of $C_e$ at every edge $e$ with ends
+  $x$ and $y$ (\cref{def:hinge-constraint}). Then
+  $\operatorname{rank} R(G, C) = D|V(G)| - \dim Z(G, C)$
+  (\cref{def:rigidity-matrix}).
   As $G$ is loopless, its edges, if any, join its two bodies $u$ and
   $v$.
 
-  Take a nonzero $b \in K^{d+1}$ and a three-dimensional subspace
-  $\Pi \ni b$, and give every body the normal $b$ and the subspace $\Pi$.
-  The two-dimensional subspaces of $\Pi$ containing $b$ correspond to
-  the one-dimensional subspaces of the two-dimensional space $\Pi / Kb$.
-  So there are two distinct ones, $B_1$ and $B_2$. The extensors
-  $C_1 = C_{B_1}$ and $C_2 = C_{B_2}$ lie in the panel of $b$, pass
-  through $\Pi^{\perp}$, and are linearly independent
+  Take a nonzero $b_0 \in K^{d+1}$ and a three-dimensional subspace
+  $\Pi_0 \ni b_0$, and let $b_x = b_0$ and $\Pi_x = \Pi_0$ at every
+  body $x$. The two-dimensional subspaces of $\Pi_0$ containing $b_0$
+  correspond to the one-dimensional subspaces of the two-dimensional
+  space $\Pi_0 / Kb_0$. So there are two distinct ones, $B_1$ and $B_2$.
+  The extensors $C_1 = C_{B_1}$ and $C_2 = C_{B_2}$ lie in the panel of
+  $b_0$, pass through $\Pi_0^{\perp}$, and are linearly independent
   (\cref{lem:pencil-d-two-pencil-extension}).
   \begin{itemize}
-    \item If $m = 0$, the rank is zero. The deficiency is $0$ on one
-      body, and $D$ on two bodies, attained by the partition into
-      singletons. Either way the deficiency rank is zero.
-    \item If $m = 1$, give the edge the hinge $C_1$. The motions are the
-      $S$ with $S(u) - S(v) \in K C_1$, so $\dim Z = D + 1$ and the rank
-      is $2D - (D + 1) = D - 1$. The partition into singletons has value
+    \item If $m = 0$, then $\operatorname{rank} R(G, C) = 0$. The
+      deficiency is $0$ on one body, and $D$ on two bodies, attained by
+      the partition into singletons. Either way the deficiency rank is
+      zero.
+    \item If $m = 1$, give the edge the hinge $C_1$. Then $Z(G, C)$ is
+      the set of the $S$ with $S(u) - S(v) \in K C_1$, so
+      $\dim Z(G, C) = D + 1$ and
+      $\operatorname{rank} R(G, C) = 2D - (D + 1) = D - 1$. The partition into singletons has value
       $D - (D - 1) = 1$, so the deficiency is $1$, and the deficiency rank is
       $D - 1$.
     \item If $m \ge 2$, give one edge the hinge $C_1$ and the others
-      $C_2$. Every motion has $S(u) = S(v)$ (\cref{lem:theorem-55-base}),
-      and every $S$ with $S(u) = S(v)$ is a motion, so $\dim Z = D$ and
-      the rank is $2D - D = D$.
+      $C_2$. Every $S \in Z(G, C)$ has $S(u) = S(v)$
+      (\cref{lem:theorem-55-base}), and every $S$ with $S(u) = S(v)$ lies
+      in $Z(G, C)$, so $\dim Z(G, C) = D$ and
+      $\operatorname{rank} R(G, C) = 2D - D = D$.
       The partition into singletons has value $D - (D - 1)m < 0$, so the
       deficiency is $0$, and the deficiency rank is $D$.
   \end{itemize}
@@ -256,14 +261,13 @@ extensors are.
   If $G$ is simple, then $m \le 1$. If $m = 0$, the realization above
   has no adjacent bodies.
   If $m = 1$, take linearly independent $b_u, b_v \in K^{d+1}$
-  and a three-dimensional subspace $\Pi$ containing both, and let
-  $\Pi_u = \Pi_v = \Pi$. Give the edge the hinge $C_B$ with $B$ the span
-  of
-  $b_u$ and $b_v$ (\cref{lem:pencil-d-two-pencil-extension}). The rank
-  is $D - 1$, as before.
+  and a three-dimensional subspace $\Pi_0$ containing both, and let
+  $\Pi_u = \Pi_v = \Pi_0$. Give the edge the hinge $C_B$ with $B$ the
+  span of $b_u$ and $b_v$ (\cref{lem:pencil-d-two-pencil-extension}).
+  Then $\operatorname{rank} R(G, C) = D - 1$, as before.
 \end{proof}
 
-At $d = 3$, where $\Pi = p^{\perp}$ for a point $p$ of the panel of $b$,
+At $d = 3$, where $\Pi_0 = p^{\perp}$ for a point $p$ of the panel of $b_0$,
 the two independent hinges $C_1$ and $C_2$ of the proof are two lines
 through $p$ in that panel.
 
@@ -372,17 +376,17 @@ uses both.
   Let $d \ge 3$, let $G$ be a multigraph, let $g$ be an invertible
   linear map of $K^{d+1}$, and
   let $h$ be its inverse transpose, so that $h x \cdot g y = x \cdot y$
-  for all $x, y \in K^{d+1}$. Let a pencil realization of $G$ in
-  dimension $d$ (\cref{def:pencil-d-realization}) have hinges $C_e$,
-  normals $b_v$ and subspaces $\Pi_v$. Then the framework on $G$ with the
-  hinges $\Lambda_h(C_e)$, the normals
-  $g b_v$ and the subspaces $g\Pi_v$ is a pencil realization of $G$ in
-  dimension $d$ of the same rank.
-  Its normals are linearly independent at every pair of adjacent bodies
-  where the given ones are. Here $\Lambda_h$ is the screw map of $h$,
+  for all $x, y \in K^{d+1}$. Let $\Lambda_h$ be the screw map of $h$,
   the linear automorphism of the screw space $\bigwedge^{d-1} K^{d+1}$
   that takes $x_1 \vee \cdots \vee x_{d-1}$ to
   $h x_1 \vee \cdots \vee h x_{d-1}$ (\cref{def:induced-screw-map}).
+  If $(C, b, \Pi)$ is a pencil realization of $G$ in dimension $d$
+  (\cref{def:pencil-d-realization}), then so is
+  $(\Lambda_h C, g b, g\Pi)$, where $(\Lambda_h C)_e = \Lambda_h(C_e)$,
+  $(g b)_v = g b_v$ and $(g\Pi)_v = g\Pi_v$, and
+  $\operatorname{rank} R(G, \Lambda_h C) = \operatorname{rank} R(G, C)$.
+  For bodies $u$ and $v$, if $b_u$ and $b_v$ are linearly independent,
+  so are $g b_u$ and $g b_v$.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -397,9 +401,10 @@ uses both.
   $\Pi_v^{\perp}$, the span of the $h x_i$ contains $(g\Pi_v)^{\perp}$.
   The subspace $g\Pi_v$ has dimension three and contains $g b_v$, which
   is nonzero. The screw map $\Lambda_h$ is invertible, with inverse the
-  screw map of $h^{-1}$. So every hinge stays nonzero, and the rank is
-  unchanged (\cref{lem:screw-map-rows}). As $g$ is invertible,
-  independent normals stay independent.
+  screw map of $h^{-1}$. So every $\Lambda_h(C_e)$ is nonzero, and
+  $\operatorname{rank} R(G, \Lambda_h C) = \operatorname{rank} R(G, C)$
+  (\cref{lem:screw-map-rows}). As $g$ is invertible, it takes linearly
+  independent vectors to linearly independent vectors.
 \end{proof}
 
 At $d = 3$, where $\Pi_v = p_v^{\perp}$, the map $h$ takes
@@ -454,48 +459,52 @@ $\pi_v$.
         lem:pencil-d-two-pencil-extension, lem:block-rank-cut,
         lem:cut-edge-decomposition, lem:relative-deficiency-rank-bound}
   Let $D = \binom{d+1}{2}$, and let $c \le 1$ be the number of edges
-  that cross $V_1$. Realize the two sides separately. Give each
-  body of $V_i$ its normal and subspace, and each edge of $G[V_i]$ its
-  hinge, in the realization of $G[V_i]$. If $c = 0$, this
-  realizes $G$.
+  that cross $V_1$. For $i = 1, 2$, let $(C^i, b^i, \Pi^i)$ be a pencil
+  realization of $G[V_i]$ at the deficiency rank. If $c = 0$, let $g$ be
+  the identity. If $c = 1$, let the edge $e$ that crosses join
+  $u \in V_1$ to $v \in V_2$, and let $g$ be the map of
+  \cref{lem:pencil-d-cut-reposition} for $b^1_u, \Pi^1_u$ and
+  $b^2_v, \Pi^2_v$. Let $h$ be the inverse transpose of $g$. By
+  \cref{lem:pencil-d-projective-transport},
+  $(\Lambda_h C^2, g b^2, g\Pi^2)$ is a pencil realization of $G[V_2]$
+  at the deficiency rank.
 
-  If $c = 1$, let the edge $e$ that crosses join $u \in V_1$ to
-  $v \in V_2$,
-  and write $b$ and $\Pi$ for the normals and the subspaces. Let $g$ be
-  the map of \cref{lem:pencil-d-cut-reposition} for $b_u, \Pi_u$ and
-  $b_v, \Pi_v$, and move the realization of $G[V_2]$ by $g$
-  (\cref{lem:pencil-d-projective-transport}). It is still a pencil
-  realization of $G[V_2]$ at its deficiency rank, now with normals
-  $g b_w$ and subspaces $g\Pi_w$. The normals $b_u$ and $g b_v$ are linearly
+  Let $(C, b, \Pi)$ agree with $(C^1, b^1, \Pi^1)$ on the bodies and the
+  edges of $G[V_1]$, and with $(\Lambda_h C^2, g b^2, g\Pi^2)$ on those
+  of $G[V_2]$. If $c = 0$, this is a pencil realization of $G$. If
+  $c = 1$, the normals $b_u = b^1_u$ and $b_v = g b^2_v$ are linearly
   independent and span a two-dimensional subspace $B$ of
-  $\Pi_u \cap g\Pi_v$. Give $e$ the hinge $C_B$ of
-  \cref{lem:pencil-d-two-pencil-extension}. It is nonzero, lies in the
-  panels of $b_u$ and $g b_v$, and passes through $\Pi_u^{\perp}$ and
-  $(g\Pi_v)^{\perp}$. Every hinge of $G$ now lies in the panels of its
-  two ends and contains the flats of both. So this is a
-  pencil realization of $G$ in dimension $d$.
+  $\Pi_u \cap \Pi_v$. Let $C_e = C_B$
+  (\cref{lem:pencil-d-two-pencil-extension}). It is nonzero, lies in the
+  panels of $b_u$ and $b_v$, and passes through $\Pi_u^{\perp}$ and
+  $\Pi_v^{\perp}$. Every hinge of $G$ now lies in the panels of its two
+  ends and contains the flats of both. So $(C, b, \Pi)$ is a pencil
+  realization of $G$ in dimension $d$.
 
-  \emph{The rank.} Every hinge is nonzero, so the rank of $G$ is at
-  least the sum
-  of the ranks of $G[V_1]$ and $G[V_2]$, plus $(D - 1)c$
-  (\cref{lem:block-rank-cut}). Also
+  \emph{The rank.} Every $C_f$ is nonzero, so
+  \[
+    \operatorname{rank} R(G, C) \;\ge\;
+    \operatorname{rank} R(G[V_1], C^1) +
+    \operatorname{rank} R(G[V_2], \Lambda_h C^2) + (D - 1)c
+  \]
+  (\cref{lem:block-rank-cut}). The two ranks on the right are the
+  deficiency ranks $D(|V_i| - 1) - \operatorname{def}_d(G[V_i])$. Also
   $\operatorname{def}_d(G) = \operatorname{def}_d(G[V_1]) +
   \operatorname{def}_d(G[V_2]) + D - (D - 1)c$ (the first part of
   \cref{lem:cut-edge-decomposition}). As
-  $|V(G)| - 1 = (|V_1| - 1) + (|V_2| - 1) + 1$, the deficiency rank of
-  $G$ is the sum of the deficiency ranks of $G[V_1]$ and $G[V_2]$, plus
-  $(D - 1)c$. So the rank of $G$ is at least its deficiency rank. It is
-  at most its deficiency rank
-  (\cref{lem:relative-deficiency-rank-bound}), as every hinge is nonzero.
+  $|V(G)| - 1 = (|V_1| - 1) + (|V_2| - 1) + 1$, the right side is
+  $D(|V(G)| - 1) - \operatorname{def}_d(G)$, the deficiency rank of $G$.
+  As every $C_f$ is nonzero, $\operatorname{rank} R(G, C)$ is also at
+  most the deficiency rank (\cref{lem:relative-deficiency-rank-bound}).
 
-  \emph{Independent normals.} If both given realizations have
-  independent normals at adjacent bodies, so does the moved realization
-  of $G[V_2]$ (\cref{lem:pencil-d-projective-transport}), and at $e$ the
-  normals $b_u$ and $g b_v$ are independent.
+  \emph{Independent normals.} If $b^1$ and $b^2$ are linearly
+  independent at adjacent bodies, so is $g b^2$
+  (\cref{lem:pencil-d-projective-transport}), and at $e$ the normals
+  $b_u$ and $b_v$ are independent.
 \end{proof}
 
 At $d = 3$, where $\Pi_w = p_w^{\perp}$ for the point $p_w$ of each
-body $w$, the incidences $g b_v \in \Pi_u$ and $b_u \in g\Pi_v$ mean
+body $w$, the incidences $b_v \in \Pi_u$ and $b_u \in \Pi_v$ mean
 that $u$ and $v$ are mutually incident after the move, and the hinge
 of $e$ is the line where the panels of its ends meet, which passes
 through both points.
@@ -553,41 +562,41 @@ independent, so that $u$ and $w$ have the same screw in every motion.
   the end $w$ replaced by $u$. It has $|V(G)| - 1$ bodies
   (\cref{lem:reduction-measure}), and
   $\operatorname{def}_d(G/\{u, w\}) = \operatorname{def}_d(G)$
-  (\cref{lem:pencil-contraction-deficiency}). Take a pencil realization
-  of $G/\{u, w\}$ at the deficiency rank in dimension $d$, with normals
-  $b'$ and subspaces $\Pi'$.
+  (\cref{lem:pencil-contraction-deficiency}). Let $(C', b', \Pi')$ be a
+  pencil realization of $G/\{u, w\}$ at the deficiency rank in
+  dimension $d$.
 
-  \emph{The realization.} Give every body $x \neq w$ of $G$ the normal
-  $b'_x$ and the subspace $\Pi'_x$, and give $w$ the normal $b'_u$ and
-  the subspace $\Pi'_u$. Let $B_1 \neq B_2$ be two-dimensional subspaces
-  of $\Pi'_u$ containing $b'_u$. Give $e$ the hinge $C_{B_1}$, and the
-  other edges of $H$ the hinge $C_{B_2}$, as in base
-  case~(1). These two hinges are nonzero, lie in the panel of $b'_u$,
-  pass through $\Pi'^{\perp}_u$, and are linearly independent
-  (\cref{lem:pencil-d-two-pencil-extension}). Give every edge of $G$ not
-  in $H$ its hinge in $G/\{u, w\}$. An edge of $G$ with an end at $w$
-  has that end at $u$ in $G/\{u, w\}$, and $w$ now has the normal and
-  the subspace of $u$. So every hinge is nonzero, lies in the panels of
-  its two ends and contains the flats $\Pi'^{\perp}$ of both, and this
-  is a pencil realization of $G$ in dimension $d$.
+  \emph{The realization.} We define $(C, b, \Pi)$ on $G$. Let
+  $b_x = b'_x$ and $\Pi_x = \Pi'_x$ at every body $x \neq w$, and
+  $b_w = b'_u$ and $\Pi_w = \Pi'_u$. Let $B_1 \neq B_2$ be
+  two-dimensional subspaces of $\Pi'_u$ containing $b'_u$. Let
+  $C_e = C_{B_1}$, let $C_{e'} = C_{B_2}$ at every other edge $e'$ of
+  $H$, as in base case~(1), and let $C_{e'} = C'_{e'}$ at every edge
+  $e'$ of $G$ not in $H$. The extensors $C_{B_1}$ and $C_{B_2}$ are
+  nonzero, lie in the panel of $b'_u$, pass through $\Pi'^{\perp}_u$,
+  and are linearly independent
+  (\cref{lem:pencil-d-two-pencil-extension}). An edge of $G$ with an end
+  at $w$ has that end at $u$ in $G/\{u, w\}$, and $b_w = b_u$ and
+  $\Pi_w = \Pi_u$. So every hinge is nonzero, lies in the panels of its
+  two ends and contains the flats of both, and $(C, b, \Pi)$ is a pencil
+  realization of $G$ in dimension $d$.
 
-  \emph{The rank.} Every motion $S$ of the realization of $G$ has
-  $S(u) = S(w)$, as the hinges of $e$ and $f$ are
-  linearly independent (\cref{lem:rank-parallel-full}). An edge of $G$
-  not in $H$, with ends $x$ and $y$, has the same hinge in
-  $G/\{u, w\}$, and its
-  ends there are $x$ and $y$ with $w$ replaced by $u$, where $S$ takes
-  the same values. So the restriction of $S$ to the bodies other than
-  $w$ is a motion of the realization of $G/\{u, w\}$
-  (\cref{def:hinge-constraint}). Conversely, let $S$ be a motion of the
-  realization of $G/\{u, w\}$, extended to the bodies of $G$ by
-  $S(w) = S(u)$. The hinge constraint of an edge of $H$ holds for $S$,
-  as $S$ has the same value at its two ends, and that of an edge of $G$
-  not in $H$ holds as it does in $G/\{u, w\}$. So $S$ is a motion of
-  the realization of $G$. Restriction is then a linear bijection
-  between the two spaces of motions, which have the same dimension. As
-  $G$ has one body more than $G/\{u, w\}$, its rank is that of
-  $G/\{u, w\}$ plus $D$ (\cref{def:rigidity-matrix}):
+  \emph{The rank.} Let $S \in Z(G, C)$. Then $S(u) = S(w)$, as $C_e$
+  and $C_f$ are linearly independent (\cref{lem:rank-parallel-full}). An
+  edge $e'$ of $G$ not in $H$, with ends $x$ and $y$, has
+  $C_{e'} = C'_{e'}$, and its ends in $G/\{u, w\}$ are $x$ and $y$ with
+  $w$ replaced by $u$, where $S$ takes the same values. So
+  $S|_{V(G) \setminus \{w\}} \in Z(G/\{u, w\}, C')$
+  (\cref{def:hinge-constraint}). Conversely, let
+  $S' \in Z(G/\{u, w\}, C')$, extended to $V(G)$ by $S'(w) = S'(u)$.
+  The hinge constraint of an edge of $H$ holds for $S'$, as $S'$ has the
+  same value at its two ends, and that of an edge of $G$ not in $H$
+  holds as it does in $G/\{u, w\}$. So $S' \in Z(G, C)$. Hence
+  $S \mapsto S|_{V(G) \setminus \{w\}}$ is a linear bijection from
+  $Z(G, C)$ onto $Z(G/\{u, w\}, C')$. As $G$ has one body more than
+  $G/\{u, w\}$, $\operatorname{rank} R(G, C)$ is
+  $\operatorname{rank} R(G/\{u, w\}, C') + D$
+  (\cref{def:rigidity-matrix}):
   \[
     D + D\bigl(|V(G)| - 2\bigr) - \operatorname{def}_d(G) \;=\;
     D\bigl(|V(G)| - 1\bigr) - \operatorname{def}_d(G),
@@ -603,19 +612,17 @@ panel, and the hinge of the other edges between $u$ and $w$ is a
 second.
 
 \begin{fmlnote}
-  The proof above passes between the motions of the two realizations by
-  restriction to the bodies other than $w$, and by extension. The
+  The proof above passes between $Z(G, C)$ and $Z(G/\{u, w\}, C')$ by
+  restriction to $V(G) \setminus \{w\}$, and by extension. The
   formalization does not restrict. In it the screw assignments of a
   framework are the maps on a fixed set of bodies that contains $V(G)$
-  (\cref{sec:molecular-rigidity-matrix-blocks}), and the set is the same
-  for the realization of $G$ and for that of $G/\{u, w\}$. So $w$ is
-  also a body of the realization of $G/\{u, w\}$, on no edge, and the
-  screw at $w$ of a motion of that realization is arbitrary. The
-  motions of the realization of $G$ are those of them with
-  $S(w) = S(u)$. They are the kernel of the map
-  $S \mapsto S(w) - S(u)$, which takes the motions of the realization
-  of $G/\{u, w\}$ onto the screw space, of dimension $D$. This gives
-  the rank above. The formalization argues in this way because of the
+  (\cref{sec:molecular-rigidity-matrix-blocks}), the same set for $G$
+  and for $G/\{u, w\}$. So $w$ is also a body of $G/\{u, w\}$, on no
+  edge, and $S(w)$ is arbitrary for $S \in Z(G/\{u, w\}, C')$. Then
+  $Z(G, C)$ is the set of the $S \in Z(G/\{u, w\}, C')$ with
+  $S(w) = S(u)$, the kernel of the map $S \mapsto S(w) - S(u)$, which
+  takes $Z(G/\{u, w\}, C')$ onto the screw space, of dimension $D$. This
+  gives the rank above. The formalization argues in this way because of the
   fixed set of bodies: with it the two spaces of motions lie in one
   space of screw assignments, and a restriction would be a map out of
   that space.
@@ -644,18 +651,18 @@ nor the deficiency.
   \leanok
   \uses{lem:pencil-d-two-pencil-extension, def:hinge-constraint,
         def:D-deficiency}
-  Keep the realization of $G - L$, with normals $b$ and subspaces $\Pi$.
-  Give a loop of $L$ at a body $v$ the hinge $C_B$ of
-  \cref{lem:pencil-d-two-pencil-extension}, with $u = v$ and a
+  Let $(C', b, \Pi)$ be a pencil realization of $G - L$ at the
+  deficiency rank, and extend $C'$ to an extensor $C_e$ at each edge $e$
+  of $G$, as follows. At a loop of $L$ at a body $v$, let $C_e = C_B$
+  (\cref{lem:pencil-d-two-pencil-extension}), with $u = v$ and a
   two-dimensional subspace $B$ of $\Pi_v$ containing $b_v$, which
-  exists as $\Pi_v$ has dimension three. The hinge is
-  nonzero, lies in the panel of $v$ and passes through $\Pi_v^{\perp}$.
-  The hinge constraint of a loop at $v$ is that $S(v) - S(v) = 0$ is a
-  multiple of $C_B$ (\cref{def:hinge-constraint}), which holds
-  for every screw assignment $S$. So the rows of a loop in the rigidity
-  matrix are zero (\cref{rem:coplanar-conventions}), and $G$ and
-  $G - L$ have the same
-  motions and the same rank. Both ends of a loop are in one part of
+  exists as $\Pi_v$ has dimension three. It is nonzero, lies in the
+  panel of $v$ and passes through $\Pi_v^{\perp}$. The hinge constraint
+  of a loop at $v$ is that $S(v) - S(v) = 0$ is a multiple of $C_B$
+  (\cref{def:hinge-constraint}), which holds for every screw assignment
+  $S$. So the rows of a loop in $R(G, C)$ are zero
+  (\cref{rem:coplanar-conventions}), $Z(G, C) = Z(G - L, C')$, and
+  $\operatorname{rank} R(G, C) = \operatorname{rank} R(G - L, C')$. Both ends of a loop are in one part of
   every partition, so the edges that join different parts of a
   partition are the same in $G$ and in $G - L$. The two multigraphs
   also have the same bodies, so they have the same deficiency

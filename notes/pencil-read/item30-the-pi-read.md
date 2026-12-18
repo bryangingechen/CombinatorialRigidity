@@ -173,3 +173,33 @@ So 32 (c) is passed. Every use of "hinge" in the chapter is the hinge of an edge
 sentence of base case (1)'s proof, "Their hinges" of the subspaces `B_1` and `B_2`. The
 definition now reads "the hinge of an edge `uv` is a subspace …", a subspace "can be the hinge of
 `uv`" exactly when its polar is such a `B`, and the proof's sentence says "The extensors".
+
+## Symbols (2026-12-18)
+
+**PI, 2026-12-18:**
+
+> I've made some minor edits. One thing I'm noticing, we seem to be sparing in introducing
+> symbols for various maps, etc. for instance when talking about realizations. Is this caused
+> by some rule? Let's make sure we're not overusing English words when some variables would be
+> more understandable.
+
+The PI's edits: the clause "where nothing is assumed of multigraphs with fewer bodies" cut from
+"The induction", and `\emph{hinge}` at the definition. The coordinator answered that no rule asks
+for words, but four lean that way: *Sizes in symbols*, which recorded the PI's "(Both here and
+throughout perhaps)" of 2026-11-20 for sizes only and let other prose keep words; principle F's
+recall of every earlier symbol at its first use, and its deletion test, which cuts a clause that
+only names an object; the pencil chapters' reader, for whom the earlier chapters' `(G, p)`,
+`R(G, p)` and `Z(G, p)` were not carried over; and symbols dropped, not renamed, where the cold
+reads found them used twice. Proposed: a pencil realization written `(C, b, Π)`, its rank
+`rank R(G, C)` and motions `Z(G, C)`, the moved realization `(Λ_h C, gb, gΠ)`, the restriction
+`S|_{V(G)∖{w}}`; not `ρ`, which the overview uses for `ρ_{ab}(H)`; "at the deficiency rank" kept
+in words; the rule widened to objects.
+
+**PI, 2026-12-18:**
+
+> I think this is much better. I think we already have lots of rules for writing so let's make
+> sure we're not bloating them too mcuh.
+
+So *Sizes in symbols* is widened in place, one line longer, and principle F's deletion test
+keeps a clause that introduces a symbol (`blueprint/AUTHORING.md`); the sample takes the notation
+(`reduction.md`, *Symbols*).

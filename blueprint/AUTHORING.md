@@ -322,18 +322,19 @@ such as `Option V`, a constructor applied to its arguments, a
 dot-notation predicate) is restated as the construction in words, 'let
 G′ be obtained from G by …', and the encoding is explained once, in the
 formalization note at the definition.
-*Sizes in symbols* (the PI, 2026-11-20, at Phase 45d's first stop, of the
-induction of `chapter/pencil-reduction.tex`: "Maybe it would help to use
-variables / symbols for the number of bodies and number of edges? (Both
-here and throughout perhaps)"; applied further at the short stop of
-2026-12-08). An induction stated as a theorem with numbered cases, base
-cases first, gives its sizes in symbols: $1 \le |V(H)| < |V(G)|$, not
-"fewer bodies". Every sentence that a reader matches against an item of
-that theorem uses the same symbols: the theorem's proof, its
-application, and the statements of the lemmas that prove its cases. A
-number that a proof splits into cases has its symbol before the split
-($m = 0$, $m = 1$, $m \ge 2$). Prose matched against no item, such as a
-title or a subsection's opener, may keep words.
+*Sizes and objects in symbols* (the PI, 2026-11-20, at Phase 45d's first
+stop, of the induction of `chapter/pencil-reduction.tex`: "Maybe it would
+help to use variables / symbols for the number of bodies and number of
+edges? (Both here and throughout perhaps)"; widened 2026-12-18: "Let's make
+sure we're not overusing English words when some variables would be more
+understandable"). An induction stated as a theorem with numbered cases,
+base cases first, gives its sizes in symbols ($1 \le |V(H)| < |V(G)|$, not
+"fewer bodies"), and so does every sentence matched against its items. A
+number that a proof splits into cases has its symbol before the split. An
+object that a passage names more than once (a realization, a map, a space
+of motions) gets a symbol where it is introduced, an earlier chapter's
+notation where there is one; a symbol used for two things is renamed, not
+dropped. Titles and openers may keep words.
 
 **C. Proofs.** A proof is a mathematical narrative in KT's vocabulary,
 with `\cref`s as parenthetical anchors, never grammatical subjects; an
@@ -509,8 +510,8 @@ chapters differ in a convention (the overview argues with points, the later
 chapters with normals), the mathematical relation between the two is stated
 once, where it is used. *Tests:* the opening fits in half a page, and each
 of its sentences says what is proved, where, or what uses it; and for any
-sentence, delete it: if no mathematical fact and no pointer is lost, it
-stays deleted.
+sentence, delete it: if no mathematical fact, symbol or pointer is lost,
+it stays deleted.
 
 **Revising an existing chapter (the R-task sweep order).** Statements
 first (B): run the deletion and standalone tests on every environment

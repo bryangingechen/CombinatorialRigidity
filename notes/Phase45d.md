@@ -2,21 +2,14 @@
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
 (PENCIL-READ). Items 1 to 5, 8, 14 to 29, 31, 33 and 34 of 34 closed (the PI reopened 19 as
-item 22). **The first stop is passed: on 2026-12-02 the PI signed off the reduction chapter,
-`pencil-reduction.tex`, as the exemplar**, after six rounds of comments (*Decisions*). The pattern
-for the other four chapters is that file with `blueprint/AUTHORING.md` principles A to F, which
-hold the rule of each round. **The realizations chapter, `pencil-realizations.tex`, landed
-2026-12-03 (item 5)**, the first written from the pattern alone. Item 21's stop (2026-12-08)
-rewrote both chapters and some Lean (items 22 to 29, all landed; the PI's words in
-`notes/pencil-read/item21-for-the-pi.md`). The PI has begun the read (item 30) and found the two
-openings hard to follow; a rule for openings is on trial (item 32), and the reduction chapter's
-opening is rewritten by it as the sample. **On 2026-12-17 the PI passed the sample's opening (its
-lines 1 to 43)**, approved item 33's two splits, which item 34 made that day, and released item
-20, which landed that day too (*Decisions*). **On 2026-12-18 the PI read the paragraphs that
-took the opening's sentences (32 (c))**, and passed them after four places were rewritten that
-day. **Open with the PI: the rest of the reduction chapter. The next concrete step for an agent
-is 32 (d).** Plan and the PI's words:
-`notes/Phase45-design.md` §1, §9.
+item 22). **The reduction chapter, `pencil-reduction.tex`, is the exemplar** (signed off
+2026-12-02, *Decisions*): the pattern for the other four chapters is that file with
+`blueprint/AUTHORING.md` principles A to F. The realizations chapter landed 2026-12-03 (item 5);
+item 21's stop rewrote both (items 22 to 29). In the PI's read (item 30) the exemplar's opening
+is rewritten by a rule on trial (item 32); the PI passed it and the paragraphs that took its
+sentences, and approved symbols for realizations, which six places now use (2026-12-17, 18). **Open with the PI: the rest
+of the reduction chapter. The next concrete step for an agent is 32 (d).** Plan and the PI's
+words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
@@ -53,7 +46,8 @@ last paragraph; `N[v]` and `N_{≥3}[v]` for the closed neighbourhood and its bo
 at least three, `T` for a set of bodies, `S` for motions; a formalization note says what the
 proof does, what the formalization does, and why; the text's simpler argument is told even
 where the Lean cannot follow it, with a note that gives the reason (7.2); sizes in symbols
-wherever a sentence is matched against an item of a theorem; a term of an earlier chapter
+wherever a sentence is matched against an item of a theorem, and a symbol for an object named
+twice, such as a realization `(C, b, Π)` with `R(G, C)` and `Z(G, C)` (2026-12-18); a term of an earlier chapter
 glossed at its first use, and no longer in "Throughout" (item 32); a fact told once, and a subsection's opener that
 does not give the proof; "hinge" for its extensor as a stated abuse, said once; "Let `d ≥ 3`"
 in every statement; a title says "in every dimension" only where a separate statement at
@@ -97,7 +91,8 @@ the overview (its entry has where the cut sentences are).
   the same file, *The second version*, lists the places), which the PI reads at item 30; and
   the sample of item 32 (b): the opening, read by the PI on 2026-12-17, and the five paragraphs
   that took its sentences and two reworded sentences, read on 2026-12-18 (32 (c)), with the
-  four places rewritten that day (the same file, *The PI's read of the paragraphs*). With
+  four places rewritten that day (the same file, *The PI's read of the paragraphs*); not read:
+  the six places that took the symbols (the same file, *Symbols*). With
   it: one sentence of `pencil-theorem.tex`, the order of the three cases on at least three
   bodies in the reduction's proof; and the four rules of `blueprint/AUTHORING.md` as worded.
 - of `pencil-theorem.tex`, item 20's 105 rewritten places: `notes/pencil-read/item20-objects.md`.
@@ -381,7 +376,8 @@ landed 2026-12-17, and so did item 20, one text commit while the PI reads (the P
 run item 20 while I read as well."); its 105 places wait for the PI's read
 (`notes/pencil-read/item20-objects.md`). **The next concrete step for an agent is 32 (d)**: the
 opening of `pencil-realizations.tex` by principle F and the PI's words on the sample, with the
-lessons listed under *The PI's read of the paragraphs*, one text commit; then the rest of the read (item 30), then item 6, in several commits.
+lessons listed under *The PI's read of the paragraphs*, and the notation `(C, b, Π)`, `R(G, C)`
+and `Z(G, C)` at the definitions (the same file, *Symbols*), one text commit; then the rest of the read (item 30), then item 6, in several commits.
 The audit of item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, `blueprint/AUTHORING.md`
@@ -498,3 +494,6 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   `notes/pencil-read/item30-the-pi-read.md`, *The paragraphs of the sample*. Four places are
   rewritten, with the lessons for 32 (d) (`reduction.md`, *The PI's read of the paragraphs*);
   the PI read them and passed the sample ("these samples now look good").
+- **Symbols (the PI, 2026-12-18)**: words in `notes/pencil-read/item30-the-pi-read.md`,
+  *Symbols*. *Sizes in symbols* widened in place to objects, without a new rule (the PI: "let's
+  make sure we're not bloating them too mcuh"); the sample's six places in `reduction.md`.

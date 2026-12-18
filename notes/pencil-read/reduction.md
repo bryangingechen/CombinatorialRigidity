@@ -418,3 +418,23 @@ definition comes before the abuse of notation that follows it, which is said in 
 sentences; a term used only of one kind of object is defined of it ("the hinge of an edge"); a general fact is stated once, without the list of the places it applies; no idiom
 ("from the start") stands for a mathematical relation; a comparison with the overview's statement
 is one sentence, "at `d = 3` this is …, with … in place of …".
+
+## Symbols (2026-12-18)
+
+The PI's words: `item30-the-pi-read.md`, *Symbols*. The notation, in six places; no statement's
+claim, pin, label or `\uses` changed.
+
+- **The property** ("The induction"): a pencil realization of `G` is written `(C, b, Π)`, and its
+  rank is `rank R(G, C)`, the rigidity matrix of `def:rigidity-matrix` with the hinges `C_e`.
+- **Base case (1)**: `Z(G, C)` for the motions, with `rank R(G, C) = D|V(G)| - dim Z(G, C)`; the
+  constant normal and subspace are `b_0` and `Π_0`, as `b` and `Π` now name the maps.
+- **The moving lemma**: `(C, b, Π)` goes to `(Λ_h C, gb, gΠ)`, with equal ranks; `Λ_h` is
+  defined before the claim.
+- **The cut**: `(C^i, b^i, Π^i)` on `G[V_i]`; `g` is the identity when `c = 0`, so the two cases
+  share one construction; the rank bound is a display.
+- **Parallel edges**: `(C', b', Π')` on the contraction; the bijection is
+  `S ↦ S|_{V(G)∖{w}}` from `Z(G, C)` onto `Z(G/{u, w}, C')`, in the proof and its note.
+- **The loops**: `(C', b, Π)` on `G - L`, with `Z(G, C) = Z(G - L, C')`.
+
+Kept in words: "at the deficiency rank" (a defined term, matched against claim (a)), the
+statements' claims, and the openers.
