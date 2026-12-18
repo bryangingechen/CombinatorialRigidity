@@ -159,3 +159,17 @@ So 32 (c) is read: the paragraphs pass but for four places, rewritten in one tex
 the last point is yes: the lemma at `d = 3` is the overview's, with the normals and the subspaces
 in place of its points and planes, and the sentence after it, that step (3) applies it to the
 polars, says what the paragraph after the table and the one after the cut lemma already say.
+
+The four places were rewritten (`4346f7f2`), and the PI read them.
+
+**PI, 2026-12-18:**
+
+> In 2, we only use the terminology "hinge" in relation to an edge, right? Maybe it's worth
+> specifying that there if it's not too awkward.
+>
+> Otherwise these samples now look good.
+
+So 32 (c) is passed. Every use of "hinge" in the chapter is the hinge of an edge, but for one
+sentence of base case (1)'s proof, "Their hinges" of the subspaces `B_1` and `B_2`. The
+definition now reads "the hinge of an edge `uv` is a subspace …", a subspace "can be the hinge of
+`uv`" exactly when its polar is such a `B`, and the proof's sentence says "The extensors".

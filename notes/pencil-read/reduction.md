@@ -399,9 +399,9 @@ lines the PI read, rewritten in one commit; no statement, pin, label or `\uses` 
   had no gloss or pointer in the chapter. The paragraph now opens with the case `d = 3`, says
   that the overview's theorem states claim (b) in two equivalent forms, distinct panels and
   distinct points, and names each form by its condition, not its ordinal.
-- **The hinge and its polar** (180 to 193, base case (1)). The list of constructions is cut. A
-  hinge is defined first, a subspace of dimension `d - 1` with its extensor, with a pointer to
-  the realizations chapter; then the conditions at an edge as one chain of inclusions; then its
+- **The hinge and its polar** (180 to 193, base case (1)). The list of constructions is cut. The
+  hinge of an edge is defined first (the PI's follow-up: of an edge, as every use is), a
+  subspace of dimension `d - 1` with its extensor, with a pointer to the realizations chapter; then the conditions at an edge as one chain of inclusions; then its
   polar `B`, by reversing them, and `C_B`. The abuse of "hinge" for its extensor is a paragraph
   of its own, after the definition.
 - **"From the start"** (after base case (2)). Now said: in the overview the lifted point of a body
@@ -415,6 +415,6 @@ lines the PI read, rewritten in one commit; no statement, pin, label or `\uses` 
 **For 32 (d) and the builders that copy the sample**: a variant named by an ordinal ("the first
 form") is named by its condition where the chapter uses it, or glossed with its pointer there; a
 definition comes before the abuse of notation that follows it, which is said in its own
-sentences; a general fact is stated once, without the list of the places it applies; no idiom
+sentences; a term used only of one kind of object is defined of it ("the hinge of an edge"); a general fact is stated once, without the list of the places it applies; no idiom
 ("from the start") stands for a mathematical relation; a comparison with the overview's statement
 is one sentence, "at `d = 3` this is …, with … in place of …".
