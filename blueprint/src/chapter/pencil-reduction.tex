@@ -148,21 +148,24 @@ multigraphs at which each step uses the property.
 \end{tabular}
 \end{center}
 
-In this property, claim (b) of \cref{thm:pencil-realization-theorem} is
-in its first form, that adjacent bodies have distinct panels. The
-reduction of \cref{sec:pencil-theorem-reduction} is in the second form,
-that they have distinct points, and at $d = 3$ the polarity exchanges
-the two forms and preserves the rank
-(\cref{lem:pencil-d-rank-agrees-three}). At $d = 3$ the flat
-$\Pi_v^{\perp}$ is a point $p_v$ of the panel of $v$, and a pencil
-realization in dimension $d$ is a pencil realization as
-\cref{sec:pencil-theorem-statement} defines it, with the points $p_v$
-(\cref{lem:pencil-d-agrees-three}). The constructions here across a
+At $d = 3$ the flat $\Pi_v^{\perp}$ is a point $p_v$ of the panel of
+$v$, and a pencil realization in dimension $d$ is a pencil realization
+as \cref{sec:pencil-theorem-statement} defines it, with the points
+$p_v$ (\cref{lem:pencil-d-agrees-three}). There
+\cref{thm:pencil-realization-theorem} states claim (b) in two
+equivalent forms: a simple graph has a pencil realization at
+the deficiency rank in which adjacent bodies have distinct panels, and
+one in which they have distinct points. The property above is claim (b)
+in the form with distinct panels. The reduction of
+\cref{sec:pencil-theorem-reduction} proves it in the form with distinct
+points. The polarity exchanges the points and the panels of a pencil
+realization and preserves its rank, so it takes each form to the other
+(\cref{lem:pencil-d-rank-agrees-three}). The constructions here across a
 cut, and with independent normals on two bodies joined by one edge, are
 then the polars of those of \cref{sec:pencil-theorem-reduction}, with
 the points and the panels exchanged. In the other constructions the two
 ends of an edge have one point and one panel, as they do in the polar.
-At $d = 3$ and in the second form of claim (b), base case~(2) is the
+At $d = 3$ and in the form with distinct points, base case~(2) is the
 hypothesis of \cref{rthm:pencil-theorem-reduction}, and its
 realizations are lifted pictures.
 \Cref{sec:pencil-theorem-sources} compares these cases with those of
@@ -177,20 +180,26 @@ deficiency rank is $0$, $D - 1$ or $D$, as $m = 0$, $m = 1$ or
 $m \ge 2$, and the lemma gives a realization of that rank in each
 case.
 
-In each construction of this chapter, on two bodies, across a cut, at
-parallel edges and at a loop, the hinge of an edge $uv$ lies
-in the panels of $u$ and $v$ and contains the flats of both. Such a
-hinge corresponds to a two-dimensional subspace $B$ of
-$\Pi_u \cap \Pi_v$ that contains $b_u$ and $b_v$. The hinge is the
-polar $B^{\perp}$ of $B$, and in projective terms $B$ is a line through
-the points $b_u$ and $b_v$ in the planes $\Pi_u$ and $\Pi_v$. The
-extensor $C_B$ of the hinge is
-the extensor of a basis of $B^{\perp}$, and distinct subspaces $B$ give
-linearly independent extensors
-(\cref{lem:pencil-d-two-pencil-extension}). We also say hinge for the
-extensor of a hinge: we give an edge the hinge $C_B$, and a hinge is
-nonzero, or two hinges are linearly independent, when their extensors
-are.
+A hinge in dimension $d$ is a subspace of $K^{d+1}$ of dimension
+$d - 1$, and its extensor is the extensor of a basis of it, determined
+up to a nonzero scalar (\cref{sec:pencil-realization}). In a pencil
+realization, the hinge $A$ of an edge $uv$ lies in the panels of $u$
+and $v$ and contains their flats, that is,
+$\Pi_u^{\perp} + \Pi_v^{\perp} \subseteq A \subseteq b_u^{\perp} \cap
+b_v^{\perp}$ (\cref{def:pencil-d-realization}); at a loop, $u = v$.
+Taking polars reverses these inclusions, so a subspace $A$ of dimension
+$d - 1$ is such a hinge exactly when its polar $B = A^{\perp}$ is a
+two-dimensional subspace of $\Pi_u \cap \Pi_v$ that contains $b_u$ and
+$b_v$. In projective terms, $B$ is a line through the points $b_u$ and
+$b_v$ in the planes $\Pi_u$ and $\Pi_v$. For such a subspace $B$ we
+write $C_B$ for the extensor of the hinge $B^{\perp}$. If $B \neq B'$,
+then $C_B$ and $C_{B'}$ are linearly independent
+(\cref{lem:pencil-d-two-pencil-extension}).
+
+We also say hinge for the extensor of a hinge, as in
+\cref{sec:pencil-realization}. So we give an edge the hinge $C_B$, and
+a hinge is nonzero, or two hinges are linearly independent, when their
+extensors are.
 
 \begin{lemma}[At most two bodies]
   \label{lem:pencil-d-base-case}
@@ -325,12 +334,14 @@ two-edge-connected, by definition (\cref{def:cut-edges-2ec}).
   bodies (\cref{lem:pencil-d-lifted-rank-distinct}).
 \end{proof}
 
-At $d = 3$ the polarity takes these realizations to those with
-distinct points at adjacent bodies
-(\cref{lem:pencil-d-rank-agrees-three}), which is the hypothesis of
-\cref{rthm:pencil-theorem-reduction}. There the lifted points are the
-points of the bodies from the start
-(\cref{rlem:pencil-theorem-lifting}).
+At $d = 3$ the polarity takes these realizations to pencil
+realizations of the same rank with distinct points at adjacent bodies
+(\cref{lem:pencil-d-rank-agrees-three}), as the hypothesis of
+\cref{rthm:pencil-theorem-reduction} requires. In
+\cref{sec:pencil-theorem-lifting} the lifted point of a body is its
+point $p_v$, where in the proof above it is its normal $b_v$. So there a
+lifted picture has distinct points at adjacent bodies without the
+polarity (\cref{rlem:pencil-theorem-lifting}).
 
 \subsection{Step (3): a cut}
 
@@ -417,13 +428,9 @@ $h$, as the hinges do, and the normals by $g$.
   $c = g b_v$ with $b_v, c' \in \Pi_v$.
 \end{proof}
 
-At $d = 3$ the vectors $b_u$ and $b_v$ span points of projective
-$3$-space and $\Pi_u$ and $\Pi_v$ are planes through them, and for
-these points and planes the statement is that of
-\cref{rlem:pencil-theorem-move}. In step~(3) the lemma is applied to the
-normals and the subspaces $\Pi_u = p_u^{\perp}$ and
-$\Pi_v = p_v^{\perp}$ of the two ends of the edge that crosses the
-cut, the polars of their panels and of their points.
+At $d = 3$ the lemma is \cref{rlem:pencil-theorem-move}, with $b_u$,
+$b_v$, $\Pi_u$ and $\Pi_v$ in place of $p_u$, $p_v$, $\pi_u$ and
+$\pi_v$.
 
 \begin{lemma}[A cut]
   \label{lem:pencil-d-cut-case}

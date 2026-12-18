@@ -389,3 +389,32 @@ not cover a cut, its sides and "crosses" (the overview defines none of them),
 "two-edge-connected" (defined in the overview's subsection on the reduction), the deficiency
 rank in dimension `d` (in its subsection on every dimension; its first subsection has `d = 3`)
 or `d_G(P)` (its first subsection).
+
+## The PI's read of the paragraphs (32 (c), 2026-12-18)
+
+The PI's words: `item30-the-pi-read.md`, *The paragraphs of the sample*. Four places, by the
+lines the PI read, rewritten in one commit; no statement, pin, label or `\uses` changed.
+
+- **The two forms of claim (b)** (151 to 169, after the table). "First form" and "second form"
+  had no gloss or pointer in the chapter. The paragraph now opens with the case `d = 3`, says
+  that the overview's theorem states claim (b) in two equivalent forms, distinct panels and
+  distinct points, and names each form by its condition, not its ordinal.
+- **The hinge and its polar** (180 to 193, base case (1)). The list of constructions is cut. A
+  hinge is defined first, a subspace of dimension `d - 1` with its extensor, with a pointer to
+  the realizations chapter; then the conditions at an edge as one chain of inclusions; then its
+  polar `B`, by reversing them, and `C_B`. The abuse of "hinge" for its extensor is a paragraph
+  of its own, after the definition.
+- **"From the start"** (after base case (2)). Now said: in the overview the lifted point of a body
+  is its point, here its normal, so there a lifted picture has distinct points without the
+  polarity.
+- **The move at `d = 3`** (after `lem:pencil-d-cut-reposition`). One sentence: the lemma is the
+  overview's, with `b_u`, `b_v`, `Π_u`, `Π_v` in place of `p_u`, `p_v`, `π_u`, `π_v`. The
+  sentence on the polars is cut, as the paragraph after the table and the one after the cut
+  lemma say it.
+
+**For 32 (d) and the builders that copy the sample**: a variant named by an ordinal ("the first
+form") is named by its condition where the chapter uses it, or glossed with its pointer there; a
+definition comes before the abuse of notation that follows it, which is said in its own
+sentences; a general fact is stated once, without the list of the places it applies; no idiom
+("from the start") stands for a mathematical relation; a comparison with the overview's statement
+is one sentence, "at `d = 3` this is …, with … in place of …".

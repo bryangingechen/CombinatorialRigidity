@@ -135,3 +135,27 @@ is open for the paragraphs that took the opening's sentences. The coordinator wi
 recommendation of the preliminaries, which the PI did not address: the overview pins only its
 main theorem and one lemma, so the new definition is a node of the realizations chapter, before
 its first use, and item 10 cites it from the preliminaries.
+
+## The paragraphs of the sample (32 (c), 2026-12-18)
+
+**PI, 2026-12-18:**
+
+> I've read the rest of the sample of pencil-reduction.tex. Most of the new text is fine.
+> - in lines 151-169, the "forms" suddenly appear without any (local) explanation or citation.
+>   e.g. "claim (b) is in its first form".
+> - in lines 180-193, "on two bodies, across a cut, at parallel edges and at a loop,": this
+>   listing seems a bit strange, can we just say what a hinge is for each edge without these
+>   qualifications? "Such a hinge corresponds to a two-dimensional subspace $B$" but the next
+>   sentence says that it's the polar of that subspace. This read a little awkwardly. The last
+>   sentence also feels a bit scattered; maybe it could be split into separate sentences? Maybe
+>   we should just give a definition of a hinge first and then briefly mention how we abuse
+>   notation if that's the intention here.
+> - In lines 331-33 "bodies from the start" is unclear to me.
+> - In lines 420-423, are we just trying to say "At d=3 the statement is that of
+>   pencil-theorem-move?"
+
+So 32 (c) is read: the paragraphs pass but for four places, rewritten in one text commit
+(`reduction.md`, *The PI's read of the paragraphs*), which the PI has not yet read. The answer to
+the last point is yes: the lemma at `d = 3` is the overview's, with the normals and the subspaces
+in place of its points and planes, and the sentence after it, that step (3) applies it to the
+polars, says what the paragraph after the table and the one after the cut lemma already say.
