@@ -168,11 +168,12 @@ Pictures, the lifting space and lifted pictures, with the lemma that a
 lifted picture over an admissible picture is a pencil realization, are
 in \cref{sec:pencil-d-carrier}. A lifted picture is a
 \emph{configuration} in this chapter, and its lifted points are
-written $p_v$. What is left of this subsection is for the other
-subsections of \cref{sec:pencil-lifting}: the plane normal and the two
-lemmas on the lines through the lifted points at $d = 3$, the
-statement that the induction proves, and the lemma that each step of
-the induction uses (\cref{lem:pencil-lifted-one-witness}). Throughout,
+written $p_v$, as in the subsection of \cref{sec:pencil-lifting} on
+dimension three, which has the plane normals $n_v$ and the two lemmas
+on the lines through the lifted points. What is left of this subsection
+is for the other subsections of that chapter: the statement that the
+induction proves, and the lemma that each step of the induction uses
+(\cref{lem:pencil-lifted-one-witness}). Throughout,
 $K$ is an infinite field and $G$ satisfies the standing hypotheses
 (\cref{def:pencil-lifted-hypotheses}): it is finite, simple and connected, with
 minimum degree at least two. In a simple graph a body has as many
@@ -224,54 +225,6 @@ the zero sets of two polynomials that are each nonzero somewhere on it.
 Such a point exists, as two nonempty Zariski-open subsets of a linear
 space meet (\cref{lem:pencil-lifted-fibre-intersection}).
 
-\begin{definition}[The plane normal of a lifted picture in dimension three]
-  \label{def:pencil-configuration}
-  \lean{CombinatorialRigidity.Molecular.pencilNormalOfPicture,
-        CombinatorialRigidity.Molecular.pencilNormalOfPicture_ne_zero_iff}
-  \leanok
-  \uses{def:pencil-d-configuration}
-  Let $p = (q, z)$ be a lifted picture in dimension three
-  (\cref{def:pencil-d-configuration}), a \emph{configuration} in this
-  chapter, whose lifted points we write
-  $p_v = (x_v, y_v, z_v, 1) \in K^4$. Given a choice of three bodies
-  $a_v, b_v, c_v$ at every body $v$, the \emph{plane normal} of $p$ at
-  $v$ is the vector $n_v \in K^4$ with
-  $n_v \cdot w = \det[p_{a_v}, p_{b_v}, p_{c_v}, w]$ for every
-  $w \in K^4$.
-\end{definition}
-
-In the pencil realization of a configuration, the panel of a body $v$ is
-the plane through the points of its closed neighbourhood. A normal of
-that plane is determined only up to a scalar, and we fix one by computing
-it from three of the points. The plane normal $n_v$ is orthogonal to
-$p_{a_v}$, $p_{b_v}$ and $p_{c_v}$, as a determinant with two equal rows
-vanishes. It is nonzero exactly when these three points are linearly
-independent, and then $n_v^{\perp}$ is the plane through them. The
-coordinates of $n_v$ are polynomials in those of $q$ and $z$.
-
-\begin{lemma}[The plane through three points of a closed neighbourhood contains all of it]
-  \label{lem:pencil-selector-plane-contains-nbhd}
-  \lean{CombinatorialRigidity.Molecular.dotProduct_pencilNormalOfPicture_eq_zero_of_mem_closedNbhd}
-  \leanok
-  \uses{def:pencil-configuration, def:pencil-lifting-space}
-  Let $q$ be a picture, $z \in L(q)$, and $v$ a body of $G$ whose
-  three chosen bodies $a_v, b_v, c_v$ lie in the closed neighbourhood
-  of $v$. Then the plane normal $n_v$ is orthogonal to $p_w$ for every
-  $w$ in the closed neighbourhood of $v$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  As $z \in L(q)$, there are $a, b, c \in K$ with
-  $z_w = a x_w + b y_w + c$ for every $w$ in the closed neighbourhood of
-  $v$. For each such $w$, the point $p_w$ is therefore the image of the
-  homogeneous picture point $(x_w, y_w, 1)$ under the linear map
-  $(\xi, \eta, \omega) \mapsto (\xi, \eta, a\xi + b\eta + c\omega, \omega)$
-  from $K^3$ to $K^4$. The four points $p_{a_v}, p_{b_v}, p_{c_v}, p_w$
-  lie in its image, of dimension at most three. So they are linearly
-  dependent, and $n_v \cdot p_w = \det[p_{a_v}, p_{b_v}, p_{c_v}, p_w]$
-  vanishes.
-\end{proof}
-
 \begin{definition}[The general configuration attains]
   \label{def:pencil-lifted-rank}
   \lean{Graph.HasLiftedRank}
@@ -316,79 +269,6 @@ Over an infinite field a nonzero polynomial has a non-root, so the
 pictures $q$ with $P(q) \neq 0$ form a nonempty Zariski-open set. Over a
 finite field a nonzero polynomial can vanish at every point, and the
 definition then holds vacuously.
-
-\begin{lemma}[The rank of a configuration is the rank of the joins of its points]
-  \label{lem:pencil-config-point-join-rank}
-  \lean{CombinatorialRigidity.Molecular.finrank_span_rigidityRows_pencilConfigFramework,
-        CombinatorialRigidity.Molecular.pencilConfigFramework,
-        Graph.IsAdmissiblePicture.pencilConfigFramework_supportExtensor_ne_zero}
-  \leanok
-  \uses{def:pencil-lifted-rank, def:body-hinge-framework, def:extensor,
-        lem:polarity-join, lem:screw-map-rows}
-  Let $p = (q, z)$ be a configuration of $G$, and let $F_p$ be the
-  body-hinge framework on $G$ (\cref{def:body-hinge-framework}) whose
-  hinge at each edge $uv$ is the line $p_u \vee p_v$
-  (\cref{def:extensor}). Then the rigidity matrix of $F_p$ has the rank
-  of $p$ (\cref{def:pencil-lifted-rank}). If $q$ is admissible, every
-  hinge of $F_p$ is nonzero.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{thm:projective-invariance}
-  The hinge at $uv$ of the panel-hinge framework that defines the rank
-  of $p$ is the meet of the planes $p_u^{\perp}$ and $p_v^{\perp}$. It is
-  the image of $p_u \vee p_v$ under the polarity
-  (\cref{lem:polarity-join}), an invertible linear map of
-  the screw space over every field. So the two rigidity matrices have the
-  same rank (\cref{lem:screw-map-rows}). Over an admissible picture,
-  adjacent picture points differ. A relation
-  $\lambda\, p_u + \mu\, p_v = 0$ then has $\lambda + \mu = 0$ in the last
-  coordinate and $\lambda\,(q_u - q_v) = 0$ in the first two, so
-  $\lambda = \mu = 0$. Hence $p_u$ and $p_v$ are linearly independent,
-  and their join is nonzero.
-\end{proof}
-
-\begin{fmlnote}
-  \label{fmlnote:pencil-config-point-join-rank}
-  A body-hinge framework has a hinge at every label of the ambient set
-  of edge labels, also at labels that are not edges of $G$. There the
-  formal framework $F_p$ has one fixed nonzero line. No rigidity row
-  reads it, and it keeps every hinge nonzero, as a pencil realization
-  requires.
-\end{fmlnote}
-
-\begin{lemma}[A configuration over an admissible picture is a pencil realization]
-  \label{lem:pencil-config-distinct-realization}
-  \lean{Graph.IsAdmissiblePicture.hasPencilPanelRealization_pencilConfigFramework}
-  \leanok
-  \uses{lem:pencil-config-point-join-rank,
-        lem:pencil-selector-plane-contains-nbhd,
-        def:pencil-panel-realization}
-  Let $q$ be an admissible picture of $G$, $z \in L(q)$ and
-  $p = (q, z)$. Choose at every body $v$ three members of its closed
-  neighbourhood with non-collinear picture points, and let $n_v$ be the
-  resulting plane normal (\cref{def:pencil-configuration}). Then the
-  framework $F_p$ of \cref{lem:pencil-config-point-join-rank}, with
-  panel normals $n_v$ and concurrency points $p_v$, is a pencil
-  realization of $G$ (\cref{def:pencil-panel-realization}) whose
-  adjacent points are linearly independent.
-\end{lemma}
-\begin{proof}
-  \leanok
-  The three chosen configuration points at $v$ are linearly independent,
-  since their picture points are, so $n_v \neq 0$. And $n_v$ is
-  orthogonal to $p_w$ for every $w$ in the closed neighbourhood of $v$
-  (\cref{lem:pencil-selector-plane-contains-nbhd}).
-
-  The two ends of an edge $uv$ lie in the closed neighbourhoods of both
-  $u$ and $v$. So $p_u$ and $p_v$ are orthogonal to $n_u$ and to $n_v$:
-  the line $p_u \vee p_v$ lies in both panels, and it passes through
-  both points by construction. Taking $w = v$ gives the incidence
-  $p_v \cdot n_v = 0$, and $p_v \neq 0$ since its last coordinate is $1$.
-  Adjacent points are linearly independent, and every hinge is nonzero
-  (\cref{lem:pencil-config-point-join-rank}). By the same lemma the rank
-  of $F_p$ is the rank of $p$.
-\end{proof}
 
 The next lemma is stated for every invertible linear map of $K^4$,
 because we need two such maps. One scales and shifts the heights
@@ -4147,7 +4027,7 @@ of $G_{uw}$. So they form a proper subspace of $L(q)$
   \label{lem:pencil-lifted-conjunct-three}
   \lean{CombinatorialRigidity.Molecular.isNondeg_pencilConfig_of_planeDiff}
   \leanok
-  \uses{def:pencil-nondegenerate, def:pencil-configuration,
+  \uses{def:pencil-nondegenerate, lem:pencil-config-distinct-realization,
         def:pencil-admissible-picture, def:pencil-lifting-space,
         lem:pencil-flag-genericity}
   Let $G$ be a finite multigraph with every closed hub-neighbourhood of at
@@ -4221,7 +4101,7 @@ non-root gives a realization with every condition.
   $y_1, y_2, y_3 \in K^4$, let $y_1 \times y_2 \times y_3$ be the vector
   with $(y_1 \times y_2 \times y_3) \cdot t = \det[y_1, y_2, y_3, t]$ for
   every $t \in K^4$, as for the plane normal of
-  \cref{def:pencil-configuration}. It is orthogonal to $y_1$, $y_2$ and
+  \cref{lem:pencil-config-distinct-realization}. It is orthogonal to $y_1$, $y_2$ and
   $y_3$, its coordinates are polynomials in theirs, and it is nonzero
   exactly when they are linearly independent.
   The parameters are a vector $m_v \in K^4$ and three auxiliary vectors at

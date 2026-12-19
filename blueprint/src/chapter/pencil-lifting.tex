@@ -150,14 +150,6 @@ scenes~\cite[Definition~2.3]{whiteley1984}. Their heights are the
 globally affine ones, and Whiteley notes that they form a space of
 dimension three~\cite[p.~78]{whiteley1989}.
 
-\begin{fmlnote}
-  \label{fmlnote:pencil-lifting-space}
-  In the formalization a height is a function on a fixed set of bodies
-  that contains $V(G)$, and a height of $L(q)$ vanishes off $V(G)$. So
-  $\dim L(q)$ is the dimension of a space of heights on $V(G)$, also
-  when $G$ does not have every body of that set.
-\end{fmlnote}
-
 A lifted picture has $d - 2$ heights, which lift each body to a vector
 of $K^{d+1}$. We define it from $d = 2$ on, where it has no height.
 
@@ -225,8 +217,8 @@ same holds for each of the $d - 2$ heights.
 
 \begin{lemma}[The lifted points of a closed neighbourhood]
   \label{lem:pencil-d-condition-linear}
-  % Pins, in order: the last sentence, for heights that are zero outside V(G) (the note after
-  % lem:pencil-lifting-space-affine); at d = 3, that a nonzero vector orthogonal to the lifted
+  % Pins, in order: the last sentence, for heights that are zero outside V(G) (the note at the
+  % end of the subsection); at d = 3, that a nonzero vector orthogonal to the lifted
   % points of N[v] is a multiple of n^1; the map sigma_v.
   % Formalized and not pinned: the first sentence
   % (Graph.IsAdmissiblePicture.finrank_span_pencilConfigPointGrade_closedNbhd_le_iff), the
@@ -262,8 +254,11 @@ same holds for each of the $d - 2$ heights.
 \end{lemma}
 \begin{proof}
   \leanok
-  Let $\phi \colon K^{d+1} \to K^3$ keep the first, the second and the
-  last coordinate, so that $\phi(b_w) = (q_w, 1)$ at every body $w$. As
+  Let $\phi \colon K^{d+1} \to K^3$ be the projection to the first, the
+  second and the last coordinate,
+  $\phi(\xi, \eta, \zeta^1, \dots, \zeta^{d-2}, \omega) =
+  (\xi, \eta, \omega)$, so that $\phi(b_w) = (q_w, 1)$ at every body
+  $w$. As
   $q$ is admissible, three members of $N[v]$ have linearly independent
   vectors $(q_w, 1)$. Their lifted points are then linearly independent,
   and the lifted points of $N[v]$ span a subspace $U$ with
@@ -272,8 +267,9 @@ same holds for each of the $d - 2$ heights.
   Suppose that $\dim U \le 3$. Then $\dim U = 3$, and $\phi$ restricts
   to an isomorphism of $U$ onto $K^3$. Its inverse is a linear map
   $\sigma \colon K^3 \to K^{d+1}$ with $\phi \circ \sigma$ the identity.
-  So $\sigma$ keeps the first, the second and the last coordinate, and
-  its coordinate at the $i$-th height is a linear form
+  So the first, the second and the last coordinate of
+  $\sigma(\xi, \eta, \omega)$ are $\xi$, $\eta$ and $\omega$, and its
+  coordinate at the $i$-th height is a linear form
   $a^i \xi + c^i \eta + e^i \omega$. Each $b_w$ with $w \in N[v]$ lies
   in $U$ and has $\phi(b_w) = (q_w, 1)$, so $b_w = \sigma(q_w, 1)$, and
   its $i$-th height is $z^i_w = a^i x_w + c^i y_w + e^i$.
@@ -353,6 +349,55 @@ through the lifted points of $N[v]$. Like the rank of every pencil
 realization, $\operatorname{rank}(q, z)$ is at most the deficiency rank
 (\cref{sec:pencil-nondegenerate}).
 
+\begin{fmlnote}
+  \label{fmlnote:pencil-lifting-space}
+  In the text a picture and a height are maps on $V(G)$, and a
+  framework has an extensor at each edge of $G$. In the formalization
+  the bodies of every multigraph are elements of one fixed set, and the
+  edges are labels of another, and these maps are defined on the two
+  sets. The reason is that a multigraph and its subgraphs, and a
+  multigraph and its contractions, then have one space of heights and
+  one space of motions. The consequences in this chapter are the
+  following.
+
+  A height of $L(q)$ is zero outside $V(G)$
+  (\cref{def:pencil-lifting-space}). So $\dim L(q)$ is the dimension of
+  a space of heights on $V(G)$, also when $G$ does not have every body
+  of the fixed set.
+
+  A motion has a screw at every body of the fixed set
+  (\cref{sec:molecular-rigidity-matrix-blocks}), which is arbitrary at a
+  body outside $V(G)$. The rows of the rigidity matrix are those of the
+  edges of $G$, and their entries at such a body are zero, so the rank
+  is that of the text.
+  A family of the lifting planes $F(q)$
+  (\cref{def:pencil-lifting-planes}) has an affine function at every
+  body of the fixed set too, arbitrary outside $V(G)$, and each such
+  body adds three to $\dim F(q)$.
+
+  A framework has an element of the screw space at every edge label. A
+  pencil realization requires it to be nonzero also at a label that is
+  not an edge of $G$ (the note after \cref{def:pencil-d-realization}),
+  and the panel-hinge framework with normals $b$ can have zero there.
+  So the framework of the formalization in
+  \cref{lem:pencil-d-config-realization} is the second framework of the
+  note after \cref{lem:pencil-d-point-configuration}, and the framework
+  $C'$ of \cref{lem:pencil-config-point-join-rank} has the extensor of
+  two fixed basis vectors at such a label. The rigidity matrix has no
+  row there, so the ranks are those of the text.
+
+  Katoh and Tanigawa's theorem is formalized for a set of edge labels
+  that has a label to spare (\cref{rem:fresh-edge-supply}), and
+  \cref{lem:pencil-jj-chart} has this hypothesis. The proof of
+  \cref{thm:pencil-jj-equality} first relabels the edges into a larger
+  set, and the theorem has no such hypothesis.
+
+  The numbers $|V(G)|$ and $|N[v]|$ are counts, which the formalization
+  takes to be zero for an infinite set. So a statement with one of
+  these numbers is meant for a finite set of bodies, and a lemma that
+  counts bodies assumes one (\cref{lem:pencil-feasible-hub-conditions}).
+\end{fmlnote}
+
 \subsection{The general lifted picture}
 
 The induction on lifted pictures proves one statement about each graph
@@ -419,6 +464,125 @@ realization too, that the first is its polar, and that the two have
 one rank (\cref{lem:pencil-config-point-join-rank}). It then gives
 each result of the chapter at $d = 3$ beside the statement of
 \cref{sec:pencil-theorem-lifting}.
+
+In this subsection $d = 3$. A lifted picture $(q, z)$ has one height
+$z$, and we write $p_v = (x_v, y_v, z_v, 1)$ for its lifted points, as
+\cref{sec:pencil-theorem-lifting} does.
+
+\begin{lemma}[The lines through the lifted points]
+  \label{lem:pencil-config-point-join-rank}
+  % Pins, in order: the equality of the ranks; the framework C', with a fixed nonzero element
+  % at a label that is not an edge of G (fmlnote:pencil-lifting-space); that its elements are
+  % nonzero over an admissible picture.
+  \lean{CombinatorialRigidity.Molecular.finrank_span_rigidityRows_pencilConfigFramework,
+        CombinatorialRigidity.Molecular.pencilConfigFramework,
+        Graph.IsAdmissiblePicture.pencilConfigFramework_supportExtensor_ne_zero}
+  \leanok
+  \uses{def:pencil-d-configuration, def:pencil-admissible-picture,
+        def:body-hinge-framework, def:extensor, lem:polarity-join,
+        lem:screw-map-rows}
+  Let $d = 3$, and let $(q, z)$ be a lifted picture of a multigraph $G$
+  (\cref{def:pencil-d-configuration}), with lifted points $p_v$. Let
+  $C'$ be the body-hinge framework on $G$
+  (\cref{def:body-hinge-framework}) with the extensor
+  $C'_e = p_u \vee p_v$ at every edge $e$ with ends $u$ and $v$
+  (\cref{def:extensor}). Then
+  $\operatorname{rank} R(G, C') = \operatorname{rank}(q, z)$. If $q$ is
+  admissible (\cref{def:pencil-admissible-picture}), then at every edge
+  $uv$ the lifted points $p_u$ and $p_v$ are linearly independent, and
+  $C'_e$ is the extensor of the line through them.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:projective-invariance}
+  The rank of $(q, z)$ is that of the panel-hinge framework $C$ with
+  normals $p$, which has $C_e = C(p_u, p_v)$ at an edge $e$ with ends
+  $u$ and $v$. The polarity $*$ of $\bigwedge^2 K^4$ is a linear
+  automorphism with $*(y_1 \vee y_2) = C(y_1, y_2)$ for all
+  $y_1, y_2 \in K^4$ (\cref{lem:polarity-join}). So $C_e = *C'_e$ at
+  every edge, and the two frameworks have the same rank
+  (\cref{lem:screw-map-rows}).
+
+  Let $q$ be admissible, and let $uv$ be an edge, so that
+  $q_u \neq q_v$. A relation $\lambda p_u + \mu p_v = 0$ has
+  $\lambda + \mu = 0$ in the last coordinate and
+  $\lambda (q_u - q_v) = 0$ in the first two, so $\lambda = \mu = 0$.
+  Hence $p_u$ and $p_v$ are linearly independent, and $p_u \vee p_v$ is
+  the extensor of the line that they span.
+\end{proof}
+
+\begin{lemma}[The lifted points as the points of the bodies]
+  \label{lem:pencil-config-distinct-realization}
+  % Pins, in order: the realization; the vector n_v; that n_v is nonzero exactly when the three
+  % lifted points are linearly independent.
+  \lean{Graph.IsAdmissiblePicture.hasPencilPanelRealization_pencilConfigFramework,
+        CombinatorialRigidity.Molecular.pencilNormalOfPicture,
+        CombinatorialRigidity.Molecular.pencilNormalOfPicture_ne_zero_iff}
+  \leanok
+  \uses{lem:pencil-config-point-join-rank, def:pencil-panel-realization,
+        def:pencil-lifting-space, def:pencil-admissible-picture}
+  Let $d = 3$, let $q$ be an admissible picture of a multigraph $G$,
+  and let $(q, z)$ be a lifted picture with $z \in L(q)$
+  (\cref{def:pencil-lifting-space}), with lifted points $p_v$. At each
+  body $v$ let $w_1$, $w_2$ and $w_3$ be three members of $N[v]$ whose
+  vectors $(q_{w_1}, 1)$, $(q_{w_2}, 1)$ and $(q_{w_3}, 1)$ are linearly
+  independent, and let $n_v \in K^4$ be the vector with
+  \[
+    n_v \cdot x \;=\; \det(p_{w_1}, p_{w_2}, p_{w_3}, x)
+    \qquad \text{for every } x \in K^4 .
+  \]
+  Then $n_v$ is nonzero, and $n_v^{\perp}$ is the plane through the
+  lifted points of $N[v]$. With the framework $C'$ of
+  \cref{lem:pencil-config-point-join-rank}, $(C', n, p)$ is a pencil
+  realization of $G$ (\cref{def:pencil-panel-realization}), in which
+  the points $p_u$ and $p_v$ are linearly independent at every edge
+  $uv$, and its rank is $\operatorname{rank}(q, z)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $v$ be a body. The vectors $(q_{w_i}, 1)$ are the lifted points
+  $p_{w_i}$ without their height coordinate, so $p_{w_1}$, $p_{w_2}$
+  and $p_{w_3}$ are linearly independent. Then the linear form
+  $x \mapsto \det(p_{w_1}, p_{w_2}, p_{w_3}, x)$ is nonzero, and so is
+  $n_v$. It vanishes at $p_{w_1}$, $p_{w_2}$ and $p_{w_3}$, so
+  $n_v^{\perp}$ is the plane that they span. As $z \in L(q)$, there are
+  $\alpha, \beta, \gamma \in K$ with
+  $z_w = \alpha x_w + \beta y_w + \gamma$ for every $w \in N[v]$. So
+  the lifted points of $N[v]$ lie in the image of the linear map
+  $(\xi, \eta, \omega) \mapsto
+  (\xi, \eta, \alpha \xi + \beta \eta + \gamma \omega, \omega)$ of $K^3$
+  to $K^4$, which has dimension at most three. For $w \in N[v]$ the four
+  vectors $p_{w_1}$, $p_{w_2}$, $p_{w_3}$ and $p_w$ are therefore
+  linearly dependent, and $n_v \cdot p_w = 0$. So the lifted points of
+  $N[v]$ lie in the plane $n_v^{\perp}$.
+
+  Let $e$ be an edge with ends $u$ and $v$. Both ends lie in $N[u]$ and
+  in $N[v]$, so $p_u$ and $p_v$ lie in $n_u^{\perp}$ and in
+  $n_v^{\perp}$. They are linearly independent, and the hinge of $e$ in
+  $C'$ is the line $A_e$ through them
+  (\cref{lem:pencil-config-point-join-rank}). So
+  $p_v \in A_e \subseteq n_v^{\perp}$, and likewise at $u$. Each $p_v$
+  is nonzero, as its last coordinate is $1$, and $p_v \cdot n_v = 0$,
+  as $v \in N[v]$. So $(C', n, p)$ is a pencil realization. Its rank is
+  $\operatorname{rank}(q, z)$, by the same lemma.
+\end{proof}
+
+Two points of projective space are distinct exactly when their vectors
+are linearly independent, so $(C', n, p)$ has distinct points at
+adjacent bodies (\cref{def:pencil-distinct-realization}). It is the
+pencil realization of \cref{rlem:pencil-theorem-lifting}: the lifted
+point of a body is its point, the hinge of an edge is the line through
+the lifted points of its two ends, and the panel of a body $v$ is the
+plane $n_v^{\perp}$ through the lifted points of $N[v]$.
+
+The realization $(C, b, \Pi)$ of \cref{lem:pencil-d-config-realization}
+is its polar. Indeed, at $d = 3$ its normals are $b_v = p_v$, its
+subspaces are $\Pi_v = n_v^{\perp}$, and its extensors are
+$C_e = C(p_u, p_v) = *(p_u \vee p_v) = *C'_e$
+(\cref{lem:polarity-join}). So it is the pencil realization
+$(*C', p, n)$ with the normals $p_v$ and the points $n_v$
+(\cref{lem:pencil-d-agrees-three}), which is the polar of $(C', n, p)$
+(\cref{lem:pencil-self-dual}).
 
 \subsection{Examples and remarks}
 

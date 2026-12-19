@@ -638,6 +638,118 @@ Item 9: three places of `sec:main-component-statements` cite the lifting lemma w
 `(a, b, −1, c)` of its old statement at `d = 3`. Group 6: `pencil.tex` is titled "a sketch" and
 has none.
 
+## Group 1, second commit: the note on the ambient sets, and two lemmas of "Dimension three" (item 6, 2026-12-19)
+
+With this commit group 1 is landed. `pencil-lifting.tex` is 593 lines: "Lifted pictures" ends
+with the note on the ambient sets (48 lines, under `fmlnote:pencil-lifting-space`), and
+"Dimension three" has its first two nodes, with a lead-in and two paragraphs after them (131
+lines with its opener; group 6 adds the list of the chapter's results at `d = 3`).
+`main-component.tex` loses 128 lines. The account is of nodes, pins and statements.
+
+**The note on the ambient sets.** It says what the text has and what the formalization has (one
+fixed set of bodies and one of edge labels for every multigraph), why (a multigraph, its
+subgraphs and its contractions then have one space of heights and one of motions), and five
+consequences, each a paragraph: a height of `L(q)` is zero outside `V(G)`; a motion and a family
+of `F(q)` are arbitrary at a body outside `V(G)`, which changes no rank and adds three to
+`dim F(q)`; a framework has an element at every edge label, so the frameworks of
+`lem:pencil-d-config-realization` and `lem:pencil-config-point-join-rank` have a fixed nonzero
+one at a label that is not an edge; `lem:pencil-jj-chart` has the hypothesis of a spare label and
+`thm:pencil-jj-equality` relabels; `|V(G)|` and `|N[v]|` are counts that are zero for an infinite
+set. Read on the Lean for it: the body of `Graph.liftingSpace`; the statement of
+`Graph.finrank_liftingPlanes`, which is `3|V(G)^c| + dim L(q)`; the body of
+`pencilConfigFramework`; the hypothesis of the pin of `lem:pencil-jj-chart`, and the first lines
+of the proof of the pin of `thm:pencil-jj-equality`. Taken from text already checked: the second
+framework, from the note after `lem:pencil-d-point-configuration` (35 (b)); that a motion has a
+screw at every body of the fixed set, from the note after `lem:pencil-d-nonsimple-case` (item
+28) and the proof of `lem:screw-embedding-rank`. It replaces the notes mc 4 and mc 10. The notes
+mc 16, mc 31 and mc 39 are still in the old files with their nodes: their groups delete them and
+cite this note.
+
+**The debts.** *Item 28*: the note after `lem:pencil-d-nonsimple-case` cites this note for the
+fixed set of bodies, where it cited `sec:molecular-rigidity-matrix-blocks`, which this note
+cites. *Item 5, as corrected*: the note after `def:pencil-d-realization` has one more sentence,
+which points here for the fixed sets; the note after `lem:pencil-d-point-configuration` cites
+that note already. Both chapters were read by the PI, and the two places are on the work log's
+list of prose not read.
+
+**Where the nodes and the pins went.**
+
+- **`lem:pencil-config-point-join-rank`**, "The lines through the lifted points": the framework
+  `C'` with `C'_e = p_u ∨ p_v`; `rank R(G, C') = rank(q, z)`, for every picture, as the pin has
+  it; and over an admissible picture `p_u` and `p_v` are independent at every edge and `C'_e` is
+  the extensor of the line through them, where the pin says that `C'_e` is nonzero. Three pins
+  as before. Its `\uses` has `def:pencil-d-configuration`, where the rank is now defined, for
+  `def:pencil-lifted-rank` (an edge with no Lean basis), and `def:pencil-admissible-picture`.
+- **`lem:pencil-config-distinct-realization`**, "The lifted points as the points of the bodies".
+  It takes the plane normal of `def:pencil-configuration`, which its statement defines: `n_v`
+  with `n_v · x = det(p_{w_1}, p_{w_2}, p_{w_3}, x)` for three members of `N[v]` at points not on
+  a line. The statement: `n_v` is nonzero and `n_v^⊥` is the plane through the lifted points of
+  `N[v]`; `(C', n, p)` is a pencil realization, with `p_u` and `p_v` independent at every edge,
+  of rank `rank(q, z)`. **Three pins**: the realization, `pencilNormalOfPicture` and
+  `pencilNormalOfPicture_ne_zero_iff`. Against the first: its three bodies are named by a map
+  `sel` with exactly the statement's hypothesis, its normals are those vectors (by
+  `dotProduct_cross₃`, `cross₃ x y z · w = det[x, y, z, w]`), and its points are the lifted
+  points. The independence at an edge and the rank are the first lemma's, which the statement
+  cites. The proof is re-derived: `lem:pencil-selector-plane-contains-nbhd` is three sentences
+  of it (the lifted points of `N[v]` lie in the image of a linear map of `K^3`), as its Lean has
+  it, so the proof does not use the lifting lemma.
+- **`def:pencil-configuration`** and **`lem:pencil-selector-plane-contains-nbhd`** are gone. The
+  two citations of the first that were left (the `\uses` of `lem:pencil-lifted-conjunct-three`,
+  one sentence of the proof of `lem:pencil-generic-steer`) are of
+  `lem:pencil-config-distinct-realization`.
+- **After the two lemmas**, two paragraphs of text: `(C', n, p)` has distinct points at adjacent
+  bodies and is the realization of `rlem:pencil-theorem-lifting`; and the realization
+  `(C, b, Π)` of `lem:pencil-d-config-realization` is its polar, as `b = p`, `Π_v = n_v^⊥` and
+  `C_e = C(p_u, p_v) = *(p_u ∨ p_v)` (`lem:polarity-join`, `lem:pencil-d-agrees-three`,
+  `lem:pencil-self-dual`).
+
+**The pin that went** (C8), 1214 to 1213:
+`dotProduct_pencilNormalOfPicture_eq_zero_of_mem_closedNbhd`, which the realization's proof
+calls. No declaration is left with neither a pin nor a caller.
+
+**`scripts/blueprint-deps.py`, against the parent**: nodes 756 to 754; pins 1214 to 1213; nodes
+with four pins or more 34 and 34; missing edges 23 and 23; `\uses` with no Lean basis 170 to 169
+(the edge of the first lemma to `def:pencil-lifted-rank`); reached only through another pinned
+node 109 and 109; pins that nothing reaches 215 and 215. No missing or unbacked edge is new.
+
+**C12.** In the proof of `lem:pencil-d-condition-linear`, `φ` "is the projection to the first,
+the second and the last coordinate", with its formula, and "the first, the second and the last
+coordinate of `σ(ξ, η, ω)` are `ξ`, `η` and `ω`".
+
+**Cut**: the paragraph after the old definition of the plane normal, whose facts are in the
+second lemma's statement and proof; the choice of three bodies as a sentence of the old lemma,
+now its hypothesis.
+
+**Lean, docstrings only**, three files (`Pencil/Chart.lean`, `MainComponent/Carrier.lean`,
+`MainComponent/Configuration.lean`): the three labels that are gone, and the leads of the two
+declarations on the plane normal, whose pin moved. `scripts/check-docstring-labels.py` is at 0.
+The full build rebuilt the three modules and no importer, with no warning; `lake lint` passed.
+
+**The builder's calls, for the PI's read.**
+
+1. *The note is at the end of "Lifted pictures"* (call 12 of the outline), in six paragraphs, and
+   has the facts for nodes of later subsections (the lifting planes, the dimension of the
+   lifting space), so that their groups cite it and add nothing.
+2. *The note gives a reason for the fixed sets*, one sentence.
+3. *Two places change in chapters that the PI has read*: a citation in the reduction chapter, a
+   sentence in the realizations chapter.
+4. *The letters of "Dimension three"*: `p_v` for the lifted points, as in the overview; `n_v` for
+   the normal of the plane through those of `N[v]`; `C'` for the framework of the lines;
+   `w_1`, `w_2`, `w_3` for the three chosen bodies, as `b` is the letter of the normals.
+5. *The first lemma says that `p_u` and `p_v` are independent*, and that `C'_e` is the extensor
+   of their line, for the pin's "nonzero".
+6. *The plane normal is defined in the second lemma's statement*, which has its two pins.
+7. *That the realization of subsection 1 is the polar is text after the lemmas*, a derivation in
+   three sentences, and not a node.
+
+**For group 6.** The opener of "Dimension three" promises each result of the chapter at `d = 3`
+beside the overview's statement. Two paragraphs of the old text on these two lemmas are still
+after `def:pencil-lifted-rank` in `main-component.tex`: why the normals of a lifted picture are
+its lifted points and not the plane normals, and Whiteley's polar reading of scenes.
+**For group 2.** The note of the lifting system (mc 16) says that the formal system requires its
+heights and coefficient vectors to vanish outside `V(G)`. The note on the ambient sets has this
+for the heights only.
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.

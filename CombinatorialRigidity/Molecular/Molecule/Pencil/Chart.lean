@@ -16,8 +16,8 @@ The parametrization of pencil realizations in the proof of `lem:pencil-generic-s
 
 For `x, y, z ∈ K⁴`, `cross₃ x y z` is the vector with `cross₃ x y z ⬝ᵥ w = det[x, y, z, w]` for
 every `w`: the product `y₁ × y₂ × y₃` of that proof, and the plane normal of
-`def:pencil-configuration`. It is orthogonal to `x`, `y` and `z`, linear in `z`, and nonzero
-exactly when the three are linearly independent.
+`lem:pencil-config-distinct-realization`. It is orthogonal to `x`, `y` and `z`, linear in `z`,
+and nonzero exactly when the three are linearly independent.
 
 The chart takes, at each body `v`, a vector `hubNormal v` and two triples of padding vectors
 (`PencilSeed`), and two selectors, which list the closed hub-neighbourhood and the closed
@@ -76,9 +76,9 @@ def cross₃Functional (x y z : Fin 4 → K) : (Fin 4 → K) →ₗ[K] K where
   map_smul' c w := Matrix.det_updateRow_smul _ 3 c w
 
 /-- **The cross product of three vectors of `K⁴`** (the product `y₁ × y₂ × y₃` of
-`lem:pencil-generic-steer`'s proof, and the plane normal of `def:pencil-configuration`): the vector
-that represents, through the dot product, the linear functional `w ↦ det[x, y, z, w]`
-(`cross₃Functional`). -/
+`lem:pencil-generic-steer`'s proof, and the plane normal of
+`lem:pencil-config-distinct-realization`): the vector that represents, through the dot product,
+the linear functional `w ↦ det[x, y, z, w]` (`cross₃Functional`). -/
 noncomputable def cross₃ (x y z : Fin 4 → K) : Fin 4 → K :=
   (Pi.basisFun K (Fin 4)).toDualEquiv.symm (cross₃Functional x y z)
 

@@ -307,15 +307,16 @@ homogeneous picture point (`pencilPicturePoint`). -/
 def pencilConfigPoint (q : α × Fin 2 → K) (z : α → K) (w : α) : Fin 4 → K :=
   ![q (w, 0), q (w, 1), z w, 1]
 
-/-- **The plane normal of a configuration** (`def:pencil-configuration`): at the body `v`, the
-`cross₃` of the configuration points of the three bodies that `sel v` names, a normal of the plane
-through them, polynomial in `(q, z)`. The selector is a plain triple of bodies, not an
-`IsFin3SelectorOf`, which lists every member of a set of at most three bodies and pads the empty
-slots: a closed neighbourhood may have more than three members, and the normal is read off three of
-their configuration points. When the three bodies lie in `G.closedNbhd v` with independent picture
-points and `z ∈ L(q)`, this normal is nonzero (`pencilNormalOfPicture_ne_zero_iff`) and orthogonal
-to the configuration points of the whole closed neighbourhood
-(`dotProduct_pencilNormalOfPicture_eq_zero_of_mem_closedNbhd`, `Configuration.lean`). -/
+/-- **The plane normal of a configuration** (`lem:pencil-config-distinct-realization`, the vector
+`n_v` of its statement): at the body `v`, the `cross₃` of the configuration points of the three
+bodies that `sel v` names, a normal of the plane through them, polynomial in `(q, z)`. The selector
+is a plain triple of bodies, not an `IsFin3SelectorOf`, which lists every member of a set of at
+most three bodies and pads the empty slots: a closed neighbourhood may have more than three
+members, and the normal is read off three of their configuration points. When the three bodies lie
+in `G.closedNbhd v` with independent picture points and `z ∈ L(q)`, this normal is nonzero
+(`pencilNormalOfPicture_ne_zero_iff`) and orthogonal to the configuration points of the whole
+closed neighbourhood (`dotProduct_pencilNormalOfPicture_eq_zero_of_mem_closedNbhd`,
+`Configuration.lean`). -/
 noncomputable def pencilNormalOfPicture (q : α × Fin 2 → K) (z : α → K) (sel : α → Fin 3 → α)
     (v : α) : Fin 4 → K :=
   cross₃ (pencilConfigPoint q z (sel v 0)) (pencilConfigPoint q z (sel v 1))

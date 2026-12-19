@@ -18,7 +18,7 @@ body
 (`pencilNormalOfPicture`) is nonzero when its three bodies have independent configuration points,
 which they have at every height when their picture points are independent; at a height in `L(q)`,
 when its three bodies lie in the closed neighbourhood, it is orthogonal to the configuration points
-of the whole closed neighbourhood (`lem:pencil-selector-plane-contains-nbhd`).
+of the whole closed neighbourhood (a step of `lem:pencil-config-distinct-realization`).
 
 The point-join framework (`pointJoinFramework`) has at each edge the join `p_u ∧ p_v` of the points
 of its ends; with a fixed nonzero hinge off `E(G)`, it is the framework `F_p` of
@@ -62,7 +62,7 @@ welds its bodies (its hinge-row block is every functional).
 * `linearIndependent_pencilConfigPoint_of_linearIndependent_pencilPicturePoint`: independent picture
   points give independent configuration points, at every height.
 * `dotProduct_pencilNormalOfPicture_eq_zero_of_mem_closedNbhd`:
-  `lem:pencil-selector-plane-contains-nbhd`.
+  a step of `lem:pencil-config-distinct-realization`.
 * `finrank_span_rigidityRows_pencilConfigFramework` and
   `Graph.IsAdmissiblePicture.pencilConfigFramework_supportExtensor_ne_zero`:
   `lem:pencil-config-point-join-rank`.
@@ -94,8 +94,8 @@ variable {α β : Type*}
 /-! ## The plane normals -/
 
 /-- **The plane normal is nonzero exactly when its three configuration points are independent**
-(`def:pencil-configuration`): `pencilNormalOfPicture` is the `cross₃` of the three configuration
-points, and `cross₃_ne_zero_iff_linearIndependent` applies. -/
+(`lem:pencil-config-distinct-realization`, that `n_v` is nonzero): `pencilNormalOfPicture` is the
+`cross₃` of the three configuration points, and `cross₃_ne_zero_iff_linearIndependent` applies. -/
 theorem pencilNormalOfPicture_ne_zero_iff (q : α × Fin 2 → K) (z : α → K) (sel : α → Fin 3 → α)
     (v : α) :
     pencilNormalOfPicture q z sel v ≠ 0 ↔
@@ -131,8 +131,8 @@ theorem linearIndependent_pencilConfigPoint_of_linearIndependent_pencilPicturePo
   rwa [heq]
 
 /-- **The plane of a selector at `v` contains the whole closed neighbourhood**
-(`lem:pencil-selector-plane-contains-nbhd`): at a height `z ∈ L(q)` and a body `v` of `G` whose
-selector `sel v` names three members of `G.closedNbhd v`, the normal
+(a step of `lem:pencil-config-distinct-realization`): at a height `z ∈ L(q)` and a body `v` of `G`
+whose selector `sel v` names three members of `G.closedNbhd v`, the normal
 `N = pencilNormalOfPicture q z sel v` is orthogonal to the configuration point of every member of
 the closed neighbourhood, not only to the three it is computed from. By `dotProduct_cross₃`,
 `N ⬝ᵥ p_w` is `det[p_{sel v 0}, p_{sel v 1}, p_{sel v 2}, p_w]`. As `z ∈ L(q)`, some `h : Fin 3 → K`
@@ -232,7 +232,7 @@ open Classical in
 off `E(G)`. At a label `e ∈ E(G)` the supporting extensor is the join `p_u ∧ p_v` at
 `(u, v) = ends e`; off `E(G)` it is the fixed nonzero join of two standard basis vectors, as in
 `pencilChartFramework` (`Molecule/Pencil/Chart.lean`), since `HasCoplanarPanelRealization` asks for
-a nonzero supporting extensor at every label of `β` (`fmlnote:pencil-config-point-join-rank`). The
+a nonzero supporting extensor at every label of `β` (`fmlnote:pencil-lifting-space`). The
 ends are read from `ends`, not `Graph.endsOf`, so no `[Inhabited α]` is needed. -/
 noncomputable def pencilConfigFramework (G : Graph α β) (ends : β → α × α) (q : α × Fin 2 → K)
     (z : α → K) : BodyHingeFramework K 2 α β where
