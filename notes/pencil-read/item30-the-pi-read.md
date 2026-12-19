@@ -313,3 +313,15 @@ of names. From the reader, for when the PI reads that far: a noun for `Π_v` ("t
 as `Π` is the panel's letter in Katoh and Tanigawa and in `panel-layer.tex`; two names for the two
 nondegeneracies, which at `d = 3` are different conditions on one realization; the letters `n`,
 `b` and `p`, each with one role.
+
+**PI, 2026-12-18:** to the coordinator's answer and the three questions:
+
+> 1-3 sound good, and let's try the rules that you suggest. I skimmed the sample and it is indeed
+> much more readable. We're now at 291k context, so how should we proceed?
+
+So the three are settled: the outline in five subsections; `A_e`, with
+`def:extensor-through-flat` folded into a formalization note; the triples in place of names. The
+rules are on trial: `blueprint/AUTHORING.md` principle F, *The main line* (four rules, in place of
+the test by deletion), and one clause of principle D (no note that only lists its pins). The
+rebuild is work log item 35, one subsection to a commit, the first read by the PI before the
+others; it starts in a fresh session.

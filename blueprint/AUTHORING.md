@@ -370,7 +370,9 @@ the proof, or after a definition), never in the statement block — at
 most one per node, only where the Lean diverges, in mathematical
 English, not Lean syntax (no `\mathtt{}` formulas, no audit codes,
 understandable to a reader who cannot read Lean); a bare "Formalized as
-X" note is deleted, as the pin already links. Pin what the reader should
+X" note is deleted, as the pin already links, and so is a note that only
+lists its pins in order (on trial, 2026-12-18: the map of pins to roles is
+a source comment beside the `\lean{...}` line). Pin what the reader should
 open, not the full API: one decl per node ideally, two or three with a
 role-labeled one-clause-per-decl map at most; four or more means the
 node bundles results — split them or leave helpers unpinned. A recurring
@@ -509,9 +511,33 @@ statement … opens by saying so"), and no "reading" of an object. Where two
 chapters differ in a convention (the overview argues with points, the later
 chapters with normals), the mathematical relation between the two is stated
 once, where it is used. *Tests:* the opening fits in half a page, and each
-of its sentences says what is proved, where, or what uses it; and for any
-sentence, delete it: if no mathematical fact, symbol or pointer is lost,
-it stays deleted.
+of its sentences says what is proved, where, or what uses it. (A test by
+deletion stood here; *The main line* replaces it.)
+*The main line* (the PI, 2026-12-18, of `chapter/pencil-realizations.tex`
+after the three rules above: "I suspect the text might be sticking too
+closely to the structure of the Lean; we should give ourselves more freedom
+to rearrange and change the amount of detail we give to different arguments
+/ points"; on trial, "let's try the rules that you suggest";
+`../notes/pencil-read/item30-the-pi-read.md`). The tests above are of one
+sentence or statement and keep any true fact, so a text revised by them only
+grows. Four rules rank it, and replace a rule above where they differ.
+(1) *The main line first*: for each subsection, write the three to six
+things a reader must take from it, in the order that explains them. A fact
+off it goes to one remark at the end, to a formalization note, or out. What
+the subsection recalls from earlier chapters is one paragraph at its head.
+(2) *The text's objects are a paper's*: a hinge is a subspace $A_e$ with an
+extensor $C_e$, and a condition on it is an inclusion. The Lean's encoding
+(a condition on an extensor as a product of vectors, a second predicate for
+one object, a hypothesis that excludes zero) is said once, in a
+formalization note, and a node that exists only for it is folded into that
+note. One object written two ways has two notations, not two names.
+(3) *One level of roadmap*: the opening names the subsections and what uses
+the chapter, not each lemma, and a subsection opens in at most three
+sentences.
+(4) *A rewrite accounts for nodes, pins and statements, not sentences*, and
+may cut text.
+*Tests:* after one read of a subsection a reader can state its main line;
+the chapter's main definition is on its first page.
 
 **Revising an existing chapter (the R-task sweep order).** Statements
 first (B): run the deletion and standalone tests on every environment
