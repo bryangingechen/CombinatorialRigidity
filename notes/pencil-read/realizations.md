@@ -641,3 +641,144 @@ pinned node 109 and 109, each list the same edge for edge; the built graph 1689 
 In document order the `\uses` edges that point forward are 71 to 68: the three named in *The
 pins* are gone, and none is new; the realizations chapter has none. The docstring-label report
 is 0 before and after.
+
+## The opening by principle F (item 32 (d), 2026-12-18)
+
+The opening of the second version (lines 1 to 201 at `ed08d0ab`) is rewritten by
+`blueprint/AUTHORING.md` principle F, *The opening, and where the rest goes*, as the sample was
+(`reduction.md`, *The opening by principle F*), with the lessons of the PI's read of the sample (the
+same file, *The PI's read of the paragraphs*) and the symbols of 2026-12-18 at the definitions (the
+same file, *Symbols*). The first subsection is at source line 54, where it was at 202, after 395
+words, where there were 1,688 (`wc -w` of the lines between the label and the first subsection; the
+sample has 332): the purpose 91 (158), the order of the subsections 260 (228) and four sentences of
+conventions 44 (the rest was 1,302, the table among it). In the print build the opening is 28 lines
+and the sample's 23, of a page of about 46 (counted on the built pages; the builder's call 8). The
+chapter is 1,404 lines, where it was 1,440: the first subsection 365 (308), the polarity 128 (122),
+the third 249 (239), the last 308 (269), the other two as they were. No statement's claim, pin,
+label or `\uses` changed, and no proof. `notes/pencil-read/envdiff.py`, against the parent: two
+environments changed, `def:pencil-d-realization` by one sentence, the notation, and
+`rem:pencil-d-strongest` by a `\cref`. No place of `pencil-reduction.tex` changed.
+`scripts/blueprint-deps.py`, against the parent: the same report line for line, but for this
+chapter's line numbers (759 nodes, 1226 pins, 26 missing edges, 177 `\uses` with no Lean basis, 109
+reached only through another pinned node, 1707 edges built). Places are by subsection, with the
+lines of the new file. "The builder's call" marks what the rule or the hand-off left open.
+
+**Where each sentence of the old opening went.**
+
+- **The purpose** (lines 4 to 15). "It adds two things." is folded into the sentence it
+  introduced. The four sentences that gave each comparison at `d = 3` with its lemma are now in
+  the next paragraph, each at its subsection, which had told the same without the lemmas. The
+  two forms of claim (b) are named there by their conditions, not by "first" and "second". One
+  sentence is new, as rule (1) asks what uses the chapter: by the comparisons the overview's
+  theorem follows from the theorem in every dimension (`cor:pencil-d-claims`).
+- **The order of the subsections** (17 to 46): as it was, with the four lemmas, and one new
+  sentence, that the chapter ends with a table of the four comparisons.
+- **The conventions** (48 to 52), one paragraph: the field, `d` and `D`; that no result requires
+  `K` to be infinite; a multigraph and its bodies; and a pointer to `sec:pencil-theorem-prelim`
+  for `def_d(G)`. The sentences that defined `d_G(P)` and `def_d`, with `def(G̃)`, are cut, as in
+  the sample: the preliminaries have them, and the chapter does not use `d_G(P)`.
+- **To the first subsection, three paragraphs before `def:extensor-through-flat`** (73 to 103).
+  (1) The hinge of an edge as a `(d - 2)`-flat, its extensor, the screw space and `D`, `∨` for
+  the overview's `∧` and the Plücker vector, the element `C_e` of a body-hinge framework, and
+  that it can be zero in a panel-hinge framework and is nonzero in every pencil realization: as
+  written, but "the hinge of an edge", and "of the earlier chapters", with the definition's
+  `\cref`, for "defined below". (2) "Hinge" for its extensor, a paragraph of its own. (3) `x^⊥`,
+  "lies in the panel", a hinge-coplanar panel realization and the panel of a body, as written.
+  The three sentences that stood before the definition ("The hinges at a body of a pencil
+  realization lie in its panel and contain its flat …") are now the last two of (3), which do
+  not say "flat" before it is defined.
+- **To the first subsection, the paragraph after `def:extensor-through-flat`** (120 to 130):
+  "A nonzero extensor determines its hinge" had no citation there; it takes the opening's
+  statement of `lem:decomposable-extensor-span-unique`.
+- **To the first subsection, a paragraph before `def:pencil-d-realization`** (132 to 139): the
+  polar `A^⊥` of a subspace, its dimension, `(A^⊥)^⊥ = A` and the reversal of inclusions, as
+  written, and one new sentence, that the definition gives the common subspace of the hinges at
+  a body as a polar.
+- **To the first subsection, after the definition** (158 to 171, and 185 to 195): "the *flat*
+  of `v`" is defined where the paragraph already derived it. The motions and the rank are a
+  paragraph of their own, after the one on the polar form: a motion as a screw assignment, with
+  the overview's `S_u`, and the rank, with the notation (below). It replaces "The rank of the
+  realization is the rank of its body-hinge framework."
+- **To the lead-in of `def:pencil-closed-nbhd`** (272 to 275): the degree of a body, as written
+  (item 34 had left it in "Throughout").
+- **To the lead-in of `lem:pencil-d-mutual-incidence`** (299 to 305): "mutually incident", as
+  written.
+- **To the polarity subsection, its third paragraph** (444 to 455): the panel-support extensor
+  `C(x, y)`, zero for dependent vectors and otherwise the extensor of a basis of `x^⊥ ∩ y^⊥`, as
+  written, before the sentence on `*`, which now says that `*` is the complement isomorphism at
+  `d = 3`. The paragraph was the second half of the one before it.
+- **To the third subsection** (566, and 648 to 669): `\emph` on "deficiency rank" at the sentence
+  that already gave it with its bound; the panel-hinge framework with normals `n_v`, as written,
+  in the lead-in of `lem:pencil-d-point-configuration`, which is now two paragraphs; and after
+  the sentence on the lifted points, the relation that the opening told as a "reading": in the
+  overview the lifted point of a body is its point `p_v`, here its normal `b_v`, and at `d = 3`
+  the hinges of each of the two frameworks are the polars of those of the other, with the same
+  rank (`lem:pencil-config-point-join-rank`, which the overview cites for it).
+- **To the end of the chapter** (1367 to 1404): the table, as it was, after three sentences on
+  its rows (the first two rows, the same frameworks; the last two, two conditions on one
+  realization, exchanged by the polarity), rewritten from the paragraph that preceded it.
+- **Cut, as said where it is used.** The paragraph on the two comparisons, but for those three
+  sentences: the normals, the panel and the subspace `Π_v` of a body (the definition and the
+  paragraph after it); `p_v`, `π_v` and `n_v` (the definition by points); that the two
+  definitions describe the same frameworks, with one name (the lead-in of
+  `lem:pencil-d-agrees-three` and the paragraph after it); the polar and its rank (after
+  `lem:pencil-self-dual`); the two names of each pair (the definitions, and the last
+  subsection's opener). "So its polar is a line" (the paragraph on the polar form). "The
+  extensor of a linearly dependent family of vectors is zero" (the paragraph after
+  `def:extensor-through-flat`). The bound of the rank by the deficiency rank (the third
+  subsection's second paragraph).
+- **Cut, as a sentence about the text or a "reading"** (rule (3)): "A statement about a pencil
+  realization given by its normals and points is at `d = 3`, and opens by saying so …", the two
+  sentences the PI quoted; "a statement gives the data of the realization: its normals and
+  subspaces, or its normals and points"; "The definitions in dimension `d` are compared … in two
+  different ways"; "One reading changes between … and the later chapters", whose fact is in the
+  third subsection.
+- **Reworded outside the opening**, three places: "The same definition can be made at `d = 2`",
+  for "can also be read at"; the remark's "deficiency rank" cites
+  `sec:pencil-theorem-every-dimension`, as the term is now defined after it; and the lead-in of
+  `lem:pencil-d-point-configuration` names its realizations by their condition, independent
+  normals at adjacent bodies, where it said "of the first form".
+
+**The notation.** `def:pencil-d-realization` ends "We write it `(C, b, Π)`", and the paragraph
+after it uses the triple. The paragraph on the motions writes `Z(G, C)` for the space of
+motions and `R(G, C)` for the rigidity matrix, with `rank R(G, C) = D|V(G)| - dim Z(G, C)`
+(`def:rigidity-matrix`), and the rank of a pencil realization is that of its body-hinge
+framework, `rank R(G, C)` for `(C, b, Π)`. The letters are the reduction chapter's, whose two
+recalls (after its induction's proof, and in base case (1)) are correct as they stand.
+
+**The builder's calls, for the PI's read.**
+
+1. *The table is kept, at the end of the chapter.* Rule (2) puts a comparison after the
+   definitions it compares, and the last of them is in the last subsection. The other course is
+   to cut it, as each of its rows is told in its subsection.
+2. *The subsections' first paragraphs are not recast.* The six openers "This subsection
+   defines, proves, describes …" say what the subsection proves and what uses it, which
+   principle F asks of a first paragraph (*Where it is used*) and rule (1) of an opening; "a
+   section proves, states or treats" is among the verbs of principle A; and the opener of
+   Katoh and Tanigawa's §4 that the rule quotes is of this kind. None has a sentence on how
+   statements are worded, or a "reading". The sample left its own as signed off, and the PI has
+   read none of these.
+3. *The roadmap names terms that it does not define*, as in the sample: a term is recalled at
+   its first use after the opening.
+4. *The first subsection takes most of the moves*, and is 57 lines longer: it is where the
+   definitions first use the hinge, its extensor, the panel and the polar.
+5. *`C(x, y)` is defined in the polarity subsection*, in dimension `d`, as its first use is
+   there, at `d = 3`; the third subsection recalls it with its `\cref`.
+6. *The relation between the overview's lifted points and the later chapters'* is one sentence
+   pair where this chapter names lifted points, as the sample has it after base case (2).
+7. *The notation is at the definitions only.* The statements and proofs of the chapter name a
+   realization by its data in words, "with normals `b_v` and subspaces `Π_v`", as item 26 wrote
+   them after the PI's answer 6.1 (one name). A pass like the sample's six places is not made
+   here, and the definition by points has no triple (`(C, n, p)`, with `(*C, p, n)` for its
+   polar, would be the one).
+8. *The opening is five print lines longer than the sample's*, and over the half page of the
+   rule's test. Its conventions are as short as the sample's; the order of the subsections is
+   longer, with six subsections and the lemma of each. The purpose's list of four things (the
+   definitions, the polarity, the mutual incidence, the lemma on a hinge) is told again in that
+   order, and could go.
+
+**Seen, and not changed**, for the PI's read of the chapter (item 30): `C` alone is one extensor
+in `def:extensor-through-flat`, `lem:pencil-d-two-pencil-hinges`, the remark and the note of the
+polarity lemma, and the family of the `C_e` in `(C, b, Π)`; "the first form" stands in the third
+subsection, which defines the two forms in its opener, and at the cycles beside its condition;
+the fifth subsection's opener lists the four constructions of the reduction that use it.

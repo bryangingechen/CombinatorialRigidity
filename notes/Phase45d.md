@@ -7,33 +7,35 @@ item 22). **The reduction chapter, `pencil-reduction.tex`, is the exemplar** (si
 `blueprint/AUTHORING.md` principles A to F. The realizations chapter landed 2026-12-03 (item 5);
 item 21's stop rewrote both (items 22 to 29). In the PI's read (item 30) the exemplar's opening
 is rewritten by a rule on trial (item 32); the PI passed it and the paragraphs that took its
-sentences, and approved symbols for realizations, which six places now use (2026-12-17, 18). **Open with the PI: the rest
-of the reduction chapter. The next concrete step for an agent is 32 (d).** Plan and the PI's
+sentences, and approved symbols for realizations, which six places now use (2026-12-17, 18). The
+realizations chapter's opening is rewritten the same way (32 (d), 2026-12-18). **Open with the
+PI: that opening with the paragraphs that took its sentences, a stop (32 (e)), and the rest of
+the reduction chapter. No agent step is scheduled before the PI's word on 32 (d).** Plan and the PI's
 words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
 **Both written chapters have their second versions (2026-12-08)**: items 26 and 28, place by place
-in `notes/pencil-read/realizations.md` and `reduction.md`, *The second version*. The same day: S23
-deleted (item 23); the audit of item 26's statements, which found every pinned statement faithful
-and twelve wordings to fix, of which item 31 made nine, item 22 two, with the incidence lemma, and
-the PI's choice the last on 2026-12-17 (`notes/pencil-read/realizations-lean-audit-2.md`); and the
-three Lean trials, S24's, S22's and the singleton bound's, which passed the PI's tests (items 25,
-24 and 29; the PI kept the last on 2026-12-17). **The PI has read the two openings (item 30, begun
+in `notes/pencil-read/realizations.md` and `reduction.md`, *The second version*. With them: S23
+deleted; the audit of item 26's statements, every pinned statement faithful and its twelve
+wordings fixed (`notes/pencil-read/realizations-lean-audit-2.md`); and the three Lean trials,
+which passed the PI's tests (items 22 to 25, 29 and 31). **The PI has read the two openings (item 30, begun
 2026-12-08)**: a list of conventions and of sentences about the text, where the chapter's logic
 should be. A rule is on trial for it, from how the reference papers open their sections (item 32;
-`blueprint/AUTHORING.md` principle F), **and the sample is written (item 32 (b), 2026-12-08)**:
-the opening of `pencil-reduction.tex` is its purpose, the order of its subsections and three
-sentences of conventions, and every other term is recalled where the chapter first uses it
-(`reduction.md`, *The opening by principle F*). **The PI read the opening, lines 1 to 43, on
-2026-12-17**, and the sentence left outside it on the text is cut. **The PI read the paragraphs
-that took the opening's sentences on 2026-12-18 (32 (c))**, and passed them after four places
-were rewritten (`reduction.md`, *The PI's read of the paragraphs*, with the lessons for 32 (d)).
+`blueprint/AUTHORING.md` principle F). **The sample, the opening of `pencil-reduction.tex`, is
+passed**: the PI read its lines 1 to 43 on 2026-12-17, and on 2026-12-18 the paragraphs that took
+its sentences (32 (c)), after four places were rewritten (`reduction.md`, *The opening by
+principle F* and *The PI's read of the paragraphs*).
 **Items 33 and 34 landed (2026-12-17)**: no node of the realizations chapter has more than three
 pins; the two-pencil lemma is two nodes, and `N[v]` and `N_{≥3}[v]` have their own definition,
 `def:pencil-closed-nbhd`. **Item 20 landed (2026-12-17)**: no sentence of the overview has an
-object that asks, needs or keeps (`notes/pencil-read/item20-objects.md`). The next step for an
-agent is 32 (d). Every answer of the stop (item 21) is in the
+object that asks, needs or keeps (`notes/pencil-read/item20-objects.md`). **32 (d) landed
+(2026-12-18)**: the opening of `pencil-realizations.tex` is its purpose, the order of its
+subsections and four sentences of conventions, 395 words where there were 1,688; every other
+term is defined where the chapter first uses it, the table of the four comparisons ends the
+chapter, and the definition carries `(C, b, Π)`, with `R(G, C)` and `Z(G, C)` after it
+(`realizations.md`, *The opening by principle F*, with eight builder's calls). **The next step
+is a stop (32 (e)): the PI reads it.** Every answer of the stop (item 21) is in the
 PI's words in `notes/pencil-read/item21-for-the-pi.md`. The chapters' text, the three long
 chapters among it, waits for the rest of the read.
 
@@ -76,16 +78,17 @@ the overview (its entry has where the cut sentences are).
   remark. Item 11's cold reads take these with their chapters, and item 13 puts the list to the
   PI.
 
-- of `pencil-realizations.tex`, the whole chapter, read by the PI in no version: its second
-  version (item 26; `notes/pencil-read/realizations.md`, *The second version*) and item 31's
-  fixed sentences (`realizations-lean-audit-2.md`, *The fixes as written*), read at item 30.
-  Of `pencil-theorem.tex` with it: the theorem's Lean note, "Where the details are" with three
-  rows of its table, the sentences before the dictionary (item 5); the degree, before the
-  definition of nondegeneracy, the proof of `lem:pencil-lifted-lose-nothing` (`∧` for `∨`), the
-  sentence on the bound `4 - |S|` (item 11); four citations of the new lemma on mutual
-  incidence, one in that proof and one in that table (item 26). Of the old chapters: the
-  openings of `pencil.tex` and of `sec:pencil-d-nondegenerate`; two citations of the new lemma
-  in `pencil-d.tex` (item 26).
+- of `pencil-realizations.tex`, the whole chapter, read by the PI in no version. First, at the stop
+  of 32 (e): its opening (lines 1 to 52) and the paragraphs that took its sentences
+  (`notes/pencil-read/realizations.md`, *The opening by principle F*, with their lines). Then its
+  second version (item 26; the same file, *The second version*) and item 31's fixed sentences
+  (`realizations-lean-audit-2.md`, *The fixes as written*), read at item 30. Of `pencil-theorem.tex`
+  with it: the theorem's Lean note, "Where the details are" with three rows of its table, the
+  sentences before the dictionary (item 5); the degree, before the definition of nondegeneracy, the
+  proof of `lem:pencil-lifted-lose-nothing` (`∧` for `∨`), the sentence on the bound `4 - |S|` (item
+  11); four citations of the new lemma on mutual incidence, one in that proof and one in that table
+  (item 26). Of the old chapters: the openings of `pencil.tex` and of `sec:pencil-d-nondegenerate`;
+  two citations of the new lemma in `pencil-d.tex` (item 26).
 - of `pencil-reduction.tex`, read and signed off: the ten places that item 11's merge of its
   reads changed (`notes/pencil-read/reduction.md`, F1 to F9); its second version (item 28;
   the same file, *The second version*, lists the places), which the PI reads at item 30; and
@@ -217,17 +220,21 @@ One commit each unless the item says otherwise. Sections are named by their labe
   the audit's wording. **Begun 2026-12-08**:
   the PI's words on the two openings are `notes/pencil-read/item30-the-pi-read.md`, and item 32
   is what they made; the rest of the read is open.
-- [ ] **32. The openings** (the PI, 2026-12-08, at the read: "Yes, let's try that."). (a) The
-  rule, on trial: `blueprint/AUTHORING.md` principle F, *The opening, and where the rest goes*
-  (the opening is the roadmap and nothing else; notation has one home, and a term is defined
-  where it is first used; the text does not describe itself); done. (b) The opening of
-  `pencil-reduction.tex` rewritten by it, as the sample; one text commit; **landed
-  2026-12-08**: its first subsection is at source line 44, where it was at 101, and
-  `notes/pencil-read/reduction.md`, *The opening by principle F*, has where each sentence went.
-  (c) A stop: the PI reads the sample. The opening, lines 1 to 43, passed 2026-12-17 (the PI's
-  words: `item30-the-pi-read.md`), and the sentence left outside it on the text cut; open: the
-  paragraphs that took its sentences. (d) The opening of `pencil-realizations.tex`, by what
-  the PI then says; the three long chapters (items 6, 7, 9) copy the sample.
+- [ ] **32. The openings** (the PI, 2026-12-08, at the read: "Yes, let's try that."). (a) The rule,
+  on trial: `blueprint/AUTHORING.md` principle F, *The opening, and where the rest goes* (the
+  opening is the roadmap and nothing else; notation has one home, and a term is defined where it is
+  first used; the text does not describe itself); done. (b) The opening of `pencil-reduction.tex`
+  rewritten by it, as the sample; one text commit; **landed 2026-12-08**: its first subsection is at
+  source line 44, where it was at 101, and `notes/pencil-read/reduction.md`, *The opening by
+  principle F*, has where each sentence went. (c) A stop: the PI reads the sample. The opening,
+  lines 1 to 43, passed 2026-12-17 (the PI's words: `item30-the-pi-read.md`), and the sentence left
+  outside it on the text cut; the paragraphs that took its sentences passed 2026-12-18, after four
+  places were rewritten. (d) The opening of `pencil-realizations.tex`, by what the PI then says; the
+  three long chapters (items 6, 7, 9) copy the sample. **Landed 2026-12-18, one text commit**: its
+  first subsection is at source line 54, where it was at 202, and
+  `notes/pencil-read/realizations.md`, *The opening by principle F*, has where each sentence went.
+  (e) A stop: the PI reads (d)'s opening and the paragraphs that took its sentences, as at (c), and
+  rules on the builder's eight calls; open.
 - [x] **31. The audit of the realizations chapter's second version, and its wording fixes**
   (`notes/pencil-read/realizations-lean-audit-2.md`): the pinned statements are faithful; nine
   fixes landed 2026-12-08, fixes 4 and 5 with item 22, fix 9 (the PI's choice) 2026-12-17.
@@ -339,12 +346,10 @@ One commit each unless the item says otherwise. Sections are named by their labe
   witness and its counts: `c7278607`'s message). **Adopted by the PI on 2026-12-08: item 22.**
 - [x] **20. Objects that act, in the rest of `pencil-theorem.tex`** (the PI's sixth round,
   2026-12-02; released 2026-12-17). **Landed 2026-12-17, one text commit**, each sentence
-  re-derived by principle A, *Objects do not act*, at 105 places: "ask", "asks", "asked" 53 to 1
-  (the author's), "ask(s) nothing" 8 to 0, "keep(s)" 35 to 4, "need(s)" 11 to 4, those left with
-  a person as the subject or in a table. Eight places changed in content, one false as worded
-  (the homothety of the contraction). Every place, before and after, and the calls:
-  `notes/pencil-read/item20-objects.md`. Items 6, 7 and 9 apply the rule to the prose they
-  carry, and item 11's reads check it; the chapters outside Phase 45 are the FRICTION entry's.
+  re-derived by principle A, *Objects do not act*, at 105 places, eight changed in content, one
+  false as worded (the homothety of the contraction). The counts, every place before and after,
+  and the calls: `notes/pencil-read/item20-objects.md`. Items 6, 7 and 9 apply the rule to their
+  prose, and item 11's reads check it; the chapters outside Phase 45 are the FRICTION entry's.
 - [ ] **13. The close of 45d and of Phase 45**, the last stop. Condition: the three old files
   gone; every row of the table placed by its fate or reported; lists (a) to (f) of MERGE's
   hand-off discharged; the gates green on a full build; the 21 main results of
@@ -364,36 +369,34 @@ scheduled:
 
 ## Hand-off / next phase
 
-**Item 32 (b) is done (2026-12-08)**: the opening of `pencil-reduction.tex` is rewritten by
-`blueprint/AUTHORING.md` principle F, *The opening, and where the rest goes*, as the sample;
-`notes/pencil-read/reduction.md`, *The opening by principle F*, says where each sentence of the
-old opening went, and lists the builder's calls. **The PI passed the opening on 2026-12-17, and
-the paragraphs that took its sentences on 2026-12-18 (32 (c))**, after four places were
-rewritten that day (the same file, *The PI's read of the paragraphs*); open with the PI: the rest
-of that chapter, lines 44 to the end, of which about 290 changed since the
-sign-off. Items 33 and 34, the pins and the two splits that the PI approved,
-landed 2026-12-17, and so did item 20, one text commit while the PI reads (the PI: "Let's also
-run item 20 while I read as well."); its 105 places wait for the PI's read
-(`notes/pencil-read/item20-objects.md`). **The next concrete step for an agent is 32 (d)**: the
-opening of `pencil-realizations.tex` by principle F and the PI's words on the sample, with the
-lessons listed under *The PI's read of the paragraphs*, and the notation `(C, b, Π)`, `R(G, C)`
-and `Z(G, C)` at the definitions (the same file, *Symbols*), one text commit; then the rest of the read (item 30), then item 6, in several commits.
+**32 (d) is done (2026-12-18)**: the opening of `pencil-realizations.tex` is rewritten by
+`blueprint/AUTHORING.md` principle F, as the sample was; `notes/pencil-read/realizations.md`,
+*The opening by principle F*, says where each sentence of the old opening went, and lists the
+builder's eight calls. **The next step is a stop with the PI (32 (e)), and no agent's**: the PI
+reads, in `pencil-realizations.tex`, the opening (lines 1 to 52) and the paragraphs that took its
+sentences (lines 73 to 103, 120 to 139, 155 to 171, 185 to 195, 272 to 275, 299 to 305, 440 to
+455, 566, 648 to 669 and 1367 to 1404). **The smallest commit after it**: one text commit that
+rewrites the places the PI names, as `4346f7f2` did at 32 (c), or none if the PI passes them.
+Also open with the PI: the rest of the reduction chapter, lines 44 to the end, about 290 of them
+changed since the sign-off, and the 105 places of item 20, one text commit while the PI reads
+(the PI: "Let's also run item 20 while I read as well."; `notes/pencil-read/item20-objects.md`).
+Then the rest of the read (item 30), then item 6, in several commits.
 The audit of item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, `blueprint/AUTHORING.md`
-principles A to F, what item 21's stop has changed in the pattern (*Current state*), and what
-the reads of the realizations chapter found most
-(`notes/pencil-read/realizations.md`, L3: eight rules, among them a kind-name in one phrase, the
-terms of earlier chapters glossed in the notation paragraph, a table where definitions run in
-parallel, and the pinned names compared before and after a merge). What the PI answered of
-the reduction chapter's reads is in the exemplar (`notes/pencil-read/reduction.md`, *The
-second version*, has the places). Where the chapter tells what
-`pencil-theorem.tex` tells, the builder changes both in one commit. **What items 5 and 11 leave
-the later builders**: item 6's note on the ambient sets also takes three ambient points of the
-audit (`realizations.md`, L1). `pencil.tex` is one subsection, the
-sketch of lifting (`sec:pencil-main-component-route`), for item 6. The note after
-`lem:pencil-d-point-configuration`, on labels that are not edges, merges into the note on the
-ambient sets when item 6 writes it. `sec:pencil-d-nondegenerate` keeps
+principles A to F, what item 21's stop has changed in the pattern (*Current state*), and what the
+reads of the realizations chapter found most (`notes/pencil-read/realizations.md`, L3: eight rules,
+among them a kind-name in one phrase, a table where definitions run in parallel, which follows them
+since 32 (d), and the pinned names compared before and after a merge; principle F's rule (2)
+replaces its two rules on the notation paragraph). For an opening: the two files' *The opening by
+principle F*, and the lessons of `reduction.md`, *The PI's read of the paragraphs*. What the PI
+answered of the reduction chapter's reads is in the exemplar (`notes/pencil-read/reduction.md`, *The
+second version*, has the places). Where the chapter tells what `pencil-theorem.tex` tells, the
+builder changes both in one commit. **What items 5 and 11 leave the later builders**: item 6's note
+on the ambient sets also takes three ambient points of the audit (`realizations.md`, L1).
+`pencil.tex` is one subsection, the sketch of lifting (`sec:pencil-main-component-route`), for item
+6. The note after `lem:pencil-d-point-configuration`, on labels that are not edges, merges into the
+note on the ambient sets when item 6 writes it. `sec:pencil-d-nondegenerate` keeps
 `lem:pencil-d-nondegenerate-maps` and `-feasible` under a short lead-in, for item 9; their
 statements, and the rest of the old chapters, still say "nondegeneracy-feasible", "generic" and
 "hub", which the dictionary of the overview's section 9 carries until item 10.
@@ -452,12 +455,10 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   parts 5 to 10 as recommended; `lem:screw-embedding-rank` with its users; the length and the
   titles as the exemplar has them; the long chapters wait for the PI's read (item 30).
 - **Item 28, the builder's calls (2026-12-08)**: marked in `notes/pencil-read/reduction.md`, *The
-  second version*, one a correction (reader A's sentence on the polar, false of two bodies joined
-  by one edge); AUTHORING's four rules sit in principles B to E.
+  second version*, one a correction; AUTHORING's four rules sit in principles B to E.
 - **Items 26 and 22, the builder's calls (2026-12-08)**: item 26's are marked in
   `notes/pencil-read/realizations.md`, *The second version*. Item 22 moved the half-step to
-  `lem:pencil-d-mutual-incidence`, so that no edge of the new node points forward (item 33
-  unpinned it); the `\uses` changed are in `92d66d32`'s message.
+  `lem:pencil-d-mutual-incidence` (item 33 unpinned it); its `\uses`: `92d66d32`'s message.
 - **Item 30, the openings (the PI, 2026-12-08).** The PI's words, what the coordinator found in
   the reference papers and the growth of the two openings are in
   `notes/pencil-read/item30-the-pi-read.md`. Decided, on trial: the rule of item 32 (a), and
@@ -472,13 +473,9 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
 - **Item 29, the builder's calls (2026-12-08).** The sum is over the labels `f` takes on `V(G)`
   (over every label it is false); the identity is not pinned, as the node does not state it;
   the measure is `notes/pencil-read/item29-measure.py`.
-- **Item 32 (b), the builder's calls (2026-12-08)**: each is marked in
-  `notes/pencil-read/reduction.md`, *The opening by principle F*. The roadmap is not counted as
-  a term's first use; the cut, its sides, "crosses" and two-edge-connected move together, to a
-  paragraph before the theorem; the relation with the overview at `d = 3` is one paragraph,
-  after the table; two "readings" outside the opening are reworded. A pointer to
-  `sec:pencil-theorem-prelim` does not cover a cut, two-edge-connected or the deficiency rank
-  in dimension `d` (the same section, for the builders that copy the sample).
+- **Item 32 (b), the builder's calls (2026-12-08)**: marked in `notes/pencil-read/reduction.md`,
+  *The opening by principle F*, with what a pointer to `sec:pencil-theorem-prelim` does not
+  cover, for the builders that copy the sample.
 - **The PI's answers of 2026-12-17**, at the open of a session (words and the questions as
   put: `notes/pencil-read/item30-the-pi-read.md`, *The sample, and the points left open*). The
   sentence of "The induction" on the order of the table is cut; item 29 stands as landed; fix 9
@@ -486,10 +483,8 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   of the chapter have four to eight, the PI: "Let's fix all of them." (item 33). Then the PI
   passed the opening, approved item 33's two splits (item 34) and released item 20.
 - **Item 34, the builder's calls (2026-12-17)**: marked in `notes/pencil-read/realizations.md`,
-  *The splits*. The definition stands just before `lem:pencil-d-mutual-incidence`, its first
-  statement, and "Throughout" no longer glosses the two symbols; its note gives the one
-  divergence, the degree of a body where infinitely many edges meet. `lem:pencil-d-chain-count`
-  takes `\uses{def:D-deficiency}`, an edge that the old one to `def:pencil-nondegenerate` hid.
+  *The splits*, with the new definition's one divergence, an infinite degree.
+  `lem:pencil-d-chain-count` takes `\uses{def:D-deficiency}`, an edge that the old one hid.
 - **32 (c), the PI's read of the sample's paragraphs (2026-12-18).** The PI's words:
   `notes/pencil-read/item30-the-pi-read.md`, *The paragraphs of the sample*. Four places are
   rewritten, with the lessons for 32 (d) (`reduction.md`, *The PI's read of the paragraphs*);
@@ -497,3 +492,8 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
 - **Symbols (the PI, 2026-12-18)**: words in `notes/pencil-read/item30-the-pi-read.md`,
   *Symbols*. *Sizes in symbols* widened in place to objects, without a new rule (the PI: "let's
   make sure we're not bloating them too mcuh"); the sample's six places in `reduction.md`.
+- **32 (d), the builder's calls (2026-12-18)**: eight, marked in
+  `notes/pencil-read/realizations.md`, *The opening by principle F*, for the PI's read. The table
+  of the four comparisons is kept, at the chapter's end; the six subsection openers are not
+  recast, as they say what is proved and what uses it; the notation is at the definitions only;
+  the opening is five print lines longer than the sample's. `pencil-reduction.tex` is unchanged.
