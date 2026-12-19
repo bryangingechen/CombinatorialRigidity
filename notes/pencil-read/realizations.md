@@ -1032,7 +1032,7 @@ another pinned node 109 and 109, pins that nothing reaches 220 and 220.
 Subsection (3), "The deficiency rank, distinct panels and nondegeneracy", is written anew and
 follows "The hinge of an edge". It takes the label `sec:pencil-nondegenerate`, whose old subsection
 it replaces for dimension `d` (the two citations of `pencil-d.tex` are of the definition in
-dimension `d`). It is 164 lines and 1,182 words, where its nodes had 133 lines and 905 words in two
+dimension `d`). It is 164 lines and 1,188 words, where its nodes had 133 lines and 905 words in two
 subsections; the text that explains each definition is new or moved up. The chapter is 1,258
 lines, as the old subsections keep the nodes of (4) until (d). No Lean file changes.
 
@@ -1114,3 +1114,88 @@ pins that nothing reaches 220).
   `Pencil/Motive.lean`, `Grade/Nondegenerate.lean`, `Grade/TwoPencil.lean`); they are set right in
   one commit when (d) and (e) have placed the nodes.
 - *(e)*: the remark on the bound `4 - |T|`, with `rem:pencil-d-strongest`.
+
+## The rebuild, (d): dimension three (item 35 (d), 2026-12-19)
+
+Subsection (4), `sec:pencil-duality`, is complete. Its first three nodes were written by (a) and
+(b). The rest is written anew: the polarity, the two forms of claim (b), nondegeneracy by points
+with its two necessary conditions, and the comparison with nondegeneracy in dimension three. It is
+423 lines and 2,933 words, where the old text had 553 lines in three subsections, and the chapter is
+1,131 lines for 1,258. The two old subsections without labels are gone. Text only: no Lean file,
+pin or label changes.
+
+**The main line**, in its order: a pencil realization at `d = 3` is `(C, n, p)`, one object with
+`(C, n, p^⊥)`; adjacent bodies are mutually incident; the polarity takes `(C, n, p)` to
+`(*C, p, n)`, of the same rank; so a multigraph has a realization at the deficiency rank with
+distinct panels at adjacent bodies exactly when it has one with distinct points; a realization is
+nondegenerate under conditions (i) to (iii) on its points and normals, and a multigraph with one
+satisfies two conditions on its bodies of degree at least three; `(C, n, p^⊥)` is nondegenerate in
+dimension three exactly when its polar is nondegenerate; so the three claims of the theorem at
+`d = 3` follow from those in every dimension. Off it: two formalization notes.
+
+**Where the nodes and the pins went.** Every node keeps its label and its pins. The statements take
+the triples, `(C, n, p)` for a realization and `(*C, p, n)` for its polar.
+
+- **`lem:pencil-self-dual`**: "`(*C, p, n)` is a pencil realization of `G`, with hinges
+  `A_e^⊥`", where it said "the framework on `G` with the hinges `*C_e`". Its note is 10 lines for
+  20, and says what the proof does, what the formalization does, and why. These are the three
+  places of the PI's question at 35 (a), where the old text called `C_e` a hinge.
+- **`def:pencil-distinct-realization`** and **`def:pencil-nondegenerate`** are adjectives on a
+  realization `(C, n, p)`, as the definitions of (3) are; the second loses its last sentence, on a
+  multigraph that has one at the deficiency rank. `fmlnote:pencil-claims`, in (3), says that the
+  two are statements about `G` in the formalization, as its three are. The first takes
+  `\uses{def:pencil-panel-realization}`, which its statement cites.
+- **`lem:pencil-d-rank-agrees-three`**: both statements and both pins, with the triples.
+- **`lem:pencil-feasible-hub-conditions`**: as it was; its proof opens "Let `(C, n, p)` be a
+  nondegenerate realization".
+- **`lem:pencil-d-nondegenerate-three`** is stated for a pencil realization `(C, n, p)`:
+  `(C, n, Π)` with `Π_v = p_v^⊥` is nondegenerate in dimension three exactly when the polar
+  `(*C, p, n)` is nondegenerate. The old statement wrote `Π_v = n_v^⊥` with normals `b`, so that
+  `n` was the point (the cold reader's part 7, item 4). Against the Lean
+  (`isNondegPencilPlaneRealization_two_iff`): its normals `b` and vectors `n` are the text's `n`
+  and `p`. The proof's last paragraph gives the two statements about `G` in both directions, the
+  converse from the conditions alone, as the Lean has it. The note that listed its pins is a source
+  comment.
+
+**Moved out, for (e)**: the paragraph on Whiteley's jointed sheetworks, which now follows
+`lem:pencil-closed-nbhd-det`, with "of the same kind as `lem:pencil-self-dual`".
+
+**Cut**, by rule (1): the opener of the text on the polarity, 17 lines on which proofs use the
+lemma; "The polar of the polar has the normals and the points of the given realization"; the
+paragraph "Neither of the two conditions is part of the definition" (subsection (3) has why claim
+(b) is about simple graphs); the two openers of the old subsections; the lead-in that explained the
+letter `n` of the old comparison lemma; the table of the four comparisons, for a closing paragraph
+of four sentences on how each claim at `d = 3` follows. In `pencil-theorem.tex`, the cell of "Where
+the details are" for dimension three names `sec:pencil-duality` alone.
+
+`scripts/blueprint-deps.py`, against the parent: nodes 759, pins 1224, missing edges 26, `\uses`
+with no Lean basis 176, reached only through another pinned node 109, pins that nothing reaches
+220, each as it was.
+
+**The builder's calls, for the PI's read.**
+
+1. *The table of the four comparisons is cut* (the work log left it to the PI). With the triples,
+   two of its rows compare one object with itself, and the closing paragraph has the other two.
+2. *`lem:pencil-d-rank-agrees-three` keeps its first statement*, on claim (a), which in the text's
+   objects is one framework with one rank; the formalization has two predicates there, and its
+   first pin is their equivalence.
+3. *The letters*: `(C, n, p)` and `(*C, p, n)` at `d = 3`, in every statement of (4); `(C, b, Π)`
+   only where a realization in dimension three is compared.
+4. *The definitions by points are adjectives on a realization*, as in (3).
+5. *The opening of (4) has a third sentence*, on what the subsection derives; the PI read the first
+   two.
+6. *One sentence says why the polarity is at `d = 3` only* (Tay and Whiteley), in the paragraph
+   before the lemma, where it was a paragraph of its own.
+7. *The paragraph before the two necessary conditions is kept at ten lines*: it is why condition
+   (iii) is for bodies of degree at most two.
+8. *"The path on three bodies"*, the example that (i) and (ii) do not imply (iii), is kept in the
+   main text.
+
+**For the later commits.**
+
+- *(e)*: the subsection on the cycles, with `lem:pencil-closed-nbhd-det` and the paragraph on the
+  sheetworks after it; `rem:pencil-d-strongest`, which ends (1); the remark on the bound `4 - |T|`,
+  which ends (3). The cycle lemma says "given by its normals and points", and its lead-in "the
+  first form of claim (b)".
+- *The docstrings*: four module docstrings name a subsection for nodes that have moved, and the
+  lead of `HasNondegPencilRealization` names "its last sentence" of a definition that has lost it.
