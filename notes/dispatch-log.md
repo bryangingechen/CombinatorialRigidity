@@ -484,6 +484,14 @@ asks), each a recorded builder's call. The full read corrected nothing. Two thin
 put to the PI: "the first form" at source line 738 has no gloss, and the extensor `C_e` "can be zero"
 (older text).
 
+**RESTRUCTURE (Phase 45d) row, 2026-12-19.** A deviation, clean: one `phase-builder-mythos` was
+resumed with its context for four returns (item 6's outline, drafted outside the tree and
+reviewed before it landed, `0ecaa051`; group 1 in two commits, `6c2719bd`, `2c8cd0d3`), from a
+main session, while the coordinator wrote item 36 in the tree. Every gate was green on re-run,
+and the review before landing changed five of its calls. About a third of a 5-hour window for
+the outline, and as much for group 1. It declined a third group on its own estimate of its
+context.
+
 ## Findings
 
 (Distill recurring lessons here — one entry per lesson, rows cite it.
