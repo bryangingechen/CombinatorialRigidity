@@ -1254,3 +1254,6 @@ lemmas are in `sec:pencil-extension`, and (b) had set its clause right. Two lead
 `HasNondegPencilRealization` named "its last sentence" of `def:pencil-nondegenerate`, which (d) cut,
 and `HasDistinctPencilRealization` named two reasons that "the chapter gives after
 `def:pencil-distinct-realization`", of which the chapter now gives one, in (3).
+
+**The PI's read of (b) to (e), 2026-12-19: passed.** The twenty-nine calls of (b) to (e) stand as
+built; the PI's words are in `item30-the-pi-read.md`, *The rebuild's other four subsections*.

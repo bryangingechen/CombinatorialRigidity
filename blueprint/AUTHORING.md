@@ -371,8 +371,10 @@ most one per node, only where the Lean diverges, in mathematical
 English, not Lean syntax (no `\mathtt{}` formulas, no audit codes,
 understandable to a reader who cannot read Lean); a bare "Formalized as
 X" note is deleted, as the pin already links, and so is a note that only
-lists its pins in order (on trial, 2026-12-18: the map of pins to roles is
-a source comment beside the `\lean{...}` line). Pin what the reader should
+lists its pins in order (on trial, 2026-12-18, in
+`chapter/pencil-realizations.tex`, which the PI passed 2026-12-19: the map
+of pins to roles is a source comment beside the `\lean{...}` line). Pin
+what the reader should
 open, not the full API: one decl per node ideally, two or three with a
 role-labeled one-clause-per-decl map at most; four or more means the
 node bundles results — split them or leave helpers unpinned. A recurring
@@ -517,7 +519,8 @@ deletion stood here; *The main line* replaces it.)
 after the three rules above: "I suspect the text might be sticking too
 closely to the structure of the Lean; we should give ourselves more freedom
 to rearrange and change the amount of detail we give to different arguments
-/ points"; on trial, "let's try the rules that you suggest";
+/ points"; on trial, "let's try the rules that you suggest"; the PI
+passed the chapter rebuilt by them on 2026-12-19;
 `../notes/pencil-read/item30-the-pi-read.md`). The tests above are of one
 sentence or statement and keep any true fact, so a text revised by them only
 grows. Four rules rank it, and replace a rule above where they differ.

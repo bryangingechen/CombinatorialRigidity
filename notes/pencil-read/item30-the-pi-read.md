@@ -360,3 +360,39 @@ sentence restored in the realizations chapter.
 
 So the reduction chapter is changed at two places (`reduction.md`, *The hinge, said once*), the
 three places of the realizations chapter go with their subsection, in (d), and 35 (b) to (e) follow.
+
+## The rebuild's other four subsections (35 (b) to (e), 2026-12-19)
+
+**PI, 2026-12-19:** of `pencil-realizations.tex` at `975e9939`, where the changes of 35 (b) to (e)
+are the chapter from "The hinge of an edge" to its end, lines 146 to 1,121:
+
+> I've read through the changes in pencil-realizations.tex and they look good. Let's proceed.
+
+So 35 (b) to (e) are read and passed, and with 35 (a) the PI has read the rebuilt chapter whole. It
+is the first version of the realizations chapter that the PI has read to its end, which was the
+first half of item 30.
+
+The PI raised none of the twenty-nine builder's calls (`realizations.md`, *The rebuild, (b)* to
+*(e)*), so they stand as built. Those that the builders had marked for this read:
+
+- the clauses at `d = 3` of the two lemmas of "The hinge of an edge" are one lemma of "Dimension
+  three", `lem:pencil-mutually-incident` ((b), call 1);
+- "nondegenerate in dimension `d`" is kept, with no second name for the nondegeneracy by points
+  ((c), call 4), and the pin by points stays at `def:pencil-d-rank-hypothesis` ((c), call 2);
+- the table of the four comparisons is cut for a closing paragraph ((d), call 1);
+- the two remarks stay at the ends of "The definition" and of "The deficiency rank, distinct
+  panels and nondegeneracy" ((e), call 1).
+
+Of the three points that the cold reader left for this read (above, *Open with the PI*), the
+chapter as passed has no noun for `Π_v`, one name for each nondegeneracy as before, and the letters
+`b` and `Π` in dimension `d`, `n` and `p` at `d = 3`.
+
+**On the rules.** The chapter is what `blueprint/AUTHORING.md` principle F, *The main line*, and
+the clause of principle D on notes that only list their pins were tried on. The PI's words are on
+the chapter and name no rule. The coordinator's reading, not the PI's words: a builder of the three
+long chapters takes the rebuilt chapter as a pattern beside the exemplar, and the two passages of
+`blueprint/AUTHORING.md` now say that the chapter written by them is passed.
+
+**What is left of item 30**: the reduction chapter from "The induction", lines 44 to the end, in its
+second version (`reduction.md`, *The second version* and the four sections after it, has every place
+changed since the sign-off). Items 6, 7 and 9 wait on it by the PI's word of 2026-12-08.
