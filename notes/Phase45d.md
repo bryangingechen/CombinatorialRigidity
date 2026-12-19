@@ -1,7 +1,7 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1 to 5, 8 and 14 to 35 of 36 closed (the PI reopened 19 as item 22). **The
+(PENCIL-READ). Items 1 to 5, 8 and 14 to 36 of 36 closed (the PI reopened 19 as item 22). **The
 reduction chapter, `pencil-reduction.tex`, is the exemplar** (signed off 2026-12-02,
 *Decisions*): the pattern for the other four chapters is that file and the rebuilt realizations
 chapter, with `blueprint/AUTHORING.md` principles A to F. The realizations chapter landed
@@ -9,9 +9,9 @@ chapter, with `blueprint/AUTHORING.md` principles A to F. The realizations chapt
 (item 30) is done (2026-12-08 to 19)**: the openings by a rule on trial (item 32); the
 realizations chapter rebuilt on another outline, with rules on trial, and passed whole (item
 35); the reduction chapter read, with one point, that its comments at `d = 3` go in a subsection
-of their own (item 36). **The three long chapters are released.** **Next, two commits, side by
-side: item 36, and the opening commit of item 6, `pencil-lifting.tex`.** Plan and the PI's
-words: `notes/Phase45-design.md` §1, §9.
+of their own (item 36, landed 2026-12-19). **The three long chapters are released.** **Next: the
+opening commit of item 6, `pencil-lifting.tex`.** Plan and the PI's words:
+`notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
@@ -41,9 +41,11 @@ chapter says "hinge" for its extensor, once (the PI's question at (a)). Every an
 
 **The PI has read the reduction chapter's second version, and the long chapters are released
 (2026-12-19).** One point: its comments at `d = 3`, a paragraph after each proof since item 28,
-"might work better as their own subsection, as we did in the realizations chapter" (item 36).
-Item 36 and item 6 run side by side, by the PI's word (`item30-the-pi-read.md`, *The rest of the
-reduction chapter*).
+"might work better as their own subsection, as we did in the realizations chapter". **Item 36
+landed the same day**: "Dimension three", the chapter's last subsection, 75 lines for the ten
+places it gathers (`reduction.md`, *Dimension three, a subsection*, with the coordinator's six
+calls); the PI has not read it. Item 6 runs beside it, by the PI's word
+(`item30-the-pi-read.md`, *The rest of the reduction chapter*).
 
 **What the stop has changed in the pattern**, for every chapter's builder, beside the exemplar
 (which shows those that apply to it, since item 28; the realizations chapter shows the one
@@ -96,10 +98,11 @@ the overview (its entry has where the cut sentences are).
   11); four citations of the new lemma on mutual incidence, one in that proof and one in that table
   (item 26). Of the old chapters: the openings of `pencil.tex` and of `sec:pencil-d-nondegenerate`;
   two citations of the new lemma in `pencil-d.tex` (item 26).
-- of `pencil-reduction.tex`: nothing; the PI read its second version whole (2026-12-19). Item 36
-  adds a subsection. With it, not read: one sentence of `pencil-theorem.tex`, the order of the
-  three cases on at least three bodies in the reduction's proof; and the four rules of
-  `blueprint/AUTHORING.md` as worded.
+- of `pencil-reduction.tex`: the subsection "Dimension three" and the sentence of the opening
+  that names it (item 36); the rest the PI read whole on 2026-12-19. With it, not read: one
+  sentence of `pencil-theorem.tex`, the order of the three cases on at least three bodies in the
+  reduction's proof; and the rules of `blueprint/AUTHORING.md` as worded, principle C's *Where a
+  proof ends* since item 36 among them.
 - of `pencil-theorem.tex`, item 20's 105 rewritten places: `notes/pencil-read/item20-objects.md`.
 
 RESTRUCTURE replaces `pencil.tex`, `main-component.tex` and `pencil-d.tex` by five chapters in
@@ -229,13 +232,11 @@ One commit each unless the item says otherwise. Sections are named by their labe
   folded into a note (`def:extensor-through-flat`), one new (`lem:pencil-mutually-incident`), the
   table of the four comparisons cut. **Read and passed by the PI**, (a) on 2026-12-18 and (b) to
   (e) on 2026-12-19, every call standing.
-- [ ] **36. The reduction chapter's comments at `d = 3`, in a subsection of their own** (the PI,
+- [x] **36. The reduction chapter's comments at `d = 3`, in a subsection of their own** (the PI,
   2026-12-19: "the d=3 comments spread throughout the chapter might work better as their own
-  subsection, as we did in the realizations chapter"). Text, one commit, beside item 6: the
-  paragraph of "The induction" on the two forms of claim (b), one sentence of the opener of
-  step (3) and the paragraphs "At `d = 3`" after eight proofs go to one subsection, by principle
-  F, *The main line*; the opening names it; principle C's *Where a proof ends* says where such
-  paragraphs go.
+  subsection, as we did in the realizations chapter"). Landed 2026-12-19, text only: the ten
+  places are "Dimension three", the chapter's last subsection; principle C's *Where a proof
+  ends* has the rule (`reduction.md`, *Dimension three, a subsection*).
 - [ ] **6. Lifting pictures** (`pencil-lifting.tex`; section 4 and section 8's embedding), in
   several commits (*Architectural choices*). With
   it the four pairs of MERGE's list (a), and the mark on `lem:pencil-d-lift-realization` if that
@@ -361,16 +362,15 @@ scheduled:
 
 ## Hand-off / next phase
 
-**The PI's read is done and the long chapters are released (2026-12-19). The next concrete
-commits are two, side by side, in either order.** **Item 36**: in `pencil-reduction.tex`, the comments at `d = 3`
-(ten places, the paragraph of "The induction" on the two forms of claim (b) among them) go to
-one subsection, the chapter's last, by *The main line*; the opening names it. **Item 6's opening
-commit**: `pencil-lifting.tex` with the chapter's opening and each subsection's first paragraph
-(*Architectural choices*), no node moved, and in item 6's entry the groups of subsections with
-the rows of the table that each takes. Then item 6's groups, one commit each, and its two reads
-(item 11). There is no stop at item 6's opening: the PI reads it when it lands, if the PI wishes.
-Also open with the PI: item 20's 105 places (`notes/pencil-read/item20-objects.md`). The audit
-of item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.
+**The PI's read is done, the long chapters are released, and item 36 is landed (2026-12-19).**
+**The next concrete commit is item 6's opening**: `pencil-lifting.tex` with the chapter's opening
+and each subsection's first paragraph (*Architectural choices*), no node moved, with an account
+file `notes/pencil-read/lifting.md` that has each subsection's main line, the nodes it will hold
+and the groups of subsections, one commit each. Then item 6's groups, and its two reads (item
+11). There is no stop at item 6's opening: the PI reads it when it lands, if the PI wishes.
+Also open with the PI: the new subsection of the reduction chapter (item 36), and item 20's 105
+places (`notes/pencil-read/item20-objects.md`). The audit of item 26's chapter:
+`notes/pencil-read/realizations-lean-audit-2.md`.
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, the rebuilt
 `pencil-realizations.tex`, which the PI passed and which shows the rules of *The main line*,
@@ -475,7 +475,8 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   the question as put: `item30-the-pi-read.md`, *The rest of the reduction chapter*. One point,
   item 36, "in parallel with item 6". The coordinator's readings: the long chapters also gather
   their comments at `d = 3` in a subsection, each builder's call; and item 6 has no stop at its
-  opening, as the plan of 2026-12-03 has none and the PI chose none of the four offered.
+  opening, as the plan of 2026-12-03 has none and the PI chose none of the four offered. Item
+  36's six calls are the coordinator's (`reduction.md`, *Dimension three, a subsection*).
 - **The builders' calls, 2026-11-24 to 2026-12-19**, each marked in its file. In
   `notes/pencil-read/realizations.md`: items 11, 26, 34 and 32 (d), not passed by the PI. In
   `reduction.md`: items 11, 28 (one a correction) and 32 (b). Item 16: the loop lemma takes any

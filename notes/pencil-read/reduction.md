@@ -459,3 +459,58 @@ rebuild's first part*). Two places of the exemplar are rewritten, and the PI has
 Seen, and left for 35 (b), which restates `lem:pencil-d-two-pencil-extension`: four proofs say that
 an extensor "lies in the panel" and "passes through" a flat, terms that the realizations chapter has
 not defined since 35 (a).
+
+## Dimension three, a subsection (item 36, 2026-12-19)
+
+The PI's point at the read of the reduction chapter (`item30-the-pi-read.md`, *The rest of the
+reduction chapter*): the comments at `d = 3` in a subsection of their own, as in the realizations
+chapter. The chapter has a new last subsection, "Dimension three", of 75 lines and 627 words,
+written by principle F, *The main line*; the ten places it gathers had 57 lines. The chapter is 761
+lines for 744. No node, pin, label or `\uses` changes (`scripts/blueprint-deps.py`: 759 nodes and
+1224 pins, as before). The PI has read none of it as it stands.
+
+**The main line**, in its order: at `d = 3` the flat of a body is a point, `(C, b, Π)` is the
+realization `(C, b, p)` of the overview, and a hinge is a line in the panels of its ends through
+their points; the theorem gives claim (a), and claim (b) with distinct panels, and the polarity
+gives the form with distinct points; what each case of the induction is at `d = 3`, a list in the
+order of the theorem; the overview's reduction proves the form with distinct points, and its
+constructions at a cut and on two bodies joined by one edge are the polars of the chapter's.
+
+**Where the ten places went.**
+
+- The paragraph of "The induction" (22 lines): what a realization is at `d = 3`, to the opener;
+  the two forms of claim (b), to the second paragraph; the comparison with the overview's
+  constructions, to the last paragraph; base case (2) as the hypothesis, to that case's item. Its
+  last sentence, on Katoh and Tanigawa's cases, is not about `d = 3` and stays after the table.
+- The sentence of the opener of step (3), and the paragraphs after the proofs of the two base
+  cases, of the lemmas on moving a realization and on the cut, of parallel edges and of the loops:
+  one item of the list to a case. The paragraph after the lemma on moving one side, that it is
+  `rlem:pencil-theorem-move` with the letters exchanged, is in the last paragraph. The paragraph
+  after the theorem is in the second paragraph.
+- The opening's paragraph on the order of the subsections names the new one, in one sentence, and
+  "In the last subsection we apply the theorem" is "We then apply the theorem".
+
+**New sentences**, each derived from the proof it describes.
+
+- In base case (1), the realization with independent normals at `d = 3`: distinct panels and one
+  point `p`, as `Π_u = Π_v = Π_0 = p^⊥`; the hinge is `B^⊥ = b_u^⊥ ∩ b_v^⊥`, the line where the
+  panels meet, and it contains `Π_0^⊥ = Kp`.
+- In the last paragraph, what the overview's two polar constructions are: distinct points, and the
+  hinge the line through them, which lies in both panels (the proof of
+  `rthm:pencil-theorem-reduction`, its cases "At most two bodies" at `m = 1` and "A cut").
+
+**The coordinator's calls, for the PI's read.**
+
+1. *The subsection is the chapter's last*, after "The theorem": its second paragraph is what the
+   theorem gives at `d = 3`. In the realizations chapter "Dimension three" is the fourth of five.
+2. *A list by case*, in the order of the induction, where the realizations chapter's subsection
+   has nodes and paragraphs: here every comment belongs to one case.
+3. *Mutual incidence cites `lem:pencil-mutually-incident`*, the node of the realizations chapter
+   that states it since 35 (b), where the sentence cited the overview's restated lemma. The item
+   says that the edge "can be given a hinge exactly when" its ends are mutually incident, where
+   the sentence spoke of the subspace `B`; part (2) of that lemma is this statement.
+4. *The letters*: `(C, b, p)`, as `lem:pencil-d-agrees-three` and the closing paragraph of the
+   realizations chapter's "Dimension three" have it; `π_u` and `π_v` for the overview's lemma only.
+5. *The subsection has no label*, as the chapter's other subsections have none (item 12).
+6. *The rule* is principle C's *Where a proof ends*, changed in place: comments at several proofs
+   go together in a subsection on that setting, and a single one follows its proof.

@@ -30,10 +30,13 @@ It is proved by the induction on lifted pictures
 chapters, and its subsection only derives from their results the
 statement that the reduction uses. The next subsection is on the loops
 of a multigraph, which are given their hinges once, after the
-multigraph without them has been realized. In the last subsection we
-apply the theorem to pencil realizations, with the four lemmas as its
-four cases, and add the loops
-(\cref{thm:pencil-d-realization-theorem}).
+multigraph without them has been realized. We then apply the theorem to
+pencil realizations, with the four lemmas as its four cases, and add
+the loops (\cref{thm:pencil-d-realization-theorem}). The last
+subsection is on dimension three: how the theorem gives claims (a) and
+(b) of \cref{thm:pencil-realization-theorem}, and what each case of
+the induction is there, beside the reduction of
+\cref{sec:pencil-theorem-reduction}.
 
 Throughout, $K$ is a field, $d \ge 3$ and $D = \binom{d+1}{2}$. A
 multigraph is finite, and may have parallel edges and loops; a simple
@@ -155,26 +158,6 @@ multigraphs at which each step uses the property.
 \end{tabular}
 \end{center}
 
-At $d = 3$ the flat $\Pi_v^{\perp}$ is a point $p_v$ of the panel of
-$v$, and a pencil realization in dimension $d$ is a pencil realization
-as \cref{sec:pencil-theorem-statement} defines it, with the points
-$p_v$ (\cref{lem:pencil-d-agrees-three}). There
-\cref{thm:pencil-realization-theorem} states claim (b) in two
-equivalent forms: a simple graph has a pencil realization at
-the deficiency rank in which adjacent bodies have distinct panels, and
-one in which they have distinct points. The property above is claim (b)
-in the form with distinct panels. The reduction of
-\cref{sec:pencil-theorem-reduction} proves it in the form with distinct
-points. The polarity exchanges the points and the panels of a pencil
-realization and preserves its rank, so it takes each form to the other
-(\cref{lem:pencil-d-rank-agrees-three}). The constructions here across a
-cut, and with independent normals on two bodies joined by one edge, are
-then the polars of those of \cref{sec:pencil-theorem-reduction}, with
-the points and the panels exchanged. In the other constructions the two
-ends of an edge have one point and one panel, as they do in the polar.
-At $d = 3$ and in the form with distinct points, base case~(2) is the
-hypothesis of \cref{rthm:pencil-theorem-reduction}, and its
-realizations are lifted pictures.
 \Cref{sec:pencil-theorem-sources} compares these cases with those of
 Katoh and Tanigawa's induction.
 
@@ -265,10 +248,6 @@ independent (\cref{lem:pencil-d-two-pencil-extension}).
   Then $\operatorname{rank} R(G, C) = D - 1$, as before.
 \end{proof}
 
-At $d = 3$, where $\Pi_0 = p^{\perp}$ for a point $p$ of the panel of $b_0$,
-the two independent hinges $C_1$ and $C_2$ of the proof are two lines
-through $p$ in that panel.
-
 \begin{fmlnote}
   The formalization finds the same ranks and deficiencies, by a
   different argument in two places. In each place its argument is one
@@ -336,15 +315,6 @@ two-edge-connected, by definition (\cref{def:cut-edges-2ec}).
   bodies (\cref{lem:pencil-d-lifted-rank-distinct}).
 \end{proof}
 
-At $d = 3$ the polarity takes these realizations to pencil
-realizations of the same rank with distinct points at adjacent bodies
-(\cref{lem:pencil-d-rank-agrees-three}), as the hypothesis of
-\cref{rthm:pencil-theorem-reduction} requires. In
-\cref{sec:pencil-theorem-lifting} the lifted point of a body is its
-point $p_v$, where in the proof above it is its normal $b_v$. So there a
-lifted picture has distinct points at adjacent bodies without the
-polarity (\cref{rlem:pencil-theorem-lifting}).
-
 \subsection{Step (3): a cut}
 
 In step~(3) a cut of $G$ is crossed by at most one edge. We realize
@@ -355,10 +325,7 @@ $u \in V_1$ and $v \in V_2$, a hinge for $e$ corresponds to a
 two-dimensional subspace of $\Pi_u \cap \Pi_v$ that contains $b_u$ and
 $b_v$, and there need not be one. So we first move the realization of
 $G[V_2]$ by an invertible linear map $g$ of $K^{d+1}$, after which $b_u$
-and $g b_v$ span such a subspace of $\Pi_u \cap g\Pi_v$. At $d = 3$
-two bodies have such a subspace exactly when they are mutually
-incident, that is, when the point of each lies in the panel of the
-other (\cref{rlem:pencil-theorem-cross-incidences}).
+and $g b_v$ span such a subspace of $\Pi_u \cap g\Pi_v$.
 
 The step uses two lemmas. By \cref{lem:pencil-d-projective-transport},
 a pencil realization moved by an invertible linear map is a pencil
@@ -405,10 +372,6 @@ uses both.
   independent vectors to linearly independent vectors.
 \end{proof}
 
-At $d = 3$, where $\Pi_v = p_v^{\perp}$, the map $h$ takes
-$\Pi_v^{\perp}$ onto $(g\Pi_v)^{\perp}$, so the point $p_v$ moves by
-$h$, as the hinges do, and the normals by $g$.
-
 \begin{lemma}[Moving one side of a cut edge]
   \label{lem:pencil-d-cut-reposition}
   \lean{CombinatorialRigidity.Molecular.exists_reposition_planes}
@@ -430,10 +393,6 @@ $h$, as the hinges do, and the normals by $g$.
   $\Pi_u$. They also lie in $g\Pi_v$, since $b_u = g c'$ and
   $c = g b_v$ with $b_v, c' \in \Pi_v$.
 \end{proof}
-
-At $d = 3$ the lemma is \cref{rlem:pencil-theorem-move}, with $b_u$,
-$b_v$, $\Pi_u$ and $\Pi_v$ in place of $p_u$, $p_v$, $\pi_u$ and
-$\pi_v$.
 
 \begin{lemma}[A cut]
   \label{lem:pencil-d-cut-case}
@@ -500,12 +459,6 @@ $\pi_v$.
   (\cref{lem:pencil-d-projective-transport}), and at $e$ the normals
   $b_u$ and $b_v$ are independent.
 \end{proof}
-
-At $d = 3$, where $\Pi_w = p_w^{\perp}$ for the point $p_w$ of each
-body $w$, the incidences $b_v \in \Pi_u$ and $b_u \in \Pi_v$ mean
-that $u$ and $v$ are mutually incident after the move, and the hinge
-of $e$ is the line where the panels of its ends meet, which passes
-through both points.
 
 \subsection{Step (4): parallel edges}
 
@@ -604,11 +557,6 @@ independent, so that $u$ and $w$ have the same screw in every motion.
   eqs.~(6.3)--(6.5)).
 \end{proof}
 
-At $d = 3$, where $\Pi'_u = p^{\perp}$ for the point $p$ of the
-contracted body, the hinge of $e$ is one line through $p$ in its
-panel, and the hinge of the other edges between $u$ and $w$ is a
-second.
-
 \begin{fmlnote}
   The proof above passes between $Z(G, C)$ and $Z(G/\{u, w\}, C')$ by
   restriction to $V(G) \setminus \{w\}$, and by extension. The
@@ -666,9 +614,6 @@ nor the deficiency.
   also have the same bodies, so they have the same deficiency
   (\cref{def:D-deficiency}).
 \end{proof}
-
-At $d = 3$ the hinge of a loop at $v$ is a line of the panel of $v$
-through its point.
 
 \subsection{The theorem}
 
@@ -739,6 +684,78 @@ the loops (\cref{lem:pencil-d-loop-case}).
   $\mathcal P$ itself.
 \end{proof}
 
-At $d = 3$ the theorem gives claims (a) and (b) of
-\cref{thm:pencil-realization-theorem}
+\subsection{Dimension three}
+
+At $d = 3$ the flat $\Pi_v^{\perp}$ of a body $v$ is a point $p_v$ of
+the panel of $v$, and a pencil realization $(C, b, \Pi)$ in dimension
+three is a pencil realization $(C, b, p)$ as
+\cref{sec:pencil-theorem-statement} defines it, with the points $p_v$
+(\cref{lem:pencil-d-agrees-three}). The hinge of an edge is then a line
+in the panels of its two ends through their points. This subsection
+derives claims (a) and (b) of \cref{thm:pencil-realization-theorem}
+from \cref{thm:pencil-d-realization-theorem}, and gives each case of
+the induction at $d = 3$, beside the reduction of
+\cref{sec:pencil-theorem-reduction}.
+
+\Cref{thm:pencil-realization-theorem} states claim (b) in two
+equivalent forms: a simple graph has a pencil realization at the
+deficiency rank in which adjacent bodies have distinct panels, and one
+in which they have distinct points. At $d = 3$
+\cref{thm:pencil-d-realization-theorem} gives claim (a), and claim (b)
+in the form with distinct panels. The polarity exchanges the points and
+the panels of a pencil realization and preserves its rank, so it takes
+each form of claim (b) to the other
 (\cref{lem:pencil-d-rank-agrees-three}).
+
+The cases of the induction at $d = 3$ are as follows, in the order of
+\cref{thm:pencil-reduction}.
+\begin{itemize}
+  \item \emph{Base case~(1): at most two bodies.} In the proof of
+    \cref{lem:pencil-d-base-case}, $\Pi_0 = p^{\perp}$ for a point $p$
+    of the panel $b_0^{\perp}$, and the two independent hinges $C_1$
+    and $C_2$ are two lines through $p$ in that panel. In the
+    realization with independent normals, the two bodies have distinct
+    panels and one point $p$, and the hinge is the line where the
+    panels meet, which passes through $p$.
+  \item \emph{Base case~(2): a simple two-edge-connected graph.} The
+    realizations of \cref{lem:pencil-d-distinct-statement} are lifted
+    pictures in which the lifted point of a body is its normal $b_v$.
+    The polarity takes them to pencil realizations of the same rank
+    with distinct points at adjacent bodies
+    (\cref{lem:pencil-d-rank-agrees-three}), as the hypothesis of
+    \cref{rthm:pencil-theorem-reduction} requires. In
+    \cref{sec:pencil-theorem-lifting} the lifted point of a body is its
+    point $p_v$, so there a lifted picture has distinct points at
+    adjacent bodies without the polarity
+    (\cref{rlem:pencil-theorem-lifting}).
+  \item \emph{Step~(3): a cut.} The edge $e$ that crosses the cut can
+    be given a hinge exactly when its ends $u$ and $v$ are mutually
+    incident, that is, when the point of each lies in the panel of the
+    other (\cref{lem:pencil-mutually-incident}). In
+    \cref{lem:pencil-d-projective-transport} the map $h$ takes
+    $\Pi_v^{\perp}$ onto $(g\Pi_v)^{\perp}$, so the point $p_v$ moves
+    by $h$, as the hinges do, and the normals move by $g$. After the
+    move in the proof of \cref{lem:pencil-d-cut-case}, the incidences
+    $b_v \in \Pi_u$ and $b_u \in \Pi_v$ mean that $u$ and $v$ are
+    mutually incident, and the hinge of $e$ is the line where the
+    panels of its ends meet, which passes through both points.
+  \item \emph{Step~(4): parallel edges.} In the proof of
+    \cref{lem:pencil-d-nonsimple-case}, $\Pi'_u = p^{\perp}$ for the
+    point $p$ of the contracted body. The hinge of $e$ is one line
+    through $p$ in the panel of that body, and the hinge of the other
+    edges between $u$ and $w$ is a second.
+  \item \emph{The loops.} The hinge of a loop at $v$ in
+    \cref{lem:pencil-d-loop-case} is a line of the panel of $v$ through
+    its point.
+\end{itemize}
+
+The reduction of \cref{sec:pencil-theorem-reduction} proves claim (b)
+in the form with distinct points. Its constructions at a cut, and on
+two bodies joined by one edge, are the polars of those above, with the
+points and the panels exchanged: there the two bodies have distinct
+points, and the hinge is the line through them, which lies in both
+panels. Its move at a cut is \cref{rlem:pencil-theorem-move}, which is
+\cref{lem:pencil-d-cut-reposition} with $p_u$, $p_v$, $\pi_u$ and
+$\pi_v$ in place of $b_u$, $b_v$, $\Pi_u$ and $\Pi_v$. In the other
+constructions the two ends of an edge have one point and one panel, as
+they do in the polar.

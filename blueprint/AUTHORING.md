@@ -354,12 +354,17 @@ every sentence's source.
 the paragraphs "At $d = 3$" that closed each proof of
 `chapter/pencil-reduction.tex`: "Let's move the closings out."). A proof
 ends where its argument ends. A paragraph that reads the construction in
-another setting, at $d = 3$ say, follows the proof as text of its own,
-before the node's formalization note if it has one. It is not the
-proof's last paragraph. Inside the proof it collects what is not proof (a
-note on where the lemma is used, a sentence said elsewhere, a statement
-about another dimension), it can hide a step that the argument needs,
-and the web build folds it away with the proof.
+another setting, at $d = 3$ say, is not the proof's last paragraph.
+Inside the proof it collects what is not proof (a note on where the lemma
+is used, a sentence said elsewhere, a statement about another dimension),
+it can hide a step that the argument needs, and the web build folds it
+away with the proof. Where a chapter has such comments at several proofs,
+they go together in a subsection on that setting (the PI, 2026-12-19, of
+the same chapter, where one followed each of eight proofs: "the d=3
+comments spread throughout the chapter might work better as their own
+subsection, as we did in the realizations chapter"). A single one follows
+its proof as text of its own, before the node's formalization note if it
+has one.
 
 **D. Formalization notes & pins.** Lean-encoding detail goes in a
 *Formalization note* — the `fmlnote` environment (`\begin{fmlnote} …
