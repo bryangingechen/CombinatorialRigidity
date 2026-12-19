@@ -1,0 +1,128 @@
+\section{Lifting pictures}
+\label{sec:pencil-lifting}
+
+This chapter gives the details of \cref{sec:pencil-theorem-lifting}, in
+every dimension $d \ge 3$. A picture $q$ places each body of a graph
+$G$ at a point of the plane, and $d - 2$ heights lift the body to a
+vector of $K^{d+1}$, its lifted point. Over an admissible picture, and
+with heights in a linear space $L(q)$, the lifting space, the lifted
+points are the normals of a pencil realization of $G$ in dimension $d$
+in which adjacent bodies have distinct panels
+(\cref{lem:pencil-d-config-realization}). The chapter defines these
+lifted pictures, and proves the facts about their rank that the
+induction on lifted pictures uses
+(\cref{sec:pencil-theorem-induction}). That induction, the subject of a
+later chapter, shows that over an infinite field the general lifted
+picture of a simple connected graph whose bodies all have degree at
+least two has the deficiency rank (\cref{thm:pencil-d-coverage}). Base
+case~(2) of the reduction follows from it, and the induction for claim
+(c) uses the lifting space as well.
+
+The first subsection has the definitions, and shows that a lifted
+picture is a pencil realization. The second defines the statement that
+the induction proves, about a general lifted picture, and shows that
+one lifted picture suffices for it. The third is on linear maps of the
+lifted points, among them the embedding of a lower dimension that
+\cref{sec:pencil-theorem-every-dimension} uses. The fourth computes the
+rank at zero heights, and the fifth the dimension of the lifting space
+at a general picture; together they give the deficiency rank at the
+graphs with $\operatorname{def}_2(G) = \operatorname{def}_d(G)$. The
+sixth is on dimension three, where \cref{sec:pencil-theorem-lifting}
+takes the lifted points as the points of the bodies. The last has an
+example and remarks that no proof uses.
+
+Throughout, $K$ is a field, $d \ge 3$ and $D = \binom{d+1}{2}$. A
+multigraph is finite, and may have parallel edges and loops; a simple
+graph is a multigraph with neither. The vertices of a multigraph are
+its bodies, and $N[v]$ is the closed neighbourhood of a body $v$
+(\cref{def:pencil-closed-nbhd}). The deficiency
+$\operatorname{def}_d(G)$, the planar deficiency
+$\operatorname{def}_2(G)$ and a general point of $K^N$ are those of
+\cref{sec:pencil-theorem-prelim}.
+
+\subsection{Lifted pictures}
+
+This subsection defines admissible pictures, heights and the lifting
+space $L(q)$, which are the same in every dimension, and then the
+lifted pictures in dimension $d$. It shows that over an admissible
+picture the lifted points of each closed neighbourhood span a
+three-dimensional subspace exactly when the heights lie in $L(q)$, and
+that the lifted picture is then a pencil realization with linearly
+independent normals at adjacent bodies
+(\cref{lem:pencil-d-config-realization}). The later subsections are
+about the rank of this realization.
+
+\subsection{The general lifted picture}
+
+The induction on lifted pictures proves one statement about each graph
+$G$ that it treats: at a general picture $q$ and at general heights in
+$L(q)$, the lifted picture has the deficiency rank
+(\cref{def:pencil-d-lifted-rank}). This subsection defines the
+statement, and shows that it holds once a single lifted picture with
+heights in $L(q)$ has that rank, over an admissible picture at which
+$\dim L(q)$ is least (\cref{lem:pencil-d-lifted-one-witness}). Over an
+infinite field the statement gives $G$ a pencil realization at the
+deficiency rank with linearly independent normals at adjacent bodies,
+which is how the reduction uses it
+(\cref{lem:pencil-d-lifted-rank-distinct}).
+
+\subsection{Linear maps of the lifted points}
+
+The rank of a lifted picture does not change under an invertible
+linear change of its heights, nor when globally affine heights are
+added (\cref{lem:pencil-d-rank-scale-shift}). The embedding of a lower
+dimension $d' \ge 2$, which appends $d - d'$ zero heights, adds
+$(D - D')(|V(G)| - 1)$ to the rank on a connected multigraph, where
+$D' = \binom{d'+1}{2}$ (\cref{lem:pencil-d-embed-config-rank}). The
+flat rank of the next subsection is the case $d' = 2$, and the
+induction in dimension $d \ge 4$ uses the case $d' = 3$, at the graphs
+with $\operatorname{def}_3(G) = \operatorname{def}_d(G)$
+(\cref{lem:pencil-d-lifted-rank-of-le}).
+
+\subsection{The flat lifted picture}
+
+Over an admissible picture $q$ of a connected multigraph $G$, the
+\emph{flat} lifted picture $(q, 0)$, whose heights are all zero, has
+rank $D(|V(G)| - 1) + 3 - \dim L(q)$ (\cref{thm:pencil-d-flat-rank}).
+As $\dim L(q) \ge 3 + \operatorname{def}_2(G)$, this is at most
+$D(|V(G)| - 1) - \operatorname{def}_2(G)$
+(\cref{lem:pencil-lifting-space-deficiency}). Both the rank and the
+bound are read off the planar framework of $q$, the panel-hinge
+framework in the plane with the normal $(x_v, y_v, 1)$ at each body
+$v$, whose rank is $3|V(G)| - \dim L(q)$
+(\cref{lem:pencil-lifting-planes-motions}).
+
+\subsection{The dimension of the lifting space}
+
+Over an infinite field, a general picture $q$ of a simple graph $G$
+with at least one body, whose bodies all have degree at least two, has
+$\dim L(q) = 3 + \operatorname{def}_2(G)$
+(\cref{thm:pencil-jj-equality}). The lower bound is that of the last
+subsection, and the upper bound follows from Katoh and Tanigawa's
+theorem in the plane (\cref{thm:theorem-55-6-rows}). So when $G$ is
+connected, the flat lifted picture over a general picture is short of
+the deficiency rank by
+$\operatorname{def}_2(G) - \operatorname{def}_d(G)$, and the general
+lifted picture has the deficiency rank when the two deficiencies are
+equal, which is one case of the induction
+(\cref{cor:pencil-d-jj-flat}).
+
+\subsection{Dimension three}
+
+At $d = 3$ the lifted points, vectors of $K^4$, are the normals of the
+panels in the realization of this chapter, and the points of the
+bodies in that of \cref{sec:pencil-theorem-lifting}, where the panel of
+a body is the plane through the lifted points of its closed
+neighbourhood. This subsection shows that the second is a pencil
+realization too, that the first is its polar, and that the two have
+one rank (\cref{lem:pencil-config-point-join-rank}). It then gives
+each result of the chapter at $d = 3$ beside the statement of
+\cref{sec:pencil-theorem-lifting}.
+
+\subsection{Examples and remarks}
+
+No later proof uses this subsection. It works out the theta graph of
+\cref{sec:pencil-theorem-lifting} (\cref{ex:pencil-theta}), bounds the
+dimension of the lifting space by the number of bodies, with a count of
+the parameters of the lifted pictures, and relates lifted pictures to
+the scenes of scene analysis.
