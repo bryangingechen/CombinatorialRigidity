@@ -203,3 +203,113 @@ in words; the rule widened to objects.
 So *Sizes in symbols* is widened in place, one line longer, and principle F's deletion test
 keeps a clause that introduces a symbol (`blueprint/AUTHORING.md`); the sample takes the notation
 (`reduction.md`, *Symbols*).
+
+## The realizations chapter's opening and first subsection (32 (e), 2026-12-18)
+
+**PI, 2026-12-18:** after 32 (d), of `pencil-realizations.tex` at `d1bf00d6`:
+
+> I'm reading over pencil-realizations.tex after the 32(d) and I have some feedback after reading
+> up to line ~220 or so.
+>
+> The second paragraph is quite hard to follow. I guess it's just trying to give a list of the
+> subsections with a brief description, but I think it would be incredibly difficult for anyone to
+> actually process any of the descriptions here since they come one after the other. I guess
+> there's already a sign of trouble in the first paragraph where the list of things that's done in
+> this chapter seem kind of random. Perhaps the story we should tell is that in this chapter
+> we're just laying the groundwork with definitions and lemmas around them. So then the
+> subsections would then be focused on key definitions and basic lemmas around them or key lemmas
+> that are used later on.
+>
+> The organization in the first subsection ("The definition of a pencil realization") could also
+> be made more coherent. Right now all the sentences about d=3 feel like interruptions in the
+> flow. This might be because of some discussions we had earlier where we decided to discuss the
+> d=3 specializations at the end of each general concept. Here I think what's happening is that
+> the d=3 stuff is really a side note to the general d definitions and concepts, but we're stating
+> it as if it's of equal importance in the first paragraph of the subsection when I think we
+> could maybe just treat it as the aside / side material that it is. I wonder if we should isolate
+> the d=3 considerations in a separate subsection?
+>
+> About the definition of extensors "passing through" subspaces and vectors: should we define or
+> use notation for this? I think this chapter is also difficult to parse because we're still not
+> using enough notation. Same thing for an extensor that "lies in the panel". What do the
+>
+> These sentences "This is why the definition of a
+> hinge-coplanar panel realization requires a nonzero extensor at every
+> edge. The definitions below require it through that definition." are a bit strange to me and
+> symptomatic of something wrong in the voice or emphasis here as well; this discussion would be
+> much shorter or even just reduced to a hint about the zero extensor being degenerate somewhere.
+>
+> A side note, in the text for lem:pencil-d-agrees-three, we set d=3 at the beginning, but then
+> still talk about "a pencil realization in dimension $d$". The text here is quite confusing
+> because the names of the definitions contain qualifiers like "with normals and subspaces" and
+> "with normals and points". Maybe we could profitably use notation here and talk about
+> \Pi-realizations and p-realizations (or if an agent has a better suggestion here I'd also be
+> open to that).
+>
+> I suspect the text might be sticking too closely to the structure of the Lean; we should give
+> ourselves more freedom to rearrange and change the amount of detail we give to different
+> arguments / points.
+>
+> I'd also like to hear your feedback (or that of a dedicated reader subagent) on what could be
+> improved here; we have a bunch of writing rules but I think we're still not at the point where
+> we want to be.
+
+(The third paragraph ends at "What do the", as the PI sent it.)
+
+**What the coordinator found and showed** (the same day; the chapter was not changed):
+
+- *Counts*, by `grep` and `awk` on the chapter at `d1bf00d6`: 1,404 lines, about 400 of statements,
+  260 of proofs, 120 of formalization notes and 630 of text between them; the main definition is
+  at line 141; "passes through" 28 times, "lies in the panel" 23, "with normals …" 38,
+  "definition" 64; `lem:decomposable-extensor-span-unique` cited 11 times; six notes that only
+  list their pins in order; `Z(G, C)` and `R(G, C)` used nowhere after the paragraph that
+  introduces them.
+- *The causes, the coordinator's reading.* (1) The hinge has no symbol, so each condition on it
+  is a sentence about its extensor, in the form of the Lean's predicates ("there are vectors such
+  that"), and the zero extensor, "hinge" for its extensor and the citations of the span lemma
+  follow from that. `def:hinge-constraint` and Katoh and Tanigawa take the hinge as a subspace
+  and then its extensor. (2) The chapter is organized by two families of Lean predicates, in
+  dimension `d` by subspaces and at `d = 3` by points, compared four times. There is one
+  definition, and at `d = 3` two different things: `Π_v = p_v^⊥`, a way of writing, and the
+  polarity, a lemma. (3) No rule ranks the text: each is a test of a sentence or a statement, and
+  keeps a true fact. 32 (d) accounted for every sentence of the old opening, so the first
+  subsection took them (57 lines longer). (4) The text's subjects are its own parts ("the
+  definition", "the next lemma", "this subsection"); principle F's rule (3) was applied to
+  sentences on wording only.
+- *A cold reader* (`realizations-reader-c.md`), given neither the PI's words nor the
+  coordinator's, nor the rules: the same causes, and a fifth, that three statements on the hinge
+  of one edge are in subsections 1, 3 and 5; about 75 of lines 54 to 417 are main line at their
+  size; Katoh and Tanigawa, and Jackson and Jordán, define each class of frameworks once, in one
+  to four sentences, with no displayed definition. Its outline is the one below, which the
+  coordinator takes over its own (mutual incidence with the hinge of an edge; what no proof uses
+  in a subsection of its own).
+- *The answers to the PI's points.* The chapter as groundwork: yes, with one level of roadmap.
+  `d = 3`: three sentences after the definition, and one subsection on dimension three. Notation:
+  `A_e` for the hinge of `e` and `C_e` for its extensor, the two conditions as
+  `Π_v^⊥ ⊆ A_e ⊆ b_v^⊥`, with no term for either; the Lean's form, and the zero extensor, in one
+  formalization note. Names: none; the triples `(C, b, Π)` and, at `d = 3`, `(C, n, p)` for
+  `(C, n, p^⊥)`, with `(*C, p, n)` for the polar.
+- *The outline proposed.* (1) The definition: the setting in ten lines, the definition, the panel
+  and the flat, the polar form, three sentences at `d = 3`. (2) The hinge of an edge: the two
+  lemmas on a hinge in two pencils, with mutual incidence and the lemma on independent normals
+  after them. (3) The deficiency rank, distinct panels and nondegeneracy, in dimension `d`.
+  (4) Dimension three: the points, the polarity, the two forms of claim (b), nondegeneracy by
+  points and its two necessary conditions. (5) Examples and remarks that no proof uses: the
+  cycles, the determinant, stronger and weaker conditions, Whiteley's sheetworks.
+- *A sample*, not built: `realizations-sample-32e.tex`, the opening and the first subsection in
+  158 lines, where the chapter has 417 (it has mutual incidence in the first subsection, as the
+  coordinator's outline had it). The restated definition was read against the bodies of
+  `HasPencilPlaneRealization`, `ExtensorThroughSubspace`, `ExtensorInPanel` and
+  `HasCoplanarPanelRealization`: at an edge of `G` the conditions are equivalent, as a nonzero
+  extensor determines the span of its vectors.
+- *On the rules*, proposed in place of some, not beside them: a subsection's main line is written
+  first, in three to six items, and a fact off it goes to one remark, a note or out; the text's
+  objects are a paper's, and the Lean's encoding is in notes; a builder accounts for nodes, pins
+  and statements, not for sentences; one level of roadmap; no note that only lists pins.
+
+**Open with the PI**: the outline, which changes the order of item 26 (the three moves); `A_e`,
+with `def:extensor-through-flat` folded into a note, so that one node goes; the triples in place
+of names. From the reader, for when the PI reads that far: a noun for `Π_v` ("the plane of `v`"),
+as `Π` is the panel's letter in Katoh and Tanigawa and in `panel-layer.tex`; two names for the two
+nondegeneracies, which at `d = 3` are different conditions on one realization; the letters `n`,
+`b` and `p`, each with one role.

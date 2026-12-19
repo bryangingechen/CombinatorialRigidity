@@ -1,0 +1,167 @@
+% A DRAFT FOR READING, not in the tree and not built.
+% It replaces lines 1 to 417 of blueprint/src/chapter/pencil-realizations.tex
+% (the opening and the first subsection) under the outline proposed in the
+% session of 2026-12-18. The \lean, \leanok and \uses lines are left out.
+% Nodes: def:pencil-d-realization, def:pencil-closed-nbhd,
+% lem:pencil-d-mutual-incidence and rem:pencil-d-strongest stay here;
+% def:extensor-through-flat is folded into the formalization note;
+% def:pencil-panel-realization and lem:pencil-d-agrees-three move to the
+% subsection on dimension three (written sec:pencil-three below).
+
+\section{Pencil realizations}
+\label{sec:pencil-realization}
+
+This chapter defines pencil realizations in every dimension $d \ge 3$
+and proves the facts about them that the later chapters use. Those
+chapters prove the pencil realization theorem in dimension $d$
+(\cref{cor:pencil-d-claims}), in which the conditions of claims (b) and
+(c) are on the normals of the panels. The theorem of
+\cref{sec:pencil-theorem-statement} is at $d = 3$, with conditions on
+the points of the bodies. The last subsection derives it from the
+theorem in dimension $d$, by the polarity of projective $3$-space.
+
+The first subsection has the definition. The second describes the
+hinges that an edge can have once its two ends have their normals and
+subspaces, which each construction of the reduction uses
+(\cref{sec:pencil-reduction}). The third and the fourth define the
+realizations of claims (b) and (c). The fifth is on dimension three:
+the points, the polarity, and the examples of
+\cref{sec:pencil-theorem-examples}.
+
+Throughout, $K$ is a field, $d \ge 3$ and $D = \binom{d+1}{2}$. A
+multigraph $G$ may have parallel edges and loops, and its vertices are
+its bodies.
+
+\subsection{The definition}
+\label{sec:pencil-d-realization}
+
+We use the setting of \cref{sec:pencil-theorem-every-dimension}, with
+the following notation. For a subspace $A$ of $K^{d+1}$, its
+\emph{polar} $A^{\perp}$ is the space of the vectors orthogonal to
+every vector of $A$, and $x^{\perp}$ is the polar of the span of a
+vector $x$. The dot product is nondegenerate, so
+$\dim A^{\perp} = d + 1 - \dim A$ and $(A^{\perp})^{\perp} = A$, and
+$A \subseteq A'$ exactly when $A'^{\perp} \subseteq A^{\perp}$.
+
+A body-hinge framework on $G$ in dimension $d$ has a \emph{hinge} at
+each edge $e$: a $(d-2)$-flat, that is, a subspace $A_e$ of $K^{d+1}$
+of dimension $d - 1$. Its \emph{extensor} is
+$C_e = x_1 \vee \cdots \vee x_{d-1}$ for a basis $x_1, \dots, x_{d-1}$
+of $A_e$ (\cref{def:extensor}), where $\vee$ is the product that
+\cref{sec:pencil-theorem} writes $\wedge$. It is a nonzero element of
+the screw space $\bigwedge^{d-1} K^{d+1}$, which has dimension $D$.
+Another basis changes $C_e$ by a nonzero scalar, and $C_e$ determines
+$A_e$ (\cref{lem:decomposable-extensor-span-unique}). A \emph{motion}
+is a map $S$ from the bodies to the screw space such that
+$S(u) - S(v)$ is a multiple of $C_e$ at every edge $e$ with ends $u$
+and $v$ (\cref{def:hinge-constraint}). We write $Z(G, C)$ for the space
+of motions and $R(G, C)$ for the rigidity matrix, whose kernel is
+$Z(G, C)$ (\cref{def:rigidity-matrix}). The \emph{rank} of the
+framework is
+\[
+  \operatorname{rank} R(G, C) \;=\; D|V(G)| - \dim Z(G, C).
+\]
+
+\begin{definition}[Pencil realization]
+  \label{def:pencil-d-realization}
+  Let $d \ge 3$. A \emph{pencil realization} $(C, b, \Pi)$ of a
+  multigraph $G$ in dimension $d$ is a body-hinge framework on $G$,
+  with hinges $A_e$ and extensors $C_e$, together with a nonzero vector
+  $b_v \in K^{d+1}$ and a three-dimensional subspace $\Pi_v$ of
+  $K^{d+1}$ containing $b_v$ at each body $v$, such that
+  \[
+    \Pi_v^{\perp} \;\subseteq\; A_e \;\subseteq\; b_v^{\perp}
+  \]
+  for every edge $e$ and each end $v$ of $e$.
+\end{definition}
+
+The hyperplane $b_v^{\perp}$ is the \emph{panel} of $v$, with
+\emph{normal} $b_v$, and $\Pi_v^{\perp}$ is the \emph{flat} of $v$. The
+flat has dimension $d - 2$, and it lies in the panel, as
+$b_v \in \Pi_v$. So every hinge at $v$ lies in the panel of $v$ and
+contains a $(d-3)$-flat of it. Without the subspaces $\Pi_v$, this is a
+hinge-coplanar panel realization, in which the hinges at each body lie
+in its panel (\cref{def:coplanar-panel-realization}). The \emph{rank}
+of $(C, b, \Pi)$ is $\operatorname{rank} R(G, C)$.
+
+In terms of polars, the condition at $v$ is
+\[
+  b_v \;\in\; A_e^{\perp} \;\subseteq\; \Pi_v .
+\]
+The polar of a hinge is a line of projective $d$-space, so the polars
+of the hinges at $v$ are lines through the point $b_v$ in the plane
+$\Pi_v$: a pencil of lines, in every dimension. We call this
+description of a pencil realization its \emph{polar form}. The later
+chapters work with it, and \cref{sec:pencil-extension} describes the
+hinges of an edge in it.
+
+At $d = 3$ the flat of $v$ is a point of its panel:
+$\Pi_v = p_v^{\perp}$ for a nonzero $p_v \in K^4$ with
+$p_v \cdot b_v = 0$. The condition at $v$ is then
+$p_v \in A_e \subseteq b_v^{\perp}$, so every hinge at $v$ is a line
+through the point $p_v$ in the plane $b_v^{\perp}$, as in
+\cref{sec:pencil-theorem-statement} (\cref{fig:pencil}). Dimension
+three is the subject of \cref{sec:pencil-three}.
+
+\begin{fmlnote}
+  In the formalization a body-hinge framework has an element $C_e$ of
+  the screw space at each edge, and no subspace $A_e$. The definition
+  requires that $C_e \neq 0$, that $C_e = x_1 \vee \cdots \vee x_{d-1}$
+  for vectors $x_i$ of $b_v^{\perp}$, and that
+  $C_e = y_1 \vee \cdots \vee y_{d-1}$ for vectors $y_i$ whose span
+  contains $\Pi_v^{\perp}$. A nonzero extensor determines the span of
+  its vectors (\cref{lem:decomposable-extensor-span-unique}), so these
+  are the conditions of the definition, with $A_e$ that span. The zero
+  element is the extensor of every linearly dependent family, so it
+  would satisfy the other two conditions with any $b_v$ and $\Pi_v$.
+\end{fmlnote}
+
+The incidence of the next lemma holds at every edge. We state it on
+closed neighbourhoods, as the conditions of nondegeneracy are
+(\cref{sec:pencil-nondegenerate}). The \emph{degree} of a body is the
+number of edges at it, with a loop counted twice.
+
+\begin{definition}[Closed neighbourhoods]
+  \label{def:pencil-closed-nbhd}
+  Let $v$ be a body of a multigraph $G$. The \emph{closed
+  neighbourhood} $N[v]$ of $v$ is the set of $v$ and its neighbours,
+  the bodies joined to $v$ by an edge. We write $N_{\ge 3}[v]$ for the
+  set of the bodies of degree at least three in $N[v]$.
+\end{definition}
+
+\begin{lemma}[Mutual incidence at adjacent bodies]
+  \label{lem:pencil-d-mutual-incidence}
+  Let $d \ge 3$, and let $(C, b, \Pi)$ be a pencil realization of a
+  multigraph $G$ in dimension $d$. Then $b_w \in \Pi_v$ for every body
+  $v$ and every $w \in N[v]$. In particular, at $d = 3$, where
+  $\Pi_v = p_v^{\perp}$, we have $p_u \cdot b_v = 0$ and
+  $p_v \cdot b_u = 0$ at every edge $uv$.
+\end{lemma}
+\begin{proof}
+  If $w = v$, this is part of the definition. Otherwise an edge $e$
+  joins $v$ and $w$, and
+  $\Pi_v^{\perp} \subseteq A_e \subseteq b_w^{\perp}$. Taking polars,
+  $b_w \in \Pi_v$.
+\end{proof}
+
+At $d = 3$ the lemma says that adjacent bodies are \emph{mutually
+incident}: the point of each lies in the panel of the other
+(\cref{sec:pencil-theorem-prelim}).
+
+\begin{remark}[Why a $(d-3)$-flat]
+  \label{rem:pencil-d-strongest}
+  The hinges at a body $v$ lie between the flat $\Pi_v^{\perp}$ and the
+  panel $b_v^{\perp}$, whose dimensions differ by two. So they form a
+  one-parameter family, and their extensors span a space of dimension
+  at most two, as those of the lines of a flat pencil do
+  (\cref{sec:pencil-theorem-prelim}). A larger common flat would be a
+  $(d-2)$-flat, and all the hinges at a body would be that flat. On a
+  connected multigraph $G$ all the hinges are then one flat, and the
+  rank is $(D-1)(|V(G)| - 1)$, which is less than the deficiency rank
+  unless $\operatorname{def}_d(G) = |V(G)| - 1$. A smaller one is a
+  weaker condition. From $d = 4$ on, hinges in a panel through one
+  point of it need not contain a common $(d-3)$-flat: in $K^5$ the
+  spans of $e_1, e_2, e_3$, of $e_1, e_2, e_4$ and of $e_1, e_3, e_4$
+  lie in $e_0^{\perp}$ and contain $e_1$, and no two-dimensional
+  subspace lies in all three.
+\end{remark}
