@@ -11,7 +11,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Realization
 /-!
 # A configuration over an admissible picture is a pencil realization
 
-`lem:pencil-d-config-realization` (`blueprint/src/chapter/pencil-d.tex`): over an admissible planar
+`lem:pencil-d-config-realization` (`blueprint/src/chapter/pencil-lifting.tex`): over an admissible
+planar
 picture `q` with `m` heights `z` in the lifting space `L(q)^m`, the panel-hinge framework
 `PanelHingeFramework.ofNormals (k := m + 1)` at the configuration points
 `pencilConfigPointGrade q z`, with `Π_v` the span of the points of the closed neighbourhood of `v`,

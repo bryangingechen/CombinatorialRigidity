@@ -41,6 +41,7 @@ $\operatorname{def}_2(G)$ and a general point of $K^N$ are those of
 \cref{sec:pencil-theorem-prelim}.
 
 \subsection{Lifted pictures}
+\label{sec:pencil-d-carrier}
 
 This subsection defines admissible pictures, heights and the lifting
 space $L(q)$, which are the same in every dimension, and then the
@@ -51,6 +52,306 @@ that the lifted picture is then a pencil realization with linearly
 independent normals at adjacent bodies
 (\cref{lem:pencil-d-config-realization}). The later subsections are
 about the rank of this realization.
+
+For vectors $x, y \in K^{d+1}$, the panel-support extensor $C(x, y)$ is
+the image of $x \vee y$ under the complement isomorphism of the
+exterior algebra (\cref{def:panel-support-extensor}). It is zero when
+$x$ and $y$ are linearly dependent, and otherwise it is the extensor of
+the $(d-2)$-flat $x^{\perp} \cap y^{\perp}$
+(\cref{lem:panel-support-extensor-join}). The panel-hinge framework on
+a multigraph $G$ with normals $b_v \in K^{d+1}$ has the extensor
+$C_e = C(b_u, b_v)$ at every edge $e$ with ends $u$ and $v$
+(\cref{def:panel-hinge-framework}), and its rank is
+$\operatorname{rank} R(G, C)$ (\cref{def:rigidity-matrix}). These are
+defined from $d = 2$ on. In the plane, where $d = 2$, a panel is a
+line, a hinge is a point, and the screw space is $K^3$. A pencil
+realization $(C, b, \Pi)$ in dimension $d \ge 3$ is as in
+\cref{def:pencil-d-realization}.
+
+\begin{definition}[Admissible picture]
+  \label{def:pencil-admissible-picture}
+  % Pins, in order: an admissible picture; the vector (q_v, 1).
+  \lean{Graph.IsAdmissiblePicture,
+        CombinatorialRigidity.Molecular.pencilPicturePoint}
+  \leanok
+  \uses{def:pencil-closed-nbhd}
+  Let $G$ be a multigraph. A \emph{picture} of $G$ is a map
+  $q \colon V(G) \to K^2$, written $q_v = (x_v, y_v)$, and $(q_v, 1)$ is
+  the vector $(x_v, y_v, 1)$ of $K^3$. The picture is \emph{admissible}
+  if $q_u \neq q_v$ for every edge with ends $u$ and $v$, and if at
+  every body $v$ three members of the closed neighbourhood $N[v]$
+  (\cref{def:pencil-closed-nbhd}) have linearly independent vectors
+  $(q_w, 1)$, that is, the points $q_w$ with $w \in N[v]$ do not lie on
+  one line.
+\end{definition}
+
+The two ends of a loop are one body. So a multigraph with an admissible
+picture has no loop, and every body of it has at least two neighbours.
+For a simple graph the second condition is that every body has degree
+at least two. Conversely, let $K$ be infinite, and let $G$ be a
+loopless multigraph with $|N[v]| \ge 3$ at every body $v$. Then a
+general picture of $G$ is admissible. Indeed, put the bodies at
+distinct points of the parabola $\{(t, t^2)\}$, no three of which lie
+on a line. At this picture $x_u - x_v$ is nonzero for every pair of
+adjacent bodies, and so is, for every body $v$, the determinant of the
+vectors $(q_w, 1)$ of three members of $N[v]$. A picture at which these
+finitely many polynomials are all nonzero is admissible.
+
+\begin{definition}[The lifting space]
+  \label{def:pencil-lifting-space}
+  % Pins, in order: L(q); Aff(q).
+  \lean{Graph.liftingSpace, Graph.affineLifts}
+  \leanok
+  \uses{def:pencil-admissible-picture}
+  Let $q$ be a picture of a multigraph $G$
+  (\cref{def:pencil-admissible-picture}). A \emph{height} is a map
+  $z \colon V(G) \to K$. The \emph{lifting space} $L(q)$ is the space of
+  the heights $z$ such that every body $v$ has an affine function $h_v$
+  on $K^2$ with $z_w = h_v(q_w)$ for every $w \in N[v]$. The space
+  $\mathrm{Aff}(q)$ of the \emph{globally affine} heights is the space
+  of the heights $z$ with $z_w = h(q_w)$ at every body $w$, for one
+  affine function $h$ on $K^2$.
+\end{definition}
+
+The conditions are linear in $z$, so $L(q)$ is a linear subspace of
+$K^{V(G)}$. In the terms of scene analysis, $L(q)$ is the space of the
+heights of the scenes over $q$ of the incidence structure whose points
+are the bodies of $G$ and whose faces are its closed neighbourhoods
+(\cref{sec:pencil-theorem-sources}). We keep the name lifting space
+after the liftings of a picture in Whiteley's
+survey~\cite[\S 8.3]{whiteley1996}.
+
+\begin{lemma}[The globally affine heights]
+  \label{lem:pencil-lifting-space-affine}
+  % Pins, in order: Aff(q) lies in L(q); dim Aff(q) = 3; dim L(q) >= 3.
+  \lean{Graph.affineLifts_le_liftingSpace, Graph.finrank_affineLifts,
+        Graph.three_le_finrank_liftingSpace}
+  \leanok
+  \uses{def:pencil-lifting-space, def:pencil-admissible-picture}
+  Let $q$ be a picture of a multigraph $G$. Then
+  $\mathrm{Aff}(q) \subseteq L(q)$. If $q$ is admissible and $G$ has at
+  least one body, then $\dim \mathrm{Aff}(q) = 3$, and so
+  $\dim L(q) \ge 3$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  A height of $\mathrm{Aff}(q)$ agrees with one affine function $h$ at
+  every body. With $h_v = h$ at every body $v$, it lies in $L(q)$. The
+  map that takes an affine function $h$ on $K^2$ to the height
+  $w \mapsto h(q_w)$ is linear, from a space of dimension three onto
+  $\mathrm{Aff}(q)$. Let $q$ be admissible, and let $v$ be a body of
+  $G$. Three members of $N[v]$ are at points that do not lie on one
+  line, and an affine function that vanishes at three such points is
+  zero. So the map is injective, and $\dim \mathrm{Aff}(q) = 3$.
+\end{proof}
+
+The scenes with all their faces in one plane are the trivial
+scenes~\cite[Definition~2.3]{whiteley1984}. Their heights are the
+globally affine ones, and Whiteley notes that they form a space of
+dimension three~\cite[p.~78]{whiteley1989}.
+
+\begin{fmlnote}
+  \label{fmlnote:pencil-lifting-space}
+  In the formalization a height is a function on a fixed set of bodies
+  that contains $V(G)$, and a height of $L(q)$ vanishes off $V(G)$. So
+  $\dim L(q)$ is the dimension of a space of heights on $V(G)$, also
+  when $G$ does not have every body of that set.
+\end{fmlnote}
+
+A lifted picture has $d - 2$ heights, which lift each body to a vector
+of $K^{d+1}$. We define it from $d = 2$ on, where it has no height.
+
+\begin{definition}[Lifted picture]
+  \label{def:pencil-d-configuration}
+  % Pins, in order: the lifted point, for d - 2 heights; the lifted point at d = 3, for one
+  % height (the formalization note below); that with no height the lifted point is (q_v, 1);
+  % that with one height the frameworks of the two lifted points have one rank. Four pins: the
+  % last two are the Lean that the edges to def:pencil-admissible-picture, to
+  % def:panel-hinge-framework and to def:rigidity-matrix rest on.
+  \lean{CombinatorialRigidity.Molecular.pencilConfigPointGrade,
+        CombinatorialRigidity.Molecular.pencilConfigPoint,
+        CombinatorialRigidity.Molecular.pencilConfigPointGrade_eq_pencilPicturePoint,
+        CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_one}
+  \leanok
+  \uses{def:pencil-lifting-space, def:pencil-admissible-picture,
+        def:panel-hinge-framework, def:rigidity-matrix}
+  Let $d \ge 2$, and let $G$ be a multigraph. A \emph{lifted picture}
+  $(q, z)$ of $G$ in dimension $d$ is a picture $q$ of $G$
+  (\cref{def:pencil-admissible-picture}) with $d - 2$ heights
+  $z = (z^1, \dots, z^{d-2})$ (\cref{def:pencil-lifting-space}). The
+  \emph{lifted point} of a body $v$ is
+  \[
+    b_v \;=\; (x_v,\ y_v,\ z^1_v, \dots, z^{d-2}_v,\ 1) \;\in\; K^{d+1}.
+  \]
+  The \emph{rank} of $(q, z)$, written $\operatorname{rank}(q, z)$, is
+  $\operatorname{rank} R(G, C)$ for the panel-hinge framework $C$ on $G$
+  with normals $b$ (\cref{def:panel-hinge-framework},
+  \cref{def:rigidity-matrix}).
+\end{definition}
+
+At $d = 2$ a lifted picture is the picture alone. Its lifted points are
+the vectors $(q_v, 1)$, and its framework is a panel-hinge framework in
+the plane: the panel of $v$ is the line with normal $(q_v, 1)$, and the
+hinge of an edge $uv$ with $q_u \neq q_v$ is the point where the lines
+of $u$ and $v$ meet. We call it the \emph{planar framework} of $q$, and
+write $\operatorname{rank}(q)$ for its rank. At $d = 3$ there is one
+height, and $b_v = (x_v, y_v, z_v, 1)$ is the lifted point of
+\cref{sec:pencil-theorem-lifting}. There it is the point of the body
+$v$, and here it is the normal of its panel; the subsection on
+dimension three compares the two.
+
+\begin{fmlnote}
+  In the text the lifted point has one definition, for every number of
+  heights. The formalization has two. The first is for every number of
+  heights, which are one map on the pairs of a body and an index. The
+  second is at $d = 3$, for one height, a map on the bodies. With one
+  height the two are equal, and the frameworks with these normals have
+  one rank. The formalization has both because the statements that are
+  made at $d = 3$ only are about the second, among them
+  \cref{lem:pencil-config-point-join-rank}.
+\end{fmlnote}
+
+Over an admissible picture the lifted points of a closed neighbourhood
+$N[v]$ span at least three dimensions, as the vectors $(q_w, 1)$ of
+three of its members are linearly independent. By the next lemma they
+span no more exactly when every height agrees on $N[v]$ with an affine
+function of the picture. This is the linearity of the equations of
+scene analysis in the heights. Over a fixed picture, four lifted points
+lie in a plane under one linear condition on their
+heights~\cite[p.~78]{whiteley1989}, and each incidence of a point with
+a face is one equation, linear in the height and in the coefficients of
+the plane~\cite[eq.~(1), p.~80]{sugihara1984}. In dimension $d$ the
+same holds for each of the $d - 2$ heights.
+
+\begin{lemma}[The lifted points of a closed neighbourhood]
+  \label{lem:pencil-d-condition-linear}
+  % Pins, in order: the last sentence, for heights that are zero outside V(G) (the note after
+  % lem:pencil-lifting-space-affine); at d = 3, that a nonzero vector orthogonal to the lifted
+  % points of N[v] is a multiple of n^1; the map sigma_v.
+  % Formalized and not pinned: the first sentence
+  % (Graph.IsAdmissiblePicture.finrank_span_pencilConfigPointGrade_closedNbhd_le_iff), the
+  % second (...span_pencilConfigPointGrade_closedNbhd_eq_range), and the vectors n^i with their
+  % span (gradeSigmaPerp, dotPerp_range_gradeSigma).
+  \lean{Graph.IsAdmissiblePicture.mem_liftingSpaceGrade_iff_finrank_span_closedNbhd_le,
+        Graph.IsAdmissiblePicture.exists_smul_eq_interpolant,
+        CombinatorialRigidity.Molecular.gradeSigma}
+  \leanok
+  \uses{def:pencil-d-configuration, def:pencil-lifting-space,
+        def:pencil-admissible-picture, def:pencil-d-lifted-rank}
+  Let $d \ge 3$, let $q$ be an admissible picture of a multigraph $G$,
+  let $(q, z)$ be a lifted picture in dimension $d$
+  (\cref{def:pencil-d-configuration}), and let $v$ be a body of $G$.
+  The lifted points $b_w$ with $w \in N[v]$ span a subspace of $K^{d+1}$
+  of dimension at most three if and only if every height agrees on
+  $N[v]$ with an affine function of the picture: there are
+  $a^i, c^i, e^i \in K$ with $z^i_w = a^i x_w + c^i y_w + e^i$ for every
+  $w \in N[v]$ and every $i$. In that case they span the image $\Pi_v$
+  of the linear map $\sigma_v \colon K^3 \to K^{d+1}$,
+  \[
+    \sigma_v(\xi, \eta, \omega) \;=\; (\xi,\ \eta,\
+    a^1 \xi + c^1 \eta + e^1 \omega,\ \dots,\
+    a^{d-2} \xi + c^{d-2} \eta + e^{d-2} \omega,\ \omega),
+  \]
+  which is injective, so that $\dim \Pi_v = 3$, and $\Pi_v^{\perp}$ is
+  spanned by the $d - 2$ vectors $n^i$ with
+  $n^i \cdot (\xi, \eta, \zeta^1, \dots, \zeta^{d-2}, \omega) =
+  a^i \xi + c^i \eta - \zeta^i + e^i \omega$. So the lifted points of
+  every closed neighbourhood span a subspace of dimension at most three
+  if and only if every $z^i$ lies in $L(q)$
+  (\cref{def:pencil-lifting-space}), that is, $z \in L(q)^{d-2}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $\phi \colon K^{d+1} \to K^3$ keep the first, the second and the
+  last coordinate, so that $\phi(b_w) = (q_w, 1)$ at every body $w$. As
+  $q$ is admissible, three members of $N[v]$ have linearly independent
+  vectors $(q_w, 1)$. Their lifted points are then linearly independent,
+  and the lifted points of $N[v]$ span a subspace $U$ with
+  $\phi(U) = K^3$.
+
+  Suppose that $\dim U \le 3$. Then $\dim U = 3$, and $\phi$ restricts
+  to an isomorphism of $U$ onto $K^3$. Its inverse is a linear map
+  $\sigma \colon K^3 \to K^{d+1}$ with $\phi \circ \sigma$ the identity.
+  So $\sigma$ keeps the first, the second and the last coordinate, and
+  its coordinate at the $i$-th height is a linear form
+  $a^i \xi + c^i \eta + e^i \omega$. Each $b_w$ with $w \in N[v]$ lies
+  in $U$ and has $\phi(b_w) = (q_w, 1)$, so $b_w = \sigma(q_w, 1)$, and
+  its $i$-th height is $z^i_w = a^i x_w + c^i y_w + e^i$.
+
+  Conversely, suppose that $z^i_w = a^i x_w + c^i y_w + e^i$ for every
+  $w \in N[v]$ and every $i$. Then $b_w = \sigma_v(q_w, 1)$ for
+  $w \in N[v]$. The map $\sigma_v$ is injective, as
+  $\phi \circ \sigma_v$ is the identity, so its image $\Pi_v$ has
+  dimension three. It contains $U$, and $U = \Pi_v$, as $\dim U \ge 3$.
+  Each $n^i$ is orthogonal to $\Pi_v$, as
+  \[
+    n^i \cdot \sigma_v(\xi, \eta, \omega) \;=\; a^i \xi + c^i \eta
+    - (a^i \xi + c^i \eta + e^i \omega) + e^i \omega \;=\; 0.
+  \]
+  The vectors $n^i$ are linearly independent, as $n^i$ alone has a
+  nonzero coordinate at the $i$-th height. The polar $\Pi_v^{\perp}$ has
+  dimension $d + 1 - 3 = d - 2$, so they span it.
+
+  The last statement is the first at every body: a height $z^i$ lies in
+  $L(q)$ exactly when it agrees with an affine function of the picture
+  on $N[v]$, for every body $v$.
+\end{proof}
+
+That $\phi$ is injective on $\Pi_v$ says that the plane $\Pi_v$ is not
+vertical. Scene analysis assumes this of every
+face~\cite[p.~271]{whiteley1984}, and here it follows from
+admissibility.
+
+For a lifted picture $(q, z)$ over an admissible picture, with
+$z \in L(q)^{d-2}$, we write $\Pi_v$ for the three-dimensional span of
+the lifted points of $N[v]$, at every body $v$.
+
+\begin{lemma}[A lifted picture is a pencil realization]
+  \label{lem:pencil-d-config-realization}
+  % Pins, in order: the realization, with independent normals at adjacent bodies; that G has
+  % one at the deficiency rank when rank(q, z) is the deficiency rank; that the lifted points
+  % of two bodies at distinct points of the picture are linearly independent.
+  \lean{Graph.IsAdmissiblePicture.hasPencilPlaneRealization_ofNormals_pencilConfigPointGrade,
+        Graph.IsAdmissiblePicture.hasGradedDistinctPencilRealization,
+        CombinatorialRigidity.Molecular.linearIndependent_pencilConfigPointGrade_pair}
+  \leanok
+  \uses{def:pencil-d-configuration, def:pencil-admissible-picture,
+        def:pencil-d-distinct-realization, lem:pencil-d-point-configuration,
+        def:pencil-d-lifted-rank}
+  Let $d \ge 3$, let $q$ be an admissible picture of a multigraph $G$,
+  and let $(q, z)$ be a lifted picture in dimension $d$ with
+  $z \in L(q)^{d-2}$ (\cref{def:pencil-d-configuration}). Let $C$ be the
+  panel-hinge framework on $G$ whose normals are the lifted points
+  $b_v$, and let $\Pi_v$ be the span of the lifted points $b_w$ with
+  $w \in N[v]$. Then $(C, b, \Pi)$ is a pencil realization of $G$ in
+  dimension $d$ with linearly independent normals at adjacent bodies
+  (\cref{def:pencil-d-distinct-realization}), and its rank is
+  $\operatorname{rank}(q, z)$. So if
+  $\operatorname{rank}(q, z) = D(|V(G)| - 1) - \operatorname{def}_d(G)$,
+  it is at the deficiency rank.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-condition-linear}
+  Each $b_v$ is nonzero, as its last coordinate is $1$. Let $uv$ be an
+  edge, so that $q_u \neq q_v$. A relation $\lambda b_u + \mu b_v = 0$
+  has $\lambda + \mu = 0$ in the last coordinate and
+  $\lambda (q_u - q_v) = 0$ in the first two, so $\lambda = \mu = 0$.
+  Hence $b_u$ and $b_v$ are linearly independent. As $z \in L(q)^{d-2}$,
+  each $\Pi_v$ has dimension three
+  (\cref{lem:pencil-d-condition-linear}), and it contains $b_w$ for
+  every $w \in N[v]$, among them $b_v$. So $(C, b, \Pi)$ is a pencil
+  realization (part~(1) of \cref{lem:pencil-d-point-configuration}).
+  Its framework $C$ is the one whose rank is
+  $\operatorname{rank}(q, z)$.
+\end{proof}
+
+In the polar form of this realization (\cref{sec:pencil-d-realization}),
+the polar of the hinge of an edge $uv$ is the line through the points
+$b_u$ and $b_v$, and the lines at a body $v$ lie in the plane $\Pi_v$
+through the lifted points of $N[v]$. Like the rank of every pencil
+realization, $\operatorname{rank}(q, z)$ is at most the deficiency rank
+(\cref{sec:pencil-nondegenerate}).
 
 \subsection{The general lifted picture}
 

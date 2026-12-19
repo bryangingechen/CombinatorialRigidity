@@ -30,7 +30,8 @@ keeps the rank (`lem:pencil-rank-collineation`), and so do scaling the heights a
 globally affine height (`lem:pencil-rank-scale-shift`). Over an admissible picture, a height lies in
 `L(q)` exactly when the points of every closed neighbourhood lie in a plane, and if the heights
 there are `a x + b y + c`, every nonzero vector orthogonal to these points is a multiple of
-`(a, b, -1, c)` (`lem:pencil-condition-linear`). Conversely, a pencil realization with independent
+`(a, b, -1, c)` (`lem:pencil-d-condition-linear` at `d = 3`). Conversely, a pencil realization with
+independent
 points at adjacent bodies and three independent points in every closed neighbourhood is taken by an
 invertible linear map of `K⁴` to such a configuration, of the same rank
 (`lem:pencil-lifted-lose-nothing`).
@@ -73,7 +74,8 @@ welds its bodies (its hinge-row block is every functional).
   `lem:pencil-rank-collineation`.
 * `Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts`: `lem:pencil-rank-scale-shift`.
 * `Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar` and
-  `Graph.IsAdmissiblePicture.exists_smul_eq_interpolant`: `lem:pencil-condition-linear`.
+  `Graph.IsAdmissiblePicture.exists_smul_eq_interpolant`: `lem:pencil-d-condition-linear` at
+  `d = 3`.
 * `HasPencilPanelRealization.exists_liftedPicture`, with
   `BodyHingeFramework.finrank_span_rigidityRows_eq_pointJoinFramework` and
   `exists_linearEquiv_last_ne_zero_of_dotProduct`: `lem:pencil-lifted-lose-nothing`.
@@ -106,7 +108,7 @@ theorem pencilNormalOfPicture_ne_zero_iff (q : α × Fin 2 → K) (z : α → K)
   exact cross₃_ne_zero_iff_linearIndependent _ _ _
 
 /-- **Independent picture points give independent configuration points, at every height** (a step of
-`lem:pencil-config-distinct-realization`, `lem:pencil-condition-linear`,
+`lem:pencil-config-distinct-realization`, `lem:pencil-d-condition-linear`,
 `lem:pencil-lifted-two-hubs-obstruction` and `lem:pencil-lifted-conjunct-three`): the linear map
 `f : K⁴ →ₗ[K] K³` that drops the height coordinate (keeping the coordinates `0`, `1` and `3`) takes
 each configuration point `pencilConfigPoint q z w` to the picture point `pencilPicturePoint q w`, so
@@ -468,10 +470,11 @@ theorem _root_.Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts {G
   rw [he] at h
   exact h
 
-/-! ## Coplanarity is linear in the heights (`lem:pencil-condition-linear`) -/
+/-! ## Coplanarity is linear in the heights (`lem:pencil-d-condition-linear` at `d = 3`) -/
 
 /-- **Coplanar closed neighbourhoods force `z ∈ L(q)` over an admissible picture** (the converse
-half of `lem:pencil-condition-linear`): if a height `z` vanishes off `V(G)` and, at every body `v`
+half of `lem:pencil-d-condition-linear` at `d = 3`): if a height `z` vanishes off `V(G)` and, at
+every body `v`
 of `G`, some nonzero `n : K⁴` is orthogonal to the configuration point of every member of the closed
 neighbourhood of `v`, then `z ∈ L(q)`.
 
@@ -516,7 +519,8 @@ theorem _root_.Graph.IsAdmissiblePicture.mem_liftingSpace_of_coplanar {G : Graph
   linear_combination this
 
 /-- **`z ∈ L(q)` exactly when every closed neighbourhood is coplanar, over an admissible picture**
-(`lem:pencil-condition-linear`, its first claim): a height `z` that vanishes off `V(G)` lies in
+(the case `d = 3` of `lem:pencil-d-condition-linear`, its last sentence): a height `z` that
+vanishes off `V(G)` lies in
 `L(q)` exactly when, at every body of `G`, the configuration points of the closed neighbourhood are
 orthogonal to a nonzero vector. The converse is
 `Graph.IsAdmissiblePicture.mem_liftingSpace_of_coplanar`; the direct implication takes at `v` the
@@ -537,7 +541,8 @@ theorem _root_.Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar {G : Grap
       ht hw
 
 /-- **Every nonzero normal of a closed neighbourhood is a multiple of the interpolant**
-(`lem:pencil-condition-linear`, its second claim): over an admissible picture, at a body `v` where
+(`lem:pencil-d-condition-linear` at `d = 3`, the vector `n^1`): over an admissible picture, at a
+body `v` where
 `z` agrees on the closed neighbourhood with the affine function `h`, every nonzero `n : K⁴`
 orthogonal to the points of the whole closed neighbourhood is a nonzero multiple of
 `(h₀, h₁, -1, h₂)`. So its height coordinate is nonzero (the plane is not vertical), and `h`

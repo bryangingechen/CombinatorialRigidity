@@ -69,61 +69,13 @@ bodies, that a general lift has the deficiency rank
 together (\cref{cor:pencil-d-claims}).
 
 \subsection{Configurations in every dimension}
-\label{sec:pencil-d-carrier}
 
-A configuration in dimension $d$ lifts a planar picture by $d - 2$
-heights, each of them in the lifting space $L(q)$ of
-\cref{def:pencil-lifting-space}. The rank of a configuration is read at
-the panel-hinge framework whose normals are its points, as at $d = 3$
-(\cref{def:pencil-lifted-rank}).
-
-\begin{definition}[Configurations in every dimension]
-  \label{def:pencil-d-configuration}
-  \lean{CombinatorialRigidity.Molecular.pencilConfigPointGrade,
-        CombinatorialRigidity.Molecular.pencilConfigPointGrade_eq_pencilPicturePoint,
-        CombinatorialRigidity.Molecular.pencilConfigPointGrade_eq_pencilConfigPoint,
-        CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_one}
-  \leanok
-  \uses{def:pencil-lifting-space, def:panel-hinge-framework,
-        def:rigidity-matrix, def:pencil-admissible-picture,
-        def:pencil-configuration}
-  A planar picture $q$ of $G$ and heights
-  $z^1, \dots, z^{d-2} \colon V(G) \to K$ give the
-  \emph{configuration} $b = (q, z)$ of the points
-  $b_v = (x_v, y_v, z^1_v, \dots, z^{d-2}_v, 1) \in K^{d+1}$. Its
-  \emph{rank} is the rank of the rigidity matrix
-  (\cref{def:rigidity-matrix}) of the panel-hinge framework on $G$ in
-  $\bigwedge^{d-1} K^{d+1}$ whose panel normal at each body $v$ is $b_v$
-  (\cref{def:panel-hinge-framework}).
-\end{definition}
-
-At $d = 3$ these are the configurations of \cref{def:pencil-configuration}
-and their rank. At $d = 2$ there is no height, and $b_v$ is the
-homogeneous picture point $(x_v, y_v, 1)$ of
-\cref{def:pencil-admissible-picture}. If every $z^i$ lies in $L(q)$,
-each height is affine on each closed neighbourhood, so the points of
-each closed neighbourhood lie in a plane, the image of a map of the
-following kind.
-
-\begin{definition}[The map of affine heights]
-  \label{def:pencil-d-affine-heights-map}
-  \lean{CombinatorialRigidity.Molecular.gradeSigma}
-  \leanok
-  Let $d \ge 2$, and let $a^i, c^i, e^i \in K$ for
-  $i = 1, \dots, d - 2$. The \emph{map of the affine heights}
-  $a^i x + c^i y + e^i$ is the linear map
-  $\sigma \colon K^3 \to K^{d+1}$ with
-  \[
-    \sigma(\xi, \eta, \omega) = (\xi,\ \eta,\
-    a^1 \xi + c^1 \eta + e^1 \omega,\ \dots,\
-    a^{d-2} \xi + c^{d-2} \eta + e^{d-2} \omega,\ \omega).
-  \]
-\end{definition}
-
-The map $\sigma$ keeps the first, the second and the last coordinate,
-so it is injective. If each height $z^i$ of a configuration $(q, z)$
-agrees with $a^i x + c^i y + e^i$ at a body $w$, the point of $(q, z)$
-at $w$ is $\sigma(x_w, y_w, 1)$.
+The lifted pictures in dimension $d$, the \emph{configurations} of this
+chapter, are defined in \cref{sec:pencil-d-carrier}, with their rank
+and the lemma that over an admissible picture, with heights in $L(q)$,
+they are pencil realizations (\cref{lem:pencil-d-config-realization}).
+What is left of this subsection is for the other subsections of
+\cref{sec:pencil-lifting} and for the chapter on the induction.
 
 With every height in $L(q)$, a configuration is a family of $d - 2$
 scenes of $S_G$ over one plane picture
@@ -154,41 +106,6 @@ $2 \times 2$ minors of the two points (the proof of
 \cref{lem:pencil-d-join-independence-open}). Each is of degree at most
 one in each height, and a minor on the coordinates of two heights is of
 degree two in the two together.
-
-\begin{lemma}[A configuration over an admissible picture is a pencil realization]
-  \label{lem:pencil-d-config-realization}
-  \lean{Graph.IsAdmissiblePicture.hasPencilPlaneRealization_ofNormals_pencilConfigPointGrade,
-        Graph.IsAdmissiblePicture.hasGradedDistinctPencilRealization,
-        CombinatorialRigidity.Molecular.linearIndependent_pencilConfigPointGrade_pair,
-        CombinatorialRigidity.Molecular.linearIndependent_pencilConfigPointGrade_of_linearIndependent_pencilPicturePoint,
-        CombinatorialRigidity.Molecular.finrank_span_pencilConfigPointGrade_closedNbhd_le}
-  \leanok
-  \uses{def:pencil-d-configuration, def:pencil-admissible-picture,
-        def:pencil-d-distinct-realization, lem:pencil-d-point-configuration, def:pencil-d-lifted-rank}
-  Let $q$ be an admissible picture of $G$, let $z^1, \dots, z^{d-2}$ lie
-  in $L(q)$, and let $\Pi_v$ be the span of the points of the closed
-  neighbourhood of $v$ in the configuration $b = (q, z)$. Then the
-  panel-hinge framework of \cref{def:pencil-d-configuration}, with the
-  subspaces $\Pi_v$, is a pencil realization of $G$ in dimension $d$
-  with independent normals at the ends of every link. If $(q, z)$ has
-  rank $D(|V(G)| - 1) - \operatorname{def}(\tilde G)$, the deficiency
-  taken at $D = \binom{d+1}{2}$, then $G$ has an adjacent-distinct pencil
-  realization in dimension $d$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{def:pencil-d-affine-heights-map}
-  On the closed neighbourhood of $v$ each $z^i$ agrees with an affine
-  function $a^i x + c^i y + e^i$ of the picture. So the points $b_w$ there
-  are the images $\sigma(x_w, y_w, 1)$ of the homogeneous picture points
-  under the map $\sigma$ of these affine heights
-  (\cref{def:pencil-d-affine-heights-map}), which is injective. The
-  picture points of the closed neighbourhood are not collinear, so
-  $\Pi_v$ has dimension three.
-  Adjacent picture points differ, so adjacent points $b_u$ and $b_v$ are
-  independent, as in \cref{lem:pencil-config-point-join-rank}. Then
-  \cref{lem:pencil-d-point-configuration} applies.
-\end{proof}
 
 \begin{definition}[The general configuration attains, in every dimension]
   \label{def:pencil-d-lifted-rank}
@@ -778,11 +695,11 @@ Jackson and Jord\'an~\cite[Theorem~7.1]{jacksonJordan2006pin}, through
 Whiteley's correspondence between scenes and the motions of
 frameworks~\cite{whiteley1984} (\cref{sec:main-component-jj}).
 A configuration in dimension $d$ takes each
-of its $d - 2$ heights from $L(q)$. The objects that read the points of
-a configuration are restated in \cref{sec:pencil-d-carrier}. This
-section fixes the notation, and shows that over an admissible picture
+of its $d - 2$ heights from $L(q)$. Configurations are the lifted
+pictures of \cref{sec:pencil-d-carrier}, and over an admissible picture
 the pencil configurations are those with every height in $L(q)$
-(\cref{lem:pencil-d-condition-linear}). The next section computes the
+(\cref{lem:pencil-d-condition-linear}). This section fixes the
+notation. The next section computes the
 rank of a flat configuration, which settles the graphs whose two
 deficiencies agree (\cref{sec:pencil-d-flat}). The steps of the
 induction follow, beginning with a cut vertex and a chain of bridges
@@ -839,92 +756,6 @@ $D = \binom{d+1}{2}$. At $d = 3$ they are those of
   \item A graph is \emph{smaller than} $G$ if it satisfies the standing
     hypotheses and has fewer bodies than $G$.
 \end{itemize}
-
-At $d = 3$ the points of a closed neighbourhood are coplanar exactly
-when the height agrees with an affine function of the picture there
-(\cref{lem:pencil-condition-linear}). This is the linearity of the
-equations of scene analysis in the heights. Over a fixed picture, four
-lifted points are coplanar under one linear condition on their
-heights~\cite[p.~78]{whiteley1989}, and each incidence of a point on a
-face gives one equation, linear in the height and in the coefficients
-of the plane~\cite[eq.~(1), p.~80]{sugihara1984}. In dimension $d$ the
-same holds for each of the $d - 2$ heights.
-
-\begin{lemma}[Coplanarity is linear in the heights, in every dimension]
-  \label{lem:pencil-d-condition-linear}
-  \lean{CombinatorialRigidity.Molecular.gradeSigmaPerp,
-        CombinatorialRigidity.Molecular.dotPerp_range_gradeSigma,
-        Graph.IsAdmissiblePicture.finrank_span_pencilConfigPointGrade_closedNbhd_le_iff,
-        Graph.IsAdmissiblePicture.span_pencilConfigPointGrade_closedNbhd_eq_range,
-        Graph.IsAdmissiblePicture.mem_liftingSpaceGrade_iff_finrank_span_closedNbhd_le}
-  \leanok
-  \uses{def:pencil-d-configuration, def:pencil-lifting-space,
-        def:pencil-admissible-picture, def:pencil-d-lifted-rank,
-        def:pencil-d-affine-heights-map}
-  Let $d \ge 3$, let $q$ be an admissible picture of $G$ and
-  $z^1, \dots, z^{d-2}$ heights, and let $v$ be a body of $G$. The points
-  of the configuration $(q, z)$ (\cref{def:pencil-d-configuration}) at
-  the members of the closed neighbourhood of $v$ span a subspace of
-  $K^{d+1}$ of dimension at most three if and only if each $z^i$ agrees
-  on that neighbourhood with an affine function
-  $a^i x + c^i y + e^i$ of the picture. They then span the
-  three-dimensional image $\Pi_v$ of the injective map $\sigma_v$ of
-  these affine heights (\cref{def:pencil-d-affine-heights-map}),
-  and $\Pi_v^{\perp}$ is spanned by the $d - 2$ vectors $n^i$ with
-  $n^i \cdot (\xi, \eta, \zeta^1, \dots, \zeta^{d-2}, \omega) =
-  a^i \xi + c^i \eta - \zeta^i + e^i \omega$. In particular the points of
-  every closed neighbourhood span a subspace of dimension at most three
-  if and only if every $z^i$ lies in $L(q)$
-  (\cref{def:pencil-lifting-space}).
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-d-config-realization}
-  Write $b$ for the points of $(q, z)$, and let
-  $\pi \colon K^{d+1} \to K^3$ keep the first, the second and the last
-  coordinate. Then $\pi(b_w) = (x_w, y_w, 1)$ is the homogeneous picture
-  point of $w$. As $q$ is admissible, three members of the closed
-  neighbourhood of $v$ have linearly independent homogeneous picture
-  points. Their points are therefore linearly independent, and the points
-  of the closed neighbourhood span a subspace $S$ with $\pi(S) = K^3$.
-
-  Suppose that $\dim S \le 3$. Then $\dim S = 3$, and $\pi$ restricts to
-  an isomorphism of $S$ onto $K^3$. Its inverse is a linear map
-  $\sigma \colon K^3 \to K^{d+1}$ with $\pi \circ \sigma$ the identity.
-  So $\sigma$ keeps the first, the second and the last coordinate, and its
-  coordinate of the $i$-th height is a linear form
-  $a^i \xi + c^i \eta + e^i \omega$. Each point $b_w$ of the closed
-  neighbourhood lies in $S$, and $\pi(b_w) = (x_w, y_w, 1)$, so
-  $b_w = \sigma(x_w, y_w, 1)$. Its $i$-th height is
-  $z^i_w = a^i x_w + c^i y_w + e^i$.
-
-  Conversely, suppose that $z^i_w = a^i x_w + c^i y_w + e^i$ for every
-  $w$ in the closed neighbourhood and every $i$. Then
-  $b_w = \sigma_v(x_w, y_w, 1)$ there. The map $\sigma_v$ is injective,
-  as $\pi \circ \sigma_v$ is the identity, so its image $\Pi_v$ has
-  dimension three. It contains $S$, and $S = \Pi_v$ since
-  $\pi(S) = K^3$. Each $n^i$ is orthogonal to $\Pi_v$, as
-  \[
-    n^i \cdot \sigma_v(\xi, \eta, \omega) = a^i \xi + c^i \eta
-    - (a^i \xi + c^i \eta + e^i \omega) + e^i \omega = 0.
-  \]
-  The vectors $n^i$ are linearly independent, since $n^i$ alone has a
-  nonzero coordinate at the $i$-th height. As the dot product of
-  $K^{d+1}$ is nondegenerate, $\Pi_v^{\perp}$ has dimension $d - 2$, so
-  the $n^i$ span it. The last claim is the first at every body
-  (\cref{def:pencil-lifting-space}).
-
-  At $d = 3$ this is \cref{lem:pencil-condition-linear}. There the
-  dimension enters in two places: the plane through the closed
-  neighbourhood is given by one normal vector, and the height is found by
-  solving the equation of that plane, which is not vertical. In
-  dimension $d$ the span $S$ has codimension $d - 2$, and no single
-  normal vector. The projection $\pi$ takes the place of the normal:
-  that $\pi$ is injective on $S$ says that $S$ is not vertical, and the
-  inverse of $\pi$ on $S$ gives all $d - 2$ heights at once. Scene
-  analysis assumes that no face is vertical~\cite[p.~271]{whiteley1984};
-  here admissibility gives it.
-\end{proof}
 
 \subsection{The flat rank in every dimension}
 \label{sec:pencil-d-flat}
@@ -2451,7 +2282,7 @@ is, when $d + \kappa \ge 7$.
 The ear data parametrize the points of the bodies of the ear over fixed
 base data, as at $d = 3$ (\cref{def:pencil-ear-data}). In dimension $d$
 the plane of an end is a three-dimensional subspace of $K^{d+1}$, the
-image of a map of affine heights (\cref{def:pencil-d-affine-heights-map}).
+image of a map of affine heights (\cref{lem:pencil-d-condition-linear}).
 
 % Source: SHORT-CORE workbook, S20 (step 3: the ear points are affine-linear in the ear
 % data) and S38 (rescaling a point changes neither W nor the stars).
@@ -2526,7 +2357,7 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
 \begin{proof}
   \leanok
   \uses{lem:pencil-ear-data, lem:pencil-ear-data-picture,
-        lem:pencil-ear-fibre, lem:pencil-picture-local, lem:pencil-lifted-fibre-intersection, thm:pencil-lifted-main-component}
+        lem:pencil-ear-fibre, lem:pencil-lifted-fibre-intersection, thm:pencil-lifted-main-component}
   (1) At $d = 3$ this is \cref{lem:pencil-ear-data} with
   \cref{lem:pencil-ear-data-picture}, and their proofs hold height by
   height. As $\sigma_a$ keeps the first, the second and the last
@@ -2537,7 +2368,7 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
   which is that in $G[V_1]$ together with $x_1$. Likewise at $b$, whose
   closed neighbourhood gains $x_k \neq x_1$. At every other body of $V_1$
   the closed neighbourhood lies in $V_1$, where $z^i(s)$ is the $i$-th
-  height of $z_1$ (\cref{lem:pencil-picture-local}). So
+  height of $z_1$. So
   \cref{lem:pencil-ear-fibre} (1) applies to each height. Every
   coordinate of a point is a constant, a coordinate of $s$, or, at $x_1$
   and $x_k$, affine in the picture coordinates of $s$. Every coordinate
@@ -2818,7 +2649,7 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
   \leanok
   \uses{def:rigid-contraction, def:deficiency-merged, def:D-deficiency,
         thm:pencil-jj-equality, lem:pencil-lifting-planes-dim,
-        lem:pencil-lifting-space-deficiency, lem:pencil-flat-split, def:crossing-edges-within, lem:deficiency-additive-core, lem:partitionDef-merge, lem:pencil-picture-local}
+        lem:pencil-lifting-space-deficiency, lem:pencil-flat-split, def:crossing-edges-within, lem:deficiency-additive-core, lem:partitionDef-merge}
   Write $m = \operatorname{def}_2(G; a, b)$ for the merged deficiency at
   $D = 3$ (\cref{def:deficiency-merged}). For a picture $q$ let
   $Z^0(q) \subseteq F(q)$ be the lifting planes with $h_a = h_b$. It is
@@ -5003,7 +4834,7 @@ the conditioned pair in every dimension
   \leanok
   \uses{lem:pencil-feasible-hub-conditions, lem:pencil-lifted-main-picture-open,
         lem:pencil-lifted-planes-separate, lem:pencil-lifted-conjunct-three,
-        lem:pencil-condition-linear, lem:pencil-lifted-fibre-intersection,
+        lem:pencil-d-condition-linear, lem:pencil-lifted-fibre-intersection,
         lem:pencil-d-nondegenerate-three, lem:pencil-d-steer,
         lem:pencil-d-lift-realization, lem:pencil-d-lift-one-witness,
         def:pencil-min-lifting-picture, def:pencil-lifting-system,
@@ -5086,7 +4917,7 @@ the conditioned pair in every dimension
   conditions are open, and they hold at $r^*$: its points have last
   coordinate $1$, its vector $n_v$, orthogonal to the points of the
   closed neighbourhood of $v$, has a nonzero third coordinate
-  (\cref{lem:pencil-condition-linear}), and points with linearly
+  (\cref{lem:pencil-d-condition-linear}), and points with linearly
   independent homogeneous picture points are linearly independent. So
   they hold at a general nondegenerate realization (the remarks after
   \cref{lem:pencil-d-steer}), where $\dim \widetilde L$ takes its least
@@ -5467,7 +5298,7 @@ So its subspace can be chosen after the points of $X$
   \uses{lem:pencil-d-ear-extend, lem:pencil-d-steer, lem:pencil-d-lift-no-rigid,
         lem:pencil-d-lift-one-witness, thm:pencil-jj-equality,
         lem:pencil-lifted-planes-separate, lem:pencil-lifted-conjunct-three,
-        lem:pencil-condition-linear, lem:pencil-lifted-fibre-intersection,
+        lem:pencil-d-condition-linear, lem:pencil-lifted-fibre-intersection,
         lem:pencil-feasible-hub-conditions, def:pencil-min-lifting-picture}
   \emph{Three conditions.} For vectors $b_v \in K^4$, $v \in X$, consider:
   (a) the vectors of every closed neighbourhood of $Y$ have rank at least
@@ -5524,7 +5355,7 @@ So its subspace can be chosen after the points of $X$
   \emph{The configuration in $\Gamma_L$.} Let $n_h$ be the plane normal at
   $h \in L$, a nonzero multiple of $(\alpha, \beta, -1, \gamma)$ when the
   plane of $h$ is $\zeta = \alpha \xi + \beta \eta + \gamma$
-  (\cref{lem:pencil-condition-linear}). At every $v \in X$, the vectors
+  (\cref{lem:pencil-d-condition-linear}). At every $v \in X$, the vectors
   $n_h$, $h \in H_L[v]$, are linearly independent. The set $H_L[v]$ lies
   in the closed hub-neighbourhood of $v$ in $G$, so it has at most three
   members (\cref{lem:pencil-feasible-hub-conditions}). The normals of two

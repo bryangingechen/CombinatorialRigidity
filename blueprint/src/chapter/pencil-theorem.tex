@@ -850,7 +850,7 @@ $\mathrm{Aff}(q)$ has dimension three, as an affine function that
 vanishes at three points not on a line is zero
 (\cref{lem:pencil-lifting-space-affine}).
 
-\begin{restatedlemma}[A lifted picture is a pencil realization; \Cref{lem:pencil-condition-linear}, \Cref{lem:pencil-config-distinct-realization}]
+\begin{restatedlemma}[A lifted picture is a pencil realization; \Cref{lem:pencil-d-condition-linear}, \Cref{lem:pencil-config-distinct-realization}]
   \label{rlem:pencil-theorem-lifting}
   Let $q$ be an admissible picture of $G$, and let $z$ be a height. The
   lifted points of every closed neighbourhood lie in a plane if and only
@@ -907,7 +907,7 @@ that could be one of a lifted picture to one.
   \uses{lem:decomposable-extensor-span-unique, def:rigidity-matrix,
         lem:pencil-mutually-incident,
         lem:simultaneous-affine-position,
-        lem:pencil-condition-linear,
+        lem:pencil-d-condition-linear,
         lem:pencil-config-distinct-realization, def:induced-screw-map,
         lem:screw-map-rows}
   The hinge of an edge $uv$ is nonzero and passes through $p_u$ and
@@ -943,7 +943,7 @@ that could be one of a lifted picture to one.
   picture points of no closed neighbourhood lie on a line. So $q$ is
   admissible. The lifted points of the closed neighbourhood of $v$ are
   multiples of the vectors $g(p_w)$, which lie in the plane $g(\pi_v)$.
-  So $z \in L(q)$ (\cref{lem:pencil-condition-linear}).
+  So $z \in L(q)$ (\cref{lem:pencil-d-condition-linear}).
 
   The lifted picture $(q, z)$ is a pencil realization whose hinges pass
   through the lifted points (\cref{lem:pencil-config-distinct-realization}),
@@ -3244,8 +3244,7 @@ compared with the planar deficiency, the deficiency stops changing
 
 \emph{Lifted pictures in dimension $d$.} Let $G$ be simple. A lifted
 picture in dimension $d$ has a picture $q$ of $G$ and $d - 2$ heights
-$z^1, \dots, z^{d-2}$, each in the lifting space $L(q)$ of
-\cref{sec:pencil-theorem-lifting}. It lifts each body $v$ to the vector
+$z^1, \dots, z^{d-2}$. It lifts each body $v$ to the vector
 $b_v = (x_v, y_v, z^1_v, \dots, z^{d-2}_v, 1)$ of $K^{d+1}$. Its rank is
 the rank of the framework whose panel at $v$ has the normal vector
 $b_v$, and whose hinge at each edge is the $(d-2)$-flat where the panels
@@ -3255,9 +3254,10 @@ admissible picture, the
 vectors $b_w$ of the closed neighbourhood of a body span a
 three-dimensional subspace exactly when each height agrees on that
 neighbourhood with an affine function of the picture
-(\cref{lem:pencil-d-condition-linear}). So the heights of a lifted
-picture are cut out by the linear equations of
-\cref{sec:pencil-theorem-lifting}, one height at a time. With these
+(\cref{lem:pencil-d-condition-linear}). So this holds at every body
+exactly when each height lies in the lifting space $L(q)$ of
+\cref{sec:pencil-theorem-lifting}: the linear equations of that
+subsection, one height at a time. With heights in $L(q)$, and these
 subspaces as the planes $\Pi_v$, a lifted picture over an admissible
 picture is a pencil realization in dimension $d$ with adjacent panels
 distinct (\cref{lem:pencil-d-config-realization}). At $d = 3$ it is the
@@ -3837,8 +3837,10 @@ in every dimension.
       bodies, \cref{sec:pencil-extension} \tabularnewline
   \raggedright Lifted pictures, the lifting space, one lifted picture
     suffices (\cref{sec:pencil-theorem-lifting})
-    & \raggedright \cref{sec:main-component-carrier}
-    & \raggedright \cref{sec:pencil-d-carrier} \tabularnewline
+    & \raggedright \cref{sec:pencil-d-carrier}; one lifted picture
+      suffices, \cref{sec:main-component-carrier}
+    & \raggedright \cref{sec:pencil-d-carrier}; one lifted picture
+      suffices, \cref{lem:pencil-d-lifted-one-witness} \tabularnewline
   \raggedright The flat rank
     & \raggedright \cref{sec:main-component-flat}
     & \raggedright \cref{sec:pencil-d-flat}, with the flat split

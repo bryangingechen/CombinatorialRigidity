@@ -322,11 +322,15 @@ Sizes are source lines of the old files (`main-component.tex` 164 to 1,728, `pen
   stay. A node with two or three pins has their roles in a source comment above the
   `\lean` line.
 - **The labels.** A subsection takes the every-dimension label of the old subsection that it
-  replaces, when its group lands: `sec:pencil-d-carrier` (1, absorbing
-  `sec:main-component-carrier`, cited twelve times, and `sec:pencil-main-component-route`),
-  `sec:pencil-d-stable` (3), `sec:pencil-d-flat` (4, absorbing `sec:main-component-flat`),
-  `sec:main-component-jj` (5). Subsections 2, 6 and 7 have none until item 12's table.
-  `sec:pencil-d-induction` stays with item 7's text when group 1 takes its one lemma.
+  replaces, when its group lands: `sec:pencil-d-carrier` (1; `sec:pencil-main-component-route`
+  went with the sketch), `sec:pencil-d-stable` (3), `sec:pencil-d-flat` (4, absorbing
+  `sec:main-component-flat`), `sec:main-component-jj` (5). Subsections 2, 6 and 7 have none
+  until item 12's table. `sec:pencil-d-induction` stays with item 7's text.
+  **Changed by group 1** (*Group 1, first commit*, call 4): `sec:main-component-carrier` is not
+  absorbed by subsection 1. It stays on what is left of the old subsection, whose twelve
+  citations are of its paragraph on scene analysis and of nodes of groups 2, 3 and 6, until
+  group 6 writes the remark and re-aims them. An old label is re-aimed by the group that takes
+  the last text it is cited for.
 - **What a group leaves in an old file** stays under a heading and a short lead-in that names the
   item it is for, as item 5 left `sec:pencil-d-nondegenerate`.
 - **The last group** removes what is left of this chapter's text in the old openings, and
@@ -369,15 +373,15 @@ The symbols of the realizations chapter and of the exemplar hold: `(C, b, Π)`, 
 
 | object | written | not |
 |---|---|---|
-| a picture, its point at `v` | `q`, `q_v = (x_v, y_v)`; the vector `(x_v, y_v, 1)` | "homogeneous picture point" as a term |
+| a picture, its point at `v` | `q`, `q_v = (x_v, y_v)`; `(q_v, 1)` for the vector `(x_v, y_v, 1)` | "homogeneous picture point" as a term |
 | heights | `z = (z^1, …, z^{d−2})`, `z^i_v` | |
 | the lifting space, its tuples, the globally affine heights | `L(q)`, `L(q)^{d−2}`, `Aff(q)` | `L_G(q)` unless two graphs are compared |
 | a lifted picture, its lifted point at `v` | `(q, z)`, `b_v`; flat: `(q, 0)` | "configuration"; `p_v`, which is the point of `v` at `d = 3` (subsection 6) |
 | its rank | `rank(q, z)`, defined once as `rank R(G, C)` for the panel-hinge framework `C` with normals `b` | "target", "attains", `tgt` |
 | the affine function of a height at `v` | `h_v` (`h^i_v` for the `i`-th height) | `h` for the inverse transpose of a map `g`, as the exemplar has it |
-| the map of the affine heights at `v` | `σ_v : K^3 → K^{d+1}` | |
-| the projection to the picture | one letter in the chapter: the overview's `φ`, or the old `π` | `π_v` for a panel beside `π` |
-| the embedding, the screw embedding | `ι`, and one letter that is not the projection's | |
+| the map of the affine heights at `v`, the span of the lifted points of `N[v]` | `σ_v : K^3 → K^{d+1}`, `Π_v`; `U` for a span in a proof | `S` for a span |
+| the projection to the picture | `φ : K^{d+1} → K^3`, the overview's letter (group 1) | `π`, beside `π_v` for a panel |
+| the embedding, the screw embedding | `ι`, and one letter that is not `φ` | `φ` for the screw embedding, as the old text has it |
 | the lifting planes | `F(q)`, families `h = (h_v)` | |
 | the planar framework of `q` | the lifted picture of `q` in dimension two, with no height, and `rank(q)` (C4) | `P_q`, as `P` is a partition |
 | polynomials | lower-case letters; none is `D`, `P`, `Z` or `g` | `D` (the dimension of the screw space), `Z(q)` beside `Z(G, C)` |
@@ -433,6 +437,176 @@ The symbols of the realizations chapter and of the exemplar hold: `(C, b, Π)`, 
   until item 10.
 - **The docstrings** (the last group, or a commit after it): the module docstrings that name
   `main-component.tex` or `pencil-d.tex` for a node that is now here.
+
+## Group 1, first commit: "Lifted pictures" (item 6, 2026-12-19)
+
+Group 1 lands in two commits, decided at the start (C9). This one has subsection 1 with its
+merges. **The second has** the note on the ambient sets, with the debts of items 5 and 28, and the
+two nodes that open "Dimension three", with what this commit leaves of
+`def:pencil-configuration` and `lem:pencil-selector-plane-contains-nbhd`.
+
+The subsection is 313 lines and 2,417 words, under the label `sec:pencil-d-carrier`. It replaces
+428 lines of the three old files (193 of `main-component.tex`, 187 of `pencil-d.tex`, 48 of
+`pencil.tex`), which keep 60 new lines of lead-ins and re-aimed citations. The account is of
+nodes, pins and statements.
+
+**The main line**, in its order: a picture and when it is admissible, with why a general picture
+is; a height, `L(q)` and `Aff(q)`, of dimension three; a lifted picture `(q, z)` from `d = 2`, its
+lifted points `b_v` and `rank(q, z)`, with the planar framework at `d = 2`; the lifted points of
+`N[v]` span a three-dimensional `Π_v` exactly when the heights are affine on `N[v]`; then
+`(C, b, Π)` is a pencil realization with independent normals at adjacent bodies, of rank
+`rank(q, z)`. Off it: two formalization notes.
+
+**C4, checked before the definition was stated from `d = 2`.** The body of
+`pencilConfigPointGrade` is the vector with coordinates `x_w`, `y_w`, the heights and `1`, so
+with no height it is `(x_w, y_w, 1)`. The tree has this as a compiled statement,
+`pencilConfigPointGrade_eq_pencilPicturePoint` (its proof is by cases and `rfl`), and the proof
+of the flat rank in `Grade/Flat.lean` uses it to rewrite the framework at no height as the
+framework with the normals `(x_w, y_w, 1)` that `lem:pencil-lifting-planes-motions` pins. No
+`lake lean` witness was run: the claim is the statement of a declaration that builds. The lemma
+stays pinned at the definition.
+
+**Where the nodes and the pins went.** Each restated statement was read against the body or the
+statement of its pins, and each proof re-derived against the statement as it now stands.
+
+- **`def:pencil-admissible-picture`**, "Admissible picture", for a multigraph; `(q_v, 1)` is
+  introduced here. Two pins as before. Against the body of `Graph.IsAdmissiblePicture`: its two
+  conditions are the statement's. The cheapest witnesses: every picture of a graph with no body
+  is admissible, and none is at a loop or at a body with fewer than two neighbours, which the
+  paragraph after the definition says, with why a general picture is admissible otherwise.
+- **`def:pencil-lifting-space`**, with `h_v` and `Aff(q)`; two pins. Against the bodies of
+  `Graph.liftingSpace` and `Graph.affineLifts`: the Lean's heights vanish off `V(G)`, which the
+  note says.
+- **`lem:pencil-lifting-space-affine`**, "The globally affine heights"; three pins as before.
+- **`fmlnote:pencil-lifting-space`** moved as it was, after that lemma. The second commit writes
+  it as the note on the ambient sets.
+- **`def:pencil-d-configuration`**, "Lifted picture": from `d = 2`, with any heights (C3, C4),
+  the lifted point `b_v` and `rank(q, z)`. It absorbs the lifted point of
+  `def:pencil-configuration`. **Four pins**, by the second clause of C8: `pencilConfigPointGrade`;
+  `pencilConfigPoint`, the definition at `d = 3`, which the nodes at `d = 3` reach; with no height,
+  `pencilConfigPointGrade_eq_pencilPicturePoint`; with one height,
+  `…finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_one`. Unpinning either of the last
+  two leaves an edge of the definition with no Lean basis (to `def:pencil-admissible-picture`; to
+  `def:panel-hinge-framework` and `def:rigidity-matrix`). The pin that went:
+  `pencilConfigPointGrade_eq_pencilConfigPoint`. A note says that the formalization has two
+  definitions of the lifted point, and why.
+- **`lem:pencil-d-condition-linear`**, "The lifted points of a closed neighbourhood". It absorbs
+  `def:pencil-d-affine-heights-map` (the map `σ_v` is in the statement) and
+  `lem:pencil-condition-linear`, its case `d = 3`: there `Π_v^⊥` is spanned by
+  `n^1 = (a^1, c^1, −1, e^1)`, which is the old lemma's vector `(a, b, −1, c)`. **Three pins**:
+  the last sentence, `…mem_liftingSpaceGrade_iff_finrank_span_closedNbhd_le`, which calls the
+  statement at one body; at `d = 3`, `…exists_smul_eq_interpolant`, the one pin of the old lemma
+  that other proofs reach; and `gradeSigma`, the map, which the pins of five other nodes reach. Five
+  pins went. The proof is the old one in dimension `d`, with `φ` for the projection; its
+  paragraph on the proof at `d = 3` is cut. Its `\uses` of `lem:pencil-d-config-realization` is
+  dropped: the edge rested on a helper that is no longer pinned, the text does not use that
+  lemma, and that lemma's proof now uses this one.
+- **`lem:pencil-d-config-realization`**, "A lifted picture is a pencil realization": `(C, b, Π)`
+  with `C` the panel-hinge framework of the lifted points, its rank `rank(q, z)`, and the
+  deficiency rank as a consequence. Against its two statements: they are for every number of
+  heights, and the text says `d ≥ 3`, as pencil realizations are defined from there. **Three
+  pins**: the realization, that `G` has one at the deficiency rank, and that two lifted points
+  over distinct points are independent. Two helpers went, whose docstrings already said "a step
+  of".
+- **`lem:pencil-picture-local`** is dropped (§9.1, decision 3), with its lead-in. Nine places
+  lost the citation, each a `\uses` entry or a parenthesis after a sentence that stands without
+  it.
+- **`def:pencil-configuration`** stays in `main-component.tex` for the second commit, restated as
+  "The plane normal of a lifted picture in dimension three", with its two pins on the normal and
+  `\uses{def:pencil-d-configuration}`.
+
+**The pins that went** (C8), ten, 1224 to 1214: `pencilConfigPointGrade_eq_pencilConfigPoint`;
+`gradeSigmaPerp`, `dotPerp_range_gradeSigma`,
+`…finrank_span_pencilConfigPointGrade_closedNbhd_le_iff`,
+`…span_pencilConfigPointGrade_closedNbhd_eq_range` and `…mem_liftingSpace_iff_coplanar`;
+`linearIndependent_pencilConfigPointGrade_of_linearIndependent_pencilPicturePoint` and
+`finrank_span_pencilConfigPointGrade_closedNbhd_le`; `Graph.isAdmissiblePicture_congr` and
+`Graph.liftingSpace_congr`.
+
+**Left with neither a pin nor a caller**, reported to the coordinator and not deleted:
+`dotPerp_range_gradeSigma`, with `gradeSigmaPerp` and the three lemmas on it, which only it
+calls; and `Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar`. Both were pinned and had no
+caller before. The clause of the lifting lemma on `Π_v^⊥` in dimension `d` is the first; only
+its case `d = 3` is pinned, and used.
+
+**`scripts/blueprint-deps.py`, against the parent**: nodes 759 to 756; pins 1224 to 1214; nodes
+with four pins or more 36 to 34; missing edges 26 to 23; `\uses` with no Lean basis 176 to 170;
+reached only through another pinned node 109 and 109; pins that nothing reaches 220 to 215. No
+missing or unbacked edge is new: three unbacked edges are the parent's with the absorbed label
+replaced. The three missing edges that went were from nodes at `d = 3` to
+`def:pencil-d-configuration`, which `def:pencil-lifted-rank` now uses.
+
+**Citations.** `lem:pencil-condition-linear` is `lem:pencil-d-condition-linear` at thirteen
+places (six of `main-component.tex`, four of `pencil-d.tex`, three of the overview).
+`def:pencil-configuration` is `def:pencil-d-configuration` at eight, where the lifted points are
+meant: the opening's list, `def:pencil-lifted-rank`, `lem:pencil-lifting-restrict`,
+`def:pencil-ear-data`, `lem:pencil-ear-data`, `lem:pencil-ear-data-open`,
+`lem:pencil-lifted-two-hubs-obstruction`, the proof of `thm:pencil-flat-rank`. Four citations
+of the plane normal stand. `def:pencil-d-affine-heights-map` is the lemma at one place.
+
+**`pencil-theorem.tex`.** Section 8, two sentences (C3), which the PI has not read: a lifted
+picture in dimension `d` "has a picture `q` of `G` and `d − 2` heights", without "each in the
+lifting space `L(q)`"; and the heights for which the lifted points of every closed neighbourhood
+span a plane are those in `L(q)`, with "With heights in `L(q)`" before the realization. The title
+of `rlem:pencil-theorem-lifting` and two places of the proof of `lem:pencil-lifted-lose-nothing`
+cite the lemma in dimension `d`. One row of "Where the details are" names
+`sec:pencil-d-carrier`.
+
+**The old files.** `sec:main-component-carrier` keeps its label, a lead-in, its paragraph on scene
+analysis and the nodes of the second commit and of groups 2, 3 and 6. The old subsection of
+`pencil-d.tex` has a lead-in and no label; the paragraph on Whiteley's and Crapo and Ryan's
+lifts and the one on the hinges stay there for group 6. `sec:pencil-d-induction` has lost its
+lemma. `pencil.tex` is its opening paragraph, which points at this chapter for the sketch.
+
+**Cut**, by rule (1): the old opener's paragraph on the idea, and the sketch of `pencil.tex`; the
+lead-ins of the three old lemmas; "homogeneous picture point" as a term; the map `σ` as a node,
+with its paragraph; the comparison of the lifting lemma's proof with the proof at `d = 3`; the
+paragraph on pictures of a larger set of bodies. **Credits kept at their nodes** (C10): the name
+"lifting space" (Whiteley's survey); the trivial scenes and their dimension (Whiteley, twice);
+the linearity of the equations of scene analysis (Whiteley, Sugihara); that no face is vertical
+(Whiteley).
+
+**Lean, docstrings only**, six files of `Pencil/Grade` and `Pencil/MainComponent`: the mentions
+of the three labels that are gone, the leads of the declarations whose pin moved or went, and the
+chapter file that three module docstrings name. `scripts/check-docstring-labels.py` is at 0. The
+full build rebuilt the six modules and no importer, with no warning; `lake lint` passed.
+
+**The builder's calls, for the PI's read.**
+
+1. *Two commits* (C9), cut where the plane normal is: this one leaves it a node of the old file.
+2. *`def:pencil-d-configuration` has four pins*, one over principle D's three, by the second
+   clause of C8.
+3. *The pins of the lifting lemma*: the statement for all bodies, the vector at `d = 3`, the map.
+   Its clause on `Π_v^⊥` is stated in dimension `d`, where only the case `d = 3` is pinned and
+   used.
+4. *`sec:main-component-carrier` stays on the old heading* until group 6, a change to call 15,
+   which the coordinator has not seen (*The groups*, the labels).
+5. *The letters*: `φ` for the projection, as in the overview; `U` for the span in the proof;
+   `(q_v, 1)` for the vector of a picture point.
+6. *The planar framework of `q` is named in the paragraph after the definition*, with
+   `rank(q)` (C4), and the two sentences at `d = 3` follow it there (call 2 of the outline).
+7. *That a general picture is admissible is prose*, after the definition, with the parabola. Its
+   Lean (`Graph.exists_isAdmissiblePicture`, `Graph.IsAdmissiblePicture.exists_mvPolynomial`) is
+   not pinned, as before.
+8. *The titles* of the six nodes, none with "in every dimension".
+9. *Scene analysis in this subsection is eight sentences, each at the node it credits*; the
+   comparisons wait for the remark of subsection 7.
+10. *The subsection ends on a paragraph of two sentences*: the polar form of the realization, and
+    that its rank is at most the deficiency rank.
+
+**For the second commit.** The note on the ambient sets replaces `fmlnote:pencil-lifting-space`
+in place; the lifting lemma's source comment cites that note for the heights that vanish off
+`V(G)`. `def:pencil-configuration` and `lem:pencil-selector-plane-contains-nbhd` fold into
+`lem:pencil-config-distinct-realization`; four citations of `def:pencil-configuration` are left
+(the `\uses` of `lem:pencil-selector-plane-contains-nbhd` and of
+`lem:pencil-lifted-conjunct-three`, and two sentences on the plane normal), and `Chart.lean`
+names it twice.
+
+**For the later groups.** Group 2: `Graph.liftingSpaceGrade`, the space `L(q)^{d−2}`, is pinned at
+`def:pencil-d-lifted-rank`, and two lemmas of subsection 1 use that definition for the notation.
+Item 9: three places of `sec:main-component-statements` cite the lifting lemma with the letters
+`(a, b, −1, c)` of its old statement at `d = 3`. Group 6: `pencil.tex` is titled "a sketch" and
+has none.
 
 ## The builder's calls, for the PI's read
 

@@ -11,8 +11,9 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Carr
 /-!
 # Configurations at every grade
 
-The configurations of `sec:pencil-d-carrier` (`blueprint/src/chapter/pencil-d.tex`), the form at
-every grade of `pencilConfigPoint` (`MainComponent/Carrier.lean`): a planar picture
+The lifted pictures of `sec:pencil-d-carrier` (`blueprint/src/chapter/pencil-lifting.tex`), the
+configurations of the names below, in the form at every grade of `pencilConfigPoint`
+(`MainComponent/Carrier.lean`): a planar picture
 `q : α × Fin 2 → K` and `m` heights `z : α × Fin m → K` give at each body `w` the point
 `(x_w, y_w, z_(w,0), …, z_(w,m-1), 1)` of `K^(m+3)` (`pencilConfigPointGrade`). The rank of the
 configuration (`def:pencil-d-configuration`) is the row rank of the panel-hinge framework
@@ -44,7 +45,7 @@ are uncurried, as pictures, normals and the variables of the rank polynomials ar
 * `pencilConfigPointGrade_eq_pencilPicturePoint`: with no height, the homogeneous picture point.
 * `pencilConfigPointGrade_eq_pencilConfigPoint` and
   `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_one`: with one
-  height, the configuration point of `def:pencil-configuration`, and its rank.
+  height, the lifted point `pencilConfigPoint` at `d = 3`, and its rank.
 * `Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts`: a linear change
   and affine shifts of the heights keep the rank (`lem:pencil-d-rank-scale-shift`).
 * `Graph.hasLiftedRankGrade_one_iff`: at one height, `Graph.HasLiftedRankGrade` is
@@ -102,16 +103,16 @@ theorem pencilConfigPointGrade_eq_pencilPicturePoint (q : α × Fin 2 → K) (z 
   funext i
   fin_cases i <;> rfl
 
-/-- **With one height, the configuration point is that of `def:pencil-configuration`**
-(`def:pencil-d-configuration` at `d = 3`): `(x_w, y_w, z_(w,0), 1) ∈ K⁴`, `pencilConfigPoint` at the
-height `v ↦ z_(v,0)`. A height `z : α → K` is the one of `fun p => z p.1`, so this covers both
-directions between `m = 1` heights and one height. -/
+/-- **With one height, the configuration point is `pencilConfigPoint`**
+(`def:pencil-d-configuration` at `d = 3`, its formalization note): `(x_w, y_w, z_(w,0), 1) ∈ K⁴`,
+`pencilConfigPoint` at the height `v ↦ z_(v,0)`. A height `z : α → K` is the one of
+`fun p => z p.1`, so this covers both directions between `m = 1` heights and one height. -/
 theorem pencilConfigPointGrade_eq_pencilConfigPoint (q : α × Fin 2 → K) (z : α × Fin 1 → K)
     (w : α) : pencilConfigPointGrade q z w = pencilConfigPoint q (fun v => z (v, 0)) w := by
   funext i
   fin_cases i <;> rfl
 
-/-- **With one height, the configuration has the rank of `def:pencil-configuration`** (the rank of
+/-- **With one height, the configuration has the rank at `pencilConfigPoint`** (the rank of
 `def:pencil-d-configuration` at `d = 3`, read as `Graph.HasLiftedRank` reads it): the framework
 `PanelHingeFramework.ofNormals (k := 1 + 1)` at the points `pencilConfigPointGrade q z` has the row
 rank of `ofNormals (k := 2)` at the points `pencilConfigPoint q (fun v => z (v, 0))`
@@ -213,7 +214,8 @@ theorem pencilConfigPointGrade_ofPoints (pt : α → Fin (m + 1 + 2) → K)
   conv_rhs => rw [gradeMk_eta (pt w), hpt]
   rfl
 
-/-- **The map `σ_h`** (`def:pencil-d-affine-heights-map`): for `m` coefficient triples
+/-- **The map `σ_h`** (`lem:pencil-d-condition-linear`, the map `σ_v` of its statement): for `m`
+coefficient triples
 `h_i = (a^i, c^i, e^i)`, the linear map `K³ → K^(m+3)`,
 `(ξ, η, ω) ↦ (ξ, η, a^1 ξ + c^1 η + e^1 ω, …, a^m ξ + c^m η + e^m ω, ω)`, built from its blocks as
 `pencilConfigPointGrade` is (`gradeMk`). It keeps the coordinates `0`, `1` and the last

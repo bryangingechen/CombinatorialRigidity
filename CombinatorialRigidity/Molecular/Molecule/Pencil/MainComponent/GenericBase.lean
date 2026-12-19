@@ -21,7 +21,7 @@ solution of the lifting system.
 At a configuration `(q, z)` with `q` admissible and `z ∈ L(q)`, the plane normal of a body is a
 nonzero multiple of `(h₀, h₁, −1, h₂)`, where `h = (h₀, h₁, h₂)` gives the plane of the body, the
 affine function that agrees with the heights on its closed neighbourhood
-(`lem:pencil-condition-linear`). So over a picture in general position the conditions of
+(`lem:pencil-d-condition-linear`). So over a picture in general position the conditions of
 nondegeneracy on the normals reduce to conditions that certain planes differ
 (`isNondeg_pencilConfig_of_planeDiff`, `lem:pencil-lifted-conjunct-three`). The planes of two bodies
 `u`
@@ -620,7 +620,8 @@ Proof. The configuration is a pencil realization whose points at the two ends of
 independent (`Graph.IsAdmissiblePicture.hasPencilPanelRealization_pencilConfigFramework`,
 `linearIndependent_pencilConfigPoint_pair`, `lem:pencil-config-distinct-realization`). Each normal
 is a nonzero multiple of `planeNormal (h v)`
-(`Graph.IsAdmissiblePicture.exists_smul_eq_interpolant`, `lem:pencil-condition-linear`), so normals
+(`Graph.IsAdmissiblePicture.exists_smul_eq_interpolant`, `lem:pencil-d-condition-linear`), so
+normals
 are independent when the planes are affinely independent (`planeNormal_pair`, `planeNormal_triple`).
 At a hub `v` with one hub neighbour this is the first condition. With two, `w₁` and `w₂`, the
 difference `d_i = h_{w_i} − h_v` is nonzero by the first condition and vanishes at the picture

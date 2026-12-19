@@ -5,51 +5,8 @@
 tells its proof from start to finish, and the reader should begin there.
 The definitions of the theorem, the polarity and the lemma on mutually
 incident bodies are in \cref{sec:pencil-realization}, and the reduction
-is in \cref{sec:pencil-reduction}. What remains in this chapter is a
-sketch of the idea of \cref{sec:main-component}, which builds pencil
-realizations by lifting pictures of $G$ in the plane, as in scene
-analysis. \Cref{sec:pencil-theorem-sources} names the classical sources
-of this lifting, and gives a dictionary of the terms of these chapters.
-
-\subsection{Lifting planar pictures, and the theorem}
-\label{sec:pencil-main-component-route}
-
-This subsection sketches the idea of \cref{sec:main-component}. The
-pencil realization theorem (\cref{thm:pencil-realization-theorem}) is
-the case $d = 3$ of the conditioned pair in every dimension
-(\cref{cor:pencil-d-claims}). \Cref{sec:pencil-theorem-lifting}
-sets out the idea below in dimension three, and
-\cref{sec:pencil-theorem-reduction} shows where it enters that proof.
-
-The idea of \cref{sec:main-component} is to build pencil realizations
-by lifting planar pictures.
-Place each body $v$ at a point $q_v = (x_v, y_v)$ of the plane, with
-adjacent bodies at distinct points and no closed neighbourhood on a
-line. Such a picture is admissible (\cref{def:pencil-admissible-picture}).
-Lift $v$ to the point $p_v = (x_v, y_v, z_v, 1)$ of $K^4$ at a height
-$z_v$ (\cref{def:pencil-configuration}). Take $p_v$ as the concurrency
-point of $v$, and the line through $p_u$ and $p_v$ as the hinge of an
-edge $uv$. Every hinge then passes through the points of its two ends.
-The hinges at $v$ lie in a common panel exactly when the points of the
-closed neighbourhood of $v$ lie in a plane. So the lifted configuration
-is a pencil realization when every closed neighbourhood is coplanar.
-Over a fixed picture $q$ this is a linear condition on the heights
-(\cref{lem:pencil-condition-linear}), and the heights that satisfy it
-form a linear space $L(q)$, the lifting space
-(\cref{def:pencil-lifting-space}). This is the setting of scene
-analysis. The heights in $L(q)$ are those of the scenes over $q$ of the
-incidence structure whose faces are the closed neighbourhoods of $G$
-(\cref{sec:main-component-carrier}).
-
-Over the admissible pictures at which $\dim L(q)$ is least, these
-configurations form a vector bundle. Its closure is the main component
-of the configuration space (\cref{rem:pencil-lifted-main-component}). In
-\cref{sec:main-component} we show that, at every simple connected
-multigraph whose bodies all have degree at least two, a general
-configuration of the main component has the deficiency rank
-(\cref{thm:pencil-lifted-coverage}). The proof is a strong induction
-on the number of bodies. A lifted configuration at the deficiency rank
-is an adjacent-distinct pencil realization, in every dimension
-(\cref{lem:pencil-d-config-realization}). Nondegenerate realizations do
-not follow in this way, as \cref{sec:pencil-theorem-nondegenerate}
-explains at $K_{2,3}$.
+is in \cref{sec:pencil-reduction}. The idea of \cref{sec:main-component},
+which builds pencil realizations by lifting pictures of $G$ in the
+plane, as in scene analysis, is told in \cref{sec:pencil-lifting}.
+\Cref{sec:pencil-theorem-sources} names the classical sources of this
+lifting, and gives a dictionary of the terms of these chapters.

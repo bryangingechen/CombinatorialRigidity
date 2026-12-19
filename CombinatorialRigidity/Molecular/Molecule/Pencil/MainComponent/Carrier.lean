@@ -21,7 +21,7 @@ ends of every link sit at distinct points and no closed neighbourhood lies on a 
 (`Graph.IsAdmissiblePicture`). The lifting space `L(q)` is the space of heights that agree on every
 closed neighbourhood with an affine function of the picture (`Graph.liftingSpace`); over an
 admissible picture, these are the heights at which the configuration points of every closed
-neighbourhood lie in a plane (`lem:pencil-condition-linear`). In the language of scene analysis,
+neighbourhood lie in a plane (`lem:pencil-d-condition-linear`). In the language of scene analysis,
 `L(q)` is the space of heights of the liftings of `q`, for the incidence structure whose faces are
 the closed neighbourhoods, and the heights of one affine function at every body
 (`Graph.affineLifts`) are its trivial liftings (Whiteley 1996, §8.3). The main pictures are the
@@ -116,7 +116,7 @@ def _root_.Graph.IsAdmissiblePicture (G : Graph α β) (q : α × Fin 2 → K) :
   ∀ v ∈ V(G), ∃ t : Fin 3 → α, (∀ i, t i ∈ G.closedNbhd v) ∧
     LinearIndependent K (fun i => pencilPicturePoint q (t i))
 
-/-- **Admissibility reads the picture only on `V(G)`** (`lem:pencil-picture-local`, its first half):
+/-- **Admissibility reads the picture only on `V(G)`**:
 two pictures that agree at every body of `G` are admissible for `G` together. Admissibility reads
 the picture at the two ends of each link and on each closed neighbourhood, and all of these are
 bodies of `G`. -/
@@ -178,7 +178,7 @@ off `V(G)` and, at every body `v` of `G`, agree on the closed neighbourhood `G.c
 affine function of the picture: some `h : Fin 3 → K` has `z w = h ⬝ᵥ (x_w, y_w, 1)` for every `w` in
 the neighbourhood. Over an admissible picture, a height that vanishes off `V(G)` lies in `L(q)`
 exactly when the configuration points of every closed neighbourhood lie in a plane
-(`Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar`, `lem:pencil-condition-linear`). In the
+(`Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar`, `lem:pencil-d-condition-linear`). In the
 language of scene analysis, `L(q)` is the space of heights of the liftings of `q`, for the incidence
 structure whose faces are the closed neighbourhoods (Whiteley 1996, §8.3). As its heights vanish off
 `V(G)`, `dim L(q)` is the dimension of a space of heights on `V(G)`, also when `G` does not contain
@@ -205,9 +205,9 @@ theorem _root_.Graph.mem_liftingSpace {G : Graph α β} {q : α × Fin 2 → K} 
       ∀ v ∈ V(G), ∃ h : Fin 3 → K, ∀ w ∈ G.closedNbhd v, z w = h ⬝ᵥ pencilPicturePoint q w :=
   Iff.rfl
 
-/-- **The lifting space reads the picture only on `V(G)`** (`lem:pencil-picture-local`, its second
-half): two pictures that agree at every body of `G` have the same `L(q)`. The lifting space reads
-the picture on each closed neighbourhood, whose members are bodies of `G`. -/
+/-- **The lifting space reads the picture only on `V(G)`**: two pictures that agree at every body
+of `G` have the same `L(q)`. The lifting space reads the picture on each closed neighbourhood,
+whose members are bodies of `G`. -/
 theorem _root_.Graph.liftingSpace_congr {G : Graph α β} {q q' : α × Fin 2 → K}
     (hq : ∀ w ∈ V(G), ∀ i, q (w, i) = q' (w, i)) : G.liftingSpace q = G.liftingSpace q' := by
   have hpp : ∀ w ∈ V(G), pencilPicturePoint q w = pencilPicturePoint q' w := by
@@ -299,7 +299,8 @@ theorem _root_.Graph.three_le_finrank_liftingSpace [Finite α] {G : Graph α β}
 
 /-! ## Configuration points and plane normals -/
 
-/-- **The homogeneous configuration point** (`def:pencil-configuration`): the point
+/-- **The homogeneous configuration point** (`def:pencil-d-configuration`, the lifted point at
+`d = 3`, for one height): the point
 `p_w = (x_w, y_w, z_w, 1) ∈ K⁴` of the configuration `(q, z)` at the body `w`. Its coordinates are
 affine in the picture and the height, and its first, second and fourth coordinates are those of the
 homogeneous picture point (`pencilPicturePoint`). -/

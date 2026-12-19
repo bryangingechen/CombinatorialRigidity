@@ -43,7 +43,7 @@ We fix the following notation and terms.
     $\operatorname{tgt}(G) = 6(|V(G)| - 1) - \operatorname{def}(\tilde G)$
     (\cref{def:pencil-d-rank-hypothesis}, at $D = 6$). We say that $G$
     \emph{has its target} at a configuration of rank
-    $\operatorname{tgt}(G)$ (\cref{def:pencil-configuration}).
+    $\operatorname{tgt}(G)$ (\cref{def:pencil-d-configuration}).
   \item $L_G(q)$ is the lifting space of $G$ at a picture $q$
     (\cref{def:pencil-lifting-space}), written $L(q)$ when $G$ is clear. A
     configuration $(q, z)$ with $q$ admissible and $z \in L_G(q)$ is
@@ -53,7 +53,7 @@ We fix the following notation and terms.
     neighbourhood lie in a plane form the \emph{pencil configuration
     space} of $G$. Over an admissible picture $q$, they are the
     configurations $(q, z)$ with $z \in L(q)$
-    (\cref{lem:pencil-condition-linear}). The \emph{main component} is the
+    (\cref{lem:pencil-d-condition-linear}). The \emph{main component} is the
     closure of the part of this space over the main pictures
     (\cref{def:pencil-min-lifting-picture}). We never form it
     (\cref{rem:pencil-lifted-main-component}).
@@ -164,33 +164,20 @@ in \cref{sec:pencil-d} by an induction of its own.
 \subsection{Planar pictures, the lifting space, and the main component}
 \label{sec:main-component-carrier}
 
-This subsection introduces the configurations of the induction, and
-proves the lemma that each step of the induction uses
-(\cref{lem:pencil-lifted-one-witness}). Throughout, $K$ is an infinite field
-and $G$ satisfies the standing hypotheses
+Pictures, the lifting space and lifted pictures, with the lemma that a
+lifted picture over an admissible picture is a pencil realization, are
+in \cref{sec:pencil-d-carrier}. A lifted picture is a
+\emph{configuration} in this chapter, and its lifted points are
+written $p_v$. What is left of this subsection is for the other
+subsections of \cref{sec:pencil-lifting}: the plane normal and the two
+lemmas on the lines through the lifted points at $d = 3$, the
+statement that the induction proves, and the lemma that each step of
+the induction uses (\cref{lem:pencil-lifted-one-witness}). Throughout,
+$K$ is an infinite field and $G$ satisfies the standing hypotheses
 (\cref{def:pencil-lifted-hypotheses}): it is finite, simple and connected, with
 minimum degree at least two. In a simple graph a body has as many
 distinct neighbours as its degree, so every closed neighbourhood of $G$
 has at least three members.
-
-The idea is to lift a picture of $G$ in the plane, as in scene analysis.
-The picture places each body $v$ at a point $q_v = (x_v, y_v)$ of $K^2$,
-and a height $z_v$ lifts it to the point $p_v = (x_v, y_v, z_v, 1)$, in
-homogeneous coordinates. The picture and the heights form a
-configuration. Take the points $p_v$ as concurrency points and the joins
-$p_u \vee p_v$ as hinges. Then the configuration is a pencil
-realization when the points of every closed neighbourhood lie in a plane
-(\cref{sec:pencil-main-component-route}). We draw the picture with
-adjacent bodies at distinct points and with no closed neighbourhood on a
-line; such a picture is admissible. The first condition makes every
-hinge nonzero. By the second, a plane through the points of a closed
-neighbourhood is not vertical, so it is the graph
-$\zeta = a\xi + b\eta + c$ of an affine function of $(\xi, \eta)$. The
-closed neighbourhood is therefore coplanar exactly when the heights on it
-agree with an affine function of the picture
-(\cref{lem:pencil-condition-linear}). This condition is linear in the
-heights. The heights that satisfy it at every body form the lifting space
-$L(q)$.
 
 This is the setting of scene analysis, for one incidence structure. Let
 $S_G$ be the incidence structure whose points are the bodies of $G$ and
@@ -237,110 +224,15 @@ the zero sets of two polynomials that are each nonzero somewhere on it.
 Such a point exists, as two nonempty Zariski-open subsets of a linear
 space meet (\cref{lem:pencil-lifted-fibre-intersection}).
 
-\begin{definition}[Admissible planar picture]
-  \label{def:pencil-admissible-picture}
-  \lean{Graph.IsAdmissiblePicture,
-        CombinatorialRigidity.Molecular.pencilPicturePoint}
-  \leanok
-  \uses{def:pencil-closed-nbhd}
-  A \emph{planar picture} of $G$ is a map $q \colon V(G) \to K^2$,
-  written $q_v = (x_v, y_v)$; its \emph{homogeneous picture points} are
-  the vectors $(x_v, y_v, 1) \in K^3$. The picture is \emph{admissible}
-  if $q_u \neq q_v$ for every edge $uv$ and, for every body $v$, three
-  members of the closed neighbourhood of $v$
-  (\cref{def:pencil-closed-nbhd}) have linearly independent homogeneous
-  picture points, that is, the points $q_w$ of the closed neighbourhood
-  do not lie on one line.
-\end{definition}
-
-Both conditions are Zariski-open in the coordinates of the picture:
-$q_u \neq q_v$ fails only where $x_u - x_v$ and $y_u - y_v$ both vanish,
-and three picture points are collinear exactly where the determinant of
-their homogeneous picture points vanishes. So the admissible pictures
-form a Zariski-open subset of $K^{2|V(G)|}$. It is nonempty. As $K$ is
-infinite, we can place the bodies at distinct points $(t, t^2)$ of a
-parabola, and no three of these points are collinear.
-
-\begin{definition}[The lifting space]
-  \label{def:pencil-lifting-space}
-  \lean{Graph.liftingSpace, Graph.affineLifts}
-  \leanok
-  \uses{def:pencil-admissible-picture}
-  Let $q$ be a planar picture of $G$. A \emph{height} is a map
-  $z \colon V(G) \to K$. The \emph{lifting space} $L(q)$ is the set of
-  heights $z$ such that, for every body $v$, the restriction of $z$ to
-  the closed neighbourhood of $v$ agrees with an affine function of the
-  picture there: there are $a, b, c \in K$ with
-  $z_w = a x_w + b y_w + c$ for every $w$ in that neighbourhood. The
-  space $\mathrm{Aff}(q)$ of \emph{globally affine} heights is the
-  subspace of heights $z_w = \alpha x_w + \beta y_w + \gamma$ for a
-  single triple $(\alpha, \beta, \gamma) \in K^3$, the same at every
-  body.
-\end{definition}
-
-The conditions are linear in $z$, so $L(q)$ is a linear subspace of
-$K^{V(G)}$.
-
-\begin{lemma}[The lifting space contains the affine heights]
-  \label{lem:pencil-lifting-space-affine}
-  \lean{Graph.affineLifts_le_liftingSpace, Graph.finrank_affineLifts,
-        Graph.three_le_finrank_liftingSpace}
-  \leanok
-  \uses{def:pencil-lifting-space, def:pencil-admissible-picture}
-  Let $q$ be a picture of $G$. Then $\mathrm{Aff}(q) \subseteq L(q)$. If
-  $q$ is admissible and $G$ has at least one body, then
-  $\mathrm{Aff}(q)$ is three-dimensional, so $\dim L(q) \geq 3$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  A height in $\mathrm{Aff}(q)$ agrees with one affine function of the
-  picture at every body, and so on every closed neighbourhood; it lies in
-  $L(q)$. The map $(\alpha, \beta, \gamma) \mapsto
-  (\alpha x_w + \beta y_w + \gamma)_w$ is linear, with image
-  $\mathrm{Aff}(q)$. At an admissible picture it is injective, since an
-  affine function that vanishes at three non-collinear picture points of
-  a closed neighbourhood is zero. So $\dim \mathrm{Aff}(q) = 3$, and
-  $\dim L(q) \geq 3$ by the containment.
-\end{proof}
-
-\begin{fmlnote}
-  \label{fmlnote:pencil-lifting-space}
-  In the formalization a height is a function on the whole ambient set
-  of bodies that vanishes off $V(G)$. So $\dim L(q)$ is the dimension of
-  a space of heights on $V(G)$, also when $G$ does not contain every
-  body.
-\end{fmlnote}
-
-The steps of the induction use one picture both for $G$ and for smaller
-graphs on some of its bodies, and some steps move the picture at a body
-outside a smaller graph. A picture of a larger set of bodies is read as a
-picture of $G$ by restriction to $V(G)$.
-
-\begin{lemma}[Admissibility and the lifting space read only the bodies of the graph]
-  \label{lem:pencil-picture-local}
-  \lean{Graph.isAdmissiblePicture_congr, Graph.liftingSpace_congr}
-  \leanok
-  \uses{def:pencil-admissible-picture, def:pencil-lifting-space}
-  Let $q$ and $q'$ be planar pictures of a set of bodies containing
-  $V(G)$ that agree at every body of $G$. Then $q$ is admissible for $G$
-  if and only if $q'$ is, and $L_G(q) = L_G(q')$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  Admissibility reads the picture at the two ends of each edge and on
-  each closed neighbourhood, and the lifting space on each closed
-  neighbourhood; all of these consist of bodies of $G$.
-\end{proof}
-
-\begin{definition}[Configurations and their planes]
+\begin{definition}[The plane normal of a lifted picture in dimension three]
   \label{def:pencil-configuration}
-  \lean{CombinatorialRigidity.Molecular.pencilConfigPoint,
-        CombinatorialRigidity.Molecular.pencilNormalOfPicture,
+  \lean{CombinatorialRigidity.Molecular.pencilNormalOfPicture,
         CombinatorialRigidity.Molecular.pencilNormalOfPicture_ne_zero_iff}
   \leanok
-  \uses{def:pencil-lifting-space}
-  A planar picture $q$ and a height $z$ give the \emph{configuration}
-  $p = (q, z)$ of homogeneous points
+  \uses{def:pencil-d-configuration}
+  Let $p = (q, z)$ be a lifted picture in dimension three
+  (\cref{def:pencil-d-configuration}), a \emph{configuration} in this
+  chapter, whose lifted points we write
   $p_v = (x_v, y_v, z_v, 1) \in K^4$. Given a choice of three bodies
   $a_v, b_v, c_v$ at every body $v$, the \emph{plane normal} of $p$ at
   $v$ is the vector $n_v \in K^4$ with
@@ -384,7 +276,7 @@ coordinates of $n_v$ are polynomials in those of $q$ and $z$.
   \label{def:pencil-lifted-rank}
   \lean{Graph.HasLiftedRank}
   \leanok
-  \uses{def:pencil-configuration, def:panel-hinge-framework,
+  \uses{def:pencil-d-configuration, def:panel-hinge-framework,
         def:rigidity-matrix, def:D-deficiency}
   The \emph{rank} of a configuration $p = (q, z)$ of $G$ is the rank of
   the rigidity matrix (\cref{def:rigidity-matrix}) of the panel-hinge
@@ -496,53 +388,6 @@ definition then holds vacuously.
   Adjacent points are linearly independent, and every hinge is nonzero
   (\cref{lem:pencil-config-point-join-rank}). By the same lemma the rank
   of $F_p$ is the rank of $p$.
-\end{proof}
-
-The next lemma proves the equivalence on which the lifting space rests.
-It also gives the plane of each body explicitly, in the form that
-\cref{lem:pencil-lifted-conjunct-three} uses.
-
-\begin{lemma}[Coplanarity is linear in the heights]
-  \label{lem:pencil-condition-linear}
-  \lean{Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar,
-        Graph.IsAdmissiblePicture.exists_smul_eq_interpolant}
-  \leanok
-  \uses{def:pencil-lifting-space, def:pencil-configuration}
-  Let $q$ be admissible, $z$ a height and $p = (q, z)$. The points of
-  every closed neighbourhood of $p$ lie in a plane if and only if
-  $z \in L(q)$. In that case the plane through the points of the closed
-  neighbourhood of each body $v$ is unique and not vertical: if
-  $z_w = a x_w + b y_w + c$ on that neighbourhood, every nonzero vector
-  orthogonal to its points is a multiple of $(a, b, -1, c)$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-selector-plane-contains-nbhd}
-  Suppose that $z \in L(q)$. Admissibility gives at each body $v$ three
-  members of its closed neighbourhood with non-collinear picture points.
-  Their configuration points are linearly independent, as their picture
-  points are, so their plane normal is nonzero. It is orthogonal to the
-  points of the whole closed neighbourhood
-  (\cref{lem:pencil-selector-plane-contains-nbhd}). So these points lie
-  in a plane.
-
-  Conversely, suppose that the points of every closed neighbourhood lie
-  in a plane. At a body $v$, let $n \neq 0$ be orthogonal to them, so
-  that $n_0 x_w + n_1 y_w + n_2 z_w + n_3 = 0$ for every $w$ in the
-  closed neighbourhood of $v$. If $n_2$ were zero, $(n_0, n_1, n_3)$
-  would be orthogonal to the homogeneous picture points of the three
-  members that admissibility gives, which are linearly independent, and
-  $n$ would vanish. So $n_2 \neq 0$, and solving for $z_w$ shows that $z$
-  agrees with an affine function of the picture on the closed
-  neighbourhood. Hence $z \in L(q)$.
-
-  If $z_w = a x_w + b y_w + c$ on the closed neighbourhood of $v$, the
-  vector $(a, b, -1, c)$ is orthogonal to its points. The points of the
-  three members above are linearly independent, so the vectors orthogonal
-  to them form a line. Hence every nonzero
-  vector orthogonal to the closed neighbourhood is a multiple of
-  $(a, b, -1, c)$, and its height coordinate is nonzero: the plane is not
-  vertical.
 \end{proof}
 
 The next lemma is stated for every invertible linear map of $K^4$,
@@ -1262,8 +1107,7 @@ partition that attains it~\cite[Lemma~4.1]{jacksonJordan2006pin}.
         lem:pencil-lifting-space-deficiency}
   This is the flat rank in every dimension (\cref{thm:pencil-d-flat-rank})
   at $d = 3$, with one height and $D = 6$. A configuration in dimension
-  three with one height is the configuration of
-  \cref{def:pencil-configuration}, with the same rank
+  three is a lifted picture with one height
   (\cref{def:pencil-d-configuration}), and
   $6(|V(G)| - 1) + 3 - \dim L(q) = 6|V(G)| - 3 - \dim L(q)$. That theorem
   reads the rank off the plane framework $P_q$ of
@@ -1815,7 +1659,7 @@ us read the rank of a subgraph at a height of $G$.
     CombinatorialRigidity.Molecular.pencilConfigPoint_liftingRestrict,
     CombinatorialRigidity.Molecular.eval_restrictPoly}
   \leanok
-  \uses{def:pencil-lifting-space, def:pencil-configuration}
+  \uses{def:pencil-lifting-space, def:pencil-d-configuration}
   Let $G' \le G$ and let $q$ be any picture, and write $z'$ for the
   height that agrees with $z$ on $V(G')$ and vanishes elsewhere.
   \begin{enumerate}
@@ -2877,7 +2721,7 @@ $G''$, whose ear has the same first and last interior bodies.
   \lean{CombinatorialRigidity.Molecular.earPicture, CombinatorialRigidity.Molecular.earHeight,
     CombinatorialRigidity.Molecular.earConfig}
   \leanok
-  \uses{def:pencil-lifting-space, def:pencil-admissible-picture, def:pencil-configuration}
+  \uses{def:pencil-lifting-space, def:pencil-admissible-picture, def:pencil-d-configuration}
   Let $a - x_1 - \cdots - x_k - b$ be an open ear of $G$ on $V_1$ with $k \ge 2$. Fix \emph{base
   data}: a picture $q_1$, heights $z_1 \in L_{G[V_1]}(q_1)$, and $h_a, h_b \in K^3$ with
   $z_1(w) = h_a \cdot (q_1(w), 1)$ on the closed neighbourhood of $a$ in $G[V_1]$, and likewise $h_b$
@@ -2894,15 +2738,15 @@ $G''$, whose ear has the same first and last interior bodies.
     CombinatorialRigidity.Molecular.earConfig_of_mem}
   \leanok
   \uses{def:pencil-ear-data, def:pencil-lifting-space, def:pencil-admissible-picture,
-        def:pencil-configuration}
+        def:pencil-d-configuration}
   If $q(s)$ is admissible for $G$, then $z(s) \in L_G(q(s))$. The points of the configuration
   $(q(s), z(s))$ are polynomial in $s$, and on $V_1$ they are those of $(q_1, z_1)$.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-ear-fibre, lem:pencil-picture-local}
+  \uses{lem:pencil-ear-fibre}
   The lifting space of $G[V_1]$ and the closed neighbourhoods of $a$ and $b$ in $G[V_1]$ read
-  the picture only on $V_1$, where $q(s)$ is $q_1$ (\cref{lem:pencil-picture-local}). So $z(s)$
+  the picture only on $V_1$, where $q(s)$ is $q_1$. So $z(s)$
   agrees with an affine function of the picture on the closed neighbourhood in $G$ of every body
   of $V_1$. At $a$ this neighbourhood is the one in $G[V_1]$ together with $x_1$, and $z(s)$
   agrees with $h_a$ on it. At $b$ it is the one in $G[V_1]$ together with $x_k$, which differs
@@ -2935,7 +2779,7 @@ condition on the ear data.
   \label{lem:pencil-ear-data-open}
   \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_le_finrank_sup_span_pointJoin}
   \leanok
-  \uses{def:pencil-configuration, def:pencil-lifted-rank}
+  \uses{def:pencil-d-configuration, def:pencil-lifted-rank}
   Let the points of a configuration be polynomial in a parameter $s$. If, at one parameter,
   $\dim(\rho + \operatorname{span} F) \ge n$ for a fixed subspace
   $\rho \subseteq \bigwedge^2 K^4$ and a family $F$ of joins of points of the configuration, there
@@ -3218,7 +3062,7 @@ interior bodies can apply it to $G_1$
         thm:pencil-jj-equality, lem:pencil-lifting-space-deficiency,
         lem:pencil-flag-genericity, lem:pencil-one-ear-incidence,
         lem:pencil-lifted-fibre-intersection, lem:pencil-three-points,
-        lem:pencil-lifting-restrict, lem:pencil-picture-local,
+        lem:pencil-lifting-restrict,
         lem:pencil-rank-congr}
   \emph{The smaller graph.} Let $H'$ be $H$ with $x$ suppressed: the
   splitting-off $H_x^{ab}$ (\cref{def:graph-operations}) whose new edge
@@ -3248,8 +3092,8 @@ interior bodies can apply it to $G_1$
   picture point $q_x$ with $B \neq 0$ at which $h'_a - h'_b$ vanishes.
 
   \emph{The solution for $H$.} Let $q$ be $q'$ with $x$ moved to $q_x$.
-  Then $B(q) \neq 0$, and $G'$ reads the same picture at $q$ as at $q'$
-  (\cref{lem:pencil-picture-local}). Extend $(z', h')$ to $x$. The height
+  Then $B(q) \neq 0$, and $G'$ reads the same picture at $q$ as at $q'$.
+  Extend $(z', h')$ to $x$. The height
   at $x$ is $h'_a \cdot (q_x, 1)$, which equals $h'_b \cdot (q_x, 1)$. The
   coefficient vector at $x$ is that of the affine function through the
   three points of its closed neighbourhood $\{a, x, b\}$
@@ -3386,7 +3230,7 @@ lemma are the new points of the two interior bodies.
         lem:pencil-config-point-join-rank, lem:pencil-insertion-two,
         def:pencil-ear-data, lem:pencil-ear-data, lem:pencil-ear-data-picture,
         lem:pencil-ear-data-open, lem:pencil-rank-congr,
-        lem:pencil-picture-local, lem:splitoff-deficiency-reuse,
+        lem:splitoff-deficiency-reuse,
         lem:deficiency-ear, lem:pencil-lifted-one-witness}
   Write $f = \operatorname{def}(\tilde G[V_1])$, and compute ranks with the
   joins as hinges (\cref{lem:pencil-config-point-join-rank}). The graph
@@ -3431,7 +3275,7 @@ lemma are the new points of the two interior bodies.
   non-root the picture is a main picture of $G$, so the hinges are
   nonzero, and the heights lie in $L_G$ (\cref{lem:pencil-ear-data}). The
   rank of $G[V_1]$ and $\rho$ are those of the base data
-  (\cref{lem:pencil-rank-congr}, \cref{lem:pencil-picture-local}).
+  (\cref{lem:pencil-rank-congr}).
 
   \emph{The count.} $\operatorname{def}(\tilde G_1) \le
   \operatorname{def}(\tilde G)$ (\cref{lem:splitoff-deficiency-reuse}), and
@@ -4006,7 +3850,7 @@ two pencil hubs. The next lemma is the obstruction at $K_{2,3}$.
   \lean{CombinatorialRigidity.Molecular.not_isNondegPencilRealization_of_two_hubs_three_common,
         CombinatorialRigidity.Molecular.not_isNondeg_pencilConfigPoint_of_two_hubs_three_common}
   \leanok
-  \uses{def:pencil-nondegenerate, def:pencil-configuration}
+  \uses{def:pencil-nondegenerate, def:pencil-d-configuration}
   Let $a \ne b$ be pencil hubs of $G$ with three common neighbours $x, y,
   z$. No pencil realization at which the points of $x$, $y$ and $z$ are
   linearly independent is nondegenerate. In particular, over a planar
@@ -4088,7 +3932,7 @@ $b$ meet.
   also the affine function with which $z$ agrees on the closed
   neighbourhood of that body. So the points of $(q, z)$ at the bodies of
   $W$ lie in one plane, the graph $\zeta = f(\xi, \eta)$. By
-  \cref{lem:pencil-condition-linear}, this plane is the plane through the
+  \cref{lem:pencil-d-condition-linear}, this plane is the plane through the
   points of the closed neighbourhood of each body of $W$, its panel.
 
   Over the reals, at a generic picture, this is Whiteley's correspondence
@@ -4147,7 +3991,7 @@ $b$ meet.
   body lies in the panel of each of its neighbours, as noted after
   \cref{def:pencil-nondegenerate}. So the normals of $u$ and $w$ are
   orthogonal to the points of their closed neighbourhoods. By
-  \cref{lem:pencil-condition-linear}, both are multiples of
+  \cref{lem:pencil-d-condition-linear}, both are multiples of
   $(\alpha, \beta, -1, \gamma)$, where
   $f(\xi, \eta) = \alpha\xi + \beta\eta + \gamma$. So they are linearly
   dependent, which nondegeneracy excludes. For short, we say that no
@@ -4219,7 +4063,7 @@ We turn to a graph without a planar-rigid set, where the proof of
 (\cref{lem:pencil-d-lift-no-rigid}). At a configuration $(q, z)$ with $q$
 admissible and $z \in L(q)$, the plane normal of a body is determined up
 to a scalar by its plane, the plane through the points of its closed
-neighbourhood (\cref{lem:pencil-condition-linear}). So over a picture in
+neighbourhood (\cref{lem:pencil-d-condition-linear}). So over a picture in
 general position, the conditions of nondegeneracy on the normals reduce
 to conditions that certain planes differ
 (\cref{lem:pencil-lifted-conjunct-three}). The planes of two bodies $u$ and
@@ -4318,7 +4162,7 @@ of $G_{uw}$. So they form a proper subspace of $L(q)$
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-config-distinct-realization, lem:pencil-condition-linear}
+  \uses{lem:pencil-config-distinct-realization, lem:pencil-d-condition-linear}
   The configuration is a pencil realization with adjacent points distinct
   (\cref{lem:pencil-config-distinct-realization}). A body that is not a
   hub has at most three members in its closed neighbourhood, and
@@ -4327,7 +4171,7 @@ of $G_{uw}$. So they form a proper subspace of $L(q)$
 
   Each normal is a nonzero multiple of $(h_0, h_1, -1, h_2)$, where
   $\zeta = h_0 \xi + h_1 \eta + h_2$ is the plane of the body
-  (\cref{lem:pencil-condition-linear}). So normals are linearly
+  (\cref{lem:pencil-d-condition-linear}). So normals are linearly
   independent exactly when the planes are affinely independent. At a hub
   $v$ with one hub neighbour this is the first condition. Let $v$ have
   two hub neighbours $w_1$ and $w_2$, and let $d_i$ be the difference of
