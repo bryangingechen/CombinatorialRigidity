@@ -16,36 +16,16 @@ subsection "Lifted pictures". Plan and the PI's words: `notes/Phase45-design.md`
 
 ## Current state
 
-**Both written chapters have their second versions (2026-12-08)**: items 26 and 28, place by place
-in `notes/pencil-read/realizations.md` and `reduction.md`, *The second version*, with the audit of
-item 26's statements (`notes/pencil-read/realizations-lean-audit-2.md`) and the Lean trials, which
-passed the PI's tests (items 22 to 25, 29 and 31). **The PI has read the two openings (item 30,
-begun 2026-12-08)**, and a rule is on trial for them (item 32; `blueprint/AUTHORING.md` principle
-F). **The sample, the opening of `pencil-reduction.tex`, is passed** (2026-12-17 and 18). **Items
-33, 34 and 20 landed (2026-12-17)**: no node of the realizations chapter has more than three
-pins, and no sentence of the overview has an object that asks, needs or keeps. **The PI read the
-realizations chapter's opening by that rule to line 220, did not pass it, and approved a
-rebuild** (32 (d), (e), item 35; 2026-12-18).
-
-**The rebuild (item 35) is read and passed by the PI**, (a) on 2026-12-18 and (b) to (e) on
-2026-12-19, with its builders' thirty-seven calls standing (`realizations.md`, *The rebuild, (a)*
-to *(e)*; the PI's words, `item30-the-pi-read.md`). The chapter, 1,121 lines where item 26's was
-1,404: the opening; "The definition", where a hinge is a subspace `A_e` and the definition is
-`Π_v^⊥ ⊆ A_e ⊆ b_v^⊥`; "The hinge of an edge", five nodes stated on flats in dimension `d` alone;
-"The deficiency rank, distinct panels and nondegeneracy" (`sec:pencil-nondegenerate`), the three
-definitions in dimension `d` as adjectives on a realization `(C, b, Π)`; "Dimension three", with
-the triples `(C, n, p)` and `(*C, p, n)`, the clauses at `d = 3` of two lemmas as
-`lem:pencil-mutually-incident`, and a closing paragraph where the table of the four comparisons
-was; "Examples and remarks", the cycles, the determinant and Whiteley's sheetworks. The reduction
-chapter says "hinge" for its extensor, once (the PI's question at (a)). Every answer of the stop
-(item 21) is in the PI's words in `notes/pencil-read/item21-for-the-pi.md`.
-
-**The PI has read the reduction chapter's second version, and the long chapters are released
-(2026-12-19).** One point: its comments at `d = 3`, a paragraph after each proof since item 28,
-"might work better as their own subsection, as we did in the realizations chapter". **Item 36
-landed the same day**: "Dimension three", the chapter's last subsection, 75 lines for the ten
-places it gathers (`reduction.md`, *Dimension three, a subsection*, with the coordinator's six
-calls); the PI has not read it.
+**The two written chapters are read by the PI (item 30, 2026-12-08 to 19).** Their second
+versions are items 26 and 28 (2026-12-08), with the audit of item 26's statements
+(`notes/pencil-read/realizations-lean-audit-2.md`) and the Lean trials (items 22 to 25, 29 and
+31). The realizations chapter was then rebuilt on another outline (item 35; 1,121 lines for
+1,404), read whole and passed, its builders' thirty-seven calls standing (`realizations.md`,
+*The rebuild, (a)* to *(e)*). The reduction chapter is read in its second version, with one
+point, which item 36 made (2026-12-19): "Dimension three", its last subsection, 75 lines for the
+ten places it gathers, not read by the PI (`reduction.md`, *Dimension three, a subsection*, with
+the coordinator's six calls). The PI's words at each part: `item30-the-pi-read.md`, and for the
+stop of item 21, `item21-for-the-pi.md`.
 
 **Item 6 is open (2026-12-19)**: `pencil-lifting.tex`, "Lifting pictures", has its opening and the
 first paragraph of each of seven subsections, and no node yet. Each subsection's main line and
