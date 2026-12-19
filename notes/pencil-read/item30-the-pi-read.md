@@ -325,3 +325,38 @@ rules are on trial: `blueprint/AUTHORING.md` principle F, *The main line* (four 
 the test by deletion), and one clause of principle D (no note that only lists its pins). The
 rebuild is work log item 35, one subsection to a commit, the first read by the PI before the
 others; it starts in a fresh session.
+
+## The rebuild's first part, and the two definitions of a hinge (35 (a), 2026-12-18)
+
+**PI, 2026-12-18:** of `pencil-realizations.tex` at `414b0928`:
+
+> I read the new lines 1-287 in pencil-realization.tex and they seem OK. One question: we define a
+> hinge in this chapter, but we also did so in pencil-reduction.tex. Are they the same definition?
+
+So 35 (a) is read and passed, the two nodes that open "Dimension three" with it. The PI raised none
+of the eight builder's calls (`realizations.md`, *The rebuild, (a)*), so they stand as built, the
+subspace `Π_v` without a noun among them.
+
+**The answer to the question.** The two passages define one object: a `(d-2)`-flat, a subspace of
+`K^{d+1}` of dimension `d - 1`, with the extensor of a basis, determined up to a nonzero scalar. The
+reduction chapter's condition `Π_u^⊥ + Π_v^⊥ ⊆ A ⊆ b_u^⊥ ∩ b_v^⊥` is the definition's two inclusions
+at both ends. Since 35 (a) they disagreed in one usage. The reduction chapter said "We also say
+hinge for the extensor of a hinge, as in `sec:pencil-realization`", and the rebuilt opening no longer
+says so: in lines 1 to 287 a hinge is the flat `A_e`. The text not yet rebuilt calls `C_e` a hinge
+at three places (the polarity lemma and its note), and the reduction chapter did at one place before
+it stated the convention. The rule of item 21's stop, "hinge" for its extensor as a stated abuse,
+said once, was met in the reduction chapter and attributed to the other. A third definition was
+shown with these: `def:hinge-constraint`, which both passages cite, has a hinge as a
+`(d-2)`-dimensional affine subspace of `K^d`; the flat `A_e` is its projective form and also allows
+a flat at infinity, and neither pencil chapter says so. Not changed.
+
+**The recommendation**, of two put to the PI: the realizations chapter keeps the hinge as the flat,
+and the reduction chapter states the convention, once, where it first uses it. The other was one
+sentence restored in the realizations chapter.
+
+**PI, 2026-12-18:**
+
+> OK, let's go with your recommendation, then continue.
+
+So the reduction chapter is changed at two places (`reduction.md`, *The hinge, said once*), the
+three places of the realizations chapter go with their subsection, in (d), and 35 (b) to (e) follow.

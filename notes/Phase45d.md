@@ -10,9 +10,10 @@ is rewritten by a rule on trial (item 32); the PI passed it and the paragraphs t
 sentences, and approved symbols for realizations, which six places now use (2026-12-17, 18). The
 realizations chapter's opening is rewritten the same way (32 (d), 2026-12-18); the PI read it to
 line 220, did not pass it (32 (e)), and approved a rebuild of the chapter on another outline, with
-rules on trial (item 35). Its opening and first subsection are rebuilt (35 (a), 2026-12-18).
-**Next: the PI reads 35 (a); then (b) to (e), a subsection to a commit. Also open: the rest of
-the reduction chapter.** Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
+rules on trial (item 35). Its opening and first subsection are rebuilt, and the PI passed them
+(35 (a), 2026-12-18). **Next: 35 (b), subsection (2); then (c) to (e), a subsection to a commit.
+Also open: the rest of the reduction chapter.** Plan and the PI's words:
+`notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
@@ -33,7 +34,9 @@ the opening, 183 words, and the first subsection, "The definition", 179 lines wh
 `def:extensor-through-flat` is folded into its note. The definition by points and
 `lem:pencil-d-agrees-three` open the second subsection, now "Dimension three". Subsections (2)
 to (5) are the old text in the old order (`realizations.md`, *The rebuild, (a)*, with eight
-builder's calls). Every answer of the stop (item 21) is in the
+builder's calls). **The PI read and passed it (2026-12-18)**, and asked whether the reduction
+chapter's hinge is the same one: it is, and that chapter now says "hinge" for its extensor, once
+(`item30-the-pi-read.md`, *The rebuild's first part*). Every answer of the stop (item 21) is in the
 PI's words in `notes/pencil-read/item21-for-the-pi.md`. The chapters' text, the three long
 chapters among it, waits for the rest of the read.
 
@@ -49,7 +52,7 @@ where the Lean cannot follow it, with a note that gives the reason (7.2); sizes 
 wherever a sentence is matched against an item of a theorem, and a symbol for an object named
 twice, such as a realization `(C, b, Π)` with `R(G, C)` and `Z(G, C)` (2026-12-18); a term of an earlier chapter
 glossed at its first use, and no longer in "Throughout" (item 32); a fact told once, and a subsection's opener that
-does not give the proof; "hinge" for its extensor as a stated abuse, said once; "Let `d ≥ 3`"
+does not give the proof; "hinge" for its extensor, said once, in the reduction chapter; "Let `d ≥ 3`"
 in every statement; a title says "in every dimension" only where a separate statement at
 `d = 3` stands beside it; the line of *Objects do not act* as principle A has it; no target
 for a chapter's length; and, on trial since 2026-12-18 (item 35 shows them first): the main line
@@ -77,11 +80,9 @@ the overview (its entry has where the cut sentences are).
   remark. Item 11's cold reads take these with their chapters, and item 13 puts the list to the
   PI.
 
-- of `pencil-realizations.tex`: **for the stop of 35 (a), lines 1 to 205**, the opening and "The
-  definition", and lines 207 to 287, the two nodes that open "Dimension three"
-  (`notes/pencil-read/realizations.md`, *The rebuild, (a)*). The rest, from line 289, is item 26's
-  second version with item 31's fixed sentences, read by the PI in no version, and (b) to (e)
-  rebuild it. Of `pencil-theorem.tex`
+- of `pencil-realizations.tex`: lines 1 to 287 are read (35 (a)). The rest, from line 289, is
+  item 26's second version with item 31's fixed sentences, read by the PI in no version, and (b)
+  to (e) rebuild it. Of `pencil-theorem.tex`
   with it: the theorem's Lean note, "Where the details are" with three rows of its table, the
   sentences before the dictionary (item 5); the degree, before the definition of nondegeneracy, the
   proof of `lem:pencil-lifted-lose-nothing` (`∧` for `∨`), the sentence on the bound `4 - |S|` (item
@@ -94,7 +95,8 @@ the overview (its entry has where the cut sentences are).
   the sample of item 32 (b): the opening, read by the PI on 2026-12-17, and the five paragraphs
   that took its sentences and two reworded sentences, read on 2026-12-18 (32 (c)), with the
   four places rewritten that day (the same file, *The PI's read of the paragraphs*); not read:
-  the six places that took the symbols (the same file, *Symbols*). With
+  the six places that took the symbols (the same file, *Symbols*), and the two that say what a
+  hinge is (*The hinge, said once*). With
   it: one sentence of `pencil-theorem.tex`, the order of the three cases on at least three
   bodies in the reduction's proof; and the four rules of `blueprint/AUTHORING.md` as worded.
 - of `pencil-theorem.tex`, item 20's 105 rewritten places: `notes/pencil-read/item20-objects.md`.
@@ -235,7 +237,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
   definition's note, two of its pins re-homed and two names unpinned;
   `def:pencil-panel-realization` and `lem:pencil-d-agrees-three` open the subsection on dimension
   three; mutual incidence stays in (1) until (b) (`realizations.md`, *The rebuild, (a)*).
-  **Now a stop: the PI reads (a).** Then (b) to (e), subsections (2) to (5); the table of the
+  **The PI read (a) and passed it (2026-12-18).** Next (b) to (e), subsections (2) to (5); the table of the
   four comparisons cut or kept as the PI says. (b) also decides where the clauses at `d = 3` of
   the two lemmas of (2) go, as their pins are on the definition by points, which is in (4).
 - [ ] **6. Lifting pictures** (`pencil-lifting.tex`; section 4 and section 8's embedding), in
@@ -363,16 +365,14 @@ scheduled:
 
 ## Hand-off / next phase
 
-**35 (a) is landed, and the next step is the PI's (2026-12-18)**: a stop, the read of the
-opening and the first subsection of `pencil-realizations.tex`, lines 1 to 205, with the two nodes
-that open "Dimension three", lines 207 to 287. Eight builder's calls are put to the PI with it
-(`notes/pencil-read/realizations.md`, *The rebuild, (a)*), a noun for `Π_v` among them. **The
-next concrete commit, after the read, is 35 (b)**: subsection (2), the hinge of an edge, from
-`sec:pencil-extension`'s two lemmas, `lem:pencil-d-mutual-incidence` with `def:pencil-closed-nbhd`
-and `lem:pencil-d-point-configuration`, stated on `A_e` with inclusions. It first decides the
-clauses at `d = 3` (item 35). **The builder of (b) to (e) reads first**: the last section of
-`notes/pencil-read/item30-the-pi-read.md` (the PI's words, the causes, the outline) and what the
-PI says of (a); the rebuilt first subsection, as the pattern; *The rebuild, (a)*, with *For the
+**35 (a) is read and passed (2026-12-18), and the next concrete commit is 35 (b)**: subsection
+(2), the hinge of an edge, from `sec:pencil-extension`'s two lemmas, `lem:pencil-d-mutual-incidence`
+with `def:pencil-closed-nbhd` and `lem:pencil-d-point-configuration`, stated on `A_e` with
+inclusions. It first decides the clauses at `d = 3` (item 35), and it takes "lies in the panel" and
+"passes through" out of four proofs of the reduction chapter, which cite the first of the lemmas
+(`reduction.md`, *The hinge, said once*). **The builder of (b) to (e) reads first**: the last two sections of
+`notes/pencil-read/item30-the-pi-read.md` (the PI's words, the causes, the outline; then (a) and
+the hinge); the rebuilt first subsection, as the pattern; *The rebuild, (a)*, with *For the
 later commits*; the cold reader's report, `realizations-reader-c.md`, parts 4, 5 and 7; and
 `blueprint/AUTHORING.md` principle F, *The main line*. It accounts for nodes and pins, not for
 sentences. Also open with the PI: the rest of the reduction chapter, lines 44 to the end, and
@@ -411,11 +411,8 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
 - **Item 2, the six rounds and the sign-off (2026-11-20 to 2026-12-02): moved, as written, to
   `notes/pencil-read/exemplar-rounds.md`**, with the PI's words on scheduling (S18, S19, items
   8, 11, 13, 17, 18 and 19) and on the dictionary; a citation of *Decisions* for one of them is
-  to that file. The rules they made: an induction states its base cases first, with symbols for
-  its sizes (principle B); one subsection to a case, each opening with where its result is used
-  (principle F); "mutually incident"; a note is prose, and no prose gate without evidence
-  (principle D); one statement to a lemma, and the Lean follows the text's simpler argument
-  (principle D); objects do not act (principle A).
+  to that file. The rules they made are `blueprint/AUTHORING.md`'s, in principles A, B, D and F,
+  with "mutually incident" in its dictionary.
 - **Item 14 added (the PI, 2026-11-24).** The PI asked, of the pencil and molecular theorems: "is
   it easy to see that there are many molecular configurations that are non-pencil (e.g. do we
   know the dimension of such configurations?)". Of the answer (a general one is not; `2n + 3 +
@@ -492,8 +489,11 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
 - **32 (d) and 35 (a), the builder's calls (2026-12-18)**: eight each, in
   `notes/pencil-read/realizations.md`, *The opening by principle F* (not passed by the PI) and
   *The rebuild, (a)*. In 35 (a): no noun for `Π_v`; two names unpinned.
-- **32 (e), the PI's read and the rebuild (2026-12-18).** Words: `item30-the-pi-read.md`, the last
-  section. Decided: the outline in five subsections, in place of item 26's order (the three
+- **32 (e), the PI's read and the rebuild (2026-12-18).** Words: `item30-the-pi-read.md`, *The
+  realizations chapter's opening and first subsection*. Decided: the outline in five subsections, in place of item 26's order (the three
   moves); `A_e`, and `def:extensor-through-flat` folded into a note; triples, no names; the rules
   of *The main line* on trial ("let's try the rules that you suggest"). The coordinator's: the
   cold reader's outline over its own, and item 35's commits.
+- **35 (a) read, and the hinge (the PI, 2026-12-18).** Words: `item30-the-pi-read.md`, *The
+  rebuild's first part*. (a) is passed, its eight calls standing. The realizations chapter keeps the hinge as the
+  flat `A_e`; the reduction chapter says "hinge" for its extensor, once, at its first use.

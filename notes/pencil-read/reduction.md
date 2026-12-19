@@ -438,3 +438,24 @@ claim, pin, label or `\uses` changed.
 
 Kept in words: "at the deficiency rank" (a defined term, matched against claim (a)), the
 statements' claims, and the openers.
+
+## The hinge, said once (2026-12-18)
+
+The PI's question at the read of 35 (a), and the choice of two (`item30-the-pi-read.md`, *The
+rebuild's first part*). Two places of the exemplar are rewritten, and the PI has read neither.
+
+- **After the induction's proof**, the paragraph that recalls a pencil realization `(C, b, Π)`: the
+  hinge of an edge `e` is a `(d-2)`-flat `A_e`, a subspace of dimension `d - 1`, and `C_e` is the
+  extensor of a basis of it (`sec:pencil-d-realization`). The convention follows there, before its
+  first use, "the body-hinge framework with the hinges `C_e`": "We also say hinge for the extensor
+  of a hinge. So we give an edge the hinge `C_e`, and a hinge is nonzero, or two hinges are linearly
+  independent, when their extensors are." It no longer says "as in `sec:pencil-realization`".
+- **Base case (1)**, the paragraph before `lem:pencil-d-base-case`: it no longer defines the hinge a
+  second time, nor its extensor, and its second paragraph, the convention, is gone. It opens "The
+  hinge `A` of an edge `uv` lies in the panels of `u` and `v` and contains their flats", and
+  `C_B` is "determined up to a nonzero scalar" where it is introduced. The PI's wording of 32 (c),
+  that a hinge is the hinge of an edge, is kept at both places.
+
+Seen, and left for 35 (b), which restates `lem:pencil-d-two-pencil-extension`: four proofs say that
+an extensor "lies in the panel" and "passes through" a flat, terms that the realizations chapter has
+not defined since 35 (a).

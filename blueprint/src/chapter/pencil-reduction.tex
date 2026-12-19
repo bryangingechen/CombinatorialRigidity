@@ -109,7 +109,12 @@ every cut (\cref{def:cut-edges-2ec}).
 We apply the induction to the pencil realizations in dimension $d$ of
 \cref{sec:pencil-theorem-every-dimension}. We write such a realization
 of a multigraph $G$ as $(C, b, \Pi)$ (\cref{def:pencil-d-realization}).
-Each edge $e$ has a nonzero extensor $C_e$, the extensor of its hinge.
+The hinge of an edge $e$ is a $(d-2)$-flat $A_e$, a subspace of
+$K^{d+1}$ of dimension $d - 1$. Its extensor $C_e$ is the extensor of a
+basis of $A_e$, which is nonzero and determined up to a nonzero scalar
+(\cref{sec:pencil-d-realization}). We also say hinge for the extensor
+of a hinge. So we give an edge the hinge $C_e$, and a hinge is nonzero,
+or two hinges are linearly independent, when their extensors are.
 Each body $v$ has a normal vector $b_v \in K^{d+1}$, whose hyperplane
 $b_v^{\perp}$ is its panel, and a three-dimensional subspace $\Pi_v$ of
 $K^{d+1}$ containing $b_v$. Every hinge at $v$ lies in the panel and
@@ -182,26 +187,18 @@ deficiency rank is $0$, $D - 1$ or $D$, as $m = 0$, $m = 1$ or
 $m \ge 2$, and the lemma gives a realization of that rank in each
 case.
 
-In a pencil realization in dimension $d$, the \emph{hinge} of an edge $uv$ is
-a subspace $A$ of $K^{d+1}$ of dimension $d - 1$. Its extensor is the
-extensor of a basis of $A$, determined up to a nonzero scalar
-(\cref{sec:pencil-realization}). The hinge lies in the panels of $u$
-and $v$ and contains their flats, that is,
+The hinge $A$ of an edge $uv$ lies in the panels of $u$ and $v$ and
+contains their flats, that is,
 $\Pi_u^{\perp} + \Pi_v^{\perp} \subseteq A \subseteq b_u^{\perp} \cap
 b_v^{\perp}$ (\cref{def:pencil-d-realization}); at a loop, $u = v$.
-Taking polars reverses these inclusions, so a subspace $A$ of dimension
-$d - 1$ can be the hinge of $uv$ exactly when its polar
-$B = A^{\perp}$ is a two-dimensional subspace of $\Pi_u \cap \Pi_v$
-that contains $b_u$ and $b_v$. In projective terms, $B$ is a line
-through the points $b_u$ and $b_v$ in the planes $\Pi_u$ and $\Pi_v$.
-For such a subspace $B$ we write $C_B$ for the extensor of
-$B^{\perp}$. If $B \neq B'$, then $C_B$ and $C_{B'}$ are linearly
+Taking polars reverses these inclusions, so a $(d-2)$-flat $A$ can be
+the hinge of $uv$ exactly when its polar $B = A^{\perp}$ is a
+two-dimensional subspace of $\Pi_u \cap \Pi_v$ that contains $b_u$ and
+$b_v$. In projective terms, $B$ is a line through the points $b_u$ and
+$b_v$ in the planes $\Pi_u$ and $\Pi_v$. For such a subspace $B$ we
+write $C_B$ for the extensor of $B^{\perp}$, which is determined up to
+a nonzero scalar. If $B \neq B'$, then $C_B$ and $C_{B'}$ are linearly
 independent (\cref{lem:pencil-d-two-pencil-extension}).
-
-We also say hinge for the extensor of a hinge, as in
-\cref{sec:pencil-realization}. So we give an edge the hinge $C_B$, and
-a hinge is nonzero, or two hinges are linearly independent, when their
-extensors are.
 
 \begin{lemma}[At most two bodies]
   \label{lem:pencil-d-base-case}
