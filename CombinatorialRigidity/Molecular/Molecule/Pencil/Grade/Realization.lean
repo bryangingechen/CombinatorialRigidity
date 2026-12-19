@@ -16,11 +16,12 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 # Pencil realizations in every dimension
 
 The realization chain of `sec:pencil-d-realization`
-(`blueprint/src/chapter/pencil-realizations.tex`). Its leaf is
-`def:extensor-through-flat`: a screw element passes through a subspace `A` of `K^(k+2)` when it is
-the extensor of `k` vectors whose span contains `A`. This is `ExtensorThroughPoint`
+(`blueprint/src/chapter/pencil-realizations.tex`). Its leaf is `ExtensorThroughSubspace`, the form
+in which `def:pencil-d-realization` states that a hinge contains a subspace (the definition's
+formalization note): a screw element passes through a subspace `A` of `K^(k+2)` when it is the
+extensor of `k` vectors whose span contains `A`. This is `ExtensorThroughPoint`
 (`Pencil/Statement.lean`) with a subspace in place of the point, and it agrees with it on the span
-of one vector (the last clause of `def:extensor-through-flat`).
+of one vector (`extensorThroughSubspace_span_singleton_iff`).
 
 A pencil realization in dimension `d = k + 1` (`def:pencil-d-realization`) is a hinge-coplanar
 panel realization with a three-dimensional subspace `Π_v ∋ b_v` of `K^(k+2)` at each body `v`, every
@@ -33,16 +34,18 @@ definition is hinge-coplanarity.
 ## Main definitions
 
 * `dotPerp`: the orthogonal of a subspace of `K^n` for the dot product.
-* `ExtensorThroughSubspace`: `def:extensor-through-flat`.
+* `ExtensorThroughSubspace`: a hinge contains a subspace, as `def:pencil-d-realization` states it.
 * `HasPencilPlaneRealization`: `def:pencil-d-realization`.
 * `PanelHingeFramework.toPatchedBodyHinge`: the panel hinges at the edges, a fixed nonzero hinge
   off them (the framework of `lem:pencil-d-point-configuration`).
 
 ## Main results
 
-* `extensorThroughSubspace_span_singleton_iff`: the last clause of `def:extensor-through-flat`.
+* `extensorThroughSubspace_span_singleton_iff`: through the span of one vector is through the
+  vector (a step of `lem:pencil-d-agrees-three`).
 * `exists_hasPencilPlaneRealization_one_iff`: at grade `1` a pencil realization is a hinge-coplanar
-  panel realization (`def:pencil-d-realization`).
+  panel realization (dimension two, which `def:pencil-d-realization` does not state; the opening
+  of `sec:pencil-d` tells it).
 * `hasPencilPlaneRealization_two_iff` and `exists_hasPencilPlaneRealization_two_iff`:
   `lem:pencil-d-agrees-three`.
 * `span_range_eq_of_extensor_eq_grade` (now in `Meet.lean`): equal nonzero extensors span the same
@@ -193,7 +196,8 @@ theorem dotProduct_eq_zero_of_mem_span_range {n : ℕ} {ι : Type*} {p : ι → 
 
 /-! ## A screw element through a subspace -/
 
-/-- **A screw element passes through a subspace** (`def:extensor-through-flat`): a `k`-extensor
+/-- **A screw element passes through a subspace** (`def:pencil-d-realization`, the condition that a
+hinge contains the flat of a body, as its formalization note gives it): a `k`-extensor
 `C ∈ ScrewSpace K k` passes through the subspace `A` of `K^(k+2)` when it is the extensor of `k`
 vectors whose span contains `A`. It is `ExtensorThroughPoint` with a subspace in place of the point,
 with the same form of witness, so a screw element that passes through a subspace is decomposable.
@@ -205,9 +209,8 @@ def ExtensorThroughSubspace {k : ℕ} (C : ScrewSpace K k) (A : Submodule K (Fin
   ∃ p : Fin k → Fin (k + 2) → K,
     C.val = extensor p ∧ A ≤ Submodule.span K (Set.range p)
 
-/-- **Through the span of one vector** (`def:extensor-through-flat`, its last clause): a screw
-element passes
-through the span of `q` exactly when it passes through the point `q`. -/
+/-- **Through the span of one vector** (a step of `lem:pencil-d-agrees-three`): a screw element
+passes through the span of `q` exactly when it passes through the point `q`. -/
 theorem extensorThroughSubspace_span_singleton_iff {k : ℕ} (C : ScrewSpace K k)
     (q : Fin (k + 2) → K) :
     ExtensorThroughSubspace C (Submodule.span K {q}) ↔ ExtensorThroughPoint C q := by
@@ -240,9 +243,10 @@ def HasPencilPlaneRealization {k : ℕ} (G : Graph α β) (F : BodyHingeFramewor
     ExtensorThroughSubspace (F.supportExtensor e) (dotPerp (plane u)) ∧
     ExtensorThroughSubspace (F.supportExtensor e) (dotPerp (plane v)))
 
-/-- **At grade `1` a pencil realization is a hinge-coplanar panel realization** (the remark after
-`def:pencil-d-realization`): take every subspace to be `K³`, whose orthogonal is `0`; a hinge in a
-panel is an extensor (`ExtensorInPanel`), so it passes through `0`. -/
+/-- **At grade `1` a pencil realization is a hinge-coplanar panel realization** (dimension two of
+`def:pencil-d-realization`, which the blueprint states from dimension three on; the opening of
+`sec:pencil-d` tells this case): take every subspace to be `K³`, whose orthogonal is `0`; a hinge
+in a panel is an extensor (`ExtensorInPanel`), so it passes through `0`. -/
 theorem exists_hasPencilPlaneRealization_one_iff {G : Graph α β}
     {F : BodyHingeFramework K 1 α β} {normal : α → Fin 3 → K} :
     (∃ plane, HasPencilPlaneRealization G F normal plane) ↔

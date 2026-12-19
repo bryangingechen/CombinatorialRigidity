@@ -782,3 +782,122 @@ in `def:extensor-through-flat`, `lem:pencil-d-two-pencil-hinges`, the remark and
 polarity lemma, and the family of the `C_e` in `(C, b, Π)`; "the first form" stands in the third
 subsection, which defines the two forms in its opener, and at the cycles beside its condition;
 the fifth subsection's opener lists the four constructions of the reduction that use it.
+
+## The rebuild, (a): the opening and the definition (item 35 (a), 2026-12-18)
+
+The opening and the first subsection are written anew on the coordinator's sample
+(`realizations-sample-32e.tex`), by `blueprint/AUTHORING.md` principle F, *The main line*. Lines 1
+to 205 of the file replace lines 1 to 417 at `921a1bae`, and the chapter is 1,269 lines, where it
+was 1,404. The opening is 183 words (395); the first subsection is 179 lines and 1,338 words (364
+and 2,922). In the print build the definition is 32 lines below the chapter's title. The account
+is of nodes, pins and statements, as rule (4) has it, and not of sentences. Subsections (2) to (5)
+are the old text in the old order, so the opening describes an outline that (b) to (e) make.
+
+**The main line of the first subsection**, in its order: a hinge is a subspace `A_e` with an
+extensor `C_e`, and a framework `C` has motions `Z(G, C)` and a rank; the definition, `(C, b, Π)`
+with `Π_v^⊥ ⊆ A_e ⊆ b_v^⊥`; the panel, the normal and the flat of a body; the polar form,
+`b_v ∈ A_e^⊥ ⊆ Π_v`; at `d = 3` the flat is a point `p_v`, in three sentences; and, until (b),
+that adjacent bodies are mutually incident. Off it: one formalization note, and one remark.
+
+**Where the nodes and the pins went.**
+
+- **`def:extensor-through-flat` is gone**, folded into the note after `def:pencil-d-realization`.
+  Of its three pins, `ExtensorThroughSubspace` is pinned at `def:pencil-d-realization` and
+  `ExtensorThroughPoint` at `def:pencil-panel-realization`, each the form in which that
+  definition's formalization states an inclusion. `extensorThroughSubspace_span_singleton_iff` is
+  unpinned, a step of the formal proof of `lem:pencil-d-agrees-three`.
+- **`def:pencil-d-realization`**, titled "Pencil realization", is stated on the hinges: a
+  body-hinge framework `C` with hinges `A_e`, a nonzero `b_v` and a three-dimensional
+  `Π_v ∋ b_v` at each body, and the two inclusions at each end of each edge. Pins:
+  `HasPencilPlaneRealization`, `ExtensorThroughSubspace`, `dotPerp`. Unpinned:
+  `exists_hasPencilPlaneRealization_one_iff`, dimension two, whose sentences are cut here (the
+  opening of `pencil-d.tex` tells the case; *For the later commits*). `\uses`:
+  `def:coplanar-panel-realization`, `def:hinge-constraint`, `def:extensor`.
+- **The restated definition against the Lean** (the definition-faithfulness gate), read on the
+  bodies of `HasPencilPlaneRealization`, `HasCoplanarPanelRealization`, `ExtensorInPanel`,
+  `ExtensorThroughSubspace` and `dotPerp`. At an end `v` of an edge `e` of `G` the Lean has
+  `C_e ≠ 0`, `C_e` the extensor of `d - 1` vectors of `b_v^⊥`, and `C_e` the extensor of `d - 1`
+  vectors whose span contains `Π_v^⊥`. The vectors of a nonzero extensor are independent, and all
+  its families span one subspace (`lem:decomposable-extensor-span-unique`), which is `A_e`; a basis
+  of an `A_e` between the flat and the panel gives the three back. The Lean diverges at two
+  places, and the note has both: `C_e` can be zero in a framework, and zero would satisfy the two
+  products (a basis of `Π_v^⊥`, of dimension `d - 2`, and the zero vector); `C_e ≠ 0` is required
+  at every edge label, an edge of `G` or not. The second was in the old statement through
+  `def:coplanar-panel-realization`, whose note has it.
+- **`def:pencil-panel-realization` and `lem:pencil-d-agrees-three` open the second subsection**,
+  `sec:pencil-duality`, now titled "Dimension three", with the definition's note; the text on
+  the polarity follows them as it was. The definition is stated on the hinges, as
+  `p_v ∈ A_e ⊆ n_v^⊥`, with the triple `(C, n, p)`, and it keeps "with normals `n_v` and points
+  `p_v`", which the later subsections use until they are rebuilt. The lemma is stated with the
+  triples and says "in dimension three" (the PI's side note of 32 (e)); its proof no longer cites
+  the folded node.
+- **`def:pencil-closed-nbhd`**: the statement as it was. **`lem:pencil-d-mutual-incidence`** stays
+  in the first subsection until (b): its statement takes `(C, b, Π)`, and its clause at `d = 3`
+  is in the letters `b` and `p`; the proof is the two inclusions and their polars. The picture
+  that follows it (the panels of the bodies of `N[v]` contain `p_v`) is kept.
+- **`rem:pencil-d-strongest`**, "Why a `(d-3)`-flat", is 20 lines for 56: the one-parameter
+  family, the larger common flat with its rank, and the example in `K^5`. Cut: two bodies joined
+  by two edges, and the paragraph on the definition by the normals alone.
+- **Three sentences that listed pins in order** (the notes of `def:pencil-closed-nbhd` and of
+  `lem:pencil-d-mutual-incidence`, the second of which is gone) are source comments above the
+  `\lean` lines, as principle D has it on trial; the four nodes written here each have one.
+
+**The sixteen mentions of the folded node.** Eight were in the lines rewritten. Of the other
+eight: three `\uses` are dropped (the proofs of `lem:pencil-self-dual` and of
+`lem:cycle-pencil-realization`, the statement of `lem:pencil-d-two-pencil-extension`), as each
+node already uses the definition that pins the predicate, and the statement of
+`lem:pencil-d-two-pencil-hinges` takes the two definitions in its place. The proof of
+`lem:pencil-self-dual` takes `K p_v ⊆ A ⊆ n_v^⊥` from the definition, in two sentences where it
+derived it from the extensor, and its note cites the two definitions' notes. The cycle's proof
+says that the hinges contain `p_i`. Part (1) of `lem:pencil-d-two-pencil-extension` says what
+"passes through" means there and cites the definition's note. In `pencil-theorem.tex` one cell of
+the table of "Where the details are" names `sec:pencil-duality` for the definitions at `d = 3`.
+
+**Cut from the first subsection**, by rule (1): its roadmap; "hinge" for its extensor; "lies in
+the panel" and "passes through" as terms, with the paragraph on the zero extensor (the note has
+the fact); the sentences on `d = 2`; that `w ∈ N[v]` exactly when `v ∈ N[w]`; the lead-in that
+defined "mutually incident" a second time; the announcement of the remark.
+
+**Lean, docstrings only** (`lint.sh` check 9, 0 before and after): the nine mentions of the
+folded label, in the module docstrings of `Pencil/Statement.lean` and `Grade/Realization.lean`
+and the leads of `ExtensorThroughPoint`, `ExtensorThroughSubspace` and
+`extensorThroughSubspace_span_singleton_iff`, name the definition that states the inclusion, or
+"a step of `lem:pencil-d-agrees-three`"; the two docstrings on dimension two say where it is told.
+`scripts/blueprint-deps.py`, against the parent: nodes 759 to 758, pins 1226 to 1224, missing
+edges 26 and 26, `\uses` with no Lean basis 177 and 177, reached only through another pinned
+node 109 and 109, pins that nothing reaches 221 to 220 (the one on dimension two).
+
+**The builder's calls, for the PI's read.**
+
+1. *The first paragraph does not say that the conditions of claims (b) and (c) are on the
+   normals*, as the sample did: in dimension `d` the second condition of nondegeneracy is on the
+   subspaces `Π_w`. It says that at `d = 3` the theorem in dimension `d` gives the overview's, by
+   the polarity.
+2. *The roadmap is the approved outline's*, not the sample's, and names the second subsection by
+   "the panels and the flats of its two ends".
+3. *`Π_v` has no noun*: "the plane `Π_v`" in the polar form only, as in the sample and the
+   overview, and "subspace" in the definition. The reader's "the plane of `v`" is not taken, as
+   at `d = 3` the panel of `v` is a plane too. Open with the PI (`item30-the-pi-read.md`).
+4. *The letters*: `b` is the normal wherever the realization is `(C, b, Π)`, the three sentences
+   at `d = 3` and the lemma's clause among them; `n` and `p` are those of `(C, n, p)`.
+5. *The subsection opens with flats and polars*, one sentence on `k`-flats where the sample had
+   "We use the setting of …" (the reader's part 4, item 5).
+6. *`Z(G, C)` and `R(G, C)` are kept*, for the rank (the PI's symbols of 2026-12-18; the reader
+   would drop them).
+7. *The note's last sentence*, on every edge label, is new here.
+8. *The picture after the lemma is kept*, which the sample cut and the reader's part 2 promotes.
+
+**For the later commits.**
+
+- *"Passes through" and "lies in the panel"* stand in the subsections not yet rebuilt, 9 and 10
+  times after line 206, with no definition in the chapter; each goes with its subsection.
+- *The clauses at `d = 3`* of `lem:pencil-d-mutual-incidence` and
+  `lem:pencil-d-two-pencil-hinges` are pinned on the predicate by points, whose node now opens
+  "Dimension three". So the first lemma's `\uses` of `def:pencil-panel-realization` and its
+  proof's of `lem:pencil-d-agrees-three` point forward in the file, and will in the outline. (b)
+  decides: the clauses go to subsection (4) with their pins, or the edges stay.
+- *The second subsection* is the two moved nodes and then the old text on the polarity, whose
+  opener still says "This subsection proves"; (d) writes it.
+- *Item 6*: the definition is stated from `d = 3`, and `lem:pencil-d-embed-realization` takes
+  `2 ≤ d'`. The sentence on dimension two goes to that lemma, with
+  `exists_hasPencilPlaneRealization_one_iff` if the node has room for a pin.

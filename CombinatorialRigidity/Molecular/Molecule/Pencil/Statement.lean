@@ -18,10 +18,11 @@ realization is a hinge-coplanar panel realization with a point in the panel
 of each body, through which every hinge at the body passes, so that the hinges at a body form a
 pencil of lines through a point in a plane.
 
-The file defines a screw element through a point (`def:extensor-through-flat`), pencil realizations
-with points (`sec:pencil-d-realization`), those at the deficiency rank and those whose adjacent
-points are distinct (the subsection of `sec:pencil-realization` on the deficiency rank). It proves
-that the polarity
+The file defines a screw element through a point, the form in which the definition of a pencil
+realization with points states that a hinge contains the point of a body
+(`def:pencil-panel-realization`, in `sec:pencil-duality`), those realizations, those at the
+deficiency rank and those whose adjacent points are distinct (the subsection of
+`sec:pencil-realization` on the deficiency rank). It proves that the polarity
 `screwComplementIso` exchanges lying in a panel with passing through a point, and so takes a pencil
 realization to one with the normals and the points exchanged (`sec:pencil-duality`); that two
 hinges in one panel pass through a common point of it, so that the cycles on three and four bodies
@@ -31,7 +32,8 @@ through a point puts the point in the panel, the converse half of the hinge in t
 
 ## Main definitions
 
-* `ExtensorThroughPoint`: a screw element passes through a point (`def:extensor-through-flat`).
+* `ExtensorThroughPoint`: a screw element passes through a point, the form in which
+  `def:pencil-panel-realization` states that a hinge contains the point of a body.
 * `HasPencilPanelRealization`: a pencil realization (`def:pencil-panel-realization`).
 * `HasPencilRealization` and `HasDistinctPencilRealization`: a pencil realization at the deficiency
   rank, and one whose points at the two ends of every link are independent
@@ -68,7 +70,8 @@ variable {α β : Type*}
 
 /-! ## Extensors through a point and pencil realizations -/
 
-/-- **A screw element passes through a point** (`def:extensor-through-flat`): a `k`-extensor
+/-- **A screw element passes through a point** (`def:pencil-panel-realization`, the condition that a
+hinge contains the point of a body, as its formalization note gives it): a `k`-extensor
 `C ∈ ScrewSpace K k` passes through the homogeneous point `q` when it is the extensor of `k` vectors
 whose span contains `q`. This is the projective dual of `ExtensorInPanel`
 (`RigidityMatrix/Basic.lean`), with the same form of witness, so a screw element that passes through
