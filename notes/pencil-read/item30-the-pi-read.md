@@ -396,3 +396,43 @@ long chapters takes the rebuilt chapter as a pattern beside the exemplar, and th
 **What is left of item 30**: the reduction chapter from "The induction", lines 44 to the end, in its
 second version (`reduction.md`, *The second version* and the four sections after it, has every place
 changed since the sign-off). Items 6, 7 and 9 wait on it by the PI's word of 2026-12-08.
+
+## The rest of the reduction chapter, and the long chapters released (2026-12-19)
+
+After the pass above the coordinator put the next step to the PI as a question, as follows.
+
+> Your pass of the rebuilt realizations chapter is recorded (commit 842af203, item 35 closed). The
+> plan's next step is still yours: by your word of 2026-12-08 the three long chapters (items 6, 7,
+> 9) wait until you have read the reduction chapter, pencil-reduction.tex lines 44 to the end, in
+> its second version. About half of its 744 lines changed since your sign-off of 2026-12-02, in
+> every subsection, so that read is of the whole chapter. How shall we proceed?
+
+The count is of `git diff -U0 f1cc1871 HEAD -- blueprint/src/chapter/pencil-reduction.tex`, from
+the commit of the sixth round: 373 of the 744 lines are changed or new, in 71 places. Four choices
+were offered: to open item 6 beside the read, the PI reading its opening before the rest is written
+(recommended); to read the reduction chapter first; to have a fresh reader check the exemplar
+against *The main line* first; and item 6 without a stop.
+
+**PI, 2026-12-19:** in place of the four:
+
+> I've read the reduction chapter. I believe the biggest issue there (which we could fix anytime)
+> is that the d=3 comments spread throughout the chapter might work better as their own
+> subsection, as we did in the realizations chapter. Let's do that in parallel with item 6 and
+> continue.
+
+So item 30 is done: the PI has read both second versions, the realizations chapter as item 35
+rebuilt it and the reduction chapter as it stands at `842af203`. The three long chapters are
+released. The one point is work log item 36, which runs beside item 6.
+
+**The comments at `d = 3` of the reduction chapter**, ten places: the paragraph of "The induction"
+on the two forms of claim (b) and the polarity (22 lines); one sentence of the opener of step (3);
+and a paragraph "At `d = 3`" after each of eight proofs (the two base cases, the three lemmas of
+step (3), parallel edges, the loops, the theorem). The eight are where item 28 put them, by the
+PI's answer of 2026-12-08 ("Let's move the closings out."), which `blueprint/AUTHORING.md` has as
+principle C, *Where a proof ends*.
+
+**The coordinator's readings, not the PI's words.** (1) The long chapters also gather their
+comments at `d = 3` in a subsection, as two chapters now do by the PI's word (32 (e), and here);
+how that applies in each is its builder's call, marked for the PI. (2) Item 6 has no stop at its
+opening commit: the plan of 2026-12-03 has none, and the PI chose none of the four offered. The PI
+is told when the opening lands.
