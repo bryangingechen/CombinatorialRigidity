@@ -11,10 +11,10 @@ sentences, and approved symbols for realizations, which six places now use (2026
 realizations chapter's opening is rewritten the same way (32 (d), 2026-12-18); the PI read it to
 line 220, did not pass it (32 (e)), and approved a rebuild of the chapter on another outline, with
 rules on trial (item 35). Its opening and first subsection are rebuilt, and the PI passed them
-(35 (a)); its second, third and fourth, the hinge of an edge, the three kinds of realization and
-dimension three, are rebuilt (35 (b) to (d), 2026-12-19). **Next: 35 (e), subsection (5), what no
-proof uses; then the PI's read. Also open: the rest of the reduction chapter.** Plan and the PI's
-words: `notes/Phase45-design.md` §1, §9.
+(35 (a)); the other four are rebuilt (35 (b) to (e), 2026-12-19), and the chapter is 1,121 lines
+for 1,404. **Next: one commit of docstrings for the nodes that moved; then the PI's read of the
+four subsections. Also open: the rest of the reduction chapter.** Plan and the PI's words:
+`notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
@@ -29,8 +29,8 @@ pins, and no sentence of the overview has an object that asks, needs or keeps. *
 realizations chapter's opening by that rule to line 220, did not pass it, and approved a
 rebuild** (32 (d), (e), item 35; 2026-12-18).
 
-**The rebuild (item 35) has its first four subsections**, each with eight builder's calls in
-`realizations.md`, *The rebuild, (a)* to *(d)*. (a), read and passed by the PI (2026-12-18): the
+**The rebuild (item 35) has its five subsections**, each with its builder's calls in
+`realizations.md`, *The rebuild, (a)* to *(e)*, thirty-seven in all. (a), read and passed by the PI (2026-12-18): the
 opening, and "The definition", where a hinge is a subspace `A_e` and the definition is
 `Π_v^⊥ ⊆ A_e ⊆ b_v^⊥`; the definition by points and `lem:pencil-d-agrees-three` open "Dimension
 three". At that read the PI asked whether the reduction chapter's hinge is the same one: it is,
@@ -40,9 +40,9 @@ first part*). (b), 2026-12-19: "The hinge of an edge", five nodes stated on flat
 `lem:pencil-mutually-incident`. (c), 2026-12-19: the three definitions in dimension `d` as
 adjectives on a realization `(C, b, Π)`, under the label `sec:pencil-nondegenerate`. (d),
 2026-12-19: "Dimension three" whole, with the triples `(C, n, p)` and `(*C, p, n)`; the table of
-the four comparisons is cut for a closing paragraph. The chapter is 1,131 lines, where item 26's
-was 1,404; its last subsection, on the cycles, is the old text. Every answer of the stop (item 21)
-is in the
+the four comparisons is cut for a closing paragraph. (e), 2026-12-19: "Examples and remarks",
+the cycles, the determinant and Whiteley's sheetworks. The chapter is 1,121 lines, where item
+26's was 1,404. Every answer of the stop (item 21) is in the
 PI's words in `notes/pencil-read/item21-for-the-pi.md`. The chapters' text, the three long
 chapters among it, waits for the rest of the read.
 
@@ -89,8 +89,8 @@ the overview (its entry has where the cut sentences are).
 - of `pencil-realizations.tex`: read, the opening, "The definition" and the two nodes that open
   "Dimension three" (35 (a)). Not read: "The hinge of an edge" and `lem:pencil-mutually-incident`
   with its two paragraphs (35 (b)); "The deficiency rank, distinct panels and nondegeneracy" (35
-  (c)); the rest of "Dimension three" (35 (d)). The subsection on the cycles is item 26's second
-  version, read by the PI in no version, and (e) rebuilds it. Of `pencil-theorem.tex`
+  (c)); the rest of "Dimension three" (35 (d)); "Examples and remarks" (35 (e)). Of
+  `pencil-theorem.tex`
   with it: the theorem's Lean note, "Where the details are" with three rows of its table, the
   sentences before the dictionary (item 5); the degree, before the definition of nondegeneracy, the
   proof of `lem:pencil-lifted-lose-nothing` (`∧` for `∨`), the sentence on the bound `4 - |S|` (item
@@ -251,8 +251,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
   **(c) Subsection (3): landed 2026-12-19**, text only, with the label `sec:pencil-nondegenerate`;
   the pin by points of `def:pencil-d-rank-hypothesis` stays, its clause in the note (*The rebuild,
   (c)*). **(d) Subsection (4): landed 2026-12-19**, text only; the table of the four comparisons
-  is cut, a builder's call for the PI (*The rebuild, (d)*). Next (e), subsection (5), then one
-  commit of docstrings.
+  is cut, a builder's call for the PI (*The rebuild, (d)*). **(e) Subsection (5): landed
+  2026-12-19**, text only; the two remarks stay in (1) and (3) (*The rebuild, (e)*). Next one
+  commit of docstrings, then a stop: the PI reads (b) to (e).
 - [ ] **6. Lifting pictures** (`pencil-lifting.tex`; section 4 and section 8's embedding), in
   several commits (*Architectural choices*). With
   it the four pairs of MERGE's list (a), and the mark on `lem:pencil-d-lift-realization` if that
@@ -378,25 +379,21 @@ scheduled:
 
 ## Hand-off / next phase
 
-**35 (d) is landed (2026-12-19), and the next concrete commit is 35 (e)**: subsection (5), what
-no proof uses, from the subsection on the cycles (`lem:cycle-pencil-realization`,
-`lem:pencil-closed-nbhd-det`, the paragraph on Whiteley's sheetworks), `rem:pencil-d-strongest`,
-which ends (1), and the remark on the bound `4 - |T|`, which ends (3) (`realizations.md`, *The
-rebuild, (d)*, *For the later commits*). Then one commit of docstrings: four module docstrings
-name a subsection for nodes that have moved, and one lead names a sentence that is cut. Then a
-stop: the PI reads the chapter from "The hinge of an edge", with the thirty-two builder's calls
-of (b) to (e). **The builder of (e) reads first**: the last two sections of
-`notes/pencil-read/item30-the-pi-read.md` (the PI's words, the causes, the outline; then (a) and
-the hinge); the rebuilt first four subsections, as the pattern; *The rebuild, (a)* to *(d)*, with
-*For the later commits*; the cold reader's report, `realizations-reader-c.md`, parts 4, 5 and 7; and
-`blueprint/AUTHORING.md` principle F, *The main line*. It accounts for nodes and pins, not for
-sentences. Also open with the PI: the rest of the reduction chapter, lines 44 to the end, and
-item 20's 105 places (`notes/pencil-read/item20-objects.md`). Then the rest of the read (item
-30), then item 6, in several commits.
-The audit of item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.
+**35 (e) is landed (2026-12-19), and the next concrete commit is the docstrings**: four module
+docstrings name a subsection for nodes that have moved (`Pencil/Statement.lean`,
+`Pencil/Motive.lean`, `Grade/Nondegenerate.lean`, `Grade/TwoPencil.lean`), and the lead of
+`HasNondegPencilRealization` names a sentence that is cut (`realizations.md`, *The rebuild, (e)*).
+A Lean commit, docstrings only. **Then a stop: the PI reads the chapter from "The hinge of an
+edge"**, lines 146 to 1,121, with the twenty-nine builder's calls of (b) to (e) (*The rebuild,
+(b)* to *(e)*): the table cut, the two remarks left in (1) and (3), the clauses at `d = 3` as a
+new lemma, and "nondegenerate in dimension `d`" kept among them. Also open with the PI: the rest
+of the reduction chapter, lines 44 to the end, and item 20's 105 places
+(`notes/pencil-read/item20-objects.md`). Then the rest of the read (item 30), then item 6, in
+several commits. The audit of item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.
 
-**A chapter's builder reads first** `pencil-reduction.tex` whole, `blueprint/AUTHORING.md`
-principles A to F, what item 21's stop has changed in the pattern (*Current state*), and what the
+**A chapter's builder reads first** `pencil-reduction.tex` whole, the rebuilt
+`pencil-realizations.tex` if the PI's read keeps the rules of *The main line*,
+`blueprint/AUTHORING.md` principles A to F, what item 21's stop has changed in the pattern (*Current state*), and what the
 reads of the realizations chapter found most (`notes/pencil-read/realizations.md`, L3: eight rules,
 among them a kind-name in one phrase, a table where definitions run in parallel, which follows them
 since 32 (d), and the pinned names compared before and after a merge; principle F's rule (2)

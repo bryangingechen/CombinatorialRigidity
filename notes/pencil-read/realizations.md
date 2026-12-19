@@ -1199,3 +1199,49 @@ with no Lean basis 176, reached only through another pinned node 109, pins that 
   first form of claim (b)".
 - *The docstrings*: four module docstrings name a subsection for nodes that have moved, and the
   lead of `HasNondegPencilRealization` names "its last sentence" of a definition that has lost it.
+
+## The rebuild, (e): examples and remarks (item 35 (e), 2026-12-19)
+
+Subsection (5) is written anew. `sec:pencil-cycle` keeps its label and is titled "Examples and
+remarks": 123 lines and 904 words for 133 lines. With it every subsection of the chapter is
+rebuilt: 1,121 lines and 7,959 words, where item 26's second version had 1,404 and 10,528. By
+subsection: the opening and (1), lines 1 to 144; (2), 146 to 405; (3), 407 to 573; (4), 575 to 997;
+(5), 999 to 1,121. Text only: no Lean file, pin or label changes.
+
+**The main line**, in its order: no later proof uses the subsection; the triangle and the 4-cycle
+have pencil realizations at the deficiency rank, with the standard basis vectors as normals; the
+points of a closed neighbourhood lie in one plane, so four of them have determinant zero, and a
+general molecular framework on a graph with a body of degree at least three is not a pencil
+realization; one remark, on Whiteley's jointed sheetworks.
+
+**Where the nodes and the pins went.** `lem:cycle-pencil-realization` (one pin) and
+`lem:pencil-closed-nbhd-det` (two pins, their order now a source comment) are as they were, stated
+with the triple `(C, n, p)`. The cycle's proof gives each edge the hinge `n_i^⊥ ∩ n_{i+1}^⊥`, where
+it said that the extensor "lies in the panels of both of its ends". The paragraph on the sheetworks
+is a remark without a label, 16 lines for 20.
+
+**Cut**, by rule (1): "No later proof uses the lemma", said of each lemma, for one sentence in the
+opener; that the lemma does not treat the cycles on five and six bodies; "the first form of claim
+(b)"; that a framework whose motions are constant has rank `6(m - 1)`, now in the lead-in; two
+sentences of the sheetworks paragraph (the incidence of the polar sheetwork, and that the theorem
+is on statics, said once now).
+
+`scripts/blueprint-deps.py`, against the parent: every count as it was.
+
+**The builder's calls, for the PI's read.**
+
+1. *The two remarks stay where they are*: `rem:pencil-d-strongest` at the end of (1), where the PI
+   read it, and the remark on the bound `4 - |T|` at the end of (3). The outline of 32 (e) had the
+   first in (5); rule (1) of *The main line* has one remark at the end of a subsection, and each
+   answers a question that its definition raises.
+2. *The title is "Examples and remarks"*, under the old label.
+3. *The lemma on the determinant stays a lemma*, with its two pins, and its lead-in says what it is
+   for: a general molecular framework is not a pencil realization.
+4. *The sheetworks are a remark.*
+5. *`def:pencil-panel-realization` still has "with normals `n_v` and points `p_v`" in italics*, as
+   the PI read it at (a); no text of the chapter uses the phrase now.
+
+**For the docstring commit**: the module docstrings of `Pencil/Statement.lean`, `Pencil/Motive.lean`,
+`Grade/Nondegenerate.lean` and `Grade/TwoPencil.lean` name a subsection for nodes that have moved,
+and the lead of `HasNondegPencilRealization` names "its last sentence" of a definition that has
+lost it.

@@ -996,24 +996,24 @@ pencil realization that is nondegenerate in dimension $d$ exactly when
 it has a nondegenerate pencil realization is
 \cref{lem:pencil-d-nondegenerate-feasible}, in the last chapter.
 
-\subsection{The cycles on three and four bodies}
+\subsection{Examples and remarks}
 \label{sec:pencil-cycle}
+
+No later proof uses this subsection. It gives the triangle and the
+$4$-cycle pencil realizations at the deficiency rank, states a
+polynomial equation that the points of every pencil realization
+satisfy, and compares the polarity of pencil realizations with
+Whiteley's polarity of jointed sheetworks.
 
 The triangle and the $4$-cycle are among the examples of
 \cref{sec:pencil-theorem-examples}. By the count made there, a cycle on
-$m \le 6$ bodies has deficiency zero, and a framework on it has the
-deficiency rank $6(m - 1)$ exactly when the extensors of its $m$ hinges
-are linearly independent. The lemma of this subsection gives the two
-shortest cycles pencil realizations of this rank. In its proof adjacent
-bodies have distinct panels, as in the first form of claim (b). Its
-hinges are those of Katoh and Tanigawa's realization of a cycle
-(\cref{lem:cycle-realization}, KT Lemma~5.4). The normals of that
-realization are distinct standard basis vectors of $K^4$, so the cycle
-has at most four bodies, and the lemma does not treat the cycles on
-five and six bodies. Every body of a cycle has two hinges, and its
-point is a common point of the two. No later proof uses the lemma. The
-induction on lifted pictures has a step of its own for cycles
-(\cref{sec:pencil-theorem-induction}).
+$m \le 6$ bodies has deficiency zero, so its deficiency rank is
+$6(m - 1)$, the rank of a framework whose motions are all constant. The
+hinges of the next lemma are those of Katoh and Tanigawa's realization
+of a cycle (\cref{lem:cycle-realization}, KT Lemma~5.4). Its normals
+are distinct standard basis vectors of $K^4$, so the lemma is for the
+cycles on at most four bodies. The induction on lifted pictures has a
+step of its own for cycles (\cref{sec:pencil-theorem-induction}).
 
 \begin{lemma}[Pencil realizations of the triangle and the $4$-cycle]
   \label{lem:cycle-pencil-realization}
@@ -1022,10 +1022,9 @@ induction on lifted pictures has a step of its own for cycles
   \uses{def:cycle-data, def:pencil-panel-realization}
   Let $d = 3$, and let $G$ be a cycle on $m$ bodies
   (\cref{def:cycle-data}) with $3 \le m \le 4$. Then $G$ has a pencil
-  realization, given by its normals and points
-  (\cref{def:pencil-panel-realization}), that is infinitesimally rigid
-  on $V(G)$: every motion of it has the same screw at all the bodies of
-  $G$ (\cref{def:trivial-motions-rigid}).
+  realization $(C, n, p)$ (\cref{def:pencil-panel-realization}) that is
+  infinitesimally rigid on $V(G)$: every motion of it has the same
+  screw at all the bodies of $G$ (\cref{def:trivial-motions-rigid}).
 \end{lemma}
 \begin{proof}
   \leanok
@@ -1038,57 +1037,51 @@ induction on lifted pictures has a step of its own for cycles
   $C(n_i, n_{i+1})$ are linearly independent
   (\cref{lem:cycle-normals}). In particular $n_i$ and $n_{i+1}$ are
   linearly independent. Give the body $v_i$ the normal $n_i$, and the
-  edge $v_i v_{i+1}$ the hinge with extensor $C(n_i, n_{i+1})$
-  (\cref{def:panel-support-extensor}). The hinge is the line where the
-  planes $n_i^{\perp}$ and $n_{i+1}^{\perp}$ meet, so its extensor is
-  nonzero and lies in the panels of both of its ends
-  (\cref{lem:panel-support-extensor-join},
-  \cref{def:genuine-hinge-realization}).
+  edge $v_i v_{i+1}$ the hinge $n_i^{\perp} \cap n_{i+1}^{\perp}$, the
+  line where the panels of its two ends meet, with extensor
+  $C(n_i, n_{i+1})$ (\cref{def:panel-support-extensor},
+  \cref{lem:panel-support-extensor-join}).
 
   The two hinges at $v_i$ are lines of the plane $n_i^{\perp}$, that
   is, two-dimensional subspaces of the three-dimensional space
   $n_i^{\perp}$, so they meet in dimension at least $2 + 2 - 3 = 1$.
   Let $p_i$ be a nonzero vector of both. Then $p_i \cdot n_i = 0$, and
   both hinges at $v_i$ contain $p_i$. So every hinge contains the
-  points of both of its ends, and this is a pencil realization with
-  normals $n_i$ and points $p_i$
+  points of both of its ends, and $(C, n, p)$ is a pencil realization
   (\cref{def:pencil-panel-realization}). The extensors of its $m$
   hinges are linearly independent, so every motion has the same screw
   at all the bodies of $G$ (\cref{lem:cycle-realization-rigid}).
 \end{proof}
 
-A framework on $m$ bodies whose motions are all constant has rank
-$6(m - 1)$, which is the deficiency rank of the cycle. With the normals
-$n_i = e_i$ of the proof of \cref{lem:cycle-normals}, where
-$e_0, \dots, e_3$ is the standard basis of $K^4$, the hinge of
+With the normals $n_i = e_i$ of the proof of \cref{lem:cycle-normals},
+where $e_0, \dots, e_3$ is the standard basis of $K^4$, the hinge of
 $v_i v_{i+1}$ is the line spanned by the two other basis vectors. At
-$m = 3$ the three hinges pass through the point $e_3$, which is the
-point of every body. This is the realization of the triangle with three
-panels through one point (\cref{fig:pencil-triangle}). At $m = 4$ the
-point of $v_i$ is $e_{i+2}$, with indices modulo $4$, and adjacent
-bodies have distinct points.
+$m = 3$ the three hinges contain the point $e_3$, which is the point of
+every body. This is the realization of the triangle with three panels
+through one point (\cref{fig:pencil-triangle}). At $m = 4$ the point of
+$v_i$ is $e_{i+2}$, with indices modulo $4$, and adjacent bodies have
+distinct points.
 
-Adjacent bodies are mutually incident, so at $d = 3$ the points of the
-bodies of $N[v]$ lie in the panel $\pi_v$, a plane
-(\cref{lem:pencil-mutually-incident}).
-Where $|N[v]| \ge 4$, this is a polynomial equation that the points of
-every pencil realization satisfy, and the next lemma states it.
-\Cref{rem:pencil-parameter-count} uses the lemma. A molecular framework
-on a simple graph is given by one point at each body, with no condition
-on the points, so on a graph with a body of degree at least three a
-general molecular framework is not a pencil realization. No proof uses
-the lemma.
+Adjacent bodies are mutually incident, so the points of the bodies of
+$N[v]$ lie in the panel of $v$, a plane
+(\cref{lem:pencil-mutually-incident}). Where $|N[v]| \ge 4$, this is a
+polynomial equation on the points. A molecular framework on a simple
+graph is given by one point at each body, with no condition on the
+points. So on a graph with a body of degree at least three, a general
+molecular framework is not a pencil realization
+(\cref{rem:pencil-parameter-count}).
 
 \begin{lemma}[Four members of a closed neighbourhood have dependent points]
   \label{lem:pencil-closed-nbhd-det}
+  % Pins, in order: the determinant; the polynomial.
   \lean{CombinatorialRigidity.Molecular.det_point_eq_zero_of_mem_closedNbhd,
         Graph.exists_mvPolynomial_eval_point_eq_zero_of_hasPencilPanelRealization}
   \leanok
   \uses{def:pencil-panel-realization, def:pencil-closed-nbhd}
-  Let $d = 3$, and let $p_w$ be the points of a pencil realization of
-  $G$ (\cref{def:pencil-panel-realization}). If
+  Let $d = 3$, and let $(C, n, p)$ be a pencil realization of a
+  multigraph $G$ (\cref{def:pencil-panel-realization}). If
   $w_1, \dots, w_4 \in N[v]$ for a body $v$, where $N[v]$ is the closed
-  neighbourhood of $v$, then
+  neighbourhood of $v$ (\cref{def:pencil-closed-nbhd}), then
   \[
     \det(p_{w_1}, p_{w_2}, p_{w_3}, p_{w_4}) = 0.
   \]
@@ -1099,33 +1092,30 @@ the lemma.
 \begin{proof}
   \leanok
   \uses{lem:pencil-mutually-incident}
-  The point of every body of $N[v]$ is orthogonal to the nonzero normal
-  $n_v$: the point $p_v$ by definition, and the point of a neighbour of
-  $v$ because adjacent bodies are mutually incident
-  (\cref{lem:pencil-mutually-incident}). So the four points lie in the
-  three-dimensional space $n_v^{\perp}$, and their determinant is zero.
-  For the polynomial, take the determinant at four distinct members of
-  $N[v]$. It is nonzero, as its value is $1$ where the four vectors are
-  the standard basis of $K^4$.
+  Every $w \in N[v]$ has $p_w \cdot n_v = 0$: at $w = v$ by definition,
+  and at a neighbour of $v$ because adjacent bodies are mutually
+  incident (\cref{lem:pencil-mutually-incident}). As $n_v$ is nonzero,
+  the four points lie in the three-dimensional space $n_v^{\perp}$, and
+  their determinant is zero. For the polynomial, take the determinant
+  at four distinct members of $N[v]$. It is nonzero, as its value is
+  $1$ where the four vectors are the standard basis of $K^4$.
 \end{proof}
 
-Whiteley has a theorem of the same kind as
-\cref{lem:pencil-self-dual} for jointed sheetworks, which
-is about the statics of another kind of structure
-(\cref{sec:pencil-theorem-sources}). Jointed sheetworks are plane
-sheets joined at points, and they form ``a self-polar class of
-structures''~\cite[p.~344]{whiteley1987}. In a jointed sheetwork each
-sheet has a plane and each joint a point, and every joint lies on the
-sheets attached to it (Definition~4.1). In its polar the sheets and the
-joints are exchanged (Definition~4.3, p.~345). The panels and the
-points of a pencil realization form a jointed sheetwork, in which the
-panel of each body $v$ contains the points of the bodies of $N[v]$
-(\cref{lem:pencil-mutually-incident}). In the polar sheetwork, the
-plane $p_w^{\perp}$ contains the point $n_v$ when $w \in N[v]$, that
-is, when $v \in N[w]$. So the polar sheetwork is the one formed by the
-panels and the points of the polar realization. Whiteley proves that a
-jointed sheetwork and each of its polars have identical static
-properties (Theorem~4.1, p.~345). His theorem is about the statics of
-sheetworks, not about the motions of body-hinge frameworks. For pencil
-realizations the corresponding fact is that the polar has the same
-rank.
+\begin{remark}[Whiteley's jointed sheetworks]
+  Whiteley has a theorem of the same kind as
+  \cref{lem:pencil-self-dual}, about the statics of another kind of
+  structure (\cref{sec:pencil-theorem-sources}). Jointed sheetworks are
+  plane sheets joined at points, and they form ``a self-polar class of
+  structures''~\cite[p.~344]{whiteley1987}. In a jointed sheetwork each
+  sheet has a plane and each joint a point, and every joint lies on the
+  sheets attached to it (Definition~4.1). In its polar the sheets and
+  the joints are exchanged (Definition~4.3, p.~345). The panels and the
+  points of a pencil realization $(C, n, p)$ form a jointed sheetwork,
+  in which the panel of each body $v$ contains the points of the bodies
+  of $N[v]$ (\cref{lem:pencil-mutually-incident}). Its polar sheetwork
+  is the one formed by the panels and the points of the polar
+  $(*C, p, n)$. Whiteley proves that a jointed sheetwork and each of
+  its polars have identical static properties (Theorem~4.1, p.~345).
+  For pencil realizations the corresponding fact is that the polar has
+  the same rank.
+\end{remark}
