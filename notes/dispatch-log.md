@@ -476,6 +476,14 @@ the `timeout` parameter (F6); it waited for each. It ran `git stash` to run a sc
 parent's tree: the user's stash is intact (one entry, as before), and the prompt lacked the
 line that (2) promised.
 
+**RESTRUCTURE (Phase 45d) row, 2026-12-18.** (1) Item 32 (d) (`1d172f4d`, Mythos, every gate
+green on re-run, `envdiff.py` two environments as claimed; 475k tokens, 128 calls, 33 min): the
+scope-pin's two marked hypotheses were each checked. One held (the reduction chapter's recall
+needs no edit); the other the builder declined (the subsection openers stay, as principle F
+asks), each a recorded builder's call. The full read corrected nothing. Two things it saw are
+put to the PI: "the first form" at source line 738 has no gloss, and the extensor `C_e` "can be zero"
+(older text).
+
 ## Findings
 
 (Distill recurring lessons here — one entry per lesson, rows cite it.
