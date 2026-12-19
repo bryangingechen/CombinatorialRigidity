@@ -11,9 +11,10 @@ sentences, and approved symbols for realizations, which six places now use (2026
 realizations chapter's opening is rewritten the same way (32 (d), 2026-12-18); the PI read it to
 line 220, did not pass it (32 (e)), and approved a rebuild of the chapter on another outline, with
 rules on trial (item 35). Its opening and first subsection are rebuilt, and the PI passed them
-(35 (a)); its second, the hinge of an edge, is rebuilt (35 (b), 2026-12-19). **Next: 35 (c),
-subsection (3); then (d) and (e). Also open: the rest of the reduction chapter.** Plan and the
-PI's words: `notes/Phase45-design.md` §1, §9.
+(35 (a)); its second and third, the hinge of an edge and the three kinds of realization in
+dimension `d`, are rebuilt (35 (b), (c), 2026-12-19). **Next: 35 (d), subsection (4), dimension
+three; then (e). Also open: the rest of the reduction chapter.** Plan and the PI's words:
+`notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
@@ -22,25 +23,23 @@ in `notes/pencil-read/realizations.md` and `reduction.md`, *The second version*,
 item 26's statements (`notes/pencil-read/realizations-lean-audit-2.md`) and the Lean trials, which
 passed the PI's tests (items 22 to 25, 29 and 31). **The PI has read the two openings (item 30,
 begun 2026-12-08)**, and a rule is on trial for them (item 32; `blueprint/AUTHORING.md` principle
-F). **The sample, the opening of `pencil-reduction.tex`, is passed** (2026-12-17 and 18;
-`reduction.md`, *The opening by principle F* and *The PI's read of the paragraphs*). **Items 33,
-34 and 20 landed (2026-12-17)**: no node of the realizations chapter has more than three pins,
-`N[v]` and `N_{≥3}[v]` have their own definition, and no sentence of the overview has an object
-that asks, needs or keeps (`notes/pencil-read/item20-objects.md`). **32 (d) landed
-(2026-12-18)**, the realizations chapter's opening by the same rule; **the PI read it to line
-220, did not pass it, and approved a rebuild** (32 (e), item 35). **35 (a) landed (2026-12-18)**:
-the opening, 183 words, and the first subsection, "The definition", 179 lines where there were
-364. A hinge is a subspace `A_e`, the definition is `Π_v^⊥ ⊆ A_e ⊆ b_v^⊥`, and
-`def:extensor-through-flat` is folded into its note. The definition by points and
-`lem:pencil-d-agrees-three` open "Dimension three" (`realizations.md`, *The rebuild, (a)*, with
-eight builder's calls). **The PI read and passed it (2026-12-18)**, and asked whether the
-reduction chapter's hinge is the same one: it is, and that chapter now says "hinge" for its
-extensor, once (`item30-the-pi-read.md`, *The rebuild's first part*). **35 (b) landed
-(2026-12-19)**: subsection (2), "The hinge of an edge", 260 lines for 344 in three places. Its
-five nodes are stated on flats, with inclusions, in dimension `d` alone; their clauses at `d = 3`
-are one new lemma of "Dimension three", `lem:pencil-mutually-incident` (`realizations.md`, *The
-rebuild, (b)*, with eight builder's calls). Subsections (3) to (5) are the old text. Every answer
-of the stop (item 21) is in the
+F). **The sample, the opening of `pencil-reduction.tex`, is passed** (2026-12-17 and 18). **Items
+33, 34 and 20 landed (2026-12-17)**: no node of the realizations chapter has more than three
+pins, and no sentence of the overview has an object that asks, needs or keeps. **The PI read the
+realizations chapter's opening by that rule to line 220, did not pass it, and approved a
+rebuild** (32 (d), (e), item 35; 2026-12-18).
+
+**The rebuild (item 35) has its first three subsections**, each with eight builder's calls in
+`realizations.md`, *The rebuild, (a)* to *(c)*. (a), read and passed by the PI (2026-12-18): the
+opening, and "The definition", where a hinge is a subspace `A_e` and the definition is
+`Π_v^⊥ ⊆ A_e ⊆ b_v^⊥`; the definition by points and `lem:pencil-d-agrees-three` open "Dimension
+three". At that read the PI asked whether the reduction chapter's hinge is the same one: it is,
+and that chapter now says "hinge" for its extensor, once (`item30-the-pi-read.md`, *The rebuild's
+first part*). (b), 2026-12-19: "The hinge of an edge", five nodes stated on flats in dimension
+`d` alone, their clauses at `d = 3` one new lemma of "Dimension three",
+`lem:pencil-mutually-incident`. (c), 2026-12-19: the three definitions in dimension `d` as
+adjectives on a realization `(C, b, Π)`, under the label `sec:pencil-nondegenerate`. Two old
+subsections without labels hold the nodes of (4). Every answer of the stop (item 21) is in the
 PI's words in `notes/pencil-read/item21-for-the-pi.md`. The chapters' text, the three long
 chapters among it, waits for the rest of the read.
 
@@ -86,8 +85,9 @@ the overview (its entry has where the cut sentences are).
 
 - of `pencil-realizations.tex`: read, the opening, "The definition" and the two nodes that open
   "Dimension three" (35 (a)). Not read: "The hinge of an edge" and `lem:pencil-mutually-incident`
-  with its two paragraphs (35 (b)). The rest is item 26's second version with item 31's fixed
-  sentences, read by the PI in no version, and (c) to (e) rebuild it. Of `pencil-theorem.tex`
+  with its two paragraphs (35 (b)); "The deficiency rank, distinct panels and nondegeneracy" (35
+  (c)). The rest is item 26's second version with item 31's fixed sentences, read by the PI in no
+  version, and (d) and (e) rebuild it. Of `pencil-theorem.tex`
   with it: the theorem's Lean note, "Where the details are" with three rows of its table, the
   sentences before the dictionary (item 5); the degree, before the definition of nondegeneracy, the
   proof of `lem:pencil-lifted-lose-nothing` (`∧` for `∨`), the sentence on the bound `4 - |S|` (item
@@ -245,8 +245,10 @@ One commit each unless the item says otherwise. Sections are named by their labe
   **The PI read (a) and passed it (2026-12-18).** **(b) Subsection (2): landed 2026-12-19**, a
   Lean commit, docstrings only. The clauses at `d = 3` of its two lemmas are one new node of (4),
   `lem:pencil-mutually-incident`, with their three pins (`realizations.md`, *The rebuild, (b)*).
-  Next (c) to (e), subsections (3) to (5); the table of the four comparisons cut or kept as the
-  PI says.
+  **(c) Subsection (3): landed 2026-12-19**, text only, with the label `sec:pencil-nondegenerate`;
+  the pin by points of `def:pencil-d-rank-hypothesis` stays, its clause in the note (*The rebuild,
+  (c)*). Next (d) and (e), subsections (4) and (5); the table of the four comparisons cut or kept
+  as the PI says.
 - [ ] **6. Lifting pictures** (`pencil-lifting.tex`; section 4 and section 8's embedding), in
   several commits (*Architectural choices*). With
   it the four pairs of MERGE's list (a), and the mark on `lem:pencil-d-lift-realization` if that
@@ -372,15 +374,17 @@ scheduled:
 
 ## Hand-off / next phase
 
-**35 (b) is landed (2026-12-19), and the next concrete commit is 35 (c)**: subsection (3), the
-deficiency rank, distinct panels and nondegeneracy, in dimension `d`, from
-`def:pencil-d-rank-hypothesis` with `fmlnote:pencil-claims`, `def:pencil-d-distinct-realization`
-and `def:pencil-d-nondegenerate` with the text after it (the bound `|N_{≥3}[v]| ≤ 3`, why the
-bound `4 - |T|`, that the conditions are open). It first decides the clause at `d = 3` of
-`def:pencil-d-rank-hypothesis`, whose second pin is on the definition by points, as (b) decided
-its two (`realizations.md`, *The rebuild, (b)*, *For the later commits*). **The builder of (c) to (e) reads first**: the last two sections of
+**35 (c) is landed (2026-12-19), and the next concrete commit is 35 (d)**: subsection (4),
+dimension three, `sec:pencil-duality`. Its first three nodes are written (35 (a), (b)). It takes
+the polarity (`lem:pencil-self-dual`), the two forms of claim (b)
+(`def:pencil-distinct-realization`, `lem:pencil-d-rank-agrees-three`), nondegeneracy by points
+(`def:pencil-nondegenerate`, `lem:pencil-feasible-hub-conditions`,
+`lem:pencil-d-nondegenerate-three`) and the table, from the text on the polarity and the two old
+subsections without labels, and it says "hinge" for the flat at the three places of the PI's
+question (`realizations.md`, *The rebuild, (b)* and *(c)*, *For the later commits*). Then (e),
+and one commit of four module docstrings that name a subsection. **The builder of (d) and (e) reads first**: the last two sections of
 `notes/pencil-read/item30-the-pi-read.md` (the PI's words, the causes, the outline; then (a) and
-the hinge); the rebuilt first two subsections, as the pattern; *The rebuild, (a)* and *(b)*, with
+the hinge); the rebuilt first three subsections, as the pattern; *The rebuild, (a)* to *(c)*, with
 *For the later commits*; the cold reader's report, `realizations-reader-c.md`, parts 4, 5 and 7; and
 `blueprint/AUTHORING.md` principle F, *The main line*. It accounts for nodes and pins, not for
 sentences. Also open with the PI: the rest of the reduction chapter, lines 44 to the end, and
@@ -484,8 +488,9 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   flat `A_e`; the reduction chapter says "hinge" for its extensor, once, at its first use.
 - **The builders' calls, 2026-11-24 to 2026-12-19**, each marked in its file. In
   `notes/pencil-read/realizations.md`: items 11, 26, 34, 32 (d), not passed by the PI, and 35 (a)
-  and (b). In `reduction.md`: items 11, 28 (one a correction) and 32 (b). Item 16: the loop lemma
+  to (c). In `reduction.md`: items 11, 28 (one a correction) and 32 (b). Item 16: the loop lemma
   takes any set `L` of loops. Item 5: nondegeneracy in both forms in the realizations chapter.
   Item 22: `92d66d32`'s message has its `\uses`. Item 29: the sum is over the labels `f` takes on
   `V(G)`; the measure is `notes/pencil-read/item29-measure.py`. Item 34: `lem:pencil-d-chain-count`
   takes `\uses{def:D-deficiency}`. 35 (b): the clauses at `d = 3` of two lemmas are a node of (4).
+  35 (c): the definitions are adjectives on a realization; `sec:pencil-nondegenerate` labels (3).

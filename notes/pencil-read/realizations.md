@@ -1026,3 +1026,91 @@ another pinned node 109 and 109, pins that nothing reaches 220 and 220.
   PI's question of 35 (a)). "Passes through" and "lies in the panel" stand in that note and in the
   cycle's proof.
 - *(e)*: `lem:pencil-closed-nbhd-det`, and `rem:pencil-d-strongest`, which ends (1).
+
+## The rebuild, (c): the three kinds of realization in dimension `d` (item 35 (c), 2026-12-19)
+
+Subsection (3), "The deficiency rank, distinct panels and nondegeneracy", is written anew and
+follows "The hinge of an edge". It takes the label `sec:pencil-nondegenerate`, whose old subsection
+it replaces for dimension `d` (the two citations of `pencil-d.tex` are of the definition in
+dimension `d`). It is 164 lines and 1,182 words, where its nodes had 133 lines and 905 words in two
+subsections; the text that explains each definition is new or moved up. The chapter is 1,258
+lines, as the old subsections keep the nodes of (4) until (d). No Lean file changes.
+
+**The main line**, in its order: the deficiency rank bounds the rank of a pencil realization, and a
+realization is at the deficiency rank when it has that rank; a realization has linearly
+independent normals at adjacent bodies, that is, distinct panels, and then `b` and `Π` determine
+it; no multigraph with a loop has one, and two bodies joined by two edges have none at the
+deficiency rank, which is why claim (b) is about simple graphs; the three conditions of
+nondegeneracy in dimension `d`, read in the polar form; `|N_{≥3}[v]| ≤ 3`; the conditions are
+open. Off it: one formalization note, and one remark, on the bound `4 - |T|`.
+
+**The clause at `d = 3` of `def:pencil-d-rank-hypothesis`, decided first: the pin stays, and the
+clause goes to the note.** The predicate by points, `HasPencilRealization`, is the Lean's second
+predicate for one object, which rule (2) of *The main line* puts in a formalization note. So the
+statement is in dimension `d` alone, and `fmlnote:pencil-claims` says that the formalization states
+the definition a second time for a realization `(C, n, p)`, with the lemma that the two agree.
+Moving the pin to a node of (4), as (b) moved its three, would leave without a Lean basis the edges
+of the nodes of the old chapters that use this definition for the predicate by points. So one
+`\uses` of (3) points forward, to `def:pencil-panel-realization`.
+
+**Where the nodes and the pins went.** Each definition is an adjective on a realization
+`(C, b, Π)`, where it was a statement about `G`; the pins are as they were, and
+`fmlnote:pencil-claims` says that in the formalization the three are statements about `G` (that it
+has a realization at the deficiency rank, one that also has independent normals, one that is also
+nondegenerate).
+
+- **`def:pencil-d-rank-hypothesis`**: "at the deficiency rank" if
+  `rank R(G, C) = D(|V(G)| - 1) - def_d(G)`. Two pins. Against the Lean
+  (`HasGradedPencilRealization`): some framework, normals and subspaces form a pencil realization
+  whose rows span a space of that dimension, with the dimension of the deficiency an argument of
+  its own, which the note has.
+- **`fmlnote:pencil-claims`**, 18 lines for 21: the three statements about `G`; the argument `d'`,
+  with the theorems at `d' = d` and the embedding as the reason; the second statement at `d = 3`.
+  Cut: the list of the four definitions that have the argument, and that the comparisons at `d = 3`
+  are formalized for every `d'`.
+- **`def:pencil-d-distinct-realization`**: "linearly independent normals at adjacent bodies". One
+  pin, which also requires the deficiency rank (the note).
+- **`def:pencil-d-nondegenerate`**: conditions (i) to (iii) as they were, for `(C, b, Π)`. Three
+  pins; the note that listed them is a source comment. Its last sentence, on a multigraph that has
+  one at the deficiency rank, is cut, as "at the deficiency rank" is now defined for a
+  realization.
+
+**What the old subsections keep, for (d).** "The two forms of claim (b)", with a four-sentence
+opener: `def:pencil-distinct-realization`, two paragraphs and `lem:pencil-d-rank-agrees-three`.
+"Nondegenerate realizations in dimension three": `def:pencil-nondegenerate`,
+`lem:pencil-feasible-hub-conditions`, the paragraph on how the conditions in dimension `d` were
+chosen, `lem:pencil-d-nondegenerate-three` and the table. Neither has a label. Six sentences of
+them are reworded to cite (3) (the two openers, the paragraph "Neither of the two conditions", the
+paragraph on how the conditions were chosen, and two sentences of the opener of the text on the
+polarity).
+
+`scripts/blueprint-deps.py`, against the parent: every count as it was (nodes 759, pins 1224,
+missing edges 26, `\uses` with no Lean basis 176, reached only through another pinned node 109,
+pins that nothing reaches 220).
+
+**The builder's calls, for the PI's read.**
+
+1. *The definitions are adjectives on a realization*, as the cold reader proposed (part 5) and as
+   the reduction chapter's opening has them, so that "a pencil realization at the deficiency rank
+   with linearly independent normals at adjacent bodies" is read from two definitions.
+2. *The pin by points stays at `def:pencil-d-rank-hypothesis`*, with the clause in the note; (b)
+   moved its clauses to a node of (4).
+3. *`sec:pencil-nondegenerate` is the label of (3).*
+4. *"Nondegenerate in dimension `d`" is kept.* The reader's two names for the two nondegeneracies
+   are open with the PI; a paragraph at `d = 3` says why the words "in dimension `d`" are there.
+5. *Why claim (b) is about simple graphs* (two bodies joined by two edges) follows the second
+   definition, in dimension `d`, moved up from the paragraph "Neither of the two conditions".
+6. *The bound `4 - |T|`* is a remark at the end of (3); the overview tells the same.
+7. *Conditions (ii) and (iii) are read in the polar form* (two of the planes meet in at most a
+   line, three in at most a point, four in no point; three points not on a line), new sentences.
+8. *`(b, Π)` for a nondegenerate realization* is kept, "as the later chapters do".
+
+**For the later commits.**
+
+- *(d)*: the two old subsections above; `lem:pencil-d-rank-agrees-three` and the definitions by
+  points still say "given by its normals and points", and three statements name
+  `def:pencil-d-rank-hypothesis` for a realization by points; the table of the four comparisons.
+  Four module docstrings name a subsection for nodes that have moved (`Pencil/Statement.lean`,
+  `Pencil/Motive.lean`, `Grade/Nondegenerate.lean`, `Grade/TwoPencil.lean`); they are set right in
+  one commit when (d) and (e) have placed the nodes.
+- *(e)*: the remark on the bound `4 - |T|`, with `rem:pencil-d-strongest`.
