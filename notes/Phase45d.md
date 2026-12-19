@@ -12,9 +12,9 @@ realizations chapter's opening is rewritten the same way (32 (d), 2026-12-18); t
 line 220, did not pass it (32 (e)), and approved a rebuild of the chapter on another outline, with
 rules on trial (item 35). Its opening and first subsection are rebuilt, and the PI passed them
 (35 (a)); the other four are rebuilt (35 (b) to (e), 2026-12-19), and the chapter is 1,121 lines
-for 1,404. **Next: one commit of docstrings for the nodes that moved; then the PI's read of the
-four subsections. Also open: the rest of the reduction chapter.** Plan and the PI's words:
-`notes/Phase45-design.md` §1, §9.
+for 1,404, with the docstrings of the nodes that moved set right. **Next: the PI's read of the
+four subsections, a stop. Also open: the rest of the reduction chapter.** Plan and the PI's
+words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
@@ -252,8 +252,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
   the pin by points of `def:pencil-d-rank-hypothesis` stays, its clause in the note (*The rebuild,
   (c)*). **(d) Subsection (4): landed 2026-12-19**, text only; the table of the four comparisons
   is cut, a builder's call for the PI (*The rebuild, (d)*). **(e) Subsection (5): landed
-  2026-12-19**, text only; the two remarks stay in (1) and (3) (*The rebuild, (e)*). Next one
-  commit of docstrings, then a stop: the PI reads (b) to (e).
+  2026-12-19**, text only; the two remarks stay in (1) and (3) (*The rebuild, (e)*). The
+  docstrings of four Lean files follow the nodes that moved (landed 2026-12-19). **Now a stop:
+  the PI reads (b) to (e).**
 - [ ] **6. Lifting pictures** (`pencil-lifting.tex`; section 4 and section 8's embedding), in
   several commits (*Architectural choices*). With
   it the four pairs of MERGE's list (a), and the mark on `lem:pencil-d-lift-realization` if that
@@ -379,14 +380,13 @@ scheduled:
 
 ## Hand-off / next phase
 
-**35 (e) is landed (2026-12-19), and the next concrete commit is the docstrings**: four module
-docstrings name a subsection for nodes that have moved (`Pencil/Statement.lean`,
-`Pencil/Motive.lean`, `Grade/Nondegenerate.lean`, `Grade/TwoPencil.lean`), and the lead of
-`HasNondegPencilRealization` names a sentence that is cut (`realizations.md`, *The rebuild, (e)*).
-A Lean commit, docstrings only. **Then a stop: the PI reads the chapter from "The hinge of an
+**The rebuild of the realizations chapter is landed, (a) to (e) and the docstrings (2026-12-19),
+and the next step is the PI's.** **A stop: the PI reads the chapter from "The hinge of an
 edge"**, lines 146 to 1,121, with the twenty-nine builder's calls of (b) to (e) (*The rebuild,
 (b)* to *(e)*): the table cut, the two remarks left in (1) and (3), the clauses at `d = 3` as a
-new lemma, and "nondegenerate in dimension `d`" kept among them. Also open with the PI: the rest
+new lemma, and "nondegenerate in dimension `d`" kept among them. **The next concrete commit,
+after the read, is what the PI's answers change in the chapter**; if the read passes it, item 30
+goes on to the rest of the reduction chapter. Also open with the PI: the rest
 of the reduction chapter, lines 44 to the end, and item 20's 105 places
 (`notes/pencil-read/item20-objects.md`). Then the rest of the read (item 30), then item 6, in
 several commits. The audit of item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.

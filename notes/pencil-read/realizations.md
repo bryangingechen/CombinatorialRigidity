@@ -1245,3 +1245,12 @@ is on statics, said once now).
 `Grade/Nondegenerate.lean` and `Grade/TwoPencil.lean` name a subsection for nodes that have moved,
 and the lead of `HasNondegPencilRealization` names "its last sentence" of a definition that has
 lost it.
+
+**The docstrings, landed 2026-12-19** (a Lean commit, docstrings only; `lint.sh` check 9 at 0 before
+and after). The module docstrings of `Pencil/Statement.lean`, `Pencil/Motive.lean`,
+`Grade/Nondegenerate.lean` and `Grade/Realization.lean` name the subsection or the node where each
+of their statements now is. `Grade/TwoPencil.lean`, named above, needed no change: both of its
+lemmas are in `sec:pencil-extension`, and (b) had set its clause right. Two leads are corrected:
+`HasNondegPencilRealization` named "its last sentence" of `def:pencil-nondegenerate`, which (d) cut,
+and `HasDistinctPencilRealization` named two reasons that "the chapter gives after
+`def:pencil-distinct-realization`", of which the chapter now gives one, in (3).

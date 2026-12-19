@@ -14,9 +14,11 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Statement
 /-!
 # Nondegenerate pencil realizations and the conditioned pair
 
-The definitions of `sec:pencil-nondegenerate`, and the facts about them that the induction of the
-conditioned pair uses. A pencil hub is a body of degree at least three, and a pencil realization is
-nondegenerate when the points at the two ends of every link are independent, the normals of the hubs
+The closed neighbourhoods (`def:pencil-closed-nbhd`, in `sec:pencil-extension`) and the definition
+of a nondegenerate pencil realization by points (`def:pencil-nondegenerate`, in
+`sec:pencil-duality`), and the facts about them that the induction of the conditioned pair uses. A
+pencil hub is a body of degree at least three, and a pencil realization is nondegenerate when
+the points at the two ends of every link are independent, the normals of the hubs
 among each body and its neighbours are independent, and, at each body that is not a hub, the points
 of the body and its neighbours are independent (`def:pencil-nondegenerate`). The conditioned pair
 asks of a multigraph a pencil realization at the deficiency rank, an adjacent-distinct one when it
@@ -164,8 +166,8 @@ def PencilNondegFeasible (K : Type*) [Field K] (G : Graph α β) : Prop :=
   ∃ (F : BodyHingeFramework K 2 α β) (normal point : α → Fin 4 → K),
     IsNondegPencilRealization G F normal point
 
-/-- **A generic pencil realization** (`def:pencil-nondegenerate`, its last sentence): a
-nondegenerate pencil
+/-- **A generic pencil realization** (`def:pencil-nondegenerate`, at the deficiency rank of
+`def:pencil-d-rank-hypothesis`): a nondegenerate pencil
 realization (`IsNondegPencilRealization`) of `G` whose rigidity rows span a space of dimension
 `screwDim 2 * (|V(G)| - 1) - G.deficiency n`, in `ℤ`, as in `HasPencilRealization`; the pencil form
 of `HasGenericFullRankRealization`. Generic names the property, not an algebraic independence of the

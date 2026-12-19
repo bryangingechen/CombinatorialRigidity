@@ -15,8 +15,11 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 /-!
 # Pencil realizations in every dimension
 
-The realization chain of `sec:pencil-d-realization`
-(`blueprint/src/chapter/pencil-realizations.tex`). Its leaf is `ExtensorThroughSubspace`, the form
+The realization chain of `sec:pencil-realization`
+(`blueprint/src/chapter/pencil-realizations.tex`), in dimension `d`: the definition
+(`sec:pencil-d-realization`), the incidence at adjacent bodies and the realizations with
+independent adjacent normals (`sec:pencil-extension`), and those at the deficiency rank
+(`sec:pencil-nondegenerate`). Its leaf is `ExtensorThroughSubspace`, the form
 in which `def:pencil-d-realization` states that a hinge contains a subspace (the definition's
 formalization note): a screw element passes through a subspace `A` of `K^(k+2)` when it is the
 extensor of `k` vectors whose span contains `A`. This is `ExtensorThroughPoint`
@@ -54,7 +57,7 @@ definition is hinge-coplanarity.
   and `exists_eq_panelSupportExtensor_of_ne_zero`: the panels and the orthogonals of a hinge of two
   panels, and every nonzero extensor is one (steps of `lem:pencil-d-embed-realization`).
 * `HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd`: the subspace of a body contains
-  the normals of its closed neighbourhood, so adjacent bodies are mutually incident
+  the normals of its closed neighbourhood, the incidence at adjacent bodies
   (`lem:pencil-d-mutual-incidence`).
 * `PanelHingeFramework.hasPencilPlaneRealization_toPatchedBodyHinge`,
   `PanelHingeFramework.span_rigidityRows_toPatchedBodyHinge` and

@@ -12,23 +12,24 @@ public import CombinatorialRigidity.Molecular.Molecule.Duality
 /-!
 # Pencil realizations
 
-The definitions of `sec:pencil-realization` in the form with points, the results of its
-subsections on the polarity and cycles, and a step of the one on the hinge in two pencils. A pencil
+The definitions of `sec:pencil-realization` in the form with points, which its subsection on
+dimension three states (`sec:pencil-duality`), with the polarity of that subsection, a step of its
+lemma on mutually incident bodies, and the cycles of the chapter's last subsection. A pencil
 realization is a hinge-coplanar panel realization with a point in the panel
 of each body, through which every hinge at the body passes, so that the hinges at a body form a
 pencil of lines through a point in a plane.
 
 The file defines a screw element through a point, the form in which the definition of a pencil
 realization with points states that a hinge contains the point of a body
-(`def:pencil-panel-realization`, in `sec:pencil-duality`), those realizations, those at the
-deficiency rank and those whose adjacent points are distinct (the subsection of
-`sec:pencil-realization` on the deficiency rank). It proves that the polarity
+(`def:pencil-panel-realization`), those realizations, those at the deficiency rank (the second
+pin of `def:pencil-d-rank-hypothesis`, in `sec:pencil-nondegenerate`) and those whose adjacent
+points are distinct (`def:pencil-distinct-realization`). It proves that the polarity
 `screwComplementIso` exchanges lying in a panel with passing through a point, and so takes a pencil
-realization to one with the normals and the points exchanged (`sec:pencil-duality`); that two
+realization to one with the normals and the points exchanged (`lem:pencil-self-dual`); that two
 hinges in one panel pass through a common point of it, so that the cycles on three and four bodies
 have rigid pencil realizations (`sec:pencil-cycle`); and that a nonzero hinge in a panel and
-through a point puts the point in the panel, the converse half of the hinge in two pencils
-(`sec:pencil-extension`), whose other half is derived in `Grade/TwoPencil.lean`.
+through a point puts the point in the panel, the step of `lem:pencil-mutually-incident`, whose
+existence half is derived in `Grade/TwoPencil.lean`.
 
 ## Main definitions
 
@@ -118,13 +119,13 @@ linearly independent, which is the condition of `IsNondegPencilRealization` (`Mo
 and no other. So a generic pencil realization (`HasNondegPencilRealization`) is adjacent-distinct,
 and an adjacent-distinct one is at the deficiency rank.
 
-The condition is not one of `HasPencilPanelRealization`, for the two reasons the chapter gives after
-`def:pencil-distinct-realization`. The polarity exchanges the normals and the points
-(`lem:pencil-self-dual`). And two bodies joined by two edges have no pencil realization at the
-deficiency rank with independent points: both hinges are then the line through the two points, and
-the rows span at most `screwDim 2 - 1` dimensions (the base case, `lem:pencil-d-base-case`, puts
-both bodies at one point). `PencilClaims` (`Motive.lean`) asks for an adjacent-distinct realization
-only of a simple multigraph. -/
+The condition is not one of `HasPencilPanelRealization`, for two reasons. The polarity exchanges
+the normals and the points (`lem:pencil-self-dual`). And two bodies joined by two edges have no
+pencil realization at the deficiency rank with independent points: both hinges are then the line
+through the two points, and the rows span at most `screwDim 2 - 1` dimensions (the base case,
+`lem:pencil-d-base-case`, puts both bodies at one point; the chapter says this for independent
+normals, after `def:pencil-d-distinct-realization`). `PencilClaims` (`Motive.lean`) asks for an
+adjacent-distinct realization only of a simple multigraph. -/
 def HasDistinctPencilRealization (K : Type*) [Field K] (n : ℕ) (G : Graph α β) : Prop :=
   ∃ (F : BodyHingeFramework K 2 α β) (normal point : α → Fin 4 → K),
     HasPencilPanelRealization G F normal point ∧
