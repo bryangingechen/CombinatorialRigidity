@@ -54,8 +54,8 @@ through a point puts the point in the panel, the converse half of the hinge in t
 * `exists_pencilPanelRealization_cycle`: the cycles on three and four bodies have pencil
   realizations rigid on their bodies (`lem:cycle-pencil-realization`).
 * `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`: a nonzero hinge in the panel with
-  normal `n` and through `q` has `q ⬝ᵥ n = 0` (the necessity in the clause at `d = 3` of
-  `lem:pencil-d-two-pencil-hinges`).
+  normal `n` and through `q` has `q ⬝ᵥ n = 0` (the step of part (1) of
+  `lem:pencil-mutually-incident`, and the necessity in its part (2)).
 -/
 
 @[expose] public section
@@ -481,9 +481,8 @@ theorem exists_pencilPanelRealization_cycle
 /-! ## A nonzero hinge in a panel and through a point -/
 
 /-- **A nonzero hinge in a panel and through a point puts the point in the panel**
-(the step at `d = 3` of the formal proof of `lem:pencil-d-mutual-incidence`, where the flat of a
-body is the span of its point; also the necessity in the clause at `d = 3` of
-`lem:pencil-d-two-pencil-hinges`): if a nonzero `C : ScrewSpace K 2` lies in
+(the step of part (1) of `lem:pencil-mutually-incident`, and the necessity in its part (2)): if a
+nonzero `C : ScrewSpace K 2` lies in
 the panel with normal `n` (`ExtensorInPanel`) and passes through `q` (`ExtensorThroughPoint`), then
 `q ⬝ᵥ n = 0`. The two predicates give families `p'`, with each `p' i ⬝ᵥ n = 0`, and `p''`, with `q`
 in its span, whose extensors are both `C`. As `C ≠ 0` they span the same subspace

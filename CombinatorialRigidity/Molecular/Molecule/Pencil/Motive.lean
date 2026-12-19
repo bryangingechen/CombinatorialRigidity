@@ -50,7 +50,7 @@ far end of the crossing edge, and a side that no edge leaves.
   three members in its closed neighbourhood (`def:pencil-lifted-hypotheses`).
 * `dotProduct_point_eq_zero_of_mem_closedNbhd` and `dotProduct_point_eq_zero_of_isLink`: the point
   of a body is orthogonal to the normals of its closed neighbourhood, so the two ends of a link are
-  mutually incident (`lem:pencil-d-mutual-incidence`, its clause at `d = 3`).
+  mutually incident (`lem:pencil-mutually-incident`, part (1)).
 * `PencilNondegFeasible.hub_conditions`: a feasible graph has at most three members in each closed
   hub-neighbourhood, and no triangle with two pencil hubs (`lem:pencil-feasible-hub-conditions`).
 * `not_isNondegPencilRealization_of_two_hubs_three_common`: two hubs with three common neighbours
@@ -299,18 +299,17 @@ theorem PencilNondegFeasible.mono {G H : Graph α β} [G.LocallyFinite]
 The point of a body is orthogonal to the normal of every member of its closed neighbourhood, by the
 incidences of a pencil realization
 (`dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`), and the two ends of a link are
-mutually incident (`lem:pencil-d-mutual-incidence`, its clause at `d = 3`). So the normals of a
+mutually incident (`lem:pencil-mutually-incident`, part (1)). So the normals of a
 closed hub-neighbourhood lie in a space of dimension `3`, and a nondegenerate realization has at
 most three members in each, as the chapter notes after `def:pencil-nondegenerate`. A body that is
 not a hub has at most three members in its closed neighbourhood. -/
 
 /-- **The point of a body is orthogonal to the normals of its closed neighbourhood**
-(`lem:pencil-d-mutual-incidence`, its clause at `d = 3` over the closed neighbourhood, as its proof
-states it): at a pencil realization (`HasPencilPanelRealization`), for `v ∈ V(G)` and
-`w ∈ G.closedNbhd v`, `point v ⬝ᵥ normal w = 0`. At `w = v` it is the incidence of the point of `v`
-in its panel. For a link `e` from `v` to `w`, the nonzero hinge of `e` lies in the panel of `w` and
-passes through the point of `v` (`dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`).
--/
+(`lem:pencil-mutually-incident`, part (1)): at a pencil realization
+(`HasPencilPanelRealization`), for `v ∈ V(G)` and `w ∈ G.closedNbhd v`,
+`point v ⬝ᵥ normal w = 0`. At `w = v` it is the incidence of the point of `v` in its panel. For a
+link `e` from `v` to `w`, the nonzero hinge of `e` lies in the panel of `w` and passes through the
+point of `v` (`dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`). -/
 theorem dotProduct_point_eq_zero_of_mem_closedNbhd
     {G : Graph α β} {F : BodyHingeFramework K 2 α β}
     {normal point : α → Fin 4 → K} (h : HasPencilPanelRealization G F normal point)
@@ -323,11 +322,11 @@ theorem dotProduct_point_eq_zero_of_mem_closedNbhd
   · exact dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint (hCne e)
       (hpanel e v w hlink).2 (hthru e v w hlink).1
 
-/-- **The ends of a link are mutually incident** (`lem:pencil-d-mutual-incidence`, its clause at
-`d = 3`): at a pencil realization (`HasPencilPanelRealization`), for a link `e` from `v` to `w`,
+/-- **The ends of a link are mutually incident** (`lem:pencil-mutually-incident`, part (1), at an
+edge): at a pencil realization (`HasPencilPanelRealization`), for a link `e` from `v` to `w`,
 `point v ⬝ᵥ normal w = 0`, the point of `v` lies in the panel of `w`. With the link reversed
-(`Graph.IsLink.symm`) it gives `point w ⬝ᵥ normal v = 0`, so the two together are the clause. It is
-`dotProduct_point_eq_zero_of_mem_closedNbhd` at the neighbour `w` of `v`. -/
+(`Graph.IsLink.symm`) it gives `point w ⬝ᵥ normal v = 0`, and the two together are the part's last
+sentence. It is `dotProduct_point_eq_zero_of_mem_closedNbhd` at the neighbour `w` of `v`. -/
 theorem dotProduct_point_eq_zero_of_isLink
     {G : Graph α β} {F : BodyHingeFramework K 2 α β}
     {normal point : α → Fin 4 → K} (h : HasPencilPanelRealization G F normal point)

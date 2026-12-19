@@ -232,8 +232,9 @@ independent (\cref{lem:pencil-d-two-pencil-extension}).
   body $x$. The two-dimensional subspaces of $\Pi_0$ containing $b_0$
   correspond to the one-dimensional subspaces of the two-dimensional
   space $\Pi_0 / Kb_0$. So there are two distinct ones, $B_1$ and $B_2$.
-  The extensors $C_1 = C_{B_1}$ and $C_2 = C_{B_2}$ lie in the panel of
-  $b_0$, pass through $\Pi_0^{\perp}$, and are linearly independent
+  The flats $B_1^{\perp}$ and $B_2^{\perp}$ lie in the panel
+  $b_0^{\perp}$ and contain $\Pi_0^{\perp}$, and their extensors
+  $C_1 = C_{B_1}$ and $C_2 = C_{B_2}$ are linearly independent
   (\cref{lem:pencil-d-two-pencil-extension}).
   \begin{itemize}
     \item If $m = 0$, then $\operatorname{rank} R(G, C) = 0$. The
@@ -471,12 +472,12 @@ $\pi_v$.
   of $G[V_2]$. If $c = 0$, this is a pencil realization of $G$. If
   $c = 1$, the normals $b_u = b^1_u$ and $b_v = g b^2_v$ are linearly
   independent and span a two-dimensional subspace $B$ of
-  $\Pi_u \cap \Pi_v$. Let $C_e = C_B$
-  (\cref{lem:pencil-d-two-pencil-extension}). It is nonzero, lies in the
-  panels of $b_u$ and $b_v$, and passes through $\Pi_u^{\perp}$ and
-  $\Pi_v^{\perp}$. Every hinge of $G$ now lies in the panels of its two
-  ends and contains the flats of both. So $(C, b, \Pi)$ is a pencil
-  realization of $G$ in dimension $d$.
+  $\Pi_u \cap \Pi_v$. Let $C_e = C_B$, the extensor of the flat
+  $B^{\perp}$, which lies in the panels of $u$ and $v$ and contains the
+  flats $\Pi_u^{\perp}$ and $\Pi_v^{\perp}$
+  (\cref{lem:pencil-d-two-pencil-extension}). Every hinge of $G$ now
+  lies in the panels of its two ends and contains the flats of both. So
+  $(C, b, \Pi)$ is a pencil realization of $G$ in dimension $d$.
 
   \emph{The rank.} Every $C_f$ is nonzero, so
   \[
@@ -569,9 +570,9 @@ independent, so that $u$ and $w$ have the same screw in every motion.
   two-dimensional subspaces of $\Pi'_u$ containing $b'_u$. Let
   $C_e = C_{B_1}$, let $C_{e'} = C_{B_2}$ at every other edge $e'$ of
   $H$, as in base case~(1), and let $C_{e'} = C'_{e'}$ at every edge
-  $e'$ of $G$ not in $H$. The extensors $C_{B_1}$ and $C_{B_2}$ are
-  nonzero, lie in the panel of $b'_u$, pass through $\Pi'^{\perp}_u$,
-  and are linearly independent
+  $e'$ of $G$ not in $H$. The flats $B_1^{\perp}$ and $B_2^{\perp}$ lie
+  in the panel of $b'_u$ and contain $\Pi'^{\perp}_u$, and their
+  extensors $C_{B_1}$ and $C_{B_2}$ are linearly independent
   (\cref{lem:pencil-d-two-pencil-extension}). An edge of $G$ with an end
   at $w$ has that end at $u$ in $G/\{u, w\}$, and $b_w = b_u$ and
   $\Pi_w = \Pi_u$. So every hinge is nonzero, lies in the panels of its
@@ -653,8 +654,8 @@ nor the deficiency.
   of $G$, as follows. At a loop of $L$ at a body $v$, let $C_e = C_B$
   (\cref{lem:pencil-d-two-pencil-extension}), with $u = v$ and a
   two-dimensional subspace $B$ of $\Pi_v$ containing $b_v$, which
-  exists as $\Pi_v$ has dimension three. It is nonzero, lies in the
-  panel of $v$ and passes through $\Pi_v^{\perp}$. The hinge constraint
+  exists as $\Pi_v$ has dimension three. The flat $B^{\perp}$ lies in
+  the panel of $v$ and contains $\Pi_v^{\perp}$. The hinge constraint
   of a loop at $v$ is that $S(v) - S(v) = 0$ is a multiple of $C_B$
   (\cref{def:hinge-constraint}), which holds for every screw assignment
   $S$. So the rows of a loop in $R(G, C)$ are zero

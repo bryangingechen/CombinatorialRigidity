@@ -626,7 +626,7 @@ they meet.
 through $p_u$ and $p_v$ that lies in $\pi_u$ and in $\pi_v$. Such a line
 need not exist.
 
-\begin{restatedlemma}[A hinge between mutually incident bodies; \Cref{lem:pencil-d-two-pencil-hinges}]
+\begin{restatedlemma}[A hinge between mutually incident bodies; \Cref{lem:pencil-mutually-incident}]
   \label{rlem:pencil-theorem-cross-incidences}
   Let two bodies $u$ and $v$ have points $p_u$ and $p_v$ and panels
   $\pi_u$ and $\pi_v$, with $p_u \in \pi_u$ and $p_v \in \pi_v$. There
@@ -645,7 +645,7 @@ need not exist.
 \end{proof}
 
 So in a pencil realization adjacent bodies are mutually incident
-(\cref{lem:pencil-d-mutual-incidence}): the point of each body lies in
+(\cref{lem:pencil-mutually-incident}): the point of each body lies in
 the panel of each of its neighbours. When
 the panels of an edge are distinct, both points lie on the line where
 the panels meet, which is the hinge (\cref{fig:pencil-cross-incidences}).
@@ -905,7 +905,7 @@ that could be one of a lifted picture to one.
 \begin{proof}
   \leanok
   \uses{lem:decomposable-extensor-span-unique, def:rigidity-matrix,
-        lem:pencil-d-mutual-incidence,
+        lem:pencil-mutually-incident,
         lem:simultaneous-affine-position,
         lem:pencil-condition-linear,
         lem:pencil-config-distinct-realization, def:induced-screw-map,
@@ -919,7 +919,7 @@ that could be one of a lifted picture to one.
   framework with the hinges $p_u \wedge p_v$, and the same holds of every
   framework on $G$ whose hinges pass through independent points at the
   ends of each edge. The panel $\pi_v$ contains the points of the closed
-  neighbourhood of $v$ (\cref{lem:pencil-d-mutual-incidence}).
+  neighbourhood of $v$ (\cref{lem:pencil-mutually-incident}).
 
   As $K$ is infinite and $G$ is finite, some point $o$ lies in none of
   the panels. No point $p_v$ is $o$, as $p_v$ lies in $\pi_v$. So the
@@ -3832,12 +3832,10 @@ in every dimension.
       \tabularnewline
   \raggedright The examples (\cref{sec:pencil-theorem-examples})
     & \raggedright \cref{sec:pencil-cycle};
-      \cref{lem:pencil-d-mutual-incidence} and
-      \cref{sec:pencil-extension} at $d = 3$; $K_{2,3}$ in
+      \cref{lem:pencil-mutually-incident}; $K_{2,3}$ in
       \cref{sec:main-component-statements}
-    & \raggedright mutually incident bodies,
-      \cref{lem:pencil-d-mutual-incidence} and
-      \cref{sec:pencil-extension} \tabularnewline
+    & \raggedright the hinge of an edge and the incidence at adjacent
+      bodies, \cref{sec:pencil-extension} \tabularnewline
   \raggedright Lifted pictures, the lifting space, one lifted picture
     suffices (\cref{sec:pencil-theorem-lifting})
     & \raggedright \cref{sec:main-component-carrier}

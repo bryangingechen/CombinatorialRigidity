@@ -901,3 +901,128 @@ node 109 and 109, pins that nothing reaches 221 to 220 (the one on dimension two
 - *Item 6*: the definition is stated from `d = 3`, and `lem:pencil-d-embed-realization` takes
   `2 ≤ d'`. The sentence on dimension two goes to that lemma, with
   `exists_hasPencilPlaneRealization_one_iff` if the node has room for a pin.
+
+## The rebuild, (b): the hinge of an edge (item 35 (b), 2026-12-19)
+
+Subsection (2) is written anew, by `blueprint/AUTHORING.md` principle F, *The main line*, on the
+first subsection as the pattern. `sec:pencil-extension` keeps its label, is titled "The hinge of an
+edge" and follows "The definition". It is 260 lines and 1,801 words, and a new lemma of "Dimension
+three" has 56 lines and 382 words more, where the old text had 344 lines and 2,635 words in three
+places (mutual incidence in the first subsection, the lemma on independent normals in the
+subsection on claim (b), and the old `sec:pencil-extension`). The chapter is 1,239 lines for 1,269.
+The account is of nodes, pins and statements.
+
+**The main line**, in its order: the hinges that an edge `uv` can have are the flats `A` with
+`Π_u^⊥ + Π_v^⊥ ⊆ A ⊆ b_u^⊥ ∩ b_v^⊥`, the polars of the lines through `b_u` and `b_v` in
+`Π_u ∩ Π_v`; different lines have linearly independent extensors, which the reduction uses; there
+is such a hinge exactly when `b_u, b_v ∈ Π_u ∩ Π_v` and `dim(Π_u ∩ Π_v) ≥ 2`, with where each case
+of the reduction has this; so `b_w ∈ Π_v` for every `w ∈ N[v]` in a pencil realization; and where
+the normals are independent at adjacent bodies the hinge is `b_u^⊥ ∩ b_v^⊥`, so that `b` and `Π`
+determine the realization, the panel-hinge framework. Off it: two formalization notes, both moved
+with their nodes.
+
+**The clauses at `d = 3`, decided first: one new node of subsection (4).**
+`lem:pencil-mutually-incident`, "Mutually incident bodies", follows `lem:pencil-d-agrees-three`. It
+states for a pencil realization `(C, n, p)` that `p_v · n_w = 0` for every `w ∈ N[v]`, and for two
+bodies that a line `A` with `p_u, p_v ∈ A ⊆ n_u^⊥ ∩ n_v^⊥` exists exactly when they are mutually
+incident. It has the three pins of the two clauses (`dotProduct_point_eq_zero_of_mem_closedNbhd`,
+`dotProduct_point_eq_zero_of_isLink`, `exists_extensor_two_pencils_iff`). The reasons: the pins are
+on the definition by points, which is in (4), so the two lemmas of (2) no longer have a `\uses`
+that points forward; the statements of (2) are in dimension `d` alone, with a sentence at `d = 3`
+after two of them (the PI's point of 32 (e), that the sentences at `d = 3` interrupt); and the
+overview's restated lemma, `rlem:pencil-theorem-cross-incidences`, now names a node that states it.
+Its proof is direct for part (1) and for the incidences of part (2), as the Lean's is, and uses
+`lem:pencil-d-two-pencil-hinges` with `Π = p^⊥` for the line. So the old note of
+`lem:pencil-d-two-pencil-hinges`, on what the formalization derives and what it proves directly, is
+gone with the departure it described.
+
+**Where the nodes and the pins went.**
+
+- **`lem:pencil-d-two-pencil-extension`**, "A hinge in two pencils": `C_B` is the extensor of the
+  flat `B^⊥`; part (1) is `Π_u^⊥ + Π_v^⊥ ⊆ B^⊥ ⊆ b_u^⊥ ∩ b_v^⊥` for `b_u, b_v ∈ B ⊆ Π_u ∩ Π_v`;
+  part (2) as it was. Three pins as before. Against the Lean (`perpExtensor_two_pencils`): `C_B`
+  is nonzero, the extensor of vectors orthogonal to both normals, and of vectors whose span
+  contains each `Π^⊥`; as the vectors of `C_B` span `B^⊥`, these are the inclusions, by the note
+  after `def:pencil-d-realization`. The sentence that listed its pins is a source comment.
+- **`lem:pencil-d-two-pencil-hinges`**, "Every hinge in two pencils": every flat `A` with the
+  inclusions is `B^⊥` for such a `B`, with extensor a nonzero multiple of `C_B`; and the criterion
+  for one to exist. Two pins (`exists_eq_smul_perpExtensor`,
+  `exists_extensor_two_pencils_iff_grade`), the third moved with its clause. Its `\uses` loses
+  `def:pencil-panel-realization`.
+- **`def:pencil-closed-nbhd`**, with its note: moved from (1), as it was.
+- **`lem:pencil-d-mutual-incidence`**, titled "The incidence at adjacent bodies": `b_w ∈ Π_v` for
+  every `w ∈ N[v]`, one pin (`normal_mem_plane_of_mem_closedNbhd`). Its proof's `\uses` loses
+  `lem:pencil-d-agrees-three`, an edge with no Lean basis.
+- **`lem:pencil-d-point-configuration`**: moved from the subsection on claim (b). Stated with the
+  triple: in part (1) `C` is the panel-hinge framework, with `A_e = b_u^⊥ ∩ b_v^⊥` and
+  `C_e = C(b_u, b_v)`; in part (2) every pencil realization `(C, b, Π)` has that hinge, and `C_e` a
+  nonzero multiple of `C(b_u, b_v)`. The parts keep their order, as proofs of `pencil-d.tex` cite
+  part (1). Three pins as before. Its note says "an element of the screw space" where it said
+  "a hinge", cites the definition's note for the labels that are not edges, and no longer lists
+  the pins.
+
+**Citations of the two lemmas at `d = 3`, now of the new node.** In this chapter: the paragraph on
+Whiteley's sheetworks, the lead-in and the proof of `lem:pencil-closed-nbhd-det`, the paragraph
+before `lem:pencil-feasible-hub-conditions` and its proof. In `pencil-theorem.tex`: the title of
+`rlem:pencil-theorem-cross-incidences`, the sentence after its proof, the proof of
+`lem:pencil-lifted-lose-nothing`, where the panel contains the points of a closed neighbourhood,
+and one cell of "Where the details are"; the next cell names
+`sec:pencil-extension` for both statements in dimension `d`. In `main-component.tex`: one `\uses`. In `pencil-d.tex`: the proof of `lem:pencil-d-steer`, at a
+realization in dimension three, whose formal proof reaches the incidence by points. The citations
+in dimension `d` stand: two proofs of `pencil-d.tex`, and two places of the overview's section on
+every dimension.
+
+**`pencil-reduction.tex`, four proofs**, which cite `lem:pencil-d-two-pencil-extension` (base case
+(1), the cut, parallel edges, the loops): each says that the flat `B^⊥` lies in the panels and
+contains the flats, and that the extensors `C_B` are linearly independent, where it said that the
+extensors "lie in the panel" and "pass through" a flat. The PI has not read them.
+
+**Cut**, by rule (1): the subsection's roadmap of its two lemmas and of the lemma on the
+determinant; the paragraph at `d = 3` after the first lemma; the second description of the hinges
+before the lemmas; that the lifted point of a body is its point in the overview and its normal
+here, with the polar frameworks at `d = 3` (the reduction chapter says it at base case (2)); that
+only the subspaces restrict the hinge of an edge with dependent normals, in one clause now.
+
+**Lean, docstrings only** (`lint.sh` check 9, 0 before and after): the nine mentions of the two
+clauses, in `Pencil/Motive.lean`, `Pencil/Statement.lean` and `Grade/TwoPencil.lean`, name
+`lem:pencil-mutually-incident` and its part. `scripts/blueprint-deps.py`, against the parent: nodes
+758 to 759, pins 1224 and 1224, missing edges 26 and 26, `\uses` with no Lean basis 177 to 176
+(the edge from `lem:pencil-d-mutual-incidence` to `lem:pencil-d-agrees-three`), reached only through
+another pinned node 109 and 109, pins that nothing reaches 220 and 220.
+
+**The builder's calls, for the PI's read.**
+
+1. *The clauses at `d = 3` are a node of (4), with a new label*, where the hand-off left two ways
+   (the clauses and their pins to (4), or the edges kept). No label is renamed.
+2. *Two lemmas on the hinge of an edge, not one proposition.* In the text's objects the first part
+   of each is one line, and the two are converses. One node would have five pins, where principle D
+   allows three, and the PI approved the split (item 34).
+3. *The titles.* "The incidence at adjacent bodies" in dimension `d`, where the statement is
+   `b_w ∈ Π_v`; "Mutually incident bodies" at `d = 3`, the overview's term. The sentence at `d = 3`
+   after the first has the term in italics, with what it means.
+4. *The proof at `d = 3` is the Lean's*: direct for the incidences, by the lemma in dimension `d`
+   for the line. The text of (a) derived the incidence from the statement in dimension `d`; the
+   direct proof is two lines, and no note is then needed.
+5. *The parts of `lem:pencil-d-point-configuration` keep their order*, the realization first and
+   then that every realization has these hinges, although the text before the lemma has the hinge
+   first.
+6. *The panel-support extensor and the panel-hinge framework are introduced before that lemma*,
+   their first use in the new order, and the paragraph on the polarity of extensors, later in the
+   file, recalls `C(y_1, y_2)` where it defined it.
+7. *Where the reduction has the two conditions* is a paragraph after the second lemma, with the
+   remark on `d = 3` and `d ≥ 4` in two sentences, where the old text had 12 lines before the
+   lemmas.
+8. *`lem:pencil-closed-nbhd-det` stands after the cycles*, in their subsection, until (e); its
+   lead-in says "Adjacent bodies are mutually incident" where it said "By the incidence".
+
+**For the later commits.**
+
+- *(c)*: `def:pencil-closed-nbhd` is in (2), and `N_{≥3}[v]` is first used in (3). The clause at
+  `d = 3` of `def:pencil-d-rank-hypothesis` has the pin `HasPencilRealization`, on the definition by
+  points; (c) decides it as (b) decided its two. The subsection on claim (b) still has, after its
+  three definitions, the paragraph "Neither of the two conditions is part of the definition".
+- *(d)*: the lead-in and the paragraph after `lem:pencil-mutually-incident` are (b)'s, written to
+  stand between old text. The polarity lemma and its note say "hinges `C_e`" at three places (the
+  PI's question of 35 (a)). "Passes through" and "lies in the panel" stand in that note and in the
+  cycle's proof.
+- *(e)*: `lem:pencil-closed-nbhd-det`, and `rem:pencil-d-strongest`, which ends (1).

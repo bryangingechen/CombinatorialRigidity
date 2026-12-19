@@ -39,8 +39,8 @@ last, read for points `b` and planes `Π`, is the move of the cut case in dimens
   `lem:pencil-d-two-pencil-extension`.
 * `exists_eq_smul_perpExtensor`, `exists_extensor_two_pencils_iff_grade`: the two statements of
   `lem:pencil-d-two-pencil-hinges`.
-* `exists_extensor_two_pencils_iff`, with its forward half `exists_extensor_two_pencils`: the clause
-  of `lem:pencil-d-two-pencil-hinges` at `d = 3`, for points.
+* `exists_extensor_two_pencils_iff`, with its forward half `exists_extensor_two_pencils`: part (2)
+  of `lem:pencil-mutually-incident`, the statement at `d = 3`, for points.
 * `hasPencilPlaneRealization_mapExtensor_screwEquivOfLinearEquiv`:
   `lem:pencil-d-projective-transport`.
 * `exists_reposition_planes`: `lem:pencil-d-cut-reposition`.
@@ -195,8 +195,8 @@ theorem exists_extensor_two_pencils_iff_grade {k : ℕ} {bu bv : Fin (k + 2) →
       (hBle.trans inf_le_right)
     exact ⟨_, hne, h1, h2, h3, h4⟩
 
-/-- **A hinge in two pencils, at `d = 3`** (the existence half of the clause at `d = 3` of
-`lem:pencil-d-two-pencil-hinges`; the pencil form of `exists_extensor_in_two_panels_grade`): let
+/-- **A hinge in two pencils, at `d = 3`** (the existence half of part (2) of
+`lem:pencil-mutually-incident`; the pencil form of `exists_extensor_in_two_panels_grade`): let
 `n_u, n_v` be normals and `pt_u, pt_v` points with `n_u ≠ 0`, `pt_u ⬝ᵥ n_u = 0` and
 `pt_v ⬝ᵥ n_v = 0`. If `pt_u ⬝ᵥ n_v = 0` and `pt_v ⬝ᵥ n_u = 0`, each point lying in the other panel,
 so that the two bodies are mutually incident, then some nonzero `C : ScrewSpace K 2` lies in both
@@ -228,8 +228,8 @@ theorem exists_extensor_two_pencils {n_u n_v pt_u pt_v : Fin 4 → K}
     (exists_extensor_two_pencils_iff_grade (Pu := dotPerp (K ∙ pt_u))
       (Pv := dotPerp (K ∙ pt_v)) hu_ne).2 ⟨⟨hmem hu_inc, hmem hcv⟩, ⟨hmem hcu, hmem hv_inc⟩, hdim⟩
 
-/-- **The two-pencil extension step and its converse** (`lem:pencil-d-two-pencil-hinges`, its
-clause at `d = 3`, for points): let
+/-- **The two-pencil extension step and its converse** (`lem:pencil-mutually-incident`, part (2),
+the statement of `lem:pencil-d-two-pencil-hinges` at `d = 3`, for points): let
 `n_u ≠ 0`, `pt_u ⬝ᵥ n_u = 0` and `pt_v ⬝ᵥ n_v = 0`. The two bodies are mutually incident, that is,
 `pt_u ⬝ᵥ n_v = 0` and `pt_v ⬝ᵥ n_u = 0`, iff some nonzero `C : ScrewSpace K 2` lies in both panels
 and passes through both points. The forward direction is `exists_extensor_two_pencils`, and the
