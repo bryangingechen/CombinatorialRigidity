@@ -334,7 +334,11 @@ number that a proof splits into cases has its symbol before the split. An
 object that a passage names more than once (a realization, a map, a space
 of motions) gets a symbol where it is introduced, an earlier chapter's
 notation where there is one; a symbol used for two things is renamed, not
-dropped. Titles and openers may keep words.
+dropped. Titles and openers may keep words. A construction or an idea
+that the text repeats in words may get a term, defined where it is first
+used (the PI, 2026-12-19: "the builders may introduce terminology like
+'regular picture' when appropriate, e.g. when the same construction or
+idea is repeated in words a lot").
 
 **C. Proofs.** A proof is a mathematical narrative in KT's vocabulary,
 with `\cref`s as parenthetical anchors, never grammatical subjects; an
@@ -524,8 +528,9 @@ deletion stood here; *The main line* replaces it.)
 after the three rules above: "I suspect the text might be sticking too
 closely to the structure of the Lean; we should give ourselves more freedom
 to rearrange and change the amount of detail we give to different arguments
-/ points"; on trial, "let's try the rules that you suggest"; the PI
-passed the chapter rebuilt by them on 2026-12-19;
+/ points"; tried on that chapter, "let's try the rules that you
+suggest"; the PI passed the chapter rebuilt by them and kept the rules,
+2026-12-19, "Yes, let's proceed.";
 `../notes/pencil-read/item30-the-pi-read.md`). The tests above are of one
 sentence or statement and keep any true fact, so a text revised by them only
 grows. Four rules rank it, and replace a rule above where they differ.

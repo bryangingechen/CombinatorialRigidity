@@ -110,6 +110,36 @@ doc's.)
 - **C10. A credit is never cut without its sentence at the node it credits** (root `CLAUDE.md`,
   *Referencing prior work*). The rule on comparisons stands (*The debts*, the sources).
 
+**After the PI's answers of 2026-12-19** (words: `item30-the-pi-read.md`, *After the read*), given
+while group 1 was being built:
+
+- **C1, the PI's word**: "This is a bit hard to judge without reading the end result. Let's make
+  sure the explanation is clear." The order stands, and the chapter explains it. Group 2: the
+  subsection on the general lifted picture says, where it has stated it, that each of the next
+  three subsections ends with a case of the statement (a lower dimension, the flat lifted picture,
+  equal deficiencies). Group 6 re-reads the opening's paragraph on the order of the subsections
+  for the same.
+- **C4, the PI's word**: "OK", with a reference to where dimension two is told (C11).
+- **C6 is changed by the PI**: "the builders may introduce terminology like 'regular picture' when
+  appropriate, e.g. when the same construction or idea is repeated in words a lot." Group 2 may
+  define the term for a picture at which `dim L(q)` is least over the admissible pictures, and
+  then uses it wherever the old text has "main picture"; the overview takes the term in the same
+  commit where it says the same in words.
+- **C11. Dimension two is told once, at `lem:pencil-d-embed-realization`** (group 3). The fact: at
+  `d' = 2` the flat of a body is empty, `Π_v = K^3`, and a pencil realization is a hinge-coplanar
+  panel realization. The credit goes with it, from the opening of `pencil-d.tex`, which item 9
+  deletes: the body-and-pin frameworks with collinear pins of Jackson and Jordán
+  (`jacksonJordan2008pin`). `exists_hasPencilPlaneRealization_one_iff` is pinned there if the
+  node has room (C8). The paragraph at `d = 2` after `def:pencil-d-configuration` points to it.
+  The pointers at other places are the work log's item 37, the PI's, after this group.
+- **C12. Group 1's first commit is verified**, and its three deviations from the outline are
+  accepted (`sec:main-component-carrier` stays until group 6; the lifting lemma's proof no longer
+  uses the realization lemma; the projection is `φ`). For the second commit: in the proof of
+  `lem:pencil-d-condition-linear` a map "keeps" coordinates, twice, which principle A's dictionary
+  rewords. The two declarations that the commit left with neither a pin nor a caller are not
+  deleted: `dotPerp_range_gradeSigma` formalizes a clause of that lemma's statement in dimension
+  `d`. They are with the PI (the work log, *Blockers*).
+
 ## The outline: seven subsections
 
 For each: the title, the main line (principle F, *The main line*, rule (1)), the nodes with their

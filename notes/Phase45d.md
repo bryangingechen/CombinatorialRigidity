@@ -1,13 +1,13 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1 to 5, 8 and 14 to 36 of 36 closed (the PI reopened 19 as item 22). **The
+(PENCIL-READ). Items 1 to 5, 8 and 14 to 36 of 37 closed (the PI reopened 19 as item 22). **The
 reduction chapter, `pencil-reduction.tex`, is the exemplar** (signed off 2026-12-02,
 *Decisions*): the pattern for the other four chapters is that file and the rebuilt realizations
 chapter, with `blueprint/AUTHORING.md` principles A to F. The realizations chapter landed
 2026-12-03 (item 5); item 21's stop rewrote both (items 22 to 29). **The PI's read of the two
 (item 30) is done (2026-12-08 to 19)**: the openings by a rule on trial (item 32); the
-realizations chapter rebuilt on another outline, with rules on trial, and passed whole (item
+realizations chapter rebuilt on another outline, by rules the PI has kept, and passed whole (item
 35); the reduction chapter read, with one point, that its comments at `d = 3` go in a subsection
 of their own (item 36, landed 2026-12-19). **The three long chapters are released, and the first,
 `pencil-lifting.tex`, is open** (item 6, 2026-12-19): its opening, an outline in six groups
@@ -53,9 +53,9 @@ glossed at its first use, and no longer in "Throughout" (item 32); a fact told o
 does not give the proof; "hinge" for its extensor, said once, in the reduction chapter; "Let `d ≥ 3`"
 in every statement; a title says "in every dimension" only where a separate statement at
 `d = 3` stands beside it; the line of *Objects do not act* as principle A has it; no target
-for a chapter's length; and, tried since 2026-12-18 in item 35's chapter, which the PI passed:
-the main line first, the text's objects a paper's (`A_e`, inclusions, triples), one level of
-roadmap.
+for a chapter's length; kept by the PI on 2026-12-19, after item 35's chapter: the main line
+first, the text's objects a paper's (`A_e`, inclusions, triples), one level of roadmap; and a
+term for a construction or an idea that the text repeats in words (the PI, 2026-12-19).
 
 **The exemplar** has the six rounds of the sign-off in it, each with its rule (*Decisions*,
 item 2; `blueprint/AUTHORING.md` principles A, B, D and F). **One fact that item 28 cut
@@ -230,6 +230,12 @@ One commit each unless the item says otherwise. Sections are named by their labe
   subsection, as we did in the realizations chapter"). Landed 2026-12-19, text only: the ten
   places are "Dimension three", the chapter's last subsection; principle C's *Where a proof
   ends* has the rule (`reduction.md`, *Dimension three, a subsection*).
+- [ ] **37. Pointers to where dimension two is told** (the PI, 2026-12-19: "we should add
+  pointers there in a few other places where a reader might be naturally curious about d=2.
+  (Can be done in a later step, perhaps)"). After item 6's group 3, which tells the case once, at
+  `lem:pencil-d-embed-realization` (`lifting.md`, C11). Text, one commit. Candidates, the
+  coordinator's: the definition of a pencil realization and `rem:pencil-d-strongest`; the
+  theorem in every dimension in the overview's section 8; "Throughout" in the rebuilt openings.
 - [ ] **6. Lifting pictures** (`pencil-lifting.tex`, `sec:pencil-lifting`; section 4 and section
   8's embedding), in several commits (*Architectural choices*). **The opening landed
   2026-12-19**: the chapter's opening and seven first paragraphs, no node moved. Plan and
@@ -298,13 +304,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
   chapter's reads run beside item 5's (the coordinator's scheduling). A carried note or proof
   is read with the rest: the thirteen notes of item 15, item 14's three nodes and its remark,
   and the exemplar's prose of the fifth round and of item 17 among them.
-  *Done for the realizations chapter (2026-12-03)*: the two reads and a Lean audit of its
-  statements against their pins, banked with their merge, `notes/pencil-read/realizations.md`,
-  in which each finding is fixed or recorded; the fixes are in the chapter and, where it tells
-  the same thing, the overview. *Done for the reduction chapter (2026-12-03)*: the two reads,
-  banked with their merge, `notes/pencil-read/reduction.md`; as the chapter is signed off, ten
-  places are fixed and the rest is recorded for item 21. *Open*: the reads of the three long
-  chapters, each at its completion.
+  *Done (2026-12-03)* for the realizations and the reduction chapters, each banked with its
+  merge (`notes/pencil-read/realizations.md`, with a Lean audit, and `reduction.md`). *Open*:
+  the reads of the three long chapters, each at its completion.
 - [ ] **12. The table of labels and names** (decision 7), put to the PI and applied by a
   committed script: the labels 45b's rule left reading badly, the `-d-` infix where the twin is
   gone, the `sec:main-component-*` labels, the file and directory names. With them the two labels
@@ -351,6 +353,10 @@ scheduled:
 - **`S` for motions** (the PI, 2026-12-08, at 6.7): "S standing for motions might be confusing
   someday given that we also care about spaces of stresses in this area, but we can dea with
   that later." Not scheduled; item 13 puts it at the close.
+- **Two declarations with neither a pin nor a caller**, since item 6's group 1 unpinned them
+  (`lifting.md`, *Group 1, first commit*, and C12): `dotPerp_range_gradeSigma`, with the four
+  declarations that only it uses, and `Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar`.
+  Not deleted: the first formalizes a clause of `lem:pencil-d-condition-linear`. For the PI.
 
 ## Hand-off / next phase
 
@@ -364,9 +370,10 @@ notes of the realizations and the reduction chapters cite it); and the two nodes
 `lem:pencil-selector-plane-contains-nbhd` as a sentence of its proof. Its builder reads
 `notes/pencil-read/lifting.md`: subsection 6, *The debts*, and *Group 1, first commit*, *For the
 second commit*. Then groups 2 to 6, and the chapter's two reads (item 11). There is no stop at
-item 6. Also open with the PI: "regular picture" as a term, which the coordinator puts (C6); the
-reduction chapter's new subsection (item 36); item 20's 105 places
-(`notes/pencil-read/item20-objects.md`). The audit of item 26's chapter:
+item 6. A group's builder also reads `lifting.md`, C1 to C12: the last three are the PI's
+answers of 2026-12-19 (a term is allowed, the order is to be explained, dimension two is told at
+group 3). Open with the PI, to read: the reduction chapter's new subsection (item 36); the
+lifting chapter as it lands; item 20's 105 places (`notes/pencil-read/item20-objects.md`). The audit of item 26's chapter:
 `notes/pencil-read/realizations-lean-audit-2.md`.
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, the rebuilt
@@ -461,16 +468,14 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
 - **35 (a) read, and the hinge (the PI, 2026-12-18).** Words: `item30-the-pi-read.md`, *The
   rebuild's first part*. (a) is passed, its eight calls standing. The realizations chapter keeps
   the hinge as the flat `A_e`; the reduction chapter says "hinge" for its extensor, once.
-- **35 (b) to (e) read and passed (the PI, 2026-12-19).** Words: `item30-the-pi-read.md`, *The
-  rebuild's other four subsections*. The twenty-nine calls stand, the table cut among them. The
-  coordinator's reading: the rebuilt chapter is a pattern for the long chapters, beside the
-  exemplar; the PI's words name no rule, and `blueprint/AUTHORING.md` records the pass.
-- **The reduction chapter read; the long chapters released (the PI, 2026-12-19).** Words, with
-  the question as put: `item30-the-pi-read.md`, *The rest of the reduction chapter*. One point,
-  item 36, "in parallel with item 6". The coordinator's readings: the long chapters also gather
-  their comments at `d = 3` in a subsection, each builder's call; and item 6 has no stop at its
-  opening, as the plan of 2026-12-03 has none and the PI chose none of the four offered. Item
-  36's six calls are the coordinator's (`reduction.md`, *Dimension three, a subsection*).
+- **The PI's answers of 2026-12-19.** Words, with each question as put: `item30-the-pi-read.md`,
+  its last four sections. 35 (b) to (e) are passed, the twenty-nine calls standing. The reduction
+  chapter is read, with one point, item 36, "in parallel with item 6", and the long chapters are
+  released. The rules of *The main line* are kept ("Yes, let's proceed."). The long chapters
+  gather their comments at `d = 3` in a subsection ("Yes"). The lifting chapter's order is judged
+  at the read ("Let's make sure the explanation is clear."). Lifted pictures are defined from
+  `d = 2` ("OK"), dimension two is told once, and pointers to it are item 37. A builder may
+  introduce a term. The coordinator's: no stop at item 6's opening; item 36's six calls.
 - **The builders' calls, 2026-11-24 to 2026-12-19**, each marked in its file. In
   `notes/pencil-read/realizations.md`: items 11, 26, 34 and 32 (d), not passed by the PI. In
   `reduction.md`: items 11, 28 (one a correction) and 32 (b). Item 16: the loop lemma takes any

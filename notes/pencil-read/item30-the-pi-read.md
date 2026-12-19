@@ -436,3 +436,70 @@ comments at `d = 3` in a subsection, as two chapters now do by the PI's word (32
 how that applies in each is its builder's call, marked for the PI. (2) Item 6 has no stop at its
 opening commit: the plan of 2026-12-03 has none, and the PI chose none of the four offered. The PI
 is told when the opening lands.
+
+## After the read: the rules, the lifting chapter's order, a term, dimension two (2026-12-19)
+
+Put while item 6's first group was being built. Each of the PI's answers is to a point of the
+coordinator's, given before it.
+
+**A term.** The lifting chapter's builder had no name for a picture at which `dim L(q)` is least
+over the admissible pictures, and proposed "regular picture"; the coordinator's decision C6
+(`lifting.md`) kept the overview's words and put the name to the PI.
+
+**PI, 2026-12-19:**
+
+> Yes, the builders may introduce terminology like "regular picture" when appropriate, e.g. when
+> the same construction or idea is repeated in words a lot. Any other questions waiting on me?
+
+So a builder may define a term for a construction or an idea that the text repeats in words, the
+lifting chapter's group 2 for this one. `blueprint/AUTHORING.md` has it in principle B, beside
+*Sizes and objects in symbols*.
+
+**Four points**, put as what would be cheaper to hear now than after six groups: (1) the coordinator
+took the pass of the rebuilt realizations chapter as keeping the rules of *The main line* for the
+long chapters, while `blueprint/AUTHORING.md` said "on trial": is the trial over? (2) The long
+chapters gather their comments at `d = 3` in a subsection, as the PI asked of the reduction chapter:
+right? (3) In the lifting chapter the statement about the general lifted picture, with "one lifted
+picture suffices", is the second subsection, where the overview has it last, so that the
+subsections on the embedding, the flat picture and the dimension of the lifting space each end with
+what they give the induction. (4) A lifted picture is defined from `d = 2`, where it has no height
+and is the planar framework of the picture, so that the flat rank is the embedding at `d' = 2`;
+pencil realizations stay at `d ≥ 3`.
+
+**PI, 2026-12-19:**
+
+> 1. Yes, let's proceed.
+> 2. Yes
+> 3. This is a bit hard to judge without reading the end result. Let's make sure the explanation is clear.
+> 4. OK. I think we decided to move discussions of d = 2 out of the main chapters previously but this might be a place where a reference to those discussions would be appropriate here (by the way can you point me to those discussions and what they say about pencil realizations?)
+
+So (1) the rules of *The main line* are kept, and `blueprint/AUTHORING.md` says so; (2) the comments
+at `d = 3` of each long chapter are a subsection; (3) the order stands, to be judged at the PI's
+read, and the chapter must explain it (`lifting.md`, C1: the subsection on the general lifted
+picture says that each of the next three ends with a case of its statement, and the last group
+re-reads the opening's paragraph on the order); (4) lifted pictures are defined from `d = 2`.
+
+**Where dimension two is told, as shown to the PI.** No decision of the record is in the words "move
+`d = 2` out". At the short stop of 2026-12-08 the PI chose "Let `d ≥ 3`" in every statement and
+kept the reading at `d = 2` (`item21-for-the-pi.md`). The rebuild of "The definition" (35 (a),
+2026-12-18) cut its three sentences as off the main line, in the part the PI read and passed: "The
+same definition can be made at `d = 2`. There `Π_v` is all of `K^3` and `Π_v^⊥` is zero, so the
+pencil realizations in dimension two are the hinge-coplanar panel realizations. Dimension two is in
+the range of the embedding of a lower dimension." The case is told today in four places: the
+opening of `pencil-d.tex` ("At `d = 2` the `(d-3)`-flat is empty, and a pencil realization is a
+hinge-coplanar realization: the body-and-pin frameworks with collinear pins of Jackson and
+Jordán"), the only place with the credit, in a file that item 9 deletes;
+`lem:pencil-d-embed-realization`, stated for `2 ≤ d' ≤ d`, which does not say what a pencil
+realization is at `d' = 2`; the Lean statement `exists_hasPencilPlaneRealization_one_iff`
+(`Pencil/Grade/Realization.lean`), pinned by no node since 35 (a); and the overview's section 4, on
+the planar framework. For pencil realizations it is one fact: in the plane the second condition is
+empty, and a pencil realization is a hinge-coplanar one. The coordinator's plan: the lifting
+chapter's group 3 tells it once at the embedding lemma, with the credit and, if the node has room,
+the pin, and the definition of a lifted picture points there (`lifting.md`, C11).
+
+**PI, 2026-12-19:**
+
+> OK, we should add pointers there in a few other places where a reader might be naturally curious
+> about d=2. (Can be done in a later step, perhaps)
+
+So the pointers are work log item 37, after group 3.
