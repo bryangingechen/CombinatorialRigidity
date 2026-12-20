@@ -252,7 +252,9 @@ picture, and lifts each point into $3$-space by a height, so that the
 points of every body and its neighbours lie in a plane. When adjacent
 bodies are at distinct points of the plane, and the points of no body
 and its neighbours lie on a line, the lifted points are the points of a
-pencil realization with adjacent points distinct. This part shows, by
+pencil realization with adjacent points distinct. Over such a picture
+the condition on the heights is linear, which is why the proof uses
+lifted pictures (\cref{sec:pencil-theorem-lifting}). This part shows, by
 induction on the number of bodies, that a general lifted picture has the
 deficiency rank (\cref{sec:pencil-theorem-lifting},
 \cref{sec:pencil-theorem-induction}).
@@ -964,6 +966,36 @@ picture, with its height in the lifting space, satisfies them, by
 the realization of $K_{2,3}$ in \cref{fig:pencil-k23}. There the lemma
 gives a picture with $q_x$, $q_y$ and $q_z$ on a line, which is
 admissible. The proof of the theorem does not use this lemma.
+
+\emph{Why lifted pictures.} In a pencil realization adjacent bodies are
+mutually incident (\cref{lem:pencil-mutually-incident}). So a pencil
+realization in which adjacent bodies have distinct points is given by a
+family of points $p_v$, with a plane $\pi_v$ through the points of each
+closed neighbourhood. A lifted picture over an admissible picture, with
+its height in the lifting space, is such a family, in the coordinates
+of the picture and the height. By the lemma above, a projective
+transformation takes to one every such family in which the points of no
+closed neighbourhood lie on a line. In these coordinates the condition
+on the points is linear. The
+panels of a panel-hinge framework can be any planes that are distinct
+at adjacent bodies, so we can speak of a general panel-hinge framework:
+its panels have general normal vectors. The points of a pencil
+realization are not arbitrary. At a body with three or more neighbours,
+four points of the closed neighbourhood lie in a plane, which is the
+vanishing of a determinant and not a linear condition on the points. So
+we must first say which pencil realizations an induction on the rank is
+about. Over a fixed admissible picture $q$ the condition is linear in
+the height: the heights that satisfy it form the linear space $L(q)$.
+The induction is about a general height of $L(q)$ over a general
+picture (\cref{rprop:pencil-theorem-lifting}). To prove its statement
+at a graph, it then suffices to give one lifted picture at the
+deficiency rank, with its height in $L(q)$, over an admissible picture
+$q$ with $\dim L(q) = 3 + \operatorname{def}_2(G)$
+(\cref{rlem:pencil-theorem-one-witness}). Below, the paragraphs on the
+flat picture and on what the heights must do give the rank at zero
+height and what a general height must add to it.
+\Cref{sec:pencil-theorem-sources} says where the literature has
+liftings as motions.
 
 \emph{The two readings of a lifted picture.} The later chapters, and
 the formalization, read a lifted picture the other way, in the polar
@@ -3717,7 +3749,9 @@ polyhedra~\cite{whiteley1982}, which uses the projective theory of Crapo
 and Whiteley~\cite{crapoWhiteley1982} and concerns oriented polyhedra.
 That proof begins by observing that lifting a plane picture to a
 polyhedral scene is an infinitesimal motion of the panel structure on
-the flat projection (p.~14). For $S_G$, with the two bars between the
+the flat projection, the structure with a panel on each face and a
+hinge along each edge (p.~14). Crapo and Whiteley observe this at the
+tetrahedron~\cite[Example~4.4]{crapoWhiteley1982}. For $S_G$, with the two bars between the
 plates of adjacent bodies read as one pin, the framework is the planar framework of $q$
 (\cref{lem:pencil-lifting-planes-motions} and the paragraph after it).
 It is pin-collinear in the sense of Jackson and
@@ -3742,6 +3776,21 @@ gradients of the panels of a lifted picture therefore form an
 infinitesimal motion of the bar-and-joint framework $(G, q)$ in the
 plane, although not every motion arises
 (\cref{rem:pencil-maxwell-cremona}).
+
+Two places in these sources are close to the use made of liftings here
+(\cref{sec:pencil-theorem-lifting}). One is the observation above, of
+Crapo and Whiteley and of Whiteley, that a lifting is an infinitesimal
+motion of the panel structure on the flat picture. The other is a
+theorem of Whiteley. He proved that an incidence structure of bodies
+and joints with an isostatic realization in the plane has one in which
+the joints of each body are
+collinear~\cite[Theorem~5.4]{whiteley1989}, by a matroid of the kind
+that the same paper introduces for the equations of scene analysis. He
+calls the theorem the plane analogue of a conjecture on structures of
+bodies and hinges in space, of which the molecular conjecture is the
+case where each hinge joins two bodies, and remarks that the methods do
+not extend even to that case (pp.~93--94). In the sources that we have
+read, liftings are not used to construct hinge frameworks in space.
 
 \emph{The dimension of the lifting space.} At a general picture
 $\dim L(q) = 3 + \operatorname{def}_2(G)$

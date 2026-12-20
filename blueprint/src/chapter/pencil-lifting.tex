@@ -365,81 +365,32 @@ realization, $\operatorname{rank}(q, z)$ is at most the deficiency rank
   an admissible picture $q$, the lifted points of a lifted picture
   $(q, z)$ with $z \in L(q)^{d-2}$ are such a family, given by its
   projection to a plane, the picture, and by the $d - 2$ coordinates
-  that the projection omits, the heights. At
-  $d = 3$ the converse holds up to a projective transformation. Let
-  $K$ be infinite and $G$ finite, and let the points of no closed
-  neighbourhood lie on a line. Then an invertible linear map of $K^4$
-  takes each $b_v$ to a nonzero multiple of the lifted point of $v$ in
-  a lifted picture $(q, z)$ of the same rank, with $q$ admissible and
-  $z \in L(q)$ (\cref{lem:pencil-lifted-lose-nothing}, for the polar of
-  the realization, whose points are the vectors $b_v$).
+  that the projection omits, the heights.
 
-  In these coordinates the condition is linear. Any vectors are the
-  normals of a panel-hinge framework
-  (\cref{def:panel-hinge-framework}), so a general panel-hinge
-  framework on $G$ is one with general normals. The normals of a pencil
-  realization are not arbitrary. That those of $N[v]$ lie in a
-  three-dimensional subspace is a condition on the rank of the vectors
-  $b_w$ with $w \in N[v]$, which is not linear in them, and at a body
-  with three or more neighbours it makes four normals linearly
-  dependent. So we must first say which pencil realizations an
-  induction on the rank is about. Over a fixed admissible picture $q$
-  the condition is linear in the heights
+  That the normals of $N[v]$ lie in a three-dimensional subspace is a
+  condition on the rank of these vectors, which is not linear in them.
+  Over a fixed admissible picture $q$ it is linear in the heights
   (\cref{lem:pencil-d-condition-linear}): the lifted pictures over $q$
   that satisfy it are those with heights in the linear space
-  $L(q)^{d-2}$. The induction is about a general picture with general
-  heights in $L(q)$ (\cref{def:pencil-d-lifted-rank}). In each of its
-  steps it then suffices to construct one lifted picture at the
-  deficiency rank, with heights in $L(q)$, over a regular picture, an
-  admissible picture at which $\dim L(q)$ is least
-  (\cref{def:pencil-min-lifting-picture},
-  \cref{lem:pencil-d-lifted-one-witness}).
-
-  At zero heights the rank is known from the plane. Let $K$ be
-  infinite, and let $G$ be a simple connected graph whose bodies all
-  have degree at least two. Over an admissible picture $q$ the lifted
-  picture $(q, 0)$ has rank $D(|V(G)| - 1) + 3 - \dim L(q)$
-  (\cref{thm:pencil-d-flat-rank}), and at a general picture
-  $\dim L(q) = 3 + \operatorname{def}_2(G)$, by Katoh and Tanigawa's
-  theorem in the plane (\cref{thm:pencil-jj-equality}). So $(q, 0)$ is
+  $L(q)^{d-2}$. So the induction can be about a general picture with
+  general heights in $L(q)$ (\cref{def:pencil-d-lifted-rank}). At zero
+  heights the rank is known from the plane. Let $K$ be infinite, and
+  let $G$ be a simple connected graph whose bodies all have degree at
+  least two. At a general picture $q$, the lifted picture $(q, 0)$ is
   short of the deficiency rank by
-  $\operatorname{def}_2(G) - \operatorname{def}_d(G)$, and the
-  induction shows that general heights in $L(q)$ make up the difference
-  (\cref{thm:pencil-d-coverage}). The heights of $L(q)$ are also the
-  motions of $(q, 0)$. By its rank, the motions of $(q, 0)$ modulo
-  those that are the same at every body form a space of dimension
-  $\dim L(q) - 3$, and the flat split identifies it with $L(q)$ modulo
-  $\mathrm{Aff}(q)$ (\cref{lem:pencil-flat-split},
-  \cref{lem:pencil-lifting-planes-dim}). At $d = 3$ and over the reals,
-  let $z \in L(q)$ and let $t$ be a scalar. In the realization of \cref{sec:pencil-theorem-lifting},
-  whose panels are the planes through the lifted points of the closed
-  neighbourhoods, $(q, tz)$ is the picture $(q, 0)$ with each panel
-  displaced by $t$ times its velocity normal to the plane in a motion
-  with the height $z$. As the condition is linear in the heights, the
-  displaced picture is a pencil realization for every $t$, and not only
-  to first order.
+  $\operatorname{def}_2(G) - \operatorname{def}_d(G)$
+  (\cref{thm:pencil-d-flat-rank}, \cref{thm:pencil-jj-equality}), and
+  the induction shows that general heights in $L(q)$ make up the
+  difference (\cref{thm:pencil-d-coverage}).
 
-  In the literature the liftings of a picture correspond to its
-  stresses, in the Maxwell--Cremona correspondence, and to the motions
-  of a framework of plates in the plane, in Whiteley's correspondence
-  (\cref{sec:pencil-theorem-sources}). Two places are close to the use
-  made of them here. Crapo and Whiteley, at the tetrahedron, and
-  Whiteley, for oriented polyhedra, observe that a lifting of a plane
-  picture to a polyhedral scene is an infinitesimal motion of the panel
-  structure on the flat picture, which has a panel on each face and a
-  hinge along each
-  edge~\cite[Example~4.4]{crapoWhiteley1982},
-  \cite[p.~14]{whiteley1982}. And Whiteley proved that an incidence
-  structure of bodies and joints with an isostatic realization in the
-  plane has one in which the joints of each body are
-  collinear~\cite[Theorem~5.4]{whiteley1989}, by a matroid of the kind
-  that the same paper introduces for the equations of scene analysis.
-  He calls the theorem the plane analogue of a conjecture on structures
-  of bodies and hinges in space, of which the molecular conjecture is
-  the case where each hinge joins two bodies, and remarks that the
-  methods do not extend even to that case (pp.~93--94). In the sources
-  that we have read, liftings are not used to construct hinge
-  frameworks in space.
+  \Cref{sec:pencil-theorem-lifting} says this in dimension three, where
+  the lifted points are the points of the bodies. There a projective
+  transformation takes every family of the first paragraph to a lifted
+  picture, if the points of no closed neighbourhood lie on a line
+  (\cref{lem:pencil-lifted-lose-nothing}), and over the reals a lifted
+  picture is the flat one displaced along a motion.
+  \Cref{sec:pencil-theorem-sources} says where the literature has
+  liftings as motions.
 \end{remark}
 
 \begin{fmlnote}

@@ -1118,6 +1118,43 @@ overview says "an admissible picture with `dim L(q) = 3 + def_2(G)`" where this 
 work log's list of prose that the PI has not read. Gates: `blueprint/verify.sh`,
 `blueprint/lint.sh` (check 2: each of the three `\cite` keys stays cited).
 
+## Item 38: the overview says why the proof uses lifted pictures (2026-12-20)
+
+**What was done (one text commit), by the plan's four parts.** The gates `blueprint/lint.sh` and
+`blueprint/verify.sh` are green on it; no Lean file and no node is touched.
+
+1. *The overview's section 4*: a paragraph "Why lifted pictures", 29 source lines, after
+   `lem:pencil-lifted-lose-nothing` and the paragraph that follows its proof. At `d = 3`, in
+   points and panels: adjacent bodies are mutually incident, so a pencil realization with
+   distinct points at adjacent bodies is a family of points with a plane through those of each
+   closed neighbourhood; a lifted picture is such a family in coordinates, and the lemma above
+   gives the converse; the condition is not linear in the points (four points of a closed
+   neighbourhood in a plane, a determinant), where the panels of a panel-hinge framework are any
+   planes distinct at adjacent bodies; over a fixed admissible picture it is linear in the
+   height, so the induction is about a general height of `L(q)`, and one lifted picture suffices.
+   It points down the section for the flat picture and the heights, and at section 9.
+2. *The overview's section 9*, "Lifting pictures": Crapo and Whiteley 1982, Example 4.4, beside
+   Whiteley 1982, p. 14, with the clause on the panel structure; a third paragraph with Whiteley
+   1989, Theorem 5.4, his remark (pp. 93–94), and the sentence that the sources read do not use
+   liftings to construct hinge frameworks in space. The sentences are the remark's fourth
+   paragraph at `f519bdcb`, reworded only where they join. No PDF was read again for them.
+3. *This chapter*: `rem:pencil-why-lifting` is 40 source lines for 88, in three paragraphs: the
+   first as it was, without the converse at `d = 3`; one for the linearity and the rank at zero
+   heights, with `L(q)^{d-2}` and the shortfall `def_2(G) − def_d(G)`; one that points at the
+   overview's sections 4 and 9. It no longer cites `def:pencil-min-lifting-picture`,
+   `lem:pencil-d-lifted-one-witness`, `lem:pencil-flat-split` or `lem:pencil-lifting-planes-dim`,
+   so groups 4 and 6 have three citations of it to re-read, not seven.
+4. *The overview's section 1*: one sentence in "The plan of the proof", after the sentence on
+   admissible pictures: over such a picture the condition on the heights is linear, which is why
+   the proof uses lifted pictures.
+
+**The writer's calls, for the PI.** (1) The paragraph of section 4 is 29 lines where the plan
+said about ten: it has the converse with its hypothesis, and the hypothesis on the picture in
+"one lifted picture suffices". (2) The sentence on the sources is in section 9's "Lifting
+pictures", beside its evidence, and "What is new" is not changed. (3) Section 1 has a sentence
+with the reason, where the plan had a clause with a pointer. (4) The remark keeps a third
+paragraph, the pointers, with the two facts that the overview has at `d = 3` alone.
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.
