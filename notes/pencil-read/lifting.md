@@ -1362,6 +1362,41 @@ of them. *Item 9*: `lem:pencil-d-nondegenerate-maps` and `-feasible` cite
 `sec:pencil-d-nondegenerate` cites `sec:pencil-d-stable`. *Item 37*: dimension two is told before
 `lem:pencil-d-embed-realization`; one pointer to it is after `def:pencil-d-configuration`.
 
+## After group 3: the coordinator's check (2026-12-20)
+
+**C14. Group 3 is verified** (`5d261702`). Re-run by the coordinator on the commit, all green:
+`blueprint/lint.sh`, `blueprint/verify.sh`, `scripts/check-docstring-labels.py` (0),
+`notes/check-phase-note.py --all`, `lake build`, which rebuilt nothing, `lake lint`, and
+`scripts/blueprint-deps.py --summary`, whose totals are the builder's (748 nodes, 1207 pins, 32
+nodes with four pins or more, 10 missing edges, 102, 159, 215). The seven Lean files are the
+parent's once their comments are stripped. **Read by the coordinator**: the subsection whole;
+each statement against the signature of each of its pins, and
+`exists_hasPencilPlaneRealization_one_iff` for the paragraph on dimension two; the proofs of
+`lem:screw-embedding-rank` and of `lem:pencil-d-embed-realization`, step by step; the display
+after `def:meet` that the proof of the collineation lemma cites, which is that proof's identity
+at a basis vector; the statement of `lem:deficiency-stable`, and the three nodes of other
+chapters that the lead-ins name; the Lean diff, with its two claims about the tree (the theorem
+at `k = 2` is one line from the one at every grade; `pointJoinFramework_comp_eq_mapExtensor` is
+called in the proof of `HasPencilPanelRealization.exists_liftedPicture`). Nothing was
+corrected. **Not checked**: the three credits on their PDFs (Crapo and Whiteley's and Sugihara's
+were in the old text; the builder read Jackson and Jordán's page, and the overview cites it for
+the same sentence); the other proofs beyond one read.
+
+**C15. The builder's twelve calls are accepted, for the PI's read**, with two remarks. Call 2
+is a finding by principle D, *The simpler argument wins*, and is the PI's: the subsection's
+second paragraph has the rank from the invertibility of `* ∘ ⋀²g ∘ *⁻¹` alone, and the lemma's
+proof, in the text and in the Lean, goes through the identity with the determinant, which has
+no caller but the rank (`panelSupportExtensor_linearEquiv_eq_det_smul`). The work log's
+*Blockers* has it. Call 5 leaves one forward reference in the subsection, from the collineation
+lemma to `lem:pencil-d-embedding-join`; the second paragraph states the identity before either,
+and it stands, for item 11's readers to judge.
+
+**C16. Group 4 may land in two commits**, as C9 allowed group 1: its builder decides at the
+start and says so in its section. A split by rows, the coordinator's guess and not checked
+against the proofs: the lifting planes with the planar framework and the count on partitions
+(mc 29 to 33), then the flat split, the flat rank and the flat corollary (pd 37 to 39, with mc
+34 to 36).
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.
