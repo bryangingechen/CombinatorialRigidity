@@ -1041,6 +1041,83 @@ the case `dim L(q) ≤ 3 + def_d(G)`; `cor:pencil-flat-lifted` says "which is th
 the old definition are still in `main-component.tex`; the opening's paragraph on the order of the
 subsections is to be re-read against the paragraph after the definition (C1).
 
+## After group 2: the coordinator's check, the PI's answers on the remark's place, and item 38 (2026-12-20)
+
+**C13. Group 2 is verified** (`f519bdcb`). Re-run by the coordinator on the commit, all green:
+`blueprint/lint.sh`, `blueprint/verify.sh`, `scripts/check-docstring-labels.py` (0),
+`notes/check-phase-note.py --all`, and `lake build`, which rebuilt nothing. The Lean diff has no
+line outside a docstring. Read by the coordinator: the subsection's opener, the two paragraphs on
+"general", `def:pencil-d-lifted-rank` with its three paragraphs and its note, and the definition
+of a regular picture with the paragraph after it; Asimow and Roth's "regular point" on the PDF
+(the points where the derivative has its largest rank, as the paragraph says). **Not read by the
+coordinator**: the proofs of the subsection, about 320 lines; item 11's two reads take them. The
+builder's twelve calls are accepted, for the PI's read. Two of them change text of group 1 that
+the PI has read (a sentence and a pin at `def:pencil-lifting-space`, a sentence of the note on
+the ambient sets): the work log lists both as not read.
+
+**The PI's answers on the remark.** Told that the remark was in, and asked two things (a remark
+or the opening; whether the overview should have it too):
+
+**PI, 2026-12-20:**
+
+> I think a remark is appropriate. Let's also schedule adding a pointer from the overview as well.
+> Actually, if we think that readers would look at the overview first, perhaps we should put the
+> remark there (and have a pointer from pencil-liftings.tex) instead? Or some other option?
+
+The coordinator recommended that the overview be the home, but not by moving the remark whole,
+in the four parts of *Item 38* below, to be done after group 2 as an item of its own, and said it
+would proceed so unless the PI preferred another split.
+
+**PI, 2026-12-20:**
+
+> We're at 350k+ tokens, so after the builder returns, let's handle the pending work from above
+> (or record it for a future session) and then start a fresh session.
+
+**The coordinator's readings, not the PI's words.** (1) A remark is settled. (2) The PI asked for
+the overview to have the comment or a pointer, and did not change the recommended split; the
+split is the plan of item 38, and its session tells the PI what it did when it reports. (3) Item
+38 is recorded here and not written in the session of 2026-12-20, by the PI's second answer.
+
+**Item 38, the plan: the overview says why the proof uses lifted pictures.** One text commit,
+before group 3. The reasons for the split: the overview's section 4 already has most of the
+remark's content in four places (the lemma that lifted pictures lose nothing; the paragraph on
+scene analysis; "a lifted picture displaces the flat picture along a motion"; "What the heights
+must do"), so the remark moved whole would say them twice; and the remark is in this chapter's
+terms (normals `b_v`, `d − 2` heights), where the overview has points and panels at `d = 3`.
+
+1. *The overview's section 4* (`sec:pencil-theorem-lifting`): a paragraph "Why lifted pictures",
+   about ten lines, after `lem:pencil-lifted-lose-nothing` and the paragraph that follows its
+   proof. In the overview's words, at `d = 3`: adjacent bodies are mutually incident, so a pencil
+   realization with distinct points at adjacent bodies is a set of points with those of each
+   closed neighbourhood in a plane, and the lemma above says that a lifted picture is such a set
+   in coordinates. New there, as a reason: that condition is not linear in the points, so the
+   points are not arbitrary, as the normals of a panel-hinge framework are; over a fixed picture
+   it is linear in the height, so `L(q)` is a linear space, a general lifted picture is defined,
+   and one lifted picture suffices (`rlem:pencil-theorem-one-witness`). For the flat picture and
+   the heights it points forward in the section ("The flat picture", "What the heights must
+   do"), whose sentences stay where they are.
+2. *The overview's section 9*, the paragraph "Lifting pictures": the literature. It has Whiteley
+   1982, p. 14. It takes Crapo and Whiteley 1982, Example 4.4, beside it; Whiteley 1989, Theorem
+   5.4, with his remark that the methods do not extend to space (pp. 93–94); and the sentence
+   that no source read uses liftings to construct hinge frameworks in space, there or in "What is
+   new". The sentences are the fourth paragraph of the remark as it stands at `f519bdcb`, each
+   read on its PDF on 2026-12-20 (*The PI's read of group 1*, above).
+3. *This chapter*: `rem:pencil-why-lifting` keeps what only it has, the form in every dimension
+   (its first paragraph; two or three sentences for the second and the third, with `L(q)^{d−2}`
+   and the shortfall `def_2(G) − def_d(G)`), and points at the overview's paragraph and at its
+   section 9. About 25 source lines for 88. The clause of the opening stays.
+4. *The overview's section 1*, the outline of the proof ("The second part places the bodies of
+   such a graph at points of a plane"): one clause that points at the new paragraph. The
+   coordinator would include it; that paragraph already says why the first part cannot follow
+   Katoh and Tanigawa.
+
+For its writer: in the blueprint, normals "in general position" are pairwise linearly independent
+(`def:panel-general-position`), so "not in general position" is false of lifted points; the
+overview says "an admissible picture with `dim L(q) = 3 + def_2(G)`" where this chapter says
+"regular picture", and its dictionary has both; every sentence added to the overview goes on the
+work log's list of prose that the PI has not read. Gates: `blueprint/verify.sh`,
+`blueprint/lint.sh` (check 2: each of the three `\cite` keys stays cited).
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.
