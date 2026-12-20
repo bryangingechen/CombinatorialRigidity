@@ -12,8 +12,10 @@ realizations chapter rebuilt on another outline, by rules the PI has kept, and p
 of their own (item 36, landed 2026-12-19). **The three long chapters are released, and the first,
 `pencil-lifting.tex`, is open** (item 6, 2026-12-19): its opening, an outline in six groups
 (`notes/pencil-read/lifting.md`), and group 1, the subsection "Lifted pictures" with the note on
-the ambient sets and the two nodes that open "Dimension three". **Next: group 2**, the subsection
-"The general lifted picture". Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
+the ambient sets and the two nodes that open "Dimension three". The PI read group 1 and item 36's
+subsection (2026-12-20), with one point, a comment on why the proof uses liftings: the remark
+`rem:pencil-why-lifting`, added. **Next: group 2**, the subsection "The general lifted picture".
+Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
 
@@ -33,7 +35,10 @@ the first paragraph of each of seven subsections, the subsection "Lifted picture
 the note on the ambient sets, which the other pencil chapters cite), and the two lemmas that open
 "Dimension three". Five nodes of the old chapters are merged or dropped, and eleven pins went.
 The outline, the groups, the notation, the debts, the decisions C1 to C12 and the account of each
-commit are `notes/pencil-read/lifting.md`. The PI has read none of it. The next commit is group 2.
+commit are `notes/pencil-read/lifting.md`. The PI read it on 2026-12-20, with item 36's subsection,
+and had one point, a comment on why the proof uses liftings: the remark `rem:pencil-why-lifting`,
+at the end of "Lifted pictures" (`lifting.md`, *The PI's read of group 1*). The next commit is
+group 2.
 
 **What the stop has changed in the pattern**, for every chapter's builder, beside the exemplar
 (which shows those that apply to it, since item 28; the realizations chapter shows the one
@@ -86,16 +91,16 @@ the overview (its entry has where the cut sentences are).
   11); four citations of the new lemma on mutual incidence, one in that proof and one in that table
   (item 26). Of the old chapters: the openings of `pencil.tex` and of `sec:pencil-d-nondegenerate`;
   two citations of the new lemma in `pencil-d.tex` (item 26).
-- of `pencil-reduction.tex`: the subsection "Dimension three" and the sentence of the opening
-  that names it (item 36); the rest the PI read whole on 2026-12-19. With it, not read: one
-  sentence of `pencil-theorem.tex`, the order of the three cases on at least three bodies in the
-  reduction's proof; and the rules of `blueprint/AUTHORING.md` as worded, principle C's *Where a
-  proof ends* since item 36 among them.
+- of `pencil-reduction.tex`: nothing (the chapter on 2026-12-19, item 36's subsection and the
+  small changes on 2026-12-20). With it, not read: one sentence of `pencil-theorem.tex`, the
+  order of the three cases on at least three bodies in the reduction's proof; and the rules of
+  `blueprint/AUTHORING.md` as worded, principle C's *Where a proof ends* since item 36 among them.
 - of `pencil-theorem.tex`, item 20's 105 rewritten places: `notes/pencil-read/item20-objects.md`.
-- of `pencil-lifting.tex`: all of it (`lifting.md` has the calls of each commit). With it: of
-  `pencil-theorem.tex`, two sentences of section 8, on a lifted picture and its heights (C3); a
-  citation in the note after `lem:pencil-d-nonsimple-case` and a sentence of the note after
-  `def:pencil-d-realization`, which point at the note on the ambient sets.
+- of `pencil-lifting.tex`: the remark `rem:pencil-why-lifting` and the clause of the opening that
+  names it (2026-12-20); group 1 is read (`lifting.md` has the calls of each commit, on which the
+  PI raised no point). With it, not said to be read: of `pencil-theorem.tex`, two sentences of
+  section 8, on a lifted picture and its heights (C3); a sentence of the note after
+  `def:pencil-d-realization`, which points at the note on the ambient sets.
 
 RESTRUCTURE replaces `pencil.tex`, `main-component.tex` and `pencil-d.tex` by five chapters in
 the order of the sections of `pencil-theorem.tex`, each result told once. The inputs are slice
@@ -228,7 +233,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
   2026-12-19: "the d=3 comments spread throughout the chapter might work better as their own
   subsection, as we did in the realizations chapter"). Landed 2026-12-19, text only: the ten
   places are "Dimension three", the chapter's last subsection; principle C's *Where a proof
-  ends* has the rule (`reduction.md`, *Dimension three, a subsection*).
+  ends* has the rule (`reduction.md`, *Dimension three, a subsection*). Read by the PI 2026-12-20.
 - [ ] **37. Pointers to where dimension two is told** (the PI, 2026-12-19: "we should add
   pointers there in a few other places where a reader might be naturally curious about d=2.
   (Can be done in a later step, perhaps)"). After item 6's group 3, which tells the case once, at
@@ -241,7 +246,8 @@ One commit each unless the item says otherwise. Sections are named by their labe
   account: `notes/pencil-read/lifting.md` (the outline, the nodes with their fates, four of them
   changed, the notation, the coordinator's decisions C1 to C10). **Six groups, one commit each**:
   (1) **landed 2026-12-19**, in two commits: "Lifted pictures", then the note on the ambient
-  sets and the two nodes of "Dimension three"; (2) "The general lifted picture"; (3) "Linear maps
+  sets and the two nodes of "Dimension three"; read by the PI 2026-12-20, and the remark
+  `rem:pencil-why-lifting` added at the PI's thought; (2) "The general lifted picture"; (3) "Linear maps
   of the lifted points", with the embedding; (4) "The flat lifted picture"; (5) "The dimension of
   the lifting space"; (6) "Dimension three" completed, "Examples and remarks" with item 14's
   three nodes, and `pencil.tex` deleted. Every group rewords Lean docstrings, so it has a full
@@ -288,7 +294,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
   statements and conditions (6.7; the two have their node, `def:pencil-closed-nbhd`, in the
   realizations chapter since item 34, and the preliminaries cite it); in the section on the induction
   is introduced, why the class is larger than the two-edge-connected graphs, with the example
-  at `d = 3` and "ear decomposition" once (7.1, from the reduction chapter). **Moved, not
+  at `d = 3` and "ear decomposition" once (7.1, from the reduction chapter). *From the read of
+  2026-12-20*, if the PI wants it: in section 4, why the proof uses lifted pictures, as
+  `rem:pencil-why-lifting` has it. **Moved, not
   rewritten**: the sentences that item 28 cut are lines 279 to 293 of
   `blueprint/src/chapter/pencil-reduction.tex` at `3f9421c5` (from "The induction on lifted
   pictures"; `git show 3f9421c5:blueprint/src/chapter/pencil-reduction.tex`), and the example
@@ -370,8 +378,9 @@ group 1's two commits, and C1 (the order is explained there), C6 (a term for tho
 C8 (the pins). Then groups 3 to 6, and the chapter's two reads (item 11). There is no stop at
 item 6. A group's builder also reads `lifting.md`, C1 to C12: the last three are the PI's
 answers of 2026-12-19 (a term is allowed, the order is to be explained, dimension two is told at
-group 3). Open with the PI, to read: the reduction chapter's new subsection (item 36); the
-lifting chapter as it lands; item 20's 105 places (`notes/pencil-read/item20-objects.md`). The audit of item 26's chapter:
+group 3), and *For the later groups* of the PI's read of 2026-12-20. Open with the PI, to read:
+the remark `rem:pencil-why-lifting`; the lifting chapter as it lands; item 20's 105 places
+(`notes/pencil-read/item20-objects.md`). The audit of item 26's chapter:
 `notes/pencil-read/realizations-lean-audit-2.md`.
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, the rebuilt
@@ -474,10 +483,16 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   at the read ("Let's make sure the explanation is clear."). Lifted pictures are defined from
   `d = 2` ("OK"), dimension two is told once, and pointers to it are item 37. A builder may
   introduce a term. The coordinator's: no stop at item 6's opening; item 36's six calls.
+- **The PI's read of 2026-12-20.** Words: `lifting.md`, *The PI's read of group 1*. Item 36's
+  subsection and group 1 are read, with one point: a comment on why liftings appear in the proof,
+  its intuition and what the literature suggested. It is the remark `rem:pencil-why-lifting`, at
+  the end of "Lifted pictures". The coordinator's: a remark and not the opening (principle F,
+  *The opening*, rule (1)); the calls of group 1 stand, no point being raised on them; the same
+  in the overview is put to the PI (item 10).
 - **The builders' calls, 2026-11-24 to 2026-12-19**, each marked in its file. In
   `notes/pencil-read/realizations.md`: items 11, 26, 34 and 32 (d), not passed by the PI. In
   `reduction.md`: items 11, 28 (one a correction) and 32 (b). Item 16: the loop lemma takes any
   set `L` of loops. Item 22: `92d66d32`'s message has its `\uses`. Item 29: the sum is over the
   labels `f` takes on `V(G)`; the measure is `notes/pencil-read/item29-measure.py`. In
   `lifting.md`: item 6's outline and its fifteen calls, with the coordinator's decisions C1 to C10
-  on them (2026-12-19), and the calls of each group's commit, not passed by the PI.
+  on them (2026-12-19), and the calls of each group's commit; the PI read group 1 (2026-12-20).

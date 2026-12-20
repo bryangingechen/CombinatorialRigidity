@@ -750,6 +750,91 @@ its lifted points and not the plane normals, and Whiteley's polar reading of sce
 heights and coefficient vectors to vanish outside `V(G)`. The note on the ambient sets has this
 for the heights only.
 
+## The PI's read of group 1, and the remark "Why lifted pictures" (2026-12-20)
+
+**PI, 2026-12-20:** at the open of a session:
+
+> Let's continue the work on 45d. I've read pencil-reduction.tex's new "Dimension three" section,
+> the newly rewritten sections of pencil-lifting.tex, and the small changes in pencil-reduction.tex.
+>
+> One thought while reading pencil-lifting is that the appearance of liftings in this proof was
+> originally rather unexpected to me, but perhaps I'm not aware of the historical context here.
+> Perhaps we might add some comments in the chapter introduction or one of the subsections
+> commenting on this? E.g. if there's some intuition for why this would be used or if there were
+> suggestions / hints in the existing literature, etc.
+
+So the PI has read group 1 of this chapter, the reduction chapter's subsection "Dimension three"
+(the work log's item 36) and the small changes of that chapter, with one point, the thought.
+**The coordinator's readings, not the PI's words.** (1) The PI did not say "passed"; no other
+point was raised, so the calls of the outline and of group 1's two commits stand until the PI
+says otherwise. (2) Not said to be read: the two sentences of the overview's section 8 (C3), and
+the sentence added to the note after `def:pencil-d-realization`.
+
+**What was done (one text commit, 2026-12-20).** A remark, `rem:pencil-why-lifting`, "Why lifted
+pictures", at the end of "Lifted pictures", before the note on the ambient sets, and a clause of
+the opening's paragraph on the order of the subsections that names it. Four paragraphs:
+
+1. *A lifted picture is a pencil realization in coordinates.* A pencil realization with
+   independent normals at adjacent bodies is given by points `b_v` with a plane `Π_v` through
+   those of each `N[v]` (`lem:pencil-d-mutual-incidence`, `lem:pencil-d-point-configuration`); a
+   lifted picture gives them by a projection and `d − 2` omitted coordinates; at `d = 3` the
+   converse, up to a projective transformation (`lem:pencil-lifted-lose-nothing`, applied to the
+   polar, whose points are the `b_v`).
+2. *The coordinates make the condition linear.* The normals of a panel-hinge framework are any
+   vectors, those of a pencil realization are not, so one must say which pencil realizations an
+   induction on the rank is about; over a fixed admissible picture the condition is linear in
+   the heights, the induction is about a general picture with general heights in `L(q)`, and one
+   lifted picture suffices at each step.
+3. *At zero heights the rank is known from the plane*: `(q, 0)` has rank
+   `D(|V(G)| − 1) + 3 − dim L(q)`, short by `def_2(G) − def_d(G)` at a general picture; its
+   motions modulo the constant ones have dimension `dim L(q) − 3` (from the rank), and the flat
+   split identifies them with `L(q)` modulo `Aff(q)`; at `d = 3` over the reals `(q, tz)` is
+   `(q, 0)` displaced along a motion (the overview's section 4 has this sentence), exactly and
+   not to first order, as the condition is linear.
+4. *The literature.* Liftings correspond to stresses (Maxwell–Cremona) and to the motions of a
+   plane framework of plates (Whiteley's correspondence); two places near the use here: a lifting
+   is an infinitesimal motion of the panel structure on the flat picture (Crapo and Whiteley
+   1982, Example 4.4; Whiteley 1982, p. 14); Whiteley 1989, Theorem 5.4, the plane analogue for
+   isostatic frameworks, proved by a matroid of the kind the paper introduces for scene analysis,
+   with his remark that the methods do not extend to space (pp. 93–94). And: in the sources read,
+   liftings are not used to construct hinge frameworks in space (`notes/pencil-scenes/lineage.md`,
+   Q3's verdict).
+
+**Read on the PDFs for it** (2026-12-20): Whiteley 1982 p. 14, the page image; Crapo and Whiteley
+1982, Example 4.4 (pp. 72–73); Whiteley 1984 §§5.1 to 5.3 (pp. 287–289); Whiteley 1989 §5
+(pp. 87–94: Theorems 5.1, 5.2 and 5.4, the Remark and the Conjecture of p. 93, and p. 94). The
+statements of the seven nodes of later groups that the remark cites were read in the old files.
+
+**A correction made in the draft.** It said that the normals of a pencil realization "are not in
+general position, as those of Katoh and Tanigawa's theorem are". In the blueprint general position
+is that every two normals are linearly independent (`def:panel-general-position`), which the
+lifted points over distinct picture points satisfy. The remark says instead that any vectors are
+the normals of a panel-hinge framework and that those of a pencil realization are not arbitrary.
+
+**The coordinator's calls, for the PI.** (1) *A remark, not the opening*: the opening is the
+roadmap alone (principle F, *The opening*, rule (1)), and the realizations chapter has "Why a
+`(d−3)`-flat" as a remark after its definition (35 (a), passed). The PI offered "the chapter
+introduction or one of the subsections". (2) *Four paragraphs in one remark*, 88 source lines,
+where the two remarks of that kind in the realizations chapter have about twenty. (3) *The
+overview is not changed*: whether its section 4 says the same at `d = 3` is put to the PI, and is
+the work log's item 10 if so.
+
+**Where lifted pictures entered the project**, told to the PI in the session and not in the
+chapter, as a route's history is not in a chapter: the re-think of 2026-09-23
+(`notes/pencil/W4-reopen-archive.md`, *The reformulation behind P1*, (F1) to (F3)), which read the
+pencil configuration in an affine chart to have a parameter space on which a general point is
+defined; the sources are Phase 44's (`notes/PencilScenes.md`).
+
+**For the later groups.** *Group 2*: the remark has "an admissible picture at which `dim L(q)`
+is least" in words; if the group defines a term for it (C6), the remark takes the term. *Group 4*:
+the remark cites `lem:pencil-flat-split` for the heights as motions of `(q, 0)`; the subsection on
+the flat lifted picture has the statement and Whiteley's credit, and does not repeat the remark.
+*Group 5*: Whiteley 1989, Theorem 5.4, is cited in the remark; the old text at the head of
+`sec:main-component-jj` cites it for the independent case, and that sentence, if kept, is at
+`thm:pencil-jj-equality`. *Group 6*: the remark of "Examples and remarks" on the scenes of scene
+analysis does not repeat it; the group re-reads the remark's seven citations of nodes that have
+moved since.
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.
