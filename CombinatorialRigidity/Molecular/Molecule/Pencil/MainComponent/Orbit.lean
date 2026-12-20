@@ -582,7 +582,7 @@ the ear are independent (`linearIndependent_pointJoin_pair`) and `dim(ρ + Λ) �
 (`card_le_finrank_of_linearIndependent_pointJoin`, `lem:pencil-ear-hinge-span`). The ear rank
 formula then adds at least `5 · 2 + 2 − 6 = 6` to the rank, no less than the growth
 `6 − def₃(G) + def₃(G[V₁])` of the target, and `Graph.hasLiftedRank_of_exists`
-(`lem:pencil-lifted-one-witness`) concludes. -/
+(`lem:pencil-d-lifted-one-witness`) concludes. -/
 theorem _root_.Graph.HasLiftedRank.of_openEar_one [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 1 → α} {a b : α}
     {e : Fin 2 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁)

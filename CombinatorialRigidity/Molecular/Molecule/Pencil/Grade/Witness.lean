@@ -9,12 +9,13 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Configuratio
 public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
 /-!
-# One attaining configuration forces the general one, in every dimension
+# One lifted picture suffices, in every dimension
 
-`lem:pencil-d-lifted-one-witness` (`blueprint/src/chapter/pencil-d.tex`): if a configuration `(q₀,
-z₀)`
-over a main picture, with `m` heights `z₀ ∈ L(q₀)^m`, has the deficiency rank in dimension `m + 2`
-at least, then the general configuration attains (`Graph.HasLiftedRankGrade`).
+`lem:pencil-d-lifted-one-witness` (`blueprint/src/chapter/pencil-lifting.tex`): if a lifted picture
+`(q₀, z₀)` over a regular picture, with `m` heights `z₀ ∈ L(q₀)^m`, has at least the deficiency
+rank in dimension `m + 2`, then the general lifted picture has the deficiency rank
+(`Graph.HasLiftedRankGrade`). The docstrings below say configuration for a lifted picture, main
+picture for a regular picture, and that the general configuration attains.
 
 ## Main results
 
@@ -33,7 +34,7 @@ namespace CombinatorialRigidity.Molecular
 variable {K : Type*} [Field K] {α β : Type*} {m : ℕ}
 
 /-- **The hinges of a configuration over an admissible picture are nonzero, at every grade** (a
-step of `lem:pencil-d-lifted-one-witness`, whose proof names it): the extensor at a link is nonzero
+step of `lem:pencil-d-lifted-one-witness`): the extensor at a link is nonzero
 exactly when the two endpoint points are independent
 (`PanelHingeFramework.toBodyHinge_supportExtensor_ne_zero_iff`), and adjacent picture points differ
 (`linearIndependent_pencilConfigPointGrade_pair`), as at one height
@@ -178,8 +179,8 @@ theorem _root_.Graph.hasLiftedRankGrade_of_exists [Finite α] [Finite β] {G : G
 /-! ## The case `d = 3` -/
 
 /-- **One attaining configuration over a main picture makes the general configuration attain**
-(`lem:pencil-lifted-one-witness`, `thm:pencil-lifted-main-component`'s third claim): the form of
-`lem:pencil-d-lifted-one-witness` (`Graph.hasLiftedRankGrade_of_exists`) at one height. Let `G` have
+(`lem:pencil-d-lifted-one-witness`, at `d = 3`): the form of
+`Graph.hasLiftedRankGrade_of_exists` at one height. Let `G` have
 a body. If a configuration `(q₀, z₀)` with `q₀` a main picture and `z₀ ∈ L(q₀)` has row rank at
 least `6(|V(G)| − 1) − def₃(G)`, the general configuration of `G` attains (`Graph.HasLiftedRank`).
 The `d = 3` configuration is that of one height (`Graph.hasLiftedRankGrade_one_iff`,

@@ -100,8 +100,8 @@ finitely many polynomials are all nonzero is admissible.
 
 \begin{definition}[The lifting space]
   \label{def:pencil-lifting-space}
-  % Pins, in order: L(q); Aff(q).
-  \lean{Graph.liftingSpace, Graph.affineLifts}
+  % Pins, in order: L(q); Aff(q); L(q)^m.
+  \lean{Graph.liftingSpace, Graph.affineLifts, Graph.liftingSpaceGrade}
   \leanok
   \uses{def:pencil-admissible-picture}
   Let $q$ be a picture of a multigraph $G$
@@ -111,7 +111,9 @@ finitely many polynomials are all nonzero is admissible.
   on $K^2$ with $z_w = h_v(q_w)$ for every $w \in N[v]$. The space
   $\mathrm{Aff}(q)$ of the \emph{globally affine} heights is the space
   of the heights $z$ with $z_w = h(q_w)$ at every body $w$, for one
-  affine function $h$ on $K^2$.
+  affine function $h$ on $K^2$. For $m \ge 0$ we write $L(q)^m$ for the
+  space of the families $z = (z^1, \dots, z^m)$ of $m$ heights of
+  $L(q)$.
 \end{definition}
 
 The conditions are linear in $z$, so $L(q)$ is a linear subspace of
@@ -230,7 +232,7 @@ same holds for each of the $d - 2$ heights.
         CombinatorialRigidity.Molecular.gradeSigma}
   \leanok
   \uses{def:pencil-d-configuration, def:pencil-lifting-space,
-        def:pencil-admissible-picture, def:pencil-d-lifted-rank}
+        def:pencil-admissible-picture}
   Let $d \ge 3$, let $q$ be an admissible picture of a multigraph $G$,
   let $(q, z)$ be a lifted picture in dimension $d$
   (\cref{def:pencil-d-configuration}), and let $v$ be a body of $G$.
@@ -314,7 +316,7 @@ the lifted points of $N[v]$, at every body $v$.
   \leanok
   \uses{def:pencil-d-configuration, def:pencil-admissible-picture,
         def:pencil-d-distinct-realization, lem:pencil-d-point-configuration,
-        def:pencil-d-lifted-rank}
+        def:pencil-lifting-space}
   Let $d \ge 3$, let $q$ be an admissible picture of a multigraph $G$,
   and let $(q, z)$ be a lifted picture in dimension $d$ with
   $z \in L(q)^{d-2}$ (\cref{def:pencil-d-configuration}). Let $C$ be the
@@ -388,9 +390,10 @@ realization, $\operatorname{rank}(q, z)$ is at most the deficiency rank
   $L(q)^{d-2}$. The induction is about a general picture with general
   heights in $L(q)$ (\cref{def:pencil-d-lifted-rank}). In each of its
   steps it then suffices to construct one lifted picture at the
-  deficiency rank, with heights in $L(q)$, over an admissible picture
-  at which $\dim L(q)$ is least
-  (\cref{lem:pencil-d-lifted-one-witness}).
+  deficiency rank, with heights in $L(q)$, over a regular picture, an
+  admissible picture at which $\dim L(q)$ is least
+  (\cref{def:pencil-min-lifting-picture},
+  \cref{lem:pencil-d-lifted-one-witness}).
 
   At zero heights the rank is known from the plane. Let $K$ be
   infinite, and let $G$ be a simple connected graph whose bodies all
@@ -453,7 +456,10 @@ realization, $\operatorname{rank}(q, z)$ is at most the deficiency rank
   A height of $L(q)$ is zero outside $V(G)$
   (\cref{def:pencil-lifting-space}). So $\dim L(q)$ is the dimension of
   a space of heights on $V(G)$, also when $G$ does not have every body
-  of the fixed set.
+  of the fixed set. The lifting system
+  (\cref{def:pencil-lifting-system}) has its unknowns at every body of
+  the fixed set, with an equation that makes each of them zero at a
+  body outside $V(G)$, so its solutions are those of the text.
 
   A motion has a screw at every body of the fixed set
   (\cref{sec:molecular-rigidity-matrix-blocks}), which is arbitrary at a
@@ -495,12 +501,440 @@ $G$ that it treats: at a general picture $q$ and at general heights in
 $L(q)$, the lifted picture has the deficiency rank
 (\cref{def:pencil-d-lifted-rank}). This subsection defines the
 statement, and shows that it holds once a single lifted picture with
-heights in $L(q)$ has that rank, over an admissible picture at which
-$\dim L(q)$ is least (\cref{lem:pencil-d-lifted-one-witness}). Over an
-infinite field the statement gives $G$ a pencil realization at the
-deficiency rank with linearly independent normals at adjacent bodies,
-which is how the reduction uses it
-(\cref{lem:pencil-d-lifted-rank-distinct}).
+heights in $L(q)$ has that rank, over a regular picture, that is, an
+admissible picture at which $\dim L(q)$ is least
+(\cref{lem:pencil-d-lifted-one-witness}). Over an infinite field the
+statement gives $G$ a pencil realization at the deficiency rank with
+linearly independent normals at adjacent bodies, which is how the
+reduction uses it (\cref{lem:pencil-d-lifted-rank-distinct}).
+
+A property of the points of $K^N$ holds at a \emph{general} point if it
+holds off the zero set of a nonzero polynomial on $K^N$
+(\cref{sec:pencil-theorem-prelim}). The statement is about a general
+point of two spaces. A picture of $G$ is a point of $K^{2|V(G)|}$. Over
+a picture $q$ the heights are restricted to the linear space
+$L(q)^{d-2}$ (\cref{def:pencil-lifting-space}), and a property holds at
+\emph{general} heights of $L(q)^{d-2}$ if it holds at every point of
+this space off the zero set of a polynomial that is nonzero at some
+point of it.
+
+\begin{definition}[The general lifted picture has the deficiency rank]
+  \label{def:pencil-d-lifted-rank}
+  % Pins, in order: the statement, for d - 2 heights; the statement at d = 3, for one height and
+  % for the lifted point at d = 3; that the two are equivalent at one height (the formalization
+  % note below).
+  \lean{Graph.HasLiftedRankGrade, Graph.HasLiftedRank, Graph.hasLiftedRankGrade_one_iff}
+  \leanok
+  \uses{def:pencil-d-configuration, def:pencil-admissible-picture,
+        def:pencil-lifting-space, def:D-deficiency}
+  Let $d \ge 2$ and $D = \binom{d+1}{2}$, and let $G$ be a multigraph.
+  The \emph{general lifted picture of $G$ has the deficiency rank in
+  dimension $d$} if there is a nonzero polynomial $f$ in the coordinates
+  of a picture such that every picture $q$ of $G$ with $f(q) \neq 0$
+  has the following two properties.
+  \begin{enumerate}
+    \item The picture $q$ is admissible
+      (\cref{def:pencil-admissible-picture}).
+    \item There is a polynomial $r$ in the coordinates of $d - 2$
+      heights, with $r(z) \neq 0$ for some $z \in L(q)^{d-2}$
+      (\cref{def:pencil-lifting-space}), such that
+      \[
+        \operatorname{rank}(q, z) \;=\;
+        D(|V(G)| - 1) - \operatorname{def}_d(G)
+      \]
+      for every $z \in L(q)^{d-2}$ with $r(z) \neq 0$
+      (\cref{def:pencil-d-configuration}, \cref{def:D-deficiency}).
+  \end{enumerate}
+\end{definition}
+
+So the statement is that a general picture $q$ of $G$ is admissible,
+and that over it the lifted picture $(q, z)$ has the deficiency rank at
+general heights $z$ of $L(q)^{d-2}$. At $d = 2$ there is no height, and
+the statement is that a general picture is admissible and that its
+planar framework has rank $3(|V(G)| - 1) - \operatorname{def}_2(G)$.
+
+The definition has no hypothesis on the field. If $K$ is infinite, a
+nonzero polynomial is nonzero at some point
+(\cref{sec:pencil-theorem-prelim}), so some picture $q$ has
+$f(q) \neq 0$, and some $z \in L(q)^{d-2}$ has $r(z) \neq 0$. Over a
+finite field a nonzero polynomial can vanish at every point, and the
+definition then holds with no picture to check. The lemmas that
+give a realization from the statement assume that $K$ is infinite.
+
+The induction on lifted pictures proves the statement in every
+dimension $d \ge 3$, over an infinite field, for every simple connected
+graph whose bodies all have degree at least two
+(\cref{thm:pencil-d-coverage}). Its steps are the subject of a later
+chapter. Three cases of the statement are proved in this chapter. Each
+is at the end of one of the next three subsections, after the results
+that its proof uses. Let $K$ be infinite and $G$ connected. The
+statement holds in dimension $d$ if it holds in a dimension $d'$ with
+$2 \le d' \le d$ and
+$\operatorname{def}_{d'}(G) = \operatorname{def}_d(G)$
+(\cref{lem:pencil-d-lifted-rank-of-le}). It holds if
+$\dim L(q) \le 3 + \operatorname{def}_d(G)$ at some admissible picture
+$q$, and then the flat lifted picture $(q, 0)$ has the deficiency rank
+(\cref{cor:pencil-d-flat-lifted-rank}). And it holds for a simple graph
+whose bodies all have degree at least two if
+$\operatorname{def}_2(G) = \operatorname{def}_d(G)$
+(\cref{cor:pencil-d-jj-flat}). The statement is defined here, before
+these subsections, because each of the three is proved as every step
+of the induction is: from one lifted picture at the deficiency rank, by
+\cref{lem:pencil-d-lifted-one-witness} below.
+
+\begin{fmlnote}
+  In the text the statement is one definition, for every $d \ge 2$. The
+  formalization has two, as it has two definitions of the lifted point
+  (the note after \cref{def:pencil-d-configuration}). The first is for
+  every number of heights. The second is at $d = 3$, for one height
+  that is a map on the bodies, and for the lifted point at $d = 3$.
+  With one height the two statements are equivalent. The formalization
+  has the second because the results that are proved at $d = 3$ only
+  are stated with it, among them the induction in dimension three
+  (\cref{thm:pencil-lifted-coverage}).
+\end{fmlnote}
+
+Over an infinite field the statement gives a pencil realization, as a
+lifted picture with heights in $L(q)$ is one
+(\cref{lem:pencil-d-config-realization}). The reduction uses the
+statement in this form only (\cref{lem:pencil-d-distinct-statement}).
+
+\begin{lemma}[A pencil realization from the general lifted picture]
+  \label{lem:pencil-d-lifted-rank-distinct}
+  \lean{Graph.HasLiftedRankGrade.hasGradedDistinctPencilRealization}
+  \leanok
+  \uses{def:pencil-d-lifted-rank, def:pencil-d-distinct-realization}
+  Let $K$ be infinite and $d \ge 3$, and let $G$ be a multigraph. If
+  the general lifted picture of $G$ has the deficiency rank in
+  dimension $d$ (\cref{def:pencil-d-lifted-rank}), then $G$ has a pencil
+  realization at the deficiency rank in dimension $d$ with linearly
+  independent normals at adjacent bodies
+  (\cref{def:pencil-d-distinct-realization}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-config-realization}
+  Let $f$ be the polynomial of \cref{def:pencil-d-lifted-rank}. As $K$
+  is infinite and $f$ is nonzero, some picture $q$ has $f(q) \neq 0$.
+  It is admissible, and for its polynomial $r$ some
+  $z \in L(q)^{d-2}$ has $r(z) \neq 0$. Then
+  $\operatorname{rank}(q, z)$ is the deficiency rank, and the lifted
+  picture $(q, z)$ is a pencil realization of $G$ at the deficiency
+  rank with linearly independent normals at adjacent bodies
+  (\cref{lem:pencil-d-config-realization}).
+\end{proof}
+
+To prove the statement at a graph $G$, in each step of the induction
+we construct one lifted picture of $G$ at the deficiency rank. The rest
+of the subsection shows that one suffices
+(\cref{lem:pencil-d-lifted-one-witness}). The rank of a lifted picture
+is at least a given value where some minor of its rigidity matrix is
+nonzero, which is a polynomial condition on the picture and the
+heights. So it remains to extend the heights of the one lifted picture,
+which lie in $L(q_0)$ at its picture $q_0$, to heights in $L(q)$ at a
+general picture $q$, by polynomials in the coordinates of $q$. For this
+we write $L(q)$ as the space of the heights of the solutions of a
+linear system.
+
+\begin{definition}[The lifting system]
+  \label{def:pencil-lifting-system}
+  % Pins, in order: the system, as a matrix of polynomials in the coordinates of the picture,
+  % whose unknowns are zero at a body outside V(G) (fmlnote:pencil-lifting-space); that the
+  % heights of its solutions form L(q); the dimension of its solutions over an admissible
+  % picture.
+  \lean{Graph.liftingMatrix, Graph.map_ker_liftingMatrix,
+        Graph.finrank_ker_liftingMatrix}
+  \leanok
+  \uses{def:pencil-lifting-space, def:pencil-admissible-picture}
+  Let $q$ be a picture of a multigraph $G$. The \emph{lifting system}
+  $M(q)$ of $G$ at $q$ is the system of the linear equations
+  \[
+    z_w \;=\; a_v x_w + c_v y_w + e_v
+    \qquad \text{for every body } v \text{ and every } w \in N[v]
+  \]
+  in the unknowns $z_w$, one at each body $w$, and $a_v$, $c_v$ and
+  $e_v$, three at each body $v$. Its coefficients are polynomials in
+  the coordinates of $q$, and $\ker M(q)$ is its space of solutions.
+  The heights $z$ of the solutions form $L(q)$
+  (\cref{def:pencil-lifting-space}). If $q$ is admissible
+  (\cref{def:pencil-admissible-picture}), then
+  $\dim \ker M(q) = \dim L(q)$.
+\end{definition}
+\begin{proof}
+  \leanok
+  The equations at a body $v$ are $z_w = h_v(q_w)$ for $w \in N[v]$,
+  where $h_v$ is the affine function
+  $h_v(\xi, \eta) = a_v \xi + c_v \eta + e_v$ on $K^2$. So a height lies
+  in $L(q)$ exactly when it is the height of a solution, and the map
+  that takes a solution to its height is a linear map of $\ker M(q)$
+  onto $L(q)$. Let $q$ be admissible, and let the height of a solution
+  be zero. At each body $v$ the function $h_v$ then vanishes at the
+  points of three members of $N[v]$ that do not lie on one line, so
+  $h_v = 0$. Hence the map is injective, and
+  $\dim \ker M(q) = \dim L(q)$. That the heights determine the affine
+  functions over such a picture is as in Whiteley's proof
+  of~\cite[Theorem~3.1]{whiteley1989} (p.~84).
+\end{proof}
+
+These are the equations of scene analysis for the incidence structure
+whose points are the bodies of $G$ and whose faces are its closed
+neighbourhoods: Whiteley's equations~(1)~\cite[p.~272]{whiteley1984}
+and Sugihara's fundamental equations~(2)~\cite[p.~80]{sugihara1984}.
+They write the plane of a face as $a\xi + b\eta + \zeta + c = 0$, so
+that $(a_v, c_v, e_v) = -(a, b, c)$.
+
+The kernel of a matrix of polynomials is no larger at the points near a
+given point than at that point. Where its dimension is the same, a
+vector of the kernel at the point extends to vectors of the kernel that
+are polynomial in the parameters. We state this for any matrix of
+polynomials, as the contraction step of the induction applies it to
+another system (\cref{def:pencil-contract-lifting-system}).
+
+\begin{lemma}[A polynomial section of the kernel]
+  \label{lem:pencil-polynomial-section}
+  \lean{Matrix.exists_mvPolynomial_section_mulVec_eq_zero}
+  \leanok
+  Let $M(t)$ be a matrix whose entries are polynomials in parameters
+  $t$, let $t_0$ be a point, and let $x_0$ be a vector with
+  $M(t_0)\, x_0 = 0$. Then there are a polynomial $f$ in $t$ with
+  $f(t_0) \neq 0$ and a vector $x(t)$ of polynomials in $t$ with
+  $x(t_0) = x_0$ such that, at every point $t$ with $f(t) \neq 0$,
+  \[
+    \dim \ker M(t) \;\le\; \dim \ker M(t_0),
+  \]
+  and $M(t)\, x(t) = 0$ if equality holds.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $E$ be a projection onto $\ker M(t_0)$, a matrix with image
+  $\ker M(t_0)$ that fixes every vector of it. The stacked matrix
+  $[M(t_0); E]$, with the rows of $M(t_0)$ above those of $E$, is
+  injective: a vector that it takes to zero lies in $\ker M(t_0)$, so
+  $E$ fixes it, and $E$ takes it to zero. Let $H$ be a left inverse of
+  $[M(t_0); E]$, and let
+  $J(t) = H\,[M(t); E]$. This is a square matrix of polynomials in $t$,
+  and $J(t_0)$ is the identity. Let $f = \det J$, so that
+  $f(t_0) = 1$, and let $x(t) = \operatorname{adj} J(t)\, x_0$, where
+  $\operatorname{adj}$ is the adjugate. Then $x(t_0) = x_0$.
+
+  Let $f(t) \neq 0$. Then $J(t)$ is invertible, so $[M(t); E]$ is
+  injective. A vector $y \in \ker M(t)$ with $E y = 0$ is taken to zero
+  by $[M(t); E]$, so it is zero. Hence $E$ maps $\ker M(t)$ injectively
+  into $\ker M(t_0)$, and $\dim \ker M(t) \le \dim \ker M(t_0)$. If
+  equality holds, $E$ maps $\ker M(t)$ onto $\ker M(t_0)$, and some
+  $y \in \ker M(t)$ has $E y = x_0$. As $M(t)\, y = 0$,
+  $M(t_0)\, x_0 = 0$ and $E x_0 = x_0$,
+  \[
+    J(t)\, y \;=\; H\,[0; x_0] \;=\; H\,[M(t_0)\, x_0; E x_0]
+    \;=\; J(t_0)\, x_0 \;=\; x_0 .
+  \]
+  By Cramer's rule,
+  $x(t) = \operatorname{adj} J(t)\, J(t)\, y = f(t)\, y$, which lies in
+  $\ker M(t)$.
+\end{proof}
+
+By the lemma, a solution of the lifting system at a picture $q_0$
+extends to the pictures $q$ near $q_0$ at which
+$\dim \ker M(q) \ge \dim \ker M(q_0)$. Over the admissible pictures
+this dimension is $\dim L(q)$. So the condition holds at every
+admissible picture when $\dim L(q_0)$ is least.
+
+\begin{definition}[Regular picture]
+  \label{def:pencil-min-lifting-picture}
+  \lean{Graph.IsMinLiftingPicture}
+  \leanok
+  \uses{def:pencil-lifting-space, def:pencil-admissible-picture}
+  Let $G$ be a multigraph. A picture $q_0$ of $G$ is \emph{regular} if
+  it is admissible (\cref{def:pencil-admissible-picture}) and
+  $\dim L(q_0) \le \dim L(q)$ for every admissible picture $q$ of $G$
+  (\cref{def:pencil-lifting-space}).
+\end{definition}
+
+The regular pictures are the admissible pictures at which the matrix
+of the lifting system has its largest rank among the admissible
+pictures, as there $\dim \ker M(q) = \dim L(q)$
+(\cref{def:pencil-lifting-system}). The name is after the regular
+points of Asimow and Roth, the points at which the derivative of a
+smooth map has its largest rank, which for the edge function of a
+graph are the frameworks at which the rigidity matrix has its largest
+rank~\cite{asimowRoth1978}. Over the reals, $\dim L(q_0) - 3$ at a
+regular picture $q_0$ is the generic degree of freedom, in the sense of
+Whiteley~\cite[Definition~2.4]{whiteley1984}, of the incidence
+structure whose faces are the closed neighbourhoods: the least
+dimension of the space of scenes over a picture, less three. That
+least dimension is attained on a nonempty Zariski-open set of pictures,
+which meets the admissible ones, and over an admissible picture the
+scenes form a space of dimension $\dim L(q)$
+(\cref{def:pencil-lifting-system}).
+
+\begin{lemma}[A general picture is regular]
+  \label{lem:pencil-lifted-main-picture-open}
+  % Pins, in order: that G has a regular picture; the first statement; that a general picture
+  % is regular.
+  \lean{Graph.exists_isMinLiftingPicture, Graph.IsMinLiftingPicture.exists_mvPolynomial,
+        Graph.exists_mvPolynomial_isMinLiftingPicture}
+  \leanok
+  \uses{def:pencil-min-lifting-picture}
+  Let $G$ be a multigraph, and let $q_0$ be a regular picture of $G$
+  (\cref{def:pencil-min-lifting-picture}). Then there is a polynomial
+  $f$ in the coordinates of a picture, with $f(q_0) \neq 0$, such that
+  every picture $q$ of $G$ with $f(q) \neq 0$ is regular. If $K$ is
+  infinite and $G$ is loopless, with $|N[v]| \ge 3$ at every body $v$,
+  then $G$ has a regular picture, and so a general picture of $G$ is
+  regular.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:pencil-lifting-system, lem:pencil-polynomial-section}
+  Let $q_0$ be regular. For every pair of adjacent bodies $u$ and $v$,
+  one of the polynomials $x_u - x_v$ and $y_u - y_v$ in the coordinates
+  of a picture is nonzero at $q_0$. For every body $v$, the determinant
+  of the vectors $(q_w, 1)$ of some three members of $N[v]$ is nonzero
+  at $q_0$. Let $f_0$ be the product of these polynomials, one for each
+  pair of adjacent bodies and one for each body. Then
+  $f_0(q_0) \neq 0$, and every picture $q$ with $f_0(q) \neq 0$ is
+  admissible.
+
+  By \cref{lem:pencil-polynomial-section}, applied to the lifting
+  system at $q_0$ and its zero solution, there is a polynomial $f_1$
+  with $f_1(q_0) \neq 0$ such that
+  $\dim \ker M(q) \le \dim \ker M(q_0)$ at every picture $q$ with
+  $f_1(q) \neq 0$. Let $f = f_0 f_1$, and let $q$ be a picture with
+  $f(q) \neq 0$. Then $q$ is admissible, so
+  \[
+    \dim L(q) \;=\; \dim \ker M(q) \;\le\; \dim \ker M(q_0)
+    \;=\; \dim L(q_0)
+  \]
+  (\cref{def:pencil-lifting-system}). As $q_0$ is regular,
+  $\dim L(q_0) \le \dim L(q')$ for every admissible picture $q'$, so
+  $q$ is regular.
+
+  Now let $K$ be infinite, and let $G$ be loopless with
+  $|N[v]| \ge 3$ at every body $v$. Then $G$ has an admissible picture,
+  with its bodies at distinct points of a parabola (the paragraph after
+  \cref{def:pencil-admissible-picture}). Among the admissible pictures,
+  let $q_0$ be one at which $\dim L(q)$ is least. It is regular, and
+  its polynomial $f$ is nonzero, as $f(q_0) \neq 0$.
+\end{proof}
+
+\begin{lemma}[One lifted picture suffices]
+  \label{lem:pencil-d-lifted-one-witness}
+  % Pins, in order: the lemma; the lemma at d = 3, for one height and for the lifted point at
+  % d = 3 (the formalization note after def:pencil-d-lifted-rank).
+  \lean{Graph.hasLiftedRankGrade_of_exists, Graph.hasLiftedRank_of_exists}
+  \leanok
+  \uses{def:pencil-min-lifting-picture, def:pencil-d-lifted-rank}
+  Let $d \ge 2$ and $D = \binom{d+1}{2}$, and let $G$ be a multigraph
+  with at least one body. Let $q_0$ be a regular picture of $G$
+  (\cref{def:pencil-min-lifting-picture}), and let
+  $z_0 \in L(q_0)^{d-2}$ be heights with
+  \[
+    \operatorname{rank}(q_0, z_0) \;\ge\;
+    D(|V(G)| - 1) - \operatorname{def}_d(G).
+  \]
+  Then the general lifted picture of $G$ has the deficiency rank in
+  dimension $d$ (\cref{def:pencil-d-lifted-rank}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:pencil-lifting-system, lem:pencil-polynomial-section,
+        lem:pencil-d-config-realization, def:panel-support-extensor,
+        lem:rank-polynomial-of-le-finrank,
+        lem:relative-deficiency-rank-bound}
+  \emph{The rank.} Let $(q, z)$ be a lifted picture of $G$ over an
+  admissible picture $q$. Its lifted points at the two ends of an edge
+  are linearly independent (the proof of
+  \cref{lem:pencil-d-config-realization}), so every extensor
+  $C(b_u, b_v)$ of its framework is nonzero
+  (\cref{def:panel-support-extensor}). As $G$ has at least one body,
+  $\operatorname{rank}(q, z)$ is then at most the deficiency rank
+  (\cref{lem:relative-deficiency-rank-bound}). At $(q_0, z_0)$ the
+  extensors are nonzero, as $q_0$ is admissible, and the rank is at
+  least the deficiency rank. So by
+  \cref{lem:rank-polynomial-of-le-finrank} there is a polynomial $s$ in
+  the coordinates of the normals of a panel-hinge framework on $G$,
+  nonzero at the lifted points of $(q_0, z_0)$, such that the framework
+  has rank at least the deficiency rank wherever $s$ is nonzero. We
+  write $s(q, z)$ for the value of $s$ at the lifted points of
+  $(q, z)$, a polynomial in the coordinates of $q$ and of $z$. So
+  $\operatorname{rank}(q, z)$ is the deficiency rank whenever $q$ is
+  admissible and $s(q, z) \neq 0$.
+
+  \emph{Heights at a general picture.} Let $f_0$ be the polynomial of
+  the proof of \cref{lem:pencil-lifted-main-picture-open} for $q_0$: it
+  has $f_0(q_0) \neq 0$, and every picture $q$ with $f_0(q) \neq 0$ is
+  admissible. For $i = 1, \dots, d - 2$ the height $z_0^i$ lies in
+  $L(q_0)$, so it is the height of a solution $x_0^i$ of the lifting
+  system $M(q_0)$ (\cref{def:pencil-lifting-system}). By
+  \cref{lem:pencil-polynomial-section} there are a polynomial $f_i$
+  with $f_i(q_0) \neq 0$ and a vector $x^i(q)$ of polynomials in the
+  coordinates of $q$ with $x^i(q_0) = x_0^i$, such that
+  $M(q)\, x^i(q) = 0$ at every picture $q$ with $f_i(q) \neq 0$ and
+  $\dim \ker M(q) \ge \dim \ker M(q_0)$. Let $\hat z^i(q)$ be the
+  height of $x^i(q)$, and let
+  $\hat z(q) = (\hat z^1(q), \dots, \hat z^{d-2}(q))$, so that
+  $\hat z(q_0) = z_0$. Let $q$ be a picture at which
+  $f_0, f_1, \dots, f_{d-2}$ are all nonzero. Then $q$ is admissible,
+  and
+  \[
+    \dim \ker M(q) \;=\; \dim L(q) \;\ge\; \dim L(q_0)
+    \;=\; \dim \ker M(q_0),
+  \]
+  as $q_0$ is regular. So each $x^i(q)$ is a solution of $M(q)$, and
+  $\hat z(q) \in L(q)^{d-2}$.
+
+  \emph{The two polynomials.} Let
+  \[
+    f(q) \;=\; f_0(q)\, f_1(q) \cdots f_{d-2}(q)\; s(q, \hat z(q)),
+  \]
+  a polynomial in the coordinates of $q$. It is nonzero, as
+  $f(q_0) \neq 0$: each $f_i(q_0)$ is nonzero, and
+  $s(q_0, \hat z(q_0)) = s(q_0, z_0) \neq 0$. Let $q$ be a picture with
+  $f(q) \neq 0$. Then $q$ is admissible and
+  $\hat z(q) \in L(q)^{d-2}$. Let $r(z) = s(q, z)$, a polynomial in the
+  coordinates of the heights. Then $r(\hat z(q)) \neq 0$, and
+  $\operatorname{rank}(q, z)$ is the deficiency rank at every $z$ with
+  $r(z) \neq 0$. So $f$ and $r$ are as
+  \cref{def:pencil-d-lifted-rank} requires.
+\end{proof}
+
+In a step of the induction we choose the one lifted picture by several
+conditions at once. For the picture, finitely many properties that each
+hold at a general picture hold together at some picture, as a product
+of nonzero polynomials is nonzero (\cref{sec:pencil-theorem-prelim}).
+The heights are restricted to $L(q)^{d-2}$, and there the next lemma
+applies.
+
+\begin{lemma}[Two polynomials on a linear space]
+  \label{lem:pencil-lifted-fibre-intersection}
+  \lean{MvPolynomial.exists_mem_eval_ne_zero₂}
+  \leanok
+  Let $K$ be infinite, and let $L$ be a linear subspace of $K^N$. If
+  two polynomials on $K^N$ are each nonzero at some point of $L$, then
+  both are nonzero at one point of $L$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $z_1, z_2 \in L$ be points at which the first and the second
+  polynomial are nonzero. On the points $z_1 + t\,(z_2 - z_1)$ with
+  $t \in K$, each of the two is a polynomial in $t$. The first of
+  these is nonzero at $t = 0$ and the second at $t = 1$, so their
+  product is a nonzero polynomial in one variable. As $K$ is infinite,
+  it is nonzero at some $t$. The point $z_1 + t\,(z_2 - z_1)$ lies in
+  $L$, and both polynomials are nonzero there.
+\end{proof}
+
+The lemma is the reason why the statement of
+\cref{def:pencil-d-lifted-rank} is about every $z \in L(q)^{d-2}$ with
+$r(z) \neq 0$, and not about one $z$. Where the statement is known,
+the lemma applies to its polynomial $r$ and to the polynomial of a
+second condition on the heights, and gives heights in $L(q)^{d-2}$ at
+which both are nonzero. In geometric terms the lemma says that two
+nonempty Zariski-open subsets of a linear space meet, that is, that a
+linear space is irreducible. The proofs use this of the space of
+pictures and of each space $L(q)^{d-2}$. They do not use it of the set
+of all the lifted pictures with heights in $L(q)$, which is not a
+linear space.
 
 \subsection{Linear maps of the lifted points}
 

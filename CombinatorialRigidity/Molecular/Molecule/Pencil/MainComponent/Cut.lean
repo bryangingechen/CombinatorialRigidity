@@ -29,7 +29,7 @@ smaller graphs and of the main-picture polynomial of `G` (`lem:pencil-lifted-mai
 finds heights in the lifting space `L_G(q)` where two nonempty Zariski-open conditions meet
 (`MvPolynomial.exists_mem_eval_ne_zero₂`, `lem:pencil-lifted-fibre-intersection`); and it counts the
 rank and the deficiency, ending at `Graph.hasLiftedRank_of_exists`
-(`lem:pencil-lifted-one-witness`). At
+(`lem:pencil-d-lifted-one-witness`). At
 a cut vertex and along a chain of bridges each side meets the rest of `G` at one body, so
 restriction maps `L_G(q)` onto the lifting space of each side at every picture
 (`lem:pencil-cut-fibre`, `lem:pencil-bridge-fibre`).

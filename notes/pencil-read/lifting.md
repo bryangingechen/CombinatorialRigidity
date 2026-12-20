@@ -414,9 +414,9 @@ The symbols of the realizations chapter and of the exemplar hold: `(C, b, Π)`, 
 | the embedding, the screw embedding | `ι`, and one letter that is not `φ` | `φ` for the screw embedding, as the old text has it |
 | the lifting planes | `F(q)`, families `h = (h_v)` | |
 | the planar framework of `q` | the lifted picture of `q` in dimension two, with no height, and `rank(q)` (C4) | `P_q`, as `P` is a partition |
-| polynomials | lower-case letters; none is `D`, `P`, `Z` or `g` | `D` (the dimension of the screw space), `Z(q)` beside `Z(G, C)` |
+| polynomials | lower-case letters; none is `D`, `P`, `Z` or `g`; `f` in the picture and `r` in the heights (group 2) | `D` (the dimension of the screw space), `Z(q)` beside `Z(G, C)` |
 | the graphs of the induction | "a simple connected graph whose bodies all have degree at least two" | "the standing hypotheses" |
-| a picture at which `dim L(q)` is least | in words (C6) | "main picture", `ℓ_0`, `U`, a new term |
+| a picture at which `dim L(q)` is least | a regular picture (group 2; C6 as the PI changed it) | "main picture", `ℓ_0`, `U` |
 
 ## The debts, and the group that pays each
 
@@ -834,6 +834,212 @@ the flat lifted picture has the statement and Whiteley's credit, and does not re
 `thm:pencil-jj-equality`. *Group 6*: the remark of "Examples and remarks" on the scenes of scene
 analysis does not repeat it; the group re-reads the remark's seven citations of nodes that have
 moved since.
+
+## Group 2: "The general lifted picture" (item 6, 2026-12-20)
+
+One commit. The subsection is 441 lines and 3,305 words, with no label until item 12's table. It
+replaces 383 lines of the old files (`main-component.tex` 4,224 to 3,915, `pencil-d.tex` 5,513 to
+5,439). The account is of nodes, pins and statements.
+
+**The main line**, in its order: the statement that the induction proves; over an infinite field it
+gives a pencil realization with independent normals at adjacent bodies; `L(q)` is the space of the
+heights of the solutions of the lifting system `M(q)`, whose coefficients are polynomials in the
+picture; a vector of the kernel of a matrix of polynomials extends by polynomials where the
+kernel is no smaller; the regular pictures, and that a general picture is regular; one lifted
+picture at the deficiency rank over a regular picture suffices; two polynomials that are each
+nonzero somewhere on a linear space are nonzero together somewhere on it. Off it: one
+formalization note, two paragraphs of credits.
+
+**Read on the Lean before a statement was written**: the bodies of `Graph.HasLiftedRankGrade`,
+`Graph.HasLiftedRank`, `Graph.liftingSpaceGrade`, `Graph.IsMinLiftingPicture` and
+`Graph.liftingMatrix`; the statements of `Graph.hasLiftedRankGrade_one_iff`,
+`Graph.hasLiftedRankGrade_of_exists` (with its proof, step by step), `Graph.hasLiftedRank_of_exists`,
+`Graph.HasLiftedRankGrade.hasGradedDistinctPencilRealization`, `Graph.map_ker_liftingMatrix`,
+`Graph.finrank_ker_liftingMatrix`, the three pins on the regular pictures,
+`Matrix.exists_mvPolynomial_section_mulVec_eq_zero`, `MvPolynomial.exists_mem_eval_ne_zero₂` and
+`PanelHingeFramework.exists_rankPolynomial_of_le_finrank_linking`; and, for the paragraph on the
+order, the statements of `Graph.HasLiftedRankGrade.of_le`,
+`Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le` and `cor:pencil-d-jj-flat`. No `lake lean`
+witness was run: each claim is the body or the statement of a declaration that builds.
+
+**Where the nodes and the pins went.**
+
+- **`def:pencil-d-lifted-rank`**, "The general lifted picture has the deficiency rank", from
+  `d = 2`, as the body is for every number of heights: a nonzero polynomial `f` in the picture
+  such that every `q` with `f(q) ≠ 0` is admissible and has a polynomial `r` in the heights,
+  nonzero somewhere on `L(q)^{d−2}`, with `rank(q, z) = D(|V(G)| − 1) − def_d(G)` at every
+  `z ∈ L(q)^{d−2}` with `r(z) ≠ 0`. The rank is fixed and there is no parameter `r` for it, as in
+  the Lean. The cheapest witnesses are in the text after it: at `d = 2` the statement is about the
+  planar framework, and over a finite field `f` can vanish everywhere, so the statement can hold
+  with no picture. It absorbs `def:pencil-lifted-rank` and, in its formalization note,
+  `lem:pencil-d-lifted-rank-three`. **Three pins**: `Graph.HasLiftedRankGrade`,
+  `Graph.HasLiftedRank` (the statement at `d = 3`, which the nodes at `d = 3` reach) and
+  `Graph.hasLiftedRankGrade_one_iff`. The note says that the formalization has two statements, as
+  it has two lifted points, and why.
+- **`lem:pencil-d-lifted-rank-distinct`**, "A pencil realization from the general lifted picture",
+  with `K` infinite and `d ≥ 3`; one pin, as before.
+- **`def:pencil-lifting-system`**, a definition with a proof, as before: the equations
+  `z_w = a_v x_w + c_v y_w + e_v`, `ker M(q)`, that the heights of the solutions form `L(q)`, and
+  `dim ker M(q) = dim L(q)` over an admissible picture. Three pins as before. Its old note is gone.
+  The note on the ambient sets has one more sentence, that the unknowns of the system are zero at a
+  body outside `V(G)`.
+- **`lem:pencil-polynomial-section`**: the statement in lower-case letters, with "if equality
+  holds" for the Lean's `dim ker M(t_0) ≤ dim ker M(t)`, which under `f(t) ≠ 0` is the same. The
+  proof is the old one, re-derived line by line, with the step that `E` is injective on
+  `ker M(t)` written out.
+- **`def:pencil-min-lifting-picture`**, "Regular picture": admissible, and
+  `dim L(q_0) ≤ dim L(q)` at every admissible `q`, which is the body. Without `ℓ_0` and `U`.
+- **`lem:pencil-lifted-main-picture-open`**, "A general picture is regular": at a regular `q_0`, a
+  polynomial that is nonzero at `q_0` and whose non-roots are regular (no hypothesis on the field
+  or on `G`, as its pin has none); with `K` infinite, `G` loopless and `|N[v]| ≥ 3` at every body,
+  a regular picture exists, and a general picture is regular. Three pins as before.
+  **`fmlnote:pencil-lifted-main-picture-open` is deleted**: the lemma has the two hypotheses that
+  the note named, and states what each pin states.
+- **`lem:pencil-d-lifted-one-witness`**, "One lifted picture suffices", from `d = 2`, with no
+  hypothesis on the field. It absorbs `lem:pencil-lifted-one-witness`. **Two pins**, the lemma
+  and its form at `d = 3`. Both proofs were read; the one at `d = 3` was the full one, and the
+  other cited it. The proof is told once, in three steps, against the Lean proof: the rank (at
+  most the deficiency rank over an admissible picture; a polynomial `s` in the normals off whose
+  zeros it is at least that); heights `ẑ(q)` that are polynomial in the picture, one polynomial
+  section for each height; the polynomials `f = f_0 f_1 ⋯ f_{d−2} · s(q, ẑ(q))` and
+  `r(z) = s(q, z)`, which are the Lean's.
+- **`lem:pencil-lifted-fibre-intersection`**, "Two polynomials on a linear space"; one pin.
+- **Dropped**: `rem:pencil-lifted-main-component`, `thm:pencil-lifted-main-component` and its
+  note. The theorem's three pins are pins of the three lemmas.
+- **In group 1's nodes**: `def:pencil-lifting-space` has one more sentence, the notation `L(q)^m`,
+  and the pin `Graph.liftingSpaceGrade` (three pins). `lem:pencil-d-condition-linear` and
+  `lem:pencil-d-config-realization` no longer `\uses` `def:pencil-d-lifted-rank`, which they cited
+  for that notation.
+
+**The pins that went** (C8), 1213 to 1209: `Graph.mem_liftingSpaceGrade`, which has callers, and
+the three pins of the dropped theorem, each still a pin of its lemma. Moved, not gone:
+`Graph.liftingSpaceGrade`, `Graph.HasLiftedRank`, `Graph.hasLiftedRankGrade_one_iff`,
+`Graph.hasLiftedRank_of_exists`. No declaration is left with neither a pin nor a caller.
+
+**`scripts/blueprint-deps.py`, against the parent**: nodes 754 to 750; pins 1213 to 1209; nodes
+with four pins or more 34 and 34; missing edges 23 to 12; reached only through another pinned
+node 109 to 105; `\uses` with no Lean basis 169 to 162; pins that nothing reaches 215 and 215. No
+missing or unbacked edge is new: two unbacked edges are the parent's with the absorbed label
+replaced (`cor:pencil-flat-lifted-rank` to the lemma that one lifted picture suffices;
+`lem:pencil-ear-hinge-span` to `def:pencil-d-configuration`). The eleven missing edges that went
+were to `lem:pencil-d-lifted-rank-three` (five) and from the two nodes of `main-component.tex` that are
+gone (six). Four
+nodes of `pencil-d.tex` cited `def:pencil-d-lifted-rank` for `L(q)^{d−2}` alone and lost the edge
+(`lem:pencil-d-ear-data`, `lem:pencil-d-embed-config-rank`, `lem:pencil-d-lifting-restrict`,
+`lem:pencil-d-planes-meet`); each has `def:pencil-lifting-space`.
+
+**Citations.** `def:pencil-lifted-rank` had 42. Twenty-one are `def:pencil-d-lifted-rank` (twenty
+of `main-component.tex`, one of the overview). Ten, which cited it for the rank of a lifted
+picture, are `def:pencil-d-configuration`, where group 1 defined the rank: eight of
+`main-component.tex` (`lem:pencil-rank-scale-shift`, `thm:pencil-flat-rank`,
+`lem:pencil-contract-magnified-rank`, `lem:pencil-ear-hinge-span` and one sentence of text) and
+two of the overview. Two stood beside the label that takes their place and are removed (a
+`\uses` entry of `lem:pencil-ear-data-open`, an entry of the overview's dictionary). Nine went
+with their environments. `lem:pencil-lifted-one-witness` is
+`lem:pencil-d-lifted-one-witness` at twenty-one places (the title of
+`rlem:pencil-theorem-one-witness` among them), and six went with their environments.
+`lem:pencil-d-lifted-rank-three`: its five citations in `pencil-d.tex` are removed, as the text
+has one statement. `rem:pencil-lifted-main-component`: `intro.tex` cites
+`def:pencil-min-lifting-picture`, and the two glossaries of the old chapters end at "We never form
+it". `thm:pencil-lifted-main-component`: one `\uses` entry removed. `sec:main-component-carrier`:
+the two openings of the old chapters cite `sec:pencil-lifting` for these nodes, and the overview's
+table cites the lemma; eight citations are left for group 6, seven of scene analysis and one
+in the old opening of `pencil-d.tex`.
+
+**The term "regular picture"** (C6, as the PI changed it). It is defined at
+`def:pencil-min-lifting-picture`, with the reason for the name in the text after it. It is used in
+ten places of this chapter (the remark `rem:pencil-why-lifting` among them, with a gloss and the
+definition's label), in two of the overview (the sentence after `rlem:pencil-theorem-one-witness`
+and the dictionary of section 9), in `intro.tex` once, and, by substitution for "main picture",
+in about 75 places of the two old chapters. Three sentences of `main-component.tex` that used `ℓ_0`
+(`cor:pencil-flat-lifted`, `thm:pencil-jj-equality` and its proof) say the same in words.
+
+**`rem:pencil-why-lifting`, re-read.** Its two sentences on this subsection are exact against the
+restated statements: the induction is about a general picture with general heights in `L(q)`, and
+one lifted picture at the deficiency rank over a regular picture suffices. One change, the term.
+
+**`pencil-theorem.tex`.** Beside the citations and the term: nothing. Section 4 still says "the
+general lifted picture of `G` has rank `r`", with a parameter that the definition it cites does
+not have (also in section 8). It is item 10's.
+
+**The old files.** `sec:main-component-carrier` has a lead-in that points here, the paragraph on
+scene analysis and two paragraphs for group 6 (the first reworded at its head, as the definition
+it followed is gone), the two lemmas of group 3, `def:pencil-weighted-lifting-system` with its
+lead-in (item 7), and the two nodes of group 6. The old subsection of `pencil-d.tex` has a
+sentence that gives the old words for the statement, and the nodes of group 3 and of item 7.
+
+**Cut**: the old opener's paragraph on this subsection; the remark and the theorem on the main
+component; `ℓ_0`, `U`, "main picture", "attains"; the vector bundle; the three Lean names in
+`\texttt` in the old proofs. **Credits kept at their nodes** (C10): the equations of scene
+analysis (Whiteley, Sugihara), at the lifting system; that the heights determine the planes
+(Whiteley 1989, Theorem 3.1), in its proof; the generic degree of freedom (Whiteley 1984,
+Definition 2.4), at the regular pictures. **A credit added**: the name "regular" is after the
+regular points of Asimow and Roth 1978, read on the PDF (the definition of a regular point of a
+smooth map, and of the edge function of a graph); no page is cited.
+
+**Lean, docstrings only**, five files of `Pencil/Grade` and `Pencil/MainComponent`
+(`Grade/Carrier.lean`, `Grade/Witness.lean`, `MainComponent/Carrier.lean`, `MainComponent/Cut.lean`,
+`MainComponent/Orbit.lean`): the five labels that are gone; the leads of the declarations whose pin
+moved; "whose proof names it", which no proof does now; and "regular picture" where a lead said
+"main picture", with one sentence in two module docstrings that the other docstrings say "main
+picture", "configuration" and "attains". `scripts/check-docstring-labels.py` is at 0. The full
+build rebuilt the five modules and no importer, with no warning; `lake lint` passed.
+
+**The builder's calls, for the PI's read.**
+
+1. *The term "regular picture" is defined* (C6), and the two old chapters have it for "main
+   picture" by substitution, so that the definition they cite defines their word.
+2. *The statement and the lemma that one lifted picture suffices are from `d = 2`*, as the
+   formalization has them and as lifted pictures are (C4), with one sentence on `d = 2`.
+3. *The explanation of the order* (C1) is one paragraph after the definition: the induction proves
+   the statement; three cases of it are at the ends of the next three subsections, each named
+   with its hypothesis; and the statement comes first because all three are proved from one
+   lifted picture.
+4. *That the definition has no hypothesis on the field is a paragraph after it*, as a reader
+   expects "Let `K` be infinite" there.
+5. *`L(q)^m` is defined in `def:pencil-lifting-space`*, a node of group 1 that the PI has read, and
+   its pin moved there. So the definition has three pins, and the lifting lemma no longer depends
+   on the statement of the induction in the graph.
+6. *The note on the ambient sets*, also read, has one more sentence, on the lifting system.
+7. *The lifting system has unknowns `a_v`, `c_v`, `e_v`*, the letters of the lifting lemma, where
+   the old text had a vector `h_v ∈ K^3`; `h_v` is the affine function, as in subsection 1.
+8. *The letters*: `f` and `r` for the two polynomials of the statement; `s` for the minor, in one
+   proof; `t` for the parameters of the lemma on the kernel, `x(t)` for the vector of polynomials,
+   `E`, `H` and `J(t)` in its proof; `ẑ(q)` for the heights that are polynomial in `q`, the old
+   `Z(q)`.
+9. *The titles*: "The general lifted picture has the deficiency rank", "A pencil realization from
+   the general lifted picture", "Regular picture", "A general picture is regular", "One lifted
+   picture suffices" (the overview's), "Two polynomials on a linear space".
+10. *After the last lemma, four sentences*: why the statement has the polynomial `r` and is not
+    about one `z`; and, for the dropped remark, that the proofs use the irreducibility of the
+    space of pictures and of each `L(q)^{d−2}` and not of the set of all lifted pictures with
+    heights in `L(q)`.
+11. *The proof of `lem:pencil-polynomial-section` is kept in full* (two paragraphs), as the
+    overview only names Cramer's rule.
+12. *The polynomial whose non-roots are admissible is built in the proof of
+    `lem:pencil-lifted-main-picture-open`*, and the proof that one lifted picture suffices cites
+    that proof for it, with no `\uses` entry, which would have no Lean basis.
+
+**Seen and not changed.** The overview's parameter `r` (above). The dictionary of the overview's
+section 9 keeps the old chapters' words. `lem:pencil-ear-hinge-span` cites
+`def:pencil-d-configuration` for a framework on any points, an edge with no Lean basis as before.
+The Lean docstrings say "main picture" at 51 places of 15 files, and "configuration" and
+"attains" throughout; the docstring of `MvPolynomial.exists_mem_eval_ne_zero₂` names "the pencil's
+`X₀` argument". These are *The debts*, the docstrings.
+
+**For the later groups.** *Every group*: "regular picture" for "main picture" (a substitution in
+the old files must skip the label `lem:pencil-lifted-main-picture-open`, which has the old
+words); the statement is
+"the general lifted picture of `G` has the deficiency rank in dimension `d`", from `d = 2`;
+`L(q)^m` is defined in `def:pencil-lifting-space`, and a node that needs only that notation cites
+that definition. *Group 3*: `lem:pencil-d-lifted-rank-of-le` is announced after the definition as
+the case of a lower dimension `d'` with `2 ≤ d' ≤ d`; its proof takes a regular picture from
+`lem:pencil-lifted-main-picture-open`. *Group 4*: `cor:pencil-d-flat-lifted-rank` is announced as
+the case `dim L(q) ≤ 3 + def_d(G)`; `cor:pencil-flat-lifted` says "which is then regular".
+*Group 5*: `cor:pencil-d-jj-flat` is announced as the case of equal deficiencies;
+`thm:pencil-jj-equality` and its proof no longer have `ℓ_0`. *Group 6*: the two paragraphs after
+the old definition are still in `main-component.tex`; the opening's paragraph on the order of the
+subsections is to be re-read against the paragraph after the definition (C1).
 
 ## The builder's calls, for the PI's read
 

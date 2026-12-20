@@ -74,7 +74,11 @@ The lifted pictures in dimension $d$, the \emph{configurations} of this
 chapter, are defined in \cref{sec:pencil-d-carrier}, with their rank
 and the lemma that over an admissible picture, with heights in $L(q)$,
 they are pencil realizations (\cref{lem:pencil-d-config-realization}).
-What is left of this subsection is for the other subsections of
+The statement that the induction proves, that the general
+configuration of $G$ attains in dimension $d$, is
+\cref{def:pencil-d-lifted-rank}, where it reads: the general lifted
+picture of $G$ has the deficiency rank in dimension $d$. What is left
+of this subsection is for the other subsections of
 \cref{sec:pencil-lifting} and for the chapter on the induction.
 
 With every height in $L(q)$, a configuration is a family of $d - 2$
@@ -106,35 +110,6 @@ $2 \times 2$ minors of the two points (the proof of
 \cref{lem:pencil-d-join-independence-open}). Each is of degree at most
 one in each height, and a minor on the coordinates of two heights is of
 degree two in the two together.
-
-\begin{definition}[The general configuration attains, in every dimension]
-  \label{def:pencil-d-lifted-rank}
-  \lean{Graph.HasLiftedRankGrade, Graph.liftingSpaceGrade, Graph.mem_liftingSpaceGrade}
-  \leanok
-  \uses{def:pencil-d-configuration, def:pencil-admissible-picture,
-        def:pencil-lifting-space, def:D-deficiency}
-  Let $D = \binom{d+1}{2}$. The \emph{general configuration of $G$
-  attains} in dimension $d$ if there is a nonzero polynomial $P$ in the
-  picture coordinates such that every picture $q$ with $P(q) \neq 0$ is
-  admissible and the heights $z \in L(q)^{d-2}$ at which $(q, z)$ has
-  rank $D(|V(G)| - 1) - \operatorname{def}(\tilde G)$, the deficiency
-  taken at $D$, contain a nonempty Zariski-open subset of $L(q)^{d-2}$.
-\end{definition}
-
-\begin{lemma}[Attaining in dimension three]
-  \label{lem:pencil-d-lifted-rank-three}
-  \lean{Graph.hasLiftedRankGrade_one_iff}
-  \leanok
-  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-rank}
-  The general configuration of $G$ attains in dimension three
-  (\cref{def:pencil-d-lifted-rank}) exactly when it attains in the sense
-  of \cref{def:pencil-lifted-rank}.
-\end{lemma}
-\begin{proof}
-  \leanok
-  At $d = 3$ there is one height, and the two definitions read the same
-  rank of the same framework.
-\end{proof}
 
 \begin{lemma}[A collineation of the normals preserves the rank, in every dimension]
   \label{lem:pencil-d-rank-collineation}
@@ -203,34 +178,6 @@ Sugihara's transformation~(10) of a scene, there with $t > 0$: it keeps
 the picture and takes the polyhedra over it to
 polyhedra~\cite[p.~85]{sugihara1984}. In dimension $d$ the matrix $T$
 also mixes the heights.
-
-\begin{lemma}[One attaining configuration forces the general one, in every dimension]
-  \label{lem:pencil-d-lifted-one-witness}
-  \lean{Graph.hasLiftedRankGrade_of_exists}
-  \leanok
-  \uses{def:pencil-min-lifting-picture, def:pencil-d-lifted-rank,
-        lem:rank-polynomial-of-le-finrank,
-        lem:relative-deficiency-rank-bound}
-  Let $G$ have at least one body, let $q_0$ be a main picture of $G$
-  (\cref{def:pencil-min-lifting-picture}) and $z_0 \in L(q_0)^{d-2}$, and
-  suppose the configuration $(q_0, z_0)$ has rank at least
-  $D(|V(G)| - 1) - \operatorname{def}(\tilde G)$, the deficiency taken
-  at $D = \binom{d+1}{2}$. Then the general configuration of $G$ attains
-  in dimension $d$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{def:pencil-lifting-system, lem:pencil-polynomial-section, lem:pencil-d-config-realization}
-  The proof of \cref{lem:pencil-lifted-one-witness} applies, with the
-  polynomial section of the lifting system
-  (\cref{lem:pencil-polynomial-section}) taken once for each height: it
-  gives heights $Z^i(q) \in L(q)$, polynomial in the picture $q$, with
-  $Z^i(q_0) = z^i_0$. Over an admissible picture adjacent points are
-  independent, so every hinge is nonzero, and the rank polynomial of
-  \cref{lem:rank-polynomial-of-le-finrank} is taken in the coordinates of
-  the points of $K^{d+1}$. The rank never exceeds the target
-  (\cref{lem:relative-deficiency-rank-bound}).
-\end{proof}
 
 \begin{lemma}[The rank of the core along the curve, in every dimension]
   \label{lem:pencil-d-contract-magnified-rank}
@@ -470,7 +417,7 @@ it has one in dimension $d$.
         Graph.padHeights_mem_liftingSpaceGrade}
   \leanok
   \uses{def:pencil-d-configuration, def:pencil-d-embedding,
-        def:pencil-lifting-space, def:pencil-d-lifted-rank}
+        def:pencil-lifting-space}
   Let $G$ be connected and $2 \le d' \le d$, with $D'$ and $D$ as in
   \cref{lem:screw-embedding-rank}. Let $q$ be a picture of $G$ and
   $z' = (z^1, \dots, z^{d'-2})$ heights, and let
@@ -509,9 +456,9 @@ it has one in dimension $d$.
   Let $P$ be the polynomial of \cref{def:pencil-d-lifted-rank} in
   dimension $d'$. As $K$ is infinite, $P$ has a non-root, which is an
   admissible picture. So $G$ has no loop and each closed neighbourhood
-  has at least three members, and some nonzero polynomial has only main
+  has at least three members, and some nonzero polynomial has only regular
   pictures as non-roots (\cref{lem:pencil-lifted-main-picture-open}). Its
-  product with $P$ has a non-root $q_0$, a main picture with
+  product with $P$ has a non-root $q_0$, a regular picture with
   $P(q_0) \neq 0$. Some $z' \in L(q_0)^{d'-2}$ gives $(q_0, z')$ the rank
   $D'(|V(G)| - 1) - \operatorname{def}_{d'}(G)$. Appending zero heights
   gives $z \in L(q_0)^{d-2}$, and $(q_0, z)$ has rank
@@ -519,26 +466,6 @@ it has one in dimension $d$.
   = D(|V(G)| - 1) - \operatorname{def}_d(G)$
   (\cref{lem:pencil-d-embed-config-rank}). As $G$ has a body,
   \cref{lem:pencil-d-lifted-one-witness} applies.
-\end{proof}
-
-\begin{lemma}[The general configuration attaining gives an adjacent-distinct realization, in every dimension]
-  \label{lem:pencil-d-lifted-rank-distinct}
-  \lean{Graph.HasLiftedRankGrade.hasGradedDistinctPencilRealization}
-  \leanok
-  \uses{def:pencil-d-lifted-rank, def:pencil-d-distinct-realization}
-  Let $K$ be infinite. If the general configuration of $G$ attains in
-  dimension $d$ (\cref{def:pencil-d-lifted-rank}), then $G$ has an
-  adjacent-distinct pencil realization in dimension $d$
-  (\cref{def:pencil-d-distinct-realization}).
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-d-config-realization}
-  As $K$ is infinite, the nonzero polynomial $P$ of
-  \cref{def:pencil-d-lifted-rank} has a non-root $q$. This picture is
-  admissible, and some $z \in L(q)^{d-2}$ gives $(q, z)$ the rank
-  $D(|V(G)| - 1) - \operatorname{def}_d(G)$. Apply
-  \cref{lem:pencil-d-config-realization} to $(q, z)$.
 \end{proof}
 
 \subsection{Cores in every dimension}
@@ -684,9 +611,9 @@ attains in a lower dimension $d'$ with
 $\operatorname{def}_{d'}(G) = \operatorname{def}_d(G)$
 (\cref{lem:pencil-d-lifted-rank-of-le}).
 
-The planar objects of \cref{sec:main-component-carrier} serve in every
+The planar objects of \cref{sec:pencil-lifting} serve in every
 dimension unchanged: the pictures and their admissibility, the lifting
-space $L(q)$ and its lifting system, and the main pictures
+space $L(q)$ and its lifting system, and the regular pictures
 (\cref{def:pencil-min-lifting-picture}, \cref{lem:pencil-lifted-main-picture-open}).
 So does the dimension of the lifting space at a general picture,
 $3 + \operatorname{def}_2(G)$ (\cref{thm:pencil-jj-equality}), which
@@ -731,8 +658,7 @@ $D = \binom{d+1}{2}$. At $d = 3$ they are those of
     picture $q$ they are the configurations $(q, z)$ with
     $z \in L(q)^{d-2}$ (\cref{lem:pencil-d-condition-linear}). The
     \emph{main component} is the closure of the part of this space over
-    the main pictures. As at $d = 3$, we never form it
-    (\cref{rem:pencil-lifted-main-component}).
+    the regular pictures. As at $d = 3$, we never form it.
   \item \emph{General} means off the zero set of a nonzero polynomial: in
     the picture coordinates, and over each picture in the heights
     $z \in L(q)^{d-2}$. Over an infinite field, two polynomials that are
@@ -956,7 +882,7 @@ not in the source.
 
   Now suppose that $\dim L(q) \le 3 + \operatorname{def}_d(G)$. Then
   $\dim L(q') \ge \dim L(q)$ at every admissible picture $q'$, so $q$ is
-  a main picture (\cref{def:pencil-min-lifting-picture}). By the exact rank, the
+  a regular picture (\cref{def:pencil-min-lifting-picture}). By the exact rank, the
   flat configuration $(q, 0)$ has rank at least
   $D(|V(G)| - 1) - \operatorname{def}_d(G)$, and its heights, all zero,
   lie in $L(q)^{d-2}$. As $G$ is connected, it has a body. So
@@ -985,7 +911,7 @@ not in the source.
   \leanok
   \uses{thm:pencil-jj-equality, cor:pencil-d-flat-lifted-rank}
   As $G$ is connected, it has a body. By \cref{thm:pencil-jj-equality},
-  some main picture $q$ of $G$ has
+  some regular picture $q$ of $G$ has
   \[
     \dim L(q) = 3 + \operatorname{def}_2(G) = 3 + \operatorname{def}_d(G).
   \]
@@ -1016,8 +942,8 @@ dimension, so the corollary also follows from its case $d = 3$.
   $d' \ge 2$ (\cref{lem:deficiency-antitone}). In particular
   $\operatorname{def}_3(G) = \operatorname{def}_d(G)$. So under the
   hypotheses of \cref{cor:pencil-d-jj-flat} the general configuration of
-  $G$ attains in dimension three (\cref{cor:pencil-jj-flat},
-  \cref{lem:pencil-d-lifted-rank-three}), and hence in dimension $d$
+  $G$ attains in dimension three (\cref{cor:pencil-jj-flat}), and
+  hence in dimension $d$
   (\cref{lem:pencil-d-lifted-rank-of-le}).
 \end{remark}
 
@@ -1029,7 +955,7 @@ $d$: at a cut vertex (\cref{thm:pencil-d-cut}) and along a chain of
 bridges (\cref{thm:pencil-d-bridge}). At $d = 3$ they are
 \cref{thm:pencil-lifted-cut} and \cref{thm:pencil-lifted-bridge}, and we keep
 the three parts of their proofs (\cref{sec:main-component-cut}). We take
-a main picture $q$ of $G$ off the zero sets of the polynomials of the
+a regular picture $q$ of $G$ off the zero sets of the polynomials of the
 attainment at the two sides. We find heights $z \in L_G(q)^{d-2}$ at
 which both sides have their targets. A rank-addition lemma and a
 deficiency count then give $(q, z)$ rank at least
@@ -1058,7 +984,7 @@ restriction of $z$ to $V(G')$.
         CombinatorialRigidity.Molecular.eval_restrictPoly}
   \leanok
   \uses{def:pencil-d-configuration, def:pencil-lifting-space,
-        def:panel-hinge-framework, def:pencil-d-lifted-rank}
+        def:panel-hinge-framework}
   Let $d \ge 3$, let $G' \le G$, let $q$ be a picture of $G$, and let
   $z = (z^1, \dots, z^{d-2})$ be heights of $G$. Write $z'$ for the tuple
   whose $i$-th height agrees with $z^i$ on $V(G')$ and vanishes
@@ -1126,9 +1052,9 @@ restriction of $z$ to $V(G')$.
   nonzero polynomial $P_i$ in the picture coordinates
   (\cref{def:pencil-d-lifted-rank}). The graph $G$ has no loop, and each
   of its closed neighbourhoods has at least three members. So some
-  nonzero polynomial $P_0$ has only main pictures of $G$ as non-roots
+  nonzero polynomial $P_0$ has only regular pictures of $G$ as non-roots
   (\cref{lem:pencil-lifted-main-picture-open}). As $K$ is infinite,
-  $P_0 P_1 P_2$ has a non-root $q$, and $q$ is a main picture of $G$. For
+  $P_0 P_1 P_2$ has a non-root $q$, and $q$ is a regular picture of $G$. For
   $i = 1, 2$ the heights $y \in L_{G[V_i]}(q)^{d-2}$ at which $G[V_i]$ has
   its target contain a nonempty Zariski-open subset of this linear space.
   So some polynomial $R_i$ in the heights is nonzero somewhere on
@@ -1164,7 +1090,7 @@ restriction of $z$ to $V(G')$.
     - \operatorname{def}_d(G[V_2])
     \;=\; \operatorname{tgt}_d(G).
   \]
-  So $(q, z)$ has rank $\operatorname{tgt}_d(G)$, with $q$ a main picture
+  So $(q, z)$ has rank $\operatorname{tgt}_d(G)$, with $q$ a regular picture
   of $G$ and $z \in L_G(q)^{d-2}$. As $G$ is connected, it has a body, and
   \cref{lem:pencil-d-lifted-one-witness} applies.
 
@@ -1201,7 +1127,7 @@ restriction of $z$ to $V(G')$.
   We find $q$ and $z$ as in the proof of \cref{thm:pencil-d-cut}, with
   \cref{lem:pencil-bridge-fibre} for the restrictions, applied to each
   height. For $G[V_2]$ we apply it from $b$, along the reversed path. So
-  $q$ is a main picture of $G$, $z \in L_G(q)^{d-2}$, and $G[V_1]$ and
+  $q$ is a regular picture of $G$, $z \in L_G(q)^{d-2}$, and $G[V_1]$ and
   $G[V_2]$ have their targets at $(q, z)$. As at $d = 3$, we count the
   ranks and the deficiencies along the whole path at once. Applying the
   step one bridge at a time would ask a graph whose only body is a path
@@ -1360,7 +1286,7 @@ $M(0)$.
   the dimension of $L_H(q)$, and the two are equal.
 
   At $d = 3$ this argument is part of the proof of
-  \cref{thm:pencil-lifted-contract-additive}, with the main-picture polynomial
+  \cref{thm:pencil-lifted-contract-additive}, with the regular-picture polynomial
   of $G$ in place of $A$. The lemma concerns one height and no point of a
   configuration. In dimension $d$ each of the $d - 2$ heights is the
   heights of a solution of the same system $M(t)$.
@@ -1427,8 +1353,8 @@ as in \cref{lem:pencil-contract-additive-kernel}.
   the theorem on the dimension of the lifting space holds for both
   (\cref{thm:pencil-jj-equality}). Take a picture $q$ off the zero sets of
   five nonzero polynomials: those of the attainment in dimension $d$ and
-  of the equality at $H$ and at $G/H$, and the main-picture polynomial of
-  $G$ (\cref{lem:pencil-lifted-main-picture-open}). Then $q$ is a main picture
+  of the equality at $H$ and at $G/H$, and the regular-picture polynomial of
+  $G$ (\cref{lem:pencil-lifted-main-picture-open}). Then $q$ is a regular picture
   of $G$, admissible for $H$ and for $G/H$, with
   $\dim L_H(q) = 3 + \operatorname{def}_2(H)$ and
   $\dim L_{G/H}(q) = 3 + \operatorname{def}_2(G/H)$. Some polynomial $R$
@@ -1478,9 +1404,9 @@ as in \cref{lem:pencil-contract-additive-kernel}.
   \cref{lem:pencil-polynomial-section} to $M(t)$ at $t = 0$ and $x_0^i$.
   It gives a polynomial $D_i$ in $t$ with $D_i(0) \neq 0$, and a vector
   $X^i(t)$ of polynomials in $t$ with $X^i(0) = x_0^i$. For all but
-  finitely many $t$, $q(t)$ is a main picture of $G$, as the main-picture
+  finitely many $t$, $q(t)$ is a regular picture of $G$, as the regular-picture
   polynomial of $G$ along the curve is nonzero at $t = 1$, where
-  $q(1) = q$. At every $t \neq 0$ with $q(t)$ a main picture of $G$ the
+  $q(1) = q$. At every $t \neq 0$ with $q(t)$ a regular picture of $G$ the
   kernel does not jump:
   \[
     \dim \ker M(0) \;=\; 3 + \operatorname{def}_2(G) \;\le\;
@@ -1494,7 +1420,7 @@ as in \cref{lem:pencil-contract-additive-kernel}.
   (\cref{lem:pencil-contract-lifting-kernel}, at each height).
 
   \emph{A good parameter.} Take $t$ off the zero sets of $t$, of
-  $D_1, \dots, D_{d-2}$, of the main-picture polynomial of $G$ along the
+  $D_1, \dots, D_{d-2}$, of the regular-picture polynomial of $G$ along the
   curve, and of the two polynomials of the open conditions along $X(t)$:
   $R(\rho(X(t)))$, and $Q$ at the configuration of $X(t)$ at $t$. These
   two are nonzero at $t = 0$, where they are the open conditions at
@@ -1518,7 +1444,7 @@ as in \cref{lem:pencil-contract-additive-kernel}.
   \]
   since $|V(G/H)| = |V(G)| - |W| + 1$ (\cref{lem:reduction-measure}) and
   $\operatorname{def}_d(G/H) = \operatorname{def}_d(G)$. So $q(t)$ is a
-  main picture of $G$, $z(t) \in L_G(q(t))^{d-2}$, and $(q(t), z(t))$ has
+  regular picture of $G$, $z(t) \in L_G(q(t))^{d-2}$, and $(q(t), z(t))$ has
   rank at least $\operatorname{tgt}_d(G)$. As $G$ has a body,
   \cref{lem:pencil-d-lifted-one-witness} applies.
 
@@ -1620,7 +1546,7 @@ bodies; at $d = 3$ these are \cref{thm:pencil-lifted-open-ear-three},
 \cref{thm:pencil-lifted-open-ear-four} and \cref{thm:pencil-lifted-open-ear}. A
 core is settled by the contraction (\cref{thm:pencil-d-contract-additive}).
 The general configuration of $G$ attains in dimension three
-(\cref{thm:pencil-lifted-coverage}, \cref{lem:pencil-d-lifted-rank-three}).
+(\cref{thm:pencil-lifted-coverage}).
 So when $\operatorname{def}_3(G) = \operatorname{def}_d(G)$, it attains
 in dimension $d$ (\cref{lem:pencil-d-lifted-rank-of-le}).
 
@@ -1842,7 +1768,7 @@ ear. When these joins are nonzero, the ranks at $(q, z)$ satisfy
 \]
 The target of $G$ exceeds that of $G[V_1]$ by
 $Dk - \operatorname{def}_d(G) + \operatorname{def}_d(G[V_1])$. So a
-configuration of $G$ over a main picture of $G$, with heights in
+configuration of $G$ over a regular picture of $G$, with heights in
 $L_G(q)^{d-2}$, at which $G[V_1]$ has its target, has rank at least
 $\operatorname{tgt}_d(G)$ as soon as
 \[
@@ -2333,7 +2259,7 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
         CombinatorialRigidity.Molecular.exists_mvPolynomial_earDataGrade_of_smul}
   \leanok
   \uses{def:pencil-d-ear-data, def:pencil-lifting-space,
-        def:pencil-admissible-picture, def:pencil-d-lifted-rank, lem:pencil-d-condition-linear}
+        def:pencil-admissible-picture, lem:pencil-d-condition-linear}
   Let $K$ be infinite, and let base data and ear data be as in
   \cref{def:pencil-d-ear-data}.
   \begin{enumerate}
@@ -2357,7 +2283,7 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
 \begin{proof}
   \leanok
   \uses{lem:pencil-ear-data, lem:pencil-ear-data-picture,
-        lem:pencil-ear-fibre, lem:pencil-lifted-fibre-intersection, thm:pencil-lifted-main-component}
+        lem:pencil-ear-fibre, lem:pencil-lifted-fibre-intersection}
   (1) At $d = 3$ this is \cref{lem:pencil-ear-data} with
   \cref{lem:pencil-ear-data-picture}, and their proofs hold height by
   height. As $\sigma_a$ keeps the first, the second and the last
@@ -2497,10 +2423,10 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
   after $x_2$ is put back.
 
   \emph{The first stage: base data.} Take a picture $q^*$ off the zero
-  sets of the main-picture polynomial of $G$
+  sets of the regular-picture polynomial of $G$
   (\cref{lem:pencil-lifted-main-picture-open}) and of the polynomials of the
   attainment at $G[V_1]$ and at $G''$ in dimension $d$. Then $q^*$ is a
-  main picture of $G$, and it is admissible for $G[V_1]$ and for $G''$.
+  regular picture of $G$, and it is admissible for $G[V_1]$ and for $G''$.
   In $L_{G''}(q^*)^{d-2}$ the heights at which $G''$ has its target
   contain a nonempty Zariski-open subset. So do the heights whose
   restriction to $V_1$ gives $G[V_1]$ its target. Indeed, the ear of
@@ -2576,9 +2502,9 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
   vanishing join, but the span bound of \cref{lem:pencil-d-ear-data-open}
   (2) asks for none. So $\dim(\rho + \Lambda) \ge \min(\dim W + 1, D)$
   holds off the zero set of a polynomial in the ear data of $G$ that is
-  nonzero there. The condition that the picture be a main picture of $G$
+  nonzero there. The condition that the picture be a regular picture of $G$
   is polynomial too, and it holds at $s^*$. Take an ear datum off both
-  zero sets. Its picture $q$ is a main picture of $G$, so its joins are
+  zero sets. Its picture $q$ is a regular picture of $G$, so its joins are
   nonzero, and its heights lie in $L_G(q)^{d-2}$
   (\cref{lem:pencil-d-ear-data} (1)). As at every ear datum, $G[V_1]$ has
   its target and the relative screws $\rho$.
@@ -2774,7 +2700,7 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
         Graph.liftingPlanesDiff}
   \leanok
   \uses{def:open-ear, def:pencil-d-configuration, def:pencil-lifting-space,
-        def:pencil-lifting-planes, def:pencil-admissible-picture, def:pencil-d-lifted-rank}
+        def:pencil-lifting-planes, def:pencil-admissible-picture}
   Let $d \ge 3$. Let $G$ have an open ear
   $a - u_1 - u_2 - b$ on $V_1$ with two interior bodies
   (\cref{def:open-ear}), let $q$ be an admissible picture of $G$, and let
@@ -3339,9 +3265,9 @@ the point of a picture point and $d - 2$ heights.
   \cref{lem:pencil-d-join-independence-open} gives for the $\min(m, D)$
   joins at the heights $z$; it is nonzero at $q_0$. The graph $G$ has no
   loop, and its closed neighbourhoods have three members, so a nonzero
-  polynomial has only main pictures of $G$ as non-roots
+  polynomial has only regular pictures of $G$ as non-roots
   (\cref{lem:pencil-lifted-main-picture-open}). As $K$ is infinite, the
-  product of the two polynomials has a non-root $q$. Then $q$ is a main
+  product of the two polynomials has a non-root $q$. Then $q$ is a regular
   picture of $G$, $z \in L_G(q)^{d-2}$, and the $\min(m, D)$ joins are
   independent at $(q, z)$.
 
@@ -3426,10 +3352,10 @@ the point of a picture point and $d - 2$ heights.
   \emph{The picture.} The attainment at $G[V_1]$ gives a nonzero
   polynomial in the picture coordinates (\cref{def:pencil-d-lifted-rank}).
   As $G$ has no loop and its closed neighbourhoods have at least three
-  members, a nonzero polynomial has only main pictures of $G$ as
+  members, a nonzero polynomial has only regular pictures of $G$ as
   non-roots (\cref{lem:pencil-lifted-main-picture-open}). As $K$ is
   infinite, these two polynomials and $P$ have a common non-root $q$.
-  Then $q$ is a main picture of $G$, and the $D$ joins are independent at
+  Then $q$ is a regular picture of $G$, and the $D$ joins are independent at
   $(q, z^*)$. The heights $y \in L_{G[V_1]}(q)^{d-2}$ at which $G[V_1]$
   has its target contain a nonempty Zariski-open subset of this linear
   space. So some polynomial $R_1$ in the heights is nonzero somewhere on
@@ -3474,7 +3400,7 @@ the point of a picture point and $d - 2$ heights.
     - (k + 1 - D) \;=\; \operatorname{tgt}_d(G[V_1]) + (D - 1)(k + 1).
   \]
   So $(q, z)$ has rank at least $\operatorname{tgt}_d(G)$, with $q$ a
-  main picture of $G$ and $z \in L_G(q)^{d-2}$. As $G$ has a body,
+  regular picture of $G$ and $z \in L_G(q)^{d-2}$. As $G$ has a body,
   \cref{lem:pencil-d-lifted-one-witness} applies.
 
   At $d = 3$ this is \cref{thm:pencil-lifted-open-ear}.
@@ -3531,7 +3457,7 @@ adjacent-distinct realization in dimension $d$
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:pencil-lifted-coverage, lem:pencil-d-lifted-rank-three,
+  \uses{thm:pencil-lifted-coverage,
         lem:pencil-lifted-cut-reduces, thm:pencil-d-bridge, thm:pencil-d-cut,
         lem:pencil-lifted-cycle-reduces, thm:pencil-d-cycle,
         cor:pencil-d-jj-flat, lem:deficiency-antitone,
@@ -3543,8 +3469,8 @@ adjacent-distinct realization in dimension $d$
         thm:pencil-d-open-ear-four, thm:pencil-d-open-ear-three,
         lem:pencil-contract-standing-rigid,
         thm:pencil-d-contract-additive, lem:two-edge-connected-degree}
-  At $d = 3$ the first claim is \cref{thm:pencil-lifted-coverage}
-  (\cref{lem:pencil-d-lifted-rank-three}). Let $d \ge 4$ and
+  At $d = 3$ the first claim is \cref{thm:pencil-lifted-coverage}. Let
+  $d \ge 4$ and
   $D = \binom{d+1}{2}$. Let $\ell = 2$ if $d = 4$, and $\ell = 3$ if
   $d \ge 5$. Then $3(\ell + 1) \le D$, as $D = 10$ at $d = 4$ and
   $D \ge 15$ from $d = 5$ on. We argue by strong induction on the number
@@ -3587,7 +3513,7 @@ adjacent-distinct realization in dimension $d$
   has degree other than two, and $G$ has no planar-rigid set. Suppose
   that $\operatorname{def}_3(G) = \operatorname{def}_d(G)$. The general
   configuration of $G$ attains in dimension three
-  (\cref{thm:pencil-lifted-coverage}, \cref{lem:pencil-d-lifted-rank-three}).
+  (\cref{thm:pencil-lifted-coverage}).
   As $G$ is connected, it attains in dimension $d$
   (\cref{lem:pencil-d-lifted-rank-of-le}, with $d' = 3$).
 
@@ -4808,7 +4734,7 @@ the conditioned pair in every dimension
 % coverage notes that S25's points are a coordinate permutation of the chapter's; with the
 % coordinates of def:pencil-d-lift inserted before the last one, they are the chapter's.
 % The least lift space follows the formalization (finrank_baseLiftSpaceTilde_pencilConfigPoint,
-% exists_pencilConfigPoint_of_dotProduct): only the minimality of a main picture, and dim L~
+% exists_pencilConfigPoint_of_dotProduct): only the minimality of a regular picture, and dim L~
 % through the lifting system; S25 reads dim L(q) from thm:pencil-jj-equality and moves
 % a realization to a configuration by a general change of coordinates of K^4.
 \begin{lemma}[Without a planar-rigid set]
@@ -4844,7 +4770,7 @@ the conditioned pair in every dimension
   a picture $q$ off the zero sets of these nonzero polynomials: one
   witnessing that the general configuration attains in dimension $d$,
   whose non-roots are admissible; that of
-  \cref{lem:pencil-lifted-main-picture-open}, whose non-roots are main
+  \cref{lem:pencil-lifted-main-picture-open}, whose non-roots are regular
   pictures (\cref{def:pencil-min-lifting-picture}); for every three
   distinct bodies, the determinant of their homogeneous picture points;
   and for every two distinct bodies, the polynomial of
@@ -4913,7 +4839,7 @@ the conditioned pair in every dimension
   are linearly independent, have distinct picture points. So $q'$ is
   admissible, and
   $\dim \widetilde L(b^0) = \dim L(q') + |V(G)| \ge \dim L(q) + |V(G)|$,
-  as $q$ is a main picture (\cref{def:pencil-min-lifting-picture}). The three
+  as $q$ is a regular picture (\cref{def:pencil-min-lifting-picture}). The three
   conditions are open, and they hold at $r^*$: its points have last
   coordinate $1$, its vector $n_v$, orthogonal to the points of the
   closed neighbourhood of $v$, has a nonzero third coordinate
@@ -5340,7 +5266,7 @@ So its subspace can be chosen after the points of $X$
   \cref{thm:pencil-jj-equality} for $Y$, the determinants of the
   homogeneous picture points of every three distinct bodies, and the
   polynomials of \cref{lem:pencil-lifted-planes-separate} for every two
-  distinct bodies. Then $q$ is a main picture with
+  distinct bodies. Then $q$ is a regular picture with
   $\dim L_Y(q) = 3 + \operatorname{def}_2(Y) = 4$, and as in the proof of
   \cref{lem:pencil-d-lift-no-rigid} some $z \in L_Y(q)$ has the planes
   $h_v$ of all bodies pairwise distinct. Let $b$ be the points of the

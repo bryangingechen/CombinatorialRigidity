@@ -969,7 +969,7 @@ admissible. The proof of the theorem does not use this lemma.
 the formalization, read a lifted picture the other way, in the polar
 form: the lifted point $p_v$ is the normal vector of the panel of $v$,
 and the hinge of an edge $uv$ is the line where the planes $p_u^{\perp}$
-and $p_v^{\perp}$ meet (\cref{def:pencil-lifted-rank}). That is the
+and $p_v^{\perp}$ meet (\cref{def:pencil-d-configuration}). That is the
 reading that extends to every dimension. In dimension $d \ge 4$ the
 polarity does not take hinges to hinges (\cref{sec:pencil-duality}), and
 the lifted points can only be the normal vectors of the panels
@@ -1252,7 +1252,7 @@ the \emph{general lifted picture} of $G$ has rank $r$ if a general
 picture $q$ of $G$ is admissible, and the lifted picture $(q, z)$ has
 rank $r$ at a general height $z \in L(q)$, that is, at every
 $z \in L(q)$ off the zero set of a polynomial that does not vanish on
-all of $L(q)$ (\cref{def:pencil-lifted-rank}).
+all of $L(q)$ (\cref{def:pencil-d-lifted-rank}).
 
 \begin{restatedproposition}[The general lifted picture]
   \label{rprop:pencil-theorem-lifting}
@@ -1279,7 +1279,7 @@ to every simple graph (\cref{sec:pencil-theorem-reduction}).
 Each step of the induction proves the proposition at a graph from one
 lifted picture.
 
-\begin{restatedlemma}[One lifted picture suffices; \Cref{lem:pencil-lifted-one-witness}]
+\begin{restatedlemma}[One lifted picture suffices; \Cref{lem:pencil-d-lifted-one-witness}]
   \label{rlem:pencil-theorem-one-witness}
   Let $K$ be infinite, and let $G$ be a simple graph with at least one
   body, every body of degree at least two. Let
@@ -1291,8 +1291,9 @@ lifted picture.
 \end{restatedlemma}
 
 The later chapter states the hypothesis
-on $q_0$ as: $\dim L(q_0)$ is the least value of $\dim L(q)$ over the
-admissible pictures. By \cref{rlem:pencil-theorem-lower-bound} and
+on $q_0$ as: $q_0$ is a \emph{regular} picture, an admissible picture
+at which $\dim L(q)$ has its least value over the admissible pictures
+(\cref{def:pencil-min-lifting-picture}). By \cref{rlem:pencil-theorem-lower-bound} and
 \cref{rthm:pencil-theorem-lifting-dim}, this least value is
 $3 + \operatorname{def}_2(G)$, so the two hypotheses agree. The reason
 for the lemma is the following.
@@ -3838,7 +3839,7 @@ in every dimension.
   \raggedright Lifted pictures, the lifting space, one lifted picture
     suffices (\cref{sec:pencil-theorem-lifting})
     & \raggedright \cref{sec:pencil-d-carrier}; one lifted picture
-      suffices, \cref{sec:main-component-carrier}
+      suffices, \cref{lem:pencil-d-lifted-one-witness}
     & \raggedright \cref{sec:pencil-d-carrier}; one lifted picture
       suffices, \cref{lem:pencil-d-lifted-one-witness} \tabularnewline
   \raggedright The flat rank
@@ -3997,7 +3998,7 @@ with the lines through the lifted points. \Cref{sec:main-component} and
 There a lifted picture is a \emph{configuration}, its lifted point $p_v$
 is the normal vector of the panel of $v$, and the hinge of an edge $uv$
 is the line where the planes $p_u^{\perp}$ and $p_v^{\perp}$ meet
-(\cref{def:pencil-lifted-rank}). The two ranks agree
+(\cref{def:pencil-d-configuration}). The two ranks agree
 (\cref{lem:pencil-config-point-join-rank}), so a statement about the
 rank of a lifted picture reads the same in both forms.
 \Cref{sec:pencil-d} writes the normal vector as $b_v$, and the plane
@@ -4047,12 +4048,13 @@ terms of the later chapters that differ from ours are these.
       (\cref{def:pencil-lifted-hypotheses}) \tabularnewline
   \raggedright the proposition holds at $G$
     & \raggedright the general configuration of $G$ attains
-      (\cref{def:pencil-lifted-rank}, \cref{def:pencil-d-lifted-rank})
+      (\cref{def:pencil-d-lifted-rank})
       \tabularnewline
   \raggedright an admissible picture with
     $\dim L(q) = 3 + \operatorname{def}_2(G)$
-    & \raggedright a main picture, one at which $\dim L(q)$ is least
-      (\cref{def:pencil-min-lifting-picture}) \tabularnewline
+    & \raggedright a regular picture, an admissible picture at which
+      $\dim L(q)$ is least (\cref{def:pencil-min-lifting-picture})
+      \tabularnewline
   \raggedright a chain; the chain bound
     & \raggedright an open ear (\cref{def:open-ear}); the inequality
       $(\star)$ of \cref{sec:main-component} \tabularnewline
