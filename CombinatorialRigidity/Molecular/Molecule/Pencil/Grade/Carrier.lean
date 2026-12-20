@@ -47,7 +47,7 @@ are uncurried, as pictures, normals and the variables of the rank polynomials ar
   `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_one`: with one
   height, the lifted point `pencilConfigPoint` at `d = 3`, and its rank.
 * `Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts`: a linear change
-  and affine shifts of the heights keep the rank (`lem:pencil-d-rank-scale-shift`).
+  of the heights and globally affine heights keep the rank (`lem:pencil-d-rank-scale-shift`).
 * `Graph.hasLiftedRankGrade_one_iff`: at one height, `Graph.HasLiftedRankGrade` is
   `Graph.HasLiftedRank` (the formalization note of `def:pencil-d-lifted-rank`).
 -/
@@ -234,7 +234,7 @@ theorem gradeSigma_apply (h : Fin m → Fin 3 → K) (c : Fin 3 → K) :
 
 /-! ## Linear changes and affine shifts of the heights -/
 
-/-- **A linear change and an affine shift of the heights keep the rank**
+/-- **A linear change of the heights and globally affine heights keep the rank**
 (`lem:pencil-d-rank-scale-shift`): for an invertible `T` of `K^m` and `a_i ∈ Aff(q)`
 (`Graph.affineLifts`), the configurations `(q, z)` and `(q, Tz + a)` with `m` heights have the same
 row rank at `ofNormals` of their points, where `(Tz + a)_(w,i) = (T z_w)_i + a_i(w)`. With

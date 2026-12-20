@@ -12,7 +12,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Witness
 /-!
 # Zero heights
 
-`lem:pencil-d-embed-config-rank` (`blueprint/src/chapter/pencil-d.tex`, `sec:pencil-d-stable`):
+`lem:pencil-d-embed-config-rank` (`blueprint/src/chapter/pencil-lifting.tex`,
+`sec:pencil-d-stable`), for the lifted pictures, the configurations of the names below:
 appending `m − m'` zero heights to the `m'` heights `z'` of a configuration `(q, z')`
 (`padHeights`) moves it from dimension `d' = m' + 2` to dimension `d = m + 2`, and adds
 `(D − D')(|V(G)| − 1)` to its rank on a connected graph, where `D' = screwDim (m' + 1)` and
@@ -36,8 +37,9 @@ So the panel-hinge framework of `(q, z)` is that of `(q, z')` mapped along the s
 * `Graph.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_padHeights`: the rank of
   `(q, z)` is that of `(q, z')` plus `(D − D')(|V(G)| − 1)` (`lem:pencil-d-embed-config-rank`).
 * `Graph.padHeights_mem_liftingSpaceGrade`: heights in `L(q)^m'` pad to heights in `L(q)^m`.
-* `Graph.HasLiftedRankGrade.of_le`: attaining in dimension `m' + 2` gives attaining in `m + 2` when
-  the deficiencies agree (`lem:pencil-d-lifted-rank-of-le`).
+* `Graph.HasLiftedRankGrade.of_le`: if the general lifted picture has the deficiency rank in
+  dimension `m' + 2`, it has it in dimension `m + 2` when the two deficiencies are equal
+  (`lem:pencil-d-lifted-rank-of-le`).
 -/
 
 @[expose] public section
@@ -127,12 +129,13 @@ theorem _root_.Graph.padHeights_mem_liftingSpaceGrade {G : Graph α β} {q : α 
   · simpa [padHeights, hi] using hz (i.castLT hi)
   · simp [padHeights, hi, ← Pi.zero_def]
 
-/-- **Attaining in a lower dimension** (`lem:pencil-d-lifted-rank-of-le`): let `K` be infinite and
-`G` connected, `m' ≤ m` with `def_{m'+2}(G) = def_{m+2}(G)`. If the general configuration of `G`
-attains in dimension `m' + 2` (`Graph.HasLiftedRankGrade`), it attains in dimension `m + 2`.
+/-- **The general lifted picture in a lower dimension** (`lem:pencil-d-lifted-rank-of-le`): let `K`
+be infinite and `G` connected, `m' ≤ m` with `def_{m'+2}(G) = def_{m+2}(G)`. If the general lifted
+picture of `G` has the deficiency rank in dimension `m' + 2` (`Graph.HasLiftedRankGrade`), it has
+it in dimension `m + 2`.
 A non-root of `P` is admissible, so `G` is loopless with three members in each closed
-neighbourhood, and `Graph.exists_mvPolynomial_isMinLiftingPicture` gives a main picture `q₀` off
-`P`. Some `z' ∈ L(q₀)^{m'}` attains the rank; `padHeights` gives `z ∈ L(q₀)^m` of the rank plus
+neighbourhood, and `Graph.exists_mvPolynomial_isMinLiftingPicture` gives a regular picture `q₀` off
+`P`. Some `z' ∈ L(q₀)^{m'}` has that rank; `padHeights` gives `z ∈ L(q₀)^m` of the rank plus
 `(D − D')(|V(G)| − 1)`
 (`Graph.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_padHeights`), which is the
 target in dimension `m + 2`, and `Graph.hasLiftedRankGrade_of_exists` applies. -/

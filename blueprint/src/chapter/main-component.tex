@@ -173,9 +173,11 @@ on the lines through the lifted points. The statement that the
 induction proves (\cref{def:pencil-d-lifted-rank}), the lifting system,
 the regular pictures and the lemma that one lifted picture suffices
 (\cref{lem:pencil-d-lifted-one-witness}) are in the subsection of that
-chapter on the general lifted picture. What is left of this subsection
-is for the other subsections of that chapter and for the chapter on the
-induction. Throughout,
+chapter on the general lifted picture. The lemmas on linear maps of
+the lifted points, among them the changes of the height that preserve
+the rank, are in \cref{sec:pencil-d-stable}. What is left of this
+subsection is for the other subsections of that chapter and for the
+chapter on the induction. Throughout,
 $K$ is an infinite field and $G$ satisfies the standing hypotheses
 (\cref{def:pencil-lifted-hypotheses}): it is finite, simple and connected, with
 minimum degree at least two. In a simple graph a body has as many
@@ -231,64 +233,6 @@ $\zeta = 0$ of the framework that defines the rank of $(q, z)$ is the
 plane framework $P_q$ of \cref{lem:pencil-lifting-planes-motions}. Its
 panels are these lines, and its hinges are the points where the hinges
 of the configuration meet $\zeta = 0$.
-
-The next lemma is stated for every invertible linear map of $K^4$,
-because we need two such maps. One scales and shifts the heights
-(\cref{lem:pencil-rank-scale-shift}). The other is the homothety that
-shrinks a core along the contraction curve
-(\cref{lem:pencil-contract-magnified-rank}).
-
-\begin{lemma}[A collineation of the normals preserves the rank]
-  \label{lem:pencil-rank-collineation}
-  \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv}
-  \leanok
-  \uses{def:panel-hinge-framework, def:rigidity-matrix}
-  Let $G$ be a graph, and let $g$ be an invertible linear map of $K^4$.
-  If panel normals $p$ and $p'$ in $K^4$ satisfy $p'_w = g(p_w)$ at every
-  body $w$ of $G$, then the rigidity matrices of the panel-hinge
-  frameworks on $G$ with normals $p$ and with normals $p'$ have the same
-  rank.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:polarity-join, lem:screw-map-rows, def:induced-screw-map}
-  The hinge at an edge $uv$ with normals $p$ is the image of the line
-  $p_u \vee p_v$ under the polarity
-  (\cref{lem:polarity-join}). So the rigidity matrix with
-  normals $p$ has the rank of the body-hinge framework whose hinge at
-  $uv$ is $p_u \vee p_v$, as in the proof of
-  \cref{lem:pencil-config-point-join-rank}, and likewise for $p'$. Both
-  ends of an edge of $G$ are bodies of $G$. So
-  $p'_u \vee p'_v = g(p_u) \vee g(p_v)$ is the image of
-  $p_u \vee p_v$ under the invertible linear map of the screw space
-  induced by $g$, and the two ranks agree (\cref{lem:screw-map-rows}).
-\end{proof}
-
-\begin{lemma}[Scaling and affine shifts of the heights preserve the rank]
-  \label{lem:pencil-rank-scale-shift}
-  \lean{Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts}
-  \leanok
-  \uses{def:pencil-lifting-space, lem:screw-map-rows,
-        def:pencil-d-configuration}
-  Let $q$ be a picture of $G$, $z$ a height, $t \in K$ nonzero and
-  $a \in \mathrm{Aff}(q)$. Then the configurations $(q, z)$ and
-  $(q, tz + a)$ have the same rank (\cref{def:pencil-d-configuration}).
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-rank-collineation}
-  Write $a_w = \alpha x_w + \beta y_w + \gamma$. The linear map
-  $(\xi, \eta, \zeta, \omega) \mapsto
-  (\xi, \eta, t\zeta + \alpha\xi + \beta\eta + \gamma\omega, \omega)$ of
-  $K^4$ is invertible, since $t \neq 0$. At every body $w$ it maps the
-  point $(x_w, y_w, z_w, 1)$ of $(q, z)$ to the point
-  $(x_w, y_w, t z_w + a_w, 1)$ of $(q, tz + a)$. So
-  \cref{lem:pencil-rank-collineation} applies.
-\end{proof}
-
-The map of the heights, $z \mapsto tz + a$, is Sugihara's
-transformation~(10) of a scene, there with $t > 0$: it keeps the picture
-and takes the polyhedra over it to polyhedra~\cite[p.~85]{sugihara1984}.
 
 Later steps use the solutions $(z, h)$ of the lifting system $M(q)$
 (\cref{def:pencil-lifting-system}). The contraction step uses the same
@@ -349,7 +293,7 @@ next subsection.
   The flat configuration $(q, 0)$ has rank $6 \cdot 6 - 3 - 4 = 29$
   (\cref{thm:pencil-flat-rank}), one less than the deficiency rank
   $6 \cdot 5 - \operatorname{def}_3(G) = 30$. So does every configuration
-  whose height is globally affine (\cref{lem:pencil-rank-scale-shift}).
+  whose height is globally affine (\cref{lem:pencil-d-rank-scale-shift}).
   Every other height in $L(q)$ is a nonzero multiple of the fold plus a
   globally affine height, and so has the rank of the fold, by the same
   lemma.
@@ -1751,7 +1695,7 @@ of the rank, so the step works over every infinite field.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-rank-collineation}
+  \uses{lem:pencil-d-rank-collineation}
   At a body $c$ of $W$ the point of $(q(t), z(t))$ is
   $((1 - t)\,x_r + t\,x_c,\ (1 - t)\,y_r + t\,y_c,\ t\,z_c,\ 1)$, the
   image of $(x_c, y_c, z_c, 1)$ under the linear map
@@ -1761,7 +1705,7 @@ of the rank, so the step works over every infinite field.
      t\,\zeta,\ \omega)
   \]
   of $K^4$, which is invertible as $t \neq 0$. So
-  \cref{lem:pencil-rank-collineation} applies.
+  \cref{lem:pencil-d-rank-collineation} applies.
 \end{proof}
 
 \begin{theorem}[Contraction at an additive core]
@@ -1784,7 +1728,7 @@ of the rank, so the step works over every infinite field.
   \uses{def:pencil-lifted-hypotheses, lem:two-edge-connected-degree,
         lem:pencil-contract-standing-rigid, lem:pencil-contract-standing,
         lem:pencil-contraction-deficiency, thm:pencil-jj-equality,
-        lem:pencil-lifted-main-picture-open, lem:pencil-rank-scale-shift,
+        lem:pencil-lifted-main-picture-open, lem:pencil-d-rank-scale-shift,
         lem:pencil-d-lifted-one-witness, lem:pencil-polynomial-section,
         lem:pencil-lifting-space-deficiency,
         lem:pencil-contract-lifting-kernel,
@@ -1815,7 +1759,7 @@ of the rank, so the step works over every infinite field.
   $\dim L_H(q) = 3 + \operatorname{def}_2(H)$ and
   $\dim L_{G/H}(q) = 3 + \operatorname{def}_2(G/H)$. Subtracting the
   constant height at $r$ does not change the rank of $G/H$
-  (\cref{lem:pencil-rank-scale-shift}). So $G/H$ has an attaining height
+  (\cref{lem:pencil-d-rank-scale-shift}). So $G/H$ has an attaining height
   $z'$ with $z'_r = 0$.
 
   \emph{The kernel at the end of the curve.} Let $\rho$ take a vector of

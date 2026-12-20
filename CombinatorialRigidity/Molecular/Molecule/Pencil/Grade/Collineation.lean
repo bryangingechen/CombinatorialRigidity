@@ -11,12 +11,11 @@ public import CombinatorialRigidity.Molecular.MeetHyperplanes
 /-!
 # A collineation of the normals keeps the rank, at every grade
 
-The first Lean of `sec:pencil-d` (`blueprint/src/chapter/pencil-d.tex`), whose statements the
-directory `Pencil/Grade/` states at the grade `k` of the screw space `ScrewSpace K k`, in dimension
-`d = k + 1`: `lem:pencil-d-rank-collineation`, the form at every grade of
-`lem:pencil-rank-collineation`, which
-`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv` states at `k = 2`
-(`MainComponent/Configuration.lean`), as this file's lemma.
+`lem:pencil-d-rank-collineation` (`blueprint/src/chapter/pencil-lifting.tex`,
+`sec:pencil-d-stable`), at the grade `k` of the screw space `ScrewSpace K k`, in dimension
+`d = k + 1`, as the directory `Pencil/Grade/` states its results.
+`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`
+(`MainComponent/Configuration.lean`) states the lemma at `k = 2`, as this file's lemma.
 
 An invertible linear map `g` of `K^(k+2)` acts on the hinges of a panel-hinge framework through its
 inverse transpose `h` (`contragredient`, here as a linear automorphism). The hinge
@@ -25,15 +24,16 @@ transformation law of the complement isomorphism (`complementIso_map_contragredi
 hinge at the normals `g n₁` and `g n₂` as `det g` times the screw map of `h`
 (`BodyHingeFramework.screwEquivOfLinearEquiv`) applied to the hinge at `n₁` and `n₂`. So one
 automorphism of the screw space carries every hinge, and it keeps the rank
-(`BodyHingeFramework.finrank_span_rigidityRows_mapExtensor`). The proof at `k = 2` goes through the
-point-join framework instead, and stays as it is.
+(`BodyHingeFramework.finrank_span_rigidityRows_mapExtensor`). The statement at `k = 2` is proved
+from this one.
 
 ## Main results
 
 * `panelSupportExtensor_linearEquiv_eq_det_smul`: the hinge at the normals `g n₁` and `g n₂` is
-  `det g` times the screw map of a contragredient of `g` applied to the hinge at `n₁` and `n₂`.
+  `det g` times the screw map of a contragredient of `g` applied to the hinge at `n₁` and `n₂`
+  (`lem:pencil-d-rank-collineation`, its first statement).
 * `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade`:
-  `lem:pencil-d-rank-collineation`.
+  `lem:pencil-d-rank-collineation`, its last statement.
 -/
 
 @[expose] public section
@@ -45,9 +45,10 @@ namespace CombinatorialRigidity.Molecular
 variable {K : Type*} [Field K] {k : ℕ}
 variable {α β : Type*}
 
-/-- **A linear automorphism of the normals moves the hinge by one screw automorphism** (a step of
-`lem:pencil-d-rank-collineation`): for a linear automorphism `g` of `K^(k+2)` and a contragredient
-`h` of it (`⟨h x, g y⟩ = ⟨x, y⟩` for the coordinate pairing, as `contragredient_toDual_pairing`),
+/-- **A linear automorphism of the normals moves the hinge by one screw automorphism**
+(`lem:pencil-d-rank-collineation`, its first statement): for a linear automorphism `g` of `K^(k+2)`
+and a contragredient `h` of it (`⟨h x, g y⟩ = ⟨x, y⟩` for the coordinate pairing, as
+`contragredient_toDual_pairing`),
 `panelSupportExtensor (g n₁) (g n₂) = det g • Λ_h (panelSupportExtensor n₁ n₂)`, where `Λ_h` is the
 screw map of `h` (`def:induced-screw-map`). The join of `g n₁` and `g n₂` is the image of the join
 of `n₁` and `n₂` under `⋀² g` (`exteriorPower_map_normalsJoin`), and the transformation law of the
@@ -72,13 +73,13 @@ theorem panelSupportExtensor_linearEquiv_eq_det_smul
   -- `ScrewSpace.equivExteriorPower` casts of `screwEquivOfLinearEquiv` are identities.
   rfl
 
-/-- **A collineation of the normals preserves the rank, at every grade**
-(`lem:pencil-d-rank-collineation`): if the panel normals `p'` are the images of `p` under one
-invertible linear map `g` of `K^(k+2)` at every body of `G`, the panel-hinge frameworks with normals
-`p` and with normals `p'` have the same row rank. Let `h` be the contragredient of `g`, the dual
-map of `g⁻¹` read through the coordinate pairing (`contragredient`, as a linear automorphism). The
-hinge at every link of the framework with normals `p'` is the image of the hinge with normals `p`
-under the one automorphism `det g • Λ_h` of the screw space
+/-- **An invertible linear map of the normals preserves the rank, at every grade**
+(`lem:pencil-d-rank-collineation`, its last statement): if the panel normals `p'` are the images of
+`p` under one invertible linear map `g` of `K^(k+2)` at every body of `G`, the panel-hinge
+frameworks with normals `p` and with normals `p'` have the same row rank. Let `h` be the
+contragredient of `g`, the dual map of `g⁻¹` read through the coordinate pairing (`contragredient`,
+as a linear automorphism). The hinge at every link of the framework with normals `p'` is the image
+of the hinge with normals `p` under the one automorphism `det g • Λ_h` of the screw space
 (`panelSupportExtensor_linearEquiv_eq_det_smul`; `det g ≠ 0`), and an automorphism keeps the rank
 (`BodyHingeFramework.finrank_span_rigidityRows_mapExtensor`). The form at `k = 2` is
 `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`. -/

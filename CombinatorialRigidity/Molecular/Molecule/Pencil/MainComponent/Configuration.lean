@@ -26,8 +26,9 @@ of its ends; with a fixed nonzero hinge off `E(G)`, it is the framework `F_p` of
 configuration. Over an admissible picture and a height in `L(q)`, `F_p` with the plane normals and
 the configuration points is a pencil realization with adjacent points independent
 (`lem:pencil-config-distinct-realization`). An invertible linear map of `K⁴` applied to the points
-keeps the rank (`lem:pencil-rank-collineation`), and so do scaling the heights and adding a
-globally affine height (`lem:pencil-rank-scale-shift`). Over an admissible picture, a height lies in
+keeps the rank (`lem:pencil-d-rank-collineation` at `d = 3`), and so do scaling the heights and
+adding a globally affine height (`lem:pencil-d-rank-scale-shift` at `d = 3`). Over an admissible
+picture, a height lies in
 `L(q)` exactly when the points of every closed neighbourhood lie in a plane, and if the heights
 there are `a x + b y + c`, every nonzero vector orthogonal to these points is a multiple of
 `(a, b, -1, c)` (`lem:pencil-d-condition-linear` at `d = 3`). Conversely, a pencil realization with
@@ -71,8 +72,9 @@ welds its bodies (its hinge-row block is every functional).
 * `not_isNondeg_pencilConfigPoint_of_two_hubs_three_common`: the configuration form of
   `lem:pencil-lifted-two-hubs-obstruction`.
 * `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`:
-  `lem:pencil-rank-collineation`.
-* `Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts`: `lem:pencil-rank-scale-shift`.
+  `lem:pencil-d-rank-collineation` at `d = 3`.
+* `Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts`:
+  `lem:pencil-d-rank-scale-shift` at `d = 3`.
 * `Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar` and
   `Graph.IsAdmissiblePicture.exists_smul_eq_interpolant`: `lem:pencil-d-condition-linear` at
   `d = 3`.
@@ -207,7 +209,7 @@ def pointJoinFramework (G : Graph α β) (ends : β → α × α) (p : α → Fi
     (extensor_mem_exteriorPower _)
 
 /-- **`ofNormals` at the points is the polarity image of the point-join framework** (a step of
-`lem:pencil-config-point-join-rank`, `lem:pencil-rank-collineation` and `thm:pencil-flat-rank`): the
+`lem:pencil-config-point-join-rank` and `thm:pencil-flat-rank`): the
 panel-hinge framework whose panel normal at each body is its point `p_v` has, at every label, the
 meet `panelSupportExtensor p_u p_v` of the two polar planes, which the polarity `screwComplementIso`
 takes the join `p_u ∧ p_v` to (`screwComplementIso_mk_extensor`, over every field). -/
@@ -408,7 +410,7 @@ theorem not_isNondeg_pencilConfigPoint_of_two_hubs_three_common
 /-! ## Collineations, and scaling and affine shifts of the heights, keep the rank -/
 
 /-- **A collineation of the points is a change of screw coordinates of the point-join framework** (a
-step of `lem:pencil-rank-collineation`): applying an invertible linear map `g` of `K⁴` to every
+step of `lem:pencil-lifted-lose-nothing`): applying an invertible linear map `g` of `K⁴` to every
 point replaces each join `p_u ∧ p_v` by `g p_u ∧ g p_v`, its image under the induced automorphism of
 the screw space (`BodyHingeFramework.screwEquivOfLinearEquiv_mk_extensor`). -/
 theorem pointJoinFramework_comp_eq_mapExtensor (G : Graph α β) (ends : β → α × α)
@@ -426,12 +428,12 @@ theorem pointJoinFramework_comp_eq_mapExtensor (G : Graph α β) (ends : β → 
     funext i; fin_cases i <;> rfl
   exact congrArg (BodyHingeFramework.mk (k := 2) G) hsupp
 
-/-- **A collineation of the normals preserves the rank** (`lem:pencil-rank-collineation`): if the
-panel normals `p'` are the images of `p` under one invertible linear map `g` of `K⁴` at every body
-of `G`, the panel-hinge frameworks with normals `p` and with normals `p'` have the same row rank.
-This is `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade`
-(`lem:pencil-d-rank-collineation`), the every-dimension form, at `k = 2`. Scaling the heights and
-adding a globally affine height is the case of
+/-- **An invertible linear map of the normals preserves the rank, at `d = 3`**
+(`lem:pencil-d-rank-collineation`, its last statement at `d = 3`): if the panel normals `p'` are the
+images of `p` under one invertible linear map `g` of `K⁴` at every body of `G`, the panel-hinge
+frameworks with normals `p` and with normals `p'` have the same row rank. This is
+`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade`, the form in every
+dimension, at `k = 2`. Scaling the heights and adding a globally affine height is the case of
 `Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts` below. -/
 theorem PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv {G : Graph α β}
     {ends : β → α × α} (hends : Graph.RecordsLinks G ends)
@@ -443,11 +445,11 @@ theorem PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv {G :
         (fun x => p x.1 x.2)).toBodyHinge.rigidityRows) :=
   PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade (k := 2) hends g hp
 
-/-- **Scaling the heights and adding a globally affine height keep the rank**
-(`lem:pencil-rank-scale-shift`): for `t ≠ 0` and `a ∈ Aff(q)` (`Graph.affineLifts`), the
-configurations `(q, z)` and `(q, t • z + a)` have the same row rank at `ofNormals` of their points.
-This is `Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts`
-(`lem:pencil-d-rank-scale-shift`), the every-dimension form, at one height (`m = 1`), read through
+/-- **Scaling the height and adding a globally affine height keep the rank, at `d = 3`**
+(`lem:pencil-d-rank-scale-shift`, at `d = 3`): for `t ≠ 0` and `a ∈ Aff(q)` (`Graph.affineLifts`),
+the configurations `(q, z)` and `(q, t • z + a)` have the same row rank at `ofNormals` of their
+points. This is `Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts`,
+the form in every dimension, at one height (`m = 1`), read through
 `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_one`. -/
 theorem _root_.Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts {G : Graph α β}
     {ends : β → α × α} (hends : Graph.RecordsLinks G ends)

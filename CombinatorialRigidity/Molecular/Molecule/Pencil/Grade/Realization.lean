@@ -47,8 +47,8 @@ definition is hinge-coplanarity.
 * `extensorThroughSubspace_span_singleton_iff`: through the span of one vector is through the
   vector (a step of `lem:pencil-d-agrees-three`).
 * `exists_hasPencilPlaneRealization_one_iff`: at grade `1` a pencil realization is a hinge-coplanar
-  panel realization (dimension two, which `def:pencil-d-realization` does not state; the opening
-  of `sec:pencil-d` tells it).
+  panel realization (dimension two, which `def:pencil-d-realization` does not state; the text
+  before `lem:pencil-d-embed-realization` tells it).
 * `hasPencilPlaneRealization_two_iff` and `exists_hasPencilPlaneRealization_two_iff`:
   `lem:pencil-d-agrees-three`.
 * `span_range_eq_of_extensor_eq_grade` (now in `Meet.lean`): equal nonzero extensors span the same
@@ -247,9 +247,9 @@ def HasPencilPlaneRealization {k : ℕ} (G : Graph α β) (F : BodyHingeFramewor
     ExtensorThroughSubspace (F.supportExtensor e) (dotPerp (plane v)))
 
 /-- **At grade `1` a pencil realization is a hinge-coplanar panel realization** (dimension two of
-`def:pencil-d-realization`, which the blueprint states from dimension three on; the opening of
-`sec:pencil-d` tells this case): take every subspace to be `K³`, whose orthogonal is `0`; a hinge
-in a panel is an extensor (`ExtensorInPanel`), so it passes through `0`. -/
+`def:pencil-d-realization`, which the blueprint states from dimension three on; the text before
+`lem:pencil-d-embed-realization` tells this case): take every subspace to be `K³`, whose orthogonal
+is `0`; a hinge in a panel is an extensor (`ExtensorInPanel`), so it passes through `0`. -/
 theorem exists_hasPencilPlaneRealization_one_iff {G : Graph α β}
     {F : BodyHingeFramework K 1 α β} {normal : α → Fin 3 → K} :
     (∃ plane, HasPencilPlaneRealization G F normal plane) ↔

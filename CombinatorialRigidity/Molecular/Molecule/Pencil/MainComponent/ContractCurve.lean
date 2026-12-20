@@ -94,7 +94,8 @@ two bodies of `W`. For a simple `G` it is equivalent to the simplicity of `G/H`;
 The file also uses the lifting system with weights `Graph.weightedLiftingMatrix`
 (`MainComponent/Carrier.lean`), the collineation lemma
 `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`
-(`lem:pencil-rank-collineation`, `MainComponent/Configuration.lean`) and the rank polynomial
+(`lem:pencil-d-rank-collineation` at `d = 3`, `MainComponent/Configuration.lean`) and the rank
+polynomial
 `PanelHingeFramework.exists_rankPolynomial_of_rigidOn_linking_set_proj_eval`
 (`lem:rank-polynomial-proj-eval`, `AlgebraicInduction/CaseI.lean`).
 -/
@@ -339,7 +340,7 @@ theorem _root_.Graph.finrank_liftingSpace_le_finrank_ker_contractLiftingMatrix [
 unknowns before the scaling by `t`, under the collineation
 `(x, y, ζ, w) ↦ (t x + (1 − t) x_r w, t y + (1 − t) y_r w, t ζ, w)` of `K⁴`, so
 `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`
-(`lem:pencil-rank-collineation`) gives the same rank at both. -/
+(`lem:pencil-d-rank-collineation` at `d = 3`) gives the same rank at both. -/
 theorem _root_.Graph.finrank_span_rigidityRows_induce_contractHeight_eq {G : Graph α β}
     {W : Set α} {r : α} (q : α × Fin 2 → K) {t : K} (ht : t ≠ 0) (x : α ⊕ (α × Fin 3) → K)
     {ends : β → α × α}

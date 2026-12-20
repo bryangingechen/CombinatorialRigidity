@@ -6,9 +6,8 @@ $(d-2)$-flats, and the screw space has dimension $D = \binom{d+1}{2}$.
 The hinges at a body form a \emph{pencil} when they lie in a hyperplane,
 the panel of the body, and contain a common $(d-3)$-flat of it. At
 $d = 3$ this is the pencil of lines through a point in a plane of
-\cref{sec:pencil-realization}. At $d = 2$ the $(d-3)$-flat is empty, and a pencil
-realization is a hinge-coplanar realization: the body-and-pin frameworks
-with collinear pins of Jackson and Jord\'an~\cite{jacksonJordan2008pin}.
+\cref{sec:pencil-realization}. Dimension two, where the $(d-3)$-flat is
+empty, is described before \cref{lem:pencil-d-embed-realization}.
 A pencil realization satisfies every weaker condition of this kind, the
 hinges at each body lying in a hyperplane or containing a common
 $j$-flat for some $j \le d - 3$. In particular it is a hinge-coplanar
@@ -35,15 +34,16 @@ Pencil realizations in every dimension are defined in
 \cref{sec:pencil-d-realization}. This chapter states the objects of
 \cref{sec:main-component-carrier} that the proof in dimension $d$,
 along the lines of \cref{sec:main-component}, uses. At $d = 3$ each of
-them is the object of \cref{sec:main-component} that it restates. The third section embeds a lower dimension in a
-higher one (\cref{sec:pencil-d-stable}). On a connected graph of planar
+them is the object of \cref{sec:main-component} that it restates. The
+embedding of a lower dimension in a higher one is in
+\cref{sec:pencil-d-stable}. On a connected graph of planar
 deficiency at most three, the deficiency in dimension three is that in
 every higher dimension (\cref{lem:deficiency-stable}). At these graphs
 the embedding carries the attaining of the general configuration
 (\cref{thm:pencil-lifted-coverage}) from dimension three to every
 dimension, and so gives them adjacent-distinct pencil realizations at
-the deficiency rank in every dimension. The fourth treats the cores
-to contract in every dimension (\cref{sec:pencil-d-deficiency}). It uses
+the deficiency rank in every dimension. The section after the first
+treats the cores to contract in every dimension (\cref{sec:pencil-d-deficiency}). It uses
 estimates on partitions that the chapter on the deficiency proves in
 every dimension (\cref{sec:main-component-sparse}). The sections after it extend the
 induction of \cref{sec:main-component} to every dimension, beginning
@@ -77,9 +77,11 @@ they are pencil realizations (\cref{lem:pencil-d-config-realization}).
 The statement that the induction proves, that the general
 configuration of $G$ attains in dimension $d$, is
 \cref{def:pencil-d-lifted-rank}, where it reads: the general lifted
-picture of $G$ has the deficiency rank in dimension $d$. What is left
-of this subsection is for the other subsections of
-\cref{sec:pencil-lifting} and for the chapter on the induction.
+picture of $G$ has the deficiency rank in dimension $d$. The lemmas
+on linear maps of the lifted points, with the embedding of a lower
+dimension, are in \cref{sec:pencil-d-stable}. What is left of this
+subsection is for the other subsections of \cref{sec:pencil-lifting}
+and for the chapter on the induction.
 
 With every height in $L(q)$, a configuration is a family of $d - 2$
 scenes of $S_G$ over one plane picture
@@ -110,74 +112,6 @@ $2 \times 2$ minors of the two points (the proof of
 \cref{lem:pencil-d-join-independence-open}). Each is of degree at most
 one in each height, and a minor on the coordinates of two heights is of
 degree two in the two together.
-
-\begin{lemma}[A collineation of the normals preserves the rank, in every dimension]
-  \label{lem:pencil-d-rank-collineation}
-  \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade,
-        CombinatorialRigidity.Molecular.panelSupportExtensor_linearEquiv_eq_det_smul}
-  \leanok
-  \uses{def:panel-hinge-framework, def:rigidity-matrix}
-  Let $g$ be an invertible linear map of $K^{d+1}$. If panel normals $b$
-  and $b'$ satisfy $b'_w = g(b_w)$ at every body $w$ of $G$, the
-  rigidity matrices of the panel-hinge frameworks on $G$ in
-  $\bigwedge^{d-1} K^{d+1}$ with normals $b$ and with normals $b'$ have
-  the same rank.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{def:panel-support-extensor, lem:complement-iso-toDual,
-        def:induced-screw-map, lem:screw-map-rows,
-        lem:pencil-d-embedding-join}
-  The hinge $C(b_u, b_v)$ is the image of the join $b_u \vee b_v$ under
-  the complement isomorphism (\cref{def:panel-support-extensor}). By its
-  defining property (\cref{lem:complement-iso-toDual}), that isomorphism
-  takes the map $\bigwedge^2 g$ induced by $g$ on $\bigwedge^2 K^{d+1}$
-  to $\det g$ times the screw map $\Lambda_h$
-  (\cref{def:induced-screw-map}) of the inverse transpose $h$ of $g$, as
-  in the proof of \cref{lem:meet-two-hyperplanes}. The map
-  $\bigwedge^2 g$ takes $b_u \vee b_v$ to $g b_u \vee g b_v$, by the
-  identity for joins in the proof of \cref{lem:pencil-d-embedding-join},
-  which holds for every linear map. So
-  $C(g b_u, g b_v)$ is the
-  image of $C(b_u, b_v)$ under one invertible linear map of the screw
-  space, the same at every edge, and the two ranks agree
-  (\cref{lem:screw-map-rows}).
-\end{proof}
-
-Over the reals and at $d = 3$, this is Crapo and Whiteley's projective
-invariance of the motions of panel
-structures~\cite[\S 3.6]{crapoWhiteley1982}, for the collineation given
-by the inverse transpose of $g$. They state that it holds in every
-dimension (p.~75).
-
-\begin{lemma}[Linear changes and affine shifts of the heights preserve the rank]
-  \label{lem:pencil-d-rank-scale-shift}
-  \lean{Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts}
-  \leanok
-  \uses{def:pencil-d-configuration, def:pencil-lifting-space}
-  Let $q$ be a picture of $G$ and $z = (z^1, \dots, z^{d-2})$ heights.
-  Let $T$ be an invertible $(d-2) \times (d-2)$ matrix over $K$ and
-  $a^1, \dots, a^{d-2} \in \mathrm{Aff}(q)$. Then the configurations
-  $(q, z)$ and $(q, Tz + a)$ have the same rank, where
-  $(Tz + a)^i = \sum_j T_{ij} z^j + a^i$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-d-rank-collineation}
-  Write $a^i_w = \alpha_i x_w + \beta_i y_w + \gamma_i$, and split
-  $K^{d+1} = K^2 \times K^{d-2} \times K$. The linear map
-  $(\xi, \eta, \zeta, \omega) \mapsto
-  (\xi, \eta, T\zeta + \xi\alpha + \eta\beta + \omega\gamma, \omega)$ is
-  invertible, since $T$ is. It maps the point of $(q, z)$ at each body to
-  the point of $(q, Tz + a)$ there. So
-  \cref{lem:pencil-d-rank-collineation} applies.
-\end{proof}
-
-At $d = 3$ the map of the heights, $z \mapsto tz + a$ with $t \ne 0$, is
-Sugihara's transformation~(10) of a scene, there with $t > 0$: it keeps
-the picture and takes the polyhedra over it to
-polyhedra~\cite[p.~85]{sugihara1984}. In dimension $d$ the matrix $T$
-also mixes the heights.
 
 \begin{lemma}[The rank of the core along the curve, in every dimension]
   \label{lem:pencil-d-contract-magnified-rank}
@@ -226,246 +160,6 @@ also mixes the heights.
   heights at a fixed picture. A finite family of vectors is linearly
   independent exactly when some maximal minor of its coordinate matrix
   is nonzero; take for $P$, or $R$, one such minor.
-\end{proof}
-
-\subsection{From a lower dimension}
-\label{sec:pencil-d-stable}
-
-A pencil realization in dimension $d'$ becomes one in dimension
-$d \ge d'$ under the inclusion of $K^{d'+1}$ in $K^{d+1}$ that inserts
-zero coordinates before the last one; at a configuration it appends zero
-heights. On a connected multigraph the rank grows by
-$(D - D')(|V(G)| - 1)$, where $D' = \binom{d'+1}{2}$ and
-$D = \binom{d+1}{2}$. Write $\operatorname{def}_d(G)$ for the deficiency
-at $D$ (\cref{def:D-deficiency}), as before
-\cref{lem:deficiency-antitone}. Then a realization at the deficiency
-rank in dimension $d'$ gives one in dimension $d$ when
-$\operatorname{def}_{d'}(G) = \operatorname{def}_d(G)$, and on a
-connected multigraph the deficiency stops changing once $D$ is large
-compared with $\operatorname{def}_2(G)$ (\cref{lem:deficiency-stable}).
-The lemmas below carry this out for the general configuration: its attaining in
-dimension $d'$ gives its attaining in dimension $d$ when the two
-deficiencies agree (\cref{lem:pencil-d-lifted-rank-of-le}), and its
-attaining gives an adjacent-distinct pencil realization
-(\cref{lem:pencil-d-lifted-rank-distinct}).
-
-\begin{definition}[Embedding a lower dimension]
-  \label{def:pencil-d-embedding}
-  \lean{CombinatorialRigidity.Molecular.gradeEmbed,
-        CombinatorialRigidity.Molecular.screwEmbed,
-        CombinatorialRigidity.Molecular.gradeEmbed_injective,
-        CombinatorialRigidity.Molecular.screwEmbed_injective}
-  \leanok
-  \uses{def:screw-space, def:meet-complement-iso, def:join}
-  Let $2 \le d' \le d$. The \emph{embedding}
-  $\iota \colon K^{d'+1} \to K^{d+1}$ inserts $d - d'$ zero coordinates
-  before the last one:
-  \[
-    \iota(x_1, \dots, x_{d'}, x_{d'+1})
-      = (x_1, \dots, x_{d'}, 0, \dots, 0, x_{d'+1}).
-  \]
-  It induces the linear map $\bigwedge^2 \iota$ of
-  $\bigwedge^2 K^{d'+1}$ into $\bigwedge^2 K^{d+1}$ that takes each join
-  $u \vee w$ to $\iota u \vee \iota w$. The \emph{screw embedding}
-  $\varphi \colon \bigwedge^{d'-1} K^{d'+1} \to \bigwedge^{d-1} K^{d+1}$
-  is the inverse of the complement isomorphism of $K^{d'+1}$
-  (\cref{def:meet-complement-iso}), followed by $\bigwedge^2 \iota$ and
-  the complement isomorphism of $K^{d+1}$. Both $\iota$ and $\varphi$
-  are linear and injective.
-\end{definition}
-\begin{proof}
-  \leanok
-  The map $\iota$ keeps every coordinate of its argument, and the map
-  $\pi$ that deletes the inserted coordinates is a linear left inverse
-  of it. Then $\bigwedge^2 \pi$ is a left inverse of $\bigwedge^2 \iota$,
-  so $\bigwedge^2 \iota$ is injective, and $\varphi$ is its composite
-  with two isomorphisms.
-\end{proof}
-
-\begin{lemma}[The screw embedding of a hinge of two panels]
-  \label{lem:pencil-d-embedding-join}
-  \lean{CombinatorialRigidity.Molecular.screwEmbed_panelSupportExtensor,
-        CombinatorialRigidity.Molecular.exteriorPower_map_normalsJoin}
-  \leanok
-  \uses{def:pencil-d-embedding, def:panel-support-extensor}
-  For $u, w \in K^{d'+1}$, the screw embedding takes the panel-support
-  extensor $C(u, w)$ (\cref{def:panel-support-extensor}) to
-  $C(\iota u, \iota w)$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  The extensor $C(u, w)$ is the image of the join $u \vee w$ under the
-  complement isomorphism (\cref{def:panel-support-extensor}). So
-  $\varphi(C(u, w))$ is the image of
-  $(\bigwedge^2 \iota)(u \vee w) = \iota u \vee \iota w$ under the
-  complement isomorphism of $K^{d+1}$, which is
-  $C(\iota u, \iota w)$.
-\end{proof}
-
-\begin{lemma}[An injective map of screw spaces adds to the rank]
-  \label{lem:screw-embedding-rank}
-  \lean{CombinatorialRigidity.Molecular.BodyHingeFramework.map,
-        CombinatorialRigidity.Molecular.BodyHingeFramework.finrank_span_rigidityRows_map_injective,
-        CombinatorialRigidity.Molecular.BodyHingeFramework.finrank_infinitesimalMotions_map_injective}
-  \leanok
-  \uses{def:hinge-constraint, def:rigidity-matrix}
-  Let $d' \le d$, let $\varphi$ be an injective linear map of
-  $\bigwedge^{d'-1} K^{d'+1}$ into $\bigwedge^{d-1} K^{d+1}$, and let
-  $(G, p)$ be a body-hinge framework in $K^{d'}$ on a connected
-  multigraph $G$. Let $(G, \varphi p)$ be the body-hinge framework in
-  $K^d$ on $G$ whose supporting extensor at each edge $e$ is
-  $\varphi\, C(p(e))$. Then
-  \[
-    \operatorname{rank} R(G, \varphi p)
-      = \operatorname{rank} R(G, p) + (D - D')(|V(G)| - 1),
-  \]
-  where $D' = \binom{d'+1}{2}$ and $D = \binom{d+1}{2}$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:case-II-placement-old-rows-extract}
-  Let $B \supseteq V(G)$ be the set of bodies and $m = |B \setminus V(G)|$.
-  Write $\varphi S$ for the screw assignment $u \mapsto \varphi(S(u))$,
-  and let $Z_0$ and $Z_0'$ be the screw assignments in dimensions $d$ and
-  $d'$ that take the same value at the two ends of every edge. As $G$ is
-  connected, these are the assignments constant on $V(G)$, so
-  $\dim Z_0 = D(1 + m)$ and $\dim Z_0' = D'(1 + m)$. As $\varphi$ is
-  injective, $\varphi(x)$ lies in the span of $\varphi\, C(p(e))$
-  exactly when $x$ lies in the span of $C(p(e))$. So $\varphi Z(G, p)$
-  and $Z_0$ lie in $Z(G, \varphi p)$. Conversely, let
-  $S \in Z(G, \varphi p)$ and $v_0 \in V(G)$. Each hinge constraint of
-  $(G, \varphi p)$ asks the difference of the values at the ends of an
-  edge to lie in the image of $\varphi$, so, as $G$ is connected,
-  $S(u) - S(v_0)$ lies in the image of $\varphi$ for every $u \in V(G)$.
-  Let $S_0 \in Z_0$ take the value $S(v_0)$ on $V(G)$ and agree with $S$
-  off it. Then $S - S_0 = \varphi S'$ for a screw assignment $S'$, which
-  lies in $Z(G, p)$, as $\varphi(S'(u) - S'(v)) = S(u) - S(v)$ at each
-  edge with ends $u$ and $v$. So $Z(G, \varphi p) = \varphi Z(G, p) + Z_0$.
-  An assignment $\varphi S'$ lies in $Z_0$ exactly when $S' \in Z_0'$,
-  and $Z_0' \subseteq Z(G, p)$, so the intersection of the two is
-  $\varphi Z_0'$. Hence
-  $\dim Z(G, \varphi p) + D'(1 + m) = \dim Z(G, p) + D(1 + m)$. The ranks
-  are $D|B| - \dim Z(G, \varphi p)$ and $D'|B| - \dim Z(G, p)$
-  (\cref{def:rigidity-matrix}), and $|B| = |V(G)| + m$.
-\end{proof}
-
-\begin{lemma}[A pencil realization in a lower dimension]
-  \label{lem:pencil-d-embed-realization}
-  \lean{CombinatorialRigidity.Molecular.HasPencilPlaneRealization.map_gradeEmbed,
-        CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_le,
-        CombinatorialRigidity.Molecular.hasGradedDistinctPencilRealization_of_le}
-  \leanok
-  \uses{def:pencil-d-embedding, def:pencil-d-realization,
-        def:pencil-d-rank-hypothesis, def:pencil-d-distinct-realization,
-        def:D-deficiency}
-  Let $2 \le d' \le d$, with $D'$ and $D$ as in
-  \cref{lem:screw-embedding-rank}. Let a pencil realization of $G$ in
-  dimension $d'$ (\cref{def:pencil-d-realization}) have hinges $C_e$,
-  normals $b_v$ and subspaces $\Pi_v$. Then the framework on $G$ with the
-  hinges $\varphi(C_e)$, the normals $\iota b_v$ and the subspaces
-  $\iota \Pi_v$ (\cref{def:pencil-d-embedding}) is a pencil realization
-  of $G$ in dimension $d$, and its normals are independent at every link
-  where the given ones are. If $G$ is connected and the given rigidity
-  rows span a space of dimension $r$, the new ones span a space of
-  dimension $r + (D - D')(|V(G)| - 1)$. So, for $G$ connected and every
-  $d''$, a pencil realization of $G$ in dimension $d'$ whose rigidity
-  rows span a space of dimension
-  $D'(|V(G)| - 1) - \operatorname{def}_{d''}(G)$ gives one in dimension
-  $d$ whose rows span a space of dimension
-  $D(|V(G)| - 1) - \operatorname{def}_{d''}(G)$, with independent
-  normals at every link if the given one has them.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:screw-embedding-rank, lem:pencil-d-embedding-join,
-        lem:pencil-d-point-configuration, lem:panel-support-extensor-join}
-  Let $e$ be a link $uv$. Its hinge $C_e$ is a nonzero extensor of
-  $d' - 1$ vectors spanning a subspace $A$ of $K^{d'+1}$, so $A^{\perp}$
-  has dimension two. That $C_e$ lies in the panel of $v$ says
-  $b_v \in A^{\perp}$, and that it passes through $\Pi_v^{\perp}$ says
-  $\Pi_v^{\perp} \subseteq A$, that is, $A^{\perp} \subseteq \Pi_v$;
-  likewise at $u$. Let $w_1, w_2$ be a basis of $A^{\perp}$. Then $C_e$
-  lies in the panels of $w_1$ and $w_2$, so it is a nonzero multiple of
-  $C(w_1, w_2)$, by the argument of part~(2) of
-  \cref{lem:pencil-d-point-configuration}. So $\varphi(C_e)$ is the same
-  multiple of $C(\iota w_1, \iota w_2)$
-  (\cref{lem:pencil-d-embedding-join}), a nonzero extensor of vectors
-  spanning the orthogonal of $\iota(A^{\perp})$
-  (\cref{lem:panel-support-extensor-join}). As
-  $\iota b_v \in \iota(A^{\perp}) \subseteq \iota \Pi_v$, the hinge
-  $\varphi(C_e)$ lies in the panel of $\iota b_v$ and passes through
-  $(\iota \Pi_v)^{\perp}$. As $\iota$ is injective, each $\iota \Pi_v$
-  has dimension three and contains $\iota b_v \neq 0$, and independent
-  normals stay independent; as $\varphi$ is injective, every hinge
-  $\varphi(C_e)$ is nonzero. The rows are
-  \cref{lem:screw-embedding-rank}. For the last claim,
-  $D'(|V(G)| - 1) - \operatorname{def}_{d''}(G) + (D - D')(|V(G)| - 1)
-  = D(|V(G)| - 1) - \operatorname{def}_{d''}(G)$.
-\end{proof}
-
-With $d'' = d'$: if $\operatorname{def}_{d'}(G) = \operatorname{def}_d(G)$
-and the connected multigraph $G$ has a pencil realization at the
-deficiency rank in dimension $d'$ (\cref{def:pencil-d-rank-hypothesis}),
-or an adjacent-distinct one (\cref{def:pencil-d-distinct-realization}), then
-it has one in dimension $d$.
-
-\begin{lemma}[Zero heights add to the rank]
-  \label{lem:pencil-d-embed-config-rank}
-  \lean{CombinatorialRigidity.Molecular.padHeights,
-        CombinatorialRigidity.Molecular.pencilConfigPointGrade_padHeights,
-        Graph.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_padHeights,
-        Graph.padHeights_mem_liftingSpaceGrade}
-  \leanok
-  \uses{def:pencil-d-configuration, def:pencil-d-embedding,
-        def:pencil-lifting-space}
-  Let $G$ be connected and $2 \le d' \le d$, with $D'$ and $D$ as in
-  \cref{lem:screw-embedding-rank}. Let $q$ be a picture of $G$ and
-  $z' = (z^1, \dots, z^{d'-2})$ heights, and let
-  $z = (z^1, \dots, z^{d'-2}, 0, \dots, 0)$ append $d - d'$ zero
-  heights. Then the rank of $(q, z)$ in dimension $d$ is the rank of
-  $(q, z')$ in dimension $d'$ plus $(D - D')(|V(G)| - 1)$. If every
-  $z^i$ lies in $L(q)$, so does every height of $z$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-d-embedding-join, lem:screw-embedding-rank}
-  The point of $(q, z)$ at each body is the image under $\iota$ of the
-  point of $(q, z')$ (\cref{def:pencil-d-configuration}), as $\iota$
-  inserts its zeros before the last coordinate. So the hinge
-  $C(b_u, b_v)$ at each edge of the panel-hinge framework of $(q, z)$ is
-  the image under $\varphi$ of that of $(q, z')$
-  (\cref{lem:pencil-d-embedding-join}), and
-  \cref{lem:screw-embedding-rank} applies. The lifting space $L(q)$ is a
-  subspace, so it contains the zero height.
-\end{proof}
-
-\begin{lemma}[Attaining in a lower dimension]
-  \label{lem:pencil-d-lifted-rank-of-le}
-  \lean{Graph.HasLiftedRankGrade.of_le}
-  \leanok
-  \uses{def:pencil-d-lifted-rank, def:D-deficiency}
-  Let $K$ be infinite, let $G$ be connected, and let $2 \le d' \le d$
-  with $\operatorname{def}_{d'}(G) = \operatorname{def}_d(G)$. If the
-  general configuration of $G$ attains in dimension $d'$
-  (\cref{def:pencil-d-lifted-rank}), it attains in dimension $d$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-d-embed-config-rank, lem:pencil-d-lifted-one-witness,
-        lem:pencil-lifted-main-picture-open}
-  Let $P$ be the polynomial of \cref{def:pencil-d-lifted-rank} in
-  dimension $d'$. As $K$ is infinite, $P$ has a non-root, which is an
-  admissible picture. So $G$ has no loop and each closed neighbourhood
-  has at least three members, and some nonzero polynomial has only regular
-  pictures as non-roots (\cref{lem:pencil-lifted-main-picture-open}). Its
-  product with $P$ has a non-root $q_0$, a regular picture with
-  $P(q_0) \neq 0$. Some $z' \in L(q_0)^{d'-2}$ gives $(q_0, z')$ the rank
-  $D'(|V(G)| - 1) - \operatorname{def}_{d'}(G)$. Appending zero heights
-  gives $z \in L(q_0)^{d-2}$, and $(q_0, z)$ has rank
-  $D(|V(G)| - 1) - \operatorname{def}_{d'}(G)
-  = D(|V(G)| - 1) - \operatorname{def}_d(G)$
-  (\cref{lem:pencil-d-embed-config-rank}). As $G$ has a body,
-  \cref{lem:pencil-d-lifted-one-witness} applies.
 \end{proof}
 
 \subsection{Cores in every dimension}
@@ -1866,8 +1560,8 @@ of the $x \in V$ with $\varphi(x \wedge u) = 0$ for every $u \in V$.
   $e_i \wedge e_j$, $i < j$, with $i \le 2$, which are
   $2(d + 1) - 3 = 2d - 1$ in number. The map $\pi$ sends
   $e_i \wedge e_j$ to $\bar e_i \wedge \bar e_j$, by the identity for
-  joins in the proof of \cref{lem:pencil-d-embedding-join}, which holds
-  for every linear map. The image $\bar e_i \wedge \bar e_j$ is zero when
+  joins in \cref{lem:pencil-d-embedding-join}, which holds for every
+  linear map. The image $\bar e_i \wedge \bar e_j$ is zero when
   $i \le 2$, and the products with $3 \le i < j$ go to a basis of
   $\bigwedge^2 Q$. So the kernel is the sum of the stars, and its
   codimension is $\dim \bigwedge^2 Q = \binom{d-1}{2}$.

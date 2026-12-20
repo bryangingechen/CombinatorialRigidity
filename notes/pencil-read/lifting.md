@@ -411,7 +411,7 @@ The symbols of the realizations chapter and of the exemplar hold: `(C, b, Π)`, 
 | the affine function of a height at `v` | `h_v` (`h^i_v` for the `i`-th height) | `h` for the inverse transpose of a map `g`, as the exemplar has it |
 | the map of the affine heights at `v`, the span of the lifted points of `N[v]` | `σ_v : K^3 → K^{d+1}`, `Π_v`; `U` for a span in a proof | `S` for a span |
 | the projection to the picture | `φ : K^{d+1} → K^3`, the overview's letter (group 1) | `π`, beside `π_v` for a panel |
-| the embedding, the screw embedding | `ι`, and one letter that is not `φ` | `φ` for the screw embedding, as the old text has it |
+| the embedding, the screw embedding | `ι`, `ψ` (group 3); heights with zero heights appended, `(z', 0)` | `φ` for the screw embedding, as the old text has it |
 | the lifting planes | `F(q)`, families `h = (h_v)` | |
 | the planar framework of `q` | the lifted picture of `q` in dimension two, with no height, and `rank(q)` (C4) | `P_q`, as `P` is a partition |
 | polynomials | lower-case letters; none is `D`, `P`, `Z` or `g`; `f` in the picture and `r` in the heights (group 2) | `D` (the dimension of the screw space), `Z(q)` beside `Z(G, C)` |
@@ -1154,6 +1154,213 @@ said about ten: it has the converse with its hypothesis, and the hypothesis on t
 pictures", beside its evidence, and "What is new" is not changed. (3) Section 1 has a sentence
 with the reason, where the plan had a clause with a pointer. (4) The remark keeps a third
 paragraph, the pointers, with the two facts that the overview has at `d = 3` alone.
+
+## Group 3: "Linear maps of the lifted points" (item 6, 2026-12-20)
+
+One commit. The subsection is 518 lines and 3,459 words, with its opener of the opening commit,
+under the label `sec:pencil-d-stable`. It replaces 366 lines of the old files (`main-component.tex`
+3,915 to 3,859, `pencil-d.tex` 5,439 to 5,133). The account is of nodes, pins and statements.
+
+**The main line**, in its order: when the normals of a panel-hinge framework are mapped by a linear
+map `g`, its extensors are mapped by the one map `* ∘ ⋀²g ∘ *⁻¹` of the screw spaces; for an
+invertible `g` this map is `det(g) Λ_ĝ`, with `ĝ` the inverse transpose, and the rank is the same;
+so `rank(q, Tz + a) = rank(q, z)` for an invertible matrix `T` and globally affine heights `a`; the
+embedding `ι` of a lower dimension `d' ≥ 2` and the screw embedding `ψ`, which is injective; an
+injective map of the screw spaces adds `(D − D')(|V(G)| − 1)` to the rank on a connected
+multigraph; a pencil realization in dimension `d'` gives one in dimension `d`, with what a pencil
+realization in dimension two is; appending zero heights to a lifted picture adds the same to its
+rank; so the statement of subsection 2 in dimension `d'` gives it in dimension `d` where
+`def_{d'}(G) = def_d(G)`. Off it: one formalization note, three credits.
+
+**Read on the Lean before a statement was written**: the bodies of `gradeEmbed`, `screwEmbed`,
+`BodyHingeFramework.map`, `padHeights`, `HasPencilPlaneRealization` and
+`HasGradedPencilRealization`; the statements, and the proofs step by step, of
+`panelSupportExtensor_linearEquiv_eq_det_smul`, the two collineation theorems (the one at `d = 3` is
+one line from the other),
+`Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts` (the map and its
+inverse), its form at `d = 3`, `screwEmbed_injective`,
+`screwEmbed_panelSupportExtensor`, `exteriorPower_map_normalsJoin`,
+`BodyHingeFramework.finrank_infinitesimalMotions_map_injective`,
+`…finrank_span_rigidityRows_map_injective`,
+`screwEmbed_extensorInPanel_and_extensorThroughSubspace`,
+`HasPencilPlaneRealization.map_gradeEmbed`, the two theorems `…_of_le` on realizations, the three
+on `padHeights`, `Graph.HasLiftedRankGrade.of_le` and `exists_hasPencilPlaneRealization_one_iff`. No
+`lake lean` witness was run: each claim is the body or the statement of a declaration that builds.
+
+**Where the nodes and the pins went.** Each proof was re-derived against the statement as it now
+stands.
+
+- **`lem:pencil-d-rank-collineation`**, "An invertible linear map of the normals", from `d = 2`.
+  It absorbs `lem:pencil-rank-collineation`. The statement has two parts:
+  `C(gx, gy) = det(g) Λ_ĝ(C(x, y))` for the inverse transpose `ĝ` of `g`, and that the frameworks
+  with normals `b` and `gb` have the same rank. **Three pins**: the rank; the rank at `d = 3`,
+  which the proofs at `d = 3` call; and the first part, which was pinned as a step. Both old
+  proofs were read. The one at `d = 3` went through the lines `p_u ∨ p_v` and the polarity, and
+  its Lean is one line from the form in every dimension; the proof is told once, in dimension `d`.
+  `def:panel-support-extensor` and `def:induced-screw-map` are in the statement's `\uses`, as the
+  statement has both.
+- **`lem:pencil-d-rank-scale-shift`**, "Changes of the heights that preserve the rank", from
+  `d = 2`: `rank(q, Tz + a) = rank(q, z)`. It absorbs `lem:pencil-rank-scale-shift`. **Two pins**,
+  the lemma and its form at `d = 3`, for one height and a nonzero scalar. The proof gives the map
+  `g` and its inverse, which are the Lean's.
+- **`def:pencil-d-embedding`**, a definition with a proof, as before: `ι`, and
+  `ψ = * ∘ ⋀²ι ∘ *⁻¹`. **Three pins** for four: `ι`, `ψ`, and that `ψ` is injective.
+- **`lem:pencil-d-embedding-join`**, "The screw embedding of the extensor of two normals". Its
+  first statement is the identity `(⋀²g)(x ∨ y) = gx ∨ gy` for every linear map `g`, which was a
+  sentence of the old proof with a pin; the second is `ψ(C(x, y)) = C(ιx, ιy)`. Two pins as
+  before. The collineation lemma and two nodes of item 7 (`lem:pencil-d-two-stars`,
+  `lem:pencil-d-polygon-normal`) use the first statement.
+- **`lem:screw-embedding-rank`**, here (the PI, 2026-12-08): for an injective linear map `ψ` of the
+  screw spaces and a body-hinge framework `C` on a connected multigraph, whose elements `C_e` may
+  be zero, `rank R(G, ψC) = rank R(G, C) + (D − D')(|V(G)| − 1)`. Three pins as before. The proof
+  is on `V(G)`: `Z(G, ψC) = ψZ(G, C) + Z_0` with `Z_0` the constant maps, and
+  `ψZ(G, C) ∩ Z_0 = ψZ_0'`. The old proof carried the bodies outside `V(G)` of the formalization;
+  the note on the ambient sets has them, and a source comment says where they enter the pin on the
+  motions.
+- **`lem:pencil-d-embed-realization`**, "A pencil realization from a lower dimension":
+  `(ψC, ιb, ιΠ)` is a pencil realization, with independent normals at an edge where the given
+  ones are, and on a connected multigraph its rank is `rank R(G, C) + (D − D')(|V(G)| − 1)`; in
+  particular it is the deficiency rank in dimension `d` when the given one is that in dimension
+  `d'` and the two deficiencies are equal. Three pins as before. Against them: the two on the
+  rank are statements that `G` has a realization, for a deficiency in any dimension `d''`, and a
+  formalization note of four sentences says so and points at `fmlnote:pencil-claims`, which cites
+  this lemma for it. The proof is re-derived in the polar form: with `B = A_e^⊥`, the hinge of
+  `ψC` at `e` is `(ιB)^⊥`. It cites `lem:meet-two-hyperplanes` and
+  `lem:decomposable-extensor-span-unique`, which the Lean reaches, where the old proof cited
+  part (2) of `lem:pencil-d-point-configuration`, an edge with no Lean basis.
+- **`lem:pencil-d-embed-config-rank`**, "Zero heights add to the rank":
+  `rank(q, (z', 0)) = rank(q, z') + (D − D')(|V(G)| − 1)`, and `(z', 0) ∈ L(q)^{d−2}` when
+  `z' ∈ L(q)^{d'−2}`. **Three pins** for four: `padHeights`, the rank, the last statement.
+- **`lem:pencil-d-lifted-rank-of-le`**, "The general lifted picture in a lower dimension", the last
+  node of the subsection (C1); one pin. Its proof takes a regular picture from
+  `lem:pencil-lifted-main-picture-open`, as the Lean does.
+
+**Dimension two (C11).** One paragraph before `lem:pencil-d-embed-realization`: the conditions of
+`def:pencil-d-realization` at `d = 2`, where a hinge is a point, `Π_v = K^3` and the flat is empty;
+so a pencil realization in dimension two is a hinge-coplanar panel realization in the plane; the
+credit, Jackson and Jordán's pin-collinear body-and-pin frameworks, with the page (p. 259, read on
+the PDF: "We say that a body-and-pin framework is pin-collinear if the pins incident to each body
+lie on a common line"), where the old opening had none; and that the planar framework of an
+admissible picture is one. The lemma's statement says that the definition is read at `d' = 2` as
+it stands. The paragraph at `d = 2` after `def:pencil-d-configuration` has one more sentence, which
+points here, and the old opening of `pencil-d.tex` points here in place of its sentence.
+**`exists_hasPencilPlaneRealization_one_iff` is not pinned**: the lemma has three pins, and two of
+them have no caller, so none can go. A source comment names it. It had neither a pin nor a caller
+before, and has neither now.
+
+**The pins that went** (C8), 1209 to 1207: `gradeEmbed_injective` and
+`pencilConfigPointGrade_padHeights`, both with callers. Moved, not gone: the two pins of the
+lemmas at `d = 3`. No declaration is left with neither a pin nor a caller by this commit.
+
+**`scripts/blueprint-deps.py`, against the parent**: nodes 750 to 748; pins 1209 to 1207; nodes
+with four pins or more 34 to 32; missing edges 12 to 10; reached only through another pinned node
+105 to 102; `\uses` with no Lean basis 162 to 159; pins that nothing reaches 215 and 215. No
+missing or unbacked edge is new. The two missing edges that went were from the lemmas at `d = 3`
+to the ones that absorb them, and the six unbacked ones were five of those two lemmas and the edge
+of `lem:pencil-d-embed-realization` to `lem:pencil-d-point-configuration`.
+
+**Citations.** `lem:pencil-rank-collineation` is `lem:pencil-d-rank-collineation` at two places
+(the proof of `lem:pencil-contract-magnified-rank` and its `\uses`), and two went with their
+environment. `lem:pencil-rank-scale-shift` is `lem:pencil-d-rank-scale-shift` at four
+(`ex:pencil-theta`, the proof of `thm:pencil-lifted-contract-additive` and its `\uses`, the
+overview's section 4), and one went with a lead-in. `sec:pencil-d-stable` has three citations as
+before, which now are of this subsection, and one in each of two old lead-ins. One phrase of the
+proof of `lem:pencil-d-two-stars` says "the identity for joins in" the lemma, where it said "in the
+proof of".
+
+**`pencil-theorem.tex`.** The one citation. Nothing else: its table names `sec:pencil-d-stable`,
+which is this subsection now.
+
+**The old files.** `sec:main-component-carrier` has a sentence that points here; its two lemmas,
+their lead-in and Sugihara's sentence are gone. The old subsection of `pencil-d.tex` on
+configurations has the same sentence, the two paragraphs for group 6 and the two nodes of item 7.
+Its subsection "From a lower dimension" is gone whole. The old opening of `pencil-d.tex` says "the
+section after the first" for the cores, as its count of sections no longer holds.
+
+**Cut**: the lead-in on the two maps of `K^4`; the statements and the proofs at `d = 3`; the old
+opener of "From a lower dimension", which the chapter's opening and the paragraph after
+`def:pencil-d-lifted-rank` tell; the sentence "With `d'' = d'`" after the realization lemma; the
+set `B` of bodies in the proof of `lem:screw-embedding-rank`. **Credits kept at their nodes**
+(C10): Crapo and Whiteley's projective invariance (§3.6, and p. 75 for every dimension), after the
+collineation lemma, with one sentence on which collineation it is; Sugihara's transformation (10),
+after the lemma on the heights. **A credit moved**, with its page: Jackson and Jordán.
+
+**Lean, docstrings only**, seven files (`Grade/Carrier.lean`, `Grade/Collineation.lean`,
+`Grade/Embedding.lean`, `Grade/Realization.lean`, `Grade/ZeroHeights.lean`,
+`MainComponent/Configuration.lean`, `MainComponent/ContractCurve.lean`): the two labels that are
+gone; the leads of the declarations whose node has a new title or whose pin moved; the chapter
+file that three module docstrings name; where dimension two is told; "regular picture" in one
+lead; one sentence in `Grade/Embedding.lean` that the chapter writes `ψ` where the docstrings
+write `φ`; and one false sentence of `Grade/Collineation.lean`, that the proof at `k = 2` goes
+through the lines, which it has not since MERGE. `scripts/check-docstring-labels.py` is at 0. The
+full build rebuilt the seven modules and no importer, with no warning; `lake lint` passed.
+
+**The builder's calls, for the PI's read.**
+
+1. *One observation opens the subsection*, in its second paragraph: a linear map of the normals
+   moves every extensor by one map of the screw spaces. The invertible maps come first, then the
+   embedding.
+2. *The collineation lemma states the identity `C(gx, gy) = det(g) Λ_ĝ(C(x, y))`*, which says by
+   which collineation the hinges move, and is what Crapo and Whiteley's statement is about. For
+   the rank alone a shorter proof exists: `* ∘ ⋀²g ∘ *⁻¹` is invertible, with the inverse that
+   `g⁻¹` gives, and no determinant or inverse transpose is needed. The text has the identity, as
+   the formalization has. By *The simpler argument wins* this is for the PI: the Lean could prove
+   the rank the shorter way and keep the identity as a lemma of its own.
+3. *The statements are from `d = 2`*, as the formalization has them (group 2's call 2), and the
+   embedding takes `2 ≤ d' ≤ d`.
+4. *The letters*: `ψ` is the screw embedding, and the injective map of `lem:screw-embedding-rank`,
+   which is applied to it, as `φ` is the projection to the picture; `ĝ` is the inverse transpose
+   of `g`, as `h` is an affine function in this chapter (*The notation*); `(z', 0)` for the
+   heights with zero heights appended; `y_1, y_2` for a basis of the polar of a hinge.
+5. *The identity for joins is the first statement of `lem:pencil-d-embedding-join`*, for every
+   linear map, and keeps its pin there. The collineation lemma, which is before it, uses it: the
+   second paragraph states it with the lemma's number.
+6. *`lem:screw-embedding-rank` is stated for elements `C_e` that may be zero*, as the framework of
+   a lifted picture over a picture that is not admissible has them. Its proof has no
+   formalization note.
+7. *Dimension two is a paragraph of text before the lemma*, with no node, and its Lean statement
+   is not pinned (C11).
+8. *The realization lemma has the rank as a formula*, then the case of equal deficiencies, where
+   the old statement had a dimension `d''` of the deficiency; the note has the `d''`.
+9. *The order of the last four nodes*: the rank lemma, the realization, zero heights, and the
+   statement about the general lifted picture, so that the subsection ends on its case (C1).
+10. *The titles*: "An invertible linear map of the normals", "Changes of the heights that preserve
+    the rank", "The screw embedding of the extensor of two normals", "A pencil realization from a
+    lower dimension", "The general lifted picture in a lower dimension"; three are as before.
+11. *The subsection is longer than the text it replaces*, 518 lines for 366. What it has more: the
+    second paragraph, dimension two, the recalled definition of a motion, the proof of
+    `lem:screw-embedding-rank` and that of the realization lemma written out, and 23 lines of
+    source comments on the pins.
+12. *Two places change in text that the PI has read or that is not this group's*: the sentence
+    after `def:pencil-d-configuration`, and the old opening of `pencil-d.tex`.
+
+**Seen and not changed.** A line comment in `MainComponent/ContractAdditive.lean` (line 227) names
+`lem:pencil-rank-scale-shift`; it is not a docstring, the checker does not read it, and the Lean
+diff of this commit is of docstrings alone. `exists_hasPencilPlaneRealization_one_iff` has neither
+a pin nor a caller (above). `hasGradedPencilRealization_of_le` and
+`hasGradedDistinctPencilRealization_of_le` are pinned and have no caller, as before. The docstring
+of `exteriorPower_map_normalsJoin` (`AlgebraicInduction/PanelLayer.lean`) says "a step of" the
+lemma whose first statement it now is; the file is not touched. The docstrings of the seven files
+say "configuration", "attains" and "adjacent-distinct" in other places. One docstring of
+`MainComponent/Configuration.lean` names `thm:pencil-flat-rank`, group 4's label.
+
+**For the later groups.** *Every group*: a `\uses` entry with no Lean basis can be the ancestor
+that makes other edges implied, so when one is dropped `scripts/blueprint-deps.py` is run for the
+edges that turn missing (here `lem:decomposable-extensor-span-unique`, which the proof now cites).
+*Group 4*: the proof of `thm:pencil-d-flat-rank` uses `lem:pencil-d-embed-config-rank` at
+`d' = 2`, where there is no height `z'` and the lemma gives
+`rank(q, 0) = rank(q) + (D − 3)(|V(G)| − 1)`; this subsection's opener announces it and does not
+state it. The proof of `lem:pencil-flat-split` has `π` for the projection, which is `φ` here, and
+`ι` at `d' = 2`. The sentence after `lem:pencil-lifting-planes-motions` that the planar framework
+is pin-collinear in Jackson and Jordán's sense is told before `lem:pencil-d-embed-realization`.
+*Group 6*: `ex:pencil-theta` cites `lem:pencil-d-rank-scale-shift` and
+`lem:pencil-d-embed-config-rank`, in the old words; the line comment above goes with the module
+docstrings. *Item 7*: `lem:pencil-d-contract-magnified-rank` and its twin at `d = 3` cite
+`lem:pencil-d-rank-collineation`, and the opener of this subsection's second lemma names the first
+of them. *Item 9*: `lem:pencil-d-nondegenerate-maps` and `-feasible` cite
+`lem:pencil-d-embed-realization` for the realization `(ψC, ιb, ιΠ)`, and the lead-in of
+`sec:pencil-d-nondegenerate` cites `sec:pencil-d-stable`. *Item 37*: dimension two is told before
+`lem:pencil-d-embed-realization`; one pointer to it is after `def:pencil-d-configuration`.
 
 ## The builder's calls, for the PI's read
 
