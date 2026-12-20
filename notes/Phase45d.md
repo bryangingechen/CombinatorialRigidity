@@ -126,10 +126,8 @@ blueprint, and until the close the old chapters stand beside the rebuilt ones.
   Items 6, 7 and 9 each open with one commit, by one hand, that creates the file with the
   chapter's opening and each subsection's first paragraph (principle F); then one commit to each
   group of subsections moves that group's environments out of the old files and writes the rest
-  of its text. Item 5 is one commit. The gates are green at every commit, and each commit's
-  message accounts for the rows of its group. Sizes of the old text, as the proposal of
-  2026-12-02 counted them (not re-counted): about 800 lines for item 5, and about 2,400, 5,000
-  and 2,500 for items 6, 7 and 9; the exemplar is 700 lines.
+  of its text. The gates are green at every commit, and each commit's message accounts for the
+  rows of its group. The old text, as counted on 2026-12-02: about 2,400, 5,000 and 2,500 lines.
 - **No label is renamed before the close** (decision 7). A merged node keeps the every-dimension
   label; the `d = 3` label it absorbs is re-aimed at every `\cref` and `\uses` in the same commit.
 - **A merge starts by reading both proofs** (design doc §9.3). Slice 9 compared most twins by
@@ -170,16 +168,12 @@ One commit each unless the item says otherwise. Sections are named by their labe
 - [x] **4. The moves of decision 4 that no chapter slice makes** (landed 2026-12-03): to
   `deficiency.tex`, `sec:main-component-sparse` and `sec:molecular-deficiency-chains`; of the other
   rows of the eighteen, item 1 moved one, item 5 has one, item 10 two, and item 6 keeps one.
-- [x] **5. Pencil realizations** (`pencil-realizations.tex`, label `sec:pencil-realization`;
-  sections 1 to 3; landed 2026-12-03, one commit; its second version is item 26's, eighteen
-  nodes). The merges, the three dropped nodes and the pair not merged are in `db7746ce`'s
-  message and `notes/pencil-read/realizations.md`. Left for item 9:
-  `lem:pencil-d-nondegenerate-maps` and `-feasible`, which use the embedding.
+- [x] **5. Pencil realizations** (`pencil-realizations.tex`, `sec:pencil-realization`; sections
+  1 to 3; landed 2026-12-03, one commit: `db7746ce`'s message and
+  `notes/pencil-read/realizations.md`; rebuilt since, items 26 and 35). Two nodes are item 9's.
 - [x] **21. The stop at the realizations chapter**, a short one (the PI, 2026-12-03,
-  *Decisions*), held 2026-12-08 in two sessions. Every bullet of
-  `notes/pencil-read/item21-for-the-pi.md` is answered there, in the PI's words, with three
-  points of this log's *Blockers* and two questions of the coordinator's. The work it made is
-  items 22 to 30. The PI has not read `pencil-realizations.tex` whole: that read is item 30.
+  *Decisions*), held 2026-12-08 in two sessions; every bullet is answered, in the PI's words, in
+  `notes/pencil-read/item21-for-the-pi.md`. The work it made is items 22 to 30.
 - [x] **22. The incidence lemma, adopted** (the PI, 2026-12-08, bullet 1; landed 2026-12-08, one
   Lean commit): `dotProduct_point_eq_zero_of_isLink` (`Pencil/Motive.lean`) at the eleven calls.
   Item 26's three debts are paid with it (*Decisions*).
@@ -208,10 +202,8 @@ One commit each unless the item says otherwise. Sections are named by their labe
   (item 36). Items 6, 7 and 9, which waited on it, are released.
 - [x] **32. The openings** (the PI, 2026-12-08, at the read: "Yes, let's try that."). (a) The rule:
   `blueprint/AUTHORING.md` principle F, *The opening, and where the rest goes*. (b), (c) The
-  sample, the opening of `pencil-reduction.tex`, landed 2026-12-08; the PI passed it 2026-12-17
-  and 18 (`item30-the-pi-read.md`; `reduction.md`, *The opening by principle F*). (d) The opening
-  of `pencil-realizations.tex`, landed 2026-12-18 (`realizations.md`, *The opening by principle
-  F*). (e) The PI's read of (d), to line 220: not passed; a rebuild approved, item 35.
+  sample, the opening of `pencil-reduction.tex`, passed by the PI 2026-12-17 and 18. (d), (e) The
+  opening of `pencil-realizations.tex` (2026-12-18): not passed; a rebuild approved, item 35.
 - [x] **31. The audit of the realizations chapter's second version, and its wording fixes**
   (`notes/pencil-read/realizations-lean-audit-2.md`): the pinned statements are faithful; nine
   fixes landed 2026-12-08, fixes 4 and 5 with item 22, fix 9 (the PI's choice) 2026-12-17.
@@ -223,12 +215,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `def:pencil-closed-nbhd` are new (`realizations.md`, *The splits (item 34)*).
 - [x] **35. The realizations chapter rebuilt on the outline of 32 (e)** (the PI, 2026-12-18: "1-3
   sound good, and let's try the rules that you suggest."), by `blueprint/AUTHORING.md` principle F,
-  *The main line*; one subsection to a commit, (a) on 2026-12-18 and (b) to (e) on 2026-12-19,
-  then the docstrings of four Lean files. Where each node, pin and statement went, what was cut
-  and the builders' thirty-seven calls: `realizations.md`, *The rebuild, (a)* to *(e)*. One node
-  folded into a note (`def:extensor-through-flat`), one new (`lem:pencil-mutually-incident`), the
-  table of the four comparisons cut. **Read and passed by the PI**, (a) on 2026-12-18 and (b) to
-  (e) on 2026-12-19, every call standing.
+  *The main line*; (a) on 2026-12-18, (b) to (e) on 2026-12-19, then four Lean files' docstrings.
+  Nodes, pins, cuts and the builders' thirty-seven calls: `realizations.md`, *The rebuild, (a)* to
+  *(e)*. **Read and passed by the PI**, (a) on 2026-12-18 and (b) to (e) on 2026-12-19.
 - [x] **36. The reduction chapter's comments at `d = 3`, in a subsection of their own** (the PI,
   2026-12-19: "the d=3 comments spread throughout the chapter might work better as their own
   subsection, as we did in the realizations chapter"). Landed 2026-12-19, text only: the ten
@@ -339,11 +328,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
 - [x] **19. A lemma for the incidence at a link**: tried and not adopted on 2026-12-03 (the
   witness and its counts: `c7278607`'s message). **Adopted by the PI on 2026-12-08: item 22.**
 - [x] **20. Objects that act, in the rest of `pencil-theorem.tex`** (the PI's sixth round,
-  2026-12-02; released 2026-12-17). **Landed 2026-12-17, one text commit**, each sentence
-  re-derived by principle A, *Objects do not act*, at 105 places, eight changed in content, one
-  false as worded (the homothety of the contraction). The counts, every place before and after,
-  and the calls: `notes/pencil-read/item20-objects.md`. Items 6, 7 and 9 apply the rule to their
-  prose, and item 11's reads check it; the chapters outside Phase 45 are the FRICTION entry's.
+  2026-12-02; released 2026-12-17). **Landed 2026-12-17, one text commit**, at 105 places, eight
+  changed in content: `notes/pencil-read/item20-objects.md`. Items 6, 7 and 9 apply the rule to
+  their prose, and item 11's reads check it; the chapters outside Phase 45 are the FRICTION entry's.
 - [ ] **13. The close of 45d and of Phase 45**, the last stop. Condition: the three old files
   gone; every row of the table placed by its fate or reported; lists (a) to (f) of MERGE's
   hand-off discharged; the gates green on a full build; the 21 main results of
