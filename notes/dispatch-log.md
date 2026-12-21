@@ -501,6 +501,13 @@ difference in a source comment alone. The builder had listed it as a call. The c
 formalization note, rode the second commit, which needed no other. A prompt for a restating
 slice says that a statement stronger than its pin takes a note the reader sees.
 
+**RESTRUCTURE (Phase 45d) row, 2026-12-21.** Item 6's group 6 (`d8d331fb`; one
+`phase-builder-mythos`; 530k tokens, 110 calls, 31 min) returned BLOCKED on the environment, the
+commit whole but uncommitted: the blueprint venv's Python 3.13 was uninstalled, so `verify.sh`
+exited 126. It ran the gate's steps by hand and did not repair the venv. The PI chose a rebuild;
+the coordinator rebuilt it on 3.14 at the old versions (`4c51e2b1`), re-ran every gate green, and
+committed the builder's tree with its drafted message, the gates paragraph amended.
+
 ## Findings
 
 (Distill recurring lessons here — one entry per lesson, rows cite it.
