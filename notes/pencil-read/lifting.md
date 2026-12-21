@@ -2110,6 +2110,68 @@ paragraphs of credit here tell much of the same; the overview's restated theorem
 "admissible" where the theorem says "regular". *Item 37*: at `d = 2` the corollary is Jackson and
 Jordán's rank for the planar framework; no pointer was added.
 
+## After group 5: the coordinator's check, and dimension two (2026-12-20)
+
+**C22. Group 5 is verified** (`2ced9c52`). Re-run by the coordinator on the commit, all green:
+`blueprint/lint.sh`, `blueprint/verify.sh`, `scripts/check-docstring-labels.py` (0),
+`notes/check-phase-note.py --all`, `notes/phasenote.py 45d --next`, `lake build`, with no
+warning, `lake lint`, and `scripts/blueprint-deps.py --summary`, whose totals are the builder's
+(742 nodes, 1195 pins, 31 nodes with four pins or more, 9 missing edges, 98, 155, 206). The
+Lean diff of the four files, read whole, has no line outside a docstring or a section comment.
+**Read by the coordinator**: the subsection whole; each statement against the signatures of its
+pins, which the coordinator had read before the dispatch; the proofs of the lemma, of the
+theorem and of the corollary, and the remark's computation, step by step; the statement of
+`thm:theorem-55-6-rows`, which is as the proof cites it (a simple graph on at least two bodies,
+`d ≥ 2`, normals in general position); the formalization note; the places changed outside the
+subsection. **Checked per name at HEAD**: no `.tex` or `.lean` file names one of the four
+labels that went. **Read on the PDF's text layer, as a spot check of the main credit**:
+Theorem 7.1 of Jackson and Jordán's report ("Let G = (V, E) be a graph with no isolated
+vertices. Then r_RP(G) = 3|V| − 3 − def(G)") and their definition of a rod-and-pin framework
+and of a generic one, which are as the text has them. Nothing was corrected. **Not checked**:
+the other credits on their PDFs, which the builder read.
+
+**C23. The builder's twelve calls are accepted, for the PI's read**, with one remark, for group
+6. The comparisons that groups 4 and 5 kept at their nodes, beyond the sentence of credit that
+C10 asks for, are the paragraph on the reduced plate framework after
+`lem:pencil-lifting-planes-motions` (group 4, first commit, call 5), the paragraph at the flat
+split (second commit, call 9) and the second and third paragraphs after
+`thm:pencil-jj-equality` (group 5, call 4). The outline has them in the remark of subsection 7
+or out. Group 6 writes that remark and decides for each, a credit keeping its sentence at its
+node, and the overview's pointers moving with what moves.
+
+**C24. Dimension two: the PI's question, and what the coordinator found (2026-12-20).** The PI,
+told of item 37's question: "Is there anything interesting to say about the d=2 case? Are we
+missing anything in our formalization there?" Found, on the Lean and by a compiled witness:
+
+- *What the case is.* At `d = 2` the flat is empty and a pencil realization is a panel-hinge
+  framework in the plane (the paragraph before `lem:pencil-d-embed-realization`). Claim (b) for
+  a simple graph on at least two bodies is then `thm:theorem-55-6-rows` at `d = 2`, whose
+  normals are in general position. Claim (a) over the reals is Theorem 7.2 (b) of Jackson and
+  Jordán's report, read on its text layer: for a multigraph with no isolated vertices, a
+  body-and-pin framework of rank `3|V| − 3 − def(G)` in which the pins of each body are
+  collinear. So the theorem at `d = 2` is classical, and the pencil condition adds to the
+  panel-hinge theorem from `d = 3` on. In the proof, dimension two is the input: the equality
+  `dim L(q) = 3 + def_2(G)` is the planar theorem, and the induction on lifted pictures
+  recovers the shortfall `def_2(G) − def_d(G)`, which is zero at `d = 2`.
+- *Claims (a) and (b) in the Lean.* `Graph.graded_pencil_realization_theorem` takes
+  `hm : 1 ≤ m` and uses it once, in the case of a simple two-edge-connected graph
+  (`Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected`). At `m = 0` that case is
+  `Graph.hasLiftedRankGrade_of_deficiency_two_eq hG.connected hG.simple
+  hG.three_le_ncard_closedNbhd rfl`, the corollary of equal deficiencies with
+  `def_2(G) = def_2(G)`; the lemmas of the other cases are stated for every `m`. The witness,
+  compiled with `lake lean` on a scratch file that is not committed: the theorem's proof with
+  that one line replaced by `rcases Nat.eq_zero_or_pos m with rfl | hm` and the two branches. It
+  gives the statement for every `m`, and at `m = 0`
+  `HasGradedPencilRealization K 1 2 G ∧ (G.Simple → HasGradedDistinctPencilRealization K 1 2 G)`,
+  on the axioms `propext`, `Classical.choice` and `Quot.sound`.
+- *Claim (c)* does not extend as defined. Condition (ii) of `PencilNondegConditions` asks
+  `dim ⋂_{w ∈ S} Π_w + |S| ≤ 4`, and at `d = 2` every `Π_w` is `K^3`, so it fails for two bodies
+  of degree at least three in one closed neighbourhood. Its Lean proof takes `m = r + 1`.
+- *Recommended to the PI, and not decided*: `1 ≤ m` dropped from claims (a) and (b) in the Lean
+  (the coverage theorem, its two corollaries and the theorem), and one sentence at the theorem
+  in every dimension, that at `d = 2` the statement is the planar theorem. Claim (c) stays from
+  `d = 3`, with a sentence on why. It is a Lean change, so it waits for the PI's word.
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.

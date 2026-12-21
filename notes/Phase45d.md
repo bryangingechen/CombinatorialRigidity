@@ -37,9 +37,9 @@ the other pencil chapters cite), of "The general lifted picture" (eight), of "Li
 lifted points" (eight, with dimension two told once), of "The flat lifted picture" (seven) and of
 "The dimension of the lifting space" (three, with a remark and the chapter's main credit), and the
 two lemmas that open "Dimension three". Seventeen nodes of the old chapters are merged or
-dropped. The plan, the decisions C1 to C21 and the account of each commit, with its calls, are
-`notes/pencil-read/lifting.md`. Groups 3 and 4 and item 37 are verified (C14, C17, C19, C21);
-group 5 is not yet. Items 38 and 37 are landed too (2026-12-20). The next commit is group 6.
+dropped. The plan, the decisions C1 to C24 and the account of each commit, with its calls, are
+`notes/pencil-read/lifting.md`. Groups 3 to 5 and item 37 are verified (C14, C17, C19, C21, C22).
+Items 38 and 37 are landed too (2026-12-20). The next commit is group 6.
 
 **What the stop has changed in the pattern**, for every chapter's builder, beside the exemplar
 (which shows those that apply to it, since item 28; the realizations chapter shows the one
@@ -238,7 +238,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
 - [ ] **6. Lifting pictures** (`pencil-lifting.tex`, `sec:pencil-lifting`; section 4 and section
   8's embedding), in several commits (*Architectural choices*). **The opening landed
   2026-12-19**. Plan and account: `notes/pencil-read/lifting.md` (the outline, the nodes with
-  their fates, four changed, the notation, the decisions C1 to C21). **Six groups**:
+  their fates, four changed, the notation, the decisions C1 to C24). **Six groups**:
   (1) to (5) **landed 2026-12-19 and 20**: "Lifted pictures", with the note on the ambient sets
   and two nodes of "Dimension three" (read by the PI 2026-12-20), "The general lifted picture",
   "Linear maps of the lifted points", "The flat lifted picture" and "The dimension of the
@@ -370,8 +370,8 @@ three" completed (each result of the chapter at `d = 3` beside the overview's st
 "Examples and remarks" (`ex:pencil-theta`, item 14's three nodes, the remark on scenes), with
 `sec:main-component-carrier` and `sec:pencil` re-aimed and `pencil.tex` deleted. Its builder reads
 `notes/pencil-read/lifting.md`: subsections 6 and 7, *The notation*, *The debts*, the accounts of
-the landed commits with their lines for group 6, and C1 to C21. Group 5 is not yet verified by the
-coordinator. Then the chapter's two reads (item 11). There is no stop at item 6. Open with the PI,
+the landed commits with their lines for group 6, and C1 to C24. The PI's question on dimension two, with
+a recommendation that waits for the PI: C24. Then the chapter's two reads (item 11). There is no stop at item 6. Open with the PI,
 to read: item 38's text, with its four calls; item 37's two sentences, with its calls; groups 2,
 3 and 5, with twelve calls each, and group 4, with nine and twelve; item 20's 105 places
 (`notes/pencil-read/item20-objects.md`). The audit of item 26's chapter:
