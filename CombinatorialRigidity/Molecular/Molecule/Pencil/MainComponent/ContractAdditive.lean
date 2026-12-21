@@ -224,7 +224,7 @@ theorem _root_.Graph.HasLiftedRank.of_additiveContract [Infinite K] [Finite α] 
     (right_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hq)))
   obtain ⟨-, hqHdim⟩ := hJH q (right_ne_zero_of_mul (left_ne_zero_of_mul hq))
   have hPmq := right_ne_zero_of_mul hq
-  -- an attaining height of `G/H`, shifted to vanish at `r` (`lem:pencil-rank-scale-shift`)
+  -- an attaining height of `G/H`, shifted to vanish at `r` (`lem:pencil-d-rank-scale-shift`)
   set z' : α → K := (1 : K) • z₁ + (G.rigidContract (G.induce W) r).affineLiftMap q ![0, 0, -z₁ r]
     with hz'def
   have hz'L : z' ∈ (G.rigidContract (G.induce W) r).liftingSpace q := by

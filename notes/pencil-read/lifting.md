@@ -361,6 +361,8 @@ Sizes are source lines of the old files (`main-component.tex` 164 to 1,728, `pen
   citations are of its paragraph on scene analysis and of nodes of groups 2, 3 and 6, until
   group 6 writes the remark and re-aims them. An old label is re-aimed by the group that takes
   the last text it is cited for.
+  **Group 6**: `sec:main-component-carrier` and `sec:pencil` are gone, and their citations are
+  re-aimed (*Group 6*, the labels).
 - **What a group leaves in an old file** stays under a heading and a short lead-in that names the
   item it is for, as item 5 left `sec:pencil-d-nondegenerate`.
 - **The last group** removes what is left of this chapter's text in the old openings, and
@@ -2210,6 +2212,231 @@ at `f7d8e8bd` by grep (callers and pins; a hypothesis until its builder has re-r
   asked for is at the theorem in every dimension, and the overview's section 8 restates it.
 - `exists_hasPencilPlaneRealization_one_iff`, which has neither a pin nor a caller, is the
   Lean of what a pencil realization at `d = 2` is: the item may give it a pin.
+
+## Group 6: "Dimension three" completed, and "Examples and remarks" (item 6, 2026-12-21)
+
+One commit, the chapter's last. `pencil-lifting.tex` is 2,833 lines (2,411 before): "Dimension
+three" is 262 lines with its two lemmas of group 1, and "Examples and remarks" 327. The old files
+have 294 fewer (`main-component.tex` 3,311 to 3,058, `pencil-d.tex` 4,872 to 4,843, and the 12 of
+`pencil.tex`, which is deleted with its line of `chapter/main.tex`). The account is of nodes, pins
+and statements.
+
+**The main line of "Dimension three"**, after the two lemmas and the two paragraphs of group 1: in
+`(C', n, p)` adjacent bodies have distinct points and their panels can coincide, so `C'` is not
+the panel-hinge framework with the normals `n_v`; the two realizations have one rank, so each
+statement about `rank(q, z)` is one about `(C', n, p)`; a list of five items, one to each of
+subsections 1 to 5, each result at `d = 3` beside the statement of the overview's section 4;
+`lem:pencil-lifted-lose-nothing`, a node of the overview, as a converse up to a projective
+transformation. **Of "Examples and remarks"**: the theta graph, and the cycle on seven bodies in
+dimension four; `dim L(q) ≤ |V(G)|` and `3 + def_2(G) ≤ |V(G)|`; the counts of parameters; two
+remarks on scene analysis.
+
+**Read on the Lean before a statement was written**: `MainComponent/Parameters.lean` whole; the
+signatures of the seven pins at `d = 3` that the list names
+(`Graph.IsAdmissiblePicture.exists_smul_eq_interpolant`,
+`Graph.finrank_span_rigidityRows_ofNormals_flat`, `Graph.hasLiftedRank_of_finrank_liftingSpace_le`,
+`Graph.hasLiftedRank_of_deficiency_two_eq_three`, `Graph.hasLiftedRank_of_exists`,
+`Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts`,
+`finrank_span_rigidityRows_pencilConfigFramework`) and of
+`Graph.IsAdmissiblePicture.hasPencilPanelRealization_pencilConfigFramework`. Read in the text: the
+statements of every node of subsections 1 to 5, the proofs of `thm:pencil-d-flat-rank` and of
+`lem:pencil-flat-split`, the overview's section 4 whole and its section 9 whole, and the
+statements of `lem:block-rank-ear`, `lem:relative-deficiency-rank-bound` and `thm:pencil-d-cycle`.
+No `lake lean` witness was run: each claim is the statement of a declaration that builds, or a
+computation written out below.
+
+**The list of "Dimension three", item by item**, each claim against the statements above.
+
+- *Lifted pictures.* The first statement of `rlem:pencil-theorem-lifting` is the last of
+  `lem:pencil-d-condition-linear` with one height; `Π_v` is `ζ = aξ + cη + eω`, and `n_v` is a
+  nonzero multiple of `(a, c, −1, e)` (the lemma's second pin); the second statement is
+  `lem:pencil-config-distinct-realization`.
+- *The general lifted picture.* The statement at `d = 3`, with the deficiency rank
+  `6(|V(G)| − 1) − def_3(G)`; `rprop:pencil-theorem-lifting`; the polar of the realization of
+  `lem:pencil-d-lifted-rank-distinct`; and `rlem:pencil-theorem-one-witness` as a case of
+  `lem:pencil-d-lifted-one-witness`, since an admissible picture with
+  `dim L(q_0) = 3 + def_2(G)` is regular by `lem:pencil-lifting-space-deficiency` alone.
+- *Linear maps.* `rank(q, tz + a) = rank(q, z)`, with the map of `K^4` written out, which moves
+  the points in the overview and the normals here; the embedding at `d' = 2`, which adds
+  `3(|V(G)| − 1)`.
+- *The flat lifted picture.* `rank(q, 0) = 6|V(G)| − 3 − dim L(q)` (the theorem's second pin); the
+  two proofs, the overview's being that of `lem:pencil-flat-split` at `d = 3` and `z = 0`, where
+  the maps `T` are the motions of `C'`, `Σ` is the image of `⋀²ι` and the kernel of `⋀²φ` has
+  dimension three; `F(q)` and the lower bound; the corollary with `def_3`.
+- *The dimension of the lifting space.* The lemma and the theorem are about the plane; the
+  corollary with `def_2(G) = def_3(G)` (its second pin); the shortfall.
+
+Not in the list: the span `W'` of `lem:pencil-join-flat` for the kernel of `⋀²φ`, which the
+account of group 4 proposed "if item 7 has that node by then". It is still a node of
+`main-component.tex`.
+
+**Where the nodes and the pins went.**
+
+- **`ex:pencil-theta`** (mc 27, keep), restated in the chapter's words, at `d = 3`: the two
+  deficiencies, the picture over `ℚ`, `dim L(q) = 4`, that `q` is regular, the flat rank 29, the
+  fold, its rank 30, and the general lifted picture over `ℚ`. The computation of the rank of the
+  fold is four sentences that cite the overview's section 4, where it is in full, with
+  `lem:pencil-config-point-join-rank` and `lem:block-rank-ear`. It no longer cites
+  `lem:pencil-three-points`, `def:hinge-constraint` or `def:relative-screws`. The cycle on seven
+  bodies has its deficiencies derived (a partition into `k ≥ 2` parts has value at most `k − D`).
+  Checked by hand for the account: admissibility of the picture at each closed neighbourhood;
+  that the fold is in `L(q)` (`ζ = 0` on `N[a]`, `ζ = ξ` on `N[b]`); the determinant `−1` of
+  `p_a, p_3, p_4, p_b`; `5·3 + 3 − 6 = 12`; `35 + 24 = 59 < 60`.
+- **`lem:pencil-lifting-space-dim-le`** (item 14), "The lifting space has at most one dimension
+  for each body", for a picture of a multigraph: `dim L(q) ≤ |V(G)|`, with equality exactly when
+  every height lies in `L(q)`, and over an admissible picture exactly when `|N[v]| = 3` at every
+  body. Three pins as before, their roles in a source comment. Against the second pin: its
+  heights are those that vanish off `V(G)`, which in the text are all the heights (the note on
+  the ambient sets). The proof is re-derived, without "homogeneous picture points", and its first
+  paragraph is the inclusion `L(q) ⊆ K^{V(G)}`, where the old one restricted heights to `V(G)`.
+- **`cor:pencil-deficiency-count`** (item 14), for a simple graph with a body whose bodies all
+  have degree at least two, as `thm:pencil-jj-equality` is stated; `|N[v]| = 3` is kept beside
+  "degree two", with the citation of `def:pencil-closed-nbhd`. Two pins as before.
+- **`rem:pencil-parameter-count`** (item 14), with its hypotheses said first (`d = 3`, a simple
+  graph, degrees at least two; an infinite field for the count over a general picture). "The Lean
+  does not state the counts" is "are not formalized". The four counts and the two graphs
+  `K_{2,3}` and `K_{3,3}` are the old text's, each re-computed.
+- **`rem:pencil-scenes`**, "Scenes", new, three paragraphs: `S_G`, a scene, the equations and
+  their sources, `L(q)` as the heights of the scenes, and the scene as `(C', n, p)`; the polar
+  form, with Whiteley's polar reading, Crapo's concurrence geometries and the section by
+  `ζ = 0`, which is the planar framework of `q`; several heights, with Whiteley's Definition 7.2,
+  Crapo and Ryan's lift, and one sentence on the hinges, which are not linear in the heights
+  from `d = 4`.
+- **`rem:pencil-plates`**, "Scenes as motions of plates", new, two paragraphs: the reduced plate
+  framework, and the plates in a plane at `d = 3` and `z = 0`.
+- **`rem:pencil-maxwell-cremona`** (mc 28) and **`rem:pencil-jj-count`** (mc 43) are not moved:
+  the overview's section 9 does not have its text of item 10 yet. They stay in
+  `main-component.tex`, each under a lead-in that names that section, and each now takes `S_G`
+  from `rem:pencil-scenes`.
+
+**`scripts/blueprint-deps.py`, against the parent**: every total is the parent's (742 nodes, 1195
+pins, 31 nodes with four pins or more, 9 missing edges, 98, 155, 206). The two reports, with the
+positions in the files removed, differ in two rows of the table of chapters alone: the two nodes
+of item 14 are counted in `pencil-lifting` (36 nodes) and no longer in `main-component` (61). No
+pin went, and no declaration is left with neither a pin nor a caller.
+
+**C23, decided for each comparison.**
+
+- *The reduced plate framework* (after `lem:pencil-lifting-planes-motions`): moved, as it was,
+  to `rem:pencil-plates`. One sentence of credit is at the lemma, with Whiteley's Proposition 4.1.
+- *The plates in a plane* (after the flat split): moved to `rem:pencil-plates`, with its first
+  sentence naming `C'`. One sentence of credit is at the lemma. Whiteley's letters `(u, v, w)`
+  for the coordinates of a plate are `(α, β, γ)`, as `u` and `v` are bodies (C20).
+- *The second and third paragraphs after `thm:pencil-jj-equality`*: not moved. They say whose
+  the theorem is over the reals and in the independent case, and why the proof here is another,
+  which is the credit of that theorem. Their pointer to the reduced plate framework is to
+  `rem:pencil-plates`.
+- *The two eliminations* (after `lem:pencil-lifting-planes-dim`), which C23 does not name: not
+  moved.
+
+**The old text placed.** The paragraph on scene analysis of `sec:main-component-carrier`: the
+first paragraph of `rem:pencil-scenes`, without what the nodes of groups 1 and 2 have (the name,
+the trivial scenes, `Aff(q)`). Why the normals are the lifted points and not the plane normals:
+the paragraph after the two paragraphs of group 1 in "Dimension three", in four sentences.
+Whiteley's polar reading: the second paragraph of `rem:pencil-scenes`, with "the planar framework
+of `q`" for `P_q`. The two paragraphs of `pencil-d.tex` on several heights and on the hinges: its
+third paragraph. **Credits**, none cut: each `\cite` of the moved text is in the two remarks, and
+`blueprint/lint.sh` check 2 passes. **No credit was read again on its PDF**: each is the old
+text's, with its page.
+
+**Cut**: the old opener's sentences on scenes and their sources, and the old opening's credit to
+Jackson and Jordán, which is at the theorem; the sentence "We end the subsection with an
+example"; from the example, the full computation of the rank of the fold; from the lemma's proof,
+the restriction of heights to `V(G)`; in `pencil-d.tex`, the sentence on the objects that the
+chapter restates.
+
+**The labels.** `sec:main-component-carrier` is gone. Its five citations: two went with their
+sentences (the old openings), one with its paragraph (`pencil-d.tex`), and two are of
+`rem:pencil-scenes` (the text of `sec:pencil-d-lift`, item 9's, and the overview's section 9).
+`sec:pencil` is gone with its file. Its four citations: `sec:pencil-lifting` in `intro.tex`,
+twice, and in the overview's first paragraph, and a rewritten sentence in "Where the details
+are". Subsections 6 and 7 have no label, as the plan has it.
+
+**`pencil-theorem.tex`.** Its opening lists the five chapters, with `sec:pencil-lifting`. Section
+9: "Where the details are" says what `sec:pencil-lifting` has, with the flat split and the flat
+rank in every dimension, which the paragraph placed in `sec:pencil-d`; "Lifting pictures" cites
+`rem:pencil-plates` for the paragraph that moved; "Several heights, and the lifts" cites
+`rem:pencil-scenes`, where it cited `sec:pencil-d-carrier` and `sec:main-component-carrier`.
+**`intro.tex`**: the five chapters after the overview are named with the lifted pictures third,
+"all three in every dimension, one in dimension three".
+
+**The opening, re-read (C1).** One sentence is added to the paragraph on the order of the
+subsections, after the sentence on the second: "Each of the next three ends with a case of this
+statement." The paragraph after `def:pencil-d-lifted-rank` says which.
+**`rem:pencil-why-lifting`, re-read**: its citations of `thm:pencil-d-flat-rank`,
+`thm:pencil-jj-equality` and `lem:pencil-lifted-lose-nothing` are exact against the statements
+and against the last paragraph of "Dimension three". Nothing changed.
+
+**The old files.** `main-component.tex`: its opening names `sec:pencil-lifting` for the
+configurations, in two shorter paragraphs; the old first subsection has no label, a lead-in, the
+lifting system with weights (item 7) and `rem:pencil-maxwell-cremona`; the old subsection on the
+dimension has a lead-in and `rem:pencil-jj-count`. `pencil-d.tex`: its opening says that its
+configurations are the lifted pictures of `sec:pencil-lifting`; the old subsection on
+configurations has a lead-in and the two nodes of item 7.
+
+**Lean, comments only**, three files of `Pencil/MainComponent`: the module docstrings of
+`Carrier.lean` and `Configuration.lean`, which named `sec:main-component-carrier`, name the
+chapter file and its subsections; a line comment of `ContractAdditive.lean` names
+`lem:pencil-d-rank-scale-shift`, where it had the label that group 3 absorbed. No module
+docstring names `main-component.tex` or `pencil-d.tex` for a node of this chapter (*The debts*,
+the docstrings: by a search of the docstrings that name a chapter file).
+`scripts/check-docstring-labels.py` is at 0. The full build rebuilt the three modules and no
+importer, with no warning; `lake lint` passed.
+
+**The gates, at the builder's hand** (2026-12-21). Green: `blueprint/lint.sh`,
+`scripts/check-docstring-labels.py`, `scripts/blueprint-deps.py`, `notes/check-phase-note.py`,
+`lake build` and `lake lint`. `blueprint/verify.sh` did not start at the builder's first run: the
+Python interpreter of the blueprint venv was no longer installed on the machine. Its three steps
+were then run by hand, and passed: `latexmk` for the print build, with no undefined reference in
+its last pass; `plastex` for the web build, with the venv's packages under another Python 3.13,
+with no package-load error and `lean_decls` written anew; `lake exe checkdecls`, silent. The coordinator then rebuilt the venv on Python 3.14 with the
+same package versions (the PI's call, 2026-12-21), and `blueprint/verify.sh` passed whole on this
+tree, as did the coordinator's re-runs of `lake build` of the three modules, `lake lint`,
+`blueprint/lint.sh`, `scripts/check-docstring-labels.py` and `notes/check-phase-note.py`.
+
+**The builder's calls, for the PI's read.**
+
+1. *The list has five items, one to a subsection*, where the exemplar's has one to a case. Each
+   names the overview's statement and the node, and says what differs.
+2. *A paragraph before the list says why `C'` is not the panel-hinge framework of the planes*,
+   from the old text, with the flat picture as its example. It introduces the coordinates
+   `(ξ, η, ζ, ω)`.
+3. *`lem:pencil-lifted-lose-nothing` is the last paragraph of "Dimension three"*, restated in
+   four sentences, and stays a node of the overview (call 13 of the outline).
+4. *The example cites the overview for the rank of the fold*, with its steps in four sentences.
+5. *Two remarks on scenes, not one* (the outline has one): the dictionary with the polar form and
+   several heights, 66 lines; the plates, 49 lines. With the two paragraphs moved there (C23),
+   one remark would have been over a hundred lines.
+6. *The three paragraphs of credit at `thm:pencil-jj-equality` stay* (C23).
+7. *The two remarks of item 10 are not moved*, and cite `rem:pencil-scenes` for `S_G`.
+8. *The titles*: "The lifting space has at most one dimension for each body" (the old "per
+   body"); "Scenes"; "Scenes as motions of plates".
+9. *The corollary is stated by degrees*, as the theorem is, with `|N[v]| = 3` beside it.
+10. *One sentence is added to the opening*, which the PI has read (C1).
+11. *Places changed outside the chapter*: `intro.tex`, two; the overview, four; a sentence each
+    in two lead-ins of the old files, and the two old openings.
+
+**Not checked.** The credits on their PDFs. The web pages were built and searched for an
+unresolved reference, not looked at in a browser.
+
+**Seen and not changed.** `blueprint/AUTHORING.md` and `blueprint/SETUP-AND-PITFALLS.md` each name
+`pencil.tex` once, the first in the PI's words on the audience, the second in a list of older
+workarounds. `ROADMAP.md` names it in the rows and sections of closed phases. The glossaries of
+the two old openings still define "flat configuration" and `P_q`, which item 9's text uses at
+four places. The overview's section 4 says "the general lifted picture of `G` has rank `r`", and
+its restated theorem says "admissible" where the theorem says "regular": item 10's. The module
+docstring of `Configuration.lean` says `F_p` for the framework `C'`.
+
+**For the later items.** *Item 39*: C24 and C25, above. *Item 11*: the chapter is whole, and its
+two reads are due. *Item 7*: `def:pencil-weighted-lifting-system`,
+`lem:pencil-d-contract-magnified-rank` and `lem:pencil-d-join-independence-open` are what is left
+of the two old subsections; `lem:pencil-join-flat` has the span `W'`, the kernel of `⋀²φ` at
+`d = 3`, which the list of "Dimension three" can cite once the node is in the induction chapter;
+`ex:pencil-theta` cites `thm:pencil-d-cycle`. *Item 9*: `sec:pencil-d-lift` cites
+`rem:pencil-scenes`; four places write `P_q`. *Item 10*: the two remarks, each under a lead-in
+that names section 9; "Where the details are" still names `sec:main-component` and
+`sec:pencil-d`; the overview's theta graph and `ex:pencil-theta` tell one computation, the
+second by citing the first. *Item 12*: labels for subsections 2, 6 and 7.
 
 ## The builder's calls, for the PI's read
 

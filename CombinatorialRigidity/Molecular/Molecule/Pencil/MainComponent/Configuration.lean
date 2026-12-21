@@ -11,7 +11,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Carr
 /-!
 # The configuration as a pencil realization, and coplanarity
 
-The lemmas of `sec:main-component-carrier` that read a configuration as a pencil realization, over
+The lemmas of `blueprint/src/chapter/pencil-lifting.tex` that read a configuration, a lifted picture
+at `d = 3`, as a pencil realization (most are in its subsection on dimension three), over
 the definitions of `Carrier.lean`, and the configuration form of
 `lem:pencil-lifted-two-hubs-obstruction` (`sec:main-component-statements`). The plane normal of a
 body

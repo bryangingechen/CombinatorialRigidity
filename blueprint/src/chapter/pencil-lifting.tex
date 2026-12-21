@@ -22,9 +22,10 @@ The first subsection has the definitions, shows that a lifted picture is
 a pencil realization, and says why the proof realizes graphs by lifted
 pictures (\cref{rem:pencil-why-lifting}). The second defines the
 statement that the induction proves, about a general lifted picture, and
-shows that one lifted picture suffices for it. The third is on linear
-maps of the lifted points, among them the embedding of a lower dimension
-that \cref{sec:pencil-theorem-every-dimension} uses. The fourth computes
+shows that one lifted picture suffices for it. Each of the next three
+ends with a case of this statement. The third is on linear maps of the
+lifted points, among them the embedding of a lower dimension that
+\cref{sec:pencil-theorem-every-dimension} uses. The fourth computes
 the rank at zero heights, and the fifth the dimension of the lifting
 space at a general picture; together they give the deficiency rank at
 the graphs with $\operatorname{def}_2(G) = \operatorname{def}_d(G)$. The
@@ -1578,28 +1579,13 @@ picture in dimension two, with the normal $(q_v, 1)$ at each body $v$
   does not state it.
 \end{fmlnote}
 
-The planar framework of $q$ is Whiteley's reduced plate
-framework~\cite[\S 4.1]{whiteley1984} of the incidence structure whose
-points are the bodies of $G$ and whose faces are its closed
-neighbourhoods, with two bars read as one pin. Whiteley row-reduces
-the equations of scene analysis point by point. When the face of a
-body $w$ is taken first among the faces through $w$, the reduction
-turns the equations at $w$ into one bar from the plate of $w$ to the
-plate of each neighbour of $w$, along the line with normal $(q_w, 1)$
-(p.~282). So there are two bars between the plates of adjacent bodies
-$u$ and $v$, along the lines with normals $(q_u, 1)$ and $(q_v, 1)$.
-The relative centre of motion of two plates joined by a bar lies on
-the line of the bar (p.~277). With the two bars it is the point where
-the two lines meet, which is the hinge of $uv$ in the planar
-framework. Another order of the faces gives a line-equivalent
-framework (p.~283), which has the same
-motions~\cite[Proposition~3.3]{whiteley1984}. By Whiteley's
-Proposition~4.1, the motions of the reduced plate framework are the
-families of the planes of the scenes over $q$, the centre of each
-plate being the plane of its face. Up to the sign of the coefficients
-of the planes, these are the families of $F(q)$, and the first
-statement of \cref{lem:pencil-lifting-planes-motions} is this
-proposition for the closed neighbourhoods of $G$.
+The first statement of the lemma is a case of Whiteley's correspondence
+between the scenes over a picture and the motions of a framework of
+plates and bars in the plane~\cite[Proposition~4.1]{whiteley1984}. The
+planar framework of $q$ is his reduced plate framework of the incidence
+structure whose points are the bodies of $G$ and whose faces are its
+closed neighbourhoods, with two bars read as one pin
+(\cref{rem:pencil-plates}).
 
 The planar deficiency $\operatorname{def}_2(G)$ is the largest value of
 $3(|P| - 1) - 2\, d_G(P)$ over the partitions $P$ of $V(G)$, where
@@ -1842,25 +1828,11 @@ has dimension $D - 3$. Hence
 $\operatorname{rank}(q, 0) = D|V(G)| - \dim Z(G, C)$ is the flat rank
 of \cref{thm:pencil-d-flat-rank}.
 
-At $d = 3$ and $z = 0$ the maps $T$ are the motions of the framework
-whose hinges are the lines through the lifted points, which lie in the
-plane $\zeta = 0$ (\cref{sec:pencil-theorem-lifting}). Part~(1) is then
-Whiteley's description of plates in a plane, joined at points, that
-move normal to the plane~\cite[\S 5.1]{whiteley1984}. Each plate
-rotates about a line of the plane, recorded by coordinates $(u, v, w)$,
-so that its point $(x, y, 1)$ moves normal to the plane with velocity
-$ux + vy + w$, and a joint $(x, y, 1)$ on two plates gives the equation
-$(u_1 - u_2, v_1 - v_2, w_1 - w_2) \cdot (x, y, 1) = 0$ (p.~288). Here
-the plates are the bodies, the affine function of a body is the vector
-of the coordinates of its plate, and the hinge of an edge joins the
-plates of its two ends at two joints, the points of the picture at
-these ends. Whiteley reads the scenes over a picture of any incidence
-structure as such motions, with the faces as plates and the points as
-joints (\S 5.3, pp.~288--289), and Crapo and Whiteley work out the
-correspondence for the
-tetrahedron~\cite[Example~4.4]{crapoWhiteley1982}. Whiteley keeps only
-the motions normal to the plane: the kernel of part~(2), and the lemma
-in higher dimension, are not in his account.
+At $d = 3$, part~(1) is Whiteley's description of plates in a plane,
+joined at points, that move normal to the
+plane~\cite[\S 5.1]{whiteley1984}. The kernel of part~(2), and the
+lemma in higher dimension, are not in his account
+(\cref{rem:pencil-plates}).
 
 The flat lifted picture gives the second of the three cases of the
 statement that were announced after \cref{def:pencil-d-lifted-rank}.
@@ -2159,8 +2131,7 @@ neighbourhoods~\cite[pp.~9, 12]{jacksonJordan2006pin}. The proof above
 uses KT Theorem~5.6 at $d = 2$ instead, so that the theorem holds over
 every infinite field. Jackson and Jord\'an do not speak of scenes.
 Whiteley's correspondence relates their frameworks to the scenes over
-a picture (the paragraph after
-\cref{lem:pencil-lifting-planes-motions}), and it alone does not give
+a picture (\cref{rem:pencil-plates}), and it alone does not give
 the dimension. As Whiteley notes, the results on frameworks assume
 that any two bars can, generically, have different
 directions~\cite[p.~287, Remark~2]{whiteley1984}, and in the reduced
@@ -2402,6 +2373,137 @@ $(*C', p, n)$ with the normals $p_v$ and the points $n_v$
 (\cref{lem:pencil-d-agrees-three}), which is the polar of $(C', n, p)$
 (\cref{lem:pencil-self-dual}).
 
+In $(C', n, p)$ adjacent bodies have distinct points, and their panels
+can coincide. We write $(\xi, \eta, \zeta, \omega)$ for a vector of
+$K^4$, so that $\zeta$ is the coordinate of the height. At $z = 0$ the
+lifted points lie in the plane $\zeta = 0$, which is then the panel of
+every body. So $C'$ is in general not the panel-hinge framework with
+the normals $n_v$, whose extensor $C(n_u, n_v)$ at an edge $uv$ is zero
+when $n_u^{\perp} = n_v^{\perp}$. In the polar $(C, b, \Pi)$ adjacent
+bodies have distinct panels at every height of $L(q)$, the zero height
+among them, and $C$ is the panel-hinge framework with the normals
+$b_v = p_v$.
+
+The two realizations have one rank. So at $d = 3$, where $D = 6$, each
+statement of this chapter about $\operatorname{rank}(q, z)$ is a
+statement about the rank of the pencil realization $(C', n, p)$ of
+\cref{sec:pencil-theorem-lifting}. The results of the chapter at
+$d = 3$ are as follows, in the order of its subsections, each beside
+the statement of \cref{sec:pencil-theorem-lifting}, in which $G$ is a
+simple graph.
+\begin{itemize}
+  \item \emph{Lifted pictures.} The first statement of
+    \cref{rlem:pencil-theorem-lifting} is the last statement of
+    \cref{lem:pencil-d-condition-linear} with one height: over an
+    admissible picture $q$, the lifted points of every closed
+    neighbourhood lie in a plane if and only if $z \in L(q)$. If
+    $z_w = a x_w + c y_w + e$ for every $w \in N[v]$, the plane $\Pi_v$
+    consists of the vectors with
+    $\zeta = a \xi + c \eta + e \omega$, and the vector $n_v$ of
+    \cref{lem:pencil-config-distinct-realization} is a nonzero multiple
+    of $n^1 = (a, c, -1, e)$. The second statement of
+    \cref{rlem:pencil-theorem-lifting} is
+    \cref{lem:pencil-config-distinct-realization}, and
+    \cref{lem:pencil-d-config-realization} at $d = 3$ states the same
+    of the polar $(C, b, \Pi)$.
+  \item \emph{The general lifted picture.} A lifted picture has one
+    height, $L(q)^{d-2}$ is $L(q)$, and the deficiency rank is
+    $6(|V(G)| - 1) - \operatorname{def}_3(G)$. With this rank, the
+    statement of \cref{def:pencil-d-lifted-rank} is the one that
+    \cref{sec:pencil-theorem-lifting} defines before
+    \cref{rprop:pencil-theorem-lifting}. That proposition is the
+    statement for the simple connected graphs whose bodies all have
+    degree at least two, over an infinite field
+    (\cref{thm:pencil-lifted-coverage}; in every dimension,
+    \cref{thm:pencil-d-coverage}). For such a graph,
+    \cref{lem:pencil-d-lifted-rank-distinct} gives a pencil realization
+    at the deficiency rank in which adjacent bodies have distinct
+    panels. Its polar is the realization with distinct points at
+    adjacent bodies that \cref{sec:pencil-theorem-lifting} derives from
+    the proposition. \Cref{rlem:pencil-theorem-one-witness} is a case
+    of \cref{lem:pencil-d-lifted-one-witness}: an admissible picture
+    $q_0$ with $\dim L(q_0) = 3 + \operatorname{def}_2(G)$ is regular,
+    as $\dim L(q) \ge 3 + \operatorname{def}_2(G)$ at every admissible
+    picture $q$ (\cref{lem:pencil-lifting-space-deficiency}). The
+    lemma of this chapter has no hypothesis on the field or on the
+    degrees.
+  \item \emph{Linear maps of the lifted points.} With one height,
+    \cref{lem:pencil-d-rank-scale-shift} says that
+    $\operatorname{rank}(q, tz + a) = \operatorname{rank}(q, z)$ for a
+    scalar $t \neq 0$ and a globally affine height $a$, as
+    \cref{sec:pencil-theorem-lifting} states it. If
+    $a_w = \alpha x_w + \beta y_w + \gamma$ at every body $w$, the
+    invertible linear map
+    \[
+      (\xi, \eta, \zeta, \omega) \;\mapsto\;
+      (\xi,\ \eta,\ t \zeta + \alpha \xi + \beta \eta + \gamma \omega,\
+      \omega)
+    \]
+    of $K^4$ takes the lifted points of $(q, z)$ to those of
+    $(q, tz + a)$. In \cref{sec:pencil-theorem-lifting} it is a
+    collineation of space that moves the points of the bodies, and here
+    it moves the normals of the panels
+    (\cref{lem:pencil-d-rank-collineation}). At $d = 3$ the embedding
+    of a lower dimension is the case $d' = 2$: on a connected
+    multigraph, appending a zero height to the lifted picture of $q$ in
+    dimension two adds $3(|V(G)| - 1)$ to the rank of the planar
+    framework of $q$ (\cref{lem:pencil-d-embed-config-rank}).
+  \item \emph{The flat lifted picture.} \Cref{thm:pencil-d-flat-rank}
+    at $d = 3$ is \cref{rthm:pencil-theorem-flat-rank}: over an
+    admissible picture $q$ of a connected graph,
+    $\operatorname{rank}(q, 0) = 6|V(G)| - 3 - \dim L(q)$. The lifted
+    picture $(q, 0)$ is the flat picture of
+    \cref{sec:pencil-theorem-lifting}, in which the points of the
+    bodies and the hinges lie in the plane $\zeta = 0$. The two proofs
+    are different. In this chapter the flat rank is the rank of the
+    planar framework of $q$ plus what a zero height adds to it. The
+    proof of \cref{rthm:pencil-theorem-flat-rank} is
+    that of \cref{lem:pencil-flat-split} at $d = 3$ and $z = 0$, with
+    the count after that lemma. There the maps $T$ of the lemma are
+    the motions of $C'$, as $C'_e = p_u \vee p_v$. The space $\Sigma$
+    of that proof is the image of $\bigwedge^2 \iota$, for the
+    embedding $\iota$ of $K^3$ in $K^4$, and the kernel of
+    $\bigwedge^2 \phi$ has dimension $D - 3 = 3$. The space $F(q)$
+    of \cref{sec:pencil-theorem-lifting} is that of
+    \cref{def:pencil-lifting-planes}, with $\dim F(q) = \dim L(q)$
+    (\cref{lem:pencil-lifting-planes-dim}), and
+    \cref{rlem:pencil-theorem-lower-bound} is
+    \cref{lem:pencil-lifting-space-deficiency}, with the same proof.
+    By \cref{cor:pencil-d-flat-lifted-rank}, the flat picture has the
+    deficiency rank if and only if
+    $\dim L(q) = 3 + \operatorname{def}_3(G)$, and the general lifted
+    picture of $G$ has the deficiency rank if
+    $\dim L(q) \le 3 + \operatorname{def}_3(G)$ at one admissible
+    picture $q$.
+  \item \emph{The dimension of the lifting space.}
+    \Cref{lem:pencil-jj-chart} and \cref{thm:pencil-jj-equality} are
+    about the plane, and do not depend on $d$. The theorem is
+    \cref{rthm:pencil-theorem-lifting-dim}. At $d = 3$,
+    \cref{cor:pencil-d-jj-flat} says that the general lifted picture of
+    $G$ has the deficiency rank if
+    $\operatorname{def}_2(G) = \operatorname{def}_3(G)$, which is one
+    case of the induction of \cref{sec:pencil-theorem-induction}. For
+    every connected $G$ as in the theorem, the flat picture over a
+    regular picture is short of the deficiency rank by
+    $\operatorname{def}_2(G) - \operatorname{def}_3(G)$. This is the
+    shortfall that \cref{sec:pencil-theorem-lifting} describes before
+    \cref{rprop:pencil-theorem-lifting}.
+\end{itemize}
+
+\Cref{sec:pencil-theorem-lifting} has one more statement about lifted
+pictures, which is a node of that chapter and which no proof uses:
+\cref{lem:pencil-lifted-lose-nothing}. It is a converse of
+\cref{lem:pencil-config-distinct-realization}, up to a projective
+transformation. Let $K$ be infinite, and let a pencil realization of a
+multigraph $G$ have points $p'_v$ (\cref{def:pencil-panel-realization})
+such that $p'_u$ and $p'_v$ are linearly independent at every edge
+$uv$, and three of the points $p'_w$ with $w \in N[v]$ are linearly
+independent at every body $v$. Then an invertible linear map of $K^4$
+takes each $p'_v$ to a nonzero multiple of the lifted point $p_v$ of a
+lifted picture $(q, z)$ over an admissible picture, with
+$z \in L(q)$, and the realization has the rank
+$\operatorname{rank}(q, z)$.
+
 \subsection{Examples and remarks}
 
 No later proof uses this subsection. It works out the theta graph of
@@ -2409,3 +2511,323 @@ No later proof uses this subsection. It works out the theta graph of
 dimension of the lifting space by the number of bodies, with a count of
 the parameters of the lifted pictures, and relates lifted pictures to
 the scenes of scene analysis.
+
+\begin{example}[The theta graph with paths of lengths two, two and three]
+  \label{ex:pencil-theta}
+  Let $d = 3$, and let $G$ consist of two bodies $a$ and $b$ joined by
+  the paths $a\,1\,b$, $a\,2\,b$ and $a\,3\,4\,b$
+  (\cref{fig:pencil-theta-fold}). It is a simple connected graph with
+  six bodies and seven edges, whose bodies all have degree at least
+  two. A partition $P$ of $V(G)$ into at least two parts has
+  $d_G(P) \ge |P|$, as $G$ is two-edge-connected, so its value in
+  dimension three is $6(|P| - 1) - 5\, d_G(P) \le |P| - 6 \le 0$. Hence
+  $\operatorname{def}_3(G) = 0$, and the deficiency rank is
+  $6 \cdot 5 = 30$. In dimension two the partition into singletons has
+  value $3 \cdot 5 - 2 \cdot 7 = 1$, so $\operatorname{def}_2(G) \ge 1$.
+  Over $K = \Q$, take the picture
+  \[
+    q_a = (-2, 0),\quad q_b = (2, 1),\quad q_1 = (0, 1),\quad
+    q_2 = (0, -1),\quad q_3 = (-1, 2),\quad q_4 = (1, 3),
+  \]
+  which is admissible.
+
+  The closed neighbourhoods of $1$, $2$, $3$ and $4$ have three
+  members, at points that do not lie on one line, so every height
+  agrees on each of them with an affine function. Those of $a$ and $b$
+  have four members. On each of the two, a height agrees with an affine
+  function exactly when one linear equation holds, the first with a
+  nonzero coefficient at $z_3$ and the second at $z_4$, as neither
+  $q_a$, $q_1$, $q_2$ nor $q_b$, $q_1$, $q_2$ lie on one line. So
+  $\dim L(q) = 4$. As $\dim L(q) \ge 3 + \operatorname{def}_2(G)$
+  (\cref{lem:pencil-lifting-space-deficiency}), this gives
+  $\operatorname{def}_2(G) = 1$, and $q$ is a regular picture
+  (\cref{def:pencil-min-lifting-picture}).
+
+  The flat lifted picture $(q, 0)$ has rank $6 \cdot 6 - 3 - 4 = 29$
+  (\cref{thm:pencil-d-flat-rank}), one less than the deficiency rank,
+  and so has $(q, a)$ for every globally affine height $a$
+  (\cref{lem:pencil-d-rank-scale-shift}). Modulo $\mathrm{Aff}(q)$, the
+  lifting space is spanned by the height $z$ with $z_b = 2$, $z_4 = 1$
+  and $z = 0$ at the other bodies. We call its lifted picture the
+  \emph{fold}. In the coordinates $(\xi, \eta, \zeta, \omega)$ of
+  $K^4$, the plane through the lifted points of $N[a]$ is $\zeta = 0$,
+  and that of $N[b]$ is $\zeta = \xi$. The two planes meet along the
+  line through the lifted points of $1$ and $2$, although $a$ and $b$
+  are not adjacent.
+
+  The fold has rank $30$. \Cref{sec:pencil-theorem-lifting} computes
+  this rank in the framework $C'$ of the lines through the lifted
+  points (\cref{lem:pencil-config-point-join-rank}). The four extensors
+  of the $4$-cycle $a\,1\,b\,2$ are linearly independent, so its
+  motions are constant, and its rank is $6 \cdot 4 - 6 = 18$. The three
+  extensors of the path $a\,3\,4\,b$ are linearly independent, so the
+  path adds $5 \cdot 3 + 3 - 6 = 12$ to the rank
+  (\cref{lem:block-rank-ear}). Every height of $L(q)$ outside
+  $\mathrm{Aff}(q)$ is $tz + a$ for a scalar $t \neq 0$ and a globally
+  affine height $a$, so its lifted picture has rank $30$ too
+  (\cref{lem:pencil-d-rank-scale-shift}). So over $\Q$ the general
+  lifted picture of $G$ has the deficiency rank
+  (\cref{lem:pencil-d-lifted-one-witness}).
+
+  With more heights, a lifted picture whose last height is zero can
+  have less than the deficiency rank where general heights have it. Let
+  $K$ be infinite, and let $G$ now be the cycle on seven bodies. The
+  partition of $V(G)$ into one part has value $0$. A partition into
+  $k \ge 2$ parts has at least $k$ edges between parts, so its value in
+  dimension $d$ is at most $D(k - 1) - (D - 1) k = k - D \le 7 - D$,
+  with equality for the partition into singletons. So
+  $\operatorname{def}_3(G) = 1$ and $\operatorname{def}_4(G) = 0$. Over an admissible picture $q$, a
+  lifted picture $(q, z^1)$ in dimension three has rank at most
+  $6 \cdot 6 - 1 = 35$ (\cref{lem:relative-deficiency-rank-bound}), and
+  appending a zero height adds $(10 - 6) \cdot 6 = 24$ to its rank
+  (\cref{lem:pencil-d-embed-config-rank}). So in dimension four
+  $\operatorname{rank}(q, (z^1, 0)) \le 59$, while the general lifted
+  picture of $G$ has the deficiency rank $10 \cdot 6 = 60$
+  (\cref{thm:pencil-d-cycle}).
+\end{example}
+
+The dimension of the lifting space is at most the number of bodies, at
+every picture, and the next lemma says when the two are equal. With
+the dimension at a general picture (\cref{thm:pencil-jj-equality}) it
+gives a bound on the planar deficiency
+(\cref{cor:pencil-deficiency-count}).
+
+\begin{lemma}[The lifting space has at most one dimension for each body]
+  \label{lem:pencil-lifting-space-dim-le}
+  % Pins, in order: the bound; that equality holds exactly when every height lies in L(q), for
+  % the heights that are zero outside V(G) (fmlnote:pencil-lifting-space); the case of equality
+  % over an admissible picture.
+  \lean{Graph.finrank_liftingSpace_le_ncard,
+        Graph.finrank_liftingSpace_eq_ncard_iff,
+        Graph.IsAdmissiblePicture.finrank_liftingSpace_eq_ncard_iff}
+  \leanok
+  \uses{def:pencil-lifting-space, def:pencil-admissible-picture,
+        def:pencil-closed-nbhd}
+  Let $q$ be a picture of a multigraph $G$. Then
+  $\dim L(q) \le |V(G)|$, with equality if and only if every height
+  lies in $L(q)$ (\cref{def:pencil-lifting-space}). If $q$ is admissible
+  (\cref{def:pencil-admissible-picture}), equality holds if and only if
+  $|N[v]| = 3$ at every body $v$ (\cref{def:pencil-closed-nbhd}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  The lifting space is a subspace of the space $K^{V(G)}$ of all
+  heights, which has dimension $|V(G)|$. So $\dim L(q) \le |V(G)|$,
+  with equality exactly when $L(q) = K^{V(G)}$.
+
+  Let $q$ be admissible, and let $v$ be a body. Three members $w_1$,
+  $w_2$ and $w_3$ of $N[v]$ have linearly independent vectors
+  $(q_{w_i}, 1)$, which form a basis of $K^3$. So an affine function on
+  $K^2$ is determined by its values at $q_{w_1}$, $q_{w_2}$ and
+  $q_{w_3}$, and every three values are those of an affine function.
+  Suppose first that $N[v]$ has a fourth member $w$. The height that is
+  $1$ at $w$ and $0$ at every other body does not lie in $L(q)$: an
+  affine function that agrees with it on $N[v]$ vanishes at $q_{w_1}$,
+  $q_{w_2}$ and $q_{w_3}$, so it is zero, and its value at $q_w$ is not
+  $1$. Suppose now that $|N[v]| = 3$ at every body $v$. Then every
+  height agrees on each closed neighbourhood with an affine function,
+  and so lies in $L(q)$.
+\end{proof}
+
+\begin{corollary}[A count of bodies]
+  \label{cor:pencil-deficiency-count}
+  % Pins, in order: the inequality; the case of equality. Both have |N[v]| >= 3 at every body for
+  % the degrees, and no field.
+  \lean{Graph.three_add_deficiency_le_ncard,
+        Graph.three_add_deficiency_eq_ncard_iff}
+  \leanok
+  \uses{def:D-deficiency, def:pencil-closed-nbhd}
+  Let $G$ be a simple graph with at least one body, whose bodies all
+  have degree at least two. Then
+  $3 + \operatorname{def}_2(G) \le |V(G)|$ (\cref{def:D-deficiency}),
+  with equality if and only if every body of $G$ has degree two, that
+  is, $|N[v]| = 3$ at every body $v$ (\cref{def:pencil-closed-nbhd}).
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:pencil-jj-equality, lem:pencil-lifting-space-dim-le}
+  The statement does not involve a field, and we apply
+  \cref{thm:pencil-jj-equality} over $\Q$, which is infinite. It gives
+  a picture $q$ of $G$ that is regular, and so admissible, with
+  $\dim L(q) = 3 + \operatorname{def}_2(G)$. By
+  \cref{lem:pencil-lifting-space-dim-le}, $\dim L(q) \le |V(G)|$, with
+  equality if and only if $|N[v]| = 3$ at every body $v$.
+\end{proof}
+
+\begin{remark}[Counts of parameters]
+  \label{rem:pencil-parameter-count}
+  Let $d = 3$, and let $G$ be a simple graph on $n = |V(G)|$ bodies,
+  whose bodies all have degree at least two. The counts of this remark
+  are made by hand, and are not formalized. A molecular framework on
+  $G$ is given by the centres of its atoms, one point of projective
+  $3$-space at each body, so the molecular frameworks have $3n$
+  parameters. Where a body has at least three neighbours, the points of
+  a pencil realization satisfy a polynomial equation
+  (\cref{lem:pencil-closed-nbhd-det}), so a general molecular framework
+  is not a pencil realization. The counts below compare the two. Over
+  an infinite field, the lifted pictures over a general picture $q$,
+  with a height in $L(q)$, have
+  $2n + \dim L(q) = 2n + 3 + \operatorname{def}_2(G)$ parameters
+  (\cref{thm:pencil-jj-equality}): two for each point of the picture,
+  and $\dim L(q)$ for the height. By \cref{cor:pencil-deficiency-count}
+  this is at most $3n$, with equality exactly when every body has
+  degree two. The families of points that lie in one plane have
+  $2n + 3$: three for the plane and two for each point. So the lifted
+  pictures have $\operatorname{def}_2(G) \ge 0$ more parameters than
+  these. When the partition into singletons attains
+  $\operatorname{def}_2(G)$, the count of the lifted pictures is
+  $2n + 3 + 3(n - 1) - 2|E(G)| = 3n - \sum_v (\deg v - 2)$. This is the
+  count of Whiteley's lower bound $\dim L(q) \ge 3n - 2|E(G)|$ (the
+  paragraph after \cref{lem:pencil-lifting-space-deficiency}).
+
+  The counts are as follows, in the order: all the families of points,
+  the lifted pictures over a general picture, the families of points
+  in one plane.
+  \begin{itemize}
+    \item The cycle on five bodies: $\operatorname{def}_2 = 2$, from
+      the partition into singletons, of value $12 - 10$. The counts
+      are $15$, $15$, $13$.
+    \item $K_4$: $\operatorname{def}_2 = 0$, from the partition into
+      one part, as the partition into singletons has value
+      $9 - 12 = -3$. The counts are $12$, $11$, $11$.
+    \item $K_{2,3}$: $\operatorname{def}_2 = 0$, as the partition into
+      singletons has value $12 - 12$. The counts are $15$, $13$, $13$.
+    \item The theta graph of \cref{ex:pencil-theta}:
+      $\operatorname{def}_2 = 1$. The counts are $18$, $16$, $15$.
+  \end{itemize}
+
+  The pencil realizations need not form one family. Let $K_{2,3}$ have
+  the sides $\{a, b\}$ and $\{x, y, z\}$. The panels of $a$ and of $b$
+  each contain the points of $x$, $y$ and $z$. If these three points
+  are not on a line, all five points lie in one plane, with $13$
+  parameters. If they are on a line, the points of $a$ and $b$ are
+  arbitrary, and the count is $4 + 3 + 6 = 13$ again: the line, the
+  three points on it, and the two other points. So there are two
+  families with the same count. For $K_{3,3}$, if the points of one
+  side are not on a line, those of the other side lie in their plane,
+  and all six points lie in one plane, with $2n + 3 = 15$ parameters.
+  Otherwise the points of each side are on a line, with
+  $4 + 4 + 3 + 3 = 14$. We state nothing on the dimension of a variety
+  or of its irreducible components. What the other families are, and
+  which is the largest, is open.
+\end{remark}
+
+The last two remarks compare lifted pictures with the scenes of scene
+analysis, whose sources \cref{sec:pencil-theorem-sources} names.
+
+\begin{remark}[Scenes]
+  \label{rem:pencil-scenes}
+  Let $S_G$ be the incidence structure whose points are the bodies of a
+  multigraph $G$ and whose faces are its closed neighbourhoods, a body
+  $w$ lying on the face of $v$ when $w \in N[v]$. A \emph{scene} of an
+  incidence structure over a picture of its points lifts each point to
+  a point of space over its picture point, and gives each face a
+  plane, not vertical, that contains the lifted points on the face.
+  Whiteley~\cite[\S\S 2.1--2.2]{whiteley1984} and
+  Sugihara~\cite[\S\S 2.2, 3.1]{sugihara1984} set up the linear
+  equations of the scenes for an arbitrary incidence structure, not
+  only for the vertices and the faces of a polyhedron, and Sugihara
+  studies the dimension of their solutions. They work over the real
+  numbers. The equations are linear, and we take them over every
+  field. For $S_G$ they are the lifting system
+  (\cref{def:pencil-lifting-system}). So $L(q)$ is the space of the
+  heights of the scenes of $S_G$ over $q$, and over an admissible
+  picture the heights determine the scene. At $d = 3$, the points and
+  the panels of the pencil realization $(C', n, p)$ of
+  \cref{lem:pencil-config-distinct-realization} are the points and the
+  planes of the faces of the scene with the heights $z$.
+
+  In the realization $(C, b, \Pi)$ of
+  \cref{lem:pencil-d-config-realization} at $d = 3$, the lifted points
+  are the normals of the panels. Read as planes, the lifted points give
+  Whiteley's polar reading of
+  scenes~\cite[\S 5.1, p.~87]{whiteley1989}, an instance of Crapo's
+  concurrence geometries~\cite[\S 7]{crapo1984}: the lifted points of a
+  closed neighbourhood lie in a plane exactly when the planes
+  $p_w^{\perp}$ of its members pass through one point, the polar of
+  that plane. The plane $p_v^{\perp}$ meets the plane $\zeta = 0$ in
+  the line with normal $(q_v, 1)$ there, whatever the height $z_v$ is.
+  So when the heights change, each panel turns about a fixed line of
+  the plane $\zeta = 0$. The section by that plane of the panel-hinge
+  framework with normals $p$ is the planar framework of $q$: its panels
+  are these lines, and its hinges are the points where the hinges of
+  the framework in space meet the plane.
+
+  In dimension $d$, a lifted picture $(q, z)$ with $z \in L(q)^{d-2}$
+  is a family of $d - 2$ scenes of $S_G$ over one picture in the plane.
+  The subspace $\Pi_v$ of a body $v$ is the image of the map $\sigma_v$
+  of \cref{lem:pencil-d-condition-linear}, the graph of $d - 2$ affine
+  functions of the picture, and the conditions on the heights are
+  linear, one height at a time. Whiteley extends scene analysis to
+  higher dimensions in another way, with a picture in $k$-space and a
+  hyperplane of $(k + 1)$-space at each
+  face~\cite[Definition~7.2]{whiteley1984}. As he remarks, a plane
+  picture of a scene in $4$-space with hyperplane faces leads to
+  equations that are not linear (p.~292). Crapo and Ryan lift a
+  picture by all of its locally linear functions at
+  once~\cite[\S 8, pp.~52--53]{crapoRyan1986}. With the closed
+  neighbourhoods as their nodes, these functions are the heights of
+  $L(q)$, and their lift has a basis of $L(q)$ as its coordinates: it
+  is the preimage of the picture of highest rank in which no closed
+  neighbourhood rises in rank. A lifted picture has $d - 2$ heights of
+  $L(q)$ instead, and it is a linear image of their lift. Crapo and
+  Ryan project the lift onto the picture by forgetting the functions
+  that are not globally linear (p.~53). In the same way the
+  coordinates $x$, $y$ and $1$ are globally affine heights, so each
+  coordinate of a lifted point $b_v$ is the value at $v$ of a height of
+  $L(q)$, a fixed linear combination of the coordinates of the lift.
+  The hinges, unlike the conditions on the heights, are not linear in
+  the heights from $d = 4$ on. The coordinates of $b_u \vee b_v$ are
+  the $2 \times 2$ minors of the two lifted points, and a minor on the
+  coordinates of two heights has degree two in the heights.
+\end{remark}
+
+\begin{remark}[Scenes as motions of plates]
+  \label{rem:pencil-plates}
+  Whiteley's correspondence identifies the scenes of an incidence
+  structure over a picture with the motions of a framework of plates
+  and bars in the plane, its reduced plate
+  framework~\cite[\S 4.1, Proposition~4.1]{whiteley1984}. For the
+  incidence structure $S_G$ of \cref{rem:pencil-scenes}, with two bars
+  read as one pin, this framework is the planar framework of $q$.
+  Whiteley row-reduces the equations of scene analysis point by point.
+  When the face of a body $w$ is taken first among the faces through
+  $w$, the reduction turns the equations at $w$ into one bar from the
+  plate of $w$ to the plate of each neighbour of $w$, along the line
+  with normal $(q_w, 1)$ (p.~282). So there are two bars between the
+  plates of adjacent bodies $u$ and $v$, along the lines with normals
+  $(q_u, 1)$ and $(q_v, 1)$. The relative centre of motion of two
+  plates joined by a bar lies on the line of the bar (p.~277). With the
+  two bars it is the point where the two lines meet, which is the hinge
+  of $uv$ in the planar framework. Another order of the faces gives a
+  line-equivalent framework (p.~283), which has the same
+  motions~\cite[Proposition~3.3]{whiteley1984}. By Whiteley's
+  Proposition~4.1, the motions of the reduced plate framework are the
+  families of the planes of the scenes over $q$, the centre of each
+  plate being the plane of its face. Up to the sign of the coefficients
+  of the planes, these are the families of $F(q)$, and the first
+  statement of \cref{lem:pencil-lifting-planes-motions} is this
+  proposition for $S_G$.
+
+  At $d = 3$ and $z = 0$ the maps $T$ of \cref{lem:pencil-flat-split}
+  are the motions of the framework $C'$ whose hinges are the lines
+  through the lifted points, which lie in the plane $\zeta = 0$
+  (\cref{lem:pencil-config-point-join-rank}). Part~(1) of that lemma is
+  then Whiteley's description of plates in a plane, joined at points,
+  that move normal to the plane~\cite[\S 5.1]{whiteley1984}. Each plate
+  rotates about a line of the plane, recorded by coordinates
+  $(\alpha, \beta, \gamma)$, so that its point $(x, y, 1)$ moves normal
+  to the plane with velocity $\alpha x + \beta y + \gamma$, and a joint
+  $(x, y, 1)$ on two plates gives the equation
+  $(\alpha_1 - \alpha_2, \beta_1 - \beta_2, \gamma_1 - \gamma_2)
+  \cdot (x, y, 1) = 0$ (p.~288). Here the plates are the bodies, the
+  affine function of a body is the vector of the coordinates of its
+  plate, and the hinge of an edge joins the plates of its two ends at
+  two joints, the points of the picture at these ends. Whiteley reads
+  the scenes over a picture of any incidence structure as such motions,
+  with the faces as plates and the points as joints (\S 5.3,
+  pp.~288--289), and Crapo and Whiteley work out the correspondence for
+  the tetrahedron~\cite[Example~4.4]{crapoWhiteley1982}. Whiteley keeps
+  only the motions normal to the plane. The kernel of part~(2), and
+  the lemma in higher dimension, are not in his account.
+\end{remark}

@@ -13,9 +13,11 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # Planar pictures, the lifting space and the main pictures
 
-The definitions of `sec:main-component-carrier`, and its lemmas that do not read a configuration as
-a pencil realization (those are in `Configuration.lean`). A planar picture `q : α × Fin 2 → K`
-places each body `v` at `q_v = (x_v, y_v)`, and a height `z : α → K` lifts it to the configuration
+The definitions of `sec:pencil-d-carrier` at `d = 3` and of the subsection on the general lifted
+picture (`blueprint/src/chapter/pencil-lifting.tex`), and their lemmas that do not read a
+configuration as a pencil realization (those are in `Configuration.lean`). A planar picture
+`q : α × Fin 2 → K` places each body `v` at `q_v = (x_v, y_v)`, and a height `z : α → K` lifts
+it to the configuration
 point `p_v = (x_v, y_v, z_v, 1) ∈ K⁴` (`pencilConfigPoint`). The picture is admissible when the two
 ends of every link sit at distinct points and no closed neighbourhood lies on a line
 (`Graph.IsAdmissiblePicture`). The lifting space `L(q)` is the space of heights that agree on every
