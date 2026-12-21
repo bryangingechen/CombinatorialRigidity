@@ -1,7 +1,7 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1 to 5, 8, 14 to 36 and 38 of 38 closed (the PI reopened 19 as item 22). **The
+(PENCIL-READ). Items 1 to 5, 8 and 14 to 38 of 38 closed (the PI reopened 19 as item 22). **The
 reduction chapter, `pencil-reduction.tex`, is the exemplar** (signed off 2026-12-02,
 *Decisions*): the pattern for the other four chapters is that file and the rebuilt realizations
 chapter, with `blueprint/AUTHORING.md` principles A to F. The realizations chapter landed
@@ -16,8 +16,8 @@ the ambient sets and the two nodes that open "Dimension three". The PI read grou
 subsection (2026-12-20), with one point, the remark `rem:pencil-why-lifting`. Groups 2 to 4, the
 subsections "The general lifted picture", "Linear maps of the lifted points" and "The flat lifted
 picture", landed 2026-12-20, and so did item 38, the overview's paragraph on why the proof uses
-lifted pictures (the PI, 2026-12-20). **Next: item 37**, the pointers to dimension two, then
-group 5, "The dimension of the lifting space".
+lifted pictures (the PI, 2026-12-20), and item 37, two pointers to where dimension two is told.
+**Next: group 5**, "The dimension of the lifting space".
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -37,8 +37,8 @@ the other pencil chapters cite), of "The general lifted picture" (eight), of "Li
 lifted points" (eight, with dimension two told once) and of "The flat lifted picture" (seven),
 and the two lemmas that open "Dimension three". Fourteen nodes of the old chapters are merged or
 dropped. The plan, the decisions C1 to C20 and the account of each commit, with its calls, are
-`notes/pencil-read/lifting.md`. Groups 3 and 4 are verified (C14, C17, C19). Item
-38 is landed too (2026-12-20; *Item 38* there). The next commit is item 37, then group 5.
+`notes/pencil-read/lifting.md`. Groups 3 and 4 are verified (C14, C17, C19). Items
+38 and 37 are landed too (2026-12-20; *Item 38* and *Item 37* there). The next commit is group 5.
 
 **What the stop has changed in the pattern**, for every chapter's builder, beside the exemplar
 (which shows those that apply to it, since item 28; the realizations chapter shows the one
@@ -82,15 +82,16 @@ the overview (its entry has where the cut sentences are).
   remark. Item 11's cold reads take these with their chapters, and item 13 puts the list to the
   PI.
 
-- of `pencil-realizations.tex`: nothing; the PI has read the rebuilt chapter whole (item 35). Of
-  `pencil-theorem.tex` with it: the citations that item 35 re-aimed (`realizations.md`, *The
-  rebuild, (a)*, *(b)* and *(d)*); the theorem's Lean note, "Where the details are" with three
-  rows of its table, the
-  sentences before the dictionary (item 5); the degree, before the definition of nondegeneracy, the
-  proof of `lem:pencil-lifted-lose-nothing` (`∧` for `∨`), the sentence on the bound `4 - |S|` (item
-  11); four citations of the new lemma on mutual incidence, one in that proof and one in that table
-  (item 26). Of the old chapters: the openings of `pencil.tex` and of `sec:pencil-d-nondegenerate`;
-  two citations of the new lemma in `pencil-d.tex` (item 26).
+- of `pencil-realizations.tex`: item 37's sentence after `def:pencil-d-realization`; the PI has read
+  the rest whole (item 35). Of `pencil-theorem.tex` with it: item 37's sentence in section 8's
+  paragraph "Pencil realizations in dimension `d`"; the citations that item 35 re-aimed
+  (`realizations.md`, *The rebuild, (a)*, *(b)* and *(d)*); the theorem's Lean note, "Where the
+  details are" with three rows of its table, the sentences before the dictionary (item 5); the
+  degree, before the definition of nondegeneracy, the proof of `lem:pencil-lifted-lose-nothing` (`∧`
+  for `∨`), the sentence on the bound `4 - |S|` (item 11); four citations of the new lemma on mutual
+  incidence, one in that proof and one in that table (item 26). Of the old chapters: the openings of
+  `pencil.tex` and of `sec:pencil-d-nondegenerate`; two citations of the new lemma in `pencil-d.tex`
+  (item 26).
 - of `pencil-reduction.tex`: nothing (the chapter on 2026-12-19, item 36's subsection and the
   small changes on 2026-12-20). With it, not read: one sentence of `pencil-theorem.tex`, the
   order of the three cases on at least three bodies in the reduction's proof; and the rules of
@@ -222,12 +223,11 @@ One commit each unless the item says otherwise. Sections are named by their labe
   subsection, as we did in the realizations chapter"). Landed 2026-12-19, text only: the ten
   places are "Dimension three", the chapter's last subsection; principle C's *Where a proof
   ends* has the rule (`reduction.md`, *Dimension three, a subsection*). Read by the PI 2026-12-20.
-- [ ] **37. Pointers to where dimension two is told** (the PI, 2026-12-19: "we should add
+- [x] **37. Pointers to where dimension two is told** (the PI, 2026-12-19: "we should add
   pointers there in a few other places where a reader might be naturally curious about d=2.
-  (Can be done in a later step, perhaps)"). **Released**: item 6's group 3 tells the case once, before
-  `lem:pencil-d-embed-realization` (`lifting.md`, C11, *Group 3*). Text, one commit. Candidates, the
-  coordinator's: the definition of a pencil realization and `rem:pencil-d-strongest`; the
-  theorem in every dimension in the overview's section 8; "Throughout" in the rebuilt openings.
+  (Can be done in a later step, perhaps)"). Landed 2026-12-20, text only: one sentence after
+  `def:pencil-d-realization`, one in the overview's section 8 (`lifting.md`, *Item 37*, with the
+  places left and the question at the theorem, whether it holds at `d = 2`, for the PI).
 - [x] **38. The overview says why the proof uses lifted pictures** (the PI, 2026-12-20: "I think
   a remark is appropriate. Let's also schedule adding a pointer from the overview as well.").
   Landed 2026-12-20, text only: a paragraph of the overview's section 4, the literature in its
@@ -362,18 +362,17 @@ scheduled:
 
 ## Hand-off / next phase
 
-**Item 6's opening and groups 1 to 4 are landed, and item 38 (2026-12-20).** **The next concrete
-commit is item 37**, the pointers to where dimension two is told, one text commit (its entry has
-the candidates; `lifting.md`, C11, and the lines for item 37 in the groups' accounts). **Then
-group 5**: in `pencil-lifting.tex`, the subsection "The dimension of the lifting space" (label
-`sec:main-component-jj`), with `lem:pencil-jj-chart`, `thm:pencil-jj-equality`,
-`cor:pencil-d-jj-flat`, which absorbs `cor:pencil-jj-flat`, and `rem:pencil-d-flat-class`. Its
-builder reads `notes/pencil-read/lifting.md`: subsection 5, *The notation*, *The debts*, the
-accounts of the landed commits with their lines for the later groups, and C1 to C20. Then group
-6, and the chapter's two reads (item 11). There is no stop at item 6. Open with the PI, to read:
-item 38's text, with its four calls; groups 2 and 3, with twelve calls each, and group 4, with
-nine and twelve; item 20's 105 places (`notes/pencil-read/item20-objects.md`). The audit of
-item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.
+**Item 6's opening and groups 1 to 4 are landed, and items 38 and 37 (2026-12-20).**
+**The next concrete commit is group 5**: in `pencil-lifting.tex`, the subsection "The dimension of
+the lifting space" (label `sec:main-component-jj`), with `lem:pencil-jj-chart`,
+`thm:pencil-jj-equality`, `cor:pencil-d-jj-flat`, which absorbs `cor:pencil-jj-flat`, and
+`rem:pencil-d-flat-class`. Its builder reads `notes/pencil-read/lifting.md`: subsection 5, *The
+notation*, *The debts*, the accounts of the landed commits with their lines for the later groups,
+and C1 to C20. Then group 6, and the chapter's two reads (item 11). There is no stop at item 6. Open
+with the PI, to read: item 38's text, with its four calls; item 37's two sentences, with its calls;
+groups 2 and 3, with twelve calls each, and group 4, with nine and twelve; item 20's 105 places
+(`notes/pencil-read/item20-objects.md`). The audit of item 26's chapter:
+`notes/pencil-read/realizations-lean-audit-2.md`.
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, the rebuilt
 `pencil-realizations.tex`, which the PI passed and which shows the rules of *The main line*,

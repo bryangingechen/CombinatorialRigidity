@@ -1857,6 +1857,57 @@ credit's paragraph has Whiteley's letters `(u, v, w)` for the coordinates of a p
 `(x, y, 1)` for a point, where the chapter has `u`, `v` for bodies; it is the old text's, for
 item 11's readers.
 
+## Item 37: pointers to where dimension two is told (2026-12-20)
+
+**What was done (one text commit).** No Lean file, node, pin or label is touched. The target is
+the paragraph before `lem:pencil-d-embed-realization` (C11, *Group 3*). It has no label, so each
+pointer names it as the pointer after `def:pencil-d-configuration` does, "described before" the
+lemma, and says no more than the paragraph. Two sentences are added, and no other word changes:
+
+1. *`pencil-realizations.tex`, after `def:pencil-d-realization`*, the last sentence of the
+   paragraph "At `d = 3` the flat of `v` is a point of its panel", after "Dimension three is the
+   subject of `sec:pencil-duality`": "Dimension two, where $\Pi_v = K^3$ and the flat is empty,
+   is described before \cref{lem:pencil-d-embed-realization}." The definition says "Let `d ≥ 3`"
+   and the paragraph after it names the flat a `(d−3)`-flat, so the reader asks what is left at
+   `d = 2`. This paragraph reads the definition at a small dimension, and the sentence stands
+   beside its pointer to dimension three. It is the first place in the body where `d ≥ 3`
+   matters, so "Throughout" is not lengthened (principle F).
+2. *`pencil-theorem.tex`, section 8, the paragraph "Pencil realizations in dimension `d`"*, after
+   its sentence at `d = 3` (`lem:pencil-d-agrees-three`): "Dimension two, where the flat is empty
+   and the hinges at each body are points of one line, is described before
+   \cref{lem:pencil-d-embed-realization}." The section states the theorem for `d ≥ 3`, beside the
+   planar deficiency `def_2`, so the reader of the overview asks about `d = 2` at the definition.
+   The overview has no term "hinge-coplanar", so the sentence gives the hinges in the target's
+   words ("points of one line").
+
+**The places left.** `rem:pencil-d-strongest`: it is on how large the flat is at a fixed
+`d ≥ 3`, and sentence 1 is two paragraphs before it. "Throughout" in `pencil-realizations.tex`:
+sentence 1 is at the first place in the body where `d ≥ 3` matters. "Throughout" in
+`pencil-reduction.tex`, the overview's restated theorem and the first paragraph of section 8: the
+question there is whether the theorem holds at `d = 2` (below), which the target does not answer.
+In `pencil-lifting.tex`, the first paragraph of "Lifted pictures" ("These are defined from
+`d = 2` on … A pencil realization in dimension `d ≥ 3` is as in …"): read by the PI, and the
+pointer after `def:pencil-d-configuration` is in the same subsection. The case `d = 2` after
+`def:pencil-d-lifted-rank` and the flat rank from `d = 2` (groups 2 and 4): there the reader
+meets the planar framework, which that pointer's paragraph defines. The overview's sentences on
+pin-collinear frameworks (section 4, after the equality; section 9, "Lifting pictures"): they are
+about the planar framework, not about pencil realizations in dimension two. The old opening of
+`pencil-d.tex` has a pointer already, which item 9 deletes with the file.
+
+**For the PI: a question that the target does not answer.** At the theorem in every dimension
+(section 8's restated theorem, `thm:pencil-d-realization-theorem`, `cor:pencil-d-claims`, and the
+opening of the reduction chapter) the reader's question is whether the theorem holds at `d = 2`.
+The paragraph says what a pencil realization in dimension two is, not whether one exists at the
+deficiency rank, and no node states the theorem at `d = 2`. Its Lean,
+`Graph.graded_pencil_realization_theorem`, has the hypothesis `hm : 1 ≤ m` (read from the
+signature; whether it is needed was not checked). No pointer is placed there.
+
+**The writer's calls, for the PI.** (1) Two places, where the PI's words were "a few": every
+other place either has a pointer a few paragraphs away or raises the question above. (2) The
+sentences have the form of the old opening of `pencil-d.tex` ("Dimension two, where the
+`(d−3)`-flat is empty, is described before …"), as the target has no label to cite. (3) Sentence
+1 is in a paragraph that the PI has passed: it adds a sentence and changes no word.
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.
