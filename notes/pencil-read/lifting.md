@@ -2172,6 +2172,45 @@ missing anything in our formalization there?" Found, on the Lean and by a compil
   in every dimension, that at `d = 2` the statement is the planar theorem. Claim (c) stays from
   `d = 3`, with a sentence on why. It is a Lean change, so it waits for the PI's word.
 
+**C25. The PI's two answers of 2026-12-20, after C24, and item 39.** The coordinator put two
+questions, each with three options; the PI chose the first of each.
+
+- *Group 6.* "The 5-hour usage window is at 79% and resets in about 3 hours (05:00 UTC). Group
+  6, the lifting chapter's last and largest commit, will likely need 25 to 30 points (group 5
+  plus item 37 took about 32), so dispatching now would probably pass 100% mid-run and spill
+  into your extra usage credits. How should I proceed?" The PI: "Wait for the reset
+  (Recommended)", whose description was "I keep this session warm with a small ping every half
+  hour and dispatch group 6 just after the window resets, then verify it as usual. Needs this
+  session left open." The estimate of 25 to 30 points is the coordinator's, from one group.
+- *Dimension two.* "On dimension two: the Lean theorem assumes d ≥ 3, but a scratch proof I
+  compiled shows claims (a) and (b) also hold at d = 2 with about five lines changed (there
+  they are the classical planar theorem of Katoh and Tanigawa, and of Jackson and Jordán over
+  the reals; claim (c) does not extend). Do you want this taken up?" The PI: "Open a Lean item
+  (Recommended)", whose description was "A new work-log item: drop the hypothesis from claims
+  (a) and (b) in the Lean and add one sentence at the theorem saying that at d = 2 it is the
+  planar theorem. Run after group 6, in its own commit."
+
+So **item 39** is opened in the work log, one Lean commit after group 6. What it touches, read
+at `f7d8e8bd` by grep (callers and pins; a hypothesis until its builder has re-read them):
+
+- `Grade/Coverage.lean`: `Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade` (it splits
+  `m = 1 ∨ 2 ≤ m`; the case `m = 0` is the corollary of equal deficiencies with `rfl`, as C24
+  has it), `Graph.HasLiftedRankGrade.of_twoEdgeConnected` and
+  `Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected`, which pass `hm` on;
+  `Grade/Reduction.lean`: `Graph.graded_pencil_realization_theorem`.
+- Callers that pass the hypothesis: `Grade/Generic.lean` (`Graph.graded_pencil_claims`, twice,
+  and `hG.hasLiftedRankGrade (by omega)` in the proof of claim (c));
+  `MainComponent/Statements.lean` and `Nonvacuity.lean` call `Graph.graded_pencil_claims`, which
+  keeps `1 ≤ m` for claim (c) unless its builder splits the claims.
+- Nodes pinned on them, whose statements say `d ≥ 3`: `thm:pencil-d-coverage`
+  (`pencil-d.tex`, item 7's to rebuild), `lem:pencil-d-distinct-statement` and
+  `thm:pencil-d-realization-theorem` (`pencil-reduction.tex`, the exemplar, which the PI has
+  read), `cor:pencil-d-claims` (`pencil-d.tex`). A statement changes with its pin, in the same
+  commit (`CombinatorialRigidity/CLAUDE.md`, *Forward-mode slices*); the sentence that the PI
+  asked for is at the theorem in every dimension, and the overview's section 8 restates it.
+- `exists_hasPencilPlaneRealization_one_iff`, which has neither a pin nor a caller, is the
+  Lean of what a pencil realization at `d = 2` is: the item may give it a pin.
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.
