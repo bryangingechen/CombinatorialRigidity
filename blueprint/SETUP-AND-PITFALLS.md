@@ -31,11 +31,11 @@ sudo tlmgr install latexmk preview xkeyval \
 Python venv (kept under `blueprint/.venv`, gitignored). Use a Python
 `>= 3.11`: the Command Line Tools `python3` is 3.9, which current
 `leanblueprint`/`plastex` releases no longer support (the venv was
-rebuilt on Homebrew's 3.13 on 2026-09-15):
+rebuilt on Homebrew's 3.13 on 2026-09-15, and on 3.14 on 2026-12-21):
 
 ```sh
 cd blueprint
-python3.13 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
 
 # pygraphviz needs the brew-installed graphviz headers; pip won't
@@ -177,8 +177,18 @@ pip install -r requirements.txt          # plastex, leanblueprint, invoke
 - **No `.md` interference.** plastex parses only what `web.tex`
   `\input{}`s. xelatex parses only what `print.tex` `\input{}`s.
   Adding `.md` files anywhere under `blueprint/` is safe.
-- **Python version.** The venv runs on Python 3.13 (rebuilt 2026-09-15;
-  before that on the Command Line Tools 3.9, which current
+- **`bad interpreter` from every venv script, and `verify.sh` exits 126.**
+  The venv's `python3` is a link into the Homebrew Python it was made
+  on, so uninstalling that version breaks the venv. Rebuild it on an
+  installed Python (*One-time setup*), first moving the old one to a
+  gitignored `.venv-*` name. `requirements.txt` takes `plasTeX` and
+  `leanblueprint` from the heads of their repositories, so to keep the
+  output the same, install the old venv's versions: the commit of each
+  is in its `*.dist-info/direct_url.json`, and the other versions are
+  in the `*.dist-info` names (2026-12-21: 3.13 → 3.14 this way, with
+  `verify.sh` green after).
+- **Python version.** The venv runs on Python 3.14 (rebuilt 2026-12-21;
+  on 3.13 from 2026-09-15, before that on the Command Line Tools 3.9, which current
   `leanblueprint` releases no longer support). On Python `>= 3.11`
   `invoke` must be `>= 2.2`: `invoke` 1.x fails at import
   (`ModuleNotFoundError: No module named 'lexicon'`, from its vendored
