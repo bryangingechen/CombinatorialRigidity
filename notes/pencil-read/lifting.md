@@ -1580,6 +1580,47 @@ the overview's proof of the lower bound and the chapter's are one argument now. 
 nothing new; the planar framework is recalled before its lemma with a pointer to the paragraph
 after `def:pencil-d-configuration`, which points at where dimension two is told.
 
+## After group 4's first commit: the coordinator's check (2026-12-20)
+
+**C17. Group 4's first commit is verified** (`7909932e`). Re-run by the coordinator on the commit,
+all green: `blueprint/lint.sh`, `blueprint/verify.sh`, `scripts/check-docstring-labels.py` (0),
+`notes/check-phase-note.py --all`, `notes/phasenote.py 45d --next`, `lake build` of the touched
+module after a `touch`, with no warning, and of the project, `lake lint`, and
+`scripts/blueprint-deps.py --summary`, whose totals are the builder's (748 nodes, 1207 pins, 32
+nodes with four pins or more, 10 missing edges, 102, 159, 215). The Lean diff, read whole, is of
+the module docstring and two docstrings of `MainComponent/Flat.lean`. **Read by the
+coordinator**: the new text whole, beside the text it replaces; each statement against its pin
+(the body of `Graph.liftingPlanes`; the statements of `Graph.finrank_liftingPlanes`, of the two
+pins of the lemma on the motions and of `Graph.three_add_deficiency_le_finrank_liftingSpace`);
+the four proofs, step by step; the two claims of the formalization note about other nodes (the
+statement and the proof of `lem:relative-deficiency-rank-bound`, and its citation in the proof
+of `lem:pencil-d-lifted-one-witness`); each credit against the old text's claim and page, which
+are as they were; the work log's diff, in which no sentence of the PI's is changed. **Not
+checked**: the credits on their PDFs, as the builder says.
+
+**C18. The builder's nine calls are accepted, for the PI's read, with one corrective and three
+remarks.**
+
+- *A corrective, for the second commit* (call 3). The statement of
+  `lem:pencil-lifting-planes-motions` is `Z(G, C) = F(q)`, with the identification of an affine
+  function with a vector of `K^3`, and its first pin states that the two spaces have one
+  dimension. The old statement said "isomorphic", which is the pin's strength. The equality is
+  what the Lean's proof constructs, and the text keeps it. A source comment is not read by the
+  reader, so a formalization note of one or two sentences after the proof says what the
+  formalization states (`blueprint/AUTHORING.md`, the process footer: a restated statement has
+  the strength of its pin; the precedent is group 3's note at `lem:pencil-d-embed-realization`).
+  For the PI, with call 2: whether the Lean should state the identification as a linear
+  equivalence, which its proof builds and does not export.
+- *Call 2* is in the work log's *Blockers*, for the PI. The coordinator's view, which decides
+  nothing: one application of a lemma that other proofs use is the shorter Lean, and the note
+  gives that reason.
+- *A letter.* In the lemma on the motions, `e` is the constant of an affine function in the
+  statement and an edge in the proof. The letters `(a, c, e)` are group 1's, which the PI has
+  read. It is put to the builder of the second commit; item 11's readers judge what is left.
+- *Call 5* stands until group 6, which has the remark on scenes. *The opener* writes
+  `(x_v, y_v, 1)` where *The notation* has `(q_v, 1)`: the second commit completes the
+  subsection, and may reword its opener, which the PI has not read.
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.

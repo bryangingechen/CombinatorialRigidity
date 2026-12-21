@@ -37,9 +37,9 @@ the other pencil chapters cite), of "The general lifted picture" (eight) and of 
 the lifted points" (eight, with dimension two told once), the two lemmas that open "Dimension
 three", and the first four of "The flat lifted picture" (**group 4's first commit of two,
 2026-12-20**). Eleven nodes of the old chapters are merged or dropped. The plan, the decisions C1
-to C16 and the account of each commit, with its calls, are `notes/pencil-read/lifting.md`. Group
-3 is verified (C14). Item 38 is landed too (2026-12-20; *Item 38* there). The next commit is
-group 4's second.
+to C18 and the account of each commit, with its calls, are `notes/pencil-read/lifting.md`. Group
+3 and group 4's first commit are verified (C14, C17). Item 38 is landed too (2026-12-20; *Item
+38* there). The next commit is group 4's second, with one corrective (C18).
 
 **What the stop has changed in the pattern**, for every chapter's builder, beside the exemplar
 (which shows those that apply to it, since item 28; the realizations chapter shows the one
@@ -237,7 +237,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
 - [ ] **6. Lifting pictures** (`pencil-lifting.tex`, `sec:pencil-lifting`; section 4 and section
   8's embedding), in several commits (*Architectural choices*). **The opening landed
   2026-12-19**. Plan and account: `notes/pencil-read/lifting.md` (the outline, the nodes with
-  their fates, four changed, the notation, the decisions C1 to C16). **Six groups**:
+  their fates, four changed, the notation, the decisions C1 to C18). **Six groups**:
   (1) to (3) **landed 2026-12-19 and 20**: "Lifted pictures", with the note on the ambient sets
   and two nodes of "Dimension three" (read by the PI 2026-12-20), "The general lifted picture"
   and "Linear maps of the lifted points"; (4) "The flat lifted picture", in two commits (C16),
@@ -356,17 +356,21 @@ scheduled:
   `lifting.md`, C15): the rank follows from the invertibility of `* ∘ ⋀²g ∘ *⁻¹` alone, and the
   text and the Lean prove it from the identity with `det g`, which has no other caller. For the
   PI: the identity stays in the statement, or the rank is proved the shorter way in both.
+- **The lower bound on `dim L(q)`, a finding by the same rule** (group 4's call 2; `lifting.md`,
+  C18): the text counts on `F(q)`, and the Lean applies `lem:relative-deficiency-rank-bound` to
+  the planar framework. With it, for the PI: whether the Lean states `Z(G, C) = F(q)` as a linear
+  equivalence, which its proof builds, where the pin of the lemma on the motions has one dimension.
 
 ## Hand-off / next phase
 
 **Item 6's opening, groups 1 to 3 and the first of group 4's two commits are landed, and item 38
 (2026-12-20).** **The next concrete commit is group 4's second** (`lifting.md`, *Group 4, first
-commit*, *For the second commit*): in `pencil-lifting.tex`, the rest of the subsection "The flat
+commit*, *For the second commit*, and C18's corrective): in `pencil-lifting.tex`, the rest of the subsection "The flat
 lifted picture", which then takes the label `sec:pencil-d-flat` and absorbs
 `sec:main-component-flat`: `lem:pencil-flat-split`, and `thm:pencil-d-flat-rank` and
 `cor:pencil-d-flat-lifted-rank`, each with its twin at `d = 3` merged in; `cor:pencil-flat-lifted`
 is dropped. Its builder reads `notes/pencil-read/lifting.md`: subsection 4, *The notation*, *The
-debts*, the accounts of the landed commits with their lines for the later groups, and C1 to C16.
+debts*, the accounts of the landed commits with their lines for the later groups, and C1 to C18.
 **Item 37 is released**, one text commit, before or after it. Then groups 5 and 6, and the chapter's
 two reads (item 11). There is no stop at item 6. Open with the PI, to read:
 item 38's text, with its four calls; groups 2 and 3, with twelve calls each, and group 4's first
