@@ -34,8 +34,9 @@ differences. The departures from the chapter's text (no merged deficiency; the r
 pieces, counted by `lem:pencil-lifting-space-deficiency`) are `notes/Cleanup42.md` R-16.
 
 The file also proves the flat split in every dimension (`lem:pencil-flat-split`,
-`sec:pencil-d-flat`): `⋀²π` maps the motions `joinMotions` at the configuration `(q, z)` to the
-lifting planes `F(q)` (`joinMotionsPlanes`), onto at the flat configuration `z = 0`
+`sec:pencil-d-flat`, `blueprint/src/chapter/pencil-lifting.tex`): `⋀²π` maps the motions
+`joinMotions` at the configuration `(q, z)` to the lifting planes `F(q)`
+(`gradePi_comp_mem_liftingPlanes`, `joinMotionsPlanes`), onto at the flat configuration `z = 0`
 (`exists_mem_joinMotions_gradePi_eq`, `joinMotionsPlanes_surjective`), and on a connected graph
 its kernel is the assignments constant on `V(G)` with values killed by `⋀²π`, at every heights
 (`mem_joinMotions_iff_of_gradePi_eq_zero`, `mem_ker_joinMotionsPlanes_iff`). Onto is by a section
@@ -80,8 +81,9 @@ theorem gradePi_normalsJoin (x y : Fin (m + 1 + 2) → K) :
   rw [gradePi, normalsJoin, exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
   rfl
 
-/-- A motion read through `⋀²π` is a family of lifting planes: at a link `u w`,
-`S u − S w = t (b_u ∨ b_w)`, and `π b_u ×₃ π b_w = p_u ×₃ p_w` is orthogonal to `p_u` and `p_w`. -/
+/-- **A motion read through `⋀²π` is a family of lifting planes** (`lem:pencil-flat-split`, its
+first statement), at every heights: at a link `u w`, `S u − S w = t (b_u ∨ b_w)`, and
+`π b_u ×₃ π b_w = p_u ×₃ p_w` is orthogonal to `p_u` and `p_w`. -/
 theorem gradePi_comp_mem_liftingPlanes {G : Graph α β} {q : α × Fin 2 → K} {z : α × Fin m → K}
     {S : α → ⋀[K]^2 (Fin (m + 1 + 2) → K)}
     (hS : S ∈ joinMotions G (pencilConfigPointGrade q z)) :
@@ -176,7 +178,8 @@ theorem gradePiSection_crossProduct (a b : Fin 3 → K) :
   module
 
 /-- **Every family of lifting planes is read off a motion of the flat configuration**
-(`lem:pencil-flat-split`, onto): over an admissible picture, for `h ∈ F(q)` the assignment
+(a step of `lem:pencil-flat-split`, its part (1) for one family): over an admissible picture, for
+`h ∈ F(q)` the assignment
 `v ↦ σ h_v` is a motion at `(q, 0)` with `⋀²π (S v) = h v`. At a link `u w`, `h_u − h_w = t (p_u ×₃
 p_w)` (`mem_span_crossProduct_iff`), and `σ (p_u ×₃ p_w) = ι p_u ∨ ι p_w = b_u ∨ b_w`. Neither
 connectedness nor a dimension count is used. -/
@@ -192,8 +195,9 @@ theorem exists_mem_joinMotions_gradePi_eq {G : Graph α β} {q : α × Fin 2 →
   rw [pencilConfigPointGrade_flat, pencilConfigPointGrade_flat, ← gradePiSection_crossProduct,
     ← map_smul, ht, map_sub]
 
-/-- **The motions killed by `⋀²π` are the assignments constant on `V(G)`** (`lem:pencil-flat-split`,
-the kernel): on a connected graph over an admissible picture, at every heights `z`, an assignment
+/-- **The motions killed by `⋀²π` are the assignments constant on `V(G)`** (a step of
+`lem:pencil-flat-split`, its part (2) for one assignment): on a connected graph over an admissible
+picture, at every heights `z`, an assignment
 whose values are all killed by `⋀²π` is a motion exactly when it is constant on `V(G)` (it is free
 off `V(G)`). At a link the difference is `t (b_u ∨ b_w)` with the same `⋀²π` at both ends, so
 `t = 0` (`eq_of_gradePi_eq_of_mem_span`). -/
@@ -207,16 +211,17 @@ theorem mem_joinMotions_iff_of_gradePi_eq_zero {G : Graph α β} (hG : G.Connect
   rw [hc u he.left_mem w he.right_mem, sub_self]
   exact Submodule.zero_mem _
 
-/-- **The flat split as a linear map** (`lem:pencil-flat-split`): `S ↦ ⋀²π ∘ S`, from the motions
-at the configuration `(q, z)` to the lifting planes `F(q)` (`gradePi_comp_mem_liftingPlanes`). -/
+/-- **The flat split as a linear map** (the map `T ↦ h` of `lem:pencil-flat-split`, which is not
+pinned): `S ↦ ⋀²π ∘ S`, from the motions at the configuration `(q, z)` to the lifting planes `F(q)`
+(`gradePi_comp_mem_liftingPlanes`). -/
 noncomputable def joinMotionsPlanes (G : Graph α β) (q : α × Fin 2 → K) (z : α × Fin m → K) :
     joinMotions G (pencilConfigPointGrade q z) →ₗ[K] G.liftingPlanes q where
   toFun S := ⟨fun v => gradePi (S.1 v), gradePi_comp_mem_liftingPlanes S.2⟩
   map_add' S T := by ext v i; simp
   map_smul' c S := by ext v i; simp
 
-/-- **The flat split is onto at the flat configuration** (`lem:pencil-flat-split`): over an
-admissible picture, `joinMotionsPlanes` at `z = 0` is surjective
+/-- **The flat split is onto at the flat configuration** (`lem:pencil-flat-split`, its part (1)):
+over an admissible picture, `joinMotionsPlanes` at `z = 0` is surjective
 (`exists_mem_joinMotions_gradePi_eq`). -/
 theorem joinMotionsPlanes_surjective {G : Graph α β} {q : α × Fin 2 → K}
     (hq : G.IsAdmissiblePicture q) :
@@ -225,9 +230,9 @@ theorem joinMotionsPlanes_surjective {G : Graph α β} {q : α × Fin 2 → K}
   obtain ⟨S, hS, hSh⟩ := exists_mem_joinMotions_gradePi_eq (m := m) hq hh
   exact ⟨⟨S, hS⟩, Subtype.ext (funext hSh)⟩
 
-/-- **The kernel of the flat split** (`lem:pencil-flat-split`): on a connected graph over an
-admissible picture, at every heights, a motion is in the kernel of `joinMotionsPlanes` exactly when
-its values are killed by `⋀²π` and it is constant on `V(G)`
+/-- **The kernel of the flat split** (`lem:pencil-flat-split`, its part (2)): on a connected graph
+over an admissible picture, at every heights, a motion is in the kernel of `joinMotionsPlanes`
+exactly when its values are killed by `⋀²π` and it is constant on `V(G)`
 (`mem_joinMotions_iff_of_gradePi_eq_zero`). -/
 theorem mem_ker_joinMotionsPlanes_iff {G : Graph α β} (hG : G.Connected) {q : α × Fin 2 → K}
     (hq : G.IsAdmissiblePicture q) {z : α × Fin m → K}

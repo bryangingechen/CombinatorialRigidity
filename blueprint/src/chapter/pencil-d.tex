@@ -320,9 +320,9 @@ of its $d - 2$ heights from $L(q)$. Configurations are the lifted
 pictures of \cref{sec:pencil-d-carrier}, and over an admissible picture
 the pencil configurations are those with every height in $L(q)$
 (\cref{lem:pencil-d-condition-linear}). This section fixes the
-notation. The next section computes the
-rank of a flat configuration, which settles the graphs whose two
-deficiencies agree (\cref{sec:pencil-d-flat}). The steps of the
+notation. The rank of a flat configuration is in
+\cref{sec:pencil-d-flat}, and it settles the graphs whose two
+deficiencies agree (\cref{cor:pencil-d-jj-flat}). The steps of the
 induction follow, beginning with a cut vertex and a chain of bridges
 (\cref{sec:pencil-d-cut}).
 
@@ -359,7 +359,10 @@ $D = \binom{d+1}{2}$. At $d = 3$ they are those of
     each nonzero somewhere on $L(q)^{d-2}$ are nonzero together somewhere
     on it (\cref{lem:pencil-lifted-fibre-intersection}).
   \item A \emph{flat configuration} is a configuration $(q, 0)$ whose
-    $d - 2$ heights are all zero.
+    $d - 2$ heights are all zero. Its rank is the flat rank of
+    \cref{thm:pencil-d-flat-rank}. The \emph{plane framework} $P_q$ of a
+    picture $q$ is the planar framework of $q$
+    (\cref{lem:pencil-lifting-planes-motions}).
   \item A set $W$ of at least two bodies is \emph{rigid in dimension $d$}
     if $\operatorname{def}_d(G[W]) = 0$, and \emph{planar-rigid} if
     $\operatorname{def}_2(G[W]) = 0$. A set rigid in some dimension is
@@ -378,217 +381,11 @@ $D = \binom{d+1}{2}$. At $d = 3$ they are those of
 \end{itemize}
 
 \subsection{The flat rank in every dimension}
-\label{sec:pencil-d-flat}
 
-This section reads the motions of a flat configuration $(q, 0)$ in
-dimension $d$ as lifting planes (\cref{lem:pencil-flat-split}), and
-computes its rank (\cref{thm:pencil-d-flat-rank}). As at $d = 3$
-(\cref{sec:main-component-flat}), with the dimension of the lifting
-space at a general picture it settles the graphs whose two deficiencies
-agree (\cref{cor:pencil-d-jj-flat}). The points of a flat configuration
-have zero heights, and they are the homogeneous picture points with
-$d - 2$ zero coordinates inserted before the last. So the flat
-configuration in dimension $d$ is the configuration of the picture in
-dimension two, embedded by $\iota$ (\cref{def:pencil-d-embedding}), and
-its rank is read off the plane framework of
-\cref{lem:pencil-lifting-planes-motions}, whose motions are the scenes
-of $S_G$ over $q$ by Whiteley's
-correspondence~\cite[Proposition~4.1]{whiteley1984}.
-
-Over an infinite field and under the standing hypotheses,
-$\dim L(q) = 3 + \operatorname{def}_2(G)$ at a general picture
-(\cref{thm:pencil-jj-equality}). The flat configuration
-over such a picture then has rank
-$D(|V(G)| - 1) - \operatorname{def}_2(G)$, which is the target exactly
-when $\operatorname{def}_2(G) = \operatorname{def}_d(G)$. The later steps
-use the equality at the graphs that they compare with $G$, through
-$\dim L(q)$ alone.
-
-The flat split describes the motions of a configuration through the lines
-of the plane of the picture. Let $\pi \colon K^{d+1} \to K^3$ keep the
-first, the second and the last coordinate, so that
-$\pi(b_v) = (q_v, 1)$ at the points $b$ of every configuration $(q, z)$.
-Identify $\bigwedge^2 K^3$ with the affine functions on $K^2$ by sending
-$u \vee w$ to the function $(x, y) \mapsto \det(u, w, (x, y, 1))$. This is
-a linear isomorphism, and it sends $(q_u, 1) \vee (q_v, 1)$ to a nonzero
-affine function vanishing at $q_u$ and $q_v$ when $q_u \neq q_v$. Through
-it, $\bigwedge^2 \pi$ reads each element of $\bigwedge^2 K^{d+1}$ as an
-affine function on $K^2$.
-
-\begin{lemma}[The flat split]
-  \label{lem:pencil-flat-split}
-  \lean{CombinatorialRigidity.Molecular.joinMotionsPlanes,
-        CombinatorialRigidity.Molecular.joinMotionsPlanes_surjective,
-        CombinatorialRigidity.Molecular.mem_ker_joinMotionsPlanes_iff,
-        CombinatorialRigidity.Molecular.exists_mem_joinMotions_gradePi_eq,
-        CombinatorialRigidity.Molecular.mem_joinMotions_iff_of_gradePi_eq_zero}
-  \leanok
-  \uses{def:pencil-lifting-planes, def:pencil-d-configuration, def:join}
-  Let $d \ge 3$, let $q$ be an admissible picture of $G$, let $z$ be any
-  $d - 2$ heights, and let $b$ be the points of the configuration
-  $(q, z)$ (\cref{def:pencil-d-configuration}). Call an assignment $S$ of
-  elements of $\bigwedge^2 K^{d+1}$ to the bodies a \emph{motion} if
-  $S(u) - S(v) \in K\,(b_u \vee b_v)$ at every edge $uv$
-  (\cref{def:join}), and let $h_v$ be the affine function of
-  $\bigwedge^2 \pi\,(S(v))$. Then $S \mapsto h$ is a linear map from the
-  motions to the lifting planes $F(q)$
-  (\cref{def:pencil-lifting-planes}), and:
-  \begin{enumerate}
-    \item at the flat configuration, with $z = 0$, it is onto $F(q)$;
-    \item if $G$ is connected, its kernel consists of the constant
-      assignments whose value lies in the kernel of $\bigwedge^2 \pi$.
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{def:pencil-d-embedding}
-  At an edge $uv$ of a motion, $S(u) - S(v) = t\,(b_u \vee b_v)$ for some
-  $t \in K$. As $\pi(b_u) = (q_u, 1)$ and $\pi(b_v) = (q_v, 1)$, the
-  difference $h_u - h_v$ is $t$ times the affine function of
-  $(q_u, 1) \vee (q_v, 1)$, and it vanishes at $q_u$ and $q_v$. So
-  $h \in F(q)$, and the map is linear, as $\bigwedge^2 \pi$ is.
-
-  For (1), let $z = 0$. Then $b_v = \iota(q_v, 1)$, where $\iota$ is the
-  embedding of $K^3$ into $K^{d+1}$ (\cref{def:pencil-d-embedding}, with
-  $d' = 2$), and $\pi \circ \iota$ is the identity. So the inverse of the
-  identification followed by $\bigwedge^2 \iota$ is a section $\tau$ of
-  $\bigwedge^2 \pi$, which takes the affine function of $u \vee w$ to
-  $\iota u \vee \iota w$. Let $h \in F(q)$ and set $S(v) = \tau(h_v)$.
-  At an edge $uv$, $q_u \neq q_v$ as $q$ is admissible. So the affine
-  functions vanishing at $q_u$ and $q_v$ are the multiples of the function
-  of $(q_u, 1) \vee (q_v, 1)$, and $h_u - h_v$ is $t$ times it for some
-  $t \in K$. Then
-  $S(u) - S(v) = t\,(\iota(q_u, 1) \vee \iota(q_v, 1)) = t\,(b_u \vee b_v)$.
-  So $S$ is a motion, and it maps to $h$. Neither connectedness nor a
-  count of dimensions enters.
-
-  For (2), a constant assignment is a motion, and it maps to zero if its
-  value lies in the kernel of $\bigwedge^2 \pi$. Conversely, let $S$ be a
-  motion that maps to zero. At an edge $uv$,
-  $S(u) - S(v) = t\,(b_u \vee b_v)$, so $0 = h_u - h_v$ is $t$ times a
-  nonzero affine function, and $t = 0$. So $S(u) = S(v)$ at every edge,
-  and $S$ is constant, as $G$ is connected. This holds whatever the
-  heights $z$.
-\end{proof}
-
-At $d = 3$ and $z = 0$, the image half of the flat split is Whiteley's
-description of a structure of plates in a plane, joined at points, moving
-normal to its plane~\cite[\S 5.1]{whiteley1984}. Each plate rotates about
-a line of the plane, recorded by coordinates $(u, v, w)$, so that its
-point $(x, y, 1)$ moves normal to the plane with velocity $ux + vy + w$.
-A joint $(x, y, 1)$ on two plates gives the equation
-$(u_1 - u_2, v_1 - v_2, w_1 - w_2) \cdot (x, y, 1) = 0$ (p.~288). Here the
-plates are the bodies, $h_v$ takes the place of the coordinates of the
-plate of $v$, and the hinge at an edge $uv$ joins the plates of $u$ and
-$v$ at the two joints $q_u$ and $q_v$. Whiteley keeps only the motions
-normal to the plane: the kernel, and the split in higher dimension, are
-not in the source.
-
-\begin{theorem}[The flat rank, in every dimension]
-  \label{thm:pencil-d-flat-rank}
-  \lean{Graph.finrank_span_rigidityRows_ofNormals_flat_grade,
-        Graph.finrank_span_rigidityRows_ofNormals_flat_le_grade,
-        Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff_grade}
-  \leanok
-  \uses{def:pencil-d-configuration, def:pencil-lifting-space,
-        def:D-deficiency}
-  Let $d \ge 3$ and $D = \binom{d+1}{2}$, let $G$ be connected, and let
-  $q$ be an admissible picture of $G$. Then the flat configuration
-  $(q, 0)$ in dimension $d$, all of whose $d - 2$ heights are zero
-  (\cref{def:pencil-d-configuration}), has rank exactly
-  \[
-    D(|V(G)| - 1) + 3 - \dim L(q).
-  \]
-  Hence its rank is at most $D(|V(G)| - 1) - \operatorname{def}_2(G)$,
-  with equality if and only if $\dim L(q) = 3 + \operatorname{def}_2(G)$.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-d-embed-config-rank, lem:pencil-lifting-planes-motions,
-        lem:pencil-lifting-space-deficiency}
-  The configuration of $q$ in dimension two has no heights, and its point
-  at each body $v$ is the homogeneous picture point $(x_v, y_v, 1)$
-  (\cref{def:pencil-d-configuration}). So its rank is the rank of the
-  plane framework $P_q$ with these panel normals, which is
-  $3|V(G)| - \dim L(q)$ (\cref{lem:pencil-lifting-planes-motions}). The
-  flat configuration in dimension $d$ appends $d - 2$ zero heights to it.
-  As $G$ is connected, this adds $(D - 3)(|V(G)| - 1)$ to the rank
-  (\cref{lem:pencil-d-embed-config-rank}, with $d' = 2$). The sum is
-  \[
-    3|V(G)| - \dim L(q) + (D - 3)(|V(G)| - 1)
-    = D(|V(G)| - 1) + 3 - \dim L(q).
-  \]
-  The bound and its equality case follow from
-  $\dim L(q) \ge 3 + \operatorname{def}_2(G)$
-  (\cref{lem:pencil-lifting-space-deficiency}).
-
-  At $d = 3$ this is \cref{thm:pencil-flat-rank}, whose proof is this one
-  at one height. The flat split (\cref{lem:pencil-flat-split}) gives the
-  same count through the motions. In dimension $d$ the hinge at an edge
-  $uv$ is the image of the join $b_u \vee b_v$ under the complement
-  isomorphism (\cref{def:panel-support-extensor}). Its inverse takes the
-  motions to the motions of the flat split at $z = 0$. These map onto
-  $F(q)$, and, as $G$ is connected, the kernel
-  is the constant assignments with value in the kernel of
-  $\bigwedge^2 \pi$. The section $\tau$ of the flat split's proof makes
-  $\bigwedge^2 \pi$ onto, so this kernel has dimension $D - 3$, where it
-  has dimension $3$ at $d = 3$. So the motions have dimension
-  $D - 3 + \dim L(q)$ (\cref{lem:pencil-lifting-planes-dim}), and
-  rank--nullity in the $D|V(G)|$-dimensional space of screw assignments
-  gives the same rank.
-\end{proof}
-
-\begin{corollary}[When the flat configuration has the target, in every dimension]
-  \label{cor:pencil-d-flat-lifted-rank}
-  \lean{Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff_grade,
-        Graph.finrank_liftingSpace_eq_three_add_deficiency_iff,
-        Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le}
-  \leanok
-  \uses{def:pencil-d-configuration, def:pencil-d-lifted-rank,
-        def:D-deficiency}
-  Let $d \ge 3$ and $D = \binom{d+1}{2}$, let $G$ be connected, and let
-  $q$ be an admissible picture of $G$. The flat configuration $(q, 0)$ in
-  dimension $d$, all of whose heights are zero, has rank
-  $D(|V(G)| - 1) - \operatorname{def}_d(G)$ if
-  and only if $\dim L(q) = 3 + \operatorname{def}_d(G)$, and this holds
-  if and only if equality holds in
-  \cref{lem:pencil-lifting-space-deficiency} at $q$ and
-  $\operatorname{def}_2(G) = \operatorname{def}_d(G)$. If
-  $\dim L(q) \le 3 + \operatorname{def}_d(G)$, then the general
-  configuration of $G$ attains in dimension $d$
-  (\cref{def:pencil-d-lifted-rank}).
-\end{corollary}
-\begin{proof}
-  \leanok
-  \uses{thm:pencil-d-flat-rank, lem:pencil-lifting-space-deficiency,
-        lem:deficiency-antitone, def:pencil-min-lifting-picture,
-        lem:pencil-d-lifted-one-witness}
-  The first equivalence is the exact rank of
-  \cref{thm:pencil-d-flat-rank}. As $G$ is connected and $2 \le d$, every
-  admissible picture $q'$ has
-  \[
-    \dim L(q') \;\ge\; 3 + \operatorname{def}_2(G) \;\ge\;
-    3 + \operatorname{def}_d(G)
-  \]
-  (\cref{lem:pencil-lifting-space-deficiency},
-  \cref{lem:deficiency-antitone}). At $q' = q$ this gives the second
-  equivalence.
-
-  Now suppose that $\dim L(q) \le 3 + \operatorname{def}_d(G)$. Then
-  $\dim L(q') \ge \dim L(q)$ at every admissible picture $q'$, so $q$ is
-  a regular picture (\cref{def:pencil-min-lifting-picture}). By the exact rank, the
-  flat configuration $(q, 0)$ has rank at least
-  $D(|V(G)| - 1) - \operatorname{def}_d(G)$, and its heights, all zero,
-  lie in $L(q)^{d-2}$. As $G$ is connected, it has a body. So
-  \cref{lem:pencil-d-lifted-one-witness} applies, and the general
-  configuration of $G$ attains in dimension $d$.
-
-  At $d = 3$ this is \cref{cor:pencil-flat-lifted-rank}. There the dimension
-  enters only through the flat rank and the comparison of
-  $\operatorname{def}_2$ with $\operatorname{def}_3$. Both hold in
-  dimension $d$, with $\operatorname{def}_d$ in place of
-  $\operatorname{def}_3$.
-\end{proof}
+The flat split, the flat rank and the corollary on the flat lifted
+picture are in \cref{sec:pencil-d-flat}. What is left of this
+subsection is for the subsection of \cref{sec:pencil-lifting} on the
+dimension of the lifting space.
 
 \begin{corollary}[The general configuration attains when the two deficiencies agree, in every dimension]
   \label{cor:pencil-d-jj-flat}
@@ -3110,7 +2907,7 @@ in dimension $d$ (\cref{thm:pencil-d-coverage}). At $d = 3$ this is
 (\cref{sec:main-component-coverage}). The first five are a chain of
 bridges, a cut vertex, a cycle, equal deficiencies and a planar-rigid
 set. The steps of \cref{sec:pencil-d-cut}, \cref{sec:pencil-d-long},
-\cref{sec:pencil-d-flat} and \cref{sec:pencil-d-contract} settle them,
+\cref{cor:pencil-d-jj-flat} and \cref{sec:pencil-d-contract} settle them,
 at the smaller graphs that the case analysis at $d = 3$ finds. When the
 five fail, the proof at $d = 3$ looks for a usable chain. In dimension
 $d \ge 4$ we first try the embedding of dimension three, which applies

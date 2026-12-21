@@ -61,7 +61,10 @@ We fix the following notation and terms.
     general configuration of $G$ attains (\cref{def:pencil-d-lifted-rank}) if
     a general configuration $(q, z)$ with $z \in L(q)$ is attaining.
   \item A \emph{flat configuration} is a configuration $(q, 0)$, with all
-    heights zero.
+    heights zero. Its rank is the flat rank of
+    \cref{thm:pencil-d-flat-rank}. The \emph{plane framework} $P_q$ of a
+    picture $q$ is the planar framework of $q$
+    (\cref{lem:pencil-lifting-planes-motions}).
   \item A set $W$ of at least two bodies is \emph{rigid} if
     $\operatorname{def}_3(G[W]) = 0$, that is, if $G[W]$ is a rigid
     subgraph (\cref{def:rigid-subgraph}). It is \emph{planar-rigid} if
@@ -113,7 +116,7 @@ two lemmas used throughout. If one configuration $(q, z)$ with $q$ a regular
 picture and $z \in L(q)$ has rank $\operatorname{tgt}(G)$, then the
 general configuration of $G$ attains (\cref{lem:pencil-d-lifted-one-witness}).
 Two nonempty Zariski-open subsets of a linear space meet
-(\cref{lem:pencil-lifted-fibre-intersection}). \Cref{sec:main-component-flat}
+(\cref{lem:pencil-lifted-fibre-intersection}). \Cref{sec:pencil-d-flat}
 computes the rank of a flat configuration. \Cref{sec:main-component-jj}
 computes the dimension of the lifting space at a general picture. Over
 the reals, this dimension follows from a theorem of Jackson and
@@ -291,7 +294,7 @@ next subsection.
   although $a$ and $b$ are not adjacent.
 
   The flat configuration $(q, 0)$ has rank $6 \cdot 6 - 3 - 4 = 29$
-  (\cref{thm:pencil-flat-rank}), one less than the deficiency rank
+  (\cref{thm:pencil-d-flat-rank}), one less than the deficiency rank
   $6 \cdot 5 - \operatorname{def}_3(G) = 30$. So does every configuration
   whose height is globally affine (\cref{lem:pencil-d-rank-scale-shift}).
   Every other height in $L(q)$ is a nonzero multiple of the fold plus a
@@ -372,182 +375,6 @@ next subsection.
   not adjacent, and their faces meet along the line through $q_1$ and
   $q_2$.
 \end{remark}
-
-\subsection{The flat rank}
-\label{sec:main-component-flat}
-
-The lifting planes $F(q)$, the planar framework of a picture $q$ and
-the lower bound $\dim L(q) \ge 3 + \operatorname{def}_2(G)$ are in the
-subsection of \cref{sec:pencil-lifting} on the flat lifted picture
-(\cref{def:pencil-lifting-planes},
-\cref{lem:pencil-lifting-planes-motions},
-\cref{lem:pencil-lifting-space-deficiency}). This chapter and the next
-write $P_q$ for the planar framework of $q$. What is left of this
-subsection, the flat rank in dimension three and its two corollaries,
-is for the same subsection of that chapter.
-
-This subsection computes the rank of a \emph{flat} configuration
-$(q, 0)$, with all heights zero, over an admissible picture $q$. The rank
-is exactly $6|V(G)| - 3 - \dim L(q)$ (\cref{thm:pencil-flat-rank}). With
-the dimension of the lifting space at a general picture, the next
-subsection derives from it that, under the standing hypotheses, the
-general configuration attains whenever the two deficiencies agree
-(\cref{cor:pencil-jj-flat}). This
-settles one case of the induction with no appeal to smaller graphs
-(\cref{sec:main-component-coverage}).
-Throughout, $\operatorname{def}_2$ and $\operatorname{def}_3$ are the
-deficiencies of \cref{def:D-deficiency} at $d = 2$ and $d = 3$ ($D = 3$
-and $D = 6$).
-
-The idea is that at zero heights every hinge $p_u \vee p_v$ is a line
-of the plane $z = 0$. We split the screw space into the screws of the
-lines of this plane and a complement (\cref{lem:pencil-join-flat}). At a
-hinge, the screws of the two bodies may differ only by a multiple of the
-hinge. So the hinges glue the complementary parts of the bodies' screws
-together, and on a connected graph these parts are all equal. They give
-three dimensions of motions. The screws of the lines of the plane
-correspond to the affine functions on $K^2$, a line to the functions
-vanishing on it. So the rest of a motion is a family $(h_v)$ of affine
-functions such that $h_u - h_v$ vanishes at $q_u$ and at $q_v$ for every
-edge $uv$. These families are the lifting planes
-(\cref{def:pencil-lifting-planes}). This is the flat split, which
-\cref{lem:pencil-flat-split} proves in every dimension. Its description of
-the motions normal to the plane by affine functions is Whiteley's, for
-plates in the plane joined at points~\cite[\S 5.1]{whiteley1984}. He
-keeps only the motions normal to the plane (p.~288). The three
-dimensions of motions within the plane, from the complement, are not in
-his account. Evaluating each $h_v$ at $q_v$ identifies the lifting
-planes with the lifting space $L(q)$
-(\cref{lem:pencil-lifting-planes-dim}), and rank--nullity gives the flat
-rank. The proof of \cref{thm:pencil-flat-rank} takes the same count from
-the flat rank in every dimension (\cref{thm:pencil-d-flat-rank}), which
-reads it off a framework in the plane.
-
-Over the reals, $h_v$ gives the velocities normal to the plane $z = 0$ of
-the points of that plane moving with the body $v$. The planes
-$\zeta = h_v(\xi, \eta)$ are then the planes of a scene of $S_G$ over the
-picture (\cref{sec:main-component-carrier}). Its height at a body $w$ is
-$h_w(q_w)$, the normal velocity of the point $q_w$ moving with $w$.
-Whiteley reads the scenes over a picture of any incidence structure in
-this way~\cite[\S 5.3]{whiteley1984}. The faces become plates in the
-plane and the points become joints. The scenes are then the motions of
-the plates normal to the plane, and their heights are the velocities of
-the joints (pp.~288--289). Crapo and
-Whiteley~\cite{crapoWhiteley1982} work out this correspondence for the
-tetrahedron, and note that it holds in great generality (Example~4.4).
-We prove what we need directly.
-
-The lifting planes also form the motion space of a panel-hinge framework
-$P_q$ in the plane, with panel normal $(x_v, y_v, 1)$ at each body $v$
-(\cref{lem:pencil-lifting-planes-motions}). A partition count on $P_q$
-bounds $\dim L(q)$ below by $3 + \operatorname{def}_2(G)$
-(\cref{lem:pencil-lifting-space-deficiency}). So the flat rank is at most
-$6(|V(G)| - 1) - \operatorname{def}_2(G)$, with equality where the bound
-on $\dim L(q)$ is attained. Under the standing hypotheses, it is
-attained at a general picture (\cref{thm:pencil-jj-equality}). Since
-$\operatorname{def}_3(G) \le \operatorname{def}_2(G)$
-(\cref{lem:deficiency-antitone}), the flat
-configuration has the deficiency rank
-$6(|V(G)| - 1) - \operatorname{def}_3(G)$ only if the two deficiencies
-agree. When it has, it is a witness for \cref{lem:pencil-d-lifted-one-witness}
-(\cref{cor:pencil-flat-lifted-rank}). The last corollary is the case
-$\dim L(q) = 3$.
-
-\begin{theorem}[The flat rank]
-  \label{thm:pencil-flat-rank}
-  \lean{Graph.finrank_span_rigidityRows_ofNormals_flat,
-        Graph.finrank_span_rigidityRows_ofNormals_flat_le,
-        Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff}
-  \leanok
-  \uses{def:pencil-d-configuration, def:pencil-lifting-space, def:D-deficiency}
-  Let $G$ be connected and let $q$ be admissible. Then the rank
-  $\operatorname{rank} R(q, 0)$ of the flat configuration
-  (\cref{def:pencil-d-configuration}) is exactly
-  $6|V(G)| - 3 - \dim L(q)$. Hence
-  $\operatorname{rank} R(q, 0) \le 6(|V(G)| - 1) - \operatorname{def}_2(G)$,
-  with equality if and only if $\dim L(q) = 3 + \operatorname{def}_2(G)$.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{thm:pencil-d-flat-rank, def:pencil-d-configuration,
-        lem:pencil-lifting-space-deficiency}
-  This is the flat rank in every dimension (\cref{thm:pencil-d-flat-rank})
-  at $d = 3$, with one height and $D = 6$. A configuration in dimension
-  three is a lifted picture with one height
-  (\cref{def:pencil-d-configuration}), and
-  $6(|V(G)| - 1) + 3 - \dim L(q) = 6|V(G)| - 3 - \dim L(q)$. That theorem
-  reads the rank off the plane framework $P_q$ of
-  \cref{lem:pencil-lifting-planes-motions}: the flat configuration is the
-  configuration of the picture in dimension two with a zero height
-  appended. The bound and its equality case follow from
-  \cref{lem:pencil-lifting-space-deficiency}.
-
-  The flat split (\cref{lem:pencil-flat-split}) adds a reading of the
-  count: its motions at $(q, 0)$ map onto the lifting planes $F(q)$, of
-  dimension $\dim L(q)$ (\cref{lem:pencil-lifting-planes-dim}), with
-  kernel the constant assignments with value in the kernel of
-  $\bigwedge^2 \pi$, the three-dimensional span $W'$ of
-  \cref{lem:pencil-join-flat}, so they have dimension $3 + \dim L(q)$.
-\end{proof}
-
-\begin{corollary}[When the flat configuration has the deficiency rank]
-  \label{cor:pencil-flat-lifted-rank}
-  \lean{Graph.finrank_liftingSpace_eq_three_add_deficiency_three_iff,
-        Graph.hasLiftedRank_of_finrank_liftingSpace_le}
-  \leanok
-  \uses{thm:pencil-flat-rank, def:pencil-d-lifted-rank}
-  Let $G$ be connected and let $q$ be admissible. The flat configuration
-  $(q, 0)$ has rank $6(|V(G)| - 1) - \operatorname{def}_3(G)$ if and only
-  if $\dim L(q) = 3 + \operatorname{def}_3(G)$, and this holds if and
-  only if equality holds in \cref{lem:pencil-lifting-space-deficiency} at
-  $q$ and $\operatorname{def}_2(G) = \operatorname{def}_3(G)$. If
-  $\dim L(q) \le 3 + \operatorname{def}_3(G)$, then the general
-  configuration of $G$ attains.
-\end{corollary}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-lifting-space-deficiency, lem:deficiency-antitone,
-        lem:pencil-d-lifted-one-witness, def:pencil-min-lifting-picture}
-  The first equivalence is the exact rank of \cref{thm:pencil-flat-rank}.
-  By \cref{lem:pencil-lifting-space-deficiency} and
-  \cref{lem:deficiency-antitone}, every admissible picture $q'$ has
-  \[
-    \dim L(q') \;\ge\; 3 + \operatorname{def}_2(G) \;\ge\;
-    3 + \operatorname{def}_3(G).
-  \]
-  At $q' = q$ this gives the second equivalence.
-
-  Now suppose that $\dim L(q) \le 3 + \operatorname{def}_3(G)$. Then
-  $\dim L(q') \ge \dim L(q)$ at every admissible picture $q'$, so $q$ is
-  a regular picture (\cref{def:pencil-min-lifting-picture}). By the exact rank, the
-  flat configuration $(q, 0)$ has rank at least
-  $6(|V(G)| - 1) - \operatorname{def}_3(G)$, and its height $0$ lies in
-  $L(q)$. So it is a witness for \cref{lem:pencil-d-lifted-one-witness}, and
-  the general configuration of $G$ attains.
-\end{proof}
-
-\begin{corollary}[The general configuration when the lifting space has dimension three]
-  \label{cor:pencil-flat-lifted}
-  \lean{Graph.hasLiftedRank_of_finrank_liftingSpace_eq_three}
-  \leanok
-  \uses{cor:pencil-flat-lifted-rank, lem:pencil-lifting-space-affine}
-  Let $G$ be connected, and suppose that $\dim L(q) = 3$ at some
-  admissible picture $q$, which is then regular
-  (\cref{lem:pencil-lifting-space-affine}). Then
-  $\operatorname{def}_2(G) = \operatorname{def}_3(G) = 0$, and the
-  general configuration of $G$ attains.
-\end{corollary}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-lifting-space-deficiency, lem:deficiency-antitone}
-  By \cref{lem:pencil-lifting-space-deficiency},
-  $3 + \operatorname{def}_2(G) \le 3$, so
-  $\operatorname{def}_2(G) \le 0$. Both deficiencies are nonnegative,
-  and $\operatorname{def}_3(G) \le \operatorname{def}_2(G)$
-  (\cref{lem:deficiency-antitone}), so both vanish. Then
-  $\dim L(q) = 3 + \operatorname{def}_3(G)$, and
-  \cref{cor:pencil-flat-lifted-rank} applies.
-\end{proof}
 
 \subsection{The dimension of the lifting space}
 \label{sec:main-component-jj}
@@ -809,11 +636,11 @@ $\dim L(q) \le 3 + \operatorname{def}_2(G)$.
 \end{corollary}
 \begin{proof}
   \leanok
-  \uses{thm:pencil-jj-equality, cor:pencil-flat-lifted-rank}
+  \uses{thm:pencil-jj-equality, cor:pencil-d-flat-lifted-rank}
   By \cref{thm:pencil-jj-equality}, some regular picture $q$ has
   $\dim L(q) = 3 + \operatorname{def}_2(G) = 3 + \operatorname{def}_3(G)$.
   So the general configuration of $G$ attains
-  (\cref{cor:pencil-flat-lifted-rank}).
+  (\cref{cor:pencil-d-flat-lifted-rank}).
 \end{proof}
 
 The dimension of the lifting space is also at most the number of bodies,

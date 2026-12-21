@@ -1409,26 +1409,33 @@ $\operatorname{def}_2(G) \le 3$.
 \end{proof}
 
 \subsection{The flat lifted picture}
+\label{sec:pencil-d-flat}
 
 Over an admissible picture $q$ of a connected multigraph $G$, the
 \emph{flat} lifted picture $(q, 0)$, whose heights are all zero, has
-rank $D(|V(G)| - 1) + 3 - \dim L(q)$ (\cref{thm:pencil-d-flat-rank}).
-As $\dim L(q) \ge 3 + \operatorname{def}_2(G)$, this is at most
-$D(|V(G)| - 1) - \operatorname{def}_2(G)$
+rank $D(|V(G)| - 1) + 3 - \dim L(q)$ (\cref{thm:pencil-d-flat-rank}),
+which is at most $D(|V(G)| - 1) - \operatorname{def}_2(G)$, as
+$\dim L(q) \ge 3 + \operatorname{def}_2(G)$
 (\cref{lem:pencil-lifting-space-deficiency}). Both the rank and the
 bound are read off the planar framework of $q$, the panel-hinge
-framework in the plane with the normal $(x_v, y_v, 1)$ at each body
-$v$, whose rank is $3|V(G)| - \dim L(q)$
-(\cref{lem:pencil-lifting-planes-motions}).
+framework in the plane with the normal $(q_v, 1)$ at each body $v$,
+whose rank is $3|V(G)| - \dim L(q)$
+(\cref{lem:pencil-lifting-planes-motions}). So the general lifted
+picture of $G$ has the deficiency rank if
+$\dim L(q) \le 3 + \operatorname{def}_d(G)$ at one admissible picture
+$q$ (\cref{cor:pencil-d-flat-lifted-rank}), which the next subsection
+shows for the graphs with
+$\operatorname{def}_2(G) = \operatorname{def}_d(G)$.
 
 In the plane the screw space is $K^3$. So a motion of a framework $C$
 on $G$ in the plane is a map $S$ from the bodies to $K^3$ such that
 $S(u) - S(v)$ is a multiple of $C_e$ at every edge $e$ with ends $u$
 and $v$, and $\operatorname{rank} R(G, C) = 3|V(G)| - \dim Z(G, C)$ for
 the space $Z(G, C)$ of the motions (\cref{sec:pencil-d-realization}).
-An affine function on $K^2$ is a function
-$h(\xi, \eta) = a\xi + c\eta + e$ with $a, c, e \in K$. We identify it
-with its vector of coefficients $(a, c, e) \in K^3$, so that
+An affine function on $K^2$ is the function
+$(\xi, \eta) \mapsto h \cdot (\xi, \eta, 1)$ for a unique vector
+$h \in K^3$, the vector of its coefficients. We identify the function
+with this vector and write $h$ for both, so that
 $h(q_w) = h \cdot (q_w, 1)$ at a body $w$ of a picture $q$.
 
 Let $q$ be a picture of $G$, let $z$ be a height of $L(q)$, and at
@@ -1514,8 +1521,8 @@ picture in dimension two, with the normal $(q_v, 1)$ at each body $v$
 
 \begin{lemma}[The motions of the planar framework]
   \label{lem:pencil-lifting-planes-motions}
-  % Pins, in order: that Z(G, C) and F(q) have one dimension, where the proof gives the equality
-  % of the two spaces, and each body of the fixed set outside V(G) adds three to both
+  % Pins, in order: that Z(G, C) and F(q) have one dimension (the formalization note below),
+  % where each body of the fixed set outside V(G) adds three to both
   % (fmlnote:pencil-lifting-space); the rank.
   \lean{Graph.finrank_infinitesimalMotions_ofNormals_pencilPicturePoint,
         Graph.finrank_span_rigidityRows_ofNormals_pencilPicturePoint}
@@ -1525,10 +1532,11 @@ picture in dimension two, with the normal $(q_v, 1)$ at each body $v$
   Let $q$ be an admissible picture of a multigraph $G$, and let $C$ be
   the planar framework of $q$: the panel-hinge framework on $G$ in the
   plane with the normal $(q_v, 1)$ at each body $v$
-  (\cref{def:panel-hinge-framework}). Identify an affine function
-  $a\xi + c\eta + e$ on $K^2$ with the vector $(a, c, e)$ of $K^3$,
-  the screw space of the plane. Then the motions of $C$ are the
-  families of lifting planes over $q$, that is, $Z(G, C) = F(q)$
+  (\cref{def:panel-hinge-framework}). Identify an affine function on
+  $K^2$ with the vector $h$ of $K^3$, the screw space of the plane,
+  for which it is the function
+  $(\xi, \eta) \mapsto h \cdot (\xi, \eta, 1)$. Then the motions of $C$
+  are the families of lifting planes over $q$, that is, $Z(G, C) = F(q)$
   (\cref{def:pencil-lifting-planes}). So the rank
   $\operatorname{rank}(q) = \operatorname{rank} R(G, C)$ of the planar
   framework is
@@ -1561,6 +1569,14 @@ picture in dimension two, with the normal $(q_v, 1)$ at each body $v$
   $\operatorname{rank} R(G, C) = 3|V(G)| - \dim Z(G, C)
   = 3|V(G)| - \dim L(q)$.
 \end{proof}
+
+\begin{fmlnote}
+  The statement above is that the motions of $C$ are the families of
+  $F(q)$. The formalization states only that $Z(G, C)$ and $F(q)$ have
+  the same dimension. Its proof constructs the identification of the
+  statement, as a linear isomorphism of $Z(G, C)$ onto $F(q)$, and
+  does not state it.
+\end{fmlnote}
 
 The planar framework of $q$ is Whiteley's reduced plate
 framework~\cite[\S 4.1]{whiteley1984} of the incidence structure whose
@@ -1652,6 +1668,257 @@ $|V| + 3|F| - |R|$. Jackson and Jord\'an bound the rank of their
 bar-and-joint model of a body-and-pin framework in the plane by the
 same deficiency, from a partition that attains
 it~\cite[Lemma~4.1]{jacksonJordan2006pin}.
+
+The flat lifted picture $(q, 0)$ in dimension $d$ is obtained from the
+lifted picture of $q$ in dimension two, whose framework is the planar
+framework of $q$, by appending $d - 2$ zero heights. So its rank, the
+\emph{flat rank}, follows from the rank of the planar framework by
+\cref{lem:pencil-d-embed-config-rank} at $d' = 2$.
+
+\begin{theorem}[The flat rank]
+  \label{thm:pencil-d-flat-rank}
+  % Pins, in order: the rank; the rank at d = 3, for the lifted point at d = 3 (the formalization
+  % note after def:pencil-d-configuration); the bound.
+  % Formalized and not pinned: the bound and the case of equality at d = 3
+  % (Graph.finrank_span_rigidityRows_ofNormals_flat_le, ..._flat_eq_iff). The case of equality is
+  % the third pin of cor:pencil-d-flat-lifted-rank, which is for the deficiency in every dimension.
+  \lean{Graph.finrank_span_rigidityRows_ofNormals_flat_grade,
+        Graph.finrank_span_rigidityRows_ofNormals_flat,
+        Graph.finrank_span_rigidityRows_ofNormals_flat_le_grade}
+  \leanok
+  \uses{def:pencil-d-configuration, def:pencil-lifting-space,
+        def:D-deficiency}
+  Let $d \ge 2$ and $D = \binom{d+1}{2}$, let $G$ be a connected
+  multigraph, and let $q$ be an admissible picture of $G$. Then the
+  flat lifted picture $(q, 0)$ in dimension $d$, whose $d - 2$ heights
+  are all zero (\cref{def:pencil-d-configuration}), has
+  \[
+    \operatorname{rank}(q, 0) \;=\; D(|V(G)| - 1) + 3 - \dim L(q)
+  \]
+  (\cref{def:pencil-lifting-space}). So
+  $\operatorname{rank}(q, 0) \le
+  D(|V(G)| - 1) - \operatorname{def}_2(G)$, with equality if and only
+  if $\dim L(q) = 3 + \operatorname{def}_2(G)$
+  (\cref{def:D-deficiency}).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-embed-config-rank, lem:pencil-lifting-planes-motions,
+        lem:pencil-lifting-space-deficiency}
+  The lifted picture of $q$ in dimension two has no height. Its
+  framework is the planar framework of $q$, of rank
+  $\operatorname{rank}(q) = 3|V(G)| - \dim L(q)$
+  (\cref{lem:pencil-lifting-planes-motions}). The heights of $(q, 0)$
+  are obtained from it by appending $d - 2$ zero heights. As $G$ is
+  connected, \cref{lem:pencil-d-embed-config-rank} with $d' = 2$ and
+  $D' = 3$ gives
+  \begin{align*}
+    \operatorname{rank}(q, 0)
+      &= 3|V(G)| - \dim L(q) + (D - 3)(|V(G)| - 1) \\
+      &= D(|V(G)| - 1) + 3 - \dim L(q).
+  \end{align*}
+  A connected multigraph has a body, so
+  $\dim L(q) \ge 3 + \operatorname{def}_2(G)$
+  (\cref{lem:pencil-lifting-space-deficiency}). This gives the bound
+  on the rank, and equality holds in it exactly when it holds in the
+  bound on $\dim L(q)$.
+\end{proof}
+
+The motions of the flat lifted picture can also be described directly,
+by the lifting planes over $q$. The first part of the description holds
+at all heights, and a lemma of the induction uses it there
+(\cref{lem:pencil-d-glued-ends}). At zero heights the description gives
+the flat rank a second time, and this is how
+\cref{sec:pencil-theorem-lifting} proves it at $d = 3$.
+
+Let $C$ be the framework of a lifted picture $(q, z)$. Its extensor at
+an edge $e$ with ends $u$ and $v$ is
+$C_e = C(b_u, b_v) = *(b_u \vee b_v)$, where $*$ is the complement
+isomorphism of $\bigwedge^2 K^{d+1}$ onto the screw space
+(\cref{def:panel-support-extensor}). So a map $S$ from the bodies to
+the screw space is a motion of $C$ exactly when the map
+$T = *^{-1} \circ S$ to $\bigwedge^2 K^{d+1}$ has $T(u) - T(v)$ a
+multiple of $b_u \vee b_v$ at every edge $uv$. We write
+$*^{-1} Z(G, C)$ for the space of these maps $T$, and state the next
+lemma for them. In it $\phi \colon K^{d+1} \to K^3$ is the projection
+of the proof of \cref{lem:pencil-d-condition-linear}, with
+$\phi(b_w) = (q_w, 1)$ at every body $w$, and $\bigwedge^2 \phi$ is the
+linear map of $\bigwedge^2 K^{d+1}$ to $\bigwedge^2 K^3$ that it
+induces, with $(\bigwedge^2 \phi)(x \vee y) = \phi x \vee \phi y$.
+
+\begin{lemma}[The flat split]
+  \label{lem:pencil-flat-split}
+  % Pins, in order: the first statement; part (1), for the linear map T -> h of the
+  % formalization (CombinatorialRigidity.Molecular.joinMotionsPlanes); part (2), where a map of
+  % the kernel is constant on V(G) and arbitrary at a body of the fixed set outside it
+  % (fmlnote:pencil-lifting-space).
+  % Formalized and not pinned: parts (1) and (2) for a single map T
+  % (CombinatorialRigidity.Molecular.exists_mem_joinMotions_gradePi_eq,
+  % ...mem_joinMotions_iff_of_gradePi_eq_zero).
+  \lean{CombinatorialRigidity.Molecular.gradePi_comp_mem_liftingPlanes,
+        CombinatorialRigidity.Molecular.joinMotionsPlanes_surjective,
+        CombinatorialRigidity.Molecular.mem_ker_joinMotionsPlanes_iff}
+  \leanok
+  \uses{def:pencil-lifting-planes, def:pencil-d-configuration, def:join}
+  Let $d \ge 2$, let $q$ be an admissible picture of a multigraph $G$,
+  and let $(q, z)$ be a lifted picture in dimension $d$, with lifted
+  points $b_v$ (\cref{def:pencil-d-configuration}). Let
+  $\phi \colon K^{d+1} \to K^3$ be the projection to the first, the
+  second and the last coordinate, and identify $\bigwedge^2 K^3$ with
+  the space of the affine functions on $K^2$, by the linear isomorphism
+  that takes a join $x \vee y$ (\cref{def:join}) to the function
+  $(\xi, \eta) \mapsto \det(x, y, (\xi, \eta, 1))$.
+  Let $T$ be a map from the bodies to $\bigwedge^2 K^{d+1}$ such that
+  $T(u) - T(v)$ is a multiple of $b_u \vee b_v$ at every edge $uv$, and
+  let $h_v$ be the affine function $(\bigwedge^2 \phi)(T(v))$ at each
+  body $v$, where $\bigwedge^2 \phi$ is the linear map that $\phi$
+  induces on $\bigwedge^2 K^{d+1}$. Then $h = (h_v)$ is a family of
+  lifting planes over $q$
+  (\cref{def:pencil-lifting-planes}), and the map $T \mapsto h$ is
+  linear.
+  \begin{enumerate}
+    \item If $z = 0$, every family of $F(q)$ is the family $h$ of such
+      a map $T$.
+    \item If $G$ is connected, then $h = 0$ if and only if $T$ is
+      constant, with its value in the kernel of $\bigwedge^2 \phi$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:pencil-d-embedding}
+  For bodies $u$ and $v$, let $f_{uv}$ be the affine function of
+  $(q_u, 1) \vee (q_v, 1)$, which vanishes at $q_u$ and at $q_v$. If
+  $q_u \neq q_v$, it is nonzero, as $(q_u, 1)$ and $(q_v, 1)$ are then
+  linearly independent. The affine functions that vanish at $q_u$ and
+  at $q_v$ then form a space of dimension one, so they are the
+  multiples of $f_{uv}$.
+
+  Let $uv$ be an edge, and let $T(u) - T(v) = t\,(b_u \vee b_v)$ with
+  $t \in K$. As $\phi(b_u) = (q_u, 1)$ and $\phi(b_v) = (q_v, 1)$, we
+  have $(\bigwedge^2 \phi)(b_u \vee b_v) = (q_u, 1) \vee (q_v, 1)$, and
+  $h_u - h_v = t f_{uv}$. This function vanishes at $q_u$ and at $q_v$,
+  so $h \in F(q)$. The map $T \mapsto h$ is linear, as
+  $\bigwedge^2 \phi$ is.
+
+  (1) Let $z = 0$. Then $b_v = \iota(q_v, 1)$ at every body $v$, for
+  the embedding $\iota$ of $K^3$ in $K^{d+1}$
+  (\cref{def:pencil-d-embedding}, with $d' = 2$), and
+  $\phi \circ \iota$ is the identity of $K^3$. So the map
+  $\bigwedge^2 \iota$ that $\iota$ induces, which takes $x \vee y$ to
+  $\iota x \vee \iota y$, has
+  $(\bigwedge^2 \phi)(\bigwedge^2 \iota)(c) = c$ for every
+  $c \in \bigwedge^2 K^3$. Let $h \in F(q)$, and let
+  $T(v) = (\bigwedge^2 \iota)(h_v)$ at each body $v$, so that
+  $(\bigwedge^2 \phi)(T(v)) = h_v$. Let $uv$ be an edge. As $q$ is
+  admissible, $q_u \neq q_v$. The function $h_u - h_v$ vanishes at
+  $q_u$ and at $q_v$, so $h_u - h_v = t f_{uv}$ for some $t \in K$.
+  Then
+  \[
+    T(u) - T(v) \;=\; t\,\bigl(\iota(q_u, 1) \vee \iota(q_v, 1)\bigr)
+    \;=\; t\,(b_u \vee b_v).
+  \]
+  So $T$ is a map as in the statement, and its family is $h$.
+
+  (2) Let $T$ be constant, with value $c$. Then $T(u) - T(v) = 0$ at
+  every edge, and $h_v = (\bigwedge^2 \phi)(c)$ at every body, which is
+  zero if $c$ lies in the kernel of $\bigwedge^2 \phi$. Conversely, let
+  $h = 0$. At an edge $uv$ we have $0 = h_u - h_v = t f_{uv}$, and
+  $f_{uv} \neq 0$, as $q_u \neq q_v$. So $t = 0$, and $T(u) = T(v)$.
+  As $G$ is connected, $T$ is constant, and its value $c$ has
+  $(\bigwedge^2 \phi)(c) = h_v = 0$.
+\end{proof}
+
+Let $G$ be connected, and let $C$ be the framework of the flat lifted
+picture $(q, 0)$ over an admissible picture $q$. By the lemma,
+$T \mapsto h$ maps $*^{-1} Z(G, C)$ onto $F(q)$, and its kernel has the
+dimension of the kernel of $\bigwedge^2 \phi$. The map
+$\bigwedge^2 \phi$ is onto $\bigwedge^2 K^3$, as
+$(\bigwedge^2 \phi)(\bigwedge^2 \iota)$ is the identity, so its kernel
+has dimension $D - 3$. Hence
+\[
+  \dim Z(G, C) \;=\; D - 3 + \dim F(q) \;=\; D - 3 + \dim L(q)
+\]
+(\cref{lem:pencil-lifting-planes-dim}), and
+$\operatorname{rank}(q, 0) = D|V(G)| - \dim Z(G, C)$ is the flat rank
+of \cref{thm:pencil-d-flat-rank}.
+
+At $d = 3$ and $z = 0$ the maps $T$ are the motions of the framework
+whose hinges are the lines through the lifted points, which lie in the
+plane $\zeta = 0$ (\cref{sec:pencil-theorem-lifting}). Part~(1) is then
+Whiteley's description of plates in a plane, joined at points, that
+move normal to the plane~\cite[\S 5.1]{whiteley1984}. Each plate
+rotates about a line of the plane, recorded by coordinates $(u, v, w)$,
+so that its point $(x, y, 1)$ moves normal to the plane with velocity
+$ux + vy + w$, and a joint $(x, y, 1)$ on two plates gives the equation
+$(u_1 - u_2, v_1 - v_2, w_1 - w_2) \cdot (x, y, 1) = 0$ (p.~288). Here
+the plates are the bodies, the affine function of a body is the vector
+of the coordinates of its plate, and the hinge of an edge joins the
+plates of its two ends at two joints, the points of the picture at
+these ends. Whiteley reads the scenes over a picture of any incidence
+structure as such motions, with the faces as plates and the points as
+joints (\S 5.3, pp.~288--289), and Crapo and Whiteley work out the
+correspondence for the
+tetrahedron~\cite[Example~4.4]{crapoWhiteley1982}. Whiteley keeps only
+the motions normal to the plane: the kernel of part~(2), and the lemma
+in higher dimension, are not in his account.
+
+The flat lifted picture gives the second of the three cases of the
+statement that were announced after \cref{def:pencil-d-lifted-rank}.
+
+\begin{corollary}[When the flat lifted picture has the deficiency rank]
+  \label{cor:pencil-d-flat-lifted-rank}
+  % Pins, in order: the last statement; the last statement at d = 3, for one height and the
+  % statement at d = 3 (the formalization note after def:pencil-d-lifted-rank), which the proof
+  % of the case of equal deficiencies at d = 3 calls; the first equivalence, for the deficiency
+  % in every dimension.
+  % Formalized and not pinned: the second equivalence
+  % (Graph.finrank_liftingSpace_eq_three_add_deficiency_iff), and its form at d = 3.
+  \lean{Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le,
+        Graph.hasLiftedRank_of_finrank_liftingSpace_le,
+        Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff_grade}
+  \leanok
+  \uses{def:pencil-d-configuration, def:pencil-d-lifted-rank,
+        def:D-deficiency}
+  Let $d \ge 2$ and $D = \binom{d+1}{2}$, let $G$ be a connected
+  multigraph, and let $q$ be an admissible picture of $G$. Then the
+  flat lifted picture $(q, 0)$ in dimension $d$
+  (\cref{def:pencil-d-configuration}) has the deficiency rank
+  $D(|V(G)| - 1) - \operatorname{def}_d(G)$ if and only if
+  $\dim L(q) = 3 + \operatorname{def}_d(G)$, that is, if and only if
+  $\dim L(q) = 3 + \operatorname{def}_2(G)$ and
+  $\operatorname{def}_2(G) = \operatorname{def}_d(G)$
+  (\cref{def:D-deficiency}). If
+  $\dim L(q) \le 3 + \operatorname{def}_d(G)$, then the general lifted
+  picture of $G$ has the deficiency rank in dimension $d$
+  (\cref{def:pencil-d-lifted-rank}).
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:pencil-d-flat-rank, lem:pencil-lifting-space-deficiency,
+        lem:deficiency-antitone, def:pencil-min-lifting-picture,
+        lem:pencil-d-lifted-one-witness}
+  The first equivalence is the formula for the rank in
+  \cref{thm:pencil-d-flat-rank}. As $G$ is connected, it has a body,
+  and $\operatorname{def}_d(G) \le \operatorname{def}_2(G)$, as
+  $d \ge 2$ (\cref{lem:deficiency-antitone}). So every admissible
+  picture $q'$ of $G$ has
+  \[
+    \dim L(q') \;\ge\; 3 + \operatorname{def}_2(G) \;\ge\;
+    3 + \operatorname{def}_d(G)
+  \]
+  (\cref{lem:pencil-lifting-space-deficiency}). At $q' = q$, the two
+  ends of this chain are equal exactly when both inequalities are
+  equalities, which is the second equivalence.
+
+  Now let $\dim L(q) \le 3 + \operatorname{def}_d(G)$. Then
+  $\dim L(q) \le \dim L(q')$ for every admissible picture $q'$, by the
+  chain, so $q$ is regular (\cref{def:pencil-min-lifting-picture}). At
+  $q' = q$ the chain gives $\dim L(q) = 3 + \operatorname{def}_d(G)$,
+  so $\operatorname{rank}(q, 0)$ is the deficiency rank. The heights of
+  $(q, 0)$ are zero, and lie in $L(q)^{d-2}$. So the general lifted
+  picture of $G$ has the deficiency rank in dimension $d$
+  (\cref{lem:pencil-d-lifted-one-witness}).
+\end{proof}
 
 \subsection{The dimension of the lifting space}
 

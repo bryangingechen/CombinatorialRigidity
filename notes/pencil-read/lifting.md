@@ -1621,6 +1621,211 @@ remarks.**
   `(x_v, y_v, 1)` where *The notation* has `(q_v, 1)`: the second commit completes the
   subsection, and may reword its opener, which the PI has not read.
 
+## Group 4, second commit: the flat rank, the flat split and the corollary (item 6, 2026-12-20)
+
+With this commit group 4 is landed. "The flat lifted picture" is 512 lines and 3,888 words, under
+the label `sec:pencil-d-flat`, which absorbs `sec:main-component-flat`. The commit adds 267 lines
+to `pencil-lifting.tex` (1,808 to 2,075) for 389 of the old files (`main-component.tex` 3,710 to
+3,537, `pencil-d.tex` 5,133 to 4,930); the whole subsection replaces 548. The account is of nodes,
+pins and statements.
+
+**The main line** of this half, in its order: the flat lifted picture `(q, 0)` has the heights of
+the planar framework with `d − 2` zero heights appended, so its rank, the flat rank, is
+`D(|V(G)| − 1) + 3 − dim L(q)`; it is at most `D(|V(G)| − 1) − def_2(G)`, with equality exactly
+when `dim L(q) = 3 + def_2(G)`; the motions of a lifted picture, written in `⋀²K^{d+1}`, map to
+the lifting planes, onto at zero heights and with the constant maps of `ker ⋀²φ` as kernel on a
+connected multigraph, which gives the flat rank a second time; if `dim L(q) ≤ 3 + def_d(G)` at an
+admissible picture, the general lifted picture has the deficiency rank. Off it: one credit.
+
+**C18, the three points put to this commit.**
+
+- *The corrective* is made, and I agree with it: a formalization note of three sentences after
+  the proof of `lem:pencil-lifting-planes-motions` says that the formalization states only that
+  `Z(G, C)` and `F(q)` have the same dimension, and that its proof constructs the identification
+  as a linear isomorphism and does not state it. The statement keeps the equality.
+- *The letter* has a clean local fix. The subsection's second paragraph and the lemma's statement
+  identify an affine function with "the vector `h` of `K^3` for which it is the function
+  `(ξ, η) ↦ h · (ξ, η, 1)`", with no letters for the coefficients. So `e` is an edge alone in
+  this subsection, and `(a, c, e)` are untouched where group 1 has them.
+- *The opener* writes `(q_v, 1)`. It has a third sentence, on what the subsection gives the
+  induction (`cor:pencil-d-flat-lifted-rank`) and which graphs the next subsection applies it to.
+
+**Read on the Lean before a statement was written** (in the first dispatch): `Grade/Flat.lean` and
+`MainComponent/FlatRank.lean` whole; in `Grade/GluedEnds.lean`, the bodies of `gradePi`,
+`gradePiSection` and `joinMotionsPlanes`, the body of `joinMotions` (`Grade/Short.lean`), and the
+statements and proofs of `gradePi_comp_mem_liftingPlanes`, `eq_of_gradePi_eq_of_mem_span` and the
+five declarations that were pinned; the statements of `lem:deficiency-antitone` and of
+`lem:pencil-d-embed-config-rank`, at `d' = 2`. No `lake lean` witness was run: each claim is the
+body or the statement of a declaration that builds.
+
+**Where the nodes and the pins went.** Each proof was re-derived against the statement as it now
+stands.
+
+- **`thm:pencil-d-flat-rank`**, "The flat rank", the title of the overview's restated theorem,
+  from `d = 2`, as the formalization has it for every number of heights. It absorbs
+  `thm:pencil-flat-rank`. Both proofs were read: the one at `d = 3` cited this one "at one
+  height", and its Lean is this one's at `m = 1`. The statement is the old one. **Three pins**
+  (C8): the rank; the rank at `d = 3`, for the lifted point at `d = 3`, which is the statement
+  that the overview restates; the bound. The case of equality is stated, and its Lean, which is
+  for the deficiency in every dimension, is the corollary's third pin (a source comment). The
+  proof is the embedding at `d' = 2` (`lem:pencil-d-embed-config-rank`), as before. Its second
+  paragraph, the count through the flat split, is text after that lemma (*Where a proof ends*).
+- **`lem:pencil-flat-split`**, "The flat split", from `d = 2` (`joinMotions` is defined from
+  there). It is stated for the maps `T = *⁻¹ ∘ S` from the bodies to `⋀²K^{d+1}`, with
+  `T(u) − T(v)` a multiple of `b_u ∨ b_v` at every edge, as the formalization has it; the
+  paragraph before it says that these are the motions `S` of the framework of `(q, z)` moved by
+  the complement isomorphism, and writes `*⁻¹Z(G, C)` for their space. The statement: the
+  functions `h_v = (⋀²φ)(T(v))` are a family of lifting planes, at all heights; (1) at `z = 0`
+  every family of `F(q)` is one; (2) on a connected multigraph `h = 0` exactly when `T` is
+  constant with its value in `ker ⋀²φ`. **Three pins** for five: the first statement
+  (`gradePi_comp_mem_liftingPlanes`, which was a helper), (1) and (2). Against them: (1) and (2)
+  are about the linear map `joinMotionsPlanes`, which is `T ↦ h`; (2) has "constant on `V(G)`",
+  which a source comment gives to the note on the ambient sets. The proof is re-derived, with
+  `φ` for the old `π` and `⋀²ι` for the section `τ`; that the affine functions which vanish at two
+  distinct points are the multiples of one is in the proof.
+- **After the lemma**, a paragraph of text: on a connected multigraph the kernel of `⋀²φ` has
+  dimension `D − 3`, so `dim Z(G, C) = D − 3 + dim L(q)` at `(q, 0)`, which is the flat rank again.
+- **`cor:pencil-d-flat-lifted-rank`**, "When the flat lifted picture has the deficiency rank",
+  from `d = 2`, the last node of the subsection (C1). It absorbs `cor:pencil-flat-lifted-rank`.
+  Both proofs were read; the one at `d = 3` was this one with `def_3`. **Three pins** (C8): the
+  last statement; the last statement at `d = 3`, which the proof of `cor:pencil-jj-flat` calls;
+  the first equivalence. The second equivalence is stated and proved in the text, and its Lean
+  is not pinned (a source comment names it).
+- **`cor:pencil-flat-lifted`** is dropped, as the plan has it, and its Lean is unpinned.
+
+**The pins that went** (C8), eight, 1207 to 1199 (1196 to 1189 distinct):
+`joinMotionsPlanes`, `exists_mem_joinMotions_gradePi_eq` and
+`mem_joinMotions_iff_of_gradePi_eq_zero`, each with a caller that is pinned;
+`Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff_grade` at the theorem, which stays a pin of
+the corollary; `Graph.finrank_span_rigidityRows_ofNormals_flat_le` and `…_flat_eq_iff`;
+`Graph.finrank_liftingSpace_eq_three_add_deficiency_iff` and `…_three_iff`;
+`Graph.hasLiftedRank_of_finrank_liftingSpace_eq_three`. One is new,
+`gradePi_comp_mem_liftingPlanes`. Moved, not gone: `Graph.finrank_span_rigidityRows_ofNormals_flat`
+and `Graph.hasLiftedRank_of_finrank_liftingSpace_le`.
+
+**Left with neither a pin nor a caller**, reported and not deleted, found by a search of the code
+with its comments stripped: `Graph.finrank_span_rigidityRows_ofNormals_flat_le`,
+`Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff`,
+`Graph.finrank_liftingSpace_eq_three_add_deficiency_three_iff` and
+`Graph.hasLiftedRank_of_finrank_liftingSpace_eq_three`, all of `MainComponent/FlatRank.lean`. Each
+was pinned and had no caller before. Two more are reached only from these:
+`Graph.finrank_liftingSpace_eq_three_add_deficiency_iff`, whose one caller is the third, and the
+pinned rank at `d = 3`, whose two callers are the first two. Pinning them would put four pins on
+each of the two nodes, and no edge of the graph rests on them.
+
+**`scripts/blueprint-deps.py`, against the parent**: nodes 748 to 745; pins 1207 to 1199; nodes
+with four pins or more 32 to 31; missing edges 10 to 9; reached only through another pinned node
+102 to 98; `\uses` with no Lean basis 159 to 156; pins that nothing reaches 215 to 206. No missing
+or unbacked edge is new (the two reports were compared edge by edge). Gone: the missing edge from
+`cor:pencil-flat-lifted-rank` to the corollary that absorbs it, its four edges reached only
+through another node and its unbacked edge to `thm:pencil-flat-rank`; the unbacked edge of
+`cor:pencil-flat-lifted`; and the unbacked edge from `lem:pencil-d-glued-ends` to
+`lem:pencil-flat-split`, which the new pin backs: that proof calls
+`gradePi_comp_mem_liftingPlanes`.
+
+**Citations.** `thm:pencil-flat-rank` is `thm:pencil-d-flat-rank` at four places (`ex:pencil-theta`;
+in the overview, the title of the restated theorem and two sentences of section 9), and five went
+with their text. `cor:pencil-flat-lifted-rank` is `cor:pencil-d-flat-lifted-rank` at two
+(the `\uses` and the proof of `cor:pencil-jj-flat`). `sec:main-component-flat` is
+`sec:pencil-d-flat` at two (the old opening of `main-component.tex`, the overview's table).
+`sec:pencil-d-flat` is on the new subsection: of its four citations, the one for the flat rank
+stands (the overview's table), the old opening of `pencil-d.tex` cites it for the flat rank and
+`cor:pencil-d-jj-flat` for the graphs with equal deficiencies, and two that meant those graphs
+cite that corollary (the old opener of `sec:pencil-d-coverage`, a row of the overview's table).
+
+**`pencil-theorem.tex`.** Six places, all citations but one: the title of the restated theorem
+"The flat rank"; in section 9, the sentence of "Where the details are" on what is proved only in
+every dimension, which now says that the flat rank of the overview is the case `d = 3` of
+`thm:pencil-d-flat-rank`; two rows of its table (the flat rank, with `sec:pencil-d-flat` in both
+columns; equal deficiencies); and the label in "Other proofs in the later chapters". The words of
+that paragraph stand: the theorem's proof is by the planar framework, and the count through the
+flat split follows the lemma.
+
+**The old files.** `sec:main-component-flat` is gone whole, with its opener. The old subsection of
+`pencil-d.tex` has its heading, with no label, a lead-in that names group 5's subsection, and
+group 5's two rows (`cor:pencil-d-jj-flat`, `rem:pencil-d-flat-class`). The entry "flat
+configuration" of each old chapter's list of terms cites the flat rank and says that `P_q` is the
+planar framework of `q`, for the twelve places that still write it.
+
+**Cut**: the two old openers (the idea of the flat split, which the overview's section 4 proves at
+`d = 3`; the motions over the reals; the summary of the bounds); the statements and the proofs at
+`d = 3`; `cor:pencil-flat-lifted`; the paragraphs "At `d = 3` this is" that closed two proofs; the
+kernel as the span `W'` of `lem:pencil-join-flat`, a node of item 7. **Credits kept at their
+node** (C10), with the claims and the pages of the old text, none read again on its PDF: at the
+flat split, Whiteley's plates in a plane that move normal to it (1984, §5.1, p. 288), his reading
+of the scenes over a picture as such motions (§5.3, pp. 288–289), Crapo and Whiteley's tetrahedron
+(1982, Example 4.4), and that the kernel and the higher dimensions are not in Whiteley's account.
+
+**Lean, docstrings only**, six files (`Grade/Flat.lean`, `Grade/GluedEnds.lean`,
+`MainComponent/Bridge.lean`, `MainComponent/Configuration.lean`, `MainComponent/Flat.lean`,
+`MainComponent/FlatRank.lean`): the four labels that are gone, at sixteen places; the leads of
+the declarations whose pin moved, went or is new; the chapter file that three module docstrings
+name; "regular picture" in two docstrings that said "main picture"; and one false clause of
+`MainComponent/Configuration.lean`, that `ofNormals_toBodyHinge_eq_mapExtensor_pointJoinFramework`
+is a step of the flat rank, which has not called it since MERGE.
+`scripts/check-docstring-labels.py` is at 0. The diff was read whole, and each file is the
+parent's once the comments of both are stripped. The full build is green with no warning, and
+`lake lint` passed.
+
+**The builder's calls, for the PI's read.**
+
+1. *The order of the second half*: the flat rank, then the flat split, then the corollary, so
+   that the subsection ends on its case of the statement (C1). The old chapter had the flat split
+   first; the theorem's proof does not use it.
+2. *The flat split is stated for maps to `⋀²K^{d+1}`*, the motions moved by the complement
+   isomorphism, as the formalization has it, and their space is written `*⁻¹Z(G, C)`. No new
+   letter is introduced: the old `π` is `φ`, the old section `τ` is `⋀²ι`, and `⋀²φ` is the map
+   to the affine functions by an identification that the statement gives.
+3. *The first statement of the flat split is pinned*, where a helper was unpinned, and the linear
+   map of the formalization is not: the three pins are the lemma's three statements, and the
+   edge from `lem:pencil-d-glued-ends` has a Lean basis.
+4. *The pins of the two merged nodes* (C8): the statement in dimension `d`, the statement at
+   `d = 3`, and the bound or the first equivalence. The case of equality of the theorem and the
+   second equivalence of the corollary are stated with their Lean named in a source comment.
+5. *Four declarations are left with neither a pin nor a caller*, the forms at `d = 3` that no
+   proof calls and the Lean of the dropped corollary. For the PI, with the three of *Blockers*.
+6. *The statements are from `d = 2`*, as the formalization has them (group 2's call 2).
+7. *The titles*: "The flat rank", the overview's, with the term defined in the lead-in; "The flat
+   split", as before; "When the flat lifted picture has the deficiency rank".
+8. *The count of the motions through the flat split is a paragraph after the lemma*, and neither
+   a node nor part of the theorem's proof. It is the proof of the overview in dimension `d`.
+9. *The credit at the flat split is one paragraph at `d = 3`*, inside subsection 4, as a credit
+   stays at its node (C10). It says which framework the maps `T` are motions of at `d = 3`.
+10. *The corrective's note, the letter and the opener* (C18), as above.
+11. *The corollary's lead-in is one sentence*, that this is the second of the three cases
+    announced after `def:pencil-d-lifted-rank`.
+12. *Places changed outside the subsection*: six of the overview, one a reworded sentence; the
+    entry "flat configuration" of the two old lists of terms.
+
+**Not checked.** The credits on their PDFs. The web page of the subsection was built and not
+looked at in a browser.
+
+**Seen and not changed.** The docstrings of the six files write `⋀²π`, "configuration", "attains"
+and, in other leads, "main picture"; a section header of `Grade/Flat.lean` says "has the target".
+`notes/Phase45-design.md` names `thm:pencil-flat-rank` twice, in the plan of the overview, which
+is landed; `notes/scripts/labels/rename_pencil_labels.py` names `cor:pencil-flat-lifted` as the
+new name of a rename of Phase 45b. Neither is a live surface.
+
+**For the later groups.** *Group 5*: its two rows are in the old subsection of `pencil-d.tex`,
+which has no label now; `cor:pencil-jj-flat` and `cor:pencil-d-jj-flat` cite
+`cor:pencil-d-flat-lifted-rank`, whose last statement at `d = 3` is the pin that the first calls;
+three places cite `cor:pencil-d-jj-flat` where they cited `sec:pencil-d-flat` for the graphs with
+equal deficiencies, and take the new subsection's label if it is better; the opener of subsection
+4 ends on "which the next subsection shows for the graphs with `def_2(G) = def_d(G)`"; seven
+places of `sec:main-component-jj` write `P_q`. *Group 6*: the list of "Dimension three" has the
+flat rank `6|V(G)| − 3 − dim L(q)` (the second pin of the theorem), the corollary with `def_3`,
+and the flat split as the proof of `rthm:pencil-theorem-flat-rank`, with the kernel of `⋀²φ` the
+span `W'` of `lem:pencil-join-flat` if item 7 has that node by then; the credit paragraph after
+the flat split is at `d = 3`; `ex:pencil-theta` cites `thm:pencil-d-flat-rank`;
+`rem:pencil-why-lifting` cites it too, and was re-read: its sentence on the shortfall is exact.
+*Item 7*: the proof of `lem:pencil-d-glued-ends` sets up `π` and the identification "as for the
+flat split" and derives `h ∈ F(q)` again; it can cite the first statement of
+`lem:pencil-flat-split`, which is its Lean, with `φ` and the maps `T`. *Item 9*: nothing new;
+four places write `P_q`. *Item 10*: the overview's six places; "Other proofs in the later
+chapters" can say that the chapter has both proofs of the flat rank. *Item 37*: the theorem, the
+flat split and the corollary are from `d = 2`, where the flat rank is `rank(q)` and `⋀²φ` is an
+isomorphism; no pointer was added.
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.

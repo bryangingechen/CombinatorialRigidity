@@ -1062,7 +1062,7 @@ are inverse to each other, as an affine function is determined by its
 values at three points not on a line. So $\dim F(q) = \dim L(q)$
 (\cref{lem:pencil-lifting-planes-dim}).
 
-\begin{restatedtheorem}[The flat rank; \Cref{thm:pencil-flat-rank}]
+\begin{restatedtheorem}[The flat rank; \Cref{thm:pencil-d-flat-rank}]
   \label{rthm:pencil-theorem-flat-rank}
   Let $G$ be connected, and let $q$ be an admissible picture of $G$.
   Then the flat picture $(q, 0)$ has rank $6|V(G)| - 3 - \dim L(q)$.
@@ -3857,8 +3857,9 @@ dimension three, and lemmas on nondegenerate realizations.
 Some of what the proof in dimension three uses is proved only there, in
 every dimension: the flat split (\cref{lem:pencil-flat-split}), which
 is the argument of the proof of the flat rank in
-\cref{sec:pencil-theorem-lifting}, and the flat rank in every dimension,
-from which \cref{thm:pencil-flat-rank} is proved; several of the estimates on partitions behind the additive
+\cref{sec:pencil-theorem-lifting}, and the flat rank in every dimension
+(\cref{thm:pencil-d-flat-rank}), of which the flat rank here is the case
+$d = 3$; several of the estimates on partitions behind the additive
 set; and the induction for claim (c). The table gives, for each part
 of this chapter, where its proof is carried out in dimension three and
 in every dimension.
@@ -3892,7 +3893,7 @@ in every dimension.
     & \raggedright \cref{sec:pencil-d-carrier}; one lifted picture
       suffices, \cref{lem:pencil-d-lifted-one-witness} \tabularnewline
   \raggedright The flat rank
-    & \raggedright \cref{sec:main-component-flat}
+    & \raggedright \cref{sec:pencil-d-flat}, at $d = 3$
     & \raggedright \cref{sec:pencil-d-flat}, with the flat split
       \tabularnewline
   \raggedright The dimension of the lifting space
@@ -3906,7 +3907,7 @@ in every dimension.
     (\cref{sec:pencil-theorem-induction})
     & \raggedright \cref{sec:main-component-jj},
       \cref{sec:main-component-cut}
-    & \raggedright \cref{sec:pencil-d-flat}, \cref{sec:pencil-d-cut}
+    & \raggedright \cref{cor:pencil-d-jj-flat}, \cref{sec:pencil-d-cut}
       \tabularnewline
   \raggedright The contraction (sketched)
     & \raggedright \cref{sec:main-component-contract}
@@ -3991,7 +3992,7 @@ eqs.~(6.3)--(6.5)).
 \emph{Other proofs in the later chapters.} Three arguments of this
 chapter are carried out differently there. The proof of the flat rank
 in \cref{sec:pencil-theorem-lifting} is \cref{lem:pencil-flat-split} at
-$d = 3$, and \cref{thm:pencil-flat-rank} is proved another way, by
+$d = 3$, and \cref{thm:pencil-d-flat-rank} is proved another way, by
 reading the rank off a framework in the plane
 (\cref{lem:pencil-lifting-planes-motions}) and adding the rank that a
 zero height contributes (\cref{lem:pencil-d-embed-config-rank}). The

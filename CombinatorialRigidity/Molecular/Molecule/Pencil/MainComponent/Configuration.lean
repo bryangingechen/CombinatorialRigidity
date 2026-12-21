@@ -209,7 +209,7 @@ def pointJoinFramework (G : Graph α β) (ends : β → α × α) (p : α → Fi
     (extensor_mem_exteriorPower _)
 
 /-- **`ofNormals` at the points is the polarity image of the point-join framework** (a step of
-`lem:pencil-config-point-join-rank` and `thm:pencil-flat-rank`): the
+`lem:pencil-config-point-join-rank`): the
 panel-hinge framework whose panel normal at each body is its point `p_v` has, at every label, the
 meet `panelSupportExtensor p_u p_v` of the two polar planes, which the polarity `screwComplementIso`
 takes the join `p_u ∧ p_v` to (`screwComplementIso_mk_extensor`, over every field). -/

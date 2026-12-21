@@ -383,7 +383,8 @@ over an infinite field, if `G` is connected and simple, with at least three memb
 neighbourhood, and `def₂(G) = def₃(G)`, then the general configuration of `G` attains. The theorem
 on the dimension of the lifting space gives a main picture with
 `dim L(q) = 3 + def₂(G) = 3 + def₃(G)` (`Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq`),
-and `Graph.hasLiftedRank_of_finrank_liftingSpace_le` (`cor:pencil-flat-lifted-rank`) applies. -/
+and `Graph.hasLiftedRank_of_finrank_liftingSpace_le` (`cor:pencil-d-flat-lifted-rank`, at `d = 3`)
+applies. -/
 theorem _root_.Graph.hasLiftedRank_of_deficiency_two_eq_three [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.Connected) (hSimple : G.Simple)
     (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard) (hdef : G.deficiency 2 = G.deficiency 3) :

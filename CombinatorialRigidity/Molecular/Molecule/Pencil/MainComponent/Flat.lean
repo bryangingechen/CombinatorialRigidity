@@ -23,7 +23,7 @@ partition bound gives `dim L(q) ≥ 3 + def₂(G)` (`lem:pencil-lifting-space-de
 
 The flat rank reads the rank of a flat configuration `(q, 0)`, with all heights zero, off this
 plane framework: in every dimension in `Grade/Flat.lean` (`thm:pencil-d-flat-rank`), and in
-dimension three, with its corollaries, in `MainComponent/FlatRank.lean` (`thm:pencil-flat-rank`).
+dimension three, with its corollaries, in `MainComponent/FlatRank.lean` (pinned there too).
 The flat split (`lem:pencil-flat-split`, `Grade/GluedEnds.lean`) reads the motions of a flat
 configuration as lifting planes. Families range over all of `α`, unconstrained off `V(G)`: each
 body off `V(G)` adds `3` to `dim F(q)` and to the dimension of the motions of the plane framework,
