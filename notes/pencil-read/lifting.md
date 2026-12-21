@@ -1397,6 +1397,189 @@ against the proofs: the lifting planes with the planar framework and the count o
 (mc 29 to 33), then the flat split, the flat rank and the flat corollary (pd 37 to 39, with mc
 34 to 36).
 
+## Group 4, first commit: the lifting planes, the planar framework and the lower bound (item 6, 2026-12-20)
+
+Group 4 lands in two commits, decided at the start (C16), and cut where the coordinator guessed:
+the split by rows was checked against the proofs, and no proof of this commit's four nodes uses
+a node of the second. This one has the part of "The flat lifted picture" that is about the plane
+(mc 29 to 33). **The second has** the flat lifted picture itself (pd 37 to 39 with mc 34 to 36):
+`lem:pencil-flat-split`, `thm:pencil-d-flat-rank` and `cor:pencil-d-flat-lifted-rank` with their
+twins at `d = 3` merged in, `cor:pencil-flat-lifted` dropped, the label `sec:pencil-d-flat` on the
+subsection, and the four labels that it absorbs or drops.
+
+The subsection is 245 lines and 1,896 words so far, with its opener of the opening commit, and has
+no label until the second commit. It replaces 159 lines of `main-component.tex` (3,859 to 3,710),
+which has nine new lines of lead-in. `pencil-d.tex` is not touched. The account is of nodes, pins
+and statements.
+
+**The main line**, in its order: the lifting planes `F(q)`, the families of affine functions
+`h_v` with `h_u − h_v` zero at `q_u` and at `q_v` for every edge `uv`; `dim F(q) = dim L(q)` over
+an admissible picture; the motions of the planar framework of `q` are the families of `F(q)`, so
+`rank(q) = 3|V(G)| − dim L(q)`; `dim L(q) ≥ 3 + def_2(G)`, by a count on the families that are
+constant on the parts of a partition. Off it: one formalization note, three paragraphs of credits.
+
+**Read on the Lean before a statement was written**: the bodies of `Graph.liftingPlanes` and
+`Graph.liftingPlanesEval`; the statements, and the proofs step by step, of
+`Graph.finrank_liftingPlanes`, `mem_span_panelSupportExtensor_one_iff`,
+`Graph.finrank_infinitesimalMotions_ofNormals_pencilPicturePoint`,
+`Graph.finrank_span_rigidityRows_ofNormals_pencilPicturePoint` and
+`Graph.three_add_deficiency_le_finrank_liftingSpace`; and the statements of the nodes
+`lem:relative-deficiency-rank-bound`, `lem:panel-support-extensor-join` (from `d = 2`) and
+`def:D-deficiency`. For the second commit, read and not yet written against: the flat split in
+`Grade/GluedEnds.lean` (`joinMotions`, `gradePi`, `gradePiSection` and the five pinned
+declarations), `Grade/Flat.lean` and `MainComponent/FlatRank.lean` whole. No `lake lean` witness
+was run: each claim is the body or the statement of a declaration that builds.
+
+**Where the nodes and the pins went.** Each proof was re-derived against the statement as it now
+stands.
+
+- **`def:pencil-lifting-planes`**, "The lifting planes", for a picture of a multigraph: a family
+  `h = (h_v)` of affine functions on `K^2` is a family of lifting planes over `q` if `h_u − h_v`
+  vanishes at `q_u` and at `q_v` for every edge `uv`, and these families form `F(q)`. One pin as
+  before. Against the body of `Graph.liftingPlanes`: its two conditions at a link are the
+  statement's, with `h_v ∈ K^3` and `h_v · (q_w, 1)` for the value at `q_w`. The cheapest
+  witnesses: a family with one function at every body lies in `F(q)`, and the condition at a loop
+  is empty. The paragraph after the definition gives the reason for the name: at `d = 3` the
+  planes `Π_v` of a lifted picture with its height in `L(q)` are the graphs of such a family.
+- **`lem:pencil-lifting-planes-dim`**, "The lifting planes and the lifting space":
+  `dim F(q) = dim L(q)` over an admissible picture. One pin as before, whose statement has
+  `3|V(G)^c|` more on the left (the note on the ambient sets; a source comment says so). The proof
+  is the old one, which is the Lean's: `Φ(h)_w = h_w(q_w)` maps `F(q)` onto `L(q)`, and is
+  injective over an admissible picture.
+- **`fmlnote:pencil-lifting-planes`** (mc 31) is deleted. The note on the ambient sets has its
+  content since group 1: a family of `F(q)` is arbitrary at a body outside `V(G)`, each such body
+  adds three to `dim F(q)`, and no rank changes.
+- **`lem:pencil-lifting-planes-motions`**, "The motions of the planar framework": for the planar
+  framework `C` of an admissible picture `q`, with an affine function `aξ + cη + e` identified
+  with the vector `(a, c, e)` of the screw space `K^3` of the plane, `Z(G, C) = F(q)`, and
+  `rank(q) = 3|V(G)| − dim L(q)`. Two pins as before. Against them: the first states that the two
+  spaces have one dimension, and its proof is the linear equivalence, which is the statement of
+  the text (a source comment says so); the second is the rank. The proof is re-derived: the
+  extensor `C((q_u, 1), (q_v, 1))` is a nonzero vector orthogonal to both normals, and the
+  vectors orthogonal to both are its multiples. `lem:pencil-lifting-planes-dim` is in the `\uses`
+  of the proof, where it was in that of the statement.
+- **`lem:pencil-lifting-space-deficiency`**, "A lower bound on the lifting space", the title of
+  the overview's restated lemma; one pin as before. The statement is the pin's, with the formula
+  for `def_2(G)`. **The proof is the overview's**, a count on `F(q)`: the families that are
+  constant on the parts of a partition `P` form a space of dimension `3|P|`, on which `F(q)` is
+  cut out by `2 d_G(P)` conditions. It uses `lem:pencil-lifting-planes-dim` alone. The Lean
+  applies `lem:relative-deficiency-rank-bound` to the planar framework. A formalization note says
+  so, with the reason (principle D, *A note's reason*): that lemma is proved by the same count on
+  motions, and other proofs use it, among them `lem:pencil-d-lifted-one-witness`. The proof's
+  `\uses` are the Lean's, as before.
+
+**The pins that went** (C8): none; 1207 and 1207. No node of this commit has more than two. No
+declaration is left with neither a pin nor a caller.
+
+**`scripts/blueprint-deps.py`, against the parent**: nodes 748 and 748 (four moved from
+`main-component` to `pencil-lifting`); pins 1207 and 1207; nodes with four pins or more 32 and
+32; missing edges 10 and 10; reached only through another pinned node 102 and 102; `\uses` with
+no Lean basis 159 and 159; pins that nothing reaches 215 and 215. The one line of the full report
+that differs, beside the places of the nodes: the edge of `lem:pencil-lifting-planes-motions` to
+`def:pencil-lifting-space` is in its `\uses` now, where the report had it as implied.
+
+**Citations.** None is re-aimed: the four nodes keep their labels. `sec:pencil-d-flat` stays on
+the old subsection of `pencil-d.tex`, which has its three nodes until the second commit; its four
+citations (two of `pencil-d.tex`, two of the overview's table) are of the flat rank and of the
+case of equal deficiencies.
+
+**`pencil-theorem.tex`.** Nothing. Its section 4 defines `F(q)` and proves the lower bound by the
+same count; its restated lemma has the title that the node now has; its section 9 cites
+`lem:pencil-lifting-planes-motions` "and the paragraph after it" for the two bars that are one
+pin, and that paragraph is kept after the lemma.
+
+**The old files.** `sec:main-component-flat` keeps its label, a lead-in that points here and says
+that the old chapters write `P_q` for the planar framework, its four paragraphs of opener, and
+the three nodes of the second commit.
+
+**Cut**: the paragraph on the two eliminations of the lifting system; "plane framework" and
+`P_q`; the sentence that the planar framework is pin-collinear, which is told before
+`lem:pencil-d-embed-realization` with Jackson and Jordán's page; "the class of frameworks whose
+rank `sec:main-component-jj` uses". **Credits kept at their nodes** (C10), with the claims of the
+old text: at `lem:pencil-lifting-planes-dim`, that the planes of a scene determine its heights
+(Whiteley 1984, §4.1 and the proof of Proposition 4.1, p. 282), that Whiteley 1989 records the
+scenes by their heights (Definition 3.2) and that the heights determine the planes (the proof of
+Theorem 3.1, p. 84), and Sugihara's statement that the two dimensions agree (p. 84); at
+`lem:pencil-lifting-planes-motions`, Whiteley's reduced plate framework, with the bars
+(pp. 277, 282, 283, Propositions 3.3 and 4.1); at `lem:pencil-lifting-space-deficiency`,
+Whiteley's lower bound (p. 273) and Jackson and Jordán's bound by the same deficiency (2006,
+Lemma 4.1).
+
+**Lean, docstrings only**, one file (`MainComponent/Flat.lean`): the three mentions of
+`fmlnote:pencil-lifting-planes`, which are of `fmlnote:pencil-lifting-space` now, and the chapter
+file that the module docstring names. `scripts/check-docstring-labels.py` is at 0. The diff was
+read line by line, and the file is the parent's once the comments of both are stripped (a
+throwaway comparison, not committed). The full build is green with no warning, and `lake lint`
+passed.
+
+**The builder's calls, for the PI's read.**
+
+1. *Two commits* (C16), cut between the plane and the flat lifted picture.
+2. *The lower bound is proved by the count on `F(q)`*, as the overview proves it, and a
+   formalization note says that the Lean applies the lemma on the motions of a framework to the
+   planar framework, with the reason. By *The simpler argument wins* this is a finding for the
+   PI: the Lean could count on `F(q)`, which would be a second proof of the count of
+   `lem:deficiency-rank-bound`.
+3. *`lem:pencil-lifting-planes-motions` states `Z(G, C) = F(q)`*, with the identification of an
+   affine function with a vector of `K^3` in the statement, where its pin states that the two
+   spaces have one dimension.
+4. *`lem:pencil-lifting-planes-dim` states the equality of the dimensions alone*, as its pin
+   does; the isomorphism `Φ` is in the proof.
+5. *The paragraph on Whiteley's reduced plate framework is kept after the lemma*, at eleven
+   sentences, as the overview's section 9 points at it. The outline has the comparisons go to
+   the remark of subsection 7 or out.
+6. *A member of `F(q)` is "a family of lifting planes"*, and the reason for the name is a
+   paragraph after the definition.
+7. *The subsection's second paragraph recalls the screw space of the plane and identifies an
+   affine function with its vector of coefficients*; the planar framework is recalled before its
+   lemma, with the place where subsection 1 names it.
+8. *The titles*: "The lifting planes" and "The lifting planes and the lifting space", as before;
+   "The motions of the planar framework"; "A lower bound on the lifting space", the overview's.
+9. *The opener of the opening commit is not changed*, and cites `thm:pencil-d-flat-rank`, which
+   is in the old file until the second commit.
+
+**Not checked.** No credit was read again on its PDF: each is the old text's, with its page.
+
+**Seen and not changed.** The opener writes `(x_v, y_v, 1)` where the notation has `(q_v, 1)`.
+The docstrings of `MainComponent/Flat.lean` say "plane framework", `P_q`, `S_G` and
+"configuration" (*The debts*, the docstrings). `notes/BlueprintExposition.md` names
+`fmlnote:pencil-lifting-planes` in its account of Phase 40c's close, which is not a live surface.
+`scripts/blueprint-deps.py` runs `lake lean` when a Lean file has changed since its cache was
+written, so it is run when no build runs.
+
+**For the second commit.** The three nodes and the four labels above. `lem:pencil-flat-split`
+has five pins, and its statement is for every number of heights (`joinMotions` is defined from
+`d = 2`). The old proofs have `π` for the projection, which is `φ` here, `τ` for the section and
+`ι` at `d' = 2`; the proof of `thm:pencil-d-flat-rank` uses `lem:pencil-d-embed-config-rank` at
+`d' = 2`, where it reads `rank(q, 0) = rank(q) + (D − 3)(|V(G)| − 1)`. The four paragraphs of
+the old opener go then: the idea of the flat split, which the overview's section 4 proves at
+`d = 3`; the motions over the reals, with Whiteley 1984, §5.3, and Crapo and Whiteley's Example
+4.4, which the overview's section 9 has; the kernel `W'` of `lem:pencil-join-flat`, a node of
+item 7. With the old subsection goes its sentence on `P_q`, which twelve places of the two old
+chapters still write (seven of group 5's text, one of group 6's, four of item 9's): they take
+"the planar framework of `q`", or one sentence in a lead-in that stays. The overview: two rows
+of its table, the title of its restated theorem, "Where the details are" and "Other proofs in
+the later chapters" (`thm:pencil-flat-rank` three times, `sec:main-component-flat` once). The
+docstrings: `MainComponent/FlatRank.lean` (fifteen mentions of the labels that go), one each in
+`Grade/Flat.lean`, `MainComponent/Bridge.lean`, `MainComponent/Configuration.lean` and
+`MainComponent/Flat.lean`, and the chapter file that `Grade/Flat.lean` and `Grade/GluedEnds.lean`
+name for `sec:pencil-d-flat`.
+
+**For the later groups.** *Group 5*: `lem:pencil-lifting-planes-motions` has the planar
+framework as `C`, with `Z(G, C) = F(q)` and `rank(q)`; the head of `sec:main-component-jj` cites
+it "and the paragraph after it" for the reduced plate framework, and that paragraph stands; the
+lead-in of `lem:pencil-lifting-space-deficiency` says that the bound is an equality at a general
+picture and cites `thm:pencil-jj-equality`. *Group 6*: the paragraph on the reduced plate
+framework is a candidate for the remark on scenes, and the overview's pointer moves with it; the
+paragraph after `def:pencil-lifting-planes` names the planes of the faces of a scene.
+*Item 7*: `lem:pencil-d-glued-ends` and `lem:pencil-d-planes-meet` cite
+`def:pencil-lifting-planes` and `lem:pencil-lifting-planes-dim`; an affine function is identified
+with a vector of `K^3` in this subsection's second paragraph. *Item 9*: four places write
+`P_q` (`sec:main-component-statements`, `sec:pencil-d-lift`, `sec:pencil-d-generic`). *Item 10*:
+the overview's proof of the lower bound and the chapter's are one argument now. *Item 37*:
+nothing new; the planar framework is recalled before its lemma with a pointer to the paragraph
+after `def:pencil-d-configuration`, which points at where dimension two is told.
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.

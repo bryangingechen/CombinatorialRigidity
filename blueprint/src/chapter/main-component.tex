@@ -376,6 +376,16 @@ next subsection.
 \subsection{The flat rank}
 \label{sec:main-component-flat}
 
+The lifting planes $F(q)$, the planar framework of a picture $q$ and
+the lower bound $\dim L(q) \ge 3 + \operatorname{def}_2(G)$ are in the
+subsection of \cref{sec:pencil-lifting} on the flat lifted picture
+(\cref{def:pencil-lifting-planes},
+\cref{lem:pencil-lifting-planes-motions},
+\cref{lem:pencil-lifting-space-deficiency}). This chapter and the next
+write $P_q$ for the planar framework of $q$. What is left of this
+subsection, the flat rank in dimension three and its two corollaries,
+is for the same subsection of that chapter.
+
 This subsection computes the rank of a \emph{flat} configuration
 $(q, 0)$, with all heights zero, over an admissible picture $q$. The rank
 is exactly $6|V(G)| - 3 - \dim L(q)$ (\cref{thm:pencil-flat-rank}). With
@@ -442,165 +452,6 @@ $6(|V(G)| - 1) - \operatorname{def}_3(G)$ only if the two deficiencies
 agree. When it has, it is a witness for \cref{lem:pencil-d-lifted-one-witness}
 (\cref{cor:pencil-flat-lifted-rank}). The last corollary is the case
 $\dim L(q) = 3$.
-
-\begin{definition}[The lifting planes]
-  \label{def:pencil-lifting-planes}
-  \lean{Graph.liftingPlanes}
-  \leanok
-  \uses{def:pencil-admissible-picture}
-  Let $q$ be a planar picture of $G$, and identify a vector
-  $h \in K^3$ with the affine function $(x, y) \mapsto h \cdot (x, y, 1)$
-  on $K^2$. The space $F(q)$ of \emph{lifting planes} is the set of
-  families $(h_v)_{v \in V(G)}$ of affine functions with
-  $(h_u - h_v)(q_u) = (h_u - h_v)(q_v) = 0$ for every edge $uv$.
-\end{definition}
-
-The lifting planes are the planes of the scenes of $S_G$
-(\cref{sec:main-component-carrier}). A solution $(z, h)$ of the lifting
-system $M(q)$ (\cref{def:pencil-lifting-system}) has $h \in F(q)$: both
-ends of an edge $uv$ lie in the closed neighbourhoods of $u$ and of $v$,
-so $h_u$ and $h_v$ both take the value $z_u$ at $q_u$ and the value
-$z_v$ at $q_v$. Conversely, a family $h \in F(q)$ is the family of
-planes of exactly one solution, whose height at each body $w$ is
-$h_w(q_w)$, as $w$ lies in its own closed neighbourhood. So $L(q)$ and
-$F(q)$ are the two eliminations of one system: $L(q)$ keeps the heights
-of its solutions, and $F(q)$ their planes. The next lemma says that over
-an admissible picture they have the same dimension. Its map $\Phi$
-takes the planes of a solution to its heights.
-
-Both eliminations are Whiteley's, for general incidence structures. He
-eliminates the heights by a row reduction, which leaves a plate
-framework on the planes (\cite[\S 4.1]{whiteley1984}; see
-\cref{lem:pencil-lifting-planes-motions}). His proof of
-Proposition~4.1 there uses that the planes of a scene determine its
-heights, as every point lies on a face (p.~282).
-In~\cite[\S\S 2--3]{whiteley1989} he records the scenes by their heights
-alone, as the scenes of a derived hypergraph (Definition~3.2), and his
-proof of Theorem~3.1 uses that the heights determine the planes when
-every face has three non-collinear points (p.~84). Here admissibility
-gives these points. Sugihara states that the two
-dimensions agree for correct pictures of
-polyhedra~\cite[p.~84]{sugihara1984}.
-
-\begin{lemma}[The lifting planes and the lifting space]
-  \label{lem:pencil-lifting-planes-dim}
-  \lean{Graph.finrank_liftingPlanes}
-  \leanok
-  \uses{def:pencil-lifting-planes, def:pencil-lifting-space}
-  Let $q$ be admissible. Then $\dim F(q) = \dim L(q)$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  Define $\Phi(h)_w = h_w(q_w)$. Let $v$ be a body. For a neighbour $u$
-  of $v$, $h_u(q_u) = h_v(q_u)$, as $h_u - h_v$ vanishes at $q_u$. So on
-  the closed neighbourhood of $v$, $\Phi(h)$ agrees with the affine
-  function $h_v$, and $\Phi(h) \in L(q)$.
-
-  Conversely, let $z \in L(q)$. For each body $v$, let $h_v$ be an affine
-  function that agrees with $z$ on the closed neighbourhood of $v$. Both
-  ends of an edge $uv$ lie in both closed neighbourhoods, so $h_u - h_v$
-  vanishes at $q_u$ and $q_v$. Hence $(h_v)_v \in F(q)$, and $\Phi$ maps
-  it to $z$.
-
-  If $\Phi(h) = 0$, then $h_v$ vanishes at the picture point of every
-  member of the closed neighbourhood of $v$. Three of these points are
-  not collinear, as $q$ is admissible, so $h_v = 0$. Hence $\Phi$ is an
-  isomorphism.
-\end{proof}
-
-\begin{fmlnote}
-  \label{fmlnote:pencil-lifting-planes}
-  The families of lifting planes range over the whole ambient set of
-  bodies and are unconstrained off $V(G)$, as the infinitesimal motions
-  of every framework are. Each body off $V(G)$ adds three to
-  $\dim F(q)$ and to the dimension of the motions of the plane framework
-  of \cref{lem:pencil-lifting-planes-motions}, and six to that of the
-  motions of a framework in dimension three. These terms cancel in every
-  rank.
-\end{fmlnote}
-
-\begin{lemma}[The lifting planes are the motions of a plane framework]
-  \label{lem:pencil-lifting-planes-motions}
-  \lean{Graph.finrank_infinitesimalMotions_ofNormals_pencilPicturePoint,
-        Graph.finrank_span_rigidityRows_ofNormals_pencilPicturePoint}
-  \leanok
-  \uses{def:pencil-lifting-planes, lem:pencil-lifting-planes-dim,
-        def:panel-hinge-framework, def:rigidity-matrix}
-  Let $q$ be admissible, and let $P_q$ be the panel-hinge framework in
-  the plane on $G$ whose panel normal at each body $v$ is
-  $(x_v, y_v, 1)$ (\cref{def:panel-hinge-framework}, at $d = 2$). Then
-  the infinitesimal motions of $P_q$ form a space isomorphic to $F(q)$,
-  and $\operatorname{rank} R(P_q) = 3|V(G)| - \dim L(q)$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{def:panel-support-extensor, lem:panel-support-extensor-join}
-  The screw space of the plane is $K^3$. The hinge of $P_q$ at an edge
-  $uv$ is the meet of the lines with normals $(x_u, y_u, 1)$ and
-  $(x_v, y_v, 1)$ (\cref{def:panel-support-extensor}). It is a nonzero
-  vector orthogonal to both normals, since $q_u \ne q_v$. So a relative
-  screw is a multiple of the hinge exactly when it is orthogonal to both
-  normals, which is the condition defining $F(q)$. The rank follows by
-  rank--nullity and \cref{lem:pencil-lifting-planes-dim}.
-\end{proof}
-
-The framework $P_q$ is Whiteley's reduced plate framework of
-$S_G$~\cite[\S 4.1]{whiteley1984}, read with pins. Whiteley row-reduces
-the scene equations point by point. Order the faces through each body
-$w$ with its own face first. The reduction then turns the equations at
-$w$ into one bar along the line with normal $(x_w, y_w, 1)$ from the
-plate of $w$ to the plate of each neighbour $u$ (p.~282). So an edge
-$uv$ gets two bars between the plates of $u$ and $v$, along the lines
-with normals $(x_u, y_u, 1)$ and $(x_v, y_v, 1)$. A bar puts the
-relative centre of motion of its two plates on its line (p.~277), so the
-two bars put it at the meet of the two lines, the hinge of $P_q$ at
-$uv$: together they act as one pin there. Another order of the faces
-gives a line-equivalent framework (p.~283), with the same
-motions~\cite[Proposition~3.3]{whiteley1984}. By Whiteley's
-Proposition~4.1, the motions of this framework are the families of
-planes of the scenes over $q$, the centre of each plate being the plane
-of its face. Up to the sign of the plane coefficients these families
-form $F(q)$, and the lemma's isomorphism is this proposition for $S_G$.
-Like every panel-hinge framework in the plane, $P_q$ is pin-collinear in
-the sense of Jackson and Jord\'an~\cite[p.~259]{jacksonJordan2008pin}:
-the pins of each body lie on one line, its panel. This is the class of
-frameworks whose rank \cref{sec:main-component-jj} uses.
-
-\begin{lemma}[The flat lower bound on the lifting space]
-  \label{lem:pencil-lifting-space-deficiency}
-  \lean{Graph.three_add_deficiency_le_finrank_liftingSpace}
-  \leanok
-  \uses{def:pencil-lifting-space, def:D-deficiency}
-  Let $G$ have at least one body and let $q$ be admissible. Then
-  $\dim L(q) \ge 3 + \operatorname{def}_2(G)$, where
-  $\operatorname{def}_2(G) = \max_P\,[3(|P| - 1) - 2d_G(P)]$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-lifting-planes-motions, lem:pencil-lifting-planes-dim,
-        lem:relative-deficiency-rank-bound}
-  By \cref{lem:pencil-lifting-planes-motions} and
-  \cref{lem:pencil-lifting-planes-dim}, it suffices to show that the
-  motions of $P_q$ have dimension at least
-  $3 + \operatorname{def}_2(G)$. Each body of $P_q$ has the screw space
-  $K^3$, and each hinge is nonzero, as adjacent picture points differ.
-  Let $P$ be a partition of $V(G)$. The screw assignments that are
-  constant on each part form a space of dimension $3|P|$. On it the edges
-  inside a part impose no condition, and each crossing edge imposes at
-  most two. So the motions have dimension at least
-  $3|P| - 2d_G(P) = 3 + [3(|P| - 1) - 2d_G(P)]$ for every $P$, and hence at
-  least $3 + \operatorname{def}_2(G)$. This is the relative deficiency
-  bound at $D = 3$ (\cref{lem:relative-deficiency-rank-bound}).
-\end{proof}
-
-The partition into singletons gives Whiteley's lower bound on the
-degree of freedom of a picture~\cite[p.~273]{whiteley1984}. For an
-incidence structure with point set $V$, face set $F$ and incidence set
-$R$, the scenes over a picture form a space of dimension at least
-$|V| + 3|F| - |R|$. For $S_G$ this reads $\dim L(q) \ge 3|V(G)| - 2|E(G)|$.
-Jackson and Jord\'an bound the rank of their bar-and-joint model of a
-body-and-pin framework in the plane by the same deficiency, from a
-partition that attains it~\cite[Lemma~4.1]{jacksonJordan2006pin}.
 
 \begin{theorem}[The flat rank]
   \label{thm:pencil-flat-rank}

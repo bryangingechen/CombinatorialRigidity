@@ -11,9 +11,9 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # The lifting planes and the flat coordinates
 
-The lemmas of `sec:main-component-flat` on the lifting planes, and the joins of two points in flat
-coordinates that the ear, cycle and open-ear steps use (`lem:pencil-join-flat`,
-`sec:main-component-chain`). The lifting planes `F(q)`
+The lemmas of `blueprint/src/chapter/pencil-lifting.tex` on the lifting planes, in its subsection
+on the flat lifted picture, and the joins of two points in flat coordinates that the ear, cycle and
+open-ear steps use (`lem:pencil-join-flat`, `sec:main-component-chain`). The lifting planes `F(q)`
 (`Graph.liftingPlanes`) are the families of affine functions `h_v` on `K²` such that across every
 link `h_u − h_v` vanishes at the picture points of both ends, and evaluating `h_w` at `q_w` maps
 them onto the lifting space `L(q)` (`lem:pencil-lifting-planes-dim`). `F(q)` is also the motion
@@ -27,7 +27,7 @@ dimension three, with its corollaries, in `MainComponent/FlatRank.lean` (`thm:pe
 The flat split (`lem:pencil-flat-split`, `Grade/GluedEnds.lean`) reads the motions of a flat
 configuration as lifting planes. Families range over all of `α`, unconstrained off `V(G)`: each
 body off `V(G)` adds `3` to `dim F(q)` and to the dimension of the motions of the plane framework,
-and these terms cancel in its rank (`fmlnote:pencil-lifting-planes`).
+and these terms cancel in its rank (`fmlnote:pencil-lifting-space`).
 
 The flat coordinates (`flatScrewEquiv`) are a linear isomorphism `S ↦ (σ S, π S)` of the screw
 space of `K⁴` onto `K³ × K³`, which reads the components of `S` in the splitting
@@ -110,7 +110,7 @@ theorem mem_span_crossProduct_iff {a b x : Fin 3 → K} (hab : LinearIndependent
 `h_v` read as the affine function `(x, y) ↦ h_v ⬝ (x, y, 1)` on `K²`, such that across every link
 the difference `h_u − h_v` vanishes at the picture points of both ends. The families are
 unconstrained off `V(G)`, like every motion space, so each body off `V(G)` adds `3` to the dimension
-(`Graph.finrank_liftingPlanes`, `fmlnote:pencil-lifting-planes`). Up to the sign of the plane
+(`Graph.finrank_liftingPlanes`, `fmlnote:pencil-lifting-space`). Up to the sign of the plane
 coefficients `F(q)` is the space of the planes of the scenes of `S_G` over `q`, the motions of the
 plane framework `P_q`, Whiteley's reduced plate framework of `S_G` (Whiteley 1984, §4.1 and
 Proposition 4.1; `lem:pencil-lifting-planes-motions`). -/
@@ -153,7 +153,7 @@ theorem _root_.Graph.liftingPlanesEval_mem_liftingSpace {G : Graph α β} {q : �
     simpa [Graph.liftingPlanesEval, he.right_mem] using this
 
 /-- **`dim F(q) = 3|V(G)ᶜ| + dim L(q)` at an admissible picture** (`lem:pencil-lifting-planes-dim`,
-with the bodies off `V(G)` counted, `fmlnote:pencil-lifting-planes`). `Φ` maps `F(q)` onto `L(q)`:
+with the bodies off `V(G)` counted, `fmlnote:pencil-lifting-space`). `Φ` maps `F(q)` onto `L(q)`:
 for `z ∈ L(q)`, the affine functions that agree with `z` on the closed neighbourhoods form a family
 in `F(q)`, since both ends of a link lie in both closed neighbourhoods. Its kernel is the families
 that vanish on `V(G)`: at a body `v`, `h_v` vanishes at the three non-collinear picture points that

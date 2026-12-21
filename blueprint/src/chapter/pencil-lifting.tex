@@ -1421,6 +1421,238 @@ framework in the plane with the normal $(x_v, y_v, 1)$ at each body
 $v$, whose rank is $3|V(G)| - \dim L(q)$
 (\cref{lem:pencil-lifting-planes-motions}).
 
+In the plane the screw space is $K^3$. So a motion of a framework $C$
+on $G$ in the plane is a map $S$ from the bodies to $K^3$ such that
+$S(u) - S(v)$ is a multiple of $C_e$ at every edge $e$ with ends $u$
+and $v$, and $\operatorname{rank} R(G, C) = 3|V(G)| - \dim Z(G, C)$ for
+the space $Z(G, C)$ of the motions (\cref{sec:pencil-d-realization}).
+An affine function on $K^2$ is a function
+$h(\xi, \eta) = a\xi + c\eta + e$ with $a, c, e \in K$. We identify it
+with its vector of coefficients $(a, c, e) \in K^3$, so that
+$h(q_w) = h \cdot (q_w, 1)$ at a body $w$ of a picture $q$.
+
+Let $q$ be a picture of $G$, let $z$ be a height of $L(q)$, and at
+each body $v$ let $h_v$ be an affine function that agrees with $z$ on
+$N[v]$ (\cref{def:pencil-lifting-space}). Both ends of an edge $uv$
+lie in $N[u]$ and in $N[v]$. So $h_u$ and $h_v$ both have the value
+$z_u$ at $q_u$ and the value $z_v$ at $q_v$. The lifting planes are the
+families of affine functions with this property.
+
+\begin{definition}[The lifting planes]
+  \label{def:pencil-lifting-planes}
+  \lean{Graph.liftingPlanes}
+  \leanok
+  \uses{def:pencil-admissible-picture}
+  Let $q$ be a picture of a multigraph $G$
+  (\cref{def:pencil-admissible-picture}). A family $h = (h_v)$ of
+  affine functions on $K^2$, one at each body $v$ of $G$, is a family
+  of \emph{lifting planes} over $q$ if $h_u - h_v$ vanishes at $q_u$
+  and at $q_v$ for every edge $uv$ of $G$. These families form the
+  linear space $F(q)$.
+\end{definition}
+
+The name is from dimension three. Let $(q, z)$ be a lifted picture in
+dimension three over an admissible picture, with $z \in L(q)$. A
+vector $(\xi, \eta, \zeta, 1)$ lies in the plane $\Pi_v$ through the
+lifted points of $N[v]$ exactly when $\zeta = h_v(\xi, \eta)$, for the
+affine function $h_v$ of the height at $v$
+(\cref{lem:pencil-d-condition-linear}). So the planes $\Pi_v$ are the
+graphs of a family of lifting planes. In the terms of scene analysis
+they are the planes of the faces of a scene over $q$
+(\cref{sec:pencil-theorem-sources}).
+
+\begin{lemma}[The lifting planes and the lifting space]
+  \label{lem:pencil-lifting-planes-dim}
+  % Pin: dim F(q) = dim L(q), with three more for each body of the fixed set outside V(G), where
+  % a family of F(q) is arbitrary and a height of L(q) is zero (fmlnote:pencil-lifting-space).
+  \lean{Graph.finrank_liftingPlanes}
+  \leanok
+  \uses{def:pencil-lifting-planes, def:pencil-lifting-space}
+  Let $q$ be an admissible picture of a multigraph $G$. Then
+  $\dim F(q) = \dim L(q)$ (\cref{def:pencil-lifting-planes},
+  \cref{def:pencil-lifting-space}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $\Phi$ be the linear map that takes a family $h$ of affine
+  functions to the height $\Phi(h)$ with $\Phi(h)_w = h_w(q_w)$ at
+  every body $w$. Let $h \in F(q)$, and let $v$ be a body. For a
+  neighbour $w$ of $v$ we have $h_w(q_w) = h_v(q_w)$, as $h_w - h_v$
+  vanishes at $q_w$. So $\Phi(h)$ agrees with the affine function
+  $h_v$ on $N[v]$, and $\Phi(h) \in L(q)$.
+
+  Conversely, let $z \in L(q)$, and at each body $v$ let $h_v$ be an
+  affine function that agrees with $z$ on $N[v]$. Both ends of an edge
+  $uv$ lie in $N[u]$ and in $N[v]$, so $h_u - h_v$ vanishes at $q_u$
+  and at $q_v$. Hence $h \in F(q)$, and $\Phi(h) = z$, as every body
+  lies in its own closed neighbourhood. So $\Phi$ maps $F(q)$ onto
+  $L(q)$.
+
+  Let $h \in F(q)$ with $\Phi(h) = 0$, and let $v$ be a body. Then
+  $h_v$ vanishes at the point $q_w$ of every $w \in N[v]$. As $q$ is
+  admissible, three of these points do not lie on one line, so
+  $h_v = 0$. Hence $\Phi$ is injective on $F(q)$, and
+  $\dim F(q) = \dim L(q)$.
+\end{proof}
+
+Whiteley describes the scenes over a picture in both ways, by their
+planes and by their heights, for every incidence structure.
+In~\cite[\S 4.1]{whiteley1984} he eliminates the heights, and his proof
+of Proposition~4.1 there uses that the planes of a scene determine its
+heights, as every point lies on a face (p.~282).
+In~\cite[\S\S 2--3]{whiteley1989} he records the scenes by their heights
+alone, as the scenes of a derived hypergraph (Definition~3.2), and his
+proof of Theorem~3.1 uses that the heights determine the planes when
+every face has three points that do not lie on one line (p.~84).
+Admissibility is this condition for the closed neighbourhoods.
+Sugihara states that the two dimensions agree for correct pictures of
+polyhedra~\cite[p.~84]{sugihara1984}.
+
+Recall that the planar framework of a picture $q$ is its lifted
+picture in dimension two, with the normal $(q_v, 1)$ at each body $v$
+(the paragraph after \cref{def:pencil-d-configuration}).
+
+\begin{lemma}[The motions of the planar framework]
+  \label{lem:pencil-lifting-planes-motions}
+  % Pins, in order: that Z(G, C) and F(q) have one dimension, where the proof gives the equality
+  % of the two spaces, and each body of the fixed set outside V(G) adds three to both
+  % (fmlnote:pencil-lifting-space); the rank.
+  \lean{Graph.finrank_infinitesimalMotions_ofNormals_pencilPicturePoint,
+        Graph.finrank_span_rigidityRows_ofNormals_pencilPicturePoint}
+  \leanok
+  \uses{def:pencil-lifting-planes, def:pencil-lifting-space,
+        def:panel-hinge-framework, def:rigidity-matrix}
+  Let $q$ be an admissible picture of a multigraph $G$, and let $C$ be
+  the planar framework of $q$: the panel-hinge framework on $G$ in the
+  plane with the normal $(q_v, 1)$ at each body $v$
+  (\cref{def:panel-hinge-framework}). Identify an affine function
+  $a\xi + c\eta + e$ on $K^2$ with the vector $(a, c, e)$ of $K^3$,
+  the screw space of the plane. Then the motions of $C$ are the
+  families of lifting planes over $q$, that is, $Z(G, C) = F(q)$
+  (\cref{def:pencil-lifting-planes}). So the rank
+  $\operatorname{rank}(q) = \operatorname{rank} R(G, C)$ of the planar
+  framework is
+  \[
+    \operatorname{rank}(q) \;=\; 3|V(G)| - \dim L(q)
+  \]
+  (\cref{def:rigidity-matrix}, \cref{def:pencil-lifting-space}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-lifting-planes-dim, def:panel-support-extensor,
+        lem:panel-support-extensor-join}
+  Let $e$ be an edge with ends $u$ and $v$. As $q$ is admissible,
+  $q_u \neq q_v$, so the normals $(q_u, 1)$ and $(q_v, 1)$ are linearly
+  independent. The hinge of $e$ is the point where the lines of $u$
+  and $v$ meet. Its extensor $C_e = C((q_u, 1), (q_v, 1))$ is a nonzero
+  vector of $K^3$ that is orthogonal to both normals
+  (\cref{def:panel-support-extensor},
+  \cref{lem:panel-support-extensor-join}). The vectors orthogonal to
+  both normals form a subspace of dimension one, so they are the
+  multiples of $C_e$.
+
+  Let $S$ be a map from the bodies to $K^3$. By the last paragraph,
+  $S(u) - S(v)$ is a multiple of $C_e$ exactly when it is orthogonal to
+  $(q_u, 1)$ and to $(q_v, 1)$, that is, when the affine function
+  $S(u) - S(v)$ vanishes at $q_u$ and at $q_v$. So $S$ is a motion of
+  $C$ exactly when it is a family of $F(q)$. Then
+  $\dim Z(G, C) = \dim F(q) = \dim L(q)$
+  (\cref{lem:pencil-lifting-planes-dim}), and
+  $\operatorname{rank} R(G, C) = 3|V(G)| - \dim Z(G, C)
+  = 3|V(G)| - \dim L(q)$.
+\end{proof}
+
+The planar framework of $q$ is Whiteley's reduced plate
+framework~\cite[\S 4.1]{whiteley1984} of the incidence structure whose
+points are the bodies of $G$ and whose faces are its closed
+neighbourhoods, with two bars read as one pin. Whiteley row-reduces
+the equations of scene analysis point by point. When the face of a
+body $w$ is taken first among the faces through $w$, the reduction
+turns the equations at $w$ into one bar from the plate of $w$ to the
+plate of each neighbour of $w$, along the line with normal $(q_w, 1)$
+(p.~282). So there are two bars between the plates of adjacent bodies
+$u$ and $v$, along the lines with normals $(q_u, 1)$ and $(q_v, 1)$.
+The relative centre of motion of two plates joined by a bar lies on
+the line of the bar (p.~277). With the two bars it is the point where
+the two lines meet, which is the hinge of $uv$ in the planar
+framework. Another order of the faces gives a line-equivalent
+framework (p.~283), which has the same
+motions~\cite[Proposition~3.3]{whiteley1984}. By Whiteley's
+Proposition~4.1, the motions of the reduced plate framework are the
+families of the planes of the scenes over $q$, the centre of each
+plate being the plane of its face. Up to the sign of the coefficients
+of the planes, these are the families of $F(q)$, and the first
+statement of \cref{lem:pencil-lifting-planes-motions} is this
+proposition for the closed neighbourhoods of $G$.
+
+The planar deficiency $\operatorname{def}_2(G)$ is the largest value of
+$3(|P| - 1) - 2\, d_G(P)$ over the partitions $P$ of $V(G)$, where
+$d_G(P)$ is the number of the edges of $G$ that join two parts of $P$
+(\cref{sec:pencil-theorem-prelim}). It gives a lower bound on
+$\dim L(q)$ over an admissible picture. At a general picture the bound
+is an equality, which is the subject of the next subsection
+(\cref{thm:pencil-jj-equality}).
+
+\begin{lemma}[A lower bound on the lifting space]
+  \label{lem:pencil-lifting-space-deficiency}
+  \lean{Graph.three_add_deficiency_le_finrank_liftingSpace}
+  \leanok
+  \uses{def:pencil-lifting-space, def:D-deficiency}
+  Let $q$ be an admissible picture of a multigraph $G$ with at least
+  one body. Then
+  \[
+    \dim L(q) \;\ge\; 3 + \operatorname{def}_2(G),
+  \]
+  where $\operatorname{def}_2(G)$ is the largest value of
+  $3(|P| - 1) - 2\, d_G(P)$ over the partitions $P$ of $V(G)$
+  (\cref{def:pencil-lifting-space}, \cref{def:D-deficiency}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-lifting-planes-motions, lem:pencil-lifting-planes-dim,
+        lem:relative-deficiency-rank-bound}
+  Let $P$ be a partition of $V(G)$. The families $h$ of affine
+  functions with $h_u = h_v$ whenever $u$ and $v$ lie in one part of
+  $P$ form a space of dimension $3|P|$. Such a family lies in $F(q)$
+  exactly when $h_u - h_v$ vanishes at $q_u$ and at $q_v$ for each of
+  the $d_G(P)$ edges $uv$ that join two parts of $P$, as at an edge
+  inside a part $h_u = h_v$. These are $2\, d_G(P)$ linear conditions.
+  So
+  \[
+    \dim L(q) \;=\; \dim F(q) \;\ge\; 3|P| - 2\, d_G(P)
+    \;=\; 3 + \bigl(3(|P| - 1) - 2\, d_G(P)\bigr)
+  \]
+  (\cref{lem:pencil-lifting-planes-dim}). The largest value of the
+  last term over the partitions $P$ is $\operatorname{def}_2(G)$.
+\end{proof}
+
+\begin{fmlnote}
+  The proof above counts the families of $F(q)$ that are constant on
+  the parts of a partition. The formalization applies a lemma on the
+  motions of a body-hinge framework instead: if the extensors of a
+  framework $C$ on a multigraph $G$ with at least one body are nonzero,
+  then $\dim Z(G, C)$ is at least the dimension of its screw space plus
+  the deficiency of $G$ in its dimension
+  (\cref{lem:relative-deficiency-rank-bound}). It applies this lemma to
+  the planar framework of $q$, whose extensors are nonzero and whose
+  motions are the families of $F(q)$
+  (\cref{lem:pencil-lifting-planes-motions}). The lemma is proved by
+  the same count, on the motions that are constant on the parts of a
+  partition. The formalization uses it here because other proofs use
+  it too: it is the bound on the rank of a lifted picture in the proof
+  of \cref{lem:pencil-d-lifted-one-witness}.
+\end{fmlnote}
+
+For a simple graph $G$, the partition into singletons gives the bound
+$\dim L(q) \ge 3|V(G)| - 2|E(G)|$. It is Whiteley's lower bound on the
+scenes over a picture~\cite[p.~273]{whiteley1984}: for an incidence
+structure with point set $V$, face set $F$ and incidence set $R$, the
+scenes over a picture form a space of dimension at least
+$|V| + 3|F| - |R|$. Jackson and Jord\'an bound the rank of their
+bar-and-joint model of a body-and-pin framework in the plane by the
+same deficiency, from a partition that attains
+it~\cite[Lemma~4.1]{jacksonJordan2006pin}.
+
 \subsection{The dimension of the lifting space}
 
 Over an infinite field, a general picture $q$ of a simple graph $G$
