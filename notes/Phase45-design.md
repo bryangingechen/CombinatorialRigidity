@@ -143,6 +143,13 @@ changes the structure. Existing text may be cut and rewritten freely (the PI, §
   coordinator's, not the PI's): S18 and S19 are put at the first stop, as §9.3 has them, and are
   not approved yet.
 
+- **The push released (2026-12-21, 45d at item 6's group 6).** The PI: "I'm considering pushing
+  now, is there anything we should fit in quickly before I do so?" The coordinator answered that
+  every gate was green at HEAD, and that the push had been held until RESTRUCTURE's close: the
+  published blueprint would show `pencil-d.tex` and `pencil-theorem.tex` beside the rebuilt
+  chapters, and `pencil-lifting.tex` without its last two subsections. The PI: "OK, let's do that
+  docs commit and then push."
+
 What follows from them, as the coordinator reads them: no main result's statement changes, and no
 Lean proof changes on this phase's own initiative. A simplification found while writing is recorded
 in §6 and reported to the PI at the next stop; it is acted on only at the PI's word.

@@ -117,8 +117,8 @@ the PI: pins that move with their nodes; the near-empty Lean files folded (item 
 the theorem renamed with "mutually incident"; items 14 and 16; the fifth round's deletion; and
 item 17. No main result's statement changes.
 
-**Not pushed.** The PI holds the push of master until RESTRUCTURE closes: a push publishes the
-blueprint, and until the close the old chapters stand beside the rebuilt ones.
+**Pushed 2026-12-21, before the close.** The PI released the hold of the open, knowing that the
+published blueprint shows the old chapters beside the rebuilt ones until the close.
 
 ## Architectural choices made up front
 
@@ -397,9 +397,9 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
 
 ## Decisions made during this phase
 
-- **The open (2026-11-18, with the PI; words in design doc §1).** The push is held; the queue row
-  stays attended; S18 and S19 go to the first stop as §6 has them; the two one-declaration Lean
-  files are folded in this sub-phase.
+- **The open (2026-11-18, with the PI; words in design doc §1).** The push is held (released
+  2026-12-21, design doc §1); the queue row stays attended; S18 and S19 go to the first stop as §6
+  has them; the two one-declaration Lean files are folded in this sub-phase.
 - **Item 1, the reduction chapter.** `sec:pencil-reduction` absorbs `sec:pencil-d-reduction`;
   `lem:pencil-cut-nondegeneracy` is a case of `lem:pencil-d-cut-reposition`, both proofs read;
   `lem:pencil-contraction-deficiency` sits after `lem:rigidContract-isMinimalKDof`.

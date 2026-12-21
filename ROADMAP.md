@@ -1459,7 +1459,8 @@ with neither a caller nor a node is deleted: 48 declarations, 2,492 lines net. T
 moved only as far as its checks required. **45d, RESTRUCTURE, opened 2026-11-18** with the PI
 (design doc §9.3): five chapters in the order of the new chapter's sections, one per commit, the
 old three shrinking to nothing; two stops, after the first rebuilt chapter and at the close; the
-push of master held until the close. The first chapter, the reduction, is written
+push of master held until the close, then released by the PI on 2026-12-21, with the old chapters
+still beside the rebuilt ones. The first chapter, the reduction, is written
 (`pencil-reduction.tex`). Item 14, which the PI added on 2026-11-24, is landed: two new results on
 how large the pencil realizations are among the molecular frameworks, with no main result's
 statement changed. Item 15, the thirteen one-sentence formalization notes of `pencil-d.tex`
