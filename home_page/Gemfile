@@ -3,6 +3,13 @@ source "https://rubygems.org"
 gem "jekyll", "~> 4.3"
 gem "minima", "~> 2.5"
 
+# Ruby 3.4 moved bigdecimal out of the default gems, and liquid 4.0.4 (which
+# jekyll 4.x pins) requires it without declaring it; it used to arrive only
+# through google-protobuf, which dropped the dependency in 4.37. Drop this
+# line once a liquid 4.0.x or jekyll release declares it (Shopify/liquid#2163,
+# jekyll/jekyll#10081).
+gem "bigdecimal"
+
 group :jekyll_plugins do
   gem "jekyll-remote-theme"
   gem "jekyll-seo-tag"
