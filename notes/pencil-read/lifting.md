@@ -1908,6 +1908,16 @@ sentences have the form of the old opening of `pencil-d.tex` ("Dimension two, wh
 `(d−3)`-flat is empty, is described before …"), as the target has no label to cite. (3) Sentence
 1 is in a paragraph that the PI has passed: it adds a sentence and changes no word.
 
+**C21. Item 37 is verified** (`e539b291`), and its three calls are accepted, for the PI's read.
+Re-run by the coordinator on the commit, all green: `blueprint/lint.sh`, `blueprint/verify.sh`,
+`scripts/check-docstring-labels.py` (0), `notes/check-phase-note.py --all`,
+`notes/phasenote.py 45d --next`. The diff was read whole: two sentences, each against the
+paragraph before `lem:pencil-d-embed-realization`, which says what each says; no other word of
+the two chapters is changed, and no sentence of the PI's in the work log. The hypothesis
+`hm : 1 ≤ m` of `Graph.graded_pencil_realization_theorem` is as the writer read it. The question
+at the theorem, whether it holds at `d = 2`, is the PI's; the coordinator has not looked for
+the answer.
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.
