@@ -36,8 +36,8 @@ pictures" (six, with the remark `rem:pencil-why-lifting` and the note on the amb
 the other pencil chapters cite), of "The general lifted picture" (eight), of "Linear maps of the
 lifted points" (eight, with dimension two told once) and of "The flat lifted picture" (seven),
 and the two lemmas that open "Dimension three". Fourteen nodes of the old chapters are merged or
-dropped. The plan, the decisions C1 to C18 and the account of each commit, with its calls, are
-`notes/pencil-read/lifting.md`. Group 3 and group 4's first commit are verified (C14, C17). Item
+dropped. The plan, the decisions C1 to C20 and the account of each commit, with its calls, are
+`notes/pencil-read/lifting.md`. Groups 3 and 4 are verified (C14, C17, C19). Item
 38 is landed too (2026-12-20; *Item 38* there). The next commit is item 37, then group 5.
 
 **What the stop has changed in the pattern**, for every chapter's builder, beside the exemplar
@@ -236,7 +236,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
 - [ ] **6. Lifting pictures** (`pencil-lifting.tex`, `sec:pencil-lifting`; section 4 and section
   8's embedding), in several commits (*Architectural choices*). **The opening landed
   2026-12-19**. Plan and account: `notes/pencil-read/lifting.md` (the outline, the nodes with
-  their fates, four changed, the notation, the decisions C1 to C18). **Six groups**:
+  their fates, four changed, the notation, the decisions C1 to C20). **Six groups**:
   (1) to (4) **landed 2026-12-19 and 20**: "Lifted pictures", with the note on the ambient sets
   and two nodes of "Dimension three" (read by the PI 2026-12-20), "The general lifted picture",
   "Linear maps of the lifted points" and "The flat lifted picture"; (5) "The dimension of
@@ -369,7 +369,7 @@ group 5**: in `pencil-lifting.tex`, the subsection "The dimension of the lifting
 `sec:main-component-jj`), with `lem:pencil-jj-chart`, `thm:pencil-jj-equality`,
 `cor:pencil-d-jj-flat`, which absorbs `cor:pencil-jj-flat`, and `rem:pencil-d-flat-class`. Its
 builder reads `notes/pencil-read/lifting.md`: subsection 5, *The notation*, *The debts*, the
-accounts of the landed commits with their lines for the later groups, and C1 to C18. Then group
+accounts of the landed commits with their lines for the later groups, and C1 to C20. Then group
 6, and the chapter's two reads (item 11). There is no stop at item 6. Open with the PI, to read:
 item 38's text, with its four calls; groups 2 and 3, with twelve calls each, and group 4, with
 nine and twelve; item 20's 105 places (`notes/pencil-read/item20-objects.md`). The audit of

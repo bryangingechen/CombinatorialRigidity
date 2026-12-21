@@ -1826,6 +1826,37 @@ chapters" can say that the chapter has both proofs of the flat rank. *Item 37*: 
 flat split and the corollary are from `d = 2`, where the flat rank is `rank(q)` and `⋀²φ` is an
 isomorphism; no pointer was added.
 
+## After group 4's second commit: the coordinator's check (2026-12-20)
+
+**C19. Group 4's second commit is verified** (`255585e7`), and with it group 4. Re-run by the
+coordinator on the commit, all green: `blueprint/lint.sh`, `blueprint/verify.sh`,
+`scripts/check-docstring-labels.py` (0), `notes/check-phase-note.py --all`,
+`notes/phasenote.py 45d --next`, `lake build`, with no warning, `lake lint`, and
+`scripts/blueprint-deps.py --summary`, whose totals are the builder's (745 nodes, 1199 pins, 31
+nodes with four pins or more, 9 missing edges, 98, 156, 206). The Lean diff of the six files,
+read whole, has no line outside a docstring. **Read by the coordinator**: the second half of
+the subsection whole, with the reworded opener and the note that C18 asked for; each statement
+against the signature of each of its nine pins, and the two equivalences that are stated with
+their Lean unpinned; the proofs of the theorem, of the flat split and of the corollary, and the
+count after the flat split, step by step; the credit at the flat split against the old text of
+`pencil-d.tex`, whose claims and page it has; the overview's six places; the lines added to the
+old files. **Checked per name at HEAD**: that no `.tex` or `.lean` file names one of the five
+labels that group 4 absorbed or dropped; that the four declarations reported as left with
+neither a pin nor a caller have neither; that
+`ofNormals_toBodyHinge_eq_mapExtensor_pointJoinFramework` has one caller, the proof of the lemma
+on the rank of the joins of the points. Nothing was corrected. **Not checked**: the credits on
+their PDFs.
+
+**C20. The builder's twelve calls are accepted, for the PI's read**, with two remarks. On calls
+4 and 5: `Graph.finrank_liftingSpace_eq_three_add_deficiency_iff` is the Lean of a clause that
+the corollary states, its second equivalence, and has no pin; its one caller is one of the four
+declarations left with neither a pin nor a caller. If those four are deleted (design doc §9.1,
+the decision on Lean with neither a caller nor a node), it takes a fourth pin at the corollary
+or goes with them. For the PI, with the list of the work log's *Blockers*. On call 9: the
+credit's paragraph has Whiteley's letters `(u, v, w)` for the coordinates of a plate and
+`(x, y, 1)` for a point, where the chapter has `u`, `v` for bodies; it is the old text's, for
+item 11's readers.
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.

@@ -492,6 +492,15 @@ and the review before landing changed five of its calls. About a third of a 5-ho
 the outline, and as much for group 1. It declined a third group on its own estimate of its
 context.
 
+**RESTRUCTURE (Phase 45d) row, 2026-12-20.** Item 6's group 4 (`7909932e`, `255585e7`; one
+`phase-builder-mythos`, resumed once for the second commit; every gate green on re-run; 494k
+tokens, 77 calls and 28 min, then 212k more, 48 calls and 24 min). A point no gate sees, caught
+at the first commit by reading each statement against its pin's signature: a restated lemma
+said that two spaces are equal where its pin states that they have one dimension, with the
+difference in a source comment alone. The builder had listed it as a call. The corrective, a
+formalization note, rode the second commit, which needed no other. A prompt for a restating
+slice says that a statement stronger than its pin takes a note the reader sees.
+
 ## Findings
 
 (Distill recurring lessons here — one entry per lesson, rows cite it.
