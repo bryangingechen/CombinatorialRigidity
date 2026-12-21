@@ -22,7 +22,7 @@ of `G`.
 connected, and `0 ≤ def₃(H) ≤ def₂(H) = 0` (`Graph.Connected.deficiency_three_le_deficiency_two`,
 `lem:deficiency-antitone`): both deficiencies of `H` vanish, and the general configuration of `H`
 attains by the case of equal deficiencies (`Graph.hasLiftedRank_of_deficiency_two_eq_three`,
-`cor:pencil-jj-flat`). Contracting `H` does not change the planar deficiency
+`cor:pencil-d-jj-flat`). Contracting `H` does not change the planar deficiency
 (`Graph.rigidContract_deficiency_eq`, `lem:pencil-contraction-deficiency`), so
 `def₂(H) + def₂(G/H) = def₂(G)`, and the step at an additive core applies. The two steps read Katoh
 and Tanigawa's contraction case (KT 2011 §6.2, Lemma 6.3), which contracts any proper rigid subgraph
@@ -72,7 +72,7 @@ Proof. `H` satisfies the standing hypotheses
 (`Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_two_eq_zero`), and `def₃(H) ≤ def₂(H) = 0`
 (`Graph.Connected.deficiency_three_le_deficiency_two`), with `Graph.deficiency_nonneg`, forces
 `def₃(H) = 0`, so the general configuration of `H` attains
-(`Graph.hasLiftedRank_of_deficiency_two_eq_three`, `cor:pencil-jj-flat`). Contracting `H` does not
+(`Graph.hasLiftedRank_of_deficiency_two_eq_three`, `cor:pencil-d-jj-flat`). Contracting `H` does not
 change the planar deficiency (`Graph.rigidContract_deficiency_eq`), so
 `def₂(H) + def₂(G/H) = def₂(G)`, and `Graph.HasLiftedRank.of_additiveContract` applies. -/
 theorem _root_.Graph.HasLiftedRank.of_rigidContract [Infinite K] [Finite α] [Finite β]

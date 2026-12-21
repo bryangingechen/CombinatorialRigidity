@@ -1918,6 +1918,198 @@ the two chapters is changed, and no sentence of the PI's in the work log. The hy
 at the theorem, whether it holds at `d = 2`, is the PI's; the coordinator has not looked for
 the answer.
 
+## Group 5: "The dimension of the lifting space" (item 6, 2026-12-20)
+
+One commit. The subsection is 351 lines and 2,551 words, with its opener of the opening commit,
+under the label `sec:main-component-jj`. It adds 336 lines to `pencil-lifting.tex` (2,075 to 2,411),
+and the old files have 284 fewer (`main-component.tex` 3,537 to 3,311, `pencil-d.tex` 4,930 to
+4,872). The account is of nodes, pins and statements.
+
+**The main line**, in its order: the bound `dim L(q) ≤ 3 + def_2(G)` is the bound
+`rank(q) ≥ 3(|V(G)| − 1) − def_2(G)` on the planar framework; KT Theorem 5.6 at `d = 2` gives a
+panel-hinge framework in the plane of that rank, and the planar framework of a general picture has
+at least that rank; so a general picture of a simple graph with a body, whose bodies all have
+degree at least two, is regular with `dim L(q) = 3 + def_2(G)`; over the reals this is Jackson and
+Jordán's theorem; the flat lifted picture over a regular picture of a connected such graph has
+rank `D(|V(G)| − 1) − def_2(G)`, less than the deficiency rank by `def_2(G) − def_d(G)`; where the
+two deficiencies are equal the general lifted picture has the deficiency rank; the equality of
+the two does not depend on `d`. Off it: one formalization note, three paragraphs of credits.
+
+**Read on the Lean before a statement was written**: `MainComponent/Bridge.lean` whole, statements
+and proofs; `Graph.hasLiftedRankGrade_of_deficiency_two_eq` with its proof
+(`Grade/ContractAdditive.lean`); the body of `Graph.IsMinLiftingPicture`; the signatures of
+`Graph.finrank_span_rigidityRows_ofNormals_pencilPicturePoint`,
+`Graph.three_add_deficiency_le_finrank_liftingSpace`,
+`Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le` and
+`Graph.exists_mvPolynomial_isMinLiftingPicture`;
+`PanelHingeFramework.exists_generalPosition_polynomial` with the polynomial of its proof; and the
+statements of the nodes `thm:theorem-55-6-rows`,
+`lem:rank-polynomial-of-le-finrank`, `def:panel-general-position`,
+`lem:general-position-support-nonzero`, `lem:span-rigidityRows-eq-of-motions-eq`,
+`lem:deficiency-antitone`, `rem:fresh-edge-supply`, `lem:embed-edges-simple-deficiency`,
+`lem:panel-hinge-dual-molecular` with its note, `cor:pencil-d-contract-rigid` and
+`thm:pencil-d-coverage`. The pins were as the coordinator's scope-pin has them. No `lake lean`
+witness was run: each claim is the body or the statement of a declaration that builds.
+
+**Where the nodes and the pins went.** Each proof was re-derived against the statement as it now
+stands.
+
+- **`lem:pencil-jj-chart`**, "The planar framework at a general picture", without "in the chart":
+  for `K` infinite and `G` simple with `|V(G)| ≥ 2`, a nonzero polynomial `f` in the picture with
+  `rank(q) ≥ 3(|V(G)| − 1) − def_2(G)` wherever `f(q) ≠ 0`, the planar framework recalled in the
+  statement. Against the pin: it has no hypothesis on degrees and none of admissibility, as the
+  statement has none, and one more, the supply of spare labels. The proof is the Lean's, step by
+  step: normals `n^0` from KT Theorem 5.6; the rank polynomial `s_1`; the polynomial `s_2` whose
+  non-roots are in general position, which is the product of the determinants of the first two
+  coordinates of two normals and is nonzero at the normals `(1, t_v, t_v^2)`; the product `s_3` of
+  the last coordinates; a common non-root `n^1`; the picture `q'` with `(q'_v, 1) = c_v^{-1} n^1_v`;
+  the rank lemma a second time, at `q'`. `lem:pencil-jj-rescale` is three sentences of it, with
+  the display `C((q'_u, 1), (q'_v, 1)) = c_u^{-1} c_v^{-1} C(n^1_u, n^1_v)`. **Three pins** for
+  one: the lemma, and the two declarations of that step that `lem:panel-hinge-dual-molecular` pins
+  too (the extensor, the motions). Without them here, `scripts/blueprint-deps.py` reports a
+  missing edge from this lemma to that one (9 to 10), so they stay, by the second clause of C8.
+  The statement's
+  `\uses` are the nodes that the pin's type reaches, so the edge to
+  `lem:pencil-lifting-planes-motions`, which had no Lean basis, is gone.
+- **A formalization note after the lemma** (C18): the formalization has one more hypothesis, a
+  spare edge label, and the theorem has none, with the note on the ambient sets cited for both;
+  the formal proof of the theorem relabels the edges; the relabelled graph has the bodies and
+  the pairs of adjacent bodies of `G`, so it is simple with the planar deficiency of `G`
+  (`lem:embed-edges-simple-deficiency`) and has its closed neighbourhoods, admissible pictures,
+  lifting spaces and regular pictures. The last sentence is what `lem:pencil-jj-embed-edges`
+  stated. That lemma, its note of pins and `fmlnote:pencil-jj-embed-edges` are gone.
+- **`thm:pencil-jj-equality`**, "The dimension of the lifting space", the overview's title: a
+  nonzero polynomial `f` whose non-roots are regular with `dim L(q) = 3 + def_2(G)`; so `G` has a
+  regular picture, and every regular picture has that dimension. Three pins as before, the
+  three statements. Against them: `|N[v]| ≥ 3` at every body is "degree at least two" for a
+  simple graph, as the lead-in says. The proof's `\uses` keep `lem:embed-edges-simple-deficiency`,
+  which the Lean reaches and the text does not use (a source comment names the note).
+- **`cor:pencil-d-jj-flat`**, "Equal deficiencies", from `d = 2`, as its pin is for every number
+  of heights. It absorbs `cor:pencil-jj-flat`. Both proofs were read: they are one proof, with
+  `def_3` for `def_d`. **Two pins**, the corollary and its form at `d = 3`, which the steps of the
+  induction at `d = 3` call. The paragraph after it says what it is at `d = 2`, where the
+  hypothesis holds: the bound of the lemma is an equality.
+- **`rem:pencil-d-flat-class`**, restated with the same count; it ends on the corollary in
+  dimension `d` from its case in a lower dimension `d' ≥ 2` (the old text: from `d' = 3`).
+- **`rem:pencil-jj-count`** is not moved: it stays in `main-component.tex`, for item 10.
+
+**The pins that went** (C8), four, 1199 to 1195 (1189 to 1185 distinct):
+`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_smul`, `Graph.liftingSpace_embedEdges`,
+`Graph.isAdmissiblePicture_embedEdges_iff` and `Graph.isMinLiftingPicture_embedEdges_iff`, each
+with a caller in `Bridge.lean`. Moved, not gone: the two rescaling pins and
+`Graph.hasLiftedRank_of_deficiency_two_eq_three`. **No declaration is left with neither a pin nor
+a caller**, by a search of the code with its comments stripped (a throwaway script, not
+committed), which also looked at the unpinned helpers `Graph.closedNbhd_embedEdges`,
+`Graph.finrank_liftingSpace_embedEdges` and `panelSupportExtensor_smul_right`.
+
+**`scripts/blueprint-deps.py`, against the parent**: nodes 745 to 742; pins 1199 to 1195; nodes
+with four pins or more 31 and 31; missing edges 9 and 9; reached only through another pinned node
+98 and 98; `\uses` with no Lean basis 156 to 155; pins that nothing reaches 206 and 206. The two
+reports were compared edge by edge: no missing or unbacked edge is new, and one unbacked edge is
+gone (above).
+
+**Citations.** `cor:pencil-jj-flat` is `cor:pencil-d-jj-flat` at eleven places (nine of
+`main-component.tex`, two of the overview), and three went with their text.
+`lem:pencil-jj-rescale` was cited outside its subsection at two places, as the scope-pin says:
+the note of `lem:panel-hinge-dual-molecular` (`molecule-modelling.tex`) says of its last two
+pins that the proof of `lem:pencil-jj-chart` uses them too, and the overview's sentence on
+dividing a normal by its last coordinate has lost the citation, with its reason after it.
+`sec:main-component-jj` has its six citations as before (`intro.tex`, `panel-layer.tex`, the two
+old openings, two rows of the overview's table) and a module docstring, and each still reads
+right.
+
+**`pencil-theorem.tex`.** Three places, all citations (above). The table's rows on the dimension
+of the lifting space and on equal deficiencies stand: their labels are this subsection's and the
+corollary's.
+
+**The old files.** `main-component.tex`: the old heading, with no label, a lead-in that points
+here and says what is left for the last subsection and for the overview, `rem:pencil-jj-count`
+(its "as above" is a citation of `sec:main-component-jj`) and item 14's three nodes. `pencil-d.tex`:
+the old subsection "The flat rank in every dimension" is gone whole.
+
+**Cut**: the old opener; `lem:pencil-jj-rescale` and `lem:pencil-jj-embed-edges` as nodes, with
+the two notes; the statement and the proof at `d = 3`; "in the chart", "plane framework" and
+`P_q`; the three Lean names in `\texttt`; the parenthesis of the old proof on the relabelling.
+**Credits kept at their node** (C10), three paragraphs after the theorem's proof, 47 lines for
+the 58 of the old head: Jackson and Jordán's theorem, with the report's Theorem 7.1, its
+rod-and-pin frameworks and the published version's Lemma 4.1 and Theorem 5.1; that their frameworks
+are Katoh and Tanigawa's at `d = 2`; why the argument is over the reals; Whiteley's remark on
+the correspondence; Whiteley's independent case and his Theorem 5.4, with the report's Theorem
+7.4. **Read on the PDFs for them** (2026-12-20, the text layer): the report, pp. 7 (the
+deficiency), 9, 12, 21 and 22, with its reference [19]; the published version, pp. 259, 266, 267
+and 277; Katoh and Tanigawa, pp. 648, 649 and 670 (Theorem 5.6); Whiteley 1984, p. 287;
+Whiteley 1989, Theorem 3.1 (p. 83), p. 84 and Theorem 5.4 (p. 92). No credit of this subsection
+is carried without reading. Two wordings follow the pages and not the old text: the theorem of
+the report is stated as a rank, with the dimension of the motions from its proof, and the
+dimension in the independent case as `v + 3f − i`.
+
+**Lean, docstrings only**, four files (`MainComponent/Bridge.lean`, `MainComponent/Contract.lean`,
+`Deficiency/MinimalKDof.lean`, `Pencil/Motive.lean`): the four labels that are gone, at
+twenty-three places of the first three; the leads of the declarations whose pin moved or went;
+the chapter file in the module docstring of `Bridge.lean`; "regular picture" in the docstrings of that file; "whose proof names
+it" in four leads, which no proof does now. `scripts/check-docstring-labels.py` is at 0. Each file
+is the parent's once the comments of both are stripped, and no line is over 100 characters (a
+throwaway script, not committed). The full build rebuilt the four modules and no importer, with
+no warning; `lake lint` passed.
+
+**The builder's calls, for the PI's read.**
+
+1. *`lem:pencil-jj-chart` has three pins*, the lemma and two steps of its proof, so that the
+   graph keeps its edge to `lem:panel-hinge-dual-molecular` (C8). The statement states one of
+   the three.
+2. *The lemma is stated without the spare label*, and a formalization note after its proof says
+   so, cites the note on the ambient sets, and has in one sentence what the dropped lemma on
+   relabelling stated (C18).
+3. *The corollary is from `d = 2`* (group 2's call 2), with a sentence on that case.
+4. *The credit is three paragraphs at the theorem*, four fifths of the old head. The outline has
+   a credit in one sentence; what is kept beyond that is what the overview's section 9 does not
+   tell.
+5. *Two credits are reworded from the pages* (above).
+6. *The proof of the lemma gives the polynomial of general position*, where the old proof cited
+   the definition.
+7. *The letters*: `C^n` for the panel-hinge framework with normals `n`; `n^0`, `n^1`; `s_1`, `s_2`,
+   `s_3` and `s` for the polynomials in the normals, `f` in the picture; `c_v`, `t_v`, `N`.
+8. *The titles*: "The planar framework at a general picture", with KT Theorem 5.6 in the lead-in
+   and the proof and not in the title; "The dimension of the lifting space", the overview's;
+   "Equal deficiencies", the overview's paragraph.
+9. *The shortfall `def_2(G) − def_d(G)` is a paragraph of text* before the corollary, with the
+   rank of the flat lifted picture over a regular picture.
+10. *The remark ends on a lower dimension `d' ≥ 2`*, and the paragraph after the corollary names
+    the two places where the induction uses it.
+11. *The opener of the opening commit is not changed*, but for its label.
+12. *Places changed outside the subsection*: three citations of the overview; one sentence of a
+    note of `molecule-modelling.tex`, a chapter outside Phase 45; one phrase of
+    `rem:pencil-jj-count`.
+
+**Not checked.** Whether the minor of `lem:rank-polynomial-of-le-finrank` is homogeneous in each
+normal: if it is, the lemma needs neither general position nor the second use of that lemma, in
+the text and in the Lean. The web page of the subsection was built and not looked at in a
+browser. The PDFs were read by their text layer, not as page images.
+
+**Seen and not changed.** `lem:panel-hinge-dual-molecular` has seven pins, and the two that it
+shares with this lemma are declared in `Bridge.lean` and called there alone (`notes/FRICTION.md`
+has an open `[blueprint]` entry). The docstrings of `Bridge.lean` say "plane framework", "chart" and "attains"; the docstring of the corollary's first
+pin (`Grade/ContractAdditive.lean`) says "main picture". `notes/Phase45-design.md` names
+`cor:pencil-jj-flat`, in the plan of the overview, and `notes/BlueprintExposition.md` the two
+labels on relabelling, in its account of Phase 40c's close; neither is a live surface. The
+outline above says that `molecule-modelling.tex` cites `lem:pencil-jj-rescale` once and does not
+name the overview's citation.
+
+**For the later groups.** *Group 6*: item 14's three nodes and `rem:pencil-jj-count` are under the
+old heading of `main-component.tex`, which has no label; `lem:pencil-lifting-space-dim-le` says
+"homogeneous picture points" and "planar picture", and `cor:pencil-deficiency-count` takes the
+polynomial of the theorem over `ℚ`; the list of "Dimension three" has the corollary with
+`def_2(G) = def_3(G)`, its second pin, while the lemma and the theorem are about the plane and
+have no form at `d = 3`; the opening's sentence on the fourth and fifth subsections was re-read
+and stands. *Item 7*: the corollary is from `d = 2`; `cor:pencil-d-contract-rigid` and
+`thm:pencil-d-coverage` are named after it as its users, in the old words; the two old
+chapters cite the theorem at twenty-five places, three of them in item 14's nodes. *Item 9*:
+nothing new; four places write `P_q`. *Item 10*: `rem:pencil-jj-count` is where it was, its lead-in naming the overview's
+section 9; that section's paragraph on the dimension of the lifting space and the three
+paragraphs of credit here tell much of the same; the overview's restated theorem says
+"admissible" where the theorem says "regular". *Item 37*: at `d = 2` the corollary is Jackson and
+Jordán's rank for the planar framework; no pointer was added.
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.

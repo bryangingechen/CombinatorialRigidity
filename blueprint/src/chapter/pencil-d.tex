@@ -380,64 +380,6 @@ $D = \binom{d+1}{2}$. At $d = 3$ they are those of
     hypotheses and has fewer bodies than $G$.
 \end{itemize}
 
-\subsection{The flat rank in every dimension}
-
-The flat split, the flat rank and the corollary on the flat lifted
-picture are in \cref{sec:pencil-d-flat}. What is left of this
-subsection is for the subsection of \cref{sec:pencil-lifting} on the
-dimension of the lifting space.
-
-\begin{corollary}[The general configuration attains when the two deficiencies agree, in every dimension]
-  \label{cor:pencil-d-jj-flat}
-  \lean{Graph.hasLiftedRankGrade_of_deficiency_two_eq}
-  \leanok
-  \uses{def:pencil-d-lifted-rank, def:D-deficiency}
-  Let $K$ be infinite and $d \ge 3$, and let $G$ be connected and simple,
-  with at least three members in every closed neighbourhood. If
-  $\operatorname{def}_2(G) = \operatorname{def}_d(G)$, then the general
-  configuration of $G$ attains in dimension $d$
-  (\cref{def:pencil-d-lifted-rank}).
-\end{corollary}
-\begin{proof}
-  \leanok
-  \uses{thm:pencil-jj-equality, cor:pencil-d-flat-lifted-rank}
-  As $G$ is connected, it has a body. By \cref{thm:pencil-jj-equality},
-  some regular picture $q$ of $G$ has
-  \[
-    \dim L(q) = 3 + \operatorname{def}_2(G) = 3 + \operatorname{def}_d(G).
-  \]
-  So the general configuration of $G$ attains in dimension $d$
-  (\cref{cor:pencil-d-flat-lifted-rank}). At $d = 3$ this is
-  \cref{cor:pencil-jj-flat}. The equality is planar, and the proof uses
-  it as it stands.
-\end{proof}
-
-The hypothesis of \cref{cor:pencil-d-jj-flat} does not depend on the
-dimension, so the corollary also follows from its case $d = 3$.
-
-\begin{remark}[Equal deficiencies in one dimension and in all]
-  \label{rem:pencil-d-flat-class}
-  Let $G$ be connected, and suppose that
-  $\operatorname{def}_2(G) = \operatorname{def}_d(G) = t$ for one
-  $d \ge 3$. Then $\operatorname{def}_{d'}(G) = t$ for every $d' \ge 2$.
-  Indeed, for a partition $P$ of $V(G)$ let
-  $c(P) = d_G(P) - (|P| - 1)$, which is nonnegative as $G$ is connected
-  (as in the proof of \cref{lem:deficiency-stable}). The value of $P$ at
-  a screw dimension $D'$ is then $|P| - 1 - (D' - 1)\,c(P)$. Let $P$
-  attain $\operatorname{def}_d(G)$, and let $D = \binom{d+1}{2} \ge 6$.
-  Then $|P| - 1 = t + (D - 1)\,c(P)$, so the planar value of $P$ is
-  $t + (D - 3)\,c(P)$. It is at most $\operatorname{def}_2(G) = t$, so
-  $c(P) = 0$. Then $|P| - 1 = t$, and $P$ has value $t$ at every $D'$.
-  So $\operatorname{def}_{d'}(G) \ge t$, and
-  $\operatorname{def}_{d'}(G) \le \operatorname{def}_2(G) = t$ for
-  $d' \ge 2$ (\cref{lem:deficiency-antitone}). In particular
-  $\operatorname{def}_3(G) = \operatorname{def}_d(G)$. So under the
-  hypotheses of \cref{cor:pencil-d-jj-flat} the general configuration of
-  $G$ attains in dimension three (\cref{cor:pencil-jj-flat}), and
-  hence in dimension $d$
-  (\cref{lem:pencil-d-lifted-rank-of-le}).
-\end{remark}
-
 \subsection{Cut vertices and bridges in every dimension}
 \label{sec:pencil-d-cut}
 

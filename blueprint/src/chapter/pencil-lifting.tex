@@ -1921,6 +1921,7 @@ statement that were announced after \cref{def:pencil-d-lifted-rank}.
 \end{proof}
 
 \subsection{The dimension of the lifting space}
+\label{sec:main-component-jj}
 
 Over an infinite field, a general picture $q$ of a simple graph $G$
 with at least one body, whose bodies all have degree at least two, has
@@ -1934,6 +1935,341 @@ $\operatorname{def}_2(G) - \operatorname{def}_d(G)$, and the general
 lifted picture has the deficiency rank when the two deficiencies are
 equal, which is one case of the induction
 (\cref{cor:pencil-d-jj-flat}).
+
+The planar framework of an admissible picture $q$ has rank
+$\operatorname{rank}(q) = 3|V(G)| - \dim L(q)$
+(\cref{lem:pencil-lifting-planes-motions}). So the upper bound
+$\dim L(q) \le 3 + \operatorname{def}_2(G)$ is the lower bound
+$\operatorname{rank}(q) \ge 3(|V(G)| - 1) - \operatorname{def}_2(G)$ on
+this rank. The earlier chapters prove Katoh and Tanigawa's theorem, KT
+Theorem~5.6, in every dimension $d \ge 2$ and over every infinite
+field (\cref{thm:theorem-55-6-rows}). At $d = 2$, where $D = 3$, it
+gives a simple graph $G$ with $|V(G)| \ge 2$ a panel-hinge framework
+in the plane of rank $3(|V(G)| - 1) - \operatorname{def}_2(G)$ whose
+normals are in general position, that is, linearly independent at
+every two distinct bodies (\cref{def:panel-general-position}). Its
+normals are vectors of $K^3$ with no further condition, and those of a
+planar framework are the vectors $(q_v, 1)$. The next lemma gives the
+same bound for the planar framework of a general picture. Its proof
+uses that the rank is at least a given value at a general point of the
+space of normals, and that the rank does not change when each normal
+is multiplied by a nonzero scalar, which changes no panel.
+
+\begin{lemma}[The planar framework at a general picture]
+  \label{lem:pencil-jj-chart}
+  % Pins, in order: the lemma, for the panel-hinge framework with the normals (q_v, 1), and with
+  % one more hypothesis, that the set of edge labels has a label to spare (rem:fresh-edge-supply;
+  % the formalization note below); two steps of its proof, in every dimension and over every
+  % field: that multiplying each normal by a nonzero scalar multiplies the extensor of an edge by
+  % the scalars of its two ends, and that it does not change the motions. The last two are pins
+  % of lem:panel-hinge-dual-molecular too, and without them here the graph would lack the edge to
+  % that lemma.
+  % Formalized and not pinned: that the rank does not change
+  % (CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_smul).
+  \lean{Graph.exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPicturePoint,
+        CombinatorialRigidity.Molecular.PanelHingeFramework.supportExtensor_ofNormals_smul,
+        CombinatorialRigidity.Molecular.PanelHingeFramework.infinitesimalMotions_ofNormals_smul}
+  \leanok
+  \uses{def:pencil-admissible-picture, def:panel-hinge-framework,
+        def:rigidity-matrix, def:D-deficiency}
+  Let $K$ be infinite, and let $G$ be a simple graph with
+  $|V(G)| \ge 2$. Then there is a nonzero polynomial $f$ in the
+  coordinates of a picture such that every picture $q$ of $G$
+  (\cref{def:pencil-admissible-picture}) with $f(q) \neq 0$ has
+  \[
+    \operatorname{rank}(q) \;\ge\;
+    3(|V(G)| - 1) - \operatorname{def}_2(G)
+  \]
+  (\cref{def:D-deficiency}). Here $\operatorname{rank}(q)$ is the rank
+  of the planar framework of $q$, the panel-hinge framework on $G$ in
+  the plane with the normal $(q_v, 1)$ at each body $v$
+  (\cref{def:panel-hinge-framework}, \cref{def:rigidity-matrix}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:theorem-55-6-rows, lem:rank-polynomial-of-le-finrank,
+        def:panel-general-position, lem:general-position-support-nonzero,
+        def:panel-support-extensor, lem:span-rigidityRows-eq-of-motions-eq}
+  Let $N = 3(|V(G)| - 1) - \operatorname{def}_2(G)$. For normals
+  $n = (n_v)$, one vector $n_v \in K^3$ at each body $v$, let $C^n$ be
+  the panel-hinge framework on $G$ in the plane with normals $n$. Its
+  extensor at an edge $uv$ is $C(n_u, n_v)$, and the planar framework
+  of a picture $q$ is $C^n$ with $n_v = (q_v, 1)$. Normals are in
+  general position if $n_u$ and $n_v$ are linearly independent for
+  every two distinct bodies $u$ and $v$
+  (\cref{def:panel-general-position}). As $G$ is simple, the two ends
+  of an edge are distinct, so every extensor of $C^n$ is then nonzero
+  (\cref{lem:general-position-support-nonzero}).
+
+  \emph{A general point of the normals.} By KT Theorem~5.6 at $d = 2$,
+  there are normals $n^0$ in general position with
+  $\operatorname{rank} R(G, C^{n^0}) = N$
+  (\cref{thm:theorem-55-6-rows}). The extensors of $C^{n^0}$ are
+  nonzero, so there is a polynomial $s_1$ in the coordinates of the
+  normals, with $s_1(n^0) \neq 0$, such that
+  $\operatorname{rank} R(G, C^n) \ge N$ wherever $s_1(n) \neq 0$
+  (\cref{lem:rank-polynomial-of-le-finrank}). For two distinct bodies
+  $u$ and $v$, the determinant of the first two coordinates of $n_u$
+  and of $n_v$ is a polynomial in the coordinates of the normals, and
+  $n_u$ and $n_v$ are linearly independent where it is nonzero. Let
+  $s_2$ be the product of these determinants over the pairs of distinct
+  bodies. It is a nonzero polynomial: at the normals
+  $n_v = (1, t_v, t_v^2)$, for distinct elements $t_v$ of $K$, the
+  factor of $u$ and $v$ is $t_v - t_u$. Let $s_3$ be the product of the
+  last coordinates of the normals. As $K$ is infinite, the nonzero
+  polynomial $s_1 s_2 s_3$ is nonzero at some normals $n^1$
+  (\cref{sec:pencil-theorem-prelim}). Then
+  $\operatorname{rank} R(G, C^{n^1}) \ge N$, the normals $n^1$ are in
+  general position, and the last coordinate $c_v$ of each $n^1_v$ is
+  nonzero.
+
+  \emph{A picture.} Let $q'$ be the picture with
+  $(q'_v, 1) = c_v^{-1} n^1_v$ at each body $v$. The panel-support
+  extensor $C(x, y)$ is bilinear in $x$ and $y$
+  (\cref{def:panel-support-extensor}), so
+  \[
+    C\bigl((q'_u, 1), (q'_v, 1)\bigr) \;=\;
+    c_u^{-1} c_v^{-1}\, C(n^1_u, n^1_v)
+  \]
+  at every edge $uv$. So each extensor of the planar framework of $q'$
+  is a nonzero multiple of the extensor of $C^{n^1}$ at the same edge.
+  It is nonzero, as $n^1$ is in general position. A motion of a
+  framework is a map $S$ with $S(u) - S(v)$ a multiple of the extensor
+  at every edge $uv$, so the two frameworks have the same motions, and
+  hence the same rank (\cref{lem:span-rigidityRows-eq-of-motions-eq}).
+  So $\operatorname{rank}(q') \ge N$.
+
+  \emph{The polynomial.} As the extensors of the planar framework of
+  $q'$ are nonzero, \cref{lem:rank-polynomial-of-le-finrank} applies to
+  it too. There is a polynomial $s$ in the coordinates of the normals,
+  nonzero at the normals $(q'_v, 1)$, such that
+  $\operatorname{rank} R(G, C^n) \ge N$ wherever $s(n) \neq 0$. Let
+  $f(q)$ be the value of $s$ at the normals $(q_v, 1)$, which is a
+  polynomial in the coordinates of the picture $q$. Then
+  $f(q') \neq 0$, so $f$ is nonzero, and
+  $\operatorname{rank}(q) \ge N$ at every picture $q$ with
+  $f(q) \neq 0$.
+\end{proof}
+
+\begin{fmlnote}
+  In the formalization the lemma has one more hypothesis, that the set
+  of edge labels has a label to spare, and
+  \cref{thm:pencil-jj-equality} has none
+  (\cref{fmlnote:pencil-lifting-space}). The formal proof of that
+  theorem applies the lemma to $G$ with its edges relabelled into a
+  larger set of labels (\cref{def:pencil-embed-edges}). The relabelled
+  graph has the bodies and the pairs of adjacent bodies of $G$. So it
+  is simple and has the planar deficiency of $G$
+  (\cref{lem:embed-edges-simple-deficiency}), and it has the closed
+  neighbourhoods of $G$, and with them its admissible pictures, its
+  lifting spaces and its regular pictures.
+\end{fmlnote}
+
+A simple graph has an admissible picture only if each of its bodies
+has degree at least two, that is, $|N[v]| \ge 3$ at every body $v$
+(the paragraph after \cref{def:pencil-admissible-picture}). The theorem
+is for these graphs.
+
+\begin{theorem}[The dimension of the lifting space]
+  \label{thm:pencil-jj-equality}
+  % Pins, in order: the first statement, with |N[v]| >= 3 at every body for the degrees; the
+  % second statement, at every regular picture; that some regular picture has
+  % dim L(q) = 3 + def_2(G).
+  \lean{Graph.exists_mvPolynomial_finrank_liftingSpace_eq,
+        Graph.IsMinLiftingPicture.finrank_liftingSpace_eq,
+        Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq}
+  \leanok
+  \uses{def:pencil-lifting-space, def:pencil-min-lifting-picture,
+        def:D-deficiency}
+  Let $K$ be infinite, and let $G$ be a simple graph with at least one
+  body, whose bodies all have degree at least two. Then there is a
+  nonzero polynomial $f$ in the coordinates of a picture such that
+  every picture $q$ of $G$ with $f(q) \neq 0$ is regular
+  (\cref{def:pencil-min-lifting-picture}) and has
+  \[
+    \dim L(q) \;=\; 3 + \operatorname{def}_2(G)
+  \]
+  (\cref{def:pencil-lifting-space}, \cref{def:D-deficiency}). So $G$
+  has a regular picture, and every regular picture $q$ of $G$ has
+  $\dim L(q) = 3 + \operatorname{def}_2(G)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  % lem:embed-edges-simple-deficiency: the formal proof relabels the edges (the formalization
+  % note after lem:pencil-jj-chart).
+  \uses{lem:pencil-jj-chart, lem:pencil-lifted-main-picture-open,
+        lem:pencil-lifting-planes-motions,
+        lem:pencil-lifting-space-deficiency,
+        lem:embed-edges-simple-deficiency}
+  The graph $G$ is loopless, and $|N[v]| \ge 3$ at every body $v$, as
+  $v$ has at least two neighbours. So there is a nonzero polynomial
+  $f_1$ in the coordinates of a picture such that every picture $q$
+  with $f_1(q) \neq 0$ is regular
+  (\cref{lem:pencil-lifted-main-picture-open}). A body of $G$ and two
+  of its neighbours are three bodies, so $|V(G)| \ge 2$, and
+  \cref{lem:pencil-jj-chart} gives a nonzero polynomial $f_2$ such that
+  $\operatorname{rank}(q) \ge 3(|V(G)| - 1) - \operatorname{def}_2(G)$
+  at every picture $q$ with $f_2(q) \neq 0$. Let $f = f_1 f_2$, which
+  is nonzero.
+
+  Let $q$ be a picture with $f(q) \neq 0$. It is regular, so it is
+  admissible, and $\operatorname{rank}(q) = 3|V(G)| - \dim L(q)$
+  (\cref{lem:pencil-lifting-planes-motions}). So
+  \[
+    3|V(G)| - \dim L(q) \;\ge\;
+    3(|V(G)| - 1) - \operatorname{def}_2(G),
+  \]
+  that is, $\dim L(q) \le 3 + \operatorname{def}_2(G)$. The reverse
+  inequality holds at every admissible picture
+  (\cref{lem:pencil-lifting-space-deficiency}).
+
+  As $K$ is infinite, some picture $q$ has $f(q) \neq 0$
+  (\cref{sec:pencil-theorem-prelim}). It is regular, with
+  $\dim L(q) = 3 + \operatorname{def}_2(G)$. Let $q'$ be a regular
+  picture of $G$. Then $\dim L(q') \le \dim L(q)$, as $q$ is
+  admissible (\cref{def:pencil-min-lifting-picture}), and
+  $\dim L(q') \ge 3 + \operatorname{def}_2(G)$, as $q'$ is admissible.
+  So $\dim L(q') = 3 + \operatorname{def}_2(G)$.
+\end{proof}
+
+Over the real numbers the theorem follows from a theorem of Jackson and
+Jord\'an on pin-collinear body-and-pin frameworks (the paragraph before
+\cref{lem:pencil-d-embed-realization}), which are Katoh and Tanigawa's
+panel-hinge frameworks at
+$d = 2$~\cite[pp.~648--649]{katohTanigawa2011}. Let $G$ be a simple
+graph without isolated vertices, let the line of each body be chosen
+generically, and let adjacent bodies be pinned where their lines meet.
+Jackson and Jord\'an prove that the rigidity matrix of this framework
+has rank $3|V(G)| - 3 - \operatorname{def}_2(G)$, so that its motions
+form a space of dimension $3 + \operatorname{def}_2(G)$. This is
+Theorem~7.1 of their report~\cite{jacksonJordan2006pin}, where a
+framework given by the lines of its bodies is a rod-and-pin framework
+(p.~12). The published version~\cite{jacksonJordan2008pin} has the
+result for a bar-and-joint model of these frameworks (Lemma~4.1 and
+Theorem~5.1). The planar framework of an admissible picture $q$ is a
+framework of this kind, with the line of normal $(q_v, 1)$ at each
+body $v$, and its motions form a space of dimension $\dim L(q)$
+(\cref{lem:pencil-lifting-planes-motions}). So at a generic picture
+over the reals, their theorem is the equality above.
+
+Their argument is specific to the reals: a framework is generic if its
+coordinates are algebraically independent over $\Q$, and the proof
+moves points within small Euclidean
+neighbourhoods~\cite[pp.~9, 12]{jacksonJordan2006pin}. The proof above
+uses KT Theorem~5.6 at $d = 2$ instead, so that the theorem holds over
+every infinite field. Jackson and Jord\'an do not speak of scenes.
+Whiteley's correspondence relates their frameworks to the scenes over
+a picture (the paragraph after
+\cref{lem:pencil-lifting-planes-motions}), and it alone does not give
+the dimension. As Whiteley notes, the results on frameworks assume
+that any two bars can, generically, have different
+directions~\cite[p.~287, Remark~2]{whiteley1984}, and in the reduced
+plate framework the bars that come from the equations at one body all
+lie on one line.
+
+Whiteley had settled the independent case, in which no equation of
+scene analysis is redundant. By his theorem on the picture matroid,
+the incidences of an incidence structure are independent at a general
+picture exactly when every nonempty set of them satisfies a
+count~\cite[Theorem~3.1]{whiteley1989}, and the scenes over a general
+picture then form a space of dimension $v + 3f - i$, for $v$ points,
+$f$ faces and $i$ incidences (p.~84). For the bodies and the closed
+neighbourhoods of a simple graph $G$ this is $3|V(G)| - 2|E(G)|$,
+three more than the value of the partition of $V(G)$ into singletons.
+For frameworks, Whiteley characterized the structures of bodies and
+joints in the plane that have an independent realization with the
+joints of each body collinear~\cite[Theorem~5.4]{whiteley1989}, which
+Jackson and Jord\'an derive from the form of their theorem for
+multigraphs~\cite[Theorem~7.4]{jacksonJordan2006pin}.
+
+Let $K$ and $G$ be as in the theorem, with $G$ connected, and let $q$
+be a regular picture of $G$. By the theorem and
+\cref{thm:pencil-d-flat-rank}, the flat lifted picture $(q, 0)$ in
+dimension $d \ge 2$ has
+\[
+  \operatorname{rank}(q, 0) \;=\; D(|V(G)| - 1) + 3 - \dim L(q)
+  \;=\; D(|V(G)| - 1) - \operatorname{def}_2(G).
+\]
+As $\operatorname{def}_d(G) \le \operatorname{def}_2(G)$
+(\cref{lem:deficiency-antitone}), this is less than the deficiency
+rank $D(|V(G)| - 1) - \operatorname{def}_d(G)$ by
+$\operatorname{def}_2(G) - \operatorname{def}_d(G)$. Where the two
+deficiencies are equal, the flat lifted picture has the deficiency
+rank. This is the third of the three cases of the statement that were
+announced after \cref{def:pencil-d-lifted-rank}.
+
+\begin{corollary}[Equal deficiencies]
+  \label{cor:pencil-d-jj-flat}
+  % Pins, in order: the corollary, with |N[v]| >= 3 at every body for the degrees; the corollary
+  % at d = 3, for one height and the statement at d = 3 (the formalization note after
+  % def:pencil-d-lifted-rank), which the steps of the induction at d = 3 call.
+  \lean{Graph.hasLiftedRankGrade_of_deficiency_two_eq,
+        Graph.hasLiftedRank_of_deficiency_two_eq_three}
+  \leanok
+  \uses{def:pencil-d-lifted-rank, def:D-deficiency}
+  Let $K$ be infinite and $d \ge 2$, and let $G$ be a simple connected
+  graph whose bodies all have degree at least two. If
+  $\operatorname{def}_2(G) = \operatorname{def}_d(G)$
+  (\cref{def:D-deficiency}), then the general lifted picture of $G$ has
+  the deficiency rank in dimension $d$
+  (\cref{def:pencil-d-lifted-rank}).
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:pencil-jj-equality, cor:pencil-d-flat-lifted-rank}
+  As $G$ is connected, it has a body. By \cref{thm:pencil-jj-equality},
+  some regular picture $q$ of $G$ has
+  \[
+    \dim L(q) \;=\; 3 + \operatorname{def}_2(G)
+    \;=\; 3 + \operatorname{def}_d(G).
+  \]
+  It is admissible, so the general lifted picture of $G$ has the
+  deficiency rank in dimension $d$
+  (\cref{cor:pencil-d-flat-lifted-rank}).
+\end{proof}
+
+At $d = 2$ the hypothesis on the deficiencies holds for every graph,
+and the corollary says that the planar framework of a general picture
+has rank $3(|V(G)| - 1) - \operatorname{def}_2(G)$ (the paragraph after
+\cref{def:pencil-d-lifted-rank}), so that the bound of
+\cref{lem:pencil-jj-chart} is an equality. In dimension $d \ge 3$ the
+induction on lifted pictures uses the corollary in two places: as its
+case of a graph with equal deficiencies (\cref{thm:pencil-d-coverage}),
+and at the set $W$ of bodies that a step contracts when
+$\operatorname{def}_2(G[W]) = 0$, where
+$\operatorname{def}_d(G[W]) = 0$ too
+(\cref{cor:pencil-d-contract-rigid}).
+
+\begin{remark}[Equal deficiencies in one dimension and in all]
+  \label{rem:pencil-d-flat-class}
+  The hypothesis of \cref{cor:pencil-d-jj-flat} does not depend on the
+  dimension. Let $G$ be a connected multigraph with
+  $\operatorname{def}_2(G) = \operatorname{def}_d(G)$ for one
+  $d \ge 3$. Then
+  $\operatorname{def}_{d'}(G) = \operatorname{def}_2(G)$ for every
+  $d' \ge 2$. Indeed, let $t = \operatorname{def}_2(G)$. For a
+  partition $P$ of $V(G)$ let $d_G(P)$ be the number of the edges of
+  $G$ that join two parts of $P$, and let
+  $c(P) = d_G(P) - (|P| - 1)$, which is nonnegative as $G$ is connected
+  (the proof of \cref{lem:deficiency-antitone}). The value of $P$ in
+  dimension $d'$,
+  with $D' = \binom{d'+1}{2}$, is
+  \[
+    D'(|P| - 1) - (D' - 1)\, d_G(P) \;=\; |P| - 1 - (D' - 1)\, c(P).
+  \]
+  Let $P$ be a partition whose value in dimension $d$ is
+  $\operatorname{def}_d(G) = t$, so that
+  $|P| - 1 = t + (D - 1)\, c(P)$. Its value in dimension two is then
+  $t + (D - 3)\, c(P)$, and it is at most
+  $\operatorname{def}_2(G) = t$. As $D \ge 6$, this gives $c(P) = 0$.
+  So $|P| - 1 = t$, and the value of $P$ is $t$ in every dimension.
+  Hence $\operatorname{def}_{d'}(G) \ge t$ for every $d' \ge 2$, and
+  $\operatorname{def}_{d'}(G) \le \operatorname{def}_2(G) = t$
+  (\cref{lem:deficiency-antitone}). So the corollary is about the same
+  graphs in every dimension $d \ge 3$. In dimension $d$ it also follows
+  from its case in a lower dimension $d' \ge 2$, by
+  \cref{lem:pencil-d-lifted-rank-of-le}.
+\end{remark}
 
 \subsection{Dimension three}
 

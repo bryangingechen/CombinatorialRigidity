@@ -102,7 +102,7 @@ def _root_.Graph.closedNbhd (G : Graph α β) (v : α) : Set α :=
   {w | w = v ∨ ∃ e, G.IsLink e v w}
 
 /-- **The closed neighbourhood of a body of `G` lies in `V(G)`** (a step of
-`thm:pencil-jj-equality`, whose proof names it, and of many lemmas of `sec:main-component`). -/
+`thm:pencil-jj-equality` and of many lemmas of `sec:main-component`). -/
 theorem _root_.Graph.closedNbhd_subset_vertexSet {G : Graph α β} {v : α} (hv : v ∈ V(G)) :
     G.closedNbhd v ⊆ V(G) := by
   rintro w (rfl | ⟨e, he⟩)

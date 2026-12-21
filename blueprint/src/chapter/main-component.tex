@@ -125,7 +125,7 @@ correspondence between scenes and the motions of
 frameworks~\cite{whiteley1984}. We derive it instead from the case
 $d = 2$ of KT Theorem~5.6 (\cref{thm:theorem-55-6-rows}), so that it
 holds over every infinite field. With the flat rank, it settles the
-graphs whose two deficiencies agree (\cref{cor:pencil-jj-flat}).
+graphs whose two deficiencies agree (\cref{cor:pencil-d-jj-flat}).
 
 The general configuration of every graph satisfying the standing
 hypotheses attains. We prove this by strong induction on the number of
@@ -377,220 +377,12 @@ next subsection.
 \end{remark}
 
 \subsection{The dimension of the lifting space}
-\label{sec:main-component-jj}
 
-In this subsection we prove that the lifting space has dimension
-$3 + \operatorname{def}_2(G)$ at a general picture
-(\cref{thm:pencil-jj-equality}). Let $G$ be simple, with at least three
-members in every closed neighbourhood. At a general picture the lower
-bound $\dim L(q) \ge 3 + \operatorname{def}_2(G)$ of
-\cref{lem:pencil-lifting-space-deficiency} is then an equality. With the
-flat rank, the equality settles the case of equal deficiencies
-(\cref{cor:pencil-jj-flat}). The contraction and ear steps use
-it at the smaller graphs they compare with $G$. The subsection ends with a count of the bodies
-against $\dim L(q)$ (\cref{cor:pencil-deficiency-count}).
-
-In the language of scene analysis, $\dim L(q)$ is the dimension of the
-space of scenes of $S_G$ over $q$ (\cref{sec:main-component-carrier}),
-and we compute it at a general picture. Over the reals this dimension
-follows from a theorem of Jackson and Jord\'an on pin-collinear
-body-and-pin frameworks. Such a framework consists of rigid bodies in
-the real plane, with each pair of adjacent bodies joined by a pin and
-the pins of each body on one line. In the plane a panel is a line and a
-hinge is a point, so these are Katoh and Tanigawa's panel-hinge
-frameworks at $d = 2$~\cite[pp.~648--649]{katohTanigawa2011}. Jackson
-and Jord\'an prove the following for a simple graph $G$ without isolated vertices.
-Choose the line of each body generically, and pin adjacent bodies where
-their lines meet. Then the infinitesimal motions form a space of
-dimension $3 + \operatorname{def}_2(G)$. This is Theorem~7.1 of their
-report~\cite{jacksonJordan2006pin}, where these frameworks are the
-rod-and-pin frameworks (p.~12). The published
-version~\cite{jacksonJordan2008pin} gives it through a bar-and-joint
-model of the frameworks (Lemma~4.1 and Theorem~5.1). The plane
-framework $P_q$ of \cref{lem:pencil-lifting-planes-motions} is a
-framework of this kind, in which the body $v$ lies on the line with
-normal $(x_v, y_v, 1)$. Its motions are the lifting planes, and these
-form a space of dimension
-$\dim L(q)$ (\cref{lem:pencil-lifting-planes-dim}). So over the reals,
-their theorem at a generic picture is our equality.
-
-Jackson and Jord\'an do not speak of scenes. The link is Whiteley's
-correspondence, by which $P_q$ is the reduced plate framework of $S_G$
-(\cref{lem:pencil-lifting-planes-motions} and the paragraph after it).
-The correspondence alone does not give the dimension. As Whiteley notes,
-the generic counts for plate and bar frameworks assume that any two bars
-can, generically, take different
-directions~\cite[p.~287, Remark~2]{whiteley1984}. The bars that the
-reduction puts at a body of $S_G$ all lie on one line, so these counts
-do not apply.
-
-Whiteley had settled the independent case, in which no condition is
-redundant. His picture matroid decides when the incidences of $S_G$ are
-independent at a general picture~\cite[Theorem~3.1]{whiteley1989}. When
-they are, the scenes form a space of dimension $4|V(G)|$ less the number
-of incidences (p.~84).
-This is $3|V(G)| - 2|E(G)|$, three more than the value of the partition
-of $V(G)$ into singletons. For frameworks, Whiteley characterized the
-structures of bodies and joints in the plane that have an independent
-realization with the joints of each body
-collinear~\cite[Theorem~5.4]{whiteley1989}. Jackson and Jord\'an
-re-derive this for multigraphs from the multigraph form of their
-theorem~\cite[Theorem~7.4]{jacksonJordan2006pin}.
-
-Jackson and Jord\'an's argument is specific to the reals. Their
-genericity is algebraic independence over $\Q$, and their proof moves
-points within small Euclidean
-neighbourhoods~\cite[pp.~9, 12]{jacksonJordan2006pin}. We need the
-equality over every infinite field, and KT Theorem~5.6 holds over every
-infinite field (\cref{thm:theorem-55-6-rows}). So we derive the equality from its case
-$d = 2$. That case gives a panel-hinge framework on $G$ in the plane of
-rank $3(|V(G)| - 1) - \operatorname{def}_2(G)$. The rank does not drop
-when the normals move to a general point. It does not change when each
-normal is divided by its third coordinate (\cref{lem:pencil-jj-rescale}).
-So at a general picture, $P_q$ has at least this rank
-(\cref{lem:pencil-jj-chart}). As
-$\operatorname{rank} R(P_q) = 3|V(G)| - \dim L(q)$, the bound reads
-$\dim L(q) \le 3 + \operatorname{def}_2(G)$.
-
-\begin{lemma}[Rescaling the panel normals]
-  \label{lem:pencil-jj-rescale}
-  \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.supportExtensor_ofNormals_smul,
-        CombinatorialRigidity.Molecular.PanelHingeFramework.infinitesimalMotions_ofNormals_smul,
-        CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_smul}
-  \leanok
-  \uses{def:panel-hinge-framework, def:panel-support-extensor,
-        def:rigidity-matrix}
-  Let $(n_v)$ be panel normals and $(c_v)$ nonzero scalars. Then at every
-  edge $e$ with ends $u$ and $v$, the panel-hinge framework on $G$ with
-  normals $c_v n_v$ has the hinge $c_u c_v\, C(e)$, where $C(e)$ is its
-  hinge at the normals $n_v$. In particular the two frameworks have the
-  same infinitesimal motions, and their rigidity matrices have the same
-  rank.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{def:hinge-constraint, lem:span-rigidityRows-eq-of-motions-eq}
-  The support extensor is linear in each of its two normals
-  (\cref{def:panel-support-extensor}), in the second by antisymmetry
-  (\texttt{panelSupportExtensor\_\allowbreak{}smul\_\allowbreak{}right}). A
-  nonzero multiple of a hinge spans the same line, and the hinge
-  constraint depends only on that line
-  (\cref{def:hinge-constraint}). Equal motion spaces give equal row spans
-  (\cref{lem:span-rigidityRows-eq-of-motions-eq}).
-\end{proof}
-
-\begin{lemma}[The planar case of KT Theorem 5.6, in the chart]
-  \label{lem:pencil-jj-chart}
-  \lean{Graph.exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPicturePoint}
-  \leanok
-  \uses{thm:theorem-55-6-rows, lem:pencil-lifting-planes-motions}
-  Let $K$ be infinite and let $G$ be simple with at least two bodies.
-  There is a nonzero polynomial $P$ in the picture coordinates such that
-  at every picture $q$ with $P(q) \ne 0$ the plane framework $P_q$ of
-  \cref{lem:pencil-lifting-planes-motions}, with panel normal
-  $(x_v, y_v, 1)$ at each body, has
-  $\operatorname{rank} R(P_q) \ge 3(|V(G)| - 1) -
-  \operatorname{def}_2(G)$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:rank-polynomial-of-le-finrank, def:panel-general-position,
-        lem:general-position-support-nonzero, lem:pencil-jj-rescale}
-  By \cref{thm:theorem-55-6-rows} at $d = 2$ ($D = 3$), $G$ has a
-  panel-hinge realization of rank
-  $3(|V(G)| - 1) - \operatorname{def}_2(G)$. As $K$ is infinite, three
-  nonzero polynomials in the normals have a common non-root $n$: the rank
-  polynomial of this realization
-  (\cref{lem:rank-polynomial-of-le-finrank}), a polynomial whose non-roots
-  are in general position (\cref{def:panel-general-position}), and the
-  product of the third coordinates of the normals. Dividing each normal
-  $n_v$ by its third coordinate gives the normals $(x_v, y_v, 1)$ of a
-  picture $q'$. The framework at $q'$ has the rank of the framework at
-  $n$, at least $3(|V(G)| - 1) - \operatorname{def}_2(G)$
-  (\cref{lem:pencil-jj-rescale}). Its hinges are nonzero
-  (\cref{lem:general-position-support-nonzero}). So the rank polynomial
-  of the framework at $q'$, composed with the chart
-  $q \mapsto (x_v, y_v, 1)$, is nonzero at $q'$. It is the required $P$.
-\end{proof}
-
-\begin{fmlnote}
-  \label{fmlnote:pencil-jj-embed-edges}
-  \Cref{lem:pencil-jj-chart} assumes a supply of spare edge labels
-  (\cref{rem:fresh-edge-supply}): it applies the case $d = 2$ of KT
-  Theorem~5.6 in the form that assumes one, the second theorem pinned on
-  \cref{thm:theorem-55-6-rows}. The equality mentions no
-  edge label, so its formal proof first relabels the edges into a
-  larger label set, which has spare labels (\cref{def:pencil-embed-edges}), and the
-  relabelling changes nothing that the equality reads
-  (\cref{lem:embed-edges-simple-deficiency} and
-  \cref{lem:pencil-jj-embed-edges}). The equality therefore assumes
-  nothing about the labels.
-\end{fmlnote}
-
-\begin{lemma}[Relabelling the edges keeps the lifting spaces and the pictures]
-  \label{lem:pencil-jj-embed-edges}
-  \lean{Graph.liftingSpace_embedEdges, Graph.isAdmissiblePicture_embedEdges_iff,
-        Graph.isMinLiftingPicture_embedEdges_iff}
-  \leanok
-  \uses{def:pencil-embed-edges, def:pencil-lifting-space,
-        def:pencil-admissible-picture, def:pencil-min-lifting-picture}
-  Let $G'$ be $G$ with its edges relabelled injectively into a larger set
-  of labels (\cref{def:pencil-embed-edges}). Then $G'$ has the lifting
-  spaces $L(q)$ and the admissible and regular pictures of $G$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  The bodies and the pairs of adjacent bodies are unchanged, as in the
-  proof of \cref{lem:embed-edges-simple-deficiency}, and hence so are the
-  closed neighbourhoods (\texttt{closedNbhd\_\allowbreak{}embedEdges})
-  and the dimensions of the lifting spaces, which the regular pictures read
-  (\texttt{finrank\_\allowbreak{}liftingSpace\_\allowbreak{}embedEdges}).
-\end{proof}
-
-\begin{fmlnote}
-  The three pins are the three clauses, in order: the lifting spaces, the
-  admissible pictures and the regular pictures.
-\end{fmlnote}
-
-\begin{theorem}[The dimension of the lifting space]
-  \label{thm:pencil-jj-equality}
-  \lean{Graph.exists_mvPolynomial_finrank_liftingSpace_eq,
-        Graph.IsMinLiftingPicture.finrank_liftingSpace_eq,
-        Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq}
-  \leanok
-  \uses{def:pencil-lifting-space, def:pencil-min-lifting-picture,
-        def:D-deficiency}
-  Let $K$ be infinite and let $G$ be simple, with at least one body and
-  at least three members in every closed neighbourhood. There is a
-  nonzero polynomial $P$ in the picture coordinates such that every
-  picture $q$ with $P(q) \ne 0$ is a regular picture with
-  $\dim L(q) = 3 + \operatorname{def}_2(G)$. Consequently every
-  regular picture has $\dim L(q) = 3 + \operatorname{def}_2(G)$.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-jj-chart, lem:embed-edges-simple-deficiency,
-        lem:pencil-jj-embed-edges, lem:pencil-lifted-main-picture-open,
-        lem:pencil-lifting-planes-motions, lem:pencil-lifting-space-deficiency}
-  Let $P$ be the product of two nonzero polynomials. The non-roots of the
-  first are regular pictures (\cref{lem:pencil-lifted-main-picture-open}). The
-  second is the polynomial of \cref{lem:pencil-jj-chart}, which needs two
-  bodies. Here $G$ has at least three, since a closed neighbourhood of a
-  body lies in $V(G)$
-  (\texttt{Graph.\allowbreak{}closedNbhd\_\allowbreak{}subset\_\allowbreak{}vertexSet}).
-  (The formal proof applies \cref{lem:pencil-jj-chart}
-  to $G$ with its edges relabelled, \cref{lem:embed-edges-simple-deficiency}
-  and \cref{lem:pencil-jj-embed-edges}.)
-
-  Let $q$ be a non-root of $P$. The plane framework $P_q$ has rank at
-  least $3(|V(G)| - 1) - \operatorname{def}_2(G)$, and exactly
-  $3|V(G)| - \dim L(q)$ (\cref{lem:pencil-lifting-planes-motions}). So
-  $\dim L(q) \le 3 + \operatorname{def}_2(G)$. The reverse inequality is
-  \cref{lem:pencil-lifting-space-deficiency}. As $q$ is a regular picture,
-  every regular picture $q'$ has
-  $\dim L(q') = \dim L(q) = 3 + \operatorname{def}_2(G)$
-  (\cref{def:pencil-min-lifting-picture}).
-\end{proof}
+The dimension of the lifting space at a general picture and the case
+of equal deficiencies are in \cref{sec:main-component-jj}. What is left
+of this subsection is for the last subsection of
+\cref{sec:pencil-lifting}, on examples and remarks, but for the next
+remark, which is for \cref{sec:pencil-theorem-sources}.
 
 \begin{remark}[A second derivation over the reals, by Whiteley's count]
   \label{rem:pencil-jj-count}
@@ -616,32 +408,14 @@ $\dim L(q) \le 3 + \operatorname{def}_2(G)$.
   $\dim L(q)$ (\cref{def:pencil-lifting-system}).
 
   This value of the least sum follows from published theorems: from
-  Jackson and Jord\'an's theorem through Whiteley's correspondence, as
-  above, together with the picture theorem and the rank formula. We have
+  Jackson and Jord\'an's theorem through Whiteley's correspondence
+  (\cref{sec:main-component-jj}), together with the picture theorem and
+  the rank formula. We have
   not found it stated. A direct proof merges two parts of a least
   partition when they share a face, as Berg and Jord\'an do for this
   count~\cite[proof of Theorem~4]{bergJordan2003}, or when they share
   three points.
 \end{remark}
-
-\begin{corollary}[The general configuration attains when the two deficiencies agree]
-  \label{cor:pencil-jj-flat}
-  \lean{Graph.hasLiftedRank_of_deficiency_two_eq_three}
-  \leanok
-  \uses{def:pencil-d-lifted-rank, def:D-deficiency}
-  Let $K$ be infinite and let $G$ be connected and simple, with at least
-  three members in every closed neighbourhood. If
-  $\operatorname{def}_2(G) = \operatorname{def}_3(G)$, then the general
-  configuration of $G$ attains (\cref{def:pencil-d-lifted-rank}).
-\end{corollary}
-\begin{proof}
-  \leanok
-  \uses{thm:pencil-jj-equality, cor:pencil-d-flat-lifted-rank}
-  By \cref{thm:pencil-jj-equality}, some regular picture $q$ has
-  $\dim L(q) = 3 + \operatorname{def}_2(G) = 3 + \operatorname{def}_3(G)$.
-  So the general configuration of $G$ attains
-  (\cref{cor:pencil-d-flat-lifted-rank}).
-\end{proof}
 
 The dimension of the lifting space is also at most the number of bodies,
 and the next lemma says when it is equal. It holds at every picture, over
@@ -767,7 +541,7 @@ every field.
 \label{sec:main-component-cut}
 
 This subsection and the five after it prove the steps of the induction,
-other than the case of equal deficiencies (\cref{cor:pencil-jj-flat}).
+other than the case of equal deficiencies (\cref{cor:pencil-d-jj-flat}).
 In each step we show that the general configuration of a graph $G$
 satisfying the standing hypotheses (\cref{def:pencil-lifted-hypotheses})
 attains, assuming the same of one or two smaller graphs (of none, for a
@@ -1527,14 +1301,14 @@ of the rank, so the step works over every infinite field.
 \begin{proof}
   \leanok
   \uses{thm:pencil-lifted-contract-additive, lem:pencil-contract-standing-rigid,
-        lem:deficiency-antitone, cor:pencil-jj-flat,
+        lem:deficiency-antitone, cor:pencil-d-jj-flat,
         lem:pencil-contraction-deficiency}
   The core $H$ satisfies the standing hypotheses
   (\cref{lem:pencil-contract-standing-rigid}, at $d = 2$). Since
   $\operatorname{def}_3(H) \le \operatorname{def}_2(H) = 0$
   (\cref{lem:deficiency-antitone}), both deficiencies of $H$ vanish. So
   $H$ is rigid, and its general configuration attains
-  (\cref{cor:pencil-jj-flat}). Contracting a core of planar deficiency
+  (\cref{cor:pencil-d-jj-flat}). Contracting a core of planar deficiency
   zero does not change the planar deficiency
   (\cref{lem:pencil-contraction-deficiency}, at $d = 2$). So
   $\operatorname{def}_2(H) + \operatorname{def}_2(G/H) =
@@ -2049,11 +1823,11 @@ condition on the ear data.
   \operatorname{def}_2(C)$, so the induction along the ear does not cover
   every $\theta$-graph with $k = 2$; the coverage reaches it, as below.
   The remaining $\theta$-graphs with $p_3 = 2$, $K_4 - e$ and
-  $K_{2,3}$, have both deficiencies zero, and \cref{cor:pencil-jj-flat}
+  $K_{2,3}$, have both deficiencies zero, and \cref{cor:pencil-d-jj-flat}
   applies.
 
   The structural coverage (\cref{thm:pencil-lifted-coverage}) reaches a
-  $\theta$-graph through its general cases: by \cref{cor:pencil-jj-flat}
+  $\theta$-graph through its general cases: by \cref{cor:pencil-d-jj-flat}
   when its two deficiencies agree, by contraction when it has a
   planar-rigid set (\cref{sec:main-component-sparse}), and otherwise at a
   usable chain (\cref{def:pencil-lifted-usable-chain}), or at a core when no
@@ -2530,7 +2304,7 @@ $W$ is the set contracted.
     & \raggedright a cycle (\cref{thm:pencil-lifted-cycle})
     & \raggedright none \tabularnewline
   \raggedright $\operatorname{def}_2(G) = \operatorname{def}_3(G)$
-    & \raggedright equal deficiencies (\cref{cor:pencil-jj-flat})
+    & \raggedright equal deficiencies (\cref{cor:pencil-d-jj-flat})
     & \raggedright none \tabularnewline
   \raggedright a planar-rigid set
     & \raggedright contraction at a maximal planar-rigid set $W$
@@ -2641,7 +2415,7 @@ from the count of the bodies of degree two.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{cor:pencil-jj-flat, thm:pencil-lifted-cut, thm:pencil-lifted-bridge,
+  \uses{cor:pencil-d-jj-flat, thm:pencil-lifted-cut, thm:pencil-lifted-bridge,
         thm:pencil-lifted-cycle, thm:pencil-lifted-open-ear,
         thm:pencil-lifted-open-ear-four, thm:pencil-lifted-open-ear-three,
         thm:pencil-lifted-open-ear-two-orbit, thm:pencil-lifted-open-ear-one,
@@ -2649,7 +2423,7 @@ from the count of the bodies of degree two.
   (1) Each clause of \cref{def:pencil-step-applies}, and each alternative
   in clauses (5) and (6), states the further conditions of one step, with
   $\mathcal P$ at the graphs that the step assumes to attain. The steps
-  are equal deficiencies (\cref{cor:pencil-jj-flat}), the cut vertex
+  are equal deficiencies (\cref{cor:pencil-d-jj-flat}), the cut vertex
   and the chain of bridges (\cref{thm:pencil-lifted-cut},
   \cref{thm:pencil-lifted-bridge}), the cycle (\cref{thm:pencil-lifted-cycle}),
   the open ears (\cref{thm:pencil-lifted-open-ear},

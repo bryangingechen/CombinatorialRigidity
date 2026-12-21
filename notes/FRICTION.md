@@ -110,6 +110,21 @@ moment you resolve the entry) is what makes the sweep a pure
 to be re-derived by re-reading entries later.
 
 ## Open
+### [open] [blueprint] A node pins two declarations that only another chapter's lemma calls
+- **Where it bit:** Phase 45d, item 6's group 5 (`notes/pencil-read/lifting.md`, *Group 5*), when
+  `lem:pencil-jj-rescale` was dropped as a node.
+- **Friction:** `lem:panel-hinge-dual-molecular` (`molecule-modelling.tex`, seven pins) pins
+  `PanelHingeFramework.supportExtensor_ofNormals_smul` and `…infinitesimalMotions_ofNormals_smul`
+  for its part (2). Both are declared in `Pencil/MainComponent/Bridge.lean`, and nothing outside
+  that file calls them: the second calls the first, and the proof of `lem:pencil-jj-chart` calls
+  the first and, through the rank form, the second. With the dropped node gone, that lemma's pin
+  reached the duality lemma through them, a missing edge of `scripts/blueprint-deps.py`, so
+  `lem:pencil-jj-chart` pins the two as well, as steps of its proof.
+- **Proposed fix:** decide where the two belong. Either the duality lemma's part (2) is proved
+  from them in Lean, so that its pins have a caller in its chapter, or it loses the two pins and
+  its part (2) is text.
+- **Status:** open
+
 ### [mirror-candidate] `finsum_mem`: no nonnegativity lemma, and none that takes one term out
 - **Where it bit:** Phase 45d item 29, the two theorems of `lem:deficiency-singleton-bound`
   (`Molecular/Induction/SparseDeficiency.lean`), derived from the identity.
