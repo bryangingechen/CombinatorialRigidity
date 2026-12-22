@@ -17,11 +17,12 @@ at
 
 ## Main results
 
-* `Graph.SimpleConnectedTwoLeDegree.exists_degree_eq_two_notMem` and
+* `Graph.SimpleConnectedTwoLeDegree.exists_degree_eq_two_notMem`,
+  `Graph.SimpleConnectedTwoLeDegree.two_mul_ncard_le_ncard_edgeSet` and
   `Graph.SimpleConnectedTwoLeDegree.partitionDef_three_induce_diff_nonpos`:
   `lem:pencil-lifted-sparse-count`, a sparse graph has at least four bodies of degree two, and if no
-  two
-  bodies of degree two are adjacent, then `s₆(V(G) \ {x}) ≤ 0` for every body `x` of degree two.
+  two of its `m` bodies of degree two are adjacent, then `2m ≤ |E(G)|` and `s₆(V(G) \ {x}) ≤ 0` for
+  every body `x` of degree two.
 * `Graph.IsOpenEar.deficiency_three_induce_cycle`: the `4`-cycle of a chain with two interior
   bodies is rigid.
 -/
@@ -92,7 +93,8 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_degree_eq_two_notMem {G :
   have := Set.ncard_le_ncard hsub (Set.toFinite _)
   omega
 
-/-- The edges at the bodies of degree two are distinct when no two such bodies are adjacent. -/
+/-- **Counting bodies of degree two** (`lem:pencil-lifted-sparse-count`(2), the first claim): the
+edges at the bodies of degree two are distinct when no two such bodies are adjacent. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.two_mul_ncard_le_ncard_edgeSet {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree) (hhubs : ∀ v w, G.degree v = 2 → G.Adj v w → 3 ≤ G.degree w)
       :
@@ -120,10 +122,10 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.two_mul_ncard_le_ncard_edgeSet {
     finsum_mem_congr rfl hcard, finsum_mem_const, smul_eq_mul] at this
   omega
 
-/-- **Counting bodies of degree two** (`lem:pencil-lifted-sparse-count`(2)): let `G` satisfy the
-standing hypotheses, with every neighbour of a body of degree two of degree at least three. Then
-`s₆(V(G) \ {x}) ≤ 0` for every body `x` of degree two, the value at `d = 3` of the partition of
-`G − x` into singletons. With `m` bodies of degree two, their `2m` links are distinct
+/-- **Counting bodies of degree two** (`lem:pencil-lifted-sparse-count`(2), the second claim): let
+`G` satisfy the standing hypotheses, with every neighbour of a body of degree two of degree at least
+three. Then `s₆(V(G) \ {x}) ≤ 0` for every body `x` of degree two, the value at `d = 3` of the
+partition of `G − x` into singletons. With `m` bodies of degree two, their `2m` links are distinct
 (`Graph.SimpleConnectedTwoLeDegree.two_mul_ncard_le_ncard_edgeSet`), while
 `2|E(G)| ≥ 2m + 3(|V(G)| − m)`. So `5|E(G)| ≥ 6|V(G)|`, and as removing `x` removes one body and two
 links, `s₆(V(G) \ {x}) ≤ −2`. -/

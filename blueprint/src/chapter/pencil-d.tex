@@ -43,12 +43,11 @@ every higher dimension (\cref{lem:deficiency-stable}). At these graphs
 the embedding carries the attaining of the general configuration
 (\cref{thm:pencil-lifted-coverage}) from dimension three to every
 dimension, and so gives them adjacent-distinct pencil realizations at
-the deficiency rank in every dimension. The section after the first
-treats the cores to contract in every dimension (\cref{sec:pencil-d-deficiency}). It uses
-estimates on partitions that the chapter on the deficiency proves in
-every dimension (\cref{sec:main-component-sparse}). The sections after it
-prove steps of the induction in dimension $d$, whose first steps are in
-\cref{sec:pencil-d-cut} and \cref{sec:pencil-d-contract}. They end with the coverage: over an
+the deficiency rank in every dimension. The cores to contract are found
+in every dimension in \cref{sec:pencil-d-deficiency}. The sections after
+the first prove steps of the induction in dimension $d$, whose first steps
+are in \cref{sec:pencil-d-cut} and \cref{sec:pencil-d-contract}. They end
+with the coverage: over an
 infinite field the general configuration of every graph satisfying the
 standing hypotheses attains in every dimension
 (\cref{sec:pencil-d-coverage}). The reduction is
@@ -81,135 +80,6 @@ picture of $G$ has the deficiency rank in dimension $d$. The lemmas
 on linear maps of the lifted points, with the embedding of a lower
 dimension, are in \cref{sec:pencil-d-stable}. The comparison of several
 heights with the scenes of scene analysis is \cref{rem:pencil-scenes}.
-What is left of this subsection is for the chapter on the induction.
-
-\subsection{Cores in every dimension}
-\label{sec:pencil-d-deficiency}
-
-In this subsection we find cores in every dimension $d$, with
-$D = \binom{d+1}{2}$. We use the estimates on partitions of
-\cref{sec:main-component-sparse} and their notation: the singleton
-values $s_D$ and $s = s_3$, sparse graphs, sets rigid in dimension $d$,
-and the value $v_d(P)$ of a partition $P$ in dimension $d$. Let
-$d \ge 2$. A \emph{core in dimension $d$} of $G$ is a set
-$W \subsetneq V(G)$ of at least two bodies, rigid in dimension $d$, such
-that no body outside $W$ is adjacent to two bodies of $W$, together with
-a body $r \in W$ such that
-\[
-  \operatorname{def}_2(G[W]) + \operatorname{def}_2(G/G[W]) \;\le\;
-  \operatorname{def}_2(G),
-\]
-where $G/G[W]$ is the contraction of $G[W]$ to $r$
-(\cref{def:rigid-contraction}). So rigidity is read at $D$, and
-additivity in the plane. When no other step of the structural coverage
-applies, the step that applies is the contraction of a core in dimension
-three (\cref{thm:pencil-lifted-theorem-s}), and the lemmas below give
-the core. In every dimension $d \ge 3$ they give the core of
-\cref{thm:pencil-d-chain-or-core}.
-
-\begin{lemma}[A maximal rigid set is a core, in every dimension]
-  \label{lem:pencil-d-maximal-rigid-core}
-  \lean{Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt}
-  \leanok
-  \uses{def:pencil-lifted-hypotheses, def:rigid-contraction}
-  Let $d \ge 2$, and let $G$ satisfy the standing hypotheses and be
-  sparse. Let $X_0$ be empty or a single body of degree at most two that
-  has at most one neighbour in every set rigid in dimension $d$ avoiding
-  it, and let $X_0$ be nonempty if $\operatorname{def}_d(G) = 0$. Let
-  $Y$ be a set of at least two bodies, rigid in dimension $d$ and
-  disjoint from $X_0$. Then $G$ has a core in dimension $d$ that avoids
-  $X_0$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:deficiency-add-body, lem:deficiency-core-bound-d,
-        lem:deficiency-additive-core}
-  Let $W$ be maximal among the sets rigid in dimension $d$ that contain
-  $Y$ and avoid $X_0$, and let $r \in W$. Then $W \neq V(G)$, as $X_0$
-  is nonempty when $G$ is rigid in dimension $d$. A body outside $W$ and
-  $X_0$ with two neighbours in $W$ would enlarge $W$
-  (\cref{lem:deficiency-add-body}, at $D \ge 3$), and the body of $X_0$
-  has at most one. By part~(2) of \cref{lem:deficiency-core-bound-d},
-  $s(W) \le s(X)$ for every $X \supseteq W$, and
-  \cref{lem:deficiency-additive-core} gives the inequality.
-\end{proof}
-
-\begin{lemma}[A core when the deficiency in dimension three is positive]
-  \label{lem:pencil-d-core-positive-deficiency}
-  \lean{Graph.SimpleConnectedTwoLeDegree.exists_core_of_deficiency_three_pos}
-  \leanok
-  \uses{def:pencil-lifted-hypotheses, def:rigid-contraction}
-  Let $d \ge 3$, and let $G$ satisfy the standing hypotheses and be
-  sparse, with no two bodies of degree two adjacent. If
-  $\operatorname{def}_3(G) > 0$, then $G$ has a core in dimension $d$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:deficiency-tight-part, lem:deficiency-rigid-higher,
-        lem:pencil-lifted-sparse-count, lem:deficiency-planar-nonpos,
-        lem:deficiency-singleton-bound,
-        lem:deficiency-core-bound-d, lem:deficiency-add-body,
-        lem:deficiency-additive-core}
-  Let $P$ be a partition of value $\operatorname{def}_3(G) > 0$. Each of
-  its parts is rigid in dimension three
-  (\cref{lem:deficiency-tight-part}), so in dimension $d$
-  (\cref{lem:deficiency-rigid-higher}). The partition into singletons
-  has value $6(|V(G)| - 1) - 5|E(G)| < 0$, as $5|E(G)| \ge 6|V(G)|$ when
-  no two bodies of degree two are adjacent (the count in the proof of
-  \cref{lem:pencil-lifted-sparse-count}). So $P$ has a part $Z$ of at least
-  two bodies, and $Z$ is rigid in dimension $d$. As
-  $v_3(P) = 2\,v_2(P) - d_G(P) > 0$
-  (\cref{lem:deficiency-planar-nonpos}), $P$ has planar value at least
-  one, so $s(Z) \le s(V(G)) - 1$ (\cref{lem:deficiency-singleton-bound}).
-  Let $W$ have least singleton value $s(W)$ among the sets rigid in
-  dimension $d$, and let $r \in W$. Then $s(W) \le s(Z) < s(V(G))$, and
-  $W \neq V(G)$.
-
-  Suppose that some $X \supseteq W$ has $s(X) < s(W)$, and take one of
-  least size. Then $s(W) \le s(Q)$ whenever $W \subseteq Q \subsetneq X$,
-  so $X$ is rigid in dimension $d$ (part~(1) of
-  \cref{lem:deficiency-core-bound-d}), against the choice of $W$. So
-  $s(W) \le s(X)$ for every $X \supseteq W$. A body outside $W$ with two
-  neighbours in it would lower $s$ on joining $W$
-  (\cref{lem:deficiency-add-body}), and
-  \cref{lem:deficiency-additive-core} gives the inequality.
-\end{proof}
-
-\begin{lemma}[A core at an open ear of two or more interior bodies]
-  \label{lem:pencil-d-chain-core}
-  \lean{Graph.IsOpenEar.exists_additiveCoreAt_of_deficiency_induce_eq_zero,
-        Graph.IsOpenEar.exists_additiveCoreAt_of_partitionDef_nonpos}
-  \leanok
-  \uses{def:open-ear, def:pencil-lifted-hypotheses, def:rigid-contraction}
-  Let $d \ge 2$ and $D = \binom{d+1}{2}$, and let $G$ satisfy the
-  standing hypotheses and be sparse. Let
-  $a - x_1 - \cdots - x_k - b$ be an open ear of $G$ on $V_1$
-  (\cref{def:open-ear}) with $k \ge 2$.
-  \begin{enumerate}
-    \item If $V_1$ contains a set of at least two bodies that is rigid in
-      dimension $d$, then $G$ has a core in dimension $d$ that avoids
-      $x_1$.
-    \item If $s_D(V_1) \le 0$, then $G$ has a core in dimension $d$ that
-      avoids $x_1$.
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:deficiency-sparse, lem:deficiency-zero-connected,
-        lem:pencil-d-maximal-rigid-core}
-  (1) Let $Y \subseteq V_1$ be the rigid set, which avoids $x_1$, as
-  $x_1 \notin V_1$. As $G$ is simple, the interior bodies have degree
-  two, and the neighbours of $x_1$ are $a$ and $x_2$. A set $W$ rigid in
-  dimension $d$ that avoids $x_1$ does not contain $x_2$, since $x_2$
-  would have two neighbours in $W$ (\cref{lem:deficiency-zero-connected})
-  and one of its two neighbours is $x_1$. So $x_1$ has at most one
-  neighbour in $W$, and \cref{lem:pencil-d-maximal-rigid-core} with
-  $X_0 = \{x_1\}$ gives the core.
-
-  (2) As $a \neq b$ lie in $V_1$ and $s_D(V_1) \le 0$, $V_1$ contains a
-  set of at least two bodies rigid in dimension $d$
-  (\cref{lem:deficiency-sparse}), and part~(1) applies.
-\end{proof}
 
 \subsection{Terms of the steps in every dimension}
 
@@ -279,10 +149,12 @@ meet in a subspace of dimension at least two, while for $d \ge 5$ two
 three-dimensional subspaces of $K^{d+1}$ can meet only in zero. We do
 not extend these two steps, and count edges along the chains instead.
 
-Let every chain have at most $\ell$ interior bodies, where
-$3(\ell + 1) \le D$. Then $s_D(V_1) < 0$ for every chain on $V_1$
-(\cref{lem:pencil-d-chain-count}). If moreover
-none of the first five cases settles $G$, then $G$ has a core in
+In this subsection and in \cref{sec:pencil-d-coverage}, a chain is one
+whose ends have degree at least three (\cref{def:pencil-lifted-chain}), and
+a \emph{core in dimension $d$} is an additive set in dimension $d$
+(\cref{sec:pencil-d-deficiency}). Let every chain have at most $\ell$
+interior bodies, where $3(\ell + 1) \le D$. Then $s_D(V_1) < 0$ for every
+chain on $V_1$ (\cref{lem:pencil-d-chain-count}). If moreover none of the first five cases settles $G$, then $G$ has a core in
 dimension $d$ unless every chain has one interior body and
 $\operatorname{def}_3(G) = 0$ (\cref{thm:pencil-d-chain-or-core}). We
 may take $\ell = 2$ at $d = 4$, and $\ell = 3$ at every $d \ge 5$. So
@@ -412,7 +284,7 @@ in dimension $d$ (\cref{lem:pencil-d-lifted-rank-of-le}).
 
 % Source: SHORT-CORE workbook (notes/attacks/short-core/workbook.md), S53 (b),
 % with S52 and the ONE-CLASS lemma, both formalized in sec:pencil-d-deficiency.
-\begin{theorem}[A chain with many interior bodies, a core, or rigidity in dimension three]
+\begin{theorem}[A chain with many interior bodies, an additive set, or rigidity in dimension three]
   \label{thm:pencil-d-chain-or-core}
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_chain_or_core}
   \leanok
@@ -423,7 +295,7 @@ in dimension $d$ (\cref{lem:pencil-d-lifted-rank-of-le}).
   (\cref{def:pencil-lifted-hypotheses}), with $G - v$ connected for every body
   $v$, some body of degree other than two, and no planar-rigid set. Then
   $G$ has a chain (\cref{def:pencil-lifted-chain}) with more than $\ell$
-  interior bodies, or $G$ has a core in dimension $d$
+  interior bodies, or $G$ has an additive set in dimension $d$
   (\cref{sec:pencil-d-deficiency}), or every chain of $G$ has one
   interior body and
   $\operatorname{def}_3(G) = \operatorname{def}_d(G) = 0$.
@@ -1770,8 +1642,8 @@ adjacent-distinct realization in dimension $d$
   If $k = 3$, then $\ell = 2$, so $d = 4$, and
   \cref{thm:pencil-d-open-ear-three} applies.
 
-  Let $W$, with a body $r \in W$, be a core of $G$ in dimension $d$
-  (\cref{sec:pencil-d-deficiency}). So $W \subsetneq V(G)$ has at least
+  Let $W$, with a body $r \in W$, be a core of $G$ in dimension $d$, that
+  is, an additive set (\cref{sec:pencil-d-deficiency}). So $W \subsetneq V(G)$ has at least
   two bodies and $\operatorname{def}_d(G[W]) = 0$, no body outside $W$
   is adjacent to two bodies of $W$, and
   $\operatorname{def}_2(G[W]) + \operatorname{def}_2(G/G[W]) \le

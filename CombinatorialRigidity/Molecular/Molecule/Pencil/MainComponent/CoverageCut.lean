@@ -11,9 +11,9 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Cove
 # The standing hypotheses at the smaller graphs of a chain, and graphs that are not 2-connected
 
 The standing hypotheses at the smaller graphs that a chain gives
-(`lem:pencil-lifted-chain-standing`),
-and the two cases of the structural coverage at a graph that is not 2-connected
-(`lem:pencil-lifted-cut-reduces`), both in `sec:main-component-coverage`.
+(`lem:pencil-lifted-chain-standing`), and the two sides of a graph that is not 2-connected
+(`lem:pencil-lifted-cut-reduces`), with the cases of the structural coverage that they give. Both
+lemmas are in `blueprint/src/chapter/pencil-cases.tex` (`sec:pencil-cases`).
 
 Both rest on one fact (`Graph.Connected.induce_of_gate`): in a connected graph, a set of bodies
 whose only body with a neighbour outside it is `g` induces a connected graph. So a set `W` of that
@@ -38,21 +38,22 @@ than `G` (the clause `Graph.StepApplies.cutVertex`).
 
 * `Graph.Connected.induce_of_gate`: a step of `lem:pencil-lifted-chain-standing` and
   `lem:pencil-lifted-cut-reduces`, a set whose only body with a neighbour outside it is `g` induces
-  a
-  connected graph.
+  a connected graph.
 * `Graph.IsChain.simpleConnectedTwoLeDegree_induce`: `lem:pencil-lifted-chain-standing`(1), if `G`
   satisfies the standing hypotheses and `G − v` is connected for every body `v`, then `G[V₁]`
   satisfies them for every chain on `V₁`.
 * `Graph.SimpleConnectedTwoLeDegree.splitOff`: `lem:pencil-lifted-chain-standing`(2), splitting off
-a
-  body whose links are one to each of two distinct bodies that are not adjacent keeps the standing
+  a body whose links are one to each of two distinct bodies that are not adjacent keeps the standing
   hypotheses.
-* `Graph.SimpleConnectedTwoLeDegree.stepApplies_of_not_twoEdgeConnected`:
+* `Graph.SimpleConnectedTwoLeDegree.exists_bridgePath_of_not_twoEdgeConnected`:
   `lem:pencil-lifted-cut-reduces`(1), a graph satisfying the standing hypotheses that is not
-  2-edge-connected reduces to the graphs smaller than it.
-* `Graph.SimpleConnectedTwoLeDegree.stepApplies_of_not_connected`:
-`lem:pencil-lifted-cut-reduces`(2),
-  so does a 2-edge-connected one with `G − v` disconnected for some body `v`.
+  2-edge-connected has a chain of bridges between two sides, each smaller than it.
+* `Graph.SimpleConnectedTwoLeDegree.exists_cutVertex_of_not_connected`:
+  `lem:pencil-lifted-cut-reduces`(2), a 2-edge-connected one with `G − v` disconnected for some body
+  `v` has two sides that meet in `v`, each smaller than it.
+* `Graph.SimpleConnectedTwoLeDegree.stepApplies_of_not_twoEdgeConnected` and
+  `Graph.SimpleConnectedTwoLeDegree.stepApplies_of_not_connected`: two cases of
+  `thm:pencil-lifted-coverage`, such a graph reduces to the graphs smaller than it.
 -/
 
 @[expose] public section
@@ -575,7 +576,7 @@ theorem exists_bridgePath_of_bridgeEar [Finite α] [Finite β] {G : Graph α β}
     have hlt := Set.ncard_sdiff_singleton_lt_of_mem ha (Set.toFinite _)
     exact ih ((V₁ \ {a}).ncard + V₂.ncard) (by omega) rfl h'' hd'' ha'' hb hs''
 
-/-- **A graph that is not 2-edge-connected**, the data (`lem:pencil-lifted-cut-reduces`(1)): if `G`
+/-- **A graph that is not 2-edge-connected** (`lem:pencil-lifted-cut-reduces`(1)): if `G`
 satisfies the standing hypotheses and is not 2-edge-connected, a chain of bridges between two sides,
 each smaller than `G`. As `G` is connected, some nonempty proper set `V'` of bodies is left by
 exactly one link `e₀`, from `u ∈ V'` to `v ∉ V'`. That link is a chain of bridges with no path body
@@ -614,10 +615,9 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_bridgePath_of_not_twoEdge
     · exact absurd (hcut f ⟨hf.edge_mem, q, p, hf.symm, hq, hp⟩) hfe₀
     · exact Or.inr ⟨⟨hf.left_mem, hp⟩, ⟨hf.right_mem, hq⟩⟩
 
-/-- **A graph that is not 2-edge-connected** (`lem:pencil-lifted-cut-reduces`(1)): if `G` satisfies
-the
-standing hypotheses and is not 2-edge-connected, then `G` reduces to the graphs smaller than it, by
-the clause of a chain of bridges
+/-- **The step at a graph that is not 2-edge-connected** (a step of `thm:pencil-lifted-coverage`):
+if `G` satisfies the standing hypotheses and is not 2-edge-connected, then `G` reduces to the graphs
+smaller than it, by the clause of a chain of bridges
 (`Graph.SimpleConnectedTwoLeDegree.exists_bridgePath_of_not_twoEdgeConnected` has its data). -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_not_twoEdgeConnected [Finite α]
     [Finite β]
@@ -736,10 +736,10 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_cutVertex_of_not_connecte
       have hy' : y ∈ V(G) \ X := by rw [h]; exact hXG hy
       exact hy'.2 hy)
 
-/-- **A cut vertex** (`lem:pencil-lifted-cut-reduces`(2)): if `G` satisfies the standing hypotheses
-and
-is 2-edge-connected, and `G − v` is disconnected for a body `v`, then `G` reduces to the graphs
-smaller than it, by the cut-vertex clause at `v` (`Graph.StepApplies.cutVertex`;
+/-- **The step at a cut vertex** (a step of `thm:pencil-lifted-coverage`): if `G` satisfies the
+standing hypotheses and is 2-edge-connected, and `G − v` is disconnected for a body `v`, then `G`
+reduces to the graphs smaller than it, by the cut-vertex clause at `v`
+(`Graph.StepApplies.cutVertex`;
 `Graph.SimpleConnectedTwoLeDegree.exists_cutVertex_of_not_connected` has its data). -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_not_connected [Finite α] [Finite β]
     {G : Graph α β}

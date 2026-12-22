@@ -29,32 +29,498 @@ those of \cref{sec:pencil-theorem-prelim}, and the field enters only in
 the statements about lifted pictures.
 
 \subsection{The first cases}
-% (group 6)
-Let $G$ be a simple connected graph of minimum degree at least two. This
-subsection finds a step for $G$ when it is not two-edge-connected, when
-$G - v$ is disconnected for some body $v$, when every body has degree
-two, and when $G$ has a planar-rigid set, that is, a set $W$ of at least
-two bodies with $\operatorname{def}_2(G[W]) = 0$.
+% no label until item 12 (group 6)
+Let $G$ be a simple connected graph of minimum degree at least two. The
+case analysis begins with the steps at a path of bridges, at a cut
+vertex, at a cycle and at a planar-rigid set, that is, a set $W$ of at
+least two bodies with $\operatorname{def}_2(G[W]) = 0$. This subsection
+finds in $G$ the two sides, the cycle or the set to which such a step
+applies. In the graphs that are left, $G - v$ is connected for every body
+$v$, some body has degree at least three, and there is no planar-rigid
+set.
+
+At a bridge we have to choose the two sides so that no body has degree one
+in its side. So we continue the bridge to a path of bridges until both ends
+of the path have degree at least three.
+
+\begin{lemma}[The two sides at a bridge or a cut vertex]
+  \label{lem:pencil-lifted-cut-reduces}
+  % Pins, in order: parts (1) and (2).
+  \lean{Graph.SimpleConnectedTwoLeDegree.exists_bridgePath_of_not_twoEdgeConnected,
+        Graph.SimpleConnectedTwoLeDegree.exists_cutVertex_of_not_connected}
+  \leanok
+  \uses{def:pencil-lifted-hypotheses, def:cut-edges-2ec}
+  Let $G$ be a simple connected graph of minimum degree at least two.
+  \begin{enumerate}
+    \item If $G$ is not two-edge-connected (\cref{def:cut-edges-2ec}),
+      then $V(G)$ is the disjoint union of sets $V_1$, $V_2$ and
+      $\{x_1, \dots, x_k\}$, with $k \ge 0$, and $G$ has a path
+      $a - x_1 - \cdots - x_k - b$ from $a \in V_1$ to $b \in V_2$, such
+      that every other edge of $G$ lies inside $V_1$ or inside $V_2$, and
+      $G[V_1]$ and $G[V_2]$ are smaller than $G$
+      (\cref{def:pencil-lifted-hypotheses}).
+    \item If $G$ is two-edge-connected and $G - v$ is disconnected for
+      some body $v$, then $V(G) = V_1 \cup V_2$ with
+      $V_1 \cap V_2 = \{v\}$, such that every edge of $G$ lies inside
+      $V_1$ or inside $V_2$, and $G[V_1]$ and $G[V_2]$ are smaller than
+      $G$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:open-ear}
+  Both parts use the following fact. Let $V_1 \subseteq V(G)$, let
+  $a \in V_1$ be such that no other body of $V_1$ has a neighbour outside
+  $V_1$, and let $a$ have at least two neighbours in $V_1$. Then $G[V_1]$
+  is a simple connected graph of minimum degree at least two. Indeed, a
+  path of $G$ between two bodies of $V_1$ stays in $V_1$, as it could leave
+  $V_1$ and come back only through $a$, which it contains at most once. And
+  every body of $V_1$ other than $a$ has all its neighbours in $V_1$.
+
+  (1) As $G$ is connected but not two-edge-connected, there is a set
+  $V_1$ with $\emptyset \neq V_1 \neq V(G)$ such that exactly one edge
+  $ab$ of $G$ joins $V_1$ to $V_2 = V(G) \setminus V_1$, where
+  $a \in V_1$. With $k = 0$, these $V_1$, $V_2$ and the path $a - b$
+  satisfy all the conditions in (1) but perhaps the last, that $G[V_1]$
+  and $G[V_2]$ are smaller than $G$. The other conditions say that the
+  path is a chain of $G$ on $V_1 \cup V_2$ (\cref{def:open-ear}) from
+  $V_1$ to $V_2$, and that no edge off the path joins $V_1$ to $V_2$.
+  Among all choices of disjoint sets $V_1$, $V_2$ and a path
+  $a - x_1 - \cdots - x_k - b$ that satisfy them, take one with the
+  largest $k$.
+
+  The first edge of the path is the only edge of $G$ that joins $V_1$ to
+  a body outside $V_1$. Suppose that $a$ has degree two. Then its other
+  edge goes to a body $a'$ of $V_1$. As both edges at $a$ are on the path
+  $a' - a - x_1 - \cdots - x_k - b$, every edge of $G$ off this path lies
+  inside $V_1 \setminus \{a\}$ or inside $V_2$. So
+  $V_1 \setminus \{a\}$, $V_2$ and this path satisfy the same conditions,
+  against the choice of $k$. Hence $a$ has degree at least three, and it
+  has at least two neighbours in $V_1$. By the fact above, $G[V_1]$ is a
+  simple connected graph of minimum degree at least two, and it has fewer
+  bodies than $G$, as $b \notin V_1$. The same argument at $b$ shows that
+  $G[V_2]$ is smaller than $G$.
+
+  (2) Let $C$ be the set of bodies of a component of $G - v$, and let
+  $V_1 = C \cup \{v\}$ and $V_2 = V(G) \setminus C$. If one end of an
+  edge of $G$ lies in $C$, then the other lies in $C$ or is $v$. So every
+  edge lies inside $V_1$ or inside $V_2$, no body of $V_1$ other than $v$
+  has a neighbour outside $V_1$, and no body of $V_2$ other than $v$ has a
+  neighbour outside $V_2$. The sets $C$ and $V(G) \setminus V_1$ are not
+  empty, as $G - v$ is disconnected. As $G$ is two-edge-connected, at
+  least two edges join $C$ to the other bodies of $G$, and all of them
+  are at $v$. So $v$ has at least two neighbours in $V_1$. Likewise at
+  least two edges join $V(G) \setminus V_1$ to $V_1$, all of them at $v$,
+  and $v$ has at least two neighbours in $V_2$. By the fact above, with
+  $v$ in place of $a$, $G[V_1]$ and $G[V_2]$ are simple connected graphs
+  of minimum degree at least two. Neither contains all bodies of $G$.
+\end{proof}
+
+The sides in (1) and (2) are those of the step at a path of bridges
+(\cref{thm:pencil-d-bridge}) and of the step at a cut vertex
+(\cref{thm:pencil-d-cut}). The next graphs are those of the step at a
+cycle (\cref{thm:pencil-d-cycle}).
+
+\begin{lemma}[Graphs whose bodies all have degree two]
+  \label{lem:pencil-lifted-cycle-reduces}
+  \lean{Graph.SimpleConnectedTwoLeDegree.exists_cycle_of_forall_degree_eq_two}
+  \leanok
+  \uses{def:pencil-lifted-hypotheses}
+  Let $G$ be a simple connected graph whose bodies all have degree two.
+  Then $G$ is a cycle: its bodies are $a, x_1, \dots, x_k, b$, all
+  distinct, with $k \ge 1$, and its edges are those of a path
+  $a - x_1 - \cdots - x_k - b$ and one edge $ab$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:open-ear}
+  Let $a - x_1 - \cdots - x_k - b$ be a longest path of $G$. Then
+  $k \ge 1$, as a body and its two neighbours form a path. The body $a$
+  has a neighbour $a'$ other than $x_1$, which lies on the path, as the
+  path cannot be continued. The two neighbours of an interior body $x_i$
+  are the bodies next to it on the path, and $a$ is one of them only for
+  $i = 1$. So $a' = b$, and $ab$ is an edge of $G$. Now the two
+  neighbours of each body of the path are on the path. As $G$ is
+  connected, the path contains all bodies of $G$, and the edges of $G$ are
+  those of the path and $ab$. In other words, $G$ consists of a chain on
+  $\{a, b\}$ (\cref{def:open-ear}) and one edge that joins its ends.
+\end{proof}
+
+If $\operatorname{def}_2(G) = \operatorname{def}_d(G)$, then $G$ lifts to
+full rank in dimension $d$ by \cref{cor:pencil-d-jj-flat}. Otherwise
+$\operatorname{def}_2(G) > \operatorname{def}_d(G) \ge 0$, as $G$ is
+connected (\cref{lem:deficiency-antitone}), and then a planar-rigid set of
+$G$ is not all of $V(G)$.
+
+\begin{lemma}[A maximal planar-rigid set]
+  \label{lem:pencil-lifted-planar-rigid-reduces}
+  \lean{Graph.exists_rigidCore_of_deficiency_two_pos}
+  \leanok
+  \uses{def:D-deficiency}
+  Let $G$ be a multigraph with $\operatorname{def}_2(G) > 0$. If $G$ has a
+  planar-rigid set, that is, a set $W$ of at least two bodies with
+  $\operatorname{def}_2(G[W]) = 0$, then it has one with $W \neq V(G)$
+  such that no body outside $W$ is adjacent to two bodies of $W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:deficiency-add-body}
+  Let $W$ be a planar-rigid set that is contained in no larger one. As
+  $\operatorname{def}_2(G) > 0$, $W \neq V(G)$. If a body $u \notin W$
+  were adjacent to two bodies of $W$, then $W \cup \{u\}$ would be
+  planar-rigid (\cref{lem:deficiency-add-body}, at $d = 2$), against the
+  choice of $W$.
+\end{proof}
+
+When $G$ is also simple and two-edge-connected and has minimum degree at
+least two, $G/W$ is smaller than $G$
+(\cref{lem:pencil-contract-standing}(2), \cref{lem:reduction-measure}), and the step at a planar-rigid set applies
+(\cref{cor:pencil-d-contract-rigid}).
 
 \subsection{Chains whose ends have degree at least three}
-% (group 6)
-When none of these holds, the bodies of degree two lie on chains whose
-ends have degree at least three (\cref{lem:pencil-lifted-chain-exists}).
-The graph without the interior bodies of such a chain, and the graph with
-one of them suppressed, are again simple and connected with minimum
-degree at least two (\cref{lem:pencil-lifted-chain-standing}).
+% no label until item 12 (group 6)
+When none of the first cases holds, we look for a chain at which a step
+applies. The bodies of degree two then lie on chains whose ends have
+degree at least three (\cref{lem:pencil-lifted-chain-exists}). The graph
+without the interior bodies of such a chain, and the graph with one of
+them suppressed, are again simple and connected with minimum degree at
+least two (\cref{lem:pencil-lifted-chain-standing}).
+
+\begin{definition}[A chain whose ends have degree at least three]
+  \label{def:pencil-lifted-chain}
+  % The pin also says that the interior bodies have degree two, which follows from def:open-ear.
+  \lean{Graph.IsChain}
+  \leanok
+  \uses{def:open-ear}
+  Let $G$ be a multigraph. A \emph{chain of $G$ whose ends have degree at
+  least three} is a chain $a - x_1 - \cdots - x_k - b$ of $G$ on a set
+  $V_1 \subseteq V(G)$ (\cref{def:open-ear}), with $k \ge 1$ interior
+  bodies, such that $a$ and $b$ have degree at least three in $G$.
+\end{definition}
+
+The interior bodies have degree two, as those of every chain.
+
+\begin{lemma}[Every body of degree two lies on a chain]
+  \label{lem:pencil-lifted-chain-exists}
+  \lean{Graph.SimpleConnectedTwoLeDegree.exists_isChain}
+  \leanok
+  \uses{def:pencil-lifted-chain, def:pencil-lifted-hypotheses}
+  Let $G$ be a simple connected graph of minimum degree at least two, such
+  that $G - v$ is connected for every body $v$ and some body has degree at
+  least three. Then every body of degree two is an interior body of a
+  chain of $G$ whose ends have degree at least three
+  (\cref{def:pencil-lifted-chain}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $v$ be a body of degree two, with neighbours $c_1$ and $c_2$. Then
+  $c_1 - v - c_2$ is a chain of $G$ on $V(G) \setminus \{v\}$. Among the
+  chains of $G$ that have $v$ as an interior body, let
+  $a - x_1 - \cdots - x_k - b$, on $V_1$, be one with the largest $k$. We
+  show that $a$ has degree at least three. The same argument applies to
+  $b$.
+
+  Suppose that $a$ has degree two, and let $a'$ be its neighbour other
+  than $x_1$. The edge $aa'$ is not on the chain, so $a' \in V_1$. If
+  $a' \neq b$, then $a' - a - x_1 - \cdots - x_k - b$ is a chain of $G$ on
+  $V_1 \setminus \{a\}$, against the choice of $k$. So $a' = b$, and all
+  neighbours of $a, x_1, \dots, x_k$ lie in
+  $T = \{a, x_1, \dots, x_k, b\}$. If $T = V(G)$, then the neighbours of
+  $b$ are $a$ and $x_k$, and all bodies of $G$ have degree two. If
+  $T \neq V(G)$, then $G - b$ is disconnected, as no edge of $G - b$ joins
+  $T \setminus \{b\}$ to a body outside $T$. Both contradict the
+  hypotheses.
+\end{proof}
+
+\begin{lemma}[The smaller graphs at a chain]
+  \label{lem:pencil-lifted-chain-standing}
+  % Pins, in order: parts (1) and (2).
+  \lean{Graph.IsChain.simpleConnectedTwoLeDegree_induce, Graph.SimpleConnectedTwoLeDegree.splitOff}
+  \leanok
+  \uses{def:pencil-lifted-chain, def:pencil-lifted-hypotheses,
+        def:graph-operations}
+  Let $G$ be a simple connected graph of minimum degree at least two.
+  \begin{enumerate}
+    \item Suppose that $G - v$ is connected for every body $v$. Then for
+      every chain of $G$ on $V_1$ whose ends have degree at least three
+      (\cref{def:pencil-lifted-chain}), $G[V_1]$ is a simple connected
+      graph of minimum degree at least two.
+    \item Let $v$ be a body of degree two whose neighbours $u$ and $w$ are
+      not adjacent. Then the graph $G_v^{uw}$, obtained from $G$ by
+      deleting $v$ and adding an edge $uw$ (\cref{def:graph-operations}),
+      is a simple connected graph of minimum degree at least two.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  (1) Let $a - x_1 - \cdots - x_k - b$ be the chain, with $k \ge 1$. The
+  only edges of $G$ that join $V_1$ to a body outside $V_1$ are $a x_1$
+  and $x_k b$. So each of the two ends has one neighbour fewer in $G[V_1]$
+  than in $G$, and hence at least two, and every other body of $V_1$ has
+  all its neighbours in $V_1$. The graph $G - x_1$ is connected, and in it
+  no body of $V_1$ other than $b$ has a neighbour outside $V_1$. So a path
+  of $G - x_1$ between two bodies of $V_1$ stays in $V_1$, as it could
+  leave $V_1$ and come back only through $b$. Hence $G[V_1]$ is connected.
+
+  (2) The new edge is not parallel to an edge of $G$, as $u$ and $w$ are
+  not adjacent, so $G_v^{uw}$ is simple. The bodies $u$ and $w$ have lost
+  the neighbour $v$ and are now adjacent to each other, and every other
+  body has the same neighbours as in $G$. So the degrees are those in $G$.
+  A path of $G$ between two bodies other than $v$ that contains $v$ passes
+  from $u$ to $v$ to $w$, or back, and the new edge replaces this part of
+  it. So $G_v^{uw}$ is connected.
+\end{proof}
+\begin{fmlnote}
+  In the formalization the new edge of $G_v^{uw}$ in part~(2) has the
+  label of the edge $vu$. An operation that adds an edge has the label of
+  the new edge as an argument (\cref{fmlnote:graph-operations}). The label
+  of $vu$ is free once $v$ is deleted, so the lemma does not assume that
+  there is a label outside $E(G)$.
+\end{fmlnote}
+
+Both graphs have fewer bodies than $G$, and so they are smaller than $G$
+(\cref{def:pencil-lifted-hypotheses}). Part~(2) applies at the body $x_2$
+of every chain $a - x_1 - \cdots - x_k - b$ with $k \ge 2$. Indeed, the
+neighbours of $x_1$ are $a$ and $x_2$, so $x_1$ is not adjacent to the
+other neighbour of $x_2$, which is $x_3$, or $b$ if $k = 2$. The graph
+$G_{x_2}^{x_1 x_3}$, or $G_{x_2}^{x_1 b}$, is $G$ with $x_2$ suppressed.
 
 \subsection{Additive sets}
-% takes sec:pencil-d-deficiency (group 6)
-The contraction needs a set $W$ that is rigid in dimension $d$ and
-\emph{additive} in the plane:
-$\operatorname{def}_2(G[W]) + \operatorname{def}_2(G/W) \le
-\operatorname{def}_2(G)$. When $G$ has no planar-rigid set, a maximal
-rigid set that avoids a suitable body is additive
-(\cref{lem:pencil-d-maximal-rigid-core}). Two conditions give $G$ such a
-set: a chain with two or more interior bodies off which enough edges lie
-(\cref{lem:pencil-d-chain-core}), and positive deficiency in dimension
-three (\cref{lem:pencil-d-core-positive-deficiency}).
+\label{sec:pencil-d-deficiency}
+When no step at a chain applies, we contract a set $W$ that is rigid in
+dimension $d$ and at which the planar deficiency is additive. This
+subsection finds such a set in two cases: at a chain on $V_1$ with two or
+more interior bodies, when $V_1$ contains a set that is rigid in dimension
+$d$ (\cref{lem:pencil-d-chain-core}), and when no two bodies of degree two
+are adjacent and $\operatorname{def}_3(G) > 0$
+(\cref{lem:pencil-d-core-positive-deficiency}).
+
+Let $d \ge 2$ and $D = \binom{d+1}{2}$, and let $G$ be a simple graph. A set
+$W$ of at least two bodies of $G$ is \emph{rigid in dimension $d$} if
+$\operatorname{def}_d(G[W]) = 0$. For $W \subseteq V(G)$ let $G/W$ be the
+contraction of $G[W]$ to a body of $W$ (\cref{def:rigid-contraction}). An
+\emph{additive set of $G$ in dimension $d$} is a set $W \subsetneq V(G)$
+that is rigid in dimension $d$, such that no body outside $W$ is adjacent
+to two bodies of $W$ and
+\[
+  \operatorname{def}_2(G[W]) + \operatorname{def}_2(G/W) \;\le\;
+  \operatorname{def}_2(G).
+\]
+These are the conditions on $W$ in the step that contracts it
+(\cref{thm:pencil-d-contract-additive}). When the inequality holds we say
+that the planar deficiency is \emph{additive at $W$}. So the rigidity of
+an additive set is in dimension $d$, and the additivity is in the plane.
+
+\emph{The planar count.} For $X \subseteq V(G)$ let $e(X)$ be the number
+of edges of $G[X]$, and let $s_D(X) = D(|X| - 1) - (D - 1)\,e(X)$, the
+value in dimension $d$ of the partition of $X$ into single bodies. We
+write $s = s_3$ for the case $d = 2$. The graph $G$ is \emph{sparse} if
+$s(X) \ge 1$ for every set $X$ of at least two bodies. A sparse graph has
+no planar-rigid set, as $\operatorname{def}_2(G[X]) \ge s(X)$, and a graph
+with no planar-rigid set is sparse (\cref{lem:deficiency-sparse}). In a
+sparse graph the planar deficiency is additive at $W$ if $s(W) \le s(X)$
+for every $X$ with $W \subseteq X \subseteq V(G)$
+(\cref{lem:deficiency-additive-core}).
+
+A maximal set that is rigid in dimension $d$ satisfies this inequality.
+When $\operatorname{def}_d(G) = 0$, the only maximal one is $V(G)$, and we
+take instead a set that is maximal among those that avoid one body.
+
+\begin{lemma}[A maximal rigid set is additive]
+  \label{lem:pencil-d-maximal-rigid-core}
+  % The two parts are the two cases of the pin's X_0, a set of at most one body: empty, and {x}.
+  \lean{Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt}
+  \leanok
+  \uses{def:pencil-lifted-hypotheses, def:rigid-contraction}
+  Let $d \ge 2$, and let $G$ be a simple connected graph of minimum degree
+  at least two with no planar-rigid set. Let $Y$ be a set of bodies of $G$
+  that is rigid in dimension $d$.
+  \begin{enumerate}
+    \item If $\operatorname{def}_d(G) > 0$, then $G$ has an additive set
+      in dimension $d$ (\cref{sec:pencil-d-deficiency}).
+    \item Let $x \notin Y$ be a body of degree two that has at most one
+      neighbour in every set that is rigid in dimension $d$ and avoids
+      $x$. Then $G$ has an additive set in dimension $d$ that avoids $x$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:deficiency-sparse, lem:deficiency-add-body,
+        lem:deficiency-core-bound-d, lem:deficiency-additive-core}
+  In (1) let $X_0$ be empty, and in (2) let $X_0 = \{x\}$. Let $W$ be
+  maximal among the sets that contain $Y$, avoid $X_0$ and are rigid in
+  dimension $d$. Then $W \neq V(G)$: in (1) as
+  $\operatorname{def}_d(G) > 0$, and in (2) as $x \notin W$.
+
+  Suppose that a body $u \notin W$ is adjacent to two bodies of $W$. By
+  the hypothesis on $x$, $u \notin X_0$. As $D \ge 3$, the set
+  $W \cup \{u\}$ is rigid in dimension $d$
+  (\cref{lem:deficiency-add-body}), and it avoids $X_0$, against the
+  choice of $W$. So no body outside $W$ is adjacent to two bodies of $W$.
+
+  The graph $G$ is sparse (\cref{lem:deficiency-sparse}). In (2), $x$ has
+  two edges, and at most one of them goes to a body of $W$. So
+  $s(W) \le s(X)$ for every $X$ with $W \subseteq X \subseteq V(G)$, by
+  part~(2) of \cref{lem:deficiency-core-bound-d}, and the planar deficiency
+  is additive at $W$ (\cref{lem:deficiency-additive-core}).
+\end{proof}
+
+At a chain with two or more interior bodies, the body $x_1$ can be the one
+to avoid.
+
+\begin{lemma}[An additive set at a chain with two or more interior bodies]
+  \label{lem:pencil-d-chain-core}
+  % Pins, in order: cases (1) and (2).
+  \lean{Graph.IsOpenEar.exists_additiveCoreAt_of_deficiency_induce_eq_zero,
+        Graph.IsOpenEar.exists_additiveCoreAt_of_partitionDef_nonpos}
+  \leanok
+  \uses{def:open-ear, def:pencil-lifted-hypotheses, def:rigid-contraction}
+  Let $d \ge 2$ and $D = \binom{d+1}{2}$, and let $G$ be a simple
+  connected graph of minimum degree at least two with no planar-rigid set.
+  Let $a - x_1 - \cdots - x_k - b$ be a chain of $G$ on $V_1$
+  (\cref{def:open-ear}) with $k \ge 2$. In each of the following two cases
+  $G$ has an additive set in dimension $d$ that avoids $x_1$
+  (\cref{sec:pencil-d-deficiency}).
+  \begin{enumerate}
+    \item $V_1$ contains a set that is rigid in dimension $d$.
+    \item $s_D(V_1) \le 0$, where
+      $s_D(V_1) = D(|V_1| - 1) - (D - 1)\,e(V_1)$ and $e(V_1)$ is the
+      number of edges of $G[V_1]$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:deficiency-sparse, lem:deficiency-zero-connected,
+        lem:pencil-d-maximal-rigid-core}
+  (1) We apply part~(2) of \cref{lem:pencil-d-maximal-rigid-core} with
+  $x = x_1$, which lies outside $V_1$. Let $W$ be a set that is rigid in
+  dimension $d$ and avoids $x_1$. Every body of $W$ has at least two
+  neighbours in $W$ (\cref{lem:deficiency-zero-connected}). The body $x_2$
+  has only two neighbours, and one of them is $x_1 \notin W$. So
+  $x_2 \notin W$. The neighbours of $x_1$ are $a$ and $x_2$, so $x_1$ has
+  at most one neighbour in $W$.
+
+  (2) The set $V_1$ contains $a$ and $b$, which are distinct. As
+  $s_D(V_1) \le 0$, some subset of $V_1$ is rigid in dimension $d$
+  (\cref{lem:deficiency-sparse}), and (1) applies.
+\end{proof}
+
+When no two bodies of degree two are adjacent, no chain whose ends have
+degree at least three has more than one interior body. In that case we
+count the edges at the bodies of degree two.
+
+\begin{lemma}[Counting the bodies of degree two]
+  \label{lem:pencil-lifted-sparse-count}
+  % Pins, in order: part (1), that a body of degree two lies outside every set of at most three
+  % bodies; the first and the second claim of part (2).
+  \lean{Graph.SimpleConnectedTwoLeDegree.exists_degree_eq_two_notMem,
+        Graph.SimpleConnectedTwoLeDegree.two_mul_ncard_le_ncard_edgeSet,
+        Graph.SimpleConnectedTwoLeDegree.partitionDef_three_induce_diff_nonpos}
+  \leanok
+  \uses{def:pencil-lifted-hypotheses, def:D-deficiency}
+  Let $G$ be a simple connected graph of minimum degree at least two, and
+  let $m$ be the number of its bodies of degree two.
+  \begin{enumerate}
+    \item If $G$ has no planar-rigid set, then $m \ge 4$.
+    \item If no two bodies of degree two are adjacent, then
+      $2m \le |E(G)|$, and $s_6(V(G) \setminus \{x\}) \le 0$ for every
+      body $x$ of degree two, where $s_6(X) = 6(|X| - 1) - 5\,e(X)$ and
+      $e(X)$ is the number of edges of $G[X]$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:deficiency-sparse, lem:deficiency-add-body}
+  (1) As $G$ is sparse (\cref{lem:deficiency-sparse}), $s(V(G)) \ge 1$,
+  that is, $2|E(G)| \le 3|V(G)| - 4$. So the sum of $3 - \deg v$ over the
+  bodies $v$ of $G$, which is $3|V(G)| - 2|E(G)|$, is at least four. The
+  term of a body of degree two is one, and every other term is at most
+  zero.
+
+  (2) An edge at two bodies of degree two would join them. So the two
+  edges at each of the $m$ bodies of degree two are $2m$ distinct edges,
+  and $2m \le |E(G)|$. The other $|V(G)| - m$ bodies have degree at least
+  three, and so $2|E(G)| \ge 2m + 3(|V(G)| - m) = 3|V(G)| - m$. Hence
+  \[
+    5|E(G)| \;=\; |E(G)| + 2 \cdot 2|E(G)| \;\ge\;
+    2m + 2\,\bigl(3|V(G)| - m\bigr) \;=\; 6|V(G)|.
+  \]
+  So $s_6(V(G)) = 6(|V(G)| - 1) - 5|E(G)| \le -6$. Let
+  $X = V(G) \setminus \{x\}$. Two edges join $x$ to bodies of $X$, and so
+  $s_6(V(G)) = s_6(X) + 6 - 2 \cdot 5$ (\cref{lem:deficiency-add-body}).
+  Hence $s_6(X) = s_6(V(G)) + 4 \le -2$.
+\end{proof}
+
+Katoh and Tanigawa find a vertex of degree two by a count of the same
+kind, which uses the minimality of their graphs (KT Lemmas~4.5
+and~4.6~\cite[pp.~663--664]{katohTanigawa2011}). By part~(2),
+$V(G) \setminus \{x\}$ contains a set that is rigid in dimension three
+(\cref{lem:deficiency-sparse}). The case analysis in dimension three uses
+such a set when $\operatorname{def}_3(G) = 0$
+(\cref{thm:pencil-lifted-theorem-s}). When $\operatorname{def}_3(G) > 0$,
+the count gives an additive set in every dimension.
+
+\begin{lemma}[An additive set at positive deficiency in dimension three]
+  \label{lem:pencil-d-core-positive-deficiency}
+  \lean{Graph.SimpleConnectedTwoLeDegree.exists_core_of_deficiency_three_pos}
+  \leanok
+  \uses{def:pencil-lifted-hypotheses, def:rigid-contraction}
+  Let $d \ge 3$, and let $G$ be a simple connected graph of minimum degree
+  at least two with no planar-rigid set, in which no two bodies of degree
+  two are adjacent. If $\operatorname{def}_3(G) > 0$, then $G$ has an
+  additive set in dimension $d$ (\cref{sec:pencil-d-deficiency}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-lifted-sparse-count, lem:deficiency-sparse,
+        lem:deficiency-tight-part, lem:deficiency-rigid-higher,
+        lem:deficiency-planar-nonpos, lem:deficiency-singleton-bound,
+        lem:deficiency-core-bound-d, lem:deficiency-add-body,
+        lem:deficiency-additive-core}
+  \emph{A rigid set.} Let $P$ be a partition of $V(G)$ whose value in
+  dimension three is $\operatorname{def}_3(G) > 0$. We first show that $P$
+  is not the partition into single bodies, whose value is
+  $6(|V(G)| - 1) - 5|E(G)|$. Let $m$ be the number of bodies of degree
+  two. Then $2m \le |E(G)|$ (\cref{lem:pencil-lifted-sparse-count}), and
+  $2|E(G)| \ge 2m + 3(|V(G)| - m)$, as the other bodies have degree at
+  least three. The first inequality and twice the second add up to
+  $5|E(G)| \ge 6|V(G)|$, so that value is negative.
+
+  So some part $Z$ of $P$ has at least two bodies. This part is rigid in
+  dimension three (\cref{lem:deficiency-tight-part}), and so in dimension $d$
+  (\cref{lem:deficiency-rigid-higher}). Among all sets of bodies of $G$
+  that are rigid in dimension $d$, let $W$ be one with the least $s(W)$.
+
+  \emph{$W \neq V(G)$.} We show that $s(Z) < s(V(G))$. Then
+  $s(W) \le s(Z) < s(V(G))$. Let $v_2(P)$ and $v_3(P)$ be the values of $P$
+  in dimensions two and three, and $d_G(P)$ the number of edges that join
+  different parts of $P$. Then $2\,v_2(P) = v_3(P) + d_G(P) > 0$
+  (\cref{lem:deficiency-planar-nonpos}), so $v_2(P) \ge 1$. As $G$ is
+  sparse (\cref{lem:deficiency-sparse}), $s(X) \ge 0$ for every nonempty
+  set $X$ of bodies, and so $v_2(P) + s(Z) \le s(V(G))$
+  (\cref{lem:deficiency-singleton-bound}).
+
+  \emph{$W$ is additive.} Suppose that $s(X) < s(W)$ for some set
+  $X \supseteq W$, and take such an $X$ with the fewest bodies. Then
+  $s(W) \le s(Q)$ whenever $W \subseteq Q \subsetneq X$, and so $X$ is
+  rigid in dimension $d$ (part~(1) of \cref{lem:deficiency-core-bound-d}),
+  against the choice of $W$. So $s(W) \le s(X)$ for every $X \supseteq W$,
+  and the planar deficiency is additive at $W$
+  (\cref{lem:deficiency-additive-core}). If a body $u \notin W$ were
+  adjacent to $t \ge 2$ bodies of $W$, then
+  $s(W \cup \{u\}) = s(W) + 3 - 2t < s(W)$
+  (\cref{lem:deficiency-add-body}). So no body outside $W$ is adjacent to
+  two bodies of $W$.
+\end{proof}
+
+\begin{fmlnote}
+  In the lemmas of this subsection the formalization states the hypothesis
+  that $G$ has no planar-rigid set as sparsity. The two are equivalent, and
+  the proofs above use only sparsity. The formalization has no name for
+  an additive set. The three lemmas on additive sets list the conditions,
+  with a body $r \in W$ to which $G[W]$ is contracted, as this body is an
+  argument of the contraction (\cref{def:rigid-contraction}).
+\end{fmlnote}
 
 \subsection{Some step always applies in dimension three}
 % takes sec:main-component-coverage (group 7)

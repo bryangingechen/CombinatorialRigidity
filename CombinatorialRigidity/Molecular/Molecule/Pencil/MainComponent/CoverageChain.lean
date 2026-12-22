@@ -10,14 +10,14 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Cove
 /-!
 # Chains, and graphs of degree two everywhere
 
-Chains of bodies of degree two (`def:pencil-lifted-chain`, `sec:main-component-coverage`), and the
-two
-lemmas on them that the structural coverage uses: if `G` satisfies the standing hypotheses, with
-`G − v` connected for every body `v` and some body of degree other than two, every body of degree
-two is an interior body of a chain (`lem:pencil-lifted-chain-exists`); and a graph satisfying the
-standing hypotheses all of whose bodies have degree two is a cycle, and reduces by the cycle clause
-of `Graph.StepApplies` (`lem:pencil-lifted-cycle-reduces`). Both extend an open ear through a body
-of
+Chains whose ends have degree at least three (`def:pencil-lifted-chain`), and two lemmas that the
+structural coverage uses, all in `blueprint/src/chapter/pencil-cases.tex` (`sec:pencil-cases`). In
+this file and the later ones a chain is one whose ends have degree at least three. If `G` satisfies
+the standing hypotheses, with `G − v` connected for every body `v` and some body of degree other
+than two, every body of degree two is an interior body of a chain
+(`lem:pencil-lifted-chain-exists`); and a graph satisfying the standing hypotheses all of whose
+bodies have degree two is a cycle (`lem:pencil-lifted-cycle-reduces`), and so it reduces by the
+cycle clause of `Graph.StepApplies`. Both extend an open ear through a body of
 degree two as far as possible along bodies of degree two (`Graph.IsOpenEar.exists_maximal`), by
 strong induction on `|V₁|`: while an end has degree two and is not adjacent to the other end, it
 moves into the interior and its other neighbour becomes the end (`Graph.IsOpenEar.exists_cons`, by
@@ -36,12 +36,13 @@ two (`lem:pencil-lifted-sparse-count`) and the good ear of a rigid graph
 
 ## Main results
 
-* `Graph.IsChain`: `def:pencil-lifted-chain`, a chain.
+* `Graph.IsChain`: `def:pencil-lifted-chain`, a chain whose ends have degree at least three.
 * `Graph.SimpleConnectedTwoLeDegree.exists_isChain`: `lem:pencil-lifted-chain-exists`, every body of
   degree two lies on a chain.
-* `Graph.SimpleConnectedTwoLeDegree.stepApplies_of_forall_degree_eq_two`:
-  `lem:pencil-lifted-cycle-reduces`, a graph of degree two everywhere is a cycle, and reduces to the
-  graphs smaller than it.
+* `Graph.SimpleConnectedTwoLeDegree.exists_cycle_of_forall_degree_eq_two`:
+  `lem:pencil-lifted-cycle-reduces`, a graph of degree two everywhere is a cycle.
+* `Graph.SimpleConnectedTwoLeDegree.stepApplies_of_forall_degree_eq_two`: a case of
+  `thm:pencil-lifted-coverage`, such a graph reduces to the graphs smaller than it.
 * `Graph.IsOpenEar.exists_maximal`: a step of both, the maximal ear.
 -/
 
@@ -139,9 +140,9 @@ theorem _root_.Graph.IsOpenEar.exists_maximal [Finite α] [Finite β] {G : Graph
 
 /-! ## Chains -/
 
-/-- **A chain** of `G` (`def:pencil-lifted-chain`): an open ear with at least one interior body,
-whose
-interior bodies have degree two in `G` and whose ends have degree at least three. -/
+/-- **A chain of `G` whose ends have degree at least three** (`def:pencil-lifted-chain`): an open
+ear with at least one interior body, whose interior bodies have degree two in `G` and whose ends
+have degree at least three. -/
 structure _root_.Graph.IsChain (G : Graph α β) (V₁ : Set α) {k : ℕ} (x : Fin k → α) (a b : α)
     (e : Fin (k + 1) → β) : Prop extends G.IsOpenEar V₁ x a b e where
   one_le : 1 ≤ k
@@ -251,9 +252,11 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_isChain [Finite α] [Fini
       exact hy.symm.false_of_adj_of_degree_eq_two hG h2c hhub hm hd.symm
         (by have := hG.two_le_degree d (hV hy.right_mem); omega)
 
-/-- **A graph of degree two everywhere is a cycle**, the data (a step of
-`lem:pencil-lifted-cycle-reduces`): the fields of its cycle clause (`Graph.StepApplies.cycle`), the
-maximal ear through one body with its one non-path edge. -/
+/-- **A graph of degree two everywhere is a cycle** (`lem:pencil-lifted-cycle-reduces`): if `G`
+satisfies the standing hypotheses and every body has degree two, `G` is a path on all its bodies
+with one more edge, which joins the ends of the path. The maximal ear through one body
+(`Graph.IsOpenEar.exists_maximal`) has adjacent ends, as both have degree two, and the path with the
+edge of its ends is closed under adjacency, so it is all of `G`, as `G` is connected. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_cycle_of_forall_degree_eq_two [Finite α]
     [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (h2 : ∀ v ∈ V(G), G.degree v = 2) :
@@ -328,11 +331,10 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_cycle_of_forall_degree_eq
       · exact h'
     · exact absurd hu (hy.notMem i)
 
-/-- **A graph of degree two everywhere is a cycle** (`lem:pencil-lifted-cycle-reduces`): if `G`
-satisfies the standing hypotheses and every body has degree two, `G` reduces to the graphs smaller
-than it, by the cycle clause (`Graph.StepApplies.cycle`). The maximal ear through one body
-(`Graph.IsOpenEar.exists_maximal`) has adjacent ends, as both have degree two, and the path with the
-edge of its ends is closed under adjacency, so it is all of `G`, as `G` is connected. -/
+/-- **The step at a cycle** (a step of `thm:pencil-lifted-coverage`): if `G` satisfies the standing
+hypotheses and every body has degree two, `G` reduces to the graphs smaller than it, by the cycle
+clause (`Graph.StepApplies.cycle`), whose data are
+`Graph.SimpleConnectedTwoLeDegree.exists_cycle_of_forall_degree_eq_two`'s. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_forall_degree_eq_two [Finite α]
     [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (h2 : ∀ v ∈ V(G), G.degree v = 2) :

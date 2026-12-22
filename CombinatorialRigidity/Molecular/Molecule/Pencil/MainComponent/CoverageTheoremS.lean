@@ -34,8 +34,10 @@ of degree two (`MainComponent/SparseCount.lean`, `lem:pencil-lifted-sparse-count
 * `Graph.IsChain.stepApplies_of_chainUsable`: `lem:pencil-lifted-chain-reduces`, a usable chain
 gives a
   reduction.
-* `Graph.SimpleConnectedTwoLeDegree.stepApplies_of_deficiency_two_rigid`:
-  `lem:pencil-lifted-planar-rigid-reduces`, contraction at a maximal planar-rigid set.
+* `Graph.exists_rigidCore_of_deficiency_two_pos`: `lem:pencil-lifted-planar-rigid-reduces`, a
+  maximal planar-rigid set.
+* `Graph.SimpleConnectedTwoLeDegree.stepApplies_of_deficiency_two_rigid`: a case of
+  `thm:pencil-lifted-coverage`, contraction at a maximal planar-rigid set.
 * `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore`: `thm:pencil-lifted-theorem-s`, a core when
 no
   chain is usable.
@@ -91,8 +93,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_additiveCore {G :
   · exact Graph.simpleConnectedTwoLeDegree_rigidContract_induce hG htec hr hWss hatt
   · exact Graph.rigidContract_vertexSet_ncard_lt hWss.subset hW2
 
-/-- **Contraction at a planar-rigid set** (a step of `lem:pencil-lifted-planar-rigid-reduces`): let
-`G`
+/-- **Contraction at a planar-rigid set** (a step of `thm:pencil-lifted-coverage`): let `G`
 satisfy the standing hypotheses and be 2-edge-connected, and let `W ⊊ V(G)` have `|W| ≥ 2` and
 `def₂(G[W]) = 0`, with no body outside `W` adjacent to two bodies of `W`. Then `G` reduces to the
 graphs smaller than it, by the contraction clause (`Graph.StepApplies.rigidContract`): `G/G[W]`
@@ -108,7 +109,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_rigidCore {G : Gr
     ⟨Graph.simpleConnectedTwoLeDegree_rigidContract_induce hG htec hr hWss hatt,
       Graph.rigidContract_vertexSet_ncard_lt hWss.subset hW2⟩
 
-/-- **A maximal planar-rigid set** (a step of `lem:pencil-lifted-planar-rigid-reduces`): with
+/-- **A maximal planar-rigid set** (`lem:pencil-lifted-planar-rigid-reduces`): with
 `def₂(G) > 0` and a planar-rigid set `Y`, a maximal planar-rigid set `W ⊇ Y`
 (`Graph.exists_maximal_deficiency_induce_eq_zero`) is proper, as `def₂(G) > 0`, and no body outside
 `W` is adjacent to two bodies of `W`, as such a body would enlarge it
@@ -133,8 +134,7 @@ theorem _root_.Graph.exists_rigidCore_of_deficiency_two_pos {G : Graph α β}
   have := hmax (insert u W) (Set.subset_insert _ _) (Set.insert_subset huV hWV) hins
   exact hu (this ▸ Set.mem_insert u W)
 
-/-- **Contraction at a maximal planar-rigid set** (`lem:pencil-lifted-planar-rigid-reduces`): let
-`G`
+/-- **Contraction at a maximal planar-rigid set** (a step of `thm:pencil-lifted-coverage`): let `G`
 satisfy the standing hypotheses and be 2-edge-connected, with `def₂(G) > 0` and a planar-rigid set
 `Y`. Then `G` reduces to the graphs smaller than it, by the contraction clause at a maximal
 planar-rigid set `W ⊇ Y` (`Graph.exists_rigidCore_of_deficiency_two_pos`). -/

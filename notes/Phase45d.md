@@ -3,22 +3,18 @@
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
 (PENCIL-READ). Items 1 to 6, 8 and 14 to 39 of 39 closed (the PI reopened 19 as item 22). **The
 reduction chapter, `pencil-reduction.tex`, is the exemplar** (signed off 2026-12-02,
-*Decisions*): the pattern for the other four chapters is that file and the rebuilt realizations
-chapter, with `blueprint/AUTHORING.md` principles A to F. The realizations chapter landed
-2026-12-03 (item 5); item 21's stop rewrote both (items 22 to 29). **The PI's read of the two
-(item 30) is done (2026-12-08 to 19)**: the openings by a rule on trial (item 32); the
-realizations chapter rebuilt on another outline, by rules the PI has kept, and passed whole (item
-35); the reduction chapter read, with one point, that its comments at `d = 3` go in a subsection
-of their own (item 36, landed 2026-12-19). **The three long chapters are released, and the first,
-`pencil-lifting.tex`, is written** (item 6, 2026-12-19 to 21), in seven subsections and six
-groups of commits (`notes/pencil-read/lifting.md`); `pencil.tex` is deleted. The PI read group 1
-and item 36's subsection (2026-12-20), with one point, the remark `rem:pencil-why-lifting`, and
-groups 2 to 6 (2026-12-21), with a wish for figures. Not read by the PI: item 38, the overview's
-paragraph on why the proof uses lifted pictures; items 37 and 39, on dimension two (39, the Lean
-change, landed 2026-12-21). **The lifting chapter's two reads are acted on**, in two text
-commits and one of shorter Lean proofs (item 11, `notes/pencil-read/lifting-reads.md`). **The induction
-is open** (item 7), as two chapters, with their openings and an outline in eight groups
-(`notes/pencil-read/induction.md`); groups 1 to 3 are landed. **Next: groups 4 and 6, which are drafted.**
+*Decisions*): the pattern for the other chapters is that file and the rebuilt realizations
+chapter, with `blueprint/AUTHORING.md` principles A to F. **Three of the chapters are written and
+read by the PI**: these two (item 30, 2026-12-08 to 19) and the lifting chapter,
+`pencil-lifting.tex` (item 6, 2026-12-19 to 21; `notes/pencil-read/lifting.md`), with a wish for
+figures. Its two reads are acted on (item 11, `notes/pencil-read/lifting-reads.md`). Not read by
+the PI: item 38, the overview's paragraph on why the proof uses lifted pictures; items 37 and 39,
+on dimension two; the induction chapters.
+
+**The induction is open** (item 7), as two chapters, the steps (`pencil-induction.tex`) and the case
+analysis (`pencil-cases.tex`), in eight groups (`notes/pencil-read/induction.md`). Groups 1 to 3 and
+6 are landed. **Next: group 4, chains with four or more interior bodies (drafted) and with three;
+then groups 5, 7 and 8.**
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -253,7 +249,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
   that the table moves to the overview. The mark on `lem:pencil-d-lift-realization` is item 9's.
 - [ ] **7. The induction on lifted pictures** (section 6), in two chapters, the steps
   (`pencil-induction.tex`) and the case analysis (`pencil-cases.tex`), as it runs long; opened 2026-12-21,
-  eight groups (`notes/pencil-read/induction.md`), groups 1 to 3 landed. With it: the
+  eight groups (`notes/pencil-read/induction.md`), groups 1 to 3 and 6 landed. With it: the
   four derived chain-step nodes merged (list (b)); the radical bound as its own lemma (list (c));
   the two new nodes of decision 6; the sentences of list (d) that live in these sections; why
   `d + κ ≤ 6`, in three sentences, at the stars-three node (decision 8, item 7).
@@ -365,8 +361,8 @@ scheduled:
 Item 39 is landed (2026-12-21).
 Item 11 is done for it (2026-12-21; `lifting-reads.md`).
 **Item 7 is open**: `pencil-induction.tex` (the steps) and `pencil-cases.tex` (the case analysis) have
-their openings, and the first its subsections 1 to 5 (groups 1 to 3, 2026-12-21 and 22). **Next are
-groups 4 (its first commit) and 6**, drafted at the same time, and landed one after another
+their openings, the first its subsections 1 to 5, the second its first three (groups 1 to 3 and 6,
+2026-12-21 and 22). **Next is group 4** (its first commit is drafted, the second follows), then 5, 7 and 8
 (`notes/pencil-read/induction.md` §6, §9, and the accounts at its end). There is no stop at item 6. Open
 with the PI, to read: item 39's text, with its five calls; item 38's text, with its four calls; item
 37's two sentences, with its calls; item 20's 105 places (`notes/pencil-read/item20-objects.md`).

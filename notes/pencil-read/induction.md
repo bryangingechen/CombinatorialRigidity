@@ -950,3 +950,103 @@ of §9 for this group, and no edge is new.
 
 The printed pages were looked at, and one display was split that ran into the margin. A title with `$G[W]$` in
 it stopped the print build (`SETUP-AND-PITFALLS.md`). The web page was only searched for "??".
+
+## Group 6: the first three subsections of the case analysis (2026-12-22)
+
+The first three subsections of `pencil-cases.tex` are written: "The first cases", "Chains whose ends have
+degree at least three" and "Additive sets". They are facts about graphs, and no lifted picture occurs in them.
+
+**Where the rows went.**
+
+| subsection | nodes, in order | from |
+|---|---|---|
+| The first cases | `lem:pencil-lifted-cut-reduces`, `-cycle-reduces`, `-planar-rigid-reduces` | mc 110, 111, 114 |
+| Chains whose ends have degree at least three | `def:pencil-lifted-chain`, `lem:pencil-lifted-chain-exists`, `-chain-standing` | mc 107 to 109 |
+| Additive sets (`sec:pencil-d-deficiency`) | `lem:pencil-d-maximal-rigid-core`, `lem:pencil-d-chain-core`, `lem:pencil-lifted-sparse-count`, `lem:pencil-d-core-positive-deficiency` | mc 115; pd 33 to 35 |
+
+No node is absorbed and no label goes. `pencil-d.tex` has lost its subsection "Cores in every dimension".
+
+**Pins that go**, four, all of the form "`G` reduces": `Graph.SimpleConnectedTwoLeDegree.stepApplies_of_…`,
+with `not_twoEdgeConnected`, `not_connected`, `forall_degree_eq_two` and `deficiency_two_rigid`.
+**Pins that come**, five: `….exists_bridgePath_of_not_twoEdgeConnected`,
+`….exists_cutVertex_of_not_connected`, `….exists_cycle_of_forall_degree_eq_two`,
+`Graph.exists_rigidCore_of_deficiency_two_pos`, and `….two_mul_ncard_le_ncard_edgeSet` for the new clause.
+By script, the pinned names of the whole blueprint differ in these nine and in nothing else.
+
+**The counts**: 736 nodes, 1,185 pins (1,184, less four, with five), 30 nodes with four or more pins and 5
+missing edges as before, 96 (98), 153 (151) and 204 as before. The 98: `thm:pencil-d-coverage` calls the three
+graph lemmas that are pinned now, and reaches `lem:deficiency-add-body` through one of them. The 151:
+`lem:pencil-d-core-positive-deficiency` calls the lemma of the new clause, and three proofs cite
+`lem:deficiency-sparse`, because the text assumes that there is no planar-rigid set where the Lean assumes
+sparsity.
+
+**Written anew.** The three graph lemmas as statements, with their proofs: the longest path of bridges, the
+two sides at a cut vertex, the longest path of a graph of degree two. The definition of an additive set, in
+prose, with the additivity of the planar deficiency at a set. "The planar count": the letters `e(X)`,
+`s_D`, `s`, and "sparse". The clause `2m ≤ |E(G)|`, and the proof of the count from it. The proof of
+`lem:pencil-d-core-positive-deficiency` cites the clause, and no longer "the count in the proof of".
+
+**Departures from the plan.**
+- `lem:pencil-lifted-sparse-count` stands after `lem:pencil-d-chain-core`, next to the lemma that uses it. The
+  plan's table has it first in its subsection, and its main line has it after the maximal set.
+- `lem:pencil-d-maximal-rigid-core` has two parts, for no body to avoid and for one, where the old text and
+  the pin have a set `X_0` of at most one body. A comment in the source says so. The two are equivalent.
+- Small changes in rows of group 7, so that they still read: the proof of `thm:pencil-lifted-coverage` goes
+  from the graph lemmas to the clauses of `def:pencil-step-applies`; the proof of
+  `thm:pencil-lifted-theorem-s` cites parts (1) and (2) of the maximal set; `thm:pencil-d-chain-or-core` says
+  "additive set"; and the heads of `sec:main-component-coverage` and `sec:pencil-d-chains` say what "chain",
+  and the second also what "core", means in them. In the overview one citation has moved within its sentence.
+
+**The builder's calls.**
+- The additive-set lemmas assume "no planar-rigid set", and the Lean assumes sparsity. A note says that the
+  two are equivalent (`lem:deficiency-sparse`).
+- That part (2) of `lem:pencil-lifted-chain-standing` applies at `x_2` for `k ≥ 2` is a paragraph after the
+  lemma, and not a part of it, as no pin says it.
+- The first two subsections have no label (item 12). The conditions of an additive set are cited by
+  `sec:pencil-d-deficiency`.
+- "A path could leave the set and come back only through one body" is said in two proofs, and has no node.
+- The bridging sentence in the glossary of `main-component.tex` is gone.
+- The credit to KT Lemmas 4.5 and 4.6 is the sentence that the overview already has, after the count.
+
+**Findings.** No old proof was found wrong.
+- The four `stepApplies_of_…` have no pin now, and one caller each,
+  `Graph.SimpleConnectedTwoLeDegree.stepApplies` in `MainComponent/CoverageTheoremS.lean`. Their docstrings
+  call them steps of `thm:pencil-lifted-coverage`. They could be put into that proof. No change is needed.
+- The field `Graph.IsChain.degree_eq_two` follows from the open ear (`Graph.IsOpenEar.degree_eq_two`), so the
+  structure could lose it. The definition in the text does not have it, and a source comment says why.
+- `exists_additiveCore_of_rigidAt` uses of `SimpleConnectedTwoLeDegree` only that `G` is simple. The text has
+  the hypotheses of the pin.
+- The overview cites `lem:pencil-lifted-sparse-count` for "at least `(6/5)|V(G)|` edges". That is a line of
+  its proof, and not in the statement (item 10).
+
+**For the later groups.** Group 7 can cite, with "standing" for "simple, connected, of minimum degree at least
+two":
+- `lem:pencil-lifted-cut-reduces` (1), for a standing graph that is not two-edge-connected: the data of
+  `thm:pencil-d-bridge`, with both sides smaller than `G`. (2), for a standing two-edge-connected graph with
+  `G − v` disconnected: the data of `thm:pencil-d-cut`, with both sides smaller than `G`.
+- `lem:pencil-lifted-cycle-reduces`, for a simple connected graph whose bodies all have degree two:
+  `thm:pencil-d-cycle` applies.
+- `lem:pencil-lifted-planar-rigid-reduces`, for any multigraph with `def_2(G) > 0` and a planar-rigid set. It
+  gives the set only. That `G/W` is smaller than `G` is `lem:pencil-contract-standing` with
+  `lem:reduction-measure`, and needs a standing two-edge-connected `G`; the step is
+  `cor:pencil-d-contract-rigid`.
+- `lem:pencil-lifted-chain-exists`, and part (1) of `lem:pencil-lifted-chain-standing`: a standing graph with
+  `G − v` connected for every `v`; for the first, also a body of degree at least three. Part (2): any body of
+  degree two of a standing graph, with neighbours that are not adjacent.
+- The additive-set lemmas, for a standing graph with no planar-rigid set: the maximal set and the chain with
+  two or more interior bodies for `d ≥ 2`, the positive deficiency for `d ≥ 3`.
+- Each of these is a fact about graphs only. None says "some step applies".
+
+What is left for group 7: the proof of `thm:pencil-d-coverage` still says "the proof of part (1) of", "the
+proof of part (2)", "the proof of" and "As in the proof of" for the first cases; all four can cite the
+statements now. The end of the proof of `lem:pencil-d-chain-count` cites "the count in the proof of part (2)"
+of `lem:pencil-lifted-sparse-count` for `s_6 ≤ −2`; this is still true, as the statement has `≤ 0`. The two
+local conventions on "chain" and "core" go with their sections.
+
+**The coordinator's read (2026-12-22).** The three subsections were read whole at the landing, each statement
+against its pin and each proof and count derived again: nothing to change. After the rebase on group 2 the
+citation of `lem:pencil-contract-standing` names its part (2), and the subsection "Configurations in every
+dimension" of `pencil-d.tex` loses the sentence on what is left of it, as nothing is. The counts there: 730 nodes
+as before and 1,179 pins for 1,178. All gates were run, `lake lint` among them, and all the printed pages looked at.
+
+**Not checked.** The web page, but for a search. The paper of Katoh and Tanigawa was not opened.

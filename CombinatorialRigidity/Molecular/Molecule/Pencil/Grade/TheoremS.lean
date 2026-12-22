@@ -11,7 +11,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Spar
 # Cores in every dimension
 
 The lemmas that find a core in every dimension `d = n` (`sec:pencil-d-deficiency`,
-`blueprint/src/chapter/pencil-d.tex`), with `D = bodyBarDim n`. A set `W` is *rigid at `n`* if
+`blueprint/src/chapter/pencil-cases.tex`, where a core is an *additive set*), with
+`D = bodyBarDim n`. A set `W` is *rigid at `n`* if
 `def(G̃[W]) = 0` at `n`. A *core at `n`* is a set `W ⊊ V(G)` of at least two bodies, rigid at `n`,
 with no body outside `W` adjacent to two bodies of `W`, and a body `r ∈ W` with
 `def₂(G[W]) + def₂(G / G[W]) ≤ def₂(G)`: rigidity is read at `D`, additivity in the plane. At
@@ -115,7 +116,8 @@ adjacent. If `def₃(G) > 0`, then `G` has a core at `n`. It is a set `W` of lea
 
 Each part of a tight partition `P` at `n = 3` is rigid at `n = 3`
 (`Graph.IsTightPartition.deficiency_induce_eq_zero`, `lem:deficiency-tight-part`), so at `n`. The
-singletons have value `6(|V(G)| − 1) − 5|E(G)| < 0` (the count of `lem:pencil-lifted-sparse-count`),
+singletons have value `6(|V(G)| − 1) − 5|E(G)| < 0` (by the first claim of
+`lem:pencil-lifted-sparse-count`(2)),
 so some part `Z` has two or more bodies, and `s(Z) < s(V(G))`, as `P` has planar value at least one
 (`lem:deficiency-singleton-bound`). So `s(W) ≤ s(Z) < s(V(G))` and `W ≠ V(G)`. A set `X ⊇ W` with
 `s(X) < s(W)`, of least size, would be rigid at `n` (`Graph.deficiency_induce_eq_zero_of_le`,
