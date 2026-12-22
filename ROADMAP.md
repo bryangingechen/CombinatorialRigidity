@@ -1597,8 +1597,9 @@ base cases first, and the case analysis is a tenth shorter. The two reads of the
 false result, and it is redrafted by them the same day, on the same plan, with an example of a lift that
 does not extend. The overview's own edits have begun (2026-12-22): its account of the induction on lifted
 pictures follows the two chapters, with one short argument for the additive set in place of a table of six
-cases. So does its account of claim (c). Next are
-the class of the induction and the additions to its last section (`notes/Phase45d.md`).
+cases. So does its account of claim (c). Its last section now says what is open: among other questions, which
+graphs have a nondegenerate realization, with the 933 small graphs tested. Next is the table of labels
+and names, for the PI (`notes/Phase45d.md`).
 Detail →
 `notes/Phase45d.md` + `notes/Phase45-design.md`.
 
@@ -1761,7 +1762,8 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
   2026-11-18, ahead of ORIGAMI. Two necessary conditions are known
   (`lem:pencil-feasible-hub-conditions`); the first step is to test by exact computation on small
   graphs whether they suffice (`notes/Phase45-design.md` §7 and §9.4; the codename is the
-  coordinator's). Not open; `HARNESS.md` binds its research side. **Next after it:** ORIGAMI's
+  coordinator's). They do for the 933 simple two-edge-connected graphs on 4 to 10 bodies that
+  satisfy them (`notes/scripts/natural/nondeg.py`, 2026-12-22). Not open; `HARNESS.md` binds its research side. **Next after it:** ORIGAMI's
   open (below), with the PI.
 - **ORIGAMI** — the planar-blocks / "molecular origami" conjecture
   (Chen–Cruickshank–Kitson, arXiv:2309.06804, §4.3): block-and-hole

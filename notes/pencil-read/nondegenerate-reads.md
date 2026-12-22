@@ -91,8 +91,8 @@ pins are now in its proof's `\uses`, with a comment.
   which vectors a point depends on.
 - B 4, the bound `|X| + 4` on the extended lifts: the proof uses it, as it is the condition that is open.
 - A 5.4, B R5: `lem:pencil-d-lift-transport` is used nowhere. The PI kept it (S16), so it stays; call 4.
-- A 5.6, whether the two necessary conditions suffice for two-edge-connected graphs: true for A's 253;
-  PENCIL-NONDEG.
+- A 5.6, whether the two necessary conditions suffice for two-edge-connected graphs: true for A's 253, and for all
+  933 on 4 to 10 bodies (`notes/scripts/natural/nondeg.py`); PENCIL-NONDEG.
 - A 5.2, `K_{2,3}` at `d = 4`: `rem:pencil-d-lift-cycle` has its lifts, not the rank as a number.
 - What the chapter and the overview both tell (A 7, B 4): item 10.
 - The figures (A 8, B 7): design doc §9.4, PENCIL-FIGURES.

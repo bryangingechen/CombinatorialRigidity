@@ -1232,4 +1232,5 @@ Working codenames, the coordinator's; the PI may rename them.
 - **PENCIL-NONDEG.** Which graphs have a nondegenerate pencil realization (§7, the third
   question; the PI: "It seems like a missing piece for the story?"). First step: by exact
   computation on small graphs, whether the two necessary conditions of
-  `lem:pencil-feasible-hub-conditions` suffice.
+  `lem:pencil-feasible-hub-conditions` suffice. *Done for the simple two-edge-connected graphs on
+  4 to 10 bodies* (2026-12-22, `notes/scripts/natural/nondeg.py`): all 933 that satisfy them have one.

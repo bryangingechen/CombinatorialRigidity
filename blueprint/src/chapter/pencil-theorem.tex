@@ -373,7 +373,7 @@ most three among the body and its neighbours have degree at least three,
 and no triangle contains two bodies of degree at least three
 (\cref{lem:pencil-feasible-hub-conditions}). Which multigraphs have a
 nondegenerate pencil realization is open. We do not know whether the two
-conditions suffice.
+conditions suffice (\cref{sec:pencil-theorem-sources}).
 
 \subsection{Preliminaries}
 \label{sec:pencil-theorem-prelim}
@@ -1618,6 +1618,20 @@ all have degree at least two some step applies, with smaller graphs
 that again satisfy these hypotheses (\cref{sec:pencil-cases}). The
 proposition then follows by strong induction on the number of bodies
 (\cref{thm:pencil-lifted-coverage}).
+
+\emph{The class of graphs.} The reduction uses the proposition only at
+simple two-edge-connected graphs
+(\cref{rthm:pencil-theorem-reduction}). The induction is over a larger
+class, because the two-edge-connected graphs are not closed under its
+steps. One of them removes the interior bodies of a chain, and the graph
+that is left can have a bridge. Take two cycles of length five, joined by
+one edge and by a chain with five interior bodies, the ends of the chain
+being bodies of the cycles other than the ends of the edge. This graph is
+two-edge-connected, and the step at the chain removes its interior bodies.
+The two cycles are left, joined by a bridge. The induction is not one along
+an ear decomposition either: removing a chain is one kind of step among
+several, beside the contraction and the steps at a cut vertex and at a
+path of bridges.
 
 This subsection gives the scheme that the steps share, and then the
 steps: equal deficiencies, the cut vertex in full, the path of bridges,
@@ -3193,8 +3207,8 @@ dimension $d$ is \emph{nondegenerate} (\cref{def:pencil-d-nondegenerate})
 when
 \begin{enumerate}
   \item[(i)] adjacent bodies have linearly independent normals;
-  \item[(ii)] at every body $v$, every set $T \subseteq N_{\ge 3}[v]$ of
-    at least two bodies has $\dim \bigcap_{w \in T} \Pi_w \le 4 - |T|$;
+  \item[(ii)] at every body $v$, $\dim \bigcap_{w \in T} \Pi_w \le 4 - |T|$
+    for every set $T \subseteq N_{\ge 3}[v]$ of at least two bodies;
   \item[(iii)] at every body $v$ of degree at most two, the normals $b_w$
     with $w \in N[v]$ are linearly independent.
 \end{enumerate}
@@ -3642,8 +3656,8 @@ realizations from it.
 \label{sec:pencil-theorem-sources}
 
 This subsection says which parts of the proof are classical, and whose,
-and which are new as far as we have found. It then guides the reader
-through the later chapters, which carry out the proof in full, and gives
+and which are new as far as we have found, and lists some open questions.
+It then guides the reader through the later chapters, which carry out the proof in full, and gives
 a dictionary of their notation.
 
 \emph{From Katoh and Tanigawa.} The theorem strengthens theirs in
@@ -3842,6 +3856,42 @@ stated. The sources above state their results over the real numbers.
 The statements of
 this proof hold over every infinite field.
 
+\emph{How many pencil realizations there are.} Let $G$ be a simple graph
+with at least one body, whose bodies all have degree at least two. The
+molecular frameworks on $G$ have $3|V(G)|$ parameters, three for the point
+of each body. The lifted pictures over the general pictures of $G$ have
+$2|V(G)| + 3 + \operatorname{def}_2(G)$ parameters, which is a smaller number
+unless every body has degree two (\cref{rem:pencil-parameter-count}).
+
+\emph{Open questions.} We do not know the answers to the following
+questions about dimension three.
+\begin{itemize}
+  \item \emph{Which multigraphs have a nondegenerate pencil realization?}
+    The two conditions of \cref{lem:pencil-feasible-hub-conditions} are
+    necessary, and we do not know whether they suffice. Over fields of
+    characteristic zero they do for the simple two-edge-connected graphs on
+    four to ten bodies. There are $933$ such graphs that satisfy both
+    conditions, and a computation in exact arithmetic found a nondegenerate
+    pencil realization of each over $\Q$.
+  \item \emph{Which multigraphs satisfy the conclusion of claim (b)?} Every
+    simple graph does. The triangle with one edge doubled does, and two
+    bodies joined by two edges do not
+    (\cref{sec:pencil-theorem-statement}).
+  \item \emph{Which simple graphs have a pencil realization at the
+    deficiency rank in which adjacent bodies have both distinct points and
+    distinct panels?} Those that are two-edge-connected, have at least four
+    bodies and have no planar-rigid set do
+    (\cref{sec:pencil-theorem-nondegenerate}). The triangle does not. Each
+    of its panels contains its three points, so two different panels put the
+    points on a line. This line is then the hinge of all three edges, and the
+    rank is ten and not twelve.
+  \item \emph{What are all the pencil realizations of a graph?} At
+    $K_{2,3}$ we count two families with the same number of parameters, and
+    the lifted pictures over the general pictures are in one of them
+    (\cref{rem:pencil-parameter-count}). We do not know the families at an
+    arbitrary graph, or which of them is the largest.
+\end{itemize}
+
 \emph{Where the details are.} The later chapters prove every step, in a
 different order. \Cref{sec:pencil-reduction} proves the reduction, in
 every dimension. \Cref{sec:pencil-realization} gives the definitions,
@@ -4025,6 +4075,27 @@ extend to dimension $d \ge 4$. The later chapters therefore prove claim
 earlier proof in Lean
 is in the history of the project, last at
 commit~\href{https://github.com/bryangingechen/CombinatorialRigidity/commit/9c68719e369aa2d8cee7f9ab2f01653bc32ba4bc}{\texttt{9c68719e}}.
+
+\emph{An earlier proof at three interior bodies.} In dimension three, the
+step at a chain with three interior bodies was first proved without the
+radical of a form. In the notation of
+\cref{sec:pencil-theorem-induction}, let $\rho + \Lambda''$ contain
+$\operatorname{star}(p_{x_1})$ and $\operatorname{star}(p_{x_3})$. The two
+stars together span the hyperplane of all $\omega \in \bigwedge^2 K^4$ with
+$\omega \wedge p_{x_1} \wedge p_{x_3} = 0$. So $\rho + \Lambda''$ is all of
+$\bigwedge^2 K^4$ if some $\theta \in \rho$ has
+$\theta \wedge p_{x_1} \wedge p_{x_3} \neq 0$. If no $\theta \in \rho$ has
+this at a general placement, then $\theta \wedge u \wedge w = 0$ for all
+$\theta \in \rho$, $u \in \pi_a$ and $w \in \pi_b$. It follows that
+$\rho = 0$ when $\pi_a \neq \pi_b$, and that $\rho$ and $\Lambda''$ lie in
+$\bigwedge^2 \pi_a$ when $\pi_a = \pi_b$. In both cases
+$\rho + \Lambda''$ has dimension at most three and cannot contain a
+hyperplane. From $d = 4$ on the two stars do not span a hyperplane
+(\cref{lem:pencil-d-two-stars}), and the argument does not apply. The later
+chapters therefore have one proof for $3 \le d \le 6$
+(\cref{thm:pencil-d-open-ear-three}). The formalization of the earlier proof
+in Lean is in the history of the project, last at
+commit~\href{https://github.com/bryangingechen/CombinatorialRigidity/commit/ce53382a023c0b1f98f02f275a65d8d6e6254b2b}{\texttt{ce53382a}}.
 
 \emph{How the parts depend on one another.} The reduction uses the
 induction on lifted pictures only at the simple two-edge-connected

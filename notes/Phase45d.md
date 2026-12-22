@@ -1,7 +1,7 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as six (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1 to 9, 11 and 14 to 39 of 39 closed (the PI reopened 19 as item 22). **The
+(PENCIL-READ). Items 1 to 11 and 14 to 39 of 39 closed (the PI reopened 19 as item 22). **The
 reduction chapter, `pencil-reduction.tex`, is the exemplar** (signed off 2026-12-02,
 *Decisions*): the pattern for the other chapters is that file and the rebuilt realizations
 chapter, with `blueprint/AUTHORING.md` principles A to F. **All six chapters are written, and the
@@ -14,7 +14,7 @@ a wish for figures. Not read by the PI: the two chapters on the induction, `penc
 `notes/pencil-read/nondegenerate.md`, `nondegenerate-reads.md`); item 38, the
 overview's paragraph on why the proof uses lifted pictures; items 37 and 39, on dimension two.
 
-**Next: item 10 (d) and (e)**, of the overview's own edits, by its list below; then item 12, the table of labels, for the PI.
+**Next: item 12**, the table of labels and names, for the PI; then item 13, the close.
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -60,14 +60,7 @@ first, the text's objects a paper's (`A_e`, inclusions, triples), one level of r
 term for a construction or an idea that the text repeats in words (the PI, 2026-12-19).
 
 **The exemplar** has the six rounds of the sign-off in it, each with its rule (*Decisions*,
-item 2; `blueprint/AUTHORING.md` principles A, B, D and F). **One fact that item 28 cut
-from it rests on a command**: the example of its paragraph on why two-edge-connected (two
-5-cycles joined by an edge and by a chain with five interior bodies, whose ends are not the
-edge's: item 11 added that clause from the graph the command names) is in the class where the
-first five rows of the `d = 3` table fail, by `printf 'Nhc?HC@@K??@?@??__G\n' |
-PYTHONHASHSEED=0 python3 notes/scripts/natural/shortrows.py --g6 --show 2`. The chain row then
-removes the chain, and the bridge is by inspection. Item 10 moves the example, as written, to
-the overview (its entry has where the cut sentences are).
+item 2; `blueprint/AUTHORING.md` principles A, B, D and F).
 
 **Prose the PI has not read**, for the stop at the close (the exemplar is read):
 
@@ -224,22 +217,10 @@ One commit each unless the item says otherwise. Sections are named by their labe
 - [x] **8. The near-empty Lean files folded** (`e06f2946`): three declarations moved unchanged.
 - [x] **9. Nondegenerate realizations** (`pencil-nondegenerate.tex`; section 7 and section 8's lifts), 2026-12-22,
   one commit; `main-component.tex` and `pencil-d.tex` are deleted: `notes/pencil-read/nondegenerate.md`.
-- [ ] **10. The new chapter's own edits** (`pencil-theorem.tex`), in parts, a commit each or fewer:
-  (a) *The induction, as the chapters now have it*, (b) *letters and terms*, and (c) *claim (c), sections 7 to 9*, with
-  the symbols `N[v]`, `N_{≥3}[v]` and `T` (6.7): done, 2026-12-22. Every changed place:
-  `notes/pencil-read/item10-overview.md`.
-  (d) *The class of the induction* (7.1, from the reduction chapter): why it is larger than the two-edge-connected
-  graphs, with the example at `d = 3` and "ear decomposition" once. **Moved, not rewritten**: the sentences that item
-  28 cut are lines 279 to 293 of `blueprint/src/chapter/pencil-reduction.tex` at `3f9421c5` (from "The induction on
-  lifted pictures"; `git show 3f9421c5:blueprint/src/chapter/pencil-reduction.tex`), and the example in them is a
-  checked fact (*Current state* has its command).
-  (e) *Section 9's additions*: that the pairing proof existed, its idea, a link to the last commit that formalized it;
-  the paragraph of open questions (decision 9), with what the other families of pencil realizations are and
-  whether the two necessary conditions suffice (true for 253 graphs, `nondegenerate-reads.md`); one sentence on how
-  large the pencil realizations are among the molecular frameworks (item 14). Decision 9's five entries of
-  `notes/IdeaBacklog.md`, checked present or added.
-  The details, with places: *For item 10* in `induction-reads.md` and `nondegenerate-reads.md`, *Item 10* in
-  `induction.md`. The guide to the details is re-aimed at six chapters since item 9, and the two remarks are moved.
+- [x] **10. The new chapter's own edits** (`pencil-theorem.tex`), 2026-12-22, in three commits: (a) the induction, (b)
+  letters and terms, (c) claim (c), (d) the class of the induction, moved from the reduction chapter, (e) section 9's
+  additions. Every changed place, for the PI: `notes/pencil-read/item10-overview.md`. Decision 9's five entries of
+  `notes/IdeaBacklog.md` are there.
 - [x] **11. Two reads of each rebuilt chapter, whole, at its completion** (the PI, 2026-12-02 and 12-03,
   *Decisions*): a cold reader (design doc §4), and one with the exemplar and the PI's six rounds
   (`notes/pencil-read/exemplar-rounds.md`). The reports and the merges are in `notes/pencil-read/`: `realizations.md`
@@ -297,14 +278,13 @@ scheduled:
 
 ## Hand-off / next phase
 
-**All six chapters are written, and their reads are acted on** (items 1, 5, 6, 7, 9 and 11). Of item 10, parts (a) to
-(c) are done. **The next concrete task is item 10, parts (d) and (e)**: in `pencil-theorem.tex`, the class of the
-induction moved into section 6 from `pencil-reduction.tex` at `3f9421c5`, and section 9's additions, both as the
-checklist has them. The overview is read by the PI, so add each changed place to `item10-overview.md`. Then item 12's
-table for the PI, and the close.
+**All six chapters are written, their reads are acted on, and the overview follows them** (items 1, 5, 6, 7 and 9 to
+11). **The next concrete task is item 12**: the table of labels and names, as a file in `notes/pencil-read/`, from the
+lists of its checklist entry and a sweep of the seven files for others of the same kinds, each row with the old name,
+the proposed one and the reason. It goes to the PI before anything is renamed. Then the close, item 13.
 The findings on the Lean, for the PI, are lists in `induction.md`, `induction-reads.md`, `nondegenerate.md` and
 `nondegenerate-reads.md`; the largest is that the steps at `d = 3` follow from the general ones (about 500 lines).
-Open with the PI, to read: the chapters above; item 39's text, with its five calls; item 38's text, with its
+Open with the PI, to read: the chapters above; the overview's changed places (`item10-overview.md`); item 39's text, with its five calls; item 38's text, with its
 four calls; item 37's two sentences, with its calls; item 20's 105 places
 (`notes/pencil-read/item20-objects.md`). The audit of item 26's chapter:
 `notes/pencil-read/realizations-lean-audit-2.md`.
@@ -336,27 +316,10 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   8, 11, 13, 17, 18 and 19) and on the dictionary; a citation of *Decisions* for one of them is
   to that file. The rules they made are `blueprint/AUTHORING.md`'s, in principles A, B, D and F,
   with "mutually incident" in its dictionary.
-- **Item 14 added (the PI, 2026-11-24).** The PI asked, of the pencil and molecular theorems: "is
-  it easy to see that there are many molecular configurations that are non-pencil (e.g. do we
-  know the dimension of such configurations?)". Of the answer (a general one is not; `2n + 3 +
-  def_2(G)` parameters over a general picture): "I think it could be worth stating and
-  formalizing this." Of two Lean results and their nodes, with no statement on the dimension of
-  a variety: "Yes, let's add it as a new 45d item. I guess we can start it in a fresh session
-  rather than this one." So 45d has new mathematics, which its open did not plan.
-- **Item 16 added (the PI, 2026-11-24).** Asked how loops reach step (3), the PI was shown the
-  parallel step's third edge, and a loopless induction. The PI: "Yes, I think dealing with loops
-  all at once rather than carrying them through the induction is better." Asked whether to state
-  everything for loopless multigraphs, shown that the earlier chapters admit loops throughout:
-  "Great, let's go with the project convention so far then. Let's add it as a new item, but
-  we'll do the commit in a fresh session." So the main results keep loops, and item 16 has its
-  recipe.
-- **How the four chapters are written and read (the PI, 2026-12-03).** At the open of a
-  coordinating session the coordinator put its three proposals of 2026-12-02 as one question,
-  each a choice, beside "Decide at item 5". The PI chose all three: "(a) A third, short stop",
-  "(b) Subsection-group commits", "(c) Cold reads per chapter". So the plan of design doc §9.3
-  changes: item 21; items 6, 7 and 9 in several commits (*Architectural choices*); item 11 at
-  each chapter's completion, with a second reader. That item 5's reads precede the stop, and
-  that the reduction chapter is read beside it, are the coordinator's.
+- **The PI's answers from 2026-11-24 to 2026-12-20 are moved, as written, to
+  `notes/pencil-read/decisions-45d.md`**: items 14 and 16 added, how the chapters are written and read, the trials,
+  the answers of 2026-12-17, 19 and 20, 32 (c) and (e), the symbols, and 35 (a). A citation of *Decisions* for one of
+  them is to that file.
 - **Item 21, the stop at the realizations chapter (the PI, 2026-12-08, two sessions).** The
   PI's words, under each bullet, with the question as put, and what was decided:
   `notes/pencil-read/item21-for-the-pi.md`. Its rules on the text are in *Current state*, its work
@@ -365,49 +328,6 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   the reference papers and the growth of the two openings are in
   `notes/pencil-read/item30-the-pi-read.md`. Decided, on trial: the rule of item 32 (a), and
   the reduction chapter's opening as its sample.
-- **The Lean trials run while the PI reads the sample (the PI, 2026-12-08).** Asked "After the
-  sample opening (item 32 (b)) lands, the work log has a stop for you to read it (32 (c)), and
-  says the two Lean trials (item 24, S22; item 29, the singleton bound) do not wait on your
-  read. Shall I run them while you read?", the PI chose "Run 24 then 29 (Recommended)", whose
-  description was "I tell you when the sample is ready, then dispatch item 24 and item 29 one
-  at a time while you read; the chapters' text waits for your word on the sample." So the next
-  step for an agent is item 24, then 29, with 32 (c) open beside them.
-- **The PI's answers of 2026-12-17**, at the open of a session (words and the questions as
-  put: `notes/pencil-read/item30-the-pi-read.md`, *The sample, and the points left open*). The
-  sentence of "The induction" on the order of the table is cut; item 29 stands as landed; fix 9
-  is the audit's wording. Told principle D's answer for the four pins, and that five more nodes
-  of the chapter have four to eight, the PI: "Let's fix all of them." (item 33). Then the PI
-  passed the opening, approved item 33's two splits (item 34) and released item 20.
-- **32 (c), the PI's read of the sample's paragraphs (2026-12-18).** The PI's words:
-  `notes/pencil-read/item30-the-pi-read.md`, *The paragraphs of the sample*. Four places are
-  rewritten, with the lessons for 32 (d) (`reduction.md`, *The PI's read of the paragraphs*);
-  the PI read them and passed the sample ("these samples now look good").
-- **Symbols (the PI, 2026-12-18)**: words in `notes/pencil-read/item30-the-pi-read.md`,
-  *Symbols*. *Sizes in symbols* widened in place to objects, without a new rule (the PI: "let's
-  make sure we're not bloating them too mcuh"); the sample's six places in `reduction.md`.
-- **32 (e), the PI's read and the rebuild (2026-12-18).** Words: `item30-the-pi-read.md`, *The
-  realizations chapter's opening and first subsection*. Decided: the outline in five subsections, in place of item 26's order (the three
-  moves); `A_e`, and `def:extensor-through-flat` folded into a note; triples, no names; the rules
-  of *The main line* on trial ("let's try the rules that you suggest"). The coordinator's: the
-  cold reader's outline over its own, and item 35's commits.
-- **35 (a) read, and the hinge (the PI, 2026-12-18).** Words: `item30-the-pi-read.md`, *The
-  rebuild's first part*. (a) is passed, its eight calls standing. The realizations chapter keeps
-  the hinge as the flat `A_e`; the reduction chapter says "hinge" for its extensor, once.
-- **The PI's answers of 2026-12-19.** Words, with each question as put: `item30-the-pi-read.md`,
-  its last four sections. 35 (b) to (e) are passed, the twenty-nine calls standing. The reduction
-  chapter is read, with one point, item 36, "in parallel with item 6", and the long chapters are
-  released. The rules of *The main line* are kept ("Yes, let's proceed."). The long chapters
-  gather their comments at `d = 3` in a subsection ("Yes"). The lifting chapter's order is judged
-  at the read ("Let's make sure the explanation is clear."). Lifted pictures are defined from
-  `d = 2` ("OK"), dimension two is told once, and pointers to it are item 37. A builder may
-  introduce a term. The coordinator's: no stop at item 6's opening; item 36's six calls.
-- **The PI's read of 2026-12-20.** Words: `lifting.md`, *The PI's read of group 1*. Item 36's
-  subsection and group 1 are read, with one point: a comment on why liftings appear in the proof,
-  its intuition and what the literature suggested. It is the remark `rem:pencil-why-lifting`, at
-  the end of "Lifted pictures". The coordinator's: a remark and not the opening (principle F,
-  *The opening*, rule (1)); the calls of group 1 stand, no point being raised on them. Then the
-  PI: "I think a remark is appropriate", and the overview is to have the comment or a pointer:
-  item 38, by the coordinator's split, which the PI did not change (`lifting.md`, *After group 2*).
 - **The builders' calls, 2026-11-24 to 2026-12-22**, each marked in its file, in
   `notes/pencil-read/`: `realizations.md` (items 11, 26, 34 and 32 (d), not passed by the PI),
   `reduction.md` (items 11, 28 and 32 (b)), `lifting.md` (item 6, with the coordinator's C1 to C10),

@@ -54,7 +54,8 @@ Phase 39); IDENT-PANEL is the strongest challenger (see its entry).
 
 - **Nondegenerate pencil realizations** — which graphs have one?
   Queued by the PI on 2026-11-18 as PENCIL-NONDEG (ROADMAP queue;
-  `notes/Phase45-design.md` §9.4): this entry is a pointer.
+  `notes/Phase45-design.md` §9.4): this entry is a pointer. The two known necessary conditions
+  suffice for the 933 small graphs tested (`notes/scripts/natural/nondeg.py`).
 - **Four more questions the pencil theorem leaves**, recorded
   2026-11-18 from PENCIL-READ (`notes/Phase45-design.md` §7, with what
   is known of each). Which multigraphs satisfy claim (b)? Can claim

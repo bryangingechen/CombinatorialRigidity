@@ -79,3 +79,34 @@ neighbourhood that has no formula.
 
 **Kept in full, though the chapter tells it too**: the parametrization, general realizations and `K_{2,3}`. Section 7
 cannot be read without the first two, and the third is its worked example.
+
+## Part (d): the class of the induction (2026-12-22)
+
+*The class of graphs*, a new paragraph in section 6, before "This subsection gives the scheme". It is lines 279 to 293
+of `pencil-reduction.tex` at `3f9421c5`, which the PI's read of that chapter moved here: why the induction is over a
+larger class than the two-edge-connected graphs, with the example. Changed in the move: its first sentence, as the
+class is defined just above; "path of bridges"; and "the step at the chain removes its interior bodies" for "the step
+of the induction at it removes the chain", as one of the two cycles can have a chain of three interior bodies, and the
+case analysis may take either. The deficiencies of the example are `def_2 = 8` and `def_3 = 1`, and it has no
+planar-rigid set, so the row of a usable chain is the one that applies.
+
+## Part (e): section 9's additions (2026-12-22)
+
+All four paragraphs are new prose, not read by the PI.
+
+- *An earlier proof at three interior bodies*, after *An earlier proof of claim (c)*: that the proof by the pairing of
+  lines existed, its idea, why it is for `d = 3` only, and the last commit that formalized it, `ce53382a` (decision 2 of
+  `notes/Phase45-design.md` §9.1).
+- *How many pencil realizations there are*, after *What is new*: the two counts of `rem:pencil-parameter-count`, for
+  item 14's question.
+- *Open questions* (decision 9), four of them: which multigraphs have a nondegenerate realization; which satisfy the
+  conclusion of claim (b); which simple graphs have adjacent bodies with both distinct points and distinct panels, at
+  the deficiency rank; what all the pencil realizations of a graph are. As decided, whether `d = 3` is the hardest
+  case, and finite fields, are not there.
+- With the first question, a computation: the two necessary conditions suffice for the 933 simple two-edge-connected
+  graphs on 4 to 10 bodies that satisfy them. `notes/scripts/natural/nondeg.py` finds each realization over `ℚ` in
+  exact arithmetic, about ten seconds in all. A cold reader's 253 graphs on 4 to 9 bodies are among them.
+- With the third, a small fact not in the text before: the triangle has no such realization.
+
+The opening of section 9 names the open questions, and section 1 cites the section where it says that the first is
+open.
