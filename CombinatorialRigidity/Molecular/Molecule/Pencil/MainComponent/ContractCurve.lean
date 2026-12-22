@@ -11,13 +11,13 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Conf
 /-!
 # The contraction curve and the rescaled lifting system
 
-The lemmas of `sec:main-component-contract` that the step at an additive core
-(`thm:pencil-lifted-contract-additive`, `MainComponent/ContractAdditive.lean`) uses, with the
-standing
-hypotheses at the core and at the contraction, which the structural coverage also uses
+The lemmas of `sec:pencil-d-contract` (`blueprint/src/chapter/pencil-induction.tex`) that the step
+at an additive core (`thm:pencil-d-contract-additive`; at `d = 3`
+`MainComponent/ContractAdditive.lean`, for `m` heights `Grade/ContractAdditive.lean`) uses, with the
+standing hypotheses at the core and at the contraction, which the structural coverage also uses
 (`sec:main-component-coverage`). The step reads Katoh and Tanigawa's contraction case (KT 2011 §6.2,
 Lemma 6.3) on configurations; the step at a core of planar deficiency zero
-(`cor:pencil-lifted-contract-rigid`, `MainComponent/Contract.lean`) is its corollary.
+(`cor:pencil-d-contract-rigid`, `MainComponent/Contract.lean`) is its corollary.
 
 Let `r ∈ W`, let `H = G[W]` be the core, and let `G/H = G.rigidContract (G.induce W) r` be the
 contraction of `H` to `r` (`def:rigid-contraction`): it keeps every edge of `G` not inside `W`, with
@@ -39,9 +39,9 @@ At `t = 0` the kernel is bounded through the core heights of its solutions, whic
 and through the limit map into `L_{G/H}(q)` (`lem:pencil-contract-kernel-bound`), and every height
 of `G/H` vanishing at `r` agrees off `W` with the heights of a solution of `M(0)`
 (`lem:pencil-contract-limit`). Along the curve the core has its rank over `q`, by a collineation of
-`K⁴` (`lem:pencil-contract-magnified-rank`), and near the collapsed placement, where every core body
-has the normal of `r`, the rows of the edges outside the core, with the columns of `W` deleted, keep
-the rank of `G/H` (`lem:pencil-contract-degenerate-rank`).
+`K⁴` (`lem:pencil-d-contract-magnified-rank`), and near the collapsed placement, where every core
+body has the normal of `r`, the rows of the edges outside the core, with the columns of `W` deleted,
+keep the rank of `G/H` (`lem:pencil-contract-degenerate-rank`).
 
 The hypothesis `hatt` of the lemmas at the contraction says that no body outside `W` is adjacent to
 two bodies of `W`. For a simple `G` it is equivalent to the simplicity of `G/H`; one direction is
@@ -53,7 +53,7 @@ two bodies of `W`. For a simple `G` it is equivalent to the simplicity of `G/H`;
 * `Graph.contractWeightAt` and `Graph.contractWeight`: the weight of `M(t)` at `t`, and as
   polynomials in `t`.
 * `Graph.contractLiftingMatrix`: the rescaled lifting system `M(t)`, the lifting system with weights
-  `Graph.weightedLiftingMatrix` (`def:pencil-weighted-lifting-system`) at `Graph.contractWeight`.
+  `Graph.weightedLiftingMatrix` (`MainComponent/Carrier.lean`) at `Graph.contractWeight`.
 * `contractPicture`: the contraction curve `q(t)`; `contractHeight`: the heights `z(t)` of a
   solution of `M(t)`.
 * `contractLimitMap`: the limit map from the unknowns of `M(0)` to heights of `G/H`.
@@ -68,8 +68,9 @@ two bodies of `W`. For a simple `G` it is equivalent to the simplicity of `G/H`;
   at `t ≠ 0` every height of `L_G(q(t))` is the heights of a solution; so
   `dim L_G(q(t)) ≤ dim ker M(t)` at `t ≠ 0`
   (`Graph.finrank_liftingSpace_le_finrank_ker_contractLiftingMatrix`).
-* `Graph.finrank_span_rigidityRows_induce_contractHeight_eq`: `lem:pencil-contract-magnified-rank`,
-  at `t ≠ 0` the rank of `H` at `(q(t), z(t))` is its rank at `(q, z)`.
+* `Graph.finrank_span_rigidityRows_induce_contractHeight_eq`:
+  `lem:pencil-d-contract-magnified-rank` at `d = 3`, at `t ≠ 0` the rank of `H` at `(q(t), z(t))` is
+  its rank at `(q, z)`.
 * `Graph.liftingRestrict_mem_liftingSpace_induce_of_contract` and
   `Graph.finrank_ker_contractLiftingMatrix_zero_add_three_le`: `lem:pencil-contract-kernel-bound`,
   `ρ` maps the solutions of `M(t)` into `L_H(q)` at every `t`, and
@@ -111,19 +112,19 @@ variable {k : ℕ} {K : Type*} [Field K] {α β : Type*}
 
 /-! ## The rescaled lifting system (`def:pencil-contract-lifting-system`) -/
 
-/-- **The core and its neighbours** (the bodies at which `def:pencil-contract-lifting-system` uses
-the magnified frame): the bodies `v` whose closed neighbourhood in `G` meets `W`, that is, the
-bodies of `W` and the bodies outside `W` adjacent to a body of `W`. At their rows the rescaled
-lifting system reads the bodies outside `W` in the frame magnified by `1/t` about `(q_r, 0)`. -/
+/-- **The core and its neighbours** (the set `N[W]` of `def:pencil-contract-lifting-system`): the
+bodies `v` whose closed neighbourhood in `G` meets `W`, that is, the bodies of `W` and the bodies
+outside `W` adjacent to a body of `W`. At their rows the rescaled lifting system reads the bodies
+outside `W` in the frame magnified by `1/t` about `(q_r, 0)`. -/
 def _root_.Graph.coreNbhd (G : Graph α β) (W : Set α) : Set α :=
   {v | ∃ c ∈ W, c ∈ G.closedNbhd v}
 
 open Classical in
-/-- **The weight of the rescaled lifting system at `t`** (the weight `ω(v, w)` of
-`def:pencil-contract-lifting-system`): at a row `(v, w)` with `v` in `G.coreNbhd W` and `w` outside
-`W`, the picture point of `w` in the frame magnified by `1/t` about `(q_r, 0)`, scaled by `t`,
-`(x_w − (1 − t) x_r, y_w − (1 − t) y_r, t)`; at every other row the homogeneous picture point
-`(x_w, y_w, 1)`. -/
+/-- **The weight of the rescaled lifting system at `t`** (the coefficients of the equation at `v`
+and `w` in `def:pencil-contract-lifting-system`): at a row `(v, w)` with `v` in `G.coreNbhd W` and
+`w` outside `W`, the picture point of `w` in the frame magnified by `1/t` about `(q_r, 0)`, scaled
+by `t`, `(x_w − (1 − t) x_r, y_w − (1 − t) y_r, t)`; at every other row the homogeneous picture
+point `(x_w, y_w, 1)`. -/
 noncomputable def _root_.Graph.contractWeightAt (G : Graph α β) (W : Set α) (r : α)
     (q : α × Fin 2 → K) (t : K) (v w : α) : Fin 3 → K :=
   if v ∈ G.coreNbhd W ∧ w ∉ W then
@@ -315,8 +316,7 @@ theorem _root_.Graph.exists_contractHeight_eq [Fintype α] {G : Graph α β} {W 
     by_cases hwW : w ∈ W <;> simp [contractHeight_apply, hx, hwW, ht]
 
 /-- **At `t ≠ 0` the kernel of `M(t)` is at least `L_G(q(t))`** (the dimension bound of
-`lem:pencil-contract-lifting-kernel`, a step of `thm:pencil-lifted-contract-additive`): `L_G(q(t))`
-lies
+`lem:pencil-contract-lifting-kernel`, a step of `thm:pencil-d-contract-additive`): `L_G(q(t))` lies
 in the image of `ker M(t)` under `contractHeight` (`Graph.exists_contractHeight_eq`), so
 `dim L_G(q(t)) ≤ dim ker M(t)`. -/
 theorem _root_.Graph.finrank_liftingSpace_le_finrank_ker_contractLiftingMatrix [Fintype α]
@@ -332,10 +332,11 @@ theorem _root_.Graph.finrank_liftingSpace_le_finrank_ker_contractLiftingMatrix [
     exact ⟨x, hx, rfl⟩
   exact (Submodule.finrank_mono hle).trans (Submodule.finrank_map_le _ _)
 
-/-! ## The core's rank along the curve, by a collineation (`lem:pencil-contract-magnified-rank`) -/
+/-! ## The core's rank along the curve, by a collineation (`lem:pencil-d-contract-magnified-rank`)
+-/
 
 /-- **The core's rank along the curve is its rank over the fixed picture**
-(`lem:pencil-contract-magnified-rank`): at `t ≠ 0`, the configuration of `H = G[W]` at
+(`lem:pencil-d-contract-magnified-rank` at `d = 3`): at `t ≠ 0`, the configuration of `H = G[W]` at
 `(q(t), z(t))` is the image of the configuration at `(q, z)`, with `z` the core heights of the
 unknowns before the scaling by `t`, under the collineation
 `(x, y, ζ, w) ↦ (t x + (1 − t) x_r w, t y + (1 − t) y_r w, t ζ, w)` of `K⁴`, so
@@ -822,8 +823,8 @@ theorem _root_.Graph.liftingRestrict_mem_liftingSpace_induce_of_contract [Fintyp
     h2 c (hW hc) w (Graph.closedNbhd_mono (G.induce_le hW) c hw),
     Graph.contractWeightAt_of_mem hwW]
 
-/-- **The core heights `ρ`** (the map `ρ` of `lem:pencil-contract-kernel-bound`): the restriction of
-the unknowns of `M(t)` to their core heights, `x ↦ (x_w)_{w ∈ W}`, zero off `W`. -/
+/-- **The core heights `ρ`** (the restriction `z|_W` of `lem:pencil-contract-kernel-bound`): the
+restriction of the unknowns of `M(t)` to their core heights, `x ↦ (x_w)_{w ∈ W}`, zero off `W`. -/
 noncomputable def contractCoreRestrict (W : Set α) :
     (α ⊕ (α × Fin 3) → K) →ₗ[K] (α → K) :=
   Graph.liftingRestrict W ∘ₗ LinearMap.funLeft K K Sum.inl
@@ -1038,7 +1039,7 @@ theorem _root_.Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero [Fi
 /-! ## The standing hypotheses at the contraction (`lem:pencil-contract-standing`) -/
 
 /-- **`G/H` is simple** (a step of `lem:pencil-contract-standing` and of
-`thm:pencil-lifted-contract-additive`): if `G` is simple and no body outside `W` is adjacent to two
+`thm:pencil-d-contract-additive`): if `G` is simple and no body outside `W` is adjacent to two
 bodies of `W` (`hatt`), then `G.rigidContract (G.induce W) r` is simple. Otherwise some body outside
 `W` has edges to two distinct bodies of `W` (`Graph.exists_isLink_pair_of_rigidContract_not_simple`,
 from the proof of KT Claim 6.6, at `H = G[W]`), which `hatt` excludes. -/
@@ -1168,7 +1169,7 @@ theorem _root_.Graph.three_le_ncard_closedNbhd_rigidContract_pair [Finite α] {G
     rwa [collapseTo_of_not_mem hvW] at this
 
 /-- **Every closed neighbourhood of `G/H` has at least three members** (a step of
-`lem:pencil-contract-standing` and of `thm:pencil-lifted-contract-additive`). At `r`: `G` is
+`lem:pencil-contract-standing` and of `thm:pencil-d-contract-additive`). At `r`: `G` is
 2-edge-connected, so at least two edges leave `W`, and their ends outside `W` are distinct, by
 `hatt` and as `G` has no parallel edges; with `r` itself, three members. At a body outside `W`: the
 collapse is injective on its closed neighbourhood in `G` (`hatt`), which has at least three members,
@@ -1280,7 +1281,7 @@ theorem _root_.Graph.simpleConnectedTwoLeDegree_rigidContract_induce [Finite α]
 
 open Classical in
 /-- **The contraction curve as polynomials in `t`** (a step of
-`thm:pencil-lifted-contract-additive`):
+`thm:pencil-d-contract-additive`):
 its value at `t` is `contractPicture` at `t` (`eval_contractPicturePoly`). -/
 noncomputable def contractPicturePoly (W : Set α) (r : α) (q : α × Fin 2 → K) :
     α × Fin 2 → MvPolynomial Unit K :=
@@ -1298,7 +1299,7 @@ theorem eval_contractPicturePoly (W : Set α) (r : α) (q : α × Fin 2 → K) (
 
 open Classical in
 /-- **The configurations along the curve as polynomials in `t`** (a step of
-`thm:pencil-lifted-contract-additive`): the polynomial curve, and the heights `contractHeight` of a
+`thm:pencil-d-contract-additive`): the polynomial curve, and the heights `contractHeight` of a
 family `Z` of unknowns of `M(t)` polynomial in `t`. Its value at `t` is the configuration at
 `(q(t), z(t))` (`eval_contractConfigPoly`). -/
 noncomputable def contractConfigPoly (W : Set α) (r : α) (q : α × Fin 2 → K)

@@ -80,6 +80,10 @@ pip install -r requirements.txt          # plastex, leanblueprint, invoke
   fixed it. The log reports it as an `Overfull \hbox` "in paragraph at
   lines" of the statement's first lines. Check the chapter's
   `Overfull` lines after retitling a node.
+- **A `]` in an environment title ends the title.** `\begin{lemma}[The
+  rank of $G[W]$]` stops `inv bp` with "Extra }, or forgotten $" at that
+  line, and `lint.sh` does not see it. Say it in words, or put braces
+  around the title: `[{…}]` (Phase 45d).
 - **A new node renumbers the environments after it.** A theorem added to
   `executable.tex` made Remark 14.9 into Remark 14.10, and the remark's
   first line, one digit wider, went 4pt past the margin (PROSE round 5,

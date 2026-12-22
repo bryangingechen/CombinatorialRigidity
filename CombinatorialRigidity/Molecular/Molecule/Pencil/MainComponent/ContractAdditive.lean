@@ -12,15 +12,15 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Brid
 # Contraction at an additive core
 
 The step of the induction on the general configuration at an additive core
-(`thm:pencil-lifted-contract-additive`, `sec:main-component-contract`): Katoh and Tanigawa's
-contraction
-case (KT 2011 §6.2, Lemma 6.3) read on configurations. Let `W ⊊ V(G)` with `|W| ≥ 2` induce a core
+at `d = 3` (`thm:pencil-d-contract-additive`, in `sec:pencil-d-contract`,
+`blueprint/src/chapter/pencil-induction.tex`): Katoh and Tanigawa's contraction case (KT 2011 §6.2,
+Lemma 6.3) read on configurations, with one height. Let `W ⊊ V(G)` with `|W| ≥ 2` induce a core
 `H = G[W]` with `def₃(H) = 0`, let `r ∈ W`, and let `G/H = G.rigidContract (G.induce W) r` be the
 contraction of `H` to `r`. Let no body outside `W` be adjacent to two bodies of `W` (`hatt`; for a
 simple `G`, the simplicity of `G/H`), and let the planar deficiencies of `H` and `G/H` add up to at
 most that of `G`, `def₂(H) + def₂(G/H) ≤ def₂(G)`. If the general configurations of `H` and of `G/H`
 attain, so does that of `G`. The step at a core of planar deficiency zero
-(`cor:pencil-lifted-contract-rigid`, `MainComponent/Contract.lean`) is its corollary.
+(`cor:pencil-d-contract-rigid`, `MainComponent/Contract.lean`) is its corollary.
 
 The step follows the scheme of `sec:pencil-d-induction` (`MainComponent/Cut.lean`) in its picture
 and its count, and finds its height along the contraction curve `q(t)`, with the rescaled lifting
@@ -42,7 +42,9 @@ attains. The block-triangular rank bound
 
 ## Main results
 
-* `Graph.HasLiftedRank.of_additiveContract`: `thm:pencil-lifted-contract-additive`.
+* `Graph.finrank_ker_contractLiftingMatrix_zero_eq_and_map_eq`:
+  `lem:pencil-contract-additive-kernel`.
+* `Graph.HasLiftedRank.of_additiveContract`: `thm:pencil-d-contract-additive` at `d = 3`.
 -/
 
 @[expose] public section
@@ -130,8 +132,8 @@ theorem _root_.Graph.finrank_ker_contractLiftingMatrix_zero_eq_and_map_eq [Infin
       Module.finrank K (L.map (contractCoreRestrict W)) := by linarith
   exact_mod_cast h'
 
-/-- **Contraction at an additive core** (`thm:pencil-lifted-contract-additive`): over an infinite
-field, let `G` be simple and 2-edge-connected, let `W ⊊ V(G)` with `|W| ≥ 2` and
+/-- **Contraction at an additive core** (`thm:pencil-d-contract-additive` at `d = 3`): over an
+infinite field, let `G` be simple and 2-edge-connected, let `W ⊊ V(G)` with `|W| ≥ 2` and
 `def₃(G[W]) = 0`, such that no body outside `W` is adjacent to two bodies of `W` (`hatt`), and let
 `G/H` be the contraction of `H = G[W]` to `r ∈ W`. If `def₂(H) + def₂(G/H) ≤ def₂(G)` and the
 general configurations of `H` and of `G/H` attain, then the general configuration of `G` attains.
@@ -370,7 +372,8 @@ theorem _root_.Graph.HasLiftedRank.of_additiveContract [Infinite K] [Finite α] 
   set n : α × Fin 4 → K := fun p =>
     pencilConfigPoint (contractPicture W r q t) (contractHeight W t xt) p.1 p.2
   have hzt := Graph.contractHeight_mem_liftingSpace hxt
-  -- the core's rank: attained over `q`, read along the curve (`lem:pencil-contract-magnified-rank`)
+  -- the core's rank: attained over `q`, read along the curve
+  -- (`lem:pencil-d-contract-magnified-rank`)
   have hmemH := Graph.liftingRestrict_mem_liftingSpace_induce_of_contract hW hxt
   have hH0 := hattH (contractCoreRestrict W xt) (by rw [contractCoreRestrict_apply]; exact hmemH)
     hPAt

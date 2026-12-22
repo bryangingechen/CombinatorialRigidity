@@ -389,14 +389,688 @@ no picture of this side is admissible, and the side does not lift to full
 rank.
 
 \subsection{The contraction of a rigid set}
-% takes sec:pencil-d-contract, absorbs sec:main-component-contract (group 2)
-Let $G$ be simple and two-edge-connected, and let $W$ be a proper subset
-of its bodies that is rigid in dimension $d$, such that no body outside
-$W$ is adjacent to two bodies of $W$. Then $G$ lifts to full rank if
-$G[W]$ and $G/W$ do, under a condition on the planar deficiencies of the
-three graphs (\cref{thm:pencil-d-contract-additive}). When
+\label{sec:pencil-d-contract}
+Let $W$ be a set of at least two bodies of $G$, not all of $V(G)$, and
+let $G/W$ be the contraction of $G[W]$ to a body $r \in W$
+(\cref{def:rigid-contraction}). We suppose that no body outside $W$ is
+adjacent to two bodies of $W$, that $W$ is \emph{rigid in dimension $d$},
+that is, $\operatorname{def}_d(G[W]) = 0$, and that $W$ is
+\emph{additive}, that is,
+\[
+  \operatorname{def}_2(G[W]) + \operatorname{def}_2(G/W) \;\le\;
+  \operatorname{def}_2(G).
+\]
+If $G$ is simple and two-edge-connected, then it lifts to full rank when
+$G[W]$ and $G/W$ do (\cref{thm:pencil-d-contract-additive}). When
 $\operatorname{def}_2(G[W]) = 0$ it is enough that $G/W$ does
 (\cref{cor:pencil-d-contract-rigid}).
+
+This is Katoh and Tanigawa's contraction of a proper rigid subgraph whose
+contraction is simple~\cite[\S6.2, Lemma~6.3]{katohTanigawa2011}, carried
+out on lifted pictures, and the count is theirs. The rank of $G$ is at
+least the rank of $G[W]$ plus that of the matrix $R_W$ of the rows of the
+edges not in $G[W]$, with the columns of the bodies of $W$ deleted (KT
+eq.~(6.3), \cref{lem:block-rank-contract}). Katoh and Tanigawa choose the
+realizations of $G[W]$ and of $G/W$ independently of each
+other~\cite[pp.~673--675]{katohTanigawa2011}. In a lifted picture of $G$
+one family of heights determines both ranks, and as $G/W$ is not a
+subgraph of $G$, its heights are not restrictions of heights of $G$.
+
+So we move the picture along a curve $q(t)$, on which the bodies of $W$
+go from their points at $t = 1$ to the point of $r$ at $t = 0$
+(\cref{fig:pencil-contraction-curve}). The heights over $q(t)$ come from
+the solutions of a linear system $M(t)$ whose coefficients are
+polynomials in $t$. On $W$ a solution at $t = 0$ is a height of $G[W]$,
+and every height of $G/W$ that is zero at $r$ comes from a solution at
+$t = 0$. As $W$ is additive, the dimension of the space of solutions does
+not jump at $t = 0$. So we can choose solutions at $t = 0$ for which both
+ranks are large enough, and extend them to solutions that are polynomials
+in $t$. At all but finitely many $t$ these give a lifted picture of $G$
+with the deficiency rank.
+
+We first show that $G[W]$ and $G/W$ are graphs of the induction
+(\cref{def:pencil-lifted-hypotheses}).
+
+\begin{lemma}[A rigid set induces a graph of the induction]
+  \label{lem:pencil-contract-standing-rigid}
+  \lean{Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero}
+  \leanok
+  \uses{def:pencil-lifted-hypotheses, def:D-deficiency}
+  Let $G$ be a simple graph, and let $W \subseteq V(G)$ with
+  $|W| \ge 2$. If $\operatorname{def}_d(G[W]) = 0$ for some $d \ge 1$
+  (\cref{def:D-deficiency}), then $G[W]$ is a simple connected graph of
+  minimum degree at least two.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:deficiency-zero-connected}
+  $G[W]$ is simple as $G$ is, and it is connected and of minimum degree
+  at least two by \cref{lem:deficiency-zero-connected}.
+\end{proof}
+
+\begin{lemma}[The contraction is a graph of the induction]
+  \label{lem:pencil-contract-standing}
+  % Pins, in order: parts (1) and (2).
+  \lean{Graph.rigidContract_induce_simple,
+        Graph.simpleConnectedTwoLeDegree_rigidContract_induce}
+  \leanok
+  \uses{def:pencil-lifted-hypotheses, def:cut-edges-2ec, def:rigid-contraction}
+  Let $G$ be a simple graph, let $r \in W \subseteq V(G)$ be such that no
+  body outside $W$ is adjacent to two bodies of $W$, and let $G/W$ be the
+  contraction of $G[W]$ to $r$ (\cref{def:rigid-contraction}).
+  \begin{enumerate}
+    \item $G/W$ is simple.
+    \item Suppose that $W \neq V(G)$, and that $G$ is connected, of
+      minimum degree at least two, and two-edge-connected
+      (\cref{def:cut-edges-2ec}). Then $G/W$ is a simple connected graph
+      of minimum degree at least two.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  (1) The edges of $G/W$ are the edges of $G$ with at least one end
+  outside $W$, with $r$ in place of an end in $W$. An edge of $G$ with
+  both ends outside $W$ is not a loop, and an edge with one end $u$
+  outside $W$ is the edge $ur$ of $G/W$, which is not a loop either.
+  Suppose that two edges of $G/W$ have the same ends. If both ends are
+  outside $W$, the two are parallel edges of $G$. Otherwise, in $G$ they
+  join one body outside $W$ to bodies of $W$. These are one body by the
+  hypothesis on $W$, and again the two edges are parallel in $G$. So $G/W$
+  is simple.
+
+  (2) A path of $G$ gives a walk of $G/W$, so $G/W$ is connected. As $G$
+  is two-edge-connected, at least two of its edges join $W$ to
+  $V(G) \setminus W$, so $r$ has degree at least two in $G/W$. A body
+  outside $W$ has the same edges in $G/W$ as in $G$, and so the same
+  degree, which is at least two.
+\end{proof}
+
+\emph{The curve.} We now define the curve and the system $M(t)$, for any
+multigraph and any set $W$. A \emph{neighbour of $W$} is a body outside
+$W$ that is adjacent to a body of $W$. Let $N[W]$ be the set of the
+bodies of $W$ and the neighbours of $W$. These are the bodies $v$ whose
+closed neighbourhood $N[v]$ (\cref{def:pencil-closed-nbhd}) meets $W$.
+
+\begin{definition}[The contraction curve and its lifting system]
+  \label{def:pencil-contract-lifting-system}
+  % Pins, in order: the system M(t), as a matrix of polynomials in t; the curve q(t); the map
+  % mu_t, which in the Lean takes the pair (z, h). The Lean gives the coefficients of the
+  % equation at v and w as the vector (x_w - (1 - t) x_r, y_w - (1 - t) y_r, t).
+  \lean{Graph.contractLiftingMatrix, CombinatorialRigidity.Molecular.contractPicture,
+        CombinatorialRigidity.Molecular.contractHeight}
+  \leanok
+  \uses{def:pencil-admissible-picture, def:pencil-closed-nbhd}
+  Let $G$ be a multigraph, let $r \in W \subseteq V(G)$, and let $q$ be a
+  picture of $G$ (\cref{def:pencil-admissible-picture}). The
+  \emph{contraction curve} is the family of the pictures $q(t)$ of $G$,
+  for $t \in K$, with
+  \[
+    q(t)_c = (1 - t)\, q_r + t\, q_c \quad (c \in W), \qquad
+    q(t)_w = q_w \quad (w \notin W).
+  \]
+  The linear system $M(t)$ has as unknowns a number $z_w$ at each body
+  $w$ and an affine function
+  $h_v(\xi, \eta) = \alpha_v \xi + \beta_v \eta + \gamma_v$ on $K^2$ at
+  each body $v$, that is, its three coefficients. It has one equation for
+  every body $v$ and every $w \in N[v]$, which is
+  \[
+    z_w \;=\;
+    \begin{cases}
+      h_v(q_w) - (1 - t)\, h_v(q_r)
+        & \text{if } v \in N[W] \text{ and } w \notin W, \\
+      h_v(q_w) & \text{otherwise.}
+    \end{cases}
+  \]
+  For a height $z$ of $G$, let $\mu_t z$ be the height with
+  $(\mu_t z)_c = t z_c$ for $c \in W$ and $(\mu_t z)_w = z_w$ for
+  $w \notin W$.
+\end{definition}
+
+So $q(1) = q$, and $q(0)$ puts every body of $W$ at $q_r$. The
+coefficients of $M(t)$ are polynomials in $t$, and $M(1)$ is the lifting
+system $M(q)$ of \cref{def:pencil-lifting-system}. We write a vector of
+unknowns as $(z, h)$, and call $z$ its height.
+
+For $t \neq 0$, the system $M(t)$ is the lifting system at $q(t)$ in
+other unknowns. The homothety of $K^3$ with ratio $t$ and centre
+$(q_r, 0)$ takes $(q_c, z_c)$, for $c \in W$, to $(q(t)_c, t z_c)$, the
+point of $c$ over $q(t)$ at the height $\mu_t z$. It takes the graph of an
+affine function $h$ to the graph of $h - (1 - t)\, h(q_r)$. The unknowns
+$z_c$ at $c \in W$ and $h_v$ at $v \in N[W]$ are those of the lifting
+system at $q(t)$ before this homothety, and the other unknowns are the
+same in both systems.
+
+\begin{lemma}[The heights along the curve]
+  \label{lem:pencil-contract-lifting-kernel}
+  % Pins, in order: the first and the second statement.
+  \lean{Graph.contractHeight_mem_liftingSpace, Graph.exists_contractHeight_eq}
+  \leanok
+  \uses{def:pencil-contract-lifting-system, def:pencil-lifting-space}
+  Let $q$ be a picture of a multigraph $G$, let $r \in W \subseteq V(G)$,
+  and let $t \in K$. If $(z, h)$ is a solution of $M(t)$
+  (\cref{def:pencil-contract-lifting-system}), then
+  $\mu_t z \in L_G(q(t))$ (\cref{def:pencil-lifting-space}). If
+  $t \neq 0$, then every height in $L_G(q(t))$ is $\mu_t z$ for a
+  solution $(z, h)$ of $M(t)$, and so
+  $\dim \ker M(t) \ge \dim L_G(q(t))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  For an affine function $h$ on $K^2$ let
+  $\hat h = h - (1 - t)\, h(q_r)$. As $h$ is affine, at $c \in W$ we have
+  $h(q(t)_c) = (1 - t)\, h(q_r) + t\, h(q_c)$, so
+  $\hat h(q(t)_c) = t\, h(q_c)$.
+
+  Let $(z, h)$ be a solution of $M(t)$, and let $v$ be a body. If
+  $v \in N[W]$, then $\mu_t z$ agrees with $\hat h_v$ over $q(t)$ on
+  $N[v]$. Indeed, at a member $c \in W$ its value is
+  $t z_c = t\, h_v(q_c) = \hat h_v(q(t)_c)$, and at a member $w \notin W$
+  it is $z_w = \hat h_v(q_w)$. If $v \notin N[W]$, then no member of
+  $N[v]$ lies in $W$, and $\mu_t z$ agrees with $h_v$ on $N[v]$. So
+  $\mu_t z \in L_G(q(t))$.
+
+  Let $t \neq 0$ and $y \in L_G(q(t))$, and for each body $v$ let $g_v$
+  be an affine function with $y_w = g_v(q(t)_w)$ at every $w \in N[v]$.
+  Let $z$ be the height with $\mu_t z = y$. Let $h_v = g_v$ if
+  $v \notin N[W]$, and
+  $h_v = g_v + \tfrac{1 - t}{t}\, g_v(q_r)$ if $v \in N[W]$. In the
+  second case $h_v(q_r) = \tfrac{1}{t}\, g_v(q_r)$, and so
+  $\hat h_v = g_v$. We check the equations of $M(t)$ at $v \in N[W]$. At a
+  member $w \notin W$ of $N[v]$ we have
+  $z_w = y_w = g_v(q_w) = \hat h_v(q_w)$. At a member $c \in W$ we have
+  $t z_c = y_c = \hat h_v(q(t)_c) = t\, h_v(q_c)$, and we divide by $t$.
+  The equations at $v \notin N[W]$ are those of $y$ and $g_v$. So
+  $(z, h)$ is a solution of $M(t)$.
+
+  So for $t \neq 0$ the linear map $(z, h) \mapsto \mu_t z$ takes
+  $\ker M(t)$ onto $L_G(q(t))$, which gives the bound.
+\end{proof}
+
+\emph{The solutions at $t = 0$.} The equations of $M(t)$ at two bodies of
+$W$ do not depend on $t$: they are the equations of the lifting system of
+$G[W]$ at $q$. At $t = 0$ the equations at the bodies $v \in N[W]$ and the
+bodies outside $W$ are
+\begin{equation}
+  \label{eq:pencil-contract-end}
+  z_w \;=\; h_v(q_w) - h_v(q_r) \qquad (w \in N[v] \setminus W) .
+\end{equation}
+So on $N[v] \setminus W$ the height $z$ agrees with an affine function
+that vanishes at $q_r$. A height of $G/W$ that is zero at $r$ has the same
+property at each neighbour $v$ of $W$, and at all bodies $v$ of $W$ with
+one and the same function. We write $z|_W$ for the restriction of a height
+$z$ to $W$, and $\ker M(t)|_W$ for the space of the restrictions $z|_W$
+of the solutions $(z, h)$ of $M(t)$. The bodies of $G/W$ are bodies of
+$G$, and we write $q$ also for the restriction of $q$ to them.
+
+\begin{lemma}[A bound on the solutions at $t = 0$]
+  \label{lem:pencil-contract-kernel-bound}
+  % Pins, in order: parts (1) and (2).
+  \lean{Graph.liftingRestrict_mem_liftingSpace_induce_of_contract,
+        Graph.finrank_ker_contractLiftingMatrix_zero_add_three_le}
+  \leanok
+  \uses{def:pencil-contract-lifting-system, def:pencil-lifting-space,
+        def:pencil-admissible-picture, def:rigid-contraction}
+  Let $q$ be a picture of a multigraph $G$, let $r \in W \subseteq V(G)$,
+  and let $G/W$ be the contraction of $G[W]$ to $r$.
+  \begin{enumerate}
+    \item At every $t$, $\ker M(t)|_W \subseteq L_{G[W]}(q)$
+      (\cref{def:pencil-contract-lifting-system},
+      \cref{def:pencil-lifting-space}).
+    \item If $q$ is admissible for $G[W]$ and for $G/W$
+      (\cref{def:pencil-admissible-picture}), then
+      \[
+        \dim \ker M(0) + 3 \;\le\; \dim \bigl(\ker M(0)|_W\bigr) +
+        \dim L_{G/W}(q) .
+      \]
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-lifting-space-affine}
+  (1) Let $(z, h)$ be a solution of $M(t)$, and let $c \in W$. The closed
+  neighbourhood of $c$ in $G[W]$ is $N[c] \cap W$, and $z_w = h_c(q_w)$
+  at each of its members $w$. So $z|_W \in L_{G[W]}(q)$.
+
+  (2) Let $Z$ be the space of the solutions $(z, h)$ of $M(0)$ with
+  $z|_W = 0$. Then
+  $\dim \ker M(0) = \dim (\ker M(0)|_W) + \dim Z$, so we have to show that
+  $\dim Z + 3 \le \dim L_{G/W}(q)$.
+
+  Let $(z, h) \in Z$, and let $c \in W$. Then $h_c(q_w) = z_w = 0$ at
+  every member $w$ of the closed neighbourhood of $c$ in $G[W]$. As $q$
+  is admissible for $G[W]$, the points of these members do not lie on one
+  line, and so $h_c = 0$. Therefore $z_w = 0$ at every neighbour $w$ of
+  $W$, by \cref{eq:pencil-contract-end} at a body $c$ of $W$ adjacent to
+  $w$.
+
+  Let $\bar z$ be the height of $G/W$ that is equal to $z$ at the bodies
+  outside $W$ and has $\bar z_r = 0$. We show that
+  $\bar z \in L_{G/W}(q)$. The closed neighbourhood of $r$ in $G/W$
+  consists of $r$ and the neighbours of $W$, and $\bar z$ vanishes on it.
+  Let $u$ be a neighbour of $W$. Its closed neighbourhood in $G/W$
+  consists of $r$ and the members of $N[u]$ outside $W$, and on it
+  $\bar z$ agrees with $h_u - h_u(q_r)$, by
+  \cref{eq:pencil-contract-end}. Every other body $v$ of $G/W$ has the
+  closed neighbourhood $N[v]$ in $G/W$, where $\bar z$ agrees with $h_v$.
+
+  The linear map $(z, h) \mapsto \bar z$ from $Z$ to $L_{G/W}(q)$ is
+  injective. For let $\bar z = 0$. Then $z = 0$, and $h_c = 0$ for
+  $c \in W$. As $q$ is admissible for $G/W$, an affine function that
+  vanishes over a closed neighbourhood of $G/W$ is zero. So $h_v = 0$ at
+  each body $v \notin N[W]$, and $h_u = h_u(q_r)$ is constant at a
+  neighbour $u$ of $W$. At a body $c$ of $W$ adjacent to $u$ we have
+  $h_u(q_c) = z_c = 0$, so the constant is zero.
+
+  The space $\mathrm{Aff}(q)$ of the globally affine heights of $G/W$ lies
+  in $L_{G/W}(q)$ and has dimension three
+  (\cref{lem:pencil-lifting-space-affine}). Its only element in the image
+  of $Z$ is zero, as the heights in the image vanish on the closed
+  neighbourhood of $r$ in $G/W$. So
+  $\dim Z + 3 \le \dim L_{G/W}(q)$.
+\end{proof}
+
+\begin{lemma}[The solutions at $t = 0$ for an additive set]
+  \label{lem:pencil-contract-additive-kernel}
+  \lean{Graph.finrank_ker_contractLiftingMatrix_zero_eq_and_map_eq}
+  \leanok
+  \uses{def:pencil-contract-lifting-system, def:pencil-lifting-space,
+        def:pencil-admissible-picture, def:rigid-contraction,
+        def:D-deficiency}
+  Let $K$ be infinite, let $G$ be a multigraph, let
+  $r \in W \subseteq V(G)$, and let $G/W$ be the contraction of $G[W]$ to
+  $r$. Suppose that
+  \[
+    \operatorname{def}_2(G[W]) + \operatorname{def}_2(G/W) \;\le\;
+    \operatorname{def}_2(G)
+  \]
+  (\cref{def:D-deficiency}). Let $q$ be a picture of $G$ that is
+  admissible for $G$, for $G[W]$ and for $G/W$
+  (\cref{def:pencil-admissible-picture}), with
+  $\dim L_{G[W]}(q) = 3 + \operatorname{def}_2(G[W])$ and
+  $\dim L_{G/W}(q) = 3 + \operatorname{def}_2(G/W)$
+  (\cref{def:pencil-lifting-space}). Then
+  $\dim \ker M(0) = 3 + \operatorname{def}_2(G)$ and
+  $\ker M(0)|_W = L_{G[W]}(q)$
+  (\cref{def:pencil-contract-lifting-system}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-polynomial-section, lem:pencil-contract-lifting-kernel,
+        lem:pencil-lifting-space-deficiency,
+        lem:pencil-contract-kernel-bound}
+  \emph{From below.} At all but finitely many $t$ we have
+  $\dim \ker M(t) \le \dim \ker M(0)$
+  (\cref{lem:pencil-polynomial-section}, at $t = 0$ and the zero
+  solution). The picture $q$ is admissible for $G$. So at every edge $uv$
+  of $G$ one of $x_u - x_v$ and $y_u - y_v$ is nonzero at $q$, and at
+  every body $v$ the determinant of some three vectors $(q_w, 1)$ with
+  $w \in N[v]$ is nonzero. Along the curve these finitely many numbers
+  are polynomials in $t$, and they are nonzero at $t = 1$, as
+  $q(1) = q$. So $q(t)$ is admissible for $G$ at all but finitely many
+  $t$. As $K$ is infinite, both statements hold at some $t \neq 0$, and
+  there
+  \[
+    3 + \operatorname{def}_2(G) \;\le\; \dim L_G(q(t)) \;\le\;
+    \dim \ker M(t) \;\le\; \dim \ker M(0)
+  \]
+  (\cref{lem:pencil-lifting-space-deficiency},
+  \cref{lem:pencil-contract-lifting-kernel}).
+
+  \emph{From above.} By \cref{lem:pencil-contract-kernel-bound} and the
+  hypotheses,
+  \begin{align*}
+    \dim \ker M(0) + 3
+      &\;\le\; \dim \bigl(\ker M(0)|_W\bigr) + \dim L_{G/W}(q) \\
+      &\;\le\; \dim L_{G[W]}(q) + \dim L_{G/W}(q)
+        \;\le\; 6 + \operatorname{def}_2(G).
+  \end{align*}
+  So $\dim \ker M(0) = 3 + \operatorname{def}_2(G)$, and all three
+  inequalities are equalities. By the second one the subspace
+  $\ker M(0)|_W$ of $L_{G[W]}(q)$ is all of it.
+\end{proof}
+
+The space of solutions does not jump at $t = 0$, and every height of
+$G[W]$ over $q$ is the restriction of a solution. This is the only use of
+additivity, and it concerns one height and planar deficiencies. The next
+lemma gives the solutions that come from $G/W$.
+
+\begin{lemma}[A height of the contraction gives a solution at $t = 0$]
+  \label{lem:pencil-contract-limit}
+  \lean{Graph.exists_mem_ker_contractLiftingMatrix_zero}
+  \leanok
+  \uses{def:pencil-contract-lifting-system, def:pencil-lifting-space,
+        def:rigid-contraction}
+  Let $q$ be a picture of a multigraph $G$, let $r \in W \subseteq V(G)$
+  be such that no body outside $W$ is adjacent to two bodies of $W$, and
+  let $G/W$ be the contraction of $G[W]$ to $r$. Then for every
+  $z' \in L_{G/W}(q)$ with $z'_r = 0$ (\cref{def:pencil-lifting-space})
+  there is a solution $(z, h)$ of $M(0)$ with $z_w = z'_w$ at every body
+  $w \notin W$ (\cref{def:pencil-contract-lifting-system}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  For each body $v$ of $G/W$ let $g_v$ be an affine function with which
+  $z'$ agrees over the closed neighbourhood of $v$ in $G/W$. Then
+  $g_r(q_r) = z'_r = 0$, and $g_u(q_r) = 0$ at every neighbour $u$ of
+  $W$, as $r$ is a neighbour of $u$ in $G/W$.
+
+  We put all of $W$ on the graph of $g_r$. Let $z_c = g_r(q_c)$ and
+  $h_c = g_r$ for $c \in W$, and let $z_w = z'_w$ for $w \notin W$. At a
+  body $v \notin N[W]$ let $h_v = g_v$. A neighbour $u$ of $W$ is adjacent
+  to exactly one body $c$ of $W$, and we let
+  $h_u = g_u + g_r(q_c) - g_u(q_c)$.
+
+  We check the equations of $M(0)$. At $c \in W$ and
+  $w \in N[c] \cap W$, both sides are $g_r(q_w)$. At $c \in W$ and a
+  neighbour $w$ of $c$ outside $W$, both sides of
+  \cref{eq:pencil-contract-end} are $g_r(q_w)$, as $w$ is a neighbour of
+  $r$ in $G/W$ and $g_r(q_r) = 0$. At a neighbour $u$ of $W$ and its one
+  neighbour $c$ in $W$, we have $h_u(q_c) = g_r(q_c) = z_c$. At $u$ and
+  $w \in N[u] \setminus W$, the right side of
+  \cref{eq:pencil-contract-end} is
+  $h_u(q_w) - h_u(q_r) = g_u(q_w) - g_u(q_r) = g_u(q_w) = z'_w$. At every
+  other body $v$ the closed neighbourhood is the same in $G$ and in
+  $G/W$, and $z$ agrees with $g_v$ on it.
+\end{proof}
+
+Katoh and Tanigawa make the same choice in the proof of KT Claim~6.4,
+where every body of the rigid subgraph gets the panel of the contracted
+body~\cite[p.~675]{katohTanigawa2011}.
+
+\emph{The two ranks along the curve.} We now bound the rank of $R_W$, and
+that of $G[W]$. At the end of the curve every body of $W$ has the lifted
+point of $r$. So $R_W$ is there the rigidity matrix of a framework on
+$G/W$ with the columns of $r$ deleted. The next lemma extends the bound on
+its rank to all normals off the zero set of a polynomial. It holds for
+panel-hinge frameworks in general.
+
+\begin{lemma}[The rows outside $W$]
+  \label{lem:pencil-contract-degenerate-rank}
+  \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.exists_rankPolynomial_rigidContract_induce_proj}
+  \leanok
+  \uses{def:rigid-contraction, def:panel-hinge-framework,
+        def:rigidity-matrix}
+  Let $d \ge 1$, let $G$ be a multigraph, let $r \in W \subseteq V(G)$,
+  and let $G/W$ be the contraction of $G[W]$ to $r$
+  (\cref{def:rigid-contraction}). For normals $n$ on $G$ in $K^{d+1}$ let
+  $R_W(n)$ be the matrix of the rows of the edges not in $G[W]$ in the
+  rigidity matrix of the panel-hinge framework on $G$ with normals $n$,
+  with the columns of the bodies of $W$ deleted
+  (\cref{def:panel-hinge-framework}, \cref{def:rigidity-matrix}). Let
+  $n^0$ be normals on $G$ with $n^0_c = n^0_r$ for every $c \in W$, such
+  that the panel-hinge framework on $G/W$ with the normals $n^0_v$ has
+  nonzero extensors at all edges and rank at least $N$. Then there is a
+  polynomial $p$ in the coordinates of the normals on $G$, with
+  $p(n^0) \neq 0$, such that $\operatorname{rank} R_W(n) \ge N$ at all
+  normals $n$ with $p(n) \neq 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:panel-support-extensor, lem:extProj-preserves-rank-of-inter,
+        lem:rank-polynomial-proj-eval, lem:independent-rows-of-rank}
+  An edge $e$ of $G$ that is not in $G[W]$ is an edge of $G/W$, with $r$
+  in place of an end in $W$. As $n^0$ is constant on $W$, the two ends of
+  $e$ have the same normals in $G$ as in $G/W$, and so $e$ has the same
+  extensor in both frameworks (\cref{def:panel-support-extensor}). The
+  rows of $e$ in the two rigidity matrices then differ only in the
+  columns of the bodies of $W$. So $R_W(n^0)$ is the rigidity matrix of
+  the framework on $G/W$ with the columns of $r$ deleted. Deleting the
+  columns of one body does not change the rank
+  (\cref{lem:extProj-preserves-rank-of-inter}), and
+  $\operatorname{rank} R_W(n^0) \ge N$.
+
+  The extensors at the edges not in $G[W]$ are nonzero at $n^0$. So some
+  $N$ of the linear forms of \cref{lem:independent-rows-of-rank} at these
+  edges, which are polynomials in the normals, are linearly independent at
+  $n^0$ after the columns of $W$ are deleted. By
+  \cref{lem:rank-polynomial-proj-eval} there is a polynomial $p$ with
+  $p(n^0) \neq 0$ off whose zero set they stay independent.
+\end{proof}
+
+This is the comparison of KT eqs.~(6.5)
+and~(6.9)~\cite[pp.~674--675]{katohTanigawa2011}. Katoh and Tanigawa
+obtain the bound (6.9) from the generic choice of their panels (KT
+Claim~6.4). Here it comes from a minor that is nonzero at $n^0$, and so
+the step holds over every infinite field.
+
+\begin{lemma}[The rank of the contracted subgraph along the curve]
+  \label{lem:pencil-d-contract-magnified-rank}
+  % Pins, in order: the lemma; the lemma at d = 3, for one height and the lifted point at d = 3,
+  % which the contraction at d = 3 calls. In both the heights are those of vectors (z, h).
+  \lean{Graph.finrank_span_rigidityRows_induce_contractHeightGrade_eq,
+        Graph.finrank_span_rigidityRows_induce_contractHeight_eq}
+  \leanok
+  \uses{def:pencil-contract-lifting-system, def:pencil-d-configuration}
+  Let $d \ge 3$, let $(q, z)$ be a lifted picture of a multigraph $G$ in
+  dimension $d$ (\cref{def:pencil-d-configuration}), let
+  $r \in W \subseteq V(G)$, and let $t \in K$ with $t \neq 0$. Let
+  $\mu_t z = (\mu_t z^1, \dots, \mu_t z^{d-2})$
+  (\cref{def:pencil-contract-lifting-system}). Then the rank of $G[W]$ at
+  $(q(t), \mu_t z)$ is its rank at $(q, z)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-rank-collineation}
+  At a body $c$ of $W$ the lifted point of $(q(t), \mu_t z)$ is
+  \[
+    \bigl((1 - t)\,x_r + t\,x_c,\ (1 - t)\,y_r + t\,y_c,\
+    t\,z^1_c, \dots, t\,z^{d-2}_c,\ 1\bigr).
+  \]
+  It is the image of the lifted point $b_c$ of $(q, z)$ under the linear
+  map
+  \[
+    (\xi, \eta, \zeta, \omega) \;\mapsto\;
+    \bigl(t\,\xi + (1 - t)\,x_r\,\omega,\ t\,\eta + (1 - t)\,y_r\,\omega,\
+    t\,\zeta,\ \omega\bigr)
+  \]
+  of $K^{d+1}$, where $\zeta \in K^{d-2}$. The matrix of this map is
+  triangular with determinant $t^d \neq 0$. So the two ranks are equal
+  (\cref{lem:pencil-d-rank-collineation}).
+\end{proof}
+
+\begin{theorem}[Contraction at an additive set]
+  \label{thm:pencil-d-contract-additive}
+  % Pins, in order: the theorem; the theorem at d = 3, for one height and the property at d = 3
+  % (fmlnote:pencil-steps-dimension-three).
+  \lean{Graph.HasLiftedRankGrade.of_additiveContract,
+        Graph.HasLiftedRank.of_additiveContract}
+  \leanok
+  \uses{def:pencil-d-lifted-rank, def:cut-edges-2ec,
+        def:rigid-contraction, def:D-deficiency}
+  Let $K$ be infinite and $d \ge 3$, and let $G$ be a simple
+  two-edge-connected graph (\cref{def:cut-edges-2ec}). Let
+  $W \subsetneq V(G)$ with $|W| \ge 2$ and
+  $\operatorname{def}_d(G[W]) = 0$ (\cref{def:D-deficiency}), such that no
+  body outside $W$ is adjacent to two bodies of $W$, and let $G/W$ be the
+  contraction of $G[W]$ to a body of $W$ (\cref{def:rigid-contraction}).
+  Suppose that $W$ is additive, that is,
+  \[
+    \operatorname{def}_2(G[W]) + \operatorname{def}_2(G/W) \;\le\;
+    \operatorname{def}_2(G).
+  \]
+  If $G[W]$ and $G/W$ lift to full rank in dimension $d$
+  (\cref{def:pencil-d-lifted-rank}), then $G$ lifts to full rank in
+  dimension $d$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:pencil-lifted-hypotheses, lem:two-edge-connected-degree,
+        lem:pencil-contract-standing-rigid, lem:pencil-contract-standing,
+        lem:pencil-contraction-deficiency, thm:pencil-jj-equality,
+        lem:pencil-lifted-main-picture-open, lem:pencil-lifting-space-affine,
+        lem:pencil-d-rank-scale-shift, lem:pencil-contract-additive-kernel,
+        lem:pencil-d-config-realization, def:panel-support-extensor,
+        lem:pencil-contract-limit, lem:pencil-contract-degenerate-rank,
+        lem:pencil-lifted-fibre-intersection, lem:pencil-polynomial-section,
+        lem:pencil-contract-lifting-kernel,
+        lem:pencil-lifting-space-deficiency,
+        lem:pencil-contract-kernel-bound, lem:pencil-d-lifting-restrict,
+        lem:pencil-d-contract-magnified-rank, lem:block-rank-contract,
+        lem:reduction-measure, lem:pencil-d-lifted-one-witness}
+  \emph{The graphs.} As $|W| \ge 2$ and $W \neq V(G)$, $G$ has at least
+  three bodies. It is connected, as no edge leaves the bodies of a
+  component, and its minimum degree is at least two
+  (\cref{lem:two-edge-connected-degree}). So $G$ is a graph of the
+  induction (\cref{def:pencil-lifted-hypotheses}), and $G[W]$ and $G/W$
+  are too (\cref{lem:pencil-contract-standing-rigid},
+  \cref{lem:pencil-contract-standing}(2)). As $G[W]$ is a proper rigid
+  subgraph of $G$, we have
+  $\operatorname{def}_d(G/W) = \operatorname{def}_d(G)$
+  (\cref{lem:pencil-contraction-deficiency}). Let $r$ be the body of $W$
+  to which $G[W]$ is contracted, and let
+  \[
+    N \;=\; D(|V(G/W)| - 1) - \operatorname{def}_d(G/W) \;=\;
+    D(|V(G)| - |W|) - \operatorname{def}_d(G)
+  \]
+  be the deficiency rank of $G/W$, which has $|V(G)| - |W| + 1$ bodies
+  (\cref{lem:reduction-measure}).
+
+  \emph{The picture.} Let $q$ be a picture as in part~(1) of a step for
+  the graphs $G[W]$ and $G/W$, which is a regular picture of $G$
+  (\cref{lem:pencil-lifted-main-picture-open}). By
+  \cref{thm:pencil-jj-equality} we can choose $q$ also admissible for
+  $G[W]$ and for $G/W$, with
+  $\dim L_{G[W]}(q) = 3 + \operatorname{def}_2(G[W])$ and
+  $\dim L_{G/W}(q) = 3 + \operatorname{def}_2(G/W)$. So there is a
+  polynomial $g$ in $d - 2$ heights of $G[W]$, nonzero at some point of
+  $L_{G[W]}(q)^{d-2}$, such that the lifted picture $(q, y)$ of $G[W]$
+  has rank $D(|W| - 1)$ at every $y \in L_{G[W]}(q)^{d-2}$ with
+  $g(y) \neq 0$. And there are heights $z' \in L_{G/W}(q)^{d-2}$ at which
+  the lifted picture $(q, z')$ of $G/W$ has rank $N$. We may take
+  $z'^i_r = 0$ for every $i$: we subtract the constant $z'^i_r$ from the
+  height $z'^i$, which changes neither $z'^i \in L_{G/W}(q)$ nor the rank
+  (\cref{lem:pencil-lifting-space-affine},
+  \cref{lem:pencil-d-rank-scale-shift}).
+
+  \emph{The rows outside $W$.} Let $n^0_v = (q_v, z'_v, 1)$ at each body
+  $v \notin W$, and let $n^0_c = (q_r, 0, 1)$ at each body $c \in W$. As
+  $z'_r = 0$, the vectors $n^0_v$ at the bodies $v$ of $G/W$ are the
+  lifted points of $(q, z')$. Those at the two ends of an edge of $G/W$
+  are linearly independent, as $q$ is admissible for $G/W$
+  (\cref{lem:pencil-d-config-realization}), so the extensor at the edge is
+  nonzero (\cref{def:panel-support-extensor}). As $(q, z')$ has rank $N$,
+  \cref{lem:pencil-contract-degenerate-rank} gives a polynomial $p$ in the
+  coordinates of normals on $G$, with $p(n^0) \neq 0$, such that
+  $\operatorname{rank} R_W(n) \ge N$ at all normals $n$ with
+  $p(n) \neq 0$.
+
+  \emph{Two conditions at $t = 0$.} Let $M(t)$ be the system of
+  \cref{def:pencil-contract-lifting-system} at $q$. We consider families
+  $x = (x^1, \dots, x^{d-2})$ of vectors $x^i = (z^i, h^i)$ of its
+  unknowns, with the heights $z = (z^1, \dots, z^{d-2})$, and write
+  $\mu_t z$ and $z|_W$ for the families of the $\mu_t z^i$ and of the
+  $z^i|_W$. By \cref{lem:pencil-contract-additive-kernel},
+  \[
+    \dim \ker M(0) \;=\; 3 + \operatorname{def}_2(G)
+    \qquad\text{and}\qquad \ker M(0)|_W \;=\; L_{G[W]}(q).
+  \]
+  We look for a family $x_0 \in (\ker M(0))^{d-2}$ whose heights $z$ have
+  the following two properties.
+  \begin{enumerate}
+    \item[(a)] $g(z|_W) \neq 0$.
+    \item[(b)] The polynomial $p$ is nonzero at the lifted points of
+      $(q(0), \mu_0 z)$.
+  \end{enumerate}
+  Some family has property~(a), as the restrictions $z|_W$ of the families
+  in $(\ker M(0))^{d-2}$ are all of $L_{G[W]}(q)^{d-2}$. For~(b), each
+  $z'^i$ agrees outside $W$ with the height of a solution of $M(0)$
+  (\cref{lem:pencil-contract-limit}). Let $z$ be the family of the heights
+  of these $d - 2$ solutions. Over $q(0)$ every body of $W$ is at $q_r$,
+  and $\mu_0$ takes its heights to zero. So the lifted points of
+  $(q(0), \mu_0 z)$ are the vectors $n^0_v$, at which $p$ is nonzero. Each
+  property says that a polynomial in $x$ is nonzero. So some family
+  $x_0 \in (\ker M(0))^{d-2}$ has both
+  (\cref{lem:pencil-lifted-fibre-intersection}).
+
+  \emph{Along the curve.} By \cref{lem:pencil-polynomial-section}, applied
+  to $M(t)$ at $t = 0$ and to each $x_0^i$, there are vectors $x^i(t)$ of
+  polynomials in $t$ with $x^i(0) = x^i_0$ such that at all but finitely
+  many $t$,
+  \[
+    \dim \ker M(t) \;\le\; \dim \ker M(0),
+  \]
+  and $x^i(t) \in \ker M(t)$ if equality holds. Let $z(t)$ be the family
+  of the heights of $x(t) = (x^1(t), \dots, x^{d-2}(t))$. There is a
+  polynomial in the coordinates of a picture that is nonzero at $q$ and
+  off whose zero set every picture of $G$ is regular
+  (\cref{lem:pencil-lifted-main-picture-open}). At $q(t)$ it is a
+  polynomial in $t$, nonzero at $t = 1$, as $q(1) = q$. So $q(t)$ is a
+  regular picture of $G$ at all but finitely many $t$. At each such
+  $t \neq 0$ we have
+  \[
+    \dim \ker M(t) \;\ge\; \dim L_G(q(t)) \;\ge\;
+    3 + \operatorname{def}_2(G) \;=\; \dim \ker M(0)
+  \]
+  (\cref{lem:pencil-contract-lifting-kernel},
+  \cref{lem:pencil-lifting-space-deficiency}). So
+  $x(t) \in (\ker M(t))^{d-2}$ at all but finitely many $t$.
+
+  The value of $g$ at $z(t)|_W$ and that of $p$ at the lifted points of
+  $(q(t), \mu_t z(t))$ are polynomials in $t$. They are nonzero at
+  $t = 0$, by the properties (a) and~(b) of $x_0$, and so at all but
+  finitely many $t$. As $K$ is infinite, we can fix a $t \neq 0$ such that
+  $q(t)$ is a regular picture of $G$, $x(t) \in (\ker M(t))^{d-2}$, and
+  both values are nonzero.
+
+  \emph{The count.} Then $\mu_t z(t) \in L_G(q(t))^{d-2}$
+  (\cref{lem:pencil-contract-lifting-kernel}). We bound the rank of
+  $(q(t), \mu_t z(t))$. The heights $z(t)|_W$ lie in $L_{G[W]}(q)^{d-2}$
+  (\cref{lem:pencil-contract-kernel-bound}(1)), and
+  $g(z(t)|_W) \neq 0$, so the lifted picture $(q, z(t)|_W)$ of $G[W]$ has
+  rank $D(|W| - 1)$. This is the rank of $G[W]$ at $(q, z(t))$
+  (\cref{lem:pencil-d-lifting-restrict}(2)), and so at
+  $(q(t), \mu_t z(t))$ (\cref{lem:pencil-d-contract-magnified-rank}). At
+  the lifted points of $(q(t), \mu_t z(t))$ the matrix $R_W$ has rank at
+  least $N$, as $p$ is nonzero there. Hence
+  \[
+    \operatorname{rank}(q(t), \mu_t z(t)) \;\ge\; D(|W| - 1) + N \;=\;
+    D(|V(G)| - 1) - \operatorname{def}_d(G)
+  \]
+  (\cref{lem:block-rank-contract}). As $q(t)$ is a regular picture of
+  $G$, it follows that $G$ lifts to full rank
+  (\cref{lem:pencil-d-lifted-one-witness}).
+\end{proof}
+
+When $\operatorname{def}_2(G[W]) = 0$, the step assumes only that $G/W$
+lifts to full rank.
+
+\begin{corollary}[Contraction at a set of planar deficiency zero]
+  \label{cor:pencil-d-contract-rigid}
+  % Pins, in order: the corollary; the corollary at d = 3, for one height and the property at
+  % d = 3 (fmlnote:pencil-steps-dimension-three).
+  \lean{Graph.HasLiftedRankGrade.of_rigidContract,
+        Graph.HasLiftedRank.of_rigidContract}
+  \leanok
+  \uses{def:pencil-d-lifted-rank, def:cut-edges-2ec,
+        def:rigid-contraction, def:D-deficiency}
+  Let $K$ be infinite and $d \ge 3$, and let $G$ be a simple
+  two-edge-connected graph (\cref{def:cut-edges-2ec}). Let
+  $W \subsetneq V(G)$ with $|W| \ge 2$ and
+  $\operatorname{def}_2(G[W]) = 0$ (\cref{def:D-deficiency}), such that no
+  body outside $W$ is adjacent to two bodies of $W$, and let $G/W$ be the
+  contraction of $G[W]$ to a body of $W$ (\cref{def:rigid-contraction}).
+  If $G/W$ lifts to full rank in dimension $d$
+  (\cref{def:pencil-d-lifted-rank}), then $G$ lifts to full rank in
+  dimension $d$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:pencil-d-contract-additive, lem:pencil-contract-standing-rigid,
+        lem:deficiency-rigid-higher, cor:pencil-d-jj-flat,
+        lem:pencil-contraction-deficiency}
+  $G[W]$ is a simple connected graph of minimum degree at least two
+  (\cref{lem:pencil-contract-standing-rigid}, at dimension two), and
+  $\operatorname{def}_d(G[W]) = 0 = \operatorname{def}_2(G[W])$
+  (\cref{lem:deficiency-rigid-higher}). So $G[W]$ lifts to full rank in
+  dimension $d$ (\cref{cor:pencil-d-jj-flat}). Contracting $G[W]$ does
+  not change the planar deficiency
+  (\cref{lem:pencil-contraction-deficiency}, at dimension two), so
+  \[
+    \operatorname{def}_2(G[W]) + \operatorname{def}_2(G/W) \;=\;
+    \operatorname{def}_2(G),
+  \]
+  and \cref{thm:pencil-d-contract-additive} applies.
+\end{proof}
 
 \subsection{Chains}
 % no label until item 12 (group 1)

@@ -877,3 +877,76 @@ counts derived again: nothing to change. All gates were run, `lake lint` among t
 
 The printed pages of the subsection were looked at; the web page was only searched
 for "??". The overfull boxes of the print log (48) were not compared with the parent's.
+
+## Group 2: "The contraction of a rigid set" (2026-12-22)
+
+The subsection is written, with the label `sec:pencil-d-contract`. It holds eleven nodes, and the step at an
+additive set has its first proof written out in dimension `d`. A builder wrote it and ran out of context before
+the gates. The coordinator read it whole, with every proof derived again, finished it and landed it.
+
+**The order.** The two graphs `G[W]` and `G/W` (`lem:pencil-contract-standing-rigid`,
+`lem:pencil-contract-standing`); the curve, its system `M(t)` and the map `μ_t`
+(`def:pencil-contract-lifting-system`, `lem:pencil-contract-lifting-kernel`); the solutions at `t = 0`
+(`lem:pencil-contract-kernel-bound`, `-additive-kernel`, `-limit`); the two ranks along the curve
+(`lem:pencil-contract-degenerate-rank`, `lem:pencil-d-contract-magnified-rank`);
+`thm:pencil-d-contract-additive`; `cor:pencil-d-contract-rigid`.
+
+**Where the rows went.** Absorbed, with their labels: `def:pencil-weighted-lifting-system`,
+`lem:pencil-contract-magnified-rank`, `thm:pencil-lifted-contract-additive`,
+`cor:pencil-lifted-contract-rigid` and `sec:main-component-contract`.
+
+### Written anew
+
+- *The curve*, as one homothety of `K^3` with centre `(q_r, 0)`: it says why `M(t)` is the lifting system at
+  `q(t)` in other unknowns, before the lemma that proves it.
+- *The step* in dimension `d`, with `d − 2` heights: two open conditions (a) and (b) at `t = 0`, one family of
+  solutions that has both, and one `t ≠ 0` at which they hold along the curve. The old proof in every dimension
+  referred to the one at `d = 3`.
+- *The degrees in `G/W`* by a count of edges. The Lean counts closed neighbourhoods, which is longer.
+
+### Departures from the plan
+
+1. The plan says that a solution at `t = 0` gives a height of `G/W`. That is false in general, as the bodies of
+   `W` can have different affine functions. The text says what is true: on `W` a solution is a height of `G[W]`,
+   and every height of `G/W` that is zero at `r` comes from a solution.
+2. `lem:pencil-contract-standing` does not assume `|W| ≥ 2`, as its pin does not.
+
+### Calls
+
+- `lem:pencil-contract-standing` has two parts (the coordinator): (1), for `G` simple, `G/W` is simple; (2) is
+  the old statement. Part (1) has a pin of its own, `Graph.rigidContract_induce_simple`, and
+  `lem:pencil-d-glued-ends` cites it, where it said "`G'` is simple" without a reason.
+- `μ_t z` for the heights over `q(t)`, where the overview writes `z(t)` (item 10).
+- The credits to Katoh and Tanigawa are the old sentences. Their paper was not opened.
+
+### The counts
+
+730 nodes for 734: the four absorbed. 1,178 pins, as before: `Graph.weightedLiftingMatrix` goes, as the system
+`M(t)` is defined without weights, and `Graph.rigidContract_induce_simple` comes. 29 nodes with four or more
+pins and 5 missing edges, as before. 147 edges with no Lean basis for 151: the four that go include both debts
+of §9 for this group, and no edge is new.
+
+### Findings on the Lean (nothing changed; for the PI)
+
+- `Graph.HasLiftedRank.of_additiveContract` and `.of_rigidContract`, at `d = 3`, have the hypotheses of the
+  statements for `m` heights at `m = 1`, so they should follow by `Graph.hasLiftedRankGrade_one_iff`, as at the
+  other steps. This is from reading: nothing was compiled. Their callers are in `MainComponent/Coverage.lean` and
+  `MainComponent/Contract.lean`, and `Coverage.lean` would import `Grade/ContractAdditive.lean`, which makes no
+  cycle. About 500 lines would go: the two theorems, `simpleConnectedTwoLeDegree_induce_of_deficiency_two_eq_zero`,
+  `contractConfigPoly` with its evaluation, `finrank_span_rigidityRows_induce_contractHeight_eq`, and the forms at
+  `d = 3` of the lemmas on a change of scale and on a collineation, which are pinned at
+  `lem:pencil-d-rank-scale-shift` and `lem:pencil-d-rank-collineation`.
+
+### For the later groups
+
+- **Group 4**: `lem:pencil-d-kernel-curve` uses `μ` for a polynomial, and this subsection has `μ_t`. The proof of
+  `lem:pencil-d-glued-ends` now cites `lem:pencil-contract-standing`(1).
+- **Groups 6 and 7**: `lem:pencil-contract-standing`(2) is the statement that they cite, and
+  `cor:pencil-d-contract-rigid` the step at a planar-rigid set.
+- **Item 10**: the overview's `z(t)`. Its sentence on the solutions at `t = 0` is right: those that vanish on
+  `W` give heights of `G/W`.
+
+### Checked at the landing
+
+The printed pages were looked at, and one display was split that ran into the margin. A title with `$G[W]$` in
+it stopped the print build (`SETUP-AND-PITFALLS.md`). The web page was only searched for "??".

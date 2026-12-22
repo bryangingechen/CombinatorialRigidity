@@ -20,9 +20,7 @@ the proof of the pencil realization theorem.
 below to those of \cref{sec:pencil-theorem}.
 Besides
 \cref{sec:pencil-realization}, the reader needs the deficiency and the merged deficiency of
-\cref{sec:molecular-deficiency}, the rank-addition lemmas of \cref{sec:molecular-rigidity-matrix-blocks},
-and two rank lemmas of Case~I of the algebraic induction
-(\cref{lem:block-rank-contract}, \cref{lem:rank-polynomial-proj-eval}).
+\cref{sec:molecular-deficiency}, and the rank-addition lemmas of \cref{sec:molecular-rigidity-matrix-blocks}.
 We also use splitting off and
 contraction (\cref{def:graph-operations}, \cref{def:rigid-contraction}).
 
@@ -67,11 +65,11 @@ We fix the following notation and terms.
     subgraph (\cref{def:rigid-subgraph}). It is \emph{planar-rigid} if
     $\operatorname{def}_2(G[W]) = 0$.
   \item A contraction step contracts a set $W \subsetneq V(G)$ of at least
-    two bodies to one of its bodies. We call $W$, and the subgraph
-    $H = G[W]$ that it induces, the \emph{core}, and write $G/H$ for the
-    contraction (\cref{def:rigid-contraction}). The core is
-    \emph{additive} if it is rigid and
-    $\operatorname{def}_2(H) + \operatorname{def}_2(G/H) \le
+    two bodies to one of its bodies (\cref{sec:pencil-d-contract}). We call
+    $W$, and the subgraph $G[W]$ that it induces, the \emph{core}, and
+    write $G/G[W]$ for the contraction (\cref{def:rigid-contraction}). The
+    core is \emph{additive} if it is rigid and
+    $\operatorname{def}_2(G[W]) + \operatorname{def}_2(G/G[W]) \le
     \operatorname{def}_2(G)$. This core is not the core of
     \cref{def:two-core}, the largest subgraph of minimum degree at least
     two: a graph that satisfies the standing hypotheses is its own core in
@@ -93,10 +91,7 @@ We fix the following notation and terms.
     (\cref{def:pencil-lifted-chain}). At an open ear, $\rho$, $\Lambda$
     and the ear rank formula are those of \cref{eq:pencil-chain-rank} at
     $d = 3$, and $(\star)$ is the chain bound
-    (\cref{eq:pencil-chain-bound}) at $d = 3$. In the contraction step, $\rho$ is instead the map of
-    \cref{lem:pencil-contract-kernel-bound}, which takes a vector $(z, h)$
-    of unknowns of the rescaled lifting system to the height that agrees
-    with $z$ on the core and vanishes elsewhere.
+    (\cref{eq:pencil-chain-bound}) at $d = 3$.
   \item The \emph{flat coordinates} $(\sigma(c), \tau(c)) \in K^3 \times
     K^3$ of a screw $c \in \bigwedge^2 K^4$ are its image under the
     isomorphism of \cref{lem:pencil-join-flat}.
@@ -121,13 +116,11 @@ bodies, and proves it at $G$. Every step ends with
 \cref{lem:pencil-lifted-fibre-intersection} to find the heights of the one
 configuration they need. \Cref{sec:pencil-d-induction} describes the
 scheme that the steps share. \Cref{sec:pencil-d-cut} proves the steps at
-a cut vertex and along a path of bridges, and \cref{sec:pencil-d-long}
-those at a cycle and at an open ear with at least five interior bodies.
-Three subsections below prove the other steps:
+a cut vertex and along a path of bridges, \cref{sec:pencil-d-contract}
+the two contractions, and \cref{sec:pencil-d-long} the steps at a cycle
+and at an open ear with at least five interior bodies. Two subsections
+below prove the other steps:
 \begin{itemize}
-  \item contraction at an additive core, which is KT Lemma~6.3 read on
-    configurations, and at a core of planar deficiency zero as its
-    corollary (\cref{sec:main-component-contract});
   \item an open ear with three or four interior bodies
     (\cref{sec:main-component-short});
   \item an open ear with one or two interior bodies whose ends are not
@@ -164,36 +157,13 @@ the lifted points, among them the changes of the height that preserve
 the rank, are in \cref{sec:pencil-d-stable}. The theta graph of
 \cref{ex:pencil-theta} and the comparison with the scenes of scene
 analysis (\cref{rem:pencil-scenes}) are in the last subsection of that
-chapter. What is left of this subsection is the lifting system with
-weights, for the chapter on the induction, and a remark for
+chapter. What is left of this subsection is a remark for
 \cref{sec:pencil-theorem-sources}. Throughout,
 $K$ is an infinite field and $G$ satisfies the standing hypotheses
 (\cref{def:pencil-lifted-hypotheses}): it is finite, simple and connected, with
 minimum degree at least two. In a simple graph a body has as many
 distinct neighbours as its degree, so every closed neighbourhood of $G$
 has at least three members.
-
-Later steps use the solutions $(z, h)$ of the lifting system $M(q)$
-(\cref{def:pencil-lifting-system}). The contraction step uses the same
-system with other vectors in place of the homogeneous picture points
-$(x_w, y_w, 1)$ (\cref{def:pencil-contract-lifting-system}).
-
-\begin{definition}[The lifting system with weights]
-  \label{def:pencil-weighted-lifting-system}
-  \lean{Graph.weightedLiftingMatrix}
-  \leanok
-  \uses{def:pencil-lifting-space}
-  Let $\omega$ assign a vector $\omega(v, w) \in K^3$ to every ordered
-  pair of bodies. The \emph{lifting system with weights $\omega$} of $G$
-  is the homogeneous linear system in the heights $z$ and one coefficient
-  vector $h_v \in K^3$ per body $v$ of $G$ requiring
-  $z_w = h_v \cdot \omega(v, w)$ for every body $v$ and every $w$ in the
-  closed neighbourhood of $v$.
-\end{definition}
-
-With $\omega(v, w) = (x_w, y_w, 1)$ this is the lifting system $M(q)$
-of $G$ at $q$ (\cref{def:pencil-lifting-system}), and the heights of
-its solutions form $L(q)$.
 
 \begin{remark}[Scenes of the closed neighbourhoods and the Maxwell--Cremona correspondence]
   \label{rem:pencil-maxwell-cremona}
@@ -276,512 +246,6 @@ is for \cref{sec:pencil-theorem-sources}.
   count~\cite[proof of Theorem~4]{bergJordan2003}, or when they share
   three points.
 \end{remark}
-
-\subsection{Contraction at an additive core}
-\label{sec:main-component-contract}
-
-This subsection proves the contraction step. Let $W \subsetneq V(G)$ and
-$r \in W$. The \emph{core} is the induced subgraph $H = G[W]$, and $G/H$
-is the contraction of $H$ to the body $r$ (\cref{def:rigid-contraction}):
-it keeps every edge of $G$ not inside $W$, with its end in $W$ moved to
-$r$. A body outside $W$ adjacent to a body of $W$ is a neighbour of $W$.
-As $G$ is simple, $G/H$ is simple exactly when no neighbour of $W$ is
-adjacent to two bodies of $W$. Suppose that the core is additive: it is
-rigid, and the planar deficiencies of $H$ and $G/H$ add up to at most
-that of $G$,
-\[
-  \operatorname{def}_2(H) + \operatorname{def}_2(G/H) \;\le\;
-  \operatorname{def}_2(G).
-\]
-We show that if the general configurations of both $H$ and $G/H$ attain,
-then so does that of $G$. This is Katoh and Tanigawa's contraction
-case~\cite[\S6.2, Lemma~6.3]{katohTanigawa2011}, read on configurations.
-Their lemma contracts any proper rigid subgraph whose contraction is
-simple. Its proof takes realizations of the rigid subgraph and of the
-contracted graph from the induction, independently of each other. It
-joins them by a block-triangular rank
-bound~\cite[pp.~673--675]{katohTanigawa2011}. Our proof has the same
-shape.
-
-Both deficiencies of a core of planar deficiency zero vanish, so its
-general configuration attains by the case of equal deficiencies. Such a
-core is additive, as contracting it does not change the planar
-deficiency. At such a core the step therefore assumes only that the
-general configuration of $G/H$ attains
-(\cref{cor:pencil-lifted-contract-rigid}). The structural coverage contracts
-both kinds of core (\cref{sec:main-component-coverage}).
-
-We follow the scheme of \cref{sec:pencil-d-induction}. The picture is
-chosen as there, general for $H$ and for $G/H$ and a regular picture of
-$G$. The count is the block-triangular rank bound of KT eq.~(6.3): the
-rank of $G$ is at least the rank of the core plus the rank of the other
-edges with the columns of $W$ deleted (\cref{lem:block-rank-contract}).
-The targets of $H$ and $G/H$ add up to that of $G$, as contracting a
-rigid core does not change the deficiency
-(\cref{lem:pencil-contraction-deficiency}). The height is found
-differently. The graph $G/H$ is not a subgraph of $G$, so its heights
-are not restrictions of heights of $G$. Instead we move the picture
-along a curve on which the core shrinks to the point of $r$, we move the
-heights with it, and we take a general member of this polynomial family
-of configurations of $G$.
-
-On the curve, each body $c$ of $W$ moves from $q_c$ at $t = 1$ to $q_r$
-at $t = 0$, and the other bodies stay at $q$
-(\cref{def:pencil-contract-lifting-system}). The heights along the curve
-are the solutions of a linear system $M(t)$ whose entries are
-polynomials in $t$, the rescaled lifting system. Its unknowns for the
-heights of the core are those heights magnified by $1/t$, which undoes
-the shrinking. So its rows between bodies of the core do not depend on
-$t$. At $t = 0$ every body of $W$ has the point $(q_r, 0)$ of $r$, so on
-the edges outside the core the configuration of a solution of $M(0)$ is
-a configuration of $G/H$. In the panel-hinge framework whose normals are
-the points (the proof of \cref{lem:pencil-d-lifted-one-witness}), every panel
-of the core is then the panel of $r$. Katoh and Tanigawa make the same
-choice in the proof of KT Claim~6.4~\cite[p.~675]{katohTanigawa2011}.
-There the choice shows that every realization of the contracted graph is
-among their placements of the edges outside the rigid subgraph, KT
-eq.~(6.7).
-
-The polynomial section of \cref{lem:pencil-polynomial-section}, with
-the parameter $t$, extends a solution of $M(0)$ to solutions of $M(t)$
-at all but finitely many $t$, provided that $\dim \ker M(t) \ge \dim \ker M(0)$ there. We therefore
-need the kernel not to jump at $t = 0$. Below, $\ker M(t)$ is at least
-as large as the lifting space of $G$ at a general point of the curve,
-whose dimension is at least $3 + \operatorname{def}_2(G)$. Above,
-$\ker M(0)$ is bounded through $L_{G/H}(q)$ and through the core heights
-of its solutions, which lie in $L_H(q)$
-(\cref{lem:pencil-contract-kernel-bound}). At a general picture,
-$L_H(q)$ and $L_{G/H}(q)$ have dimension three more than the planar
-deficiencies of their graphs (\cref{thm:pencil-jj-equality}). With
-additivity, the upper bound is
-then at most $3 + \operatorname{def}_2(G)$ too. So the kernel does not
-jump. As the bounds meet, the core heights of the solutions of $M(0)$
-are all of $L_H(q)$.
-
-We need all of $L_H(q)$ for an open condition on $\ker M(0)$: that the
-core heights of the solution give $H$ its target over $q$. It holds
-somewhere on $\ker M(0)$, as the heights in $L_H(q)$ at which $H$ has
-its target contain a nonempty Zariski-open subset. The other condition
-is that at the end of the curve, the rows of the edges outside the core,
-with the columns of $W$ deleted, have rank at least
-$\operatorname{tgt}(G/H)$ (\cref{lem:pencil-contract-degenerate-rank}).
-It holds at a solution of $M(0)$ whose heights agree off $W$ with an
-attaining height of $G/H$ (\cref{lem:pencil-contract-limit}). So two
-open conditions meet in one linear space, as in the scheme, but in
-$\ker M(0)$ rather than in $L_G(q)$
-(\cref{lem:pencil-lifted-fibre-intersection}).
-
-Last, we read the rank of the core along the curve over the fixed
-picture $q$. At $t \neq 0$ the configuration of $H$ along the curve is
-the image of its configuration over $q$, with the core heights of the
-solution, under an invertible linear map of $K^4$
-(\cref{lem:pencil-contract-magnified-rank}). Along the polynomial
-section through a solution that satisfies both conditions, the first
-condition holds at all but finitely many $t$. There the core has its
-target $6(|W| - 1)$.
-
-We first show that the core and the contraction satisfy the standing
-hypotheses. The first lemma holds at every $d$. The step uses it at
-$d = 3$, and its corollary at a core of planar deficiency zero uses it
-at $d = 2$.
-
-\begin{lemma}[A rigid core satisfies the standing hypotheses]
-  \label{lem:pencil-contract-standing-rigid}
-  \lean{Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero}
-  \leanok
-  \uses{def:pencil-lifted-hypotheses, def:D-deficiency}
-  Let $G$ be simple and $W \subseteq V(G)$ with $|W| \ge 2$, and suppose
-  $G[W]$ has deficiency zero at some $d \ge 1$
-  (\cref{def:D-deficiency}). Then $G[W]$ satisfies the standing
-  hypotheses.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:deficiency-zero-connected}
-  $G[W]$ is simple, and it is connected and of minimum degree at least
-  two by \cref{lem:deficiency-zero-connected}.
-\end{proof}
-
-\begin{lemma}[The contraction satisfies the standing hypotheses]
-  \label{lem:pencil-contract-standing}
-  \lean{Graph.simpleConnectedTwoLeDegree_rigidContract_induce}
-  \leanok
-  \uses{def:pencil-lifted-hypotheses, def:cut-edges-2ec, def:rigid-contraction}
-  Let $G$ satisfy the standing hypotheses and be $2$-edge-connected. Let
-  $W \subsetneq V(G)$ with $|W| \ge 2$, such that no body outside $W$ is
-  adjacent to two bodies of $W$, and let $G/H$ be the contraction of
-  $H = G[W]$ to a body $r \in W$. Then $G/H$ is simple and satisfies the
-  standing hypotheses.
-\end{lemma}
-\begin{proof}
-  \leanok
-  An edge of $G/H$ is an edge of $G$ not inside $W$. Two such edges with
-  the same ends in $G/H$ would give a body outside $W$ adjacent to two
-  bodies of $W$, or two parallel edges of $G$, so $G/H$ is simple. A path
-  of $G$ maps to a walk of $G/H$, so $G/H$ is connected. At $r$, the
-  $2$-edge-connectivity of $G$ gives two
-  edges leaving $W$. Their ends outside $W$ are distinct: a body at the
-  end of both would be adjacent to two bodies of $W$, or joined to one by
-  two parallel edges. At a body outside $W$ the contraction is injective
-  on the closed neighbourhood. So every closed neighbourhood of $G/H$ has
-  at least three members, and $G/H$ has minimum degree at least two.
-\end{proof}
-
-The curve and the rescaled system are defined for every $W$ and every
-$r \in W$.
-
-\begin{definition}[The contraction curve and the rescaled lifting system]
-  \label{def:pencil-contract-lifting-system}
-  \lean{Graph.contractLiftingMatrix, CombinatorialRigidity.Molecular.contractPicture,
-        CombinatorialRigidity.Molecular.contractHeight}
-  \leanok
-  \uses{def:pencil-weighted-lifting-system, def:pencil-admissible-picture}
-  Let $W \subseteq V(G)$, $r \in W$, and let $q$ be a planar picture. For
-  $t \in K$ the \emph{contraction curve} $q(t)$ keeps each body outside
-  $W$ at $q$ and puts each $c \in W$ at $(1 - t)\,q_r + t\,q_c$. The
-  \emph{rescaled lifting system} $M(t)$ is the lifting system with
-  weights (\cref{def:pencil-weighted-lifting-system}) whose weight
-  $\omega(v, w)$ is $(x_w - (1 - t)\,x_r,\ y_w - (1 - t)\,y_r,\ t)$ when
-  $w \notin W$ and the closed neighbourhood of $v$ meets $W$, and
-  $(x_w, y_w, 1)$ otherwise. The \emph{heights} $z(t)$ of a solution
-  $(z, h)$ of $M(t)$ are $t\,z_w$ at $w \in W$ and $z_w$ elsewhere.
-\end{definition}
-
-So $q(1) = q$, and $q(0)$ puts all of $W$ at $q_r$. The entries of
-$M(t)$ are polynomials in $t$. We call the graph
-$\zeta = h_v \cdot (\xi, \eta, 1)$ of $h_v$ the plane of the body $v$.
-The bodies whose closed neighbourhoods meet $W$ are the bodies of $W$ and
-the neighbours of $W$. Let $t \neq 0$. At a body $c$ of $W$, the lifted
-point $((1 - t)\,q_r + t\,q_c,\ t\,z_c)$ is the image of $(q_c, z_c)$
-under the homothety of ratio $t$ centred at $(q_r, 0)$. At the bodies of
-$W$ and the neighbours of $W$, $M(t)$ writes the planes in the frame
-magnified by $1/t$ about $(q_r, 0)$, in which the core is drawn over $q$
-with the heights $z$. So the rows at a body of $W$ and a member of $W$ of
-its closed neighbourhood keep the weight $(x_w, y_w, 1)$ at every $t$:
-they are the rows of the lifting system of $H$ at $q$.
-
-At $t = 0$ the other rows of these bodies read as follows. The rows at a
-body $c$ of $W$ and a neighbour $u$ of $c$ outside $W$ say that the point
-$(q_u, z_u)$ lies on the plane through $(q_r, 0)$ parallel to the plane
-of $c$. The rows at a neighbour $u$ of $W$ and a member $w$ of its closed
-neighbourhood outside $W$ say that $(q_w, z_w)$ lies on the plane through
-$(q_r, 0)$ parallel to the plane of $u$. The constant coefficient of
-$h_u$ occurs only in the rows of $u$ at its neighbours in $W$.
-
-\begin{lemma}[The rescaled system off the end of the curve]
-  \label{lem:pencil-contract-lifting-kernel}
-  \lean{Graph.contractHeight_mem_liftingSpace, Graph.exists_contractHeight_eq}
-  \leanok
-  \uses{def:pencil-contract-lifting-system, def:pencil-lifting-space}
-  At every $t$, the heights of a solution of $M(t)$ lie in
-  $L_G(q(t))$. At $t \neq 0$ every height of $L_G(q(t))$ is the heights
-  of a solution of $M(t)$, so $\dim \ker M(t) \ge \dim L_G(q(t))$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  At a body $v$ whose closed neighbourhood meets $W$, the heights $z(t)$
-  on that neighbourhood agree with the affine function of the picture
-  $q(t)$ with coefficients
-  $(h_{v,1},\ h_{v,2},\ t\,h_{v,3} - (1 - t)(h_{v,1} x_r + h_{v,2} y_r))$;
-  at the other bodies they agree with $h_v$. At $t \neq 0$ the
-  substitution inverts: divide the core heights, and the corrected
-  constant coefficients, by $t$.
-\end{proof}
-
-\begin{lemma}[The kernel at the end of the curve, through the core heights]
-  \label{lem:pencil-contract-kernel-bound}
-  \lean{Graph.liftingRestrict_mem_liftingSpace_induce_of_contract,
-        Graph.finrank_ker_contractLiftingMatrix_zero_add_three_le}
-  \leanok
-  \uses{def:pencil-contract-lifting-system, def:pencil-lifting-space,
-        def:pencil-admissible-picture, def:rigid-contraction}
-  Let $r \in W \subseteq V(G)$ and $H = G[W]$, let $q$ be a picture, and
-  let $\rho$ send a vector $(z, h)$ of unknowns of the rescaled lifting
-  system to the height that agrees with $z$ on $W$ and vanishes
-  elsewhere.
-  \begin{enumerate}
-    \item At every $t$, $\rho$ maps the solutions of $M(t)$ into
-      $L_H(q)$.
-    \item If $q$ is admissible for $H$ and for $G/H$, then
-      $\dim \ker M(0) + 3 \le \dim \rho(\ker M(0)) + \dim L_{G/H}(q)$.
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-lifting-space-affine}
-  (1) As $H$ is induced, the closed neighbourhood of a core body $c$ in
-  $H$ is its closed neighbourhood in $G$ met with $W$. The rows of $M(t)$
-  there keep the weight $(x_w, y_w, 1)$ at every $t$, so $\rho$ sends the
-  heights of a solution into $L_H(q)$.
-
-  (2) By rank--nullity it suffices that the solutions of $M(0)$ with
-  $\rho = 0$ form a space $N$ with $\dim N + 3 \le \dim L_{G/H}(q)$. A
-  solution in $N$ has zero heights on $W$, so by the rows of (1) its
-  plane at every core body is zero: three members of each closed
-  neighbourhood in $H$ have independent picture points. Send a solution
-  in $N$ to the height of $G/H$ that agrees with it outside $W$ and
-  vanishes at $r$. This height lies in $L_{G/H}(q)$, by the rows at
-  $t = 0$ (read after \cref{def:pencil-contract-lifting-system}). At a
-  neighbour $u$ of $W$, the members of its closed neighbourhood outside
-  $W$ lie on a plane through $(q_r, 0)$, which is the point of $r$ in the
-  image. The planes of the core are zero,
-  so the rows at the core put every neighbour of $W$ at height zero, and
-  the height vanishes on the closed neighbourhood of $r$ in $G/H$.
-
-  The map is injective. If the image of a solution vanishes, every plane
-  outside $W$ vanishes, since three members of its closed neighbourhood
-  in $G/H$ have independent picture points; and the constant coefficient
-  of a neighbour of $W$ vanishes by its row at a neighbour in $W$. The
-  image vanishes on the closed neighbourhood of $r$, three members of
-  which have independent picture points, so the only affine height in the
-  image is zero. As $\mathrm{Aff}(q)$ is three-dimensional and lies in
-  $L_{G/H}(q)$ (\cref{lem:pencil-lifting-space-affine}), this gives the
-  bound.
-\end{proof}
-
-\begin{lemma}[The rescaled system at the end of the curve]
-  \label{lem:pencil-contract-limit}
-  \lean{Graph.exists_mem_ker_contractLiftingMatrix_zero}
-  \leanok
-  \uses{def:pencil-contract-lifting-system, def:pencil-lifting-space,
-        def:rigid-contraction}
-  Let $r \in W \subseteq V(G)$ and $H = G[W]$, and let $q$ be a picture.
-  Suppose that no body outside $W$ is adjacent to two bodies of $W$. Then
-  every $z \in L_{G/H}(q)$ with $z_r = 0$ agrees off $W$ with the heights
-  of a solution of $M(0)$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  For each body $v$ of $G/H$, let $a_v$ be an affine function with
-  which $z$ agrees on the closed neighbourhood of $v$ in $G/H$. As
-  $z_r = 0$, the plane of $a_r$ passes through $(q_r, 0)$, and it passes
-  through the point of every neighbour of $W$. Put the core on this plane:
-  give each body $c$ of $W$ the height $a_r(q_c)$, and give $h_c$ the
-  coefficients of $a_r$. Give each body $v$ outside $W$ the height $z_v$,
-  and give $h_v$ the coefficients of $a_v$ if $v$ is not a neighbour of
-  $W$. At a neighbour $u$ of $W$, the closed neighbourhood of $u$ in $G/H$
-  contains $r$, so the plane of $a_u$ passes through $(q_r, 0)$; give
-  $h_u$ the linear coefficients of $a_u$. Then the rows at $t = 0$ hold,
-  as read after \cref{def:pencil-contract-lifting-system}. The constant
-  coefficient of $h_u$ is fixed by the row of $u$ at its one neighbour in
-  $W$.
-\end{proof}
-
-The next lemma bounds the rank of the rows of the edges outside the
-core, with the columns of $W$ deleted, near the end of the curve. Katoh and Tanigawa
-obtain the corresponding bound, KT eq.~(6.9), from the generic choice of
-their panels (KT Claim~6.4). Here it comes from the lower semicontinuity
-of the rank, so the step works over every infinite field.
-
-\begin{lemma}[The surviving rows near the collapsed placement]
-  \label{lem:pencil-contract-degenerate-rank}
-  \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.exists_rankPolynomial_rigidContract_induce_proj}
-  \leanok
-  \uses{def:rigid-contraction, lem:block-rank-contract}
-  Let $r \in W \subseteq V(G)$ and $H = G[W]$, and let $n$ be panel
-  normals at which every hinge of $G/H$ is nonzero and
-  $\operatorname{rank} R(G/H, n) \ge N$. There is a polynomial $Q$ in the
-  panel normals of $G$, nonzero at the \emph{collapsed placement} (every
-  body of $W$ at the normal $n_r$, every other body at its own), such
-  that at every $p$ with $Q(p) \neq 0$ the rows of $G \setminus E(H)$ at
-  $p$, with the columns of $W$ deleted, have rank at least $N$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:extProj-preserves-rank-of-inter, lem:rank-polynomial-proj-eval,
-        lem:independent-rows-of-rank}
-  At the collapsed placement each row of $G \setminus E(H)$, with the
-  columns of $W$ deleted, is the corresponding row of $G/H$ with the
-  column of $r$ deleted (as in \cref{lem:claim-6-4}), and deleting the
-  one column of $r$ loses no rank
-  (\cref{lem:extProj-preserves-rank-of-inter}). So there are $N$ such
-  rows, independent at the collapsed placement, and
-  \cref{lem:rank-polynomial-proj-eval} gives a polynomial nonzero there
-  off whose zero set they stay independent. This is the comparison of
-  KT eqs.~(6.5) and (6.9)~\cite[pp.~674--675]{katohTanigawa2011}.
-\end{proof}
-
-\begin{lemma}[The rank of the core along the curve]
-  \label{lem:pencil-contract-magnified-rank}
-  \lean{Graph.finrank_span_rigidityRows_induce_contractHeight_eq}
-  \leanok
-  \uses{def:pencil-contract-lifting-system, def:pencil-d-configuration}
-  Let $r \in W$ and $H = G[W]$, let $q$ be a picture and $t \in K$
-  nonzero, and let $(z, h)$ be any vector of unknowns of the rescaled
-  lifting system. Then the rank of $H$ at the configuration
-  $(q(t), z(t))$ equals its rank at $(q, z)$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-d-rank-collineation}
-  At a body $c$ of $W$ the point of $(q(t), z(t))$ is
-  $((1 - t)\,x_r + t\,x_c,\ (1 - t)\,y_r + t\,y_c,\ t\,z_c,\ 1)$, the
-  image of $(x_c, y_c, z_c, 1)$ under the linear map
-  \[
-    (\xi, \eta, \zeta, \omega) \mapsto
-    (t\,\xi + (1 - t)\,x_r\,\omega,\ t\,\eta + (1 - t)\,y_r\,\omega,\
-     t\,\zeta,\ \omega)
-  \]
-  of $K^4$, which is invertible as $t \neq 0$. So
-  \cref{lem:pencil-d-rank-collineation} applies.
-\end{proof}
-
-\begin{theorem}[Contraction at an additive core]
-  \label{thm:pencil-lifted-contract-additive}
-  \lean{Graph.HasLiftedRank.of_additiveContract}
-  \leanok
-  \uses{def:pencil-d-lifted-rank, def:cut-edges-2ec,
-        def:rigid-contraction, def:D-deficiency}
-  Let $K$ be infinite and let $G$ be simple and $2$-edge-connected. Let
-  $W \subsetneq V(G)$ with $|W| \ge 2$ and
-  $\operatorname{def}(\tilde G[W]) = 0$, such that no body outside $W$ is
-  adjacent to two bodies of $W$, and let $G/H$ be the contraction of
-  $H = G[W]$ to a body of $W$. Suppose
-  $\operatorname{def}_2(H) + \operatorname{def}_2(G/H) \le
-  \operatorname{def}_2(G)$. If the general configurations of $H$ and of
-  $G/H$ attain, then the general configuration of $G$ attains.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{def:pencil-lifted-hypotheses, lem:two-edge-connected-degree,
-        lem:pencil-contract-standing-rigid, lem:pencil-contract-standing,
-        lem:pencil-contraction-deficiency, thm:pencil-jj-equality,
-        lem:pencil-lifted-main-picture-open, lem:pencil-d-rank-scale-shift,
-        lem:pencil-d-lifted-one-witness, lem:pencil-polynomial-section,
-        lem:pencil-lifting-space-deficiency,
-        lem:pencil-contract-lifting-kernel,
-        lem:pencil-contract-kernel-bound, lem:pencil-contract-limit,
-        lem:pencil-contract-degenerate-rank,
-        lem:pencil-lifted-fibre-intersection,
-        lem:pencil-contract-magnified-rank,
-        lem:block-rank-contract, lem:reduction-measure,
-        lem:pencil-d-lifting-restrict, lem:pencil-contract-additive-kernel}
-  \emph{The pieces.} As $W$ is proper and has at least two bodies, $G$
-  has at least three. So $G$ satisfies the standing hypotheses
-  (\cref{def:pencil-lifted-hypotheses}): it is connected
-  (\cref{def:cut-edges-2ec}), since no edge leaves the bodies of a
-  component, and its minimum degree is at least two
-  (\cref{lem:two-edge-connected-degree}). $H$ satisfies the standing
-  hypotheses (\cref{lem:pencil-contract-standing-rigid}, at $d = 3$). By
-  \cref{lem:pencil-contract-standing}, $G/H$ is simple and satisfies them
-  too. As $H$ is rigid, $G/H$ has the deficiency of $G$
-  (\cref{lem:pencil-contraction-deficiency}, at $d = 3$).
-
-  \emph{The picture.} As $H$ and $G/H$ satisfy the standing hypotheses,
-  the theorem on the dimension of the lifting space holds for both
-  (\cref{thm:pencil-jj-equality}). Take a picture $q$ off
-  the zero sets of five nonzero polynomials: those of the attainment and
-  of the equality at $H$ and at $G/H$, and the regular-picture polynomial of
-  $G$ (\cref{lem:pencil-lifted-main-picture-open}). Then $q$ is admissible for
-  $H$ and for $G/H$, and both have attaining heights over $q$. Also
-  $\dim L_H(q) = 3 + \operatorname{def}_2(H)$ and
-  $\dim L_{G/H}(q) = 3 + \operatorname{def}_2(G/H)$. Subtracting the
-  constant height at $r$ does not change the rank of $G/H$
-  (\cref{lem:pencil-d-rank-scale-shift}). So $G/H$ has an attaining height
-  $z'$ with $z'_r = 0$.
-
-  \emph{The kernel at the end of the curve.} Let $\rho$ take a vector of
-  unknowns to its core heights, as in
-  \cref{lem:pencil-contract-kernel-bound}. The polynomial section through
-  the zero solution at $t = 0$ (\cref{lem:pencil-polynomial-section},
-  with the parameter $t$) gives
-  $\dim \ker M(t) \le \dim \ker M(0)$ for all but finitely many $t$. For
-  all but finitely many $t$, also, $q(t)$ is a regular picture of $G$, as
-  the regular-picture polynomial of $G$ along the curve is nonzero at
-  $t = 1$, where $q(1) = q$. At a $t \neq 0$ with both properties,
-  \[
-    3 + \operatorname{def}_2(G) \le \dim L_G(q(t)) \le \dim \ker M(t)
-    \le \dim \ker M(0)
-  \]
-  (\cref{lem:pencil-lifting-space-deficiency},
-  \cref{lem:pencil-contract-lifting-kernel}). By
-  \cref{lem:pencil-contract-kernel-bound}, the dimensions of $L_H(q)$ and
-  $L_{G/H}(q)$, and additivity,
-  \[
-    \dim \ker M(0) + 3 \le \dim \rho(\ker M(0)) + \dim L_{G/H}(q)
-    \le \dim L_H(q) + \dim L_{G/H}(q) \le 6 + \operatorname{def}_2(G).
-  \]
-  So $\dim \ker M(0) = 3 + \operatorname{def}_2(G)$, and the second chain
-  is an equality. Hence $\rho(\ker M(0))$, which lies in $L_H(q)$, has the
-  dimension of $L_H(q)$: the core heights of the solutions of $M(0)$ are
-  all of $L_H(q)$.
-
-  \emph{Two open conditions.} The polynomial of the attainment at $H$
-  over $q$ is nonzero somewhere on $L_H(q)$. Composed with $\rho$, it is
-  therefore nonzero somewhere on $\ker M(0)$. Let $Q$ be the polynomial of
-  \cref{lem:pencil-contract-degenerate-rank} for the rank
-  $\operatorname{tgt}(G/H)$ of $G/H$ at $(q, z')$, and read it at the
-  configuration $(q(0), z(0))$ of a solution. It is nonzero at the
-  solution that agrees with $z'$ off $W$
-  (\cref{lem:pencil-contract-limit}), as the configuration of that
-  solution at $t = 0$ is the collapsed placement of $(q, z')$. So some
-  $x_0 \in \ker M(0)$ makes both polynomials nonzero
-  (\cref{lem:pencil-lifted-fibre-intersection}).
-
-  \emph{The curve.} Apply \cref{lem:pencil-polynomial-section} to $M(t)$,
-  at $t = 0$ and $x_0$. It
-  gives a polynomial $D$ in $t$ with $D(0) \neq 0$, and a vector $X(t)$
-  of polynomials in $t$ with $X(0) = x_0$. At every $t \neq 0$ with
-  $q(t)$ a regular picture of $G$ the kernel does not jump:
-  $\dim \ker M(0) = 3 + \operatorname{def}_2(G) \le \dim L_G(q(t)) \le
-  \dim \ker M(t)$. So $X(t)$ solves $M(t)$ at every such $t$ with
-  $D(t) \neq 0$, and its heights $z(t)$ lie in $L_G(q(t))$
-  (\cref{lem:pencil-contract-lifting-kernel}).
-
-  \emph{A good parameter.} Take $t$ off the zero sets of $t$, of $D$, of
-  the regular-picture polynomial of $G$ along the curve, and of the two
-  polynomials of the open conditions along $X(t)$, which are nonzero at
-  $t = 0$. Then $\rho(X(t))$ lies in $L_H(q)$
-  (\cref{lem:pencil-contract-kernel-bound}(1)), and it is an attaining
-  height of $H$ over $q$. So $H$ has rank $6(|W| - 1)$ at
-  $(q, \rho(X(t)))$, and hence at $(q(t), z(t))$
-  (\cref{lem:pencil-contract-magnified-rank},
-  \cref{lem:pencil-d-lifting-restrict}(2)).
-  As $Q$ is nonzero at $(q(t), z(t))$, the rows of the other edges there,
-  with the columns of $W$ deleted, have rank at least
-  $\operatorname{tgt}(G/H)$. By \cref{lem:block-rank-contract} the rank of
-  $G$ at $(q(t), z(t))$ is at least
-  $6(|W| - 1) + \operatorname{tgt}(G/H) = \operatorname{tgt}(G)$, since
-  $|V(G/H)| = |V(G)| - |W| + 1$ (\cref{lem:reduction-measure}) and $G/H$
-  has the deficiency of $G$. So
-  \cref{lem:pencil-d-lifted-one-witness} applies.
-\end{proof}
-\begin{fmlnote}
-  The formalization proves the step of the kernel at the end of the
-  curve by \cref{lem:pencil-contract-additive-kernel}, which concerns one
-  height. Its lower bound takes the parameter $t$ where $q(t)$ is
-  admissible for $G$, not where $q(t)$ is a regular picture.
-\end{fmlnote}
-
-\begin{corollary}[Contraction at a core of planar deficiency zero]
-  \label{cor:pencil-lifted-contract-rigid}
-  \lean{Graph.HasLiftedRank.of_rigidContract}
-  \leanok
-  \uses{def:pencil-d-lifted-rank, def:cut-edges-2ec,
-        def:rigid-contraction, def:D-deficiency}
-  Let $K$ be infinite and let $G$ be simple and $2$-edge-connected. Let $W \subsetneq V(G)$ with $|W| \ge 2$ and
-  $\operatorname{def}_2(G[W]) = 0$, such that no body outside $W$ is
-  adjacent to two bodies of $W$, and let $G/H$ be the contraction of
-  $H = G[W]$ to a body of $W$. If the general configuration of $G/H$
-  attains, then the general configuration of $G$ attains.
-\end{corollary}
-\begin{proof}
-  \leanok
-  \uses{thm:pencil-lifted-contract-additive, lem:pencil-contract-standing-rigid,
-        lem:deficiency-antitone, cor:pencil-d-jj-flat,
-        lem:pencil-contraction-deficiency}
-  The core $H$ satisfies the standing hypotheses
-  (\cref{lem:pencil-contract-standing-rigid}, at $d = 2$). Since
-  $\operatorname{def}_3(H) \le \operatorname{def}_2(H) = 0$
-  (\cref{lem:deficiency-antitone}), both deficiencies of $H$ vanish. So
-  $H$ is rigid, and its general configuration attains
-  (\cref{cor:pencil-d-jj-flat}). Contracting a core of planar deficiency
-  zero does not change the planar deficiency
-  (\cref{lem:pencil-contraction-deficiency}, at $d = 2$). So
-  $\operatorname{def}_2(H) + \operatorname{def}_2(G/H) =
-  \operatorname{def}_2(G)$, and \cref{thm:pencil-lifted-contract-additive}
-  applies.
-\end{proof}
 
 \subsection{Joins of points in dimension three}
 \label{sec:main-component-chain}
@@ -1586,7 +1050,7 @@ $W$ is the set contracted.
     & \raggedright none \tabularnewline
   \raggedright a planar-rigid set
     & \raggedright contraction at a maximal planar-rigid set $W$
-      (\cref{cor:pencil-lifted-contract-rigid})
+      (\cref{cor:pencil-d-contract-rigid})
     & \raggedright $G/G[W]$ \tabularnewline
   \raggedright a usable chain with $k = 3$
     & \raggedright an open ear (\cref{thm:pencil-lifted-open-ear-three})
@@ -1608,7 +1072,7 @@ $W$ is the set contracted.
     & \raggedright $G[V_1]$ \tabularnewline
   \raggedright no usable chain
     & \raggedright contraction at an additive core $W$
-      (\cref{thm:pencil-lifted-contract-additive})
+      (\cref{thm:pencil-d-contract-additive})
     & \raggedright $G[W]$, $G/G[W]$ \tabularnewline
 \end{tabular}
 \end{center}
@@ -1697,7 +1161,7 @@ from the count of the bodies of degree two.
         thm:pencil-d-cycle, thm:pencil-d-open-ear-long,
         thm:pencil-lifted-open-ear-four, thm:pencil-lifted-open-ear-three,
         thm:pencil-lifted-open-ear-two-orbit, thm:pencil-lifted-open-ear-one,
-        cor:pencil-lifted-contract-rigid, thm:pencil-lifted-contract-additive}
+        cor:pencil-d-contract-rigid, thm:pencil-d-contract-additive}
   (1) Each clause of \cref{def:pencil-step-applies}, and each alternative
   in clauses (5) and (6), states the further conditions of one step, with
   $\mathcal P$ at the graphs that the step assumes to attain. The steps
@@ -1709,8 +1173,8 @@ from the count of the bodies of degree two.
   \cref{thm:pencil-lifted-open-ear-three},
   \cref{thm:pencil-lifted-open-ear-two-orbit},
   \cref{thm:pencil-lifted-open-ear-one}) and the two contractions
-  (\cref{cor:pencil-lifted-contract-rigid},
-  \cref{thm:pencil-lifted-contract-additive}). As every graph satisfying
+  (\cref{cor:pencil-d-contract-rigid},
+  \cref{thm:pencil-d-contract-additive}). As every graph satisfying
   $\mathcal P$ attains, the step applies.
 
   (2) Strong induction on the number of bodies, by (1) with $\mathcal P$

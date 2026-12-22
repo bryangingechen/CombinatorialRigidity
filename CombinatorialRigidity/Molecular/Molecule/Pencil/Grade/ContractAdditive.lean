@@ -15,8 +15,8 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # Contraction at an additive core, in every dimension
 
-The lemmas of `sec:pencil-d-contract` (`blueprint/src/chapter/pencil-d.tex`): the induction step
-in dimension `m + 2` that contracts a core `H = G.induce W` whose planar deficiencies add up
+The lemmas of `sec:pencil-d-contract` (`blueprint/src/chapter/pencil-induction.tex`): the induction
+step in dimension `m + 2` that contracts a core `H = G.induce W` whose planar deficiencies add up
 (`Graph.HasLiftedRankGrade.of_additiveContract`, `thm:pencil-d-contract-additive`), and its
 corollary for a core of planar deficiency zero (`Graph.HasLiftedRankGrade.of_rigidContract`,
 `cor:pencil-d-contract-rigid`). Both are the forms with `m` heights of

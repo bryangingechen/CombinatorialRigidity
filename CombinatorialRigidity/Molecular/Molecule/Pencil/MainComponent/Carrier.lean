@@ -44,7 +44,7 @@ admissible picture, and the non-roots of a nonzero polynomial are regular pictur
 of the planes at two bodies (`planeDiff`) serves the steps at an open ear with one or two interior
 bodies
 (`sec:main-component-orbit`), and the lifting system with weights (`Graph.weightedLiftingMatrix`)
-the contraction step (`sec:main-component-contract`).
+the contraction step (`sec:pencil-d-contract`).
 
 Pictures are uncurried, `q : α × Fin 2 → K`, as are the normals `α × Fin 4 → K` that
 `PanelHingeFramework.ofNormals` takes and the variables of the rank polynomials. `HasLiftedRank`
@@ -740,12 +740,13 @@ theorem _root_.Graph.two_le_finrank_map_planeDiff [Fintype α] {G' H : Graph α 
 /-! ## The lifting system with weights -/
 
 open Classical in
-/-- **The lifting system with weights** (`def:pencil-weighted-lifting-system`):
-`Graph.liftingMatrix` with a vector of polynomials `ω v w ∈ K[σ]³` in place of the homogeneous
-picture point `(x_w, y_w, 1)`. Its rows say `z_w = h_v ⬝ᵥ ω(v, w)` for `w` in the closed
-neighbourhood of a body `v` of `G`, with the rows for the support of the heights and of the
-coefficients (`Graph.weightedLiftingMatrix_mulVec_eq_zero_iff`). The contraction step reads the
-closed neighbourhoods that meet the core through other vectors than the picture points
+/-- **The lifting system with weights** (the form of the system `M(t)` of
+`def:pencil-contract-lifting-system`): `Graph.liftingMatrix` with a vector of polynomials
+`ω v w ∈ K[σ]³` in place of the homogeneous picture point `(x_w, y_w, 1)`. Its rows say
+`z_w = h_v ⬝ᵥ ω(v, w)` for `w` in the closed neighbourhood of a body `v` of `G`, with the rows for
+the support of the heights and of the coefficients
+(`Graph.weightedLiftingMatrix_mulVec_eq_zero_iff`). The contraction step reads the closed
+neighbourhoods that meet the core through other vectors than the picture points
 (`Graph.contractLiftingMatrix`). -/
 noncomputable def _root_.Graph.weightedLiftingMatrix {σ : Type*} (K : Type*) [Field K]
     (G : Graph α β) (ω : α → α → Fin 3 → MvPolynomial σ K) :
@@ -762,10 +763,10 @@ noncomputable def _root_.Graph.weightedLiftingMatrix {σ : Type*} (K : Type*) [F
     | Sum.inr (Sum.inr (v, i)), Sum.inr (v', i') =>
         if v ∉ V(G) then (if v' = v ∧ i' = i then 1 else 0) else 0
 
-/-- **The kernel of the lifting system with weights** (the solutions of
-`def:pencil-weighted-lifting-system`): at a point `s` of the parameters, a pair `x = (z, h)` lies in
-the kernel exactly when `z` vanishes off `V(G)`, `z_w = h_v ⬝ᵥ ω(v, w)(s)` for every body `v` of `G`
-and every `w` in its closed neighbourhood, and `h` vanishes off `V(G)`. -/
+/-- **The kernel of the lifting system with weights** (`Graph.weightedLiftingMatrix`): at a point
+`s` of the parameters, a pair `x = (z, h)` lies in the kernel exactly when `z` vanishes off `V(G)`,
+`z_w = h_v ⬝ᵥ ω(v, w)(s)` for every body `v` of `G` and every `w` in its closed neighbourhood, and
+`h` vanishes off `V(G)`. -/
 theorem _root_.Graph.weightedLiftingMatrix_mulVec_eq_zero_iff {σ : Type*} [Fintype α]
     {G : Graph α β} {ω : α → α → Fin 3 → MvPolynomial σ K} {s : σ → K}
     {x : α ⊕ (α × Fin 3) → K} :
