@@ -408,10 +408,13 @@ theorem _root_.Graph.StepApplies.hasLiftedRank [Infinite K] [Finite α] [Finite 
     exact Graph.hasLiftedRank_of_deficiency_two_eq_three hG.connected hG.simple
       hG.three_le_ncard_closedNbhd hdef
   | cutVertex hcover hoverlap hsep h₁ h₂ =>
-    exact Graph.HasLiftedRank.of_cutVertex hG hcover hoverlap hsep (hP _ h₁) (hP _ h₂)
+    exact Graph.hasLiftedRankGrade_one_iff.1 <| Graph.HasLiftedRankGrade.of_cutVertex hG hcover
+      hoverlap hsep (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₁))
+      (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₂))
   | bridgePath hcover hdisj hxV₁ hxV₂ hinj ha hb hpath hsep h₁ h₂ =>
-    exact Graph.HasLiftedRank.of_bridgePath hG hcover hdisj hxV₁ hxV₂ hinj ha hb hpath hsep
-      (hP _ h₁) (hP _ h₂)
+    exact Graph.hasLiftedRankGrade_one_iff.1 <| Graph.HasLiftedRankGrade.of_bridgePath hG hcover
+      hdisj hxV₁ hxV₂ hinj ha hb hpath hsep (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₁))
+      (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₂))
   | cycle hk hcover hinj hxa hxb hab hf hpath honly =>
     exact Graph.HasLiftedRank.of_cycle hk hcover hinj hxa hxb hab hf hpath honly
   | openEar hear hk h₁ =>

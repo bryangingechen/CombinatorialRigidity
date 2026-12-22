@@ -3903,7 +3903,8 @@ limitations. Worth a once-over so future agents don't re-litigate.
   7 lines) in `Graph.HasLiftedRank.of_openEar_splitOff` (`MainComponent/Short.lean`),
   `Graph.HasLiftedRank.of_openEar_of_cert` (`Ear.lean`), `Graph.HasLiftedRank.of_openEar_one` and twice in
   `Graph.HasLiftedRank.of_openEar_two_of_splitOff` (`Orbit.lean`), `Graph.HasLiftedRank.of_splitOff`
-  (`SplitOff.lean`, since deleted, Phase 43c slice C) and `Graph.HasLiftedRank.of_bridgePath` (`Cut.lean`).
+  (`SplitOff.lean`, since deleted, Phase 43c slice C) and `Graph.HasLiftedRank.of_bridgePath` (`Cut.lean`,
+  since deleted, Phase 45d).
 - **Friction:** four rewrites (`Set.ncard_union_eq`, `Set.ncard_range_of_injective`,
   `Nat.card_eq_fintype_card`, `Fintype.card_fin`) and a three-line disjointness goal per site; no
   mathlib lemma has the union with a range (`lean_loogle` `Set.ncard (_ ∪ Set.range _)`: none).
@@ -5996,7 +5997,7 @@ limitations. Worth a once-over so future agents don't re-litigate.
 - **Where it bit:** Phase 40e (CUTBRIDGE) build 2, `Molecule/Pencil/MainComponent/Cut.lean` — the
   path telescopes `Graph.deficiency_induce_union_range_of_bridgePath` and
   `BodyHingeFramework.add_le_finrank_span_rigidityRows_induce_union_range_of_bridgePath`, and
-  `Graph.HasLiftedRank.of_bridgePath`.
+  `Graph.HasLiftedRank.of_bridgePath` (since deleted, Phase 45d).
 - **Friction 1:** the rank telescope's base case (`intro _; simp`) and final re-indexing
   (`simpa [image_val_lt_eq_range] using hstep k le_rfl`) left `x '' {i | ↑i < 0}` / the prefix set
   unrewritten inside `Module.finrank K ↥(Submodule.span K ⟨G.induce …, ext⟩.rigidityRows)`, although

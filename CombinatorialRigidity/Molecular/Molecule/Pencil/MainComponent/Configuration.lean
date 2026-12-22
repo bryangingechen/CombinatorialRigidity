@@ -430,8 +430,8 @@ theorem pointJoinFramework_comp_eq_mapExtensor (G : Graph α β) (ends : β → 
   exact congrArg (BodyHingeFramework.mk (k := 2) G) hsupp
 
 /-- **An invertible linear map of the normals preserves the rank, at `d = 3`**
-(`lem:pencil-d-rank-collineation`, its last statement at `d = 3`): if the panel normals `p'` are the
-images of `p` under one invertible linear map `g` of `K⁴` at every body of `G`, the panel-hinge
+(`lem:pencil-d-rank-collineation`, at `d = 3`): if the panel normals `p'` are the images of `p`
+under one invertible linear map `g` of `K⁴` at every body of `G`, the panel-hinge
 frameworks with normals `p` and with normals `p'` have the same row rank. This is
 `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade`, the form in every
 dimension, at `k = 2`. Scaling the heights and adding a globally affine height is the case of

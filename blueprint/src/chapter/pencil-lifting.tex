@@ -822,57 +822,30 @@ injective if $g$ is.
 
 \begin{lemma}[An invertible linear map of the normals]
   \label{lem:pencil-d-rank-collineation}
-  % Pins, in order: the last statement; the last statement at d = 3, which the proofs at d = 3
-  % call; the first statement.
+  % Pins, in order: the lemma; the lemma at d = 3, which the proofs at d = 3 call.
   \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade,
-        CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv,
-        CombinatorialRigidity.Molecular.panelSupportExtensor_linearEquiv_eq_det_smul}
+        CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv}
   \leanok
-  \uses{def:panel-hinge-framework, def:rigidity-matrix,
-        def:panel-support-extensor, def:induced-screw-map}
-  Let $d \ge 2$, let $g$ be an invertible linear map of $K^{d+1}$, and
-  let $\hat g$ be its inverse transpose, the linear map of $K^{d+1}$
-  with $\hat g(x) \cdot g(y) = x \cdot y$ for all $x$ and $y$. Then
-  \[
-    C(g x, g y) \;=\; \det(g)\, \Lambda_{\hat g}\bigl(C(x, y)\bigr)
-    \qquad \text{for all } x, y \in K^{d+1},
-  \]
-  where $\Lambda_{\hat g}$ is the screw map of $\hat g$
-  (\cref{def:induced-screw-map}). So if $b$ and $b'$ are normals on a
-  multigraph $G$ with $b'_v = g(b_v)$ at every body $v$, the
-  panel-hinge frameworks on $G$ with normals $b$ and with normals $b'$
-  have the same rank (\cref{def:panel-hinge-framework},
-  \cref{def:rigidity-matrix}).
+  \uses{def:panel-hinge-framework, def:rigidity-matrix}
+  Let $d \ge 2$, let $g$ be an invertible linear map of $K^{d+1}$, and let
+  $b$ and $b'$ be normals on a multigraph $G$ with $b'_v = g(b_v)$ at
+  every body $v$. Then the panel-hinge frameworks on $G$ with normals $b$
+  and with normals $b'$ have the same rank
+  (\cref{def:panel-hinge-framework}, \cref{def:rigidity-matrix}).
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:complement-iso-toDual, lem:screw-map-rows,
-  lem:pencil-d-embedding-join} At every edge $uv$ of $G$, the map
-  $\psi_g$ takes the extensor $C(b_u, b_v)$ of the first framework to
-  the extensor $C(b'_u, b'_v)$ of the second, by the formula for
-  $\psi_g$ before the lemma. As $g$ is invertible, $\psi_g$ is a linear
-  automorphism of the screw space. So the two frameworks have the same
-  rank (\cref{lem:screw-map-rows}).
-
-  It remains to show that $\psi_g = \det(g)\, \Lambda_{\hat g}$. Let
-  $X \in \bigwedge^2 K^{d+1}$ and $Y \in \bigwedge^{d-1} K^{d+1}$. Then
-  $\langle *X, Y \rangle = \operatorname{vol}(X \vee Y)$
-  (\cref{lem:complement-iso-toDual}). The map that $g$ induces on
-  $\bigwedge^{d+1} K^{d+1}$ is multiplication by $\det(g)$, so
-  \[
-    \bigl\langle *\bigl({\textstyle\bigwedge^2} g\bigr)(X),\,
-      \Lambda_g Y \bigr\rangle
-    \;=\; \det(g)\, \langle *X, Y \rangle
-    \;=\; \det(g)\, \bigl\langle \Lambda_{\hat g}(*X),\,
-      \Lambda_g Y \bigr\rangle ,
-  \]
-  where the second equality holds as $\hat g(x) \cdot g(y) = x \cdot y$.
-  As $\Lambda_g$ is onto and the pairing is nondegenerate,
-  $\psi_g(*X) = *\bigl(\bigwedge^2 g\bigr)(X) =
-  \det(g)\, \Lambda_{\hat g}(*X)$ for every $X$.
+  \uses{def:panel-support-extensor, def:meet-complement-iso,
+        lem:pencil-d-embedding-join, lem:screw-map-rows}
+  At every edge $uv$ of $G$, the map $\psi_g$ takes the extensor
+  $C(b_u, b_v)$ of the first framework to the extensor $C(b'_u, b'_v)$ of
+  the second, by the formula for $\psi_g$ before the lemma. As $g$ is
+  invertible, $\psi_g$ is a linear automorphism of the screw space. So the
+  two frameworks have the same rank (\cref{lem:screw-map-rows}).
 \end{proof}
 
-As $\hat g(x) \cdot g(b_v) = x \cdot b_v$, the map $\hat g$ takes the
+The inverse transpose of $g$ is the linear map $\hat g$ of $K^{d+1}$ with
+$\hat g(x) \cdot g(y) = x \cdot y$ for all $x$ and $y$. It takes the
 panel $b_v^{\perp}$ to the panel $(g b_v)^{\perp}$. So the second
 framework is the image of the first under the collineation that
 $\hat g$ induces. Over the reals and at $d = 3$, the lemma is Crapo and

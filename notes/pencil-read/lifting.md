@@ -1388,8 +1388,8 @@ the same sentence); the other proofs beyond one read.
 is a finding by principle D, *The simpler argument wins*, and is the PI's: the subsection's
 second paragraph has the rank from the invertibility of `* ∘ ⋀²g ∘ *⁻¹` alone, and the lemma's
 proof, in the text and in the Lean, goes through the identity with the determinant, which has
-no caller but the rank (`panelSupportExtensor_linearEquiv_eq_det_smul`). The work log's
-*Blockers* has it. Call 5 leaves one forward reference in the subsection, from the collineation
+no caller but the rank (`panelSupportExtensor_linearEquiv_eq_det_smul`). The PI dropped the
+identity on 2026-12-21, and both proofs go by the first way since 2026-12-22. Call 5 leaves one forward reference in the subsection, from the collineation
 lemma to `lem:pencil-d-embedding-join`; the second paragraph states the identity before either,
 and it stands, for item 11's readers to judge.
 

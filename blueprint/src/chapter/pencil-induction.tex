@@ -84,7 +84,7 @@ The proof of a step has three parts.
   \item \emph{The heights.} At this $q$ we look for heights
     $z \in L_G(q)^{d-2}$ at which each $G'$ has its deficiency rank. At
     a cut vertex and at a path of bridges each $G'$ is a subgraph of
-    $G$, and the two lemmas below give $z$. In the other steps there are
+    $G$, and \cref{lem:pencil-two-subgraphs} gives $z$. In the other steps there are
     further conditions on the heights, or a graph $G'$ that is not a
     subgraph of $G$, and $z$ is found in other ways.
   \item \emph{The count.} The rank of $(q, z)$ is bounded below by the
@@ -179,43 +179,59 @@ meet. The lemma is the reason why the property of
 $r(z) \neq 0$, and not about one $z$: the polynomial $r$ can then be
 combined with that of a second condition on the heights.
 
-\emph{The case of two subgraphs.} Let $G_1$ and $G_2$ be subgraphs of $G$
-that lift to full rank in dimension $d$. Let $q$ be a picture as in
-part~(1) for $G_1$ and $G_2$, and for $i = 1, 2$ let $r_i$ be the
-polynomial $r'$ in the heights of $G_i$ there. Suppose that restriction maps $L_G(q)$ onto $L_{G_1}(q)$ and
-onto $L_{G_2}(q)$. Then \emph{there are heights $z \in L_G(q)^{d-2}$ at
-which both $G_1$ and $G_2$ have their deficiency ranks}. To see this,
-let $y_i \in L_{G_i}(q)^{d-2}$ with $r_i(y_i) \neq 0$. Each of the
-$d - 2$ heights of $y_i$ is the restriction of a height in $L_G(q)$, so
-$y_i$ is the restriction of some $\hat y_i \in L_G(q)^{d-2}$. Let
-$\hat r_i(z)$ be the value of $r_i$ at the restriction of $z$ to
-$V(G_i)$, which is a polynomial in the heights $z$ of $G$
-(\cref{lem:pencil-d-lifting-restrict}(3)). Then
-$\hat r_i(\hat y_i) = r_i(y_i) \neq 0$, so by
-\cref{lem:pencil-lifted-fibre-intersection} some $z \in L_G(q)^{d-2}$
-has $\hat r_1(z) \neq 0$ and $\hat r_2(z) \neq 0$. The restriction $z_i$
-of $z$ to $V(G_i)$ lies in $L_{G_i}(q)^{d-2}$
-(\cref{lem:pencil-d-lifting-restrict}(1)), and $r_i(z_i) \neq 0$. So the
-lifted picture $(q, z_i)$ has the deficiency rank of $G_i$, and this is
-the rank of $G_i$ at $(q, z)$
-(\cref{lem:pencil-d-lifting-restrict}(2)).
+\begin{lemma}[Two subgraphs at one lifted picture]
+  \label{lem:pencil-two-subgraphs}
+  \lean{Graph.HasLiftedRankGrade.exists_finrank_eq₂}
+  \leanok
+  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses,
+        def:pencil-lifting-space, def:pencil-admissible-picture}
+  Let $K$ be infinite and $d \ge 3$, and let $G$ be a simple connected
+  graph of minimum degree at least two. Let $V_1, V_2 \subseteq V(G)$ be
+  such that at every picture $q$ of $G$, restriction maps $L_G(q)$ onto
+  $L_{G[V_1]}(q)$ and onto $L_{G[V_2]}(q)$ (\cref{def:pencil-lifting-space}).
+  If $G[V_1]$ and $G[V_2]$ lift to full rank in dimension $d$
+  (\cref{def:pencil-d-lifted-rank}), then there are a regular picture $q$
+  of $G$ and heights $z \in L_G(q)^{d-2}$ at which both $G[V_1]$ and
+  $G[V_2]$ have their deficiency ranks.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-lifted-main-picture-open, lem:pencil-d-lifting-restrict,
+        lem:pencil-lifted-fibre-intersection}
+  Write $G_i = G[V_i]$ for $i = 1, 2$. Let $q$ be a picture as in part~(1)
+  of a step for $G_1$ and $G_2$, which is regular
+  (\cref{lem:pencil-lifted-main-picture-open}), and let $r_i$ be the
+  polynomial $r'$ in the heights of $G_i$ there. Let
+  $y_i \in L_{G_i}(q)^{d-2}$ with $r_i(y_i) \neq 0$. Each of the $d - 2$
+  heights of $y_i$ is the restriction of a height in $L_G(q)$, so $y_i$ is
+  the restriction of some $\hat y_i \in L_G(q)^{d-2}$. Let $\hat r_i(z)$
+  be the value of $r_i$ at the restriction of $z$ to $V_i$, which is a
+  polynomial in the heights $z$ of $G$
+  (\cref{lem:pencil-d-lifting-restrict}(3)). Then
+  $\hat r_i(\hat y_i) = r_i(y_i) \neq 0$, so by
+  \cref{lem:pencil-lifted-fibre-intersection} some $z \in L_G(q)^{d-2}$
+  has $\hat r_1(z) \neq 0$ and $\hat r_2(z) \neq 0$.
+
+  The restriction $z_i$ of $z$ to $V_i$ lies in $L_{G_i}(q)^{d-2}$
+  (\cref{lem:pencil-d-lifting-restrict}(1)), and $r_i(z_i) \neq 0$. So the
+  lifted picture $(q, z_i)$ has the deficiency rank of $G_i$, and this is
+  the rank of $G_i$ at $(q, z)$ (\cref{lem:pencil-d-lifting-restrict}(2)).
+\end{proof}
 
 \begin{fmlnote}
   \label{fmlnote:pencil-steps-dimension-three}
-  A step of this chapter in dimension $d$ has two statements in the
-  formalization. One is for $d - 2$ heights. The other is at $d = 3$,
-  for one height (the note after \cref{def:pencil-d-configuration}), and
-  the induction in dimension three uses it
-  (\cref{thm:pencil-lifted-coverage}). At a cycle and at a chain the
-  second statement is derived from the first, as the two forms of the
-  property are equivalent at $d = 3$ (\cref{def:pencil-d-lifted-rank}). At a cut
-  vertex, at a path of bridges and at the contraction of a rigid set the
-  second statement has a proof of its own, which is the proof of this
-  chapter with one height. The lemmas on the restriction of the heights
-  are about one height
-  (\cref{lem:pencil-cut-fibre}, \cref{lem:pencil-bridge-fibre}). The
-  proof with one height uses them as they stand, and the proof with
-  $d - 2$ heights applies them to each height.
+  The formalization states the property of \cref{def:pencil-d-lifted-rank}
+  twice, for $d - 2$ heights, and at $d = 3$ for one height (the note after
+  \cref{def:pencil-d-configuration}). The two forms are equivalent at
+  $d = 3$. The induction in dimension three is in the second form
+  (\cref{thm:pencil-lifted-coverage}). At a cut vertex and at a path of
+  bridges the step is stated for $d - 2$ heights, and that induction uses
+  it through the equivalence. At a cycle and at a chain the step also has a
+  statement for one height, which is derived from the other in the same
+  way. At the contraction of a rigid set the statement for one height has a
+  proof of its own, which is the proof of this chapter with one height.
+  \Cref{lem:pencil-cut-fibre}, on the heights that extend, is about one
+  height, and the steps apply it to each of the $d - 2$ heights.
 \end{fmlnote}
 
 \subsection{A cut vertex, and a path of bridges}
@@ -226,46 +242,39 @@ general heights of $G$ restrict to general heights of both sides, and the
 ranks of the sides add. The two steps are \cref{thm:pencil-d-cut} and
 \cref{thm:pencil-d-bridge}.
 
-A side meets the rest of $G$ at one body, so its heights extend to $G$
-by an affine function. We first show this at a cut vertex $v$, where the
-sides are $G[V_1]$ and $G[V_2]$ with $V_1 \cap V_2 = \{v\}$
-(\cref{fig:pencil-cut-bridges}).
+In both steps, only one body of each side has a neighbour outside the
+side (\cref{fig:pencil-cut-bridges}). An affine function given by the
+heights around this body extends them to $G$.
 
-\begin{lemma}[The heights at a cut vertex]
+\begin{lemma}[Heights extend past one body]
   \label{lem:pencil-cut-fibre}
-  \lean{Graph.exists_liftingRestrict_eq_of_cutVertex}
+  \lean{Graph.exists_liftingRestrict_eq}
   \leanok
   \uses{def:pencil-lifting-space}
-  Let $G$ be a multigraph with $V(G) = V_1 \cup V_2$ and
-  $V_1 \cap V_2 = \{v\}$, such that every edge of $G$ lies inside $V_1$
-  or inside $V_2$. At every picture $q$ of $G$, restriction maps
-  $L_G(q)$ onto $L_{G[V_1]}(q)$ and onto $L_{G[V_2]}(q)$
-  (\cref{def:pencil-lifting-space}).
+  Let $G$ be a multigraph, let $V_1 \subseteq V(G)$, and let $a \in V_1$
+  be such that no other body of $V_1$ has a neighbour outside $V_1$. Then
+  at every picture $q$ of $G$, restriction maps $L_G(q)$ onto
+  $L_{G[V_1]}(q)$ (\cref{def:pencil-lifting-space}).
 \end{lemma}
 \begin{proof}
   \leanok
-  By symmetry it is enough to prove the claim for $V_1$. Let
-  $z^1 \in L_{G[V_1]}(q)$, and let $h$ be an affine function on $K^2$
-  with $z^1_w = h(q_w)$ at every $w$ in the closed neighbourhood of $v$
-  in $G[V_1]$. Extend $z^1$ to a height $z$ of $G$ by $z_w = h(q_w)$ at
-  $w \in V_2$. At $v$, the one body of $V_1 \cap V_2$, the two values
-  agree.
+  Let $z^1 \in L_{G[V_1]}(q)$, and let $h$ be an affine function on $K^2$
+  with $z^1_w = h(q_w)$ at every $w$ in the closed neighbourhood of $a$ in
+  $G[V_1]$. Extend $z^1$ to a height $z$ of $G$ by $z_w = h(q_w)$ at
+  $w \notin V_1$.
 
-  Let $u$ be a body of $G$. If $u \in V_1$ and $u \neq v$, then every
-  edge at $u$ lies inside $V_1$. So $N[u]$ is the closed neighbourhood
-  of $u$ in $G[V_1]$, where $z$ is $z^1$ and agrees with an affine
-  function of the picture. If $u \in V_2$ and $u \neq v$, then likewise
-  $N[u] \subseteq V_2$, where $z$ agrees with $h$. Finally, $N[v]$ is the
-  union of the closed neighbourhoods of $v$ in $G[V_1]$ and in
-  $G[V_2]$, and $z$ agrees with $h$ on both. So $z \in L_G(q)$, and its
-  restriction to $V_1$ is $z^1$.
+  Let $u$ be a body of $G$. If $u \in V_1$ and $u \neq a$, then $N[u]$ is
+  the closed neighbourhood of $u$ in $G[V_1]$, where $z$ is $z^1$ and
+  agrees with an affine function of the picture. If $u \notin V_1$, then
+  $a$ is the only body of $V_1$ that $N[u]$ can contain. So if $u = a$ or
+  $u \notin V_1$, the bodies of $N[u]$ in $V_1$ lie in the closed
+  neighbourhood of $a$ in $G[V_1]$, and $z$ agrees with $h$ on $N[u]$. So
+  $z \in L_G(q)$, and its restriction to $V_1$ is $z^1$.
 \end{proof}
 
 \begin{theorem}[A cut vertex]
   \label{thm:pencil-d-cut}
-  % Pins, in order: the theorem; the theorem at d = 3, for one height
-  % (fmlnote:pencil-steps-dimension-three).
-  \lean{Graph.HasLiftedRankGrade.of_cutVertex, Graph.HasLiftedRank.of_cutVertex}
+  \lean{Graph.HasLiftedRankGrade.of_cutVertex}
   \leanok
   \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses}
   Let $K$ be infinite and $d \ge 3$, and let $G$ be a simple connected
@@ -277,20 +286,17 @@ sides are $G[V_1]$ and $G[V_2]$ with $V_1 \cap V_2 = \{v\}$
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-lifting-restrict, lem:pencil-cut-fibre,
+  \uses{lem:pencil-cut-fibre, lem:pencil-two-subgraphs,
         lem:block-rank-cut-vertex, lem:deficiency-cut-vertex,
-        lem:pencil-lifted-fibre-intersection, lem:pencil-lifted-main-picture-open,
         lem:pencil-d-lifted-one-witness}
-  \emph{The picture and the heights.} Let $q$ be a picture as in part~(1)
-  of a step (\cref{sec:pencil-d-induction}), for the two graphs
-  $G[V_1]$ and $G[V_2]$. It is a regular picture of $G$
-  (\cref{lem:pencil-lifted-main-picture-open}). Restriction maps
-  $L_G(q)$ onto the lifting spaces of both graphs
-  (\cref{lem:pencil-cut-fibre}). So there are heights
-  $z \in L_G(q)^{d-2}$ at which both have their deficiency ranks, by the
-  case of two subgraphs in \cref{sec:pencil-d-induction}
-  (\cref{lem:pencil-d-lifting-restrict},
-  \cref{lem:pencil-lifted-fibre-intersection}).
+  \emph{The picture and the heights.} An edge from a body of $V_1$ to a
+  body outside $V_1$ lies inside $V_2$, so its end in $V_1$ is $v$. So no
+  other body of $V_1$ has a neighbour outside $V_1$, and likewise for
+  $V_2$. At every picture, restriction therefore maps the lifting space of
+  $G$ onto those of $G[V_1]$ and $G[V_2]$ (\cref{lem:pencil-cut-fibre}).
+  So there are a regular picture $q$ of $G$ and heights
+  $z \in L_G(q)^{d-2}$ at which $G[V_1]$ and $G[V_2]$ have their deficiency
+  ranks (\cref{lem:pencil-two-subgraphs}).
 
   \emph{The count.} The rank of $G$ at $(q, z)$ is the sum of the ranks
   of $G[V_1]$ and $G[V_2]$ (\cref{lem:block-rank-cut-vertex}). The
@@ -308,47 +314,13 @@ sides are $G[V_1]$ and $G[V_2]$ with $V_1 \cap V_2 = \{v\}$
 The second step is at a path $a - x_1 - \cdots - x_k - b$, with
 $k \ge 0$, between two sides $G[V_1]$ and $G[V_2]$ that have no body in
 common and no other edge between them. Each of its $k + 1$ edges is a
-\emph{bridge}, an edge whose deletion disconnects $G$. The heights extend
-as at a cut vertex, now by the affine function at the end of the path.
-
-\begin{lemma}[The heights along a path of bridges]
-  \label{lem:pencil-bridge-fibre}
-  \lean{Graph.exists_liftingRestrict_eq_of_bridgePath}
-  \leanok
-  \uses{def:pencil-lifting-space}
-  Let $G$ be a multigraph whose set of bodies is the disjoint union of
-  $V_1$, $V_2$ and $\{x_1, \dots, x_k\}$, with $k \ge 0$. Let
-  $a - x_1 - \cdots - x_k - b$ be a path from $a \in V_1$ to
-  $b \in V_2$, such that every other edge of $G$ lies inside $V_1$ or
-  inside $V_2$. At every picture $q$ of $G$, restriction maps $L_G(q)$
-  onto $L_{G[V_1]}(q)$ and onto $L_{G[V_2]}(q)$
-  (\cref{def:pencil-lifting-space}).
-\end{lemma}
-\begin{proof}
-  \leanok
-  By symmetry, with the path reversed, it is enough to prove the claim
-  for $V_1$. Let $z^1 \in L_{G[V_1]}(q)$, and let $h$ be an affine
-  function on $K^2$ with $z^1_w = h(q_w)$ at every $w$ in the closed
-  neighbourhood of $a$ in $G[V_1]$. Extend $z^1$ to a height $z$ of $G$
-  by $z_w = h(q_w)$ at $w \notin V_1$.
-
-  The only edge of $G$ from $V_1$ to a body outside $V_1$ is the first
-  edge of the path, so $a$ is the only body of $V_1$ with a neighbour
-  outside $V_1$. Let $u$ be a body of $G$. If $u \in V_1$ and
-  $u \neq a$, then $N[u]$ is the closed neighbourhood of $u$ in
-  $G[V_1]$, where $z$ is $z^1$ and agrees with an affine function of the
-  picture. If $u = a$ or $u \notin V_1$, then the bodies of $N[u]$ in
-  $V_1$ lie in the closed neighbourhood of $a$ in $G[V_1]$, so $z$
-  agrees with $h$ on $N[u]$. So $z \in L_G(q)$, and its restriction to
-  $V_1$ is $z^1$.
-\end{proof}
+\emph{bridge}, an edge whose deletion disconnects $G$.
 
 \begin{theorem}[A path of bridges]
   \label{thm:pencil-d-bridge}
-  % Pins, in order: the theorem; the theorem at d = 3, for one height
-  % (fmlnote:pencil-steps-dimension-three); in every dimension, that the bodies of the path add
-  % k to the deficiency of G[V_1], a step of the count.
-  \lean{Graph.HasLiftedRankGrade.of_bridgePath, Graph.HasLiftedRank.of_bridgePath,
+  % Pins, in order: the theorem; that the bodies of the path add k to the deficiency of G[V_1], a
+  % step of the count.
+  \lean{Graph.HasLiftedRankGrade.of_bridgePath,
         Graph.deficiency_induce_union_range_of_bridgePath}
   \leanok
   \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses}
@@ -363,21 +335,17 @@ as at a cut vertex, now by the affine function at the end of the path.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-lifting-restrict, lem:pencil-bridge-fibre,
+  \uses{lem:pencil-cut-fibre, lem:pencil-two-subgraphs,
         lem:block-rank-cut, lem:cut-edge-decomposition,
         lem:pencil-d-config-realization, def:panel-support-extensor,
-        lem:pencil-lifted-fibre-intersection, lem:pencil-lifted-main-picture-open,
         lem:pencil-d-lifted-one-witness}
-  \emph{The picture and the heights.} Let $q$ be a picture as in part~(1)
-  of a step (\cref{sec:pencil-d-induction}), for the two graphs
-  $G[V_1]$ and $G[V_2]$. It is a regular picture of $G$
-  (\cref{lem:pencil-lifted-main-picture-open}). Restriction maps
-  $L_G(q)$ onto the lifting spaces of both graphs
-  (\cref{lem:pencil-bridge-fibre}). So there are heights
-  $z \in L_G(q)^{d-2}$ at which both have their deficiency ranks, by the
-  case of two subgraphs in \cref{sec:pencil-d-induction}
-  (\cref{lem:pencil-d-lifting-restrict},
-  \cref{lem:pencil-lifted-fibre-intersection}).
+  \emph{The picture and the heights.} The only edge from a body of $V_1$ to
+  a body outside $V_1$ is the first edge of the path, so $a$ is the only
+  body of $V_1$ with a neighbour outside $V_1$. Likewise $b$ is the only
+  body of $V_2$ with a neighbour outside $V_2$. As at a cut vertex, there
+  are a regular picture $q$ of $G$ and heights $z \in L_G(q)^{d-2}$ at
+  which $G[V_1]$ and $G[V_2]$ have their deficiency ranks
+  (\cref{lem:pencil-cut-fibre}, \cref{lem:pencil-two-subgraphs}).
 
   \emph{The bridges.} Let $x_0 = a$ and $x_{k+1} = b$, and let
   $S_j = V_1 \cup \{x_1, \dots, x_j\}$ for $0 \le j \le k$. The edge
@@ -522,7 +490,7 @@ heights~\cite[Definition~3.2]{whiteley1989}.
 So for $k \ge 2$, over an admissible picture $q$, restriction maps
 $L_G(q)$ onto $L_{G[V_1]}(q)$. Suppose that $G[V_1]$ lifts to full rank,
 and let $q$ be a picture as in part~(1) of a step for $G[V_1]$. As in the
-case of two subgraphs (\cref{sec:pencil-d-induction}), there is then a
+proof of \cref{lem:pencil-two-subgraphs}, there is then a
 polynomial in the $d - 2$ heights of $G$, nonzero at some point of
 $L_G(q)^{d-2}$, such that $G[V_1]$ has its deficiency rank at $(q, z)$ for
 every $z \in L_G(q)^{d-2}$ at which the polynomial is nonzero. With one

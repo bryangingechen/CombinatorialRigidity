@@ -355,10 +355,6 @@ scheduled:
   which formalizes a clause of `lem:pencil-d-condition-linear`;
   `Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar`; `exists_hasPencilPlaneRealization_one_iff`,
   without a pin since 35 (a); since group 4, four forms at `d = 3` of the flat rank and its corollary.
-- **The collineation lemma, a finding by *The simpler argument wins*** (group 3's call 2;
-  `lifting.md`, C15): the rank follows from the invertibility of `* ∘ ⋀²g ∘ *⁻¹` alone, and the
-  Lean proves it from the identity with `det g`, which has no other caller; the text's proof has the
-  shorter way first (item 11). For the PI: does the identity stay in the statement?
 - **The lower bound on `dim L(q)`, a finding by the same rule** (group 4's call 2; `lifting.md`,
   C18): the text counts on `F(q)`, and the Lean applies `lem:relative-deficiency-rank-bound`. With
   it, for the PI: whether the Lean states `Z(G, C) = F(q)` as the linear equivalence its proof builds.
@@ -370,7 +366,7 @@ Item 39 is landed (2026-12-21).
 Item 11 is done for it (2026-12-21; `lifting-reads.md`).
 **Item 7 is open**: `pencil-induction.tex` (the steps) and `pencil-cases.tex` (the case analysis) have
 their openings, and the first its subsections 1, 2 and 4 (group 1, 2026-12-21). **Next are groups 2, 3, 4 and
-6, written at the same time**, in worktrees from group 1's last commit, landed one after another
+6, written at the same time**, in worktrees from the commit of 2026-12-22, landed one after another
 (`notes/pencil-read/induction.md` §6, §9, and group 1's two accounts at its end). There is no stop at item 6. Open
 with the PI, to read: item 39's text, with its five calls; item 38's text, with its four calls; item
 37's two sentences, with its calls; item 20's 105 places (`notes/pencil-read/item20-objects.md`).
@@ -497,3 +493,7 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   put and the PI's choices: `lifting.md`, C24 and C25. Item 39 is opened, a Lean change, after
   group 6; group 6 waits for the usage window's reset, which the PI chose over extra usage. Landed
   2026-12-21 (`lifting.md`, *Item 39*).
+- **The PI's answers of 2026-12-21, on two proofs and a name** (landed 2026-12-22; `induction.md`,
+  *One lemma for two steps*). On one lemma for the heights at a cut vertex and at a path of bridges:
+  "Yes, nice find." On "`G` lifts to full rank": "I think that's acceptable." On the formula with
+  `det g` in the collineation lemma, once explained: "Yes, let's just drop it."

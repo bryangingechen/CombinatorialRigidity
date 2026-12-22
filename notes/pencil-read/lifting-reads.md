@@ -266,15 +266,15 @@ only the abstracts were read. "Flat", "foldable" and "sharp" are Whiteley's, for
 pictures (1984, Definition 2.3), and "regular" is used for frameworks of maximal rank and here for
 pictures. Proposed: "`G` lifts to full rank in dimension `d`", after the "generic full-rank
 realization" of `def:rank-hypothesis`, which is at the deficiency rank too; the others were
-"rank-liftable" and "lift-regular". **The PI has not chosen**; the coordinator said that the opening
-of the induction chapter would use the first unless the PI prefers another.
+"rank-liftable" and "lift-regular". The coordinator said that the opening of the induction chapter
+would use the first unless the PI prefers another. **PI, 2026-12-21:** "I think that's acceptable."
 
 ## Recorded, not done
 
-- For the PI: the term for the property of `def:pencil-d-lifted-rank` (above), and perhaps one for the
-  graphs "simple, connected, every body of degree at least two" (B rounds 1 and 3; the induction chapter
-  uses both in every statement); the formula of the collineation lemma (the work log's *Blockers*); B's
-  "statements that nothing uses" that carry pins.
+- For the PI: perhaps a term for the graphs "simple, connected, every body of degree at least two" (B
+  rounds 1 and 3; the induction chapter uses it in every statement); B's "statements that nothing uses"
+  that carry pins. The formula of the collineation lemma is dropped (the PI, 2026-12-21; landed
+  2026-12-22, `induction.md`, *One lemma for two steps*).
 - For PENCIL-FIGURES: both readers' wishes are in `notes/Phase45-design.md` §9.4, one line each.
 - For item 7: `lem:pencil-lifted-fibre-intersection`. For item 10: the overview's dictionary, which says
   that the later chapters write "configuration", as `main-component.tex` still does (B 2.12).

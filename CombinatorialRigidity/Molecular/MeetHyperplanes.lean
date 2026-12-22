@@ -602,20 +602,6 @@ noncomputable def contragredient (g : (Fin (k + 2) → K) ≃ₗ[K] (Fin (k + 2)
     (g.symm : (Fin (k + 2) → K) →ₗ[K] (Fin (k + 2) → K)).dualMap ∘ₗ
     (Pi.basisFun K (Fin (k + 2))).toDualEquiv.toLinearMap
 
-/-- **The inverse transpose as a linear equivalence**: `contragredient g` packaged as the
-composite `toDualEquiv ≪≫ₗ g.symm.dualMap ≪≫ₗ toDualEquiv.symm` of coordinate identifications with
-the dual map of `g⁻¹`. -/
-noncomputable def contragredientEquiv (g : (Fin (k + 2) → K) ≃ₗ[K] (Fin (k + 2) → K)) :
-    (Fin (k + 2) → K) ≃ₗ[K] (Fin (k + 2) → K) :=
-  (Pi.basisFun K (Fin (k + 2))).toDualEquiv ≪≫ₗ g.symm.dualMap ≪≫ₗ
-    (Pi.basisFun K (Fin (k + 2))).toDualEquiv.symm
-
-/-- **`contragredientEquiv g` has underlying map `contragredient g`.** -/
-@[simp]
-theorem coe_contragredientEquiv (g : (Fin (k + 2) → K) ≃ₗ[K] (Fin (k + 2) → K)) :
-    (contragredientEquiv g : (Fin (k + 2) → K) →ₗ[K] (Fin (k + 2) → K)) = contragredient g :=
-  rfl
-
 /-- **The pairing of the inverse transpose** (a step of `lem:meet-two-hyperplanes`):
 `⟨contragredient g x, g y⟩ = ⟨x, y⟩`. -/
 theorem contragredient_toDual_pairing (g : (Fin (k + 2) → K) ≃ₗ[K] (Fin (k + 2) → K))

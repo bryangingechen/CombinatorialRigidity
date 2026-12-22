@@ -138,9 +138,9 @@ taken whole, as a side with a body of degree one has no admissible picture.
 
 | node | row | fate | pins |
 |---|---|---|---|
-| `lem:pencil-cut-fibre` | mc 48 | keep | its one |
+| `lem:pencil-cut-fibre` | mc 48 | keep; one lemma for this row and mc 50 since 2026-12-22 (the last section) | its one |
 | `thm:pencil-d-cut` | pd 43 | keep; absorbs `thm:pencil-lifted-cut` (mc 49) | `Graph.HasLiftedRankGrade.of_cutVertex`, `Graph.HasLiftedRank.of_cutVertex` |
-| `lem:pencil-bridge-fibre` | mc 50 | keep | its one |
+| `lem:pencil-bridge-fibre` | mc 50 | dropped 2026-12-22 (the row above) | none |
 | `thm:pencil-d-bridge` | pd 44 | keep; absorbs `thm:pencil-lifted-bridge` (mc 52), whose proof its proof cites | `….of_bridgePath` at both, `Graph.deficiency_induce_union_range_of_bridgePath` |
 
 ### 3. The contraction of a rigid set (`sec:pencil-d-contract`; group 2)
@@ -526,10 +526,9 @@ and 4.6 at the two counts.
 1. **Two chapters, so six in place of five.** The work log allows it, so this is a report.
 2. **The pairing of lines goes, from the text and the Lean**: "1. Yes" (the PI, 2026-12-21; the question
    and the PI's words are in `lifting-reads.md`, *The PI's two answers*). Landed 2026-12-21.
-3. **A short name for the property that the induction proves**: yes, by the PI's second answer there. The
-   openings use "`G` lifts to full rank in dimension `d`", the coordinator's proposal, which **the PI has not
-   confirmed**. `def:pencil-d-lifted-rank` defines it. If the PI chooses another, it changes there and in the two
-   files.
+3. **A short name for the property that the induction proves**: yes, by the PI's second answer there. It
+   is "`G` lifts to full rank in dimension `d`", the coordinator's proposal, which `def:pencil-d-lifted-rank`
+   defines: "I think that's acceptable." (the PI, 2026-12-21).
 4. **For the PI to know**: the two chapters say "of minimum degree at least two" for "whose bodies all
    have degree at least two". It is the usual term of graph theory, and earlier chapters use it.
 
@@ -635,7 +634,8 @@ Re-derived by hand: every proof of the two subsections.
 5. In what is left of `main-component.tex` a "chain of bridges" is now a "path of bridges" (six places), and
    in the docstrings of the two files `Cut.lean`.
 
-**Findings, for the PI or the coordinator.**
+**Findings, for the PI or the coordinator.** The first two are landed (2026-12-22; *One lemma for two steps*, at
+the end).
 
 - *The simpler argument wins*: one lemma would serve the cut vertex and the bridges. If only one body of
   `V_1` has a neighbour outside `V_1`, then restriction maps `L_G(q)` onto `L_{G[V_1]}(q)`. After its first
@@ -745,5 +745,39 @@ first used.
 - *The change to `Cut.lean`* (the coordinator's): its module docstring puts `lem:pencil-three-points` in
   `sec:main-component-chain`. It is now in "Chains", of `pencil-induction.tex`. Not touched here.
 
-**Not checked.** Of the printed pages three were looked at, and the web page in its source only. Whiteley's
+**Not checked.** Of the printed pages two were looked at, and the web page in its source only. Whiteley's
 definition was not opened: the sentence is the old one. `intro.tex` still says "cycles and ears" of the steps.
+
+## One lemma for two steps, and the collineation lemma (2026-12-22)
+
+A commit of the coordinator's, in Lean and text, on the PI's answers of 2026-12-21 (the work log,
+*Decisions*). It carries out the first two findings of group 1's first commit, and the lifting chapter's
+question on `det g`.
+
+**The heights.** `lem:pencil-cut-fibre` is now "Heights extend past one body"
+(`Graph.exists_liftingRestrict_eq`): if no body of `V_1` other than `a` has a neighbour outside `V_1`,
+restriction maps `L_G(q)` onto `L_{G[V_1]}(q)`, at every picture. It replaces two lemmas, at a cut vertex and
+at a path of bridges, and `lem:pencil-bridge-fibre` goes.
+
+**Two subgraphs.** The argument "The case of two subgraphs" of subsection 1 is a node,
+`lem:pencil-two-subgraphs` (`Graph.HasLiftedRankGrade.exists_finrank_eq₂`), for induced subgraphs. Its proof
+was in the Lean four times. "Chains" cites its proof for one subgraph.
+
+**One statement for each step.** `Graph.HasLiftedRank.of_cutVertex` and `….of_bridgePath`, at `d = 3`, are
+deleted with their pins. `MainComponent/Coverage.lean` uses the statements for `m` heights at `m = 1`, by
+`Graph.hasLiftedRankGrade_one_iff`. The note on `d = 3` (`fmlnote:pencil-steps-dimension-three`) says which
+steps have which statements.
+
+**The collineation lemma** states the rank alone, and its Lean proof goes by `ψ_g`, as the text's did. The
+identity with `det g` goes (`panelSupportExtensor_linearEquiv_eq_det_smul`), with `contragredientEquiv` and
+`coe_contragredientEquiv`, which only it used. The inverse transpose is defined in the remark after the lemma.
+
+**Also deleted**: `pathVertex_eq_or_exists`, which had no other caller. The module docstring of
+`MainComponent/Cut.lean` is rewritten, as the file has no step any more.
+
+**The counts**: 736 nodes as before (one goes, one is new), 1,184 pins for 1,187 (the two steps at `d = 3` and
+the identity with `det g`); the others as before. About 500 lines of Lean go.
+
+**For group 2.** The step at the contraction also has two proofs, one for one height and one for `m`. Whether
+the first follows from the second by `Graph.hasLiftedRankGrade_one_iff`, as at the other steps, is a question
+for its builder to answer in the account. No Lean change without the PI.

@@ -146,7 +146,7 @@ entry, not the blueprint, is now the record. The close checked every pointer of 
 and `main-component.tex` sections against the new text. Tasks 5, 6, 18 and 19 had updated theirs.
 The close updated the rest that had gone stale: the Phase-39 main-component entry (the
 introduction is now a roadmap, and the account has three homes), the remarks cut after
-`lem:pencil-bridge-fibre`, `thm:pencil-lifted-open-ear`, the two SHORT theorems and
+the lemma on the heights along a path of bridges, `thm:pencil-lifted-open-ear`, the two SHORT theorems and
 `thm:pencil-x0-splitoff`, the coverage's cut comparisons, and the 40p note on the introduction.
 **Result: unchanged, 0 pending / 50 done / 1 closed as superseded** (of 51).
 
@@ -1329,10 +1329,9 @@ item of the design doc, not nodes. The account of the whole induction stays with
 `thm:pencil-conditional-realization-main-component` above, `[pending]` until Phase 40's close. The
 ledger is now **2 pending / 37 done** (of 39).
 
-- **`lem:pencil-bridge-fibre` / `Graph.exists_liftingRestrict_eq_of_bridgePath`, with
-  `lem:pencil-cut-fibre`** — [done (the two nodes' proofs and the remark after
-  `lem:pencil-bridge-fibre`, at the 40e close; round 3 of the post-Phase-40 cleanup cut the remark,
-  a comparison with the informal count, and the subsection opening now states the extension)]
+- **`lem:pencil-cut-fibre` / `Graph.exists_liftingRestrict_eq`** — [done (at the 40e close, as two
+  nodes, at a cut vertex and at a path of bridges; one lemma for both since 2026-12-22, Phase 45d,
+  whose hypothesis is that one body of `V₁` has all the neighbours outside `V₁`)]
   **(b)** the informal proof of (MC-53)(iii) derives
   the ontoness of both restrictions from the dimension count
   `dim L_G = dim L_{G₁} + dim L_{G₂} + k − 2`, case by case in `k = 0, 1, ≥ 2` and at admissible

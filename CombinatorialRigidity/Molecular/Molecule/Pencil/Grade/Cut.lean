@@ -12,11 +12,21 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # Cut vertices and paths of bridges, in every dimension
 
-The lemmas of `sec:pencil-d-cut` (`blueprint/src/chapter/pencil-induction.tex`): heights restrict to
-a subgraph height by height (`lem:pencil-d-lifting-restrict`), and the first two steps of the
-induction in dimension `m + 2`, at a cut vertex (`thm:pencil-d-cut`) and along a path of bridges
-(`thm:pencil-d-bridge`), the forms with `m` heights of `Graph.HasLiftedRank.of_cutVertex` and
-`Graph.HasLiftedRank.of_bridgePath` (`MainComponent/Cut.lean`).
+The lemmas of `sec:pencil-d-cut` (`blueprint/src/chapter/pencil-induction.tex`), in dimension
+`m + 2`: heights restrict to a subgraph height by height (`lem:pencil-d-lifting-restrict`); two
+induced subgraphs that lift to full rank, and onto whose heights those of `G` restrict, have their
+deficiency ranks at one lifted picture of `G` (`lem:pencil-two-subgraphs`); and the first two steps
+of the induction on lifted pictures, at a cut vertex (`thm:pencil-d-cut`) and along a path of
+bridges (`thm:pencil-d-bridge`). A step takes the two sides, whose heights extend to `G` past one
+body (`Graph.exists_liftingRestrict_eq`, `lem:pencil-cut-fibre`), at such a lifted picture, and
+counts the rank and the deficiency, ending at `Graph.hasLiftedRankGrade_of_exists`
+(`lem:pencil-d-lifted-one-witness`). The induction in dimension three uses the steps at `m = 1`
+(`Graph.hasLiftedRankGrade_one_iff`).
+
+The step along a path of bridges counts the rank and the deficiency directly along the path, rather
+than apply the case of one bridge at a time, which would ask a graph with a body of degree one to
+lift to full rank, and no picture of such a graph is admissible. It cuts once at the last bridge and
+adds up along the path (`MainComponent/Cut.lean`); a single bridge is its case `k = 0`.
 
 The restriction of `m` heights `z : α × Fin m → K` to a set `X` of bodies is
 `Graph.liftingRestrict (Prod.fst ⁻¹' X) z`, the restriction of one height at the type `α × Fin m`:
@@ -30,6 +40,7 @@ its column `i` is the restriction of the column `i` of `z`
   `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_liftingRestrict_grade`, with
   `eval_restrictPoly`: `lem:pencil-d-lifting-restrict`.
 * `Graph.exists_liftingRestrict_preimage_fst_eq`: a restriction onto at one height is onto at `m`.
+* `Graph.HasLiftedRankGrade.exists_finrank_eq₂`: `lem:pencil-two-subgraphs`.
 * `Graph.HasLiftedRankGrade.of_cutVertex`: `thm:pencil-d-cut`.
 * `Graph.HasLiftedRankGrade.of_bridgePath`: `thm:pencil-d-bridge`.
 -/
@@ -90,11 +101,9 @@ theorem PanelHingeFramework.finrank_span_rigidityRows_ofNormals_liftingRestrict_
   PanelHingeFramework.finrank_span_rigidityRows_ofNormals_congr G' hends hends'
     fun _ hx i => congrFun (pencilConfigPointGrade_liftingRestrict X q z (hX hx)) i
 
-/-- **A restriction onto at one height is onto at `m` heights** (the "height by height" of
-`thm:pencil-d-cut` and `thm:pencil-d-bridge`, resting on `lem:pencil-d-lifting-restrict`): lift each
-column of `y` to `L_G(q)` by the one-height hypothesis, then put the lifts side by side. The
-cut-vertex and bridge lemmas of `MainComponent/Cut.lean` supply the hypothesis, planar and for any
-picture. -/
+/-- **A restriction onto at one height is onto at `m` heights** (a step of
+`lem:pencil-two-subgraphs`): lift each column of `y` to `L_G(q)` by the one-height hypothesis, then
+put the lifts side by side. -/
 theorem _root_.Graph.exists_liftingRestrict_preimage_fst_eq {G G' : Graph α β} {X : Set α}
     {q : α × Fin 2 → K}
     (hlift : ∀ y ∈ G'.liftingSpace q, ∃ z ∈ G.liftingSpace q, Graph.liftingRestrict X z = y)
@@ -105,113 +114,118 @@ theorem _root_.Graph.exists_liftingRestrict_preimage_fst_eq {G G' : Graph α β}
   funext ⟨w, i⟩
   exact congrFun (hzy i) w
 
-/-! ## A cut vertex, in every dimension (`thm:pencil-d-cut`) -/
+/-! ## Two subgraphs at one lifted picture (`lem:pencil-two-subgraphs`) -/
 
-/-- **A cut vertex, in every dimension** (`thm:pencil-d-cut`; dimension `m + 2`, `m` heights).
-If the general configurations of `G[V₁]` and `G[V₂]` attain, then so does that of `G`, for `G`
-a standing graph with `V(G) = V₁ ∪ V₂`, `V₁ ∩ V₂ = {v}` and every edge inside `V₁` or inside `V₂`.
-This is `Graph.HasLiftedRank.of_cutVertex` (`MainComponent/Cut.lean`) with `m` heights. Pick `q` off
-the three bad loci (the two sides' polynomials and the main picture), take for each side a height
-tuple at which its restriction condition is nonzero, lifting height by height
-(`Graph.exists_liftingRestrict_preimage_fst_eq`, over
-`Graph.exists_liftingRestrict_eq_of_cutVertex`), and meet the two nonzero loci on `L_G(q)^m`
-(`MvPolynomial.exists_mem_eval_ne_zero₂`). At the common `z` the restrictions attain
-(`lem:pencil-d-lifting-restrict`), and the ranks add (`lem:block-rank-cut-vertex`) while the
-deficiencies glue (`lem:deficiency-cut-vertex`); the body counts overlap in `v`, so
-`Graph.hasLiftedRankGrade_of_exists` closes. -/
-theorem _root_.Graph.HasLiftedRankGrade.of_cutVertex [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ V₂ : Set α} {v : α}
-      (hcover : V₁ ∪ V₂ = V(G))
-    (hoverlap : V₁ ∩ V₂ = {v})
-    (hsep : ∀ e x y, G.IsLink e x y → (x ∈ V₁ ∧ y ∈ V₁) ∨ (x ∈ V₂ ∧ y ∈ V₂))
-    (h₁ : (G.induce V₁).HasLiftedRankGrade K m) (h₂ : (G.induce V₂).HasLiftedRankGrade K m) :
-    G.HasLiftedRankGrade K m := by
-  have : Fintype α := Fintype.ofFinite α
-  have hV : V(G).Nonempty := hG.connected.nonempty
-  have : Inhabited α := ⟨hV.some⟩
-  have hV₁ : V₁ ⊆ V(G) := hcover ▸ Set.subset_union_left
-  have hV₂ : V₂ ⊆ V(G) := hcover ▸ Set.subset_union_right
-  have hle₁ : G.induce V₁ ≤ G := Graph.induce_le hV₁
-  have hle₂ : G.induce V₂ ≤ G := Graph.induce_le hV₂
+/-- **Two subgraphs at one lifted picture** (`lem:pencil-two-subgraphs`; dimension `m + 2`, `m`
+heights): let `V₁` and `V₂` be sets of bodies of a graph `G` satisfying the standing hypotheses,
+such that restriction maps `L_G(q)` onto `L_{G[V₁]}(q)` and onto `L_{G[V₂]}(q)` at every picture
+`q`. If the general configurations of `G[V₁]` and `G[V₂]` attain, there are a main picture `q` of
+`G` and heights `z ∈ L_G(q)^m` at which both have their deficiency ranks. Take `q` off the zero sets
+of the two polynomials of the attainment and of the main-picture polynomial of `G`
+(`lem:pencil-lifted-main-picture-open`). The polynomial in the heights of each `G[Vᵢ]`, read on the
+restriction (`eval_restrictPoly`), is nonzero somewhere on `L_G(q)^m`, and two such polynomials are
+nonzero at one point (`MvPolynomial.exists_mem_eval_ne_zero₂`,
+`lem:pencil-lifted-fibre-intersection`). The rank of `G[Vᵢ]` at the restriction is its rank at `z`
+(`lem:pencil-d-lifting-restrict`). -/
+theorem _root_.Graph.HasLiftedRankGrade.exists_finrank_eq₂ [Infinite K] [Finite α]
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ V₂ : Set α} (hV₁ : V₁ ⊆ V(G))
+    (hV₂ : V₂ ⊆ V(G))
+    (hlift₁ : ∀ q : α × Fin 2 → K, ∀ y ∈ (G.induce V₁).liftingSpace q,
+      ∃ z ∈ G.liftingSpace q, Graph.liftingRestrict V₁ z = y)
+    (hlift₂ : ∀ q : α × Fin 2 → K, ∀ y ∈ (G.induce V₂).liftingSpace q,
+      ∃ z ∈ G.liftingSpace q, Graph.liftingRestrict V₂ z = y)
+    (h₁ : (G.induce V₁).HasLiftedRankGrade K m) (h₂ : (G.induce V₂).HasLiftedRankGrade K m)
+    {ends : β → α × α} (hends : Graph.RecordsLinks G ends) :
+    ∃ q : α × Fin 2 → K, G.IsMinLiftingPicture q ∧ ∃ z ∈ G.liftingSpaceGrade q m,
+      ∀ X, X = V₁ ∨ X = V₂ →
+        (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)
+          (G.induce X) ends
+          (fun p => pencilConfigPointGrade q z p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)
+          = screwDim (m + 1) * ((X.ncard : ℤ) - 1) - (G.induce X).deficiency (m + 2) := by
   obtain ⟨ends₁, P₁, hends₁, hP₁, hgood₁⟩ := h₁
   obtain ⟨ends₂, P₂, hends₂, hP₂, hgood₂⟩ := h₂
   obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hG.simple.toLoopless hG.three_le_ncard_closedNbhd
-  set ends := G.endsOf with hendsdef
-  have hends : Graph.RecordsLinks G ends := Graph.recordsLinks_endsOf G
   obtain ⟨q, hq⟩ := MvPolynomial.exists_eval_ne_zero (mul_ne_zero (mul_ne_zero hP₁ hP₂) hPm)
   rw [map_mul, map_mul] at hq
   obtain ⟨-, R₁, ⟨z₁, hz₁, hR₁⟩, hatt₁⟩ := hgood₁ q (left_ne_zero_of_mul (left_ne_zero_of_mul hq))
   obtain ⟨-, R₂, ⟨z₂, hz₂, hR₂⟩, hatt₂⟩ := hgood₂ q (right_ne_zero_of_mul (left_ne_zero_of_mul hq))
-  have hqmain := hmain q (right_ne_zero_of_mul hq)
-  -- each restriction condition is nonzero somewhere on `L_G(q)^m`, height by height
-  have hex₁ : ∃ z ∈ G.liftingSpaceGrade q m,
-      MvPolynomial.eval z (restrictPoly (Prod.fst ⁻¹' V₁) R₁) ≠ 0 := by
-    obtain ⟨z, hz, hzr⟩ := Graph.exists_liftingRestrict_preimage_fst_eq
-      (fun y hy => Graph.exists_liftingRestrict_eq_of_cutVertex hcover hoverlap hsep hy) hz₁
-    exact ⟨z, hz, by rwa [eval_restrictPoly, hzr]⟩
-  have hex₂ : ∃ z ∈ G.liftingSpaceGrade q m,
-      MvPolynomial.eval z (restrictPoly (Prod.fst ⁻¹' V₂) R₂) ≠ 0 := by
-    have hcover' : V₂ ∪ V₁ = V(G) := by rw [Set.union_comm]; exact hcover
-    have hoverlap' : V₂ ∩ V₁ = {v} := by rw [Set.inter_comm]; exact hoverlap
-    have hsep' : ∀ e x y, G.IsLink e x y → (x ∈ V₂ ∧ y ∈ V₂) ∨ (x ∈ V₁ ∧ y ∈ V₁) :=
-      fun e x y he => (hsep e x y he).symm
-    obtain ⟨z, hz, hzr⟩ := Graph.exists_liftingRestrict_preimage_fst_eq
-      (fun y hy => Graph.exists_liftingRestrict_eq_of_cutVertex hcover' hoverlap' hsep' hy) hz₂
-    exact ⟨z, hz, by rwa [eval_restrictPoly, hzr]⟩
-  obtain ⟨z, hz, hz₁', hz₂'⟩ := MvPolynomial.exists_mem_eval_ne_zero₂ hex₁ hex₂
+  -- each condition on the heights of a subgraph is nonzero somewhere on `L_G(q)^m`
+  obtain ⟨y₁, hy₁, rfl⟩ := Graph.exists_liftingRestrict_preimage_fst_eq (hlift₁ q) hz₁
+  obtain ⟨y₂, hy₂, rfl⟩ := Graph.exists_liftingRestrict_preimage_fst_eq (hlift₂ q) hz₂
+  rw [← eval_restrictPoly] at hR₁ hR₂
+  obtain ⟨z, hz, hz₁', hz₂'⟩ :=
+    MvPolynomial.exists_mem_eval_ne_zero₂ ⟨y₁, hy₁, hR₁⟩ ⟨y₂, hy₂, hR₂⟩
   rw [eval_restrictPoly] at hz₁' hz₂'
-  have hr₁ := hatt₁ _ (Graph.liftingRestrict_mem_liftingSpaceGrade hle₁ hz) hz₁'
-  have hr₂ := hatt₂ _ (Graph.liftingRestrict_mem_liftingSpaceGrade hle₂ hz) hz₂'
-  rw [PanelHingeFramework.finrank_span_rigidityRows_ofNormals_liftingRestrict_grade
-    (X := V(G.induce V₁)) subset_rfl hends₁
-    (hends.induce V₁), Graph.vertexSet_induce G V₁] at hr₁
-  rw [PanelHingeFramework.finrank_span_rigidityRows_ofNormals_liftingRestrict_grade
-    (X := V(G.induce V₂)) subset_rfl hends₂
-    (hends.induce V₂), Graph.vertexSet_induce G V₂] at hr₂
+  refine ⟨q, hmain q (right_ne_zero_of_mul hq), z, hz, ?_⟩
+  rintro X (rfl | rfl)
+  · have := hatt₁ _ (Graph.liftingRestrict_mem_liftingSpaceGrade (Graph.induce_le hV₁) hz) hz₁'
+    rwa [PanelHingeFramework.finrank_span_rigidityRows_ofNormals_liftingRestrict_grade
+      (X := V(G.induce X)) subset_rfl hends₁ (hends.induce X), Graph.vertexSet_induce] at this
+  · have := hatt₂ _ (Graph.liftingRestrict_mem_liftingSpaceGrade (Graph.induce_le hV₂) hz) hz₂'
+    rwa [PanelHingeFramework.finrank_span_rigidityRows_ofNormals_liftingRestrict_grade
+      (X := V(G.induce X)) subset_rfl hends₂ (hends.induce X), Graph.vertexSet_induce] at this
+
+/-! ## A cut vertex (`thm:pencil-d-cut`) -/
+
+/-- **A cut vertex** (`thm:pencil-d-cut`; dimension `m + 2`, `m` heights). If the general
+configurations of `G[V₁]` and `G[V₂]` attain, then so does that of `G`, for `G` a standing graph
+with `V(G) = V₁ ∪ V₂`, `V₁ ∩ V₂ = {v}` and every edge inside `V₁` or inside `V₂`. In each side, `v`
+is the only body with a neighbour outside it, so the heights of the side extend to `G`
+(`Graph.exists_liftingRestrict_eq`), and both sides have their deficiency ranks at one lifted
+picture (`Graph.HasLiftedRankGrade.exists_finrank_eq₂`). The ranks add
+(`lem:block-rank-cut-vertex`), the deficiency of `G` is at least the sum of theirs
+(`lem:deficiency-cut-vertex`), and the body counts overlap in `v`, so
+`Graph.hasLiftedRankGrade_of_exists` closes. -/
+theorem _root_.Graph.HasLiftedRankGrade.of_cutVertex [Infinite K] [Finite α] [Finite β]
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ V₂ : Set α} {v : α}
+    (hcover : V₁ ∪ V₂ = V(G)) (hoverlap : V₁ ∩ V₂ = {v})
+    (hsep : ∀ e x y, G.IsLink e x y → (x ∈ V₁ ∧ y ∈ V₁) ∨ (x ∈ V₂ ∧ y ∈ V₂))
+    (h₁ : (G.induce V₁).HasLiftedRankGrade K m) (h₂ : (G.induce V₂).HasLiftedRankGrade K m) :
+    G.HasLiftedRankGrade K m := by
+  have hv : v ∈ V₁ ∩ V₂ := hoverlap ▸ rfl
+  have hV₁ : V₁ ⊆ V(G) := hcover ▸ Set.subset_union_left
+  have hV₂ : V₂ ⊆ V(G) := hcover ▸ Set.subset_union_right
+  have : Inhabited α := ⟨v⟩
+  have hends : Graph.RecordsLinks G G.endsOf := Graph.recordsLinks_endsOf G
+  obtain ⟨q, hq, z, hz, hr⟩ := Graph.HasLiftedRankGrade.exists_finrank_eq₂ hG hV₁ hV₂
+    (fun _ _ => Graph.exists_liftingRestrict_eq hV₁ hv.1 fun e x y he hx hy =>
+      hoverlap.subset ⟨hx, ((hsep e x y he).resolve_left fun h => hy h.2).1⟩)
+    (fun _ _ => Graph.exists_liftingRestrict_eq hV₂ hv.2 fun e x y he hx hy =>
+      hoverlap.subset ⟨((hsep e x y he).resolve_right fun h => hy h.2).1, hx⟩)
+    h₁ h₂ hends
   -- the ranks add (`lem:block-rank-cut-vertex`)
   have hadd := BodyHingeFramework.finrank_span_rigidityRows_cutVertex_eq
-    (PanelHingeFramework.ofNormals (k := m + 1) G ends
+    (PanelHingeFramework.ofNormals (k := m + 1) G G.endsOf
       (fun p => pencilConfigPointGrade q z p.1 p.2)).toBodyHinge (v := v) hoverlap.le hsep
-  -- the deficiencies glue (`lem:deficiency-cut-vertex`), and the body counts overlap in one
-  have hdef := Graph.deficiency_add_le_of_cutVertex (m + 2) hcover hoverlap
-    hsep
-  have hcount : (V₁.ncard : ℤ) + V₂.ncard = V(G).ncard + 1 := by
+  -- the deficiencies glue (`lem:deficiency-cut-vertex`), and the body counts overlap in `v`
+  have hdef := Graph.deficiency_add_le_of_cutVertex (m + 2) hcover hoverlap hsep
+  have hcount : (V(G).ncard : ℤ) = V₁.ncard + V₂.ncard - 1 := by
     have := Set.ncard_union_add_ncard_inter V₁ V₂ (Set.toFinite _) (Set.toFinite _)
     rw [hcover, hoverlap, Set.ncard_singleton] at this
-    exact_mod_cast this.symm
-  refine Graph.hasLiftedRankGrade_of_exists hV ends hends hqmain hz ?_
-  have e1 : (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1) G ends
-      (fun p => pencilConfigPointGrade q z p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)
-      = (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)
-          (G.induce V₁) ends (fun p => pencilConfigPointGrade q z p.1 p.2)
-            ).toBodyHinge.rigidityRows) : ℤ)
-        + (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)
-          (G.induce V₂) ends (fun p => pencilConfigPointGrade q z p.1 p.2)
-            ).toBodyHinge.rigidityRows) : ℤ) := by
-    exact_mod_cast hadd
-  have hD : (screwDim (m + 1) : ℤ) * (V₁.ncard + V₂.ncard) = screwDim (m + 1) * (V(G).ncard + 1) :=
-    by rw [hcount]
-  rw [e1, hr₁, hr₂]
+    omega
+  refine Graph.hasLiftedRankGrade_of_exists ⟨v, hV₁ hv.1⟩ _ hends hq hz <|
+    (?_ : _ ≤ _).trans_eq ((congrArg Nat.cast hadd).trans <| (Nat.cast_add _ _).trans <|
+      congrArg₂ (· + ·) (hr _ (Or.inl rfl)) (hr _ (Or.inr rfl))).symm
+  rw [hcount]
   linarith
 
-/-! ## A path of bridges, in every dimension (`thm:pencil-d-bridge`) -/
+/-! ## A path of bridges (`thm:pencil-d-bridge`) -/
 
-/-- **A path of bridges, in every dimension** (`thm:pencil-d-bridge`; dimension `m + 2`, `m`
-heights). If the general configurations of `G[V₁]` and `G[V₂]` attain, then so does that of `G`,
-for `G` a standing graph on `V₁`, the path bodies `x₁, …, x_k` and `V₂`, joined by the path
-`a − x₁ − ⋯ − x_k − b`, every other edge lying inside `V₁` or inside `V₂`. This is
-`Graph.HasLiftedRank.of_bridgePath` (`MainComponent/Cut.lean`) with `m` heights. The heights
-restrict onto `V₁` along the path and onto `V₂` along its reverse
-(`Graph.exists_liftingRestrict_eq_of_bridgePath`), and every hinge is nonzero by admissibility alone
-(`Graph.IsAdmissiblePicture.supportExtensor_ne_zero_grade`). The ranks are at least `D − 1` for the
-last bridge (`lem:block-rank-cut`) and for each path body, with `D = screwDim (m + 1)`, and the
-deficiencies are those of `lem:cut-edge-decomposition` in dimension `m + 2`
-(`Graph.bodyBarDim_add_one_eq_screwDim`). -/
+/-- **A path of bridges** (`thm:pencil-d-bridge`; dimension `m + 2`, `m` heights). If the general
+configurations of `G[V₁]` and `G[V₂]` attain, then so does that of `G`, for `G` a standing graph on
+`V₁`, the path bodies `x 0, …, x (k − 1)` and `V₂`, joined by the path
+`a − x 0 − ⋯ − x (k − 1) − b`, every other edge lying inside `V₁` or inside `V₂`. The first bridge
+is the only edge leaving `V₁` and the last one the only edge leaving `V₂`, so the heights of both
+sides extend to `G` (`Graph.exists_liftingRestrict_eq`), and both have their deficiency ranks at one
+lifted picture (`Graph.HasLiftedRankGrade.exists_finrank_eq₂`). Every hinge is nonzero by
+admissibility alone (`Graph.IsAdmissiblePicture.supportExtensor_ne_zero_grade`). The ranks are at
+least `D − 1` for the last bridge (`lem:block-rank-cut`) and for each path body, with
+`D = screwDim (m + 1)`, and the deficiencies are those of `lem:cut-edge-decomposition` in dimension
+`m + 2` (`Graph.bodyBarDim_add_one_eq_screwDim`). -/
 theorem _root_.Graph.HasLiftedRankGrade.of_bridgePath [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ V₂ : Set α} {k : ℕ} {x : Fin k → α}
-      {a b : α}
-    {e : Fin (k + 1) → β}
+    {a b : α} {e : Fin (k + 1) → β}
     (hcover : V(G) = V₁ ∪ Set.range x ∪ V₂) (hdisj : Disjoint V₁ V₂)
     (hxV₁ : ∀ i, x i ∉ V₁) (hxV₂ : ∀ i, x i ∉ V₂) (hinj : Function.Injective x)
     (ha : a ∈ V₁) (hb : b ∈ V₂)
@@ -221,129 +235,82 @@ theorem _root_.Graph.HasLiftedRankGrade.of_bridgePath [Infinite K] [Finite α] [
       (u ∈ V₁ ∧ v ∈ V₁) ∨ (u ∈ V₂ ∧ v ∈ V₂))
     (h₁ : (G.induce V₁).HasLiftedRankGrade K m) (h₂ : (G.induce V₂).HasLiftedRankGrade K m) :
     G.HasLiftedRankGrade K m := by
-  have : Fintype α := Fintype.ofFinite α
-  have hV : V(G).Nonempty := hG.connected.nonempty
-  have : Inhabited α := ⟨hV.some⟩
+  have : Inhabited α := ⟨a⟩
   have : G.Loopless := hG.simple.toLoopless
+  have hends : Graph.RecordsLinks G G.endsOf := Graph.recordsLinks_endsOf G
   set S := V₁ ∪ Set.range x
   have hSV : S ⊆ V(G) := hcover ▸ Set.subset_union_left
   have hV₁ : V₁ ⊆ V(G) := Set.subset_union_left.trans hSV
   have hV₂ : V₂ ⊆ V(G) := hcover ▸ Set.subset_union_right
-  have hle₁ : G.induce V₁ ≤ G := Graph.induce_le hV₁
-  have hle₂ : G.induce V₂ ≤ G := Graph.induce_le hV₂
-  have hbV₁ : b ∉ V₁ := fun h => Set.disjoint_left.mp hdisj h hb
-  have haV₂ : a ∉ V₂ := fun h => Set.disjoint_left.mp hdisj ha h
-  have hSV₂ : Disjoint S V₂ := by
-    refine Set.disjoint_union_left.mpr ⟨hdisj, Set.disjoint_left.mpr ?_⟩
-    rintro _ ⟨i, rfl⟩
-    exact hxV₂ i
-  obtain ⟨ends₁, P₁, hends₁, hP₁, hgood₁⟩ := h₁
-  obtain ⟨ends₂, P₂, hends₂, hP₂, hgood₂⟩ := h₂
-  obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
-    hG.simple.toLoopless hG.three_le_ncard_closedNbhd
-  set ends := G.endsOf with hendsdef
-  have hends : Graph.RecordsLinks G ends := Graph.recordsLinks_endsOf G
-  obtain ⟨q, hq⟩ := MvPolynomial.exists_eval_ne_zero (mul_ne_zero (mul_ne_zero hP₁ hP₂) hPm)
-  rw [map_mul, map_mul] at hq
-  obtain ⟨-, R₁, ⟨z₁, hz₁, hR₁⟩, hatt₁⟩ := hgood₁ q (left_ne_zero_of_mul (left_ne_zero_of_mul hq))
-  obtain ⟨-, R₂, ⟨z₂, hz₂, hR₂⟩, hatt₂⟩ := hgood₂ q (right_ne_zero_of_mul (left_ne_zero_of_mul hq))
-  have hqmain := hmain q (right_ne_zero_of_mul hq)
-  -- the heights restrict onto each side, height by height: from `V₁` along the path, from `V₂`
-  -- along its reverse
-  have hex₁ : ∃ z ∈ G.liftingSpaceGrade q m,
-      MvPolynomial.eval z (restrictPoly (Prod.fst ⁻¹' V₁) R₁) ≠ 0 := by
-    have hsep₁ : ∀ f u v, G.IsLink f u v → (∀ i, f ≠ e i) →
-        (u ∈ V₁ ∧ v ∈ V₁) ∨ (u ∉ V₁ ∧ v ∉ V₁) := by
-      intro f u v hf hfe
-      rcases hsep f u v hf hfe with h | ⟨hu, hv⟩
-      · exact Or.inl h
-      · exact Or.inr ⟨fun h => Set.disjoint_left.mp hdisj h hu,
-          fun h => Set.disjoint_left.mp hdisj h hv⟩
-    obtain ⟨z, hz, hzr⟩ := Graph.exists_liftingRestrict_preimage_fst_eq
-      (fun y hy => Graph.exists_liftingRestrict_eq_of_bridgePath hV₁ hxV₁ ha hbV₁ hpath hsep₁ hy)
-      hz₁
-    exact ⟨z, hz, by rwa [eval_restrictPoly, hzr]⟩
-  have hex₂ : ∃ z ∈ G.liftingSpaceGrade q m,
-      MvPolynomial.eval z (restrictPoly (Prod.fst ⁻¹' V₂) R₂) ≠ 0 := by
-    have hsep₂ : ∀ f u v, G.IsLink f u v → (∀ i, f ≠ (e ∘ Fin.rev) i) →
-        (u ∈ V₂ ∧ v ∈ V₂) ∨ (u ∉ V₂ ∧ v ∉ V₂) := by
-      intro f u v hf hfe
-      rcases hsep f u v hf (fun i h => hfe i.rev (by simp [h])) with ⟨hu, hv⟩ | h
-      · exact Or.inr ⟨fun h => Set.disjoint_left.mp hdisj hu h,
-          fun h => Set.disjoint_left.mp hdisj hv h⟩
-      · exact Or.inl h
-    obtain ⟨z, hz, hzr⟩ := Graph.exists_liftingRestrict_preimage_fst_eq
-      (fun y hy => Graph.exists_liftingRestrict_eq_of_bridgePath hV₂ (fun i => hxV₂ _) hb haV₂
-        (isLink_pathVertex_rev hpath) hsep₂ hy) hz₂
-    exact ⟨z, hz, by rwa [eval_restrictPoly, hzr]⟩
-  obtain ⟨z, hz, hz₁', hz₂'⟩ := MvPolynomial.exists_mem_eval_ne_zero₂ hex₁ hex₂
-  rw [eval_restrictPoly] at hz₁' hz₂'
-  have hr₁ := hatt₁ _ (Graph.liftingRestrict_mem_liftingSpaceGrade hle₁ hz) hz₁'
-  have hr₂ := hatt₂ _ (Graph.liftingRestrict_mem_liftingSpaceGrade hle₂ hz) hz₂'
-  rw [PanelHingeFramework.finrank_span_rigidityRows_ofNormals_liftingRestrict_grade
-    (X := V(G.induce V₁)) subset_rfl hends₁
-    (hends.induce V₁), Graph.vertexSet_induce G V₁] at hr₁
-  rw [PanelHingeFramework.finrank_span_rigidityRows_ofNormals_liftingRestrict_grade
-    (X := V(G.induce V₂)) subset_rfl hends₂
-    (hends.induce V₂), Graph.vertexSet_induce G V₂] at hr₂
-  -- the last bridge is the only edge leaving `S = V₁ ∪ range x`, whose complement is `V₂`
-  have hcut : G.cutEdges S = {e (Fin.last k)} := by
-    have := Graph.cutEdges_union_image_of_bridgePath hdisj hxV₁ hxV₂ hinj ha hb hpath hsep le_rfl
-    rwa [image_val_lt_eq_range] at this
+  have hSV₂ : Disjoint S V₂ := Set.disjoint_union_left.mpr
+    ⟨hdisj, Set.disjoint_left.mpr (by rintro _ ⟨i, rfl⟩; exact hxV₂ i)⟩
   have hVS : V(G) \ S = V₂ := by
     rw [hcover, Set.union_sdiff_left]
     exact hSV₂.symm.sdiff_eq_left
-  set F := (PanelHingeFramework.ofNormals (k := m + 1) G ends
+  -- the first bridge is the only edge leaving `V₁`, and the last one the only edge leaving `S`,
+  -- whose complement is `V₂`
+  have hcut₁ : G.cutEdges V₁ = {e 0} := by
+    simpa using Graph.cutEdges_union_image_of_bridgePath hdisj hxV₁ hxV₂ hinj ha hb hpath hsep
+      (Nat.zero_le k)
+  have hcut : G.cutEdges S = {e (Fin.last k)} := by
+    have := Graph.cutEdges_union_image_of_bridgePath hdisj hxV₁ hxV₂ hinj ha hb hpath hsep le_rfl
+    rwa [image_val_lt_eq_range] at this
+  have hout₁ : ∀ f u v, G.IsLink f u v → u ∈ V₁ → v ∉ V₁ → u = a := by
+    intro f u v hf hu hv
+    obtain rfl : f = e 0 := hcut₁.subset ⟨hf.edge_mem, u, v, hf, hu, hv⟩
+    rcases hf.eq_and_eq_or_eq_and_eq (hpath 0) with ⟨h, -⟩ | ⟨-, h⟩
+    · exact h.trans (pathVertex_zero a x b)
+    · exact absurd (h.trans (pathVertex_zero a x b) ▸ ha) hv
+  have hout₂ : ∀ f u v, G.IsLink f u v → u ∈ V₂ → v ∉ V₂ → u = b := by
+    intro f u v hf hu hv
+    have hvS : v ∈ S := by_contra fun h => hv (hVS.subset ⟨hf.right_mem, h⟩)
+    obtain rfl : f = e (Fin.last k) := hcut.subset
+      ⟨hf.edge_mem, v, u, hf.symm, hvS, Set.disjoint_right.mp hSV₂ hu⟩
+    rcases hf.eq_and_eq_or_eq_and_eq (hpath (Fin.last k)) with ⟨-, h⟩ | ⟨h, -⟩
+    · exact absurd (h.trans (pathVertex_last a x b) ▸ hb) hv
+    · exact h.trans (pathVertex_last a x b)
+  obtain ⟨q, hq, z, hz, hr⟩ := Graph.HasLiftedRankGrade.exists_finrank_eq₂ hG hV₁ hV₂
+    (fun _ _ => Graph.exists_liftingRestrict_eq hV₁ ha hout₁)
+    (fun _ _ => Graph.exists_liftingRestrict_eq hV₂ hb hout₂) h₁ h₂ hends
+  set F := (PanelHingeFramework.ofNormals (k := m + 1) G G.endsOf
     (fun p => pencilConfigPointGrade q z p.1 p.2)).toBodyHinge with hFdef
   have hext : ∀ f u w, G.IsLink f u w → F.supportExtensor f ≠ 0 :=
-    fun f u w hf => hqmain.1.supportExtensor_ne_zero_grade hends z hf
-  -- the ranks: at least `D − 1` for the last bridge, and for each path body
-  have hbrick := BodyHingeFramework.le_finrank_span_rigidityRows_of_cut F (V₁ := S)
-    (C := {e (Fin.last k)}) (by simp) hext (fun f hf => by rw [← hcut] at hf; exact hf.2)
-  have hpathrank :=
-    BodyHingeFramework.add_le_finrank_span_rigidityRows_induce_union_range_of_bridgePath
+    fun f u w hf => hq.1.supportExtensor_ne_zero_grade hends z hf
+  -- `r X` is the rank of `G[X]` at `(q, z)`
+  set r : Set α → ℤ := fun X => (Module.finrank K (Submodule.span K
+    (⟨G.induce X, F.supportExtensor⟩ : BodyHingeFramework K (m + 1) α β).rigidityRows) : ℤ)
+  have hr₁ : r V₁ = screwDim (m + 1) * ((V₁.ncard : ℤ) - 1) - (G.induce V₁).deficiency (m + 2) :=
+    hr _ (Or.inl rfl)
+  have hr₂ : r V₂ = screwDim (m + 1) * ((V₂.ncard : ℤ) - 1) - (G.induce V₂).deficiency (m + 2) :=
+    hr _ (Or.inr rfl)
+  -- the ranks: at least `D − 1` for each path body, and for the last bridge
+  have hrankS : r V₁ + ((screwDim (m + 1) : ℤ) - 1) * k ≤ r S := by
+    have := BodyHingeFramework.add_le_finrank_span_rigidityRows_induce_union_range_of_bridgePath
       F.supportExtensor hext hdisj hxV₁ hxV₂ hinj ha hb hpath
-  -- the deficiencies: `1` for the last bridge, and for each path body
+    zify [one_le_screwDim (k := m + 1)] at this
+    exact this
+  have hrank := BodyHingeFramework.le_finrank_span_rigidityRows_of_cut F (V₁ := S)
+    (C := {e (Fin.last k)}) (by simp) hext (fun f hf => by rw [← hcut] at hf; exact hf.2)
+  rw [Set.ncard_singleton, show V(F.graph) \ S = V₂ from hVS] at hrank
+  zify [one_le_screwDim (k := m + 1)] at hrank
+  -- the deficiencies: `1` for each path body, and for the last bridge
   have hdefS := Graph.deficiency_induce_union_range_of_bridgePath (n := m + 2) hdisj
     hxV₁ hxV₂ hinj ha hb hpath hsep
   have hSssub : S ⊂ V(G) := (Set.ssubset_iff_of_subset hSV).mpr
     ⟨b, hV₂ hb, fun h => Set.disjoint_left.mp hSV₂ h hb⟩
   have hdef := Graph.deficiency_eq_of_cutEdges_ncard_le_one (n := m + 2) hSssub
     (by rw [hcut, Set.ncard_singleton])
-  rw [hcut, Set.ncard_singleton, hVS] at hdef
+  rw [hcut, Set.ncard_singleton, hVS, hdefS,
+    show (Graph.bodyBarDim (m + 2) : ℤ) = screwDim (m + 1) by
+      exact_mod_cast Graph.bodyBarDim_add_one_eq_screwDim (m + 1)] at hdef
   -- the body counts
-  have hcountS : S.ncard = V₁.ncard + k := Set.ncard_union_range_of_injective hinj hxV₁
-  have hcount : V(G).ncard = S.ncard + V₂.ncard := by
-    rw [hcover, Set.ncard_union_eq hSV₂ (Set.toFinite _) (Set.toFinite _)]
-  refine Graph.hasLiftedRankGrade_of_exists hV ends hends hqmain hz ?_
-  have e1 : (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)
-        (G.induce S) ends (fun p => pencilConfigPointGrade q z p.1 p.2)).toBodyHinge.rigidityRows)
-          : ℤ)
-      + (screwDim (m + 1) - 1) * 1
-      + (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)
-          (G.induce V₂) ends (fun p => pencilConfigPointGrade q z p.1 p.2)
-            ).toBodyHinge.rigidityRows) : ℤ)
-      ≤ (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ) := by
-    have := hbrick
-    simp only [Set.ncard_singleton] at this
-    rw [show V(F.graph) \ S = V₂ from hVS] at this
-    exact_mod_cast this
-  have e2 : (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)
-        (G.induce V₁) ends (fun p => pencilConfigPointGrade q z p.1 p.2)).toBodyHinge.rigidityRows)
-          : ℤ) + (screwDim (m + 1) - 1) * k
-      ≤ (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)
-        (G.induce S) ends (fun p => pencilConfigPointGrade q z p.1 p.2)).toBodyHinge.rigidityRows)
-          : ℤ) := by
-    exact_mod_cast hpathrank
-  have hbb : (Graph.bodyBarDim (m + 2) : ℤ) = screwDim (m + 1) := by
-    exact_mod_cast Graph.bodyBarDim_add_one_eq_screwDim (m + 1)
-  rw [hr₁] at e2
-  rw [hr₂] at e1
-  rw [hdef, hdefS, hbb]
-  have hcount' : (V(G).ncard : ℤ) = V₁.ncard + k + V₂.ncard := by
-    rw [hcount, hcountS]; push_cast; ring
-  rw [hcount']
-  push_cast [Nat.cast_sub one_le_screwDim] at e1 e2 ⊢
+  have hcount : V(G).ncard = V₁.ncard + k + V₂.ncard := by
+    rw [hcover, Set.ncard_union_eq hSV₂ (Set.toFinite _) (Set.toFinite _),
+      Set.ncard_union_range_of_injective hinj hxV₁]
+  refine Graph.hasLiftedRankGrade_of_exists ⟨a, hV₁ ha⟩ _ hends hq hz (le_trans ?_ hrank)
+  change _ ≤ r S + _ + r V₂
+  rw [hdef, hcount]
+  push_cast
   linarith
 
 end CombinatorialRigidity.Molecular
