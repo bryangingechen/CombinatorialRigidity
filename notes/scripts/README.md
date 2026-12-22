@@ -1573,6 +1573,7 @@ collision. It produces no figure.
 | invocation | ~time | cited by |
 |---|---|---|
 | `python3 notes/scripts/labels/rename_pencil_labels.py --check` | < 1 s | `notes/Phase45b.md` slice 2: lists the files and counts it would rewrite; without `--check` it rewrites them (already run, 1121 replacements in 49 files). |
+| `python3 notes/scripts/labels/rename_pencil_labels_45d.py`; `… --table` | < 1 s | `notes/pencil-read/item12-labels.md` (Phase 45d item 12): checks the 167 proposed names and counts the places; prints the table. `--write` applies it, after the PI's answers. Imports the script above, whose rules it follows. |
 
 Per-driver prose — *what* each mode asserts — stays in the four per-directory
 READMEs (`escape/README.md`, `kbare/README.md`, `w4/README.md`,

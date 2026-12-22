@@ -14,7 +14,7 @@ a wish for figures. Not read by the PI: the two chapters on the induction, `penc
 `notes/pencil-read/nondegenerate.md`, `nondegenerate-reads.md`); item 38, the
 overview's paragraph on why the proof uses lifted pictures; items 37 and 39, on dimension two.
 
-**Next: item 12**, the table of labels and names, for the PI; then item 13, the close.
+**Next: the PI's answers on item 12's table** (`notes/pencil-read/item12-labels.md`), then the rename, then item 13, the close.
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -225,16 +225,11 @@ One commit each unless the item says otherwise. Sections are named by their labe
   *Decisions*): a cold reader (design doc §4), and one with the exemplar and the PI's six rounds
   (`notes/pencil-read/exemplar-rounds.md`). The reports and the merges are in `notes/pencil-read/`: `realizations.md`
   and `reduction.md` (2026-12-03), `lifting-reads.md` (12-21), `induction-reads.md` and `nondegenerate-reads.md` (12-22).
-- [ ] **12. The table of labels and names** (decision 7), put to the PI and applied by a
-  committed script: the labels 45b's rule left reading badly, the `-d-` infix where the twin is
-  gone, the `sec:main-component-*` labels, the file and directory names. With them the two labels
-  and the figure file that keep "cross-incidences" (`rlem:pencil-theorem-cross-incidences`,
-  `fig:pencil-cross-incidences`, `figures/pencil-cross-incidences`), and then the word's entry in
-  `blueprint/lint.sh`'s vocabulary check. *From item 28*: labels for the seven subsections of
-  `pencil-reduction.tex`, which has none and names them by position (7.10; `reduction.md`, P10). *From item 11*: the
-  subsections of the last three chapters marked `% no label until item 12`; the new labels
-  `lem:pencil-d-lift-two-sides`, `rem:pencil-d-lift-cycle` and `eq:pencil-put-back`; and `lem:pencil-generic-steer`,
-  `sec:main-component-statements`, whose names say nothing of what they are.
+- [ ] **12. The table of labels and names** (decision 7). **Written, 2026-12-22, and with the PI**:
+  `notes/pencil-read/item12-labels.md`, 167 labels, 18 subsections that get one, and three questions (the table, the two
+  Lean directories, the Lean file names). Nothing is renamed. After the PI's answers:
+  `python3 notes/scripts/labels/rename_pencil_labels_45d.py --write`, with the changes by hand that the file lists; then
+  `lake build`, as docstrings change in about seventy Lean files, and the other gates; one commit.
 - [x] **14. How large the pencil realizations are among the molecular frameworks** (added by the
   PI, landed 2026-11-24; *Decisions*; `MainComponent/Parameters.lean`): (a)
   `lem:pencil-closed-nbhd-det`, here; (b) its other three nodes are item 6's, its question 10's.
@@ -279,9 +274,11 @@ scheduled:
 ## Hand-off / next phase
 
 **All six chapters are written, their reads are acted on, and the overview follows them** (items 1, 5, 6, 7 and 9 to
-11). **The next concrete task is item 12**: the table of labels and names, as a file in `notes/pencil-read/`, from the
-lists of its checklist entry and a sweep of the seven files for others of the same kinds, each row with the old name,
-the proposed one and the reason. It goes to the PI before anything is renamed. Then the close, item 13.
+11). Item 12's table of labels is with the PI
+(`notes/pencil-read/item12-labels.md`, Q1 to Q3), and nothing is renamed before the answers.
+**The next concrete task is a part of item 13 that does not wait for them**: `README.md`, `home_page/index.md`,
+`formalization.yaml` and the paragraph of `intro.tex` on Phase 45, which still say "main component" or describe the old
+chapters. After the answers: the rename (item 12), then the rest of the close.
 The findings on the Lean, for the PI, are lists in `induction.md`, `induction-reads.md`, `nondegenerate.md` and
 `nondegenerate-reads.md`; the largest is that the steps at `d = 3` follow from the general ones (about 500 lines).
 Open with the PI, to read: the chapters above; the overview's changed places (`item10-overview.md`); item 39's text, with its five calls; item 38's text, with its
