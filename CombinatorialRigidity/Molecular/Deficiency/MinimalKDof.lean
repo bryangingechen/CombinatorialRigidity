@@ -391,12 +391,9 @@ drops the bound on the edge labels from the main results: a graph on `β` is rel
 
 /-- **Relabel the edges of `G` along an embedding `ι : β ↪ β'`** (`def:pencil-embed-edges`): the
 graph on `V(G)` with an edge `ι e` linking `x` and `y` for every link `e` of `G`. It has the same
-vertices, adjacencies and closed neighbourhoods as `G`, so the deficiencies
-(`lem:embed-edges-simple-deficiency`), the lifting space and admissibility
-(`Graph.liftingSpace_embedEdges`, `Graph.isAdmissiblePicture_embedEdges_iff`) are unchanged; only
-the label type grows, which is what
-lets the dimension of the lifting space be drawn from the planar case of KT Theorem 5.6 with no
-supply of spare labels assumed (`thm:pencil-jj-equality`, `fmlnote:pencil-lifting-space`). -/
+vertices and adjacencies as `G`, so the deficiencies are unchanged
+(`lem:embed-edges-simple-deficiency`); only the label type grows, which is what gives the main
+results without a supply of spare labels (`rem:fresh-edge-supply`). -/
 def embedEdges {β' : Type*} (G : Graph α β) (ι : β ↪ β') : Graph α β' where
   vertexSet := V(G)
   IsLink e x y := ∃ e₀, ι e₀ = e ∧ G.IsLink e₀ x y

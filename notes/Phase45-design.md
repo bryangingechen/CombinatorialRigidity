@@ -1148,7 +1148,7 @@ witness.
     corollaries, the one-witness lemma, the collineation and the scale-and-shift lemmas.
   - Four chain-step nodes at `d = 3` whose proof is one sentence, to merge into their
     every-dimension nodes. `MainComponent/Chain.lean` and `MainComponent/Short.lean` hold one
-    declaration each; `MainComponent/Lines.lean` keeps the pairing, the tetrahedron and the
+    declaration each; `MainComponent/Lines.lean` keeps the pairing (gone 2026-12-21), the tetrahedron and the
     insertion at two interior bodies (459 lines), and is not one of the nearly empty files.
   - Of decision 5 (c): the radical bound as its own lemma, and the mark on
     `lem:pencil-d-lift-realization`.

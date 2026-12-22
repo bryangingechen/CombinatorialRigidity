@@ -19,7 +19,7 @@ sets of bodies, too early; the passage on Crapo and Ryan. A alone asks about reg
 the cone and the span of the heights; B alone counts what is told twice.
 
 The PI had read the chapter whole ("OK"), so this is a revision by the PI's standing rules, in two
-text commits, then a Lean commit of the coordinator for the proof of `lem:pencil-jj-chart`. The
+text commits, with a Lean commit of the coordinator between them for the proof of `lem:pencil-jj-chart`. The
 coordinator decided each finding before the first commit; "decision 2.4" names those decisions.
 References: "A 5.2" is A's section 5, item 2; "B 2.4" B's section 2, item 4; "B told 6" item 6 of
 B's list in its section 4; "B R3" B's round 3.
@@ -136,6 +136,52 @@ cites it" is right of the chapter; `main-component.tex` and `pencil-d.tex` use i
   the note after `lem:pencil-jj-chart` (its first two sentences); `fmlnote:pencil-lifting-space` (three
   sentences).
 
+## The Lean commit: two shorter proofs (2026-12-21)
+
+By the coordinator, by *The simpler argument wins* (`blueprint/AUTHORING.md`). No statement in
+the text changes; in the Lean one hypothesis goes.
+
+- **`lem:pencil-jj-chart`** (B, round 5). The old proof moved the rank polynomial's non-root into general
+  position, divided each normal by its last coordinate, and took a second rank polynomial at the
+  picture so obtained. The new one takes the first rank polynomial at the normals `c_v (q_v, 1)`, where
+  the `c_v` are the last coordinates of one non-root: at these it is a polynomial in the picture. General
+  position is not used, as KT Theorem 5.6 gives nonzero extensors. The Lean now cites the form of that
+  theorem that assumes nothing of the labels
+  (`finrank_span_rigidityRows_genuine_recordsLinks_of_theorem_55_gen`), so the hypothesis of a spare
+  label goes, with the note after the lemma, the paragraph of `fmlnote:pencil-lifting-space` that pointed
+  to it, and the relabelling in the proof of `thm:pencil-jj-equality`. So call 1 above is moot.
+- **`lem:pencil-tetrahedron`**. The products of the pairs of a basis are a basis of the exterior square
+  (Mathlib's `exteriorPower.ιMulti_family_linearIndependent_field`), so the six joins are independent. The
+  pairing of lines had no other use, and goes: `def:pencil-line-pairing`,
+  `lem:pencil-line-pairing-join`.
+- **Deleted in Lean**, with no caller left: `kleinLin`, `kleinLin_apply`, `klein_pointJoin_pointJoin`
+  (`MainComponent/Lines.lean`); `Graph.closedNbhd_embedEdges`, `Graph.liftingSpace_embedEdges`,
+  `Graph.isAdmissiblePicture_embedEdges_iff`, `Graph.finrank_liftingSpace_embedEdges`,
+  `Graph.isMinLiftingPicture_embedEdges_iff` (`MainComponent/Bridge.lean`). `Graph.embedEdges` stays, for KT
+  Theorem 5.6.
+
+## The PI's two answers (2026-12-21)
+
+The coordinator asked two things, from the outline of item 7: (1) whether the pairing of lines goes
+from the text and the Lean, recommended; (2) whether the property that the induction proves, "the
+general lifted picture of `G` has the deficiency rank in dimension `d`" (`def:pencil-d-lifted-rank`),
+gets a short name, with "`G` has the lifting property in dimension `d`" as the suggestion.
+**PI, 2026-12-21:**
+
+> 1. Yes
+> 2. Yes, but "the lifting property" might be too generic; can we come up with a more distinctive name
+> (is there anything similar in the literature?)
+
+**What the coordinator found and proposed.** "Liftable" is taken, for point-line configurations whose
+collinear points lift to a non-degenerate realization (Clarke, Masiero and Mohammadi, arXiv
+2402.07737) and then for matroids, with an application to Whiteley's sharp scenes (arXiv 2610.01854);
+only the abstracts were read. "Flat", "foldable" and "sharp" are Whiteley's, for
+pictures (1984, Definition 2.3), and "regular" is used for frameworks of maximal rank and here for
+pictures. Proposed: "`G` lifts to full rank in dimension `d`", after the "generic full-rank
+realization" of `def:rank-hypothesis`, which is at the deficiency rank too; the others were
+"rank-liftable" and "lift-regular". **The PI has not chosen**; the coordinator said that the opening
+of the induction chapter would use the first unless the PI prefers another.
+
 ## Left for the second commit
 
 The last four subsections. Beside the coordinator's plan for them, what the first commit leaves:
@@ -152,7 +198,7 @@ The last four subsections. Beside the coordinator's plan for them, what the firs
 
 ## Recorded, not done
 
-- For the PI: a short term for the property of `def:pencil-d-lifted-rank`, and perhaps one for the
+- For the PI: the term for the property of `def:pencil-d-lifted-rank` (above), and perhaps one for the
   graphs "simple, connected, every body of degree at least two" (B rounds 1 and 3; the induction chapter
   uses both in every statement); the formula of the collineation lemma (the work log's *Blockers*); B's
   "statements that nothing uses" that carry pins.

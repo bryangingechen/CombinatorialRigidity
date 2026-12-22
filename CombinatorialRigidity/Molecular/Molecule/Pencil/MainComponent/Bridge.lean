@@ -20,37 +20,19 @@ With the flat rank it settles the case of equal deficiencies (`cor:pencil-d-jj-f
 it at the smaller graphs they compare with `G`.
 
 The proof draws the equality from the planar case of KT Theorem 5.6 (`thm:theorem-55-6-rows` at
-`d = 2`, in the form with a supply of spare labels,
-`PanelHingeFramework.finrank_span_rigidityRows_genuine_recordsLinks_of_theorem_55_gen_of_supply`),
+`d = 2`, `PanelHingeFramework.finrank_span_rigidityRows_genuine_recordsLinks_of_theorem_55_gen`),
 which does not ask `G` to have every body as a vertex, and gives a panel-hinge framework on `G` in
-the plane of rank `3(|V(G)| − 1) − def₂(G)`. At a common non-root of its rank polynomial, of a
-polynomial whose non-roots are in general position (as `Molecule/Theorem56.lean` moves a realization
-into general position) and of the product of the third coordinates of the normals, dividing each
-normal by its third coordinate keeps the rank
-(`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_smul`) and gives the normals
-`(x_v, y_v, 1)` of a picture. Neither a selector that records a link at every label nor the generic
-normals of `IsGenericNormals` is needed. So off one nonzero polynomial in the picture coordinates
-the plane framework with normals `(x_v, y_v, 1)` has at least that rank (`lem:pencil-jj-chart`), and
-as its rank is `3|V(G)| − dim L(q)` (`lem:pencil-lifting-planes-motions`), `dim L(q) ≤ 3 + def₂(G)`
-there.
+the plane of rank `3(|V(G)| − 1) − def₂(G)`. Its rank polynomial is nonzero at some normals whose
+third coordinates `c_v` are nonzero. Multiplying each normal by a nonzero scalar keeps the rank
+(`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_smul`), so where the rank polynomial is
+nonzero at the normals `c_v · (x_v, y_v, 1)` the plane framework with normals `(x_v, y_v, 1)` has at
+least that rank (`lem:pencil-jj-chart`), and this is a nonzero polynomial in the picture
+coordinates. As the rank is `3|V(G)| − dim L(q)` (`lem:pencil-lifting-planes-motions`),
+`dim L(q) ≤ 3 + def₂(G)` there.
 
-The planar case of KT Theorem 5.6 assumes a supply of spare edge labels (`hfresh`,
-`rem:fresh-edge-supply`), and so does its form in the chart, a statement about a framework whose
-labels are `β`. The equality mentions no edge label, so its proof relabels the edges of `G` into
-`β ⊕ Fin (3|α| + 1)` (`Graph.embedEdges`), where `Graph.freshEdgeSupply_of_card_lt (n := 2)` gives
-the supply, and the relabelling changes nothing that the equality reads
-(`lem:embed-edges-simple-deficiency`, and `Graph.liftingSpace_embedEdges` and
-`Graph.isMinLiftingPicture_embedEdges_iff` below): the equality and its corollaries assume no
-supply of spare labels (`fmlnote:pencil-lifting-space`, and the formalization note after
-`lem:pencil-jj-chart`). The graph `G` sits
-anywhere in the bodies `α` and the labels `β`, and every polynomial is in the picture coordinates
-`α × Fin 2`, so that a step that uses the equality at a smaller graph multiplies its polynomial with
-its other conditions on the picture.
-
-## Main definitions
-
-* `Graph.embedEdges` (`Molecular/Deficiency/MinimalKDof.lean`): `def:pencil-embed-edges`, the
-  graph `G` with its edges relabelled along an embedding `β ↪ β'`.
+The graph `G` sits anywhere in the bodies `α` and the labels `β`, and every polynomial is in the
+picture coordinates `α × Fin 2`, so that a step that uses the equality at a smaller graph multiplies
+its polynomial with its other conditions on the picture.
 
 ## Main results
 
@@ -62,12 +44,6 @@ its other conditions on the picture.
   nonzero scalar rescales each hinge and leaves the motions and the rank unchanged.
 * `Graph.exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPicturePoint`:
   `lem:pencil-jj-chart`.
-* `Graph.liftingSpace_embedEdges`, `Graph.isAdmissiblePicture_embedEdges_iff` and
-  `Graph.isMinLiftingPicture_embedEdges_iff`: relabelling the edges keeps the lifting spaces and the
-  admissible and regular pictures, steps of the proof of `thm:pencil-jj-equality`, with no node.
-  Their companions `Graph.Simple.embedEdges` and `Graph.deficiency_embedEdges`
-  (`lem:embed-edges-simple-deficiency`: relabelling keeps simplicity and every deficiency) are in
-  `Molecular/Deficiency/MinimalKDof.lean`.
 * `Graph.exists_mvPolynomial_finrank_liftingSpace_eq`,
   `Graph.IsMinLiftingPicture.finrank_liftingSpace_eq` and
   `Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq`: `thm:pencil-jj-equality`, at a general
@@ -142,25 +118,24 @@ theorem PanelHingeFramework.finrank_span_rigidityRows_ofNormals_smul [Finite α]
 /-! ## The planar framework at a general picture (`lem:pencil-jj-chart`) -/
 
 /-- **The planar framework at a general picture** (`lem:pencil-jj-chart`; the planar case of KT
-Theorem 5.6, in the chart `(x_v, y_v, 1)`), over
-an infinite field and with the supply of spare labels `hfresh` (`rem:fresh-edge-supply`). For a
-simple graph `G` on at least two bodies, anywhere in `α` and `β`, there are a selector `ends`
-recording every link and a nonzero polynomial `P` in the picture coordinates such that at every
-picture `q` off the zero set of `P` the plane framework at the normals `(x_v, y_v, 1)` has rank at
-least `3(|V(G)| − 1) − def₂(G)`.
+Theorem 5.6, at the normals `(x_v, y_v, 1)`), over an infinite field. For a simple graph `G` on at
+least two bodies, anywhere in `α` and `β`, there are a selector `ends` recording every link and a
+nonzero polynomial `P` in the picture coordinates such that at every picture `q` off the zero set of
+`P` the plane framework at the normals `(x_v, y_v, 1)` has rank at least `3(|V(G)| − 1) − def₂(G)`.
 
 Proof. The planar case of KT Theorem 5.6, which does not ask `G` to have every body as a vertex
-(`PanelHingeFramework.finrank_span_rigidityRows_genuine_recordsLinks_of_theorem_55_gen_of_supply`,
-`thm:theorem-55-6-rows` at `d = 2`, with `hfresh`), gives a realization `Q₀` at exactly that rank.
-Its rank polynomial (`PanelHingeFramework.exists_rankPolynomial_of_le_finrank_linking`), the
-general-position polynomial (`PanelHingeFramework.exists_generalPosition_polynomial`) and the
-product of the third normal coordinates have a common non-root `n₀`. Rescaling each body's normal
-by `n₀(a, 2)⁻¹` lands in the chart at a picture `q'`, with the same rank
-(`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_smul`) and nonzero hinges (general
-position). The rank polynomial at `q'`, pulled back along the chart, is the required `P`. -/
+(`PanelHingeFramework.finrank_span_rigidityRows_genuine_recordsLinks_of_theorem_55_gen`,
+`thm:theorem-55-6-rows` at `d = 2`), gives a realization `Q₀` at exactly that rank, with a nonzero
+extensor at every link. Its rank polynomial `Rk`
+(`PanelHingeFramework.exists_rankPolynomial_of_le_finrank_linking`) and the product of the third
+normal coordinates have a common non-root `n₁`; put `c a = n₁(a, 2)`. The value of `P` at `q` is
+that of `Rk` at the normals `c a · (x_a, y_a, 1)`. So `P ≠ 0`, as at the picture with
+`(x_a, y_a, 1) = n₁ a / c a` its value is that of `Rk` at `n₁`. Off the zero set of `P`
+the framework at the normals `c a · (x_a, y_a, 1)` has at least the rank of `Q₀`, and so has the one
+at `(x_a, y_a, 1)`, which has the same rank
+(`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_smul`). -/
 theorem _root_.Graph.exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPicturePoint
-    [Infinite K] [Finite α] [Finite β] [DecidableEq β]
-    (hfresh : ∀ (c : ℤ) (G' : Graph α β), G'.IsMinimalKDof 2 c → ∃ e₀ : β, e₀ ∉ E(G'))
+    [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hSimple : G.Simple) (hV : 2 ≤ V(G).ncard) :
     ∃ (ends : β → α × α) (P : MvPolynomial (α × Fin 2) K)
       (hlinks : Graph.RecordsLinks G ends), P ≠ 0 ∧
@@ -169,154 +144,72 @@ theorem _root_.Graph.exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPict
           (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 1) G ends
             (fun p => pencilPicturePoint q p.1 p.2)).toBodyHinge.rigidityRows) : ℤ) := by
   have : Fintype α := Fintype.ofFinite α
-  -- The planar case of KT Theorem 5.6, at `(n, k) = (2, 1)`.
+  -- The planar case of KT Theorem 5.6, at `(n, k) = (2, 1)`, and its rank polynomial.
   obtain ⟨Q₀, hQ₀g, -, hQ₀C, hQ₀rank⟩ :=
-    PanelHingeFramework.finrank_span_rigidityRows_genuine_recordsLinks_of_theorem_55_gen_of_supply
-      (K := K) (k := 1) (n := 2) le_rfl rfl hfresh G hV hSimple
+    PanelHingeFramework.finrank_span_rigidityRows_genuine_recordsLinks_of_theorem_55_gen
+      (K := K) (k := 1) (n := 2) le_rfl rfl G hV hSimple
   have hQ₀ends : Graph.RecordsLinks G Q₀.ends := PanelHingeFramework.recordsLinks_of_graph_eq hQ₀g
   have hself : PanelHingeFramework.ofNormals (k := 1) G Q₀.ends (fun p => Q₀.normal p.1 p.2)
       = Q₀ := PanelHingeFramework.ofNormals_eq_self_of_graph_eq Q₀ hQ₀g
-  set N := Module.finrank K (Submodule.span K Q₀.toBodyHinge.rigidityRows) with hN
-  -- Its rank polynomial, the general-position polynomial, and the chart polynomial.
   obtain ⟨Rk, hRk₀, hRk⟩ := PanelHingeFramework.exists_rankPolynomial_of_le_finrank_linking G
     Q₀.ends hQ₀ends (q₀ := fun p => Q₀.normal p.1 p.2)
     (fun e _ => by rw [hself]; exact hQ₀C e)
-    (N := N) (le_of_eq (by rw [hself]))
-  obtain ⟨Pgp, hPgp_seed, hPgp⟩ :=
-    PanelHingeFramework.exists_generalPosition_polynomial (k := 1) (K := K) G Q₀.ends
+    (N := Module.finrank K (Submodule.span K Q₀.toBodyHinge.rigidityRows))
+    (le_of_eq (by rw [hself]))
+  -- Normals off its zero set whose third coordinates `c a` are nonzero.
   have hRk_ne : Rk ≠ 0 := fun h => hRk₀ (by rw [h, map_zero])
-  have hPgp_ne : Pgp ≠ 0 := by
-    set φ : α ↪ K :=
-      (Fintype.equivFin α).toEmbedding.trans (Fin.valEmbedding.trans (Infinite.natEmbedding K))
-    exact fun h => hPgp_seed φ φ.injective (by rw [h, map_zero])
   have hPch_ne : (∏ a : α, MvPolynomial.X (a, (2 : Fin 3)) : MvPolynomial (α × Fin 3) K) ≠ 0 :=
     Finset.prod_ne_zero_iff.mpr fun a _ => MvPolynomial.X_ne_zero _
-  -- A common non-root.
-  obtain ⟨n₀, hn₀⟩ := MvPolynomial.exists_eval_ne_zero
-    (mul_ne_zero (mul_ne_zero hRk_ne hPgp_ne) hPch_ne)
-  rw [map_mul, map_mul] at hn₀
-  have hn₀Rk := left_ne_zero_of_mul (left_ne_zero_of_mul hn₀)
-  have hn₀gp := right_ne_zero_of_mul (left_ne_zero_of_mul hn₀)
-  have hw : ∀ a, n₀ (a, 2) ≠ 0 := by
-    have h := right_ne_zero_of_mul hn₀
-    rw [map_prod, Finset.prod_ne_zero_iff] at h
-    intro a
-    simpa using h a (Finset.mem_univ a)
-  -- Rescale into the chart.
-  set q' : α × Fin 2 → K := fun p => (n₀ (p.1, 2))⁻¹ * n₀ (p.1, Fin.castSucc p.2) with hq'
-  have hchart : (fun p : α × Fin 3 => pencilPicturePoint q' p.1 p.2)
-      = fun p => (n₀ (p.1, 2))⁻¹ * n₀ p := by
-    funext ⟨a, i⟩
-    fin_cases i
-    · simp [pencilPicturePoint, hq']
-    · simp [pencilPicturePoint, hq']
-    · simp [pencilPicturePoint, inv_mul_cancel₀ (hw a)]
-  have hrow : Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 1) G Q₀.ends
-        (fun p => pencilPicturePoint q' p.1 p.2)).toBodyHinge.rigidityRows)
-      = Module.finrank K (Submodule.span K
-          (PanelHingeFramework.ofNormals (k := 1) G Q₀.ends n₀).toBodyHinge.rigidityRows) := by
-    rw [hchart]
-    exact PanelHingeFramework.finrank_span_rigidityRows_ofNormals_smul G Q₀.ends n₀
-      (c := fun a => (n₀ (a, 2))⁻¹) (fun a => inv_ne_zero (hw a))
-  have hgp := hPgp n₀ hn₀gp
-  have hC' : ∀ e, G.IsLink e (Q₀.ends e).1 (Q₀.ends e).2 →
-      (PanelHingeFramework.ofNormals (k := 1) G Q₀.ends
-        (fun p => pencilPicturePoint q' p.1 p.2)).toBodyHinge.supportExtensor e ≠ 0 := by
-    intro e he
-    rw [hchart, PanelHingeFramework.supportExtensor_ofNormals_smul G Q₀.ends n₀
-      (fun a => (n₀ (a, 2))⁻¹)]
-    refine smul_ne_zero (mul_ne_zero (inv_ne_zero (hw _)) (inv_ne_zero (hw _))) ?_
-    exact PanelHingeFramework.supportExtensor_ne_zero_of_isGeneralPosition _ hgp he.ne
-  -- The rank polynomial at the chart point, pulled back along the chart.
-  obtain ⟨Rk₂, hRk₂₀, hRk₂⟩ := PanelHingeFramework.exists_rankPolynomial_of_le_finrank_linking G
-    Q₀.ends hQ₀ends (q₀ := fun p => pencilPicturePoint q' p.1 p.2) hC' (N := N)
-    (by rw [hrow]; exact hRk n₀ hn₀Rk)
-  set T : MvPolynomial (α × Fin 2) K :=
-    MvPolynomial.bind₁ (fun p : α × Fin 3 => pencilPicturePointPoly p.1 p.2) Rk₂ with hTdef
-  have hT : ∀ q, MvPolynomial.eval q T
-      = MvPolynomial.eval (fun p => pencilPicturePoint q p.1 p.2) Rk₂ := by
+  obtain ⟨n₁, hn₁⟩ := MvPolynomial.exists_eval_ne_zero (mul_ne_zero hRk_ne hPch_ne)
+  rw [map_mul, map_prod, mul_ne_zero_iff, Finset.prod_ne_zero_iff] at hn₁
+  obtain ⟨hn₁Rk, hn₁c⟩ := hn₁
+  set c : α → K := fun a => n₁ (a, 2)
+  have hc0 : ∀ a, c a ≠ 0 := fun a => by simpa using hn₁c a (Finset.mem_univ a)
+  -- The rank polynomial at the normals `c a • (x_a, y_a, 1)`, as a polynomial in the picture.
+  set P : MvPolynomial (α × Fin 2) K :=
+    MvPolynomial.bind₁ (fun p : α × Fin 3 => MvPolynomial.C (c p.1) *
+      pencilPicturePointPoly p.1 p.2) Rk with hPdef
+  have hP : ∀ q, MvPolynomial.eval q P
+      = MvPolynomial.eval (fun p => c p.1 * pencilPicturePoint q p.1 p.2) Rk := by
     intro q
-    rw [hTdef, MvPolynomial.eval_bind₁]
+    rw [hPdef, MvPolynomial.eval_bind₁]
     congr 2
     funext ⟨a, i⟩
-    exact eval_pencilPicturePointPoly q a i
-  refine ⟨Q₀.ends, T, hQ₀ends, fun h => hRk₂₀ (by rw [← hT, h, map_zero]), fun q hq => ?_⟩
-  have hle := hRk₂ _ (by rwa [hT] at hq)
-  rw [← hQ₀rank]
-  exact_mod_cast hle
-
-/-! ## Relabelling keeps the pictures (for the proof of `thm:pencil-jj-equality`)
-
-`Graph.embedEdges` itself (`def:pencil-embed-edges`), and that it keeps simplicity and every
-deficiency (`lem:embed-edges-simple-deficiency`), are in `Molecular/Deficiency/MinimalKDof.lean`. -/
-
-section embedEdges
-
-variable {β' : Type*} {G : Graph α β} {ι : β ↪ β'}
-
-/-- Relabelling keeps every closed neighbourhood (a step of `thm:pencil-jj-equality`, whose formal
-proof relabels the edges). -/
-theorem _root_.Graph.closedNbhd_embedEdges (v : α) :
-    (G.embedEdges ι).closedNbhd v = G.closedNbhd v := by
-  ext w
-  simp only [Graph.closedNbhd, Set.mem_ofPred_eq, Graph.embedEdges_isLink]
-  constructor
-  · rintro (h | ⟨-, e₀, -, h⟩)
-    · exact Or.inl h
-    · exact Or.inr ⟨e₀, h⟩
-  · rintro (h | ⟨e₀, h⟩)
-    · exact Or.inl h
-    · exact Or.inr ⟨_, e₀, rfl, h⟩
-
-/-- **Relabelling keeps the lifting spaces** (a step of `thm:pencil-jj-equality`, whose formal
-proof relabels the edges): at every picture, as the bodies and the closed neighbourhoods are
-unchanged. -/
-theorem _root_.Graph.liftingSpace_embedEdges (q : α × Fin 2 → K) :
-    (G.embedEdges ι).liftingSpace q = G.liftingSpace q := by
-  ext z
-  simp only [Graph.mem_liftingSpace, Graph.vertexSet_embedEdges, Graph.closedNbhd_embedEdges]
-
-/-- **Relabelling keeps the admissible pictures** (a step of `thm:pencil-jj-equality`, as the
-last): the links join the same pairs of bodies, and the closed neighbourhoods are unchanged. -/
-theorem _root_.Graph.isAdmissiblePicture_embedEdges_iff {q : α × Fin 2 → K} :
-    (G.embedEdges ι).IsAdmissiblePicture q ↔ G.IsAdmissiblePicture q := by
-  simp only [Graph.IsAdmissiblePicture, Graph.vertexSet_embedEdges, Graph.closedNbhd_embedEdges]
-  refine and_congr_left fun _ => ⟨fun h e u v he => h (ι e) u v ⟨e, rfl, he⟩, ?_⟩
-  rintro h e u v ⟨e₀, -, he⟩
-  exact h e₀ u v he
-
-/-- Relabelling keeps the dimension of the lifting space (a step of `thm:pencil-jj-equality`, as
-the last two). -/
-theorem _root_.Graph.finrank_liftingSpace_embedEdges (q : α × Fin 2 → K) :
-    Module.finrank K ((G.embedEdges ι).liftingSpace q) = Module.finrank K (G.liftingSpace q) := by
-  rw [Graph.liftingSpace_embedEdges]
-
-/-- **Relabelling keeps the regular pictures** (a step of `thm:pencil-jj-equality`, as the last
-three), as it keeps the admissible pictures and the dimensions of the lifting spaces. -/
-theorem _root_.Graph.isMinLiftingPicture_embedEdges_iff {q : α × Fin 2 → K} :
-    (G.embedEdges ι).IsMinLiftingPicture q ↔ G.IsMinLiftingPicture q := by
-  simp only [Graph.IsMinLiftingPicture, Graph.isAdmissiblePicture_embedEdges_iff,
-    Graph.finrank_liftingSpace_embedEdges]
-
-end embedEdges
+    rw [map_mul, MvPolynomial.eval_C]
+    exact congrArg _ (eval_pencilPicturePointPoly q a i)
+  refine ⟨Q₀.ends, P, hQ₀ends, fun h => hn₁Rk ?_, fun q hq => ?_⟩
+  · -- At the picture `n₁ a / c a` its value is that of `Rk` at `n₁`.
+    have h0 := hP fun p => (c p.1)⁻¹ * n₁ (p.1, Fin.castSucc p.2)
+    rw [h, map_zero] at h0
+    rw [h0]
+    congr 2
+    funext ⟨a, i⟩
+    fin_cases i
+    · exact (mul_inv_cancel_left₀ (hc0 a) _).symm
+    · exact (mul_inv_cancel_left₀ (hc0 a) _).symm
+    · exact (mul_one _).symm
+  · -- The scalars `c a` do not change the rank.
+    rw [hP] at hq
+    have hle := hRk _ hq
+    rw [PanelHingeFramework.finrank_span_rigidityRows_ofNormals_smul G Q₀.ends
+      (fun p => pencilPicturePoint q p.1 p.2) hc0] at hle
+    rw [← hQ₀rank]
+    exact_mod_cast hle
 
 /-! ## The dimension of the lifting space (`thm:pencil-jj-equality`) -/
 
 /-- **The dimension of the lifting space at a general picture** (`thm:pencil-jj-equality`; over the
 reals, Jackson and Jordán's theorem on pin-collinear body-and-pin frameworks; drawn from the planar
 case of KT Theorem 5.6). Let `G` be simple, with at least one body and at least three members in
-every closed
-neighbourhood, anywhere in `α` and `β`. There is a nonzero polynomial `P` in the picture coordinates
-such that every picture `q` with `P(q) ≠ 0` is a regular picture with `dim L(q) = 3 + def₂(G)`. No
-supply of spare labels is assumed: the edges are first relabelled into `β ⊕ Fin (3|α| + 1)`
-(`Graph.embedEdges`), where the supply holds (`Graph.freshEdgeSupply_of_card_lt`), and the
-relabelling changes neither `L(q)`, nor the regular pictures, nor `def₂`.
+every closed neighbourhood, anywhere in `α` and `β`. There is a nonzero polynomial `P` in the
+picture coordinates such that every picture `q` with `P(q) ≠ 0` is a regular picture with
+`dim L(q) = 3 + def₂(G)`.
 
 Proof. The regular pictures contain the non-roots of one nonzero polynomial
-(`Graph.exists_mvPolynomial_isMinLiftingPicture`), and the chart form
-(`Graph.exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPicturePoint`, at the relabelled
-graph, which has at least two bodies as a closed neighbourhood has three) supplies a second. At a
-common non-root the rank of the plane framework is `3|V(G)| − dim L(q)`
+(`Graph.exists_mvPolynomial_isMinLiftingPicture`), and the bound on the rank of the plane framework
+(`Graph.exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPicturePoint`; `G` has at least two
+bodies, as a closed neighbourhood has three members) supplies a second. At a common non-root the
+rank of the plane framework is `3|V(G)| − dim L(q)`
 (`Graph.finrank_span_rigidityRows_ofNormals_pencilPicturePoint`), which gives
 `dim L(q) ≤ 3 + def₂(G)`; the reverse is `lem:pencil-lifting-space-deficiency`
 (`Graph.three_add_deficiency_le_finrank_liftingSpace`). -/
@@ -325,34 +218,20 @@ theorem _root_.Graph.exists_mvPolynomial_finrank_liftingSpace_eq [Infinite K] [F
     (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard) :
     ∃ P : MvPolynomial (α × Fin 2) K, P ≠ 0 ∧ ∀ q : α × Fin 2 → K, MvPolynomial.eval q P ≠ 0 →
       G.IsMinLiftingPicture q ∧ (Module.finrank K (G.liftingSpace q) : ℤ) = 3 + G.deficiency 2 := by
-  classical
-  -- Relabel the edges into a label type with room for the planar rank theorem.
-  set ι : β ↪ β ⊕ Fin (3 * Nat.card α + 1) := Function.Embedding.inl
-  set G' := G.embedEdges ι
-  have hfresh : ∀ (c : ℤ) (G'' : Graph α (β ⊕ Fin (3 * Nat.card α + 1))),
-      G''.IsMinimalKDof 2 c → ∃ e₀, e₀ ∉ E(G'') :=
-    Graph.freshEdgeSupply_of_card_lt (by decide) (by
-      rw [Nat.card_sum, Nat.card_eq_fintype_card (α := Fin _), Fintype.card_fin,
-        Graph.bodyBarDim_two]
-      omega)
-  have hV2 : 2 ≤ V(G').ncard := by
+  have hV2 : 2 ≤ V(G).ncard := by
     obtain ⟨v, hv⟩ := hV
     have := (h3 v hv).trans (Set.ncard_le_ncard (G.closedNbhd_subset_vertexSet hv) (Set.toFinite _))
-    rw [Graph.vertexSet_embedEdges]
     omega
   obtain ⟨ends, Prk, hends, hPrk₀, hPrk⟩ :=
-    Graph.exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPicturePoint (K := K) hfresh
-      hSimple.embedEdges hV2
+    Graph.exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPicturePoint (K := K) hSimple hV2
   obtain ⟨Pmain, hPmain₀, hPmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hSimple.toLoopless h3
   refine ⟨Pmain * Prk, mul_ne_zero hPmain₀ hPrk₀, fun q hq => ?_⟩
   rw [map_mul] at hq
   have hmain := hPmain q (left_ne_zero_of_mul hq)
-  have hmain' : G'.IsMinLiftingPicture q := Graph.isMinLiftingPicture_embedEdges_iff.mpr hmain
   have hrk := hPrk q (right_ne_zero_of_mul hq)
-  rw [Graph.finrank_span_rigidityRows_ofNormals_pencilPicturePoint hmain'.1 hends,
-    screwDim_one, Graph.liftingSpace_embedEdges, Graph.deficiency_embedEdges,
-    Graph.vertexSet_embedEdges] at hrk
+  rw [Graph.finrank_span_rigidityRows_ofNormals_pencilPicturePoint hmain.1 hends,
+    screwDim_one] at hrk
   have hlow := Graph.three_add_deficiency_le_finrank_liftingSpace hmain.1 hV
   refine ⟨hmain, ?_⟩
   push_cast at hrk

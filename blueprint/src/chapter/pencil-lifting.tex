@@ -239,7 +239,7 @@ coordinate, so that $\phi(b_w) = (q_w, 1)$ at every body $w$.
 
 \begin{lemma}[The lifted points of a closed neighbourhood]
   \label{lem:pencil-d-condition-linear}
-  % Pins, in order: the last sentence, for heights that are zero outside V(G) 
+  % Pins, in order: the last sentence, for heights that are zero outside V(G)
   % (fmlnote:pencil-lifting-space); at d = 3, that a nonzero vector orthogonal to the lifted
   % points of N[v] is a multiple of n^1; the map sigma_v.
   % Formalized and not pinned: the first sentence
@@ -1833,24 +1833,21 @@ Theorem~5.6, in every dimension $d \ge 2$ and over every infinite
 field (\cref{thm:theorem-55-6-rows}). At $d = 2$, where $D = 3$, it
 gives a simple graph $G$ with $|V(G)| \ge 2$ a panel-hinge framework
 in the plane of rank $3(|V(G)| - 1) - \operatorname{def}_2(G)$ whose
-normals are in general position, that is, linearly independent at
-every two distinct bodies (\cref{def:panel-general-position}). Its
-normals are vectors of $K^3$ with no further condition, and those of a
-planar framework are the vectors $(q_v, 1)$. The next lemma gives the
-same bound for the planar framework of a general picture. Its proof
-uses that the rank is at least a given value at a general point of the
-space of normals, and that the rank does not change when each normal
-is multiplied by a nonzero scalar, which changes no panel.
+extensors are nonzero. Its normals are vectors of $K^3$ with no further
+condition, and those of a planar framework are the vectors $(q_v, 1)$.
+The next lemma gives the same bound for the planar framework of a
+general picture. Its proof uses that the rank is at least a given value
+at a general point of the space of normals, and that the rank does not
+change when each normal is multiplied by a nonzero scalar, which
+changes no panel.
 
 \begin{lemma}[The planar framework at a general picture]
   \label{lem:pencil-jj-chart}
-  % Pins, in order: the lemma, for the panel-hinge framework with the normals (q_v, 1), and with
-  % one more hypothesis, that the set of edge labels has a label to spare (rem:fresh-edge-supply;
-  % the formalization note below); two steps of its proof, in every dimension and over every
-  % field: that multiplying each normal by a nonzero scalar multiplies the extensor of an edge by
-  % the scalars of its two ends, and that it does not change the motions. The last two are pins
-  % of lem:panel-hinge-dual-molecular too, and without them here the graph would lack the edge to
-  % that lemma.
+  % Pins, in order: the lemma, for the panel-hinge framework with the normals (q_v, 1); two steps
+  % of its proof, in every dimension and over every field: that multiplying each normal by a
+  % nonzero scalar multiplies the extensor of an edge by the scalars of its two ends, and that it
+  % does not change the motions. The last two are pins of lem:panel-hinge-dual-molecular too, and
+  % without them here the graph would lack the edge to that lemma.
   % Formalized and not pinned: that the rank does not change
   % (CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_smul).
   \lean{Graph.exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPicturePoint,
@@ -1875,82 +1872,45 @@ is multiplied by a nonzero scalar, which changes no panel.
 \begin{proof}
   \leanok
   \uses{thm:theorem-55-6-rows, lem:rank-polynomial-of-le-finrank,
-        def:panel-general-position, lem:general-position-support-nonzero,
         def:panel-support-extensor, lem:span-rigidityRows-eq-of-motions-eq}
   Let $N = 3(|V(G)| - 1) - \operatorname{def}_2(G)$. For normals
   $n = (n_v)$, one vector $n_v \in K^3$ at each body $v$, let $C^n$ be
   the panel-hinge framework on $G$ in the plane with normals $n$. Its
   extensor at an edge $uv$ is $C(n_u, n_v)$, and the planar framework
-  of a picture $q$ is $C^n$ with $n_v = (q_v, 1)$. Normals are in
-  general position if $n_u$ and $n_v$ are linearly independent for
-  every two distinct bodies $u$ and $v$
-  (\cref{def:panel-general-position}). As $G$ is simple, the two ends
-  of an edge are distinct, so every extensor of $C^n$ is then nonzero
-  (\cref{lem:general-position-support-nonzero}).
+  of a picture $q$ is $C^n$ with $n_v = (q_v, 1)$.
 
-  \emph{A general point of the normals.} By KT Theorem~5.6 at $d = 2$,
-  there are normals $n^0$ in general position with
+  By KT Theorem~5.6 at $d = 2$, there are normals $n^0$ such that the
+  extensors of $C^{n^0}$ are nonzero and
   $\operatorname{rank} R(G, C^{n^0}) = N$
-  (\cref{thm:theorem-55-6-rows}). The extensors of $C^{n^0}$ are
-  nonzero, so there is a polynomial $s_1$ in the coordinates of the
-  normals, with $s_1(n^0) \neq 0$, such that
-  $\operatorname{rank} R(G, C^n) \ge N$ wherever $s_1(n) \neq 0$
-  (\cref{lem:rank-polynomial-of-le-finrank}). For two distinct bodies
-  $u$ and $v$, the determinant of the first two coordinates of $n_u$
-  and of $n_v$ is a polynomial in the coordinates of the normals, and
-  $n_u$ and $n_v$ are linearly independent where it is nonzero. Let
-  $s_2$ be the product of these determinants over the pairs of distinct
-  bodies. It is a nonzero polynomial: at the normals
-  $n_v = (1, t_v, t_v^2)$, for distinct elements $t_v$ of $K$, the
-  factor of $u$ and $v$ is $t_v - t_u$. Let $s_3$ be the product of the
-  last coordinates of the normals. As $K$ is infinite, the nonzero
-  polynomial $s_1 s_2 s_3$ is nonzero at some normals $n^1$
-  (\cref{sec:pencil-theorem-prelim}). Then
-  $\operatorname{rank} R(G, C^{n^1}) \ge N$, the normals $n^1$ are in
-  general position, and the last coordinate $c_v$ of each $n^1_v$ is
-  nonzero.
+  (\cref{thm:theorem-55-6-rows}). So there is a polynomial $s$ in the
+  coordinates of the normals, with $s(n^0) \neq 0$, such that
+  $\operatorname{rank} R(G, C^n) \ge N$ wherever $s(n) \neq 0$
+  (\cref{lem:rank-polynomial-of-le-finrank}). The product of $s$ and
+  the last coordinates of all the normals is a nonzero polynomial. As
+  $K$ is infinite, it is nonzero at some normals $n^1$
+  (\cref{sec:pencil-theorem-prelim}). Then $s(n^1) \neq 0$, and the last
+  coordinate $c_v$ of $n^1_v$ is nonzero at every body $v$.
 
-  \emph{A picture.} Let $q'$ be the picture with
-  $(q'_v, 1) = c_v^{-1} n^1_v$ at each body $v$. The panel-support
-  extensor $C(x, y)$ is bilinear in $x$ and $y$
+  For a picture $q$, let $f(q)$ be the value of $s$ at the normals
+  $c_v (q_v, 1)$. It is a polynomial in the coordinates of $q$. Let $q'$
+  be the picture with $(q'_v, 1) = c_v^{-1} n^1_v$ at each body $v$.
+  Then $f(q') = s(n^1) \neq 0$, so $f$ is nonzero.
+
+  Let $q$ be a picture with $f(q) \neq 0$, and let $n$ be the normals
+  $n_v = c_v (q_v, 1)$. Then $\operatorname{rank} R(G, C^n) \ge N$. The
+  panel-support extensor $C(x, y)$ is bilinear in $x$ and $y$
   (\cref{def:panel-support-extensor}), so
   \[
-    C\bigl((q'_u, 1), (q'_v, 1)\bigr) \;=\;
-    c_u^{-1} c_v^{-1}\, C(n^1_u, n^1_v)
+    C(n_u, n_v) \;=\; c_u c_v\, C\bigl((q_u, 1), (q_v, 1)\bigr)
   \]
-  at every edge $uv$. So each extensor of the planar framework of $q'$
-  is a nonzero multiple of the extensor of $C^{n^1}$ at the same edge.
-  It is nonzero, as $n^1$ is in general position. A motion of a
-  framework is a map $S$ with $S(u) - S(v)$ a multiple of the extensor
-  at every edge $uv$, so the two frameworks have the same motions, and
-  hence the same rank (\cref{lem:span-rigidityRows-eq-of-motions-eq}).
-  So $\operatorname{rank}(q') \ge N$.
-
-  \emph{The polynomial.} As the extensors of the planar framework of
-  $q'$ are nonzero, \cref{lem:rank-polynomial-of-le-finrank} applies to
-  it too. There is a polynomial $s$ in the coordinates of the normals,
-  nonzero at the normals $(q'_v, 1)$, such that
-  $\operatorname{rank} R(G, C^n) \ge N$ wherever $s(n) \neq 0$. Let
-  $f(q)$ be the value of $s$ at the normals $(q_v, 1)$, which is a
-  polynomial in the coordinates of the picture $q$. Then
-  $f(q') \neq 0$, so $f$ is nonzero, and
-  $\operatorname{rank}(q) \ge N$ at every picture $q$ with
-  $f(q) \neq 0$.
+  at every edge $uv$. So each extensor of $C^n$ is a nonzero multiple of
+  the extensor of the planar framework of $q$ at the same edge. A motion
+  of a framework is a map $S$ with $S(u) - S(v)$ a multiple of the
+  extensor at every edge $uv$, so the two frameworks have the same
+  motions, and hence the same rank
+  (\cref{lem:span-rigidityRows-eq-of-motions-eq}). So
+  $\operatorname{rank}(q) \ge N$.
 \end{proof}
-
-\begin{fmlnote}
-  In the formalization the lemma has one more hypothesis, that the set
-  of edge labels has a label to spare, as Katoh and Tanigawa's theorem
-  is formalized for such a set (\cref{rem:fresh-edge-supply}).
-  \Cref{thm:pencil-jj-equality} has no such hypothesis. Its formal proof
-  theorem applies the lemma to $G$ with its edges relabelled into a
-  larger set of labels (\cref{def:pencil-embed-edges}). The relabelled
-  graph has the bodies and the pairs of adjacent bodies of $G$. So it
-  is simple and has the planar deficiency of $G$
-  (\cref{lem:embed-edges-simple-deficiency}), and it has the closed
-  neighbourhoods of $G$, and with them its admissible pictures, its
-  lifting spaces and its regular pictures.
-\end{fmlnote}
 
 A simple graph has an admissible picture only if each of its bodies
 has degree at least two, that is, $|N[v]| \ge 3$ at every body $v$
@@ -1982,12 +1942,9 @@ is for these graphs.
 \end{theorem}
 \begin{proof}
   \leanok
-  % lem:embed-edges-simple-deficiency: the formal proof relabels the edges (the formalization
-  % note after lem:pencil-jj-chart).
   \uses{lem:pencil-jj-chart, lem:pencil-lifted-main-picture-open,
         lem:pencil-lifting-planes-motions,
-        lem:pencil-lifting-space-deficiency,
-        lem:embed-edges-simple-deficiency}
+        lem:pencil-lifting-space-deficiency}
   The graph $G$ is loopless, and $|N[v]| \ge 3$ at every body $v$, as
   $v$ has at least two neighbours. So there is a nonzero polynomial
   $f_1$ in the coordinates of a picture such that every picture $q$
@@ -2786,9 +2743,6 @@ analysis, whose sources \cref{sec:pencil-theorem-sources} names.
   $C'$ of \cref{lem:pencil-config-point-join-rank} has the extensor of
   two fixed basis vectors at such a label. The rigidity matrix has no
   row there, so the ranks are those of the text.
-
-  One lemma has a hypothesis on the set of edge labels, which the note
-  after \cref{lem:pencil-jj-chart} explains.
 
   The numbers $|V(G)|$ and $|N[v]|$ are counts, which the formalization
   takes to be zero for an infinite set. So a statement with one of

@@ -10,32 +10,27 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Flat
 /-!
 # The geometry of lines for the open-ear steps
 
-The geometry of lines that the open-ear steps use: the pairing of lines and the tetrahedron of six
-independent joins (`sec:main-component-short`), and the insertion of two bodies at the ends of an
-ear (`lem:pencil-insertion-two`, `sec:main-component-orbit`). Everything is read in the screw space
+The geometry of lines that the open-ear steps use: the tetrahedron of six independent joins
+(`sec:main-component-short`), and the insertion of two bodies at the ends of an ear
+(`lem:pencil-insertion-two`, `sec:main-component-orbit`). Everything is read in the screw space
 `ScrewSpace K 2 = Λ²K⁴`, in the flat coordinates `(σ S, π S)` of `flatScrewEquiv`
 (`MainComponent/Flat.lean`, `lem:pencil-join-flat`; the chapter writes `τ` for `π`). The join of two
 points `p, p' ∈ K⁴` is the screw `p ∧ p'` (`pointJoin`); a point is affine when its last coordinate
 is `1`, and at infinity when it is `0`.
 
-The pairing of lines `⟨c, J⟩ = σ c ⬝ π J + σ J ⬝ π c` is written in the flat coordinates, so that
-the pairing of two joins is a determinant by a ring computation. The insertion needs no polynomial.
-A vector `v ∉ S` has `v + t w ∉ S` for one of any two distinct nonzero `t`
-(`exists_ne_zero_add_smul_notMem`), two of which an infinite field supplies. At two interior bodies
-at non-adjacent ends both bodies move, `x₁` on the plane of `a` and `x₂` on that of `b`, along one
-of four curves (`exists_insertion_two_aux`), chosen by which join of a basis of `K⁴` lies outside
-the span.
+The insertion needs no polynomial. A vector `v ∉ S` has `v + t w ∉ S` for one of any two distinct
+nonzero `t` (`exists_ne_zero_add_smul_notMem`), two of which an infinite field supplies. At two
+interior bodies at non-adjacent ends both bodies move, `x₁` on the plane of `a` and `x₂` on that of
+`b`, along one of four curves (`exists_insertion_two_aux`), chosen by which join of a basis of `K⁴`
+lies outside the span.
 
 ## Main definitions
 
-* `kleinLin J`: the pairing `c ↦ ⟨c, J⟩` against a fixed screw `J`, as a linear form
-  (`def:pencil-line-pairing`).
 * `tetA`, `tetB`: the two ends of the six edges of the tetrahedron on `Fin 4`.
 * `liftPlane h u`: the point `(u₀, u₁, h ⬝ u, u₂)` of the plane `z = h ⬝ (x, y, w)` over `u ∈ K³`.
 
 ## Main results
 
-* `klein_pointJoin_pointJoin`: `lem:pencil-line-pairing-join`, `⟨p ∧ q, r ∧ s⟩ = det[p; q; r; s]`.
 * `linearIndependent_pointJoin_tetra` and `span_pointJoin_tetra_eq_top`: `lem:pencil-tetrahedron`,
   the six joins of four independent points are independent, so they span `Λ²K⁴` (the case `d = 3` of
   KT 2011 Lemma 2.1).
@@ -58,31 +53,6 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K]
 
-/-! ## The pairing of lines (`def:pencil-line-pairing`, `lem:pencil-line-pairing-join`) -/
-
-/-- **The pairing of lines against a fixed screw** `J` (`def:pencil-line-pairing`): the linear
-form `c ↦ σ c ⬝ π J + σ J ⬝ π c` in the flat coordinates. -/
-noncomputable def kleinLin (J : ScrewSpace K 2) : ScrewSpace K 2 →ₗ[K] K where
-  toFun c := flatSigma c ⬝ᵥ flatPi J + flatSigma J ⬝ᵥ flatPi c
-  map_add' c c' := by simp only [map_add, add_dotProduct, dotProduct_add]; ring
-  map_smul' t c := by
-    simp only [map_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, RingHom.id_apply]; ring
-
-/-- The pairing, unfolded. -/
-theorem kleinLin_apply (J c : ScrewSpace K 2) :
-    kleinLin J c = flatSigma c ⬝ᵥ flatPi J + flatSigma J ⬝ᵥ flatPi c := rfl
-
-/-- **The pairing of two joins is a determinant** (`lem:pencil-line-pairing-join`):
-`⟨p ∧ q, r ∧ s⟩ = det[p; q; r; s]`. -/
-theorem klein_pointJoin_pointJoin (p q r s : Fin 4 → K) :
-    kleinLin (pointJoin r s) (pointJoin p q) = (Matrix.of ![p, q, r, s]).det := by
-  rw [kleinLin_apply, flatSigma_pointJoin, flatSigma_pointJoin, flatPi_pointJoin,
-    flatPi_pointJoin, Matrix.det_succ_row_zero]
-  simp only [Fin.sum_univ_four, Matrix.det_fin_three, planarProj_apply, dotProduct,
-    Fin.sum_univ_three, cross_apply, Matrix.of_apply, Matrix.submatrix_apply]
-  simp [Fin.succAbove, Fin.lt_def]
-  ring
-
 /-! ## The tetrahedron: six independent joins (`lem:pencil-tetrahedron`) -/
 
 /-- The first ends of the six edges of the tetrahedron on `Fin 4`. -/
@@ -92,50 +62,32 @@ def tetA : Fin 6 → Fin 4 := ![0, 0, 0, 1, 1, 2]
 def tetB : Fin 6 → Fin 4 := ![1, 2, 3, 2, 3, 3]
 
 /-- **The six joins of four independent points are independent** (`lem:pencil-tetrahedron`; the case
-`d = 3` of KT 2011 Lemma 2.1, pp. 651–652, for any four linearly independent vectors). Pair a
-vanishing combination with the edge opposite each edge: two edges pair to the nonzero `± det` when
-they are opposite and to `0` when they share a point. KT's proof, with the pairing in place of the
-join with the opposite edge. -/
+`d = 3` of KT 2011 Lemma 2.1, pp. 651–652, for any four linearly independent vectors): they are
+the exterior products of the pairs of an independent family, which are independent in `Λ²K⁴`
+(`exteriorPower.ιMulti_family_linearIndependent_field`). -/
 theorem linearIndependent_pointJoin_tetra {p : Fin 4 → Fin 4 → K} (hp : LinearIndependent K p) :
     LinearIndependent K (fun i => pointJoin (p (tetA i)) (p (tetB i))) := by
-  have nz : ∀ f : Fin 4 → Fin 4, Function.Injective f →
-      (Matrix.of ![p (f 0), p (f 1), p (f 2), p (f 3)]).det ≠ 0 := by
-    intro f hf
-    have e : Matrix.of ![p (f 0), p (f 1), p (f 2), p (f 3)] = Matrix.of (p ∘ f) := by
-      ext i j; fin_cases i <;> rfl
-    rw [e]
-    exact ((Matrix.isUnit_iff_isUnit_det _).mp
-      ((Matrix.linearIndependent_row_iff_isUnit (A := Matrix.of (p ∘ f))).mp
-        (hp.comp f hf))).ne_zero
-  have z : ∀ (a b c d : Fin 4), (a = c ∨ a = d ∨ b = c ∨ b = d) →
-      (Matrix.of ![p a, p b, p c, p d]).det = 0 := by
-    intro a b c d h
-    rcases h with rfl | rfl | rfl | rfl
-    · exact Matrix.det_zero_of_row_eq (i := 0) (j := 2) (by decide) rfl
-    · exact Matrix.det_zero_of_row_eq (i := 0) (j := 3) (by decide) rfl
-    · exact Matrix.det_zero_of_row_eq (i := 1) (j := 2) (by decide) rfl
-    · exact Matrix.det_zero_of_row_eq (i := 1) (j := 3) (by decide) rfl
-  rw [Fintype.linearIndependent_iff]
-  intro g hg
-  -- pair the vanishing combination with the edge `(c, d)` opposite the edge `i₀`
-  have key : ∀ (c d : Fin 4) (i₀ : Fin 6),
-      (∀ i, i ≠ i₀ → (tetA i = c ∨ tetA i = d ∨ tetB i = c ∨ tetB i = d)) →
-      Function.Injective ![tetA i₀, tetB i₀, c, d] → g i₀ = 0 := by
-    intro c d i₀ h0 hinj
-    have h := congrArg (kleinLin (pointJoin (p c) (p d))) hg
-    simp only [map_sum, map_smul, smul_eq_mul, map_zero, klein_pointJoin_pointJoin] at h
-    rw [Finset.sum_eq_single i₀ (fun i _ hi => by rw [z _ _ _ _ (h0 i hi), mul_zero])
-      (fun h => absurd (Finset.mem_univ _) h)] at h
-    have := nz ![tetA i₀, tetB i₀, c, d] hinj
-    exact (mul_eq_zero.mp h).resolve_right (by simpa using this)
-  intro i
-  fin_cases i
-  · exact key 2 3 0 (by decide) (by decide)
-  · exact key 1 3 1 (by decide) (by decide)
-  · exact key 1 2 2 (by decide) (by decide)
-  · exact key 0 3 3 (by decide) (by decide)
-  · exact key 0 2 4 (by decide) (by decide)
-  · exact key 0 1 5 (by decide) (by decide)
+  have hlt : ∀ i, StrictMono ![tetA i, tetB i] := by decide
+  set s : Fin 6 → Set.powersetCard (Fin 4) 2 := fun i =>
+    Set.powersetCard.ofFinEmbEquiv (OrderEmbedding.ofStrictMono _ (hlt i)) with hs
+  have hdec : ∀ i j, tetA i = tetA j → tetB i = tetB j → i = j := by decide
+  have hinj : Function.Injective s := fun i j h => by
+    have h' := Set.powersetCard.ofFinEmbEquiv.injective h
+    exact hdec i j (congrArg (fun f : Fin 2 ↪o Fin 4 => f 0) h')
+      (congrArg (fun f : Fin 2 ↪o Fin 4 => f 1) h')
+  have heq : (fun i => pointJoin (p (tetA i)) (p (tetB i)))
+      = exteriorPower.ιMulti_family K 2 p ∘ s := by
+    funext i
+    apply Subtype.ext
+    rw [Function.comp_apply, exteriorPower.ιMulti_family_apply_coe, ExteriorAlgebra.ιMulti_family,
+      hs, Equiv.symm_apply_apply]
+    change extensor ![p (tetA i), p (tetB i)] = _
+    rw [extensor]
+    congr 1
+    ext j : 1
+    fin_cases j <;> rfl
+  rw [heq]
+  exact (exteriorPower.ιMulti_family_linearIndependent_field 2 hp).comp s hinj
 
 /-- **The six joins of four independent points span `Λ²K⁴`** (`lem:pencil-tetrahedron`): six
 independent vectors in a space of dimension six. -/

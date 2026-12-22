@@ -1315,52 +1315,12 @@ has its target, has rank at least $\operatorname{tgt}(G)$ as soon as
 
 The geometry below computes ranks with the
 joins of the points as hinges (\cref{lem:pencil-config-point-join-rank}),
-in the screw space $\bigwedge^2 K^4$. For $c \in \bigwedge^2 K^4$ write
-$(\sigma(c), \tau(c)) \in K^3 \times K^3$ for its flat coordinates
-(\cref{lem:pencil-join-flat}), so that
-$\sigma(p \vee p') = p_z\,\bar p' - p'_z\,\bar p$ and
-$\tau(p \vee p') = \bar p \times \bar p'$.
-
-\begin{definition}[The pairing of lines]
-  \label{def:pencil-line-pairing}
-  \lean{CombinatorialRigidity.Molecular.kleinLin}
-  \leanok
-  \uses{lem:pencil-join-flat}
-  The \emph{pairing} of $c, c' \in \bigwedge^2 K^4$ is
-  \[
-    \langle c, c' \rangle = \sigma(c) \cdot \tau(c') + \sigma(c') \cdot \tau(c).
-  \]
-\end{definition}
-
-The pairing is bilinear and symmetric.
-
-\begin{lemma}[The pairing of two joins]
-  \label{lem:pencil-line-pairing-join}
-  \lean{CombinatorialRigidity.Molecular.klein_pointJoin_pointJoin}
-  \leanok
-  \uses{def:pencil-line-pairing, def:extensor}
-  For $p, q, r, s \in K^4$,
-  $\langle p \vee q, r \vee s \rangle = \det(p, q, r, s)$; in
-  particular two lines through a common point pair to zero.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-join-flat}
-  Expand both sides in the coordinates of the four points, with the flat
-  coordinates of \cref{lem:pencil-join-flat}.
-\end{proof}
-
-Two lines therefore pair to zero exactly when their four points are
-linearly dependent, that is, when the lines meet. The pairing is the
-classical bilinear form of line geometry. In statics, Crapo and Whiteley
-use it as the product of two wrenches, which on two forces is the same
-determinant~\cite[Examples~2.4--2.5, pp.~49--50]{crapoWhiteley1982}.
+in the screw space $\bigwedge^2 K^4$.
 
 The next lemma is the case $d = 3$ of KT
 Lemma~2.1~\cite[pp.~651--652]{katohTanigawa2011}
 (\cref{lem:extensor-independence}), for any four linearly independent
-vectors of $K^4$. Its proof is that of KT, with the pairing in place of
-the join with the opposite edge.
+vectors of $K^4$.
 
 \begin{lemma}[The joins of four independent points]
   \label{lem:pencil-tetrahedron}
@@ -1374,12 +1334,10 @@ the join with the opposite edge.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-line-pairing-join}
-  Pair a vanishing combination $\sum c_{ij}\, p_i \vee p_j = 0$ with the
-  opposite edge $p_k \vee p_l$. By \cref{lem:pencil-line-pairing-join}
-  the pairing of two edges is $\pm \det(p_0, p_1, p_2, p_3) \neq 0$ when
-  they are opposite and $0$ when they share a point, so every $c_{ij}$
-  vanishes. The space $\bigwedge^2 K^4$ has dimension six.
+  The vectors $p_0, \dots, p_3$ are a basis of $K^4$. The exterior
+  products $e_i \wedge e_j$, $i < j$, of the vectors of a basis
+  $e_0, \dots, e_3$ are a basis of $\bigwedge^2 K^4$, and
+  $p_i \vee p_j = p_i \wedge p_j$ (\cref{def:extensor}).
 \end{proof}
 
 In the steps of every dimension, whose insertion lemma (\cref{lem:pencil-d-insertion}) runs the
