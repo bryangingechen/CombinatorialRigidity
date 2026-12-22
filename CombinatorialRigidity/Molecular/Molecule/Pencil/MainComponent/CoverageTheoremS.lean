@@ -147,7 +147,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_deficiency_two_ri
 omit [Finite β] in
 /-- If the merged deficiency `defₙ(G[V₁]; a, b)` at the ends of an open ear equals `defₙ(G[V₁])`,
 then `defₙ(G[V₁]) ≤ defₙ(G)` (a step of `lem:pencil-lifted-chain-reduces` and
-`lem:pencil-rigid-good-ear`): some partition of `G[V₁]` with `a` and `b` in one part attains
+`lem:pencil-d-good-ear`): some partition of `G[V₁]` with `a` and `b` in one part attains
 `defₙ(G[V₁])`, and putting the interior bodies into that part does not change its value
 (`Graph.deficiency_induce_le_of_ear_of_merge`, `lem:deficiency-ear-merge`). -/
 theorem _root_.Graph.IsOpenEar.deficiency_induce_le {G : Graph α β} {V₁ : Set α} {k : ℕ}

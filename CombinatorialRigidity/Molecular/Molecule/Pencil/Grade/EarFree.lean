@@ -11,8 +11,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.GoodEar
 /-!
 # Extending the points of the rigid set, and the rest of it lifts only trivially
 
-`lem:pencil-d-ear-extend` and `lem:pencil-d-ear-free` of `blueprint/src/chapter/pencil-d.tex`,
-`sec:pencil-d-generic`.
+`lem:pencil-d-ear-extend` and `lem:pencil-d-ear-free` of
+`blueprint/src/chapter/pencil-nondegenerate.tex`, `sec:pencil-d-ear`.
 
 `lem:pencil-d-ear-extend` (`exists_earExtend_poly`): at the good ear `W₀`, `x` of
 `lem:pencil-d-good-ear`, with
@@ -332,7 +332,7 @@ whose points `b⁰_v(s)`, `v ∈ X`, are nonzero multiples of the `b_v(t)`.
 Proof. `E_L` is `exists_earExtend_cond_poly`'s. At `t`, put `m_h = t(h, 0)` at every body of `X`
 and, outside `X`, a normal `n_u ∈ A_u = {b_w(t) : w ∈ X, w ~ u}^⊥`. The closed hub-neighbourhood
 of `v ∈ X` in `G` is `H_L[v]`, whose `m` are independent and orthogonal to `b_v(t)`, and hubs `u`
-outside `W₀` (`x` is not a hub). Each such `u` has at most two neighbours in `X` (part (v) of
+outside `W₀` (`x` is not a hub). Each such `u` has at most two neighbours in `X` (part (iii) of
 `lem:pencil-d-good-ear`), so `dim A_u ≥ 2`; then `v` is a hub, and either `u` has no other
 neighbour in `X` and `A_u = b_v(t)^⊥`, or a second one `v₂`, not adjacent to `v` (no triangle
 with two hubs), and `m_v ∉ A_u` by (b). So `exists_linearIndepOn_of_finrank` makes the normals of
@@ -796,8 +796,8 @@ theorem exists_earFree_config [Infinite K] [Fintype α] [Finite β] {Y : Graph �
 /-- **The rest of a good ear meets the hypotheses of its configuration** (the trace of
 `exists_earFree_config` against `Graph.IsPencilGoodEar`): `Y = G[W₀ \ {x}]` is simple (the instance
 `G[X].Simple`), has at least three members in every closed neighbourhood (each body has degree at
-least two in `Y`, part (iii); `Graph.three_le_ncard_closedNbhd`), `def₂(Y[Z]) ≠ 0`
-(`Graph.induce_induce_of_subset`, part (iii)), `def₂(Y) = 1` and at least three bodies. -/
+least two in `Y`, part (ii); `Graph.three_le_ncard_closedNbhd`), `def₂(Y[Z]) ≠ 0`
+(`Graph.induce_induce_of_subset`, part (ii)), `def₂(Y) = 1` and at least three bodies. -/
 theorem _root_.Graph.IsPencilGoodEar.rest [Finite α] {G : Graph α β} (hS : G.Simple)
     {W₀ : Set α} {x a b : α} (hW : G.IsPencilGoodEar W₀ x a b) :
     (G.induce (W₀ \ {x})).Simple ∧
@@ -925,7 +925,7 @@ theorem exists_steerPoint_eq_smul {X : Set α} {H : α → Set α}
   rw [steerPoint, PencilSeed.ofGamma_toGamma]
   exact hc
 
-/-- **The configuration in `Γ_L`** (`lem:pencil-d-ear-free`, sub-lemma (3), `t₀ ∈ Γ_L`): at a
+/-- **The configuration in `Γ_L`** (a step of `lem:pencil-d-ear-free`, `t₀ ∈ Γ_L`): at a
 solution `(z, h)` of the lifting system of `Y = G[W₀ \ {x}]` as `exists_earFree_config` gives it,
 some `t₀` has every chart point `b_v(t₀)`, `v ∈ X`, at the selector `hubSelL v` of `H_L[v]` a
 nonzero multiple of the configuration point `b_v`. The `m_h` are the plane normals

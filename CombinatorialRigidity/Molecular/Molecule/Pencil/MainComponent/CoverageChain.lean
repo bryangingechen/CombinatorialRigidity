@@ -29,10 +29,8 @@ ear with the edge of its ends is closed under adjacency, so it is all of `G`, as
 
 The last section counts bodies, degrees and edges, for the core when no chain is usable
 (`thm:pencil-lifted-theorem-s`, `MainComponent/CoverageTheoremS.lean`), the count of bodies of
-degree
-two (`lem:pencil-lifted-sparse-count`) and the good ear of a rigid graph
-(`lem:pencil-rigid-good-ear`,
-`MainComponent/GoodEar.lean`).
+degree two (`lem:pencil-lifted-sparse-count`) and the good ear of a rigid graph
+(`lem:pencil-d-good-ear`, `MainComponent/GoodEar.lean`).
 
 ## Main results
 

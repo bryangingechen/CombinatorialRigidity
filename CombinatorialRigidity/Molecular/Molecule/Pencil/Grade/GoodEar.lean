@@ -10,13 +10,12 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Good
 /-!
 # A body of degree two in a minimal planar-rigid set, with the set
 
-The node `lem:pencil-d-good-ear` of `blueprint/src/chapter/pencil-d.tex`, `sec:pencil-d-generic`:
-the good ear of `lem:pencil-rigid-good-ear`, returning the minimal planar-rigid set `W₀` and with
-the extra clauses (iii) to (v) that the ear's lift needs (`Graph.IsPencilGoodEar`). The proof
-starts from `Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle`, which
-returns `W₀`.
+The node `lem:pencil-d-good-ear` of `blueprint/src/chapter/pencil-nondegenerate.tex`,
+`sec:pencil-d-ear`, with its parts (i) to (iv) and the properties of the minimal planar-rigid set
+`W₀` that its proof uses (`Graph.IsPencilGoodEar`). The proof starts from
+`Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle`, which returns `W₀`.
 
-* (iii): the ends keep two neighbours in `X = W₀ \ {x}` by the triangle step
+* (ii): the ends keep two neighbours in `X = W₀ \ {x}` by the triangle step
   (`Graph.exists_eq_triple_of_minimal`, with `a` not adjacent to `b`); `s(X) = 1`
   (`Graph.partitionDef_two_induce_insert_id`); `def₂(G[X]) = 1`
   (`Graph.deficiency_two_induce_le_one_of_tight`); `G[X]` is connected, as a cut with no edge
@@ -26,11 +25,12 @@ returns `W₀`.
   `def_d(G - x) ≤ def_d(G)` (`Graph.deficiencyMerged_eq_deficiency_of_mem`,
   `Graph.IsOpenEar.deficiency_induce_le`), and a partition of `V(G)` has value at most that of
   its restriction (`Graph.partitionDef_induce_insert`).
-* (v): from (i), the degrees, and the hub condition `hF1`.
+* (iii): from the two neighbours in `W₀` of each of its bodies, the degrees, and the hub condition
+  `hF1`.
 
 ## Main results
 
-* `Graph.IsPencilGoodEar`: `W₀`, `x`, `a`, `b` with the clauses (i) to (v) of the node.
+* `Graph.IsPencilGoodEar`: `W₀`, `x`, `a`, `b` with the parts (i) to (iv) of the node.
 * `Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle`: `lem:pencil-d-good-ear`.
 -/
 
@@ -43,18 +43,18 @@ namespace CombinatorialRigidity.Molecular
 variable {α β : Type*}
 
 /-- **A body of degree two in a minimal planar-rigid set** (`lem:pencil-d-good-ear`, parts (i) to
-(v), second outcome): `W₀`, `x ∈ W₀` and the neighbours `a`, `b` of `x`. The singleton value `s`
+(iv), second outcome): `W₀`, `x ∈ W₀` and the neighbours `a`, `b` of `x`. The singleton value `s`
 of the node, at `D = 3`, is `partitionDef 2 id` (`bodyBarDim 2 = 3`); `deficiency n` is `def_d` at
 `d = n`, with `D = Graph.bodyBarDim n`. -/
 structure _root_.Graph.IsPencilGoodEar (G : Graph α β) (W₀ : Set α) (x a b : α) : Prop where
   subset : W₀ ⊆ V(G)
-  /-- (i): `s(W₀) ≤ 0`. -/
+  /-- `s(W₀) ≤ 0`, in the proof of the node. -/
   partitionDef_le : (G.induce W₀).partitionDef 2 id ≤ 0
-  /-- (i): `s(Z) ≥ 1` for `Z ⊊ W₀` with `|Z| ≥ 2`. -/
+  /-- `s(Z) ≥ 1` for `Z ⊊ W₀` with `|Z| ≥ 2`, in the proof of the node. -/
   one_le_partitionDef : ∀ Z ⊆ W₀, Z ≠ W₀ → 2 ≤ Z.ncard → 1 ≤ (G.induce Z).partitionDef 2 id
-  /-- (i): every body of `W₀` has two neighbours in `W₀`. -/
+  /-- (A) of the proof of the node: every body of `W₀` has two neighbours in `W₀`. -/
   two_le_nbrs : ∀ v ∈ W₀, 2 ≤ {w | w ∈ W₀ ∧ G.Adj v w}.ncard
-  /-- (ii) -/
+  /-- (i) -/
   mem : x ∈ W₀
   degree_eq : G.degree x = 2
   adj_a : G.Adj x a
@@ -65,7 +65,7 @@ structure _root_.Graph.IsPencilGoodEar (G : Graph α β) (W₀ : Set α) (x a b 
   hub_a : G.PencilHub a
   hub_b : G.PencilHub b
   not_adj : ¬ G.Adj a b
-  /-- (iii) -/
+  /-- (ii) -/
   three_le : 3 ≤ (W₀ \ {x}).ncard
   connected : (G.induce (W₀ \ {x})).Connected
   two_le_degree : ∀ v ∈ W₀ \ {x}, 2 ≤ (G.induce (W₀ \ {x})).degree v
@@ -74,7 +74,7 @@ structure _root_.Graph.IsPencilGoodEar (G : Graph α β) (W₀ : Set α) (x a b 
   deficiency_ne : ∀ Z ⊆ W₀ \ {x}, 2 ≤ Z.ncard → (G.induce Z).deficiency 2 ≠ 0
   /-- (iv): `def_d(G - x) = def_d(G)` for every `d ≥ 3`. -/
   deficiency_delete : ∀ n, 3 ≤ n → (G.induce (V(G) \ {x})).deficiency n = G.deficiency n
-  /-- (v) -/
+  /-- (iii) -/
   outside : ∀ u ∈ V(G) \ W₀, {w | w ∈ W₀ ∧ G.Adj u w}.ncard ≤ 2 ∧
     ∀ w ∈ W₀, G.Adj u w → G.PencilHub w
   hub_of_outside : ∀ w ∈ W₀, (∃ u ∈ V(G) \ W₀, G.Adj w u) → G.PencilHub w
@@ -100,8 +100,8 @@ theorem _root_.Graph.ncard_setOf_isLink_le_ncard_adj [Finite α] {G : Graph α �
     rw [heq] at h
     exact h.unique_edge h₂.choose_spec.2
 
-/-- **A graph of deficiency below `D` is preconnected** (a step of `lem:pencil-d-good-ear` (iii)):
-if `H` is not preconnected, the component `V'` of a body is a proper part with no edge across, so
+/-- **A graph of deficiency below `D` is preconnected** (a step of `lem:pencil-d-good-ear` (ii)): if
+`H` is not preconnected, the component `V'` of a body is a proper part with no edge across, so
 `def₂(H) = def₂(H[V']) + def₂(H[V(H) \ V']) + 3 ≥ 3`
 (`Graph.deficiency_eq_of_cutEdges_ncard_le_one`, `Graph.deficiency_nonneg`). -/
 theorem _root_.Graph.preconnected_of_deficiency_two_lt [Finite α] [Finite β] {H : Graph α β}
@@ -130,7 +130,7 @@ theorem _root_.Graph.preconnected_of_deficiency_two_lt [Finite α] [Finite β] {
   push_cast at hdec
   linarith
 
-/-- **A tight set has planar deficiency at most one** (a step of `lem:pencil-d-good-ear` (iii)):
+/-- **A tight set has planar deficiency at most one** (a step of `lem:pencil-d-good-ear` (ii)):
 let `s(Z) ≥ 1` for every `Z ⊆ X` with `|Z| ≥ 2` and `s(X) ≤ 1`. A labeling injective on `X` has the
 value `s(X)`, a constant one the value `0`, and otherwise a part `Z` with `2 ≤ |Z| < |X|` has value
 at most `s(X) - s(Z) ≤ 0` (`Graph.partitionDef_add_partitionDef_induce_id_le`,
@@ -184,10 +184,10 @@ containing two pencil hubs, and a planar-rigid set. Then `G` has a pendant trian
 and `x`, `a`, `b` with `Graph.IsPencilGoodEar`.
 
 The set is that of `Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle`,
-and (i) and (ii) are its output. (iii) is the triangle step at `x` and an end that had one neighbour
+and (i) is its output. (ii) is the triangle step at `x` and an end that had one neighbour
 in `W₀ \ {x}`, then the singleton values; (iv) `X = W₀ \ {x}` is rigid at every `d ≥ 3`, so
 `def_d(G - x; a, b) = def_d(G - x) ≤ def_d(G)`, and a partition of `V(G)` has value at most that
-of its restriction to `V(G) \ {x}`; (v) the degrees, and `hF1`. -/
+of its restriction to `V(G) \ {x}`; (iii) the degrees, and `hF1`. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle [Finite α]
     [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected)

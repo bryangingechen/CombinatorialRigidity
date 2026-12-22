@@ -11,8 +11,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Motive
 /-!
 # The cross product of `K⁴` and the pencil chart
 
-The parametrization of pencil realizations in the proof of `lem:pencil-generic-steer`
-(`sec:main-component-statements`), and the cross product it is built from.
+The parametrization of the nondegenerate realizations (`def:pencil-d-steer`,
+`sec:main-component-statements`), and the cross product it is built from.
 
 For `x, y, z ∈ K⁴`, `cross₃ x y z` is the vector with `cross₃ x y z ⬝ᵥ w = det[x, y, z, w]` for
 every `w`: the product `y₁ × y₂ × y₃` of that proof, and the plane normal of

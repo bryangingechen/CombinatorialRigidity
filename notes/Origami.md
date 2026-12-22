@@ -95,9 +95,9 @@ picture with a *scene* over it, for the incidence structure whose faces
 are the blocks (Whiteley, Discrete Appl. Math. **9** (1984), 269–295,
 Definitions 2.1–2.4). The pencil proof's carrier is the case where the
 faces are the closed neighbourhoods of a graph, and its genericity
-lemmas (main pictures, one witness suffices, the polynomial section;
-`main-component.tex`, `sec:main-component-carrier`) are proved only
-there. If the recon confirms this reading of `X`, state them for any
+lemmas (regular pictures, one witness suffices, the polynomial section;
+`pencil-lifting.tex`, `lem:pencil-lifted-main-picture-open`,
+`lem:pencil-d-lifted-one-witness`) are proved only there. If the recon confirms this reading of `X`, state them for any
 family of faces as an additive layer beside `Graph.liftingSpace`, not a
 refactor of it. Whiteley's picture matroid (`notes/IdeaBacklog.md`,
 Tier B) then gives the dimension of the scene space.

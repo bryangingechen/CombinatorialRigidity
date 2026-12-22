@@ -75,8 +75,8 @@ variable {α β : Type*}
 /-! ## Nondegenerate realizations and the conditioned pair
 
 The definitions of `def:pencil-closed-nbhd` and `def:pencil-nondegenerate`, the statement of
-`thm:pencil-realization-theorem`, and the bound on closed neighbourhoods behind the standing
-hypotheses of `sec:main-component` (`def:pencil-lifted-hypotheses`). -/
+`thm:pencil-realization-theorem`, and the bound on closed neighbourhoods behind the hypotheses on
+the graphs of the induction (`def:pencil-lifted-hypotheses`). -/
 
 /-- **A pencil hub** (the degree condition of `N_{≥3}[v]` in `def:pencil-closed-nbhd`): a body of
 `G` of degree at least three. The pencil condition constrains the hinges at a body only at a hub:
@@ -102,7 +102,7 @@ def _root_.Graph.closedNbhd (G : Graph α β) (v : α) : Set α :=
   {w | w = v ∨ ∃ e, G.IsLink e v w}
 
 /-- **The closed neighbourhood of a body of `G` lies in `V(G)`** (a step of
-`thm:pencil-jj-equality` and of many lemmas of `sec:main-component`). -/
+`thm:pencil-jj-equality` and of many lemmas of `sec:pencil-claim-c`). -/
 theorem _root_.Graph.closedNbhd_subset_vertexSet {G : Graph α β} {v : α} (hv : v ∈ V(G)) :
     G.closedNbhd v ⊆ V(G) := by
   rintro w (rfl | ⟨e, he⟩)

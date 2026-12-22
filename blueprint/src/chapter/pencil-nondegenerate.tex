@@ -1,0 +1,1910 @@
+\section{Nondegenerate realizations at the deficiency rank}
+\label{sec:pencil-claim-c}
+
+This chapter proves the third claim of the pencil realization theorem in
+every dimension $d \ge 3$: over an infinite field, a simple graph that
+has a pencil realization that is nondegenerate in dimension $d$ has one
+at the deficiency rank (\cref{thm:pencil-d-generic}). The proof is told
+in \cref{sec:pencil-theorem-nondegenerate} for $d = 3$, and
+\cref{sec:pencil-theorem-every-dimension} describes what is added from
+$d = 4$ on.
+
+The induction on lifted pictures does not prove the claim. At $K_{2,3}$
+no lifted picture over a general picture is nondegenerate
+(\cref{lem:pencil-lifted-two-hubs-obstruction}). So the claim has an
+induction of its own, on the number of bodies. It is about nondegenerate
+realizations in dimension three, which have a polynomial
+parametrization. To reach dimension $d$ we add $d - 3$ coordinates to the
+points of such a realization, by functions on the bodies that we call its
+lifts. We show that the lifts of a general nondegenerate realization
+include some that have the deficiency rank in dimension $d$.
+
+The first subsection has the parametrization, and the second defines the
+lifts and shows that one choice of lifts at the deficiency rank is
+enough. The next three have the steps of the induction. In the third, $G$
+has at most two bodies or is a triangle, or it is put together from
+smaller graphs: from two that are disjoint or share one edge, or from one
+by adding a body of degree one or a triangle at one body. In the fourth,
+$G$ has no planar-rigid set, and a lifted picture is nondegenerate. In
+the fifth, a body of degree two is put back into a planar-rigid set. The
+sixth subsection proves the theorem, and with it
+the three claims in every dimension (\cref{cor:pencil-d-claims}). The
+last has the comparison at $d = 3$, the example $K_{2,3}$ and remarks.
+
+Throughout, $K$ is a field, $d \ge 3$ and $D = \binom{d+1}{2}$, and
+multigraphs are finite. We write
+\[
+  t_d(G) \;=\; D(|V(G)| - 1) - \operatorname{def}_d(G)
+\]
+for the deficiency rank of $G$ in dimension $d$. The closed neighbourhood
+$N[v]$ of a body $v$, and the set $N_{\ge 3}[v]$ of the bodies of degree
+at least three in it, are those of \cref{def:pencil-closed-nbhd}. A
+property holds at a general point of $K^N$ if it holds off the zero set
+of some nonzero polynomial (\cref{sec:pencil-theorem-prelim}).
+
+\subsection{Nondegenerate realizations in dimension three}
+\label{sec:main-component-statements}
+
+A nondegenerate realization (\cref{def:pencil-nondegenerate}) is
+determined by its points and its panels, and we write it as a pair
+$(p, \pi)$. Here $p_v \in K^4$ is a nonzero vector and $\pi_v$ a
+three-dimensional subspace of $K^4$ at every body $v$. The hinge of an
+edge $uv$ is the line through $p_u$ and $p_v$, by condition~(i), and
+adjacent bodies are mutually incident (\cref{lem:pencil-mutually-incident}),
+so that
+\begin{equation}
+  \label{eq:pencil-incidences}
+  p_w \in \pi_v \qquad \text{for every body } v \text{ and every }
+  w \in N[v].
+\end{equation}
+Conversely, let $(p, \pi)$ be such vectors and subspaces with
+\cref{eq:pencil-incidences}, and let conditions (i) to (iii) hold for the
+points $p_v$ and for normal vectors $n_v$ of the panels, that is, vectors
+with $\pi_v = n_v^{\perp}$. Then the line through $p_u$ and $p_v$ lies in
+$\pi_u$ and in $\pi_v$ at every edge $uv$, and $(p, \pi)$ is a
+nondegenerate realization. The three conditions and the rank do not
+change when the vectors $p_v$ and $n_v$ are multiplied by nonzero
+scalars.
+
+\begin{fmlnote}
+  \label{fmlnote:pencil-points-as-normals}
+  In the formalization most of this chapter is stated for the
+  realizations that are nondegenerate in dimension three in the sense of
+  \cref{def:pencil-d-nondegenerate}, with normals $p_v$ and subspaces
+  $\pi_v$. They are the polars of the realizations $(p, \pi)$, and the
+  conditions on $p$ and $\pi$ are the same
+  (\cref{lem:pencil-d-nondegenerate-three}). \Cref{lem:pencil-generic-steer}
+  and \cref{lem:pencil-lifted-conjunct-three} are stated for
+  \cref{def:pencil-nondegenerate}.
+\end{fmlnote}
+
+If $G$ has a nondegenerate realization, then at every body $v$ we have
+$|N_{\ge 3}[v]| \le 3$ (\cref{lem:pencil-feasible-hub-conditions}). By
+condition (ii), $p_v$ is then the point where three planes meet, the
+panels of the bodies of $N_{\ge 3}[v]$ and some further planes. By
+condition (iii), the panel of a body of degree at most two is the plane
+through three points, those of $N[v]$ and some further points. So the
+realization can be computed from the panels of the bodies of degree at
+least three and from the further planes and points. For $y_1, y_2, y_3
+\in K^4$ let $y_1 \times y_2 \times y_3$ be the vector with
+\[
+  (y_1 \times y_2 \times y_3) \cdot x \;=\; \det[y_1, y_2, y_3, x]
+  \qquad \text{for every } x \in K^4 .
+\]
+Its coordinates are polynomials in those of $y_1$, $y_2$ and $y_3$. It is
+orthogonal to these three vectors, and it is nonzero exactly when they
+are linearly independent.
+
+\begin{definition}[The parametrization]
+  \label{def:pencil-d-steer}
+  % Pins, in order: the points p(mu); the normals n(mu); U(G). A parameter is a
+  % function on (body, slot 0..6, coordinate), slot 0 for m_v, 1..3 and 4..6 for the
+  % auxiliary vectors (PencilSeed.ofGamma, not pinned). The places are the selectors
+  % hubSel and nbrSel.
+  \lean{CombinatorialRigidity.Molecular.steerPoint,
+        CombinatorialRigidity.Molecular.steerNormal,
+        CombinatorialRigidity.Molecular.steerSet}
+  \leanok
+  \uses{def:pencil-nondegenerate, def:pencil-d-nondegenerate,
+        def:pencil-closed-nbhd}
+  Let $G$ be a multigraph with $|N_{\ge 3}[v]| \le 3$ at every body $v$.
+  A point $\mu$ of the vector space $\Gamma(G)$ consists of a vector
+  $m_v \in K^4$ and six auxiliary vectors of $K^4$ at every body $v$. At
+  $\mu \in \Gamma(G)$:
+  \begin{itemize}
+    \item a body $v$ of degree at least three has the normal
+      $n_v = m_v$;
+    \item every body $v$ has the point $p_v = y_1 \times y_2 \times y_3$,
+      where $y_1$, $y_2$ and $y_3$ are the normals $n_w$ with
+      $w \in N_{\ge 3}[v]$, completed to three vectors by auxiliary
+      vectors of $v$;
+    \item a body $v$ of degree at most two has the normal
+      $n_v = y_1 \times y_2 \times y_3$, where $y_1$, $y_2$ and $y_3$ are
+      the points $p_w$ with $w \in N[v]$, completed to three vectors by
+      auxiliary vectors of $v$.
+  \end{itemize}
+  In both products every member of the neighbourhood has a fixed place
+  among the three factors. The first three auxiliary vectors of $v$ are
+  for the three places in $p_v$, the last three for those in $n_v$, and
+  an auxiliary vector is used where no member has its place. We write
+  $p(\mu)$ and $n(\mu)$ for the families of these vectors, and
+  $\pi(\mu)$ for the family of the subspaces $n_v^{\perp}$. Let $U(G)$ be
+  the set of the $\mu \in \Gamma(G)$ at which every $p_v$ and every $n_v$
+  is nonzero and $(p(\mu), \pi(\mu))$ is a nondegenerate realization of
+  $G$.
+\end{definition}
+
+A body $v$ of degree at most two has $|N[v]| \le 3$, so there are at most
+three factors in each product. All coordinates of $p(\mu)$ and $n(\mu)$
+are polynomials in $\mu$.
+
+\begin{lemma}[The parametrization reaches every nondegenerate realization]
+  \label{lem:pencil-d-steer}
+  % Pins, in order: parts (1), (2) and (3).
+  \lean{CombinatorialRigidity.Molecular.steerPoint_dotProduct_steerNormal,
+        CombinatorialRigidity.Molecular.isZariskiOpen_steerSet,
+        CombinatorialRigidity.Molecular.exists_mem_steerSet_of_isNondeg}
+  \leanok
+  \uses{def:pencil-d-steer}
+  Let $G$ be a multigraph with $|N_{\ge 3}[v]| \le 3$ at every body $v$.
+  \begin{enumerate}
+    \item At every $\mu \in \Gamma(G)$, $p_w \cdot n_v = 0$ for every body
+      $v$ and every $w \in N[v]$.
+    \item For every $\mu_0 \in U(G)$ there is a polynomial $f$ on
+      $\Gamma(G)$ with $f(\mu_0) \neq 0$ such that every
+      $\mu \in \Gamma(G)$ with $f(\mu) \neq 0$ lies in $U(G)$.
+    \item For every nondegenerate realization $(p, \pi)$ of $G$ there is
+      $\mu \in U(G)$ such that $\pi(\mu) = \pi$ and, at every body $v$,
+      the point of $v$ at $\mu$ is a nonzero multiple of $p_v$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-mutually-incident, lem:pencil-d-nondegenerate-three,
+        lem:pencil-d-point-configuration}
+  (1) If $v$ has degree at least three, then $v \in N_{\ge 3}[w]$, as
+  $w \in N[v]$. So $n_v$ is one of the factors of $p_w$. Otherwise $p_w$
+  is one of the factors of $n_v$.
+
+  (2) Where every $p_v$ and every $n_v$ is nonzero, part~(1) gives
+  \cref{eq:pencil-incidences}. So $\mu$ lies in $U(G)$ exactly when these
+  vectors are nonzero and conditions (i) to (iii) hold. Each of these
+  finitely many requirements says that certain vectors are linearly
+  independent, that is, that some maximal minor of their coordinates, a
+  polynomial in $\mu$, is nonzero. Let $f$ be the product, over the
+  requirements, of one such minor that is nonzero at $\mu_0$.
+
+  (3) Let $n'_v$ be a normal vector of $\pi_v$, and put $m_v = n'_v$ at
+  every body $v$ of degree at least three. At any body $v$ the vectors
+  $n'_w$ with $w \in N_{\ge 3}[v]$ are linearly independent, by (ii), and
+  orthogonal to $p_v$, by \cref{eq:pencil-incidences}. Choose auxiliary
+  vectors of $v$ that complete them to a basis of $p_v^{\perp}$. The
+  product of this basis is nonzero and orthogonal to $p_v^{\perp}$, so it
+  is a nonzero multiple of $p_v$. Now let $v$ have degree at most two. The
+  points $p_w$ with $w \in N[v]$ are linearly independent, by (iii), and
+  they lie in $\pi_v$. So do the points of these bodies at $\mu$, which
+  are nonzero multiples of them. Choose auxiliary vectors of $v$ that
+  complete them to a basis of $\pi_v$. Then the normal of $v$ at $\mu$ is
+  a nonzero multiple of $n'_v$. As the conditions do not change under
+  these multiples, $\mu \in U(G)$.
+\end{proof}
+
+\begin{definition}[A general nondegenerate realization]
+  \label{def:pencil-d-general-nondegenerate}
+  \lean{CombinatorialRigidity.Molecular.HoldsGenerally}
+  \leanok
+  \uses{def:pencil-d-steer}
+  Let $G$ be a multigraph that has a nondegenerate realization. A property
+  holds at a \emph{general nondegenerate realization} of $G$ if there is a
+  polynomial $f$ on $\Gamma(G)$, nonzero at some point of $U(G)$, such
+  that $(p(\mu), \pi(\mu))$ has the property for every $\mu \in U(G)$ with
+  $f(\mu) \neq 0$.
+\end{definition}
+
+We use this notion in two ways. A condition on finitely many vectors is
+called \emph{open} if there are finitely many polynomials in their
+coordinates such that it holds exactly where at least one of them is
+nonzero. For example, it is an open condition that some of the vectors
+are linearly independent, or that a matrix whose entries are polynomials
+in them has at least a given rank.
+\begin{itemize}
+  \item Let $K$ be infinite. If two properties each hold at a general
+    nondegenerate realization of $G$, then they hold together at a
+    general one. Indeed, let $f_1$ and $f_2$ be their polynomials, and let
+    $f_0$ be a polynomial as in \cref{lem:pencil-d-steer}(2) at a point of
+    $U(G)$. The product $f_0 f_1 f_2$ is a nonzero polynomial, so it is
+    nonzero at some $\mu \in \Gamma(G)$. This $\mu$ lies in $U(G)$, and
+    $f_1 f_2$ is nonzero there.
+  \item An open condition on the vectors $p_v$ and $n_v$ that does not
+    change when these vectors are multiplied by nonzero scalars holds at
+    a general nondegenerate realization of $G$ if it holds at one.
+    Indeed, it then holds at $(p(\mu_0), \pi(\mu_0))$ for some
+    $\mu_0 \in U(G)$ (\cref{lem:pencil-d-steer}(3)). One of its
+    polynomials is nonzero there, and in terms of $\mu$ it is a polynomial
+    on $\Gamma(G)$.
+\end{itemize}
+
+The steps of the induction use nondegenerate realizations of graphs with
+fewer bodies than $G$. Restricted to a subgraph $H$, a nondegenerate
+realization of $G$ satisfies all the conditions for $H$ except possibly
+condition~(iii) at a body that has degree at least three in $G$ and at
+most two in $H$. The next lemma shows that these conditions can be
+satisfied too if such a body loses no neighbour of degree at least three.
+
+\begin{lemma}[Nondegenerate realizations of a subgraph]
+  \label{lem:pencil-generic-steer}
+  \lean{CombinatorialRigidity.Molecular.exists_isNondegPencilRealization_restrict_of_demoted}
+  \leanok
+  \uses{def:pencil-nondegenerate}
+  Let $K$ be infinite, let $G$ be a simple graph that has a nondegenerate
+  realization, and let $H$ be a subgraph of $G$. Suppose that, at every
+  body $v$ of $H$ that has degree at least three in $G$ and at most two in
+  $H$, each neighbour of $v$ in $G$ that is not a neighbour of $v$ in $H$
+  has degree at most two in $G$. Then $G$ has a nondegenerate realization
+  whose restriction to $H$ is a nondegenerate realization of $H$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-steer, lem:pencil-feasible-hub-conditions}
+  Let $(p, \pi)$ be a nondegenerate realization of $G$. Closed
+  neighbourhoods in $H$ lie in those in $G$, and a body of degree at least
+  three in $H$ has degree at least three in $G$. So the restriction of
+  $(p, \pi)$ to $H$ satisfies \cref{eq:pencil-incidences} and conditions
+  (i) and (ii) for $H$, and (iii) at the bodies of degree at most two in
+  $G$. Let $v$ be one of the other bodies in (iii), of degree at least
+  three in $G$ and at most two in $H$. If $v$ has at most one neighbour in
+  $H$, then (iii) at $v$ follows from (i), or from $p_v \neq 0$. If $v$ has
+  two neighbours $u$ and $w$ in $H$, it says that $p_v$, $p_u$ and $p_w$
+  are linearly independent.
+
+  We show that, for each such $v$, the vectors $p_v$, $p_u$ and $p_w$ are
+  linearly independent at some $\mu \in \Gamma(G)$, not necessarily in
+  $U(G)$. Then some minor of their coordinates is a nonzero polynomial on
+  $\Gamma(G)$. The product of these minors and of a polynomial as in
+  \cref{lem:pencil-d-steer}(2) is then nonzero at some
+  $\mu \in \Gamma(G)$, as $K$ is infinite, and $(p(\mu), \pi(\mu))$ is the
+  realization we need.
+
+  Let $e_1, \dots, e_4$ be the standard basis of $K^4$. Let
+  $m_v = e_1$, $m_u = e_2$ and $m_w = e_3$, let $m_y = e_4$ at every other
+  body $y$, and choose the auxiliary vectors among $e_1, \dots, e_4$ as
+  follows. By hypothesis $N_{\ge 3}[v] \subseteq \{v, u, w\}$. So we can
+  complete the normals in the product $p_v$ to $e_1$, $e_2$ and $e_3$ in
+  some order, and $p_v = \pm e_4$. The body $v$ has degree at least three,
+  and no triangle of $G$ contains two such bodies
+  (\cref{lem:pencil-feasible-hub-conditions}). So
+  $w \notin N_{\ge 3}[u]$. Besides $u$ and $v$, the set $N_{\ge 3}[u]$
+  contains at most one body: if $u$ has degree at least three, because
+  $|N_{\ge 3}[u]| \le 3$, and otherwise because $u$ has at most one
+  neighbour other than $v$. So the normals in the product $p_u$ are
+  distinct vectors among $e_1$, $e_2$ and $e_4$, and we can complete them
+  to $p_u = \pm e_3$. In the same way $p_w = \pm e_2$.
+\end{proof}
+
+\subsection{Lifts}
+\label{sec:pencil-d-lift}
+
+A nondegenerate realization $(p, \pi)$ has its points in $K^4$, and its
+incidences are \cref{eq:pencil-incidences}. We add coordinates to the
+points and keep the incidences. A new coordinate is a function $\zeta$ on
+the bodies, and the panel of $v$, a three-dimensional subspace of $K^4$,
+becomes a three-dimensional subspace of $K^5$ if $\zeta$ agrees on $N[v]$
+with a linear form on $\pi_v$.
+
+\begin{definition}[Lifts of a realization]
+  \label{def:pencil-d-lift}
+  % Pins, in order: the space of lifts; a trivial lift; the space of the maps of the lifts.
+  \lean{CombinatorialRigidity.Molecular.baseLiftSpace,
+        CombinatorialRigidity.Molecular.IsTrivialLift,
+        CombinatorialRigidity.Molecular.liftMaps}
+  \leanok
+  \uses{def:pencil-closed-nbhd}
+  Let $G$ be a multigraph, and at every body $v$ let $p_v \in K^4$ and let
+  $\pi_v$ be a three-dimensional subspace of $K^4$, with
+  \cref{eq:pencil-incidences}. A \emph{lift} of $(p, \pi)$ is a pair
+  $(\zeta, \varphi)$ of a map $\zeta \colon V(G) \to K$, the \emph{map}
+  of the lift, and a linear form $\varphi_v$ on $\pi_v$ at every body $v$,
+  such that
+  \[
+    \zeta_w = \varphi_v(p_w) \qquad \text{for every body } v \text{ and
+    every } w \in N[v].
+  \]
+  The lifts of $(p, \pi)$ form a vector space, which we write
+  $\mathcal{L}(p, \pi)$. A lift is \emph{trivial} if there is a linear
+  form $\psi$ on $K^4$ with $\zeta_v = \psi(p_v)$ and
+  $\varphi_v = \psi|_{\pi_v}$ at every body $v$.
+\end{definition}
+
+\begin{definition}[The realization of a family of lifts]
+  \label{def:pencil-d-lifted-realization}
+  % Pins, in order: the normals b_v; the subspaces Pi_v.
+  \lean{CombinatorialRigidity.Molecular.liftNormal,
+        CombinatorialRigidity.Molecular.liftSubspace}
+  \leanok
+  \uses{def:pencil-d-lift, def:panel-hinge-framework, def:rigidity-matrix}
+  Let $d \ge 3$, let $(p, \pi)$ be as in \cref{def:pencil-d-lift}, and let
+  $\lambda = (\lambda^1, \dots, \lambda^{d-3})$ be a family of $d - 3$
+  lifts $\lambda^i = (\zeta^i, \varphi^i)$ of $(p, \pi)$, a point of
+  $\mathcal{L}(p, \pi)^{d-3}$. At every body $v$ let
+  \begin{gather*}
+    b_v \;=\; (p_{v,1},\ p_{v,2},\ p_{v,3},\ \zeta^1_v, \dots,
+    \zeta^{d-3}_v,\ p_{v,4}) \;\in\; K^{d+1}, \\
+    \Pi_v \;=\; \{(y_1,\ y_2,\ y_3,\ \varphi^1_v(y), \dots,
+    \varphi^{d-3}_v(y),\ y_4) : y \in \pi_v\} .
+  \end{gather*}
+  The \emph{rank} of $\lambda$, written $\operatorname{rank}(\lambda)$, is
+  $\operatorname{rank} R(G, C)$ for the panel-hinge framework $C$ on $G$
+  with normals $b$ (\cref{def:panel-hinge-framework},
+  \cref{def:rigidity-matrix}).
+\end{definition}
+
+The new coordinates stand before the last one, as the heights do in a
+lifted point (\cref{def:pencil-d-configuration}). If $d = 3$, there are no
+new coordinates, $\mathcal{L}(p, \pi)^{0}$ is one point, and its rank is
+that of $(p, \pi)$, which is the polar of the panel-hinge framework with
+normals $p$ (\cref{lem:pencil-d-nondegenerate-three}).
+
+\begin{lemma}[A family of lifts gives a nondegenerate realization]
+  \label{lem:pencil-d-lift-realization}
+  % Pins, in order: the statement; the step on the conditions, for any linear map that is
+  % injective on the subspaces.
+  \lean{CombinatorialRigidity.Molecular.IsNondegPencilPlaneRealization.lift,
+        CombinatorialRigidity.Molecular.PencilNondegConditions.of_map}
+  \leanok
+  \uses{def:pencil-d-lifted-realization, def:pencil-d-nondegenerate,
+        def:pencil-nondegenerate}
+  Let $d \ge 3$, let $(p, \pi)$ be a nondegenerate realization of a
+  multigraph $G$, and let $\lambda \in \mathcal{L}(p, \pi)^{d-3}$, with
+  $b$ and $\Pi$ as in \cref{def:pencil-d-lifted-realization}. Then
+  $(b, \Pi)$ is a pencil realization of $G$ that is nondegenerate in
+  dimension $d$ (\cref{def:pencil-d-nondegenerate}), and its rank is
+  $\operatorname{rank}(\lambda)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-point-configuration, lem:pencil-d-nondegenerate-three,
+        lem:pencil-d-mutual-incidence}
+  Let $g \colon K^{d+1} \to K^4$ be the linear map that deletes the new
+  coordinates. It takes $b_v$ to $p_v$, and maps $\Pi_v$ bijectively to
+  $\pi_v$. So $b_v \neq 0$ and $\dim \Pi_v = 3$. For every $w \in N[v]$ we
+  have $p_w \in \pi_v$ (\cref{lem:pencil-d-mutual-incidence} at $d = 3$)
+  and $\zeta^i_w = \varphi^i_v(p_w)$, so $b_w \in \Pi_v$.
+
+  Vectors whose images under $g$ are linearly independent are linearly
+  independent. So conditions (i) and (iii) of
+  \cref{def:pencil-d-nondegenerate} follow from those for $(p, \pi)$. For
+  (ii), let $T \subseteq N_{\ge 3}[v]$ with $|T| \ge 2$. The map $g$ is
+  injective on $\bigcap_{w \in T} \Pi_w$, and takes it into
+  $\bigcap_{w \in T} \pi_w$. This intersection has dimension $4 - |T|$, as
+  the normals of its subspaces are linearly independent.
+
+  By (i) and as $b_w \in \Pi_v$ for every $w \in N[v]$, $(b, \Pi)$ is a
+  pencil realization, whose hinges are those of the panel-hinge framework
+  with normals $b$ (\cref{lem:pencil-d-point-configuration}(1)). So it has
+  its rank.
+\end{proof}
+
+The rank of $\lambda$ depends only on the points $p_v$ and the maps
+$\zeta^i$. It is at most $t_d(G)$, as every hinge is nonzero
+(\cref{lem:relative-deficiency-rank-bound}). The coordinates of the
+normals $b_v$ are those of $p$ and the values $\zeta^i_v$, and the entries
+of the rigidity matrix are polynomials in them. So at given $(p, \pi)$ it
+is an open condition on the maps $\zeta^1, \dots, \zeta^{d-3}$ that
+$\operatorname{rank}(\lambda) = t_d(G)$. The next lemma says which maps
+are maps of lifts, and that rescaling the points changes neither the
+space of lifts nor the ranks.
+
+\begin{lemma}[The maps of the lifts]
+  \label{lem:pencil-d-lift-maps}
+  % Pins, in order: part (1); part (2), the bijection; part (2), the ranks.
+  \lean{CombinatorialRigidity.Molecular.mem_liftMaps_iff,
+        CombinatorialRigidity.Molecular.liftSmul_mem_baseLiftSpace_iff,
+        CombinatorialRigidity.Molecular.finrank_span_rigidityRows_ofNormals_smul}
+  \leanok
+  \uses{def:pencil-d-lift, def:pencil-d-lifted-realization}
+  Let $G$ be a multigraph, and let $(p, \pi)$ be as in
+  \cref{def:pencil-d-lift}.
+  \begin{enumerate}
+    \item A map $\zeta \colon V(G) \to K$ is the map of a lift of
+      $(p, \pi)$ exactly when at every body $v$ some linear form $\psi_v$
+      on $K^4$ has $\zeta_w = \psi_v(p_w)$ for every $w \in N[v]$.
+    \item Let $c_v \in K$ be nonzero at every body $v$, and let $cp$ be
+      the family of the vectors $c_v p_v$. Then
+      $(\zeta, \varphi) \mapsto (c \zeta, \varphi)$, where
+      $(c \zeta)_v = c_v \zeta_v$, is a linear bijection from
+      $\mathcal{L}(p, \pi)$ to $\mathcal{L}(cp, \pi)$. For $d \ge 3$, the
+      induced bijection from $\mathcal{L}(p, \pi)^{d-3}$ to
+      $\mathcal{L}(cp, \pi)^{d-3}$ preserves the rank.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  (1) A linear form on $\pi_v$ extends to $K^4$, and a linear form on
+  $K^4$ restricts to $\pi_v$, which contains $p_w$ for every $w \in N[v]$.
+
+  (2) We have $\zeta_w = \varphi_v(p_w)$ exactly when
+  $c_w \zeta_w = \varphi_v(c_w p_w)$. The normals $b_v$ are multiplied by
+  $c_v$, and so the extensor of an edge $uv$ is multiplied by $c_u c_v$,
+  which does not change the rank.
+\end{proof}
+
+By \cref{lem:pencil-d-lift-realization}, a graph has a nondegenerate
+realization at the deficiency rank in dimension $d$ if some nondegenerate
+realization $(p, \pi)$ of it has a family $\lambda$ of lifts with
+$\operatorname{rank}(\lambda) = t_d(G)$. For the induction we need more:
+that a general nondegenerate realization has one.
+
+\begin{definition}[Nondegenerate lifts of full rank]
+  \label{def:pencil-d-nondeg-lift-rank}
+  \lean{CombinatorialRigidity.Molecular.HasNondegLiftRank}
+  \leanok
+  \uses{def:pencil-d-lifted-realization, def:pencil-nondegenerate,
+        def:pencil-d-nondegenerate, def:D-deficiency}
+  Let $d \ge 3$. A multigraph $G$ \emph{has nondegenerate lifts of full
+  rank in dimension $d$} if there is a polynomial $Q$ in the coordinates
+  of vectors $p_v \in K^4$, one at each body $v$, that is homogeneous in
+  each $p_v$ and has the following two properties.
+  \begin{enumerate}
+    \item Some nondegenerate realization $(p, \pi)$ of $G$ has
+      $Q(p) \neq 0$.
+    \item Every nondegenerate realization $(p, \pi)$ of $G$ with
+      $Q(p) \neq 0$ has a family $\lambda \in \mathcal{L}(p, \pi)^{d-3}$
+      with $\operatorname{rank}(\lambda) = t_d(G)$.
+  \end{enumerate}
+\end{definition}
+
+The polynomial $Q$ is in the points and not in the parameters $\mu$ of
+$G$, because a step of the induction reads the polynomial of a smaller
+graph at the points of a realization of $G$. As with lifted pictures
+(\cref{lem:pencil-d-lifted-one-witness}), one realization at which the
+space of lifts is as small as possible is enough. To compare the spaces
+of lifts of different realizations we extend the forms $\varphi_v$ to
+$K^4$. For any vectors $p_v \in K^4$ let $\widetilde{\mathcal{L}}(p)$ be
+the space of the pairs $(\zeta, \psi)$ of a map
+$\zeta \colon V(G) \to K$ and a linear form $\psi_v$ on $K^4$ at every
+body $v$ with $\zeta_w = \psi_v(p_w)$ for every body $v$ and every
+$w \in N[v]$. It is the kernel of a matrix whose entries are $0$, $1$ and
+the negatives of the coordinates of the vectors $p_v$. For $(p, \pi)$ as
+in \cref{def:pencil-d-lift}, restricting each $\psi_v$ to $\pi_v$ maps
+$\widetilde{\mathcal{L}}(p)$ onto $\mathcal{L}(p, \pi)$. The kernel of
+this map consists of the pairs $(0, \psi)$ in which every $\psi_v$
+vanishes on $\pi_v$, so
+\begin{equation}
+  \label{eq:pencil-extended-lifts}
+  \dim \widetilde{\mathcal{L}}(p) \;=\;
+  \dim \mathcal{L}(p, \pi) + |V(G)| .
+\end{equation}
+
+\begin{lemma}[One realization with a family of lifts suffices]
+  \label{lem:pencil-d-lift-one-witness}
+  % Pins, in order: parts (1), (2) and (3).
+  \lean{CombinatorialRigidity.Molecular.exists_holdsGenerally_finrank_baseLiftSpaceTilde_le,
+        CombinatorialRigidity.Molecular.hasNondegLiftRank_of_least,
+        CombinatorialRigidity.Molecular.hasNondegLiftRank_of_holdsGenerally}
+  \leanok
+  \uses{def:pencil-d-nondeg-lift-rank, def:pencil-d-general-nondegenerate}
+  Let $K$ be infinite and $d \ge 3$, and let $G$ be a multigraph that has
+  a nondegenerate realization.
+  \begin{enumerate}
+    \item At a general nondegenerate realization $(p, \pi)$ of $G$,
+      $\dim \mathcal{L}(p, \pi) \le \dim \mathcal{L}(p', \pi')$ for every
+      nondegenerate realization $(p', \pi')$ of $G$.
+    \item Suppose that a nondegenerate realization $(p, \pi)$ of $G$ has
+      the property of part~(1), and that some
+      $\lambda \in \mathcal{L}(p, \pi)^{d-3}$ has
+      $\operatorname{rank}(\lambda) = t_d(G)$. Then $G$ has nondegenerate
+      lifts of full rank in dimension $d$.
+    \item Suppose that at a general nondegenerate realization
+      $(p, \pi)$ of $G$ some $\lambda \in \mathcal{L}(p, \pi)^{d-3}$ has
+      $\operatorname{rank}(\lambda) = t_d(G)$. Then $G$ has nondegenerate
+      lifts of full rank in dimension $d$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-steer, lem:pencil-polynomial-section,
+        lem:pencil-d-lift-maps, lem:rank-polynomial-of-le-finrank,
+        lem:relative-deficiency-rank-bound, lem:pencil-d-mutual-incidence}
+  By \cref{eq:pencil-extended-lifts}, we can compare the dimensions of the
+  spaces $\widetilde{\mathcal{L}}(p)$ instead of those of
+  $\mathcal{L}(p, \pi)$.
+
+  (1) Rescaling the points does not change $\dim \mathcal{L}(p, \pi)$
+  (\cref{lem:pencil-d-lift-maps}(2)). So its least value over the
+  nondegenerate realizations is attained at $(p(\mu_0), \pi(\mu_0))$ for
+  some $\mu_0 \in U(G)$ (\cref{lem:pencil-d-steer}(3)). By
+  \cref{lem:pencil-polynomial-section}, applied to the matrix of
+  $\widetilde{\mathcal{L}}(p(\mu))$ at $\mu_0$ and the zero vector, some
+  polynomial $f$ on $\Gamma(G)$ has $f(\mu_0) \neq 0$, and
+  $\dim \widetilde{\mathcal{L}}(p(\mu)) \le
+  \dim \widetilde{\mathcal{L}}(p(\mu_0))$ wherever $f(\mu) \neq 0$.
+
+  (2) Write $(p^0, \pi^0)$ and $\lambda_0$ for the given realization and
+  family, and $\zeta^1_0, \dots, \zeta^{d-3}_0$ for the maps of
+  $\lambda_0$. We first extend them to maps that depend on the points. For
+  each $i$ some $x^i_0 \in \widetilde{\mathcal{L}}(p^0)$ has the map
+  $\zeta^i_0$. By \cref{lem:pencil-polynomial-section}, applied to the
+  matrix of $\widetilde{\mathcal{L}}(p)$ at $p^0$ and $x^i_0$, there are a
+  polynomial $f_i$ in the points with $f_i(p^0) \neq 0$ and a vector
+  $x^i(p)$ of polynomials in the points with $x^i(p^0) = x^i_0$, such that
+  $x^i(p) \in \widetilde{\mathcal{L}}(p)$ if $f_i(p) \neq 0$ and
+  $\dim \widetilde{\mathcal{L}}(p) \ge
+  \dim \widetilde{\mathcal{L}}(p^0)$. By assumption this inequality holds
+  at every nondegenerate realization. Let $b(p)$ be the normals of
+  \cref{def:pencil-d-lifted-realization} for the maps of
+  $x^1(p), \dots, x^{d-3}(p)$. Their coordinates are polynomials in the
+  points, and at $p^0$ they are the normals for $\lambda_0$. So there is a
+  polynomial $f_0$ in the points with $f_0(p^0) \neq 0$ such that the
+  panel-hinge framework on $G$ with normals $b(p)$ has rank at least
+  $t_d(G)$ wherever $f_0(p) \neq 0$
+  (\cref{lem:rank-polynomial-of-le-finrank}).
+
+  Let $Q_0 = f_0 f_1 \cdots f_{d-3}$, and let $(p, \pi)$ be a
+  nondegenerate realization of $G$ with $Q_0(p) \neq 0$. Then the maps of
+  $x^1(p), \dots, x^{d-3}(p)$ are those of a family
+  $\lambda \in \mathcal{L}(p, \pi)^{d-3}$, and
+  $\operatorname{rank}(\lambda) \ge t_d(G)$. The rank is never larger, so
+  it is $t_d(G)$.
+
+  It remains to replace $Q_0$ by a polynomial that is homogeneous in each
+  point. The polynomial $Q_0$ is a sum of polynomials that are homogeneous
+  in each point, of different degrees. Let $Q$ be one of them with
+  $Q(p^0) \neq 0$, and let $(p, \pi)$ be a nondegenerate realization with
+  $Q(p) \neq 0$. As a polynomial in scalars $c_v$, one for each body,
+  $Q_0(cp)$ has $Q(p)$ among its coefficients. So it is nonzero, and as
+  $K$ is infinite there are nonzero scalars $c_v$ with
+  $Q_0(cp) \neq 0$. The realization $(cp, \pi)$ is nondegenerate, so it
+  has a family of lifts of rank $t_d(G)$, and then so does $(p, \pi)$
+  (\cref{lem:pencil-d-lift-maps}(2)).
+
+  (3) By part~(1), some nondegenerate realization has both properties, and
+  part~(2) applies.
+\end{proof}
+
+\begin{fmlnote}
+  The formalization states parts (1) and (2) with
+  $\dim \widetilde{\mathcal{L}}(p)$ in place of
+  $\dim \mathcal{L}(p, \pi)$. The two differ by $|V(G)|$, by
+  \cref{eq:pencil-extended-lifts}.
+\end{fmlnote}
+
+\subsection{From smaller graphs to $G$}
+\label{sec:pencil-d-smaller-graphs}
+
+In this subsection $G$ has at most two bodies, or is a triangle, or
+consists of smaller graphs that meet in at most an edge. A step takes a
+smaller graph $H$ that has nondegenerate lifts of full rank, and finds a
+nondegenerate realization of $G$ with a family of lifts at which $H$ has
+its deficiency rank. A count of ranks then gives $G$ its deficiency rank.
+
+We write $H = G[V']$ for a nonempty set $V'$ of bodies of $G$. For a
+realization $(p, \pi)$ of $G$ let $(p, \pi)|_H$ be the points and panels
+of the bodies of $H$. The closed neighbourhood of a body in $H$ lies in
+the one in $G$, so \cref{eq:pencil-incidences} holds for $(p, \pi)|_H$, and
+a lift of $(p, \pi)$ restricts to a lift of $(p, \pi)|_H$. For
+$\lambda \in \mathcal{L}(p, \pi)^{d-3}$ the \emph{rank of $H$ at
+$\lambda$} is the rank of the restriction of $\lambda$ to $H$, that is,
+of the panel-hinge framework on $H$ whose normals are the vectors $b_v$ of
+\cref{def:pencil-d-lifted-realization} at the bodies $v$ of $H$.
+
+\begin{lemma}[A smaller graph at a family of lifts of $G$]
+  \label{lem:pencil-d-lift-transfer}
+  \lean{CombinatorialRigidity.Molecular.lift_transfer}
+  \leanok
+  \uses{def:pencil-d-nondeg-lift-rank, def:pencil-d-general-nondegenerate}
+  Let $K$ be infinite and $d \ge 3$, let $G$ be a multigraph that has a
+  nondegenerate realization, and let $H = G[V']$ for a nonempty set $V'$
+  of bodies. Suppose that $H$ has nondegenerate lifts of full rank in
+  dimension $d$, and that:
+  \begin{enumerate}
+    \item[(a)] there is a polynomial $E$ in the vectors $p_v$ and $n_v$ of
+      the bodies of $H$, homogeneous in each of them and nonzero at some
+      nondegenerate realization of $H$, such that for every nondegenerate
+      realization $(p', \pi')$ of $H$ with $E \neq 0$ there is a
+      nondegenerate realization $(p, \pi)$ of $G$ with $p_v = p'_v$ at
+      every body $v$ of $H$, and $\pi_v = \pi'_v$ at every body $v$ of
+      degree at least two in $H$;
+    \item[(b)] at a general nondegenerate realization $(p, \pi)$ of $G$,
+      the map of every lift of $(p, \pi)|_H$ is the restriction of the map
+      of a lift of $(p, \pi)$.
+  \end{enumerate}
+  Then a general nondegenerate realization $(p, \pi)$ of $G$ has the
+  following property: $(p, \pi)|_H$ is a nondegenerate realization of $H$,
+  and there is a polynomial $R$ in the values of $d - 3$ maps
+  $V(G) \to K$, nonzero at the maps of some
+  $\lambda \in \mathcal{L}(p, \pi)^{d-3}$, such that $H$ has rank
+  $t_d(H)$ at every $\lambda \in \mathcal{L}(p, \pi)^{d-3}$ with
+  $R \neq 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-steer, lem:pencil-d-lift-maps,
+        lem:rank-polynomial-of-le-finrank,
+        lem:relative-deficiency-rank-bound}
+  Let $Q$ be the polynomial of \cref{def:pencil-d-nondeg-lift-rank} for
+  $H$. Each of $E$ and $Q$ is nonzero at a general nondegenerate
+  realization of $H$, so both are nonzero at some $(p', \pi')$. Let
+  $(p, \pi)$ be the realization of $G$ that (a) gives for it. The panel of
+  a body of degree at most one in $H$ is in no condition of nondegeneracy
+  for $H$. So $(p, \pi)|_H$ satisfies the conditions for $H$, as
+  $(p', \pi')$ does, and $Q$ is nonzero at it. The conditions for $H$ and
+  $Q \neq 0$ are open conditions on the vectors of $(p, \pi)$, which do
+  not change under rescaling. They hold at one nondegenerate realization
+  of $G$, so they hold at a general one.
+
+  Let $(p, \pi)$ now be a realization of $G$ at which they hold, together
+  with (b). As $Q \neq 0$, some family of lifts of $(p, \pi)|_H$ has rank
+  $t_d(H)$. By (b) its maps are the restrictions of the maps of some
+  $\lambda_0 \in \mathcal{L}(p, \pi)^{d-3}$, and $H$ has rank $t_d(H)$ at
+  $\lambda_0$. The rank of $H$ at $\lambda$ is never more than $t_d(H)$,
+  and that it is at least $t_d(H)$ is an open condition on the maps of
+  $\lambda$. Let $R$ be a polynomial of this condition that is nonzero at
+  $\lambda_0$.
+\end{proof}
+
+At $d = 3$ there are no lifts, condition~(b) holds trivially, and the
+lemma says that $H$ has the deficiency rank at a general nondegenerate
+realization of $G$. In the proofs below, (a) and (b) are the two
+hypotheses of the lemma, and we show (b) by
+\cref{lem:pencil-d-lift-maps}(1): we extend a map on the bodies of $H$ to
+$G$, and give at every body $v$ of $G$ a linear form $\psi_v$ on $K^4$
+that takes the values of the extended map at the points of $N[v]$.
+
+\begin{lemma}[Few bodies, a triangle, and two sides without an edge between them]
+  \label{lem:pencil-d-lift-small}
+  % Pins, in order: part (1), at most two bodies; part (1), a triangle; part (2).
+  \lean{CombinatorialRigidity.Molecular.hasNondegLiftRank_of_ncard_le_two,
+        CombinatorialRigidity.Molecular.hasNondegLiftRank_of_triangle,
+        CombinatorialRigidity.Molecular.hasNondegLiftRank_of_cutEdges_eq_empty}
+  \leanok
+  \uses{def:pencil-d-nondeg-lift-rank}
+  Let $d \ge 3$, and let $G$ be a multigraph that has a nondegenerate
+  realization.
+  \begin{enumerate}
+    \item If $G$ is simple, and has one or two bodies or is a triangle,
+      then $G$ has nondegenerate lifts of full rank in dimension $d$.
+    \item Let $V(G)$ be the disjoint union of nonempty sets $V_1$ and
+      $V_2$ with no edge between them. Then $G[V_1]$ and $G[V_2]$ have
+      nondegenerate realizations. If both have nondegenerate lifts of full
+      rank in dimension $d$, then so does $G$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-lift-realization, lem:relative-deficiency-rank-bound,
+        lem:edge-rows-independent, lem:cycle-realization-rigid,
+        lem:case-II-placement-old-rows-extract,
+        lem:isInfRigidOn-of-relative-count,
+        lem:panel-support-extensor-independence,
+        lem:block-rank-cut-vertex, lem:cut-edge-decomposition}
+  (1) We show that $\operatorname{rank}(\lambda) = t_d(G)$ for every
+  $\lambda \in \mathcal{L}(p, \pi)^{d-3}$ at every nondegenerate
+  realization $(p, \pi)$, so that the polynomial $Q = 1$ will do. We use
+  $\operatorname{rank}(\lambda) \le t_d(G)
+  \le D(|V(G)| - 1)$, where the second inequality holds as no deficiency
+  is negative.
+
+  On one body all three are zero. On two bodies with no edge the partition
+  into single bodies has value $D$, so $t_d(G) \le 0$. On two bodies $u$
+  and $v$ with an edge that partition has value $D - (D - 1) = 1$, so
+  $t_d(G) \le D - 1$. The normals $b_u$ and $b_v$ are linearly independent
+  (\cref{lem:pencil-d-lift-realization}), so the hinge is nonzero and has
+  $D - 1$ independent rows (\cref{lem:edge-rows-independent}). At a
+  triangle, condition~(iii) says that the normals $b_1$, $b_2$ and $b_3$
+  of the three bodies are linearly independent. Then so are the joins
+  $b_1 \vee b_2$, $b_2 \vee b_3$ and $b_3 \vee b_1$, and the extensors of
+  the three hinges (\cref{lem:panel-support-extensor-independence}). So
+  all motions are constant (\cref{lem:cycle-realization-rigid}). They form
+  a space of dimension $D$
+  (\cref{lem:case-II-placement-old-rows-extract}), and
+  $\operatorname{rank}(\lambda) = 2D = D(|V(G)| - 1)$.
+
+  (2) Every closed neighbourhood lies in $V_1$ or in $V_2$. So a
+  nondegenerate realization of $G$ is a pair of nondegenerate realizations
+  of $G[V_1]$ and $G[V_2]$, and its lifts are the pairs of lifts of the
+  two. The ranks add (\cref{lem:block-rank-cut-vertex}). The deficiency of
+  $G$ is the sum of the two deficiencies and $D$
+  (\cref{lem:cut-edge-decomposition}(1)), so
+  $t_d(G) = t_d(G[V_1]) + t_d(G[V_2])$. The product of the polynomials of
+  \cref{def:pencil-d-nondeg-lift-rank} for the two sides is one for $G$.
+\end{proof}
+
+\emph{A cut edge.} At a cut edge $uv$ both sides are given the whole edge.
+A realization of one side then has the points of both ends, and we can
+join realizations of the two sides by a linear map that takes the points
+$p_u$ and $p_v$ of one to those of the other.
+
+\begin{lemma}[A cut edge between two sides]
+  \label{lem:pencil-d-lift-cut-edge}
+  \lean{CombinatorialRigidity.Molecular.hasNondegLiftRank_of_cutEdge}
+  \leanok
+  \uses{def:pencil-d-nondeg-lift-rank}
+  Let $K$ be infinite and $d \ge 3$, and let $G$ be a simple graph that
+  has a nondegenerate realization. Let $V(G)$ be the disjoint union of
+  $V_1$ and $V_2$, and suppose that exactly one edge $uv$ joins them, with
+  $u \in V_1$ and $v \in V_2$. Let $G_1 = G[V_1 \cup \{v\}]$ and
+  $G_2 = G[V_2 \cup \{u\}]$. Then $G_1$ and $G_2$ have nondegenerate
+  realizations. If both have nondegenerate lifts of full rank in dimension
+  $d$, then so does $G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-lift-transfer, lem:pencil-d-lift-one-witness,
+        lem:pencil-d-lift-maps, lem:pencil-lifted-fibre-intersection,
+        lem:block-rank-cut, lem:cut-edge-decomposition,
+        lem:relative-deficiency-rank-bound}
+  \emph{Restriction.} The bodies of $V_1$ have the same closed
+  neighbourhoods and degrees in $G_1$ as in $G$. The body $v$ has degree
+  one in $G_1$, with closed neighbourhood $\{u, v\}$. So a nondegenerate
+  realization of $G$ restricts to one of $G_1$: condition (iii) at $v$ is
+  (i) at $uv$. In the same way it restricts to one of $G_2$.
+
+  \emph{Two realizations with one edge in common.} Below, $N_{\ge 3}[u]$
+  and $N_{\ge 3}[v]$ are taken in $G$. Let $(p, \pi)$ and $(p', \pi')$ be
+  nondegenerate realizations of $G_1$ and $G_2$, with normals $n$ and
+  $n'$, such that the $n_w$ with $w \in N_{\ge 3}[u]$ are linearly
+  independent, and so are the $n'_w$ with $w \in N_{\ge 3}[v]$. We
+  construct a nondegenerate realization of $G$ with the points $p_w$ at
+  all bodies $w$ of $G_1$ and the panels $\pi_w$ at the bodies of $V_1$.
+
+  The planes through the line $p_u p_v$ are the planes $\nu^{\perp}$ with
+  $\nu$ in the two-dimensional space $P = \{p_u, p_v\}^{\perp}$, which
+  contains $n_u$ and $n_v$. Choose $\nu \in P$ that is not a multiple of
+  $n_u$ and, if $v$ has degree at least three in $G$, not in the span $N$
+  of the $n_w$ with $w \in N_{\ge 3}[u] \setminus \{v\}$. This is
+  possible. Indeed, in this case $n_v \notin N$ by assumption, so $N$ does not
+  contain $P$, and a vector space is not the union of two proper
+  subspaces. Let $\tau = \nu^{\perp}$. In the same way choose $\nu'$ in
+  $\{p'_u, p'_v\}^{\perp}$ that is not a multiple of $n'_v$ and, if $u$
+  has degree at least three in $G$, not in the span of the $n'_w$ with
+  $w \in N_{\ge 3}[v] \setminus \{u\}$, and let $\tau' = \nu'^{\perp}$.
+
+  There is an invertible linear map $g$ of $K^4$ with $g(p'_u) = p_u$,
+  $g(p'_v) = p_v$, $g(\tau') = \pi_u$ and $g(\pi'_v) = \tau$. Indeed, the
+  distinct planes $\tau'$ and $\pi'_v$ meet in the line $p'_u p'_v$, and
+  the distinct planes $\pi_u$ and $\tau$ meet in the line $p_u p_v$. Take
+  points $a' \in \tau'$ and $b' \in \pi'_v$ off the first line, and
+  $a \in \pi_u$ and $b \in \tau$ off the second. Then
+  $p'_u, p'_v, a', b'$ and $p_u, p_v, a, b$ are bases of $K^4$, and the
+  linear map that takes the first to the second has the four properties.
+
+  Give each body $w$ of $V_1$ the point $p_w$ and the panel $\pi_w$, and
+  each body $w$ of $V_2$ the point $g(p'_w)$ and the panel $g(\pi'_w)$. So
+  $v$ has the point $p_v$ and the panel $\tau$. The closed neighbourhood
+  in $G$ of a body of $V_1$ is the one in $G_1$, and its points are those
+  of $(p, \pi)$. That of a body of $V_2$ is the one in $G_2$, and its
+  points are the images under $g$ of those of $(p', \pi')$. So
+  \cref{eq:pencil-incidences} and conditions (i) and (iii) hold for $G$.
+  Condition (ii) holds as in one of the two realizations, except at $u$ if
+  $v \in N_{\ge 3}[u]$, and at $v$ if $u \in N_{\ge 3}[v]$. At $u$ the
+  normals are the independent $n_w$ with
+  $w \in N_{\ge 3}[u] \setminus \{v\}$, and $\nu$, which is not in their
+  span. At $v$ the panels are the images under $g$ of the $\pi'_w$ with
+  $w \in N_{\ge 3}[v] \setminus \{u\}$ and of $\tau'$, and the normals of
+  these planes are linearly independent by the choice of $\nu'$. So the
+  realization is nondegenerate.
+
+  \emph{The hypotheses of the transfer.} We show (a) and (b) of
+  \cref{lem:pencil-d-lift-transfer} for $H = G_1$. The two sides have the
+  same role, so they hold for $G_2$ too. (a) Fix a nondegenerate
+  realization of $G$. Its normals are linearly independent on
+  $N_{\ge 3}[u]$ and on $N_{\ge 3}[v]$. Let $E$ be a maximal minor of the
+  coordinates of the normals $n_w$ with $w \in N_{\ge 3}[u]$ that is
+  nonzero at it, and let $(p', \pi')$ be its restriction to $G_2$. A
+  nondegenerate realization of $G_1$ with $E \neq 0$ then extends to $G$,
+  by the construction above with this $(p', \pi')$. The panel of $v$ can
+  change, but $v$ has degree one in $G_1$. (b) Let $\zeta$ be the map of a
+  lift of $(p, \pi)|_{G_1}$, given by linear forms $\psi_w$ on $K^4$ as in
+  \cref{lem:pencil-d-lift-maps}(1). For the bodies $w$ of $V_2$ other than
+  $v$ put $\zeta_w = \psi_v(p_w)$ and $\psi_w = \psi_v$. The forms of the
+  bodies of $V_1$ still serve. At a body of $V_2$ the form $\psi_v$ takes
+  the values of $\zeta$ at the points of $V_2$ and at $p_u$, as
+  $u$ and $v$ lie in the closed neighbourhood of $v$ in $G_1$.
+
+  \emph{The rank.} By \cref{lem:pencil-d-lift-transfer} and
+  \cref{lem:pencil-lifted-fibre-intersection}, at a general nondegenerate
+  realization $(p, \pi)$ of $G$ some
+  $\lambda \in \mathcal{L}(p, \pi)^{d-3}$ is such that $G_1$ has rank
+  $t_d(G_1)$ at $\lambda$ and $G_2$ has rank $t_d(G_2)$. The edge $uv$ has
+  $D - 1$ rows, so $G[V_i]$ has rank at least $t_d(G_i) - (D - 1)$ at
+  $\lambda$. By the rank addition at a cut edge
+  (\cref{lem:block-rank-cut}),
+  \[
+    \operatorname{rank}(\lambda) \;\ge\;
+    t_d(G_1) + t_d(G_2) - (D - 1) .
+  \]
+  By \cref{lem:cut-edge-decomposition}, $\operatorname{def}_d(G) =
+  \operatorname{def}_d(G[V_1]) + \operatorname{def}_d(G[V_2]) + 1$ and
+  $\operatorname{def}_d(G_i) = \operatorname{def}_d(G[V_i]) + 1$. As $G_i$
+  has $|V_i| + 1$ bodies, the right side is
+  \[
+    D |V_1| + D |V_2| - \operatorname{def}_d(G) - 1 - (D - 1)
+    \;=\; t_d(G) .
+  \]
+  So $\operatorname{rank}(\lambda) = t_d(G)$, and
+  \cref{lem:pencil-d-lift-one-witness}(3) applies.
+\end{proof}
+
+\emph{Putting back bodies of degree at most two.} In the other steps the
+smaller graph is $H = G - Z$ for a set $Z$ of one or two bodies of degree
+at most two in $G$. We take a nondegenerate realization of $H$ and find
+points and panels for the bodies of $Z$. Conditions (i) and (iii) are then
+new only at the bodies of $Z$ and their neighbours. Condition~(ii) for $G$
+is a condition on the panels of $H$, as no body of $Z$ has degree at least
+three, but it does not follow from the conditions for $H$: a neighbour of
+a body of $Z$ can have degree at least three in $G$ and two in $H$.
+
+So we use the following polynomial. Let $G$ be simple with a nondegenerate
+realization, and let $K$ be infinite. By \cref{lem:pencil-generic-steer},
+$G$ has a nondegenerate realization $(p^0, \pi^0)$ whose restriction to
+$H$ is nondegenerate, as the bodies of $Z$ have degree at most two. For
+every body $y$ of $G$ choose a maximal minor of the coordinates of the
+normals $n_w$ with $w \in N_{\ge 3}[y]$ that is nonzero at
+$(p^0, \pi^0)$, and let $E_Z$ be the product of these minors. It is a
+polynomial in the vectors of the bodies of $H$, homogeneous in each of
+them, and it is nonzero at the restriction of $(p^0, \pi^0)$. Wherever
+$E_Z \neq 0$, condition~(ii) holds for $G$.
+
+\begin{lemma}[A body of degree one]
+  \label{lem:pencil-d-lift-pendant}
+  \lean{CombinatorialRigidity.Molecular.hasNondegLiftRank_of_pendant}
+  \leanok
+  \uses{def:pencil-d-nondeg-lift-rank}
+  Let $K$ be infinite and $d \ge 3$, and let $G$ be a simple graph that
+  has a nondegenerate realization and a body $v$ of degree one. Then
+  $G - v$ has a nondegenerate realization. If it has nondegenerate lifts
+  of full rank in dimension $d$, then so does $G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-generic-steer, lem:pencil-d-lift-transfer,
+        lem:pencil-d-lift-one-witness, lem:pencil-d-lift-maps,
+        lem:block-rank-cut, lem:cut-edge-decomposition,
+        lem:relative-deficiency-rank-bound,
+        lem:case-III-claim612-panel-point-exists}
+  Let $u$ be the neighbour of $v$, and let $H = G - v$ and
+  $Z = \{v\}$. We show (a) and (b) of \cref{lem:pencil-d-lift-transfer},
+  with $E = E_Z$.
+
+  (a) Let $(p, \pi)$ be a nondegenerate realization of $H$ with
+  $E_Z \neq 0$. If $u$ has degree at least three in $G$, let $p_v$ be a
+  point of $\pi_u$ other than $p_u$, and $\pi_v$ a plane through $p_u$ and
+  $p_v$. Otherwise $u$ has at most one neighbour in $H$. Let $p_v$ be a
+  point outside the span of the points of $u$ and of this neighbour, and
+  replace $\pi_u$ by a plane through $p_v$ and these points, which is also
+  the panel $\pi_v$. This changes the panel of a body of degree at most
+  one in $H$, which is not in condition~(ii). In both cases
+  \cref{eq:pencil-incidences} and conditions (i) and (iii) hold at $u$ and
+  $v$ by the choice of $p_v$, and condition~(ii) holds as
+  $E_Z \neq 0$.
+
+  (b) Let $\zeta$ be the map of a lift of $(p, \pi)|_H$, given by linear
+  forms $\psi_y$. Put $\zeta_v = \psi_u(p_v)$. The form $\psi_u$ serves at
+  $u$ and at $v$, and at every other body $y$ the form $\psi_y$ does.
+
+  \emph{The rank.} So at a general nondegenerate realization of $G$ some
+  family $\lambda$ of lifts is such that $H$ has rank $t_d(H)$ at
+  $\lambda$. By \cref{lem:block-rank-cut},
+  $\operatorname{rank}(\lambda) \ge t_d(H) + D - 1$. As
+  $\operatorname{def}_d(G) = \operatorname{def}_d(H) + 1$
+  (\cref{lem:cut-edge-decomposition}(3)), this is $t_d(G)$, and
+  \cref{lem:pencil-d-lift-one-witness}(3) applies.
+\end{proof}
+
+\begin{lemma}[A pendant triangle]
+  \label{lem:pencil-d-lift-pendant-triangle}
+  \lean{CombinatorialRigidity.Molecular.hasNondegLiftRank_of_pendantTriangle}
+  \leanok
+  \uses{def:pencil-d-nondeg-lift-rank}
+  Let $K$ be infinite and $d \ge 3$, and let $G$ be a simple graph that
+  has a nondegenerate realization. Let $x_1$ and $x_2$ be adjacent bodies
+  of degree two, both adjacent to a body $c$ of degree at least four. Then
+  $G - \{x_1, x_2\}$ has a nondegenerate realization. If it has
+  nondegenerate lifts of full rank in dimension $d$, then so does $G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-generic-steer, lem:pencil-d-lift-transfer,
+        lem:pencil-d-lift-one-witness, lem:pencil-d-lift-maps,
+        lem:pencil-d-lift-small, lem:block-rank-cut-vertex,
+        lem:deficiency-cut-vertex, lem:relative-deficiency-rank-bound}
+  Let $H = G - \{x_1, x_2\}$ and $Z = \{x_1, x_2\}$. We show (a) and (b)
+  of \cref{lem:pencil-d-lift-transfer}, with $E = E_Z$.
+
+  (a) Let $(p, \pi)$ be a nondegenerate realization of $H$ with
+  $E_Z \neq 0$. Let $p_{x_1}$ and $p_{x_2}$ be points of $\pi_c$ such that
+  $p_c$, $p_{x_1}$ and $p_{x_2}$ are linearly independent, and let $\pi_c$
+  be the panel of $x_1$ and of $x_2$ too. The bodies $x_1$ and $x_2$ have
+  the closed neighbourhood $\{x_1, x_2, c\}$, so
+  \cref{eq:pencil-incidences} and conditions (i) and (iii) hold at them.
+  At $c$ condition~(iii) is empty, and condition~(ii) holds as
+  $E_Z \neq 0$.
+
+  (b) Let $\zeta$ be the map of a lift of $(p, \pi)|_H$, given by linear
+  forms $\psi_y$. Put $\zeta_{x_i} = \psi_c(p_{x_i})$. The form $\psi_c$
+  serves at $c$, $x_1$ and $x_2$, and at every other body $y$ the form
+  $\psi_y$ does.
+
+  \emph{The rank.} So at a general nondegenerate realization of $G$ some
+  family $\lambda$ of lifts is such that $H$ has rank $t_d(H)$ at
+  $\lambda$. The triangle has rank $2D$ at $\lambda$, as in the proof of
+  \cref{lem:pencil-d-lift-small}. The ranks of $H$ and of the triangle add
+  (\cref{lem:block-rank-cut-vertex}), and so do their deficiencies
+  (\cref{lem:deficiency-cut-vertex}), so
+  $\operatorname{def}_d(G) \ge \operatorname{def}_d(H)$. Hence
+  $\operatorname{rank}(\lambda) = t_d(H) + 2D \ge t_d(G)$, and
+  \cref{lem:pencil-d-lift-one-witness}(3) applies.
+\end{proof}
+
+\subsection{Without a planar-rigid set}
+\label{sec:pencil-d-no-rigid}
+
+Let $G$ be a simple connected graph of minimum degree at least two. Then
+$G$ lifts to full rank in dimension $d$ (\cref{thm:pencil-d-coverage}): a
+general picture $q$ has heights $z^1, \dots, z^{d-2}$ in $L(q)$ at which
+the lifted picture has rank $t_d(G)$. In this subsection $G$ has no
+planar-rigid set, that is, $\operatorname{def}_2(G[Y]) \neq 0$ for every
+set $Y$ of at least two bodies. We show that the lifted picture with the
+one height $z^1$ is then a nondegenerate realization in dimension three,
+for a suitable choice of the heights, and that $z^2, \dots, z^{d-2}$ are
+the maps of a family of lifts of it.
+
+At an admissible picture $q$ and a height $z \in L(q)$ let $h_v$ be the
+affine function on $K^2$ with which $z$ agrees on $N[v]$. It is unique, as
+the picture points of $N[v]$ do not lie on one line, and it depends
+linearly on $z$. The graph of $h_v$ is the plane through the lifted points
+of $N[v]$. So the panels of two bodies are distinct exactly when their
+affine functions are.
+
+\begin{lemma}[The panels of two bodies are distinct]
+  \label{lem:pencil-lifted-planes-separate}
+  \lean{CombinatorialRigidity.Molecular.exists_planes_separate}
+  \leanok
+  \uses{def:pencil-lifting-space, def:pencil-admissible-picture,
+        def:D-deficiency}
+  Let $K$ be infinite, let $G$ be a simple graph of minimum degree at
+  least two that has no planar-rigid set, and let $u \neq w$ be bodies of
+  $G$. Then a general picture $q$ of $G$ is admissible, and some height
+  $z \in L(q)$ has $h_u \neq h_w$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:pencil-jj-equality, lem:deficiency-add-body,
+        lem:deficiency-sparse, lem:deficiency-singleton-bound}
+  Let $G'$ be $G$ with a new body $x$ and two new edges, $xu$ and $xw$. It
+  is a simple graph of minimum degree at least two. We compare the lifting
+  spaces of $G$ and $G'$.
+
+  \emph{Heights with $h_u = h_w$ extend to $G'$.} Let $q$ be a picture of
+  $G'$ that is admissible for $G$, and let $z \in L_G(q)$ with
+  $h_u = h_w$. Put $z_x = h_u(q_x)$. Then $h_u$ agrees with the extended
+  height on the closed neighbourhoods of $u$ and of $w$ in $G'$, which
+  gain $x$, and on that of $x$, which is $\{x, u, w\}$. So the extended
+  height lies in $L_{G'}(q)$, and the heights $z \in L_G(q)$ with
+  $h_u = h_w$ form a space of dimension at most $\dim L_{G'}(q)$.
+
+  \emph{The deficiency of $G'$ is smaller.} We show that
+  $\operatorname{def}_2(G') \le \operatorname{def}_2(G) - 1$. Let $P'$ be
+  a partition of $V(G')$ and $P$ its restriction to $V(G)$, whose planar
+  value is at most $\operatorname{def}_2(G)$. If $x$ is alone in its part,
+  the planar value of $P'$ is that of $P$ plus $3 - 2 \cdot 2 = -1$.
+  Otherwise it is that of $P$ minus twice the number of those of $u$ and
+  $w$ that are not in the part of $x$ (\cref{lem:deficiency-add-body}). So it remains
+  to consider a partition in which $x$, $u$ and $w$ are in one part. Its
+  planar value is that of $P$, and $u$ and $w$ lie in one part $X$ of $P$.
+  Let $s$ be the planar singleton value (\cref{sec:main-component-sparse}).
+  As $G$ has no planar-rigid set, $s(Y) \ge 1$ for every set $Y$ of at
+  least two bodies (\cref{lem:deficiency-sparse}). So the planar value of
+  $P$ is at most $s(V(G)) - s(X) \le s(V(G)) - 1$
+  (\cref{lem:deficiency-singleton-bound}), and $s(V(G))$, the planar value
+  of the partition into single bodies, is at most
+  $\operatorname{def}_2(G)$.
+
+  \emph{The dimensions.} At a general picture of $G'$ we have
+  $\dim L_{G'}(q) = 3 + \operatorname{def}_2(G')$, and at a general
+  picture of $G$ we have $\dim L_G(q) = 3 + \operatorname{def}_2(G)$
+  (\cref{thm:pencil-jj-equality}). The polynomial of the first property is
+  nonzero at some picture of $G'$. We fix the point $q_x$ of that
+  picture, and obtain a nonzero polynomial in the pictures of $G$. So a
+  general picture $q$ of $G$ has
+  \[
+    \dim L_{G'}(q) \;=\; 3 + \operatorname{def}_2(G')
+    \;<\; 3 + \operatorname{def}_2(G) \;=\; \dim L_G(q)
+  \]
+  with this point $q_x$, and the heights with $h_u = h_w$ do not fill
+  $L_G(q)$.
+\end{proof}
+
+If all panels are distinct, then condition~(ii) of nondegeneracy holds.
+For three panels this uses that three picture points are not on a line.
+
+\begin{lemma}[When a lifted picture is nondegenerate]
+  \label{lem:pencil-lifted-conjunct-three}
+  % Pins, in order: part (1), for the normals of the statement; part (2), whose hypotheses are
+  % weaker than here: only the triples v, w1, w2 of bodies in one N_{>=3}[v], and only the pairs
+  % of adjacent bodies of degree at least three or with a common neighbour of degree at most two.
+  \lean{CombinatorialRigidity.Molecular.linearIndepOn_planeNormal_of_subset,
+        CombinatorialRigidity.Molecular.isNondeg_pencilConfig_of_planeDiff}
+  \leanok
+  \uses{def:pencil-nondegenerate, def:pencil-admissible-picture,
+        def:pencil-lifting-space, def:pencil-lifting-system,
+        def:pencil-d-configuration}
+  Let $q$ be an admissible picture of a multigraph $G$ at which no three
+  bodies have their points on a line, and let $z \in L(q)$ be a height
+  such that $h_u \neq h_w$ for any two bodies $u \neq w$. For
+  $h_v(\xi, \eta) = \alpha \xi + \beta \eta + \gamma$ let
+  $n_v = (\alpha, \beta, -1, \gamma)$.
+  \begin{enumerate}
+    \item Let $v$ be a body and let $T \subseteq N[v]$ have at most three
+      members, with $v \in T$ if it has three. Then the vectors $n_w$ with
+      $w \in T$ are linearly independent.
+    \item Suppose that $|N_{\ge 3}[v]| \le 3$ at every body $v$. Then the
+      lifted points of $(q, z)$, with the plane through the lifted points
+      of $N[v]$ as the panel of $v$, are a nondegenerate realization of
+      $G$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-config-distinct-realization, lem:pencil-d-condition-linear}
+  (1) A linear relation among the vectors $n_w$ is a linear relation among
+  the affine functions $h_w$ whose coefficients have sum zero. One
+  function, or two distinct ones, have only the trivial relation of this
+  kind. Let $T = \{v, w_1, w_2\}$. A relation of this kind among $h_v$,
+  $h_{w_1}$ and $h_{w_2}$ has the form
+  $c_1 (h_{w_1} - h_v) + c_2 (h_{w_2} - h_v) = 0$. The function
+  $h_{w_i} - h_v$ is not zero. It vanishes at $q_v$ and at $q_{w_i}$, as
+  both functions have there the height of the body. So it vanishes only on
+  the line through these two points, which does not contain the third
+  point. At $q_{w_2}$ the relation therefore gives $c_1 = 0$, and at
+  $q_{w_1}$ it gives $c_2 = 0$.
+
+  (2) The lifted points, with these panels, are those of a pencil
+  realization with linearly independent points at adjacent bodies
+  (\cref{lem:pencil-config-distinct-realization}), and $n_v$ is a normal
+  vector of the panel of $v$ (\cref{lem:pencil-d-condition-linear}). This
+  is condition~(i). At a body $v$ of degree at most two, $N[v]$ has at most
+  three members. As $q$ is admissible, it has three, and their vectors
+  $(q_w, 1)$ are linearly independent. So their lifted points are, which
+  is (iii). A set $N_{\ge 3}[v]$ with three members contains $v$, as a
+  body of degree at most two has at most two neighbours. So (ii) is
+  part~(1) for $T = N_{\ge 3}[v]$.
+\end{proof}
+
+\begin{lemma}[Without a planar-rigid set]
+  \label{lem:pencil-d-lift-no-rigid}
+  % Pins, in order: the statement; the maps of the lifts of a lifted picture; the dimension of
+  % the space of its extended lifts.
+  \lean{CombinatorialRigidity.Molecular.hasNondegLiftRank_of_forall_deficiency_two_ne_zero,
+        CombinatorialRigidity.Molecular.mem_liftMaps_pencilConfigPoint_iff,
+        CombinatorialRigidity.Molecular.finrank_baseLiftSpaceTilde_pencilConfigPoint}
+  \leanok
+  \uses{def:pencil-d-nondeg-lift-rank, def:pencil-d-lifted-rank,
+        def:pencil-lifted-hypotheses}
+  Let $K$ be infinite and $d \ge 3$, and let $G$ be a simple connected
+  graph of minimum degree at least two that has a nondegenerate
+  realization and no planar-rigid set. If $G$ lifts to full rank in
+  dimension $d$ (\cref{def:pencil-d-lifted-rank}), then $G$ has
+  nondegenerate lifts of full rank in dimension $d$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-lifted-main-picture-open,
+        lem:pencil-lifted-planes-separate,
+        lem:pencil-lifted-fibre-intersection,
+        lem:pencil-feasible-hub-conditions,
+        lem:pencil-lifted-conjunct-three, lem:pencil-d-condition-linear,
+        def:pencil-min-lifting-picture, def:pencil-d-configuration,
+        lem:pencil-d-lift-one-witness, lem:pencil-d-lift-maps}
+  \emph{The realization.} A general picture $q$ of $G$ is regular
+  (\cref{lem:pencil-lifted-main-picture-open}), has no three points on a
+  line, and has a height in $L(q)$ with $h_u \neq h_w$, for any two bodies
+  $u$ and $w$ (\cref{lem:pencil-lifted-planes-separate}). As $G$ lifts to
+  full rank, some polynomial that is nonzero at a point of $L(q)^{d-2}$ is
+  such that $\operatorname{rank}(q, z) = t_d(G)$ wherever it is nonzero.
+  We fix such a picture $q$. For any two bodies $u$ and $w$,
+  $h_u - h_w$ is linear in the height. So there is
+  $z = (z^1, \dots, z^{d-2}) \in L(q)^{d-2}$ such that
+  $\operatorname{rank}(q, z) = t_d(G)$ and the functions $h_v$ of $z^1$
+  are pairwise distinct (\cref{lem:pencil-lifted-fibre-intersection}). As
+  $G$ has a nondegenerate realization, $|N_{\ge 3}[v]| \le 3$ at every
+  body $v$ (\cref{lem:pencil-feasible-hub-conditions}). So the lifted
+  points $p_v = (q_v, z^1_v, 1)$ and the planes $\pi_v$ through those of
+  $N[v]$ are a nondegenerate realization of $G$
+  (\cref{lem:pencil-lifted-conjunct-three}).
+
+  \emph{Its lifts are the heights in $L(q)$.} The panel $\pi_v$ consists
+  of the vectors $(\xi, \eta, h, \omega)$ whose third coordinate is a
+  fixed linear form in $\xi$, $\eta$ and $\omega$
+  (\cref{lem:pencil-d-condition-linear}). So the linear forms on $\pi_v$
+  are the linear forms in $\xi$, $\eta$ and $\omega$, that is, the affine
+  functions of the picture. Hence $\zeta$ is the map of a lift of
+  $(p, \pi)$ exactly when it agrees on every $N[v]$ with an affine
+  function of the picture, that is, when $\zeta \in L(q)$. As $p_w$ with
+  $w \in N[v]$ span $\pi_v$, a lift is determined by its map. So
+  \begin{equation}
+    \label{eq:pencil-lifts-of-lifted-picture}
+    \dim \mathcal{L}(p, \pi) \;=\; \dim L(q) .
+  \end{equation}
+  The heights $z^2, \dots, z^{d-2}$ are the maps of a family $\lambda$ of
+  $d - 3$ lifts. Its normals $b_v = (q_v, z^1_v, z^2_v, \dots, z^{d-2}_v,
+  1)$ are the lifted points of $(q, z)$ (\cref{def:pencil-d-configuration}),
+  so $\operatorname{rank}(\lambda) = \operatorname{rank}(q, z) = t_d(G)$.
+
+  \emph{No nondegenerate realization has fewer lifts.} By
+  \cref{lem:pencil-d-lift-one-witness}(2), it remains to show that
+  $\dim \mathcal{L}(p, \pi)$ is the least dimension of a space of lifts of
+  a nondegenerate realization of $G$. A general nondegenerate realization
+  has the least dimension (\cref{lem:pencil-d-lift-one-witness}(1)), so it
+  is enough that a general one, $(p', \pi')$, has
+  $\dim \mathcal{L}(p', \pi') \ge \dim L(q)$. The following conditions
+  hold at $(p, \pi)$, are open, and do not change under rescaling, so they
+  hold at $(p', \pi')$: every point $p'_v$ has a nonzero last coordinate,
+  every normal of a panel $\pi'_v$ has a nonzero third coordinate, and
+  three points of each $N[v]$ are linearly independent. We rescale the points
+  to $p'_v = (q'_v, z'_v, 1)$, which does not change the dimension
+  (\cref{lem:pencil-d-lift-maps}(2)). So $(p', \pi')$ consists of the
+  points of a lifted picture $(q', z')$ and of planes through those of the
+  closed neighbourhoods. As the third coordinate of its normal is not
+  zero, $\pi'_v$ again consists of the vectors whose third coordinate is a
+  fixed linear form in the other three. So $z' \in L(q')$, and deleting
+  the third coordinate is injective on $\pi'_v$. Hence adjacent bodies
+  have distinct picture points, three picture points of each $N[v]$ are
+  not on a line, and $q'$ is admissible. As above,
+  $\dim \mathcal{L}(p', \pi') = \dim L(q')$, and
+  $\dim L(q') \ge \dim L(q)$, as $q$ is a regular picture
+  (\cref{def:pencil-min-lifting-picture}).
+\end{proof}
+
+\subsection{A body of degree two in a planar-rigid set}
+\label{sec:pencil-d-ear}
+
+Over a general picture all bodies of a planar-rigid set $W$ have one panel
+(\cref{rem:pencil-lifted-flatness}), and lifted pictures do not help. In
+such a graph we find a body of degree two that can be removed, unless
+there is a pendant triangle as in
+\cref{lem:pencil-d-lift-pendant-triangle}.
+
+\begin{lemma}[A pendant triangle, or a body of degree two]
+  \label{lem:pencil-d-good-ear}
+  % Pins, in order: the statement; the second case (the structure's fields also have the
+  % singleton values and that G[X] is connected, which no proof uses, and which the edge to
+  % lem:cut-edge-decomposition is for); the choice of W_0 and of x.
+  \lean{Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle,
+        Graph.IsPencilGoodEar,
+        Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle}
+  \leanok
+  \uses{def:D-deficiency, def:cut-edges-2ec, def:pencil-closed-nbhd,
+        def:pencil-lifted-hypotheses}
+  Let $G$ be a simple two-edge-connected graph on at least four bodies
+  that has a planar-rigid set. Suppose that $|N_{\ge 3}[v]| \le 3$ at every
+  body $v$, and that no triangle contains two bodies of degree at least
+  three. Then $G$ has two adjacent bodies of degree two with a common
+  neighbour of degree at least four, or a set $W_0$ of bodies and a body
+  $x \in W_0$ with the following properties, where
+  $X = W_0 \setminus \{x\}$.
+  \begin{enumerate}
+    \item[(i)] The body $x$ has degree two. Its neighbours $a$ and $b$ lie
+      in $X$, have degree at least three, and are not adjacent.
+    \item[(ii)] The graph $G[X]$ has minimum degree at least two, has
+      $\operatorname{def}_2(G[X]) = 1$, and has no planar-rigid set.
+    \item[(iii)] Every body of $W_0$ that has a neighbour outside $W_0$
+      has degree at least three, and every body outside $W_0$ has at most
+      two neighbours in $W_0$.
+    \item[(iv)] $\operatorname{def}_d(G - x) = \operatorname{def}_d(G)$
+      for every $d \ge 3$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:deficiency-sparse, lem:deficiency-add-body,
+        lem:deficiency-singleton-bound, lem:deficiency-tight-rigid,
+        lem:deficiency-rigid-higher, lem:deficiency-merge-rigid,
+        lem:deficiency-ear-merge, lem:cut-edge-decomposition,
+        def:open-ear}
+  Let $W_0$ be a planar-rigid set with as few bodies as possible, and let
+  $s$ be the planar singleton value (\cref{sec:main-component-sparse}).
+  Then $s(W_0) \le \operatorname{def}_2(G[W_0]) = 0$, and $s(Y) \ge 1$ for
+  every $Y \subsetneq W_0$ with $|Y| \ge 2$, as otherwise $Y$ contains a
+  planar-rigid set (\cref{lem:deficiency-sparse}). Adding a body with $t$
+  edges into a set $Y$ to $Y$ changes the singleton value by $3 - 2t$
+  (\cref{lem:deficiency-add-body}). We use two consequences.
+  \begin{itemize}
+    \item[(A)] \emph{Every body of $W_0$ has at least two neighbours in
+      $W_0$.} Two bodies of a simple graph have singleton value at least
+      one, so $|W_0| \ge 3$. If $u \in W_0$ had at most one neighbour in
+      $W_0$, then $s(W_0 \setminus \{u\}) \le s(W_0) - 1 < 0$, but it is at
+      least one.
+    \item[(B)] \emph{If two adjacent bodies $y$ and $u$ of $W_0$ each have
+      at most one neighbour in $Y = W_0 \setminus \{y, u\}$, then $W_0$ is
+      a triangle.} We add $y$ and then $u$ to $Y$. The first has at most
+      one edge into $Y$, and the second at most two into
+      $Y \cup \{y\}$. So $s(W_0) \ge s(Y) + 1 - 1$, and
+      $s(Y) \le 0$. Hence $|Y| \le 1$, and $W_0$ is a triangle by (A).
+  \end{itemize}
+
+  \emph{The body $x$.} Suppose that all bodies of $W_0$ have degree at
+  least three. As $|N_{\ge 3}[v]| \le 3$, each has at most two neighbours
+  in $W_0$, and by (A) exactly two. By (B), at any edge of $G[W_0]$, $W_0$
+  is a triangle of bodies of degree at least three, which is excluded. So
+  some body $x \in W_0$ has degree two, and by (A) its neighbours $a$ and
+  $b$ lie in $W_0$.
+
+  \emph{The pendant triangle.} Suppose that $a$ has degree two. By (A) its
+  neighbours lie in $W_0$, and by (B) at the edge $xa$, $W_0$ is the
+  triangle $\{x, a, b\}$. At least two edges leave it, as $G$ is
+  two-edge-connected and has at least four bodies, and all of them are at
+  $b$. So $b$ has degree at least four, and this is the first case of the
+  lemma. The same holds if $b$ has degree two.
+
+  Now let $a$ and $b$ have degree at least three. They are not adjacent,
+  as they would form a triangle with $x$. This is (i).
+
+  (ii) The body $x$ has one neighbour in $W_0 \setminus \{x, a\}$, namely
+  $b$. So $a$ has at least two neighbours in this set. Otherwise $W_0$ is
+  the triangle $\{x, a, b\}$, by (B), but $a$ and $b$ are not
+  adjacent. In the same way $b$ has at least two neighbours in $X$, and
+  the other bodies of $X$ have theirs by (A), as they are not adjacent to
+  $x$. So $G[X]$ has minimum degree at least two. It has no planar-rigid
+  set, as $W_0$ has as few bodies as possible. As $x$ has two edges into
+  $X$, we have $s(X) = s(W_0) + 1 \le 1$, so $s(X) = 1$. This is the planar
+  value of the partition of $X$ into single bodies. A partition with a
+  part $Y \neq X$ of at least two bodies has planar value at most
+  $s(X) - s(Y) \le 0$ (\cref{lem:deficiency-singleton-bound}), and the
+  partition into one part has planar value zero. So
+  $\operatorname{def}_2(G[X]) = 1$.
+
+  (iii) Every body of $W_0$ has two neighbours in $W_0$ by (A), so it has
+  degree at least three if it has another one. If a body $y$ outside $W_0$ had
+  three neighbours in $W_0$, they would all have degree at least three,
+  and so would $y$, against $|N_{\ge 3}[y]| \le 3$.
+
+  (iv) As $s(X) = 1$ and $s(Y) \ge 1$ for every $Y \subseteq X$ with
+  $|Y| \ge 2$, we have $\operatorname{def}_3(G[X]) = 0$
+  (\cref{lem:deficiency-tight-rigid}), and so
+  $\operatorname{def}_d(G[X]) = 0$ (\cref{lem:deficiency-rigid-higher}).
+  Hence some partition of the bodies of $G - x$ of the largest value has
+  $a$ and $b$ in one part (\cref{lem:deficiency-merge-rigid}(2)). As
+  $a - x - b$ is a chain of $G$ on $V(G) \setminus \{x\}$
+  (\cref{def:open-ear}), it follows that
+  $\operatorname{def}_d(G - x) \le \operatorname{def}_d(G)$
+  (\cref{lem:deficiency-ear-merge}). Conversely, adding $x$ to a partition
+  of the bodies of $G - x$ changes its value by $D - 2(D - 1) < 0$ if $x$
+  is alone, and by $-(D - 1)t \le 0$ for some $t \ge 0$ if it is not
+  (\cref{lem:deficiency-add-body}).
+\end{proof}
+
+\emph{Putting $x$ back.} Let $H = G - x$. In a nondegenerate realization
+of $G$ the point $p_x$ lies on the line $\pi_a \cap \pi_b$. So a lift
+$(\zeta, \varphi)$ of the restriction to $H$ extends to $G$ only if
+$\varphi_a(p_x) = \varphi_b(p_x)$, because both are the value $\zeta_x$.
+This is a linear condition on the lifts of $H$. The next lemma assumes
+that all lifts of $H$ satisfy it. The rest of the subsection shows that
+they do for the body $x$ of \cref{lem:pencil-d-good-ear}. At $d = 3$ no
+lift is taken, and the condition is not needed.
+
+\begin{lemma}[A body of degree two]
+  \label{lem:pencil-d-lift-ear}
+  % Pins, in order: the statement; the condition on the lifts of G - x at a general
+  % nondegenerate realization.
+  \lean{CombinatorialRigidity.Molecular.hasNondegLiftRank_of_ear,
+        CombinatorialRigidity.Molecular.EarLiftCondition}
+  \leanok
+  \uses{def:pencil-d-nondeg-lift-rank, def:pencil-d-general-nondegenerate}
+  Let $K$ be infinite and $d \ge 3$, and let $G$ be a simple graph that
+  has a nondegenerate realization. Let $x$ be a body of degree two whose
+  neighbours $a$ and $b$ have degree at least three, let $H = G - x$, and
+  suppose that $\operatorname{def}_d(H) \le \operatorname{def}_d(G)$. Then
+  $H$ has a nondegenerate realization. Suppose further that at a general
+  nondegenerate realization $(p, \pi)$ of $G$ every lift
+  $(\zeta, \varphi)$ of $(p, \pi)|_H$ has
+  $\varphi_a(p_x) = \varphi_b(p_x)$. If $H$ has nondegenerate lifts of
+  full rank in dimension $d$, then so does $G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-generic-steer, lem:pencil-d-lift-transfer,
+        lem:pencil-d-lift-one-witness, lem:pencil-d-lift-maps,
+        lem:pencil-d-lift-realization, lem:block-rank-ear,
+        lem:panel-support-extensor-independence,
+        lem:relative-deficiency-rank-bound,
+        lem:case-III-claim612-panel-point-exists}
+  We show (a) and (b) of \cref{lem:pencil-d-lift-transfer}. Let
+  $(p^0, \pi^0)$ and $E_Z$, for $Z = \{x\}$, be as in
+  \cref{sec:pencil-d-smaller-graphs}. In $(p^0, \pi^0)$ the panels of $a$
+  and $b$ are distinct, by (ii) at $x$. If $p^0_a$ and $p^0_b$ were both on
+  the line where they meet, then so would be $p^0_x$, against (iii) at
+  $x$. So $p^0_a \cdot n^0_b$ or $p^0_b \cdot n^0_a$ is nonzero. Let $E$
+  be the product of $E_Z$ and of $p_a \cdot n_b$ or $p_b \cdot n_a$,
+  whichever is nonzero there.
+
+  (a) Let $(p, \pi)$ be a nondegenerate realization of $H$ with
+  $E \neq 0$. As $E_Z \neq 0$, the panels $\pi_a$ and $\pi_b$ are
+  distinct, and meet in a line $\ell$. One of $p_a$ and $p_b$ lies off the
+  panel of the other. So the two points are distinct and not both on
+  $\ell$, and $\ell$ is not the line through them. Let $p_x$ be a point of
+  $\ell$ off the line $p_a p_b$, and $\pi_x$ the plane through $p_a$, $p_x$
+  and $p_b$. Then \cref{eq:pencil-incidences} and conditions (i) and (iii)
+  hold at $x$. At $a$ and $b$ condition~(iii) is empty, and condition~(ii)
+  holds as $E_Z \neq 0$.
+
+  (b) Let $(\zeta, \varphi)$ be a lift of $(p, \pi)|_H$ at a general
+  nondegenerate realization $(p, \pi)$ of $G$, and put
+  $\zeta_x = \varphi_a(p_x) = \varphi_b(p_x)$. At every body of $H$, $a$
+  and $b$ included, an extension of $\varphi_y$ to $K^4$ serves. At $x$
+  the points $p_a$, $p_x$ and $p_b$ are linearly independent, by (iii). So
+  some linear form on $K^4$ has the values $\zeta_a$, $\zeta_x$ and
+  $\zeta_b$ at them.
+
+  \emph{The rank.} So at a general nondegenerate realization of $G$ some
+  family $\lambda$ of lifts is such that $H$ has rank $t_d(H)$ at
+  $\lambda$. By condition~(iii) in dimension $d$
+  (\cref{lem:pencil-d-lift-realization}), $b_a$, $b_x$ and $b_b$ are
+  linearly independent. So the extensors of the edges $ax$ and $xb$ are
+  linearly independent (\cref{lem:panel-support-extensor-independence}).
+  By the rank addition along the chain $a - x - b$
+  (\cref{lem:block-rank-ear}),
+  \[
+    \operatorname{rank}(\lambda) \;\ge\; t_d(H) + 2(D - 1) + 2 - D
+    \;=\; t_d(H) + D \;\ge\; t_d(G) ,
+  \]
+  where the last step uses
+  $\operatorname{def}_d(H) \le \operatorname{def}_d(G)$. So
+  \cref{lem:pencil-d-lift-one-witness}(3) applies.
+\end{proof}
+
+\emph{The lifts of the rest of $W_0$ are trivial.} Now let $W_0$, $x$, $a$,
+$b$ and $X = W_0 \setminus \{x\}$ be as in \cref{lem:pencil-d-good-ear},
+and let $Y = G[X]$. It is enough that every lift of $(p, \pi)|_Y$ is
+trivial. A lift $(\zeta, \varphi)$ of $(p, \pi)|_H$ then restricts to a
+trivial lift on $X$, so that $\varphi_a$ and $\varphi_b$ are the
+restrictions of one linear form on $K^4$, and they agree at $p_x$. For a
+lifted picture $(q, z)$ of $Y$ over a general picture this is a count of
+dimensions. By \cref{eq:pencil-lifts-of-lifted-picture} the space of its
+lifts has dimension
+$\dim L_Y(q) = 3 + \operatorname{def}_2(Y) = 4$, and the trivial lifts
+form a space of dimension four too, if the lifted points span $K^4$. That
+every lift is trivial is an open condition on the points of $X$. It
+remains to see that the points of $X$ in the realizations of $G$ are
+general enough: a polynomial that is nonzero at the points of the lifted
+picture must be nonzero at the points of $X$ in some realization of $G$.
+We therefore parametrize the points of $X$ by the panels of the bodies of
+$X$ alone, as in \cref{def:pencil-d-steer}, and show that for general
+parameters the points extend to a realization of $G$. This uses
+\cref{lem:pencil-d-good-ear}(iii): a body outside $W_0$ has at most two
+neighbours in $X$, so its panel can be chosen after their points.
+
+For $v \in X$ let $T_v = N_{\ge 3}[v] \cap X$, with the degrees taken in
+$G$. Let $\Gamma_X$ be the vector space whose points $t$ consist of a
+vector $m_u \in K^4$ at every body $u \in X$ that has degree at least
+three in $G$, and of three auxiliary vectors at every $v \in X$. At
+$t \in \Gamma_X$ let $p_v(t) = y_1 \times y_2 \times y_3$ at $v \in X$,
+where $y_1$, $y_2$ and $y_3$ are the vectors $m_u$ with $u \in T_v$,
+completed to three vectors by auxiliary vectors of $v$. As in
+\cref{def:pencil-d-steer}, every member of $T_v$ has a fixed place.
+
+\begin{lemma}[The points of $X$ extend to $G$]
+  \label{lem:pencil-d-ear-extend}
+  \lean{CombinatorialRigidity.Molecular.exists_earExtend_poly}
+  \leanok
+  \uses{lem:pencil-d-good-ear, def:pencil-d-steer}
+  Let $K$ be infinite, let $G$ be a multigraph that has a nondegenerate
+  realization, and let $W_0$ and $x$ have the properties (i) to (iv) of
+  \cref{lem:pencil-d-good-ear}, with $X = W_0 \setminus \{x\}$. There is a
+  nonzero polynomial $E_X$ on $\Gamma_X$ such that for every
+  $t \in \Gamma_X$ with $E_X(t) \neq 0$ there is $\mu \in \Gamma(G)$ at
+  which the point of every $v \in X$ is a nonzero multiple of $p_v(t)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-feasible-hub-conditions,
+        lem:pencil-lifted-fibre-intersection}
+  For $v \in X$ let $O_v$ be the set of the bodies outside $W_0$ that are
+  adjacent to $v$ and have degree at least three. As $x$ has degree two,
+  $N_{\ge 3}[v]$ is the disjoint union of $T_v$ and $O_v$. It has at most
+  three members, and no triangle contains two bodies of degree at least
+  three (\cref{lem:pencil-feasible-hub-conditions}).
+
+  \emph{The polynomial.} Let $E_X$ be the product of the following
+  polynomials on $\Gamma_X$: at every $v \in X$ one coordinate of
+  $p_v(t)$ that is not the zero polynomial, and $p_v(t) \cdot m_u$ for
+  every $v \in X$ and every $u \in X \setminus T_v$ of degree at least
+  three. These are nonzero polynomials. The three factors of $p_v(t)$ are
+  different parameters, and $m_u$ is not one of them. Where the factors
+  are $e_1$, $e_2$ and $e_3$ and $m_u$ is $e_4$, we have
+  $p_v(t) = e_4$ and $p_v(t) \cdot m_u = 1$.
+
+  \emph{The panels outside $W_0$.} Let $E_X(t) \neq 0$, and write
+  $p_v = p_v(t)$. At every $v \in X$ the vectors $m_u$ with $u \in T_v$
+  are linearly independent, as $p_v \neq 0$, and orthogonal to $p_v$. For
+  a body $y$ outside $W_0$ that has degree at least three and a neighbour
+  in $X$, let $A_y$ be the space of the vectors that are orthogonal to
+  $p_w$ for every neighbour $w \in X$ of $y$. We look for vectors
+  $n_y \in A_y$ such that, at every $v \in X$, the vectors $m_u$ with
+  $u \in T_v$ and $n_y$ with $y \in O_v$ are linearly independent. At one
+  $v$ this is an open condition on the family $(n_y)$, a point of the
+  vector space $\prod_y A_y$. So it is enough to satisfy it at one $v$ at
+  a time (\cref{lem:pencil-lifted-fibre-intersection}).
+
+  Let $v \in X$ with $O_v \neq \emptyset$. Then $v$ has degree at least
+  three (\cref{lem:pencil-d-good-ear}(iii)), so $v \in T_v$. We choose the
+  $n_y$ with $y \in O_v$ one after the other. At each choice there are at
+  most two vectors so far, among them $m_v$. Let $S$ be their span. We
+  need a vector of $A_y$ outside $S$, that is, $A_y \not\subseteq S$. If
+  $v$ is the only neighbour of $y$ in $X$, then $A_y = p_v^{\perp}$ has
+  dimension three. Otherwise $y$ has one more neighbour $w$ in $X$, by
+  \cref{lem:pencil-d-good-ear}(iii), and $\dim A_y \ge 2$. The bodies $v$
+  and $w$ are not adjacent, as $y$, $v$ and $w$ would be a triangle with
+  two bodies of degree at least three. So $v \notin T_w$, and
+  $E_X(t) \neq 0$ gives $p_w \cdot m_v \neq 0$. Hence $m_v$ lies in $S$
+  and not in $A_y$. If $A_y \subseteq S$, then the two are equal, as
+  $\dim S \le 2$, a contradiction.
+
+  \emph{The parameters $\mu$.} Let $\mu \in \Gamma(G)$ have the vector
+  $m_u$ at every $u \in X$ of degree at least three, and $n_y$ at every
+  $y$ as above. At $v \in X$ the normals of the bodies of $N_{\ge 3}[v]$
+  are then linearly independent and orthogonal to $p_v$. Let the first
+  three auxiliary vectors of $v$ be such that they complete these normals
+  to a basis of $p_v^{\perp}$. The other parameters are arbitrary. Then
+  the point of $v$ at $\mu$ is a nonzero multiple of $p_v$.
+\end{proof}
+
+\begin{lemma}[The lifts of the rest of $W_0$ are trivial]
+  \label{lem:pencil-d-ear-free}
+  % Pins, in order: the statement; the last step, at one realization; the lifted picture of Y.
+  \lean{CombinatorialRigidity.Molecular.holdsGenerally_earFree,
+        CombinatorialRigidity.Molecular.earFree_of_finrank_baseLiftSpaceTilde_le,
+        CombinatorialRigidity.Molecular.exists_earFree_config}
+  \leanok
+  \uses{lem:pencil-d-good-ear, def:pencil-d-lift,
+        def:pencil-d-general-nondegenerate, lem:pencil-d-lift-ear}
+  Let $K$ be infinite, let $G$ be a simple graph that has a nondegenerate
+  realization, and let $W_0$, $x$, $a$ and $b$ be as in
+  \cref{lem:pencil-d-good-ear}, with $X = W_0 \setminus \{x\}$. At a
+  general nondegenerate realization $(p, \pi)$ of $G$ every lift of
+  $(p, \pi)|_{G[X]}$ is trivial. Consequently every lift
+  $(\zeta, \varphi)$ of $(p, \pi)|_{G - x}$ has
+  $\varphi_a(p_x) = \varphi_b(p_x)$, as \cref{lem:pencil-d-lift-ear}
+  assumes.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-ear-extend, lem:pencil-d-steer,
+        lem:pencil-d-lift-no-rigid, thm:pencil-jj-equality,
+        lem:pencil-lifted-planes-separate,
+        lem:pencil-lifted-conjunct-three, lem:pencil-d-condition-linear,
+        lem:pencil-lifted-fibre-intersection,
+        lem:pencil-feasible-hub-conditions}
+  Let $Y = G[X]$. For vectors $p_v \in K^4$ at the bodies of $X$ consider
+  two conditions:
+  \begin{enumerate}
+    \item[(1)] the vectors $p_v$ with $v \in X$ span $K^4$;
+    \item[(2)] $\dim \widetilde{\mathcal{L}}(p) \le |X| + 4$, where
+      $\widetilde{\mathcal{L}}(p)$ is the space of
+      \cref{sec:pencil-d-lift} for $Y$.
+  \end{enumerate}
+  Both are open, and do not change when the vectors are multiplied by
+  nonzero scalars.
+
+  \emph{The two conditions are sufficient.} Let $(p, \pi)$ be a
+  nondegenerate realization of $G$ whose points at the bodies of $X$
+  satisfy (1) and (2). By \cref{eq:pencil-extended-lifts}, the space of
+  the lifts of $(p, \pi)|_Y$ has dimension at most four. The trivial lifts
+  form a subspace of it. A linear form $\psi$ on $K^4$ that vanishes at
+  the points $p_v$ with $v \in X$ is zero, by (1), so this subspace has
+  dimension four. Hence every lift is trivial.
+
+  \emph{A lifted picture of $Y$.} The graph $Y$ is simple and has minimum
+  degree at least two, no planar-rigid set, and
+  $\operatorname{def}_2(Y) = 1$ (\cref{lem:pencil-d-good-ear}(ii)). So a
+  general picture $q$ of $Y$ is regular with $\dim L_Y(q) = 4$
+  (\cref{thm:pencil-jj-equality}) and has no three points on a line, and
+  some height $z \in L_Y(q)$ has pairwise distinct functions $h_v$, as in
+  the proof of \cref{lem:pencil-d-lift-no-rigid}. Let $p_v$ be the lifted
+  points of $(q, z)$. For them \cref{eq:pencil-lifts-of-lifted-picture}
+  holds, by the same argument, and with \cref{eq:pencil-extended-lifts} it
+  gives (2). They also satisfy (1). Suppose that a nonzero linear form on
+  $K^4$ vanishes at all of them. If it involves the third coordinate, then
+  $z$ is globally affine, and all functions $h_v$ are equal. If not, all
+  points of $q$ lie on a line. Both are excluded.
+
+  \emph{The lifted picture has parameters in $\Gamma_X$.} Let $n_u$ be the
+  normal vectors for $(q, z)$ of \cref{lem:pencil-lifted-conjunct-three},
+  and let $v \in X$. The set $T_v$ has at most three members
+  (\cref{lem:pencil-feasible-hub-conditions}). If it has three, then
+  $v \in T_v$, as a body of degree at most two has at most two neighbours.
+  So the $n_u$ with $u \in T_v$ are linearly independent
+  (\cref{lem:pencil-lifted-conjunct-three}(1)). They are orthogonal to
+  $p_v$, which lies in the panel of each body of its closed neighbourhood.
+  We put $m_u = n_u$ and complete these vectors by auxiliary vectors to a
+  basis of $p_v^{\perp}$. This gives $t_0 \in \Gamma_X$ at which
+  $p_v(t_0)$ is a nonzero multiple of $p_v$ at every $v \in X$. So (1) and
+  (2) hold at the vectors $p_v(t_0)$.
+
+  \emph{Into $G$.} As (1) and (2) are open, they hold at the vectors
+  $p_v(t)$ for a general $t \in \Gamma_X$. So they hold at some
+  $t \in \Gamma_X$ with $E_X(t) \neq 0$, and by
+  \cref{lem:pencil-d-ear-extend} at the points of $X$ at some
+  $\mu \in \Gamma(G)$. Hence they hold at a general $\mu \in \Gamma(G)$.
+  Together with \cref{lem:pencil-d-steer}(2) this shows that they hold at
+  a general nondegenerate realization of $G$.
+
+  \emph{The consequence.} Let $(\zeta, \varphi)$ be a lift of
+  $(p, \pi)|_{G - x}$. Its restriction to $X$ is trivial, so some linear
+  form $\psi$ on $K^4$ has $\varphi_a = \psi|_{\pi_a}$ and
+  $\varphi_b = \psi|_{\pi_b}$. The point $p_x$ lies in both panels, and
+  $\varphi_a(p_x) = \psi(p_x) = \varphi_b(p_x)$.
+\end{proof}
+
+\begin{fmlnote}
+  The formalization has a third condition besides (1) and (2), that the
+  points of each closed neighbourhood of $G[X]$ span three dimensions, and
+  its general statement includes it. The proof above does not need it,
+  since \cref{eq:pencil-extended-lifts} counts the lifts and not only
+  their maps.
+\end{fmlnote}
+
+\subsection{The theorem in every dimension}
+\label{sec:pencil-d-generic}
+
+Claim (c) in dimension $d$ is about the graphs that have a pencil
+realization that is nondegenerate in dimension $d$, and the induction is
+about those that have a nondegenerate realization in dimension three. We
+first show that they are the same graphs.
+
+\begin{lemma}[Nondegeneracy in dimension $d$ and in dimension three]
+  \label{lem:pencil-d-nondegenerate-feasible}
+  \lean{CombinatorialRigidity.Molecular.gradedPencilNondegFeasible_iff}
+  \leanok
+  \uses{def:pencil-d-nondegenerate, def:pencil-nondegenerate}
+  Let $K$ be infinite, let $d \ge 3$, and let $G$ be a multigraph. Then $G$
+  has a pencil realization that is nondegenerate in dimension $d$
+  (\cref{def:pencil-d-nondegenerate}) exactly when it has a nondegenerate
+  pencil realization (\cref{def:pencil-nondegenerate}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-lift-realization, lem:pencil-d-mutual-incidence,
+        lem:pencil-lifted-fibre-intersection,
+        lem:pencil-d-embed-realization}
+  If $G$ has a nondegenerate realization $(p, \pi)$, then the family of
+  $d - 3$ lifts that are all zero gives one that is nondegenerate in
+  dimension $d$ (\cref{lem:pencil-d-lift-realization}). It is the
+  embedding of $(p, \pi)$ in dimension $d$
+  (\cref{lem:pencil-d-embed-realization}).
+
+  Conversely, let $(b, \Pi)$ be a pencil realization of $G$ that is
+  nondegenerate in dimension $d$. We look for a linear map
+  $g \colon K^{d+1} \to K^4$ such that, at every body $v$,
+  \begin{enumerate}
+    \item[(1)] $g$ is injective on $\Pi_v$, and
+    \item[(2)] the subspaces $g(\Pi_w)$ of $K^4$ with
+      $w \in N_{\ge 3}[v]$ have dimension three and linearly independent
+      normal vectors.
+  \end{enumerate}
+  Given $g$, let $p_v = g(b_v)$ and $\pi_v = g(\Pi_v)$. As
+  $b_w \in \Pi_v$ for every $w \in N[v]$
+  (\cref{lem:pencil-d-mutual-incidence}), \cref{eq:pencil-incidences}
+  holds. In conditions (i) and (iii) the vectors $b_w$ lie in one subspace
+  $\Pi_v$, on which $g$ is injective, so the vectors $p_w$ are linearly
+  independent as they are. Condition~(ii) is (2). So $(p, \pi)$ is a
+  nondegenerate realization of $G$.
+
+  \emph{One condition at a time.} Let $u_1$, $u_2$ and $u_3$ be a basis of
+  $\Pi_w$. The vector $g(u_1) \times g(u_2) \times g(u_3)$ is nonzero
+  exactly when $g$ is injective on $\Pi_w$, and it is then a normal vector
+  of $g(\Pi_w)$. So (1) at $v$ says that one such vector is not zero, and
+  (2) at $v$ that several are linearly independent. Their coordinates are
+  polynomials in the entries of $g$, so these are open conditions on $g$.
+  As $K$ is infinite, it is enough to find a map $g$ for each of them
+  (\cref{lem:pencil-lifted-fibre-intersection}). For (1) at $v$ this is
+  clear, and so it is for (2) at $v$ if $T = N_{\ge 3}[v]$ has at most one
+  member. Let $|T| \ge 2$. We have $|T| \le 3$, as noted after
+  \cref{def:pencil-d-nondegenerate}.
+
+  \emph{Three subspaces of $b_v^{\perp}$.} Let $B = b_v^{\perp}$, which
+  has dimension $d$. For $w \in T$ let $L_w = \Pi_w^{\perp}$, of dimension
+  $d - 2$. It lies in $B$, as $b_v \in \Pi_w$. By condition~(ii) in
+  dimension $d$, two of these spaces span at least $d - 1$ dimensions, and
+  if $|T| = 3$, then the three span $B$. Write them $L_1$ and $L_2$ if
+  $|T| = 2$, and put $L_3 = B$. Write them $L_1$, $L_2$ and $L_3$ if
+  $|T| = 3$. In both cases:
+  \begin{itemize}
+    \item[($*$)] for every $i$ with $\dim L_i = d - 2$, and $j$ and $k$
+      the other two indices, a general point
+      $(\mu_1, \mu_2, \mu_3)$ of $L_1 \times L_2 \times L_3$ has
+      $L_i + K \mu_j + K \mu_k = B$.
+  \end{itemize}
+  Indeed, $B / L_i$ has dimension two. The images of $L_j$ and $L_k$ in it
+  are not zero, and together they span it. So there are vectors in $L_j$
+  and in $L_k$ whose images are linearly independent, and this is an open
+  condition on the pair $(\mu_j, \mu_k)$.
+
+  \emph{The map $g$.} By ($*$) and \cref{lem:pencil-lifted-fibre-intersection},
+  some $(\mu_1, \mu_2, \mu_3) \in L_1 \times L_2 \times L_3$ satisfies
+  $L_i + K \mu_j + K \mu_k = B$ for every $i$ with $\dim L_i = d - 2$. Let
+  $f \in K^{d+1}$ be a vector outside $B$, and let
+  \[
+    g(y) \;=\; (f \cdot y,\ \mu_1 \cdot y,\ \mu_2 \cdot y,\
+    \mu_3 \cdot y) .
+  \]
+  Let $w \in T$ be the body with $L_w = L_i$. If $y \in \Pi_w$ and
+  $g(y) = 0$, then $y$ is orthogonal to $L_i$, $\mu_j$, $\mu_k$ and $f$,
+  which together span $K^{d+1}$, so $y = 0$. Hence $g$ is injective on
+  $\Pi_w$. As $\mu_i \in \Pi_w^{\perp}$, the subspace $g(\Pi_w)$ lies in
+  the hyperplane of $K^4$ in which the coordinate of $\mu_i$ is zero, and
+  so it is this hyperplane. These are different coordinate hyperplanes for
+  different $w \in T$, and their normal vectors are linearly independent.
+\end{proof}
+
+\begin{theorem}[Nondegenerate realizations at the deficiency rank]
+  \label{thm:pencil-d-generic}
+  % Pins, in order: parts (1) and (2).
+  \lean{CombinatorialRigidity.Molecular.hasNondegLiftRank_of_simple,
+        CombinatorialRigidity.Molecular.hasGradedNondegPencilRealization_of_simple}
+  \leanok
+  \uses{def:pencil-d-nondeg-lift-rank, def:pencil-d-nondegenerate,
+        def:pencil-d-rank-hypothesis}
+  Let $K$ be infinite and $d \ge 3$, and let $G$ be a simple graph with at
+  least one body.
+  \begin{enumerate}
+    \item If $G$ has a nondegenerate realization
+      (\cref{def:pencil-nondegenerate}), then $G$ has nondegenerate lifts
+      of full rank in dimension $d$.
+    \item If $G$ has a pencil realization that is nondegenerate in
+      dimension $d$ (\cref{def:pencil-d-nondegenerate}), then it has one at
+      the deficiency rank (\cref{def:pencil-d-rank-hypothesis}).
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-lift-small, lem:pencil-d-lift-cut-edge,
+        lem:pencil-d-lift-pendant, lem:pencil-d-lift-pendant-triangle,
+        lem:pencil-d-lift-no-rigid, thm:pencil-d-coverage,
+        lem:pencil-feasible-hub-conditions, lem:pencil-d-good-ear,
+        lem:pencil-d-lift-ear, lem:pencil-d-ear-free,
+        def:cut-edges-2ec, lem:two-edge-connected-degree,
+        lem:pencil-d-nondegenerate-feasible, lem:pencil-d-lift-realization}
+  (1) We argue by strong induction on the number of bodies. The table
+  gives the lemma that applies to $G$, and the smaller graphs that the
+  lemma needs. They are simple and have a body, and by the lemma they have
+  nondegenerate realizations. So by induction they have nondegenerate
+  lifts of full rank in dimension $d$.
+  \begin{center}
+  \begin{tabular}{p{6.4cm}p{3.2cm}p{3.4cm}}
+    \raggedright \emph{The graph $G$}
+      & \raggedright \emph{Smaller graphs}
+      & \raggedright \emph{The lemma} \tabularnewline
+    \hline
+    \raggedright one or two bodies, or a triangle
+      & \raggedright none
+      & \raggedright \cref{lem:pencil-d-lift-small}(1) \tabularnewline
+    \raggedright not connected
+      & \raggedright $G[V_1]$, $G[V_2]$
+      & \raggedright \cref{lem:pencil-d-lift-small}(2) \tabularnewline
+    \raggedright one edge $uv$ from $V_1$ to $V_2$, with
+      $|V_1|, |V_2| \ge 2$
+      & \raggedright $G[V_1 \cup \{v\}]$, $G[V_2 \cup \{u\}]$
+      & \raggedright \cref{lem:pencil-d-lift-cut-edge} \tabularnewline
+    \raggedright a body $v$ of degree one
+      & \raggedright $G - v$
+      & \raggedright \cref{lem:pencil-d-lift-pendant} \tabularnewline
+    \raggedright two-edge-connected, no planar-rigid set
+      & \raggedright none
+      & \raggedright \cref{lem:pencil-d-lift-no-rigid} \tabularnewline
+    \raggedright two adjacent bodies $x_1$, $x_2$ of degree two with a
+      common neighbour of degree at least four
+      & \raggedright $G - \{x_1, x_2\}$
+      & \raggedright \cref{lem:pencil-d-lift-pendant-triangle}
+        \tabularnewline
+    \raggedright a planar-rigid set $W_0$ and a body $x \in W_0$ as in
+      \cref{lem:pencil-d-good-ear}
+      & \raggedright $G - x$
+      & \raggedright \cref{lem:pencil-d-lift-ear} \tabularnewline
+  \end{tabular}
+  \end{center}
+  Every graph $G$ is in some row. Indeed, let $G$ be connected with at
+  least three bodies. If it is not two-edge-connected, then exactly one
+  edge joins some set $V_1$ of bodies to its complement $V_2$, where both
+  are not empty (\cref{def:cut-edges-2ec}), and the third or the fourth
+  row applies. Let $G$ be two-edge-connected. Then its bodies have degree
+  at least two (\cref{lem:two-edge-connected-degree}), and if it has three
+  bodies, it is a triangle. Let it have at least four. If it has no
+  planar-rigid set, the fifth row applies, as $G$ lifts to full rank in
+  dimension $d$ (\cref{thm:pencil-d-coverage}). If it has one, then
+  \cref{lem:pencil-d-good-ear} gives one of the last two rows. Its
+  hypotheses hold by \cref{lem:pencil-feasible-hub-conditions}. In the
+  last row, \cref{lem:pencil-d-lift-ear} has a hypothesis on the lifts of
+  $G - x$, which is \cref{lem:pencil-d-ear-free}.
+
+  (2) By \cref{lem:pencil-d-nondegenerate-feasible}, $G$ has a
+  nondegenerate realization, so (1) applies. By
+  \cref{def:pencil-d-nondeg-lift-rank}, some nondegenerate realization of
+  $G$ has a family $\lambda$ of lifts with
+  $\operatorname{rank}(\lambda) = t_d(G)$. The realization $(b, \Pi)$ of
+  $\lambda$ is nondegenerate in dimension $d$ and has this rank
+  (\cref{lem:pencil-d-lift-realization}).
+\end{proof}
+
+With the reduction of \cref{sec:pencil-reduction}, the theorem completes
+the proof of the pencil realization theorem in every dimension.
+
+\begin{corollary}[The pencil realization theorem in every dimension]
+  \label{cor:pencil-d-claims}
+  \lean{Graph.graded_pencil_claims}
+  \leanok
+  \uses{def:pencil-d-rank-hypothesis, def:pencil-d-distinct-realization,
+        def:pencil-d-nondegenerate}
+  Let $K$ be an infinite field, let $d \ge 3$, and let $G$ be a multigraph
+  with at least one body.
+  \begin{enumerate}
+    \item[(a)] $G$ has a pencil realization at the deficiency rank in
+      dimension $d$ (\cref{def:pencil-d-rank-hypothesis}).
+    \item[(b)] If $G$ is simple, it has one with linearly independent
+      normals at adjacent bodies (\cref{def:pencil-d-distinct-realization}).
+    \item[(c)] If $G$ is simple and has a pencil realization that is
+      nondegenerate in dimension $d$, it has one at the deficiency rank
+      (\cref{def:pencil-d-nondegenerate}).
+  \end{enumerate}
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:pencil-d-realization-theorem, thm:pencil-d-generic}
+  Claims (a) and (b) are \cref{thm:pencil-d-realization-theorem}, and
+  claim (c) is \cref{thm:pencil-d-generic}(2).
+\end{proof}
+
+At $d = 3$ these are the three claims of
+\cref{thm:pencil-realization-theorem}, by
+\cref{lem:pencil-d-rank-agrees-three} and
+\cref{lem:pencil-d-nondegenerate-three}. In every dimension a pencil
+realization is a hinge-coplanar realization
+(\cref{rem:pencil-d-strongest}). So claim (a) strengthens Katoh and
+Tanigawa's theorem that every multigraph has a hinge-coplanar realization
+at the deficiency rank (KT Theorem~5.6~\cite{katohTanigawa2011}).
+
+\subsection{Dimension three, examples and remarks}
+\label{sec:pencil-nondeg-remarks}
+
+No later proof uses this subsection. It compares the chapter at $d = 3$
+with \cref{sec:pencil-theorem-nondegenerate}, shows with two examples why
+lifted pictures do not prove claim (c), and compares the lifts with
+Whiteley's scenes.
+
+\emph{Dimension three.} At $d = 3$ a family of $d - 3$ lifts is empty, and
+its rank is that of $(p, \pi)$. So \cref{thm:pencil-d-generic}(1) says
+that a general nondegenerate realization of $G$ has the deficiency rank,
+which is \cref{rthm:pencil-theorem-nondegenerate}, and each step is the
+step of the same name in \cref{sec:pencil-theorem-nondegenerate}. The
+hypotheses on lifts are then empty: (b) in
+\cref{lem:pencil-d-lift-transfer}, and the condition
+$\varphi_a(p_x) = \varphi_b(p_x)$ in \cref{lem:pencil-d-lift-ear}. So the
+proof at $d = 3$ does not need \cref{lem:pencil-d-ear-extend} and
+\cref{lem:pencil-d-ear-free}, and uses of \cref{lem:pencil-d-good-ear}
+only (i) and (iv).
+
+\begin{lemma}[Two bodies with three common neighbours]
+  \label{lem:pencil-lifted-two-hubs-obstruction}
+  % Pins, in order: the first statement; the second.
+  \lean{CombinatorialRigidity.Molecular.not_isNondegPencilRealization_of_two_hubs_three_common,
+        CombinatorialRigidity.Molecular.not_isNondeg_pencilConfigPoint_of_two_hubs_three_common}
+  \leanok
+  \uses{def:pencil-nondegenerate, def:pencil-d-configuration}
+  Let $a \neq b$ be bodies of degree at least three of a multigraph $G$
+  that have three common neighbours $x$, $y$ and $z$. At every
+  nondegenerate realization of $G$ the points of $x$, $y$ and $z$ lie on
+  one line. So if $q$ is a picture of $G$ at which $q_x$, $q_y$ and $q_z$
+  do not lie on a line, then no nondegenerate realization of $G$ has as
+  its points the lifted points of $q$, whatever the height.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-mutually-incident}
+  Both $a$ and $b$ lie in $N_{\ge 3}[x]$. So by (ii) the panels $\pi_a$
+  and $\pi_b$ are distinct, and they meet in a line. It contains the
+  points of $x$, $y$ and $z$, by \cref{eq:pencil-incidences}. If $q_x$,
+  $q_y$ and $q_z$ do not lie on a line, then the vectors $(q_x, 1)$,
+  $(q_y, 1)$ and $(q_z, 1)$ are linearly independent, and so are the
+  lifted points, which are these vectors with one more coordinate.
+\end{proof}
+
+At $K_{2,3}$ take the two bodies of degree three for $a$ and $b$. This
+graph has a nondegenerate realization at its deficiency rank
+(\cref{sec:pencil-theorem-examples}), but no lifted picture over a general
+picture is one. The five bodies form a planar-rigid set, as
+\cref{sec:pencil-theorem-nondegenerate} shows. The next remark explains
+why lifted pictures fail there.
+
+\begin{remark}[A planar-rigid set has one panel over a general picture]
+  \label{rem:pencil-lifted-flatness}
+  Let $K$ be infinite, let $W$ be a planar-rigid set of bodies of a simple
+  graph $G$ of minimum degree at least two, let $q$ be a general picture
+  of $G$, and let $z \in L(q)$. Then there is one affine function $h$ on
+  $K^2$ such that $z$ agrees with $h$ on $N[v]$ for every $v \in W$, so
+  that all bodies of $W$ have one panel. Indeed, $G[W]$ is a simple
+  connected graph of minimum degree at least two
+  (\cref{lem:pencil-contract-standing-rigid}), so at a general picture its
+  lifting space has dimension $3 + \operatorname{def}_2(G[W]) = 3$
+  (\cref{thm:pencil-jj-equality}) and consists of the globally affine
+  heights (\cref{lem:pencil-lifting-space-affine}). The restriction of $z$
+  to $W$ lies in this space, so it agrees with an affine function $h$. At
+  $v \in W$ the affine function with which $z$ agrees on $N[v]$ is equal
+  to $h$ at the points of the bodies of $W$ in $N[v]$, which do not lie on
+  a line, so it is $h$. Over the real numbers this is an instance of
+  Whiteley's theorem that a picture has only flat scenes exactly when a
+  corresponding plane framework is infinitesimally
+  rigid~\cite[Corollary~4.2(i)]{whiteley1984}.
+
+  So if two bodies of $W$ of degree at least three lie in one closed
+  neighbourhood, then condition~(ii) fails at every lifted picture over a
+  general picture. This happens also where no two bodies have three common
+  neighbours. Let $G$ have three bodies $c_1$, $c_2$ and $c_3$ and, for
+  each pair $i < j$, two bodies of degree two that are adjacent to $c_i$
+  and $c_j$. It has nine bodies and twelve edges, so the partition into
+  single bodies has planar value $3 \cdot 8 - 2 \cdot 12 = 0$, and $G$ has
+  a planar-rigid set (\cref{lem:deficiency-sparse}). In a planar-rigid set
+  with as few bodies as possible every body has two neighbours (the proof
+  of \cref{lem:pencil-d-good-ear}). So it contains a body of degree two and
+  both of its neighbours $c_i$ and $c_j$, and condition~(ii) fails there.
+  But $G$ has a nondegenerate realization. Take three planes $\pi_{c_i}$
+  with linearly independent normals, and a point of each that lies in
+  neither of the other two. Put each body $x$ between $c_i$ and $c_j$ on
+  the line $\pi_{c_i} \cap \pi_{c_j}$, and let $\pi_x$ be the plane through
+  the points of $x$, $c_i$ and $c_j$, which are not on a line.
+\end{remark}
+
+\begin{remark}[Lifts and Whiteley's scenes in higher dimensions]
+  \label{rem:pencil-d-lift-scenes}
+  The lifts are scenes in the sense of Whiteley's scene analysis in higher
+  dimensions~\cite[\S 7.2]{whiteley1984}. There a picture places the points
+  of an incidence structure in $k$-space. A scene over it gives each point
+  a height, and each face a hyperplane of $(k + 1)$-space that is not
+  vertical and contains the lifted points of the face (Definition~7.2).
+  Take the incidence structure whose points are the bodies of $G$ and whose
+  faces are the closed neighbourhoods. At $k = 2$ the heights of its scenes
+  form the lifting space $L(q)$ (\cref{rem:pencil-scenes}). At $k = 3$, in
+  homogeneous coordinates, its scenes over the points $p$ are the elements
+  $(\zeta, \psi)$ of $\widetilde{\mathcal{L}}(p)$. In a lift only the
+  restriction of $\psi_v$ to $\pi_v$ is given, and $\pi_v$ contains the
+  points of the face. The trivial lifts are the restrictions of
+  Whiteley's flat scenes, in which all faces have one hyperplane
+  (p.~292).
+
+  Over a plane picture the scenes correspond to the motions of a plane
+  framework~\cite[Proposition~4.1]{whiteley1984}
+  (\cref{lem:pencil-lifting-planes-motions}). This does not extend to the
+  lifts. A scene over $k$-space has $k + 1$ coordinates for each face, and
+  Whiteley obtains a framework of bodies in $n$-space only if
+  $k + 1 = n(n + 1)/2$, which excludes $k = 3$ (p.~293).
+\end{remark}
+
+The lifts of a realization are also compatible with the projective
+transformations of three-space.
+
+\begin{lemma}[The lifts of a transformed realization]
+  \label{lem:pencil-d-lift-transport}
+  % Pins, in order: the bijection; the ranks.
+  \lean{CombinatorialRigidity.Molecular.liftTransport_mem_baseLiftSpace_iff,
+        CombinatorialRigidity.Molecular.finrank_liftNormal_transport}
+  \leanok
+  \uses{def:pencil-d-lift, def:pencil-d-lifted-realization}
+  Let $G$ be a multigraph, let $(p, \pi)$ be as in
+  \cref{def:pencil-d-lift}, and let $g$ be an invertible linear map of
+  $K^4$. Write $gp$ and $g\pi$ for the families of the vectors $g(p_v)$ and
+  of the subspaces $g(\pi_v)$. Then
+  $(\zeta, \varphi) \mapsto (\zeta, (\varphi_v \circ g^{-1})_v)$ is a
+  linear bijection from $\mathcal{L}(p, \pi)$ to
+  $\mathcal{L}(gp, g\pi)$. For $d \ge 3$, the induced bijection from
+  $\mathcal{L}(p, \pi)^{d-3}$ to $\mathcal{L}(gp, g\pi)^{d-3}$ preserves
+  the rank.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-rank-collineation}
+  We have $\zeta_w = \varphi_v(p_w)$ exactly when
+  $\zeta_w = (\varphi_v \circ g^{-1})(g(p_w))$. The normals $b_v$ of
+  \cref{def:pencil-d-lifted-realization} are mapped by the invertible
+  linear map of $K^{d+1}$ that acts as $g$ on the first three and the last
+  coordinates and fixes the others, which does not change the rank
+  (\cref{lem:pencil-d-rank-collineation}).
+\end{proof}

@@ -935,7 +935,7 @@ theorem finrank_span_rigidityRows_cutEdge_eq [Finite α] [Finite β] {n : ℕ}
   exact le_antisymm hB2' hlb
 
 /-- **Rows from the hinges at the links** (a step of `lem:case-cut-edge-realization`, of
-`lem:pencil-d-cut-case` and of lemmas of `sec:main-component`): if `sideExt` agrees with the hinges
+`lem:pencil-d-cut-case` and of lemmas of `sec:pencil-claim-c`): if `sideExt` agrees with the hinges
 of `Fᵢ` at the links of `Gᵢ = Fᵢ.graph` (`hagree`), then the framework `⟨Gᵢ, sideExt⟩` has the rows
 of `Fᵢ`, as the rows of an edge are determined by its hinge; so the two spans of rows are equal. -/
 theorem span_rigidityRows_eq_of_supportExtensor_agree {Gᵢ : Graph α β}

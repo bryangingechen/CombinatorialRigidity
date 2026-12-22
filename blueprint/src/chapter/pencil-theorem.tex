@@ -35,9 +35,9 @@ enters its proof. \Cref{sec:pencil-theorem-sources} says which parts of
 the proof are classical and which are new, and guides the reader
 through the later chapters. These, \cref{sec:pencil-realization},
 \cref{sec:pencil-lifting}, \cref{sec:pencil-reduction},
-\cref{sec:pencil-induction}, \cref{sec:pencil-cases},
-\cref{sec:main-component} and \cref{sec:pencil-d}, carry out the whole
-proof.
+\cref{sec:pencil-induction}, \cref{sec:pencil-cases} and
+\cref{sec:pencil-claim-c}, carry out the whole proof. The chapter ends
+with two remarks on the lifting space (\cref{sec:pencil-theorem-remarks}).
 
 \subsection{The theorem}
 \label{sec:pencil-theorem-statement}
@@ -1012,9 +1012,9 @@ takes one reading to the other, and the two ranks agree
 \cref{sec:pencil-theorem-nondegenerate} the lifted point $p_v$ is the
 point of $v$ in this chapter, and we compute with the lines through the
 lifted points. Every
-result that it cites from \cref{sec:pencil-induction},
-\cref{sec:pencil-cases} and \cref{sec:pencil-d} is stated there in the
-polar form, and is to be read through the polarity. We say so here once,
+result that it cites from \cref{sec:pencil-induction} and
+\cref{sec:pencil-cases} is stated there in the polar form, and is to be
+read through the polarity. We say so here once,
 and not at each citation. \Cref{sec:pencil-theorem-every-dimension}
 treats the polar form, and \cref{sec:pencil-theorem-sources} gives the
 dictionary.
@@ -2770,9 +2770,7 @@ they lie in $\pi_v$, so auxiliary points of $\pi_v$ complete them to
 three points that span $\pi_v$. This is where conditions (ii) and~(iii)
 enter: they make the point of each body the meet of three planes, and
 the panel of each body of degree at most two the plane through three
-points. The parametrization is \cref{lem:pencil-d-steer}. The proof of
-\cref{lem:pencil-generic-steer} uses it with any nonzero normal vector orthogonal to the points
-at a body of degree at most two.
+points (\cref{def:pencil-d-steer}, \cref{lem:pencil-d-steer}).
 
 \emph{General nondegenerate realizations.} A property holds at a
 \emph{general nondegenerate realization} of $G$ if there is a polynomial
@@ -3051,7 +3049,7 @@ following lemma about graphs.
 The hypotheses hold when $G$ has a nondegenerate
 realization (\cref{lem:pencil-feasible-hub-conditions}). In its proof
 $W_0$ is a planar-rigid set with as few bodies as possible
-(\cref{lem:pencil-rigid-good-ear}). Every body of $W_0$ has at least two
+(\cref{lem:pencil-d-good-ear}). Every body of $W_0$ has at least two
 neighbours in $W_0$. Removing a body with fewer would leave a smaller
 set whose partition into single bodies has negative planar value, and
 such a set contains a planar-rigid set (\cref{lem:deficiency-sparse}).
@@ -3120,8 +3118,8 @@ of $G$ is at least that of $H$ plus $10 + 2 - 6 = 6$. As
 $\operatorname{def}_3(H) \le \operatorname{def}_3(G)$, the deficiency rank
 of $G$ is at most that of $H$ plus six. So $G$ has the deficiency rank
 (\cref{lem:pencil-d-lift-ear}). Of the minimal planar-rigid set, the step
-uses at $d = 3$ only that removing $x$ does not raise the deficiency, as
-the remark after \cref{thm:pencil-d-generic} notes. In \cref{sec:pencil-d},
+uses at $d = 3$ only that removing $x$ does not raise the deficiency
+(\cref{sec:pencil-nondeg-remarks}). In \cref{sec:pencil-d-ear},
 $x$ is taken in it also for a condition on lifts that the step uses from
 $d = 4$ on (\cref{lem:pencil-d-ear-free}), which
 \cref{sec:pencil-theorem-every-dimension} describes.
@@ -3296,10 +3294,8 @@ $z^1, \dots, z^{d-2}$. It lifts each body $v$ to the vector
 $b_v = (x_v, y_v, z^1_v, \dots, z^{d-2}_v, 1)$ of $K^{d+1}$. Its rank is
 the rank of the framework whose panel at $v$ has the normal vector
 $b_v$, and whose hinge at each edge is the $(d-2)$-flat where the panels
-of its ends meet (\cref{def:pencil-d-configuration}).
-\Cref{sec:pencil-d} calls the lifted picture a configuration. Over an
-admissible picture, the
-vectors $b_w$ of the closed neighbourhood of a body span a
+of its ends meet (\cref{def:pencil-d-configuration}). Over an
+admissible picture, the vectors $b_w$ of the closed neighbourhood of a body span a
 three-dimensional subspace exactly when each height agrees on that
 neighbourhood with an affine function of the picture
 (\cref{lem:pencil-d-condition-linear}). So this holds at every body
@@ -3568,8 +3564,7 @@ realizations in dimension $d$. It uses the parametrization in dimension
 three instead, and lifts (\cref{sec:pencil-d-lift}). Let a
 nondegenerate realization in dimension
 three be given, with points $p_v$ and panels $\pi_v$, which we take as
-three-dimensional subspaces of $K^4$. \Cref{sec:pencil-d-lift} writes
-them $b^0_v$ and $\Pi^0_v$. A \emph{lift} of the realization is a map
+three-dimensional subspaces of $K^4$. A \emph{lift} of the realization is a map
 $\zeta \colon V(G) \to K$ with a linear form $\varphi_v$ on $\pi_v$ at
 every body $v$, such that $\zeta_w = \varphi_v(p_w)$ for every $w$ in the
 closed neighbourhood of $v$ (\cref{def:pencil-d-lift}). The lift is
@@ -3591,15 +3586,16 @@ coordinate, and the plane $\Pi_v$ of the vectors
 $(y_1, y_2, y_3, \varphi^1_v(y), \dots, \varphi^{d-3}_v(y), y_4)$ with
 $y \in \pi_v$. It is a nondegenerate pencil realization in dimension $d$
 (\cref{lem:pencil-d-lift-realization}). Here again the points of
-dimension three become normal vectors. At a lifted picture $(q, z)$ the
-lift by heights $z^2, \dots, z^{d-2}$ of $L(q)$ is the lifted picture in
-dimension $d$ with the heights $z, z^2, \dots, z^{d-2}$. The induction
-proves that a general lift of a general nondegenerate realization in
-dimension three has the deficiency rank in dimension $d$
-(\cref{def:pencil-d-nondeg-lift-rank}). As in dimension three, one lift at
-that rank suffices, at a realization where the space of lifts is
-smallest (\cref{lem:pencil-d-lift-one-witness}). At $d = 3$ a lift
-inserts no coordinate, and this is the statement of
+dimension three become normal vectors. At a lifted picture $(q, z)$,
+heights $z^2, \dots, z^{d-2}$ in $L(q)$ are the maps of $d - 3$ lifts,
+and these give the lifted picture in dimension $d$ with the heights
+$z, z^2, \dots, z^{d-2}$. The induction proves that a general
+nondegenerate realization in dimension three has $d - 3$ lifts that give
+the deficiency rank in dimension $d$
+(\cref{def:pencil-d-nondeg-lift-rank}). It is enough to find such lifts at
+one realization where the space of lifts is smallest
+(\cref{lem:pencil-d-lift-one-witness}). At $d = 3$ there are no lifts to
+choose, and this is the statement of
 \cref{rthm:pencil-theorem-nondegenerate}.
 
 A step passes from a smaller graph $H$ to $G$ by restricting the lifts
@@ -3607,7 +3603,7 @@ of $G$ to $H$. Besides the condition of
 \cref{sec:pencil-theorem-nondegenerate} under which the missing bodies
 can be put back, the lifts of $H$ must extend to $G$
 (\cref{lem:pencil-d-lift-transfer}). On at most two bodies and at a
-triangle every lift has the deficiency rank, and at two sides with no
+triangle any $d - 3$ lifts give the deficiency rank, and at two sides with no
 edge between them the lifts are the pairs of lifts of the sides
 (\cref{lem:pencil-d-lift-small}). At a cut edge, at a body of degree one
 and at a pendant triangle the lifts of the smaller graphs extend
@@ -3618,7 +3614,7 @@ which the lifted picture has the deficiency rank, with the panels of
 $z^1$ pairwise distinct. The first height then gives a nondegenerate
 realization in dimension three, as in
 \cref{sec:pencil-theorem-nondegenerate}, and the other $d - 3$ heights
-are a lift of it (\cref{lem:pencil-d-lift-no-rigid}).
+are the maps of lifts of it (\cref{lem:pencil-d-lift-no-rigid}).
 
 At a body $x$ of degree two whose neighbours $a$ and $b$ have degree at
 least three, the lifts of $H = G - x$ need not extend. A lift of $G$
@@ -3876,8 +3872,8 @@ the flat rank here is the case $d = 3$.
 \Cref{sec:pencil-induction} proves the steps of the induction on lifted
 pictures, each in every dimension where the proof uses it, and compares
 them at $d = 3$ with those of \cref{sec:pencil-theorem-induction}.
-\Cref{sec:pencil-cases} has the case analysis. \Cref{sec:main-component}
-and \cref{sec:pencil-d} prove claim (c). The table gives, for each part
+\Cref{sec:pencil-cases} has the case analysis, and
+\cref{sec:pencil-claim-c} proves claim (c). The table gives, for each part
 of this chapter, where its proof is carried out in dimension three and
 in every dimension.
 \begin{center}
@@ -3890,8 +3886,7 @@ in every dimension.
     (\cref{sec:pencil-theorem-statement})
     & \raggedright \cref{sec:pencil-duality}
     & \raggedright \cref{sec:pencil-d-realization},
-      \cref{sec:pencil-nondegenerate},
-      \cref{sec:pencil-d-nondegenerate}; the theorem,
+      \cref{sec:pencil-nondegenerate}; the theorem,
       \cref{cor:pencil-d-claims} \tabularnewline
   \raggedright The polarity (\cref{sec:pencil-theorem-prelim})
     & \raggedright \cref{sec:pencil-duality}
@@ -3900,7 +3895,7 @@ in every dimension.
   \raggedright The examples (\cref{sec:pencil-theorem-examples})
     & \raggedright \cref{sec:pencil-cycle};
       \cref{lem:pencil-mutually-incident}; $K_{2,3}$ in
-      \cref{sec:main-component-statements}
+      \cref{sec:pencil-nondeg-remarks}
     & \raggedright the hinge of an edge and the incidence at adjacent
       bodies, \cref{sec:pencil-extension} \tabularnewline
   \raggedright Lifted pictures, the lifting space, one lifted picture
@@ -3950,12 +3945,9 @@ in every dimension.
       \cref{sec:main-component-sparse},
       \cref{sec:pencil-d-deficiency} \tabularnewline
   \raggedright Claim (c) (\cref{sec:pencil-theorem-nondegenerate})
-    & \raggedright \cref{sec:main-component-statements}; the induction,
-      \cref{sec:pencil-d-lift} and \cref{sec:pencil-d-generic} at
-      $d = 3$
-    & \raggedright \cref{sec:pencil-d-nondegenerate},
-      \cref{sec:pencil-d-lift}, \cref{sec:pencil-d-generic}
-      \tabularnewline
+    & \raggedright \cref{sec:pencil-claim-c}, at $d = 3$, where there are
+      no lifts
+    & \raggedright \cref{sec:pencil-claim-c} \tabularnewline
   \raggedright The deficiency stops changing
     (\cref{sec:pencil-theorem-every-dimension})
     & \raggedright not needed
@@ -4013,14 +4005,11 @@ $d = 3$, and \cref{thm:pencil-d-flat-rank} is proved another way, by
 reading the rank off a framework in the plane
 (\cref{lem:pencil-lifting-planes-motions}) and adding the rank that a
 zero height contributes (\cref{lem:pencil-d-embed-config-rank}). The
-induction for claim (c) in \cref{sec:pencil-d-generic} proves the statement that a general lift
-of a general nondegenerate realization in dimension three has the
-deficiency rank in dimension $d$ (\cref{def:pencil-d-nondeg-lift-rank}). At
-$d = 3$ a lift is the realization itself (\cref{def:pencil-d-lift}), and
-at a graph $G$ that statement holds exactly when a general nondegenerate
-realization of $G$ has the deficiency rank
-(\cref{lem:pencil-d-lift-one-witness}), which is the statement of
-\cref{rthm:pencil-theorem-nondegenerate}.
+induction for claim (c) in \cref{sec:pencil-claim-c} is about the lifts
+of a general nondegenerate realization in dimension three
+(\cref{def:pencil-d-nondeg-lift-rank}). At $d = 3$ there are no lifts, and
+its statement is that of \cref{rthm:pencil-theorem-nondegenerate}
+(\cref{sec:pencil-nondeg-remarks}).
 
 \emph{An earlier proof of claim (c).} In dimension three, claim (c) was
 first proved without lifted pictures, by an induction closer in form to
@@ -4034,8 +4023,8 @@ induction uses all three claims at the graphs with fewer bodies, where
 the induction of \cref{sec:pencil-theorem-nondegenerate} uses, at those
 graphs, only its own statement. Its placements are made in $3$-space, so it does not
 extend to dimension $d \ge 4$. The later chapters therefore prove claim
-(c) by the one induction for every dimension, and give this route in
-the remark after \cref{thm:pencil-d-generic}. Its formalization in Lean
+(c) by the one induction for every dimension. The formalization of the
+earlier proof in Lean
 is in the history of the project, last at
 commit~\href{https://github.com/bryangingechen/CombinatorialRigidity/commit/9c68719e369aa2d8cee7f9ab2f01653bc32ba4bc}{\texttt{9c68719e}}.
 
@@ -4044,31 +4033,26 @@ induction on lifted pictures only at the simple two-edge-connected
 graphs on at least three bodies (\cref{lem:pencil-d-distinct-statement}).
 The induction for claim (c) uses the conclusion of the induction on
 lifted pictures only at graphs without a planar-rigid set. It also uses
-lemmas proved beside that induction that are not its steps: the dimension of the lifting space, the estimates on
-partitions, and lemmas of \cref{sec:main-component-statements}. Neither
+lemmas proved beside that induction that are not its steps: the
+dimension of the lifting space and the estimates on partitions. Neither
 induction uses the reduction, and the induction on lifted pictures uses
 nothing of claim (c).
 
 \emph{The two forms in the later chapters.} In dimension three the
 lifted point $p_v$ is the point of $v$ in this chapter, and we compute
 with the lines through the lifted points. \Cref{sec:pencil-lifting} and
-the chapters after it use the polar form, $d = 3$ included. There the
-lifted point $p_v$ is the normal vector of the panel of $v$, and the
+the chapters after it use the polar form for lifted pictures, $d = 3$
+included. There the lifted point $p_v$ is the normal vector of the panel of $v$, and the
 hinge of an edge $uv$ is the line where the planes $p_u^{\perp}$ and
-$p_v^{\perp}$ meet (\cref{def:pencil-d-configuration}). In
-\cref{sec:main-component} and \cref{sec:pencil-d} a lifted picture is
-called a \emph{configuration}. The two ranks agree
-(\cref{lem:pencil-config-point-join-rank}), so a statement about the
-rank of a lifted picture reads the same in both forms.
-\Cref{sec:pencil-d} writes the normal vector as $b_v$, and the plane
-polar to the flat of $v$ as $\Pi_v$, as
-\cref{sec:pencil-theorem-every-dimension} does. For claim (c) it writes
-a nondegenerate realization in dimension three as $(b^0, \Pi^0)$.
-Through the polarity, $b^0_v$ is the point $p_v$ of this chapter and
-$\Pi^0_v$ its panel $\pi_v$ (\cref{lem:pencil-d-nondegenerate-three}).
-The lemmas of \cref{sec:main-component-statements} use points and the
-normal vectors of panels, as \cref{sec:pencil-theorem-nondegenerate}
-does. \Cref{sec:pencil-realization} uses the symbols of this chapter,
+$p_v^{\perp}$ meet (\cref{def:pencil-d-configuration}). The two ranks
+agree (\cref{lem:pencil-config-point-join-rank}), so a statement about the
+rank of a lifted picture reads the same in both forms. In dimension $d$
+the normal vector of the panel of $v$ is $b_v$, and the plane polar to
+the flat of $v$ is $\Pi_v$, as in
+\cref{sec:pencil-theorem-every-dimension}. For claim (c),
+\cref{sec:pencil-claim-c} gives a nondegenerate realization in dimension
+three by its points $p_v$ and its panels $\pi_v$, as this chapter does.
+\Cref{sec:pencil-realization} uses the symbols of this chapter,
 and writes $n_v$ for a normal vector of the panel $\pi_v$. The later
 chapters write $\vee$ for the product $\wedge$ of the exterior algebra,
 call the Pl\"ucker vector of a hinge its extensor at $d = 3$ as well,
@@ -4079,34 +4063,8 @@ terms of the later chapters that differ from ours are these.
   \raggedright \emph{In this chapter}
     & \raggedright \emph{In the later chapters} \tabularnewline
   \hline
-  \raggedright claims (a)--(c) together; claim (c)
-    & \raggedright the conditioned pair; the generic conjunct
-      \tabularnewline
-  \raggedright a pencil realization at the deficiency rank with adjacent
-    points distinct
-    & \raggedright an adjacent-distinct pencil realization
-      (\cref{def:pencil-distinct-realization}) \tabularnewline
-  \raggedright a nondegenerate pencil realization at the deficiency rank
-    & \raggedright a generic pencil realization
-      (\cref{def:pencil-nondegenerate},
-      \cref{def:pencil-d-nondegenerate}) \tabularnewline
-  \raggedright $G$ has a nondegenerate pencil realization
-    & \raggedright $G$ is nondegeneracy-feasible
-      (\cref{def:pencil-nondegenerate}) \tabularnewline
-  \raggedright a body of degree at least three
-    & \raggedright a pencil hub \tabularnewline
-  \raggedright $\operatorname{def}_3(G)$; the deficiency rank
-    & \raggedright $\operatorname{def}(\tilde G)$; the target
-      $\operatorname{tgt}(G)$ \tabularnewline
-  \raggedright a lifted picture; the flat picture
-    & \raggedright a configuration; the flat configuration
-      \tabularnewline
-  \raggedright a simple connected graph whose bodies all have degree at
-    least two
-    & \raggedright a graph satisfying the standing hypotheses
-      (\cref{def:pencil-lifted-hypotheses}) \tabularnewline
   \raggedright the proposition holds at $G$
-    & \raggedright the general configuration of $G$ attains
+    & \raggedright $G$ lifts to full rank in dimension three
       (\cref{def:pencil-d-lifted-rank})
       \tabularnewline
   \raggedright an admissible picture with
@@ -4131,7 +4089,88 @@ terms of the later chapters that differ from ours are these.
       is $D = 3$, the case $d = 2$ \tabularnewline
   \raggedright a general nondegenerate realization has the deficiency
     rank
-    & \raggedright at $d = 3$, equivalently, a general lift attains
-      (\cref{def:pencil-d-nondeg-lift-rank}) \tabularnewline
+    & \raggedright $G$ has nondegenerate lifts of full rank in dimension
+      three (\cref{def:pencil-d-nondeg-lift-rank}) \tabularnewline
 \end{tabular}
 \end{center}
+
+\subsection{Two remarks on the lifting space}
+\label{sec:pencil-theorem-remarks}
+
+The two remarks compare the lifting space with constructions in the
+literature. They use the incidence structure $S_G$ of
+\cref{rem:pencil-scenes}, whose points are the bodies of $G$ and whose
+faces are the closed neighbourhoods. No proof uses them. In both, $K$ is
+an infinite field and $G$ is a simple connected graph of minimum degree
+at least two.
+
+\begin{remark}[Scenes of the closed neighbourhoods and the Maxwell--Cremona correspondence]
+  \label{rem:pencil-maxwell-cremona}
+  Write the plane of the face of a body $v$ in a scene of $S_G$ over $q$
+  as $\zeta = g_v \cdot (\xi, \eta) + c_v$, with gradient
+  $g_v \in K^2$.
+  At an edge $uv$ the faces of $u$ and $v$ both contain the points over
+  $q_u$ and $q_v$. So their planes agree at $q_u$ and at $q_v$, and
+  $(g_u - g_v) \cdot (q_u - q_v) = 0$. That the gradients of two faces
+  through a line differ by a vector orthogonal to the picture of the line
+  is the rule of the gradient space of scene
+  analysis~\cite[p.~479]{huffman1977}, \cite[p.~125]{mackworth1973}.
+
+  In the Maxwell--Cremona correspondence for a plane framework on the
+  graph of a spherical polyhedron, the faces of a lifting are the faces
+  of the polyhedron. By the same rule, their gradients form a drawing of
+  the dual graph whose edges are orthogonal to those of the framework.
+  Such reciprocal drawings correspond to the self-stresses of the
+  framework~\cite[Proposition~4.1, Theorem~4.3]{crapoWhiteley1994}. The
+  faces of $S_G$ are instead indexed by the bodies of $G$ itself. By the
+  first paragraph, the gradients of a scene of $S_G$ then form an
+  infinitesimal motion of the bar-and-joint framework $(G, q)$ in the
+  plane, a drawing of $G$ and not of a dual graph. So they give a motion,
+  not a self-stress, and the planarity of $G$ plays no role.
+
+  Not every motion arises. Given the gradients, the agreement of the
+  planes at $q_u$ fixes $c_u - c_v = -(g_u - g_v) \cdot q_u$ at each
+  edge $uv$, and around a cycle of $G$ these differences sum to zero. At
+  the infinitesimal rotation $g_v = (-y_v, x_v)$, the sum of
+  $(g_u - g_v) \cdot q_u$ around a cycle is twice the signed area of the
+  cycle in the picture. So the rotation arises only if every cycle of
+  $G$ has signed area zero.
+
+  The faces of $S_G$ that meet along a line are not only those of
+  adjacent bodies. In \cref{ex:pencil-theta} the bodies $a$ and $b$ are
+  not adjacent, and their faces meet along the line through $q_1$ and
+  $q_2$.
+\end{remark}
+
+\begin{remark}[A second derivation over the reals, by Whiteley's count]
+  \label{rem:pencil-jj-count}
+  Over the reals, \cref{thm:pencil-jj-equality} also follows from a
+  count. Call the pairs
+  $(w, v)$ of bodies with $w$ in the closed neighbourhood of $v$ the
+  incidences of $S_G$. A set $X$ of incidences meets $v(X)$ points and
+  $f(X)$ faces of $S_G$. By Whiteley's picture theorem, at a generic
+  picture the scene equations of a set of incidences are linearly
+  independent exactly when every nonempty subset $X$ of it has
+  $|X| \le v(X) + 3f(X) - 3$~\cite[Theorem~3.1]{whiteley1989}. So the
+  scenes over a generic picture form a space of dimension $4|V(G)|$ less
+  the rank of the matroid on the incidences that this count defines. The
+  rank formula for the matroid of such a count goes back to Edmonds and
+  Rota, and we take it from Whiteley's
+  survey~\cite[Theorem~A.1.4]{whiteley1996}. As a single incidence has
+  count $1$, it makes that rank the least value of
+  $\sum_X (v(X) + 3f(X) - 3)$ over the partitions of the incidences into
+  nonempty parts $X$. On $S_G$ this least value is
+  $4|V(G)| - 3 - \operatorname{def}_2(G)$. So
+  $\dim L(q) = 3 + \operatorname{def}_2(G)$ at a generic picture, which
+  is admissible, so that the scenes over it form a space of dimension
+  $\dim L(q)$ (\cref{def:pencil-lifting-system}).
+
+  This value of the least sum follows from published theorems: from
+  Jackson and Jord\'an's theorem through Whiteley's correspondence
+  (\cref{sec:main-component-jj}), together with the picture theorem and
+  the rank formula. We have
+  not found it stated. A direct proof merges two parts of a least
+  partition when they share a face, as Berg and Jord\'an do for this
+  count~\cite[proof of Theorem~4]{bergJordan2003}, or when they share
+  three points.
+\end{remark}

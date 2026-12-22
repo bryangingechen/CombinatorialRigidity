@@ -12,7 +12,8 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # Few bodies, a triangle, and a disconnected multigraph
 
-The node `lem:pencil-d-lift-small` of `blueprint/src/chapter/pencil-d.tex`, `sec:pencil-d-generic`.
+The node `lem:pencil-d-lift-small` of `blueprint/src/chapter/pencil-nondegenerate.tex`,
+`sec:pencil-d-smaller-graphs`.
 
 * Part (1): on at most two bodies (`hasNondegLiftRank_of_ncard_le_two`) and at a triangle
   (`hasNondegLiftRank_of_triangle`) every lift of every nondegenerate realization has the target

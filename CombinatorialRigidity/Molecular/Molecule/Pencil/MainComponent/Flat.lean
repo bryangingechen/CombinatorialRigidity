@@ -41,10 +41,10 @@ The second part of the file writes the join `p ∧ p'` of two points of `K⁴` i
 `(p_z p̄′ − p′_z p̄, p̄ × p̄′)` with `p̄ = (p_x, p_y, p_w)` (`lem:pencil-join-flat`), gives the
 algebra of the join (it is alternating and bilinear), and gives the flat coordinates of a join as
 one vector on `Fin 3 ⊕ Fin 3`. The explicit closed polygons (`lem:pencil-chain-span-certificates`)
-and the open-ear steps (`sec:main-component-orbit`) use them.
-The extensions across a one-body ear and a pendant triangle, and the triangle on three bodies
-(`sec:main-component-statements`), use the incidences of a join: at independent points it is
-nonzero, it lies in every panel that holds both points, and it passes through both.
+and the open-ear steps (`sec:main-component-orbit`) use them. The extensions across a one-body ear
+and a pendant triangle, and the triangle on three bodies (`sec:pencil-d-smaller-graphs`,
+`sec:pencil-d-ear`), use the incidences of a join: at independent points it is nonzero, it lies in
+every panel that holds both points, and it passes through both.
 
 ## Main definitions
 

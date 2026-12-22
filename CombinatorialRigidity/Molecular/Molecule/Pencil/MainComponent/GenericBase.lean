@@ -12,7 +12,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Steer
 /-!
 # A new body joined to two bodies, and the planes of a configuration without a planar-rigid set
 
-The steps at a graph with no planar-rigid set (`sec:main-component-statements`) that the general
+The steps at a graph with no planar-rigid set (`sec:pencil-d-no-rigid`) that the general
 lift uses there (`lem:pencil-d-lift-no-rigid`, `Grade/LiftNoRigid.lean`): over an infinite field, at
 a graph that satisfies the standing hypotheses and has no planar-rigid set, a configuration over a
 general picture is nondegenerate when the planes of its bodies differ, and they differ at a general
@@ -24,22 +24,21 @@ affine function that agrees with the heights on its closed neighbourhood
 (`lem:pencil-d-condition-linear`). So over a picture in general position the conditions of
 nondegeneracy on the normals reduce to conditions that certain planes differ
 (`isNondeg_pencilConfig_of_planeDiff`, `lem:pencil-lifted-conjunct-three`). The planes of two bodies
-`u`
-and `w` differ at a general configuration by the theorem on the dimension of the lifting space
+`u` and `w` differ at a general configuration by the theorem on the dimension of the lifting space
 (`thm:pencil-jj-equality`), applied to `G` and to the graph `G_{uw} = G.addTwoEar u w`, `G` with a
-new body joined to `u` and to `w` (`def:pencil-two-ear-graph`). Without a planar-rigid set,
-`def₂(G_{uw}) + 1 ≤ def₂(G)` (`addTwoEar_deficiency`), so at a general picture the lifting space of
-`G_{uw}` has the smaller dimension. The solutions of the lifting system of `G` with equal planes at
-`u` and `w` extend, injectively, to solutions for `G_{uw}` (`finrank_ker_inf_planeDiff_le`), so they
-form a proper subspace (`exists_planes_separate`, `lem:pencil-lifted-planes-separate`). Over a
-picture
-off the zero sets of finitely many polynomials, one solution of the lifting system lies off the zero
-sets of finitely many more (`exists_mem_forall_eval_ne_zero`, from
-`lem:pencil-lifted-fibre-intersection`).
+new body joined to `u` and to `w` (the graph `G'` of `lem:pencil-lifted-planes-separate`). Without a
+planar-rigid set, `def₂(G_{uw}) + 1 ≤ def₂(G)` (`addTwoEar_deficiency`), so at a general picture the
+lifting space of `G_{uw}` has the smaller dimension. The solutions of the lifting system of `G` with
+equal planes at `u` and `w` extend, injectively, to solutions for `G_{uw}`
+(`finrank_ker_inf_planeDiff_le`), so they form a proper subspace (`exists_planes_separate`,
+`lem:pencil-lifted-planes-separate`). Over a picture off the zero sets of finitely many polynomials,
+one solution of the lifting system lies off the zero sets of finitely many more
+(`exists_mem_forall_eval_ne_zero`, from `lem:pencil-lifted-fibre-intersection`).
 
 ## Main definitions
 
-* `Graph.addTwoEar`: `def:pencil-two-ear-graph`, the graph `G_{uw}`.
+* `Graph.addTwoEar`: the graph `G_{uw}`, which is `G'` in the proof of
+  `lem:pencil-lifted-planes-separate`.
 
 ## Main results
 
@@ -64,13 +63,13 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {α β : Type*}
 
-/-- **A new body joined to two bodies** (`def:pencil-two-ear-graph`): for bodies `u` and `w` of `G`,
-the graph `G_{uw} = G.addTwoEar u w` is `G` with a new body `none` and two new edges, labelled
-`Sum.inr u` and `Sum.inr w`, joining it to `u` and to `w`. It is `G.apex`, in which the new body is
-joined to every body of `G`, restricted to the old labels and the two new ones. Its bodies and edge
-labels lie in `Option α` and `β ⊕ α`, enlarged for the new ones (`fmlnote:pencil-two-ear-graph`).
-The definition takes any `u` and `w`; the lemmas below take them to be bodies of `G`, distinct where
-the count needs it. -/
+/-- **A new body joined to two bodies** (the graph `G'` in the proof of
+`lem:pencil-lifted-planes-separate`): for bodies `u` and `w` of `G`, the graph
+`G_{uw} = G.addTwoEar u w` is `G` with a new body `none` and two new edges, labelled `Sum.inr u` and
+`Sum.inr w`, joining it to `u` and to `w`. It is `G.apex`, in which the new body is joined to every
+body of `G`, restricted to the old labels and the two new ones. Its bodies and edge labels lie in
+`Option α` and `β ⊕ α`, enlarged for the new ones. The definition takes any `u` and `w`; the lemmas
+below take them to be bodies of `G`, distinct where the count needs it. -/
 def _root_.Graph.addTwoEar (G : Graph α β) (u w : α) : Graph (Option α) (β ⊕ α) :=
   G.apex ↾ (Sum.inl '' E(G) ∪ {Sum.inr u, Sum.inr w})
 

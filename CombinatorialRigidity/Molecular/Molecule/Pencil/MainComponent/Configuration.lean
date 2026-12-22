@@ -12,10 +12,9 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Carr
 # The configuration as a pencil realization, and coplanarity
 
 The lemmas of `blueprint/src/chapter/pencil-lifting.tex` that read a configuration, a lifted picture
-at `d = 3`, as a pencil realization (most are in its subsection on dimension three), over
-the definitions of `Carrier.lean`, and the configuration form of
-`lem:pencil-lifted-two-hubs-obstruction` (`sec:main-component-statements`). The plane normal of a
-body
+at `d = 3`, as a pencil realization (most are in its subsection on dimension three), over the
+definitions of `Carrier.lean`, and the configuration form of
+`lem:pencil-lifted-two-hubs-obstruction` (`sec:pencil-nondeg-remarks`). The plane normal of a body
 (`pencilNormalOfPicture`) is nonzero when its three bodies have independent configuration points,
 which they have at every height when their picture points are independent; at a height in `L(q)`,
 when its three bodies lie in the closed neighbourhood, it is orthogonal to the configuration points

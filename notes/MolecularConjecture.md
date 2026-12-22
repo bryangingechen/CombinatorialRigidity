@@ -795,7 +795,7 @@ declaration stated has one, with KT Proposition 2.3 and the generic body-hinge t
 genericity (UNSTATED). Summary: ROADMAP §41. **Phase 42** (PENCIL-D,
 `notes/Phase42-design.md`) opened 2026-10-29 with the PI and closed 2026-11-05, in thirteen
 sub-phases, 42a–42m, **proving the pencil realization theorem in every dimension `d ≥ 3`** over
-every infinite field (`Graph.graded_pencil_conditioned_pair`, `pencil-d.tex`, every node green).
+every infinite field (now `Graph.graded_pencil_claims`, `cor:pencil-d-claims`, every node green).
 It ran research first: PD-RECON (42a) took Phase 40's induction to every `d` with `d − 2` heights,
 its one new step proved by hand at `d = 4` by the SHORT-CORE attack track; PD-STATE and PD-STABLE
 (42b, 42c) stated the pencil in `Pᵈ` and gave every `d` at `def_3 ≤ 3`; PD-ALL (42d) wrote the whole

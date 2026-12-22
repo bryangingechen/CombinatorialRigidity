@@ -187,8 +187,8 @@ theorem LinearIndepOn.of_smul_eq {f g : α → Fin 4 → K} {s : Set α} (hLI : 
   funext w
   simp [Units.smul_def, hc ↑w w.2]
 
-/-- **A nondegenerate realization in the chart, at given selectors** (`lem:pencil-generic-steer`,
-the converse of the parametrization in its proof): for a nondegenerate realization of `G` and
+/-- **A nondegenerate realization in the chart, at given selectors** (a step of
+`lem:pencil-d-steer`, part (3)): for a nondegenerate realization of `G` and
 selectors `hubSel` and `nbrSel` that list the closed hub-neighbourhood of every body and the closed
 neighbourhood of every body that is not a hub, there are parameters with `hubNormal = normal`, well
 formed at these selectors (`PencilChartWF`), whose point at each `v ∈ V(G)` is a nonzero multiple of

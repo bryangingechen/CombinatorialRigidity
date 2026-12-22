@@ -276,11 +276,9 @@ to be re-derived by re-reading entries later.
   sweep can take the same line.
 - **Proposed fix:** a sweep, one chapter to a commit, each sentence re-derived and not replaced by
   pattern ("condition (ii) asks nothing at $x_i$" is "is vacuous at", "holds at" or "does not
-  apply at", by the mathematics). Of Phase 45's chapters, `pencil-d.tex` (16, four of them in
-  comments and one "we ask") and `main-component.tex` (8) are left, and Phase 45d's items 6, 7
-  and 9 take them with the prose they move. So the entry does not yet cover only the chapters
-  outside Phase 45, and it stays open: no greppable artifact resolves it, and the chapters
-  outside Phase 45 wait for the PI's word on when. To list candidates:
+  apply at", by the mathematics). Phase 45's chapters are done (Phase 45d items 6, 7 and 9
+  rewrote `pencil-d.tex` and `main-component.tex`, 2026-12-22). The entry stays open for the
+  chapters outside Phase 45, which wait for the PI's word on when. To list candidates:
   `grep -rnE '\basks?\b|\basked\b|\bgets?\b|\bkeeps?\b|\bwaits?\b|\bneeds\b|\bsuppl(y|ies|ied)\b' blueprint/src/chapter`.
   No gate: the list has plain uses (a map takes, we keep the notation, "need not"), and the PI
   declined prose gates without evidence (the entry below the next).

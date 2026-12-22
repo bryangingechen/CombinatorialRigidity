@@ -2813,12 +2813,11 @@ conditions on $z$.
 
 \begin{lemma}[The lifted point of each end and the plane of the other]
   \label{lem:pencil-flag-genericity}
-  % Pins, in order: the function delta_z; the lemma. Both are for the solutions of the lifting
-  % system in place of the heights (the note after lem:pencil-one-ear-base). The second pin is
-  % for any graph on the bodies of G' whose closed neighbourhoods are contained in those of
-  % G' + ab, in place of G' + ab, which is the only case used.
-  \lean{CombinatorialRigidity.Molecular.planeDiff,
-        Graph.two_le_finrank_map_planeDiff}
+  % The pin is for the solutions of the lifting system in place of the heights (the note after
+  % lem:pencil-one-ear-base), with delta_z as planeDiff, not pinned. It is for any graph on the
+  % bodies of G' whose closed neighbourhoods are contained in those of G' + ab, in place of
+  % G' + ab, which is the only case used.
+  \lean{Graph.two_le_finrank_map_planeDiff}
   \leanok
   \uses{def:pencil-lifting-space, def:pencil-admissible-picture}
   Let $a$ and $b$ be bodies of a multigraph $G'$, and let $G' + ab$ be

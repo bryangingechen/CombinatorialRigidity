@@ -13,7 +13,8 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # One lift suffices, and lifts restrict to a subgraph
 
-The two nodes of `blueprint/src/chapter/pencil-d.tex` that follow `def:pencil-d-nondeg-lift-rank`:
+The two nodes of `blueprint/src/chapter/pencil-nondegenerate.tex` that follow
+`def:pencil-d-nondeg-lift-rank`:
 
 * `lem:pencil-d-lift-one-witness`: `HasNondegLiftRank` is homogeneous in each body (`bodyWeight`);
   one lift of least `dim L̃` (`baseLiftSpaceTilde`) of the target rank gives the general lift
@@ -53,7 +54,7 @@ theorem eval_smul_monomial (μ : α × Fin 4 →₀ ℕ) (b : α × Fin 4 → K)
   rw [bodyWeight, Finsupp.smul_single, smul_eq_mul, mul_one,
     Finsupp.prod_single_index (h := fun x k => c x ^ k) (pow_zero (c p.1))]
 
-/-- **Homogenizing in each body** (`lem:pencil-d-lift-one-witness`, the last step of (1)): if
+/-- **Homogenizing in each body** (the last step of `lem:pencil-d-lift-one-witness`, part (2)): if
 `Q₀(b₀) ≠ 0`, some component `Q` of `Q₀` of one degree in each `b_v` has `Q(b₀) ≠ 0`, and wherever
 `Q(b) ≠ 0` some nonzero scalars `c_v` have `Q₀(cb) ≠ 0`: as a polynomial in `c`, `Q₀(cb)` has `Q(b)`
 as a coefficient, and its product with `∏ c_v` has a non-root. -/
@@ -137,7 +138,7 @@ noncomputable def liftMatrixPoly (G : Graph α β) :
       (fun q => if q.1 = p.1 then -MvPolynomial.X (p.2, q.2) else 0) c
   else 0
 
-/-- `L̃(b⁰)` is the kernel of `A(b⁰)` (`lem:pencil-d-lift-one-witness`). -/
+/-- `L̃(b⁰)` is the kernel of `A(b⁰)` (a step of `lem:pencil-d-lift-one-witness`). -/
 theorem baseLiftSpaceTilde_eq_ker [Fintype α] (G : Graph α β) (b0 : α → Fin 4 → K) :
     baseLiftSpaceTilde G b0 = LinearMap.ker ((liftMatrixPoly (K := K) G).map
       (MvPolynomial.eval fun p => b0 p.1 p.2)).mulVecLin := by
@@ -328,7 +329,7 @@ theorem finrank_liftNormal_le [Finite α] [Finite β] {r : ℕ} {G : Graph α β
   rw [panelSupportExtensor_ne_zero_iff]
   exact linearIndependent_liftNormal ζ (hlink e _ _ h0)
 
-/-- **One lift suffices** (`lem:pencil-d-lift-one-witness`, part (1)): a nondegenerate realization
+/-- **One lift suffices** (`lem:pencil-d-lift-one-witness`, part (2)): a nondegenerate realization
 `r* = (b*, Π*)` in dimension three at which `dim L̃(b*)` is least, with a lift of rank `tgt_d(G)`,
 makes the general lift attain. The Lean takes the lift's maps through `L̃` by the polynomial section
 of `A(b⁰)` (`Matrix.exists_mvPolynomial_section_mulVec_eq_zero`, one per lift parameter); the rank
@@ -535,7 +536,7 @@ theorem isZariskiOpen_ne_zero_of_isPolyFun {σ : Type*} {f : (σ → K) → K} (
   exact ⟨c, by rwa [← hc], fun s' hs' => by rwa [Set.mem_ofPred_eq, hc]⟩
 
 /-- **A property that holds on a Zariski-open set of parameters meeting `U(G)` holds generally**
-(the remark after `lem:pencil-d-steer`). -/
+(the facts after `def:pencil-d-general-nondegenerate`). -/
 theorem HoldsGenerally.of_isZariskiOpen {G : Graph α β} {hubSel nbrSel : α → Fin 3 → Option α}
     {p : (α → Fin 4 → K) → (α → Submodule K (Fin 4 → K)) → Prop}
     {S : Set (α × Fin 7 × Fin 4 → K)} (hS : IsZariskiOpen S) {s₀ : α × Fin 7 × Fin 4 → K}
@@ -547,7 +548,7 @@ theorem HoldsGenerally.of_isZariskiOpen {G : Graph α β} {hubSel nbrSel : α �
   exact ⟨R, ⟨s₀, hs₀, hR0⟩, fun s hs hRs => h s hs (hR s hRs)⟩
 
 /-- **`dim L̃` takes its least value at a general nondegenerate realization**
-(`lem:pencil-d-lift-one-witness`, a step of part (2)): some `N` bounds `dim L̃` below at every
+(`lem:pencil-d-lift-one-witness`, part (1)): some `N` bounds `dim L̃` below at every
 nondegenerate realization in dimension three, and is attained generally. `N` is the least value on
 `U(G)`, least among all nondegenerate realizations as each is `r(s)` up to scalars
 (`exists_mem_steerSet_of_isNondeg`, `finrank_baseLiftSpaceTilde_smul`); `dim L̃` is at most `N` off
@@ -586,7 +587,7 @@ theorem exists_holdsGenerally_finrank_baseLiftSpaceTilde_le [Finite α] {G : Gra
   rw [← hs₁min]
   exact hle
 
-/-- **One lift suffices, at a general realization** (`lem:pencil-d-lift-one-witness`, part (2)):
+/-- **One lift suffices, at a general realization** (`lem:pencil-d-lift-one-witness`, part (3)):
 if a general nondegenerate realization in dimension three has a lift of rank `tgt_d(G)`, the
 general lift attains. `dim L̃` takes its least value generally
 (`exists_holdsGenerally_finrank_baseLiftSpaceTilde_le`), and two nonempty Zariski-open subsets of
@@ -770,12 +771,12 @@ theorem exists_steer_selectors [Finite α] [Finite β] {G : Graph α β}
   obtain ⟨_seed, hubSel, nbrSel, hWF, -⟩ := exists_pencilSeed_of_nondeg h
   exact ⟨hubSel, nbrSel, hWF.1, hWF.2.1⟩
 
-/-- **Lifts restrict to a subgraph** (`lem:pencil-d-lift-transfer`): for `H = G[V']`, under (T1)
-and (T2), if the general lift of `H` attains, then at a general nondegenerate realization `r⁰` of
-`G` in dimension three, `r⁰|_H` is a nondegenerate realization of `H`, and the `λ ∈ 𝓛(r⁰)^m` at
-which the panel-hinge framework on `H` with the normals of the lift by `λ` has rank `tgt_d(H)` form
-a nonempty Zariski-open subset of `𝓛(r⁰)^m` (open in the coordinates of the maps `ζ^i`, on which
-the lift's normals depend). -/
+/-- **Lifts restrict to a subgraph** (`lem:pencil-d-lift-transfer`): for `H = G[V']`, under (T1) and
+(T2), the hypotheses (a) and (b) of the node, if the general lift of `H` attains, then at a general
+nondegenerate realization `r⁰` of `G` in dimension three, `r⁰|_H` is a nondegenerate realization of
+`H`, and the `λ ∈ 𝓛(r⁰)^m` at which the panel-hinge framework on `H` with the normals of the lift by
+`λ` has rank `tgt_d(H)` form a nonempty Zariski-open subset of `𝓛(r⁰)^m` (open in the coordinates of
+the maps `ζ^i`, on which the lift's normals depend). -/
 theorem lift_transfer [Infinite K] [Finite α] [Finite β] {r : ℕ} {G : Graph α β} {V' : Set α}
     (hV'G : V' ⊆ V(G)) (hV' : V'.Nonempty) {hubSel nbrSel : α → Fin 3 → Option α}
     (hHubSel : ∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v))

@@ -10,9 +10,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Cove
 /-!
 # A body of degree two with hub neighbours, or a pendant triangle
 
-The structure that a minimal planar-rigid set gives (`lem:pencil-rigid-good-ear`,
-`sec:main-component-statements`), from which the lift's good ear (`lem:pencil-d-good-ear`,
-`Grade/GoodEar.lean`) takes its body of degree two or its pendant triangle. Let `G` satisfy the
+The structure that a minimal planar-rigid set gives, the first half of the proof of
+`lem:pencil-d-good-ear` (`sec:pencil-d-ear`); `Grade/GoodEar.lean` has the rest. Let `G` satisfy the
 standing hypotheses and be 2-edge-connected on at least four bodies, with every closed
 hub-neighbourhood of at most three members and no triangle containing two pencil hubs, the two
 consequences of nondegeneracy-feasibility (`lem:pencil-feasible-hub-conditions`), and with a
@@ -33,11 +32,12 @@ either, `W₀` is a pendant triangle, whose third body has degree at least four
 
 ## Main results
 
-* `Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle`:
-  `lem:pencil-rigid-good-ear`, the minimal planar-rigid set with a body of degree two and hub
+* `Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle`: the choice in
+  `lem:pencil-d-good-ear` of the minimal planar-rigid set with a body of degree two and hub
   neighbours, or a pendant triangle.
-* `Graph.exists_eq_triple_of_minimal`: `lem:pencil-rigid-good-ear`, its triangle step.
-* `Graph.closedEar_two_of_triangle`: `lem:pencil-rigid-good-ear`, a pendant triangle of a
+* `Graph.exists_eq_triple_of_minimal`: the triangle step of `lem:pencil-d-good-ear`, (B) in its
+  proof.
+* `Graph.closedEar_two_of_triangle`: a step of `lem:pencil-d-good-ear`, a pendant triangle of a
   2-edge-connected graph on at least four bodies is a closed ear whose end has degree at least four.
 -/
 
@@ -49,14 +49,14 @@ namespace CombinatorialRigidity.Molecular
 
 variable {α β : Type*}
 
-/-- **Two bodies with few links into the rest make a triangle** (`lem:pencil-rigid-good-ear`, its
-triangle step): in a simple graph, let `W₀` have at least three bodies and `s(W₀) ≤ 0`, every proper
-subset of at least two bodies having singleton value at least `1`. If two distinct bodies `y` and
-`u` of `W₀` each have at most one link into `Z = W₀ \ {y, u}`, then `W₀ = {y, u, w}` with `y`, `u`
-and `w` pairwise adjacent. Putting `y` and then `u` back into `Z` does not lower the singleton value
-(`Graph.partitionDef_two_induce_insert_id`): `y` adds at least `3 − 2`, and `u`, with at most two
-links into `Z ∪ {y}`, at least `3 − 4`. So `s(Z) ≤ s(W₀) ≤ 0`, and `|Z| ≤ 1`. Then `Z = {w}`, and
-`s(W₀) ≤ 0` needs all three links. -/
+/-- **Two bodies with few links into the rest make a triangle** (a step of `lem:pencil-d-good-ear`,
+(B) in its proof): in a simple graph, let `W₀` have at least three bodies and `s(W₀) ≤ 0`, every
+proper subset of at least two bodies having singleton value at least `1`. If two distinct bodies `y`
+and `u` of `W₀` each have at most one link into `Z = W₀ \ {y, u}`, then `W₀ = {y, u, w}` with `y`,
+`u` and `w` pairwise adjacent. Putting `y` and then `u` back into `Z` does not lower the singleton
+value (`Graph.partitionDef_two_induce_insert_id`): `y` adds at least `3 − 2`, and `u`, with at most
+two links into `Z ∪ {y}`, at least `3 − 4`. So `s(Z) ≤ s(W₀) ≤ 0`, and `|Z| ≤ 1`. Then `Z = {w}`,
+and `s(W₀) ≤ 0` needs all three links. -/
 theorem _root_.Graph.exists_eq_triple_of_minimal [Finite α] [Finite β] {G : Graph α β}
     (hG : G.Simple) {W₀ : Set α}
     (hS : ∀ Z ⊆ W₀, Z ≠ W₀ → 2 ≤ Z.ncard → 1 ≤ (G.induce Z).partitionDef 2 id)
@@ -124,12 +124,11 @@ theorem _root_.Graph.exists_eq_triple_of_minimal [Finite α] [Finite β] {G : Gr
   · have := hS Z Set.sdiff_subset (fun h => hyZ (by rw [h]; exact hy)) hZ2
     omega
 
-/-- **A pendant triangle is a closed ear** (`lem:pencil-rigid-good-ear`): in a simple
+/-- **A pendant triangle is a closed ear** (a step of `lem:pencil-d-good-ear`): in a simple
 2-edge-connected graph on at least four bodies, let `y` and `u` be adjacent bodies of degree two
 with a common neighbour `w`. Then `w − y − u − w` is a closed ear on `V(G) \ {y, u}` with two
-interior bodies, and `w` has
-degree at least four: at least two links leave the triangle, as `G` is 2-edge-connected on at least
-four bodies, and all of them are at `w`. -/
+interior bodies, and `w` has degree at least four: at least two links leave the triangle, as `G` is
+2-edge-connected on at least four bodies, and all of them are at `w`. -/
 theorem _root_.Graph.closedEar_two_of_triangle [Finite β]
     {G : Graph α β} (hS : G.Simple) (htec : G.TwoEdgeConnected) (h4 : 4 ≤ V(G).ncard)
     {y u w : α} (hy2 : G.degree y = 2) (hu2 : G.degree u = 2) (hyw : G.Adj y w) (huw : G.Adj u w)
@@ -239,7 +238,7 @@ theorem _root_.Graph.closedEar_two_of_triangle [Finite β]
     have h3 := Set.ncard_le_ncard hsub1 (Set.toFinite _)
     omega
 
-/-- **The core of the good ear** (`lem:pencil-rigid-good-ear`, `lem:pencil-d-good-ear`): let `G`
+/-- **The core of the good ear** (`lem:pencil-d-good-ear`, the choice of `W₀` and `x`): let `G`
 satisfy the standing hypotheses and be 2-edge-connected on at least four bodies, with every closed
 hub-neighbourhood of at most three members (`hF1`), no triangle containing two pencil hubs (`hF2`),
 and a planar-rigid set. A planar-rigid set `W₀` with as few bodies as possible has `s(W₀) ≤ 0`,

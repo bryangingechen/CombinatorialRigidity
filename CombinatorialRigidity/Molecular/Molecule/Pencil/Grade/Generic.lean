@@ -11,11 +11,11 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Reduction
 /-!
 # The generic conjunct and the headline, in every dimension
 
-`thm:pencil-d-generic` and `cor:pencil-d-claims` of `blueprint/src/chapter/pencil-d.tex`,
-`sec:pencil-d-generic`, with the remark after `def:pencil-d-nondeg-lift-rank`.
+`thm:pencil-d-generic` and `cor:pencil-d-claims` of
+`blueprint/src/chapter/pencil-nondegenerate.tex`, `sec:pencil-d-generic`.
 
-* `HasNondegLiftRank.hasGradedNondegPencilRealization` (the remark): an attaining general lift is a
-  generic realization in dimension `r + 3` (`IsNondegPencilPlaneRealization.lift`).
+* `HasNondegLiftRank.hasGradedNondegPencilRealization` (the last step): an attaining general lift is
+  a generic realization in dimension `r + 3` (`IsNondegPencilPlaneRealization.lift`).
 * `hasNondegLiftRank_of_simple`: the general lift attains at every simple nondegeneracy-feasible
   graph with a body, by strong induction on the number of bodies, following the case split of the
   conditioned pair in dimension three, here on the general lift; at `r = 0` it gives the generic
@@ -38,10 +38,10 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {α β : Type*}
 
-/-! ## The remark after `def:pencil-d-nondeg-lift-rank` -/
+/-! ## From the lifts to a realization in dimension `d` -/
 
-/-- **An attaining general lift gives a generic realization** (the remark after
-`def:pencil-d-nondeg-lift-rank`): a lift of rank `tgt_d(G)` at a realization with `Q(b⁰) ≠ 0` is a
+/-- **An attaining general lift gives a generic realization** (the last step of
+`thm:pencil-d-generic`, part (2)): a lift of rank `tgt_d(G)` at a realization with `Q(b⁰) ≠ 0` is a
 nondegenerate realization in dimension `r + 3` (`IsNondegPencilPlaneRealization.lift`), whose rows
 are those of the panel-hinge framework. -/
 theorem HasNondegLiftRank.hasGradedNondegPencilRealization {r : ℕ} {G : Graph α β}

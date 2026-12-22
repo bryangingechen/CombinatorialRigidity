@@ -233,9 +233,9 @@ chapters, including inside headline theorem statements; see
 open; `../notes/Phase45-design.md` §1, D4): a rigidity theorist who knows
 body-hinge and panel-hinge frameworks, Tay and Whiteley's theorem and the
 statement of the molecular conjecture, but has **not** studied Katoh and
-Tanigawa's proof or this blueprint's earlier chapters. So in the chapter
-Phase 45 writes, and in `pencil.tex`, `main-component.tex` and `pencil-d.tex`
-as it rebuilds them, the audience test is: *would a rigidity theorist who has
+Tanigawa's proof or this blueprint's earlier chapters. So in the seven
+chapters that Phase 45 wrote, `pencil-theorem.tex` and those after it, the
+audience test is: *would a rigidity theorist who has
 not read KT's proof know this term?* What the text needs from earlier chapters
 (the deficiency, the rank count, hinges as lines) is stated in a preliminaries
 section and cited, not assumed. A comparison with KT's cases is a remark for

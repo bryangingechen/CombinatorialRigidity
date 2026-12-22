@@ -12,14 +12,14 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Embedding
 
 `def:pencil-d-nondegenerate` and `lem:pencil-d-nondegenerate-three`
 (`blueprint/src/chapter/pencil-realizations.tex`, `sec:pencil-nondegenerate` and
-`sec:pencil-duality`), and
-`lem:pencil-d-nondegenerate-maps` (`blueprint/src/chapter/pencil-d.tex`,
-`sec:pencil-d-nondegenerate`). A pencil realization in grade `k` (dimension `d = k + 1`) is
-*nondegenerate* (`IsNondegPencilPlaneRealization`) when its normals and subspaces satisfy
-`PencilNondegConditions`: the normals of the two ends of every link are linearly independent, those
-of the closed neighbourhood of a body that is not a hub are, and the subspaces of at least two
-members of a closed hub-neighbourhood meet in dimension at most `4 - |S|`. The multigraph is
-*nondegeneracy-feasible* (`GradedPencilNondegFeasible`) when it has one, and has a *generic* one
+`sec:pencil-duality`), and nondegeneracy under linear maps, for `lem:pencil-d-lift-realization` and
+`lem:pencil-d-nondegenerate-feasible` (`blueprint/src/chapter/pencil-nondegenerate.tex`). A pencil
+realization in grade `k` (dimension `d = k + 1`) is *nondegenerate*
+(`IsNondegPencilPlaneRealization`) when its normals and subspaces satisfy `PencilNondegConditions`:
+the normals of the two ends of every link are linearly independent, those of the closed
+neighbourhood of a body that is not a hub are, and the subspaces of at least two members of a closed
+hub-neighbourhood meet in dimension at most `4 - |S|`. The multigraph is *nondegeneracy-feasible*
+(`GradedPencilNondegFeasible`) when it has one, and has a *generic* one
 (`HasGradedNondegPencilRealization`) when the rows of one span the deficiency rank.
 
 In dimension three, with `Π_v = n_v^⊥`, the conditions are those of `IsNondegPencilRealization` on
@@ -242,7 +242,7 @@ theorem finrank_map_of_injOn {V W : Type*} [AddCommGroup V] [Module K V] [AddCom
   refine LinearMap.finrank_range_of_inj fun x y hxy => Subtype.ext (h x.2 y.2 hxy)
 
 /-- **Nondegeneracy pulls back along a map injective on the subspaces**
-(`lem:pencil-d-nondegenerate-maps`, part (1)). -/
+(`lem:pencil-d-lift-realization`, the step on the conditions). -/
 theorem PencilNondegConditions.of_map {N N' : ℕ} {G : Graph α β} {b : α → Fin N → K}
     {plane : α → Submodule K (Fin N → K)} (p : (Fin N → K) →ₗ[K] (Fin N' → K))
     (hinj : ∀ v ∈ V(G), Set.InjOn p (plane v))
@@ -266,8 +266,8 @@ theorem PencilNondegConditions.of_map {N N' : ℕ} {G : Graph α β} {b : α →
     simp only at this
     omega
 
-/-- **Nondegeneracy is kept by an injective linear map** (`lem:pencil-d-nondegenerate-maps`, part
-(2)). -/
+/-- **Nondegeneracy is kept by an injective linear map** (a step of
+`lem:pencil-d-nondegenerate-feasible`). -/
 theorem PencilNondegConditions.map {N N' : ℕ} {G : Graph α β} {b : α → Fin N → K}
     {plane : α → Submodule K (Fin N → K)} (p : (Fin N → K) →ₗ[K] (Fin N' → K))
     (hp : Function.Injective p) (h : PencilNondegConditions G b plane) :
@@ -294,7 +294,7 @@ theorem PencilNondegConditions.map {N N' : ℕ} {G : Graph α β} {b : α → Fi
     omega
 
 /-- **The embedding of a nondegenerate realization is nondegenerate**
-(`lem:pencil-d-nondegenerate-maps`, part (2), "in particular"). -/
+(a step of `lem:pencil-d-nondegenerate-feasible`). -/
 theorem IsNondegPencilPlaneRealization.map_gradeEmbed {k' k : ℕ} [NeZero k'] (h : k' ≤ k)
     {G : Graph α β} {F : BodyHingeFramework K k' α β} {normal : α → Fin (k' + 2) → K}
     {plane : α → Submodule K (Fin (k' + 2) → K)}

@@ -80,14 +80,13 @@ Katoh--Tanigawa's Theorem~5.6 in dimension three that appears to be new,
 the pencil realization theorem, which this project posed and proved, and
 tells its proof from start to finish for a reader from rigidity theory.
 Its realizations ask in addition that the hinges at each body pass
-through a common point of the body's panel. The seven chapters after it
+through a common point of the body's panel. The six chapters after it
 give the proof in full, in every dimension $d \ge 3$: the definitions
 (\cref{sec:pencil-realization}), the lifted pictures
 (\cref{sec:pencil-lifting}), the reduction
 (\cref{sec:pencil-reduction}), the induction on lifted pictures
 (\cref{sec:pencil-induction}, \cref{sec:pencil-cases}), and the claim on
-nondegenerate realizations (\cref{sec:main-component},
-\cref{sec:pencil-d}).
+nondegenerate realizations (\cref{sec:pencil-claim-c}).
 
 \subsection*{Organization of the blueprint}
 
@@ -353,7 +352,7 @@ Theorem~5.6, so that it too holds over every infinite field
 (\cref{sec:main-component-jj}).
 
 A sixth continuation (phase~42) proves the pencil realization theorem in
-projective $d$-space for every $d \ge 3$ (\cref{sec:pencil-d}). There the
+projective $d$-space for every $d \ge 3$ (\cref{cor:pencil-d-claims}). There the
 hinges at a body form a pencil when they lie in a hyperplane and contain a
 common $(d-3)$-flat of it. Over every infinite field, every multigraph
 with at least one body has a pencil realization at the deficiency rank in
@@ -382,8 +381,7 @@ Every node of the graph is green, from Laman's theorem to the pencil
 realization theorem in every dimension (\cref{sec:pencil-theorem},
 \cref{sec:pencil-realization}, \cref{sec:pencil-lifting},
 \cref{sec:pencil-reduction}, \cref{sec:pencil-induction},
-\cref{sec:pencil-cases},
-\cref{sec:main-component}, \cref{sec:pencil-d}): each definition and
+\cref{sec:pencil-cases}, \cref{sec:pencil-claim-c}): each definition and
 result the chapters state as a node is formalized.
 Phase~41 ended a review of the chapters against the Lean, which corrected
 the statements that claimed more or less than their Lean declarations
@@ -392,9 +390,7 @@ Phase~43 made the proof of the pencil realization theorem simpler,
 without changing what it proves. The theorem in dimension three is the
 case $d = 3$ of the theorem in every dimension
 (\cref{cor:pencil-d-claims}), with the cases of the reduction
-proved once, in every dimension (\cref{sec:pencil-reduction}); a remark
-after \cref{thm:pencil-d-generic} notes the earlier route in dimension
-three. The reduction runs on structural cases (\cref{thm:pencil-reduction}),
+proved once, in every dimension (\cref{sec:pencil-reduction}). The reduction runs on structural cases (\cref{thm:pencil-reduction}),
 and the two cases of the three-dimensional case analysis that the proof
 does not need are gone: where no other step applies,
 \cref{thm:pencil-lifted-theorem-s} finds a rigid set to contract. A remark

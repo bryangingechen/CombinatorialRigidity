@@ -12,8 +12,8 @@ public import CombinatorialRigidity.Mathlib.Algebra.MvPolynomial.Monad
 /-!
 # Nondegeneracy-feasibility in every dimension
 
-`lem:pencil-d-nondegenerate-feasible` (`blueprint/src/chapter/pencil-d.tex`,
-`sec:pencil-d-nondegenerate`): in grade `k ≥ 2` a multigraph on finitely many bodies is
+`lem:pencil-d-nondegenerate-feasible` (`blueprint/src/chapter/pencil-nondegenerate.tex`,
+`sec:pencil-d-generic`): in grade `k ≥ 2` a multigraph on finitely many bodies is
 nondegeneracy-feasible (`GradedPencilNondegFeasible`) exactly when its conditions are met by some
 point configuration and subspaces (`gradedPencilNondegFeasible_iff`).
 

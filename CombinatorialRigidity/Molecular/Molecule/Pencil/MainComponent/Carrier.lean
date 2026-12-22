@@ -648,9 +648,9 @@ theorem _root_.Graph.finrank_ker_liftingMatrix [Fintype α] {G : Graph α β} {q
 
 /-! ## The incidence functionals at two bodies (`lem:pencil-flag-genericity`) -/
 
-/-- **The difference of the planes at `a` and `b`** (`lem:pencil-flag-genericity`): at a solution
-`(z, h)` of the lifting system, `h_a − h_b`, the coefficients of the difference of the affine
-functions at `a` and `b`. -/
+/-- **The difference of the planes at `a` and `b`** (the function `δ_z` in the statement of
+`lem:pencil-flag-genericity`): at a solution `(z, h)` of the lifting system, `h_a − h_b`, the
+coefficients of the difference of the affine functions at `a` and `b`. -/
 def planeDiff (a b : α) : (α ⊕ (α × Fin 3) → K) →ₗ[K] (Fin 3 → K) :=
   LinearMap.funLeft K K (fun i => Sum.inr (a, i)) - LinearMap.funLeft K K (fun i => Sum.inr (b, i))
 

@@ -208,7 +208,7 @@ theorem toBodyHinge_supportExtensor (P : PanelHingeFramework K k α β) (e : β)
 
 /-- **A hinge is nondegenerate iff the normals at its ends are independent** (a step of
 `lem:general-position-support-nonzero`, of `lem:hinge-point-witness` and of lemmas of
-`sec:main-component`; the remark after `def:panel-hinge-framework`): for `(u, v) = ends e`,
+`sec:pencil-claim-c`; the remark after `def:panel-hinge-framework`): for `(u, v) = ends e`,
 `P.toBodyHinge.supportExtensor e ≠ 0` iff `normal u` and `normal v` are linearly independent, by
 `panelSupportExtensor_ne_zero_iff`. -/
 theorem toBodyHinge_supportExtensor_ne_zero_iff (P : PanelHingeFramework K k α β) (e : β) :

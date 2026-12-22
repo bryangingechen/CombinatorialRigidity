@@ -10,23 +10,24 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.LiftCases
 /-!
 # A cut edge between two sides
 
-The node `lem:pencil-d-lift-cut-edge` of `blueprint/src/chapter/pencil-d.tex`,
-`sec:pencil-d-generic`: let `uv` be the only edge from `V₁ ∋ u` to `V₂ = V(G) \ V₁ ∋ v`, and
+The node `lem:pencil-d-lift-cut-edge` of `blueprint/src/chapter/pencil-nondegenerate.tex`,
+`sec:pencil-d-smaller-graphs`: let `uv` be the only edge from `V₁ ∋ u` to `V₂ = V(G) \ V₁ ∋ v`, and
 `G₁ = G[V₁ ∪ {v}]`, `G₂ = G[V₂ ∪ {u}]`. The sides are nondegeneracy-feasible, and if their general
 lifts attain, so does that of `G` (`hasNondegLiftRank_of_cutEdge`). Each side is a `lift_transfer`,
 and the two are combined at one general realization and one general lift
 (`HoldsGenerally.and`, `MvPolynomial.exists_mem_eval_ne_zero₂`).
 
-* (T1), the glue (`exists_cutEdge_glue`): a nondegenerate realization `(b, n^⊥)` of `G₁` and one
-  `(c, m^⊥)` of `G₂` glue to one of `G` after a linear automorphism `g` of `K⁴` moves the second,
-  with `g c_u = b_u`, `g c_v = b_v` (`exists_frame_linearEquiv`). The only conditions of `G` that
-  read both sides are at `u` and at `v`: the normal of `v` off the span of the rest of the closed
-  hub-neighbourhood of `u` when `v` is a hub, and likewise at `v`. The moved normal of `v` is any
-  vector `t` of the plane `{b_u, b_v}^⊥` for a suitable `g`, and `g` is fixed by four conditions;
-  `t` is chosen off the line of `n_u` and off that span (`exists_dotProduct_eq_zero_avoid`), which
-  does not contain the plane when the closed hub-neighbourhood of `u` in `G` is independent in `n`.
-  That independence is the polynomial `E` of (T1), one minor (`exists_minorPoly`).
-* (T2) (`cutEdge_T2`): a lift of `G₁` extends by the form `ψ_v` on `V₂`.
+* (T1), hypothesis (a) of `lem:pencil-d-lift-transfer`, by the glue (`exists_cutEdge_glue`): a
+  nondegenerate realization `(b, n^⊥)` of `G₁` and one `(c, m^⊥)` of `G₂` glue to one of `G` after a
+  linear automorphism `g` of `K⁴` moves the second, with `g c_u = b_u`, `g c_v = b_v`
+  (`exists_frame_linearEquiv`). The only conditions of `G` that read both sides are at `u` and at
+  `v`: the normal of `v` off the span of the rest of the closed hub-neighbourhood of `u` when `v` is
+  a hub, and likewise at `v`. The moved normal of `v` is any vector `t` of the plane `{b_u, b_v}^⊥`
+  for a suitable `g`, and `g` is fixed by four conditions; `t` is chosen off the line of `n_u` and
+  off that span (`exists_dotProduct_eq_zero_avoid`), which does not contain the plane when the
+  closed hub-neighbourhood of `u` in `G` is independent in `n`. That independence is the polynomial
+  `E` of (T1), one minor (`exists_minorPoly`).
+* (T2), its hypothesis (b) (`cutEdge_T2`): a lift of `G₁` extends by the form `ψ_v` on `V₂`.
 * The rank (`cutEdge_rank`): `lem:block-rank-cut` for the lower bound, one edge's rows for
   `rank G_i ≤ rank G[V_i] + D - 1`, and `lem:cut-edge-decomposition` for the deficiencies.
 -/
@@ -42,9 +43,9 @@ variable {K : Type*} [Field K] {α β : Type*}
 
 /-! ## Two properties that hold generally -/
 
-/-- **Two properties that hold generally hold together** (the remark after `lem:pencil-d-steer`):
-the product of the two polynomials is nonzero somewhere on `U(G)`, as two nonempty Zariski-open
-subsets of `U(G)` meet. -/
+/-- **Two properties that hold generally hold together** (the first fact after
+`def:pencil-d-general-nondegenerate`): the product of the two polynomials is nonzero somewhere on
+`U(G)`, as two nonempty Zariski-open subsets of `U(G)` meet. -/
 theorem HoldsGenerally.and [Infinite K] [Finite α] {G : Graph α β}
     {hubSel nbrSel : α → Fin 3 → Option α}
     (hHubSel : ∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v))

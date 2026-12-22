@@ -13,10 +13,11 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Gene
 # The pendant, the ear and the pendant triangle
 
 The nodes `lem:pencil-d-lift-pendant`, `lem:pencil-d-lift-ear` and
-`lem:pencil-d-lift-pendant-triangle` of `blueprint/src/chapter/pencil-d.tex`,
-`sec:pencil-d-generic`: three cases of the induction on the bodies. Each is the lift step across a
-deleted body or two: (T1) a nondegenerate realization of `H` extends (the steer lemma gives a
-realization of `G` restricting to one of `H`; the polynomial `E` is a product of minors of the
+`lem:pencil-d-lift-pendant-triangle` of `blueprint/src/chapter/pencil-nondegenerate.tex`
+(`sec:pencil-d-smaller-graphs`, `sec:pencil-d-ear`): three cases of the induction on the bodies.
+Each is the lift step across a deleted body or two, with (T1) and (T2) the hypotheses (a) and (b) of
+`lem:pencil-d-lift-transfer`: (T1) a nondegenerate realization of `H` extends (the steer lemma gives
+a realization of `G` restricting to one of `H`; the polynomial `E` is a product of minors of the
 closed hub-neighbourhoods in `G`, and at the ear one of `b_a · n_b`, `b_b · n_a`), (T2) the lift
 maps extend (`lift_transfer`), and the rank is the transferred one plus the deleted bodies'.
 
