@@ -290,7 +290,7 @@ umbrella-phase close. The PI closes the phase before reading the chapters listed
    a pointer (it has grown to a page); ROADMAP §45 to one paragraph; ROADMAP's queue section; `notes/MolecularConjecture.md`;
 3. the list of text not read by the PI, whole and in one place, handed to PENCIL-FIGURES (design doc §9.4), whose open takes
    the PI's comments on it, as do the findings on the Lean and the two open points of *Blockers*;
-4. the queue row's `done`, only if the dispatch says that the PI gave the word for it;
+4. the row PENCIL-READ of `.claude/autopilot/queue.toml`: `done = true`, its title and the comment above it (*Decisions*);
 5. the exposition ledger, the dispatch log's grooming, the tails of `notes/Phase45-design.md` and of this note.
 
 The findings on the Lean, for the PI, are lists in `induction.md`, `induction-reads.md`, `nondegenerate.md` and
@@ -365,3 +365,5 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   you've read these?", with the list of what is not read, the recommendation to close and take the comments into
   PENCIL-FIGURES, and what it costs: "the phase would be marked done with three chapters you haven't read, and your past reads
   have led to real changes". The answer: "Yes". And on a push of `master`: "Let's push after the checks finish."
+  On the queue row, which was the PI's to flip: "Let's keep the autopilot rows updated as we go, though I don't think we'll
+  use that for a bit." So the commit that closes a phase, or changes what a row says, updates its row.
