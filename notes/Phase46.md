@@ -46,7 +46,8 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 - [ ] **6. Distinct points and panels** (2.8), and the overview's open question on distinct points and panels (its second
   since item 1) answered in part, `K_{2,3}` included.
 - [ ] **7. The finite-field example** (2.6): infinite cannot be dropped from the theorem.
-- [ ] **8. The close.**
+- [ ] **8. The close.** With it, two findings on the Lean: `PencilNondegFeasible.hub_conditions` proved in one line (below), and
+  the name of `EveryDimension/Feasible.lean`, which is out of date since item 3 (a renaming is the PI's call).
 
 ## Blockers / open questions
 
@@ -55,15 +56,21 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 4, claim (c) restated, in Lean and in the blueprint together.** Read in the source on
-2026-12-22, not compiled:
+**The next concrete commit is item 4, claim (c) restated, in Lean and in the blueprint together. Item 5 follows in the same
+dispatch, as a commit of its own.**
+
+**Item 4: claim (c) becomes an equivalence** (the coordinator's choice of form, 2026-12-22): for a simple `G`, (A) and (B) hold
+*if and only if* `G` has a nondegenerate pencil realization at the deficiency rank. `→` is the new claim, and `←` is
+`hub_conditions`. So the old form follows at once, and the theorem says by itself that the conditions are the right ones.
+Read in the source on 2026-12-22, not compiled:
 - *In dimension `d`*: the third conjunct of `Graph.graded_pencil_claims` (`EveryDimension/Generic.lean`) has the hypothesis
   `GradedPencilNondegFeasible K (m + 1) G`, used in one place, by `hasGradedNondegPencilRealization_of_simple`. With (A) and (B)
   in its place, `gradedPencilNondegFeasible_iff_hub_conditions` at `2 ≤ m + 1` gives it back; `G.Simple` extends `G.Loopless`,
   and `Finite β` is there. `Generic.lean` imports `Characterization.lean` since item 2.
 - *At `d = 3`*: `PencilClaims` (`Motive.lean`) has `PencilNondegFeasible K G` in its first conjunct. `pencilClaims_of_nonempty`
   (`Lifted/Statements.lean`) then passes the conditions on as they are, with no use of `gradedPencilNondegFeasible_two_iff`.
-- *The old form as a corollary*: by `GradedPencilNondegFeasible.hub_conditions` and `PencilNondegFeasible.hub_conditions`.
+- *The direction `←`*: by `GradedPencilNondegFeasible.hub_conditions` and `PencilNondegFeasible.hub_conditions`, a realization at the
+  deficiency rank being one. With `→` it gives the old form, in one line each.
 - *A name for (A) and (B)*: four statements spell them out now, and item 4 adds two, one of them in `Motive.lean`, so a `def` on
   `Graph` there is worth it. The conjunction must stay reachable for the users of `hub_conditions`, which destructure it.
 - *The witness*: `graded_pencil_claims_generic_witness` (`Nonvacuity.lean`) passes feasibility to the third conjunct; its (A) and (B)
@@ -71,8 +78,27 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 - *Text*: `thm:pencil-realization-theorem` (c), `thm:pencil-nondegenerate-rank` (2) and `cor:pencil-claims` (c), with the
   note after the first; in `formalization.yaml` the three rows of these theorems and their two entries further down.
 
-**The PI's word**: the restatement is agreed (item 4, *Decisions*). If part (2) of `thm:pencil-nondegenerate-rank` should change too,
-or stay as the old form, is open; keep it as the old form unless told otherwise, as its proof is the shorter one.
+- *Outside the blueprint*: the statements of the theorem in `README.md` (two) and `home_page/index.md`, and in `intro.tex` the
+  paragraph that states it. The accounts of phases 39 to 42 tell history and stay.
+- Part (2) of `thm:pencil-nondegenerate-rank` keeps the old form (the coordinator, 2026-12-22): its proof is by feasibility.
+
+The PI agreed to a restatement by the two conditions at the open (*Decisions*), and has not seen its form as an equivalence. It
+goes to GitHub's `master` once they have.
+
+**Item 5 in Lean** (read in the source on 2026-12-22, not compiled). The target: a finite graph without loops that has a
+nondegenerate realization has one whose restriction to *every* subgraph `H ≤ G` is nondegenerate, over an infinite field.
+- *The index lemma*: `Graph.IsPencilIndexing G {v, a, b} f t` at a hub `v` with two different neighbours, by §2.7, beside
+  `Graph.exists_isPencilIndexing_triple`, which is the case where `v` is not a hub. `exists_steerPoint_eq_smul_pi_single` turns it
+  into a parameter point, and `exists_forall_mem_of_isZariskiOpen` finds one point for all paths and for `steerSet`, as in the proof
+  of `pencilNondegFeasible_iff`. The hypotheses are (A) and (B), which a nondegenerate realization gives by `hub_conditions`.
+- *The restriction*: `IsNondegPencilRealization.mono` (`Motive.lean`) asks for the independence on `H.closedNbhd v` at a body that is a
+  hub of `G` and not of `H`; there `H.closedNbhd v` has at most three members, so it is a path, an edge or `{v}`.
+- *The old proof goes*: `Lifted/GenericSteer.lean` proves the lemma in the older chart, from `hdem`. Its three users are in
+  `EveryDimension/LiftCases.lean`, which can import `Characterization.lean` (that one imports `Lift.lean` and `Witness.lean` only).
+  `LiftCutEdge.lean` imports `GenericSteer.lean` too. Once unused, delete the module, and what served it alone in `Engine.lean`,
+  `Steer.lean`, `Reseed.lean` and `Witness.lean`; `LiftWitness.lean` and `Characterization.lean` use some of these.
+- *Blueprint*: `lem:pencil-nondegenerate-restrict` with the new statement and the proof of §2.7 in the chapter's notation; its
+  uses in `pencil-nondegenerate.tex` (three `\uses`, `eq:pencil-put-back`, the remark on `d = 3`) and in the overview (two).
 
 **A finding on the Lean, for the PI or a later commit**: `PencilNondegFeasible.hub_conditions` (`Motive.lean`), the necessity at
 `d = 3`, is proved by itself. It would follow in one line from `gradedPencilNondegFeasible_two_iff` and
@@ -83,6 +109,9 @@ After Phase 46: PENCIL-FIGURES, then ORIGAMI, each opened with the PI.
 
 ## Decisions made during this phase
 
+- **Pushing to GitHub's `master` (the PI, 2026-12-22).** Asked whether checked Phase 46 commits other than item 4 may be pushed
+  there when CI is green, and whether the `Claude-Session` line may stay in cloud workers' commits, the PI answered: "Yes, to
+  both of your questions in this session." Item 4 waits until the PI has seen its statement.
 - **Item 3, as built** (2026-12-22). `exists_forall_mem_of_isZariskiOpen` is kept, beside the other lemmas on Zariski-open sets.
   Outside `Feasible.lean` the deletion left three lemmas of `EveryDimension/Realization.lean` without a user or a pin. Two
   served the old proof alone and are deleted: `dotPerp_inf` and `finrank_dotPerp_add`. `dotPerp_top` stays: `Realization.lean` and
