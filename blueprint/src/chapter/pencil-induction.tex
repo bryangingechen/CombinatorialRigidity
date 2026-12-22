@@ -3290,7 +3290,116 @@ which we place $x_1$ and $x_2$ in $G$.
 
 \subsection{Dimension three}
 % no label until item 12 (group 8)
-At $d = 3$ the steps of this chapter are those of
-\cref{sec:pencil-theorem-induction}, listed here in the order of the
-chapter. After them come explicit closed polygons on three to six
-vertices over every field.
+At $d = 3$ there is one height, and $D = 6$. The join of two lifted
+points is the Pl\"ucker vector of the line through them
+(\cref{lem:pencil-config-point-join-rank}). The subspaces $\Pi_a$ and
+$\Pi_b$ of a chain are the planes through the lifted points of the closed
+neighbourhoods of its ends, which are the panels $\pi_a$ and $\pi_b$ of
+\cref{sec:pencil-theorem-induction}. So the steps of this chapter are at
+$d = 3$ those of that subsection, where the proposition holds at $G$ when
+$G$ lifts to full rank in dimension three. The following list compares
+them, in the order of the chapter.
+\begin{itemize}
+  \item \emph{A cut vertex, and a path of bridges.}
+    \Cref{thm:pencil-d-cut} is \cref{rthm:pencil-theorem-cut-vertex}, and
+    \cref{thm:pencil-d-bridge} is the step at a chain of bridges. Each
+    height is restricted and extended by itself, so the proofs are the
+    same for one height as for $d - 2$.
+  \item \emph{The contraction.} \Cref{thm:pencil-d-contract-additive} is
+    \cref{rthm:pencil-theorem-contraction}. The proof is again the same in
+    every dimension. Of the conditions on the set $W$, only that $W$ is
+    rigid depends on $d$.
+  \item \emph{A cycle, and a long chain.} \Cref{thm:pencil-d-cycle} is the
+    step at a cycle, and \cref{thm:pencil-d-open-ear-long} is
+    \cref{rthm:pencil-theorem-long-chain}, for $k \ge 5$. In both, the
+    bodies are placed on a closed polygon with at most six vertices. In
+    dimension three such polygons can be written down
+    (\cref{lem:pencil-chain-span-certificates}).
+  \item \emph{Four interior bodies.} \Cref{thm:pencil-d-open-ear-four} is
+    needed only for $k = 4$. The span $\rho + \Lambda''$ of its proof
+    contains the join $y_4 \vee p_b$. If it also contains
+    $\operatorname{star}(y_1)$ and $\operatorname{star}(y_3)$, then it
+    contains the six joins of $y_1$, $y_3$, $y_4$ and $p_b$. At a general
+    placement these four vectors are linearly independent, as $y_3$ can be
+    any point, and then the six joins span $\bigwedge^2 K^4$
+    (\cref{lem:pencil-tetrahedron}). This argument takes the place of
+    \cref{lem:pencil-d-stars-four}.
+  \item \emph{Three interior bodies.} As
+    $\kappa = \dim(\Pi_a \cap \Pi_b)$ is at most three, the bound
+    $d + \kappa \le 6$ always holds. So only the first case of the proof of
+    \cref{thm:pencil-d-open-ear-three} occurs, and
+    \cref{lem:pencil-d-planes-meet} and \cref{lem:pencil-d-glued-ends} are
+    not needed. If $y_1$ and $y_3$ are linearly independent, then
+    $\operatorname{star}(y_1) + \operatorname{star}(y_3)$ has dimension
+    five (\cref{lem:pencil-d-two-stars}(1)), and it is the hyperplane of
+    the $\omega \in \bigwedge^2 K^4$ with
+    $\omega \wedge y_1 \wedge y_3 = 0$. A span $\rho + \Lambda''$ that
+    contains it is therefore all of $\bigwedge^2 K^4$, unless every
+    $\theta \in \rho$ lies in it. \Cref{sec:pencil-theorem-induction}
+    argues from this hyperplane.
+  \item \emph{One or two interior bodies.}
+    \Cref{thm:pencil-lifted-open-ear-one} and
+    \cref{thm:pencil-lifted-open-ear-two-orbit} are stated in dimension
+    three only, and \cref{sec:pencil-theorem-induction} sketches their
+    proofs.
+\end{itemize}
+
+The explicit polygons are those of the next lemma. Their joins are linearly
+independent over every field, while the construction of
+\cref{lem:pencil-d-polygons} is for a field with at least four elements.
+
+\begin{lemma}[Four closed polygons with independent joins]
+  \label{lem:pencil-chain-span-certificates}
+  % Pins, in order: n = 3, 4, 5 and 6.
+  \lean{CombinatorialRigidity.Molecular.linearIndependent_pointJoin_certTriangle,
+    CombinatorialRigidity.Molecular.linearIndependent_pointJoin_certSquare,
+    CombinatorialRigidity.Molecular.linearIndependent_pointJoin_certPentagon,
+    CombinatorialRigidity.Molecular.linearIndependent_pointJoin_certHexagon}
+  \leanok
+  \uses{def:join, def:extensor, def:screw-space, lem:pencil-join-flat}
+  Let $K$ be any field, and let $Y_0, \dots, Y_5 \in K^4$ be the vectors
+  \[
+    \begin{array}{lll}
+      Y_0 = (1, 0, 0, 1), & Y_1 = (0, -1, 0, 1), & Y_2 = (0, 0, 1, 1), \\
+      Y_3 = (-1, 0, 1, 1), & Y_4 = (0, 0, 0, 1), & Y_5 = (-1, -1, 0, 1).
+    \end{array}
+  \]
+  For $n = 3, 4, 5, 6$, the $n$ joins
+  $Y_0 \vee Y_1, \dots, Y_{n-2} \vee Y_{n-1}, Y_{n-1} \vee Y_0$
+  (\cref{def:join}) of the closed $n$-gon $(Y_0, \dots, Y_{n-1})$ are
+  linearly independent.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-join-flat}
+  The isomorphism of \cref{lem:pencil-join-flat} sends the joins to the
+  following pairs of vectors of $K^3$.
+  \[
+    \begin{array}[t]{lll}
+      Y_0 \vee Y_1 & (0, 0, 0) & (1, -1, -1) \\
+      Y_1 \vee Y_2 & (0, 1, -1) & (-1, 0, 0) \\
+      Y_2 \vee Y_3 & (-1, 0, 0) & (0, -1, 0) \\
+      Y_3 \vee Y_4 & (0, 0, 1) & (0, 1, 0) \\
+      Y_4 \vee Y_5 & (0, 0, 0) & (1, -1, 0)
+    \end{array}
+    \qquad\qquad
+    \begin{array}[t]{lll}
+      Y_2 \vee Y_0 & (1, 0, 1) & (0, 1, 0) \\
+      Y_3 \vee Y_0 & (1, 0, 1) & (0, 2, 0) \\
+      Y_4 \vee Y_0 & (0, 0, 0) & (0, 1, 0) \\
+      Y_5 \vee Y_0 & (0, 0, 0) & (-1, 2, 1)
+    \end{array}
+  \]
+  Only $Y_2$ and $Y_3$ have a nonzero height. For each $n$, the joins with
+  an end $Y_2$ or $Y_3$ have linearly independent first vectors. The other
+  joins have first vector zero, and their second vectors are linearly
+  independent. So the $n$ joins are linearly independent. Each of these
+  families of vectors of $K^3$ has a maximal minor equal to $\pm 1$, so
+  this holds in every characteristic.
+\end{proof}
+
+The vertices $Y_5$, $Y_0$ and $Y_1$ have height zero. So the hexagon can
+take the place of the polygon in the proof of
+\cref{thm:pencil-d-open-ear-long} at $d = 3$, and no change of coordinates
+as in \cref{lem:pencil-d-polygon-normal} is needed. This is the placement
+in the proof of \cref{rthm:pencil-theorem-long-chain}.

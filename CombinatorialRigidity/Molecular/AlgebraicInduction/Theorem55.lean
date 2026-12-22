@@ -2393,7 +2393,7 @@ Nothing is assumed of the edge labels. The construction, with its two row-span b
 is simple with the bodies and deficiency of `G` and has a supply of fresh labels
 (`Graph.freshEdgeSupply_padded`); its framework, pulled back along `inl` (`phComap`), has the same
 normals and rows (`bhComap_rigidityRows`), and its hinge at `e` is the one at `inl e`. This is the
-form the Phase 40 main-component induction consumes at the non-spanning graphs `H`, `G/H` and
+form that the induction on lifted pictures (Phase 40) uses at the graphs `H`, `G/H` and
 `G′ + ab` (BRIDGE, `notes/Phase40-design.md` §3). -/
 theorem PanelHingeFramework.finrank_span_rigidityRows_genuine_recordsLinks_of_theorem_55_gen
     [Infinite K] [Finite α] [Finite β] {n : ℕ}

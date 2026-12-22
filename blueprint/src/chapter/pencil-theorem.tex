@@ -35,6 +35,7 @@ enters its proof. \Cref{sec:pencil-theorem-sources} says which parts of
 the proof are classical and which are new, and guides the reader
 through the later chapters. These, \cref{sec:pencil-realization},
 \cref{sec:pencil-lifting}, \cref{sec:pencil-reduction},
+\cref{sec:pencil-induction}, \cref{sec:pencil-cases},
 \cref{sec:main-component} and \cref{sec:pencil-d}, carry out the whole
 proof.
 
@@ -232,8 +233,8 @@ pencil realization is \emph{nondegenerate} when
 \end{fmlnote}
 
 \emph{The plan of the proof.} The later chapters write the proof in
-dimension three, and then in every dimension $d \ge 3$
-(\cref{sec:pencil-d}), which gives the theorem as above. This chapter
+every dimension $d \ge 3$, and its case $d = 3$ gives the theorem as
+above (\cref{cor:pencil-d-claims}). This chapter
 follows it in dimension three, and
 \cref{sec:pencil-theorem-every-dimension} says what changes in
 dimension $d$. It has three parts. The first is an
@@ -1011,11 +1012,12 @@ takes one reading to the other, and the two ranks agree
 \cref{sec:pencil-theorem-nondegenerate} the lifted point $p_v$ is the
 point of $v$ in this chapter, and we compute with the lines through the
 lifted points. Every
-result that it cites from \cref{sec:main-component} and
-\cref{sec:pencil-d} is stated there in the polar form, and is to be read
-through the polarity. We say so here once, and not at each citation.
-\Cref{sec:pencil-theorem-every-dimension} treats the polar form, and
-\cref{sec:pencil-theorem-sources} gives the dictionary.
+result that it cites from \cref{sec:pencil-induction},
+\cref{sec:pencil-cases} and \cref{sec:pencil-d} is stated there in the
+polar form, and is to be read through the polarity. We say so here once,
+and not at each citation. \Cref{sec:pencil-theorem-every-dimension}
+treats the polar form, and \cref{sec:pencil-theorem-sources} gives the
+dictionary.
 
 The rank depends on the height only up to a scalar and a globally affine
 height. Let $t \neq 0$, and let $a \in \mathrm{Aff}(q)$, with
@@ -1620,8 +1622,10 @@ steps: equal deficiencies, the cut vertex in full, the chain of bridges,
 the idea of the contraction, the cycle, and the chains, the longest
 argued in full and the shorter ones in outline. It ends with the case
 analysis, a graph at which only its last case applies, and the correspondence
-with the cases of Katoh and Tanigawa. Every step is proved in
-\cref{sec:pencil-induction} or in \cref{sec:main-component}.
+with the cases of Katoh and Tanigawa. The steps are proved in
+\cref{sec:pencil-induction}, but for the case of equal deficiencies
+(\cref{cor:pencil-d-jj-flat}), and the case analysis in
+\cref{sec:pencil-cases}.
 
 \emph{The scheme.} Every step ends with
 \cref{rlem:pencil-theorem-one-witness}. It exhibits one lifted picture
@@ -3158,7 +3162,7 @@ two readings and preserves the rank
 (\cref{lem:pencil-config-point-join-rank}). From $d = 4$ on only the
 second is available, as the polarity takes a hinge, a $(d-2)$-flat, to
 a line, which is not a hinge (\cref{sec:pencil-duality}).
-\Cref{sec:main-component} and \cref{sec:pencil-d} use the second
+\Cref{sec:pencil-lifting} and the chapters after it use the second
 reading in every dimension, $d = 3$ included.
 
 The later chapters prove \cref{thm:pencil-realization-theorem} in every
@@ -3869,12 +3873,11 @@ flat split (\cref{lem:pencil-flat-split}), which is the argument of the
 proof of the flat rank in \cref{sec:pencil-theorem-lifting}, and the
 flat rank in every dimension (\cref{thm:pencil-d-flat-rank}), of which
 the flat rank here is the case $d = 3$.
-\Cref{sec:main-component} proves the induction on lifted pictures in
-dimension three, and lemmas on nondegenerate realizations.
-\Cref{sec:pencil-d} proves the theorem in every dimension $d \ge 3$.
-Some of what the proof in dimension three uses is proved only there, in
-every dimension: several of the estimates on partitions behind the
-additive set, and the induction for claim (c). The table gives, for each part
+\Cref{sec:pencil-induction} proves the steps of the induction on lifted
+pictures, each in every dimension where the proof uses it, and compares
+them at $d = 3$ with those of \cref{sec:pencil-theorem-induction}.
+\Cref{sec:pencil-cases} has the case analysis. \Cref{sec:main-component}
+and \cref{sec:pencil-d} prove claim (c). The table gives, for each part
 of this chapter, where its proof is carried out in dimension three and
 in every dimension.
 \begin{center}
@@ -4003,23 +4006,14 @@ moves the normal vectors of the panels by $g$
 same rank off the block-triangular shape of the rigidity matrix (KT
 eqs.~(6.3)--(6.5)).
 
-\emph{Other proofs in the later chapters.} Three arguments of this
+\emph{Other proofs in the later chapters.} Two arguments of this
 chapter are carried out differently there. The proof of the flat rank
 in \cref{sec:pencil-theorem-lifting} is \cref{lem:pencil-flat-split} at
 $d = 3$, and \cref{thm:pencil-d-flat-rank} is proved another way, by
 reading the rank off a framework in the plane
 (\cref{lem:pencil-lifting-planes-motions}) and adding the rank that a
 zero height contributes (\cref{lem:pencil-d-embed-config-rank}). The
-lemma on closed polygons (\cref{rlem:pencil-theorem-polygons}) is stated
-there for the lines through the points, as here. Its proof finds a
-maximal minor equal to $\pm 1$ in the coordinates of
-\cref{lem:pencil-join-flat}, whose first factor is $\psi$ and whose
-second is $\bigwedge^2 \phi$, with $\bigwedge^2 K^3$ identified with
-$K^3$ by the cross product. The argument of
-\cref{sec:pencil-theorem-induction} is that computation, and
-\cref{sec:main-component} passes to the polar form by
-\cref{lem:pencil-config-point-join-rank}. The induction for claim (c) in
-\cref{sec:pencil-d-generic} proves the statement that a general lift
+induction for claim (c) in \cref{sec:pencil-d-generic} proves the statement that a general lift
 of a general nondegenerate realization in dimension three has the
 deficiency rank in dimension $d$ (\cref{def:pencil-d-nondeg-lift-rank}). At
 $d = 3$ a lift is the realization itself (\cref{def:pencil-d-lift}), and
@@ -4057,12 +4051,13 @@ nothing of claim (c).
 
 \emph{The two forms in the later chapters.} In dimension three the
 lifted point $p_v$ is the point of $v$ in this chapter, and we compute
-with the lines through the lifted points. \Cref{sec:main-component} and
-\cref{sec:pencil-d} use the polar form throughout, $d = 3$ included.
-There a lifted picture is a \emph{configuration}, its lifted point $p_v$
-is the normal vector of the panel of $v$, and the hinge of an edge $uv$
-is the line where the planes $p_u^{\perp}$ and $p_v^{\perp}$ meet
-(\cref{def:pencil-d-configuration}). The two ranks agree
+with the lines through the lifted points. \Cref{sec:pencil-lifting} and
+the chapters after it use the polar form, $d = 3$ included. There the
+lifted point $p_v$ is the normal vector of the panel of $v$, and the
+hinge of an edge $uv$ is the line where the planes $p_u^{\perp}$ and
+$p_v^{\perp}$ meet (\cref{def:pencil-d-configuration}). In
+\cref{sec:main-component} and \cref{sec:pencil-d} a lifted picture is
+called a \emph{configuration}. The two ranks agree
 (\cref{lem:pencil-config-point-join-rank}), so a statement about the
 rank of a lifted picture reads the same in both forms.
 \Cref{sec:pencil-d} writes the normal vector as $b_v$, and the plane
@@ -4121,7 +4116,7 @@ terms of the later chapters that differ from ours are these.
       \tabularnewline
   \raggedright a chain; the chain bound
     & \raggedright a chain, or an open ear (\cref{def:open-ear}); the
-      chain bound, or $(\star)$ (\cref{eq:pencil-chain-bound})
+      chain bound (\cref{eq:pencil-chain-bound})
       \tabularnewline
   \raggedright a chain row of the table applies
     & \raggedright the chain meets the condition of its row

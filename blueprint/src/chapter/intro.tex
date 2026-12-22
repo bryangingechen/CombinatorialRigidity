@@ -81,14 +81,13 @@ the pencil realization theorem, which this project posed and proved, and
 tells its proof from start to finish for a reader from rigidity theory.
 Its realizations ask in addition that the hinges at each body pass
 through a common point of the body's panel. The seven chapters after it
-give the proof in full: the definitions
+give the proof in full, in every dimension $d \ge 3$: the definitions
 (\cref{sec:pencil-realization}), the lifted pictures
-(\cref{sec:pencil-lifting}) and the reduction
-(\cref{sec:pencil-reduction}), all three in every dimension, the plan of
-the induction on lifted pictures (\cref{sec:pencil-induction},
-\cref{sec:pencil-cases}), and its proofs, in dimension three
-(\cref{sec:main-component}) and in every dimension $d \ge 3$
-(\cref{sec:pencil-d}), the case $d = 3$ included.
+(\cref{sec:pencil-lifting}), the reduction
+(\cref{sec:pencil-reduction}), the induction on lifted pictures
+(\cref{sec:pencil-induction}, \cref{sec:pencil-cases}), and the claim on
+nondegenerate realizations (\cref{sec:main-component},
+\cref{sec:pencil-d}).
 
 \subsection*{Organization of the blueprint}
 
@@ -310,38 +309,34 @@ minimal spanning subgraph. In a pencil realization of the subgraph at its
 deficiency rank, the added edges may have no hinges in both panels
 through the points of their ends. So the proof runs the induction over
 every loopless multigraph (\cref{thm:pencil-reduction}). Phase~39 reduced the
-pencil realization theorem to two statements about the main component of
-the pencil configuration space. These asked the pencil realization
-theorem's last two claims of every simple two-edge-connected multigraph on
-at least three bodies.
+pencil realization theorem to two statements, its last two claims for the
+simple two-edge-connected multigraphs on at least three bodies.
 
-Phase~40 proved the two statements (\cref{sec:main-component}). The idea
-is to build pencil realizations by lifting pictures of the graph in the
-plane. A picture places each body $v$ at a point $q_v = (x_v, y_v)$ of
-the plane. Lifting that point to a height $z_v$ gives the point
-$p_v = (x_v, y_v, z_v, 1)$ of $K^4$. The hinge of an edge $uv$ is the line
-through $p_u$ and $p_v$. The configurations at which the points of every
-closed neighbourhood lie in a plane form the \emph{pencil configuration
-space}. Over an admissible picture $q$
-(\cref{def:pencil-admissible-picture}), each of them is a pencil
-realization. Their heights form a linear space $L(q)$, the lifting space
-(\cref{def:pencil-lifting-space}). The \emph{main component} is the
-closure of the part of the pencil configuration space over the regular
-pictures, the admissible pictures at which $\dim L(q)$ is least
-(\cref{def:pencil-min-lifting-picture}).
+Phase~40 proved the two statements. The idea is to build pencil
+realizations by lifting pictures of the graph in the plane
+(\cref{sec:pencil-lifting}). A picture places each body $v$ at a point
+$q_v = (x_v, y_v)$ of the plane. Lifting that point to a height $z_v$
+gives the point $p_v = (x_v, y_v, z_v, 1)$ of $K^4$. The hinge of an
+edge $uv$ is the line through $p_u$ and $p_v$. Over an admissible
+picture $q$ (\cref{def:pencil-admissible-picture}), this is a pencil
+realization if the points of every closed neighbourhood lie in a plane.
+The heights with this property form a linear space $L(q)$, the lifting
+space (\cref{def:pencil-lifting-space}).
 
-For every simple connected graph of minimum degree at least two, a
-general configuration in the main component has the deficiency rank
-(\cref{thm:pencil-lifted-coverage}). The proof is a strong induction
-on the number of bodies. There are steps at cut vertices, bridges, cycles
-and ears, and steps by contraction. A case analysis shows that some step
-applies to every such graph. Over an
-admissible picture adjacent bodies have distinct points, so the first statement follows (in every
-dimension, \cref{lem:pencil-d-distinct-statement}). The second does not
-follow in this way. At $K_{2,3}$, no configuration over a general picture is
-nondegenerate (\cref{lem:pencil-lifted-two-hubs-obstruction}). The second
-statement is instead the case of dimension three of the nondegenerate
-claim in every dimension (\cref{thm:pencil-d-generic}).
+For every simple connected graph of minimum degree at least two, the
+general lifted picture has the deficiency rank
+(\cref{thm:pencil-lifted-coverage}). The proof is a strong induction on
+the number of bodies. There are steps at a cut vertex, at a path of
+bridges, at a cycle and at a chain of bodies of degree two, and steps by
+contraction (\cref{sec:pencil-induction}). A case analysis shows that
+some step applies to every such graph (\cref{sec:pencil-cases}). Over an
+admissible picture adjacent bodies have distinct points, so the first
+statement follows (in every dimension,
+\cref{lem:pencil-d-distinct-statement}). The second does not follow in
+this way. At $K_{2,3}$, no lifted picture over a general picture is
+nondegenerate (\cref{lem:pencil-lifted-two-hubs-obstruction}). The
+second statement is instead the case of dimension three of the
+nondegenerate claim in every dimension (\cref{thm:pencil-d-generic}).
 
 The first step of phase~40 extended Theorems~5.5 and~5.6 and the
 molecular conjecture to dimension two. It also proved a form of
@@ -350,7 +345,7 @@ Theorem~5.6 for simple graphs that need not span the body set
 bodies, and a panel is a line. There the molecular conjecture is a
 theorem of Jackson and Jord\'an on pin-collinear body-and-pin
 frameworks~\cite{jacksonJordan2008pin}, proved for real frameworks. Here
-it holds over every infinite field. The main-component argument uses
+it holds over every infinite field. The induction on lifted pictures uses
 Jackson and Jord\'an's rank formula for these frameworks, as an equality
 for the dimension of the lifting space at a general picture. We derive
 that equality from the planar case of the non-spanning form of
@@ -368,7 +363,7 @@ realization, it has a nondegenerate one at the deficiency rank
 (\cref{cor:pencil-d-claims}). A pencil realization at the
 deficiency rank is in particular a hinge-coplanar one, so the theorem
 strengthens KT Theorem~5.6 in every dimension. Its proof runs the
-induction of \cref{sec:main-component} once with $d - 2$ heights, calling
+induction of \cref{sec:pencil-induction} once with $d - 2$ heights, calling
 on the case $d = 3$, embedded in dimension $d$, at the graphs whose
 deficiency is the same in both, and then the reduction of
 \cref{sec:pencil-reduction} in every dimension. It reaches the
@@ -386,7 +381,8 @@ when its proof is; the graph's legend explains the other markings.
 Every node of the graph is green, from Laman's theorem to the pencil
 realization theorem in every dimension (\cref{sec:pencil-theorem},
 \cref{sec:pencil-realization}, \cref{sec:pencil-lifting},
-\cref{sec:pencil-reduction},
+\cref{sec:pencil-reduction}, \cref{sec:pencil-induction},
+\cref{sec:pencil-cases},
 \cref{sec:main-component}, \cref{sec:pencil-d}): each definition and
 result the chapters state as a node is formalized.
 Phase~41 ended a review of the chapters against the Lean, which corrected
@@ -402,8 +398,8 @@ three. The reduction runs on structural cases (\cref{thm:pencil-reduction}),
 and the two cases of the three-dimensional case analysis that the proof
 does not need are gone: where no other step applies,
 \cref{thm:pencil-lifted-theorem-s} finds a rigid set to contract. A remark
-shows why the nondegenerate claim is not proved through the main
-component (\cref{rem:pencil-lifted-flatness}). The two statements of
+shows why the nondegenerate claim is not proved by the induction on lifted
+pictures (\cref{rem:pencil-lifted-flatness}). The two statements of
 phase~39 are gone, as special cases of the theorem's claims that no
 proof used.
 Phase~44 set the proof against its sources in scene analysis: the

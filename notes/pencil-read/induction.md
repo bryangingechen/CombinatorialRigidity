@@ -1476,3 +1476,65 @@ longer missing.
 
 The web page, but for a search for "??". The page before the table is loose in print, as the table does not break;
 the pages move when the other groups land.
+
+## Group 8: "Dimension three", "Examples", and what is left of the two old openings (2026-12-22)
+
+The last group, written by the coordinator. With it both chapters are whole: `pencil-induction.tex` has nine
+subsections and `pencil-cases.tex` six.
+
+**Where the rows went.** `lem:pencil-chain-span-certificates` (mc 69) is the one node of "Dimension three", with its
+four pins, one a size, in a source comment. `rem:pencil-lifted-theta` (mc 89) is "Examples". The label
+`sec:main-component-chain` is gone: no chapter cited it, and the one docstring that did names the lemma.
+
+### Written anew
+
+- **"Dimension three"**: a list in the order of the chapter, each step beside the overview's statement, with what is
+  simpler at `d = 3`. It takes the overview's two arguments that the chapter does not have: the six joins of `y_1`,
+  `y_3`, `y_4`, `p_b` at four interior bodies, and at three the hyperplane of the `ω` with `ω ∧ y_1 ∧ y_3 = 0`.
+- **The proof of the polygons' lemma** shows the nine joins in the coordinates of `lem:pencil-join-flat`, and then
+  argues as the overview does: the joins with an end `Y_2` or `Y_3` have independent first vectors, and the others
+  have first vector zero and independent second vectors. The old proof only said that a maximal minor is `±1`. The
+  minors were computed again, by hand and by a script.
+- **The theta graphs**: the steps at `p_3 ≥ 4`, then a table of the seven graphs with `p_3 ≤ 3` and the row that
+  applies to each. The deficiencies, the planar-rigid sets and the conditions of the rows were computed over all
+  partitions of these graphs. The old remark said nothing false, and did not say which row applies.
+
+### The old openings
+
+- `main-component.tex` is now "Lemmas on nondegenerate realizations": an opening, one list of terms for the two old
+  files, "Nondegeneracy", and "Two remarks on the lifting space", for item 10. The list has only the terms that the
+  remaining text uses; "core", "additive", "open ear", "(⋆)", "usable" and "main component" are gone from it, and
+  "nondegeneracy-feasible", "generic", "pencil hub" and "closed hub-neighbourhood", which no chapter defined any
+  more, are in it.
+- `pencil-d.tex` keeps its first paragraph and loses its two subsections of terms; its second paragraph is about claim
+  (c) only.
+- The label `sec:main-component` stays until item 9.
+- `lem:pencil-lifted-two-hubs-obstruction` and `def:pencil-two-ear-graph` say "a multigraph `G`", as their Lean
+  does: the old opening's "Throughout" had made them narrower.
+
+### Re-aimed
+
+The citations of the two old files that meant the induction, in the overview (nine places), `intro.tex` (its
+paragraphs on phases 39 and 40 no longer define the main component), `deficiency.tex` and `rigidity-matrix.tex`; and
+docstrings of eight files. In the overview, "Other proofs" has two arguments and not three: the lemma on polygons is now
+proved as there. The row of its dictionary on chains loses `(⋆)`.
+
+### Calls
+
+1. "Dimension three" is a list and one lemma, with no second proof of any step.
+2. The sentence of the lifting chapter that could cite `lem:pencil-join-flat`, for the kernel of `⋀²φ`, is not
+   added: its list says nothing of the kernel, and nothing there uses it.
+3. The theta graphs stay a remark, with its label, which the overview cites.
+4. "Main component" stays in `README.md`, `home_page/index.md` and `formalization.yaml`, for item 13.
+
+### The counts
+
+723 nodes, 1,158 pins, 26 nodes with four or more pins and 3 missing edges, as before; no pin goes or comes. 152
+edges with no Lean basis for 151: `def:join` at the polygons' lemma, whose Lean has the join of two vectors of `K^4`
+as a definition of its own, the first pin of `lem:pencil-join-flat`. The statement cites both, as that of
+`lem:pencil-tetrahedron` does. 202 dead pins as before, the four of this lemma among them: the proof at `d = 3` is a
+case of the proof in every dimension, which constructs its polygons.
+
+### Not checked
+
+The web page was searched for "??" only; the printed pages were looked at.

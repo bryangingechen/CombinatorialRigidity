@@ -61,8 +61,8 @@ two. A multigraph with loops is reduced to its loopless part afterwards, once
 only the role of the outer cases of Katoh and Tanigawa's proof of their Theorem 5.5, an induction on
 the number of vertices (2011, p. 671). The two operations of their combinatorial induction, the
 contraction of a proper rigid subgraph and the splitting off at a vertex of degree two (their
-Theorem 4.9, pp. 666–667), have their counterparts in the main-component induction
-(`sec:main-component-coverage`), which takes a simple two-edge-connected multigraph whole. -/
+Theorem 4.9, pp. 666–667), have their counterparts in the induction on lifted pictures
+(`sec:pencil-cases`), which takes a simple two-edge-connected multigraph whole. -/
 theorem _root_.Graph.pencil_reduction {P : Graph α β → Prop}
     (hbase : ∀ G : Graph α β, G.Loopless → V(G).Nonempty → V(G).ncard ≤ 2 → P G)
     (hcut : ∀ G : Graph α β, G.Loopless → 3 ≤ V(G).ncard → ¬ G.TwoEdgeConnected →

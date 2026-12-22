@@ -1,315 +1,47 @@
-\section{The main component of the pencil configuration space}
+\section{Lemmas on nondegenerate realizations}
 \label{sec:main-component}
 
-This section proves, over every infinite field, that at every simple
-connected multigraph of minimum degree at least two the general
-configuration of the main component attains the deficiency rank
-(\cref{thm:pencil-lifted-coverage}). This is the proposition of
-\cref{sec:pencil-theorem-lifting}, and
-\cref{sec:pencil-theorem-induction} tells its proof in dimension three,
-some steps argued in full and the others sketched; the reader should
-begin there. This section gives every step in full, in the order below,
-and in the polar form, in which the lifted point of a body is the normal
-vector of its panel. It also proves the lemmas on nondegenerate
-realizations that \cref{sec:pencil-theorem-nondegenerate} uses. The
-configurations of this section are the lifted pictures of
-\cref{sec:pencil-lifting} in dimension three, and
-\cref{sec:pencil-theorem-reduction} shows the place of the section in
-the proof of the pencil realization theorem.
-\Cref{sec:pencil-theorem-sources} gives a dictionary from the terms
-below to those of \cref{sec:pencil-theorem}.
-Besides
-\cref{sec:pencil-realization}, the reader needs the deficiency and the merged deficiency of
-\cref{sec:molecular-deficiency}, and the rank-addition lemmas of \cref{sec:molecular-rigidity-matrix-blocks}.
-We also use splitting off and
-contraction (\cref{def:graph-operations}, \cref{def:rigid-contraction}).
+This section and the next prove the third claim of the pencil realization
+theorem in every dimension: a simple multigraph that has a nondegenerate
+pencil realization has one at the deficiency rank
+(\cref{thm:pencil-d-generic}). \Cref{sec:pencil-theorem-nondegenerate}
+tells the proof in dimension three, and the reader should begin there. This
+section shows why the induction on lifted pictures does not prove the claim,
+and has the lemmas of its proof that are about dimension three or about the
+graph alone. It ends with two remarks on the lifting space.
 
-We fix the following notation and terms.
+We use the following terms in both sections.
 \begin{itemize}
-  \item $\operatorname{def}_2(G)$ and $\operatorname{def}_3(G)$ are the
-    deficiencies of \cref{def:D-deficiency} at $d = 2$ and $d = 3$
-    ($D = 3$ and $D = 6$), so that
-    $\operatorname{def}_3(G) = \operatorname{def}(\tilde G)$. We call
-    $\operatorname{def}_2(G)$ the \emph{planar deficiency} of $G$.
-  \item A graph satisfies the standing hypotheses
-    (\cref{def:pencil-lifted-hypotheses}) if it is finite, simple and connected,
-    with minimum degree at least two.
-  \item The \emph{target} of $G$ is its deficiency rank
-    $\operatorname{tgt}(G) = 6(|V(G)| - 1) - \operatorname{def}(\tilde G)$
-    (\cref{def:pencil-d-rank-hypothesis}, at $D = 6$). We say that $G$
-    \emph{has its target} at a configuration of rank
-    $\operatorname{tgt}(G)$ (\cref{def:pencil-d-configuration}).
-  \item $L_G(q)$ is the lifting space of $G$ at a picture $q$
-    (\cref{def:pencil-lifting-space}), written $L(q)$ when $G$ is clear. A
-    configuration $(q, z)$ with $q$ admissible and $z \in L_G(q)$ is
-    \emph{attaining} if $G$ has its target at it, and $z$ is then an
-    \emph{attaining height}.
-  \item The configurations at which the points of every closed
-    neighbourhood lie in a plane form the \emph{pencil configuration
-    space} of $G$. Over an admissible picture $q$, they are the
-    configurations $(q, z)$ with $z \in L(q)$
-    (\cref{lem:pencil-d-condition-linear}). The \emph{main component} is the
-    closure of the part of this space over the regular pictures
-    (\cref{def:pencil-min-lifting-picture}). We never form it.
-  \item \emph{General} means off the zero set of a nonzero polynomial: in
-    the picture coordinates, and over each picture in the heights. The
-    general configuration of $G$ attains (\cref{def:pencil-d-lifted-rank}) if
-    a general configuration $(q, z)$ with $z \in L(q)$ is attaining.
-  \item A \emph{flat configuration} is a configuration $(q, 0)$, with all
-    heights zero. Its rank is the flat rank of
-    \cref{thm:pencil-d-flat-rank}. The \emph{plane framework} $P_q$ of a
-    picture $q$ is the planar framework of $q$
+  \item The three claims of the theorem together are called the
+    \emph{conditioned pair}, and the third is its \emph{generic conjunct}.
+    A \emph{generic} pencil
+    realization is a nondegenerate one at the deficiency rank
+    (\cref{def:pencil-nondegenerate}, \cref{def:pencil-d-nondegenerate}),
+    and a multigraph with a nondegenerate realization is
+    \emph{nondegeneracy-feasible}. In dimension three the point of a body
+    in a pencil realization is also called its \emph{concurrency point}.
+  \item A \emph{pencil hub}, or hub, is a body of degree at least three.
+    The \emph{closed hub-neighbourhood} of a body $v$ is
+    $N_{\ge 3}[v]$ (\cref{def:pencil-closed-nbhd}).
+  \item A graph satisfies the \emph{standing hypotheses} if it is a simple
+    connected graph of minimum degree at least two
+    (\cref{def:pencil-lifted-hypotheses}).
+  \item A \emph{configuration} $(q, z)$ in dimension $d$ is a lifted
+    picture (\cref{def:pencil-d-configuration}), and its points are the
+    lifted points. If all its heights are zero, it is a \emph{flat
+    configuration}. The \emph{plane framework} $P_q$ of a picture $q$ is
+    the planar framework of $q$
     (\cref{lem:pencil-lifting-planes-motions}).
-  \item A set $W$ of at least two bodies is \emph{rigid} if
-    $\operatorname{def}_3(G[W]) = 0$, that is, if $G[W]$ is a rigid
-    subgraph (\cref{def:rigid-subgraph}). It is \emph{planar-rigid} if
-    $\operatorname{def}_2(G[W]) = 0$.
-  \item A contraction step contracts a set $W \subsetneq V(G)$ of at least
-    two bodies to one of its bodies (\cref{sec:pencil-d-contract}). We call
-    $W$, and the subgraph $G[W]$ that it induces, the \emph{core}, and
-    write $G/G[W]$ for the contraction (\cref{def:rigid-contraction}). The
-    core is \emph{additive} if it is rigid and
-    $\operatorname{def}_2(G[W]) + \operatorname{def}_2(G/G[W]) \le
-    \operatorname{def}_2(G)$. This core is not the core of
-    \cref{def:two-core}, the largest subgraph of minimum degree at least
-    two: a graph that satisfies the standing hypotheses is its own core in
-    that sense (\cref{lem:two-core-degree-one}).
-  \item The \emph{value} of a partition $P$ of the bodies is its
-    $D$-deficiency $\operatorname{def}_{\tilde G}(P)$
-    (\cref{def:D-deficiency}). The \emph{singleton value} of a set $X$ of
-    bodies is $s_D(X) = D(|X| - 1) - (D - 1)\, e(X)$, the value of the
-    partition of $G[X]$ into singletons. Here $e(X)$ is the number of edges
-    joining two distinct bodies of $X$, and $s = s_3$ is the case $d = 2$.
-  \item A graph is \emph{smaller than} $G$ if it satisfies the standing
-    hypotheses and has fewer bodies than $G$.
-  \item An \emph{open ear} of $G$ on $V_1$ is a chain of $G$ on $V_1$
-    (\cref{def:open-ear}). At an open ear, $\rho$, $\Lambda$
-    and the ear rank formula are those of \cref{eq:pencil-chain-rank} at
-    $d = 3$, and $(\star)$ is the chain bound
-    (\cref{eq:pencil-chain-bound}) at $d = 3$.
+  \item The \emph{target} of $G$ in dimension $d$ is its deficiency rank
+    $\operatorname{tgt}_d(G) = D(|V(G)| - 1) - \operatorname{def}_d(G)$,
+    where $D = \binom{d+1}{2}$. The general configuration of $G$
+    \emph{attains} in dimension $d$ if $G$ lifts to full rank in dimension
+    $d$ (\cref{def:pencil-d-lifted-rank}). A configuration $(q, z)$ with
+    $q$ admissible and $z \in L(q)^{d-2}$ is \emph{attaining} if its rank
+    is the target, and $z$ then consists of \emph{attaining heights}.
 \end{itemize}
-
-\Cref{sec:pencil-lifting} defines the configurations, computes the
-rank of a flat configuration and the dimension of the lifting space at
-a general picture, and settles the graphs whose two deficiencies agree
-(\cref{cor:pencil-d-jj-flat}). Two lemmas are used throughout. If one
-configuration $(q, z)$ with $q$ a regular
-picture and $z \in L(q)$ has rank $\operatorname{tgt}(G)$, then the
-general configuration of $G$ attains (\cref{lem:pencil-d-lifted-one-witness}).
-Two nonempty Zariski-open subsets of a linear space meet
-(\cref{lem:pencil-lifted-fibre-intersection}).
-
-The general configuration of every graph satisfying the standing
-hypotheses attains. We prove this by strong induction on the number of
-bodies (\cref{thm:pencil-step-induction}). Each step assumes that
-the general configuration attains at none, one or two graphs with fewer
-bodies, and proves it at $G$. Every step ends with
-\cref{lem:pencil-d-lifted-one-witness}. Most steps also use
-\cref{lem:pencil-lifted-fibre-intersection} to find the heights of the one
-configuration they need. \Cref{sec:pencil-d-induction} describes the
-scheme that the steps share. \Cref{sec:pencil-d-cut} proves the steps at
-a cut vertex and along a path of bridges, \cref{sec:pencil-d-contract}
-the two contractions, \cref{sec:pencil-d-long} the steps at a cycle and
-at an open ear with at least five interior bodies,
-\cref{sec:pencil-d-short} the one at an open ear with four, and
-\cref{sec:main-component-orbit} those at an open ear with one or two
-interior bodies whose ends are not adjacent. The step at an open ear with
-three interior bodies is \cref{thm:pencil-d-open-ear-three}.
-The estimates on partitions that the case analysis uses are proved
-in the chapter on the deficiency (\cref{sec:main-component-sparse},
-\cref{sec:molecular-deficiency-chains}). One of them, on the planar
-deficiency of a contraction, is proved after the contraction is defined
-(\cref{lem:deficiency-additive-core}). The case analysis, in
-\cref{sec:main-component-coverage}, completes the induction
-(\cref{thm:pencil-lifted-coverage}).
-
-\Cref{sec:main-component-statements} proves lemmas on nondegenerate
-realizations, for the generic conjunct in every dimension
-(\cref{thm:pencil-d-generic}). The general
-configuration need not be nondegenerate, as at $K_{2,3}$
-(\cref{lem:pencil-lifted-two-hubs-obstruction}), so that conjunct is proved
-in \cref{sec:pencil-d} by an induction of its own.
-
-\subsection{Planar pictures, the lifting space, and the main component}
-
-Pictures, the lifting space and lifted pictures, with the lemma that a
-lifted picture over an admissible picture is a pencil realization, are
-in \cref{sec:pencil-d-carrier}. A lifted picture is a
-\emph{configuration} in this chapter, and its lifted points are
-written $p_v$, as in the subsection of \cref{sec:pencil-lifting} on
-dimension three, which has the plane normals $n_v$ and the two lemmas
-on the lines through the lifted points. The statement that the
-induction proves (\cref{def:pencil-d-lifted-rank}), the lifting system,
-the regular pictures and the lemma that one lifted picture suffices
-(\cref{lem:pencil-d-lifted-one-witness}) are in the subsection of that
-chapter on the general lifted picture. The lemmas on linear maps of
-the lifted points, among them the changes of the height that preserve
-the rank, are in \cref{sec:pencil-d-stable}. The theta graph of
-\cref{ex:pencil-theta} and the comparison with the scenes of scene
-analysis (\cref{rem:pencil-scenes}) are in the last subsection of that
-chapter. What is left of this subsection is a remark for
-\cref{sec:pencil-theorem-sources}. Throughout,
-$K$ is an infinite field and $G$ satisfies the standing hypotheses
-(\cref{def:pencil-lifted-hypotheses}): it is finite, simple and connected, with
-minimum degree at least two. In a simple graph a body has as many
-distinct neighbours as its degree, so every closed neighbourhood of $G$
-has at least three members.
-
-\begin{remark}[Scenes of the closed neighbourhoods and the Maxwell--Cremona correspondence]
-  \label{rem:pencil-maxwell-cremona}
-  Let $S_G$ be the incidence structure of \cref{rem:pencil-scenes}, whose
-  points are the bodies of $G$ and whose faces are its closed
-  neighbourhoods. Write the plane of the face of a body $v$ in a scene
-  of $S_G$ over $q$ as $\zeta = g_v \cdot (\xi, \eta) + c_v$, with gradient
-  $g_v \in K^2$.
-  At an edge $uv$ the faces of $u$ and $v$ both contain the points over
-  $q_u$ and $q_v$. So their planes agree at $q_u$ and at $q_v$, and
-  $(g_u - g_v) \cdot (q_u - q_v) = 0$. That the gradients of two faces
-  through a line differ by a vector orthogonal to the picture of the line
-  is the rule of the gradient space of scene
-  analysis~\cite[p.~479]{huffman1977}, \cite[p.~125]{mackworth1973}.
-
-  In the Maxwell--Cremona correspondence for a plane framework on the
-  graph of a spherical polyhedron, the faces of a lifting are the faces
-  of the polyhedron. By the same rule, their gradients form a drawing of
-  the dual graph whose edges are orthogonal to those of the framework.
-  Such reciprocal drawings correspond to the self-stresses of the
-  framework~\cite[Proposition~4.1, Theorem~4.3]{crapoWhiteley1994}. The
-  faces of $S_G$ are instead indexed by the bodies of $G$ itself. By the
-  first paragraph, the gradients of a scene of $S_G$ then form an
-  infinitesimal motion of the bar-and-joint framework $(G, q)$ in the
-  plane, a drawing of $G$ and not of a dual graph. So they give a motion,
-  not a self-stress, and the planarity of $G$ plays no role.
-
-  Not every motion arises. Given the gradients, the agreement of the
-  planes at $q_u$ fixes $c_u - c_v = -(g_u - g_v) \cdot q_u$ at each
-  edge $uv$, and around a cycle of $G$ these differences sum to zero. At
-  the infinitesimal rotation $g_v = (-y_v, x_v)$, the sum of
-  $(g_u - g_v) \cdot q_u$ around a cycle is twice the signed area of the
-  cycle in the picture. So the rotation arises only if every cycle of
-  $G$ has signed area zero.
-
-  The faces of $S_G$ that meet along a line are not only those of
-  adjacent bodies. In \cref{ex:pencil-theta} the bodies $a$ and $b$ are
-  not adjacent, and their faces meet along the line through $q_1$ and
-  $q_2$.
-\end{remark}
-
-\subsection{The dimension of the lifting space}
-
-The dimension of the lifting space at a general picture and the case
-of equal deficiencies are in \cref{sec:main-component-jj}, and the
-bound on that dimension by the number of bodies is in the last
-subsection of \cref{sec:pencil-lifting}. The remark that is left here
-is for \cref{sec:pencil-theorem-sources}.
-
-\begin{remark}[A second derivation over the reals, by Whiteley's count]
-  \label{rem:pencil-jj-count}
-  Over the reals, \cref{thm:pencil-jj-equality} also follows from a
-  count. Let $S_G$ be the incidence structure of
-  \cref{rem:pencil-scenes}. Call the pairs
-  $(w, v)$ of bodies with $w$ in the closed neighbourhood of $v$ the
-  incidences of $S_G$. A set $X$ of incidences meets $v(X)$ points and
-  $f(X)$ faces of $S_G$. By Whiteley's picture theorem, at a generic
-  picture the scene equations of a set of incidences are linearly
-  independent exactly when every nonempty subset $X$ of it has
-  $|X| \le v(X) + 3f(X) - 3$~\cite[Theorem~3.1]{whiteley1989}. So the
-  scenes over a generic picture form a space of dimension $4|V(G)|$ less
-  the rank of the matroid on the incidences that this count defines. The
-  rank formula for the matroid of such a count goes back to Edmonds and
-  Rota, and we take it from Whiteley's
-  survey~\cite[Theorem~A.1.4]{whiteley1996}. As a single incidence has
-  count $1$, it makes that rank the least value of
-  $\sum_X (v(X) + 3f(X) - 3)$ over the partitions of the incidences into
-  nonempty parts $X$. On $S_G$ this least value is
-  $4|V(G)| - 3 - \operatorname{def}_2(G)$. So
-  $\dim L(q) = 3 + \operatorname{def}_2(G)$ at a generic picture, which
-  is admissible, so that the scenes over it form a space of dimension
-  $\dim L(q)$ (\cref{def:pencil-lifting-system}).
-
-  This value of the least sum follows from published theorems: from
-  Jackson and Jord\'an's theorem through Whiteley's correspondence
-  (\cref{sec:main-component-jj}), together with the picture theorem and
-  the rank formula. We have
-  not found it stated. A direct proof merges two parts of a least
-  partition when they share a face, as Berg and Jord\'an do for this
-  count~\cite[proof of Theorem~4]{bergJordan2003}, or when they share
-  three points.
-\end{remark}
-
-\subsection{Closed polygons with independent joins}
-\label{sec:main-component-chain}
-
-This subsection has explicit closed polygons with three to six vertices in
-$K^4$, whose joins are linearly independent over every field. The polygons
-for a cycle and for an open ear with at least five interior bodies are
-those of \cref{sec:pencil-d-long}, at $d = 3$.
-
-\begin{lemma}[Four closed polygons with independent joins]
-  \label{lem:pencil-chain-span-certificates}
-  \lean{CombinatorialRigidity.Molecular.linearIndependent_pointJoin_certTriangle,
-    CombinatorialRigidity.Molecular.linearIndependent_pointJoin_certSquare,
-    CombinatorialRigidity.Molecular.linearIndependent_pointJoin_certPentagon,
-    CombinatorialRigidity.Molecular.linearIndependent_pointJoin_certHexagon}
-  \leanok
-  \uses{def:extensor}
-  Let $Y_0, \dots, Y_5 \in K^4$ be the points $(1, 0, 0, 1)$,
-  $(0, -1, 0, 1)$, $(0, 0, 1, 1)$, $(-1, 0, 1, 1)$, $(0, 0, 0, 1)$ and
-  $(-1, -1, 0, 1)$. For $n = 3, 4, 5, 6$, the $n$ joins
-  $Y_0 \vee Y_1, \dots, Y_{n-2} \vee Y_{n-1}, Y_{n-1} \vee Y_0$ of
-  the closed polygon $Y_0 Y_1 \cdots Y_{n-1}$ are linearly independent,
-  over every field.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-join-flat}
-  By \cref{lem:pencil-join-flat} the joins have integer coordinates, and
-  in each of the four cases their coordinate matrix has a maximal minor
-  equal to $\pm 1$, which is nonzero in every characteristic.
-\end{proof}
-
-\begin{fmlnote}
-  The four pins are the cases $n = 3$, $4$, $5$ and $6$, in this order.
-\end{fmlnote}
-
-\subsection{An example}
-
-The theta graphs show which steps and which cases occur.
-
-\begin{remark}[$\theta$-graphs]
-  \label{rem:pencil-lifted-theta}
-  A $\theta$-graph has two branch bodies joined by three internally
-  disjoint paths, of $p_1 \le p_2 \le p_3$ edges. It satisfies the
-  standing hypotheses when $p_2 \ge 2$. Induction on the number of bodies
-  shows that its general configuration attains, by the ear steps along
-  its longest path where they apply. The
-  two shorter paths form a cycle $C$ on $s = p_1 + p_2$ bodies, which
-  attains (\cref{thm:pencil-d-cycle}). The longest path is
-  an open ear on $V(C)$ with $k = p_3 - 1$ interior bodies, whose ends
-  are adjacent when $p_1 = 1$. For $k \ge 5$,
-  \cref{thm:pencil-d-open-ear-long} applies, at $d = 3$. For $k = 3, 4$,
-  \cref{thm:pencil-d-open-ear-three} and
-  \cref{thm:pencil-d-open-ear-four} apply, since suppressing $x_2$
-  leaves the $\theta$-graph with paths of $p_1$, $p_2$ and $p_3 - 1$
-  edges. For $k = 2$ the only ear step is
-  \cref{thm:pencil-lifted-open-ear-two-orbit}, which asks that the ends not
-  be adjacent and that $\operatorname{def}_2(C; a, b) + 2 \le
-  \operatorname{def}_2(C)$, so the induction along the ear does not cover
-  every $\theta$-graph with $k = 2$; the case analysis does, as below.
-  The remaining $\theta$-graphs with $p_3 = 2$, $K_4 - e$ and
-  $K_{2,3}$, have both deficiencies zero, and \cref{cor:pencil-d-jj-flat}
-  applies.
-
-  The case analysis (\cref{thm:pencil-lifted-coverage}) settles a
-  $\theta$-graph by its general cases: by \cref{cor:pencil-d-jj-flat}
-  when its two deficiencies agree, by contraction when it has a
-  planar-rigid set (\cref{sec:main-component-sparse}), and otherwise at a
-  chain that meets the condition of its row
-  (\cref{def:pencil-step-applies}), or by contraction of an additive set
-  when no chain does (\cref{thm:pencil-lifted-theorem-s}). The last happens: for
-  $p_1 = 1$ and $p_2 = p_3 = 3$ the two longer paths are chains with two
-  interior bodies and adjacent ends, and neither meets its condition.
-\end{remark}
+Planar-rigid sets, the planar deficiency and the singleton value $s(X)$ are
+those of \cref{sec:main-component-sparse}.
 
 \subsection{Nondegeneracy}
 \label{sec:main-component-statements}
@@ -349,9 +81,9 @@ two pencil hubs. The next lemma is the obstruction at $K_{2,3}$.
         CombinatorialRigidity.Molecular.not_isNondeg_pencilConfigPoint_of_two_hubs_three_common}
   \leanok
   \uses{def:pencil-nondegenerate, def:pencil-d-configuration}
-  Let $a \ne b$ be pencil hubs of $G$ with three common neighbours $x, y,
-  z$. No pencil realization at which the points of $x$, $y$ and $z$ are
-  linearly independent is nondegenerate. In particular, over a planar
+  Let $a \ne b$ be pencil hubs of a multigraph $G$ with three common
+  neighbours $x, y, z$. No pencil realization at which the points of $x$,
+  $y$ and $z$ are linearly independent is nondegenerate. In particular, over a planar
   picture at which $q_x, q_y, q_z$ are not collinear, no height gives a
   nondegenerate realization with the configuration points as concurrency
   points.
@@ -370,8 +102,8 @@ two pencil hubs. The next lemma is the obstruction at $K_{2,3}$.
   coordinate maps them to independent homogeneous picture points.
 \end{proof}
 
-The lemma is the reason the generic conjunct is not proved through the
-main component. Let $G$ be simple, with pencil hubs $a \neq b$ and three
+Because of the lemma, the induction on lifted pictures does not prove the
+generic conjunct. Let $G$ be simple, with pencil hubs $a \neq b$ and three
 common neighbours $x$, $y$ and $z$. The determinant of the homogeneous
 picture points of $x$, $y$ and $z$ is a nonzero polynomial in the picture
 coordinates, as it is nonzero at the picture with $q_x = (0, 0)$,
@@ -577,8 +309,8 @@ of $G_{uw}$. So they form a proper subspace of $L(q)$
   \label{def:pencil-two-ear-graph}
   \lean{Graph.addTwoEar}
   \leanok
-  For distinct bodies $u, w$ of $G$, the graph $G_{uw}$ is $G$ together
-  with one new body $x$ and two new edges, joining $x$ to $u$ and to $w$.
+  For distinct bodies $u, w$ of a multigraph $G$, the multigraph $G_{uw}$
+  is $G$ together with one new body $x$ and two new edges, joining $x$ to $u$ and to $w$.
 \end{definition}
 \begin{fmlnote}
   \label{fmlnote:pencil-two-ear-graph}
@@ -840,3 +572,84 @@ consequences of nondegeneracy-feasibility in
   otherwise $X = \{a, b\}$, $s(X) \le 1$ needs the edge $ab$, and
   $\{y, a, b\}$ would be a triangle with two hubs.
 \end{proof}
+
+\subsection{Two remarks on the lifting space}
+
+The remarks of this subsection compare the lifting space of
+\cref{sec:pencil-lifting} with constructions in the literature. No proof
+uses them, and \cref{sec:pencil-theorem-sources} refers to them. In both,
+$K$ is an infinite field and $G$ satisfies the standing hypotheses.
+
+\begin{remark}[Scenes of the closed neighbourhoods and the Maxwell--Cremona correspondence]
+  \label{rem:pencil-maxwell-cremona}
+  Let $S_G$ be the incidence structure of \cref{rem:pencil-scenes}, whose
+  points are the bodies of $G$ and whose faces are its closed
+  neighbourhoods. Write the plane of the face of a body $v$ in a scene
+  of $S_G$ over $q$ as $\zeta = g_v \cdot (\xi, \eta) + c_v$, with gradient
+  $g_v \in K^2$.
+  At an edge $uv$ the faces of $u$ and $v$ both contain the points over
+  $q_u$ and $q_v$. So their planes agree at $q_u$ and at $q_v$, and
+  $(g_u - g_v) \cdot (q_u - q_v) = 0$. That the gradients of two faces
+  through a line differ by a vector orthogonal to the picture of the line
+  is the rule of the gradient space of scene
+  analysis~\cite[p.~479]{huffman1977}, \cite[p.~125]{mackworth1973}.
+
+  In the Maxwell--Cremona correspondence for a plane framework on the
+  graph of a spherical polyhedron, the faces of a lifting are the faces
+  of the polyhedron. By the same rule, their gradients form a drawing of
+  the dual graph whose edges are orthogonal to those of the framework.
+  Such reciprocal drawings correspond to the self-stresses of the
+  framework~\cite[Proposition~4.1, Theorem~4.3]{crapoWhiteley1994}. The
+  faces of $S_G$ are instead indexed by the bodies of $G$ itself. By the
+  first paragraph, the gradients of a scene of $S_G$ then form an
+  infinitesimal motion of the bar-and-joint framework $(G, q)$ in the
+  plane, a drawing of $G$ and not of a dual graph. So they give a motion,
+  not a self-stress, and the planarity of $G$ plays no role.
+
+  Not every motion arises. Given the gradients, the agreement of the
+  planes at $q_u$ fixes $c_u - c_v = -(g_u - g_v) \cdot q_u$ at each
+  edge $uv$, and around a cycle of $G$ these differences sum to zero. At
+  the infinitesimal rotation $g_v = (-y_v, x_v)$, the sum of
+  $(g_u - g_v) \cdot q_u$ around a cycle is twice the signed area of the
+  cycle in the picture. So the rotation arises only if every cycle of
+  $G$ has signed area zero.
+
+  The faces of $S_G$ that meet along a line are not only those of
+  adjacent bodies. In \cref{ex:pencil-theta} the bodies $a$ and $b$ are
+  not adjacent, and their faces meet along the line through $q_1$ and
+  $q_2$.
+\end{remark}
+
+\begin{remark}[A second derivation over the reals, by Whiteley's count]
+  \label{rem:pencil-jj-count}
+  Over the reals, \cref{thm:pencil-jj-equality} also follows from a
+  count. Let $S_G$ be the incidence structure of
+  \cref{rem:pencil-scenes}. Call the pairs
+  $(w, v)$ of bodies with $w$ in the closed neighbourhood of $v$ the
+  incidences of $S_G$. A set $X$ of incidences meets $v(X)$ points and
+  $f(X)$ faces of $S_G$. By Whiteley's picture theorem, at a generic
+  picture the scene equations of a set of incidences are linearly
+  independent exactly when every nonempty subset $X$ of it has
+  $|X| \le v(X) + 3f(X) - 3$~\cite[Theorem~3.1]{whiteley1989}. So the
+  scenes over a generic picture form a space of dimension $4|V(G)|$ less
+  the rank of the matroid on the incidences that this count defines. The
+  rank formula for the matroid of such a count goes back to Edmonds and
+  Rota, and we take it from Whiteley's
+  survey~\cite[Theorem~A.1.4]{whiteley1996}. As a single incidence has
+  count $1$, it makes that rank the least value of
+  $\sum_X (v(X) + 3f(X) - 3)$ over the partitions of the incidences into
+  nonempty parts $X$. On $S_G$ this least value is
+  $4|V(G)| - 3 - \operatorname{def}_2(G)$. So
+  $\dim L(q) = 3 + \operatorname{def}_2(G)$ at a generic picture, which
+  is admissible, so that the scenes over it form a space of dimension
+  $\dim L(q)$ (\cref{def:pencil-lifting-system}).
+
+  This value of the least sum follows from published theorems: from
+  Jackson and Jord\'an's theorem through Whiteley's correspondence
+  (\cref{sec:main-component-jj}), together with the picture theorem and
+  the rank formula. We have
+  not found it stated. A direct proof merges two parts of a least
+  partition when they share a face, as Berg and Jord\'an do for this
+  count~\cite[proof of Theorem~4]{bergJordan2003}, or when they share
+  three points.
+\end{remark}

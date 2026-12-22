@@ -1127,6 +1127,79 @@ The reduction uses the second claim, which gives the realizations of its
 base case~(2) (\cref{lem:pencil-d-distinct-statement}).
 
 \subsection{Examples}
-% (group 8)
 The theta graphs show which steps and which cases occur. No proof uses
 this subsection.
+
+\begin{remark}[Theta graphs]
+  \label{rem:pencil-lifted-theta}
+  A \emph{theta graph} consists of two bodies $a$ and $b$ and of three
+  paths from $a$ to $b$ that have no other body in common. Let the paths
+  have $p_1 \le p_2 \le p_3$ edges, with $p_2 \ge 2$. Then the graph is
+  simple and connected, of minimum degree two. The two shorter paths form a
+  cycle $C$, and the longest path is a chain $a - x_1 - \cdots - x_k - b$
+  on $V(C)$ with $k = p_3 - 1$ interior bodies (\cref{def:open-ear}). Its
+  ends are adjacent exactly when $p_1 = 1$.
+
+  Suppose first that $p_3 \ge 4$, so that $k \ge 3$. The steps at such a
+  chain have no condition on the deficiencies. The cycle $C$ lifts to full
+  rank in dimension three (\cref{thm:pencil-d-cycle}). If $k \ge 5$, then so
+  does the theta graph (\cref{thm:pencil-d-open-ear-long}). If $k$ is $3$ or
+  $4$, then the step also assumes that the graph with $x_2$ suppressed
+  lifts to full rank (\cref{thm:pencil-d-open-ear-three},
+  \cref{thm:pencil-d-open-ear-four}). That graph is the theta graph whose
+  paths have $p_1$, $p_2$ and $p_3 - 1$ edges. So by induction on the
+  number of bodies it is enough to settle the theta graphs with
+  $p_3 \le 3$. There are seven, and each has
+  $\operatorname{def}_3(G) = 0$. The table gives the row of
+  \cref{def:pencil-step-applies} that applies to each.
+  \begin{center}
+  \begin{tabular}{p{4.2cm}p{1.8cm}p{6.6cm}}
+    \raggedright $(p_1, p_2, p_3)$
+      & \raggedright $\operatorname{def}_2(G)$
+      & \raggedright \emph{The row that applies} \tabularnewline
+    \hline
+    \raggedright $(1, 2, 2)$, $(2, 2, 2)$, $(1, 2, 3)$
+      & \raggedright $0$
+      & \raggedright $\operatorname{def}_2(G) =
+        \operatorname{def}_3(G)$ \tabularnewline
+    \raggedright $(2, 3, 3)$, $(3, 3, 3)$
+      & \raggedright $2$, $3$
+      & \raggedright a chain with $k = 2$ \tabularnewline
+    \raggedright $(2, 2, 3)$
+      & \raggedright $1$
+      & \raggedright a chain with $k = 1$ \tabularnewline
+    \raggedright $(1, 3, 3)$
+      & \raggedright $1$
+      & \raggedright none of the above, so an additive set
+        \tabularnewline
+  \end{tabular}
+  \end{center}
+  The first two graphs are $K_4$ without an edge and $K_{2,3}$. At the four
+  graphs with $\operatorname{def}_2(G) > 0$ the first five rows fail, and
+  the condition of a chain row is decided by the deficiencies of a cycle.
+  A cycle on $m \ge 3$ bodies has planar deficiency $m - 3$, and its
+  deficiency in dimension three is zero if $m \le 6$.
+  \begin{itemize}
+    \item At $(2, 3, 3)$ and $(3, 3, 3)$ the longest path has two interior
+      bodies, and its ends are not adjacent. The cycle $C$ has five and six
+      bodies, so $\operatorname{def}_2(C)$ is $2$ and $3$, and
+      $\operatorname{def}_2(C; a, b) = 0$. So
+      $\operatorname{def}_2(C; a, b) + 2 \le \operatorname{def}_2(C)$.
+    \item At $(2, 2, 3)$ the cycle $C$ has four bodies, with
+      $\operatorname{def}_2(C) = 1$, and the condition with $k = 2$ fails.
+      A path with two edges is a chain with one interior body, on a cycle
+      with five bodies. There
+      $\operatorname{def}_3(G[V_1]; a, b)$ and
+      $\operatorname{def}_3(G[V_1])$ are both zero, so the condition with
+      $k = 1$ holds.
+    \item At $(1, 3, 3)$ there are two chains whose ends have degree at
+      least three. Both have two interior bodies and adjacent ends, so
+      neither meets the condition. The set to contract is one of the two
+      $4$-cycles.
+  \end{itemize}
+  \Cref{sec:pencil-theorem-induction} treats the last two graphs in detail.
+  From dimension four on no step is needed at the seven graphs. There
+  $\operatorname{def}_d(G) = \operatorname{def}_3(G) = 0$, so the result in
+  dimension three gives the one in dimension $d$
+  (\cref{lem:pencil-d-lifted-rank-of-le}).
+\end{remark}

@@ -361,10 +361,10 @@ satisfy the standing hypotheses and be 2-edge-connected, with `G − v` connecte
 some body of degree other than two, and no planar-rigid set. Then `G` reduces to the graphs smaller
 than it: at a usable chain (`Graph.IsChain.stepApplies_of_chainUsable`), or, when no chain is
 usable, by contraction at the core that `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore` gives
-(`Graph.SimpleConnectedTwoLeDegree.stepApplies_of_additiveCore`). This covers the sparse `θ`-graphs,
-at a usable chain or a core (`rem:pencil-lifted-theta`): `θ(1, 3, 3)` has no usable chain, as its
-two
-longer paths are chains with two interior bodies and adjacent ends. -/
+(`Graph.SimpleConnectedTwoLeDegree.stepApplies_of_additiveCore`). This covers the sparse theta
+graphs, at a usable chain or a core (`rem:pencil-lifted-theta`): the one whose paths have `1`, `3`
+and `3` edges has no usable chain, as its two longer paths are chains with two interior bodies and
+adjacent ends. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_sparse {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree)
     (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected) (htec : G.TwoEdgeConnected)

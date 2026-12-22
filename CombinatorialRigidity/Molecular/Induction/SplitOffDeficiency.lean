@@ -21,7 +21,7 @@ it proves by comparing the values of partitions (`def:D-deficiency`):
 * the bound `def(G̃) ≤ def(G̃_v)` of KT Lemma 4.4 (`lem:removal-deficiency`), and the three bounds
   together (`lem:dof-tracking`);
 * a bound on the deficiency after splitting off from the merged deficiency of `G - v` at `a` and `b`
-  (`lem:splitoff-deficiency-merged`), for `main-component.tex`.
+  (`lem:splitoff-deficiency-merged`), for the steps at a chain in `pencil-induction.tex`.
 
 Katoh and Tanigawa prove these bounds with forests (`rem:kt-lemma-41`, `rem:kt-lemma-44`).
 -/
@@ -189,7 +189,7 @@ theorem splitOff_deficiency_le_of_eq_left [Finite α] [Finite β] {G : Graph α 
 
 /-! ### Splitting off with a gap in the merged deficiency (`lem:splitoff-deficiency-merged`)
 
-The open-ear steps of `main-component.tex` at non-adjacent ends use this bound
+The steps at a chain with one or two interior bodies in `pencil-induction.tex` use this bound
 (`sec:main-component-orbit`). Let `G' = G[V(G) ∖ {v}]`, and let `H` be `G` split off at `v` with the
 label `e₀`, all of whose links in `G` are at `v`. Then `H` is `G'` with one more edge `e₀` joining
 `a` and `b`. A partition that separates `a` and `b` has one more edge across it in `H` than in `G'`,

@@ -1,7 +1,7 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1 to 6, 8 and 14 to 39 of 39 closed (the PI reopened 19 as item 22). **The
+(PENCIL-READ). Items 1 to 8 and 14 to 39 of 39 closed (the PI reopened 19 as item 22). **The
 reduction chapter, `pencil-reduction.tex`, is the exemplar** (signed off 2026-12-02,
 *Decisions*): the pattern for the other chapters is that file and the rebuilt realizations
 chapter, with `blueprint/AUTHORING.md` principles A to F. **Three of the chapters are written and
@@ -11,9 +11,9 @@ figures. Its two reads are acted on (item 11, `notes/pencil-read/lifting-reads.m
 the PI: item 38, the overview's paragraph on why the proof uses lifted pictures; items 37 and 39,
 on dimension two; the induction chapters.
 
-**The induction is open** (item 7), as two chapters, the steps (`pencil-induction.tex`) and the case
-analysis (`pencil-cases.tex`), in eight groups (`notes/pencil-read/induction.md`). Groups 1 to 7
-are landed. **Next: group 8 (dimension three, the examples, what is left of the old openings).**
+**The induction is written** (item 7, closed 2026-12-22), as two chapters, the steps
+(`pencil-induction.tex`) and the case analysis (`pencil-cases.tex`; `notes/pencil-read/induction.md`).
+**Next: item 11's two reads of these two chapters**, then item 9.
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -246,9 +246,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `pencil.tex` is deleted. Plan, nodes with their fates, decisions C1 to C25 and each commit's
   account, with its calls: `notes/pencil-read/lifting.md`. Left for item 10: the two remarks
   that the table moves to the overview. The mark on `lem:pencil-d-lift-realization` is item 9's.
-- [ ] **7. The induction on lifted pictures** (section 6), in two chapters, the steps
+- [x] **7. The induction on lifted pictures** (section 6), in two chapters, the steps
   (`pencil-induction.tex`) and the case analysis (`pencil-cases.tex`), as it runs long; opened 2026-12-21,
-  eight groups (`notes/pencil-read/induction.md`), groups 1 to 7 landed. With it: the
+  eight groups (`notes/pencil-read/induction.md`), landed 2026-12-22. With it: the
   four derived chain-step nodes merged (list (b)); the radical bound as its own lemma (list (c));
   the two new nodes of decision 6; the sentences of list (d) that live in these sections; why
   `d + κ ≤ 6`, in three sentences, at the stars-three node (decision 8, item 7).
@@ -354,10 +354,12 @@ scheduled:
 **Item 6 is landed (2026-12-19 to 21), with items 38 and 37: the lifting chapter is whole.**
 Item 39 is landed (2026-12-21).
 Item 11 is done for it (2026-12-21; `lifting-reads.md`).
-**Item 7 is open**: `pencil-induction.tex` (the steps) and `pencil-cases.tex` (the case analysis) have
-their openings, the first its subsections 1 to 8, the second its first five (groups 1 to 7,
-2026-12-21 and 22). **Next is group 8**, the last
-(`notes/pencil-read/induction.md` §6, §9, and the accounts at its end). There is no stop at item 6. Open
+**Item 7 is landed (2026-12-21 and 22)**: `pencil-induction.tex` (the steps, nine subsections) and
+`pencil-cases.tex` (the case analysis, six) are whole. **Next is item 11 for these two chapters**: a cold
+reader and a second reader of both, as for the lifting chapter (`lifting-reads.md`), on the reader copy.
+After it, item 9: `main-component.tex` has the lemmas on nondegenerate realizations, the terms of both
+old files and item 10's two remarks, and `pencil-d.tex` claim (c). The accounts, with the findings on the
+Lean for the PI (each account has a list): `notes/pencil-read/induction.md`. There is no stop at item 6. Open
 with the PI, to read: item 39's text, with its five calls; item 38's text, with its four calls; item
 37's two sentences, with its calls; item 20's 105 places (`notes/pencil-read/item20-objects.md`).
 The audit of item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.

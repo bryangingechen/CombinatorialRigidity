@@ -11,8 +11,8 @@ public import CombinatorialRigidity.Mathlib.Combinatorics.Graph.Delete
 /-!
 # The deficiency of a sparse graph
 
-Estimates on the values of partitions (`def:D-deficiency`) that the main-component induction uses,
-stated with `partitionDef` (`Molecular/Deficiency.lean`). The blueprint presents them in
+Estimates on the values of partitions (`def:D-deficiency`) that the induction on lifted pictures
+uses, stated with `partitionDef` (`Molecular/Deficiency.lean`). The blueprint presents them in
 `sec:main-component-sparse` and `sec:molecular-deficiency-chains`, except
 `lem:deficiency-additive-core`, which follows the contraction
 (`sec:molecular-induction-inherited`). For

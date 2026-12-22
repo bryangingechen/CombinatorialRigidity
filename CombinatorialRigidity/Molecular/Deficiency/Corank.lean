@@ -662,7 +662,7 @@ theorem rk_cycleMatroid_within_parts_le [Finite α] [Finite β] (G : Graph α β
 A partition of a connected graph into `p` parts is crossed by at least `p − 1` edges. So for
 `D ≤ D′` the value of a partition `P` at `D′` minus its value at `D` is
 `(D′ − D)(|P| − 1 − d_G(P)) ≤ 0`. In particular `def₃(G) ≤ def₂(G)`, the deficiencies at `D = 6`
-and `D = 3`, which `sec:main-component` compares. -/
+and `D = 3`, which `sec:pencil-cases` compares. -/
 
 /-- **A partition of a connected graph into `p` parts is crossed by at least `p − 1` edges**
 (`lem:deficiency-antitone`). Deleting the crossing edges leaves at least `p` components

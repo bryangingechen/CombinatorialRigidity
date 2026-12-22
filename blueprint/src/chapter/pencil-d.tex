@@ -19,130 +19,34 @@ Tanigawa's theorem in dimension $d$ (KT
 Theorem~5.6~\cite{katohTanigawa2011}), which gives a hinge-coplanar
 realization at that rank.
 
-\Cref{sec:pencil-theorem} tells the proof in dimension three, and
-\cref{sec:pencil-theorem-every-dimension} states this theorem and says
-where the dimension enters each part of its proof; the reader should
-begin there. This chapter gives the proof in every dimension in full, in
-the order below, and its case $d = 3$ gives the theorem in dimension
-three (\cref{thm:pencil-realization-theorem}).
-\Cref{sec:pencil-theorem-sources} names the classical sources of two
-constructions of this chapter. A configuration
-lifts one picture in the plane by several heights
-(\cref{sec:pencil-d-carrier}), and the lifts of the last three sections
-are scenes in higher dimension (\cref{sec:pencil-d-lift}).
-Pencil realizations in every dimension are defined in
-\cref{sec:pencil-d-realization}. The configurations of this chapter are
-the lifted pictures in dimension $d$ of \cref{sec:pencil-lifting}, which
-also has the embedding of a lower dimension in a higher one
-(\cref{sec:pencil-d-stable}). The proof in dimension $d$ is along the
-lines of \cref{sec:main-component}, and at $d = 3$ each object of this
-chapter is the object of \cref{sec:main-component} that it restates.
-On a connected graph of planar
-deficiency at most three, the deficiency in dimension three is that in
-every higher dimension (\cref{lem:deficiency-stable}). At these graphs
-the embedding carries the attaining of the general configuration
-(\cref{thm:pencil-lifted-coverage}) from dimension three to every
-dimension, and so gives them adjacent-distinct pencil realizations at
-the deficiency rank in every dimension. The cores to contract are found
-in every dimension in \cref{sec:pencil-d-deficiency}, and the steps of the
-induction in dimension $d$ are in \cref{sec:pencil-induction}. By the case
-analysis of \cref{sec:pencil-cases}, over an
-infinite field the general configuration of every graph satisfying the
-standing hypotheses attains in every dimension
-(\cref{thm:pencil-d-coverage}). The reduction is
-\cref{sec:pencil-reduction}. It gives every multigraph
-a pencil realization at the deficiency rank in dimension $d$, with
-independent normals at adjacent bodies when the multigraph is simple
-(\cref{thm:pencil-d-realization-theorem}). The last three sections give the third
-conjunct of the conditioned pair: a simple multigraph with a nondegenerate
-realization in dimension $d$ has one at the deficiency rank
-(\cref{thm:pencil-d-generic}). Nondegenerate realizations in dimension
-$d$ are defined in \cref{sec:pencil-nondegenerate}. We show that a
-multigraph has one exactly when it has one in dimension three
-(\cref{sec:pencil-d-nondegenerate}), lift the nondegenerate
+The first two claims of the theorem, for all multigraphs and for simple
+ones, are \cref{thm:pencil-d-realization-theorem}, which is proved in
+\cref{sec:pencil-reduction}. This section proves the third: a
+simple multigraph with a nondegenerate realization in dimension $d$ has one
+at the deficiency rank (\cref{thm:pencil-d-generic}).
+\Cref{sec:pencil-theorem-nondegenerate} tells the proof in dimension three,
+and \cref{sec:pencil-theorem-every-dimension} says where the dimension
+enters. We first show that a multigraph has a nondegenerate realization in
+dimension $d$ exactly when it has one in dimension three
+(\cref{sec:pencil-d-nondegenerate}). We then lift the nondegenerate
 realizations in dimension three to dimension $d$
-(\cref{sec:pencil-d-lift}), and show, by induction on the number of
-bodies, that a general lift has the deficiency rank
-(\cref{sec:pencil-d-generic}). The chapter ends with the three conjuncts
-together (\cref{cor:pencil-d-claims}).
-
-\subsection{Configurations in every dimension}
-
-The lifted pictures in dimension $d$, the \emph{configurations} of this
-chapter, are defined in \cref{sec:pencil-d-carrier}, with their rank
-and the lemma that over an admissible picture, with heights in $L(q)$,
-they are pencil realizations (\cref{lem:pencil-d-config-realization}).
-The statement that the induction proves, that the general
-configuration of $G$ attains in dimension $d$, is
-\cref{def:pencil-d-lifted-rank}, where it reads: the general lifted
-picture of $G$ has the deficiency rank in dimension $d$. The lemmas
-on linear maps of the lifted points, with the embedding of a lower
-dimension, are in \cref{sec:pencil-d-stable}. The comparison of several
-heights with the scenes of scene analysis is \cref{rem:pencil-scenes}.
-
-\subsection{Terms of the steps in every dimension}
-
-The next sections use the following notation and terms, for $d \ge 3$ and
-$D = \binom{d+1}{2}$. At $d = 3$ they are those of \cref{sec:main-component}.
-\begin{itemize}
-  \item $\operatorname{def}_d(G)$ is the deficiency at $D$
-    (\cref{def:D-deficiency}), and $\operatorname{def}_2(G)$, the
-    deficiency at $3$, is the \emph{planar deficiency}. On a connected
-    graph $\operatorname{def}_d(G) \le \operatorname{def}_2(G)$
-    (\cref{lem:deficiency-antitone}).
-  \item A graph satisfies the \emph{standing hypotheses} if it is a
-    simple connected graph of minimum degree at least two, and it is
-    \emph{smaller than} $G$ if it also has fewer bodies than $G$
-    (\cref{def:pencil-lifted-hypotheses}).
-  \item A \emph{configuration} $(q, z)$ in dimension $d$ is a lifted
-    picture (\cref{def:pencil-d-configuration}). The \emph{target} of $G$
-    in dimension $d$ is its deficiency rank
-    $\operatorname{tgt}_d(G) = D(|V(G)| - 1) - \operatorname{def}_d(G)$
-    (\cref{def:pencil-d-rank-hypothesis}). We say that $G$ \emph{has its
-    target} at a configuration in dimension $d$ of rank
-    $\operatorname{tgt}_d(G)$, and that a subgraph $G'$ has its target at
-    $(q, z)$ if it has its deficiency rank there
-    (\cref{sec:pencil-d-induction}).
-  \item $L(q)^{d-2}$ is the space of tuples $z = (z^1, \dots, z^{d-2})$
-    of heights in $L(q)$ (\cref{def:pencil-lifting-space}). A
-    configuration $(q, z)$ with $q$ admissible and $z \in L(q)^{d-2}$ is
-    \emph{attaining} if $G$ has its target at it, and its heights $z$
-    are then \emph{attaining heights}. The general configuration of $G$
-    \emph{attains} in dimension $d$ if $G$ lifts to full rank in
-    dimension $d$ (\cref{def:pencil-d-lifted-rank}).
-  \item A \emph{flat configuration} is a configuration $(q, 0)$ whose
-    $d - 2$ heights are all zero. Its rank is the flat rank of
-    \cref{thm:pencil-d-flat-rank}. The \emph{plane framework} $P_q$ of a
-    picture $q$ is the planar framework of $q$
-    (\cref{lem:pencil-lifting-planes-motions}).
-  \item A set $W$ of at least two bodies is \emph{rigid in dimension $d$}
-    if $\operatorname{def}_d(G[W]) = 0$, and \emph{planar-rigid} if
-    $\operatorname{def}_2(G[W]) = 0$. A set rigid in some dimension is
-    rigid in every higher one (\cref{lem:deficiency-rigid-higher}). In
-    particular a planar-rigid set is rigid in dimension $d$.
-  \item A contraction step contracts a set $W \subsetneq V(G)$ of at
-    least two bodies, the \emph{core}, to one of its bodies
-    (\cref{sec:pencil-d-contract}). We write $G/G[W]$ for the contraction
-    (\cref{def:rigid-contraction}). The core is \emph{additive} in
-    dimension $d$ if it is rigid in dimension $d$ and
-    $\operatorname{def}_2(G[W]) + \operatorname{def}_2(G/G[W]) \le
-    \operatorname{def}_2(G)$. So rigidity is read at $D$, and additivity
-    in the plane.
-\end{itemize}
+(\cref{sec:pencil-d-lift}), and show, by induction on the number of bodies,
+that a general lift has the deficiency rank (\cref{sec:pencil-d-generic}).
+The section ends with the three claims together
+(\cref{cor:pencil-d-claims}). The terms are those of
+\cref{sec:main-component}.
 
 \subsection{Nondegenerate realizations in every dimension}
 \label{sec:pencil-d-nondegenerate}
 
 The theorem in every dimension has a third claim: a simple multigraph
 that has a nondegenerate realization in dimension $d$ has one at the
-deficiency rank. The previous section gives the first two claims in
-dimension $d$ (\cref{thm:pencil-d-realization-theorem}). This section
-and the next two give the third. Nondegenerate realizations in
-dimension $d$ are defined in \cref{sec:pencil-nondegenerate}
-(\cref{def:pencil-d-nondegenerate}), where the definition is compared
-at $d = 3$ with that of claim (c) of
+deficiency rank. This subsection and the next two prove it. Nondegenerate
+realizations in dimension $d$ are defined in
+\cref{sec:pencil-nondegenerate} (\cref{def:pencil-d-nondegenerate}), where
+the definition is compared at $d = 3$ with that of claim (c) of
 \cref{thm:pencil-realization-theorem}
-(\cref{lem:pencil-d-nondegenerate-three}). This section proves two
+(\cref{lem:pencil-d-nondegenerate-three}). This subsection proves two
 lemmas about the three conditions (i), (ii) and (iii) of the
 definition. They are preserved by injective linear maps, and they hold
 for vectors and subspaces whose images under a linear map that is
@@ -371,9 +275,8 @@ It is orthogonal to $y_1$, $y_2$ and $y_3$, its coordinates are
 polynomials in theirs, and it is nonzero exactly when they are linearly
 independent. When they are, it spans the orthogonal of their span. We
 write $r^0 = (b^0, \Pi^0)$ for a realization in dimension three, and
-$\Pi^0_v = n_v^{\perp}$ with $n_v \in K^4$ nonzero. As in the polar form
-of the introduction to this chapter, we also call the normals $b^0_v$
-the points of the realization.
+$\Pi^0_v = n_v^{\perp}$ with $n_v \in K^4$ nonzero. We also call the
+normals $b^0_v$ the points of the realization.
 
 % Source: NONDEG workbook, S18 (i); the auxiliary vectors at a body that is not a hub, for
 % its vector n_v, are S18 (i)'s reading of "any nonzero vector orthogonal to their points".
