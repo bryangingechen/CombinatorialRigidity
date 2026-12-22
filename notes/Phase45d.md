@@ -15,7 +15,9 @@ groups of commits (`notes/pencil-read/lifting.md`); `pencil.tex` is deleted. The
 and item 36's subsection (2026-12-20), with one point, the remark `rem:pencil-why-lifting`, and
 groups 2 to 6 (2026-12-21), with a wish for figures. Not read by the PI: item 38, the overview's
 paragraph on why the proof uses lifted pictures; items 37 and 39, on dimension two (39, the Lean
-change, landed 2026-12-21). **Next: the lifting chapter's two reads** (item 11), then item 7.
+change, landed 2026-12-21). **The lifting chapter's two reads are in, and the first of two text
+commits that act on them** (item 11, `notes/pencil-read/lifting-reads.md`). **Next: the second**,
+for its last four subsections, then the coordinator's Lean commit for `lem:pencil-jj-chart`, then item 7.
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -34,9 +36,10 @@ cite, dimension two told once, and each result at `d = 3` beside the overview's 
 Seventeen nodes of the old chapters are merged or dropped, and `pencil.tex` is deleted. The
 plan, the decisions C1 to C25 and the account of each commit, with its calls, are
 `notes/pencil-read/lifting.md`. Groups 3 to 5 and item 37 are verified (C14, C17, C19, C21, C22);
-of group 6 the gates were re-run, and its statements were not read against their pins: item 11's
-second reader takes that. Item 39 is landed (2026-12-21). The next commit is item 11's merge of the
-two reads.
+of group 6 the coordinator read the statements against their pins (2026-12-21). Item 39 is landed
+(2026-12-21). **Item 11's reads of it are banked and half acted on**: neither reader found a false
+theorem, formula or number, and the fixes in the opening and the first three subsections are made
+(`lifting-reads.md`, with the list of new prose). The next commit makes those in the last four.
 
 **What the stop has changed in the pattern**, for every chapter's builder, beside the exemplar
 (which shows those that apply to it, since item 28; the realizations chapter shows the one
@@ -97,7 +100,8 @@ the overview (its entry has where the cut sentences are).
   order of the three cases on at least three bodies in the reduction's proof; and the rules of
   `blueprint/AUTHORING.md` as worded, principle C's *Where a proof ends* since item 36 among them.
 - of `pencil-theorem.tex`, item 20's 105 rewritten places: `notes/pencil-read/item20-objects.md`.
-- of `pencil-lifting.tex`: nothing (group 1 on 2026-12-20, groups 2 to 6 on 2026-12-21). With it,
+- of `pencil-lifting.tex`: what item 11 changed after the PI's read, listed by subsection in
+  `lifting-reads.md`; the rest is read (group 1 on 2026-12-20, groups 2 to 6 on 2026-12-21). With it,
   not said to be read: a sentence of the note after `lem:panel-hinge-dual-molecular` and a phrase of
   `rem:pencil-jj-count` (group 5); of `pencil-theorem.tex`, item 38's paragraph "Why lifted pictures" of section 4,
   its sentence of section 1, and its paragraph and two sentences of section 9's "Lifting
@@ -299,8 +303,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
   is read with the rest: the thirteen notes of item 15, item 14's three nodes and its remark,
   and the exemplar's prose of the fifth round and of item 17 among them.
   *Done (2026-12-03)* for the realizations and the reduction chapters, each banked with its
-  merge (`notes/pencil-read/realizations.md`, with a Lean audit, and `reduction.md`). *Open*:
-  the reads of the three long chapters, each at its completion.
+  merge (`notes/pencil-read/realizations.md`, with a Lean audit, and `reduction.md`). *In
+  progress* for the lifting chapter (`lifting-reads.md`): both reports banked, the first of two
+  text commits landed (2026-12-21). *Open*: the reads of the other two, each at its completion.
 - [ ] **12. The table of labels and names** (decision 7), put to the PI and applied by a
   committed script: the labels 45b's rule left reading badly, the `-d-` infix where the twin is
   gone, the `sec:main-component-*` labels, the file and directory names. With them the two labels
@@ -349,8 +354,8 @@ scheduled:
   without a pin since 35 (a); since group 4, four forms at `d = 3` of the flat rank and its corollary.
 - **The collineation lemma, a finding by *The simpler argument wins*** (group 3's call 2;
   `lifting.md`, C15): the rank follows from the invertibility of `* ∘ ⋀²g ∘ *⁻¹` alone, and the
-  text and the Lean prove it from the identity with `det g`, which has no other caller. For the
-  PI: the identity stays in the statement, or the rank is proved the shorter way in both.
+  Lean proves it from the identity with `det g`, which has no other caller; the text's proof has the
+  shorter way first (item 11). For the PI: does the identity stay in the statement?
 - **The lower bound on `dim L(q)`, a finding by the same rule** (group 4's call 2; `lifting.md`,
   C18): the text counts on `F(q)`, and the Lean applies `lem:relative-deficiency-rank-bound`. With
   it, for the PI: whether the Lean states `Z(G, C) = F(q)` as the linear equivalence its proof builds.
@@ -359,13 +364,12 @@ scheduled:
 
 **Item 6 is landed (2026-12-19 to 21), with items 38 and 37: the lifting chapter is whole.**
 Item 39 is landed (2026-12-21).
-**The next concrete commit is item 11's, for the lifting chapter**: two fresh readers of
-`pencil-lifting.tex` whole, read-only, and one text commit that banks both reports in
-`notes/pencil-read/` and makes the fixes, as `notes/pencil-read/realizations.md` has it for item
-5's. The first is the cold reader of design doc §4, given the rendered text and the reader's brief
-alone. The second is given the exemplar and `notes/pencil-read/exemplar-rounds.md`, and reads
-group 6's statements against their pins. **Then item 7**, which opens as item 6 did, with an
-outline. There is no stop at item 6. Open
+**The next concrete commit is item 11's second text commit, for the lifting chapter**: the readers'
+findings in the last four subsections of `pencil-lifting.tex`, by the coordinator's plan and
+`notes/pencil-read/lifting-reads.md`, *Left for the second commit*, which it extends with its own
+account. **Then** the coordinator's Lean commit, a shorter proof of `lem:pencil-jj-chart` with its
+text (B, round 5). **Then item 7**, which opens as item 6 did, with an outline. There is no stop at
+item 6. Open
 with the PI, to read: item 39's text, with its five calls; item 38's text, with its four calls; item
 37's two sentences, with its calls; item 20's 105 places (`notes/pencil-read/item20-objects.md`).
 The audit of item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.

@@ -49,7 +49,7 @@ are uncurried, as pictures, normals and the variables of the rank polynomials ar
 * `Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts`: a linear change
   of the heights and globally affine heights keep the rank (`lem:pencil-d-rank-scale-shift`).
 * `Graph.hasLiftedRankGrade_one_iff`: at one height, `Graph.HasLiftedRankGrade` is
-  `Graph.HasLiftedRank` (the formalization note of `def:pencil-d-lifted-rank`).
+  `Graph.HasLiftedRank` (the formalization note after `def:pencil-d-configuration`).
 -/
 
 @[expose] public section
@@ -389,9 +389,10 @@ def _root_.Graph.HasLiftedRankGrade (K : Type*) [Field K] (m : ℕ) (G : Graph �
               (fun p => pencilConfigPointGrade q z p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)
             = screwDim (m + 1) * ((V(G).ncard : ℤ) - 1) - G.deficiency (m + 2)
 
-/-- **The two statements at one height** (`def:pencil-d-lifted-rank`, its formalization note):
-with one height, `Graph.HasLiftedRankGrade` is `Graph.HasLiftedRank`. The heights move
-along `α × Fin 1 ≃ α` and the polynomials by `MvPolynomial.rename`. -/
+/-- **The two statements at one height** (`def:pencil-d-lifted-rank`, and the formalization
+note after `def:pencil-d-configuration`): with one height, `Graph.HasLiftedRankGrade` is
+`Graph.HasLiftedRank`. The heights move along `α × Fin 1 ≃ α` and the polynomials by
+`MvPolynomial.rename`. -/
 theorem _root_.Graph.hasLiftedRankGrade_one_iff {G : Graph α β} :
     G.HasLiftedRankGrade K 1 ↔ G.HasLiftedRank K := by
   have hc : ∀ z : α × Fin 1 → K, z = fun p => (fun v => z (v, 0)) p.1 := by
