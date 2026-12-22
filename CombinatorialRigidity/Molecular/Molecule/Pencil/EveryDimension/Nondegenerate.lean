@@ -30,8 +30,8 @@ feasibilities and the two generic realizations agree (`gradedPencilNondegFeasibl
 
 Two conditions on the multigraph are necessary in every dimension and over any field: every closed
 hub-neighbourhood has at most three members, and no triangle contains two hubs
-(`GradedPencilNondegFeasible.hub_conditions`). Over an infinite field they are sufficient
-for a finite multigraph without loops (`Characterization.lean`).
+(`Graph.PencilHubConditions`, `GradedPencilNondegFeasible.hub_conditions`). Over an infinite field
+they are sufficient for a finite multigraph without loops (`Characterization.lean`).
 
 The conditions pull back along a linear map injective on the subspaces
 (`PencilNondegConditions.of_map`) and are kept by an injective one (`PencilNondegConditions.map`),
@@ -265,10 +265,7 @@ of `w`. For the first, take the normal of `v` and four hubs near `v`. For the se
 `z` be hubs of a triangle `x, y, z`. If `x` is a hub, take the normals of `y` and `z` and the three
 hubs; otherwise take the three normals and the hubs `y` and `z`. -/
 theorem GradedPencilNondegFeasible.hub_conditions {k : ℕ} {G : Graph α β}
-    (hfeas : GradedPencilNondegFeasible K k G) :
-    (∀ v, (G.closedHubNbhd v).ncard ≤ 3) ∧
-    (∀ e₁ e₂ e₃ x y z, x ≠ y → y ≠ z → x ≠ z → G.IsLink e₁ x y → G.IsLink e₂ y z →
-      G.IsLink e₃ z x → G.PencilHub y → G.PencilHub z → False) := by
+    (hfeas : GradedPencilNondegFeasible K k G) : G.PencilHubConditions := by
   classical
   obtain ⟨F, b, plane, hreal, hcond⟩ := hfeas
   have hself : ∀ {v}, v ∈ V(G) → b v ∈ plane v := fun h => hreal.2.2.1 _ h

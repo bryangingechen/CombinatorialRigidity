@@ -33,8 +33,10 @@ of an atom's bonds and the point is the atom's centre.
 > least one body has a pencil realization of rank
 > $6(|V(G)| - 1) - \operatorname{def}(\tilde G)$, the rank of a generic
 > body-hinge realization of $G$. If $G$ is simple, the points of adjacent
-> bodies can be chosen distinct, and if $G$ has a nondegenerate pencil
-> realization at all, it has one of that rank.
+> bodies can be chosen distinct. A simple $G$ has a nondegenerate pencil
+> realization of that rank if and only if, at every body, at most three
+> among the body and its neighbours have degree at least three, and no
+> triangle contains two bodies of degree at least three.
 
 The question was posed and proved by this project in 2026 (phases 39–40);
 we know of no earlier statement of it. In Lean,
@@ -52,8 +54,9 @@ $d \ge 3$: over every infinite field, every multigraph $G$ with at least
 one body has a pencil realization of rank
 $D(|V(G)| - 1) - \operatorname{def}(\tilde G)$, where $D = \binom{d+1}{2}$,
 the rank of a generic body-hinge realization of $G$. If $G$ is simple,
-adjacent bodies can be given distinct panels, and if $G$ has a
-nondegenerate pencil realization at all, it has one of that rank
+adjacent bodies can be given distinct panels, and $G$ has a nondegenerate
+pencil realization of that rank if and only if it satisfies the same two
+conditions as at $d = 3$
 (`Graph.graded_pencil_claims`). A pencil realization is in
 particular a panel realization, so this strengthens Katoh and Tanigawa's
 rank form of the molecular conjecture in every dimension.
@@ -202,9 +205,10 @@ theorem says: one new chapter is read from start to finish, with examples
 and figures, and behind it six chapters give the proof in full in every
 dimension, in place of the three earlier ones.
 Phase 46, in progress, asks which multigraphs have a nondegenerate
-pencil realization, as the theorem's last claim supposes that the graph
-has one. A proof on paper says that two conditions on the graph decide
-it, and the phase formalizes that proof.
+pencil realization. Two conditions on the graph decide it, which is now
+proved in Lean in every dimension. The theorem's last claim, which had
+supposed that the graph has a nondegenerate realization, is now stated by
+these conditions.
 
 ### How the pencil realization theorem is proved
 

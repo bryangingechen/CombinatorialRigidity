@@ -2,22 +2,23 @@
 
 **Status:** in progress, opened 2026-12-22 with the PI, ahead of PENCIL-FIGURES. A Lean formalization, not research:
 the theorem was proved on paper (`notes/PencilNondeg.md` §2), and is in Lean in every dimension `d ≥ 3` (items 1 and 2).
-**Next: item 4, claim (c) restated** (it changes a main result's statement). Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
+Claim (c) is restated by the two conditions (item 4), at the PI's word. **Next: item 5, paths and subgraphs.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
 
 ## Current state
 
-**Items 1 to 3 are done**, so the theorem is: a finite multigraph without loops has a pencil realization that is
+**Items 1 to 4 are done**, so the theorem is: a finite multigraph without loops has a pencil realization that is
 nondegenerate in dimension `d ≥ 3`, over an infinite field, exactly when (A) `|N_{≥3}[v]| ≤ 3` at every body `v` and (B) no
 triangle contains two bodies of degree at least three. At `d = 3` it is `pencilNondegFeasible_iff`
 (`thm:pencil-nondegenerate-characterization`), and in dimension `d` `gradedPencilNondegFeasible_iff_hub_conditions`
 (`lem:pencil-nondegenerate-dimensions`), both in `EveryDimension/Characterization.lean`. The old proof of the second, by a
-projection to `K⁴`, is deleted. Claim (c) of the pencil realization theorem still supposes a nondegenerate realization; item 4
-restates it with (A) and (B) as its hypothesis.
+projection to `K⁴`, is deleted. Claim (c) of the pencil realization theorem is now an equivalence: a simple graph has a
+nondegenerate pencil realization at the deficiency rank if and only if (A) and (B) hold. In Lean the two conditions are
+`Graph.PencilHubConditions` (`Motive.lean`).
 
 ## Architectural choices made up front
 
 - **The conditions keep the form of `PencilNondegFeasible.hub_conditions`**, so its users don't change. Whether they
-  get a name (a `def` on `Graph`) was item 1's call: they have none, as only two statements have them. Item 4 may revisit it.
+  get a name (a `def` on `Graph`) was item 1's call, and they had none. Item 4 named them: `Graph.PencilHubConditions`.
 - **Loops and infinite degrees.** `Graph.PencilHub` uses a natural-number degree, zero where infinitely many edges
   meet. The theorem assumes finitely many bodies, no loops, and local finiteness or `[Finite β]`.
 - **The proof goes through the chart that exists**: `steerSet`, `mem_steerSet_iff` (`EveryDimension/Lift.lean`), and
@@ -37,7 +38,7 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
   dimension `d` and over any field; `gradedPencilNondegFeasible_iff` becomes its corollary.
 - [x] **3. The old proof deleted**: 21 declarations of `EveryDimension/Feasible.lean`, and two lemmas of `Realization.lean` that
   served them alone. The proof of `lem:pencil-nondegenerate-dimensions` went with item 2; no node served it alone.
-- [ ] **4. Claim (c) restated**: `Graph.graded_pencil_claims`, `PencilClaims`, `pencilClaims_of_nonempty` and
+- [x] **4. Claim (c) restated**: `Graph.graded_pencil_claims`, `PencilClaims`, `pencilClaims_of_nonempty` and
   `pencil_realization_theorem` with (A) and (B) in place of feasibility, the old form a corollary; the witnesses of
   `Nonvacuity.lean`, `formalization.yaml`, and the axioms of the 21 main results; the overview's theorem and its text.
   **Changes a main result's statement**, at the PI's word.
@@ -56,41 +57,18 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 4, claim (c) restated, in Lean and in the blueprint together. Item 5 follows in the same
-dispatch, as a commit of its own.**
+**The next concrete commit is item 5, paths and subgraphs, in Lean and in the blueprint together.**
 
-**Item 4: claim (c) becomes an equivalence** (the coordinator's choice of form, 2026-12-22): for a simple `G`, (A) and (B) hold
-*if and only if* `G` has a nondegenerate pencil realization at the deficiency rank. `→` is the new claim, and `←` is
-`hub_conditions`. So the old form follows at once, and the theorem says by itself that the conditions are the right ones.
-Read in the source on 2026-12-22, not compiled:
-- *In dimension `d`*: the third conjunct of `Graph.graded_pencil_claims` (`EveryDimension/Generic.lean`) has the hypothesis
-  `GradedPencilNondegFeasible K (m + 1) G`, used in one place, by `hasGradedNondegPencilRealization_of_simple`. With (A) and (B)
-  in its place, `gradedPencilNondegFeasible_iff_hub_conditions` at `2 ≤ m + 1` gives it back; `G.Simple` extends `G.Loopless`,
-  and `Finite β` is there. `Generic.lean` imports `Characterization.lean` since item 2.
-- *At `d = 3`*: `PencilClaims` (`Motive.lean`) has `PencilNondegFeasible K G` in its first conjunct. `pencilClaims_of_nonempty`
-  (`Lifted/Statements.lean`) then passes the conditions on as they are, with no use of `gradedPencilNondegFeasible_two_iff`.
-- *The direction `←`*: by `GradedPencilNondegFeasible.hub_conditions` and `PencilNondegFeasible.hub_conditions`, a realization at the
-  deficiency rank being one. With `→` it gives the old form, in one line each.
-- *A name for (A) and (B)*: four statements spell them out now, and item 4 adds two, one of them in `Motive.lean`, so a `def` on
-  `Graph` there is worth it. The conjunction must stay reachable for the users of `hub_conditions`, which destructure it.
-- *The witness*: `graded_pencil_claims_generic_witness` (`Nonvacuity.lean`) passes feasibility to the third conjunct; its (A) and (B)
-  are `banana_single_pencilNondegFeasible.hub_conditions`.
-- *Text*: `thm:pencil-realization-theorem` (c), `thm:pencil-nondegenerate-rank` (2) and `cor:pencil-claims` (c), with the
-  note after the first; in `formalization.yaml` the three rows of these theorems and their two entries further down.
-
-- *Outside the blueprint*: the statements of the theorem in `README.md` (two) and `home_page/index.md`, and in `intro.tex` the
-  paragraph that states it. The accounts of phases 39 to 42 tell history and stay.
-- Part (2) of `thm:pencil-nondegenerate-rank` keeps the old form (the coordinator, 2026-12-22): its proof is by feasibility.
-
-The PI agreed to a restatement by the two conditions at the open (*Decisions*), and has not seen its form as an equivalence. It
-goes to GitHub's `master` once they have.
+**Item 4 waits for the PI**: they agreed to a restatement by the two conditions at the open (*Decisions*), and have not seen its
+form as an equivalence. It goes to GitHub's `master` once they have.
 
 **Item 5 in Lean** (read in the source on 2026-12-22, not compiled). The target: a finite graph without loops that has a
 nondegenerate realization has one whose restriction to *every* subgraph `H ≤ G` is nondegenerate, over an infinite field.
 - *The index lemma*: `Graph.IsPencilIndexing G {v, a, b} f t` at a hub `v` with two different neighbours, by §2.7, beside
   `Graph.exists_isPencilIndexing_triple`, which is the case where `v` is not a hub. `exists_steerPoint_eq_smul_pi_single` turns it
   into a parameter point, and `exists_forall_mem_of_isZariskiOpen` finds one point for all paths and for `steerSet`, as in the proof
-  of `pencilNondegFeasible_iff`. The hypotheses are (A) and (B), which a nondegenerate realization gives by `hub_conditions`.
+  of `pencilNondegFeasible_iff`. The hypothesis is `Graph.PencilHubConditions`, which a nondegenerate realization gives by
+  `hub_conditions`.
 - *The restriction*: `IsNondegPencilRealization.mono` (`Motive.lean`) asks for the independence on `H.closedNbhd v` at a body that is a
   hub of `G` and not of `H`; there `H.closedNbhd v` has at most three members, so it is a path, an edge or `{v}`.
 - *The old proof goes*: `Lifted/GenericSteer.lean` proves the lemma in the older chart, from `hdem`. Its three users are in
@@ -109,6 +87,12 @@ After Phase 46: PENCIL-FIGURES, then ORIGAMI, each opened with the PI.
 
 ## Decisions made during this phase
 
+- **Item 4, as built** (2026-12-22). The equivalence is the coordinator's choice of form. (A) and (B) have a name,
+  `Graph.PencilHubConditions`, in both `hub_conditions`, in the two characterizations and in the two theorems on the good ear.
+  `→` is `gradedPencilNondegFeasible_iff_hub_conditions` with `hasGradedNondegPencilRealization_of_simple`, `←` is
+  `GradedPencilNondegFeasible.hub_conditions`, with no further hypothesis. At `d = 3` the conjunct follows by
+  `hasGradedNondegPencilRealization_two_iff` alone. Part (2) of `thm:pencil-nondegenerate-rank` keeps the old form, as its
+  proof is by feasibility.
 - **Pushing to GitHub's `master` (the PI, 2026-12-22).** Asked whether checked Phase 46 commits other than item 4 may be pushed
   there when CI is green, and whether the `Claude-Session` line may stay in cloud workers' commits, the PI answered: "Yes, to
   both of your questions in this session." Item 4 waits until the PI has seen its statement.

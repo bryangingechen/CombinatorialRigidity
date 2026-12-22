@@ -38,14 +38,13 @@ variable {K : Type*} [Field K] {α β : Type*}
 and `β`, every graph with at least one body satisfies the conditioned pair at `n = 3`. It is the
 case `m = 1` (`d = 3`) of `Graph.graded_pencil_claims` (`cor:pencil-claims`):
 its three conjuncts are those of `PencilClaims K 3` through `hasGradedPencilRealization_two_iff`,
-`hasGradedDistinctPencilRealization_two_iff` (`lem:pencil-claims-three`),
-`hasGradedNondegPencilRealization_two_iff` and `gradedPencilNondegFeasible_two_iff`
-(`lem:pencil-nondegenerate-three`). -/
+`hasGradedDistinctPencilRealization_two_iff` (`lem:pencil-claims-three`) and
+`hasGradedNondegPencilRealization_two_iff` (`lem:pencil-nondegenerate-three`). The two hub
+conditions of the generic conjunct are the same in every dimension. -/
 theorem pencilClaims_of_nonempty [Finite α] [Finite β] [Infinite K] (G : Graph α β)
     (hne : V(G).Nonempty) : PencilClaims K 3 G := by
   obtain ⟨hbare, hdist, hgen⟩ := Graph.graded_pencil_claims (K := K) (m := 1) le_rfl hne
-  exact ⟨fun hS hfeas => (hasGradedNondegPencilRealization_two_iff 3 G).1
-      (hgen hS ((gradedPencilNondegFeasible_two_iff G).2 hfeas)),
+  exact ⟨fun hS => (hgen hS).trans (hasGradedNondegPencilRealization_two_iff 3 G),
     fun hS => (hasGradedDistinctPencilRealization_two_iff 3 G).1 (hdist hS),
     (hasGradedPencilRealization_two_iff 3 G).1 hbare⟩
 

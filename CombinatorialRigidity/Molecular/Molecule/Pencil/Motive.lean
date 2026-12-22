@@ -22,8 +22,8 @@ when the points at the two ends of every link are independent, the normals of th
 among each body and its neighbours are independent, and, at each body that is not a hub, the points
 of the body and its neighbours are independent (`def:pencil-nondegenerate`). The conditioned pair
 asks of a multigraph a pencil realization at the deficiency rank, an adjacent-distinct one when it
-is simple, and a nondegenerate one at the deficiency rank when it is also nondegeneracy-feasible
-(`def:pencil-nondegenerate`, `thm:pencil-realization-theorem`).
+is simple, and, of a simple graph, a nondegenerate one at the deficiency rank exactly when it
+satisfies the two hub conditions (`def:pencil-nondegenerate`, `thm:pencil-realization-theorem`).
 
 The file also proves that a nondegenerate realization restricts to a subgraph, except at a hub of
 the graph that is not one of the subgraph; that the point of a body is orthogonal to the normals of
@@ -40,6 +40,8 @@ the far end of the crossing edge, and a side that no edge leaves.
 * `Graph.closedNbhd` and `Graph.closedHubNbhd`: the closed neighbourhood `N[v]` and its bodies of
   degree at least three `N_{≥3}[v]` (`def:pencil-closed-nbhd`), with `Graph.PencilHub`, a body of
   degree at least three.
+* `Graph.PencilHubConditions`: the two conditions on the hubs of claim (c) of
+  `thm:pencil-realization-theorem`.
 * `IsNondegPencilRealization` and `PencilNondegFeasible`: nondegenerate pencil realizations and
   nondegeneracy-feasibility (`def:pencil-nondegenerate`).
 * `HasNondegPencilRealization`: a generic pencil realization, a nondegenerate one at the
@@ -53,8 +55,8 @@ the far end of the crossing edge, and a side that no edge leaves.
 * `dotProduct_point_eq_zero_of_mem_closedNbhd` and `dotProduct_point_eq_zero_of_isLink`: the point
   of a body is orthogonal to the normals of its closed neighbourhood, so the two ends of a link are
   mutually incident (`lem:pencil-mutually-incident`, part (1)).
-* `PencilNondegFeasible.hub_conditions`: a feasible graph has at most three members in each closed
-  hub-neighbourhood, and no triangle with two pencil hubs (`lem:pencil-nondegenerate-necessary`).
+* `PencilNondegFeasible.hub_conditions`: a feasible graph satisfies `Graph.PencilHubConditions`
+  (`lem:pencil-nondegenerate-necessary`).
 * `not_isNondegPencilRealization_of_two_hubs_three_common`: two hubs with three common neighbours
   whose points are independent have no nondegenerate realization
   (`lem:pencil-three-common-neighbours`).
@@ -100,6 +102,21 @@ linked to it, hubs or not (`G.closedHubNbhd v` keeps the hubs among them).
 it has at most three members (`ncard_closedNbhd_le_three_of_not_pencilHub`). -/
 def _root_.Graph.closedNbhd (G : Graph α β) (v : α) : Set α :=
   {w | w = v ∨ ∃ e, G.IsLink e v w}
+
+/-- **The two conditions on the hubs** (claim (c) of `thm:pencil-realization-theorem`): (A) at every
+body, at most three among the body and its neighbours have degree at least three, that is, every
+closed hub-neighbourhood (`Graph.closedHubNbhd`) has at most three members; and (B) no triangle
+contains two bodies of degree at least three. In (B) the triangle is `x, y, z`, three different
+bodies with an edge between every two, and `y` and `z` are its two hubs. A multigraph with a
+nondegenerate pencil realization satisfies them (`PencilNondegFeasible.hub_conditions`, and
+`GradedPencilNondegFeasible.hub_conditions` in every dimension). Over an infinite field they are
+sufficient for a finite multigraph without loops (`pencilNondegFeasible_iff`). The degree is a
+natural number, zero where infinitely many edges meet, so for an infinite multigraph (A) and (B) say
+less. -/
+def _root_.Graph.PencilHubConditions (G : Graph α β) : Prop :=
+  (∀ v, (G.closedHubNbhd v).ncard ≤ 3) ∧
+  (∀ e₁ e₂ e₃ x y z, x ≠ y → y ≠ z → x ≠ z → G.IsLink e₁ x y → G.IsLink e₂ y z →
+    G.IsLink e₃ z x → G.PencilHub y → G.PencilHub z → False)
 
 /-- **The closed neighbourhood of a body of `G` lies in `V(G)`** (a step of
 `thm:pencil-lifting-space-dim` and of many lemmas of `sec:pencil-claim-c`). -/
@@ -155,9 +172,9 @@ def IsNondegPencilRealization (G : Graph α β) (F : BodyHingeFramework K 2 α �
 
 /-- **Nondegeneracy-feasibility** (the existence form of `def:pencil-nondegenerate`, the hypothesis
 of `lem:pencil-nondegenerate-necessary`): `G` has a nondegenerate pencil realization
-(`IsNondegPencilRealization`) over `K`. With `G.Simple`, it is the condition under which
-`PencilClaims` asks for a generic realization, and neither condition can be dropped. `K₄` is simple
-and not feasible, as each of its closed hub-neighbourhoods has four members
+(`IsNondegPencilRealization`) over `K`. Over an infinite field a simple feasible graph has a generic
+realization (`pencilClaims_of_nonempty`), and neither condition can be dropped. `K₄` is simple and
+not feasible, as each of its closed hub-neighbourhoods has four members
 (`ncard_closedHubNbhd_le_three_of_isNondegPencilRealization`). Two bodies joined by two edges are
 feasible (`exists_isNondegPencilRealization_parallel_pair`, `Pair.lean`) and not simple, and no
 nondegenerate realization of them attains the deficiency rank: their points are independent, so both
@@ -181,18 +198,18 @@ def HasNondegPencilRealization (K : Type*) [Field K] (n : ℕ) (G : Graph α β)
 /-- **The conditioned pair** (the statement of `thm:pencil-realization-theorem`): `G` has a pencil
 realization at the
 deficiency rank (`HasPencilRealization`); if `G` is simple, an adjacent-distinct one
-(`HasDistinctPencilRealization`); and if `G` is simple and nondegeneracy-feasible
-(`PencilNondegFeasible`), a generic one (`HasNondegPencilRealization`). It has the form of the
-statement of the induction of KT Theorem 5.5 in `Theorem55.lean`,
-`(G.Simple → HasGenericFullRankRealization K k n G) ∧ HasPanelRealization K k n G`, with feasibility
-added to the condition of the generic conjunct (neither condition suffices alone:
-`PencilNondegFeasible`), and with the adjacent-distinct conjunct.
+(`HasDistinctPencilRealization`); and if `G` is simple, a generic one (`HasNondegPencilRealization`)
+exactly when it satisfies the two hub conditions (`Graph.PencilHubConditions`). So a simple graph
+with a nondegenerate realization has a generic one (`PencilNondegFeasible.hub_conditions`). It has
+the form of the statement of the induction of KT Theorem 5.5 in `Theorem55.lean`,
+`(G.Simple → HasGenericFullRankRealization K k n G) ∧ HasPanelRealization K k n G`, with the hub
+conditions in the generic conjunct, and with the adjacent-distinct conjunct.
 
 The adjacent-distinct conjunct asks only that `G` be simple. Two bodies joined by two edges, which
 are not simple, have no adjacent-distinct realization at the deficiency rank: both hinges would be
 the line through the two points (`HasDistinctPencilRealization`). -/
 def PencilClaims (K : Type*) [Field K] (n : ℕ) (G : Graph α β) : Prop :=
-  (G.Simple → PencilNondegFeasible K G → HasNondegPencilRealization K n G) ∧
+  (G.Simple → (G.PencilHubConditions ↔ HasNondegPencilRealization K n G)) ∧
     (G.Simple → HasDistinctPencilRealization K n G) ∧
     HasPencilRealization K n G
 
@@ -580,14 +597,12 @@ theorem not_pencilNondegFeasible_of_triangle_two_hubs {G : Graph α β}
     exacts [hxV, hyV, hzV]
 
 /-- **Feasibility bounds the hub neighbourhoods** (`lem:pencil-nondegenerate-necessary`): if `G` is
-nondegeneracy-feasible, every closed hub-neighbourhood has at most three members
+nondegeneracy-feasible, it satisfies the two hub conditions (`Graph.PencilHubConditions`): every
+closed hub-neighbourhood has at most three members
 (`ncard_closedHubNbhd_le_three_of_isNondegPencilRealization`; it is empty at a body outside `V(G)`),
 and no triangle contains two pencil hubs (`not_pencilNondegFeasible_of_triangle_two_hubs`). -/
 theorem PencilNondegFeasible.hub_conditions [Finite α] {G : Graph α β}
-    (hfeas : PencilNondegFeasible K G) :
-    (∀ v, (G.closedHubNbhd v).ncard ≤ 3) ∧
-    (∀ e₁ e₂ e₃ x y z, x ≠ y → y ≠ z → x ≠ z → G.IsLink e₁ x y → G.IsLink e₂ y z →
-      G.IsLink e₃ z x → G.PencilHub y → G.PencilHub z → False) := by
+    (hfeas : PencilNondegFeasible K G) : G.PencilHubConditions := by
   refine ⟨fun w => ?_, fun e₁ e₂ e₃ x y z hxy hyz hxz h₁ h₂ h₃ hy hz =>
     not_pencilNondegFeasible_of_triangle_two_hubs hxy hyz hxz h₁ h₂ h₃ hy hz hfeas⟩
   obtain ⟨F, normal, point, hnd⟩ := hfeas

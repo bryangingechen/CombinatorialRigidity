@@ -104,10 +104,9 @@ a main result's induction, named after it in the same way, and one,
   so it has a pencil realization at the deficiency rank whose adjacent bodies have linearly
   independent normals.
 * `graded_pencil_claims_generic_witness`: the same theorem's generic conjunct at `K₂` in
-  dimension four, the least simple graph with an edge. Its simplicity and feasibility hypotheses
-  are met: feasibility (a nondegenerate pencil realization) passes from the double edge, which has
-  one, to its subgraph `K₂`, as no body of the double edge is a pencil hub, and from there to the
-  grade.
+  dimension four, the least simple graph with an edge. It is simple, and it satisfies the two hub
+  conditions, as it has a nondegenerate pencil realization: that of the double edge restricts to its
+  subgraph `K₂`, as no body of the double edge is a pencil hub.
 * `holdsGenerally_earFree_witness`: an inner arm of the same generic conjunct, not a main
   result's hypothesis. The conjunct's induction removes a body of degree two at a good ear, whose
   condition `holdsGenerally_earFree` gives at a simple, nondegeneracy-feasible graph. The complete
@@ -679,19 +678,19 @@ private theorem banana_single_pencilNondegFeasible :
 
 /-- **The generic conjunct of the pencil realization theorem in every dimension, at `K₂` in
 dimension four**: `Graph.graded_pencil_claims` at `m = 2`, third conjunct, at the single
-edge on two bodies, with its simplicity and feasibility hypotheses discharged. -/
+edge on two bodies, with its simplicity hypothesis and the two hub conditions discharged. -/
 theorem graded_pencil_claims_generic_witness :
     HasGradedNondegPencilRealization ℝ 3 4 (Graph.banana (0 : Fin 2) 1 ({0} : Set (Fin 2))) :=
-  (Graph.graded_pencil_claims (K := ℝ) (m := 2) (by norm_num) ⟨0, by simp⟩).2.2
-    banana_single_simple
-    ((gradedPencilNondegFeasible_iff (by norm_num) _).2 banana_single_pencilNondegFeasible)
+  ((Graph.graded_pencil_claims (K := ℝ) (m := 2) (by norm_num) ⟨0, by simp⟩).2.2
+    banana_single_simple).1 banana_single_pencilNondegFeasible.hub_conditions
 
 end
 
 /-! ### The good-ear arm of the generic conjunct, at `K_{2,3}`
 
-The generic conjunct of `Graph.graded_pencil_claims` asks a simple,
-nondegeneracy-feasible graph; `K₂` above meets both hypotheses. Its induction
+The generic conjunct of `Graph.graded_pencil_claims` gives a simple graph with the two hub
+conditions a nondegenerate realization at the deficiency rank; `K₂` above meets both hypotheses. Its
+induction
 (`hasNondegLiftRank_of_simple`) has an arm at a good ear (`Graph.IsPencilGoodEar`), whose condition
 comes from `holdsGenerally_earFree`, at a simple, nondegeneracy-feasible graph with a good ear. The
 complete bipartite graph `K_{2,3}`, two bodies of degree three each linked to the three of degree
@@ -929,10 +928,10 @@ triangles meet the conditions of a nondegeneracy-feasible graph
 (`k23_deficiency_two`). The other outcome, a pendant triangle, asks two adjacent bodies of degree
 two, which `K_{2,3}` lacks (`k23_not_adj_of_degree_two`). -/
 private theorem k23_exists_goodEar : ∃ W₀ x a b, (K₂₃).IsPencilGoodEar W₀ x a b := by
-  obtain ⟨hF1, hF2⟩ := k23_pencilNondegFeasible.hub_conditions
   rcases k23_simpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle
     (Graph.twoEdgeConnected_of_isKDof_zero (n := 2) (by decide) k23_deficiency_two) (by simp)
-    hF1 hF2 ⟨_, subset_rfl, by simp, by rw [Graph.induce_vertexSet]; exact k23_deficiency_two⟩ with
+    k23_pencilNondegFeasible.hub_conditions
+    ⟨_, subset_rfl, by simp, by rw [Graph.induce_vertexSet]; exact k23_deficiency_two⟩ with
     ⟨x₁, x₂, c, h₁, h₂, h₁₂, -⟩ | h
   · exact absurd h₁₂ (k23_not_adj_of_degree_two h₁ h₂)
   · exact h

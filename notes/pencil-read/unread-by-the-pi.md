@@ -158,6 +158,20 @@ log's list. They were found at the close, in the history of the files.
     formalization note; the paragraph before `lem:pencil-nondegenerate-three` lost its last two sentences;
   - `pencil-nondegenerate.tex`: `lem:pencil-nondegenerate-dimensions`, a second sentence in the statement and a new proof.
 - Item 3 (2026-12-22), the old proof deleted: no passage of the blueprint changed.
+- Item 4 (2026-12-22), claim (c) as an equivalence with the two conditions on the graph:
+  - `pencil-theorem.tex`, `sec:pencil-theorem-statement`: claim (c) of `thm:pencil-realization-theorem`; the sentence that
+    introduces the definition of nondegenerate; in "The plan of the proof", the third part; the paragraph "Claim (c)";
+  - `pencil-theorem.tex`, `sec:pencil-theorem-examples`: the last two sentences on `K_4`;
+  - `pencil-theorem.tex`, `sec:pencil-theorem-nondegenerate`: the opening, now of two paragraphs; the last sentences of "What the
+    conditions require"; the first sentences of "A parametrization"; "The two conditions are sufficient", new, before
+    `rthm:pencil-theorem-nondegenerate`; the paragraph after that theorem's proof;
+  - `pencil-theorem.tex`, `sec:pencil-theorem-every-dimension`: claim (c) of `rthm:pencil-theorem-every-dimension`; the
+    paragraph before "The deficiency in dimension `d`"; the first sentences of "Claim (c)";
+  - `pencil-nondegenerate.tex`: the chapter's first two paragraphs; the opening of `sec:pencil-claim-c-theorem`; claim (c) of
+    `cor:pencil-claims`, and its proof;
+  - `pencil-realizations.tex`, the subsection on dimension three: the sentences before `def:pencil-nondegenerate` and before
+    `lem:pencil-nondegenerate-necessary`;
+  - `intro.tex`: the last claim in the paragraphs on phases 39 to 40 and 42, and the sentences on phase 46.
 
 ## The findings on the Lean
 

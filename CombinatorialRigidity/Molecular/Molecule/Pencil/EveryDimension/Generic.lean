@@ -169,8 +169,7 @@ theorem hasNondegLiftRank_of_simple [Infinite K] [Finite α] [Finite β] (r : �
   · push Not at hrig
     exact hasNondegLiftRank_of_forall_deficiency_two_ne_zero r hG hfeas hrig
       hG.hasLiftedRankGrade
-  obtain ⟨hF1, hF2⟩ := hfeas.hub_conditions
-  rcases hG.exists_goodEar_or_pendantTriangle htec h4 hF1 hF2 hrig with
+  rcases hG.exists_goodEar_or_pendantTriangle htec h4 hfeas.hub_conditions hrig with
     ⟨x₁, x₂, c, h₁, h₂, h₁₂, h₁c, h₂c, hc⟩ | ⟨W₀, x, a, b, hW⟩
   · obtain ⟨hfH, hstep⟩ := hasNondegLiftRank_of_pendantTriangle r hS hfeas h₁ h₂ h₁₂ h₁c h₂c hc
     refine hstep (IH _ (hS.mono (Graph.induce_le Set.sdiff_subset)) ⟨c, ?_, ?_⟩ hfH ?_)
@@ -200,16 +199,22 @@ theorem hasGradedNondegPencilRealization_of_simple [Infinite K] [Finite α] [Fin
 
 /-- **The conditioned pair, in every dimension** (`cor:pencil-claims`), in dimension
 `d = m + 2 ≥ 3`. The first two conjuncts hold at `m = 0` too
-(`Graph.graded_pencil_realization_theorem`). The hypothesis `1 ≤ m` is for the third
-(`hasGradedNondegPencilRealization_of_simple`). -/
+(`Graph.graded_pencil_realization_theorem`). The hypothesis `1 ≤ m` is for the third. It is an
+equivalence: a simple graph has a nondegenerate realization at the deficiency rank exactly when it
+satisfies the two hub conditions (`Graph.PencilHubConditions`). They give a nondegenerate
+realization (`gradedPencilNondegFeasible_iff_hub_conditions`), and then there is one at the
+deficiency rank (`hasGradedNondegPencilRealization_of_simple`); conversely every nondegenerate
+realization gives them (`GradedPencilNondegFeasible.hub_conditions`). -/
 theorem _root_.Graph.graded_pencil_claims [Infinite K] [Finite α] [Finite β] {m : ℕ}
     (hm : 1 ≤ m) {G : Graph α β} (hne : V(G).Nonempty) :
     HasGradedPencilRealization K (m + 1) (m + 2) G ∧
       (G.Simple → HasGradedDistinctPencilRealization K (m + 1) (m + 2) G) ∧
-      (G.Simple → GradedPencilNondegFeasible K (m + 1) G →
-        HasGradedNondegPencilRealization K (m + 1) (m + 2) G) :=
+      (G.Simple →
+        (G.PencilHubConditions ↔ HasGradedNondegPencilRealization K (m + 1) (m + 2) G)) :=
   ⟨(Graph.graded_pencil_realization_theorem hne).1,
     (Graph.graded_pencil_realization_theorem hne).2,
-    fun hS hfeas => hasGradedNondegPencilRealization_of_simple hm hS hne hfeas⟩
+    fun hS => ⟨fun h => hasGradedNondegPencilRealization_of_simple hm hS hne
+        ((gradedPencilNondegFeasible_iff_hub_conditions (by omega)).2 h),
+      fun ⟨F, b, plane, hnd, _⟩ => GradedPencilNondegFeasible.hub_conditions ⟨F, b, plane, hnd⟩⟩⟩
 
 end CombinatorialRigidity.Molecular

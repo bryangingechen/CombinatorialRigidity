@@ -12,9 +12,9 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Two
 
 Two bodies joined by two edges are nondegeneracy-feasible
 (`exists_isNondegPencilRealization_parallel_pair`), and none of their nondegenerate realizations
-attains the deficiency rank. So the conditioned pair asks for a generic realization only of a graph
-that is simple, the condition of KT Theorem 5.5, as well as nondegeneracy-feasible (the paragraph
-on claim (c) after `thm:pencil-realization-theorem`).
+attains the deficiency rank. So the generic conjunct of the conditioned pair is only about simple
+graphs, the condition of KT Theorem 5.5 (the paragraph on claim (c) after
+`thm:pencil-realization-theorem`).
 
 ## Main results
 
@@ -43,8 +43,8 @@ through both, is a nonzero multiple of their join (`lem:decomposable-extensor-sp
 rows of the two edges span at most `screwDim 2 - 1 = 5` dimensions. The base case
 (`lem:pencil-reduction-two-bodies`) attains the rank there by giving both bodies one normal and one
 subspace, at `d = 3` one panel and one point. So feasibility alone does not give a generic
-realization, and `PencilClaims` asks for one only of a graph that is also simple, which two bodies
-joined by two edges are not (`Graph.Simple.eq_of_isLink`). -/
+realization, and the generic conjunct of `PencilClaims` is only about simple graphs. Two bodies
+joined by two edges are not simple (`Graph.Simple.eq_of_isLink`). -/
 
 /-- **Two bodies joined by two edges are nondegeneracy-feasible** (the paragraph on claim (c) after
 `thm:pencil-realization-theorem`): if `V(G) = {x, y}` and `E(G) = {e, f}`, with `x ≠ y`, `e ≠ f` and

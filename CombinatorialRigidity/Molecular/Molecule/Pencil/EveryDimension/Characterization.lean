@@ -13,10 +13,9 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Witness
 
 `thm:pencil-nondegenerate-characterization` of `blueprint/src/chapter/pencil-nondegenerate.tex`:
 over an infinite field, a finite multigraph without loops has a nondegenerate pencil realization
-exactly when it satisfies the two conditions of `PencilNondegFeasible.hub_conditions`
-(`Motive.lean`): every closed hub-neighbourhood has at most three members, and no triangle contains
-two hubs. The same conditions characterize it in every dimension `d ≥ 3`
-(`lem:pencil-nondegenerate-dimensions`).
+exactly when it satisfies the two hub conditions (`Graph.PencilHubConditions`, `Motive.lean`): every
+closed hub-neighbourhood has at most three members, and no triangle contains two hubs. The same
+conditions characterize it in every dimension `d ≥ 3` (`lem:pencil-nondegenerate-dimensions`).
 
 By the chart of `EveryDimension/Lift.lean`, the nondegenerate realizations are the points of the
 Zariski-open set `steerSet`, so it is enough to satisfy each of its conditions at some parameters.
@@ -126,11 +125,10 @@ at most four members together, which get different indices. If no two different 
 the two points, both sets have three members and the same indices, so they are equal, and their
 members form a triangle with two hubs. -/
 theorem _root_.Graph.exists_isPencilIndexing_pair [Finite α] [Finite β] {G : Graph α β}
-    [G.Loopless] (hA : ∀ v, (G.closedHubNbhd v).ncard ≤ 3)
-    (hB : ∀ e₁ e₂ e₃ x y z, x ≠ y → y ≠ z → x ≠ z → G.IsLink e₁ x y → G.IsLink e₂ y z →
-      G.IsLink e₃ z x → G.PencilHub y → G.PencilHub z → False)
+    [G.Loopless] (hG : G.PencilHubConditions)
     {e : β} {u v : α} (he : G.IsLink e u v) : ∃ f t, G.IsPencilIndexing {u, v} f t := by
   classical
+  obtain ⟨hA, hB⟩ := hG
   have huv : u ≠ v := he.ne
   set A := G.closedHubNbhd u with hAdef
   set B := G.closedHubNbhd v with hBdef
@@ -308,13 +306,12 @@ the other members of their closed hub-neighbourhoods get `2` and `3`
 (`exists_injOn_injOn_pair`). If one of them is no hub, its closed hub-neighbourhood has at most one
 member. -/
 theorem _root_.Graph.exists_isPencilIndexing_triple [Finite α] [Finite β] {G : Graph α β}
-    [G.Loopless] (hA : ∀ v, (G.closedHubNbhd v).ncard ≤ 3)
-    (hB : ∀ e₁ e₂ e₃ x y z, x ≠ y → y ≠ z → x ≠ z → G.IsLink e₁ x y → G.IsLink e₂ y z →
-      G.IsLink e₃ z x → G.PencilHub y → G.PencilHub z → False)
+    [G.Loopless] (hG : G.PencilHubConditions)
     {v a b : α} {ea eb : β} (hv : ¬ G.PencilHub v) (ha : G.IsLink ea v a) (hb : G.IsLink eb v b)
     (hab : a ≠ b) (hN : G.closedNbhd v = {v, a, b}) :
     ∃ f t, G.IsPencilIndexing {v, a, b} f t := by
   classical
+  obtain ⟨hA, hB⟩ := hG
   have hva : v ≠ a := ha.ne
   have hvb : v ≠ b := hb.ne
   have hAv : ∀ w ∈ G.closedHubNbhd v, w = a ∨ w = b := by
@@ -498,16 +495,15 @@ private theorem linearIndepOn_of_eq_smul_pi_single {p : α → Fin 4 → K} {S :
 /-- **The multigraphs with a nondegenerate pencil realization**
 (`thm:pencil-nondegenerate-characterization`): over an infinite field, a finite multigraph without
 loops is nondegeneracy-feasible exactly when every closed hub-neighbourhood has at most three
-members and no triangle contains two hubs. Necessity is `PencilNondegFeasible.hub_conditions`. For
-the converse, `steerSet` is the intersection of finitely many Zariski-open sets, one for each
-condition at a body or an edge, and each is nonempty by the index maps above. -/
+members and no triangle contains two hubs (`Graph.PencilHubConditions`). Necessity is
+`PencilNondegFeasible.hub_conditions`. For the converse, `steerSet` is the intersection of finitely
+many Zariski-open sets, one for each condition at a body or an edge, and each is nonempty by the
+index maps above. -/
 theorem pencilNondegFeasible_iff [Infinite K] [Finite α] [Finite β] {G : Graph α β}
     [G.Loopless] :
-    PencilNondegFeasible K G ↔
-      (∀ v, (G.closedHubNbhd v).ncard ≤ 3) ∧
-      (∀ e₁ e₂ e₃ x y z, x ≠ y → y ≠ z → x ≠ z → G.IsLink e₁ x y → G.IsLink e₂ y z →
-        G.IsLink e₃ z x → G.PencilHub y → G.PencilHub z → False) := by
-  refine ⟨PencilNondegFeasible.hub_conditions, fun ⟨hA, hB⟩ => ?_⟩
+    PencilNondegFeasible K G ↔ G.PencilHubConditions := by
+  refine ⟨PencilNondegFeasible.hub_conditions, fun hG => ?_⟩
+  have hA := hG.1
   choose hubSel hHubSel using fun v => exists_isFin3SelectorOf_of_ncard_le_three (hA v)
   have hnbr : ∀ v, ∃ sel : Fin 3 → Option α,
       ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) sel := by
@@ -563,18 +559,18 @@ theorem pencilNondegFeasible_iff [Infinite K] [Finite α] [Finite β] {G : Graph
           · obtain ⟨a, ha⟩ := Set.ncard_eq_one.1 h
             obtain ⟨e, he⟩ := hlink a (ha ▸ rfl)
             rw [hins, ha]
-            exact Graph.exists_isPencilIndexing_pair hA hB he
+            exact Graph.exists_isPencilIndexing_pair hG he
           · obtain ⟨a, b, hab, hS⟩ := Set.ncard_eq_two.1 h
             obtain ⟨ea, hea⟩ := hlink a (hS ▸ Or.inl rfl)
             obtain ⟨eb, heb⟩ := hlink b (hS ▸ Or.inr rfl)
             rw [hS] at hins
             rw [hins]
-            exact Graph.exists_isPencilIndexing_triple hA hB hv hea heb hab hins
+            exact Graph.exists_isPencilIndexing_triple hG hv hea heb hab hins
         obtain ⟨s, -, h2, h3⟩ := exists_steerPoint_eq_smul_pi_single (K := K) hHubSel hNbrSel hft
         exact ⟨s, fun _ => ⟨h3 v hv rfl, linearIndepOn_of_eq_smul_pi_single hft.1 h2⟩⟩
       · by_cases huv : G.Adj u v
         · obtain ⟨e, he⟩ := huv
-          obtain ⟨f, t, hft⟩ := Graph.exists_isPencilIndexing_pair hA hB he
+          obtain ⟨f, t, hft⟩ := Graph.exists_isPencilIndexing_pair hG he
           obtain ⟨s, -, h2, -⟩ :=
             exists_steerPoint_eq_smul_pi_single (K := K) hHubSel hNbrSel hft
           exact ⟨s, fun _ => linearIndepOn_of_eq_smul_pi_single hft.1 h2⟩
@@ -598,10 +594,7 @@ nondegenerate realization in dimension three, whose embedding is nondegenerate
 (`IsNondegPencilPlaneRealization.map_gradeEmbed`). -/
 theorem gradedPencilNondegFeasible_iff_hub_conditions [Infinite K] [Finite α] [Finite β] {k : ℕ}
     (hk : 2 ≤ k) {G : Graph α β} [G.Loopless] :
-    GradedPencilNondegFeasible K k G ↔
-      (∀ v, (G.closedHubNbhd v).ncard ≤ 3) ∧
-      (∀ e₁ e₂ e₃ x y z, x ≠ y → y ≠ z → x ≠ z → G.IsLink e₁ x y → G.IsLink e₂ y z →
-        G.IsLink e₃ z x → G.PencilHub y → G.PencilHub z → False) := by
+    GradedPencilNondegFeasible K k G ↔ G.PencilHubConditions := by
   refine ⟨GradedPencilNondegFeasible.hub_conditions, fun h => ?_⟩
   obtain ⟨F, b, plane, hnd⟩ :=
     (gradedPencilNondegFeasible_two_iff (K := K) G).2 (pencilNondegFeasible_iff.2 h)

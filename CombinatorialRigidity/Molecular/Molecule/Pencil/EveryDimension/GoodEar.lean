@@ -25,8 +25,8 @@ planar-rigid set `W₀` that its proof uses (`Graph.IsPencilGoodEar`). The proof
   `def_d(G - x) ≤ def_d(G)` (`Graph.deficiencyMerged_eq_deficiency_of_mem`,
   `Graph.IsOpenEar.deficiency_induce_le`), and a partition of `V(G)` has value at most that of
   its restriction (`Graph.partitionDef_induce_insert`).
-* (3): from the two neighbours in `W₀` of each of its bodies, the degrees, and the hub condition
-  `hF1`.
+* (3): from the two neighbours in `W₀` of each of its bodies, the degrees, and the first of the
+  hub conditions (`Graph.PencilHubConditions`).
 
 ## Main results
 
@@ -180,28 +180,27 @@ lemma three_le_bodyBarDim {n : ℕ} (hn : 3 ≤ n) : 3 ≤ Graph.bodyBarDim n :=
 
 /-- **A body of degree two in a minimal planar-rigid set, with the set, or a pendant triangle**
 (`lem:pencil-triangle-or-degree-two`): let `G` satisfy the standing hypotheses and be
-two-edge-connected on at least four bodies, with every closed hub-neighbourhood of at most three
-members, no triangle containing two pencil hubs, and a planar-rigid set. Then `G` has a pendant
-triangle, or a set `W₀` and `x`, `a`, `b` with `Graph.IsPencilGoodEar`.
+two-edge-connected on at least four bodies, with the hub conditions (`Graph.PencilHubConditions`)
+and a planar-rigid set. Then `G` has a pendant triangle, or a set `W₀` and `x`, `a`, `b` with
+`Graph.IsPencilGoodEar`.
 
 The set is that of `Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle`,
 and (1) is its output. (2) is the triangle step at `x` and an end that had one neighbour
 in `W₀ \ {x}`, then the singleton values; (4) `X = W₀ \ {x}` is rigid at every `d ≥ 3`, so
 `def_d(G - x; a, b) = def_d(G - x) ≤ def_d(G)`, and a partition of `V(G)` has value at most that
-of its restriction to `V(G) \ {x}`; (3) the degrees, and `hF1`. -/
+of its restriction to `V(G) \ {x}`; (3) the degrees, and the first of the hub conditions. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle [Finite α]
     [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected)
       (h4 : 4 ≤ V(G).ncard)
-    (hF1 : ∀ v, (G.closedHubNbhd v).ncard ≤ 3)
-    (hF2 : ∀ e₁ e₂ e₃ x y z, x ≠ y → y ≠ z → x ≠ z → G.IsLink e₁ x y → G.IsLink e₂ y z →
-      G.IsLink e₃ z x → G.PencilHub y → G.PencilHub z → False)
+    (hF : G.PencilHubConditions)
     (hrig : ∃ Y ⊆ V(G), 2 ≤ Y.ncard ∧ (G.induce Y).deficiency 2 = 0) :
     (∃ x₁ x₂ c, G.degree x₁ = 2 ∧ G.degree x₂ = 2 ∧ G.Adj x₁ x₂ ∧ G.Adj x₁ c ∧ G.Adj x₂ c ∧
       4 ≤ G.degree c) ∨
     ∃ W₀ x a b, G.IsPencilGoodEar W₀ x a b := by
   have hGs := hG.simple
-  rcases hG.exists_minimalRigid_ear_or_pendantTriangle htec h4 hF1 hF2 hrig with
+  obtain ⟨hF1, hF2⟩ := id hF
+  rcases hG.exists_minimalRigid_ear_or_pendantTriangle htec h4 hF hrig with
     ⟨W₀, y, a, b, e₁, e₂, hW₀V, hW₀v, hS, ht2, hy, hy2, haX, hbX, h₁, h₂, hab, ha, hb, hX3, hX1⟩ |
     ⟨y, u, w, hy2, hu2, hyu, hyw, huw, hc⟩
   swap

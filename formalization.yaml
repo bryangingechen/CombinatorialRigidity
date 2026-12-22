@@ -331,7 +331,12 @@ status:
     first two claims are proved from dimension two on, and some proofs follow the text's shorter
     arguments. The main results' statements are unchanged, up to names. Phase 46 (in progress)
     formalizes a characterization of the multigraphs that have a nondegenerate pencil realization,
-    by two conditions on the graph; nothing of it is in the main results yet.
+    by two conditions on the graph (CombinatorialRigidity.Molecular.pencilNondegFeasible_iff). The
+    third claim of the pencil realization theorem (pencil_realization_theorem,
+    pencilClaims_of_nonempty and Graph.graded_pencil_claims) is now an equivalence: a simple graph
+    has a nondegenerate pencil realization at the deficiency rank if and only if it satisfies the two
+    conditions (Graph.PencilHubConditions). It follows, as the claim said before, that a simple graph
+    with a nondegenerate pencil realization has one at that rank.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]          # only Lean/mathlib standard axioms; no project-specific axioms
@@ -621,9 +626,10 @@ status:
       project, 2026; no literature source found): over any infinite field, every spanning multigraph
       satisfies the conditioned pencil pair at n = 3 - a hinge-coplanar realization in which each
       body's hinges also pass through a common point of its panel, attaining rank D(|V|-1) - def(G~),
-      with the points of adjacent bodies distinct when the multigraph is simple, and a nondegenerate
-      one at that rank when it also has a nondegenerate pencil realization. It is pencilClaims_of_nonempty
-      at a spanning multigraph, which has a body; since phase 43 that is the case d = 3 of the theorem
+      with the points of adjacent bodies distinct when the multigraph is simple, and, for a simple
+      graph, a nondegenerate one at that rank if and only if at every body at most three among the
+      body and its neighbours have degree at least three and no triangle contains two bodies of
+      degree at least three (Graph.PencilHubConditions). It is pencilClaims_of_nonempty at a spanning multigraph, which has a body; since phase 43 that is the case d = 3 of the theorem
       in every dimension, Graph.graded_pencil_claims.
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -636,9 +642,9 @@ status:
       The pencil realization theorem in its general form (phase 40): over any infinite field, every
       multigraph with at least one body, spanning or not, satisfies the conditioned pencil pair at
       n = 3. Since phase 43 it is the case d = 3 (Lean's m = 1) of
-      Graph.graded_pencil_claims, through the four d = 3 bridges
+      Graph.graded_pencil_claims, through three d = 3 bridges
       (hasGradedPencilRealization_two_iff, hasGradedDistinctPencilRealization_two_iff,
-      gradedPencilNondegFeasible_two_iff, hasGradedNondegPencilRealization_two_iff).
+      hasGradedNondegPencilRealization_two_iff).
       pencil_realization_theorem is a corollary.
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -654,8 +660,9 @@ status:
       pair in projective d-space - a pencil realization, each body's hinges lying in its panel (a
       hyperplane) and containing a common (d-3)-flat of it, attaining rank D(|V|-1) - def(G~) with
       D = (d+1 choose 2); one whose normals at the two ends of each edge are linearly independent
-      when the multigraph is simple; and a nondegenerate one at that rank when it is simple and has
-      a nondegenerate pencil realization. Lean's m is d - 2 >= 1. At d = 3 the three claims are
+      when the multigraph is simple; and, for a simple graph, a nondegenerate one at that rank if and
+      only if at every body at most three among the body and its neighbours have degree at least three
+      and no triangle contains two bodies of degree at least three (Graph.PencilHubConditions). Lean's m is d - 2 >= 1. At d = 3 the three claims are
       pencilClaims_of_nonempty's, which is proved so (phase 43). The route has no row of its own: the coverage
       Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade (phase 42j: at every simple connected graph of minimum degree
       at least two, a general picture with general heights attains the deficiency rank in dimension

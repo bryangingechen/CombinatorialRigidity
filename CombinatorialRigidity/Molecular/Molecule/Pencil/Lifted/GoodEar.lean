@@ -241,20 +241,18 @@ theorem _root_.Graph.closedEar_two_of_triangle [Finite β]
     omega
 
 /-- **The core of the good ear** (`lem:pencil-triangle-or-degree-two`, the choice of `W₀` and `x`):
-let `G` satisfy the standing hypotheses and be 2-edge-connected on at least four bodies, with every
-closed hub-neighbourhood of at most three members (`hF1`), no triangle containing two pencil hubs
-(`hF2`), and a planar-rigid set. A planar-rigid set `W₀` with as few bodies as possible has
-`s(W₀) ≤ 0`, every proper subset of at least two bodies has singleton value at least `1`, and every
-body of `W₀` has two links into the rest of `W₀`. Then `G` has a body `y ∈ W₀` of degree two whose
-neighbours `a ≠ b` in `W₀` are pencil hubs, with `W₀ \ {y}` of at least three bodies and singleton
-value at most `1`; or a pendant triangle with its common neighbour of degree at least four. -/
+let `G` satisfy the standing hypotheses and be 2-edge-connected on at least four bodies, with the
+hub conditions (`Graph.PencilHubConditions`) and a planar-rigid set. A planar-rigid set `W₀` with as
+few bodies as possible has `s(W₀) ≤ 0`, every proper subset of at least two bodies has singleton
+value at least `1`, and every body of `W₀` has two links into the rest of `W₀`. Then `G` has a body
+`y ∈ W₀` of degree two whose neighbours `a ≠ b` in `W₀` are pencil hubs, with `W₀ \ {y}` of at least
+three bodies and singleton value at most `1`; or a pendant triangle with its common neighbour of
+degree at least four. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle
     [Finite α] [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected)
       (h4 : 4 ≤ V(G).ncard)
-    (hF1 : ∀ v, (G.closedHubNbhd v).ncard ≤ 3)
-    (hF2 : ∀ e₁ e₂ e₃ x y z, x ≠ y → y ≠ z → x ≠ z → G.IsLink e₁ x y → G.IsLink e₂ y z →
-      G.IsLink e₃ z x → G.PencilHub y → G.PencilHub z → False)
+    (hF : G.PencilHubConditions)
     (hrig : ∃ Y ⊆ V(G), 2 ≤ Y.ncard ∧ (G.induce Y).deficiency 2 = 0) :
     (∃ (W₀ : Set α) (y a b : α) (e₁ e₂ : β), W₀ ⊆ V(G) ∧
       (G.induce W₀).partitionDef 2 id ≤ 0 ∧
@@ -266,6 +264,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_penda
     (∃ y u w : α, G.degree y = 2 ∧ G.degree u = 2 ∧ G.Adj y u ∧ G.Adj y w ∧ G.Adj u w ∧
       4 ≤ G.degree w) := by
   have := hG.simple
+  obtain ⟨hF1, hF2⟩ := hF
   -- `W₀`, a minimal planar-rigid set
   obtain ⟨W₀, ⟨hW₀V, hW₀2, hW₀d⟩, hmin⟩ := Set.exists_min_image
     {Y : Set α | Y ⊆ V(G) ∧ 2 ≤ Y.ncard ∧ (G.induce Y).deficiency 2 = 0} Set.ncard
@@ -385,10 +384,10 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_penda
       obtain ⟨e, -, -, -, -, -, -, hc⟩ :=
         Graph.closedEar_two_of_triangle hG.simple htec h4 hy2 hu2 hyw huw huy
       exact ⟨y, u, w, hy2, hu2, ⟨f, hf⟩, hyw, huw, hc⟩
-  · -- every body of `W₀` a hub: a triangle of hubs, which `hF2` excludes
+  · -- every body of `W₀` a hub: a triangle of hubs, which (B) excludes
     push Not at hnh
     exfalso
-    -- by `hF1`, a hub has at most one hub neighbour besides a given one
+    -- by (A), a hub has at most one hub neighbour besides a given one
     have hnbrH : ∀ v, G.PencilHub v → ∀ u c₁ c₂, G.Adj v u → G.Adj v c₁ → G.Adj v c₂ →
         G.PencilHub u → G.PencilHub c₁ → G.PencilHub c₂ →
         v ≠ u → v ≠ c₁ → v ≠ c₂ → u ≠ c₁ → u ≠ c₂ → c₁ = c₂ := by
