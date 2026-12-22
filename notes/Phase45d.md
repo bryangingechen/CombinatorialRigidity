@@ -14,7 +14,7 @@ a wish for figures. Not read by the PI: the two chapters on the induction, `penc
 `notes/pencil-read/nondegenerate.md`, `nondegenerate-reads.md`); item 38, the
 overview's paragraph on why the proof uses lifted pictures; items 37 and 39, on dimension two.
 
-**Next: the rest of item 13, the close** (item 12 and the ten deletions are done). Dispatches run in cloud sessions since 2026-12-22 (`CLOUD.md`).
+**Next: the close of 45d and of Phase 45**, one commit, at the PI's word of 2026-12-22 (*Hand-off* has its parts). Dispatches run in cloud sessions since 2026-12-22 (`CLOUD.md`).
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -280,10 +280,19 @@ scheduled:
 Item 12 (a), the rename of the labels, landed 2026-12-22; the node names above and
 in closed items are the old ones. 12 (b), the directory move, landed the same day.
 Item 13's ten deletions landed the same day (with 12 (a) and (b), these three by one cloud worker, one commit each, at the PI's word of 2026-12-22).
-**The next concrete task is the rest of item 13, the
-close:** the full build, the axioms of the 21 main results, the words "in progress", the
-queue row. What did not wait for the answers is
+What did not wait for the answers is
 done: the summaries for readers, and the account of the old chapters (`notes/pencil-read/item13-rows.md`).
+
+**The next concrete task is the close, one commit**, by `PHASE-BOUNDARIES.md` *When this commit closes a phase*, as an
+umbrella-phase close. The PI closes the phase before reading the chapters listed in *Current state*. Its parts here:
+1. the full build and the axioms of the 21 main results, on the tree of the close;
+2. "in progress" in `README.md`, `home_page/index.md`, `formalization.yaml`, `intro.tex`; the ROADMAP row to ✓ and re-thinned to
+   a pointer (it has grown to a page); ROADMAP §45 to one paragraph; ROADMAP's queue section; `notes/MolecularConjecture.md`;
+3. the list of text not read by the PI, whole and in one place, handed to PENCIL-FIGURES (design doc §9.4), whose open takes
+   the PI's comments on it, as do the findings on the Lean and the two open points of *Blockers*;
+4. the queue row's `done`, only if the dispatch says that the PI gave the word for it;
+5. the exposition ledger, the dispatch log's grooming, the tails of `notes/Phase45-design.md` and of this note.
+
 The findings on the Lean, for the PI, are lists in `induction.md`, `induction-reads.md`, `nondegenerate.md` and
 `nondegenerate-reads.md`; the largest is that the steps at `d = 3` follow from the general ones (about 500 lines).
 Open with the PI, to read: the chapters above; the overview's changed places (`item10-overview.md`); item 39's text, with its five calls; item 38's text, with its
@@ -352,3 +361,7 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   one. The dispatches: "Push cloud/45d (Recommended)", with `master` pushed only at the PI's word; the procedure is `CLOUD.md`.
   One worker for item 12 (a), 12 (b) and the ten deletions, three commits: "Yes, please proceed with one worker." A read-only
   study beside it, to prepare the open of PENCIL-NONDEG, which stays unopened: "Yes, please proceed with a parallel study."
+- **The close, before the read (the PI, 2026-12-22).** The question as put: "Should I close Phase 45 now, or keep it open until
+  you've read these?", with the list of what is not read, the recommendation to close and take the comments into
+  PENCIL-FIGURES, and what it costs: "the phase would be marked done with three chapters you haven't read, and your past reads
+  have led to real changes". The answer: "Yes". And on a push of `master`: "Let's push after the checks finish."
