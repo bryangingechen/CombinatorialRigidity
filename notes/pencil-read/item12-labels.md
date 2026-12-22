@@ -41,13 +41,16 @@ exists, that no new one is taken and that no kind changes, and it counts: 2,904 
 renames, in the same files as the script of 45b: the blueprint, the Lean docstrings, and the documents that are not history.
 Closed notes and Phase 45's own keep the old labels. It wraps the docstring lines that become too long. It was tried
 on a copy of the repository: `blueprint/lint.sh` and `scripts/check-docstring-labels.py` pass there, no line is
-over 100 characters, and no word of a Lean file changes but the labels. The build and `blueprint/verify.sh` run at the rename.
+over 100 characters, and no word of a Lean file changes but the labels. On a second copy (2026-12-22), with the changes by
+hand below, the whole build has no warning, `lake lint` and `blueprint/verify.sh` pass, `scripts/blueprint-deps.py` gives
+the same totals, and the 21 main results print the same axioms.
 
 With it, by hand, in the same commit:
 
 - the figure files `figures/pencil-cross-incidences.*` become `figures/pencil-mutually-incident.*`, and
   "cross-incidence" goes into the vocabulary check of `blueprint/lint.sh`;
-- one title outside the pencil chapters loses an old word: `lem:deficiency-additive-core`, "of a core";
+- one title outside the pencil chapters loses an old word, `lem:deficiency-additive-core`: "The planar deficiencies of a
+  subgraph and its contraction add up to at most that of the graph", where it has "of a core";
 - the comments `% no label until item 12` go.
 
 ## The table

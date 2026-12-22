@@ -97,3 +97,6 @@ close deletes such Lean, and names the lemmas it meant. These came later, so not
   `Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar`, the condition at `d = 3`.
 - *Keep*, as they are `simp` lemmas, whose uses such a search does not see: `pencilXPoly_eval`,
   `pencilConfigPointGrade_apply_zero` and `_one`, `toPatchedBodyHinge_graph`.
+
+The ten deletions were tried on a copy (2026-12-22): 112 lines go, the whole build has no warning, `lake lint` passes, and
+the 21 main results print the same axioms. The docstrings that name the ten were not changed there.
