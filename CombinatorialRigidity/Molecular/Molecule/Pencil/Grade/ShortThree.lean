@@ -12,8 +12,8 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # The step at three interior bodies of an open ear, in dimensions three to six
 
-The step `thm:pencil-d-open-ear-three` (`blueprint/src/chapter/pencil-d.tex`), with `m` heights,
-`1 ≤ m ≤ 4`, that is `3 ≤ d ≤ 6`: `Graph.HasLiftedRankGrade.of_openEar_three`.
+The step `thm:pencil-d-open-ear-three` (`blueprint/src/chapter/pencil-induction.tex`), with `m`
+heights, `1 ≤ m ≤ 4`, that is `3 ≤ d ≤ 6`: `Graph.HasLiftedRankGrade.of_openEar_three`.
 
 * `exists_mvPolynomial_earDataGrade_starsCond_three`: the third condition on the ear data, off a
   nonzero polynomial, when `2 ≤ m` and `dim ρ ≤ 2` (`not_starGrade_sup_le_of_finrank_le_two`,
@@ -22,7 +22,7 @@ The step `thm:pencil-d-open-ear-three` (`blueprint/src/chapter/pencil-d.tex`), w
   hypothesis at the base data (`Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base`,
   `lem:pencil-d-chain-suppressed`), the picture
   off glued-ends' polynomial for `G[V₁]` and the heights off planes-meet's for `G″`.
-* `Graph.HasLiftedRank.of_openEar_three` (`thm:pencil-lifted-open-ear-three`): the open ear with
+* `Graph.HasLiftedRank.of_openEar_three` (`thm:pencil-d-open-ear-three`): the open ear with
   three interior bodies at `d = 3`, derived from the last at one height (the last section).
 -/
 
@@ -241,14 +241,14 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_three [Infinite K] [Finite α
 
 /-! ## The case `d = 3`: the open ear with three interior bodies at one height -/
 
-/-- **An open ear with three interior bodies** (`thm:pencil-lifted-open-ear-three`). Let `G` satisfy
-the standing hypotheses, with an open ear `a − x 0 − x 1 − x 2 − b` on `V₁` whose ends may be
-adjacent, and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed, the freed
-label `e 1` relinked to `x 0 − x 2`. If the general configurations of `G[V₁]` and of `G″` attain, so
-does that of `G`.
+/-- **An open ear with three interior bodies** (`thm:pencil-d-open-ear-three`, at `d = 3`). Let `G`
+satisfy the standing hypotheses, with an open ear `a − x 0 − x 1 − x 2 − b` on `V₁` whose ends may
+be adjacent, and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed, the
+freed label `e 1` relinked to `x 0 − x 2`. If the general configurations of `G[V₁]` and of `G″`
+attain, so does that of `G`.
 
-This is `Graph.HasLiftedRankGrade.of_openEar_three` (`thm:pencil-d-open-ear-three`) at one height,
-`m = 1`, through `Graph.hasLiftedRankGrade_one_iff`. -/
+This is `Graph.HasLiftedRankGrade.of_openEar_three` at one height, `m = 1`, through
+`Graph.hasLiftedRankGrade_one_iff`. -/
 theorem _root_.Graph.HasLiftedRank.of_openEar_three [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 3 → α} {a b : α}
     {e : Fin 4 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)

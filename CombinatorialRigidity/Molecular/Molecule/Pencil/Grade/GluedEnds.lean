@@ -14,7 +14,7 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # Glued ends in the plane bound the relative screws
 
-The node `lem:pencil-d-glued-ends` of `blueprint/src/chapter/pencil-d.tex`:
+The node `lem:pencil-d-glued-ends` of `blueprint/src/chapter/pencil-induction.tex`:
 `Graph.exists_mvPolynomial_gluedEnds`. For a simple graph `G` with at least three members in every
 closed neighbourhood and bodies `a`, `b` with disjoint closed neighbourhoods, a nonzero polynomial
 `g` in the picture has, wherever `g(q) ≠ 0` and `r ≤ 2` (`r` the dimension of the differences
@@ -30,8 +30,7 @@ three members; the theorem on the dimension of the lifting space at `G'` and the
 value pulls back to one of `G` with `a`, `b` in one part `X`; the lifting planes constant on its
 parts fill `Z⁰(q)`, `G[X]` joins `a` to `b` (a split of `X` would give `r ≥ 3`), and `⋀²π`
 (`gradePi`, the affine reading of `lem:pencil-flat-split`) maps `ρ` injectively into the
-differences. The departures from the chapter's text (no merged deficiency; the refinement in two
-pieces, counted by `lem:pencil-lifting-space-deficiency`) are `notes/Cleanup42.md` R-16.
+differences.
 
 The file also proves the flat split in every dimension (`lem:pencil-flat-split`,
 `sec:pencil-d-flat`, `blueprint/src/chapter/pencil-lifting.tex`): `⋀²π` maps the motions
@@ -360,11 +359,11 @@ theorem _root_.Graph.finrank_liftingPlanesZero_eq [Fintype α] (G : Graph α β)
 
 /-! ## The ends glued: the contraction of `{a, b}` -/
 
-/-- **`dim Z⁰(q₀) ≤ 3|V(G)ᶜ| + 3 + def₂(G')` at one picture** (the chapter's *The polynomial*, at
-its special picture). The theorem on the dimension of the lifting space at the ends glued `G'` gives
-a main picture `q'` with `dim L_{G'}(q') = 3 + def₂(G')`; at `q₀ = q' ∘ glue`, which puts `b` at
-`q'_a`, every `h ∈ Z⁰_G(q₀)` is a family of lifting planes of `G'` with `h_a = h_b`, a space of
-dimension `dim F_{G'}(q₀) − 3`, as `b` is no body of `G'`. -/
+/-- **`dim Z⁰(q₀) ≤ 3|V(G)ᶜ| + 3 + def₂(G')` at one picture** (the chapter's *The ends
+identified*, at its picture `q̂`). The theorem on the dimension of the lifting space at the ends
+glued `G'` gives a main picture `q'` with `dim L_{G'}(q') = 3 + def₂(G')`; at `q₀ = q' ∘ glue`,
+which puts `b` at `q'_a`, every `h ∈ Z⁰_G(q₀)` is a family of lifting planes of `G'` with
+`h_a = h_b`, a space of dimension `dim F_{G'}(q₀) − 3`, as `b` is no body of `G'`. -/
 theorem _root_.Graph.exists_finrank_liftingPlanesZero_le [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hS : G.Simple) (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard) {a b : α}
     (ha : a ∈ V(G)) (hb : b ∈ V(G)) (hab : Disjoint (G.closedNbhd a) (G.closedNbhd b)) :
@@ -428,7 +427,7 @@ theorem _root_.Graph.exists_finrank_liftingPlanesZero_le [Infinite K] [Finite α
   omega
 
 /-- **`dim Z⁰(q) ≤ 3|V(G)ᶜ| + 3 + def₂(G')` off a nonzero polynomial** (the chapter's *The
-polynomial*): `Z⁰(q)` is the kernel of a matrix polynomial in `q`
+ends identified*): `Z⁰(q)` is the kernel of a matrix polynomial in `q`
 (`Graph.finrank_liftingPlanesZero_eq`), whose kernel dimension is upper semicontinuous
 (`Matrix.exists_mvPolynomial_section_mulVec_eq_zero`), and the bound holds at one picture
 (`Graph.exists_finrank_liftingPlanesZero_le`). -/
@@ -510,10 +509,9 @@ theorem _root_.Graph.eq_of_mem_liftingPlanesZero_of_partitionDef [Finite α] [Fi
   simp [hΨ, (BodyHingeFramework.mem_partitionConstant f S).mp hSc u v huv]
 
 /-- **Splitting a part that does not join `a` to `b` raises the value by `D`** (the chapter's *A
-connected part*, its second step, with two pieces for its components): if `a` and `b` lie in one
-part `X` of `f` but are not joined in `G[X]`, giving the bodies of `X` that `G[X]` does not join to
-`a` a fresh label splits `X` with no edge between the two pieces, so the value grows by `D`
-(`partitionDef_merge`, read backwards). -/
+connected part*, its second step): if `a` and `b` lie in one part `X` of `f` but are not joined in
+`G[X]`, giving the bodies of `X` that `G[X]` does not join to `a` a fresh label splits `X` with no
+edge between the two pieces, so the value grows by `D` (`partitionDef_merge`, read backwards). -/
 theorem _root_.Graph.exists_partitionDef_eq_add_of_not_connBetween [Finite α] [Finite β]
     {G : Graph α β} {n : ℕ} {f : α → α} {a b : α} (ha : a ∈ V(G)) (hb : b ∈ V(G)) (hne : a ≠ b)
     (hfab : f a = f b) (hconn : ¬ (G.induce {v | v ∈ V(G) ∧ f v = f a}).ConnBetween a b) :
@@ -594,9 +592,8 @@ polynomial `g` in the picture such that at every `q` with `g(q) ≠ 0` and `r �
 dimension of the differences `h_b − h_a` of the lifting planes, and for every number `m` of
 heights and every heights `z`, the relative screws `ρ` of `a`, `b` in `⋀²` have `dim ρ ≤ r`.
 
-The proof follows the chapter's (departures: `notes/Cleanup42.md` R-16). `g` is the product of
-the polynomial of the theorem on the dimension of the lifting space for `G` (an admissible picture
-with `dim L(q) = 3 + def₂(G)`) and the polynomial of
+The proof is the chapter's. `g` is the product of the polynomial of the theorem on the dimension of
+the lifting space for `G` (an admissible picture with `dim L(q) = 3 + def₂(G)`) and that of
 `Graph.exists_mvPolynomial_finrank_liftingPlanesZero_le` (`dim Z⁰(q) ≤ 3|V(G)ᶜ| + 3 + def₂(G')`,
 with `G'` the ends glued). A partition of `G'` of the largest value pulls back to a partition of `G`
 with `a`, `b` in one part `X` and value `def₂(G')`, on whose parts every `h ∈ Z⁰(q)` is constant

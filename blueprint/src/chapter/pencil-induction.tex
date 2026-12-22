@@ -2334,13 +2334,418 @@ space $R$ described before it.
 
 \subsection{Chains with three interior bodies}
 % no label until item 12 (group 4)
-With three interior bodies, the points of $x_1$ and $x_3$ are confined to
-the planes $\Pi_a$ and $\Pi_b$ of the two ends. The argument of the last
-subsection still applies when $d + \dim(\Pi_a \cap \Pi_b) \le 6$
-(\cref{lem:pencil-d-stars-three}). In dimensions three to six, either
-this holds at general heights, or the lifting planes of $G[V_1]$ show
-that the span is too small to contain the lines through both points, and
-so the step holds (\cref{thm:pencil-d-open-ear-three}).
+With three interior bodies, the points $y_1$ and $y_3$ of $x_1$ and $x_3$
+are confined to the planes $\Pi_a$ and $\Pi_b$ of the two ends. The
+argument of the last subsection still applies when
+$d + \dim(\Pi_a \cap \Pi_b) \le 6$ (\cref{lem:pencil-d-stars-three}). In
+dimensions three to six, either this holds at general heights
+(\cref{lem:pencil-d-planes-meet}), or the lifting planes of $G[V_1]$ show
+that $\rho + \Lambda''$ is too small to contain the lines through both
+points (\cref{lem:pencil-d-glued-ends}), and so the step holds
+(\cref{thm:pencil-d-open-ear-three}).
+
+% Source: SHORT-CORE workbook (notes/attacks/short-core/workbook.md), S32.
+\begin{lemma}[General points of a chain with three interior bodies]
+  \label{lem:pencil-d-stars-three}
+  \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_starsThree}
+  \leanok
+  \uses{def:join, lem:pencil-d-two-stars}
+  Let $K$ be infinite and $d \ge 3$. Let
+  $\rho \subseteq \bigwedge^2 K^{d+1}$ be a subspace, and let
+  $\Pi_a, \Pi_b \subseteq K^{d+1}$ be three-dimensional subspaces with
+  $d + \kappa \le 6$, where $\kappa = \dim(\Pi_a \cap \Pi_b)$. Let
+  $p_a \in \Pi_a$ and $p_b \in \Pi_b$. For $y = (y_1, y_3)$ with
+  $y_1 \in \Pi_a$ and $y_3 \in \Pi_b$, let $\Lambda''(y)$ be the span of
+  the three joins
+  \[
+    p_a \vee y_1,\quad y_1 \vee y_3,\quad y_3 \vee p_b.
+  \]
+  There is a nonzero polynomial in $y$ such that wherever it does not
+  vanish, $y_1$ and $y_3$ are linearly independent, and
+  $\rho + \Lambda''(y)$ is all of $\bigwedge^2 K^{d+1}$ if it contains
+  $\operatorname{star}(y_1) + \operatorname{star}(y_3)$
+  (\cref{lem:pencil-d-two-stars}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-kernel-curve, lem:pencil-d-form-radical,
+        lem:pencil-lifted-fibre-intersection}
+  Let $Y = \Pi_a \times \Pi_b$ be the space of the pairs $y$, and let
+  $e_1, \dots, e_{d+1}$ be the standard basis of $K^{d+1}$. Let $F(y)$ be
+  the family that consists of a basis of $\rho$, of the three joins that
+  span $\Lambda''(y)$, and of the joins $y_1 \vee e_l$ and $y_3 \vee e_l$
+  for $1 \le l \le d + 1$. Let $M(y)$ be the matrix whose rows are the
+  coordinates of the members of $F(y)$ in a fixed basis of
+  $\bigwedge^2 K^{d+1}$. Its entries are polynomials in $y$. A form on
+  $\bigwedge^2 K^{d+1}$, written as the vector of its values at the
+  basis, lies in $\ker M(y)$ exactly when it is zero at every member of
+  $F(y)$.
+
+  \emph{The polynomial.} Let $\mu$ be the polynomial of
+  \cref{lem:pencil-d-kernel-curve} for $M$ on $Y$. Take $c \neq 0$ in
+  $\Pi_a$ and $c' \in \Pi_b$ outside $K c$, which exists as
+  $\dim \Pi_b = 3$. At $(c, c') \in Y$ the join $y_1 \vee y_3$ is nonzero.
+  So one of its coordinates, a polynomial $\nu$ in $y$, is nonzero at some
+  point of $Y$, and then so is $\mu \nu$
+  (\cref{lem:pencil-lifted-fibre-intersection}). Let $y \in Y$ with
+  $\mu(y)\, \nu(y) \neq 0$. Then $y_1 \vee y_3 \neq 0$, so $y_1$ and $y_3$
+  are linearly independent. Suppose that $\rho + \Lambda''(y)$ contains
+  the two stars and is not everything. Let $\varphi_0$ be a nonzero form
+  that is zero on it. Then $\varphi_0 \in \ker M(y)$, and $y_1$ and $y_3$
+  lie in the radical of $\varphi_0$ (\cref{lem:pencil-d-two-stars}(2)).
+
+  \emph{Moving $y_1$ in $\Pi_a$.} Let $u \in \Pi_a$. We replace $y_1$ by
+  $y_1 + tu$ for $t \in K$ and keep $y_3$, so that the pair stays in $Y$.
+  Of the members of $F(y)$, the join $p_a \vee y_1$ changes by
+  $t\,(p_a \vee u)$, the join $y_1 \vee y_3$ by $t\,(u \vee y_3)$, and the
+  joins $y_1 \vee e_l$ by $t\,(u \vee e_l)$. The others do not change. By
+  \cref{lem:pencil-d-kernel-curve} there is a form $\varphi_1$ with
+  \begin{align*}
+    \varphi_1(p_a \vee y_1) &\;=\; -\varphi_0(p_a \vee u), &
+    \varphi_1(y_1 \vee y_3) &\;=\; -\varphi_0(u \vee y_3), \\
+    \varphi_1(y_1 \vee e_l) &\;=\; -\varphi_0(u \vee e_l)
+    \quad (1 \le l \le d + 1), &&
+  \end{align*}
+  which is zero at the other members of $F(y)$. The second of these values
+  is zero, as $y_3$ lies in the radical of $\varphi_0$.
+
+  Suppose that $\varphi_0(p_a \vee u) = 0$. Then $\varphi_1$ is zero on
+  $\rho$ and at the three joins that span $\Lambda''(y)$, so it is zero on
+  $\rho + \Lambda''(y)$. This space contains $\operatorname{star}(y_1)$, so
+  $\varphi_0(u \vee e_l) = -\varphi_1(y_1 \vee e_l) = 0$ for every $l$. So
+  $u$ lies in the radical of $\varphi_0$.
+
+  The vector $u = p_a$ has $\varphi_0(p_a \vee u) = 0$, so $p_a$ lies in
+  the radical of $\varphi_0$. Then $\varphi_0(p_a \vee u) = 0$ for every
+  $u \in \Pi_a$, and so all of $\Pi_a$ lies in the radical.
+
+  \emph{Moving $y_3$ in $\Pi_b$.} The chain can be read from $b$ to $a$.
+  This exchanges $p_a$, $y_1$ and $\Pi_a$ with $p_b$, $y_3$ and $\Pi_b$,
+  and changes the joins only by signs. So $\Pi_b$ lies in the radical of
+  $\varphi_0$ too.
+
+  \emph{The contradiction.} The subspace $\Pi_a + \Pi_b$ of dimension
+  $6 - \kappa$ lies in the radical of the nonzero form $\varphi_0$ on
+  $\bigwedge^2 K^{d+1}$. By \cref{lem:pencil-d-form-radical},
+  $6 - \kappa \le d - 1$, that is, $d + \kappa \ge 7$, against the
+  hypothesis.
+\end{proof}
+
+The condition $d + \kappa \le 6$ cannot be dropped. If
+$d + \kappa \ge 7$, let $\rho$ be the span of the joins $u \vee v$ with
+$u \in \Pi_a + \Pi_b$ and $v \in K^{d+1}$. It contains
+$\operatorname{star}(y_1)$, $\operatorname{star}(y_3)$ and $\Lambda''(y)$
+for every pair $y$, as $p_a$, $y_1$, $y_3$ and $p_b$ lie in
+$\Pi_a + \Pi_b$. But it is not everything. Extend a basis of
+$\Pi_a + \Pi_b$ to one of $K^{d+1}$. The number of vectors added is
+$d + 1 - (6 - \kappa) \ge 2$. The joins of two members of the basis are a
+basis of $\bigwedge^2 K^{d+1}$, and $\rho$ is spanned by those with at
+least one member in $\Pi_a + \Pi_b$. So $\rho$ does not contain the join
+of two of the added vectors.
+
+\emph{The planes of the two ends.} We now compute
+$\kappa = \dim(\Pi_a \cap \Pi_b)$ at the base data of a general lifted
+picture of $G''$. Over an admissible picture, a height in the lifting
+space agrees on the closed neighbourhood of a body with one affine
+function. The subspace $\Pi_a$ is determined by these functions at $a$, one
+for each height, and $\Pi_b$ by those at $b$
+(\cref{lem:pencil-d-condition-linear}). So $\kappa$ depends on their
+differences. The functions of one height at all the bodies are a family of
+lifting planes (\cref{def:pencil-lifting-planes}).
+
+\begin{definition}[The differences of the lifting planes at two bodies]
+  \label{def:pencil-lifting-planes-diff}
+  \lean{Graph.liftingPlanesDiff}
+  \leanok
+  \uses{def:pencil-lifting-planes}
+  Let $q$ be a picture of a multigraph $G$, and let $a$ and $b$ be bodies
+  of $G$. The \emph{space of the differences} of the lifting planes of $G$
+  over $q$ at $a$ and $b$ is
+  \[
+    E \;=\; \{\, h_b - h_a : h \in F(q) \,\},
+  \]
+  where $F(q)$ is the space of the families $h = (h_v)$ of lifting planes
+  (\cref{def:pencil-lifting-planes}). It is a subspace of the
+  three-dimensional space of the affine functions on $K^2$.
+\end{definition}
+
+% Source: SHORT-CORE workbook, S33 (its lemma), with S9 (ii)-(iii) and S26 (iii).
+\begin{lemma}[The intersection of the planes of the two ends]
+  \label{lem:pencil-d-planes-meet}
+  \lean{Graph.exists_mvPolynomial_planesMeet}
+  \leanok
+  \uses{def:open-ear, def:pencil-d-configuration, def:pencil-lifting-space,
+        def:pencil-lifting-planes-diff, def:pencil-admissible-picture}
+  Let $d \ge 3$, let $a - x_1 - x_2 - b$ be a chain of a multigraph $G$ on
+  $V_1$ with two interior bodies (\cref{def:open-ear}), and let $q$ be an
+  admissible picture of $G$ (\cref{def:pencil-admissible-picture}). Let
+  $E$ be the space of the differences of the lifting planes of $G[V_1]$
+  over $q$ at $a$ and $b$ (\cref{def:pencil-lifting-planes-diff}). For
+  $z \in L_G(q)^{d-2}$ (\cref{def:pencil-lifting-space}) let $\Pi_a$ and
+  $\Pi_b$ be the spans of the lifted points of $(q, z)$
+  (\cref{def:pencil-d-configuration}) at the closed neighbourhoods of $a$
+  and of $b$ in $G$. Then for general heights $z \in L_G(q)^{d-2}$
+  \[
+    \dim(\Pi_a \cap \Pi_b) \;=\; 3 - \min(d - 2,\ \dim E).
+  \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-condition-linear, lem:pencil-lifting-planes-dim,
+        lem:pencil-ear-fibre}
+  Let $z = (z^1, \dots, z^{d-2}) \in L_G(q)^{d-2}$. By the proof of
+  \cref{lem:pencil-lifting-planes-dim}, for each $i$ there is exactly one
+  family $h^i \in F_G(q)$ of lifting planes of $G$ such that $z^i$ agrees
+  with $h^i_v$ on the closed neighbourhood of every body $v$, and
+  $z^i \mapsto h^i$ is a linear isomorphism of $L_G(q)$ onto $F_G(q)$.
+
+  \emph{The intersection.} We regard an affine function
+  $\alpha x + \beta y + \gamma$ on $K^2$ also as the linear form
+  $\alpha \xi_1 + \beta \xi_2 + \gamma \xi_3$ on $K^3$. By
+  \cref{lem:pencil-d-condition-linear}, $\Pi_a$ is the image of the
+  injective linear map $\sigma_a$ on $K^3$ with
+  \[
+    \sigma_a(\xi) \;=\; \bigl(\xi_1,\ \xi_2,\ h^1_a(\xi),\ \dots,\
+    h^{d-2}_a(\xi),\ \xi_3\bigr),
+  \]
+  and $\Pi_b$ is that of $\sigma_b$, with $h^i_b$ in place of $h^i_a$. If
+  $\sigma_a(\xi) = \sigma_b(\xi')$, then $\xi = \xi'$. So
+  $\Pi_a \cap \Pi_b$ is the image under $\sigma_a$ of the common kernel of
+  the $d - 2$ linear forms $h^i_b - h^i_a$. Its dimension is $3 - s(z)$,
+  where $s(z)$ is the dimension of the span of these forms.
+
+  \emph{The differences for $G$.} We show that the differences of the
+  lifting planes of $G$ over $q$ at $a$ and $b$ also form the space $E$.
+  Lifting planes of $G$ restrict to lifting planes of $G[V_1]$, so the
+  differences for $G$ lie in $E$. Conversely, let $h$ be a family of
+  lifting planes of $G[V_1]$ over $q$. Let $z$ be the height of $G$ with
+  $z_v = h_v(q_v)$ at $v \in V_1$, with $z_{x_1} = h_a(q_{x_1})$, and with
+  $z_{x_2} = h_b(q_{x_2})$. If two bodies $v$ and $w$ of $V_1$ are
+  adjacent, then $h_w - h_v$ vanishes at $q_w$, and so $z_w = h_v(q_w)$.
+  Of the bodies of $V_1$, only $a$ is adjacent to $x_1$, and only $b$ to
+  $x_2$. So $z$ agrees with $h_v$ on the closed neighbourhood of $v$ in
+  $G$ at every $v \in V_1$. Hence $z \in L_G(q)$
+  (\cref{lem:pencil-ear-fibre}(1)), and the family of lifting planes of $G$
+  that belongs to $z$ has the functions $h_a$ at $a$ and $h_b$ at $b$. So
+  $h_b - h_a$ is a difference for $G$.
+
+  \emph{General heights.} Therefore the $d - 2$ functions
+  $h^i_b - h^i_a$ lie in $E$, and $s(z) \le \min(d - 2, \dim E)$ for every
+  $z \in L_G(q)^{d-2}$. As the $z^i$ range over $L_G(q)$ independently of
+  each other, the functions range over all families of $d - 2$ members of
+  $E$. So $s(z) = \min(d - 2, \dim E)$ for some $z$. The functions depend
+  linearly on $z$. So some minor of their coordinates of this size, a
+  polynomial in $z$, is nonzero at this $z$, and
+  $s(z) = \min(d - 2, \dim E)$ wherever it is nonzero.
+\end{proof}
+
+\begin{fmlnote}
+  The proof above extends a family of lifting planes of $G[V_1]$ to one of
+  $G$ by a height, whose values at $x_1$ and $x_2$ are those of $h_a$ and
+  $h_b$. The formalization gives the two new functions directly. Let
+  $\ell_0$, $\ell_1$ and $\ell_2$ be nonzero affine functions that vanish
+  at the ends of the edges $a x_1$, $x_1 x_2$ and $x_2 b$. They are
+  linearly independent, as $q_a$, $q_{x_1}$ and $q_{x_2}$ do not lie on one
+  line, and neither do $q_{x_1}$, $q_{x_2}$ and $q_b$. So
+  $h_b - h_a = c_0 \ell_0 + c_1 \ell_1 + c_2 \ell_2$ for some
+  $c_0, c_1, c_2 \in K$, and the functions $h_a + c_0 \ell_0$ at $x_1$ and
+  $h_a + c_0 \ell_0 + c_1 \ell_1$ at $x_2$ extend the family.
+\end{fmlnote}
+
+If $\dim E \le 2$, then $d + \kappa$ can be larger than six. But then the
+space $\rho$ of the relative screws is small. The next lemma shows this for
+any two bodies of a graph $G$ that are not adjacent and have no common
+neighbour, and we shall use it for the two ends in $G[V_1]$.
+
+% Source: SHORT-CORE workbook, S28 (the gluing), S29 (the dichotomy) and S30 (Case 1).
+\begin{lemma}[A bound on the relative screws]
+  \label{lem:pencil-d-glued-ends}
+  % The pin has |N[v]| >= 3 at every body for the degrees, and disjoint closed neighbourhoods of
+  % a and b; its polynomial is chosen before the dimension and the heights.
+  \lean{Graph.exists_mvPolynomial_gluedEnds}
+  \leanok
+  \uses{def:pencil-lifting-planes-diff, def:pencil-d-configuration,
+        def:pencil-admissible-picture, def:relative-screws, def:join}
+  Let $K$ be infinite, and let $G$ be a simple graph of minimum degree at
+  least two, with bodies $a \neq b$ that are not adjacent and have no
+  common neighbour. Then a general picture $q$ of $G$ has the following
+  property. Let $E$ be the space of the differences of the lifting planes
+  of $G$ over $q$ at $a$ and $b$ (\cref{def:pencil-lifting-planes-diff}),
+  and suppose that $\dim E \le 2$. Then in every dimension $d \ge 3$ and
+  at all $d - 2$ heights $z$, the space
+  \[
+    \rho \;=\; \{\, S(b) - S(a) : S \text{ a motion of } G
+      \text{ at } (q, z) \,\} \;\subseteq\;
+    {\textstyle\bigwedge^2} K^{d+1}
+  \]
+  of the relative screws of $a$ and $b$ in $G$ has
+  $\dim \rho \le \dim E$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:rigid-contraction, def:D-deficiency, thm:pencil-jj-equality,
+        lem:pencil-lifting-planes-dim, lem:pencil-lifting-space-deficiency,
+        lem:pencil-flat-split, lem:pencil-contract-standing,
+        lem:deficiency-additive-core, lem:partitionDef-merge}
+  Let $Z^0(q) \subseteq F(q)$ be the space of the families $h$ of lifting
+  planes over $q$ with $h_a = h_b$. It is the kernel of the map
+  $h \mapsto h_b - h_a$ of $F(q)$ onto $E$, so
+  $\dim E = \dim F(q) - \dim Z^0(q)$. A general picture $q$ is admissible
+  and has $\dim F(q) = 3 + \operatorname{def}_2(G)$
+  (\cref{thm:pencil-jj-equality}, \cref{lem:pencil-lifting-planes-dim}).
+
+  \emph{The ends identified.} Let $G'$ be $G$ with $a$ and $b$ identified
+  to one body $a$, that is, the contraction of $G[\{a, b\}]$ to $a$
+  (\cref{def:rigid-contraction}). As $a$ and $b$ have no common neighbour,
+  $G'$ is simple (\cref{lem:pencil-contract-standing}(1)). As they are not
+  adjacent, no edge is deleted. So the degree of $a$ in $G'$ is the sum of
+  those of $a$ and $b$ in $G$, and the other bodies keep their degrees.
+  Hence $G'$ also has minimum degree at least two. We show that
+  \[
+    \dim Z^0(q) \;\le\; 3 + \operatorname{def}_2(G')
+  \]
+  for a general picture $q$ of $G$. The space $Z^0(q)$ consists of the
+  solutions of a homogeneous linear system. Its unknowns are the
+  functions $h_v$ for $v \neq b$, with $h_b = h_a$, and its equations are
+  $(h_u - h_v)(q_u) = 0$ and $(h_u - h_v)(q_v) = 0$ for the edges $uv$ of
+  $G$. The coefficients are polynomials in $q$. Let $q'$ be a regular
+  picture of $G'$, and let $\hat q$ be the picture of $G$ with
+  $\hat q_a = \hat q_b = q'_a$ and with $\hat q_v = q'_v$ at every other
+  body $v$. At $\hat q$ the system is that of the lifting planes of $G'$
+  over $q'$. So
+  $\dim Z^0(\hat q) = 3 + \operatorname{def}_2(G')$
+  (\cref{thm:pencil-jj-equality}, \cref{lem:pencil-lifting-planes-dim}),
+  and at a general picture the system has at least the rank that it has at
+  $\hat q$.
+
+  From now on $q$ is a general picture of $G$, and $\dim E \le 2$.
+
+  \emph{A connected part.} Let $P'$ be a partition of $V(G')$ of the
+  largest value $\operatorname{def}_2(G')$ (\cref{def:D-deficiency}), and
+  let $P$ be the partition of $V(G)$ in which $b$ is added to the part of
+  $a$. The two have equally many parts, and the same edges join different
+  parts. So $P$ has the same value (\cref{lem:deficiency-additive-core}(1)). Let
+  $Z_P$ be the space of the $h \in F(q)$ with $h_u = h_v$ whenever $u$ and
+  $v$ lie in one part of $P$. As in the proof of
+  \cref{lem:pencil-lifting-space-deficiency}, all families of affine
+  functions with this property form a space of dimension $3|P|$, and those
+  in $F(q)$ satisfy two linear conditions for each of the $d_G(P)$ edges
+  between two parts. So
+  \[
+    \dim Z_P \;\ge\; 3|P| - 2\, d_G(P) \;=\; 3 + \operatorname{def}_2(G').
+  \]
+  The bodies $a$ and $b$ lie in one part $X$. So $Z_P \subseteq Z^0(q)$,
+  and then $Z_P = Z^0(q)$, by the bound on $\dim Z^0(q)$. In particular
+  $h_u = h_v$ for all $h \in Z^0(q)$ and all $u, v \in X$.
+
+  Some path of $G[X]$ joins $a$ to $b$. Otherwise we split $X$ into the
+  set of the bodies that are joined to $a$ by a path of $G[X]$ and the
+  rest, which contains $b$. The new partition has one part more than $P$,
+  and the same edges join different parts. So its value is larger by three
+  (\cref{lem:partitionDef-merge}), and
+  $\operatorname{def}_2(G) \ge \operatorname{def}_2(G') + 3$. Then
+  $\dim E = \dim F(q) - \dim Z^0(q) \ge 3$, against $\dim E \le 2$.
+
+  \emph{The relative screws.} Let $z$ be any $d - 2$ heights, and let
+  $\bigwedge^2 \phi$ be the map of \cref{lem:pencil-flat-split} from
+  $\bigwedge^2 K^{d+1}$ to $\bigwedge^2 K^3$, which we regard as the space
+  of the affine functions on $K^2$. Let $S$ be a motion of $G$ at
+  $(q, z)$, and let $h_v = (\bigwedge^2 \phi)(S(v))$ at each body $v$. As
+  $q$ is admissible, $h$ is a family of lifting planes over $q$, by the
+  first statement of that lemma. So $\bigwedge^2 \phi$ takes
+  $S(b) - S(a)$ to $h_b - h_a$, and maps $\rho$ into $E$.
+
+  It is injective on $\rho$. Suppose that $h_b - h_a = 0$. Then
+  $h \in Z^0(q)$, so $h_u = h_v$ for all $u, v \in X$. Let $uv$ be an edge
+  of $G[X]$, and let $b_u$ and $b_v$ be the lifted points. Then
+  $S(u) - S(v) = t\,(b_u \vee b_v)$ for some $t \in K$, and
+  $\bigwedge^2 \phi$ takes this to $0 = h_u - h_v = t\,\ell$, where $\ell$
+  is the affine function of the join $(q_u, 1) \vee (q_v, 1)$. As
+  $q_u \neq q_v$, the join is nonzero, and so is $\ell$. So $t = 0$ and
+  $S(u) = S(v)$. As a path of $G[X]$ joins $a$ to $b$, we get
+  $S(a) = S(b)$. Hence $\dim \rho \le \dim E$.
+\end{proof}
+
+% Source: SHORT-CORE workbook, S31-S33.
+\begin{theorem}[A chain with three interior bodies, in dimensions three to six]
+  \label{thm:pencil-d-open-ear-three}
+  % Pins, in order: the theorem, for d - 2 heights; the theorem at d = 3, for one height.
+  \lean{Graph.HasLiftedRankGrade.of_openEar_three,
+        Graph.HasLiftedRank.of_openEar_three}
+  \leanok
+  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses, def:open-ear,
+        def:graph-operations}
+  Let $K$ be infinite and $3 \le d \le 6$. Let $G$ be a simple connected
+  graph of minimum degree at least two, with a chain
+  $a - x_1 - x_2 - x_3 - b$ on $V_1$ (\cref{def:open-ear}). Let $G''$ be
+  $G$ with $x_2$ suppressed, that is, the splitting-off
+  $G_{x_2}^{x_1 x_3}$ (\cref{def:graph-operations}). If $G[V_1]$ and $G''$
+  lift to full rank in dimension $d$ (\cref{def:pencil-d-lifted-rank}),
+  then $G$ lifts to full rank in dimension $d$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-chain-suppressed, lem:pencil-d-insertion,
+        def:pencil-lifting-planes-diff, lem:pencil-d-planes-meet,
+        lem:pencil-d-stars-three, lem:pencil-d-ear-data,
+        lem:pencil-d-glued-ends, lem:pencil-d-two-stars,
+        def:pencil-admissible-picture}
+  We apply \cref{lem:pencil-d-chain-suppressed}. Take the base data of a
+  general lifted picture $(q, z)$ of $G''$. Let $p_a$ and $p_b$ be the
+  lifted points of $a$ and $b$ there, let $\rho$ be the space of the
+  relative screws of $a$ and $b$ in $G[V_1]$, and let
+  $\kappa = \dim(\Pi_a \cap \Pi_b)$. The chain of $G''$ is
+  $a - x_1 - x_3 - b$. For a placement $(y_1, y_3)$ of it, $\Lambda''$ is
+  the span of $p_a \vee y_1$, $y_1 \vee y_3$ and $y_3 \vee p_b$. We show
+  that at a general placement $\rho + \Lambda''$ is all of
+  $\bigwedge^2 K^{d+1}$ if it contains
+  $\operatorname{star}(y_1) + \operatorname{star}(y_3)$. Then there is a
+  vector $x$ as in \cref{eq:pencil-chain-put-back}
+  (\cref{lem:pencil-d-insertion}(2)).
+
+  Let $E$ be the space of the differences of the lifting planes of
+  $G[V_1]$ over $q$ at $a$ and $b$
+  (\cref{def:pencil-lifting-planes-diff}). It has dimension at most three.
+  As $q$ is admissible for $G''$ and $z$ is general,
+  $\kappa = 3 - \min(d - 2, \dim E)$, by \cref{lem:pencil-d-planes-meet}
+  for $G''$ and its chain.
+
+  \emph{The case $d + \kappa \le 6$.} This holds if $d = 3$, as
+  $\kappa \le 3$. It also holds if $\dim E = 3$, as then $\kappa$ is $1$,
+  $0$ and $0$ for $d = 4$, $5$ and $6$. The subspaces $\Pi_a$ and $\Pi_b$
+  contain $p_a$ and $p_b$. So \cref{lem:pencil-d-stars-three} gives the
+  condition on $\rho + \Lambda''$ for all pairs
+  $(y_1, y_3) \in \Pi_a \times \Pi_b$ off the zero set of a nonzero
+  polynomial. When $y_1$ or $y_3$ is multiplied by a nonzero scalar,
+  neither $\Lambda''$ nor the stars change. So the condition holds for a
+  general placement (\cref{lem:pencil-d-ear-data}(2)).
+
+  \emph{The case $d \ge 4$ and $\dim E \le 2$.} We first show that
+  $\dim \rho \le 2$. Suppose that $a$ and $b$ are not adjacent and have no
+  common neighbour in $G[V_1]$. As $G[V_1]$ lifts to full rank, it has an
+  admissible picture. So $G[V_1]$, which is simple, has minimum degree at
+  least two (\cref{def:pencil-admissible-picture}), and
+  \cref{lem:pencil-d-glued-ends} applies to it. As $q$ is general, this
+  gives $\dim \rho \le \dim E \le 2$. Otherwise some body $w$ of $G[V_1]$
+  is $a$ or a neighbour of $a$, and is also $b$ or a neighbour of $b$. Let
+  $p_w$ be its lifted point. Every motion $S$ of $G[V_1]$ has
+  $S(b) - S(a) = (S(b) - S(w)) + (S(w) - S(a))$, where the first term is a
+  multiple of $p_w \vee p_b$ and the second one of $p_a \vee p_w$. So
+  $\rho$ lies in the span of these two joins.
+
+  Hence $\dim(\rho + \Lambda'') \le 2 + 3 = 5$. At a general placement the
+  pictures of $x_1$ and $x_3$ are two different points, and as $y_1$ and
+  $y_3$ have last coordinate $1$, they are then linearly independent. So
+  $\operatorname{star}(y_1) + \operatorname{star}(y_3)$ has dimension
+  $2d - 1 \ge 7$ (\cref{lem:pencil-d-two-stars}(1)), and
+  $\rho + \Lambda''$ does not contain it.
+\end{proof}
+
+The case analysis uses this step at $d = 3$ and at $d = 4$ only
+(\cref{thm:pencil-d-coverage}). From $d = 7$ on, the second case of the
+proof still applies. But if $\dim E = 3$, then $\kappa = 0$, and the bound
+$d + \kappa \le 6$ fails. We do not know whether $x_2$ can then be put back
+at a general placement, as \cref{lem:pencil-d-chain-suppressed} requires.
 
 \subsection{Chains with one or two interior bodies, in dimension three}
 % takes sec:main-component-orbit (group 5)

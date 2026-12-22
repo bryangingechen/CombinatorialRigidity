@@ -12,9 +12,9 @@ the PI: item 38, the overview's paragraph on why the proof uses lifted pictures;
 on dimension two; the induction chapters.
 
 **The induction is open** (item 7), as two chapters, the steps (`pencil-induction.tex`) and the case
-analysis (`pencil-cases.tex`), in eight groups (`notes/pencil-read/induction.md`). Groups 1 to 3,
-6 and the first half of 4 are landed. **Next, at the same time: the second half of group 4 (chains
-with three interior bodies), 5 (with one or two) and 7 (the case analysis); then 8.**
+analysis (`pencil-cases.tex`), in eight groups (`notes/pencil-read/induction.md`). Groups 1 to 4
+and 6 are landed. **Next, at the same time: groups 5 (chains with one or two interior bodies) and
+7 (the rest of the case analysis); then 8.**
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -249,15 +249,10 @@ One commit each unless the item says otherwise. Sections are named by their labe
   that the table moves to the overview. The mark on `lem:pencil-d-lift-realization` is item 9's.
 - [ ] **7. The induction on lifted pictures** (section 6), in two chapters, the steps
   (`pencil-induction.tex`) and the case analysis (`pencil-cases.tex`), as it runs long; opened 2026-12-21,
-  eight groups (`notes/pencil-read/induction.md`), groups 1 to 3, 6 and half of 4 landed. With it: the
+  eight groups (`notes/pencil-read/induction.md`), groups 1 to 4 and 6 landed. With it: the
   four derived chain-step nodes merged (list (b)); the radical bound as its own lemma (list (c));
   the two new nodes of decision 6; the sentences of list (d) that live in these sections; why
   `d + κ ≤ 6`, in three sentences, at the stars-three node (decision 8, item 7).
-  *From item 15, seen and not changed*: the note of `lem:pencil-d-two-stars` gives only the
-  inclusion of the kernel in the sum of the stars (the Lean proves the other from
-  `ȳ ∧ ū = 0`); the third condition in the proof of `thm:pencil-d-open-ear-four` asks that
-  `y_1`, `y_3` be independent, which the Lean's condition does not, and no later step of that
-  proof uses it.
 - [x] **8. The near-empty Lean files folded** (`e06f2946`): three declarations moved unchanged
   into `Grade/Chain.lean`, `MainComponent/Ear.lean` and `Grade/Arms.lean`, their files deleted.
 - [ ] **9. Nondegenerate realizations** (`pencil-nondegenerate.tex`; section 7 and section 8's
@@ -361,8 +356,8 @@ scheduled:
 Item 39 is landed (2026-12-21).
 Item 11 is done for it (2026-12-21; `lifting-reads.md`).
 **Item 7 is open**: `pencil-induction.tex` (the steps) and `pencil-cases.tex` (the case analysis) have
-their openings, the first its subsections 1 to 6, the second its first three (groups 1 to 4 and 6,
-2026-12-21 and 22). **Next are group 4's second commit, 5 and 7**, written at the same time, then 8
+their openings, the first its subsections 1 to 7, the second its first three (groups 1 to 4 and 6,
+2026-12-21 and 22). **Next are groups 5 and 7**, written at the same time, then 8
 (`notes/pencil-read/induction.md` §6, §9, and the accounts at its end). There is no stop at item 6. Open
 with the PI, to read: item 39's text, with its five calls; item 38's text, with its four calls; item
 37's two sentences, with its calls; item 20's 105 places (`notes/pencil-read/item20-objects.md`).

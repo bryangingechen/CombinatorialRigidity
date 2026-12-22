@@ -117,14 +117,10 @@ scheme that the steps share. \Cref{sec:pencil-d-cut} proves the steps at
 a cut vertex and along a path of bridges, \cref{sec:pencil-d-contract}
 the two contractions, \cref{sec:pencil-d-long} the steps at a cycle and
 at an open ear with at least five interior bodies, and
-\cref{sec:pencil-d-short} the one at an open ear with four. Two
-subsections below prove the other steps:
-\begin{itemize}
-  \item an open ear with three interior bodies
-    (\cref{thm:pencil-lifted-open-ear-three});
-  \item an open ear with one or two interior bodies whose ends are not
-    adjacent (\cref{sec:main-component-orbit}).
-\end{itemize}
+\cref{sec:pencil-d-short} the one at an open ear with four. The step at an
+open ear with three is \cref{thm:pencil-d-open-ear-three}, and
+\cref{sec:main-component-orbit} below proves those at an open ear with one
+or two interior bodies whose ends are not adjacent.
 The estimates on partitions that the structural coverage uses are proved
 in the chapter on the deficiency (\cref{sec:main-component-sparse},
 \cref{sec:molecular-deficiency-chains}). One of them, on the planar
@@ -342,15 +338,12 @@ for an open ear with at least five interior bodies are those of
   there. The screw space has dimension six.
 \end{proof}
 
-\subsection{Four independent points, and open ears with three interior bodies}
+\subsection{Four independent points in dimension three, and an example}
 
-The step at an open ear with three interior bodies is the case $d = 3$ of
-\cref{thm:pencil-d-open-ear-three}, and with four it is
-\cref{thm:pencil-d-open-ear-four}. The first lemma is about the screw space
-$\bigwedge^2 K^4$ at $d = 3$, and the step with two interior bodies uses it
-(\cref{sec:main-component-orbit}).
-
-The next lemma is the case $d = 3$ of KT
+The lemma of this subsection is about the screw space $\bigwedge^2 K^4$ at
+$d = 3$, and the step with two interior bodies uses it
+(\cref{sec:main-component-orbit}). After it comes an example, the
+$\theta$-graphs. The lemma is the case $d = 3$ of KT
 Lemma~2.1~\cite[pp.~651--652]{katohTanigawa2011}
 (\cref{lem:extensor-independence}), for any four linearly independent
 vectors of $K^4$.
@@ -373,26 +366,6 @@ vectors of $K^4$.
   $p_i \vee p_j = p_i \wedge p_j$ (\cref{def:extensor}).
 \end{proof}
 
-\begin{theorem}[An open ear with three interior bodies]
-  \label{thm:pencil-lifted-open-ear-three}
-  \lean{Graph.HasLiftedRank.of_openEar_three}
-  \leanok
-  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses,
-        def:graph-operations}
-  Let $K$ be infinite and let $G$ satisfy the standing hypotheses, with
-  an open ear $a - x_1 - x_2 - x_3 - b$ on $V_1$ whose ends $a$ and $b$
-  may be adjacent. Let $G''$ be $G$ with $x_2$ suppressed: the
-  splitting-off $G_{x_2}^{x_1 x_3}$ (\cref{def:graph-operations}) whose
-  new edge $x_1 x_3$ carries the label of the deleted edge $x_1 x_2$. If
-  the general configurations of $G[V_1]$ and of $G''$ attain, then the
-  general configuration of $G$ attains.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{thm:pencil-d-open-ear-three}
-  This is \cref{thm:pencil-d-open-ear-three} at $d = 3$, with one height.
-\end{proof}
-
 \begin{remark}[$\theta$-graphs]
   \label{rem:pencil-lifted-theta}
   A $\theta$-graph has two branch bodies joined by three internally
@@ -405,7 +378,7 @@ vectors of $K^4$.
   an open ear on $V(C)$ with $k = p_3 - 1$ interior bodies, whose ends
   are adjacent when $p_1 = 1$. For $k \ge 5$,
   \cref{thm:pencil-d-open-ear-long} applies, at $d = 3$. For $k = 3, 4$,
-  \cref{thm:pencil-lifted-open-ear-three} and
+  \cref{thm:pencil-d-open-ear-three} and
   \cref{thm:pencil-d-open-ear-four} apply, since suppressing $x_2$
   leaves the $\theta$-graph with paths of $p_1$, $p_2$ and $p_3 - 1$
   edges. For $k = 2$ the only ear step is
@@ -901,7 +874,7 @@ $W$ is the set contracted.
       (\cref{cor:pencil-d-contract-rigid})
     & \raggedright $G/G[W]$ \tabularnewline
   \raggedright a usable chain with $k = 3$
-    & \raggedright an open ear (\cref{thm:pencil-lifted-open-ear-three})
+    & \raggedright an open ear (\cref{thm:pencil-d-open-ear-three})
     & \raggedright $G[V_1]$, and $G$ with $x_2$ suppressed \tabularnewline
   \raggedright a usable chain with $k = 4$
     & \raggedright an open ear (\cref{thm:pencil-d-open-ear-four})
@@ -1007,7 +980,7 @@ from the count of the bodies of degree two.
   \leanok
   \uses{cor:pencil-d-jj-flat, thm:pencil-d-cut, thm:pencil-d-bridge,
         thm:pencil-d-cycle, thm:pencil-d-open-ear-long,
-        thm:pencil-d-open-ear-four, thm:pencil-lifted-open-ear-three,
+        thm:pencil-d-open-ear-four, thm:pencil-d-open-ear-three,
         thm:pencil-lifted-open-ear-two-orbit, thm:pencil-lifted-open-ear-one,
         cor:pencil-d-contract-rigid, thm:pencil-d-contract-additive}
   (1) Each clause of \cref{def:pencil-step-applies}, and each alternative
@@ -1018,7 +991,7 @@ from the count of the bodies of degree two.
   \cref{thm:pencil-d-bridge}), the cycle (\cref{thm:pencil-d-cycle}),
   the open ears (\cref{thm:pencil-d-open-ear-long},
   \cref{thm:pencil-d-open-ear-four},
-  \cref{thm:pencil-lifted-open-ear-three},
+  \cref{thm:pencil-d-open-ear-three},
   \cref{thm:pencil-lifted-open-ear-two-orbit},
   \cref{thm:pencil-lifted-open-ear-one}) and the two contractions
   (\cref{cor:pencil-d-contract-rigid},

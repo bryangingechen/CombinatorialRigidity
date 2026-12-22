@@ -10,7 +10,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Stars
 /-!
 # A span containing two stars, at three interior bodies, in every dimension
 
-The node `lem:pencil-d-stars-three` of `blueprint/src/chapter/pencil-d.tex`, in dimension
+The node `lem:pencil-d-stars-three` of `blueprint/src/chapter/pencil-induction.tex`, in dimension
 `d = k + 1`, on `V = Fin (k + 2) → K`: `exists_mvPolynomial_starsThree`.
 
 Its proof is that of `lem:pencil-d-stars-four` (`exists_mvPolynomial_starsFour`, `Grade/Stars.lean`)

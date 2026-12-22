@@ -13,18 +13,17 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Flat
 /-!
 # Two closed neighbourhoods of an ear meet in a subspace of general dimension
 
-The node `lem:pencil-d-planes-meet` of `blueprint/src/chapter/pencil-d.tex`:
+The node `lem:pencil-d-planes-meet` of `blueprint/src/chapter/pencil-induction.tex`:
 `Graph.exists_mvPolynomial_planesMeet`, with the space of differences of lifting planes
-`Graph.liftingPlanesDiff` (the `r` of the chapter).
+`Graph.liftingPlanesDiff` (`def:pencil-lifting-planes-diff`, the `E` of the chapter).
 
-The proof is the chapter's. The planes `la`, `lb` of a height are read off the three points of an
-admissible closed neighbourhood by a fixed inverse matrix (`exists_inv_of_isAdmissiblePicture`), so
-the rows `lb i - la i` of the chapter's `L(z)` are linear in `z`. The intersection of the two
-planes has dimension `3 - rank` of those rows (`finrank_inf_range_gradeSigma`); the rows lie in the
-differences of the lifting planes of `G[V₁]`, and each such difference is reached by extending
-along the ear (`exists_mem_liftingPlanes_extend_ear`). Rank openness
-(`exists_mvPolynomial_le_finrank_span_of_repr`) gives `R`. See `notes/Cleanup42.md` R-15 for the
-departures from the chapter's text.
+The proof is the chapter's, but for the extension along the ear. The planes `la`, `lb` of a height
+are read off the three points of an admissible closed neighbourhood by a fixed inverse matrix
+(`exists_inv_of_isAdmissiblePicture`), so the rows `lb i - la i` are linear in `z`. The intersection
+of the two planes has dimension `3 - rank` of those rows (`finrank_inf_range_gradeSigma`); the rows
+lie in the differences of the lifting planes of `G[V₁]`, and each such difference is reached by
+extending along the ear (`exists_mem_liftingPlanes_extend_ear`), where the chapter extends by a
+height. Rank openness (`exists_mvPolynomial_le_finrank_span_of_repr`) gives `R`.
 -/
 
 @[expose] public section
@@ -35,8 +34,7 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {α β : Type*} {m : ℕ}
 
-/-- The differences `h_b − h_a` over the lifting planes (the `r`-space of `lem:pencil-d-glued-ends`
-and `lem:pencil-d-planes-meet`). -/
+/-- The differences `h_b − h_a` over the lifting planes (`def:pencil-lifting-planes-diff`). -/
 def _root_.Graph.liftingPlanesDiff (G : Graph α β) (q : α × Fin 2 → K) (a b : α) :
     Submodule K (Fin 3 → K) :=
   (G.liftingPlanes q).map ((LinearMap.proj b : (α → Fin 3 → K) →ₗ[K] Fin 3 → K) - LinearMap.proj a)
@@ -153,12 +151,12 @@ theorem eq_zero_of_dotProduct_closedNbhd {G : Graph α β} {q : α × Fin 2 → 
   rw [this]
   exact Matrix.mulVec_zero N
 
-/-- **The ear extension** (a step of `lem:pencil-d-planes-meet`, its `E = E(G[V₁])`): a family of
-lifting planes of `G[V₁]` extends along the open ear `a − y 0 − y 1 − b` to one of `G` with the
-same values at `a` and `b`. The two new planes are `h_a + c₁ ℓ₁` and `h_a + c₁ ℓ₁ + c₂ ℓ₂`, where
-`ℓ₁, ℓ₂, ℓ₃` are the cross products of the picture points of consecutive path vertices; they are
-independent, since the closed neighbourhoods of `y 0` and `y 1` hold three independent picture
-points. -/
+/-- **The ear extension** (a step of `lem:pencil-d-planes-meet`, *The differences for G*): a
+family of lifting planes of `G[V₁]` extends along the open ear `a − y 0 − y 1 − b` to one of `G`
+with the same values at `a` and `b`. The two new planes are `h_a + c₁ ℓ₁` and
+`h_a + c₁ ℓ₁ + c₂ ℓ₂`, where `ℓ₁, ℓ₂, ℓ₃` are the cross products of the picture points of
+consecutive path vertices; they are independent, since the closed neighbourhoods of `y 0` and `y 1`
+hold three independent picture points. -/
 theorem exists_mem_liftingPlanes_extend_ear {G : Graph α β} {V₁ : Set α} {y : Fin 2 → α}
     {a b : α} {e : Fin 3 → β}
     (hinj : Function.Injective y) (hyV₁ : ∀ i, y i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)

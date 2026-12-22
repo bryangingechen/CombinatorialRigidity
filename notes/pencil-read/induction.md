@@ -1153,3 +1153,111 @@ the printed pages looked at.
 
 Whether a Lean change above compiles, or shortens the Lean. The text at three interior bodies in the old chapters
 was read only where this commit changed it.
+
+## Group 4, second commit: "Chains with three interior bodies" (2026-12-22)
+
+The subsection is written: the step at a chain with three interior bodies, in dimensions three to six, on the
+step from `G''` that the first commit cut out. With it group 4 is done.
+
+**The order.** `lem:pencil-d-stars-three`; why its bound cannot be dropped; **new**
+`def:pencil-lifting-planes-diff`; `lem:pencil-d-planes-meet`, note; `lem:pencil-d-glued-ends`;
+`thm:pencil-d-open-ear-three`; what is not known from dimension seven on.
+
+**Where the rows went.** `lem:pencil-d-stars-three`, `lem:pencil-d-glued-ends`, `lem:pencil-d-planes-meet` and
+`thm:pencil-d-open-ear-three` moved, with their labels. `thm:pencil-lifted-open-ear-three` is absorbed, and
+its label goes: eight citations re-aimed in `main-component.tex`, `pencil-d.tex` and `pencil-theorem.tex`, and
+two in `Grade/ShortThree.lean`. The subsection of `pencil-d.tex` is gone. In `main-component.tex` the one that
+held the theorem keeps `lem:pencil-tetrahedron` and `rem:pencil-lifted-theta`, under a new heading and
+opening.
+
+### Written anew
+
+- *The stars lemma* in full, where the old proof followed that at four or more interior bodies. The part at
+  `y_3` is the part at `y_1` for the chain read from `b` to `a`.
+- *Glued ends*, along the Lean's proof, which is the simpler one. (1) It uses `def_2(G')` throughout, for `G'`
+  with the ends identified, and not the merged deficiency. (2) If `a` and `b` are not joined in the part `X`,
+  it splits `X` in two, not into all its components, and reads `dim E >= 3` off `dim F(q) = 3 + def_2(G)`. (3)
+  That `h` lies in `F(q)` is the first statement of `lem:pencil-flat-split`, which needs `q` admissible. The
+  old proof took only `q_u != q_v` on the edges from its polynomial, which was enough for its own derivation.
+  Now `q` is general, so regular.
+- *Meeting planes*: that `G` and `G[V_1]` have the same space `E`. The old proof extended a family of lifting
+  planes along three lines. Now a height does it: `h_v(q_v)` on `V_1`, `h_a(q_{x_1})` and `h_b(q_{x_2})` on
+  the chain, which lies in `L_G(q)` by `lem:pencil-ear-fibre` (1).
+- *The theorem* from `lem:pencil-d-chain-suppressed`, in two cases: `d + kappa <= 6`, and `d >= 4` with
+  `dim E <= 2`.
+
+Every proof was derived again by hand, with its counts, and the example after the stars lemma. No old proof
+was wrong.
+
+### Departures from the plan
+
+1. `lem:pencil-d-planes-meet` stands before `lem:pencil-d-glued-ends`. The stars lemma asks for `kappa`, and
+   meeting planes gives it; what is left is `dim E <= 2`, for which glued ends is.
+2. The note of glued ends goes, as the text now has the argument of the Lean.
+3. The note of meeting planes no longer has the inverse matrix (the text says that the functions are linear in
+   the heights, and the matrix computes them). It has the new departure, the extension along three lines, and
+   gives no reason for it, as there is none: finding 1.
+4. The sentence on what is not known does not say that "the step" is open from `d = 7` on. As an implication
+   the step holds in every dimension, since `thm:pencil-d-coverage` proves its conclusion. What is not known
+   is whether `x_2` can be put back when `dim E = 3`. The second case, `dim E <= 2`, holds for every `d >= 4`,
+   and the text says so.
+5. The three sentences of the draft are not in one place, but in the proof of the stars lemma, after it, and
+   at the end of the subsection.
+
+### Calls
+
+- `lem:pencil-d-planes-meet` has no "Let `K` be infinite", as its pin has none: "general heights of
+  `L(q)^{d-2}`" is defined for every `K`. Its chain is `a - x_1 - x_2 - b`, of any `G`, and the theorem
+  applies it to `G''`.
+- The sentences of `pencil-d.tex` that announced further steps are reworded, as none is left there.
+
+### The counts
+
+725 nodes as before: one absorbed, one new. 1,161 pins as before, with the same names:
+`Graph.liftingPlanesDiff` moved to the new definition, and `Graph.HasLiftedRank.of_openEar_three` to the
+theorem. 27 nodes with four or more pins, and the same 5 missing edges. The last three totals are 94, 142, 203
+for 96, 142, 203: two fewer edges without a direct Lean basis. 45 overfull boxes, none in the new text. The
+subsection has 415 lines, for 468 and 20 in the old chapters. Four `.lean` files changed, in docstrings only.
+
+### Findings on the Lean (nothing changed; for the PI)
+
+1. `exists_mem_liftingPlanes_extend_ear` (`Grade/PlanesMeet.lean`, about 140 lines, with `isLink_ear_two`, 15)
+   can go. The height above, with `Graph.mem_liftingSpace_of_ear`, is by estimate 40 lines, and the note goes
+   with it. The lemma needs the height and not the family: it now turns the family back into one
+   (`Graph.liftingPlanesEval`).
+2. *The star lemmas on the affine space of placements* (the first commit's finding). From reading the Lean I
+   think that it shortens both. At three: `u = p_a - y_1` has last coordinate zero, and `phi_0(p_a v u) =
+   -phi_0(p_a v y_1) = 0`, as `p_a v y_1` lies in the span. So `u` lies in the radical, and so does `p_a`, as
+   `y_1` does. Then every `u` in `Pi_a` of last coordinate zero does, and with `y_1` all of `Pi_a`. This needs
+   that `p_a` and `p_b` have last coordinate one, which lifted points have.
+   - Goes: `exists_mvPolynomial_earDataGrade_of_smul` with `eval_map_eval_sumAlgEquiv` (`Grade/EarData.lean`,
+     120 lines), `starsCond_of_smul`, `span_range_smul_eq`, `starGrade_smul` and `pathVertex_smul_comp` (75),
+     which have no other callers, and one of the three pins of `lem:pencil-d-ear-data`. About 195 lines.
+   - Comes: the kernel curve on an affine subspace (`exists_mvPolynomial_kernel_curve` has a linear `L`; its
+     proof uses only that `y_0 + tw` stays in it), a nonzero point there for a product of two polynomials,
+     witnesses of last coordinate one, and the substitution of `earPointPolyGrade` in the polynomial, once for
+     both steps (`exists_earConfigGrade_eq` gives the nonzero point). By estimate 70 to 90 lines.
+   - So about 100 lines of Lean fewer. In the text `lem:pencil-d-ear-data` (2) goes with its proof (35 lines)
+     and two sentences on scaling, for some ten lines more in the star lemmas.
+3. `Graph.HasLiftedRank.of_openEar_three`, at `d = 3`, is one application of the statement for `m` heights,
+   with one caller, `MainComponent/Coverage.lean`: as at four or more, and as group 3 found for its two.
+
+### For the later groups
+
+- **Group 5**: `lem:pencil-tetrahedron` is under "Four independent points in dimension three, and an example"
+  of `main-component.tex`, with no label, and the opening of that chapter names its
+  `sec:main-component-orbit`.
+- **Group 7**: the last paragraph of the subsection says that the case analysis uses the step at `d = 3` and
+  `d = 4` only, and cites `thm:pencil-d-coverage`. The end of that theorem's old proof still has "proved for
+  `4 <= d <= 6`".
+- **Item 10**: the overview still has "whose argument on `rho` is different" for `d = 3`. Its `r` is `dim E`.
+
+### The coordinator's read (2026-12-22)
+
+The subsection was read whole at the landing, its four statements against their pins, and every proof and the
+example derived again: nothing to change. The two points that item 15 left are met by the first commit's text.
+
+### Not checked
+
+Whether a Lean change above compiles; the sizes are estimates from reading. The other statements that cite the
+re-aimed label were read at the citation only.
