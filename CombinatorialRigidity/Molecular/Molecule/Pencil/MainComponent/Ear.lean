@@ -12,16 +12,16 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Flat
 # Ears: rank, deficiency, heights and hinge spans
 
 The lemmas on an ear that the steps of the induction on the general configuration at a cycle and at
-an ear use (`sec:main-component-chain`): the rank and the relative screws of a path and the rank
-along an open ear (`lem:block-rank-path`, `lem:relative-screws-path`, `lem:block-rank-ear`, of
-`sec:molecular-rigidity-matrix-blocks`), the deficiency along an ear (`lem:deficiency-ear`,
-`lem:deficiency-ear-merge`, of `sec:molecular-deficiency-rigid`), the heights of an ear
-(`lem:pencil-ear-fibre`), four closed polygons with independent joins
+an ear use (`blueprint/src/chapter/pencil-induction.tex`): the rank and the relative screws of a
+path and the rank along an open ear (`lem:block-rank-path`, `lem:relative-screws-path`,
+`lem:block-rank-ear`, of `sec:molecular-rigidity-matrix-blocks`), the deficiency along an ear
+(`lem:deficiency-ear`, `lem:deficiency-ear-merge`, of `sec:molecular-deficiency-rigid`), the heights
+of an ear (`lem:pencil-ear-fibre`), four closed polygons with independent joins
 (`lem:pencil-chain-span-certificates`) and the span of the hinges that independent joins give
 (`lem:pencil-ear-hinge-span`). The steps at one or two interior bodies are in
-`MainComponent/Orbit.lean`; the cycle and the open ears with at least five, four and three
-interior bodies are derived from their every-dimension forms (`Grade/Chain.lean`,
-`Grade/Short.lean`, `Grade/ShortThree.lean`).
+`MainComponent/Orbit.lean`; the cycle and the open ears with at least five, four and three interior
+bodies are derived from their every-dimension forms (`Grade/Chain.lean`, `Grade/Short.lean`,
+`Grade/ShortThree.lean`).
 
 An ear on `V₁` is a path `a − x 0 − ⋯ − x (k − 1) − b` with ends `a, b ∈ V₁` and interior bodies
 outside `V₁`, every other edge lying inside `V₁`; it is closed when `a = b`, and open when `a ≠ b`,
@@ -985,8 +985,8 @@ theorem linearIndependent_flat_hexagon :
   exacts [hg0, hg1, hg2, hg3, hg4, hg5]
 
 /-- **The six points `Y₀, …, Y₅` of `lem:pencil-chain-span-certificates`**, with heights
-`0, 0, 1, 1, 0, 0`, at which the configurations of `thm:pencil-lifted-cycle` and
-`thm:pencil-lifted-open-ear` put their bodies. -/
+`0, 0, 1, 1, 0, 0`. The steps at a cycle and at a long open ear do not use them: their polygons are
+those of `lem:pencil-d-polygons`. -/
 def certPt : Fin 6 → Fin 4 → K :=
   ![![1, 0, 0, 1], ![0, -1, 0, 1], ![0, 0, 1, 1], ![-1, 0, 1, 1], ![0, 0, 0, 1], ![-1, -1, 0, 1]]
 

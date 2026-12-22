@@ -579,15 +579,442 @@ step, and it remains to find the heights
 (\cref{thm:pencil-lifted-open-ear-one}).
 
 \subsection{A cycle, and long chains}
-% takes sec:pencil-d-long, absorbs sec:main-component-chain (group 3)
+\label{sec:pencil-d-long}
 A cycle on $m$ bodies has the deficiency rank at a lifted picture when
-the joins along it span a space of dimension $\min(m, D)$, and a chain
-with at least $D - 1$ interior bodies has at least $D$ joins, which can
-span the whole of $\bigwedge^2 K^{d+1}$. Closed polygons whose joins are
-linearly independent, constructed one vertex at a time
-(\cref{lem:pencil-d-polygons}), give the step at a cycle
-(\cref{thm:pencil-d-cycle}) and the step at a long chain
-(\cref{thm:pencil-d-open-ear-long}).
+the joins along it span a space of dimension $\min(m, D)$. A chain with
+at least $D - 1$ interior bodies has at least $D$ joins, and the chain
+bound holds when they span $\bigwedge^2 K^{d+1}$. In both steps
+(\cref{thm:pencil-d-cycle}, \cref{thm:pencil-d-open-ear-long}) we place
+the bodies on a closed polygon with linearly independent joins, and then
+move to a regular picture.
+
+A \emph{closed $m$-gon} in $K^{d+1}$, for $m \ge 3$, is a sequence
+$Y = (Y_0, \dots, Y_{m-1})$ of vectors of $K^{d+1}$, its
+\emph{vertices}, with indices read modulo $m$. Its \emph{joins} are
+$J_i = Y_i \vee Y_{i+1}$ for $0 \le i \le m - 1$ (\cref{def:join}), and
+$\Lambda(Y)$ is their span. The polygon has \emph{independent joins} if
+$J_0, \dots, J_{m-1}$ are linearly independent, and then
+$m = \dim \Lambda(Y) \le D$. A vector with last coordinate one is the
+lifted point of a body, for one point of the picture and one value of
+each height (\cref{def:pencil-d-configuration}). The polygons that we
+construct have such vertices.
+
+\emph{The construction.} We start from a triangle, which has independent
+joins if its vertices are linearly independent, and insert one vertex at
+a time. Let $Y$ be a closed $m$-gon with independent joins, where
+$m < D$. Then $\Lambda(Y)$ is not all of $\bigwedge^2 K^{d+1}$, and by
+the next lemma there is a line through a vertex $Y_i$ whose Pl\"ucker
+vector is not in $\Lambda(Y)$. Insert a vertex $y$ of this line between
+$Y_i$ and $Y_{i+1}$. The join $J_i$ is then replaced by two joins. One is
+$Y_i \vee y$, a multiple of the Pl\"ucker vector of the line, and the
+other is $y \vee Y_{i+1}$, which is $J_i$ at $y = Y_i$. We show that the
+$m + 1$ joins are linearly independent for all but a few points $y$ of
+the line.
+
+% Source: CERT workbook (notes/attacks/cert/workbook.md), S4.
+\begin{lemma}[A line through a vertex, outside the span of the joins]
+  \label{lem:pencil-d-polygon-star}
+  \lean{CombinatorialRigidity.Molecular.exists_normalsJoin_notMem_span_polygon}
+  \leanok
+  \uses{def:join, def:screw-space}
+  Let $d \ge 3$ and $D = \binom{d+1}{2}$, and let $Y$ be a closed $m$-gon
+  in $K^{d+1}$ with independent joins, where $m < D$. Then there are a
+  vertex $Y_i$ and a vector $u \in K^{d+1}$ with
+  $Y_i \vee u \notin \Lambda(Y)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:extensor}
+  Suppose first that the vertices span $K^{d+1}$, and suppose, for a
+  contradiction, that $Y_i \vee u \in \Lambda(Y)$ for every vertex $Y_i$
+  and every $u \in K^{d+1}$. The join $a \vee u$ is linear in $a$ (the
+  remark after \cref{def:extensor}), so $a \vee u \in \Lambda(Y)$ for all
+  $a, u \in K^{d+1}$. These joins span $\bigwedge^2 K^{d+1}$, whose
+  dimension is $D$. But $\dim \Lambda(Y) = m < D$, a contradiction.
+
+  Suppose now that the span $U$ of the vertices is a proper subspace of
+  $K^{d+1}$. Let $u \notin U$, and let $\mu_2$ be a linear functional on
+  $K^{d+1}$ that vanishes on $U$, with $\mu_2(u) \neq 0$. The join
+  $J_0 = Y_0 \vee Y_1$ is nonzero, as a member of an independent family.
+  So $Y_0 \neq 0$, and there is a linear functional $\mu_1$ with
+  $\mu_1(Y_0) \neq 0$. The $2 \times 2$ minor
+  $\mu_1(a)\, \mu_2(b) - \mu_2(a)\, \mu_1(b)$ is bilinear and
+  alternating in $a$ and $b$, so there is a linear functional $\mu$
+  on $\bigwedge^2 K^{d+1}$ with
+  \[
+    \mu(a \vee b) \;=\; \mu_1(a)\, \mu_2(b) - \mu_2(a)\, \mu_1(b)
+    \qquad \text{for all } a, b \in K^{d+1}.
+  \]
+  As $\mu_2$ vanishes at every vertex, $\mu$ vanishes at every join
+  of $Y$, and so on $\Lambda(Y)$. But
+  $\mu(Y_0 \vee u) = \mu_1(Y_0)\, \mu_2(u) \neq 0$, so
+  $Y_0 \vee u \notin \Lambda(Y)$.
+\end{proof}
+
+% Source: CERT workbook, S5.
+\begin{lemma}[Inserting a vertex into a closed polygon]
+  \label{lem:pencil-d-polygon-insert}
+  \lean{CombinatorialRigidity.Molecular.exists_insertNth_linearIndependent_join}
+  \leanok
+  \uses{def:join}
+  Let $K$ have at least four elements, and let $d \ge 3$. Let $Y$ be a
+  closed $m$-gon in $K^{d+1}$ with independent joins, whose vertices have
+  last coordinate one, and let $Y_i \vee u \notin \Lambda(Y)$ for a vertex
+  $Y_i$ and a vector $u \in K^{d+1}$. Then there is a vector
+  $y \in K^{d+1}$ with last coordinate one such that the closed
+  $(m + 1)$-gon $(Y_0, \dots, Y_i, y, Y_{i+1}, \dots, Y_{m-1})$ has
+  independent joins.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $\omega$ be the last coordinate of $u$. For $t \in K$ with
+  $1 + t\omega \neq 0$ let $y(t) = (Y_i + t u)/(1 + t\omega)$, which has
+  last coordinate one. When $y(t)$ is inserted after $Y_i$, the joins of
+  the new polygon are the $J_j$ with $j \neq i$ and
+  \[
+    Y_i \vee y(t) \;=\; \frac{t}{1 + t\omega}\; Y_i \vee u, \qquad
+    y(t) \vee Y_{i+1} \;=\; \frac{1}{1 + t\omega}\,
+    \bigl(J_i + t\, u \vee Y_{i+1}\bigr).
+  \]
+  So for $t \neq 0$ they are nonzero multiples of the vectors
+  \[
+    J_j \ \ (j \neq i), \qquad Y_i \vee u, \qquad
+    J_i + t\, u \vee Y_{i+1}.
+  \]
+  The first $m$ of these do not depend on $t$. They are linearly
+  independent, as $J_0, \dots, J_{m-1}$ are and
+  $Y_i \vee u \notin \Lambda(Y)$. Let $A$ be their span. Then
+  $J_i \notin A$, as $A$ and $J_i$ together span
+  $\Lambda(Y) + K\,(Y_i \vee u)$, whose dimension is $m + 1$.
+
+  For at most one $t$ the last vector $J_i + t\, u \vee Y_{i+1}$ lies in
+  $A$. Indeed, if it does for two values of $t$, then the difference of
+  the two vectors shows that $u \vee Y_{i+1} \in A$, and so $J_i \in A$.
+  As $K$ has at least four elements, it has a $t \neq 0$ that is neither
+  this value nor a solution of $1 + t\omega = 0$. For this $t$ the
+  $m + 1$ vectors are linearly independent, and $y = y(t)$ is as claimed.
+\end{proof}
+
+At a long chain we shall place all the bodies of $V_1$ at one vertex of a
+polygon, and $x_1$ and $x_k$ at the two vertices next to it. The heights
+of this placement lie in the lifting space over every admissible picture
+if they are zero at all these bodies. We therefore change the coordinates
+so that three consecutive vertices have all heights zero. Let
+$e_1, \dots, e_{d+1}$ be the standard basis of $K^{d+1}$, and let
+\[
+  p_0 = e_{d+1}, \qquad p_1 = e_1 + e_{d+1}, \qquad p_2 = e_2 + e_{d+1}.
+\]
+These are lifted points with all heights zero, over the points $(0, 0)$,
+$(1, 0)$ and $(0, 1)$ of the picture.
+
+% Source: CERT workbook, S1 (part 1) and S2 (a) (part 2).
+\begin{lemma}[Three consecutive vertices of a closed polygon]
+  \label{lem:pencil-d-polygon-normal}
+  % Pins, in order: parts (1) and (2).
+  \lean{CombinatorialRigidity.Molecular.linearIndependent_polygon_vertices,
+        CombinatorialRigidity.Molecular.exists_linearEquiv_polygon_normal}
+  \leanok
+  \uses{def:join}
+  Let $d \ge 3$, and let $Y$ be a closed $m$-gon in $K^{d+1}$ with
+  independent joins.
+  \begin{enumerate}
+    \item For every $i$, the vertices $Y_{i-1}$, $Y_i$ and $Y_{i+1}$ are
+      linearly independent.
+    \item Suppose that every vertex has last coordinate one. Then for
+      every $i$ there is an invertible linear map $g$ of $K^{d+1}$ that
+      preserves the last coordinate, with $g(Y_{i-1}) = p_1$,
+      $g(Y_i) = p_0$ and $g(Y_{i+1}) = p_2$. The closed $m$-gon
+      $(g(Y_0), \dots, g(Y_{m-1}))$ has independent joins, and its
+      vertices have last coordinate one.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:extensor, lem:pencil-d-embedding-join}
+  (1) The join $J_{i-1} = Y_{i-1} \vee Y_i$ is nonzero, as a member of an
+  independent family, so $Y_{i-1}$ and $Y_i$ are linearly independent (the
+  remark after \cref{def:extensor}). If
+  $Y_{i+1} = \alpha Y_{i-1} + \beta Y_i$, then
+  $J_i = \alpha\, Y_i \vee Y_{i-1} = -\alpha J_{i-1}$. But $J_{i-1}$ and
+  $J_i$ are two different members of the independent family, as
+  $m \ge 3$. So $Y_{i+1}$ is not in the span of $Y_{i-1}$ and $Y_i$.
+
+  (2) Let $H$ be the hyperplane of the vectors with last coordinate zero.
+  The differences $Y_{i-1} - Y_i$ and $Y_{i+1} - Y_i$ lie in $H$, and by
+  (1) they are linearly independent. So there is an invertible linear map
+  $M$ of $H$ that sends them to $e_1$ and $e_2$. Neither $Y_i$ nor $p_0$
+  lies in $H$. Let $g$ be the linear map of $K^{d+1}$ that agrees with $M$
+  on $H$ and sends $Y_i$ to $p_0$. It is invertible, and it preserves the
+  last coordinate, as $M$ maps $H$ to $H$ and the last coordinates of
+  $Y_i$ and $p_0$ are both one. It sends $Y_{i-1}$ to $p_0 + e_1 = p_1$
+  and $Y_{i+1}$ to $p_0 + e_2 = p_2$.
+
+  The map $\bigwedge^2 g$ sends $J_j$ to $g(Y_j) \vee g(Y_{j+1})$
+  (\cref{lem:pencil-d-embedding-join}). It is invertible, as $g$ is, so
+  the joins of the new polygon are linearly independent.
+\end{proof}
+
+\begin{fmlnote}
+  For (2), the proof above defines $g$ on the hyperplane $H$ and at one
+  vertex. The formalization has two steps. It first extends the linear
+  map that sends the three vertices to $p_1$, $p_0$ and $p_2$ to an
+  invertible linear map $g_1$ of $K^{d+1}$, which need not preserve the
+  last coordinate. It then composes $g_1$ with the map
+  $v \mapsto v + \delta(v)\, p_0$, where $\delta(v)$ is the last
+  coordinate of $g_1^{-1}(v)$ minus that of $v$. In this way it uses (1)
+  for the three vertices, as it is stated, and not for their two
+  differences.
+\end{fmlnote}
+
+% Source: CERT workbook, S6 (C1), with S2 (a) at i = 0. S8 checks the construction exactly over
+% the rationals at d = 3, ..., 9 (notes/attacks/cert/drivers/cert_r1.py).
+\begin{lemma}[Closed polygons with independent joins]
+  \label{lem:pencil-d-polygons}
+  \lean{CombinatorialRigidity.Molecular.exists_polygon_linearIndependent_join}
+  \leanok
+  \uses{def:join, def:screw-space}
+  Let $K$ have at least four elements, let $d \ge 3$ and
+  $D = \binom{d+1}{2}$, and let $3 \le m \le D$. Then there is a closed
+  $m$-gon $Y$ in $K^{d+1}$ with independent joins, whose vertices have
+  last coordinate one, with $Y_{m-1} = p_1$, $Y_0 = p_0$ and $Y_1 = p_2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-polygon-normal, lem:pencil-d-polygon-star,
+        lem:pencil-d-polygon-insert}
+  We first show, by induction on $m$, that there is a closed $m$-gon with
+  independent joins whose vertices have last coordinate one. For $m = 3$
+  take $(p_0, p_1, p_2)$. These three vectors are linearly independent, so
+  they are part of a basis of $K^{d+1}$. The joins of the pairs of members
+  of a basis form a basis of $\bigwedge^2 K^{d+1}$ (the remark after
+  \cref{def:extensor}), and the joins of the triangle are three of them,
+  up to sign. For $3 \le m < D$, let $Y$ be such a closed $m$-gon. Some
+  vertex $Y_i$ and some vector $u$ have $Y_i \vee u \notin \Lambda(Y)$
+  (\cref{lem:pencil-d-polygon-star}), and inserting a vertex after $Y_i$
+  gives such a closed $(m + 1)$-gon (\cref{lem:pencil-d-polygon-insert}).
+
+  Now let $Y$ be such a closed $m$-gon, for $3 \le m \le D$. The map $g$
+  of \cref{lem:pencil-d-polygon-normal}(2) at $i = 0$ takes it to a closed
+  $m$-gon as claimed.
+\end{proof}
+
+\begin{fmlnote}
+  For the joins of the triangle, the proof above uses a basis of
+  $\bigwedge^2 K^{d+1}$. The formalization uses three linear functionals
+  on this space. They are the functional $\mu$ in the proof of
+  \cref{lem:pencil-d-polygon-star}, where $\mu_1$ and $\mu_2$ are two of
+  the coordinates $1$, $2$ and $d + 1$ of a vector. Applied to a linear
+  relation among the three joins, they show that it is trivial. So one
+  lemma, on the functional $\mu$, serves both proofs.
+\end{fmlnote}
+
+\emph{The placement.} We place a cycle with $m \le D$ bodies on a closed
+$m$-gon, with one body at each vertex, and a longer cycle on a closed
+$D$-gon, with several consecutive bodies at one vertex. A chain
+$a - x_1 - \cdots - x_k - b$ with $k \ge D - 1$ is also placed on a closed
+$D$-gon. Its two ends are at one vertex, so that it closes up like a cycle
+on the $k + 1$ bodies $a, x_1, \dots, x_k$.
+
+% Source: CERT workbook, S7.
+\begin{lemma}[Many bodies on a closed polygon]
+  \label{lem:pencil-d-polygon-collapse}
+  % Pins, in order: the lemma, for indices (the formalization note); the map from the index of a
+  % body to the index of its vertex, which is the placement.
+  \lean{CombinatorialRigidity.Molecular.polygonCollapse_polygonCollapseEdge,
+        CombinatorialRigidity.Molecular.polygonCollapse}
+  \leanok
+  \uses{def:join}
+  Let $d \ge 3$ and $3 \le N \le m$, and let $Y$ be a closed $N$-gon in
+  $K^{d+1}$. Let $c_0, \dots, c_{m-1}$ be bodies in cyclic order, with
+  indices read modulo $m$. Place $c_j$ at $Y_j$ for $0 \le j \le N - 3$,
+  all of $c_{N-2}, \dots, c_{m-2}$ at $Y_{N-2}$, and $c_{m-1}$ at
+  $Y_{N-1}$. Then for $N$ of the $m$ pairs $c_j$, $c_{j+1}$ of consecutive
+  bodies, the joins of their two vertices are the $N$ joins of $Y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The join is $J_j$ for the pair $c_j$, $c_{j+1}$ with
+  $0 \le j \le N - 3$. It is $J_{N-2}$ for $c_{m-2}$, $c_{m-1}$, and
+  $J_{N-1}$ for $c_{m-1}$, $c_0$. The two bodies of every other pair are
+  both at $Y_{N-2}$.
+\end{proof}
+
+\begin{fmlnote}
+  The formalization states the lemma for the indices only. It defines the
+  map from the index of a body to the index of its vertex, and shows that
+  for every $i$ modulo $N$ there are two consecutive indices of bodies
+  that are mapped to $i$ and $i + 1$. The reason is that the lemma is
+  applied to two kinds of bodies, those of a cycle and those of a chain
+  whose ends are at one vertex.
+\end{fmlnote}
+
+A placement of the bodies of $G$ at vectors with last coordinate one is a
+lifted picture $(q_0, z_0)$ of $G$. The picture $q_0$ need not be
+admissible, as adjacent bodies can be at one vertex. But independence of
+joins is an open condition. So joins that are linearly independent at
+$(q_0, z_0)$ are linearly independent at $(q, z_0)$ for a general picture
+$q$, and then at $(q, z)$ for general heights $z$.
+
+\begin{lemma}[Independence of joins is an open condition]
+  \label{lem:pencil-d-join-independence-open}
+  % Pins, in order: parts (1) and (2).
+  \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_linearIndependent_join_picture_grade,
+        CombinatorialRigidity.Molecular.exists_mvPolynomial_linearIndependent_join_heights_grade}
+  \leanok
+  \uses{def:pencil-d-configuration, def:extensor}
+  Let $d \ge 3$, and let $(u_i, w_i)_{i \in I}$ be a finite family of
+  pairs of bodies of a multigraph. Let $(q_0, z_0)$ be a lifted picture in
+  dimension $d$ (\cref{def:pencil-d-configuration}) at which the joins
+  $b_{u_i} \vee b_{w_i}$ of lifted points, for $i \in I$, are linearly
+  independent.
+  \begin{enumerate}
+    \item There is a polynomial $f$ in the coordinates of a picture, with
+      $f(q_0) \neq 0$, such that these joins are linearly independent at
+      $(q, z_0)$ for every picture $q$ with $f(q) \neq 0$.
+    \item There is a polynomial $r$ in the coordinates of $d - 2$ heights,
+      with $r(z_0) \neq 0$, such that these joins are linearly independent
+      at $(q_0, z)$ for all heights $z$ with $r(z) \neq 0$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  The coordinates of $b_u \vee b_w$ are the $2 \times 2$ minors of the
+  matrix with rows $b_u$ and $b_w$, and so they are polynomials in the
+  coordinates of $q$ and $z$. A finite family of vectors is linearly
+  independent if and only if some maximal minor of its coordinate matrix
+  is nonzero. Take a maximal minor that is nonzero at $(q_0, z_0)$. It is
+  a polynomial $f$ in $q$ for $z = z_0$, and a polynomial $r$ in $z$ for
+  $q = q_0$.
+\end{proof}
+
+% Source: CERT workbook, S6 (C1) for m <= D and S7 (a) for m > D.
+\begin{theorem}[A cycle]
+  \label{thm:pencil-d-cycle}
+  % Pins, in order: the theorem, for d - 2 heights; the theorem at d = 3, for one height. In both
+  % the cycle is an edge ab and a path from a to b through the other bodies.
+  \lean{Graph.HasLiftedRankGrade.of_cycle, Graph.HasLiftedRank.of_cycle}
+  \leanok
+  \uses{def:pencil-d-lifted-rank}
+  Let $K$ be infinite and $d \ge 3$, and let $G$ be a cycle on $m \ge 3$
+  bodies. Then $G$ lifts to full rank in dimension $d$
+  (\cref{def:pencil-d-lifted-rank}).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-polygons, lem:pencil-d-polygon-collapse,
+        lem:pencil-three-points, lem:pencil-d-join-independence-open,
+        lem:pencil-lifted-main-picture-open, lem:pencil-d-config-realization,
+        def:panel-support-extensor, lem:block-rank-ear,
+        lem:block-rank-path, lem:relative-screws-path, def:D-deficiency,
+        lem:pencil-d-lifted-one-witness}
+  \emph{The placement.} Let $c_0, \dots, c_{m-1}$ be the bodies of $G$ in
+  cyclic order, and let $N = \min(m, D)$. As $K$ is infinite, there is a
+  closed $N$-gon with independent joins whose vertices have last
+  coordinate one (\cref{lem:pencil-d-polygons}). Place the bodies on it as
+  in \cref{lem:pencil-d-polygon-collapse}. Then the joins at $N$ edges of
+  $G$ are linearly independent. Let $q_0$ be the picture and $z$ the
+  $d - 2$ heights of this placement.
+
+  \emph{The picture.} The joins at these $N$ edges are linearly
+  independent at $(q, z)$ for a general picture $q$
+  (\cref{lem:pencil-d-join-independence-open}(1)). The graph $G$ has no
+  loop, and each of its closed neighbourhoods has three members, so a
+  general picture of $G$ is regular
+  (\cref{lem:pencil-lifted-main-picture-open}). Hence there is a regular
+  picture $q$ of $G$ at which the $N$ joins are linearly independent with
+  the heights $z$. As $q$ is admissible, every height of $G$ lies in
+  $L_G(q)$ (\cref{lem:pencil-three-points}), and so
+  $z \in L_G(q)^{d-2}$.
+
+  \emph{The count.} Let $a = c_0$ and $b = c_{m-1}$. The path
+  $a - c_1 - \cdots - c_{m-2} - b$ is a chain of $G$ on
+  $V_1 = \{a, b\}$, with $k = m - 2$ interior bodies, and $G[V_1]$ is the
+  edge $ab$ alone. As $q$ is admissible, the lifted points of adjacent
+  bodies are linearly independent (\cref{lem:pencil-d-config-realization}),
+  and so the joins at the edges of $G$, and their extensors, are nonzero
+  (\cref{def:panel-support-extensor}). The rank of the edge $ab$ is
+  therefore $D - 1$ (\cref{lem:block-rank-path}), and its deficiency is
+  one, the value of the partition of $V_1$ into two bodies. So $G[V_1]$
+  has its deficiency rank at $(q, z)$. The relative screws $\rho$ of $a$
+  and $b$ in $G[V_1]$ are the multiples of the join at $ab$
+  (\cref{lem:relative-screws-path}). So $\rho + \Lambda$ is the span of
+  the joins at all $m$ edges of $G$, and its dimension is at least $N$.
+
+  The right side of the chain bound (\cref{eq:pencil-chain-bound}) is
+  $(m - 2) + 1 + 1 - \operatorname{def}_d(G) = m -
+  \operatorname{def}_d(G)$. The partition of $V(G)$ into one part has value
+  zero, and the partition into single bodies has value
+  $D(m - 1) - (D - 1)m = m - D$ (\cref{def:D-deficiency}). So
+  $\operatorname{def}_d(G) \ge \max(0, m - D)$, and
+  $m - \operatorname{def}_d(G) \le \min(m, D) = N$. Hence the chain bound
+  holds, and $G$ lifts to full rank
+  (\cref{lem:pencil-d-lifted-one-witness}).
+\end{proof}
+
+% Source: CERT workbook, S6 (C1) with S2 (a), and S7 (b); S3 for the bodies of V_1 at p_0.
+\begin{theorem}[A chain with at least $D - 1$ interior bodies]
+  \label{thm:pencil-d-open-ear-long}
+  % Pins, in order: the theorem, for d - 2 heights; the theorem at d = 3, for one height, where
+  % D - 1 = 5.
+  \lean{Graph.HasLiftedRankGrade.of_openEar, Graph.HasLiftedRank.of_openEar}
+  \leanok
+  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses, def:open-ear}
+  Let $K$ be infinite, let $d \ge 3$ and $D = \binom{d+1}{2}$, and let $G$
+  be a simple connected graph of minimum degree at least two. Let
+  $a - x_1 - \cdots - x_k - b$ be a chain of $G$ on $V_1$
+  (\cref{def:open-ear}) with $k \ge D - 1$. If $G[V_1]$ lifts to full rank
+  in dimension $d$ (\cref{def:pencil-d-lifted-rank}), then $G$ lifts to
+  full rank in dimension $d$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-polygons, lem:pencil-d-polygon-collapse,
+        lem:pencil-d-join-independence-open, lem:pencil-ear-fibre,
+        lem:pencil-d-lifting-restrict, lem:pencil-lifted-fibre-intersection,
+        lem:pencil-lifted-main-picture-open, lem:pencil-d-config-realization,
+        def:panel-support-extensor, lem:block-rank-ear,
+        lem:deficiency-ear, lem:pencil-d-lifted-one-witness}
+  \emph{The placement.} Let $Y$ be a closed $D$-gon with independent joins
+  as in \cref{lem:pencil-d-polygons}, so that $Y_{D-1} = p_1$, $Y_0 = p_0$
+  and $Y_1 = p_2$. Place the $k + 1 \ge D$ bodies $a, x_1, \dots, x_k$ on
+  it, in this cyclic order, as in \cref{lem:pencil-d-polygon-collapse}.
+  Then $a$ is at $p_0$, $x_1$ is at $p_2$ and $x_k$ is at $p_1$. Place
+  every other body of $V_1$ at $p_0$ too. As $b$ is at the same point as
+  $a$, the join at the last edge $x_k b$ of the chain is that of $x_k$ and
+  $a$. So the joins at $D$ edges of the chain are the $D$ joins of $Y$. Let
+  $q^*$ be the picture and $z^*$ the $d - 2$ heights of this placement.
+  Each height of $z^*$ is zero on $V_1 \cup \{x_1, x_k\}$.
+
+  \emph{The picture.} The joins at these $D$ edges are linearly
+  independent at $(q, z^*)$ for a general picture $q$
+  (\cref{lem:pencil-d-join-independence-open}(1)). So there is a regular
+  picture $q$ of $G$ as in part~(1) of a step for $G[V_1]$ at which the
+  $D$ joins are linearly independent with the heights $z^*$
+  (\cref{lem:pencil-lifted-main-picture-open}).
+
+  \emph{The heights.} The closed neighbourhood in $G$ of a body of $V_1$
+  is contained in $V_1 \cup \{x_1, x_k\}$, where each height of $z^*$
+  agrees with the zero function. So $z^* \in L_G(q)^{d-2}$
+  (\cref{lem:pencil-ear-fibre}(1)). There is a polynomial $r$ in $d - 2$
+  heights of $G$, with $r(z^*) \neq 0$, such that the $D$ joins are
+  linearly independent at $(q, z)$ whenever $r(z) \neq 0$
+  (\cref{lem:pencil-d-join-independence-open}(2)). As $k \ge 2$, every
+  height in $L_{G[V_1]}(q)$ is the restriction of one in $L_G(q)$
+  (\cref{lem:pencil-ear-fibre}(2)). So there is also a polynomial $r_1$ in
+  $d - 2$ heights of $G$, nonzero at some point of $L_G(q)^{d-2}$, such
+  that $G[V_1]$ has its deficiency rank at $(q, z)$ for every
+  $z \in L_G(q)^{d-2}$ with $r_1(z) \neq 0$ (the paragraph after
+  \cref{lem:pencil-ear-fibre}, by \cref{lem:pencil-d-lifting-restrict}).
+  Some $z \in L_G(q)^{d-2}$ has $r(z) \neq 0$ and $r_1(z) \neq 0$
+  (\cref{lem:pencil-lifted-fibre-intersection}).
+
+  \emph{The count.} At $(q, z)$ the graph $G[V_1]$ has its deficiency
+  rank, and the $D$ joins are a basis of $\bigwedge^2 K^{d+1}$. So
+  $\Lambda = \bigwedge^2 K^{d+1}$, and the chain bound
+  (\cref{eq:pencil-chain-bound}) holds, as its right side is at most $D$
+  (\cref{lem:deficiency-ear}). Hence $G$ lifts to full rank
+  (\cref{lem:pencil-d-lifted-one-witness}).
+\end{proof}
 
 \subsection{Chains with four or more interior bodies}
 % takes sec:pencil-d-short, absorbs sec:main-component-short (group 4)

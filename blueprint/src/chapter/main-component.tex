@@ -120,15 +120,14 @@ bodies, and proves it at $G$. Every step ends with
 \cref{lem:pencil-d-lifted-one-witness}. Most steps also use
 \cref{lem:pencil-lifted-fibre-intersection} to find the heights of the one
 configuration they need. \Cref{sec:pencil-d-induction} describes the
-scheme that the steps share, and \cref{sec:pencil-d-cut} proves the steps
-at a cut vertex and along a path of bridges. Four subsections below prove
-the other steps:
+scheme that the steps share. \Cref{sec:pencil-d-cut} proves the steps at
+a cut vertex and along a path of bridges, and \cref{sec:pencil-d-long}
+those at a cycle and at an open ear with at least five interior bodies.
+Three subsections below prove the other steps:
 \begin{itemize}
   \item contraction at an additive core, which is KT Lemma~6.3 read on
     configurations, and at a core of planar deficiency zero as its
     corollary (\cref{sec:main-component-contract});
-  \item a cycle, and an open ear with at least five interior bodies
-    (\cref{sec:main-component-chain});
   \item an open ear with three or four interior bodies
     (\cref{sec:main-component-short});
   \item an open ear with one or two interior bodies whose ends are not
@@ -784,18 +783,19 @@ of the rank, so the step works over every infinite field.
   applies.
 \end{proof}
 
-\subsection{Ears and cycles}
+\subsection{Joins of points in dimension three}
 \label{sec:main-component-chain}
 
-This subsection has the step at a cycle and the step at an open ear with
-at least five interior bodies, which are the case $d = 3$ of
-\cref{thm:pencil-d-cycle} and of \cref{thm:pencil-d-open-ear-long}. Such
-an ear has at least six hinges. At a general configuration they span the
-screw space, and then the chain bound holds
-(\cref{eq:pencil-chain-bound}).
-
-The next three lemmas give the independence of the hinges, starting from
-the coordinates of a join.
+This subsection is about the joins of points of $K^4$, such as the lifted
+points of a picture with one height. \Cref{lem:pencil-join-flat} gives
+their coordinates. By \cref{lem:pencil-ear-hinge-span} the span of the
+hinges has at least the dimension of the span of the joins, for edges
+with independent joins. Both lemmas are used at an open ear with one or
+two interior bodies (\cref{sec:main-component-orbit}).
+\Cref{lem:pencil-chain-span-certificates} has explicit closed polygons
+with independent joins, over every field. The polygons for a cycle and
+for an open ear with at least five interior bodies are those of
+\cref{sec:pencil-d-long}, at $d = 3$.
 
 \begin{lemma}[Joins in flat coordinates]
   \label{lem:pencil-join-flat}
@@ -877,41 +877,6 @@ the coordinates of a join.
   (\cref{lem:pencil-config-point-join-rank}). So the meets at
   $g_1, \dots, g_m$ are independent and lie in the span of the hinges
   there. The screw space has dimension six.
-\end{proof}
-
-\begin{theorem}[A cycle]
-  \label{thm:pencil-lifted-cycle}
-  \lean{Graph.HasLiftedRank.of_cycle}
-  \leanok
-  \uses{def:pencil-d-lifted-rank}
-  Let $K$ be infinite and let $G$ be a cycle on $m \ge 3$ bodies:
-  $V(G) = \{a, x_1, \dots, x_k, b\}$ with these bodies distinct and
-  $k = m - 2$, and the edges of $G$ are those of the path
-  $a - x_1 - \cdots - x_k - b$ and one edge $ab$. Then the general
-  configuration of $G$ attains.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{thm:pencil-d-cycle}
-  This is \cref{thm:pencil-d-cycle} at $d = 3$, where $D = 6$, with one height.
-\end{proof}
-
-\begin{theorem}[An open ear with at least five interior bodies]
-  \label{thm:pencil-lifted-open-ear}
-  \lean{Graph.HasLiftedRank.of_openEar}
-  \leanok
-  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses}
-  Let $K$ be infinite and let $G$ satisfy the standing hypotheses
-  (\cref{def:pencil-lifted-hypotheses}), with an open ear
-  $a - x_1 - \cdots - x_k - b$ on $V_1$ with $k \ge 5$, whose ends $a$
-  and $b$ may be adjacent. If the general configuration of $G[V_1]$
-  attains, then the general configuration of $G$ attains.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{thm:pencil-d-open-ear-long}
-  This is \cref{thm:pencil-d-open-ear-long} at $d = 3$, where $D = 6$, with one
-  height, and $k \ge 5 = D - 1$.
 \end{proof}
 
 \subsection{Open ears with three or four interior bodies}
@@ -1124,10 +1089,10 @@ condition on the ear data.
   shows that its general configuration attains, by the ear steps along
   its longest path where they apply. The
   two shorter paths form a cycle $C$ on $s = p_1 + p_2$ bodies, which
-  attains (\cref{thm:pencil-lifted-cycle}). The longest path is
+  attains (\cref{thm:pencil-d-cycle}). The longest path is
   an open ear on $V(C)$ with $k = p_3 - 1$ interior bodies, whose ends
   are adjacent when $p_1 = 1$. For $k \ge 5$,
-  \cref{thm:pencil-lifted-open-ear} applies. For $k = 3, 4$,
+  \cref{thm:pencil-d-open-ear-long} applies, at $d = 3$. For $k = 3, 4$,
   \cref{thm:pencil-lifted-open-ear-three} and
   \cref{thm:pencil-lifted-open-ear-four} apply, since suppressing $x_2$
   leaves the $\theta$-graph with paths of $p_1$, $p_2$ and $p_3 - 1$
@@ -1614,7 +1579,7 @@ $W$ is the set contracted.
     & \raggedright a cut vertex (\cref{thm:pencil-d-cut})
     & \raggedright $G[V_1]$, $G[V_2]$ \tabularnewline
   \raggedright every body has degree two
-    & \raggedright a cycle (\cref{thm:pencil-lifted-cycle})
+    & \raggedright a cycle (\cref{thm:pencil-d-cycle})
     & \raggedright none \tabularnewline
   \raggedright $\operatorname{def}_2(G) = \operatorname{def}_3(G)$
     & \raggedright equal deficiencies (\cref{cor:pencil-d-jj-flat})
@@ -1630,7 +1595,7 @@ $W$ is the set contracted.
     & \raggedright an open ear (\cref{thm:pencil-lifted-open-ear-four})
     & \raggedright $G[V_1]$, and $G$ with $x_2$ suppressed \tabularnewline
   \raggedright a usable chain with $k \ge 5$
-    & \raggedright an open ear (\cref{thm:pencil-lifted-open-ear})
+    & \raggedright an open ear (\cref{thm:pencil-d-open-ear-long})
     & \raggedright $G[V_1]$ \tabularnewline
   \raggedright a usable chain with $k = 2$, $a$ and $b$ not adjacent,
     and $\operatorname{def}_2(G[V_1]; a, b) + 2 \le
@@ -1685,7 +1650,7 @@ from the count of the bodies of degree two.
       \cref{thm:pencil-d-bridge}, and $G[V_1]$ and $G[V_2]$ satisfy
       $\mathcal P$.
     \item $G$ is a cycle, given as an edge $ab$ and a path from $a$ to
-      $b$ through its other bodies, as in \cref{thm:pencil-lifted-cycle}.
+      $b$ through its other bodies (\cref{thm:pencil-d-cycle}).
     \item $G$ has an open ear $a - x_1 - \cdots - x_k - b$ on $V_1$,
       $G[V_1]$ satisfies $\mathcal P$, and one of the following holds:
       $k \ge 5$; $k \in \{3, 4\}$ and $G$ with $x_2$ suppressed
@@ -1729,7 +1694,7 @@ from the count of the bodies of degree two.
 \begin{proof}
   \leanok
   \uses{cor:pencil-d-jj-flat, thm:pencil-d-cut, thm:pencil-d-bridge,
-        thm:pencil-lifted-cycle, thm:pencil-lifted-open-ear,
+        thm:pencil-d-cycle, thm:pencil-d-open-ear-long,
         thm:pencil-lifted-open-ear-four, thm:pencil-lifted-open-ear-three,
         thm:pencil-lifted-open-ear-two-orbit, thm:pencil-lifted-open-ear-one,
         cor:pencil-lifted-contract-rigid, thm:pencil-lifted-contract-additive}
@@ -1738,8 +1703,8 @@ from the count of the bodies of degree two.
   $\mathcal P$ at the graphs that the step assumes to attain. The steps
   are equal deficiencies (\cref{cor:pencil-d-jj-flat}), the cut vertex
   and the path of bridges (\cref{thm:pencil-d-cut},
-  \cref{thm:pencil-d-bridge}), the cycle (\cref{thm:pencil-lifted-cycle}),
-  the open ears (\cref{thm:pencil-lifted-open-ear},
+  \cref{thm:pencil-d-bridge}), the cycle (\cref{thm:pencil-d-cycle}),
+  the open ears (\cref{thm:pencil-d-open-ear-long},
   \cref{thm:pencil-lifted-open-ear-four},
   \cref{thm:pencil-lifted-open-ear-three},
   \cref{thm:pencil-lifted-open-ear-two-orbit},

@@ -11,12 +11,12 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.PanelLayer
 /-!
 # Independence of joins is an open condition, in every dimension
 
-`lem:pencil-d-join-independence-open` (`blueprint/src/chapter/pencil-d.tex`): a finite family of
-joins `b_u ∧ b_v ∈ ⋀² K^(m+3)` of configuration points, linearly independent at one picture (resp.
-one list of heights), stays independent off the zero set of a polynomial in the picture (resp. the
-heights) that is nonzero there. The coordinates of a join are the `2 × 2` minors of the two points
-(`normalsJoinPoly`), polynomial in the picture at fixed heights and in the heights at a fixed
-picture.
+`lem:pencil-d-join-independence-open` (`blueprint/src/chapter/pencil-induction.tex`): a finite
+family of joins `b_u ∧ b_v ∈ ⋀² K^(m+3)` of configuration points, linearly independent at one
+picture (resp. one list of heights), stays independent off the zero set of a polynomial in the
+picture (resp. the heights) that is nonzero there. The coordinates of a join are the `2 × 2` minors
+of the two points (`normalsJoinPoly`), polynomial in the picture at fixed heights and in the heights
+at a fixed picture.
 
 ## Main results
 

@@ -12,12 +12,12 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 # The lifting planes and the flat coordinates
 
 The lemmas of `blueprint/src/chapter/pencil-lifting.tex` on the lifting planes, in its subsection
-on the flat lifted picture, and the joins of two points in flat coordinates that the ear, cycle and
-open-ear steps use (`lem:pencil-join-flat`, `sec:main-component-chain`). The lifting planes `F(q)`
-(`Graph.liftingPlanes`) are the families of affine functions `h_v` on `K²` such that across every
-link `h_u − h_v` vanishes at the picture points of both ends, and evaluating `h_w` at `q_w` maps
-them onto the lifting space `L(q)` (`lem:pencil-lifting-planes-dim`). `F(q)` is also the motion
-space of the panel-hinge framework in the plane with normals `(x_v, y_v, 1)`
+on the flat lifted picture, and the joins of two points in flat coordinates that the open-ear steps
+at one and two interior bodies use (`lem:pencil-join-flat`, `sec:main-component-chain`). The
+lifting planes `F(q)` (`Graph.liftingPlanes`) are the families of affine functions `h_v` on `K²`
+such that across every link `h_u − h_v` vanishes at the picture points of both ends, and evaluating
+`h_w` at `q_w` maps them onto the lifting space `L(q)` (`lem:pencil-lifting-planes-dim`). `F(q)` is
+also the motion space of the panel-hinge framework in the plane with normals `(x_v, y_v, 1)`
 (`lem:pencil-lifting-planes-motions`), whose rank is therefore `3|V(G)| − dim L(q)`, and whose
 partition bound gives `dim L(q) ≥ 3 + def₂(G)` (`lem:pencil-lifting-space-deficiency`).
 
@@ -40,7 +40,7 @@ explicit right inverse, and both sides have dimension `6`.
 The second part of the file writes the join `p ∧ p'` of two points of `K⁴` in flat coordinates, as
 `(p_z p̄′ − p′_z p̄, p̄ × p̄′)` with `p̄ = (p_x, p_y, p_w)` (`lem:pencil-join-flat`), gives the
 algebra of the join (it is alternating and bilinear), and gives the flat coordinates of a join as
-one vector on `Fin 3 ⊕ Fin 3`. The ear and cycle steps (`sec:main-component-chain`) and the
+one vector on `Fin 3 ⊕ Fin 3`. The explicit closed polygons (`sec:main-component-chain`) and the
 open-ear steps (`sec:main-component-short`, `sec:main-component-orbit`) use them.
 The extensions across a one-body ear and a pendant triangle, and the triangle on three bodies
 (`sec:main-component-statements`), use the incidences of a join: at independent points it is

@@ -781,3 +781,99 @@ the identity with `det g`); the others as before. About 500 lines of Lean go.
 **For group 2.** The step at the contraction also has two proofs, one for one height and one for `m`. Whether
 the first follows from the second by `Graph.hasLiftedRankGrade_one_iff`, as at the other steps, is a question
 for its builder to answer in the account. No Lean change without the PI.
+
+## Group 3: "A cycle, and long chains" (2026-12-22)
+
+The subsection is written, with the label `sec:pencil-d-long`. It holds two theorems on one construction, in
+every dimension: a cycle, and a chain with at least `D − 1` interior bodies.
+
+**The order.** What a closed `m`-gon is, its joins `J_i` and their span `Λ(Y)`; the construction, told as
+geometry; `lem:pencil-d-polygon-star`, `-insert`, `-normal`, `lem:pencil-d-polygons`; the placement, and
+`lem:pencil-d-polygon-collapse`; `lem:pencil-d-join-independence-open`; `thm:pencil-d-cycle`;
+`thm:pencil-d-open-ear-long`.
+
+**Where the rows went.** `thm:pencil-lifted-cycle` and `thm:pencil-lifted-open-ear` are absorbed, and their
+labels go. The section of `pencil-d.tex` on cycles and long ears is gone. `sec:main-component-chain` keeps its
+label and three rows (`lem:pencil-join-flat`, `lem:pencil-chain-span-certificates`,
+`lem:pencil-ear-hinge-span`), under the title "Joins of points in dimension three" and with a new opening.
+
+### Written anew
+
+- *One more vertex.* The proof that `J_i` is not in the span `A` of the other joins is a dimension count: `A`
+  and `J_i` span `Λ(Y) + K (Y_i ∨ u)`, of dimension `m + 1`, and `A` has `m` generators.
+- *Three vertices in normal position.* The map `g` is an invertible map of the hyperplane of last coordinate
+  zero, together with `Y_i ↦ p_0`. No coordinates are chosen.
+- *Many bodies on a closed polygon.* One lemma for all `3 ≤ N ≤ m`, about bodies and vertices. So the cycle
+  has one case, `N = min(m, D)`, and the note after it goes. A chain whose ends are at one vertex is placed as
+  the cycle `a, x_1, …, x_k`.
+- *The open condition* has two parts at one lifted picture `(q_0, z_0)`: general pictures, then general
+  heights.
+- *The counts.* The cycle uses the chain bound at `V_1 = {a, b}`: its right side is `m − def_d(G) ≤ min(m,
+  D)`. The long chain has two sentences, as its joins span everything.
+
+The proofs were derived again by hand. No old proof was wrong.
+
+### Departures from the plan
+
+1. The normal position comes third, not first: its coordinates are needed only at the end of the construction.
+2. `sec:main-component-chain` is not absorbed, by the brief.
+3. `thm:pencil-d-cycle` had already lost its `\uses` of `lem:pencil-d-lifting-restrict` at the parent commit.
+4. The cycle is stated as a cycle on `m ≥ 3` bodies. The form of the pin, an edge and a path, is in a source
+   comment. "Whose ends may be adjacent" goes from the long chain, as the text after `def:open-ear` says it.
+
+### Calls
+
+- Letters: `p_0, p_1, p_2` for the old `P_j`, as `P` is a partition; `Λ(Y)` for `W(Y)`, as `W` is the
+  contracted set; `μ, μ_1, μ_2` for functionals, as `ψ` is the embedding of screws; `N` for the number of
+  vertices.
+- Three formalization notes: the map `g` (the Lean extends the map on the three vertices, then corrects the
+  last coordinate); the triangle (three functionals `μ` of the star's proof); the collapse (indices only, as
+  it is applied to two kinds of bodies).
+- In the overview (`pencil-theorem.tex`) the restated theorem's title ends ", at dimension three", and the
+  table "where the details are" cites the new label in both columns.
+
+### The counts
+
+734 nodes for 736: the two absorbed. 1,178 pins for 1,184: four helpers of the collapse lemma
+(`polygonCollapseEdge`, `polygonCollapse_zero`, `_one`, `_neg_one`) and two certificates
+(`Graph.HasLiftedRankGrade.of_cycle_of_certificate`, `….of_openEar_of_cert`). 29 nodes with four or more pins
+for 30: the collapse lemma has two. Missing edges as before (5), and so the last three totals (98, 151, 204).
+
+### Findings on the Lean (nothing changed; for the PI)
+
+- `Graph.HasLiftedRank.of_cycle` and `.of_openEar` (`Grade/Chain.lean`), at `d = 3`, are one application each
+  of the statement for `m` heights, by `Graph.hasLiftedRankGrade_one_iff`. Each has one caller, in
+  `MainComponent/Coverage.lean`, which could use the general statement as it does at the cut and the bridges.
+  About 45 lines would go, two pins, and a clause of `fmlnote:pencil-steps-dimension-three`. The changed
+  caller was not compiled.
+- `of_cycle_of_certificate` compares the rank with the deficiency directly. A Lean lemma for the chain bound
+  (group 1's finding) would shorten it, and `of_openEar_of_cert`.
+- `exists_linearEquiv_polygon_normal` could follow the text's `g`. Whether it gets shorter is not clear.
+- `certPt` and its four theorems still have no user but their node. The six unpinned names all have callers.
+
+### For the later groups
+
+- **Group 4**: cite `lem:pencil-d-join-independence-open` by its parts. The proof of
+  `lem:pencil-d-ear-data-open` cites it. The functional `μ(a ∨ b) = μ_1(a) μ_2(b) − μ_2(a) μ_1(b)` is in the
+  proof of `lem:pencil-d-polygon-star`.
+- **Groups 5 and 8**: `sec:main-component-chain` holds only the three lemmas at `d = 3`.
+- **Groups 6 and 7**: the clause on the cycle in `def:pencil-step-applies` cites `thm:pencil-d-cycle`.
+- **Group 8, a paragraph for "Dimension three".** At `d = 3`, `D = 6`, and a long chain has `k ≥ 5`. In place
+  of `lem:pencil-d-polygons` one can take the explicit points `Y_0, …, Y_5` of
+  `lem:pencil-chain-span-certificates`: closed polygons on three to six vertices, whose joins have a maximal
+  minor `±1`. So they are independent over every field, where the construction needs four elements. The steps
+  have `K` infinite, so either serves. The heights of `Y_5, Y_0, Y_1` are zero, so the hexagon serves a long
+  chain without a change of coordinates: `V_1` at `Y_0`, `x_1` at `Y_1`, `x_k` at `Y_5`, and `x_4, …, x_{k−1}`
+  at `Y_4`. This is the placement of `lem:pencil-d-polygon-collapse` at `N = 6`. The inserted vertex is that
+  of `lem:pencil-insertion` at `ρ = 0`, scaled to last coordinate one.
+- **Figures**: the inserted vertex, and a long chain placed on a closed `D`-gon.
+
+### The coordinator's read (2026-12-22)
+
+The subsection was read whole at the landing, with the insertion, the collapse, the normal position and both
+counts derived again: nothing to change. All gates were run, `lake lint` among them.
+
+### Not checked
+
+The printed pages of the subsection were looked at; the web page was only searched
+for "??". The overfull boxes of the print log (48) were not compared with the parent's.

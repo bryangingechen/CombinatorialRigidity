@@ -519,6 +519,9 @@ occurrence each.
   hypotheses are anonymous binders, so `PanelHingeFramework.ofNormals`'s autoparam `hlinks` (proved
   by `link_tac` from a hypothesis in scope) fails with *"could not synthesize default value for
   parameter 'hlinks' using tactics"*. **Fix:** name the binders (`(hS : …) (hS' : …)`).
+- **Again (Phase 45d, `Graph.HasLiftedRankGrade.exists_finrank_eq₂`):** for an arbitrary subgraph
+  `H ≤ G` `link_tac` finds nothing, and rewriting `H` to `G.induce V₁` afterwards fails ("motive is not
+  type correct"). **Fix:** state the lemma for `G.induce V₁`, for which it finds the hypothesis on `G`.
 - **Also:** a `BodyHingeFramework.finrank_span_rigidityRows_cutVertex_eq` at the framework
   `(ofNormals G ends q).toBodyHinge` states the sides as `⟨F.graph.induce V₁, F.supportExtensor⟩`;
   `exact`, with the stated type spelled `ofNormals (G.induce V₁) ends q`, unifies them where `rw`
