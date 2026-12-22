@@ -50,3 +50,32 @@ overview's.
 **Kept**: at four interior bodies, the six lines through two of `p_{x_1}`, `p_{x_3}`, `p_{x_4}` and `p_b`, which is
 shorter than the chapter's proof and holds at `d = 3` only ("Other proofs" says so); the sketch at one interior body;
 the explicit polygons.
+
+## Part (c): claim (c), sections 7 to 9 (2026-12-22)
+
+**Symbols.** A paragraph *Closed neighbourhoods* in the preliminaries defines `N[v]` and `N_{≥3}[v]`, citing
+`def:pencil-closed-nbhd`; section 4 no longer defines the term. The two symbols stand in the formulas and conditions of
+sections 4, 7 and 8, `rlem:pencil-theorem-good-ear` included. The set in condition (ii) of section 8 is `T`, as `S` is
+for motions. Section 1 keeps its words, as it comes before the preliminaries. So does prose about a closed
+neighbourhood that has no formula.
+
+**Told shorter**, where the chapter has the proof:
+
+- *A cut edge*: that the projective transformation `g` exists. The two bases that give it are in the proof of
+  `lem:pencil-d-lift-cut-edge`.
+- *Without a planar-rigid set*: why the three affine functions are affinely independent, in one sentence less.
+- After `rlem:pencil-theorem-good-ear`: the minimal planar-rigid set. The two facts that the chapter calls (A) and (B)
+  are stated, and their counts are left to it.
+- *Putting bodies back*: how the lemma finds its parameters.
+
+**Said more exactly.**
+
+- *A parametrization*: at a body of degree at most two, condition (iii) is the reason also when it has fewer than two
+  neighbours. The chapter's definition has a vector at every body, and the text now says that those at bodies of
+  degree at most two are not used.
+- Section 8, the step at a body of degree two: "need not extend" cites its example, `rem:pencil-d-lift-cycle`.
+- Section 9: `lem:pencil-generic-steer` says that some nondegenerate realization of `G` restricts to a nondegenerate
+  one of the smaller graph, not that "the missing bodies can be put back".
+
+**Kept in full, though the chapter tells it too**: the parametrization, general realizations and `K_{2,3}`. Section 7
+cannot be read without the first two, and the third is its worked example.

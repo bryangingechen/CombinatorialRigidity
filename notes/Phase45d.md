@@ -14,7 +14,7 @@ a wish for figures. Not read by the PI: the two chapters on the induction, `penc
 `notes/pencil-read/nondegenerate.md`, `nondegenerate-reads.md`); item 38, the
 overview's paragraph on why the proof uses lifted pictures; items 37 and 39, on dimension two.
 
-**Next: item 10 (c)**, of the overview's own edits, by its list below; then (d), (e) and item 12, the table of labels, for the PI.
+**Next: item 10 (d) and (e)**, of the overview's own edits, by its list below; then item 12, the table of labels, for the PI.
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -225,11 +225,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
 - [x] **9. Nondegenerate realizations** (`pencil-nondegenerate.tex`; section 7 and section 8's lifts), 2026-12-22,
   one commit; `main-component.tex` and `pencil-d.tex` are deleted: `notes/pencil-read/nondegenerate.md`.
 - [ ] **10. The new chapter's own edits** (`pencil-theorem.tex`), in parts, a commit each or fewer:
-  (a) *The induction, as the chapters now have it*, and (b) *letters and terms*: done, 2026-12-22, but for the
-  symbols: `N[v]`, `N_{≥3}[v]` and `T` defined in the preliminaries, citing `def:pencil-closed-nbhd`, and used in
-  statements and conditions (6.7). They go with (c). Every changed place: `notes/pencil-read/item10-overview.md`.
-  (c) *Claim (c), sections 7 to 9*, by `nondegenerate-reads.md`, *For item 10*: what `lem:pencil-generic-steer` says; what
-  both tell in full, told shorter here.
+  (a) *The induction, as the chapters now have it*, (b) *letters and terms*, and (c) *claim (c), sections 7 to 9*, with
+  the symbols `N[v]`, `N_{≥3}[v]` and `T` (6.7): done, 2026-12-22. Every changed place:
+  `notes/pencil-read/item10-overview.md`.
   (d) *The class of the induction* (7.1, from the reduction chapter): why it is larger than the two-edge-connected
   graphs, with the example at `d = 3` and "ear decomposition" once. **Moved, not rewritten**: the sentences that item
   28 cut are lines 279 to 293 of `blueprint/src/chapter/pencil-reduction.tex` at `3f9421c5` (from "The induction on
@@ -299,11 +297,11 @@ scheduled:
 
 ## Hand-off / next phase
 
-**All six chapters are written, and their reads are acted on** (items 1, 5, 6, 7, 9 and 11). Of item 10, parts (a) and
-(b) are done. **The next concrete task is item 10, part (c)**: sections 7 to 9 of `pencil-theorem.tex` beside `pencil-nondegenerate.tex`, by the list
-*For item 10* of `nondegenerate-reads.md`, with the symbols `N[v]`, `N_{≥3}[v]` and `T`. The overview is read by the PI, so
-change a sentence only where the list or a chapter requires it, and add each changed place to `item10-overview.md`. Then
-(d) and (e), item 12's table for the PI, and the close.
+**All six chapters are written, and their reads are acted on** (items 1, 5, 6, 7, 9 and 11). Of item 10, parts (a) to
+(c) are done. **The next concrete task is item 10, parts (d) and (e)**: in `pencil-theorem.tex`, the class of the
+induction moved into section 6 from `pencil-reduction.tex` at `3f9421c5`, and section 9's additions, both as the
+checklist has them. The overview is read by the PI, so add each changed place to `item10-overview.md`. Then item 12's
+table for the PI, and the close.
 The findings on the Lean, for the PI, are lists in `induction.md`, `induction-reads.md`, `nondegenerate.md` and
 `nondegenerate-reads.md`; the largest is that the steps at `d = 3` follow from the general ones (about 500 lines).
 Open with the PI, to read: the chapters above; item 39's text, with its five calls; item 38's text, with its

@@ -468,6 +468,11 @@ edges and adds an edge $ab$ (\cref{def:graph-operations}). Katoh and
 Tanigawa's induction contracts proper rigid subgraphs and splits off at
 bodies of degree two (KT \S4).
 
+\emph{Closed neighbourhoods.} The \emph{closed neighbourhood} $N[v]$ of a
+body $v$ is the set of $v$ and its neighbours. We write $N_{\ge 3}[v]$ for
+the set of the bodies of degree at least three in $N[v]$
+(\cref{def:pencil-closed-nbhd}).
+
 \emph{Four rank facts.} The steps of the proof compute ranks from the
 ranks of pieces. The induction of \cref{sec:pencil-theorem-induction}
 uses the first fact below at a cut vertex, the second along a path of bridges,
@@ -815,8 +820,7 @@ subsection sets up the lifting and shows that it gives pencil
 realizations. It computes the rank at zero heights, and the dimension of
 the space of heights at a general picture. It ends with the proposition
 that the main induction of the proof establishes
-(\cref{rprop:pencil-theorem-lifting}). The \emph{closed neighbourhood} of
-a body is the body together with its neighbours. Throughout, $G$ is a
+(\cref{rprop:pencil-theorem-lifting}). Throughout, $G$ is a
 simple graph.
 
 \emph{Pictures and heights.} We write a point of affine $3$-space as
@@ -844,8 +848,8 @@ function $h$ on $K^2$. Over an admissible picture, the lifted points of
 a closed neighbourhood therefore lie in a plane exactly when the heights
 on it agree with an affine function of the picture. The \emph{lifting
 space} $L(q)$ is the space of heights $z$ such that every body $v$ has
-an affine function $h_v$ with $z_w = h_v(q_w)$ for every $w$ in the
-closed neighbourhood of $v$ (\cref{def:pencil-lifting-space}). It is a
+an affine function $h_v$ with $z_w = h_v(q_w)$ for every
+$w \in N[v]$ (\cref{def:pencil-lifting-space}). It is a
 linear subspace of $K^{V(G)}$. It contains the space $\mathrm{Aff}(q)$
 of the \emph{globally affine} heights, with $z_w = h(q_w)$ for one
 affine function $h$ at every body. Over an admissible picture,
@@ -2684,12 +2688,12 @@ be, given that adjacent bodies are mutually incident
 \cref{def:pencil-nondegenerate} and the paragraph after it). The panels
 of a body $v$ and of its neighbours all contain $p_v$, so at most three
 of them are independent (\cref{sec:pencil-theorem-examples}). Condition~(ii)
-requires the panels of the bodies of degree at least three among them
+requires the panels of the bodies of $N_{\ge 3}[v]$
 to be independent. The points of $v$ and of its neighbours all lie in $\pi_v$,
 so at most three of them are independent. A body of degree at least
 three has four or more of these points, as $G$ is simple, and
-condition~(iii) requires these points to be independent only at the
-bodies of degree at most two. There it follows from~(i), unless $v$
+condition~(iii) requires the points of $N[v]$ to be independent only at the
+bodies $v$ of degree at most two. There it follows from~(i), unless $v$
 has two neighbours, and
 then it says that the two hinges at $v$ are different lines. The path on three bodies, with three distinct points
 on a line, satisfies~(i) and not~(iii). Condition~(ii) does not concern
@@ -2712,19 +2716,18 @@ hinges.
 its hinges are the lines $p_u p_v$ of the edges $uv$. The point of each
 body lies in its own panel and in the panel of each of its neighbours
 (\cref{sec:pencil-theorem-examples}), so $p_w \in \pi_v$ for every body
-$v$ and every $w$ in the closed neighbourhood of $v$. Conversely, points and panels with these
+$v$ and every $w \in N[v]$. Conversely, points and panels with these
 incidences and with distinct points at adjacent bodies form a pencil
 realization with these hinges, as in the proof of
 \cref{rlem:pencil-theorem-lifting}. So we describe a nondegenerate
 realization by its points and panels. We write $p_v$ also for a vector
 of $K^4$ that spans the point, and $n_v$ for a normal vector of the
-panel, so that $p_w \cdot n_v = 0$ for every $w$ in the closed
-neighbourhood of $v$. Rescaling these vectors changes no point, panel or
-hinge, and so it changes neither the three conditions nor the rank.
+panel, so that $p_w \cdot n_v = 0$ for every $w \in N[v]$. Rescaling these
+vectors changes no point, panel or hinge, and so it changes neither the
+three conditions nor the rank.
 
-\emph{A parametrization.} Suppose that at every body $v$ at most three
-bodies of degree at least three are among $v$ and its neighbours, as
-they are when $G$ has a nondegenerate realization
+\emph{A parametrization.} Suppose that $|N_{\ge 3}[v]| \le 3$ at every
+body $v$, as is the case when $G$ has a nondegenerate realization
 (\cref{lem:pencil-feasible-hub-conditions}). For vectors $y_1$, $y_2$ and
 $y_3$ of $K^4$, let $y_1 \times y_2 \times y_3$ be the vector with
 $(y_1 \times y_2 \times y_3) \cdot \nu = \det[y_1, y_2, y_3, \nu]$ for every
@@ -2739,33 +2742,32 @@ least three, and auxiliary vectors of $K^4$ at every body. At $\mu$:
   \item a body $v$ of degree at least three has the panel with normal
     vector $n_v$;
   \item every body $v$ has the point $p_v = y_1 \times y_2 \times y_3$,
-    where $y_1, y_2, y_3$ are the vectors $n_w$ of the bodies $w$ of
-    degree at least three among $v$ and its neighbours, completed to
-    three by auxiliary vectors of $v$;
+    where $y_1, y_2, y_3$ are the vectors $n_w$ with $w \in N_{\ge 3}[v]$,
+    completed to three by auxiliary vectors of $v$;
   \item a body $v$ of degree at most two has the panel with normal
     vector $n_v = y_1 \times y_2 \times y_3$, where $y_1, y_2, y_3$ are
-    the points of $v$ and its neighbours, completed to three by auxiliary
+    the points $p_w$ with $w \in N[v]$, completed to three by auxiliary
     vectors of $v$.
 \end{itemize}
-Then $p_w \cdot n_v = 0$ for every body $v$ and every $w$ in its closed
-neighbourhood. Indeed, if $v$ has degree at least three, it is among the
-bodies of degree at least three around $w$, and $n_v$ is a factor of
-$p_w$; otherwise $p_w$ is a factor of $n_v$. Let $U(G)$ be the set of
-parameters at which every $p_v$ and every $n_v$ is nonzero and conditions
-(i)--(iii) hold. Each of these requirements says that some vectors are
-linearly independent, that is, that one of finitely many minors of
-their coordinates, polynomials in $\mu$, is nonzero. Conversely, every
+Then $p_w \cdot n_v = 0$ for every body $v$ and every $w \in N[v]$.
+Indeed, if $v$ has degree at least three, then $v \in N_{\ge 3}[w]$, and
+$n_v$ is a factor of $p_w$; otherwise $p_w$ is a factor of $n_v$. Let $U(G)$
+be the set of parameters at which every $p_v$ and every $n_v$ is nonzero and
+conditions (i)--(iii) hold. Each of these requirements says that some
+vectors are linearly independent, that is, that one of finitely many minors
+of their coordinates, polynomials in $\mu$, is nonzero. Conversely, every
 nondegenerate realization is, after rescaling its vectors, the
 realization of some $\mu \in U(G)$. Indeed, at every body $v$ the panels of
 condition~(ii) are independent and contain $p_v$, so auxiliary planes
 through $p_v$ complete them to three planes that meet only in $p_v$. At a
-body $v$ of degree at most two the points of $v$ and its neighbours are
-independent, by~(iii), or by~(i) when there are at most two of them, and
-they lie in $\pi_v$, so auxiliary points of $\pi_v$ complete them to
-three points that span $\pi_v$. This is where conditions (ii) and~(iii)
-enter: they make the point of each body the meet of three planes, and
-the panel of each body of degree at most two the plane through three
-points (\cref{def:pencil-d-steer}, \cref{lem:pencil-d-steer}).
+body $v$ of degree at most two the points $p_w$ with $w \in N[v]$ are
+independent, by~(iii), and they lie in $\pi_v$, so auxiliary points of
+$\pi_v$ complete them to three points that span $\pi_v$. This is where
+conditions (ii) and~(iii) enter: they make the point of each body the meet
+of three planes, and the panel of each body of degree at most two the plane
+through three points (\cref{lem:pencil-d-steer}). In
+\cref{def:pencil-d-steer} every body has a vector like $n_v$ among the
+parameters, and those of the bodies of degree at most two are not used.
 
 \emph{General nondegenerate realizations.} A property holds at a
 \emph{general nondegenerate realization} of $G$ if there is a polynomial
@@ -2871,12 +2873,9 @@ bodies of degree at most two, such a realization exists
 neighbour of degree at least three, so every condition of
 nondegeneracy for $H$ follows from one for $G$, with one exception:
 condition~(iii) at a body $v$ of degree at least three in $G$ and two in
-$H$, which requires the points of $v$ and of its two neighbours $w_1$
-and $w_2$ in $H$ to be independent. The bodies of degree at least three
-among $v$ and its neighbours in $G$ are then among $v$, $w_1$ and
-$w_2$, and the lemma exhibits parameters of the parametrization above,
-built from a basis of $K^4$, at which the three points are independent,
-using that no triangle contains two bodies of degree at least three. So
+$H$, which requires the points of $v$ and of its two neighbours
+in $H$ to be independent. The lemma exhibits parameters of the
+parametrization above at which these three points are independent. So
 each of these conditions holds off the zero set of a polynomial in the
 parameters that is nonzero somewhere, and they hold together with the
 conditions for $G$ at a general parameter. In these steps $g$ includes the
@@ -2914,15 +2913,9 @@ span $N$ of the normal vectors of the other panels of condition~(ii) at
 $u$. This is possible, as $g_1 \neq 0$ puts $n_v$ outside $N$, and a
 vector space is not the union of two proper subspaces. Choose a plane
 $\tau' \neq \pi'_v$ through the line $p'_u p'_v$ in the same way, at $v$.
-There is a projective transformation $g$ with $g(p'_u) = p_u$,
-$g(p'_v) = p_v$, $g(\tau') = \pi_u$ and $g(\pi'_v) = \tau$. Indeed, take a
-point $a'$ of $\tau'$ and a point $b'$ of $\pi'_v$ off the line
-$p'_u p'_v$, and a point $a$ of $\pi_u$ and a point $b$ of $\tau$ off the
-line $p_u p_v$. As the two planes through each line differ, the vectors
-$p'_u$, $p'_v$, $a'$, $b'$ are linearly independent, and so are $p_u$,
-$p_v$, $a$, $b$. The linear map that takes the first four to the second
-four takes the plane through $p'_u$, $p'_v$, $a'$ to the one through $p_u$,
-$p_v$, $a$, and likewise with $b'$ and $b$.
+As the two planes through each line differ, there is a projective
+transformation $g$ with $g(p'_u) = p_u$, $g(p'_v) = p_v$, $g(\tau') = \pi_u$
+and $g(\pi'_v) = \tau$.
 
 Give the bodies of $V_1$ their points and panels in the realization of
 $G_1$, and the bodies of $V_2$ the images under $g$ of theirs in the
@@ -2994,20 +2987,16 @@ the normal vector $(\alpha, \beta, -1, \gamma)$, so panels are independent
 when their affine functions are affinely independent. Two distinct
 panels are. By the hypothesis of
 \cref{rthm:pencil-theorem-nondegenerate}, $G$ has a nondegenerate
-realization. So at most three bodies of degree at least three are among
-a body $v$ and its neighbours
+realization. So $|N_{\ge 3}[v]| \le 3$ at every body $v$
 (\cref{lem:pencil-feasible-hub-conditions}), and condition~(ii) at $v$
-is a condition on at most three panels. There are three only when $v$ has
-degree at least three, as a body of degree two has two neighbours, and
-they are then the panels of $v$ and of two of its neighbours $w_1$ and
-$w_2$.
-The difference $h_{w_i} - h_v$ is nonzero and vanishes at $q_v$ and
-$q_{w_i}$, where both functions take the height of the body, so only on
-the line through these two points, which does not contain the third
-point. Evaluated at $q_{w_1}$ and at $q_{w_2}$, a linear relation between
-the two differences is therefore trivial, and the three functions are
-affinely independent. So $G$ has a nondegenerate realization at the
-deficiency rank (\cref{lem:pencil-d-lift-no-rigid}).
+is a condition on at most three panels. If there are three, they are the
+panels of $v$ and of two of its neighbours $w_1$ and $w_2$, as a body of
+degree two has only two neighbours. The difference $h_{w_i} - h_v$ is
+nonzero and vanishes only on the line through $q_v$ and $q_{w_i}$, which
+does not contain the third point. So the two differences are linearly
+independent, and the three functions are affinely independent. So $G$ has a
+nondegenerate realization at the deficiency rank
+(\cref{lem:pencil-d-lift-no-rigid}).
 
 The panels separate because $G$ has no planar-rigid set. Join a new body
 to $u$ and to $w$. A height of $G$ whose panels at $u$ and $w$ agree
@@ -3032,45 +3021,37 @@ following lemma about graphs.
 \begin{restatedlemma}[A pendant triangle, or a body of degree two; \Cref{lem:pencil-d-good-ear}, at dimension three]
   \label{rlem:pencil-theorem-good-ear}
   Let $G$ be a simple two-edge-connected graph on at least four bodies
-  that has a planar-rigid set. Suppose that at every body at most three
-  bodies of degree at least three are among it and its neighbours, and
-  that no triangle contains two bodies of degree at least three. Then
-  $G$ has two adjacent bodies of degree two with a common neighbour of
-  degree at least four, or a body $x$ of degree two whose neighbours $a$
-  and $b$ have degree at least three and are not adjacent, with
-  $\operatorname{def}_3(G - x) = \operatorname{def}_3(G)$.
+  that has a planar-rigid set. Suppose that $|N_{\ge 3}[v]| \le 3$ at
+  every body $v$, and that no triangle contains two bodies of degree at
+  least three. Then $G$ has two adjacent bodies of degree two with a common
+  neighbour of degree at least four, or a body $x$ of degree two whose
+  neighbours $a$ and $b$ have degree at least three and are not adjacent,
+  with $\operatorname{def}_3(G - x) = \operatorname{def}_3(G)$.
 \end{restatedlemma}
 
 The hypotheses hold when $G$ has a nondegenerate
 realization (\cref{lem:pencil-feasible-hub-conditions}). In its proof
 $W_0$ is a planar-rigid set with as few bodies as possible
-(\cref{lem:pencil-d-good-ear}). Every body of $W_0$ has at least two
-neighbours in $W_0$. Removing a body with fewer would leave a smaller
-set whose partition into single bodies has negative planar value, and
-such a set contains a planar-rigid set (\cref{lem:deficiency-sparse}).
-One count recurs. Let two adjacent bodies of $W_0$ each have at most one
-neighbour in the rest $Z$ of $W_0$. Adding a body to a set changes the
-planar value of its partition into single bodies by $3 - 2j$, where $j$
-is the number of its edges into the set. So putting the two bodies back
-into $Z$ changes that value by at least $3 - 2 = 1$ and then by at least
-$3 - 4 = -1$, and $Z$ has planar value at most that of $W_0$, at most
-zero. By the minimality of $W_0$, $Z$ has a single body, and $W_0$ is a
-triangle. If every body
+(\cref{lem:pencil-d-good-ear}). The partition into single bodies has
+planar value at most zero at $W_0$, and at least one at every smaller set of
+two or more bodies (\cref{lem:deficiency-sparse}). A count of edges then
+gives two facts. Every body of $W_0$ has at least two neighbours in $W_0$.
+And if two adjacent bodies of $W_0$ each have at most one neighbour among the
+others, then $W_0$ is a triangle. If every body
 of $W_0$ had degree at least three, each would have exactly two
-neighbours in $W_0$, by the first hypothesis, and the count at any edge
-inside $W_0$ would make $W_0$ a triangle, against the second. So some
+neighbours in $W_0$, by the first hypothesis, and $W_0$ would be a
+triangle, by the second fact, against the second hypothesis. So some
 body $x \in W_0$ has degree two, and its two neighbours lie in $W_0$.
-If one of them has degree two too, the same count at the edge between
+If one of them has degree two too, the second fact at the edge between
 them makes $W_0$ a pendant triangle, whose third body has degree at
 least four as $G$ is two-edge-connected on at least four bodies. Otherwise both have degree at least three, and
 they are not adjacent, as they would form a triangle with $x$. The rest
-$W_0 \setminus \{x\}$ is rigid (the proof of \cref{lem:pencil-d-good-ear}),
-so some partition of the bodies of $G - x$ of the largest value has $a$
-and $b$ in one part (\cref{lem:deficiency-merge-rigid}). The body $x$ can
-join that part without changing the value, so
-$\operatorname{def}_3(G - x) \le \operatorname{def}_3(G)$. Conversely,
-adding $x$ to a partition of the bodies of $G - x$, alone or to a part,
-does not raise its value.
+$W_0 \setminus \{x\}$ is rigid, so some partition of the bodies of $G - x$
+of the largest value has $a$ and $b$ in one part
+(\cref{lem:deficiency-merge-rigid}). The body $x$ can join that part without
+changing the value, so $\operatorname{def}_3(G - x) \le
+\operatorname{def}_3(G)$. Conversely, adding $x$ to a partition of the
+bodies of $G - x$, alone or to a part, does not raise its value.
 
 \emph{A pendant triangle.} Let $x_1$ and $x_2$ be adjacent bodies of
 degree two, both joined to a body $c$ of degree at least four, and let
@@ -3078,13 +3059,12 @@ $H = G - \{x_1, x_2\}$. Take a nondegenerate realization of $H$ at its
 deficiency rank with $g \neq 0$. Put $p_{x_1}$ and $p_{x_2}$ in $\pi_c$,
 with $p_c$, $p_{x_1}$ and $p_{x_2}$ not on a line, and let $\pi_c$ be the
 panel of $x_1$ and of $x_2$. The incidences hold, (i) and (iii) hold on
-the triangle $c\,x_1 x_2$, condition~(ii) at $x_i$ holds, as $c$ is
-the only body of degree at least three among $x_i$ and its neighbours,
-and the other conditions hold as $g \neq 0$ or as for $H$. The triangle
-has rank twelve, as in \cref{sec:pencil-theorem-examples}, and $c$ is a
-cut vertex. So the ranks add, and so do the deficiencies, the triangle's
-being zero (\cref{rlem:pencil-theorem-cut-vertex}). The deficiency rank
-of $G$ is that of $H$ plus twelve, and $G$ has it
+the triangle $c\,x_1 x_2$, condition~(ii) at $x_i$ holds, as
+$N_{\ge 3}[x_i] = \{c\}$, and the other conditions hold as $g \neq 0$ or as for $H$. The
+triangle has rank twelve, as in \cref{sec:pencil-theorem-examples}, and $c$
+is a cut vertex. So the ranks add, and so do the deficiencies, the
+triangle's being zero (\cref{rlem:pencil-theorem-cut-vertex}). The
+deficiency rank of $G$ is that of $H$ plus twelve, and $G$ has it
 (\cref{lem:pencil-d-lift-pendant-triangle}).
 
 \emph{A body of degree two.} Let $x$ have degree two, with neighbours $a$
@@ -3204,7 +3184,7 @@ dimension, although from $d = 4$ on these lines are not hinges. When
 adjacent bodies $u$ and $v$ have linearly independent normals, the hinge
 of $uv$ is the $(d-2)$-flat where their panels meet, the polar of the
 line through $b_u$ and $b_v$. The condition at $v$ then says that
-$b_w \in \Pi_v$ for every $w$ in the closed neighbourhood of $v$
+$b_w \in \Pi_v$ for every $w \in N[v]$
 (\cref{lem:pencil-d-mutual-incidence},
 \cref{lem:pencil-d-point-configuration}).
 
@@ -3213,18 +3193,17 @@ dimension $d$ is \emph{nondegenerate} (\cref{def:pencil-d-nondegenerate})
 when
 \begin{enumerate}
   \item[(i)] adjacent bodies have linearly independent normals;
-  \item[(ii)] at every body $v$, every set $S$ of at least two of the
-    bodies of degree at least three among $v$ and its neighbours has
-    $\dim \bigcap_{w \in S} \Pi_w \le 4 - |S|$;
-  \item[(iii)] at every body of degree at most two, the normals of it
-    and its neighbours are linearly independent.
+  \item[(ii)] at every body $v$, every set $T \subseteq N_{\ge 3}[v]$ of
+    at least two bodies has $\dim \bigcap_{w \in T} \Pi_w \le 4 - |T|$;
+  \item[(iii)] at every body $v$ of degree at most two, the normals $b_w$
+    with $w \in N[v]$ are linearly independent.
 \end{enumerate}
 At $d = 3$ the space $\Pi_w$ is the polar plane of the point
 $\Pi_w^{\perp}$, and condition (ii) says that the points of the bodies of
-$S$ are linearly independent. So at $d = 3$ the three conditions are
+$T$ are linearly independent. So at $d = 3$ the three conditions are
 (i)--(iii) of \cref{sec:pencil-theorem-statement} with the points and
 the panels exchanged (\cref{lem:pencil-d-nondegenerate-three}). The
-bound $4 - |S|$ is the same in every dimension. Two adjacent bodies of
+bound $4 - |T|$ is the same in every dimension. Two adjacent bodies of
 degree at least three have both their normals in both of their
 subspaces, which therefore meet in dimension at least two. So under a
 bound that fell with $d$, a nondegenerate realization could not have
@@ -3255,8 +3234,8 @@ panels.
 Claims (a) and (b) hold at $d = 2$ too, and there they are Katoh and
 Tanigawa's theorem in the plane (\cref{thm:pencil-d-realization-theorem}
 and the paragraph after its proof). Claim (c) is stated from $d = 3$ on.
-At $d = 2$ every $\Pi_w$ is $K^3$, so condition (ii) fails wherever two
-of the bodies among $v$ and its neighbours have degree at least three.
+At $d = 2$ every $\Pi_w$ is $K^3$, so condition (ii) fails wherever
+$|N_{\ge 3}[v]| \ge 2$.
 
 \emph{The theorem at $d = 3$.} At $d = 3$ a pencil realization in
 dimension $d$ is one as defined in \cref{sec:pencil-theorem-statement},
@@ -3575,8 +3554,8 @@ nondegenerate realization in dimension
 three be given, with points $p_v$ and panels $\pi_v$, which we take as
 three-dimensional subspaces of $K^4$. A \emph{lift} of the realization is a map
 $\zeta \colon V(G) \to K$ with a linear form $\varphi_v$ on $\pi_v$ at
-every body $v$, such that $\zeta_w = \varphi_v(p_w)$ for every $w$ in the
-closed neighbourhood of $v$ (\cref{def:pencil-d-lift}). The lift is
+every body $v$, such that $\zeta_w = \varphi_v(p_w)$ for every
+$w \in N[v]$ (\cref{def:pencil-d-lift}). The lift is
 \emph{trivial} if one linear form $\psi$ on $K^4$ has
 $\zeta_v = \psi(p_v)$ and $\varphi_v = \psi|_{\pi_v}$ at every body. The
 maps $\zeta$ are heights over the points $p$, as the heights of $L(q)$
@@ -3627,13 +3606,13 @@ realization in dimension three, as in
 are the maps of lifts of it (\cref{lem:pencil-d-lift-no-rigid}).
 
 At a body $x$ of degree two whose neighbours $a$ and $b$ have degree at
-least three, the lifts of $H = G - x$ need not extend. A lift of $G$
+least three, the lifts of $H = G - x$ need not extend
+(\cref{rem:pencil-d-lift-cycle}). A lift of $G$
 takes at $x$ the value of $\varphi_a$ and of $\varphi_b$ at $p_x$, as
-$x$ lies in the closed neighbourhoods of $a$ and of $b$. So a lift of
-$H$ extends only if $\varphi_a(p_x) = \varphi_b(p_x)$, one linear
-condition, and the hypothesis of the step is that it holds for every
-lift of $H$ (\cref{lem:pencil-d-lift-ear}). Here the proof uses that
-$x$ lies in a
+$x \in N[a]$ and $x \in N[b]$. So a lift of $H$ extends only if
+$\varphi_a(p_x) = \varphi_b(p_x)$, one linear condition, and the hypothesis
+of the step is that it holds for every lift of $H$
+(\cref{lem:pencil-d-lift-ear}). Here the proof uses that $x$ lies in a
 minimal planar-rigid set $W_0$, as in the proof of
 \cref{rlem:pencil-theorem-good-ear} (\cref{lem:pencil-d-good-ear}). The
 rest $X = W_0 \setminus \{x\}$ contains $a$ and $b$, and $G[X]$ has
@@ -3971,13 +3950,13 @@ marked, with their key steps, and also the lemma that one lifted
 picture suffices and the structure lemma of claim (c)
 (\cref{rlem:pencil-theorem-good-ear}). It argues the other steps in
 full from the facts recalled in \cref{sec:pencil-theorem-prelim}, and
-from a few lemmas that it cites with their reasons only: that the
-missing bodies can be put back in claim (c)
-(\cref{lem:pencil-generic-steer}), that the panels separate without a
-planar-rigid set (\cref{lem:pencil-lifted-planes-separate}), and the
-estimates on partitions that the case analysis cites.
-\Cref{sec:pencil-theorem-every-dimension} is an overview of the proof
-in dimension $d$.
+from a few lemmas that it cites with their reasons only: that in claim
+(c) some nondegenerate realization of $G$ restricts to a nondegenerate one
+of the smaller graph (\cref{lem:pencil-generic-steer}), that the panels
+separate without a planar-rigid set
+(\cref{lem:pencil-lifted-planes-separate}), and the estimates on partitions
+that the case analysis cites. \Cref{sec:pencil-theorem-every-dimension} is
+an overview of the proof in dimension $d$.
 
 \emph{Where the cases of the reduction are proved.} The induction principle is
 \cref{thm:pencil-reduction}: a property of multigraphs that holds in
