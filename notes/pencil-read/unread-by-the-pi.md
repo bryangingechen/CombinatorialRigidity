@@ -16,7 +16,7 @@ renamed on 2026-12-22, and `item12-labels.md` has the table of old and new names
 | Chapter | Not read |
 |---|---|
 | `pencil-theorem.tex`, the overview | the passages below |
-| `pencil-realizations.tex` | three sentences |
+| `pencil-realizations.tex` | four sentences |
 | `pencil-lifting.tex` | what the two reads and the later commits changed |
 | `pencil-reduction.tex` | dimension two |
 | `pencil-induction.tex` | **all** |
@@ -139,6 +139,16 @@ nine calls: `nondegenerate.md`. The reads, what they changed and four calls: `no
 
 The items of this section on the three older chapters, and the changes of 2026-12-22 in section 3, were not on the work
 log's list. They were found at the close, in the history of the files.
+
+## 8. Changed by Phase 46
+
+- Item 1 (2026-12-22), the characterization at `d = 3`:
+  - `pencil-nondegenerate.tex`: `thm:pencil-nondegenerate-characterization` with its proof and the two sentences before it,
+    new, after `lem:pencil-parametrization`; the chapter's opening, the sentence on the first subsection;
+  - `pencil-realizations.tex`: the sentence after `lem:pencil-nondegenerate-necessary` on the converse, which was open;
+  - `pencil-theorem.tex`: in "Claim (c)" of `sec:pencil-theorem-statement`, the last two sentences; in "Open questions" of
+    `sec:pencil-theorem-sources`, the first question is deleted, as it is answered, so three are left;
+  - `intro.tex`: the sentence on phase 46.
 
 ## The findings on the Lean
 

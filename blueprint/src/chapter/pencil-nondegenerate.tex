@@ -21,7 +21,9 @@ function on the bodies that comes from what we call a lift of the
 realization. We show that a general nondegenerate realization has
 $d - 3$ lifts at which the rank in dimension $d$ is the deficiency rank.
 
-The first subsection has the parametrization. The second defines the
+The first subsection has the parametrization, and with it a
+characterization of the multigraphs that have a nondegenerate realization
+(\cref{thm:pencil-nondegenerate-characterization}). The second defines the
 lifts, and shows that it is enough to find $d - 3$ of them at one
 realization, one whose space of lifts is as small as possible. The third
 lists the cases of the induction, with the base cases first, and proves
@@ -233,6 +235,108 @@ are polynomials in $\mu$.
   complete them to a basis of $\pi_v$. Then the normal of $v$ at $\mu$ is
   a nonzero multiple of $n'_v$. As the conditions do not change under
   these multiples, $\mu \in U(G)$.
+\end{proof}
+
+The parametrization answers the question which multigraphs have a
+nondegenerate realization. By condition~(i) a multigraph with a loop has
+none.
+
+\begin{theorem}[The multigraphs with a nondegenerate realization]
+  \label{thm:pencil-nondegenerate-characterization}
+  \lean{CombinatorialRigidity.Molecular.pencilNondegFeasible_iff}
+  \leanok
+  \uses{def:pencil-nondegenerate, def:pencil-closed-nbhd}
+  Let $K$ be infinite, and let $G$ be a multigraph without loops. Then $G$
+  has a nondegenerate realization exactly when
+  \begin{enumerate}
+    \item[(A)] $|N_{\ge 3}[v]| \le 3$ at every body $v$, and
+    \item[(B)] no triangle of $G$ contains two bodies of degree at least
+      three.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-nondegenerate-necessary, def:pencil-parametrization,
+        lem:pencil-parametrization, lem:pencil-two-polynomials}
+  The two conditions are necessary by
+  \cref{lem:pencil-nondegenerate-necessary}. Let them hold. We write
+  $A_v = N_{\ge 3}[v]$, and we call a body of degree at least three a hub.
+  By~(A) the parametrization of \cref{def:pencil-parametrization} is
+  defined. We show that $U(G)$ is not empty.
+
+  \emph{One requirement at a time.} As in the proof of
+  \cref{lem:pencil-parametrization}(2), a point $\mu \in \Gamma(G)$ lies in
+  $U(G)$ exactly when every $p_v$ and every $n_v$ is nonzero and
+  conditions (i) to (iii) hold. These are finitely many open conditions on
+  $\mu$. As $K$ is infinite, it is enough to find a point $\mu$ for each
+  of them (\cref{lem:pencil-two-polynomials}).
+
+  \emph{Basis vectors.} Let $e_1, \dots, e_4$ be the standard basis of
+  $K^4$. We give each hub $w$ an index $f(w) \in \{1, 2, 3, 4\}$ and put
+  $m_w = e_{f(w)}$. Let $v$ be a body such that $f$ is injective on $A_v$,
+  and let $j$ be an index with $j \notin f(A_v)$. Then we can choose the
+  auxiliary vectors of $v$ among the $e_i$ so that the three factors of
+  $p_v$ are the basis vectors other than $e_j$, and so $p_v = \pm e_j$. We
+  say that $j$ is \emph{free} at $v$. The auxiliary vectors of different
+  bodies are independent parameters, so we can make these choices at
+  several bodies at once.
+
+  \emph{Condition (ii), and nonzero vectors.} Let $v$ be a body. By~(A)
+  there is a map $f$ that is injective on $A_v$, and some index is free
+  at $v$. At the resulting $\mu$ the normals $n_w$ with $w \in A_v$ are
+  different basis vectors, and $p_v \neq 0$. If $v$ is a hub, then
+  $v \in A_v$, and so $n_v \neq 0$ too. If $v$ is not a hub, let $\mu$ be
+  a point at which the vectors $p_w$ with $w \in N[v]$ are linearly
+  independent. We find one below. The last three auxiliary vectors of $v$
+  are not used in any point, so we can change them to complete these
+  vectors to three linearly independent ones. Then $n_v \neq 0$.
+
+  \emph{Condition (i) at an edge $uv$.} We first show that
+  $|A_u \cup A_v| \le 4$. A body $x$ that is not a hub has at most two
+  neighbours and is not in $A_x$, so $|A_x| \le 2$. A hub among $u$ and
+  $v$ lies in both sets. If both are hubs, then each set has at most one
+  member besides $u$ and $v$. If exactly one is a hub, then the sets have
+  at most three and at most two members, and share one. If neither is,
+  then each has at most two members.
+
+  So there is a map $f$ that is injective on $A_u \cup A_v$. If there are
+  different indices $j$, free at $u$, and $k$, free at $v$, then
+  $p_u = \pm e_j$ and $p_v = \pm e_k$ are linearly independent. Suppose
+  that there are not. By~(A) some index is free at $u$ and some index is
+  free at $v$, so it is the same index at both, and no other index is
+  free at $u$ or at $v$. Then $f(A_u) = f(A_v)$ has three members. As $f$
+  is injective on the union, $A_u = A_v$ has three members, and $u$ and
+  $v$ are hubs. The third member is adjacent to both. It forms a triangle
+  with $u$ and $v$, which contradicts~(B).
+
+  \emph{Condition (iii) at a body $v$ that is not a hub.} If $v$ has no
+  neighbour, the condition is $p_v \neq 0$. If it has one neighbour, the
+  condition is~(i) at an edge. Let $v$ have two neighbours $a \neq b$, so
+  that $N[v] = \{v, a, b\}$ and $A_v \subseteq \{a, b\}$. We find $f$ and
+  three different indices that are free at $v$, at $a$ and at $b$.
+  \begin{itemize}
+    \item \emph{Both $a$ and $b$ are hubs.} They are not adjacent, as
+      otherwise $v$, $a$ and $b$ form a triangle with two hubs. So
+      $b \notin A_a$ and $a \notin A_b$. The sets $A_a \setminus \{a\}$
+      and $A_b \setminus \{b\}$ have at most two members each. We give
+      their members the indices $3$ and $4$ so that $f$ is injective on
+      each set. If the sets are disjoint, this is clear. If they share a
+      body, we give it the index $3$ and all others the index $4$. With
+      $f(a) = 1$ and $f(b) = 2$ the map $f$ is injective on $A_v$, $A_a$
+      and $A_b$. The index $2$ is free at $a$, the index $1$ at $b$ and
+      the index $3$ at $v$.
+    \item \emph{Exactly one is a hub,} say $a$. Let $f(a) = 1$, and give
+      the at most two other members of $A_a$ the indices $3$ and $4$, and
+      every other hub the index $3$. Then $2$ is free at $a$. The body $b$
+      has at most two neighbours. One of them is $v$, which is not a hub,
+      so $|A_b| \le 1$. Hence one of the indices $3$ and $4$ is free at
+      $b$. As $A_v = \{a\}$, the other one is free at $v$.
+    \item \emph{Neither is a hub.} Then $A_v = \emptyset$, and
+      $|A_a| \le 1$ and $|A_b| \le 1$ as before. We give every hub the
+      index $1$. Then $2$ is free at $a$, $3$ at $b$ and $4$ at $v$.
+  \end{itemize}
+  In each case the points of $v$, $a$ and $b$ are, up to sign, three
+  different basis vectors, and they are linearly independent.
 \end{proof}
 
 \begin{definition}[A general nondegenerate realization]

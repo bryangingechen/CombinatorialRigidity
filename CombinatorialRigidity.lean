@@ -50,6 +50,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Arm
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Carrier
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Chain
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Chains
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Characterization
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Collineation
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.ConditionLinear
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Configuration

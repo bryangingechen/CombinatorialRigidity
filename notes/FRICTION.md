@@ -6094,6 +6094,15 @@ limitations. Worth a once-over so future agents don't re-litigate.
 - **Fix:** `(n := n)` at the call; the restriction written out, with no `set`.
 - **Status:** idiom (resolved in-proof, one editor cycle each; no new pattern).
 
+### [idiom] `simp_all [eq_comm]` over the cases of a finite `InjOn` times out; `convert` against a `LinearIndepOn` goal gives an `↔`
+- **Where it bit:** Phase 46 item 1, `Pencil/EveryDimension/Characterization.lean`.
+- **Friction:** `Set.InjOn t {v, a, b}` for a `t` made of nested `if`s, by `rintro` into nine cases and
+  `simp_all [eq_comm]`, ran out of heartbeats. And `convert h using 1` with `h : LinearIndependent K …`
+  against `LinearIndepOn K p S` left the goal `LinearIndepOn … ↔ LinearIndependent …`, not an equation of families.
+- **Fix:** the abstract lemma `injOn_triple` from three `≠`, each then one `simpa` at the call; the equation
+  of families as a `have he`, then `rw [LinearIndepOn, he]`.
+- **Status:** idiom (resolved in-proof, one editor cycle each).
+
 ## Archived: Resolved (project-internal)
 
 The body of this section was moved to

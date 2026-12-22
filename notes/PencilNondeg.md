@@ -12,7 +12,7 @@ finite multigraph without loops. Then `G` has a pencil realization that is nonde
 - **(A)** `|A_v| ≤ 3` at every body `v`, and
 - **(B)** no triangle of `G` contains two hubs.
 
-**Status: proved on paper, not in Lean.** The coordinator checked every step of section 2 against the definitions of
+**Status: proved on paper, and in Lean at `d = 3`** (`pencilNondegFeasible_iff`, Phase 46 item 1)**.** The coordinator checked every step of section 2 against the definitions of
 the blueprint on 2026-12-22, 2.7 and 2.8 included, and found no gap. The Lean's conditions are those of
 `PencilNondegFeasible.hub_conditions` (`Pencil/Motive.lean`), which is the necessity at `d = 3`.
 
@@ -144,6 +144,8 @@ No rank was computed, and nothing was run over a finite field. The proof carries
 **Not shorter:** the seven cases, the lifts, the polynomials E and E_Z, `lem:pencil-rest-points` and `lem:pencil-rest-lifts-trivial`. They concern rank and extension, not existence.
 
 ## 5. Text that the theorem makes out of date
+
+The first item and the first open question were changed with item 1 of Phase 46; the third question is item 6's.
 
 - `pencil-realizations.tex`, after `lem:pencil-nondegenerate-necessary`: "We do not know whether the two conditions are sufficient".
 - `pencil-theorem.tex`, near line 374 ("is open"), and the first and third open questions, from about line 3866.
