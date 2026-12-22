@@ -15,9 +15,9 @@ groups of commits (`notes/pencil-read/lifting.md`); `pencil.tex` is deleted. The
 and item 36's subsection (2026-12-20), with one point, the remark `rem:pencil-why-lifting`, and
 groups 2 to 6 (2026-12-21), with a wish for figures. Not read by the PI: item 38, the overview's
 paragraph on why the proof uses lifted pictures; items 37 and 39, on dimension two (39, the Lean
-change, landed 2026-12-21). **The lifting chapter's two reads are in, and the first of two text
-commits that act on them**, with the shorter Lean proofs (item 11,
-`notes/pencil-read/lifting-reads.md`). **Next: the second**, for its last four subsections, then item 7.
+change, landed 2026-12-21). **The lifting chapter's two reads are acted on**, in two text
+commits and one of shorter Lean proofs (item 11, `notes/pencil-read/lifting-reads.md`). **Next: item
+7**, the induction chapter, which opens with an outline.
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -37,10 +37,10 @@ Seventeen nodes of the old chapters are merged or dropped, and `pencil.tex` is d
 plan, the decisions C1 to C25 and the account of each commit, with its calls, are
 `notes/pencil-read/lifting.md`. Groups 3 to 5 and item 37 are verified (C14, C17, C19, C21, C22);
 of group 6 the coordinator read the statements against their pins (2026-12-21). Item 39 is landed
-(2026-12-21). **Item 11's reads of it are banked and half acted on**: neither reader found a false
-theorem, formula or number, and the fixes in the opening and the first three subsections are made
-(`lifting-reads.md`, with the list of new prose), as are two shorter Lean proofs, with which the
-pairing of lines goes. The next text commit makes the fixes in the last four.
+(2026-12-21). **Item 11's reads of it are acted on (2026-12-21)**: neither reader found a false
+theorem, formula or number. The chapter has 2,579 lines, where it had 2,833, with one new example,
+an admissible picture that is not regular, and two shorter Lean proofs, with which the pairing of
+lines goes (`lifting-reads.md`, with the calls and the list of new prose).
 
 **What the stop has changed in the pattern**, for every chapter's builder, beside the exemplar
 (which shows those that apply to it, since item 28; the realizations chapter shows the one
@@ -304,9 +304,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
   is read with the rest: the thirteen notes of item 15, item 14's three nodes and its remark,
   and the exemplar's prose of the fifth round and of item 17 among them.
   *Done (2026-12-03)* for the realizations and the reduction chapters, each banked with its
-  merge (`notes/pencil-read/realizations.md`, with a Lean audit, and `reduction.md`). *In
-  progress* for the lifting chapter (`lifting-reads.md`): both reports banked, the first of two
-  text commits and the Lean commit landed (2026-12-21). *Open*: the reads of the other two, each at its completion.
+  merge (`notes/pencil-read/realizations.md`, with a Lean audit, and `reduction.md`). *Done
+  (2026-12-21)* for the lifting chapter (`lifting-reads.md`), in two text commits and a Lean commit.
+  *Open*: the reads of the other two, each at its completion.
 - [ ] **12. The table of labels and names** (decision 7), put to the PI and applied by a
   committed script: the labels 45b's rule left reading badly, the `-d-` infix where the twin is
   gone, the `sec:main-component-*` labels, the file and directory names. With them the two labels
@@ -365,12 +365,11 @@ scheduled:
 
 **Item 6 is landed (2026-12-19 to 21), with items 38 and 37: the lifting chapter is whole.**
 Item 39 is landed (2026-12-21).
-**The next concrete commit is item 11's second text commit, for the lifting chapter**: the readers'
-findings in the last four subsections of `pencil-lifting.tex`, by the coordinator's plan and
-`notes/pencil-read/lifting-reads.md`, *Left for the second commit*, which it extends with its own
-account. **Then item 7**, which opens as item 6 did, with an outline, and with the name of the
-property it proves (the same file, *The PI's two answers*). There is no stop at
-item 6. Open
+Item 11 is done for it (2026-12-21; `lifting-reads.md`).
+**The next concrete commit opens item 7, the induction chapter**, as item 6 opened: the outline,
+which the coordinator has ready, for `pencil-induction.tex`, with the name of the property that the
+chapter proves (`lifting-reads.md`, *The PI's two answers*) and the place of
+`lem:pencil-lifted-fibre-intersection` (the same file, *Recorded*). There is no stop at item 6. Open
 with the PI, to read: item 39's text, with its five calls; item 38's text, with its four calls; item
 37's two sentences, with its calls; item 20's 105 places (`notes/pencil-read/item20-objects.md`).
 The audit of item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.

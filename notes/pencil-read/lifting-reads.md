@@ -160,6 +160,93 @@ the text changes; in the Lean one hypothesis goes.
   `Graph.isMinLiftingPicture_embedEdges_iff` (`MainComponent/Bridge.lean`). `Graph.embedEdges` stays, for KT
   Theorem 5.6.
 
+## Second commit: the last four subsections
+
+2,752 lines, 20,604 words and 142,419 bytes before; 2,579, 18,958 and 132,184 after, with an example
+and the description of the flat lifted picture added. No node, pin, `\uses` edge or statement's strength
+changes; the flat split now follows the corollary of the flat rank.
+
+**Fixed**
+
+- B §5, A §1, the order in "The flat lifted picture": the corollary follows the flat rank, and the flat
+  split is the last lemma, with the reason that it is there: the overview proves the flat rank by it, and
+  the induction uses its first statement at all heights.
+- A 5.1, what the flat lifted picture looks like: a cone over the planar framework, with the flat of
+  every body as its vertex. Re-derived: at zero heights `Π_v` is the image of `K³` at every `v`, so
+  `Π_v^⊥` is spanned by the coordinate vectors of the heights, and `b_u^⊥ ∩ b_v^⊥` is the sum of that
+  span and of the point where the lines of `u` and `v` meet.
+- A 5.2, 5.3, the picture that is not regular: `ex:pencil-not-regular`, on `K_{2,3}`. Re-derived: the
+  condition at `a` and that at `b` are one equation on the three points of the line, so
+  `dim L(q) = 5 - 1 = 4`, and the flat rank is `24 + 3 - 4 = 23`; with the three points not on a line,
+  `L(q) = Aff(q)` and it is 24. The parameter count says that these pictures give its second family,
+  with `9 + 4` parameters (`2 + 3 + 4` for the line, the three points and the two others).
+- A 5.4, why the theorem is for simple graphs: before `thm:pencil-jj-equality`, with the doubled
+  five-cycle, where `dim L(q) = 5` and `3 + def_2 = 3`.
+- B §3, A §1, the fifty lines after `thm:pencil-jj-equality`: two sentences there, and one paragraph of
+  `rem:pencil-plates`. Out: Whiteley's Remark 2 (p. 287), which neither the text nor the readers could
+  connect to the claim; his Theorem 5.4, which section 9 of the overview has; Jackson and Jordán's
+  Theorem 7.4, on the same.
+- B told 1 to 9 and 14: one home each. The shortfall is told after the theorem only, and in the PI's
+  remark; a motion, the planar framework, the incidence structure and the independence of two lifted
+  points are cited from their homes.
+- B R1: the maps of the flat split are `S`, as in the Lean, the overview and `pencil-d.tex`, and `T` is
+  the matrix on the heights only; `|V| + 3|F| - |R|`; `|V(G)|` for `n` in the parameter count.
+- B §3 B: `thm:pencil-jj-equality` says "a general picture". `lem:pencil-flat-split` and
+  `lem:pencil-config-distinct-realization` are shorter by glosses.
+- B R5, `lem:pencil-config-distinct-realization`: its proof cites `lem:pencil-d-condition-linear`.
+- B R3, the passage on Crapo and Ryan: three sentences, with "locally linear" explained, after pp. 52-53
+  of the paper. Section 9 of the overview points to it.
+- B R4, the note after `lem:pencil-lifting-planes-motions`: its reason, that its two uses need the
+  dimension only.
+- B 2.5: `rem:pencil-d-flat-class` says "From `d = 3` on". B 2.6 to 2.8, A §3: the parameter count gives a
+  bound at every partition, and says what it counts. B 2.12: "flat picture" is named as the overview's.
+- A §1, B §5, the seven-cycle: an example of its own, `ex:pencil-seven-cycle`, with its moral.
+- A §7, B §4, the theta graph: what the overview derives is cited. What stays is that the picture is
+  regular, the planar rank 14, the two planes, and the rank at every height.
+- A §7, B §3 and §5, the list of "Dimension three": 46 lines for 99.
+- A §3, the two identifications of an affine function: one sentence after `lem:pencil-flat-split`.
+- B §3 F, B R6, "a node", "formalized" outside a note, sketches and lead-ins: the places on the line.
+
+**Recorded**
+
+- `lem:pencil-config-distinct-realization` and `lem:pencil-config-point-join-rank`: the text cites
+  `lem:pencil-d-condition-linear` and the proof of `lem:pencil-d-config-realization`, and the Lean proves
+  both steps again at `d = 3`. No `\uses` edge is added, as no Lean would back it.
+- B §4, "nothing uses": the second equivalence of `cor:pencil-d-flat-lifted-rank` and "if and only if every
+  height lies in `L(q)`" stay; the second is pinned. For the PI, with the others.
+- A §5, question 5: `cor:pencil-d-flat-lifted-rank` is about one given admissible picture, over any field.
+  The text says at `rem:pencil-d-flat-class` that the case of equal deficiencies follows from `d' = 2` too.
+- `lem:pencil-jj-chart` keeps "a nonzero polynomial `f`", with the rest of its text.
+
+**Judged wrong**: nothing of this share.
+
+**Calls**
+
+1. The panels that turn about fixed lines (A §7, "the best geometric description in the chapter") moved
+   from `rem:pencil-scenes` to "Dimension three", after the polar, in place of a paragraph on what `C'`
+   is not.
+2. The two new labels are of examples, which are not nodes of the graph.
+3. Jackson and Jordán's result and Whiteley's independent case are in `rem:pencil-plates`, not in a new
+   remark, as they are about that framework.
+4. One word of a docstring changed, the letter of the map of the flat split (`joinMotionsPlanes`).
+5. `lem:pencil-lifted-lose-nothing` is told in one sentence, without its hypotheses in vectors.
+
+**Prose that is new or substantially changed since the PI read the chapter**
+
+- *The general lifted picture*: the sentence on `K_{2,3}` after `def:pencil-min-lifting-picture`.
+- *The flat lifted picture*: the opening and the paragraph on the cone; the paragraph after
+  `def:pencil-lifting-planes`; the note after `lem:pencil-lifting-planes-motions`; the lead-ins of
+  `lem:pencil-lifting-space-deficiency` and `lem:pencil-flat-split`; the statement of the latter, and
+  the two paragraphs after its proof.
+- *The dimension of the lifting space*: the opening; the paragraph before `thm:pencil-jj-equality` and
+  its statement; the two paragraphs after its proof; the first sentence of `rem:pencil-d-flat-class`. (The
+  lead-in and proof of `lem:pencil-jj-chart` are the Lean commit's.)
+- *Dimension three*: the statement and the first half of the proof of
+  `lem:pencil-config-distinct-realization`; the paragraph on the panels that turn; the list; the last
+  paragraph.
+- *Examples and remarks*: the opening; the three examples; `rem:pencil-parameter-count`; the second half of
+  `rem:pencil-scenes`; `rem:pencil-plates`.
+
 ## The PI's two answers (2026-12-21)
 
 The coordinator asked two things, from the outline of item 7: (1) whether the pairing of lines goes
@@ -182,30 +269,13 @@ realization" of `def:rank-hypothesis`, which is at the deficiency rank too; the 
 "rank-liftable" and "lift-regular". **The PI has not chosen**; the coordinator said that the opening
 of the induction chapter would use the first unless the PI prefers another.
 
-## Left for the second commit
-
-The last four subsections. Beside the coordinator's plan for them, what the first commit leaves:
-
-- copies of facts whose home is now settled: the planar framework, in the opening of "The flat lifted
-  picture", before `lem:pencil-lifting-planes-motions` and in `lem:pencil-jj-chart` (home: after
-  `def:pencil-d-configuration`); what a motion is, twice in "The flat lifted picture" (home:
-  `sec:pencil-d-realization`); the incidence structure of bodies and closed neighbourhoods (home: after
-  `def:pencil-lifting-space`); the independence of two lifted points and the plane of `N[v]`, in the
-  proof of `lem:pencil-config-distinct-realization` (homes: `lem:pencil-d-config-realization`,
-  `lem:pencil-d-condition-linear`); Whiteley's p. 84 (home: after `def:pencil-lifting-system`);
-- the example of a picture that is not regular, and then a `\cref` to it from the paragraph after
-  `def:pencil-min-lifting-picture`.
-
 ## Recorded, not done
 
 - For the PI: the term for the property of `def:pencil-d-lifted-rank` (above), and perhaps one for the
   graphs "simple, connected, every body of degree at least two" (B rounds 1 and 3; the induction chapter
   uses both in every statement); the formula of the collineation lemma (the work log's *Blockers*); B's
   "statements that nothing uses" that carry pins.
-- For PENCIL-FIGURES (`notes/Phase45-design.md` §9.4), both readers' figure lists. They agree on three:
-  the planar framework beside its picture (B 1, A 2); why the one lifted picture must be over a regular
-  picture (B 2, A 3); the normal or polar form at `d = 3`, panels turning about fixed lines (A 1, B 4).
-  Both also ask for the ranks as bars.
+- For PENCIL-FIGURES: both readers' wishes are in `notes/Phase45-design.md` §9.4, one line each.
 - For item 7: `lem:pencil-lifted-fibre-intersection`. For item 10: the overview's dictionary, which says
   that the later chapters write "configuration", as `main-component.tex` still does (B 2.12).
 

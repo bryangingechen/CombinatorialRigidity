@@ -211,7 +211,7 @@ theorem mem_joinMotions_iff_of_gradePi_eq_zero {G : Graph α β} (hG : G.Connect
   rw [hc u he.left_mem w he.right_mem, sub_self]
   exact Submodule.zero_mem _
 
-/-- **The flat split as a linear map** (the map `T ↦ h` of `lem:pencil-flat-split`, which is not
+/-- **The flat split as a linear map** (the map `S ↦ h` of `lem:pencil-flat-split`, which is not
 pinned): `S ↦ ⋀²π ∘ S`, from the motions at the configuration `(q, z)` to the lifting planes `F(q)`
 (`gradePi_comp_mem_liftingPlanes`). -/
 noncomputable def joinMotionsPlanes (G : Graph α β) (q : α × Fin 2 → K) (z : α × Fin m → K) :

@@ -1189,6 +1189,19 @@ Working codenames, the coordinator's; the PI may rename them.
   scene `S_G`. The overview has eleven figures, of which `fig:pencil-lifted-picture` and
   `fig:pencil-theta-fold` are the nearest, and the later chapters have none. The PI settles the
   scope at the open, the other rebuilt chapters included or not.
+  The two readers of item 11 (2026-12-21; `notes/pencil-read/lifting-reader-a.md` §8, `-b.md` §7):
+  - both: a picture of a small graph beside its planar framework, a line for each body, a pin for each
+    edge, at `lem:pencil-lifting-planes-motions`;
+  - both: why the one lifted picture is over a regular picture: the pictures as a base, `L(q)` over each,
+    a section through one height, and a picture where `dim L(q)` jumps, `K_{2,3}` say, at
+    `lem:pencil-d-lifted-one-witness`;
+  - both: the polar at `d = 3`: the panels through fixed lines of the plane `ζ = 0`, vertical at zero
+    heights and turned about these lines at others, in "Dimension three";
+  - both: the ranks as bars, the planar, the flat and the deficiency rank with the two gaps, for the theta
+    graph (B), and for the seven-cycle at `d = 3` and `4` (B);
+  - A: a diagram of the maps between the motions, `F(q)` and `L(q)`, with the kernel of `⋀²φ` and the
+    dimensions, at `lem:pencil-flat-split`;
+  - A: the two families of `K_{2,3}` side by side, at `rem:pencil-parameter-count`.
 - **PENCIL-NONDEG.** Which graphs have a nondegenerate pencil realization (§7, the third
   question; the PI: "It seems like a missing piece for the story?"). First step: by exact
   computation on small graphs, whether the two necessary conditions of
