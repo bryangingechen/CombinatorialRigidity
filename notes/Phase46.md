@@ -54,9 +54,10 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 
 ## Hand-off / next phase
 
-**The next concrete commit is the first half of item 2: necessity in dimension `d`** (`notes/PencilNondeg.md` §2.5),
-over any field and with no projection. If `G` is `GradedPencilNondegFeasible K k G`, then the two conjuncts of
-`PencilNondegFeasible.hub_conditions` hold. If the session has room, the `iff` lands with it.
+**The next concrete commit is item 2, the theorem in dimension `d`**: necessity over any field with no projection
+(`notes/PencilNondeg.md` §2.5), the `iff`, and `gradedPencilNondegFeasible_iff` as its corollary. **Item 3 follows in the same
+dispatch, as a commit of its own**, since item 2 leaves the old proof without a user. If the `iff` does not fit, land the
+necessity alone and say so here.
 
 **Item 2 in Lean** (names read in the source on 2026-12-22, the route not compiled):
 - *Necessity*: `HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd` (`EveryDimension/Realization.lean`) puts the
@@ -71,7 +72,14 @@ over any field and with no projection. If `G` is `GradedPencilNondegFeasible K k
   `hasGradedNondegPencilRealization_of_simple` (`Generic.lean`) and `Nonvacuity.lean`; check whether both have it. It sits in
   `Feasible.lean`, upstream of the characterization, so it has to move downstream, and `Generic.lean` has to import that.
 - *Blueprint*: `thm:pencil-nondegenerate-characterization` is at `d = 3`, in the first subsection of the chapter. The
-  statement in dimension `d` goes to `lem:pencil-nondegenerate-dimensions`, whose proof changes with the Lean.
+  statement in dimension `d` goes to `lem:pencil-nondegenerate-dimensions`, whose proof changes with the Lean: §2.4 and
+  §2.5 in place of the projection. The necessity is told once. If it gets a node of its own in dimension `d`, then
+  `lem:pencil-nondegenerate-necessary` is its case `d = 3` and does not repeat the argument.
+
+**Item 3 in Lean** (counted at `0beeeb90`): from `exists_mem_notMem_two` to `exists_proj_of_pencilNondegConditions`,
+`Feasible.lean` has 22 declarations. `exists_forall_mem_of_isZariskiOpen` is used in `Characterization.lean` and stays. The
+other 21 are named in no other Lean file and pinned by no node. Nothing above them loses its last user:
+`isZariskiOpen_univ` is used by `isZariskiOpen_imp`. The module's docstring describes the old proof.
 
 After Phase 46: PENCIL-FIGURES, then ORIGAMI, each opened with the PI.
 
