@@ -14,7 +14,7 @@ a wish for figures. Not read by the PI: the two chapters on the induction, `penc
 `notes/pencil-read/nondegenerate.md`, `nondegenerate-reads.md`); item 38, the
 overview's paragraph on why the proof uses lifted pictures; items 37 and 39, on dimension two.
 
-**Next: item 10**, the overview's own edits, by its list below; then item 12, the table of labels, for the PI.
+**Next: item 10 (c)**, of the overview's own edits, by its list below; then (d), (e) and item 12, the table of labels, for the PI.
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -95,7 +95,8 @@ the overview (its entry has where the cut sentences are).
   `pencil-theorem.tex`; one sentence of `pencil-theorem.tex`, the
   order of the three cases on at least three bodies in the reduction's proof; and the rules of
   `blueprint/AUTHORING.md` as worded, principle C's *Where a proof ends* since item 36 among them.
-- of `pencil-theorem.tex`, item 20's 105 rewritten places: `notes/pencil-read/item20-objects.md`.
+- of `pencil-theorem.tex`, item 20's 105 rewritten places: `notes/pencil-read/item20-objects.md`; and item 10's:
+  `notes/pencil-read/item10-overview.md`, with three proofs of section 6 that are now other proofs.
 - of `pencil-induction.tex` and `pencil-cases.tex`: all.
 - of `pencil-lifting.tex`: what item 11 changed after the PI's read, listed by subsection in
   `lifting-reads.md`; the rest is read (group 1 on 2026-12-20, groups 2 to 6 on 2026-12-21). With it,
@@ -163,9 +164,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
 - [x] **1. The reduction** (`pencil-reduction.tex`; the new chapter's section 5). Two nodes merged or
   moved (*Decisions*).
 - [x] **2. The first stop with the PI.** The reduction chapter read as the exemplar, 2026-11-20
-  to 2026-12-02, in six rounds (*Decisions*): the induction restated, base cases first; one
-  subsection to a case; "mutually incident"; the base case's formalization note as prose; the
-  fifth, with item 17; the sixth, objects that act. **Signed off by the PI 2026-12-02.**
+  to 2026-12-02, in six rounds (*Decisions*). **Signed off by the PI 2026-12-02.**
 - [x] **3. S18 and S19** (design doc §6), approved by the PI 2026-12-02; one Lean commit each.
 - [x] **4. The moves of decision 4 that no chapter slice makes** (landed 2026-12-03); of the
   other rows of the eighteen, item 10 has two and item 6 keeps one.
@@ -176,12 +175,10 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `notes/pencil-read/item21-for-the-pi.md`. The work it made is items 22 to 30.
 - [x] **22. The incidence lemma, adopted** (the PI, 2026-12-08, bullet 1; landed 2026-12-08, one
   Lean commit): `dotProduct_point_eq_zero_of_isLink` (`Pencil/Motive.lean`) at the eleven calls.
-- [x] **23. S23: `exists_coplanarPanelRealization_cycle` deleted** (bullet 5; landed 2026-12-08).
-- [x] **24. S22, a trial** (bullet 5). Passed the PI's test; landed 2026-12-08 (`0300b2b8`).
-- [x] **25. S24, a trial** (6.3). Passed the PI's test; landed 2026-12-08 (`63a592c8`).
-- [x] **26. The realizations chapter, its second version** (landed 2026-12-08; rebuilt by item 35).
-- [x] **27. `lem:decomposable-extensor-span-unique` restated for `j` vectors** (6.8; `meet.tex`).
-- [x] **28. The reduction chapter, its second version** (landed 2026-12-08; `reduction.md`).
+- [x] **23, 24, 25. S23, a deletion; S22 and S24, two trials** (bullet 5, 6.3), landed 2026-12-08; the trials
+  passed the PI's test (`0300b2b8`, `63a592c8`).
+- [x] **26, 27, 28. The second versions of the two chapters**, and `lem:decomposable-extensor-span-unique` restated
+  for `j` vectors (6.8; `meet.tex`), landed 2026-12-08 (`reduction.md`).
 - [x] **29. The singleton bound, a trial** (the PI, 2026-12-08; `lem:deficiency-singleton-bound`;
   S26). Landed 2026-12-08; kept by the PI on 2026-12-17; `fmlnote:singleton-bound-split` deleted.
 - [x] **30. The PI's read of the two second versions** (the PI, 2026-12-08: "Sure, let's have
@@ -205,9 +202,8 @@ One commit each unless the item says otherwise. Sections are named by their labe
   *(e)*. **Read and passed by the PI**, (a) on 2026-12-18 and (b) to (e) on 2026-12-19.
 - [x] **36. The reduction chapter's comments at `d = 3`, in a subsection of their own** (the PI,
   2026-12-19: "the d=3 comments spread throughout the chapter might work better as their own
-  subsection, as we did in the realizations chapter"). Landed 2026-12-19, text only: the ten
-  places are "Dimension three", the chapter's last subsection; principle C's *Where a proof
-  ends* has the rule (`reduction.md`, *Dimension three, a subsection*). Read by the PI 2026-12-20.
+  subsection, as we did in the realizations chapter"). Landed 2026-12-19, text only
+  (`reduction.md`, *Dimension three, a subsection*). Read by the PI 2026-12-20.
 - [x] **37. Pointers to where dimension two is told** (the PI, 2026-12-19: "we should add
   pointers there in a few other places where a reader might be naturally curious about d=2.
   (Can be done in a later step, perhaps)"). Landed 2026-12-20, text only: one sentence after
@@ -229,14 +225,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
 - [x] **9. Nondegenerate realizations** (`pencil-nondegenerate.tex`; section 7 and section 8's lifts), 2026-12-22,
   one commit; `main-component.tex` and `pencil-d.tex` are deleted: `notes/pencil-read/nondegenerate.md`.
 - [ ] **10. The new chapter's own edits** (`pencil-theorem.tex`), in parts, a commit each or fewer:
-  (a) *The induction, sections 5, 6 and 8, as the chapters now have it*: three and four interior bodies by the radical
-  argument, for `3 ≤ d ≤ 6`; two by `lem:pencil-insertion-two`'s, which moves one body; one argument for the
-  additive set, in place of the table of six sets `W` split by `def_3(G)`; the sentences on `d = 7`; "Two arguments
-  … carried out differently" completed; the citation of the count for `(6/5)|V(G)|`; "by two"; `k ≥ 0`.
-  (b) *Letters and terms*: `μ_t z` for `z(t)`; `ℓ` and `p` for `λ` and `m`; `G''`, `Λ''` for the graph with `x_2`
-  suppressed; "path of bridges"; "maximal chain", "usable chain" and "star"; the dictionary's obsolete rows out;
-  `N[v]`, `N_{≥3}[v]` and `T` defined in the preliminaries, citing `def:pencil-closed-nbhd`, and used in
-  statements and conditions (6.7).
+  (a) *The induction, as the chapters now have it*, and (b) *letters and terms*: done, 2026-12-22, but for the
+  symbols: `N[v]`, `N_{≥3}[v]` and `T` defined in the preliminaries, citing `def:pencil-closed-nbhd`, and used in
+  statements and conditions (6.7). They go with (c). Every changed place: `notes/pencil-read/item10-overview.md`.
   (c) *Claim (c), sections 7 to 9*, by `nondegenerate-reads.md`, *For item 10*: what `lem:pencil-generic-steer` says; what
   both tell in full, told shorter here.
   (d) *The class of the induction* (7.1, from the reduction chapter): why it is larger than the two-edge-connected
@@ -308,11 +299,11 @@ scheduled:
 
 ## Hand-off / next phase
 
-**All six chapters are written, and their reads are acted on** (items 1, 5, 6, 7, 9 and 11). **Next is item 10, part (a)**:
-read `pencil-theorem.tex` sections 5, 6 and 8 beside `pencil-induction.tex` and `pencil-cases.tex`, and make the changes of
-(a), each checked in the chapter it cites; the overview has its figures and is read by the PI, so change a sentence only where
-the list or a chapter requires it, and add each changed place to the list of prose not read (*Current state*). Then (b) to
-(e), item 12's table for the PI, and the close.
+**All six chapters are written, and their reads are acted on** (items 1, 5, 6, 7, 9 and 11). Of item 10, parts (a) and
+(b) are done. **The next concrete task is item 10, part (c)**: sections 7 to 9 of `pencil-theorem.tex` beside `pencil-nondegenerate.tex`, by the list
+*For item 10* of `nondegenerate-reads.md`, with the symbols `N[v]`, `N_{≥3}[v]` and `T`. The overview is read by the PI, so
+change a sentence only where the list or a chapter requires it, and add each changed place to `item10-overview.md`. Then
+(d) and (e), item 12's table for the PI, and the close.
 The findings on the Lean, for the PI, are lists in `induction.md`, `induction-reads.md`, `nondegenerate.md` and
 `nondegenerate-reads.md`; the largest is that the steps at `d = 3` follow from the general ones (about 500 lines).
 Open with the PI, to read: the chapters above; item 39's text, with its five calls; item 38's text, with its

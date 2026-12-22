@@ -1595,7 +1595,9 @@ space are moved to the overview's end. The two reads of the induction chapters f
 both chapters are redrafted by them (2026-12-22): the induction is stated at the start as a list of cases,
 base cases first, and the case analysis is a tenth shorter. The two reads of the last chapter found no
 false result, and it is redrafted by them the same day, on the same plan, with an example of a lift that
-does not extend. Next are the overview's own edits (`notes/Phase45d.md`).
+does not extend. The overview's own edits have begun (2026-12-22): its account of the induction on lifted
+pictures follows the two chapters, with one short argument for the additive set in place of a table of six
+cases. Next is its account of claim (c) (`notes/Phase45d.md`).
 Detail →
 `notes/Phase45d.md` + `notes/Phase45-design.md`.
 
