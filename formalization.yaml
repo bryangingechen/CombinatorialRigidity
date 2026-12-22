@@ -164,7 +164,7 @@ sources:                                                          # [required] l
       (CombinatorialRigidity.Molecular.PanelHingeFramework.molecular_conjecture and its multigraph
       form; phase 40), over any infinite field, not by Jackson-Jordán's own argument.
       Formalizing that argument as a second proof is a queued item. The pencil realization
-      theorem's main-component argument (phase 40) uses their theorem in the form of an equality for the
+      theorem's induction on lifted pictures (phase 40) uses their theorem in the form of an equality for the
       lifting space of a general planar drawing, derived here from the n = 2 rank formula.
 
   - title: "On the rigidity of molecular graphs"
@@ -208,7 +208,7 @@ sources:                                                          # [required] l
     location: "§8.3 (liftings of plane pictures)"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "The lifting space of the pencil realization theorem's main-component argument (phase 40) is the space of liftings of a planar picture in the sense of scene analysis; the proofs are self-contained."
+    note: "The lifting space of the pencil realization theorem's proof (phase 40) is the space of liftings of a planar picture in the sense of scene analysis; the proofs are self-contained."
 
   - title: "Combinatorial Rigidity: Graphs and Matroids in the Theory of Rigid Frameworks"
     authors: ["T. Jordán"]
@@ -276,8 +276,8 @@ status:
     the molecular reading, the panel is the plane of an atom's bonds and the point is the atom's
     centre): every spanning multigraph attains the deficiency rank by such a realization, over
     any infinite field (pencil_realization_theorem; the question appears to be new). Phase 39 reduced it
-    to two main-component statements. Phase 40 proved them by lifting pictures of the graph in
-    the plane into space, the heights of the lifts forming a linear space, the lifting space,
+    to two statements on simple two-edge-connected multigraphs. Phase 40 proved them by lifting
+    pictures of the graph in the plane into space, the heights of the lifts forming a linear space, the lifting space,
     after extending Theorems 5.5/5.6 and the molecular conjecture to dimension 2, where the
     molecular conjecture is Jackson-Jordán's 2008 pin-collinear theorem, here over any infinite
     field. Phase 41 (closed 2026-10-29) ended a review of the blueprint against the Lean: each
@@ -316,17 +316,20 @@ status:
     phase 39 had reduced the theorem to, each a special case of a conjunct of the theorem and used
     by no proof once the theorem came from every dimension. Last, it wrote a road map of the proof
     in the blueprint, in the manner of Katoh-Tanigawa's own (KT section 1.1), with a remark, not
-    formalized, on why the nondegenerate claim is not proved through the main component. The main
+    formalized, on why the nondegenerate claim is not proved by lifting plane pictures. The main
     results' statements and axioms are unchanged. Phase 44 (closed 2026-11-13) rewrote the blueprint's
     exposition of the pencil proof against its sources in scene analysis (Whiteley 1982, 1984 and
-    1989; Sugihara 1984; Jackson-Jordan 2006), and its road map now says which parts of the proof
+    1989; Sugihara 1984; Jackson-Jordan 2006), and it now says which parts of the proof
     are classical and which, as far as we have found, are new. In the Lean, the flat split is
     proved in every dimension, the three-dimensional flat rank follows from the every-dimension
     one, one definition is renamed and the docstrings cite their sources. The main results'
     statements and axioms are unchanged. Phase 45 (in progress) rewrites the blueprint's exposition
-    of the pencil proof for a reader from rigidity theory, first as one new chapter read from start
-    to finish and then by reorganizing the three pencil chapters behind it, with no main result's
-    statement to change; it has no Lean yet.
+    of the pencil proof for a reader from rigidity theory: one new chapter read from start
+    to finish, and behind it six chapters that give the proof in full in every dimension, each result
+    once, in place of the three earlier ones. In the Lean, coined names are replaced by descriptive
+    ones, several steps in dimension three are derived from their forms in every dimension, the
+    first two claims are proved from dimension two on, and some proofs follow the text's shorter
+    arguments. The main results' statements are unchanged, up to names.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]          # only Lean/mathlib standard axioms; no project-specific axioms
@@ -731,12 +734,12 @@ fidelity:
     each inductive seed off the zero locus of the finitely many polynomials that composition
     tests; the statements proved are the same. The pencil realization theorem has no literature
     source; it is formalized from the project's own informal proof, whose nondegenerate claim
-    did not follow from the main-component argument as planned (at K_{2,3}, two bodies with three
+    did not follow from the lifting of plane pictures as planned (at K_{2,3}, two bodies with three
     common neighbours, no configuration over a general picture is nondegenerate) and is proved
     instead as the case d = 3 of the nondegenerate claim in every dimension, by phase 42's lifting
     argument. Its form in every dimension (phase 42) is likewise formalized
-    from the project's own informal proof, the blueprint chapter on the pencil in every dimension:
-    each Lean statement is at least as strong as its blueprint node, save that one lemma's case of
+    from the project's own informal proof, then a blueprint chapter of its own (phase 45 has since
+    rebuilt it): each Lean statement is at least as strong as its blueprint node, save that one lemma's case of
     two bodies assumes the type of bodies nonempty, an artifact of the formal carrier at zero bodies
     (the main result assumes a body), and each Lean proof whose route departs from the chapter's is
     recorded for the cleanup that follows (notes/Cleanup42.md's proof-route ledger: 34 rows, 27 of
@@ -974,7 +977,7 @@ alignment:
         theorem in every dimension (the entry below), through the four d = 3 bridges named there;
         its non-simple bare case is Katoh-Tanigawa Lemma 6.2's parallel-edge contraction, without
         minimality (CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_parallel).
-        Phase 40's induction on the main component at d = 3 (Graph.SimpleConnectedTwoLeDegree.hasLiftedRank) enters
+        Phase 40's induction on lifted pictures at d = 3 (Graph.SimpleConnectedTwoLeDegree.hasLiftedRank) enters
         through the coverage in every dimension, which embeds dimension three.
 
     - source: "The pencil realization theorem in every dimension (posed and proved by this project, 2026; no literature source found)"

@@ -202,23 +202,22 @@ equivalence is provably false for the intersection-based panel-hinge
 frameworks the simple-graph statements use.
 
 **How the pencil realization theorem is proved (phases 39–40).** Phase 39 (closed 2026-09-25)
-reduced it, in Lean, to two statements about the main component (below): every simple
-two-edge-connected multigraph on at least three bodies has a pencil realization at the deficiency
-rank with the points of adjacent bodies distinct, and a nondegenerate one at that rank whenever it has a nondegenerate
-pencil realization at all. Phase 40 (closed 2026-09-29) proved both, formalizing a proof first
-worked out informally and independently checked. Its first step extended Theorems 5.5 and 5.6 and
-the molecular conjecture from dimension three down to the plane (above). The proof then lifts
-pictures of the graph in the plane: a picture places each body at a point of the plane, a height
-lifts that point into space, and the hinge of an edge is the line through the lifted points of its
-ends. The heights at which each body's point lies in a plane with its neighbours' points form a
-linear space, the lifting space, whose dimension at a general picture is Jackson–Jordán's rank
-formula for pin-collinear frameworks, derived here from the plane case. The main component is the
-closure of these lifts over the pictures at which the lifting space is smallest. For every simple
-connected graph of minimum degree at least two, a general member of it attains the deficiency rank,
-by an induction through cut-vertex, bridge, cycle, ear and contraction steps; this gives
-the first statement. The second does not follow this way; it is the three-dimensional case of the
-nondegenerate claim in every dimension, whose induction (phase 42, below) needs no
-three-dimensional argument of its own.
+reduced it, in Lean, to two statements: every simple two-edge-connected multigraph on at least
+three bodies has a pencil realization at the deficiency rank with the points of adjacent bodies
+distinct, and a nondegenerate one at that rank whenever it has a nondegenerate pencil realization
+at all. Phase 40 (closed 2026-09-29) proved both, formalizing a proof first worked out informally
+and independently checked. Its first step extended Theorems 5.5 and 5.6 and the molecular
+conjecture from dimension three down to the plane (above). The proof then lifts pictures of the
+graph in the plane: a picture places each body at a point of the plane, a height lifts that point
+into space, and the hinge of an edge is the line through the lifted points of its ends. The
+heights at which each body's point lies in a plane with its neighbours' points form a linear
+space, the lifting space, whose dimension at a general picture is Jackson–Jordán's rank formula
+for pin-collinear frameworks, derived here from the plane case. For every simple connected graph
+of minimum degree at least two, a general lift of a general picture attains the deficiency rank,
+by an induction with steps at a cut vertex, at a path of bridges, at a cycle and at a chain of
+bodies of degree two, and steps by contraction; this gives the first statement. The second does
+not follow this way; it is the three-dimensional case of the nondegenerate claim in every
+dimension, whose induction (phase 42, below) needs no three-dimensional argument of its own.
 
 Phase 41 (closed 2026-10-29) ended a review of the blueprint against the
 Lean: the statements that claimed more or less than their Lean
@@ -233,7 +232,7 @@ three-dimensional proof dimension-general, a few of its steps needing new
 arguments in higher dimensions. The proof runs the three-dimensional
 induction once with `d − 2` heights in place of one, calling on the
 three-dimensional theorem, embedded in a higher dimension, at the graphs
-whose deficiency is the same in both. It needed one new step, at ears
+whose deficiency is the same in both. It needed one new step, at chains
 with few interior bodies, first proved by hand in dimension four. On top
 of the induction, the reduction to all multigraphs runs in every
 dimension, and the nondegenerate claim is proved by lifting nondegenerate
@@ -257,9 +256,10 @@ edge, parallel edges, and a simple two-edge-connected multigraph), and
 where no other step applies the proof contracts a rigid set instead of
 using the two unnecessary cases. The two statements of Phase 39 went too,
 as special cases of the theorem's claims that no proof used any more. The
-blueprint's pencil chapter now opens with a road map of the proof, in the
-manner of Katoh and Tanigawa's. A remark explains why the nondegenerate
-claim is not proved through the main component: over a general picture,
+blueprint gained a road map of the proof, in the manner of Katoh and
+Tanigawa's, which phase 45's new chapter has since replaced. A remark
+explains why the nondegenerate claim is not proved by lifting pictures of
+the plane: over a general picture,
 the points of a set of bodies that is rigid in the plane all lie in one
 plane.
 
@@ -268,16 +268,18 @@ sources, with no change to what it proves. The space of heights the proof
 works in is the space of scenes over a plane picture, from scene analysis
 (Whiteley, Sugihara), and two of its steps are Whiteley's correspondence
 between scenes and the motions of a framework. The blueprint now cites
-these sources, and its road map says which parts of the proof are
+these sources, and says which parts of the proof are
 classical and which, as far as we have found, are new: the class of
 pencil realizations, the theorem and its three inductions.
 
 Phase 45, in progress, rewrites that account so that a mathematician
-working in rigidity theory can follow it, again with no change to what is
-proved. It will add one chapter that is read from start to finish: the
-theorem in plain words, examples with figures, and the proof in dimension
-three with its main steps argued. The three detailed chapters will then
-be reorganized behind it.
+working in rigidity theory can follow it, again with no change to what the
+theorem says. The blueprint now has one chapter that is read from start to
+finish: the theorem in plain words, examples with figures, the proof in
+dimension three with its main steps argued, what changes in higher
+dimensions, and some open questions. Behind it, six chapters give the proof
+in full in every dimension, each result once, in place of the three earlier
+ones. Some of the Lean proofs follow shorter arguments found for the text.
 
 See `ROADMAP.md` for the canonical hand-off doc — directory layout, status,
 mathematical plan, and engineering conventions. `DESIGN.md` carries

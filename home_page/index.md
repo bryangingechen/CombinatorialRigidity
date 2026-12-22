@@ -191,21 +191,21 @@ three-dimensional case of the theorem in every dimension, with the cases
 of the reduction proved once for every dimension and a short note on the
 old route; the reduction runs on structural cases; the two unnecessary
 cases are gone; and so are the two statements of Phase 39, as special
-cases of the theorem's claims that no proof used any more. The
-blueprint's pencil chapter now opens with a road map of the proof.
-Phase 44 rewrote the blueprint's account of the proof against its
+cases of the theorem's claims that no proof used any more. Phase 44 rewrote
+the blueprint's account of the proof against its
 sources in scene analysis (Whiteley, Sugihara), with no change to what it
-proves: the road map now says which parts of the proof are classical and
+proves: it now says which parts of the proof are classical and
 which, as far as we have found, are new.
 Phase 45, in progress, rewrites that account so that a mathematician
-working in rigidity theory can follow it, with no change to what is
-proved: one new chapter read from start to finish, with examples and
-figures, and then the three detailed chapters reorganized behind it.
+working in rigidity theory can follow it, with no change to what the
+theorem says: one new chapter is read from start to finish, with examples
+and figures, and behind it six chapters give the proof in full in every
+dimension, in place of the three earlier ones.
 
 ### How the pencil realization theorem is proved
 
 Phase 39 (closed 2026-09-25) reduced the theorem, in Lean, to two
-statements about the main component (below): every simple two-edge-connected
+statements: every simple two-edge-connected
 multigraph on at least three bodies has a pencil realization at the deficiency rank with
 the points of adjacent bodies distinct, and a nondegenerate one at that rank
 whenever it has a nondegenerate pencil realization at all. Phase 40 (closed
@@ -218,14 +218,14 @@ hinge of an edge is the line through the lifted points of its ends. The
 heights at which each body's point lies in a plane with its neighbours'
 points form a linear space, the lifting space, whose dimension at a general
 picture is Jackson–Jordán's rank formula for pin-collinear frameworks,
-derived here from the plane case. The main component is the closure of
-these lifts over the pictures at which the lifting space is smallest. For
-every simple connected graph of minimum degree at least two, a general
-member of it attains the deficiency rank, by an induction through
-cut-vertex, bridge, cycle, ear and contraction steps; this gives
-the first statement. The second does not follow this way; it is the
-three-dimensional case of the nondegenerate claim in every dimension,
-whose induction (below) needs no three-dimensional argument of its own.
+derived here from the plane case. For every simple connected graph of
+minimum degree at least two, a general lift of a general picture attains
+the deficiency rank, by an induction with steps at a cut vertex, at a path
+of bridges, at a cycle and at a chain of bodies of degree two, and steps by
+contraction; this gives the first statement. The second does not follow
+this way; it is the three-dimensional case of the nondegenerate claim in
+every dimension, whose induction (below) needs no three-dimensional
+argument of its own.
 
 In every dimension, phase 42 likewise formalized a proof first worked out
 on paper and independently checked. A paper check found most of the
@@ -233,7 +233,7 @@ three-dimensional proof dimension-general, a few of its steps needing new
 arguments in higher dimensions. The proof runs the three-dimensional
 induction once with $d - 2$ heights in place of one, calling on the
 three-dimensional theorem, embedded in a higher dimension, at the graphs
-whose deficiency is the same in both. It needed one new step, at ears with
+whose deficiency is the same in both. It needed one new step, at chains with
 few interior bodies, first proved by hand in dimension four. On top of the
 induction, the reduction to all multigraphs runs in every dimension, and
 the nondegenerate claim is proved by lifting nondegenerate
@@ -274,13 +274,13 @@ The table below and `ROADMAP.md` carry the fine-grained status.
 |    24 | 3-D generic bar-joint rigidity matroid (linear-matroid form) | `GenericRigidityMatroid.lean` | ✓ |
 |    25 | projective duality + the molecule modelling equivalence | `SquareGraph.lean`, `GeneralPositionPlacement.lean`, `Molecular/Molecule/` | ✓ |
 |    26 | the molecule application (Corollary 5.7) | `Molecular/Molecule/`, `GenericRigidityMatroid.lean` | ✓ |
-|    39 | the pencil realization theorem: reduction to two statements about the main component | `Molecular/Molecule/Pencil/` | ✓ |
-|    40 | the pencil realization theorem: the main-component proof of the two statements (and the plane case of Theorems 5.5/5.6) | `Molecular/` | ✓ |
+|    39 | the pencil realization theorem: reduction to two statements about simple two-edge-connected multigraphs | `Molecular/Molecule/Pencil/` | ✓ |
+|    40 | the pencil realization theorem: a proof of the two statements by lifting pictures of the plane (and the plane case of Theorems 5.5/5.6) | `Molecular/` | ✓ |
 |    41 | each hinge at the ends of its own edge, built into the panel-hinge framework; the generic rank theorems at every graph; a Lean declaration for each claim the blueprint made without one | `Molecular/` | ✓ |
 |    42 | the pencil realization theorem in every dimension: a proof on paper, then its formalization | `Molecular/` | ✓ |
 |    43 | a simpler proof of the pencil realization theorem | `Molecular/` | ✓ |
 |    44 | the proof of the pencil realization theorem set against its sources in scene analysis | blueprint, `Molecular/` | ✓ |
-|    45 | the proof of the pencil realization theorem made readable: one chapter read from start to finish, then the detailed chapters reorganized | blueprint | in progress |
+|    45 | the proof of the pencil realization theorem made readable: one chapter read from start to finish, and the detailed chapters rebuilt behind it | blueprint, `Molecular/` | in progress |
 
 See [`ROADMAP.md`](https://github.com/bryangingechen/CombinatorialRigidity/blob/master/ROADMAP.md)
 for the full mathematical and engineering plan,

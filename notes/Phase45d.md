@@ -252,6 +252,8 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `formalization.yaml` printing the axioms of Phase 44's close; `intro.tex`, `README.md` and
   `home_page/index.md` re-summarized; the queue row's `done` set, the row the PI's to flip.
   At the stop the PI is given the list of prose not yet read (*Current state*).
+  Done, 2026-12-22: `README.md`, `home_page/index.md`, `formalization.yaml` and `intro.tex` say what
+  the six chapters are, and no longer "main component"; at the close only "in progress" changes there.
 
 ## Blockers / open questions
 
@@ -276,9 +278,9 @@ scheduled:
 **All six chapters are written, their reads are acted on, and the overview follows them** (items 1, 5, 6, 7 and 9 to
 11). Item 12's table of labels is with the PI
 (`notes/pencil-read/item12-labels.md`, Q1 to Q3), and nothing is renamed before the answers.
-**The next concrete task is a part of item 13 that does not wait for them**: `README.md`, `home_page/index.md`,
-`formalization.yaml` and the paragraph of `intro.tex` on Phase 45, which still say "main component" or describe the old
-chapters. After the answers: the rename (item 12), then the rest of the close.
+**The next concrete task is the rest of item 13 that does not wait for them**, easier while the labels are the old
+ones: every row of slice 9's node table accounted for by its fate, and MERGE's lists (a) to (g) (`notes/Phase45c.md`
+*Hand-off*) discharged or reported. After the answers: the rename (item 12), then the rest of the close.
 The findings on the Lean, for the PI, are lists in `induction.md`, `induction-reads.md`, `nondegenerate.md` and
 `nondegenerate-reads.md`; the largest is that the steps at `d = 3` follow from the general ones (about 500 lines).
 Open with the PI, to read: the chapters above; the overview's changed places (`item10-overview.md`); item 39's text, with its five calls; item 38's text, with its

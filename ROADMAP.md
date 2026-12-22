@@ -1599,7 +1599,8 @@ does not extend. The overview's own edits have begun (2026-12-22): its account o
 pictures follows the two chapters, with one short argument for the additive set in place of a table of six
 cases. So does its account of claim (c). Its last section now says what is open: among other questions, which
 graphs have a nondegenerate realization, with the 933 small graphs tested. The table of new label
-names is written and waits for the PI (`notes/Phase45d.md`).
+names is written and waits for the PI, and the reader-facing summaries describe the six chapters
+(`notes/Phase45d.md`).
 Detail →
 `notes/Phase45d.md` + `notes/Phase45-design.md`.
 
