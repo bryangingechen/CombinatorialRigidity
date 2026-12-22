@@ -25,14 +25,22 @@ coordinator's side is `CLOUD.md`.
   `CLAUDE.md` has it. The VM's default is another author. The trailer names your own model.
 - **One commit, pushed once every gate is green**: `git push origin HEAD:refs/heads/<branch>`. The push is
   what the coordinator waits for, so push nothing unfinished. A prompt that names several commits gets them
-  one at a time, in its order: gates, commit, push, and only then the next. If one is blocked, stop there. If it is refused because the branch moved, fetch, rebase, run the gates again, push. Never
-  force. Push no other branch, open no pull request or issue, and send no notification.
+  one at a time, in its order: gates, commit, push, and only then the next. If one is blocked, stop there.
+  If a push is refused because the branch moved, fetch, rebase, run the gates again, push. Never force.
+  Push no other branch but the one for long results (below), open no pull request or issue, and send no
+  notification.
 - **At your stop time** (a clock time in UTC, in your prompt), with the gates not green: push nothing to the
-  branch, and return `BLOCKED` with what is done, what is not, and the patch if it is short. The VM is
-  thrown away, so what you don't return is lost.
+  branch, and return `BLOCKED` with what is done and what is not. The VM is thrown away, so push the patch and
+  the findings as the last point says; what you don't push or return is lost.
 - **Not here**: `.refs/` (the reference PDFs), `CLAUDE.local.md`, `scratch/` and the coordinator's
   conversation. A task that needs one of them says so in its prompt, or is `BLOCKED`. The Lean MCP may be
   missing; `lake lean <file>` does the same checks.
 - **The return** is your last message, under 900 characters, as the coordinator reads it from a log that
   cuts longer ones: `LANDED <sha>: <summary>` (a line for each commit) or `BLOCKED: <reason>`, then one line
-  for each gate with its result, then what the coordinator should look at.
+  for each gate with its result, then what the coordinator should look at. That log may show nothing of your
+  earlier messages, so put no result only there.
+- **What doesn't fit in the return is a file that you push**, never a message: a study's report with its
+  scripts, or the patch and the findings of a `BLOCKED` task. Commit it as `study/report.md` (or
+  `study/blocked.md` with `study/wip.patch`) on the branch that your prompt names for it, or else on
+  `cloud/<phase>-blocked`, and give the branch and the sha in the return. That branch is never merged, needs no
+  gates, and is public: no path of a machine, no secret.

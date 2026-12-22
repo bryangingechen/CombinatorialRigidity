@@ -295,218 +295,21 @@ text (43d, after slice 2) with three unchecked details (a slice number, a `penci
 that did not exist, "no Lean"), caught by slice 3's builder and recorded beside the PI's entry
 (F57).
 
-**PENCIL-READ (Phase 45a) rows, 2026-11-15.** (1) S1's deletion (`a430cde9`, Sonnet): comparing a
-committed spike before and after, the builder ran `git stash drop` on a stash that was the user's,
-then restored it from a dangling commit, guessing between two candidates; the coordinator diffed
-the two and they were identical. A builder that needs a before/after comparison uses a worktree or
-`git show <sha>:path`, never the stash. (2) Slice 2 (`7957f59f`, Mythos): the hand-off asked for
-the three chapters read whole, about 13,000 source lines, and one dispatch read about a third; the
-builder said so and marked the outline's entries *unchecked*, and a read-only Opus recon then
-checked them (two wrong, three imprecise). A "read N whole, then design" slice of that size is two
-dispatches from the start: a reader that banks notes, then the writer. (3) Slices 3–6
-(`22fd3011` to `e92a3022`, eight Opus writing dispatches, all gates green): the coordinator's read
-of each section against its source nodes found six defects no gate reads (F44). Three were a cited
-node that did not state the sentence (over the reals, or another form); three were a source
-hypothesis dropped in restating (admissible pictures need every body of degree at least two; the
-theta example is over the rationals; contraction is of a subgraph, not a set). One more was a
-hypothesis used silently. The cold read of sections 1–4 found a universal made from an example,
-which the coordinator's read had passed. From slice 5 on the prompt carried one line, "carry each
-source statement's hypotheses over; do not turn an example into a universal", and the two later
-reads found one defect. For prose restating formalized nodes, the check that pays is statement
-against node, hypothesis by hypothesis; the by-hand arguments all held.
-
-**PENCIL-READ (Phase 45a) rows, 2026-11-16.** (4) Slice 7's first commit (`5c72e409`, Opus): the
-new section said the reduction plays the role of the induction of KT Theorem 4.9, carried from the
-road map. The coordinator's check was that each citation's locator already stood elsewhere in the
-blueprint, which passes an inherited error; a closing cold reader asked which induction was meant,
-and the builder of `51233a9f` read the PDF: Theorem 4.9 is the sequence of graphs, the case
-induction is the proof of Theorem 5.5. "Already in the blueprint" confirms a locator, not the
-sentence around it. (5) The two closing cold reads, one Opus and one Mythos, independently named
-the same one step as not reconstructible (the chain with two interior bodies, `close.md` M1): the
-sketch had dropped the source's argument, and the source and its Lean statement had no gap.
-
-**GROUNDWORK (Phase 45b) row, 2026-11-18.** (1) Slices 1a–1c (`e25084f0`, `376ef4f6`,
-`262027eb`, Sonnet renames, all gates green and each a pure substitution by the coordinator's
-whitespace-free comparison): the coordinator's scope-pin said the live reference docs follow the
-rename, and the substitution duly rewrote eleven mentions of since-deleted declarations in
-`notes/FRICTION.md`, `TACTICS-QUIRKS.md`, `TACTICS-GOLF.md`, `DESIGN.md` and `ROADMAP.md` under
-names they never had, which `git log -S` cannot find. The 1c builder flagged it; the coordinator
-checked every renamed mention in the docs against the declaration heads (ten names with no
-declaration, all deleted, all from 1c's stems) and restored them. A rename's scope-pin for prose is
-"mentions of declarations that exist at HEAD", and the check is each renamed name against the
-declaration heads, not the absence of the old stem (F19, F45).
-
-**MERGE (Phase 45c) row, 2026-11-18.** (1) The open (`04d19d9d`, Mythos) listed two docstring
-mentions for item 1's deleted theorem where the tree had eight live references; the coordinator's
-tree-wide grep before the dispatch caught it and the builder got the list. An open's "mentions"
-list is a sample: every deletion and derivation prompt since carries the grep as a `hygiene` block
-(F45). (2) Item 1 (`526815d1`, Sonnet): the deletion orphaned `pathVertex_shift` and left its
-docstring naming a use it no longer had; the full-diff read caught it, and `c9a72930` deleted it.
-Later prompts ask for the converse check (what the deletion leaves with no caller and no pin).
-(3) Item 6 (`18a23469`, Sonnet, all gates green): rule B2's cut of a section lead-in took the
-displayed count `(⋆)` with it, which another section, another chapter and a Lean header cite by
-symbol; no gate sees a cited display. The full-diff read and a grep for the symbol caught it; the
-coordinator restored the display. A cut paragraph is grepped for what it defines, not only for
-its labels.
-(4) Item 5 (`ce53382a`, Sonnet) ran a module build and the blueprint checks where the note asks
-a full build and `lake lint` on every item; the coordinator's re-run was green, and later prompts
-list the gates by name. The same builder corrected the open's wording for the `d = 3` sentence
-(the witness gives `κ ≤ 3`; the open had written a bound in the wrong direction) and said so in
-its return. The phase: seventeen items, fifteen dispatches (two Mythos, one Opus, twelve Sonnet),
-no BLOCKED return, no escalation, two coordinator follow-ups (`c9a72930`, `5a48efa2`), and item
-16 done by the coordinator.
-
-**RESTRUCTURE (Phase 45d) row, 2026-11-24.** Item 14 (a) (`19df4f14`, Sonnet, dispatched by hand
-with no `/coordinate-phase` loop, on a compiled coordinator spike): the new node used "closed
-neighbourhood" with no `\uses` edge to the definition, and sat before it in the chapter.
-`scripts/blueprint-deps.py`, a per-slice gate of the note that the builder neither ran nor named,
-shows the edge (missing edges 28 to 29); the coordinator's re-run caught it, and the follow-up
-commit moved the node and added the edge. The placement was the item's, and the prompt repeated
-it unchecked (F19). The prompt asked that each gate run be named and did not list the gates, as
-at MERGE's (4): the next prompt listed them, and item 14 (b) (`be77689a`, Sonnet) ran them all
-green. Its remark shortened a route line into a witness that is none (`K_4`, where single
-bodies give `-3` and do not attain `def_2 = 0`) and dropped the item's tie to molecular
-frameworks; the full read of the prose caught both, and the coordinator's follow-up restored them.
-
-**RESTRUCTURE (Phase 45d) row, 2026-12-03.** (1) S18 (`d839635b`, Sonnet) built its four modules
-and skipped the full build and `lake lint`, "since no statement changed", and said so; the
-coordinator's re-run was green. The session's first prompt had not listed the gates by name
-(MERGE's (4) again); the later ones did, and each ran them all.
-(2) Item 18 (`68df1962`, Sonnet, every gate green): the template set a labelled item's label in an
-inline box before the item's block paragraph, so the label takes a line of its own. No gate reads
-layout, and no browser renders on the agents' machine (headless Chromium crashes, Quick Look is
-blocked); the coordinator's read of the generated HTML against the theme's CSS caught it. The
-corrective (`cd31697e`) was a continuation of the same Sonnet agent with the three rules pinned,
-not one rung up: no rung can render here. The layout is still unseen, and the note's *Blockers*
-asks the PI's eye. The same return quoted the wrong list as evidence (a definition's (i) to (iii)
-for the theorem's (a) to (c)); the coordinator's rebuild read the right one. A quote offered as
-evidence is checked against the source lines it names.
-(3) Item 19 (`c7278607`, Sonnet): the item's condition was "no commit if it does not shorten
-them", the calls. The coordinator's prompt added "(count the file's lines before and after)", and
-the builder closed the item as not adopted on that count (the calls 13 lines to 11, the file
-longer by eight) and reported both figures. The proxy was the coordinator's, unchecked against
-the item (F19); the verdict is left as landed and put to the PI in the note's *Blockers*.
-(4) Item 5 (Mythos, no commit): killed by the 5-hour usage limit about an hour in, before it
-wrote a file; the tree was clean at `5fddd03e`. When that limit reset the weekly limit stood at
-99% with over four hours to its own reset, so the coordinator did not resume at once (the
-playbook's wait case: a far reset and a limit that would cut the dispatch) and set a one-shot
-wake-up for after the weekly reset, to resume the same agent (rescue §3).
-The resume landed `db7746ce` in one pass, with every gate green (610k tokens over both halves).
-(5) Item 5 is the map's first Mythos build. What no gate saw, each caught by a read-only Opus
-audit of the 17 statements against their pins, which the coordinator commissioned beside item
-11's reads because 15 statements were rewritten: a pin lost in a merge and missing from the
-commit's own account (`exists_extensor_two_pencils`, with callers), a formalization note ending
-in a false sentence, and one statement stronger than its pin ("infinitesimally rigid" for rigid
-on `V(G)`). Sixteen of seventeen statements were faithful. The second reader, given the PI's six
-rounds, found 20 breaks of their rules; the Mythos fix pass (`3f496ad4`) fixed or recorded each.
-A merge slice's prompt now asks that the pinned names be compared before and after.
-(6) The coordinator's briefs gave both cold readers one scratch folder, and one deleted a script
-of the same name as the other's; no report was affected. A reader gets a folder of its own.
-
-**RESTRUCTURE (Phase 45d) row, 2026-12-08.** (1) Item 27 (`7cc21948`, Sonnet, every gate green):
-the restated node's lead-in said the case `j = 2` "is the one used in this subsection", where no
-node of `meet.tex` uses the lemma, and its proof ended "The Lean pins the case `j = 2` as well"
-(principle D: the pin already links). The full-diff read and a grep of the label's `\uses`
-caught both. The return said ROADMAP's §45 was left unedited, with "none yet written" standing
-in it. The coordinator's follow-up, the next commit, fixed the three. A sentence a builder adds
-to account for a second pin is a claim about the tree, and is checked as one.
-(2) Item 28 (`7b020e83`, Mythos, every gate green; the full read found nothing to correct): a
-`git stash` and `git stash pop` "slipped into" one of the builder's commands, and the return
-said so. The user's stash of 2026-11-15 is intact (`git stash list`, one entry, as before), and
-the builder re-ran `verify.sh` after the timestamps changed. The stash is the user's (the 45a
-row, (1)); a prompt for a chapter rewrite now says so in one line. The same builder corrected a
-reader's sentence that the PI had accepted with the rest of P8 (false of two bodies joined by
-one edge) and reported it; its note at step (4) is eight sentences against the "one or two" of
-7.2's recommendation, which the coordinator recorded for the PI's read.
-(3) Item 26 (`535f9f0c`, Mythos, every gate green): the coordinator's prompt named the new
-node's pin without its namespace, from a grep of the bare `theorem` line, and did not say that
-the name was already pinned on another node, whose docstring holds it there (`lint.sh` check
-9); the builder found both and left three debts under item 22. A pin named in a prompt is
-given in full and grepped in `blueprint/src` first (F19). The PI's entry has 20 uses of a term
-where the tree had 29 (F57); the entry stands, and the merge file has both. The coordinator
-stopped at the PI's word before the full read: the note's *Hand-off* says what was checked.
-(4) Item 23 (`ce744df0`, Sonnet, gates green on re-run) ran beside the read-only Opus audit of
-item 26's chapter: a deviation from one dispatch at a time, advised in the hand-off and approved
-by the PI. The audit was barred from `lake` and the lean-lsp tools and read `Statement.lean`
-through `git show`; nothing interfered. The prompt gave the declaration as lines 498 to 507 (it
-ends at 508; F19), and the builder's note said "498 to 508, up 11 lines" where the diff removes
-twelve, and left one cited line unmoved. The full-diff read caught both; the coordinator's next
-commit fixed them.
-(5) The audit (`notes/pencil-read/realizations-lean-audit-2.md`): the harness refused the reader
-a report file, so the report came in the return message and the coordinator banked it; a
-read-only reader's prompt asks for the report in the message. Every pinned statement is
-faithful. What no gate saw is three sentences of prose, one of them ("No step of the inductions
-uses it") in the chapter since item 5, past the first audit, and quoted with approval by the
-second cold reader. The coordinator
-checked the three in the source and compiled the two witnesses before acting on them.
-(6) Item 31 (`8b6d1541`, Opus, on a Sonnet-mapped text slice: the day's Sonnet text slice had
-needed a corrective, and the PI reads this chapter next; every sentence read, nothing to
-correct) reworded the work log's "next concrete step" as "Next, two things at once", and
-`notes/phasenote.py 45d --next` then found no next-task sentence. The coordinator did not run it
-at that return; it ran it at item 22's (`92d66d32`, Opus, gates green on re-run) and restored the
-sentence in the next commit. `--next` is run at every return, with the gates.
-(7) The PI's read (item 30) found what no gate and no reader had reported: the two openings had
-grown from 47 and 85 source lines to 101 and 205, each stop's rule having been met by sentences
-added to the opening, some of them about the text. One, the PI's example, was lengthened this
-session by item 31 at the audit's fix 8, which the coordinator passed with the rest. A proposed
-sentence is read for what it adds to the reader's load as well as for its truth; the rule is
-now AUTHORING principle F, *The opening, and where the rest goes*, on trial (item 32).
-(8) Item 22's builder edited a docstring in a file the scope-pin did not name
-(`Pencil/Statement.lean`), as the moved pin required, and said so; accepted. Item 25's builder
-(`63a592c8`, Opus, gates green on re-run) measured the PI's test four ways with a script it left
-in `scratch/`; the coordinator banked it (`notes/pencil-read/item25-measure.py`). A trial's
-prompt says that the measuring script is committed.
-(9) Item 32 (b) (`e8fd62be`, Mythos, gates green on re-run; the full read found nothing to
-correct): the coordinator's scope-pin said that the overview's preliminaries define `d_G(P)`.
-They use it, and its definition is in the overview's first subsection. The pin asked that its
-claims be checked; the builder did, and wrote the correction where the next builders read (F19).
-(10) Item 24 (`0300b2b8`, Opus, gates green on re-run): the prompt allowed a changed hypothesis
-if the derivation needed one. The builder changed it by its own call (the normal of `u`
-nonzero, as the node has it), though a route that kept the statement compiled (the
-coordinator's hypothesis, tried: 15 lines against 10), and said so in the return, the commit
-and the note; accepted, and told to the PI at the return. A trial's prompt says who decides a
-change of statement that the derivation does not force.
-(11) Item 29 (`0ee234f4`, Mythos; build, both linters and the blueprint gates green on re-run):
-the outcome turns on the work log's reading of the PI's test (a project lemma goes to its
-definition's file, uncounted): 31 lines against 53 without the lemma on `crossingEdges`, 60
-with it. The builder landed by the reading, as the prompt said, and put the question in
-*Blockers*; the coordinator stopped for the PI. What a test counts is asked of the PI before
-the trial runs (F57). Two of the builder's calls ran past 180 s and were backgrounded despite
-the `timeout` parameter (F6); it waited for each. It ran `git stash` to run a script on the
-parent's tree: the user's stash is intact (one entry, as before), and the prompt lacked the
-line that (2) promised.
-
-**RESTRUCTURE (Phase 45d) row, 2026-12-18.** (1) Item 32 (d) (`1d172f4d`, Mythos, every gate
-green on re-run, `envdiff.py` two environments as claimed; 475k tokens, 128 calls, 33 min): the
-scope-pin's two marked hypotheses were each checked. One held (the reduction chapter's recall
-needs no edit); the other the builder declined (the subsection openers stay, as principle F
-asks), each a recorded builder's call. The full read corrected nothing. Two things it saw are
-put to the PI: "the first form" at source line 738 has no gloss, and the extensor `C_e` "can be zero"
-(older text).
-
-**RESTRUCTURE (Phase 45d) row, 2026-12-19.** A deviation, clean: one `phase-builder-mythos` was
-resumed with its context for four returns (item 6's outline, drafted outside the tree and
-reviewed before it landed, `0ecaa051`; group 1 in two commits, `6c2719bd`, `2c8cd0d3`), from a
-main session, while the coordinator wrote item 36 in the tree. Every gate was green on re-run,
-and the review before landing changed five of its calls. About a third of a 5-hour window for
-the outline, and as much for group 1. It declined a third group on its own estimate of its
-context.
-
-**RESTRUCTURE (Phase 45d) row, 2026-12-20.** Item 6's group 4 (`7909932e`, `255585e7`; one
-`phase-builder-mythos`, resumed once for the second commit; every gate green on re-run; 494k
-tokens, 77 calls and 28 min, then 212k more, 48 calls and 24 min). A point no gate sees, caught
-at the first commit by reading each statement against its pin's signature: a restated lemma
-said that two spaces are equal where its pin states that they have one dimension, with the
-difference in a source comment alone. The builder had listed it as a call. The corrective, a
-formalization note, rode the second commit, which needed no other. A prompt for a restating
-slice says that a statement stronger than its pin takes a note the reader sees.
-
-**RESTRUCTURE (Phase 45d) row, 2026-12-21.** Item 6's group 6 (`d8d331fb`; one
-`phase-builder-mythos`; 530k tokens, 110 calls, 31 min) returned BLOCKED on the environment, the
-commit whole but uncommitted: the blueprint venv's Python 3.13 was uninstalled, so `verify.sh`
-exited 126. It ran the gate's steps by hand and did not repair the venv. The PI chose a rebuild;
-the coordinator rebuilt it on 3.14 at the old versions (`4c51e2b1`), re-ran every gate green, and
-committed the builder's tree with its drafted message, the gates paragraph amended.
+**PENCIL-READ (Phase 45) rows, 2026-11-15 → 12-22: 32 pruned at the phase close (2026-12-22);
+the full rows are in git history at `4405169a`.** Profile, by the rows' own wording (a row can match
+several classes, and the counts are approximate): 12 defects that no gate reads, nearly all in prose
+(F44): a cited node that does not state the sentence, a hypothesis of the source dropped in a
+restatement, a universal made from an example, a statement stronger than its pin, a pin lost in a
+merge, a display cut that others cite; caught on the coordinator's read, by a cold reader or by an
+audit of the statements against their pins. 9 claims of the coordinator's that a dispatch or a later
+read refuted (F19, F45, F57), among them a rename that rewrote mentions of deleted declarations, a
+"mentions" list that was a sample, and a proxy of the coordinator's own for the item's test. 3
+dispatches that left a gate out, each after a prompt that did not list the gates (F61). 3 uses of
+`git stash` by a builder (F60). 1 kill by the 5-hour limit, resumed after the weekly reset (rescue
+§3), and 1 `BLOCKED` on the environment (the blueprint venv's Python was gone), the commit whole;
+the PI chose the rebuild. 3 deviations, all clean: a read-only audit beside a builder, one builder
+resumed for four returns, and Opus on a Sonnet-mapped text slice. 1 study in the cloud whose report
+could not be read (F63).
 
 ## Findings
 
@@ -573,6 +376,11 @@ are pruned to git history (profile under *Log*). No new finding: the rows are F1
 F57 again, all promoted. The one lesson in another register, that a coordinator's fix to a
 mathematical sentence reads the definition body, is F19's tier for the coordinator's own artifacts
 with root `CLAUDE.md` *Docstrings are not evidence*; nothing is promoted.
+
+**Phase-45 close grooming (2026-12-22).** Its 32 rows, the first since Phase 43's close, are pruned
+to git history (profile under *Log*). New findings: F60–F63, all promoted now. The other rows are
+F6, F19, F44, F45 and F57 again, promoted earlier; that an opening grows by a sentence at each stop
+is principle F of `blueprint/AUTHORING.md`.
 
 - **F1 — re-derive inventories at build time.** Promoted to
   `notes/CLAUDE.md` *One canonical home* (count again in the compressing
@@ -1166,3 +974,21 @@ with root `CLAUDE.md` *Docstrings are not evidence*; nothing is promoted.
   included; `Phase42-fold.md` and the `Prose-*`/`Reconcile-*` logs (no
   row before) their own `⋮` row. Only design docs resolve none, and the
   output says so. The playbook's `--surfaces` pointer drops the gap.
+- **F60 — a builder never runs `git stash`** (four rows: ARREARS task 4, 45a, 45d twice). The stash
+  is the user's. One builder dropped it and restored it from a dangling commit, by a guess between
+  two; the others popped what they had pushed. Each wanted the parent's tree for a comparison.
+  Promoted: the builder core's bullet on git (`git show <sha>:<path>`, or a worktree).
+- **F61 — a prompt lists its gates by name** (three rows: 45c item 5, 45d items 14 (a) and S18). "The
+  gates of the note" was read as the module build, or without `lake lint`, or without
+  `blueprint-deps.py`; F54's rule, that a return names what it ran, told the coordinator but came
+  after the commit. Once the prompt listed them, every dispatch ran them all. Promoted: the
+  playbook's shaping paragraph.
+- **F62 — a slice that merges or restates nodes needs two checks that no gate makes** (45d item 5 and
+  the lifting chapter). The pinned names before and after are compared as sets, since a merge can lose
+  a pin and still pass `checkdecls`. Each statement is read against its pin's signature, since a text
+  may say more than the Lean proves (two spaces equal, where the pin gives one dimension); a
+  difference takes a note that the reader sees. Promoted: the playbook's shaping paragraph.
+- **F63 — a result in a message before the last one is lost** (the study of 2026-12-22). `CLOUD.md`
+  told a study to return its report in numbered messages; `get_run_log` showed the last of twelve
+  and `[thinking]` for the others. The PI copied the report by hand. A long result is now a file on a
+  branch of its own. Promoted: `CLOUD.md` (*A read-only study*) and `cloud-worker.md`.

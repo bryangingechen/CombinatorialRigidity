@@ -89,6 +89,9 @@ pre-commit checklists; this file pins the loop contract):
   `scratch/<phase>/`, never a shared temp path such as
   `$TMPDIR/msg.txt`, which once still held an earlier dispatch's
   message and landed it twice (F56).
+- **Never run `git stash`**, in any form: the stash is the user's
+  (F60). To compare with an earlier tree, use `git show <sha>:<path>` or
+  a worktree under `scratch/<phase>/` that you remove afterwards.
 - **Before committing, re-read the pinned checklist / design section
   VERBATIM** and confirm every pinned sub-clause is either delivered
   in this commit or explicitly re-flagged in the hand-off — never

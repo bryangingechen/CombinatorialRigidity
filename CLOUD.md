@@ -21,6 +21,9 @@ from other tasks), let's try and dispatch them in the cloud". The coordinator st
 - **The branch** is `cloud/<phase>`, such as `cloud/45d`. Workers clone from GitHub, so what is not pushed
   does not exist for them. The repository is public, and so is the branch. It deploys nothing. `master` is
   pushed only at the PI's word.
+- **Where SSH fails** (a sandboxed session can neither read the key nor reach its agent), fetch and push with the
+  login of `gh`, for one command and with no change to a git config (the PI, 2026-12-22):
+  `git -c url."https://github.com/".insteadOf="git@github.com:" -c credential.helper= -c credential.helper='!gh auth git-credential' push origin …`
 - **No connectors**: every task is created with `clear_mcp_connections: true`; otherwise the account's
   connectors are attached to a worker that has no use for them.
 
@@ -33,7 +36,8 @@ from other tasks), let's try and dispatch them in the cloud". The coordinator st
    `claude-opus-5-6`, `claude-sonnet-5-6` or `claude-mythos-5-2`. No keepalive cron and no `Agent` call.
 3. **Wait**: `scripts/cloud-wait.sh cloud/<phase> <sha> <minutes>` with `run_in_background`. It ends when
    the branch moves. If the time runs out first, read the run: `list_runs`, then `get_run_log` (a `BLOCKED`
-   return pushes nothing). A running session cannot be stopped from here, hence the stop time.
+   return doesn't move the branch; what it found is on the branch that the return names). A running session
+   cannot be stopped from here, hence the stop time.
 4. **Verify** (steps 4 and 5): `git fetch origin cloud/<phase>`, then read the return in `get_run_log` and
    the diff `<sha>..origin/cloud/<phase>`, with the tier of the rung. These run on the Mac, in seconds:
    `blueprint/lint.sh`, `scripts/check-docstring-labels.py`, `notes/check-phase-note.py`, the sorry-grep.
@@ -49,9 +53,20 @@ another, as each new session pays for its own setup and first build: the PI agre
 rename, directory move and deletions. The rule of one commit (dispatch-log F53) was measured where builds start
 warm. Verify each as it is pushed.
 
-**A read-only study** (a recon) may run beside a worker. It pushes nothing, so its report is in its messages,
-and the log cuts each at about 900 characters: ask for the report in numbered parts of at most 850 characters,
-each its own message with a Bash call `true` between them. The session's page on claude.ai has the whole.
+**A read-only study** (a recon) may run beside a worker. It changes no tracked file, and **its report is a file
+that it pushes**: one commit with `study/report.md` and its scripts, on a branch of its own, `cloud/<phase>-<study>`,
+which is never merged. Its prompt names the branch, and allows that push and no other. Its last message is the
+return: the verdict in under 900 characters, and the sha.
+- *Wait and read*: `scripts/cloud-wait.sh cloud/<phase>-<study> <the sha it starts from> <minutes>` ends when the
+  branch appears; then `git fetch origin cloud/<phase>-<study>` and `git show FETCH_HEAD:study/report.md`.
+- *Keep*: what is worth keeping goes into the notes on `master`, after the coordinator has checked it.
+- *Not tried yet* (2026-12-22): workers have pushed `cloud/45d`, but none a second branch. Check it at the first use.
+- *Public*: the branch is as public as the repository. If the PI may want a result held back, ask before the
+  dispatch; the study then pushes nothing, and the PI copies the report from the session's page on claude.ai.
+
+**Never ask for a result in messages before the last one.** Until 2026-12-22 this file asked a study for numbered
+parts with a Bash call between them. The first study sent twelve; `get_run_log` showed the last, and a bare
+`[thinking]` in place of the others. The PI had to fetch the report by hand, and its scripts were only on the VM.
 
 ## The shape of a task
 

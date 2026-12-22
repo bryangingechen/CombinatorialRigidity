@@ -300,7 +300,12 @@ compression says that a PI entry is never edited, shortened or
 paraphrased; and a prompt that bars a class of edit (a hygiene rule)
 names the neighbouring edits it allows, and each exception the
 coordinator accepts is written where the next builder reads, since a
-slice's precedent outweighs a prompt's restated rule. Shaping never
+slice's precedent outweighs a prompt's restated rule. Two from Phase 45:
+every prompt lists the gates of its commit by name (F61); and one for a
+slice that merges or restates blueprint nodes asks for the pinned names
+compared before and after, and for each statement read against its pin's
+signature, with a note for the reader where the text says more (F62).
+Shaping never
 changes the LANDED/BLOCKED contract and never delegates the
 coordinator's own verification to the subagent.
 
@@ -329,7 +334,9 @@ The step-4/5 checks below always run. On top of them, by rung:
   Check each claim the diff makes about the tree's state ("deleted by
   X", "unpinned", "stays", "all N in commit Y") per name at HEAD, with
   `git log -S'<name>'` and `git show --stat --diff-filter=D <sha>`
-  (F45). Read a close's summary sentences against the round's recorded
+  (F45). Run `python3 notes/phasenote.py N --next` on the landed note: a
+  reworded hand-off can leave it no next task to print. Read a close's
+  summary sentences against the round's recorded
   exceptions and any verdict a later task superseded (F44).
 - **probe (haiku):** re-run every gate the return names; treat all
   attestations as unverified.
