@@ -10,8 +10,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.TheoremS
 /-!
 # Chains in every dimension
 
-The two nodes of `sec:pencil-d-chains` (`blueprint/src/chapter/pencil-d.tex`), with
-`D = bodyBarDim n`.
+The count of edges along the chains, and what it gives, in `sec:pencil-d-coverage`
+(`blueprint/src/chapter/pencil-cases.tex`), with `D = bodyBarDim n`.
 
 ## Main results
 
@@ -28,7 +28,7 @@ interior bodies of distinct chains are disjoint, `|S| + 1` of them for a chain w
 So, with `T` the bodies of degree two and `c` the chains (up to reversal), `T + c ≤ |E(G)|` and
 `T - k ≤ ℓ (c - 1)`; with `3|V(G)| - T ≤ 2|E(G)|` (`three_mul_sub_le_two_mul_ncard`) and
 `3(ℓ + 1) ≤ D` the singleton value of `V₁` is at most `-(ℓ + 1)`. This departs from the chapter's
-proof, which counts segments (`notes/Cleanup42.md` R-17).
+proof, which counts pieces (`notes/Cleanup42.md` R-17).
 -/
 
 @[expose] public section

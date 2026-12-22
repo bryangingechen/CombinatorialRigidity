@@ -2470,7 +2470,7 @@ pp.~663--664). If no chain row applies, the last row does.
 \end{restatedtheorem}
 
 This is a statement about graphs alone, whose conditions on chains are
-those of \cref{def:pencil-lifted-usable-chain}. Its proof finds $W$ by counting, with
+those of \cref{def:pencil-step-applies}. Its proof finds $W$ by counting, with
 the estimates on partitions of \cref{sec:main-component-sparse}. We
 sketch it in three parts: a count, a rigid set, and the set $W$.
 
@@ -3455,7 +3455,7 @@ place the lifted point of $x_1$ in the planes $\Pi_a$ and $\Pi_b$ of the
 ends of the chain. Two three-dimensional subspaces of $K^4$ meet in
 dimension at least two, but from $d = 5$ on two three-dimensional
 subspaces of $K^{d+1}$ may meet only in zero, and then no point lies in
-both planes (\cref{sec:pencil-d-chains}).
+both planes (\cref{sec:pencil-d-coverage}).
 
 A count of edges takes their place. It counts along the chains, as
 Katoh and Tanigawa's proof of their Lemma~4.6 does, where the absence of
@@ -3937,7 +3937,7 @@ in every dimension.
     & \raggedright \cref{sec:main-component-orbit}
     & \raggedright not proved; the embedding of dimension three and a
       count of edges take their place, \cref{sec:pencil-d-stable},
-      \cref{sec:pencil-d-chains} \tabularnewline
+      \cref{sec:pencil-d-coverage} \tabularnewline
   \raggedright The case analysis, and the additive set (sketched)
     & \raggedright \cref{sec:main-component-coverage}, with
       \cref{sec:main-component-sparse},
@@ -3945,8 +3945,7 @@ in every dimension.
       \cref{sec:pencil-d-deficiency}
     & \raggedright \cref{sec:pencil-d-coverage},
       \cref{sec:main-component-sparse},
-      \cref{sec:pencil-d-deficiency}, \cref{sec:pencil-d-chains}
-      \tabularnewline
+      \cref{sec:pencil-d-deficiency} \tabularnewline
   \raggedright Claim (c) (\cref{sec:pencil-theorem-nondegenerate})
     & \raggedright \cref{sec:main-component-statements}; the induction,
       \cref{sec:pencil-d-lift} and \cref{sec:pencil-d-generic} at
@@ -4125,11 +4124,12 @@ terms of the later chapters that differ from ours are these.
       chain bound, or $(\star)$ (\cref{eq:pencil-chain-bound})
       \tabularnewline
   \raggedright a chain row of the table applies
-    & \raggedright the chain is usable
-      (\cref{def:pencil-lifted-usable-chain}) \tabularnewline
+    & \raggedright the chain meets the condition of its row
+      (\cref{def:pencil-step-applies}) \tabularnewline
   \raggedright an additive set; the case analysis
-    & \raggedright an additive core; the structural coverage, or the
-      coverage (\cref{thm:pencil-lifted-coverage}) \tabularnewline
+    & \raggedright an additive set (\cref{sec:pencil-d-deficiency}); some
+      step always applies (\cref{thm:pencil-lifted-coverage})
+      \tabularnewline
   \raggedright $s(X)$, the planar value of the partition of $G[X]$ into
     single bodies
     & \raggedright the singleton value $s(X) = s_3(X)$, whose subscript

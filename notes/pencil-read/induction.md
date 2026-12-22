@@ -1372,3 +1372,107 @@ Whether a Lean change above compiles, or shortens the Lean. The web page was onl
 printed pages were looked at. The overview's account of the two steps was read against the new text, and not
 changed but for one citation (`lem:pencil-config-point-join-rank` for the folded lemma). KT Lemma 2.1 was not
 opened: the sentence is the old one.
+
+## Group 7: "Some step always applies in dimension three", and "Dimension four and higher, and the theorem" (2026-12-22)
+
+The fourth and the fifth subsection of `pencil-cases.tex` are written, with the labels
+`sec:main-component-coverage` and `sec:pencil-d-coverage`. The case analysis is complete but for the examples.
+
+**Where the rows went.**
+
+| subsection | nodes, in order | from |
+|---|---|---|
+| Some step always applies in dimension three | `def:pencil-step-applies`, note; `thm:pencil-step-induction`; `lem:pencil-lifted-chain-reduces`; `thm:pencil-lifted-theorem-s`, note; `thm:pencil-lifted-coverage` | mc 105, 106, 112, 113, 116, 117 |
+| Dimension four and higher, and the theorem | `lem:pencil-d-chain-count`, note; `thm:pencil-d-chain-or-core`; `thm:pencil-d-coverage` | pd 48 to 50, 78 |
+
+Absorbed, and their labels go: `def:pencil-lifted-usable-chain` (into `def:pencil-step-applies` (1)) and
+`sec:pencil-d-chains` (into `sec:pencil-d-coverage`). The subsections "The structural coverage", "Chains with few
+interior bodies in every dimension" and "The coverage in every dimension" are gone from the old files.
+
+**Pins that go or come**: none, by script. `def:pencil-step-applies` has `Graph.ChainUsable` as its second pin.
+
+### The counts
+
+724 nodes for 725 (one absorbed), 1,161 pins and 27 nodes with four or more pins as before. **6 missing edges for
+5**, until group 4 lands: `thm:pencil-step-induction` cites `thm:pencil-d-open-ear-three` at `d = 3`, as the brief
+asks, and its Lean calls `Graph.HasLiftedRank.of_openEar_three`, which is still the pin of
+`thm:pencil-lifted-open-ear-three` here. When group 4 moves that pin, the edge and its counterpart below go. 95 for
+96: the proof of `thm:pencil-lifted-coverage` no longer names `lem:pencil-lifted-chain-exists`, which it reached
+through another node. 144 for 142: the edge at three interior bodies just named, and `lem:deficiency-sparse` in the
+proof of `lem:pencil-lifted-chain-reduces`, whose text assumes "no planar-rigid set" where the Lean assumes
+sparsity (as in group 6). 203 as before. After group 4, by hand: 5 and 143.
+
+### Written anew
+
+- *The definition*, as one table of the cases in the row order of the overview, with two defined phrases: a chain
+  "meets the condition of its row", and a step "applies" to `G`. "The graphs that the step uses" are the last
+  column. The six clauses of the old definition, which gave the hypotheses of each step again, are gone.
+- *The proof of `thm:pencil-lifted-theorem-s`*: see the finding below.
+- *The count*: pieces, as in the overview, with `p` pieces and `n` bodies of degree at least three. No lengths of
+  pieces are needed, as `|V(G)| = n + |E(G)| - p`.
+- *The proof of `thm:pencil-d-coverage`*, as eight numbered cases in order, each with its step and its smaller
+  graphs. The four citations of "the proof of" are gone.
+
+Every proof and count was derived again by hand. No old proof was wrong. The numbers: `3(ℓ + 1) ≤ D` allows only
+`ℓ = 1` at `d = 3` (`D = 6`), `ℓ ≤ 2` at `d = 4` (`D = 10`), and `ℓ ≤ 4` at `d = 5` (`D = 15`), where 3 is enough.
+
+### Departures from the plan
+
+- `thm:pencil-lifted-theorem-s` has a shorter proof than the Lean, the old text and the overview (below).
+- The proofs' closing paragraphs "At `d = 3` …" are not kept. What is true of them is one paragraph after
+  `lem:pencil-d-chain-count` (the values of `ℓ`; the step at three interior bodies is used only at `d = 3` and
+  `d = 4`) and one after `thm:pencil-d-chain-or-core` (why dimension three has an analysis of its own).
+
+### Calls
+
+- The table has the case analysis's condition at `k = 1`, one equality, and not the three hypotheses of the step.
+  A paragraph after it says so, as the overview does.
+- The Lean's `StepApplies` has a property `P` of graphs as a parameter. The text has none, and a note says it.
+- A sentence of the overview, that KT count along such chains in the proof of their Lemma 4.6, stands after the
+  count. It was checked in the published paper (pp. 664 and 665).
+- The note on "no planar-rigid set" for sparsity (group 6) names `lem:pencil-lifted-chain-reduces` too.
+- The word "coverage" is gone from the text around the nodes: in `intro.tex` (one clause), the overview's
+  dictionary (two rows) and the two old files (the glossary entry, five sentences). The sentence before
+  `lem:pencil-d-core-positive-deficiency` no longer says "when `def_3(G) = 0`".
+- Docstrings: three citations of the absorbed definition, two file names, "segments".
+
+### Findings on the Lean (nothing changed; for the PI)
+
+- **`Graph.SimpleConnectedTwoLeDegree.exists_additiveCore` splits cases that it need not.** When no chain meets its
+  condition, every rigid set `Y` that avoids a body `x` of degree two gives an additive set
+  (`lem:pencil-d-maximal-rigid-core` (2)): two neighbours of `x` in a rigid set that avoids `x` would make
+  `a - x - b` a chain that meets the condition at `k = 1`. This does not use `def_3(G)`. So all three cases end the
+  same way: at a chain of two with non-adjacent ends `x = x_1`; at one with adjacent ends `x` is a body of degree
+  two off the 4-cycle, which exists as there are four; otherwise `x` is any body of degree two. The Lean proof
+  splits on `def_3(G) = 0` twice, and calls `exists_additiveCoreAt_of_deficiency_induce_eq_zero` and
+  `exists_core_of_deficiency_three_pos`, which are not needed here. **The shorter proof compiles** without a
+  warning, with the same statement: 105 lines for 120, in `g7_simpler.lean` in the folder of the briefs.
+  The text tells the short proof, with a note (`fmlnote` after the theorem) that goes if the Lean follows; so do
+  two of its `\uses`, `lem:pencil-d-chain-core` and `lem:pencil-d-core-positive-deficiency`.
+- If the Lean follows, part (1) of `lem:pencil-d-maximal-rigid-core` (`X_0 = ∅`) has no user, and the lemma can be
+  stated for one body `x`. `exists_core_of_deficiency_three_pos` keeps its caller in every dimension.
+- `Graph.StepApplies` and `Graph.ChainUsable` could be one table with `k = 3, 4` in one row, as in the text. No
+  gain, and no change proposed.
+
+### For the later groups
+
+- **Group 4**: move `Graph.HasLiftedRank.of_openEar_three` to `thm:pencil-d-open-ear-three`, and the counts above
+  settle. The remark on theta graphs (`main-component.tex`) still cites `thm:pencil-lifted-open-ear-three`.
+- **Group 8**: `rem:pencil-lifted-theta` has the new words only in its second paragraph. The glossaries keep "core".
+- **Item 10**: the overview's sketch of `thm:pencil-lifted-theorem-s` (the table of six sets `W`, and the paragraph
+  "*The set `W`*") can become the short proof: one column, "maximal among the rigid sets that contain `Y` and avoid
+  `x`". It is right as it stands, and agrees with the Lean of today. Its `λ` is `ℓ` here. It says that the step
+  at three interior bodies is proved for `4 ≤ d ≤ 6`; the theorem is for `3 ≤ d ≤ 6`.
+- **Figure**: the three cases of the additive set, with `x` and `Y` marked, would help.
+
+### The coordinator's read (2026-12-22)
+
+Both subsections were read whole at the landing, the definition against `Graph.StepApplies` and `Graph.ChainUsable`,
+and every proof derived again, with the count and its note, the shorter proof of `thm:pencil-lifted-theorem-s`, and
+the values of `ℓ`: nothing to change. After the rebase on groups 4 and 5 the edge at three interior bodies is no
+longer missing.
+
+### Not checked
+
+The web page, but for a search for "??". The page before the table is loose in print, as the table does not break;
+the pages move when the other groups land.

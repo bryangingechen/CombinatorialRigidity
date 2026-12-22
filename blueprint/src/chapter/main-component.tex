@@ -81,10 +81,7 @@ We fix the following notation and terms.
     partition of $G[X]$ into singletons. Here $e(X)$ is the number of edges
     joining two distinct bodies of $X$, and $s = s_3$ is the case $d = 2$.
   \item A graph is \emph{smaller than} $G$ if it satisfies the standing
-    hypotheses and has fewer bodies than $G$. The \emph{structural
-    coverage} is the case analysis by which every graph satisfying the
-    standing hypotheses admits a step of the induction at graphs smaller
-    than it (\cref{thm:pencil-lifted-coverage}).
+    hypotheses and has fewer bodies than $G$.
   \item An \emph{open ear} of $G$ on $V_1$ is a chain of $G$ on $V_1$
     (\cref{def:open-ear}). At an open ear, $\rho$, $\Lambda$
     and the ear rank formula are those of \cref{eq:pencil-chain-rank} at
@@ -118,12 +115,13 @@ at an open ear with at least five interior bodies,
 \cref{sec:main-component-orbit} those at an open ear with one or two
 interior bodies whose ends are not adjacent. The step at an open ear with
 three interior bodies is \cref{thm:pencil-d-open-ear-three}.
-The estimates on partitions that the structural coverage uses are proved
+The estimates on partitions that the case analysis uses are proved
 in the chapter on the deficiency (\cref{sec:main-component-sparse},
 \cref{sec:molecular-deficiency-chains}). One of them, on the planar
 deficiency of a contraction, is proved after the contraction is defined
-(\cref{lem:deficiency-additive-core}). \Cref{sec:main-component-coverage} gives the
-coverage, which completes the induction (\cref{thm:pencil-lifted-coverage}).
+(\cref{lem:deficiency-additive-core}). The case analysis, in
+\cref{sec:main-component-coverage}, completes the induction
+(\cref{thm:pencil-lifted-coverage}).
 
 \Cref{sec:main-component-statements} proves lemmas on nondegenerate
 realizations, for the generic conjunct in every dimension
@@ -297,379 +295,21 @@ The theta graphs show which steps and which cases occur.
   \cref{thm:pencil-lifted-open-ear-two-orbit}, which asks that the ends not
   be adjacent and that $\operatorname{def}_2(C; a, b) + 2 \le
   \operatorname{def}_2(C)$, so the induction along the ear does not cover
-  every $\theta$-graph with $k = 2$; the coverage reaches it, as below.
+  every $\theta$-graph with $k = 2$; the case analysis does, as below.
   The remaining $\theta$-graphs with $p_3 = 2$, $K_4 - e$ and
   $K_{2,3}$, have both deficiencies zero, and \cref{cor:pencil-d-jj-flat}
   applies.
 
-  The structural coverage (\cref{thm:pencil-lifted-coverage}) reaches a
-  $\theta$-graph through its general cases: by \cref{cor:pencil-d-jj-flat}
+  The case analysis (\cref{thm:pencil-lifted-coverage}) settles a
+  $\theta$-graph by its general cases: by \cref{cor:pencil-d-jj-flat}
   when its two deficiencies agree, by contraction when it has a
   planar-rigid set (\cref{sec:main-component-sparse}), and otherwise at a
-  usable chain (\cref{def:pencil-lifted-usable-chain}), or at a core when no
-  chain is usable (\cref{thm:pencil-lifted-theorem-s}). The last happens: for
+  chain that meets the condition of its row
+  (\cref{def:pencil-step-applies}), or by contraction of an additive set
+  when no chain does (\cref{thm:pencil-lifted-theorem-s}). The last happens: for
   $p_1 = 1$ and $p_2 = p_3 = 3$ the two longer paths are chains with two
-  interior bodies and adjacent ends, and neither is usable.
+  interior bodies and adjacent ends, and neither meets its condition.
 \end{remark}
-
-\subsection{The structural coverage}
-\label{sec:main-component-coverage}
-
-This subsection completes the induction on the number of bodies. Call a
-graph \emph{smaller than} $G$ if it satisfies the standing hypotheses
-(\cref{def:pencil-lifted-hypotheses}) and has fewer bodies than $G$. Each step
-of the preceding subsections applies to a graph $G$ that satisfies the
-standing hypotheses and some further conditions. It assumes that the
-general configurations of none, one or two graphs with fewer bodies
-attain. We say that $G$ \emph{reduces} to a property $\mathcal P$ of
-graphs if $G$ meets the further conditions of some step, and the graphs
-that this step assumes to attain satisfy $\mathcal P$
-(\cref{def:pencil-step-applies}). If every graph satisfying the standing
-hypotheses reduces to the graphs smaller than it, then the general
-configuration of every such graph attains, by strong induction on the
-number of bodies (\cref{thm:pencil-step-induction}). The
-structural coverage proves that every such graph does reduce, by a case
-analysis (\cref{thm:pencil-lifted-coverage}).
-
-The table below lists the cases. The proof tests the first five in
-order, so each of them assumes that those above it fail. Once all five
-fail, $G$ is 2-connected, sparse (\cref{sec:main-component-sparse}) and
-not a cycle. Its bodies of degree two then lie on chains
-$a - x_1 - \cdots - x_k - b$ on $V_1$ whose ends have degree at least
-three (\cref{def:pencil-lifted-chain}), and in this subsection a chain is
-one of these. A chain is \emph{usable} if it meets the condition of one of
-the chain rows of the table (\cref{def:pencil-lifted-usable-chain}), and
-then the step of that row applies (\cref{lem:pencil-lifted-chain-reduces}). If no chain is
-usable, the last row applies. For each case the table names the step
-that settles it, and the smaller graphs whose attainment that step
-assumes. In the first two rows $V_1$ and $V_2$ are the two sides of a
-cut vertex or of a path of bridges (\cref{sec:pencil-d-cut}), and
-$W$ is the set contracted.
-\begin{center}
-\begin{tabular}{p{5.4cm}p{4.4cm}p{2.8cm}}
-  \raggedright \emph{Case}
-    & \raggedright \emph{Step}
-    & \raggedright \emph{Smaller graphs} \tabularnewline
-  \hline
-  \raggedright $G$ is not $2$-edge-connected
-    & \raggedright a path of bridges (\cref{thm:pencil-d-bridge})
-    & \raggedright $G[V_1]$, $G[V_2]$ \tabularnewline
-  \raggedright $G - v$ is disconnected for some body $v$
-    & \raggedright a cut vertex (\cref{thm:pencil-d-cut})
-    & \raggedright $G[V_1]$, $G[V_2]$ \tabularnewline
-  \raggedright every body has degree two
-    & \raggedright a cycle (\cref{thm:pencil-d-cycle})
-    & \raggedright none \tabularnewline
-  \raggedright $\operatorname{def}_2(G) = \operatorname{def}_3(G)$
-    & \raggedright equal deficiencies (\cref{cor:pencil-d-jj-flat})
-    & \raggedright none \tabularnewline
-  \raggedright a planar-rigid set
-    & \raggedright contraction at a maximal planar-rigid set $W$
-      (\cref{cor:pencil-d-contract-rigid})
-    & \raggedright $G/G[W]$ \tabularnewline
-  \raggedright a usable chain with $k = 3$
-    & \raggedright an open ear (\cref{thm:pencil-d-open-ear-three})
-    & \raggedright $G[V_1]$, and $G$ with $x_2$ suppressed \tabularnewline
-  \raggedright a usable chain with $k = 4$
-    & \raggedright an open ear (\cref{thm:pencil-d-open-ear-four})
-    & \raggedright $G[V_1]$, and $G$ with $x_2$ suppressed \tabularnewline
-  \raggedright a usable chain with $k \ge 5$
-    & \raggedright an open ear (\cref{thm:pencil-d-open-ear-long})
-    & \raggedright $G[V_1]$ \tabularnewline
-  \raggedright a usable chain with $k = 2$, $a$ and $b$ not adjacent,
-    and $\operatorname{def}_2(G[V_1]; a, b) + 2 \le
-    \operatorname{def}_2(G[V_1])$
-    & \raggedright an open ear (\cref{thm:pencil-lifted-open-ear-two-orbit})
-    & \raggedright $G[V_1]$, and $G$ with $x_2$ suppressed \tabularnewline
-  \raggedright a usable chain with $k = 1$ and
-    $\operatorname{def}_3(G[V_1]; a, b) = \operatorname{def}_3(G[V_1])$
-    & \raggedright an open ear (\cref{thm:pencil-lifted-open-ear-one})
-    & \raggedright $G[V_1]$ \tabularnewline
-  \raggedright no usable chain
-    & \raggedright contraction at an additive core $W$
-      (\cref{thm:pencil-d-contract-additive})
-    & \raggedright $G[W]$, $G/G[W]$ \tabularnewline
-\end{tabular}
-\end{center}
-The chain rows are the conditions of \cref{def:pencil-lifted-usable-chain},
-with $k \ge 3$ split by the step, so a chain meets at most one of them.
-\Cref{rem:pencil-lifted-theta} follows these cases through the
-$\theta$-graphs.
-
-In the last row, \cref{thm:pencil-lifted-theorem-s} finds the core. Every
-chain has one or two interior bodies, as a chain with more is usable.
-The core is a set maximal among the rigid sets that contain a given
-rigid set and avoid at most one given body of degree two
-(\cref{lem:pencil-d-maximal-rigid-core}, at $d = 3$), or, when $G$ is
-not rigid and no two bodies of degree two are adjacent, a set of least
-singleton value among the rigid sets
-(\cref{lem:pencil-d-core-positive-deficiency}). Either way it has the
-least singleton value among the sets containing it, so the planar
-deficiencies of the core and of the contraction add up to at most that
-of $G$ (\cref{lem:deficiency-additive-core}). The rigid set to start from
-comes from a chain with two interior bodies, inside $V_1$ when its ends
-are not adjacent and its $4$-cycle when they are, or, when $G$ is rigid,
-from the count of the bodies of degree two.
-
-\begin{definition}[One step of the induction]
-  \label{def:pencil-step-applies}
-  \lean{Graph.StepApplies}
-  \leanok
-  \uses{def:D-deficiency, def:deficiency-merged, def:graph-operations,
-        def:rigid-contraction, def:cut-edges-2ec, def:open-ear}
-  Let $\mathcal P$ be a property of graphs, and let open ears be as in
-  \cref{def:open-ear}. The graph $G$ \emph{reduces to
-  $\mathcal P$} if one of the following holds.
-  \begin{enumerate}
-    \item $\operatorname{def}_2(G) = \operatorname{def}_3(G)$.
-    \item $G$ has a cut vertex with sides $V_1$ and $V_2$ as in
-      \cref{thm:pencil-d-cut}, and $G[V_1]$ and $G[V_2]$ satisfy
-      $\mathcal P$.
-    \item $G$ has a path of bridges between $V_1$ and $V_2$ as in
-      \cref{thm:pencil-d-bridge}, and $G[V_1]$ and $G[V_2]$ satisfy
-      $\mathcal P$.
-    \item $G$ is a cycle, given as an edge $ab$ and a path from $a$ to
-      $b$ through its other bodies (\cref{thm:pencil-d-cycle}).
-    \item $G$ has an open ear $a - x_1 - \cdots - x_k - b$ on $V_1$,
-      $G[V_1]$ satisfies $\mathcal P$, and one of the following holds:
-      $k \ge 5$; $k \in \{3, 4\}$ and $G$ with $x_2$ suppressed
-      satisfies $\mathcal P$; $k = 2$, $a$ and $b$ are not adjacent,
-      $\operatorname{def}_2(G[V_1]; a, b) + 2 \le
-      \operatorname{def}_2(G[V_1])$ and $G$ with $x_2$ suppressed
-      satisfies $\mathcal P$; or $k = 1$, $a$ and $b$ are not adjacent,
-      $\operatorname{def}_3(G[V_1]) \le \operatorname{def}_3(G)$ and
-      $\operatorname{def}_2(G[V_1]; a, b) + 2 \le
-      \operatorname{def}_2(G[V_1])$.
-    \item $G$ is 2-edge-connected, and there are $W \subsetneq V(G)$
-      with $|W| \ge 2$, no body outside $W$ adjacent to two bodies of
-      $W$, and $r \in W$, such that $G/G[W]$ (collapsing $W$ to $r$)
-      satisfies $\mathcal P$ and either $\operatorname{def}_2(G[W]) =
-      0$, or $\operatorname{def}_3(G[W]) = 0$,
-      $\operatorname{def}_2(G[W]) + \operatorname{def}_2(G/G[W]) \le
-      \operatorname{def}_2(G)$ and $G[W]$ satisfies $\mathcal P$.
-  \end{enumerate}
-  Here suppressing $x_2$ is the splitting-off $G_{x_2}^{x_1 x_3}$
-  (\cref{def:graph-operations}, with $x_3 = b$ when $k = 2$) whose new
-  edge carries the label of the edge $x_1 x_2$.
-\end{definition}
-
-\begin{theorem}[The induction on the number of bodies]
-  \label{thm:pencil-step-induction}
-  \lean{Graph.StepApplies.hasLiftedRank, Graph.HasLiftedRank.of_simpleConnectedTwoLeDegree_of_stepApplies}
-  \leanok
-  \uses{def:pencil-step-applies, def:pencil-d-lifted-rank,
-        def:pencil-lifted-hypotheses}
-  Let $K$ be infinite.
-  \begin{enumerate}
-    \item Let $G$ satisfy the standing hypotheses and reduce to
-      $\mathcal P$. If the general configuration of every graph
-      satisfying $\mathcal P$ attains, then the general configuration of
-      $G$ attains.
-    \item If every graph satisfying the standing hypotheses reduces to
-      the graphs smaller than it, then the general configuration of
-      every graph satisfying the standing hypotheses attains.
-  \end{enumerate}
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{cor:pencil-d-jj-flat, thm:pencil-d-cut, thm:pencil-d-bridge,
-        thm:pencil-d-cycle, thm:pencil-d-open-ear-long,
-        thm:pencil-d-open-ear-four, thm:pencil-d-open-ear-three,
-        thm:pencil-lifted-open-ear-two-orbit, thm:pencil-lifted-open-ear-one,
-        cor:pencil-d-contract-rigid, thm:pencil-d-contract-additive}
-  (1) Each clause of \cref{def:pencil-step-applies}, and each alternative
-  in clauses (5) and (6), states the further conditions of one step, with
-  $\mathcal P$ at the graphs that the step assumes to attain. The steps
-  are equal deficiencies (\cref{cor:pencil-d-jj-flat}), the cut vertex
-  and the path of bridges (\cref{thm:pencil-d-cut},
-  \cref{thm:pencil-d-bridge}), the cycle (\cref{thm:pencil-d-cycle}),
-  the open ears (\cref{thm:pencil-d-open-ear-long},
-  \cref{thm:pencil-d-open-ear-four},
-  \cref{thm:pencil-d-open-ear-three},
-  \cref{thm:pencil-lifted-open-ear-two-orbit},
-  \cref{thm:pencil-lifted-open-ear-one}) and the two contractions
-  (\cref{cor:pencil-d-contract-rigid},
-  \cref{thm:pencil-d-contract-additive}). As every graph satisfying
-  $\mathcal P$ attains, the step applies.
-
-  (2) Strong induction on the number of bodies, by (1) with $\mathcal P$
-  the property of being smaller than $G$.
-\end{proof}
-
-The rest of the subsection shows that $G$ reduces in each case of the
-table. The lemmas on the graphs of the first five cases and those on
-chains are in the first two subsections of \cref{sec:pencil-cases}, and
-the lemmas that find a core are in \cref{sec:pencil-d-deficiency}.
-
-\begin{definition}[Usable chains]
-  \label{def:pencil-lifted-usable-chain}
-  \lean{Graph.ChainUsable}
-  \leanok
-  \uses{def:pencil-lifted-chain, def:deficiency-merged}
-  A chain $a - x_1 - \cdots - x_k - b$ on $V_1$ whose ends have degree at
-  least three (\cref{def:pencil-lifted-chain}) is \emph{usable} if
-  $k \ge 3$; or $k = 2$, $a$ and $b$ are not adjacent and
-  $\operatorname{def}_2(G[V_1]; a, b) + 2 \le
-  \operatorname{def}_2(G[V_1])$; or $k = 1$ and
-  $\operatorname{def}_3(G[V_1]; a, b) = \operatorname{def}_3(G[V_1])$.
-\end{definition}
-
-\begin{lemma}[A usable chain gives a reduction]
-  \label{lem:pencil-lifted-chain-reduces}
-  \lean{Graph.IsChain.stepApplies_of_chainUsable}
-  \leanok
-  \uses{def:pencil-lifted-usable-chain, def:pencil-step-applies}
-  Let $G$ satisfy the standing hypotheses and be sparse, with $G - v$
-  connected for every body $v$. If some chain of $G$ is usable, then $G$
-  reduces to the graphs smaller than it.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-lifted-chain-standing, lem:deficiency-ear-merge,
-        lem:deficiency-one-body-chain, lem:reduction-measure}
-  By the ear clause of \cref{def:pencil-step-applies} at the usable chain,
-  on $V_1$. The graph $G[V_1]$, and for $2 \le k \le 4$ the graph $G$
-  with $x_2$ suppressed, have fewer bodies than $G$. Both satisfy the
-  standing hypotheses (\cref{lem:pencil-lifted-chain-standing}). For the
-  second, the two neighbours of $x_2$ must not be adjacent: one of them
-  is $x_1$, adjacent only to $a$ and $x_2$.
-
-  At $k = 1$, sparsity makes $a$ and $b$ not adjacent, with
-  $\operatorname{def}_2(G[V_1]; a, b) + 2 \le
-  \operatorname{def}_2(G[V_1])$ (\cref{lem:deficiency-one-body-chain}).
-  As $\operatorname{def}_3(G[V_1]; a, b) = \operatorname{def}_3(G[V_1])$,
-  some partition attaining $\operatorname{def}_3(G[V_1])$ has $a$ and $b$
-  in one part. So $\operatorname{def}_3(G[V_1]) \le
-  \operatorname{def}_3(G)$ (\cref{lem:deficiency-ear-merge}), the bound
-  that the ear step with one interior body assumes.
-\end{proof}
-
-\begin{theorem}[A core when no chain is usable]
-  \label{thm:pencil-lifted-theorem-s}
-  \lean{Graph.SimpleConnectedTwoLeDegree.exists_additiveCore}
-  \leanok
-  \uses{def:pencil-lifted-usable-chain, def:pencil-lifted-hypotheses,
-        def:rigid-contraction}
-  Let $G$ satisfy the standing hypotheses, with $G - v$ connected for
-  every body $v$, some body of degree other than two, and no
-  planar-rigid set. If no chain of $G$ is usable, then there are $W
-  \subsetneq V(G)$ with $|W| \ge 2$ and $\operatorname{def}_3(G[W]) =
-  0$, with no body outside $W$ adjacent to two bodies of $W$, and $r \in
-  W$ such that
-  \[
-    \operatorname{def}_2(G[W]) + \operatorname{def}_2(G/G[W]) \;\le\;
-    \operatorname{def}_2(G).
-  \]
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{lem:deficiency-sparse, lem:pencil-lifted-sparse-count,
-        lem:pencil-lifted-chain-exists, lem:deficiency-two-body-chain,
-        lem:deficiency-tight-rigid, lem:deficiency-merge-rigid,
-        lem:deficiency-zero-connected, lem:pencil-d-maximal-rigid-core,
-        lem:pencil-d-chain-core, lem:pencil-d-core-positive-deficiency}
-  The conclusion says that $G$ has an additive set in dimension three
-  (\cref{sec:pencil-d-deficiency}), which we call a core. Each core below
-  comes from
-  \cref{lem:pencil-d-maximal-rigid-core} at $d = 3$, directly or through
-  \cref{lem:pencil-d-chain-core}, or from
-  \cref{lem:pencil-d-core-positive-deficiency}.
-
-  \emph{The chains.} As $G$ has no planar-rigid set, it is sparse
-  (\cref{lem:deficiency-sparse}). So it has bodies of degree two
-  (\cref{lem:pencil-lifted-sparse-count}), and each of them lies on a chain
-  (\cref{lem:pencil-lifted-chain-exists}). No chain has three or more
-  interior bodies, as such a chain is usable. Let a chain
-  $a - x_1 - x_2 - b$ on $V_1$ have two. If $a$ and $b$ are not
-  adjacent, then, as the chain is not usable,
-  $\operatorname{def}_2(G[V_1]) < \operatorname{def}_2(G[V_1]; a, b) +
-  2$. As $G[V_1]$ is sparse, $a$ and $b$ lie in a set of at least three
-  bodies inside $V_1$ that is rigid
-  (\cref{lem:deficiency-two-body-chain}), and $G$ has a core that avoids
-  $x_1$ (part~(1) of \cref{lem:pencil-d-chain-core}). So we may assume that the ends
-  of every chain with two interior bodies are adjacent. Then $a$, $x_1$,
-  $x_2$ and $b$ induce a $4$-cycle, which is tight and so rigid
-  (\cref{lem:deficiency-tight-rigid}).
-
-  \emph{A rigid set gives a core.} Let $x$ be a body of degree two and
-  $Y$ a rigid set that avoids it. Then $G$ has a core that avoids $x$
-  (part~(2) of \cref{lem:pencil-d-maximal-rigid-core}), as $x$
-  has at most one neighbour in every rigid set $W$ that avoids it. A
-  neighbour of degree two would have only one neighbour in $W$, while
-  every body of a rigid set has at least two neighbours in it
-  (\cref{lem:deficiency-zero-connected}). Two neighbours $a$ and $b$ of
-  degree at least three would make $a - x - b$ a chain on
-  $V(G) \setminus \{x\}$. As $W$ is rigid and contains $a$ and $b$, the
-  merged deficiency of $G - x$ at $a$ and $b$ would equal its deficiency
-  (\cref{lem:deficiency-merge-rigid}), and the chain would be usable.
-  When $\operatorname{def}_3(G) > 0$, every rigid set gives a core by
-  part~(1) of that lemma.
-
-  \emph{The rigid set.} If two bodies of degree two are adjacent, they
-  lie on a chain with two interior bodies, whose $4$-cycle is rigid. When
-  $\operatorname{def}_3(G) > 0$ it gives a core. Otherwise the
-  $4$-cycle contains two bodies of degree two, and at least four bodies
-  have degree two (\cref{lem:pencil-lifted-sparse-count}). So some body $x$
-  of degree two lies off it, and the $4$-cycle gives a core that avoids
-  $x$.
-
-  If no two bodies of degree two are adjacent and
-  $\operatorname{def}_3(G) = 0$, let $x$ be any body of degree two. Then
-  $s_6(V(G) \setminus \{x\}) \le 0$ (\cref{lem:pencil-lifted-sparse-count}),
-  so $V(G) \setminus \{x\}$ contains a rigid set
-  (\cref{lem:deficiency-sparse}), which gives a core that avoids $x$.
-  If no two bodies of degree two are adjacent and
-  $\operatorname{def}_3(G) > 0$, then
-  \cref{lem:pencil-d-core-positive-deficiency} at $d = 3$ gives a core.
-\end{proof}
-
-\begin{theorem}[The structural coverage]
-  \label{thm:pencil-lifted-coverage}
-  \lean{Graph.SimpleConnectedTwoLeDegree.stepApplies, Graph.SimpleConnectedTwoLeDegree.hasLiftedRank}
-  \leanok
-  \uses{def:pencil-step-applies, def:pencil-lifted-hypotheses,
-        def:pencil-d-lifted-rank}
-  Every graph satisfying the standing hypotheses reduces to the graphs
-  smaller than it. Consequently, for $K$ infinite, the general
-  configuration of every graph satisfying the standing hypotheses
-  attains.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{thm:pencil-step-induction, def:cut-edges-2ec,
-        lem:pencil-lifted-cut-reduces,
-        lem:pencil-lifted-cycle-reduces, lem:pencil-lifted-planar-rigid-reduces,
-        lem:pencil-lifted-chain-exists, lem:pencil-lifted-chain-reduces,
-        thm:pencil-lifted-theorem-s, lem:deficiency-sparse,
-        lem:deficiency-antitone, lem:pencil-contract-standing,
-        lem:pencil-contract-standing-rigid, lem:reduction-measure}
-  Let $G$ satisfy the standing hypotheses. We take the cases of the
-  table in order. If $G$ is not 2-edge-connected, or $G - v$ is
-  disconnected for some body $v$, then $G$ reduces by clause (3) or (2)
-  of \cref{def:pencil-step-applies}, at the two sides that
-  \cref{lem:pencil-lifted-cut-reduces} gives. If every body has degree
-  two, it reduces by clause (4)
-  (\cref{lem:pencil-lifted-cycle-reduces}). If
-  $\operatorname{def}_2(G) = \operatorname{def}_3(G)$, it reduces by
-  clause (1) of \cref{def:pencil-step-applies}. Otherwise
-  $\operatorname{def}_2(G) > 0$, as $\operatorname{def}_3(G) \le
-  \operatorname{def}_2(G)$ (\cref{lem:deficiency-antitone}) and a
-  deficiency is never negative. If $G$ has a planar-rigid set, let $W$ be
-  the one that \cref{lem:pencil-lifted-planar-rigid-reduces} gives. Then
-  $G/G[W]$ is smaller than $G$ (\cref{lem:pencil-contract-standing},
-  \cref{lem:reduction-measure}), and $G$ reduces by clause (6) at $W$.
-
-  In the remaining case $G$ is sparse (\cref{lem:deficiency-sparse}),
-  2-connected, and has a body of degree other than two. A usable chain
-  gives a reduction (\cref{lem:pencil-lifted-chain-reduces}). If there is
-  none, \cref{thm:pencil-lifted-theorem-s} gives a core $W$. Then $G[W]$ and
-  $G/G[W]$ are smaller than $G$
-  (\cref{lem:pencil-contract-standing-rigid},
-  \cref{lem:pencil-contract-standing}, \cref{lem:reduction-measure}), and
-  $G$ reduces by clause (6) at $W$.
-
-  The rest is \cref{thm:pencil-step-induction}.
-\end{proof}
 
 \subsection{Nondegeneracy}
 \label{sec:main-component-statements}

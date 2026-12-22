@@ -13,7 +13,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Chains
 /-!
 # The coverage in every dimension
 
-The two nodes of `sec:pencil-d-coverage` (`blueprint/src/chapter/pencil-d.tex`).
+The theorem of `sec:pencil-d-coverage` (`blueprint/src/chapter/pencil-cases.tex`), and the
+adjacent-distinct realizations that it gives.
 
 ## Main results
 

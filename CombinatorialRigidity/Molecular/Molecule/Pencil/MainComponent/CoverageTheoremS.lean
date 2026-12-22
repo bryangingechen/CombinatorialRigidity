@@ -18,19 +18,17 @@ cases of the chapter's table in order: a graph that is not 2-connected
 `MainComponent/CoverageCut.lean`); a cycle (`lem:pencil-lifted-cycle-reduces`,
 `MainComponent/CoverageChain.lean`); equal deficiencies `def₂(G) = def₃(G)`; and a planar-rigid set,
 where `G` contracts a maximal one (`lem:pencil-lifted-planar-rigid-reduces`). Otherwise `G` is
-sparse:
-every set `X` of at least two bodies has singleton value `s(X) ≥ 1`. Its bodies of degree two lie on
-chains (`lem:pencil-lifted-chain-exists`). A usable chain (`def:pencil-lifted-usable-chain`) gives
-an ear
-step (`lem:pencil-lifted-chain-reduces`). If no chain is usable, there is a core
+sparse: every set `X` of at least two bodies has singleton value `s(X) ≥ 1`. Its bodies of degree
+two lie on chains (`lem:pencil-lifted-chain-exists`). A usable chain, one that meets the condition
+of its row of the table (`def:pencil-step-applies`), gives an ear step
+(`lem:pencil-lifted-chain-reduces`). If no chain is usable, there is a core
 (`thm:pencil-lifted-theorem-s`), at which `G` contracts. The lemmas that find cores in every
-dimension
-find it at `n = 3` (`Grade/TheoremS.lean`, `sec:pencil-d-deficiency`), with the count of the bodies
-of degree two (`MainComponent/SparseCount.lean`, `lem:pencil-lifted-sparse-count`).
+dimension find it at `n = 3` (`Grade/TheoremS.lean`, `sec:pencil-d-deficiency`), with the count of
+the bodies of degree two (`MainComponent/SparseCount.lean`, `lem:pencil-lifted-sparse-count`).
 
 ## Main results
 
-* `Graph.ChainUsable`: `def:pencil-lifted-usable-chain`, a usable chain.
+* `Graph.ChainUsable`: `def:pencil-step-applies`(1), a usable chain.
 * `Graph.IsChain.stepApplies_of_chainUsable`: `lem:pencil-lifted-chain-reduces`, a usable chain
 gives a
   reduction.
@@ -54,8 +52,7 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {α β : Type*}
 
-/-- **A usable chain** (`def:pencil-lifted-usable-chain`): a chain `a − x 0 − ⋯ − x (k − 1) − b` on
-`V₁`
+/-- **A usable chain** (`def:pencil-step-applies`(1)): a chain `a − x 0 − ⋯ − x (k − 1) − b` on `V₁`
 is usable if `k ≥ 3`; or `k = 2`, `a` and `b` are not adjacent and
 `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`; or `k = 1` and `def₃(G[V₁]; a, b) = def₃(G[V₁])`. The
 predicate reads only `V₁`, `k` and the ends. Its conditions are the chain rows of the chapter's
