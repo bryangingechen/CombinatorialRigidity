@@ -191,7 +191,7 @@ to `<path>` here (with Lean sources rehomed under `CombinatorialRigidity/`).
 | 43. A simpler pencil proof (post-program) — PENCIL-NATURAL | the pencil proof's route in `Molecular/Molecule/Pencil/` and its three chapters, no main result's statement (sub-lettered, 43a–43d) | ✓ Complete — one shape of proof in every dimension, the reduction on structural cases and a road map of the proof, no main result's statement changed (see `notes/Phase43d.md`; plan `notes/Phase43-design.md`) |
 | 44. The pencil proof against its sources (post-program) — PENCIL-SCENES | the exposition and citations of the three pencil chapters; in `Molecular/Molecule/Pencil/`, one rename, docstrings and the flat split in every dimension; no main result's statement | ✓ Complete — each classical piece of the three pencil chapters cites its source, the road map says what is classical and what is new, and the flat split is proved in every dimension; no main result's statement changed (see `notes/Phase44.md`; plan `notes/PencilScenes.md`) |
 | 45. The pencil proof made readable (post-program) — PENCIL-READ | the exposition of the pencil proof, and in `Molecular/Molecule/Pencil/` names and shorter proofs; no main result's statement (sub-lettered, 45a–45d) | ✓ Complete — one new chapter tells the proof from start to finish, and six chapters behind it give it in full in every dimension, in place of the three earlier ones; no main result's statement changed (see `notes/Phase45d.md`; plan `notes/Phase45-design.md`) |
-| 46. Which multigraphs have a nondegenerate pencil realization (post-program) — PENCIL-NONDEG | a characterization by two conditions on the graph, and claim (c) restated with them; `Molecular/Molecule/Pencil/` | ◐ In progress — opened 2026-12-22; the characterization is proved in every dimension `d ≥ 3`, next the old projection proof is deleted (see `notes/Phase46.md`; proof `notes/PencilNondeg.md`) |
+| 46. Which multigraphs have a nondegenerate pencil realization (post-program) — PENCIL-NONDEG | a characterization by two conditions on the graph, and claim (c) restated with them; `Molecular/Molecule/Pencil/` | ◐ In progress — opened 2026-12-22; the characterization is proved in every dimension `d ≥ 3` and the old projection proof is deleted, next claim (c) is restated (see `notes/Phase46.md`; proof `notes/PencilNondeg.md`) |
 
 The Status table is a **thin index**: each cell is a status marker plus
 at most one short scope clause and a `(see notes/PhaseN.md)` pointer —
@@ -1431,7 +1431,7 @@ among the body and its neighbours have degree at least three; (B) no triangle co
 three. A read-only study found a proof on paper that they are sufficient, for every finite multigraph without loops, in
 every dimension `d ≥ 3` and over every infinite field, and the coordinator checked each step. So this is a formalization
 and not research. The phase proves the characterization in Lean, first at `d = 3`; restates claim (c) with the two
-conditions; and replaces the projection proof of `lem:pencil-nondegenerate-dimensions`, about 550 lines of Lean. By the
+conditions; and replaces the projection proof of `lem:pencil-nondegenerate-dimensions`, about 560 lines of Lean. By the
 PI's choice it also has three consequences: nondegenerate realizations restrict to subgraphs with no hypothesis on the
 neighbours lost, adjacent bodies off every triangle can have distinct panels, and "infinite" cannot be dropped. Next:
 PENCIL-FIGURES. Detail → `notes/Phase46.md`.

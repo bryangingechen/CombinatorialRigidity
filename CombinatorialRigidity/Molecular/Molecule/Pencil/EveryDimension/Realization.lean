@@ -116,13 +116,6 @@ theorem finrank_dotPerp {n : ℕ} (P : Submodule K (Fin n → K)) :
   rw [dotPerp, LinearMap.BilinForm.finrank_orthogonal nondegenerate_dotProductBilin,
     Module.finrank_fin_fun]
 
-/-- The orthogonal of a subspace has the complementary dimension (`finrank_dotPerp`), as a sum. -/
-theorem finrank_dotPerp_add {N : ℕ} (P : Submodule K (Fin N → K)) :
-    Module.finrank K (dotPerp P) + Module.finrank K P = N := by
-  have := Submodule.finrank_le P
-  rw [finrank_dotPerp, Module.finrank_fin_fun] at *
-  omega
-
 theorem finrank_dotPerp_span_singleton_of_ne_zero {n : ℕ} {q : Fin (n + 1) → K} (hq : q ≠ 0) :
     Module.finrank K (dotPerp (K ∙ q)) = n := by
   rw [finrank_dotPerp, finrank_span_singleton hq]; simp
@@ -135,10 +128,6 @@ theorem dotPerp_sup {N : ℕ} (P Q : Submodule K (Fin N → K)) :
     fun y hy => h y (Submodule.mem_sup_right hy)⟩, fun ⟨hP, hQ⟩ y hy => ?_⟩
   obtain ⟨p, hp, q, hq, rfl⟩ := Submodule.mem_sup.1 hy
   rw [dotProduct_add, hP p hp, hQ q hq, add_zero]
-
-theorem dotPerp_inf {N : ℕ} (P Q : Submodule K (Fin N → K)) :
-    dotPerp (P ⊓ Q) = dotPerp P ⊔ dotPerp Q := by
-  conv_lhs => rw [← dotPerp_dotPerp P, ← dotPerp_dotPerp Q, ← dotPerp_sup, dotPerp_dotPerp]
 
 theorem dotPerp_antitone {N : ℕ} {P Q : Submodule K (Fin N → K)} (h : P ≤ Q) :
     dotPerp Q ≤ dotPerp P :=

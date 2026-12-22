@@ -542,7 +542,8 @@ occurrence each.
   a mirror under `Mathlib/LinearAlgebra/` (mirror candidate), at a cleanup round.
 - **Status:** mirror-candidate, `finrank_map_of_injOn` only (retagged from `open` at HOMES task 12,
   which moved the six `dotPerp` lemmas, unchanged, beside `finrank_dotPerp` in
-  `EveryDimension/Realization.lean`).
+  `EveryDimension/Realization.lean`). `dotPerp_inf` and `finrank_dotPerp_add` are since deleted, with the
+  proof they served (Phase 46 item 3).
 
 ### [mirror-candidate] 42k build 2: the one-edge count and the two-body edge lemma sit in `Pencil/EveryDimension/Arms.lean`
 - **Where it bit:** Phase 42k, build 2 (`lem:pencil-reduction-two-bodies`), `Pencil/EveryDimension/Arms.lean`:

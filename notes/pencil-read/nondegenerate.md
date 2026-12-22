@@ -114,7 +114,7 @@ part (1) of `lem:pencil-lifted-conjunct-three`. No node of the chapter has more 
 ## Findings on the Lean (nothing changed; for the PI)
 
 - `exists_rowsMap_two` and `exists_rowsMap_three` could be one lemma, by the chapter's uniform proof of
-  `lem:pencil-d-nondegenerate-feasible` (by reading, not compiled).
+  `lem:pencil-d-nondegenerate-feasible` (by reading, not compiled). Both are since deleted (Phase 46 item 3).
 - The hypothesis `h3` of `earFree_of_finrank_baseLiftSpaceTilde_le`, that the points of each closed neighbourhood span
   three dimensions, is not needed for the triviality of the lifts (by reading, not compiled). Without it the note after
   `lem:pencil-d-ear-free` goes.

@@ -157,6 +157,7 @@ log's list. They were found at the close, in the history of the files.
     `lem:pencil-nondegenerate-three`, with a sentence before it, a new proof (the case `d = 3` of the lemma above) and a
     formalization note; the paragraph before `lem:pencil-nondegenerate-three` lost its last two sentences;
   - `pencil-nondegenerate.tex`: `lem:pencil-nondegenerate-dimensions`, a second sentence in the statement and a new proof.
+- Item 3 (2026-12-22), the old proof deleted: no passage of the blueprint changed.
 
 ## The findings on the Lean
 

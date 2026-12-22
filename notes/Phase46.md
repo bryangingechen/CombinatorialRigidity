@@ -2,17 +2,17 @@
 
 **Status:** in progress, opened 2026-12-22 with the PI, ahead of PENCIL-FIGURES. A Lean formalization, not research:
 the theorem was proved on paper (`notes/PencilNondeg.md` §2), and is in Lean in every dimension `d ≥ 3` (items 1 and 2).
-**Next: item 3, the old proof deleted.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
+**Next: item 4, claim (c) restated** (it changes a main result's statement). Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
 
 ## Current state
 
-**Items 1 and 2 are done**, so the theorem is: a finite multigraph without loops has a pencil realization that is
+**Items 1 to 3 are done**, so the theorem is: a finite multigraph without loops has a pencil realization that is
 nondegenerate in dimension `d ≥ 3`, over an infinite field, exactly when (A) `|N_{≥3}[v]| ≤ 3` at every body `v` and (B) no
 triangle contains two bodies of degree at least three. At `d = 3` it is `pencilNondegFeasible_iff`
 (`thm:pencil-nondegenerate-characterization`), and in dimension `d` `gradedPencilNondegFeasible_iff_hub_conditions`
 (`lem:pencil-nondegenerate-dimensions`), both in `EveryDimension/Characterization.lean`. The old proof of the second, by a
-projection to `K⁴`, is still in `EveryDimension/Feasible.lean`, with no user. Claim (c) of the pencil realization theorem is
-then restated with (A) and (B) as its hypothesis (item 4).
+projection to `K⁴`, is deleted. Claim (c) of the pencil realization theorem still supposes a nondegenerate realization; item 4
+restates it with (A) and (B) as its hypothesis.
 
 ## Architectural choices made up front
 
@@ -35,9 +35,8 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 - [x] **1. The theorem at `d = 3`** (2.1 to 2.3): (A) and (B) give `PencilNondegFeasible K G`; with `hub_conditions`, an `iff`.
 - [x] **2. The theorem in dimension `d`** (2.4, 2.5): the `iff` for `GradedPencilNondegFeasible`, necessity proved directly in
   dimension `d` and over any field; `gradedPencilNondegFeasible_iff` becomes its corollary.
-- [ ] **3. The old proof deleted**: the declarations of `EveryDimension/Feasible.lean` from `exists_mem_notMem_two` on that only the
-  projection used (22 of them, about 550 lines, are named in no other file; keep those the new proof uses), and the
-  proof of `lem:pencil-nondegenerate-dimensions` with the nodes that serve it alone.
+- [x] **3. The old proof deleted**: 21 declarations of `EveryDimension/Feasible.lean`, and two lemmas of `Realization.lean` that
+  served them alone. The proof of `lem:pencil-nondegenerate-dimensions` went with item 2; no node served it alone.
 - [ ] **4. Claim (c) restated**: `Graph.graded_pencil_claims`, `PencilClaims`, `pencilClaims_of_nonempty` and
   `pencil_realization_theorem` with (A) and (B) in place of feasibility, the old form a corollary; the witnesses of
   `Nonvacuity.lean`, `formalization.yaml`, and the axioms of the 21 main results; the overview's theorem and its text.
@@ -56,13 +55,24 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 3, the old proof deleted**: in `EveryDimension/Feasible.lean`, the declarations from
-`exists_mem_notMem_two` to `exists_proj_of_pencilNondegConditions`, the last one of the module since item 2. There are 22 (counted
-at `0beeeb90`). `exists_forall_mem_of_isZariskiOpen` stays, as `Characterization.lean` uses it. The other 21 are named in no
-other Lean file and pinned by no node; check each in the whole tree before it goes. The proof of
-`lem:pencil-nondegenerate-dimensions` is already the new one, and no node served the old one alone. Then look for what the
-deletion leaves without a user or a pin, in other files too, and correct the module's docstring, whose last paragraph
-describes the old proof.
+**The next concrete commit is item 4, claim (c) restated, in Lean and in the blueprint together.** Read in the source on
+2026-12-22, not compiled:
+- *In dimension `d`*: the third conjunct of `Graph.graded_pencil_claims` (`EveryDimension/Generic.lean`) has the hypothesis
+  `GradedPencilNondegFeasible K (m + 1) G`, used in one place, by `hasGradedNondegPencilRealization_of_simple`. With (A) and (B)
+  in its place, `gradedPencilNondegFeasible_iff_hub_conditions` at `2 ≤ m + 1` gives it back; `G.Simple` extends `G.Loopless`,
+  and `Finite β` is there. `Generic.lean` imports `Characterization.lean` since item 2.
+- *At `d = 3`*: `PencilClaims` (`Motive.lean`) has `PencilNondegFeasible K G` in its first conjunct. `pencilClaims_of_nonempty`
+  (`Lifted/Statements.lean`) then passes the conditions on as they are, with no use of `gradedPencilNondegFeasible_two_iff`.
+- *The old form as a corollary*: by `GradedPencilNondegFeasible.hub_conditions` and `PencilNondegFeasible.hub_conditions`.
+- *A name for (A) and (B)*: four statements spell them out now, and item 4 adds two, one of them in `Motive.lean`, so a `def` on
+  `Graph` there is worth it. The conjunction must stay reachable for the users of `hub_conditions`, which destructure it.
+- *The witness*: `graded_pencil_claims_generic_witness` (`Nonvacuity.lean`) passes feasibility to the third conjunct; its (A) and (B)
+  are `banana_single_pencilNondegFeasible.hub_conditions`.
+- *Text*: `thm:pencil-realization-theorem` (c), `thm:pencil-nondegenerate-rank` (2) and `cor:pencil-claims` (c), with the
+  note after the first; in `formalization.yaml` the three rows of these theorems and their two entries further down.
+
+**The PI's word**: the restatement is agreed (item 4, *Decisions*). If part (2) of `thm:pencil-nondegenerate-rank` should change too,
+or stay as the old form, is open; keep it as the old form unless told otherwise, as its proof is the shorter one.
 
 **A finding on the Lean, for the PI or a later commit**: `PencilNondegFeasible.hub_conditions` (`Motive.lean`), the necessity at
 `d = 3`, is proved by itself. It would follow in one line from `gradedPencilNondegFeasible_two_iff` and
@@ -73,6 +83,11 @@ After Phase 46: PENCIL-FIGURES, then ORIGAMI, each opened with the PI.
 
 ## Decisions made during this phase
 
+- **Item 3, as built** (2026-12-22). `exists_forall_mem_of_isZariskiOpen` is kept, beside the other lemmas on Zariski-open sets.
+  Outside `Feasible.lean` the deletion left three lemmas of `EveryDimension/Realization.lean` without a user or a pin. Two
+  served the old proof alone and are deleted: `dotPerp_inf` and `finrank_dotPerp_add`. `dotPerp_top` stays: `Realization.lean` and
+  `EarFree.lean` prove the same fact inline, once each, and could use it.
+  `Feasible.lean` no longer has a theorem on feasibility, so its name is out of date; a renaming is the PI's call.
 - **Item 2, as built** (2026-12-22). The necessity is `GradedPencilNondegFeasible.hub_conditions` (`Nondegenerate.lean`), over
   any field and with no finiteness at all. It uses one count three times (`PencilNondegConditions.card_add_card_le`): `m`
   independent normals in the subspaces of `|S|` hubs near one body give `m + |S| ≤ 4`. This is shorter than §2.5, which also
