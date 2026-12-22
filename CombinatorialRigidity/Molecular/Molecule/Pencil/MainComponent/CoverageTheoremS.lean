@@ -13,25 +13,25 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.TheoremS
 The structural coverage (`thm:pencil-lifted-coverage`, `sec:main-component-coverage`): every graph
 satisfying the standing hypotheses reduces to the graphs smaller than it (`Graph.StepApplies`). So,
 over an infinite field, the general configuration of every such graph attains. The proof takes the
-cases of the chapter's table in order: a graph that is not 2-connected
-(`lem:pencil-lifted-cut-reduces`,
-`MainComponent/CoverageCut.lean`); a cycle (`lem:pencil-lifted-cycle-reduces`,
-`MainComponent/CoverageChain.lean`); equal deficiencies `def₂(G) = def₃(G)`; and a planar-rigid set,
-where `G` contracts a maximal one (`lem:pencil-lifted-planar-rigid-reduces`). Otherwise `G` is
-sparse: every set `X` of at least two bodies has singleton value `s(X) ≥ 1`. Its bodies of degree
-two lie on chains (`lem:pencil-lifted-chain-exists`). A usable chain, one that meets the condition
-of its row of the table (`def:pencil-step-applies`), gives an ear step
-(`lem:pencil-lifted-chain-reduces`). If no chain is usable, there is a core
+cases of the chapter in order (`sec:pencil-first-cases`): a graph that is not 2-connected
+(`lem:pencil-lifted-cut-reduces`, `MainComponent/CoverageCut.lean`); a cycle
+(`lem:pencil-lifted-cycle-reduces`, `MainComponent/CoverageChain.lean`); equal deficiencies `def₂(G)
+= def₃(G)`; and a planar-rigid set, where `G` contracts a maximal one
+(`lem:pencil-lifted-planar-rigid-reduces`). Otherwise `G` is sparse: every set `X` of at least two
+bodies has singleton value `s(X) ≥ 1`. Its bodies of degree two lie on chains
+(`lem:pencil-lifted-chain-exists`). A usable chain (`def:pencil-usable-chain`) gives an ear step, at
+one interior body by `lem:pencil-lifted-chain-reduces`. If no chain is usable, there is a core
 (`thm:pencil-lifted-theorem-s`), at which `G` contracts. The lemmas that find cores in every
 dimension find it at `n = 3` (`Grade/TheoremS.lean`, `sec:pencil-d-deficiency`), with the count of
 the bodies of degree two (`MainComponent/SparseCount.lean`, `lem:pencil-lifted-sparse-count`).
 
 ## Main results
 
-* `Graph.ChainUsable`: `def:pencil-step-applies`(1), a usable chain.
-* `Graph.IsChain.stepApplies_of_chainUsable`: `lem:pencil-lifted-chain-reduces`, a usable chain
-gives a
-  reduction.
+* `Graph.ChainUsable`: `def:pencil-usable-chain`, a usable chain.
+* `Graph.IsOpenEar.not_adj_and_two_le_pairDelta_two`, `Graph.IsOpenEar.deficiency_induce_le`:
+  `lem:pencil-lifted-chain-reduces`, the hypotheses of the step at one interior body.
+* `Graph.IsChain.stepApplies_of_chainUsable`: a step of `thm:pencil-lifted-coverage`, a usable
+  chain gives a reduction.
 * `Graph.exists_rigidCore_of_deficiency_two_pos`: `lem:pencil-lifted-planar-rigid-reduces`, a
   maximal planar-rigid set.
 * `Graph.SimpleConnectedTwoLeDegree.stepApplies_of_deficiency_two_rigid`: a case of
@@ -52,11 +52,10 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {α β : Type*}
 
-/-- **A usable chain** (`def:pencil-step-applies`(1)): a chain `a − x 0 − ⋯ − x (k − 1) − b` on `V₁`
+/-- **A usable chain** (`def:pencil-usable-chain`): a chain `a − x 0 − ⋯ − x (k − 1) − b` on `V₁`
 is usable if `k ≥ 3`; or `k = 2`, `a` and `b` are not adjacent and
 `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`; or `k = 1` and `def₃(G[V₁]; a, b) = def₃(G[V₁])`. The
-predicate reads only `V₁`, `k` and the ends. Its conditions are the chain rows of the chapter's
-table, with `k ≥ 3` split there by the step (`lem:pencil-lifted-chain-reduces`). -/
+predicate reads only `V₁`, `k` and the ends. -/
 def _root_.Graph.ChainUsable (G : Graph α β) (V₁ : Set α) (k : ℕ) (a b : α) : Prop :=
   3 ≤ k ∨
   (k = 2 ∧ ¬ G.Adj a b ∧
@@ -146,7 +145,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_deficiency_two_ri
 
 omit [Finite β] in
 /-- If the merged deficiency `defₙ(G[V₁]; a, b)` at the ends of an open ear equals `defₙ(G[V₁])`,
-then `defₙ(G[V₁]) ≤ defₙ(G)` (a step of `lem:pencil-lifted-chain-reduces` and
+then `defₙ(G[V₁]) ≤ defₙ(G)` (`lem:pencil-lifted-chain-reduces`(2), and a step of
 `lem:pencil-d-good-ear`): some partition of `G[V₁]` with `a` and `b` in one part attains
 `defₙ(G[V₁])`, and putting the interior bodies into that part does not change its value
 (`Graph.deficiency_induce_le_of_ear_of_merge`, `lem:deficiency-ear-merge`). -/
@@ -163,7 +162,7 @@ theorem _root_.Graph.IsOpenEar.deficiency_induce_le {G : Graph α β} {V₁ : Se
   exact hpeq
 
 /-- At an open ear with one interior body of a sparse graph, the ends `a` and `b` are not adjacent
-and `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])` (a step of `lem:pencil-lifted-chain-reduces`), by
+and `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])` (`lem:pencil-lifted-chain-reduces`(1)), by
 `Graph.not_adj_and_deficiencyMerged_two_add_two_le` (`lem:deficiency-one-body-chain`). -/
 theorem _root_.Graph.IsOpenEar.not_adj_and_two_le_pairDelta_two {G : Graph α β} {V₁ : Set α}
     {x : Fin 1 → α} {a b : α} {e : Fin 2 → β} (hear : G.IsOpenEar V₁ x a b e)
@@ -176,15 +175,14 @@ theorem _root_.Graph.IsOpenEar.not_adj_and_two_le_pairDelta_two {G : Graph α β
     (hear.cover ▸ Set.subset_union_left) (hear.notMem 0) hear.left_mem hear.right_mem hear.ne
     h₀ h₁
 
-/-- **A usable chain gives a reduction** (`lem:pencil-lifted-chain-reduces`): let `G` satisfy the
-standing hypotheses and be sparse, with `G − v` connected for every body `v`. If a chain on `V₁` is
-usable, then `G` reduces to the graphs smaller than it, by the ear clause of its row of the
-chapter's table. The graphs `G[V₁]` and, at two to four interior bodies, `G` with `x 1` suppressed
+/-- **A usable chain gives a reduction** (a step of `thm:pencil-lifted-coverage`): let `G` satisfy
+the standing hypotheses and be sparse, with `G − v` connected for every body `v`. If a chain on `V₁`
+is usable, then `G` reduces to the graphs smaller than it, by the ear clause of its number of
+interior bodies. The graphs `G[V₁]` and, at two to four interior bodies, `G` with `x 1` suppressed
 satisfy the standing hypotheses (`lem:pencil-lifted-chain-standing`) and have fewer bodies than `G`
 (`lem:reduction-measure`). At one interior body, sparsity makes `a` and `b` not adjacent, with
-`def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])` (`lem:deficiency-one-body-chain`), and
-`def₃(G[V₁]; a, b) = def₃(G[V₁])` gives `def₃(G[V₁]) ≤ def₃(G)`
-(`Graph.IsOpenEar.deficiency_induce_le`). -/
+`def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])` (`lem:deficiency-one-body-chain`), and `def₃(G[V₁]; a, b) =
+def₃(G[V₁])` gives `def₃(G[V₁]) ≤ def₃(G)` (`Graph.IsOpenEar.deficiency_induce_le`). -/
 theorem _root_.Graph.IsChain.stepApplies_of_chainUsable {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree)
     (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected)
@@ -414,12 +412,11 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies {G : Graph α β}
   push Not at hrig
   exact hG.stepApplies_of_sparse h2c htec hcyc hrig
 
-/-- **The general configuration attains** (`thm:pencil-lifted-coverage`, its second claim): over an
-infinite field, the general configuration of every graph satisfying the standing hypotheses
-(simple and connected, of minimum degree at least two) attains,
-by the induction on the number of bodies
-(`Graph.HasLiftedRank.of_simpleConnectedTwoLeDegree_of_stepApplies`,
-`thm:pencil-step-induction`) with the structural coverage as its hypothesis. -/
+/-- **The general configuration attains** (`thm:pencil-lifted-coverage`): over an infinite field,
+the general configuration of every graph satisfying the standing hypotheses (simple and connected,
+of minimum degree at least two) attains, by the induction on the number of bodies
+(`Graph.HasLiftedRank.of_simpleConnectedTwoLeDegree_of_stepApplies`) with the structural coverage as
+its hypothesis. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.hasLiftedRank [Infinite K] {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree) :
     G.HasLiftedRank K :=

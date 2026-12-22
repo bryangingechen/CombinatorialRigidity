@@ -463,8 +463,8 @@ coordinates `flatScrewEquiv` read it as `(p_z p̄′ − p′_z p̄, p̄ × p̄�
 coordinates is that of a family of integer vectors (the certificates of
 `lem:pencil-chain-span-certificates`, `MainComponent/Ear.lean`). -/
 
-/-- **The join `p ∧ p'` of two points of `K⁴`, as a screw** (`lem:pencil-join-flat`): the hinge of
-`pointJoinFramework` at a label whose two ends have the points `p` and `p'`. -/
+/-- **The join `p ∧ p'` of two points of `K⁴`, as a screw** (a step of `lem:pencil-join-flat`): the
+hinge of `pointJoinFramework` at a label whose two ends have the points `p` and `p'`. -/
 def pointJoin (p p' : Fin 4 → K) : ScrewSpace K 2 :=
   ScrewSpace.mk (extensor ![p, p']) (extensor_mem_exteriorPower _)
 

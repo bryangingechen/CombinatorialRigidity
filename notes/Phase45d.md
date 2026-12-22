@@ -8,12 +8,13 @@ chapter, with `blueprint/AUTHORING.md` principles A to F. **All six chapters are
 three old files are gone.** Three are read by the PI: these two (item 30, 2026-12-08 to 19) and the
 lifting chapter, `pencil-lifting.tex` (item 6, 2026-12-19 to 21; `notes/pencil-read/lifting.md`), with
 a wish for figures. Not read by the PI: the two chapters on the induction, `pencil-induction.tex` and
-`pencil-cases.tex` (item 7; `notes/pencil-read/induction.md`); the chapter on nondegenerate realizations,
+`pencil-cases.tex` (item 7, redrafted at item 11, 2026-12-22; `notes/pencil-read/induction.md`,
+`induction-reads.md`); the chapter on nondegenerate realizations,
 `pencil-nondegenerate.tex` (item 9, 2026-12-22; `notes/pencil-read/nondegenerate.md`); item 38, the
 overview's paragraph on why the proof uses lifted pictures; items 37 and 39, on dimension two.
 
-**Next: item 11**: the two reads of the two induction chapters are running (2026-12-22), then two of
-the chapter on nondegenerate realizations; then item 10, the overview's own edits.
+**Next: item 11's last part**: act on the two reads of the chapter on nondegenerate realizations, which
+are in (2026-12-22); then item 10, the overview's own edits.
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -264,8 +265,10 @@ One commit each unless the item says otherwise. Sections are named by their labe
   *Done (2026-12-03)* for the realizations and the reduction chapters, each banked with its
   merge (`notes/pencil-read/realizations.md`, with a Lean audit, and `reduction.md`). *Done
   (2026-12-21)* for the lifting chapter (`lifting-reads.md`), in two text commits and a Lean commit.
-  *Running (2026-12-22)*: the two reads of `pencil-induction.tex` and `pencil-cases.tex`, on a copy at
-  `4c0368dc`. *Open*: the two of `pencil-nondegenerate.tex`.
+  *Done (2026-12-22)* for `pencil-induction.tex` and `pencil-cases.tex`, both redrafted
+  (`induction-reads.md`, with three calls, the debts for item 10 and the findings on the Lean).
+  *Open*: `pencil-nondegenerate.tex`, whose two reports are banked (`nondegenerate-reader-a.md`, `-b.md`)
+  and not acted on.
 - [ ] **12. The table of labels and names** (decision 7), put to the PI and applied by a
   committed script: the labels 45b's rule left reading badly, the `-d-` infix where the twin is
   gone, the `sec:main-component-*` labels, the file and directory names. With them the two labels
@@ -316,14 +319,14 @@ scheduled:
 
 ## Hand-off / next phase
 
-**All six chapters are written** (items 1, 5, 6, 7 and 9), and the lifting chapter's reads are acted
-on. **Next is item 11**: act on the two reads of `pencil-induction.tex` and `pencil-cases.tex`, a cold reader's
-and a second reader's, as for the lifting chapter (`lifting-reads.md`): bank the reports unchanged in
-`notes/pencil-read/`, a merge with each finding fixed, recorded or judged wrong, and the fixes in a text
-commit. A report that is not banked is lost with its session: then run the reads again, on the reader copy
-(`notes/pencil-read/reader_copy.py`). Then the two reads of `pencil-nondegenerate.tex`. After them item 10,
-whose debts are in the accounts (*Item 10* in `induction.md`). The findings on the Lean, for the PI, are lists in
-the same accounts; the largest is that the steps at `d = 3` follow from the general ones (about 500 lines).
+**All six chapters are written** (items 1, 5, 6, 7 and 9), and the reads of all but the last are acted
+on. **Next is item 11's last part**: act on the two reads of `pencil-nondegenerate.tex`, banked in
+`notes/pencil-read/` (places are lines of the reader copy at `4c0368dc`), as for the induction chapters
+(`induction-reads.md`): a merge with each finding fixed, recorded or judged wrong, and the fixes in a text
+commit. Its largest finding, by both readers: the hypotheses on lifts are not empty at `d = 3`, as the chapter
+says. After it item 10, whose debts are in `induction-reads.md`, *For item 10*, and in the accounts (*Item 10* in
+`induction.md`). The findings on the Lean, for the PI, are lists in the same accounts; the largest is that the
+steps at `d = 3` follow from the general ones (about 500 lines).
 Open with the PI, to read: the chapters above; item 39's text, with its five calls; item 38's text, with its
 four calls; item 37's two sentences, with its calls; item 20's 105 places
 (`notes/pencil-read/item20-objects.md`). The audit of item 26's chapter:

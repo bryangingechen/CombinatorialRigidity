@@ -25,7 +25,7 @@ the set `V₁` has that form in `G − x 0`, with `b` as `g`, and the ends keep 
 whose links are one to each of two distinct bodies that are not adjacent keeps the standing
 hypotheses (`Graph.SimpleConnectedTwoLeDegree.splitOff`). At an open ear with two to four interior
 bodies this gives them at the graph with `x 1` suppressed, which the ear steps at a usable chain
-assume (`lem:pencil-lifted-chain-reduces`).
+assume (`thm:pencil-lifted-coverage`).
 
 A graph that is not 2-edge-connected has a nonempty proper set of bodies left by exactly one link.
 That link is a chain of bridges with no path body between the two sides. It grows through bodies of
@@ -358,8 +358,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.splitOff [Finite α] {G : Graph 
       exact hdG
 
 /-- The standing hypotheses at `G` with `x 1` suppressed, for an open ear with at least three
-interior bodies (a step of `lem:pencil-lifted-chain-reduces`, for `Graph.StepApplies.openEarFour`
-and
+interior bodies (a step of `thm:pencil-lifted-coverage`, for `Graph.StepApplies.openEarFour` and
 `openEarThree`, the cases `n = 1` and `n = 0`): `x 0` and `x 2` are not adjacent, as the only links
 at `x 0` are `e 0`, to `a`, and `e 1`, to `x 1`. -/
 theorem _root_.Graph.IsOpenEar.simpleConnectedTwoLeDegree_splitOff_succ [Finite α] {G : Graph α β}
@@ -379,8 +378,7 @@ theorem _root_.Graph.IsOpenEar.simpleConnectedTwoLeDegree_splitOff_succ [Finite 
       (by simp [Fin.ext_iff, Nat.mod_eq_of_lt (show 2 < n + 3 by omega)])
 
 /-- The standing hypotheses at `G` with `x 1` suppressed, for an open ear with four interior bodies
-(a step of `lem:pencil-lifted-chain-reduces`, for `Graph.StepApplies.openEarFour`): the case `n = 1`
-of
+(a step of `thm:pencil-lifted-coverage`, for `Graph.StepApplies.openEarFour`): the case `n = 1` of
 `Graph.IsOpenEar.simpleConnectedTwoLeDegree_splitOff_succ`. -/
 theorem _root_.Graph.IsOpenEar.simpleConnectedTwoLeDegree_splitOff_four [Finite α] {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree)
@@ -390,8 +388,7 @@ theorem _root_.Graph.IsOpenEar.simpleConnectedTwoLeDegree_splitOff_four [Finite 
   hear.simpleConnectedTwoLeDegree_splitOff_succ (n := 1) hG
 
 /-- The standing hypotheses at `G` with `x 1` suppressed, for an open ear with three interior bodies
-(a step of `lem:pencil-lifted-chain-reduces`, for `Graph.StepApplies.openEarThree`): the case `n =
-0` of
+(a step of `thm:pencil-lifted-coverage`, for `Graph.StepApplies.openEarThree`): the case `n = 0` of
 `Graph.IsOpenEar.simpleConnectedTwoLeDegree_splitOff_succ`. -/
 theorem _root_.Graph.IsOpenEar.simpleConnectedTwoLeDegree_splitOff_three [Finite α] {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree)
@@ -401,8 +398,7 @@ theorem _root_.Graph.IsOpenEar.simpleConnectedTwoLeDegree_splitOff_three [Finite
   hear.simpleConnectedTwoLeDegree_splitOff_succ (n := 0) hG
 
 /-- The standing hypotheses at `G` with `x 1` suppressed, for an open ear with two interior bodies
-(a step of `lem:pencil-lifted-chain-reduces`, for `Graph.StepApplies.openEarTwoSplitOff`): `x 0` and
-`b`
+(a step of `thm:pencil-lifted-coverage`, for `Graph.StepApplies.openEarTwoSplitOff`): `x 0` and `b`
 are not adjacent, as the only links at `x 0` are `e 0`, to `a ≠ b`, and `e 1`, to `x 1`. -/
 theorem _root_.Graph.IsOpenEar.simpleConnectedTwoLeDegree_splitOff_orbit [Finite α] {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree)

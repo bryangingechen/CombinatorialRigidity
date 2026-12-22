@@ -45,8 +45,8 @@ simple,
 every
   closed neighbourhood of a graph satisfying the standing hypotheses has at least three members.
 * `Graph.liftingRestrict_mem_liftingSpace`, `pencilConfigPoint_liftingRestrict` and
-  `eval_restrictPoly`: the three claims of `lem:pencil-d-lifting-restrict` at one height, of which
-  the last is a pin of the node.
+  `eval_restrictPoly`: the two claims of `lem:pencil-d-lifting-restrict` at one height, and the
+  polynomial of `eq:pencil-subgraph-general-heights`.
 * `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_congr`, a step of the second claim: the
   row rank reads the normals only on `V(G)`, and the selector only up to the orientation of each
   link. `span_supportExtensor_ofNormals_eq`, a step of it: the
@@ -194,13 +194,14 @@ theorem pencilConfigPoint_liftingRestrict (X : Set α) (q : α × Fin 2 → K) (
   fin_cases i <;> simp [pencilConfigPoint, Graph.liftingRestrict_apply, hx]
 
 open Classical in
-/-- **A polynomial in the heights, read on the restriction to `X`** (the polynomial of
-`lem:pencil-d-lifting-restrict`, its third claim): the variables off `X` are set to zero. -/
+/-- **A polynomial in the heights, read on the restriction to `X`** (the polynomial `r̂` of
+`eq:pencil-subgraph-general-heights`): the variables off `X` are set to zero. -/
 noncomputable def restrictPoly (X : Set α) (R : MvPolynomial α K) : MvPolynomial α K :=
   MvPolynomial.bind₁ (fun w => if w ∈ X then MvPolynomial.X w else 0) R
 
-/-- **`restrictPoly` evaluates on the restriction** (`lem:pencil-d-lifting-restrict`, its third
-claim): `restrictPoly X R` at `z` is `R` at the restriction of `z` to `X`. -/
+/-- **`restrictPoly` evaluates on the restriction** (a step of
+`eq:pencil-subgraph-general-heights`): `restrictPoly X R` at `z` is `R` at the restriction of `z` to
+`X`. -/
 theorem eval_restrictPoly (X : Set α) (R : MvPolynomial α K) (z : α → K) :
     MvPolynomial.eval z (restrictPoly X R) = MvPolynomial.eval (Graph.liftingRestrict X z) R := by
   rw [restrictPoly, MvPolynomial.eval_bind₁]

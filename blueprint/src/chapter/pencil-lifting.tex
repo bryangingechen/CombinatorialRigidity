@@ -445,24 +445,24 @@ point of it.
   \uses{def:pencil-d-configuration, def:pencil-admissible-picture,
         def:pencil-lifting-space, def:D-deficiency}
   Let $d \ge 2$ and $D = \binom{d+1}{2}$, and let $G$ be a multigraph.
-  The \emph{general lifted picture of $G$ has the deficiency rank in
-  dimension $d$} if there is a nonzero polynomial $f$ in the coordinates
-  of a picture such that every picture $q$ of $G$ with $f(q) \neq 0$
-  has the following two properties.
   \begin{enumerate}
-    \item The picture $q$ is admissible
-      (\cref{def:pencil-admissible-picture}).
-    \item There is a polynomial $r$ in the coordinates of $d - 2$
-      heights, with $r(z) \neq 0$ for some $z \in L(q)^{d-2}$
-      (\cref{def:pencil-lifting-space}), such that
+    \item Let $q$ be a picture of $G$. We say that $G$ \emph{lifts to full
+      rank over $q$ in dimension $d$} if $q$ is admissible
+      (\cref{def:pencil-admissible-picture}) and there is a polynomial $r$
+      in the coordinates of $d - 2$ heights, with $r(z) \neq 0$ for some
+      $z \in L(q)^{d-2}$ (\cref{def:pencil-lifting-space}), such that
       \[
         \operatorname{rank}(q, z) \;=\;
         D(|V(G)| - 1) - \operatorname{def}_d(G)
       \]
       for every $z \in L(q)^{d-2}$ with $r(z) \neq 0$
       (\cref{def:pencil-d-configuration}, \cref{def:D-deficiency}).
+    \item The \emph{general lifted picture of $G$ has the deficiency rank
+      in dimension $d$} if there is a nonzero polynomial $f$ in the
+      coordinates of a picture such that $G$ lifts to full rank over every
+      picture $q$ of $G$ with $f(q) \neq 0$, in dimension $d$. We then also
+      say that $G$ \emph{lifts to full rank in dimension $d$}.
   \end{enumerate}
-  We then also say that $G$ \emph{lifts to full rank in dimension $d$}.
 \end{definition}
 
 The full rank is here the deficiency rank, which no pencil realization

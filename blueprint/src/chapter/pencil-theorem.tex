@@ -908,6 +908,7 @@ that could be one of a lifted picture to one.
 \begin{proof}
   \leanok
   \uses{lem:decomposable-extensor-span-unique, def:rigidity-matrix,
+        lem:span-rigidityRows-eq-of-motions-eq,
         lem:pencil-mutually-incident,
         lem:simultaneous-affine-position,
         lem:pencil-d-condition-linear,
@@ -1296,10 +1297,8 @@ all of $L(q)$ (\cref{def:pencil-d-lifted-rank}).
   $6(|V(G)| - 1) - \operatorname{def}_3(G)$.
 \end{restatedproposition}
 
-This is the second part of \cref{thm:pencil-lifted-coverage}, whose first
-part is the case analysis of \cref{sec:pencil-theorem-induction}. Its
-proof is an induction on the number of bodies
-(\cref{sec:pencil-theorem-induction}). As $K$ is infinite, a
+This is \cref{thm:pencil-lifted-coverage}. Its proof is an induction on the
+number of bodies (\cref{sec:pencil-theorem-induction}). As $K$ is infinite, a
 general picture exists, and so does a general height in $L(q)$
 (\cref{sec:pencil-theorem-prelim}). By \cref{rlem:pencil-theorem-lifting},
 the proposition therefore gives such a graph a pencil realization at the
@@ -1612,10 +1611,9 @@ these.
 \end{itemize}
 A case analysis shows that at every simple connected graph whose bodies
 all have degree at least two some step applies, with smaller graphs
-that again satisfy these hypotheses (the first part of
-\cref{thm:pencil-lifted-coverage}). The proposition then follows by strong
-induction on the number of bodies (\cref{thm:pencil-step-induction},
-and the second part of \cref{thm:pencil-lifted-coverage}).
+that again satisfy these hypotheses (\cref{sec:pencil-cases}). The
+proposition then follows by strong induction on the number of bodies
+(\cref{thm:pencil-lifted-coverage}).
 
 This subsection gives the scheme that the steps share, and then the
 steps: equal deficiencies, the cut vertex in full, the chain of bridges,
@@ -2355,8 +2353,8 @@ whose bodies all have degree at least two. In the case analysis we
 take the cases of the following table in order, each under the
 assumption that those above it fail, and settle each by the step
 named, with the proposition
-assumed at the graphs of the last column (the first part of
-\cref{thm:pencil-lifted-coverage}).
+assumed at the graphs of the last column
+(\cref{thm:pencil-lifted-coverage}).
 In every row these graphs have fewer bodies than $G$ and again satisfy
 the hypotheses. In the first two rows $V_1$ and $V_2$ are the two sides;
 in the fifth and the last, $W$ is the set contracted. In the chain rows
@@ -2474,7 +2472,7 @@ pp.~663--664). If no chain row applies, the last row does.
 \end{restatedtheorem}
 
 This is a statement about graphs alone, whose conditions on chains are
-those of \cref{def:pencil-step-applies}. Its proof finds $W$ by counting, with
+those of \cref{def:pencil-usable-chain}. Its proof finds $W$ by counting, with
 the estimates on partitions of \cref{sec:main-component-sparse}. We
 sketch it in three parts: a count, a rigid set, and the set $W$.
 
@@ -2600,7 +2598,7 @@ set applies (\cref{rthm:pencil-theorem-contraction}). Some step
 therefore applies at every simple connected graph whose bodies all have
 degree at least two, and the proposition holds at every such graph, by
 strong induction on the number of bodies
-(\cref{thm:pencil-step-induction}). This proves
+(\cref{thm:pencil-lifted-coverage}). This proves
 \cref{rprop:pencil-theorem-lifting}, and with
 \cref{sec:pencil-theorem-reduction} it proves claims (a) and (b) of
 \cref{thm:pencil-realization-theorem}.
@@ -4077,11 +4075,12 @@ terms of the later chapters that differ from ours are these.
       chain bound (\cref{eq:pencil-chain-bound})
       \tabularnewline
   \raggedright a chain row of the table applies
-    & \raggedright the chain meets the condition of its row
-      (\cref{def:pencil-step-applies}) \tabularnewline
+    & \raggedright some maximal chain is usable
+      (\cref{def:pencil-lifted-chain}, \cref{def:pencil-usable-chain})
+      \tabularnewline
   \raggedright an additive set; the case analysis
-    & \raggedright an additive set (\cref{sec:pencil-d-deficiency}); some
-      step always applies (\cref{thm:pencil-lifted-coverage})
+    & \raggedright an additive set (\cref{sec:pencil-d-contract}); the
+      proof of \cref{thm:pencil-lifted-coverage}
       \tabularnewline
   \raggedright $s(X)$, the planar value of the partition of $G[X]$ into
     single bodies

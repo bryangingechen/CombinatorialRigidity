@@ -24,7 +24,8 @@ An annihilator is a `Submodule.dualAnnihilator` in `Module.Dual K (⋀[K]^2 V)`,
 as in the chapter. No exterior power past `⋀²` is used. The *radical* of a form `φ` on `⋀² V` is the
 set of `x` with `φ (x ∧ u) = 0` for every `u`.
 
-* `starGrade`, `starGrade_sup_starGrade_eq_ker`, `finrank_starGrade_sup_starGrade`,
+* `starGrade`: `def:pencil-star`.
+* `starGrade_sup_starGrade_eq_ker`, `finrank_starGrade_sup_starGrade`,
   `dualAnnihilator_starGrade_sup_starGrade`, `mem_dualAnnihilator_starGrade_sup_starGrade_iff`:
   `lem:pencil-d-two-stars`. (1) Two stars sum to a space of dimension `2d - 1`, which is the kernel
   of `⋀²` of the quotient map by `⟨y, y'⟩`; (2) their annihilator is the forms with `y` and `y'` in
@@ -37,8 +38,9 @@ set of `x` with `φ (x ∧ u) = 0` for every `u`.
   between `y` and `y'` raises the span by one for some `t ≠ 0` when `y ∨ u` lies outside it.
 * `exists_insertion_of_starGrade_sup`: `lem:pencil-d-insertion` (2), the insertion between two
   affine points when `W` does not hold both stars, or is everything.
-* `exists_mvPolynomial_kernel_curve`: `lem:pencil-d-kernel-curve`, its parameters a subspace `L` of
-  `σ → K`. `exists_mvPolynomial_dual_kernel_curve` reads it on the forms killing a family.
+* `exists_mvPolynomial_dual_kernel_curve`: `lem:pencil-d-kernel-curve`, its parameters a subspace
+  `L` of `σ → K`. It is `exists_mvPolynomial_kernel_curve`, on the kernel of a matrix with
+  polynomial entries, read on the forms killing a family.
 * `exists_mvPolynomial_starsFour`: `lem:pencil-d-stars-four`, on the family `starsFamily`, with the
   first-order argument `eq_zero_of_starsFour_firstOrder`. The family, at two interior points, also
   serves `lem:pencil-d-stars-three` (`Grade/StarsThree.lean`).
@@ -61,8 +63,8 @@ variable {K : Type*} [Field K] {k : ℕ}
 
 /-! ## The star of a point and two stars (`lem:pencil-d-two-stars`) -/
 
-/-- The star of `y` (`lem:pencil-d-two-stars`, the section's `star(y)`): the span of the joins
-`y ∨ u`, `u ∈ K^(k+2)`, the lines through `y`. -/
+/-- The star of `y` (`def:pencil-star`): the span of the joins `y ∨ u`, `u ∈ K^(k+2)`, the lines
+through `y`. -/
 noncomputable def starGrade (y : Fin (k + 2) → K) : Submodule K (⋀[K]^2 (Fin (k + 2) → K)) :=
   Submodule.span K (Set.range (normalsJoin y))
 
@@ -433,8 +435,9 @@ theorem exists_mulVec_add_mulVec_eq_zero [Infinite K] {ι κ : Type*} [Finite ι
   have h2 : Module.finrank K (LinearMap.range (Mt t).mulVecLin) ≤ Module.finrank K R := hrank t
   omega
 
-/-- `lem:pencil-d-kernel-curve` (SHORT-CORE workbook, S6 and S35), with the parameters a subspace
-`L` of `σ → K` and the entries of `M` polynomials in the coordinates `σ`. Over an infinite field,
+/-- `lem:pencil-d-kernel-curve` (SHORT-CORE workbook, S6 and S35) for the kernel of a matrix `M`,
+with the parameters a subspace `L` of `σ → K` and the entries polynomials in the coordinates `σ`.
+Over an infinite field,
 some `μ`, nonzero at a point of `L`, has at every `y₀ ∈ L` with `μ y₀ ≠ 0`: the kernel of `M(y₀)`
 has the least dimension over `L`; and for `w ∈ L` with
 `M(y₀ + t w) = M(y₀) + t Mw + t² M₂(t)` for every `t`, every `ξ₀` with `M(y₀) ξ₀ = 0` has `ξ₁` with
@@ -480,7 +483,7 @@ theorem exists_mvPolynomial_kernel_curve [Infinite K] {σ ι κ : Type*} [Finite
     rw [← hcurve t]
     exact (hmax _ (L.add_mem hy₀ (L.smul_mem t hw))).trans hgen
 
-/-- The kernel curve read on forms (a step of `lem:pencil-d-stars-four`). Let `F y` be a family in
+/-- `lem:pencil-d-kernel-curve`, the kernel curve read on forms. Let `F y` be a family in
 `E` whose coordinates in a basis `b` are polynomials `c` in `y`. Some `μ`, nonzero at a point of
 `L`, has at every `y₀ ∈ L` with `μ y₀ ≠ 0`, for `w ∈ L` with
 `F (y₀ + t w) = F y₀ + t F₁ + t² F₂` for every `t`: every form `φ₀` killing `F y₀` has a form `φ₁`

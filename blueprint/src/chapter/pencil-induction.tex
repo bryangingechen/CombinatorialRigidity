@@ -1,31 +1,28 @@
 \section{The induction on lifted pictures: the steps}
 \label{sec:pencil-induction}
 
-Over an infinite field, every simple connected graph of minimum degree
-at least two lifts to full rank in every dimension $d \ge 3$
-(\cref{thm:pencil-d-coverage}), that is, its general lifted picture has
-the deficiency rank (\cref{def:pencil-d-lifted-rank}). The proof is an
-induction on the number of bodies, outlined in
-\cref{sec:pencil-theorem-induction}. A step of the induction is a
+Over an infinite field, every simple connected graph of minimum degree at
+least two lifts to full rank in every dimension $d \ge 3$
+(\cref{thm:pencil-d-coverage}), that is, its general lifted picture has the
+deficiency rank (\cref{def:pencil-d-lifted-rank}). We prove this in two
+chapters, by the induction on the number of bodies that is outlined in
+\cref{sec:pencil-theorem-induction}. A \emph{step} of the induction is a
 theorem that a graph $G$ of a given form lifts to full rank if certain
-smaller graphs do, of which there are at most two. This chapter proves
-the steps. By the case analysis of \cref{sec:pencil-cases}, the steps
-and two results of \cref{sec:pencil-lifting} settle every graph of the
-induction.
+smaller graphs do, of which there are at most two. This chapter proves the
+steps. In \cref{sec:pencil-cases} we show that the steps and the cases
+without a smaller graph cover every graph of the induction.
 
-The first subsection is on how a step is proved: by a general picture,
-heights at which each smaller graph has its deficiency rank, and a
-count. The second has the step at a cut vertex and the step at a path
-of bridges. The third contracts a rigid set of bodies, and finds the
-lifted picture along a curve on which the set shrinks to a point. The
-other steps are at a cycle and at a chain, which is a path whose
-interior bodies have degree two. The fourth subsection reduces each step
-at a chain to a bound on the dimension of one span. The fifth has the
-cycle and the chains with at least $D - 1$ interior bodies, the sixth
-the chains with four or more, and the seventh those with three, in
-dimensions three to six. The eighth has the chains with one or two
-interior bodies, in dimension three only. The last compares the steps
-at $d = 3$ with \cref{sec:pencil-theorem-induction}.
+The first subsection states the induction, and describes how a step is
+proved. The second has the steps at a cut vertex and at a path of bridges,
+and the third the contraction of a rigid set of bodies. The next five are on
+chains, that is, on paths whose interior bodies have degree two. In the
+fourth subsection the step at a chain is reduced to a lower bound on the
+dimension of one span. The fifth has the chains with at least $D - 1$
+interior bodies, and a cycle, which is a base case. The sixth has the chains
+with four or more interior bodies, and the seventh those with three, in
+dimensions three to six. The eighth has the chains with one or two interior
+bodies, in dimension three only. The last compares the steps at $d = 3$ with
+\cref{sec:pencil-theorem-induction}.
 
 Throughout, $K$ is a field, $d \ge 3$ and $D = \binom{d+1}{2}$. A
 multigraph is finite, and may have parallel edges and loops; a simple
@@ -38,77 +35,106 @@ the lifting space $L(q)$ and regular pictures are those of
 
 \subsection{The induction}
 \label{sec:pencil-d-induction}
-The induction is on the number of bodies, at a fixed dimension $d$, over
-the simple connected graphs of minimum degree at least two. At such a
-graph $G$ a step finds one lifted picture $(q, z)$, with $q$ a regular
-picture and $z \in L(q)^{d-2}$, whose rank is at least the deficiency
-rank $D(|V(G)| - 1) - \operatorname{def}_d(G)$, and then $G$ lifts to
-full rank (\cref{lem:pencil-d-lifted-one-witness}). This subsection has
-what the steps share: how they find $(q, z)$, and why a subgraph of $G$
-has at $(q, z)$ its rank at the restriction of $z$ to its bodies.
+We prove \cref{thm:pencil-d-coverage} by strong induction on $|V(G)|$, at a
+fixed dimension $d$. The base cases and the steps are listed after the next
+definition. The rest of the subsection is on what the proofs of the steps
+have in common, which is a lifted picture at which each of the smaller graphs
+has its deficiency rank, and a count.
 
 \begin{definition}[The graphs of the induction]
   \label{def:pencil-lifted-hypotheses}
-  % Pins, in order: the graphs of the induction; a graph smaller than G; that |N[v]| >= 3.
+  % Pins, in order: the graphs of the induction; a graph smaller than G; that |N[v]| >= 3 at every
+  % body v of a graph of the induction (the first part of a step, below).
   \lean{Graph.SimpleConnectedTwoLeDegree, Graph.FewerBodies,
         Graph.SimpleConnectedTwoLeDegree.three_le_ncard_closedNbhd}
   \leanok
   \uses{def:pencil-closed-nbhd}
-  The graphs of the induction are the simple connected graphs of minimum
-  degree at least two. At every body $v$ of such a graph $|N[v]| \ge 3$
-  (\cref{def:pencil-closed-nbhd}), as $v$ has at least two neighbours. A
-  graph $G'$ is \emph{smaller than} a graph $G$ if $G'$ is a simple
-  connected graph of minimum degree at least two and
-  $|V(G')| < |V(G)|$.
+  The \emph{graphs of the induction} are the simple connected graphs of
+  minimum degree at least two. A graph $G'$ is \emph{smaller than} a graph
+  $G$ if $G'$ is a graph of the induction and $|V(G')| < |V(G)|$.
 \end{definition}
 
-Let $G'$ stand for each of the graphs, at most two, that a step assumes
-to lift to full rank. They have fewer bodies than $G$, and in the case
-analysis of \cref{sec:pencil-cases} they are always smaller than $G$.
-The proof of a step has three parts.
+\emph{The induction.} Let $K$ be infinite and $d \ge 3$. Let $G$ be a graph
+of the induction, and suppose that every graph smaller than $G$ lifts to full
+rank in dimension $d$. Then $G$ lifts to full rank in dimension $d$ in each
+of the following cases. Cases~(1) and~(2) are the \emph{base cases}, in which
+we use no smaller graph. The others are the steps.
 \begin{enumerate}
-  \item \emph{The picture.} A general picture of $G$ is regular, as $G$
-    is loopless and $|N[v]| \ge 3$ at every body $v$
-    (\cref{lem:pencil-lifted-main-picture-open}). The bodies of each
-    $G'$ are bodies of $G$. So a picture $q$ of $G$ restricts to a
-    picture of $G'$, which we also write $q$, and we write $L_G(q)$ and
-    $L_{G'}(q)$ for the two lifting spaces. As $G'$ lifts to full rank,
-    a general picture $q$ has the following property: there is a
-    polynomial $r'$ in $d - 2$ heights of $G'$, nonzero at some point of
-    $L_{G'}(q)^{d-2}$, such that the lifted picture $(q, z')$ of $G'$
-    has the deficiency rank of $G'$ at every $z' \in L_{G'}(q)^{d-2}$
-    with $r'(z') \neq 0$ (\cref{def:pencil-d-lifted-rank}). As $K$ is
-    infinite, a product of nonzero polynomials is nonzero at some point
-    (\cref{sec:pencil-theorem-prelim}). So there is a regular picture
-    $q$ of $G$ that has this property for each $G'$.
-  \item \emph{The heights.} At this $q$ we look for heights
-    $z \in L_G(q)^{d-2}$ at which each $G'$ has its deficiency rank. At
-    a cut vertex and at a path of bridges each $G'$ is a subgraph of
-    $G$, and \cref{lem:pencil-two-subgraphs} gives $z$. In the other steps there are
-    further conditions on the heights, or a graph $G'$ that is not a
-    subgraph of $G$, and $z$ is found in other ways.
-  \item \emph{The count.} The rank of $(q, z)$ is bounded below by the
-    ranks of the graphs $G'$, and the deficiency of $G$ is compared with
-    theirs. Together the two show that $\operatorname{rank}(q, z)$ is at
-    least $D(|V(G)| - 1) - \operatorname{def}_d(G)$.
+  \item $G$ is a cycle (\cref{thm:pencil-d-cycle}).
+  \item $\operatorname{def}_2(G) = \operatorname{def}_d(G)$
+    (\cref{cor:pencil-d-jj-flat}).
+  \item $G$ is not two-edge-connected. Then $G$ has a path of bridges, and
+    the smaller graphs are the two sides of this path
+    (\cref{thm:pencil-d-bridge}).
+  \item $G - v$ is disconnected for some body $v$. The smaller graphs are two
+    sides of $G$ that have only $v$ in common (\cref{thm:pencil-d-cut}).
+  \item $G$ has a set $W$ of at least two bodies with
+    $\operatorname{def}_2(G[W]) = 0$. We take $W$ maximal, and the smaller
+    graph is the contraction $G/W$ (\cref{cor:pencil-d-contract-rigid}).
+  \item $G$ has a chain $a - x_1 - \cdots - x_k - b$ on $V_1$ with $k \ge 1$,
+    whose ends $a$ and $b$ have degree at least three. The interior bodies
+    $x_1, \dots, x_k$ of a chain have degree two, and $V_1$ is the set of all
+    other bodies (\cref{def:open-ear}). The step is proved for every
+    $k \ge 4$, for $k = 3$ if $d \le 6$, and for $k \le 2$ if $d = 3$ and
+    the deficiencies satisfy a condition. The smaller graphs are $G[V_1]$
+    and, if $2 \le k \le D - 2$, the graph $G''$ obtained from $G$ by
+    suppressing $x_2$.
+  \item $G$ has a set $W$ that is additive in dimension $d$, a notion that
+    we define in \cref{sec:pencil-d-contract}. The smaller graphs are $G[W]$
+    and $G/W$ (\cref{thm:pencil-d-contract-additive}).
+\end{enumerate}
+We go through the cases in this order, and in a case we can use that those
+before it fail. For example, in~(5) we need that $G$ is two-edge-connected,
+by~(3), and that $W \neq V(G)$, by~(2). In \cref{sec:pencil-cases} we show
+that at $d = 3$ one of the cases always occurs. From $d = 4$ on we use one
+more case without a smaller graph. If
+$\operatorname{def}_3(G) = \operatorname{def}_d(G)$, then $G$ lifts to full
+rank in dimension $d$, as it does in dimension three
+(\cref{lem:pencil-d-lifted-rank-of-le}).
+
+\emph{How a step is proved.} It is enough to find one lifted picture $(q, z)$
+of $G$, with $q$ a regular picture and $z \in L(q)^{d-2}$, whose rank is at
+least the deficiency rank $D(|V(G)| - 1) - \operatorname{def}_d(G)$
+(\cref{lem:pencil-d-lifted-one-witness}). Let $G'$ stand for each of the
+smaller graphs, at most two.
+\begin{enumerate}
+  \item \emph{The picture.} The bodies of $G'$ are bodies of $G$. So a
+    picture $q$ of $G$ restricts to a picture of $G'$, which we also write
+    $q$, and we write $L_G(q)$ and $L_{G'}(q)$ for the two lifting spaces.
+    A general picture $q$ of $G$ is regular, as $G$ is loopless and
+    $|N[v]| \ge 3$ at every body $v$
+    (\cref{lem:pencil-lifted-main-picture-open}), and $G'$ lifts to full rank
+    over $q$ (\cref{def:pencil-d-lifted-rank}). As $K$ is infinite, a product
+    of nonzero polynomials is nonzero at some point
+    (\cref{sec:pencil-theorem-prelim}). So we can choose a regular picture
+    $q$ of $G$ over which each $G'$ lifts to full rank.
+  \item \emph{The heights.} Over this $q$ we look for heights
+    $z \in L_G(q)^{d-2}$ at which each $G'$ has its deficiency rank. At a cut
+    vertex and at a path of bridges each $G'$ is a subgraph of $G$, and we
+    find $z$ by \cref{lem:pencil-two-subgraphs}. In the other steps there are
+    further conditions on the heights, or a graph $G'$ that is not a subgraph
+    of $G$, and we find $z$ in other ways.
+  \item \emph{The count.} We bound the rank of $(q, z)$ below by the ranks of
+    the graphs $G'$, and compare the deficiency of $G$ with theirs. It
+    follows that $\operatorname{rank}(q, z)$ is at least
+    $D(|V(G)| - 1) - \operatorname{def}_d(G)$.
 \end{enumerate}
 
-For the second part, let $G'$ be a subgraph of $G$, and let $(q, z)$ be
-a lifted picture of $G$ in dimension $d$. The \emph{rank of $G'$ at
-$(q, z)$} is the rank of the panel-hinge framework on $G'$ whose normals
-are the lifted points $b_v$ of $(q, z)$ at the bodies $v$ of $G'$. If it
-is $D(|V(G')| - 1) - \operatorname{def}_d(G')$, then $G'$ \emph{has its
-deficiency rank at $(q, z)$}. By the next lemma, the rank of $G'$ at
-$(q, z)$ is that of a lifted picture of $G'$.
+\emph{Subgraphs.} For the second part, let $G'$ be a subgraph of $G$, and let
+$(q, z)$ be a lifted picture of $G$ in dimension $d$. The \emph{rank of $G'$
+at $(q, z)$} is the rank of the panel-hinge framework on $G'$ whose normals
+are the lifted points $b_v$ of $(q, z)$ at the bodies $v$ of $G'$. If it is
+$D(|V(G')| - 1) - \operatorname{def}_d(G')$, then $G'$ \emph{has its
+deficiency rank at $(q, z)$}. By the next lemma, the rank of $G'$ at $(q, z)$
+is that of a lifted picture of $G'$, whose heights are the restrictions of
+those of $G$.
 
 \begin{lemma}[Heights restrict to a subgraph]
   \label{lem:pencil-d-lifting-restrict}
-  % Pins, in order: parts (1), (2) and (3). In the Lean a height of G' is zero outside V(G')
-  % (the last note of the lifting chapter), so z' is z with zeros there; the third pin is for one
-  % height, on any set of bodies, and applies to d - 2 heights as a map on pairs (body, index).
+  % Pins, in order: parts (1) and (2). In the Lean a height of G' is zero outside V(G') (the last
+  % note of the lifting chapter), so z' is z with zeros there.
   \lean{Graph.liftingRestrict_mem_liftingSpaceGrade,
-        CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_liftingRestrict_grade,
-        CombinatorialRigidity.Molecular.eval_restrictPoly}
+        CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_liftingRestrict_grade}
   \leanok
   \uses{def:pencil-d-configuration, def:pencil-lifting-space,
         def:panel-hinge-framework}
@@ -122,8 +148,6 @@ $(q, z)$ is that of a lifted picture of $G'$.
     \item The rank of $G'$ at $(q, z)$, that is, of the panel-hinge
       framework on $G'$ whose normals are the lifted points of $(q, z)$,
       is the rank of the lifted picture $(q, z')$ of $G'$.
-    \item If $r$ is a polynomial in the coordinates of $d - 2$ heights
-      of $G'$, then $r(z')$ is a polynomial in the coordinates of $z$.
   \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -145,14 +169,30 @@ $(q, z)$ is that of a lifted picture of $G'$.
   extensor spans (\cref{def:hinge-constraint}). So the two frameworks
   have the same motions, and the same rank
   (\cref{lem:span-rigidityRows-eq-of-motions-eq}).
-
-  (3) The coordinates of $z'$ are among those of $z$.
 \end{proof}
 
-The second part also needs heights that satisfy two conditions at once.
-They have to lie in the linear space $L_G(q)^{d-2}$, on which a nonzero
-polynomial in the heights can vanish. So each condition is given by a
-polynomial that is nonzero at some point of this space.
+\emph{General heights.} Let $G'$ be a subgraph of $G$ that lifts to full rank
+over a picture $q$ of $G$, and suppose that restriction maps $L_G(q)$ onto
+$L_{G'}(q)$. Then
+\begin{equation}
+  \label{eq:pencil-subgraph-general-heights}
+  \text{$G'$ has its deficiency rank at $(q, z)$ for general
+    $z \in L_G(q)^{d-2}$.}
+\end{equation}
+Indeed, let $r'$ be the polynomial in the heights of $G'$ over $q$ from
+\cref{def:pencil-d-lifted-rank}, and let $\hat r(z)$ be the value of $r'$ at
+the restriction of $z$ to $V(G')$. Then $\hat r$ is a polynomial in the
+heights of $G$. It is nonzero at some point of $L_G(q)^{d-2}$, as $r'$ is
+nonzero at some point of $L_{G'}(q)^{d-2}$, which is the restriction of a
+point of $L_G(q)^{d-2}$. Let $z \in L_G(q)^{d-2}$ with $\hat r(z) \neq 0$,
+and let $z'$ be its restriction. Then the lifted picture $(q, z')$ has the
+deficiency rank of $G'$, and this is the rank of $G'$ at $(q, z)$
+(\cref{lem:pencil-d-lifting-restrict}).
+
+In a step we often look for heights that satisfy two such conditions. Each
+condition is given by a polynomial that is nonzero at some point of the linear
+space $L_G(q)^{d-2}$. A nonzero polynomial in the heights can vanish on this
+space, so it is not enough that the two polynomials are nonzero.
 
 \begin{lemma}[Two polynomials on a linear space]
   \label{lem:pencil-lifted-fibre-intersection}
@@ -198,40 +238,27 @@ combined with that of a second condition on the heights.
   \leanok
   \uses{lem:pencil-lifted-main-picture-open, lem:pencil-d-lifting-restrict,
         lem:pencil-lifted-fibre-intersection}
-  Write $G_i = G[V_i]$ for $i = 1, 2$. Let $q$ be a picture as in part~(1)
-  of a step for $G_1$ and $G_2$, which is regular
-  (\cref{lem:pencil-lifted-main-picture-open}), and let $r_i$ be the
-  polynomial $r'$ in the heights of $G_i$ there. Let
-  $y_i \in L_{G_i}(q)^{d-2}$ with $r_i(y_i) \neq 0$. Each of the $d - 2$
-  heights of $y_i$ is the restriction of a height in $L_G(q)$, so $y_i$ is
-  the restriction of some $\hat y_i \in L_G(q)^{d-2}$. Let $\hat r_i(z)$
-  be the value of $r_i$ at the restriction of $z$ to $V_i$, which is a
-  polynomial in the heights $z$ of $G$
-  (\cref{lem:pencil-d-lifting-restrict}(3)). Then
-  $\hat r_i(\hat y_i) = r_i(y_i) \neq 0$, so by
-  \cref{lem:pencil-lifted-fibre-intersection} some $z \in L_G(q)^{d-2}$
-  has $\hat r_1(z) \neq 0$ and $\hat r_2(z) \neq 0$.
-
-  The restriction $z_i$ of $z$ to $V_i$ lies in $L_{G_i}(q)^{d-2}$
-  (\cref{lem:pencil-d-lifting-restrict}(1)), and $r_i(z_i) \neq 0$. So the
-  lifted picture $(q, z_i)$ has the deficiency rank of $G_i$, and this is
-  the rank of $G_i$ at $(q, z)$ (\cref{lem:pencil-d-lifting-restrict}(2)).
+  As $K$ is infinite, there is a regular picture $q$ of $G$ over which
+  $G[V_1]$ and $G[V_2]$ lift to full rank
+  (\cref{lem:pencil-lifted-main-picture-open}). By
+  \cref{eq:pencil-subgraph-general-heights}, for $i = 1, 2$ the graph
+  $G[V_i]$ has its deficiency rank at $(q, z)$ at every
+  $z \in L_G(q)^{d-2}$ off the zero set of a polynomial that is nonzero at
+  some point of this space. By \cref{lem:pencil-lifted-fibre-intersection}
+  both polynomials are nonzero at some $z \in L_G(q)^{d-2}$.
 \end{proof}
 
 \begin{fmlnote}
   \label{fmlnote:pencil-steps-dimension-three}
   The formalization states the property of \cref{def:pencil-d-lifted-rank}
-  twice, for $d - 2$ heights, and at $d = 3$ for one height (the note after
-  \cref{def:pencil-d-configuration}). The two forms are equivalent at
-  $d = 3$. The induction in dimension three is in the second form
-  (\cref{thm:pencil-lifted-coverage}). At a cut vertex and at a path of
-  bridges the step is stated for $d - 2$ heights, and that induction uses
-  it through the equivalence. At a cycle and at a chain the step also has a
-  statement for one height, which is derived from the other in the same
-  way. At the contraction of a rigid set the statement for one height has a
-  proof of its own, which is the proof of this chapter with one height.
-  \Cref{lem:pencil-cut-fibre}, on the heights that extend, is about one
-  height, and the steps apply it to each of the $d - 2$ heights.
+  twice, for $d - 2$ heights, and at $d = 3$ for one height. At $d = 3$ the
+  two forms are equivalent (the note after \cref{def:pencil-d-configuration}).
+  The induction in dimension three is in the second form, in which the height
+  is one function and not a list with one entry. So it uses the steps in this
+  form. At a cycle and at a chain with three or more interior bodies it is
+  derived from the first form, and at a chain with one or two interior bodies
+  it is the only one. At the contraction of a rigid set each form has a proof
+  of its own, and the two proofs have the same argument.
 \end{fmlnote}
 
 \subsection{A cut vertex, and a path of bridges}
@@ -390,43 +417,29 @@ rank.
 
 \subsection{The contraction of a rigid set}
 \label{sec:pencil-d-contract}
-Let $W$ be a set of at least two bodies of $G$, not all of $V(G)$, and
-let $G/W$ be the contraction of $G[W]$ to a body $r \in W$
-(\cref{def:rigid-contraction}). We suppose that no body outside $W$ is
-adjacent to two bodies of $W$, that $W$ is \emph{rigid in dimension $d$},
-that is, $\operatorname{def}_d(G[W]) = 0$, and that $W$ is
-\emph{additive}, that is,
-\[
-  \operatorname{def}_2(G[W]) + \operatorname{def}_2(G/W) \;\le\;
-  \operatorname{def}_2(G).
-\]
-If $G$ is simple and two-edge-connected, then it lifts to full rank when
-$G[W]$ and $G/W$ do (\cref{thm:pencil-d-contract-additive}). When
-$\operatorname{def}_2(G[W]) = 0$ it is enough that $G/W$ does
+Let $G$ be a simple two-edge-connected graph, and let $W$ be an additive set
+of $G$, as defined below. If the subgraph $G[W]$ and the contraction $G/W$
+lift to full rank, then so does $G$ (\cref{thm:pencil-d-contract-additive}).
+If $\operatorname{def}_2(G[W]) = 0$, then it is enough that $G/W$ does
 (\cref{cor:pencil-d-contract-rigid}).
 
-This is Katoh and Tanigawa's contraction of a proper rigid subgraph whose
-contraction is simple~\cite[\S6.2, Lemma~6.3]{katohTanigawa2011}, carried
-out on lifted pictures, and the count is theirs. The rank of $G$ is at
-least the rank of $G[W]$ plus that of the matrix $R_W$ of the rows of the
-edges not in $G[W]$, with the columns of the bodies of $W$ deleted (KT
-eq.~(6.3), \cref{lem:block-rank-contract}). Katoh and Tanigawa choose the
-realizations of $G[W]$ and of $G/W$ independently of each
-other~\cite[pp.~673--675]{katohTanigawa2011}. In a lifted picture of $G$
-one family of heights determines both ranks, and as $G/W$ is not a
-subgraph of $G$, its heights are not restrictions of heights of $G$.
-
-So we move the picture along a curve $q(t)$, on which the bodies of $W$
-go from their points at $t = 1$ to the point of $r$ at $t = 0$
-(\cref{fig:pencil-contraction-curve}). The heights over $q(t)$ come from
-the solutions of a linear system $M(t)$ whose coefficients are
-polynomials in $t$. On $W$ a solution at $t = 0$ is a height of $G[W]$,
-and every height of $G/W$ that is zero at $r$ comes from a solution at
-$t = 0$. As $W$ is additive, the dimension of the space of solutions does
-not jump at $t = 0$. So we can choose solutions at $t = 0$ for which both
-ranks are large enough, and extend them to solutions that are polynomials
-in $t$. At all but finitely many $t$ these give a lifted picture of $G$
-with the deficiency rank.
+\emph{Additive sets.} Let $W$ be a set of at least two bodies of a multigraph
+$G$, and let $G/W$ be the contraction of $G[W]$ to a body $r \in W$
+(\cref{def:rigid-contraction}). The set $W$ is \emph{rigid in dimension $d$}
+if $\operatorname{def}_d(G[W]) = 0$, and \emph{planar-rigid} if
+$\operatorname{def}_2(G[W]) = 0$. It is an \emph{additive set of $G$ in
+dimension $d$} if $W \neq V(G)$, $W$ is rigid in dimension $d$, no body
+outside $W$ is adjacent to two bodies of $W$, and
+\begin{equation}
+  \label{eq:pencil-additive-planar}
+  \operatorname{def}_2(G[W]) + \operatorname{def}_2(G/W) \;\le\;
+  \operatorname{def}_2(G) .
+\end{equation}
+So the rigidity is in dimension $d$, and the inequality is for the planar
+deficiencies. The opposite inequality holds for every $W$. Indeed, a
+partition of $V(G)$ of value $\operatorname{def}_2(G)$ restricts to one of
+$W$, and when its parts that meet $W$ are merged, it gives one of $V(G/W)$.
+The values of these two add up to at least $\operatorname{def}_2(G)$.
 
 We first show that $G[W]$ and $G/W$ are graphs of the induction
 (\cref{def:pencil-lifted-hypotheses}).
@@ -437,7 +450,7 @@ We first show that $G[W]$ and $G/W$ are graphs of the induction
   \leanok
   \uses{def:pencil-lifted-hypotheses, def:D-deficiency}
   Let $G$ be a simple graph, and let $W \subseteq V(G)$ with
-  $|W| \ge 2$. If $\operatorname{def}_d(G[W]) = 0$ for some $d \ge 1$
+  $|W| \ge 2$. If $\operatorname{def}_d(G[W]) = 0$ for some $d \ge 2$
   (\cref{def:D-deficiency}), then $G[W]$ is a simple connected graph of
   minimum degree at least two.
 \end{lemma}
@@ -485,11 +498,34 @@ We first show that $G[W]$ and $G/W$ are graphs of the induction
   degree, which is at least two.
 \end{proof}
 
-\emph{The curve.} We now define the curve and the system $M(t)$, for any
-multigraph and any set $W$. A \emph{neighbour of $W$} is a body outside
-$W$ that is adjacent to a body of $W$. Let $N[W]$ be the set of the
-bodies of $W$ and the neighbours of $W$. These are the bodies $v$ whose
-closed neighbourhood $N[v]$ (\cref{def:pencil-closed-nbhd}) meets $W$.
+\emph{The curve.} The rank of $G$ is at least the rank of $G[W]$ plus that of
+the matrix $R_W$ of the rows of the edges not in $G[W]$, with the columns of
+the bodies of $W$ deleted (\cref{lem:block-rank-contract}). In a lifted
+picture of $G$ one family of heights determines both ranks, and as $G/W$ is
+not a subgraph of $G$, its heights are not restrictions of heights of $G$. So
+we move the picture along a curve $q(t)$, on which the point of a body of $W$
+is its point in $q$ at $t = 1$, and the point of $r$ at $t = 0$
+(\cref{fig:pencil-contraction-curve}). The heights over $q(t)$ come from
+the solutions of a linear system $M(t)$ whose coefficients are polynomials
+in $t$. On $W$ a solution at $t = 0$ is a height of $G[W]$, and every height
+of $G/W$ that is zero at $r$ comes from a solution at $t = 0$. As $W$ is
+additive, the space of solutions has the same dimension at $t = 0$ as at a
+general $t$. So we can choose solutions at $t = 0$ for which both ranks are
+large enough, and extend them to solutions that are polynomials in $t$. At
+all but finitely many $t$ these give a lifted picture of $G$ with the
+deficiency rank.
+
+This is Katoh and Tanigawa's contraction of a proper rigid subgraph whose
+contraction is simple~\cite[\S6.2, Lemma~6.3]{katohTanigawa2011}, carried
+out on lifted pictures. The count is theirs (KT eq.~(6.3)). They choose the
+realizations of $G[W]$ and of $G/W$ independently of each
+other~\cite[pp.~673--675]{katohTanigawa2011}, and use no curve.
+
+We define the curve and the system for any multigraph and any set $W$. A
+\emph{neighbour of $W$} is a body outside $W$ that is adjacent to a body of
+$W$. Let $N[W]$ be the set of the bodies of $W$ and the neighbours of $W$.
+These are the bodies $v$ whose closed neighbourhood $N[v]$
+(\cref{def:pencil-closed-nbhd}) meets $W$.
 
 \begin{definition}[The contraction curve and its lifting system]
   \label{def:pencil-contract-lifting-system}
@@ -526,19 +562,23 @@ closed neighbourhood $N[v]$ (\cref{def:pencil-closed-nbhd}) meets $W$.
   $w \notin W$.
 \end{definition}
 
-So $q(1) = q$, and $q(0)$ puts every body of $W$ at $q_r$. The
+So $q(1) = q$, and in $q(0)$ every body of $W$ is at $q_r$. The
 coefficients of $M(t)$ are polynomials in $t$, and $M(1)$ is the lifting
 system $M(q)$ of \cref{def:pencil-lifting-system}. We write a vector of
 unknowns as $(z, h)$, and call $z$ its height.
 
-For $t \neq 0$, the system $M(t)$ is the lifting system at $q(t)$ in
-other unknowns. The homothety of $K^3$ with ratio $t$ and centre
-$(q_r, 0)$ takes $(q_c, z_c)$, for $c \in W$, to $(q(t)_c, t z_c)$, the
-point of $c$ over $q(t)$ at the height $\mu_t z$. It takes the graph of an
-affine function $h$ to the graph of $h - (1 - t)\, h(q_r)$. The unknowns
-$z_c$ at $c \in W$ and $h_v$ at $v \in N[W]$ are those of the lifting
-system at $q(t)$ before this homothety, and the other unknowns are the
-same in both systems.
+For $t \neq 0$, the system $M(t)$ is the lifting system at $q(t)$ in other
+unknowns. Let $v \in N[W]$. The equation of $M(t)$ at $v$ and a body
+$c \in W$ says that the graph of $h_v$ contains the point $(q_c, z_c)$ of
+$K^3$. The equation at $v$ and a body $w \notin W$ says that it contains the
+point $\bigl(q_r + \tfrac{1}{t}(q_w - q_r),\ \tfrac{1}{t} z_w\bigr)$, as
+$h_v$ is affine. The homothety of $K^3$ with ratio $t$ and centre $(q_r, 0)$
+takes these points to $(q(t)_c, t z_c)$ and to $(q_w, z_w)$, which are the
+points of $c$ and $w$ over $q(t)$ at the height $\mu_t z$. It takes the graph
+of an affine function $h$ to the graph of $h - (1 - t)\, h(q_r)$. So in the
+system $M(t)$ the set $W$ keeps its size as $t$ tends to zero, and the bodies
+outside $W$ move away from $q_r$. In the lifting system at $q(t)$ it is the
+other way round.
 
 \begin{lemma}[The heights along the curve]
   \label{lem:pencil-contract-lifting-kernel}
@@ -586,21 +626,25 @@ same in both systems.
   $\ker M(t)$ onto $L_G(q(t))$, which gives the bound.
 \end{proof}
 
-\emph{The solutions at $t = 0$.} The equations of $M(t)$ at two bodies of
-$W$ do not depend on $t$: they are the equations of the lifting system of
-$G[W]$ at $q$. At $t = 0$ the equations at the bodies $v \in N[W]$ and the
-bodies outside $W$ are
+\emph{The solutions at $t = 0$.} For $v, w \in W$ the equation of $M(t)$ at
+$v$ and $w$ is $z_w = h_v(q_w)$, for every $t$. So these equations form the
+lifting system of $G[W]$ at $q$. At $t = 0$ the equations at the bodies
+$v \in N[W]$ and the bodies outside $W$ are
 \begin{equation}
   \label{eq:pencil-contract-end}
   z_w \;=\; h_v(q_w) - h_v(q_r) \qquad (w \in N[v] \setminus W) .
 \end{equation}
 So on $N[v] \setminus W$ the height $z$ agrees with an affine function
-that vanishes at $q_r$. A height of $G/W$ that is zero at $r$ has the same
-property at each neighbour $v$ of $W$, and at all bodies $v$ of $W$ with
-one and the same function. We write $z|_W$ for the restriction of a height
-$z$ to $W$, and $\ker M(t)|_W$ for the space of the restrictions $z|_W$
-of the solutions $(z, h)$ of $M(t)$. The bodies of $G/W$ are bodies of
-$G$, and we write $q$ also for the restriction of $q$ to them.
+that vanishes at $q_r$. We compare this with a height $z'$ of $G/W$ that is
+zero at $r$. A neighbour $v$ of $W$ is adjacent to $r$ in $G/W$, so on
+$N[v] \setminus W$ the height $z'$ also agrees with an affine function that
+vanishes at $q_r$. The neighbours of $r$ in $G/W$ are the neighbours of $W$,
+and on all of them $z'$ agrees with one such function.
+
+We write $z|_W$ for the restriction of a height $z$ to $W$, and
+$\ker M(t)|_W$ for the space of the restrictions $z|_W$ of the solutions
+$(z, h)$ of $M(t)$. The bodies of $G/W$ are bodies of $G$, and we write $q$
+also for the restriction of $q$ to them.
 
 \begin{lemma}[A bound on the solutions at $t = 0$]
   \label{lem:pencil-contract-kernel-bound}
@@ -729,10 +773,11 @@ $G$, and we write $q$ also for the restriction of $q$ to them.
   $\ker M(0)|_W$ of $L_{G[W]}(q)$ is all of it.
 \end{proof}
 
-The space of solutions does not jump at $t = 0$, and every height of
-$G[W]$ over $q$ is the restriction of a solution. This is the only use of
-additivity, and it concerns one height and planar deficiencies. The next
-lemma gives the solutions that come from $G/W$.
+So at $t = 0$ the space of solutions has the dimension that it has at a
+general $t$, and every height of $G[W]$ over $q$ is the restriction of a
+solution. Only here do we use the inequality \cref{eq:pencil-additive-planar},
+which is about planar deficiencies. The next lemma gives the solutions that
+come from $G/W$.
 
 \begin{lemma}[A height of the contraction gives a solution at $t = 0$]
   \label{lem:pencil-contract-limit}
@@ -773,8 +818,8 @@ lemma gives the solutions that come from $G/W$.
   $G/W$, and $z$ agrees with $g_v$ on it.
 \end{proof}
 
-Katoh and Tanigawa make the same choice in the proof of KT Claim~6.4,
-where every body of the rigid subgraph gets the panel of the contracted
+Katoh and Tanigawa make the same choice in the proof of KT Claim~6.4. There
+every body of the rigid subgraph has the panel of the contracted
 body~\cite[p.~675]{katohTanigawa2011}.
 
 \emph{The two ranks along the curve.} We now bound the rank of $R_W$, and
@@ -878,16 +923,16 @@ the step holds over every infinite field.
   \uses{def:pencil-d-lifted-rank, def:cut-edges-2ec,
         def:rigid-contraction, def:D-deficiency}
   Let $K$ be infinite and $d \ge 3$, and let $G$ be a simple
-  two-edge-connected graph (\cref{def:cut-edges-2ec}). Let
-  $W \subsetneq V(G)$ with $|W| \ge 2$ and
-  $\operatorname{def}_d(G[W]) = 0$ (\cref{def:D-deficiency}), such that no
-  body outside $W$ is adjacent to two bodies of $W$, and let $G/W$ be the
-  contraction of $G[W]$ to a body of $W$ (\cref{def:rigid-contraction}).
-  Suppose that $W$ is additive, that is,
+  two-edge-connected graph (\cref{def:cut-edges-2ec}). Let $W$ be an additive
+  set of $G$ in dimension $d$, that is, $W \subsetneq V(G)$, $|W| \ge 2$,
+  $\operatorname{def}_d(G[W]) = 0$ (\cref{def:D-deficiency}), no body outside
+  $W$ is adjacent to two bodies of $W$, and
   \[
     \operatorname{def}_2(G[W]) + \operatorname{def}_2(G/W) \;\le\;
-    \operatorname{def}_2(G).
+    \operatorname{def}_2(G),
   \]
+  where $G/W$ is the contraction of $G[W]$ to a body of $W$
+  (\cref{def:rigid-contraction}).
   If $G[W]$ and $G/W$ lift to full rank in dimension $d$
   (\cref{def:pencil-d-lifted-rank}), then $G$ lifts to full rank in
   dimension $d$.
@@ -925,11 +970,10 @@ the step holds over every infinite field.
   be the deficiency rank of $G/W$, which has $|V(G)| - |W| + 1$ bodies
   (\cref{lem:reduction-measure}).
 
-  \emph{The picture.} Let $q$ be a picture as in part~(1) of a step for
-  the graphs $G[W]$ and $G/W$, which is a regular picture of $G$
+  \emph{The picture.} There is a regular picture $q$ of $G$ over which
+  $G[W]$ and $G/W$ lift to full rank
   (\cref{lem:pencil-lifted-main-picture-open}). By
-  \cref{thm:pencil-jj-equality} we can choose $q$ also admissible for
-  $G[W]$ and for $G/W$, with
+  \cref{thm:pencil-jj-equality} we can choose $q$ such that also
   $\dim L_{G[W]}(q) = 3 + \operatorname{def}_2(G[W])$ and
   $\dim L_{G/W}(q) = 3 + \operatorname{def}_2(G/W)$. So there is a
   polynomial $g$ in $d - 2$ heights of $G[W]$, nonzero at some point of
@@ -1031,10 +1075,9 @@ the step holds over every infinite field.
   (\cref{lem:pencil-d-lifted-one-witness}).
 \end{proof}
 
-When $\operatorname{def}_2(G[W]) = 0$, the step assumes only that $G/W$
-lifts to full rank.
+When $W$ is planar-rigid, it is enough that $G/W$ lifts to full rank.
 
-\begin{corollary}[Contraction at a set of planar deficiency zero]
+\begin{corollary}[Contraction at a planar-rigid set]
   \label{cor:pencil-d-contract-rigid}
   % Pins, in order: the corollary; the corollary at d = 3, for one height and the property at
   % d = 3 (fmlnote:pencil-steps-dimension-three).
@@ -1045,7 +1088,7 @@ lifts to full rank.
         def:rigid-contraction, def:D-deficiency}
   Let $K$ be infinite and $d \ge 3$, and let $G$ be a simple
   two-edge-connected graph (\cref{def:cut-edges-2ec}). Let
-  $W \subsetneq V(G)$ with $|W| \ge 2$ and
+  $W \subsetneq V(G)$ be planar-rigid, that is, $|W| \ge 2$ and
   $\operatorname{def}_2(G[W]) = 0$ (\cref{def:D-deficiency}), such that no
   body outside $W$ is adjacent to two bodies of $W$, and let $G/W$ be the
   contraction of $G[W]$ to a body of $W$ (\cref{def:rigid-contraction}).
@@ -1058,8 +1101,9 @@ lifts to full rank.
   \uses{thm:pencil-d-contract-additive, lem:pencil-contract-standing-rigid,
         lem:deficiency-rigid-higher, cor:pencil-d-jj-flat,
         lem:pencil-contraction-deficiency}
-  $G[W]$ is a simple connected graph of minimum degree at least two
-  (\cref{lem:pencil-contract-standing-rigid}, at dimension two), and
+  The graph $G[W]$ is simple and connected, and its minimum degree is at
+  least two (\cref{lem:pencil-contract-standing-rigid}, at dimension two).
+  Moreover
   $\operatorname{def}_d(G[W]) = 0 = \operatorname{def}_2(G[W])$
   (\cref{lem:deficiency-rigid-higher}). So $G[W]$ lifts to full rank in
   dimension $d$ (\cref{cor:pencil-d-jj-flat}). Contracting $G[W]$ does
@@ -1074,11 +1118,11 @@ lifts to full rank.
 
 \subsection{Chains}
 % no label until item 12 (group 1)
-In the remaining steps $G$ is a cycle, or a graph $G[V_1]$ with a path
-attached at two of its bodies. This subsection defines these paths, the
-chains, and extends the heights of $G[V_1]$ along one. It then computes
-the rank that a chain adds, and so reduces the step at a chain to a lower
-bound on the dimension of one span.
+It remains to treat a cycle, and a graph $G$ that consists of $G[V_1]$ and of
+a path attached at two bodies of $V_1$. We call such a path a chain on $V_1$.
+In this subsection we extend the heights of $G[V_1]$ along a chain, and
+compute the rank that a chain adds. The step at a chain is then reduced to a
+lower bound on the dimension of one span (\cref{eq:pencil-chain-bound}).
 
 \begin{definition}[A chain on $V_1$]
   \label{def:open-ear}
@@ -1162,14 +1206,10 @@ heights~\cite[Definition~3.2]{whiteley1989}.
 \end{proof}
 
 So for $k \ge 2$, over an admissible picture $q$, restriction maps
-$L_G(q)$ onto $L_{G[V_1]}(q)$. Suppose that $G[V_1]$ lifts to full rank,
-and let $q$ be a picture as in part~(1) of a step for $G[V_1]$. As in the
-proof of \cref{lem:pencil-two-subgraphs}, there is then a
-polynomial in the $d - 2$ heights of $G$, nonzero at some point of
-$L_G(q)^{d-2}$, such that $G[V_1]$ has its deficiency rank at $(q, z)$ for
-every $z \in L_G(q)^{d-2}$ at which the polynomial is nonzero. With one
-interior body the restriction need not be onto, as the value at $x_1$ has
-to agree both with an affine function at $a$ and with one at $b$.
+$L_G(q)$ onto $L_{G[V_1]}(q)$, and \cref{eq:pencil-subgraph-general-heights}
+holds for $G[V_1]$ if $G[V_1]$ lifts to full rank over $q$. With one
+interior body the restriction need not be onto, as the value of a height at
+$x_1$ is then that of an affine function at $a$ and also that of one at $b$.
 
 \emph{The rank that a chain adds.} Let $(q, z)$ be a lifted picture of
 $G$ in dimension $d$, with lifted points $b_v$
@@ -1355,7 +1395,7 @@ the line.
     J_j \ \ (j \neq i), \qquad Y_i \vee u, \qquad
     J_i + t\, u \vee Y_{i+1}.
   \]
-  The first $m$ of these do not depend on $t$. They are linearly
+  The first $m$ of these do not depend on $t$, and they are linearly
   independent, as $J_0, \dots, J_{m-1}$ are and
   $Y_i \vee u \notin \Lambda(Y)$. Let $A$ be their span. Then
   $J_i \notin A$, as $A$ and $J_i$ together span
@@ -1416,10 +1456,10 @@ $(1, 0)$ and $(0, 1)$ of the picture.
   (2) Let $H$ be the hyperplane of the vectors with last coordinate zero.
   The differences $Y_{i-1} - Y_i$ and $Y_{i+1} - Y_i$ lie in $H$, and by
   (1) they are linearly independent. So there is an invertible linear map
-  $M$ of $H$ that sends them to $e_1$ and $e_2$. Neither $Y_i$ nor $p_0$
-  lies in $H$. Let $g$ be the linear map of $K^{d+1}$ that agrees with $M$
-  on $H$ and sends $Y_i$ to $p_0$. It is invertible, and it preserves the
-  last coordinate, as $M$ maps $H$ to $H$ and the last coordinates of
+  $\sigma$ of $H$ that sends them to $e_1$ and $e_2$. Neither $Y_i$ nor $p_0$
+  lies in $H$. Let $g$ be the linear map of $K^{d+1}$ that agrees with
+  $\sigma$ on $H$ and sends $Y_i$ to $p_0$. It is invertible, and it preserves
+  the last coordinate, as $\sigma$ maps $H$ to $H$ and the last coordinates of
   $Y_i$ and $p_0$ are both one. It sends $Y_{i-1}$ to $p_0 + e_1 = p_1$
   and $Y_{i+1}$ to $p_0 + e_2 = p_2$.
 
@@ -1429,15 +1469,12 @@ $(1, 0)$ and $(0, 1)$ of the picture.
 \end{proof}
 
 \begin{fmlnote}
-  For (2), the proof above defines $g$ on the hyperplane $H$ and at one
-  vertex. The formalization has two steps. It first extends the linear
-  map that sends the three vertices to $p_1$, $p_0$ and $p_2$ to an
-  invertible linear map $g_1$ of $K^{d+1}$, which need not preserve the
-  last coordinate. It then composes $g_1$ with the map
-  $v \mapsto v + \delta(v)\, p_0$, where $\delta(v)$ is the last
-  coordinate of $g_1^{-1}(v)$ minus that of $v$. In this way it uses (1)
-  for the three vertices, as it is stated, and not for their two
-  differences.
+  For (2), the formalization does not use the hyperplane $H$. By (1) there is
+  an invertible linear map of $K^{d+1}$ that sends the three vertices to
+  $p_1$, $p_0$ and $p_2$, but it need not preserve the last coordinate. The
+  map $g$ is its composition with a second map that corrects the last
+  coordinate and fixes $p_0$, $p_1$ and $p_2$. In this way (1) is used as it
+  is stated, for the three vertices and not for their two differences.
 \end{fmlnote}
 
 % Source: CERT workbook, S6 (C1), with S2 (a) at i = 0. S8 checks the construction exactly over
@@ -1479,7 +1516,7 @@ $(1, 0)$ and $(0, 1)$ of the picture.
   \cref{lem:pencil-d-polygon-star}, where $\mu_1$ and $\mu_2$ are two of
   the coordinates $1$, $2$ and $d + 1$ of a vector. Applied to a linear
   relation among the three joins, they show that it is trivial. So one
-  lemma, on the functional $\mu$, serves both proofs.
+  lemma, on the functional $\mu$, is used in both proofs.
 \end{fmlnote}
 
 \emph{The placement.} We place a cycle with $m \le D$ bodies on a closed
@@ -1644,8 +1681,9 @@ $q$, and then at $(q, z)$ for general heights $z$.
   \leanok
   \uses{lem:pencil-d-polygons, lem:pencil-d-polygon-collapse,
         lem:pencil-d-join-independence-open, lem:pencil-ear-fibre,
-        lem:pencil-d-lifting-restrict, lem:pencil-lifted-fibre-intersection,
+        lem:pencil-lifted-fibre-intersection,
         lem:pencil-lifted-main-picture-open, lem:pencil-d-config-realization,
+        lem:pencil-d-lifting-restrict,
         def:panel-support-extensor, lem:block-rank-ear,
         lem:deficiency-ear, lem:pencil-d-lifted-one-witness}
   \emph{The placement.} Let $Y$ be a closed $D$-gon with independent joins
@@ -1662,7 +1700,7 @@ $q$, and then at $(q, z)$ for general heights $z$.
   \emph{The picture.} The joins at these $D$ edges are linearly
   independent at $(q, z^*)$ for a general picture $q$
   (\cref{lem:pencil-d-join-independence-open}(1)). So there is a regular
-  picture $q$ of $G$ as in part~(1) of a step for $G[V_1]$ at which the
+  picture $q$ of $G$ over which $G[V_1]$ lifts to full rank and at which the
   $D$ joins are linearly independent with the heights $z^*$
   (\cref{lem:pencil-lifted-main-picture-open}).
 
@@ -1674,12 +1712,9 @@ $q$, and then at $(q, z)$ for general heights $z$.
   linearly independent at $(q, z)$ whenever $r(z) \neq 0$
   (\cref{lem:pencil-d-join-independence-open}(2)). As $k \ge 2$, every
   height in $L_{G[V_1]}(q)$ is the restriction of one in $L_G(q)$
-  (\cref{lem:pencil-ear-fibre}(2)). So there is also a polynomial $r_1$ in
-  $d - 2$ heights of $G$, nonzero at some point of $L_G(q)^{d-2}$, such
-  that $G[V_1]$ has its deficiency rank at $(q, z)$ for every
-  $z \in L_G(q)^{d-2}$ with $r_1(z) \neq 0$ (the paragraph after
-  \cref{lem:pencil-ear-fibre}, by \cref{lem:pencil-d-lifting-restrict}).
-  Some $z \in L_G(q)^{d-2}$ has $r(z) \neq 0$ and $r_1(z) \neq 0$
+  (\cref{lem:pencil-ear-fibre}(2)). So $G[V_1]$ has its deficiency rank at $(q, z)$ for general
+  $z \in L_G(q)^{d-2}$ (\cref{eq:pencil-subgraph-general-heights}). So some
+  $z \in L_G(q)^{d-2}$ satisfies both conditions
   (\cref{lem:pencil-lifted-fibre-intersection}).
 
   \emph{The count.} At $(q, z)$ the graph $G[V_1]$ has its deficiency
@@ -1693,17 +1728,18 @@ $q$, and then at $(q, z)$ for general heights $z$.
 \subsection{Chains with four or more interior bodies}
 \label{sec:pencil-d-short}
 The joins of a chain with fewer than $D - 1$ interior bodies cannot span
-$\bigwedge^2 K^{d+1}$ alone. At such a chain we also assume that a second
-graph lifts to full rank, the graph $G''$ obtained from $G$ by
+$\bigwedge^2 K^{d+1}$ alone. In the step at such a chain we therefore use a
+second smaller graph. It is the graph $G''$ obtained from $G$ by
 \emph{suppressing} $x_2$, that is, by deleting $x_2$ and joining its two
-neighbours by an edge. With four or more interior bodies the step then
-holds in every dimension (\cref{thm:pencil-d-open-ear-four}).
+neighbours by an edge (\cref{fig:pencil-chain-suppression}). With four or more
+interior bodies the step holds in every dimension $d \ge 3$
+(\cref{thm:pencil-d-open-ear-four}).
 
-Let $a - x_1 - \cdots - x_k - b$ be a chain of $G$ on $V_1$ with
-$k \ge 2$, and write $x_3 = b$ if $k = 2$. Then $G''$ is the
-splitting-off $G_{x_2}^{x_1 x_3}$ (\cref{def:graph-operations}). It has
-the same subgraph $G[V_1]$ as $G$, and its chain on $V_1$ is that of $G$
-without $x_2$, with $k - 1$ interior bodies. At a lifted picture of $G''$
+\emph{The graph with $x_2$ suppressed.} Let $a - x_1 - \cdots - x_k - b$ be a
+chain of $G$ on $V_1$ with $k \ge 2$, and write $x_3 = b$ if $k = 2$. Then
+$G''$ is the splitting-off $G_{x_2}^{x_1 x_3}$ (\cref{def:graph-operations}).
+It has the same subgraph $G[V_1]$ as $G$, and its chain on $V_1$ is that of
+$G$ without $x_2$, with $k - 1$ interior bodies. At a lifted picture of $G''$
 let $\Lambda''$ be the span of the joins of this chain. If these joins
 are nonzero, and if $G[V_1]$ and $G''$ have their deficiency ranks there,
 then the chain bound (\cref{eq:pencil-chain-bound}) holds for $G''$:
@@ -1720,16 +1756,28 @@ least one dimension more than $\rho + \Lambda''$, or is all of
 $\bigwedge^2 K^{d+1}$.
 
 For this we keep the lifted points of the other bodies, and place $x_2$ on
-a line through the lifted point $y_1$ of $x_1$ or $y_3$ of $x_3$. A
-dimension is gained for a suitable point of a suitable line, unless
+a line through the lifted point $y_1$ of $x_1$ or $y_3$ of $x_3$. At a
+suitable point of a suitable line we gain a dimension, unless
 $\rho + \Lambda''$ contains the Pl\"ucker vectors of all lines through
-$y_1$ and of all lines through $y_3$ (\cref{lem:pencil-d-insertion}). For
-$k \ge 4$ the point $y_3$ can be any point of the space. When the points of
-the chain are general, a span that contains the vectors of all these lines
-is then everything, whatever $\rho$ is (\cref{lem:pencil-d-stars-four}). We
-first prove these two facts about joins. Then we fix the lifted points at
-$V_1$, let those of the chain vary (\cref{def:pencil-d-ear-data}), and prove
-the step.
+$y_1$ and of all lines through $y_3$ (\cref{lem:pencil-d-insertion}). If the
+points of the chain are general and $k \ge 4$, then a span that contains the
+vectors of all these lines is all of $\bigwedge^2 K^{d+1}$, whatever $\rho$
+is (\cref{lem:pencil-d-stars-four}). We first prove these two facts about
+joins. Then we fix the lifted points at $V_1$, let those of the chain vary
+(\cref{def:pencil-d-ear-data}), and prove the step.
+
+\emph{The lines through two points.} The Pl\"ucker vectors of the lines
+through a point $y$ span the following subspace.
+
+\begin{definition}[The star of a point]
+  \label{def:pencil-star}
+  \lean{CombinatorialRigidity.Molecular.starGrade}
+  \leanok
+  \uses{def:join, def:screw-space}
+  For $y \in K^{d+1}$ the \emph{star} of $y$ is the subspace
+  $\operatorname{star}(y)$ of $\bigwedge^2 K^{d+1}$ that consists of the
+  joins $y \vee u$ with $u \in K^{d+1}$ (\cref{def:join}).
+\end{definition}
 
 A \emph{form} on a vector space is a linear map from it to $K$. For a
 vector space $V$, the \emph{radical} of a form $\varphi$ on
@@ -1737,17 +1785,14 @@ $\bigwedge^2 V$ is the subspace of the $x \in V$ with
 $\varphi(x \wedge u) = 0$ for every $u \in V$. On $V = K^{d+1}$ the
 product $x \wedge u$ is the join $x \vee u$ (\cref{def:join}).
 
-\begin{lemma}[The lines through two points]
+\begin{lemma}[The stars of two points]
   \label{lem:pencil-d-two-stars}
-  % Pins, in order: star(y); part (1); part (2).
-  \lean{CombinatorialRigidity.Molecular.starGrade,
-        CombinatorialRigidity.Molecular.finrank_starGrade_sup_starGrade,
+  % Pins, in order: parts (1) and (2).
+  \lean{CombinatorialRigidity.Molecular.finrank_starGrade_sup_starGrade,
         CombinatorialRigidity.Molecular.mem_dualAnnihilator_starGrade_sup_starGrade_iff}
   \leanok
-  \uses{def:join, def:extensor, def:screw-space}
-  Let $d \ge 3$. For $y \in K^{d+1}$ let $\operatorname{star}(y)$ be the
-  subspace of $\bigwedge^2 K^{d+1}$ that consists of the joins $y \vee u$
-  with $u \in K^{d+1}$. Let $y, y' \in K^{d+1}$.
+  \uses{def:pencil-star, def:screw-space}
+  Let $d \ge 3$, and let $y, y' \in K^{d+1}$ (\cref{def:pencil-star}).
   \begin{enumerate}
     \item If $y$ and $y'$ are linearly independent, then
       $\operatorname{star}(y) + \operatorname{star}(y')$ has dimension
@@ -1761,7 +1806,7 @@ product $x \wedge u$ is the join $x \vee u$ (\cref{def:join}).
 \begin{proof}
   \leanok
   % The lemma in \uses is for the formalization's proof of (1), in the note below.
-  \uses{lem:pencil-d-embedding-join}
+  \uses{lem:pencil-d-embedding-join, def:extensor}
   (1) Extend $e_1 = y$ and $e_2 = y'$ to a basis $e_1, \dots, e_{d+1}$ of
   $K^{d+1}$. The products $e_i \vee e_j$ with $i < j$ form a basis of
   $\bigwedge^2 K^{d+1}$. The star of $y$ is spanned by the
@@ -1776,53 +1821,18 @@ product $x \wedge u$ is the join $x \vee u$ (\cref{def:join}).
 \end{proof}
 
 \begin{fmlnote}
-  For part (1), the proof above counts vectors of a basis of
-  $\bigwedge^2 K^{d+1}$. The formalization uses the quotient
-  $Q = K^{d+1} / \langle y, y' \rangle$ and the map
-  $\pi \colon \bigwedge^2 K^{d+1} \to \bigwedge^2 Q$ that it induces. It
-  shows that the sum of the stars is the kernel of $\pi$. The dimension
-  $\binom{d-1}{2}$ of $\bigwedge^2 Q$ is then the codimension of the sum,
-  and no basis that contains $y$ and $y'$ is needed.
-
-  Write $\bar u$ for the image of $u$ in $Q$. The stars lie in the kernel,
-  as $\bar y \wedge \bar u = 0$ and $\bar y' \wedge \bar u = 0$ for every
-  $u$. For the converse, let $P$ be the quotient map followed by a linear
-  section of it, so that $u - Pu \in \langle y, y' \rangle$ for every $u$.
-  Then
-  \[
-    u \vee w - Pu \vee Pw \;=\; (u - Pu) \vee w - (w - Pw) \vee Pu
-  \]
-  lies in the sum of the stars for all $u$ and $w$. As
-  $(\bigwedge^2 P)(u \vee w) = Pu \vee Pw$
-  (\cref{lem:pencil-d-embedding-join}), $\omega - (\bigwedge^2 P)(\omega)$
-  lies in it for every $\omega \in \bigwedge^2 K^{d+1}$. If
-  $\pi(\omega) = 0$, then $(\bigwedge^2 P)(\omega) = 0$, and so $\omega$
-  lies in it.
+  For part (1), the formalization uses the quotient
+  $Q = K^{d+1} / \langle y, y' \rangle$ in place of a basis of
+  $\bigwedge^2 K^{d+1}$. It shows that the sum of the stars is the kernel of
+  the induced map from $\bigwedge^2 K^{d+1}$ onto $\bigwedge^2 Q$. So the
+  codimension of the sum is $\dim \bigwedge^2 Q = \binom{d-1}{2}$. In this
+  way no basis that contains $y$ and $y'$ is chosen.
 \end{fmlnote}
 
-At $d = 3$ the codimension is one, and at $d = 4$ it is three. So a span
-that contains both stars need not be everything. If it is not, then some
-nonzero form is zero on it, and $y$ and $y'$ lie in the radical of this
-form. The radical cannot be large, which we use at a chain with three
-interior bodies (\cref{lem:pencil-d-stars-three}).
-
-\begin{lemma}[The radical of a form]
-  \label{lem:pencil-d-form-radical}
-  \lean{CombinatorialRigidity.Molecular.finrank_add_two_le_of_forall_ιMulti_eq_zero}
-  \leanok
-  Let $V$ be a finite-dimensional vector space over $K$, and let $A$ be a
-  subspace of $V$ that is contained in the radical of a nonzero form on
-  $\bigwedge^2 V$. Then $\dim A + 2 \le \dim V$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  Let $\varphi$ be the form. The products $u \wedge w$ span
-  $\bigwedge^2 V$, so $\varphi(u \wedge w) \neq 0$ for some $u, w \in V$.
-  As $A$ lies in the radical, $u \notin A$. Moreover
-  $w \notin A + K u$, since
-  $\varphi(u \wedge (a + c u)) = -\varphi(a \wedge u) = 0$ for $a \in A$
-  and $c \in K$. So $A + K u + K w$ has dimension $\dim A + 2$.
-\end{proof}
+At $d = 3$ the codimension is one, and at $d = 4$ it is three. So a subspace
+that contains both stars need not be all of $\bigwedge^2 K^{d+1}$. If it is
+not, then some nonzero form is zero on it, and $y$ and $y'$ lie in the
+radical of this form.
 
 \emph{Putting $x_2$ back.} In the next lemma $y$ and $y'$ stand for the
 lifted points of $x_1$ and $x_3$, in either order, and $x$ is the point
@@ -1837,7 +1847,7 @@ $R + \operatorname{span}(y \vee x,\ x \vee y')$ is $\rho + \Lambda$.
   \lean{CombinatorialRigidity.Molecular.exists_insertion_gain_grade,
         CombinatorialRigidity.Molecular.exists_insertion_of_starGrade_sup}
   \leanok
-  \uses{def:join, lem:pencil-d-two-stars}
+  \uses{def:join, def:pencil-star}
   Let $K$ be infinite and $d \ge 3$. Let $R$ be a subspace of
   $\bigwedge^2 K^{d+1}$, let $y, y' \in K^{d+1}$, and let
   $U = R + K\,(y \vee y')$.
@@ -1851,7 +1861,7 @@ $R + \operatorname{span}(y \vee x,\ x \vee y')$ is $\rho + \Lambda$.
     \item Let $y$ and $y'$ have last coordinate $1$, and suppose that $U$
       is all of $\bigwedge^2 K^{d+1}$ if it contains
       $\operatorname{star}(y) + \operatorname{star}(y')$
-      (\cref{lem:pencil-d-two-stars}). Then some $x \in K^{d+1}$ with
+      (\cref{def:pencil-star}). Then some $x \in K^{d+1}$ with
       last coordinate $1$ has
       \[
         \dim\bigl(R + \operatorname{span}(y \vee x,\ x \vee y')\bigr)
@@ -1866,7 +1876,8 @@ $R + \operatorname{span}(y \vee x,\ x \vee y')$ is $\rho + \Lambda$.
   on the left is $R_1 + K v_t$ with $R_1 = R + K\,(y \vee u)$. As
   $y \vee u \notin R$, we have $\dim R_1 = \dim R + 1$.
 
-  If $y \vee y' \in R$, then $U = R$, and every $t \neq 0$ will do.
+  If $y \vee y' \in R$, then $U = R$ and $\dim R_1 = \dim U + 1$, and we can
+  take any $t \neq 0$.
 
   Otherwise $\dim U = \dim R + 1$. We claim that $y \vee y' \notin R_1$.
   Suppose that $y \vee y' = r + c\,(y \vee u)$ with $r \in R$ and
@@ -1891,70 +1902,75 @@ $R + \operatorname{span}(y \vee x,\ x \vee y')$ is $\rho + \Lambda$.
   $U$ nor the span on the left.
 \end{proof}
 
-\emph{General points of a chain.} It remains to see when
-$\rho + \Lambda''$ is everything if it contains the two stars. Suppose
-that a nonzero form is zero on it. We move one point of the chain along a
-line and follow the form to first order. The forms that are zero on
-finitely many vectors make up the kernel of a matrix, whose entries are
-here polynomials in the points of the chain. The next lemma is about such
-kernels.
+\emph{General points of a chain.} It remains to see when $\rho + \Lambda''$
+is all of $\bigwedge^2 K^{d+1}$ if it contains the stars of $y_1$ and $y_3$.
+Suppose that it is not, and let $\varphi_0$ be a nonzero form that is zero on
+it. Then $y_1$ and $y_3$ lie in the radical of $\varphi_0$. We show that at
+general points of the chain the radical is larger than that, until it is all
+of $K^{d+1}$, a contradiction. For this we move one point of the chain along a
+line. At general points, $\varphi_0$ can be continued to a form that is zero,
+to first order, on the span of the moved joins. The next lemma gives the first
+order term $\varphi_1$ of this form, for any family of vectors that depends
+polynomially on a point.
 
-\begin{lemma}[A kernel vector to first order along a line]
+\begin{lemma}[A form that is zero on a moving family, to first order]
   \label{lem:pencil-d-kernel-curve}
-  \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_kernel_curve}
+  % Pins, in order: the lemma; the same for the kernel of a matrix whose entries are polynomials,
+  % from which it is derived, by the proof below.
+  \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_dual_kernel_curve,
+        CombinatorialRigidity.Molecular.exists_mvPolynomial_kernel_curve}
   \leanok
-  Let $K$ be infinite, let $Y$ be a finite-dimensional vector space over
-  $K$, and let $M(y)$ be an $N \times n$ matrix whose entries are
-  polynomials in $y \in Y$. Let $m$ be the least dimension of
-  $\ker M(y)$ over $y \in Y$. There is a nonzero polynomial $\mu$ on $Y$
-  with the following two properties at every $y_0 \in Y$ with
-  $\mu(y_0) \neq 0$.
-  \begin{enumerate}
-    \item $\dim \ker M(y_0) = m$.
-    \item Let $w \in Y$, and write
-      $M(y_0 + tw) = M(y_0) + t\, M_w + t^2 M_2(t)$ for $t \in K$, with
-      $M_w$ a matrix over $K$ and $M_2(t)$ polynomial in $t$. Then for
-      every $\xi_0 \in \ker M(y_0)$ there is a $\xi_1 \in K^n$ with
-      \[
-        M(y_0)\, \xi_1 + M_w\, \xi_0 \;=\; 0.
-      \]
-  \end{enumerate}
+  Let $K$ be infinite, and let $Y$ and $E$ be finite-dimensional vector
+  spaces over $K$. For $y \in Y$ let $F(y) = (F_i(y))_{i \in I}$ be a finite
+  family of vectors of $E$ whose coordinates are polynomials in $y$. There is
+  a nonzero polynomial $\mu$ on $Y$ with the following property at every
+  $y \in Y$ with $\mu(y) \neq 0$. Let $w \in Y$, and let $F_i'$ and $F_i''$
+  be vectors of $E$ with
+  \[
+    F_i(y + tw) \;=\; F_i(y) + t\, F_i' + t^2 F_i''
+    \qquad (i \in I,\ t \in K).
+  \]
+  Then for every form $\varphi_0$ on $E$ that is zero at every $F_i(y)$ there
+  is a form $\varphi_1$ on $E$ with
+  \[
+    \varphi_1(F_i(y)) \;=\; -\varphi_0(F_i') \qquad (i \in I).
+  \]
 \end{lemma}
 \begin{proof}
   \leanok
-  The largest rank of $M(y)$ over $y \in Y$ is $r = n - m$. Some minor of
-  $M$ of size $r$ is nonzero at a point where the rank is $r$. Let $\mu$
-  be this minor, and let $\mu(y_0) \neq 0$. Then $M(y_0)$ has rank $r$,
-  which is (1).
+  For $y \in Y$ let $\Phi_y$ be the linear map that takes a form $\varphi$ on
+  $E$ to the vector $(\varphi(F_i(y)))_{i \in I}$ of $K^I$. In bases, its
+  matrix has entries that are polynomials in $y$. Let $r$ be the largest rank
+  of $\Phi_y$ over $y \in Y$. Some minor of size $r$ of this matrix is nonzero
+  at a point of $Y$. Let $\mu$ be this minor, and let $\mu(y) \neq 0$. Then
+  $\Phi_y$ has rank $r$.
 
-  For (2), suppose that there is no $\xi_1$. Then $M_w\, \xi_0$ is not in
-  the range of $M(y_0)$. Choose $u_1, \dots, u_r \in K^n$ such that
-  $M(y_0)\, u_1, \dots, M(y_0)\, u_r$ is a basis of this range. For
+  Let $w$ and $\varphi_0$ be as in the lemma, and let
+  $c' = (\varphi_0(F_i'))_i$ and $c'' = (\varphi_0(F_i''))_i$. We show that
+  $c'$ lies in the range of $\Phi_y$. Then $c' = \Phi_y(-\varphi_1)$ for some
+  form $\varphi_1$, which is as claimed. Suppose that $c'$ is not in the
+  range, and let $\varphi^1, \dots, \varphi^r$ be forms such that
+  $\Phi_y(\varphi^1), \dots, \Phi_y(\varphi^r)$ is a basis of the range. For
   $t \in K$ consider the $r + 1$ vectors
   \[
-    M(y_0 + tw)\, u_1,\ \dots,\ M(y_0 + tw)\, u_r,\quad
-    M_w\, \xi_0 + t\, M_2(t)\, \xi_0.
+    \Phi_{y + tw}(\varphi^1),\ \dots,\ \Phi_{y + tw}(\varphi^r),\quad
+    c' + t\, c'' .
   \]
-  Their coordinates are polynomials in $t$. At $t = 0$ they are the
-  vectors $M(y_0)\, u_j$ and $M_w\, \xi_0$, which are linearly
-  independent. So some minor of size $r + 1$ of their coordinate matrix is
-  a nonzero polynomial in $t$, and as $K$ is infinite, it is nonzero at
-  some $t \neq 0$. At this $t$ the $r + 1$ vectors are linearly
-  independent. They lie in the range of $M(y_0 + tw)$. For the last one
-  this holds as $M(y_0)\, \xi_0 = 0$, and so
-  \[
-    M(y_0 + tw)\,(t^{-1} \xi_0) \;=\;
-    M_w\, \xi_0 + t\, M_2(t)\, \xi_0 .
-  \]
-  Hence $M(y_0 + tw)$ has rank at least $r + 1$, more than the largest
-  rank. This contradiction proves (2).
+  Their coordinates are polynomials in $t$, and at $t = 0$ the vectors are
+  linearly independent. So some minor of size $r + 1$ of their coordinate
+  matrix is a nonzero polynomial in $t$, and as $K$ is infinite, it is
+  nonzero at some $t \neq 0$. At this $t$ the $r + 1$ vectors are linearly
+  independent. They all lie in the range of $\Phi_{y + tw}$, as
+  $\varphi_0(F_i(y)) = 0$ for every $i$, and so
+  $\Phi_{y + tw}(t^{-1} \varphi_0) = c' + t\, c''$. Hence $\Phi_{y + tw}$ has
+  rank at least $r + 1$, against the choice of $r$.
 \end{proof}
 
 \begin{lemma}[General points of a chain with four or more interior bodies]
   \label{lem:pencil-d-stars-four}
   \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_starsFour}
   \leanok
-  \uses{def:join, lem:pencil-d-two-stars}
+  \uses{def:join, def:pencil-star}
   Let $K$ be infinite, $d \ge 3$ and $k \ge 4$. Let
   $\rho \subseteq \bigwedge^2 K^{d+1}$ and $\Pi_a, \Pi_b \subseteq K^{d+1}$
   be subspaces with $\Pi_a \neq 0$, and let $p_a, p_b \in K^{d+1}$. For
@@ -1969,38 +1985,38 @@ kernels.
   vanish, $y_1$ and $y_3$ are linearly independent, and
   $\rho + \Lambda''(y)$ is all of $\bigwedge^2 K^{d+1}$ if it contains
   $\operatorname{star}(y_1) + \operatorname{star}(y_3)$
-  (\cref{lem:pencil-d-two-stars}).
+  (\cref{def:pencil-star}).
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-kernel-curve, lem:pencil-lifted-fibre-intersection}
-  Let $Y = \Pi_a \times (K^{d+1})^{k-3} \times \Pi_b$ be the space of the
-  families $y$, and let $e_1, \dots, e_{d+1}$ be the standard basis of
-  $K^{d+1}$. Let $F(y)$ be the family that consists of a basis of $\rho$,
-  of the $k$ joins that span $\Lambda''(y)$, and of the joins
-  $y_1 \vee e_l$ and $y_3 \vee e_l$ for $1 \le l \le d + 1$. Fix a basis
-  of $\bigwedge^2 K^{d+1}$, and let $M(y)$ be the matrix whose rows are
-  the coordinates of the members of $F(y)$. Its entries are polynomials
-  in $y$. We write a form on $\bigwedge^2 K^{d+1}$ as the vector of its
-  values at the basis. Then $\ker M(y)$ is the space of the forms that are
-  zero at every member of $F(y)$.
+  \uses{lem:pencil-d-kernel-curve, lem:pencil-lifted-fibre-intersection,
+        lem:pencil-d-two-stars}
+  \emph{The family.} Let $Y = \Pi_a \times (K^{d+1})^{k-3} \times \Pi_b$ be
+  the space of the families $y$, and let $e_1, \dots, e_{d+1}$ be the
+  standard basis of $K^{d+1}$. Let $F(y)$ be the family that consists of a
+  basis of $\rho$, of the $k$ joins that span $\Lambda''(y)$, and of the joins
+  $y_1 \vee e_l$ and $y_3 \vee e_l$ for $1 \le l \le d + 1$. So the members of
+  $F(y)$ span $\rho + \Lambda''(y) + \operatorname{star}(y_1) +
+  \operatorname{star}(y_3)$, and their coordinates are polynomials in $y$.
 
   \emph{The polynomial.} Let $\mu$ be the polynomial of
-  \cref{lem:pencil-d-kernel-curve} for $M$ on $Y$. Take $c \neq 0$ in
+  \cref{lem:pencil-d-kernel-curve} for $F$ on $Y$. Take $c \neq 0$ in
   $\Pi_a$ and $c' \notin K c$. The family with $y_1 = c$, $y_3 = c'$ and
   its other vectors zero lies in $Y$, as $k \ge 4$, and $y_1 \vee y_3$ is
   nonzero there. So one of the coordinates of $y_1 \vee y_3$, a polynomial
   $\nu$ in $y$, is nonzero at some point of $Y$. Then so is $\mu \nu$
   (\cref{lem:pencil-lifted-fibre-intersection}). Let $y \in Y$ with
   $\mu(y)\, \nu(y) \neq 0$. Then $y_1 \vee y_3 \neq 0$, so $y_1$ and $y_3$
-  are linearly independent. Suppose that $\rho + \Lambda''(y)$ contains
-  the two stars and is not everything. Let $\varphi_0$ be a nonzero form
-  that is zero on it. Then $\varphi_0 \in \ker M(y)$, and $y_1$ and $y_3$
-  lie in the radical of $\varphi_0$ (\cref{lem:pencil-d-two-stars}(2)).
+  are linearly independent.
+
+  Suppose that $\rho + \Lambda''(y)$ contains the two stars and is not all of
+  $\bigwedge^2 K^{d+1}$. Let $\varphi_0$ be a nonzero form that is zero on it.
+  Then $\varphi_0$ is zero at every member of $F(y)$, and $y_1$ and $y_3$ lie
+  in the radical of $\varphi_0$ (\cref{lem:pencil-d-two-stars}(2)).
 
   \emph{Moving $y_3$.} Let $w \in K^{d+1}$. We replace $y_3$ by
   $y_3 + tw$ for $t \in K$ and keep the other vectors. As $k \ge 4$, the
-  family stays in $Y$. Of the members of $F(y)$, the join $y_1 \vee y_3$
+  new family lies in $Y$. Of the members of $F(y)$, the join $y_1 \vee y_3$
   changes by $t\,(y_1 \vee w)$, the join $y_3 \vee y_4$ by
   $t\,(w \vee y_4)$, and the joins $y_3 \vee e_l$ by $t\,(w \vee e_l)$. The
   others do not change. By \cref{lem:pencil-d-kernel-curve} there is a
@@ -2073,6 +2089,17 @@ lifted points are affine functions on it. A property holds for a
 polynomial on this space. The rank of $G[V_1]$ at $(q(y), z(y))$ and the
 space $\rho$ depend only on the lifted points at the bodies of $V_1$, so
 they are the same for all placements $y$.
+
+\emph{General placements.} Let $\Lambda$ be the span of the joins of the chain
+at a placement, and let $n \ge 0$. If $\dim(\rho + \Lambda) \ge n$ at one
+placement, then this holds at a general placement. Indeed, consider the family
+that consists of a basis of $\rho$ and of the $k + 1$ joins of the chain. Some
+$n$ of its members are linearly independent at the one placement. Their
+coordinates are polynomials on the space of placements, so they are linearly
+independent wherever a certain minor, a nonzero polynomial, is nonzero.
+Likewise, if the picture of one placement is a regular picture of $G$, then
+so is that of a general placement
+(\cref{lem:pencil-lifted-main-picture-open}).
 
 \begin{fmlnote}
   In the formalization a placement is given by a point of $K^2$ and $d - 2$
@@ -2206,16 +2233,17 @@ with the gain of one dimension.
         lem:pencil-d-lifted-one-witness}
   \emph{The base data.} A picture of $G$ restricts to a picture of $G''$. A
   general picture $q$ of $G$ is regular
-  (\cref{lem:pencil-lifted-main-picture-open}). It is also a picture as in
-  part~(1) of a step for $G[V_1]$ and for $G''$, and in particular
-  admissible for $G''$. Over a general $q$ the following three properties
-  hold for general heights $z \in L_{G''}(q)^{d-2}$.
+  (\cref{lem:pencil-lifted-main-picture-open}), and $G[V_1]$ and $G''$ lift
+  to full rank over it. In particular $q$ is admissible for $G''$. Over a
+  general $q$ the following three properties hold for general heights
+  $z \in L_{G''}(q)^{d-2}$.
   \begin{itemize}
     \item $G''$ has its deficiency rank at $(q, z)$.
-    \item $G[V_1]$ has its deficiency rank at $(q, z)$. This is the
-      property of general heights that follows from
-      \cref{lem:pencil-ear-fibre}(2), for the chain of $G''$, which has
-      $k - 1 \ge 2$ interior bodies.
+    \item $G[V_1]$ has its deficiency rank at $(q, z)$. This is
+      \cref{eq:pencil-subgraph-general-heights} for the subgraph $G[V_1]$ of
+      $G''$. The chain of $G''$ has $k - 1 \ge 2$ interior bodies, and so
+      restriction maps $L_{G''}(q)$ onto $L_{G[V_1]}(q)$
+      (\cref{lem:pencil-ear-fibre}(2)).
     \item Over the base data of $(q, z)$, a general placement of the chain
       of $G''$ has a vector $x$ as in \cref{eq:pencil-chain-put-back}.
   \end{itemize}
@@ -2253,16 +2281,11 @@ with the gain of one dimension.
   \emph{The lifted picture of $G$.} The picture of this placement need not
   be admissible, as $x$ can be $y_1$, for example. We therefore pass to a
   general placement of the chain of $G$. There, too,
-  $\dim(\rho + \Lambda) \ge n$. Indeed, take a basis of $\rho$ and the
-  $k + 1$ joins of the chain. At the placement $(y_1, x, y_3, \dots, y_k)$
-  some $n$ of these vectors are linearly independent. Their coordinates
-  are polynomials on the space of placements, so they are linearly
-  independent wherever some minor, a nonzero polynomial, does not vanish.
-  The picture of a general placement is a regular picture of $G$. Indeed,
-  the picture $q$ of $G$ is that of a placement, whose vectors at the
-  bodies other than $x_2$ are those of $y^0$, and the polynomial of
-  \cref{lem:pencil-lifted-main-picture-open} can be chosen to be nonzero
-  at $q$.
+  $\dim(\rho + \Lambda) \ge n$, and its picture is a regular picture of $G$
+  (the remarks after \cref{def:pencil-d-ear-data}). For the second statement
+  we need one placement whose picture is regular. The picture $q$ of $G$ is
+  that of a placement, whose vectors at the bodies other than $x_2$ are those
+  of $y^0$.
 
   So there is a placement $y$ of the chain of $G$ such that $q(y)$ is a
   regular picture of $G$ and $\dim(\rho + \Lambda) \ge n$. Then
@@ -2275,23 +2298,24 @@ with the gain of one dimension.
 \end{proof}
 
 \begin{fmlnote}
-  In the formalization the assumption that $x_2$ can be put back is made
-  about explicit polynomials: a nonzero polynomial $f$ in the picture, and
-  for each admissible picture $q$ of $G''$ a polynomial in the heights that
-  is nonzero at some point of $L_{G''}(q)^{d-2}$. It is assumed at the
-  lifted pictures $(q, z)$ at which both are nonzero. So a proof that uses
-  the lemma can name them. With four or more interior bodies both are $1$,
-  and with three they come from \cref{lem:pencil-d-glued-ends} and
-  \cref{lem:pencil-d-planes-meet}. The new edge of $G''$ is the edge
-  $x_1 x_2$ of $G$ with its end $x_2$ replaced by $x_3$, as in
-  \cref{lem:splitoff-deficiency-reuse}.
+  In the formalization the word general is replaced by explicit polynomials in
+  the hypothesis that $x_2$ can be put back. There is a nonzero polynomial
+  $f$ in the picture and, for each admissible picture $q$ of $G''$, a
+  polynomial in the heights that is nonzero at some point of
+  $L_{G''}(q)^{d-2}$. The hypothesis is about the lifted pictures $(q, z)$ at
+  which both are nonzero. These polynomials are chosen when the lemma is
+  applied. With four or more interior bodies both are the constant $1$. With
+  three they are those of \cref{lem:pencil-d-glued-ends} and
+  \cref{lem:pencil-d-planes-meet}.
 \end{fmlnote}
 
-A vector $x$ as in \cref{eq:pencil-chain-put-back} exists at every
-placement at which $\rho + \Lambda''$ is all of $\bigwedge^2 K^{d+1}$ if it
-contains $\operatorname{star}(y_1) + \operatorname{star}(y_3)$. This is
-\cref{lem:pencil-d-insertion}(2) for $y = y_1$ and $y' = y_3$, with the
-space $R$ described before it.
+If a placement is such that $\rho + \Lambda''$ is all of
+$\bigwedge^2 K^{d+1}$ or does not contain
+$\operatorname{star}(y_1) + \operatorname{star}(y_3)$, then it has a vector
+$x$ as in \cref{eq:pencil-chain-put-back}. This is
+\cref{lem:pencil-d-insertion}(2) for $y = y_1$ and $y' = y_3$, where $R$ is
+the span of $\rho$ and of the joins of the chain of $G''$ other than
+$y_1 \vee y_3$.
 
 \begin{theorem}[A chain with four or more interior bodies]
   \label{thm:pencil-d-open-ear-four}
@@ -2334,22 +2358,41 @@ space $R$ described before it.
 
 \subsection{Chains with three interior bodies}
 % no label until item 12 (group 4)
-With three interior bodies, the points $y_1$ and $y_3$ of $x_1$ and $x_3$
-are confined to the planes $\Pi_a$ and $\Pi_b$ of the two ends. The
-argument of the last subsection still applies when
-$d + \dim(\Pi_a \cap \Pi_b) \le 6$ (\cref{lem:pencil-d-stars-three}). In
-dimensions three to six, either this holds at general heights
-(\cref{lem:pencil-d-planes-meet}), or the lifting planes of $G[V_1]$ show
-that $\rho + \Lambda''$ is too small to contain the lines through both
-points (\cref{lem:pencil-d-glued-ends}), and so the step holds
+With three interior bodies, the lifted points $y_1$ and $y_3$ of $x_1$ and
+$x_3$ lie in the three-dimensional subspaces $\Pi_a$ and $\Pi_b$ of the two
+ends. The argument of the last subsection still applies if
+$d + \dim(\Pi_a \cap \Pi_b) \le 6$ (\cref{lem:pencil-d-stars-three}). If this
+fails at general heights in a dimension $d \le 6$, then $\rho + \Lambda''$ is
+too small to contain the stars of both points (\cref{lem:pencil-d-planes-meet},
+\cref{lem:pencil-d-glued-ends}). So the step holds in dimensions three to six
 (\cref{thm:pencil-d-open-ear-three}).
+
+In the first case we need that the radical of a nonzero form cannot be large.
+
+\begin{lemma}[The radical of a form]
+  \label{lem:pencil-d-form-radical}
+  \lean{CombinatorialRigidity.Molecular.finrank_add_two_le_of_forall_ιMulti_eq_zero}
+  \leanok
+  Let $V$ be a finite-dimensional vector space over $K$, and let $A$ be a
+  subspace of $V$ that is contained in the radical of a nonzero form on
+  $\bigwedge^2 V$. Then $\dim A + 2 \le \dim V$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $\varphi$ be the form. The products $u \wedge w$ span
+  $\bigwedge^2 V$, so $\varphi(u \wedge w) \neq 0$ for some $u, w \in V$.
+  As $A$ lies in the radical, $u \notin A$. Moreover
+  $w \notin A + K u$, since
+  $\varphi(u \wedge (a + c u)) = -\varphi(a \wedge u) = 0$ for $a \in A$
+  and $c \in K$. So $A + K u + K w$ has dimension $\dim A + 2$.
+\end{proof}
 
 % Source: SHORT-CORE workbook (notes/attacks/short-core/workbook.md), S32.
 \begin{lemma}[General points of a chain with three interior bodies]
   \label{lem:pencil-d-stars-three}
   \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_starsThree}
   \leanok
-  \uses{def:join, lem:pencil-d-two-stars}
+  \uses{def:join, def:pencil-star}
   Let $K$ be infinite and $d \ge 3$. Let
   $\rho \subseteq \bigwedge^2 K^{d+1}$ be a subspace, and let
   $\Pi_a, \Pi_b \subseteq K^{d+1}$ be three-dimensional subspaces with
@@ -2364,38 +2407,31 @@ points (\cref{lem:pencil-d-glued-ends}), and so the step holds
   vanish, $y_1$ and $y_3$ are linearly independent, and
   $\rho + \Lambda''(y)$ is all of $\bigwedge^2 K^{d+1}$ if it contains
   $\operatorname{star}(y_1) + \operatorname{star}(y_3)$
-  (\cref{lem:pencil-d-two-stars}).
+  (\cref{def:pencil-star}).
 \end{lemma}
 \begin{proof}
   \leanok
   \uses{lem:pencil-d-kernel-curve, lem:pencil-d-form-radical,
-        lem:pencil-lifted-fibre-intersection}
-  Let $Y = \Pi_a \times \Pi_b$ be the space of the pairs $y$, and let
-  $e_1, \dots, e_{d+1}$ be the standard basis of $K^{d+1}$. Let $F(y)$ be
-  the family that consists of a basis of $\rho$, of the three joins that
-  span $\Lambda''(y)$, and of the joins $y_1 \vee e_l$ and $y_3 \vee e_l$
-  for $1 \le l \le d + 1$. Let $M(y)$ be the matrix whose rows are the
-  coordinates of the members of $F(y)$ in a fixed basis of
-  $\bigwedge^2 K^{d+1}$. Its entries are polynomials in $y$. A form on
-  $\bigwedge^2 K^{d+1}$, written as the vector of its values at the
-  basis, lies in $\ker M(y)$ exactly when it is zero at every member of
-  $F(y)$.
-
-  \emph{The polynomial.} Let $\mu$ be the polynomial of
-  \cref{lem:pencil-d-kernel-curve} for $M$ on $Y$. Take $c \neq 0$ in
-  $\Pi_a$ and $c' \in \Pi_b$ outside $K c$, which exists as
-  $\dim \Pi_b = 3$. At $(c, c') \in Y$ the join $y_1 \vee y_3$ is nonzero.
-  So one of its coordinates, a polynomial $\nu$ in $y$, is nonzero at some
-  point of $Y$, and then so is $\mu \nu$
+        lem:pencil-lifted-fibre-intersection, lem:pencil-d-two-stars}
+  \emph{The polynomial.} We begin as in the proof of
+  \cref{lem:pencil-d-stars-four}, with the space $Y = \Pi_a \times \Pi_b$ of
+  the pairs $y$. Let $F(y)$ be the family that consists of a basis of $\rho$,
+  of the three joins that span $\Lambda''(y)$, and of the joins
+  $y_1 \vee e_l$ and $y_3 \vee e_l$ for $1 \le l \le d + 1$, and let $\mu$ be
+  the polynomial of \cref{lem:pencil-d-kernel-curve} for $F$ on $Y$. Take
+  $c \neq 0$ in $\Pi_a$ and $c' \in \Pi_b$ outside $K c$, which exists as
+  $\dim \Pi_b = 3$. At $(c, c') \in Y$ the join $y_1 \vee y_3$ is nonzero. So
+  one of its coordinates, a polynomial $\nu$ in $y$, is nonzero at some point
+  of $Y$, and then so is $\mu \nu$
   (\cref{lem:pencil-lifted-fibre-intersection}). Let $y \in Y$ with
-  $\mu(y)\, \nu(y) \neq 0$. Then $y_1 \vee y_3 \neq 0$, so $y_1$ and $y_3$
-  are linearly independent. Suppose that $\rho + \Lambda''(y)$ contains
-  the two stars and is not everything. Let $\varphi_0$ be a nonzero form
-  that is zero on it. Then $\varphi_0 \in \ker M(y)$, and $y_1$ and $y_3$
-  lie in the radical of $\varphi_0$ (\cref{lem:pencil-d-two-stars}(2)).
+  $\mu(y)\, \nu(y) \neq 0$. Then $y_1$ and $y_3$ are linearly independent.
+  Suppose that $\rho + \Lambda''(y)$ contains the two stars and is not all of
+  $\bigwedge^2 K^{d+1}$, and let $\varphi_0$ be a nonzero form that is zero on
+  it. Then $y_1$ and $y_3$ lie in the radical of $\varphi_0$
+  (\cref{lem:pencil-d-two-stars}(2)).
 
   \emph{Moving $y_1$ in $\Pi_a$.} Let $u \in \Pi_a$. We replace $y_1$ by
-  $y_1 + tu$ for $t \in K$ and keep $y_3$, so that the pair stays in $Y$.
+  $y_1 + tu$ for $t \in K$ and keep $y_3$. The new pair lies in $Y$.
   Of the members of $F(y)$, the join $p_a \vee y_1$ changes by
   $t\,(p_a \vee u)$, the join $y_1 \vee y_3$ by $t\,(u \vee y_3)$, and the
   joins $y_1 \vee e_l$ by $t\,(u \vee e_l)$. The others do not change. By
@@ -2431,17 +2467,12 @@ points (\cref{lem:pencil-d-glued-ends}), and so the step holds
   hypothesis.
 \end{proof}
 
-The condition $d + \kappa \le 6$ cannot be dropped. If
-$d + \kappa \ge 7$, let $\rho$ be the span of the joins $u \vee v$ with
-$u \in \Pi_a + \Pi_b$ and $v \in K^{d+1}$. It contains
-$\operatorname{star}(y_1)$, $\operatorname{star}(y_3)$ and $\Lambda''(y)$
-for every pair $y$, as $p_a$, $y_1$, $y_3$ and $p_b$ lie in
-$\Pi_a + \Pi_b$. But it is not everything. Extend a basis of
-$\Pi_a + \Pi_b$ to one of $K^{d+1}$. The number of vectors added is
-$d + 1 - (6 - \kappa) \ge 2$. The joins of two members of the basis are a
-basis of $\bigwedge^2 K^{d+1}$, and $\rho$ is spanned by those with at
-least one member in $\Pi_a + \Pi_b$. So $\rho$ does not contain the join
-of two of the added vectors.
+The condition $d + \kappa \le 6$ cannot be dropped. If $d + \kappa \ge 7$,
+then $\Pi_a + \Pi_b$ has codimension at least two in $K^{d+1}$, and so the span
+$\rho$ of the joins $u \vee v$ with $u \in \Pi_a + \Pi_b$ and
+$v \in K^{d+1}$ is not all of $\bigwedge^2 K^{d+1}$. But it contains
+$\operatorname{star}(y_1)$, $\operatorname{star}(y_3)$ and $\Lambda''(y)$ for
+every pair $y$, as $p_a$, $y_1$, $y_3$ and $p_b$ lie in $\Pi_a + \Pi_b$.
 
 \emph{The planes of the two ends.} We now compute
 $\kappa = \dim(\Pi_a \cap \Pi_b)$ at the base data of a general lifted
@@ -2594,34 +2625,34 @@ neighbour, and we shall use it for the two ends in $G[V_1]$.
   and has $\dim F(q) = 3 + \operatorname{def}_2(G)$
   (\cref{thm:pencil-jj-equality}, \cref{lem:pencil-lifting-planes-dim}).
 
-  \emph{The ends identified.} Let $G'$ be $G$ with $a$ and $b$ identified
+  \emph{The ends identified.} Let $\bar G$ be $G$ with $a$ and $b$ identified
   to one body $a$, that is, the contraction of $G[\{a, b\}]$ to $a$
   (\cref{def:rigid-contraction}). As $a$ and $b$ have no common neighbour,
-  $G'$ is simple (\cref{lem:pencil-contract-standing}(1)). As they are not
-  adjacent, no edge is deleted. So the degree of $a$ in $G'$ is the sum of
-  those of $a$ and $b$ in $G$, and the other bodies keep their degrees.
-  Hence $G'$ also has minimum degree at least two. We show that
+  $\bar G$ is simple (\cref{lem:pencil-contract-standing}(1)). As they are not
+  adjacent, no edge is deleted. So the degree of $a$ in $\bar G$ is the sum of
+  those of $a$ and $b$ in $G$, and the degree of every other body is the same.
+  Hence $\bar G$ also has minimum degree at least two. We show that
   \[
-    \dim Z^0(q) \;\le\; 3 + \operatorname{def}_2(G')
+    \dim Z^0(q) \;\le\; 3 + \operatorname{def}_2(\bar G)
   \]
   for a general picture $q$ of $G$. The space $Z^0(q)$ consists of the
   solutions of a homogeneous linear system. Its unknowns are the
   functions $h_v$ for $v \neq b$, with $h_b = h_a$, and its equations are
   $(h_u - h_v)(q_u) = 0$ and $(h_u - h_v)(q_v) = 0$ for the edges $uv$ of
-  $G$. The coefficients are polynomials in $q$. Let $q'$ be a regular
-  picture of $G'$, and let $\hat q$ be the picture of $G$ with
-  $\hat q_a = \hat q_b = q'_a$ and with $\hat q_v = q'_v$ at every other
-  body $v$. At $\hat q$ the system is that of the lifting planes of $G'$
-  over $q'$. So
-  $\dim Z^0(\hat q) = 3 + \operatorname{def}_2(G')$
+  $G$. The coefficients are polynomials in $q$. Let $\bar q$ be a regular
+  picture of $\bar G$, and let $\hat q$ be the picture of $G$ with
+  $\hat q_a = \hat q_b = \bar q_a$ and with $\hat q_v = \bar q_v$ at every other
+  body $v$. At $\hat q$ the system is that of the lifting planes of $\bar G$
+  over $\bar q$. So
+  $\dim Z^0(\hat q) = 3 + \operatorname{def}_2(\bar G)$
   (\cref{thm:pencil-jj-equality}, \cref{lem:pencil-lifting-planes-dim}),
   and at a general picture the system has at least the rank that it has at
   $\hat q$.
 
   From now on $q$ is a general picture of $G$, and $\dim E \le 2$.
 
-  \emph{A connected part.} Let $P'$ be a partition of $V(G')$ of the
-  largest value $\operatorname{def}_2(G')$ (\cref{def:D-deficiency}), and
+  \emph{A connected part.} Let $\bar P$ be a partition of $V(\bar G)$ of the
+  largest value $\operatorname{def}_2(\bar G)$ (\cref{def:D-deficiency}), and
   let $P$ be the partition of $V(G)$ in which $b$ is added to the part of
   $a$. The two have equally many parts, and the same edges join different
   parts. So $P$ has the same value (\cref{lem:deficiency-additive-core}(1)). Let
@@ -2632,7 +2663,7 @@ neighbour, and we shall use it for the two ends in $G[V_1]$.
   in $F(q)$ satisfy two linear conditions for each of the $d_G(P)$ edges
   between two parts. So
   \[
-    \dim Z_P \;\ge\; 3|P| - 2\, d_G(P) \;=\; 3 + \operatorname{def}_2(G').
+    \dim Z_P \;\ge\; 3|P| - 2\, d_G(P) \;=\; 3 + \operatorname{def}_2(\bar G).
   \]
   The bodies $a$ and $b$ lie in one part $X$. So $Z_P \subseteq Z^0(q)$,
   and then $Z_P = Z^0(q)$, by the bound on $\dim Z^0(q)$. In particular
@@ -2643,7 +2674,7 @@ neighbour, and we shall use it for the two ends in $G[V_1]$.
   rest, which contains $b$. The new partition has one part more than $P$,
   and the same edges join different parts. So its value is larger by three
   (\cref{lem:partitionDef-merge}), and
-  $\operatorname{def}_2(G) \ge \operatorname{def}_2(G') + 3$. Then
+  $\operatorname{def}_2(G) \ge \operatorname{def}_2(\bar G) + 3$. Then
   $\dim E = \dim F(q) - \dim Z^0(q) \ge 3$, against $\dim E \le 2$.
 
   \emph{The relative screws.} Let $z$ be any $d - 2$ heights, and let
@@ -2741,96 +2772,71 @@ neighbour, and we shall use it for the two ends in $G[V_1]$.
   $\rho + \Lambda''$ does not contain it.
 \end{proof}
 
-The case analysis uses this step at $d = 3$ and at $d = 4$ only
+In the case analysis we use this step at $d = 3$ and at $d = 4$ only
 (\cref{thm:pencil-d-coverage}). From $d = 7$ on, the second case of the
 proof still applies. But if $\dim E = 3$, then $\kappa = 0$, and the bound
 $d + \kappa \le 6$ fails. We do not know whether $x_2$ can then be put back
-at a general placement, as \cref{lem:pencil-d-chain-suppressed} requires.
+at a general placement, which is a hypothesis of
+\cref{lem:pencil-d-chain-suppressed}.
 
 \subsection{Chains with one or two interior bodies, in dimension three}
 \label{sec:main-component-orbit}
-The two steps of this subsection are at a chain with one interior body
+This subsection has the steps at a chain with one interior body
 (\cref{thm:pencil-lifted-open-ear-one}) and at a chain with two
-(\cref{thm:pencil-lifted-open-ear-two-orbit}). They are at $d = 3$, and
-the case analysis uses them in dimension three only. Here $D = 6$, and a
-lifted picture $(q, z)$ has one height $z$ and the lifted points
-$b_v = (q_v, z_v, 1)$ in $K^4$. In both steps the ends $a$ and $b$ of the
-chain are not adjacent, and we assume
+(\cref{thm:pencil-lifted-open-ear-two-orbit}). They are in dimension three,
+where $D = 6$, and a lifted picture $(q, z)$ has one height $z$ and the lifted
+points $b_v = (q_v, z_v, 1)$ in $K^4$. In the case analysis we need them in
+this dimension only (\cref{sec:pencil-d-coverage}).
+
+\emph{The condition on the ends.} Write $G_1 = G[V_1]$. In both steps the
+ends $a$ and $b$ of the chain are not adjacent, and we assume
 \begin{equation}
   \label{eq:pencil-chain-ends}
-  \operatorname{def}_2(G[V_1]; a, b) + 2 \;\le\;
-  \operatorname{def}_2(G[V_1]).
+  \operatorname{def}_2(G_1; a, b) + 2 \;\le\; \operatorname{def}_2(G_1).
 \end{equation}
-Here $\operatorname{def}_2(G[V_1])$ is the maximum of
-$3(|P| - 1) - 2\, d(P)$ over the partitions $P$ of $V_1$, where $d(P)$ is
-the number of the edges of $G[V_1]$ that join two parts of $P$, and
-$\operatorname{def}_2(G[V_1]; a, b)$ is the maximum over those partitions
-that have $a$ and $b$ in one part (\cref{def:deficiency-merged}).
+Here $\operatorname{def}_2(G_1)$ is the largest planar value
+$3(|P| - 1) - 2\, d_{G_1}(P)$ of a partition $P$ of $V_1$, where $d_{G_1}(P)$
+is the number of the edges of $G_1$ that join two parts of $P$. The number
+$\operatorname{def}_2(G_1; a, b)$ is the maximum over those partitions that
+have $a$ and $b$ in one part (\cref{def:deficiency-merged}). Let $G_1 + ab$ be
+$G_1$ with an edge $ab$ added. The new edge lowers the value of $P$ by two if
+$a$ and $b$ are in different parts, and does not change it otherwise. So
+\cref{eq:pencil-chain-ends} says that
+$\operatorname{def}_2(G_1 + ab) = \operatorname{def}_2(G_1) - 2$. In the two
+steps the dimension of the lifting space at a general picture then also falls
+by two when the edge $ab$ is added (\cref{thm:pencil-jj-equality}).
 
-\emph{One interior body.} The body $x_1$ is a neighbour of both ends. Let
-$z$ be a height in the lifting space of $G[V_1]$, let $h_a$ and $h_b$ be
-the affine functions on $K^2$ with which it agrees on the closed
-neighbourhoods of $a$ and of $b$, and let $\Pi_a$ and $\Pi_b$ be the
-\emph{planes} of the two ends, the three-dimensional subspaces of $K^4$
+\emph{The planes of the two ends.} Let $z$ be a height in the lifting space of
+$G_1$, and let $h_a$ and $h_b$ be the affine functions on $K^2$ with which it
+agrees on the closed neighbourhoods of $a$ and of $b$. Let $\Pi_a$ and $\Pi_b$
+be the \emph{planes} of the two ends, the three-dimensional subspaces of $K^4$
 that the lifted points at these two neighbourhoods span
-(\cref{lem:pencil-d-condition-linear}). To extend $z$ to $G$ we have to
-place the lifted point of $x_1$ in $\Pi_a \cap \Pi_b$, so the picture
-point $p$ of $x_1$ must satisfy $h_a(p) = h_b(p)$. By the scheme of
-\cref{sec:pencil-d-induction} we would first fix a general picture, and
-then look for the height. But once $p$ is fixed, $h_a(p) = h_b(p)$ is a
-linear equation for $z$, and $G[V_1]$ could fall below its deficiency rank
-at all solutions of it. So we choose the point $p$ and the height $z$
-together, as a point of the incidence $h_a(p) = h_b(p)$, and show that
-both can still avoid the zero set of a given polynomial
-(\cref{lem:pencil-one-ear-incidence}). The count is then short, as the two
-joins of the chain are linearly independent and this step also assumes
-$\operatorname{def}_3(G[V_1]) \le \operatorname{def}_3(G)$.
-
-\emph{Two interior bodies.} As at the longer chains we count against
-$G''$, the graph $G$ with $x_2$ suppressed. Its chain $a - x_1 - b$ has one
-interior body, and we find a lifted picture of $G''$ as for one interior
-body. By \cref{eq:pencil-chain-ends} we can choose it such that the lifted
-point of each end lies off the plane of the other. The two planes are then
-distinct and meet in a line, the two-dimensional subspace
-$\Pi_a \cap \Pi_b$, which contains the lifted point of $x_1$. The lifted
-points of $a$, $x_1$ and $b$ and a second point of this line are linearly
-independent, and the joins of these four points span $\bigwedge^2 K^4$. This
-is enough to gain a dimension when we place $x_1$ in $\Pi_a$ and $x_2$ in
-$\Pi_b$ (\cref{lem:pencil-insertion-two}).
-
-\emph{The planes of the two ends.} Write $G' = G[V_1]$, and let $G' + ab$ be
-$G'$ with an edge $ab$ added. The new edge lowers $3(|P| - 1) - 2\, d(P)$ by
-two if $a$ and $b$ are in different parts of $P$, and does not change it
-otherwise. So \cref{eq:pencil-chain-ends} says that the edge $ab$ lowers the
-planar deficiency of $G'$ by two. In the two steps it then also lowers the
-dimension of the lifting space at a general picture by two
-(\cref{thm:pencil-jj-equality}). Let $z$ be a height in the lifting space of
-$G'$, with $h_a$ and $h_b$ as above. Then $z_a = h_a(q_a)$ and
-$z_b = h_b(q_b)$. So the lifted point of $b$ lies in $\Pi_a$ if and only if
-$h_a$ and $h_b$ agree at $q_b$, and that of $a$ lies in $\Pi_b$ if and only
-if they agree at $q_a$. By the next lemma these are two independent linear
-conditions on $z$.
+(\cref{lem:pencil-d-condition-linear}). As $z_a = h_a(q_a)$ and
+$z_b = h_b(q_b)$, the lifted point of $b$ lies in $\Pi_a$ if and only if $h_a$
+and $h_b$ agree at $q_b$, and that of $a$ lies in $\Pi_b$ if and only if they
+agree at $q_a$. By the next lemma these are two independent linear conditions
+on $z$.
 
 \begin{lemma}[The lifted point of each end and the plane of the other]
   \label{lem:pencil-flag-genericity}
   % The pin is for the solutions of the lifting system in place of the heights (the note after
   % lem:pencil-one-ear-base), with delta_z as planeDiff, not pinned. It is for any graph on the
-  % bodies of G' whose closed neighbourhoods are contained in those of G' + ab, in place of
-  % G' + ab, which is the only case used.
+  % bodies of G_1 whose closed neighbourhoods are contained in those of G_1 + ab, in place of
+  % G_1 + ab, which is the only case used.
   \lean{Graph.two_le_finrank_map_planeDiff}
   \leanok
   \uses{def:pencil-lifting-space, def:pencil-admissible-picture}
-  Let $a$ and $b$ be bodies of a multigraph $G'$, and let $G' + ab$ be
-  obtained from $G'$ by adding an edge $ab$. Let $q$ be an admissible
-  picture of $G'$ (\cref{def:pencil-admissible-picture}) with
+  Let $a$ and $b$ be bodies of a multigraph $G_1$, and let $G_1 + ab$ be
+  obtained from $G_1$ by adding an edge $ab$. Let $q$ be an admissible
+  picture of $G_1$ (\cref{def:pencil-admissible-picture}) with
   \[
-    \dim L_{G' + ab}(q) + 2 \;\le\; \dim L_{G'}(q)
+    \dim L_{G_1 + ab}(q) + 2 \;\le\; \dim L_{G_1}(q)
   \]
-  (\cref{def:pencil-lifting-space}). For $z \in L_{G'}(q)$ let
+  (\cref{def:pencil-lifting-space}). For $z \in L_{G_1}(q)$ let
   $\delta_z = h_a - h_b$, where $h_a$ and $h_b$ are the affine functions on
   $K^2$ with which $z$ agrees on the closed neighbourhoods of $a$ and of
-  $b$ in $G'$. Then the linear forms $z \mapsto \delta_z(q_a)$ and
-  $z \mapsto \delta_z(q_b)$ on $L_{G'}(q)$ are linearly independent.
+  $b$ in $G_1$. Then the linear forms $z \mapsto \delta_z(q_a)$ and
+  $z \mapsto \delta_z(q_b)$ on $L_{G_1}(q)$ are linearly independent.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -2840,19 +2846,28 @@ conditions on $z$.
   $z$. The same holds for $h_b$. Suppose that $\delta_z(q_a) = 0$ and
   $\delta_z(q_b) = 0$. Then $h_a(q_b) = h_b(q_b) = z_b$ and
   $h_b(q_a) = h_a(q_a) = z_a$. So $z$ agrees with $h_a$ also at $b$, and
-  with $h_b$ also at $a$. The closed neighbourhood of $a$ in $G' + ab$ is
-  that in $G'$ with $b$ added, that of $b$ is the one in $G'$ with $a$
+  with $h_b$ also at $a$. The closed neighbourhood of $a$ in $G_1 + ab$ is
+  that in $G_1$ with $b$ added, that of $b$ is the one in $G_1$ with $a$
   added, and those of the other bodies are the same in both graphs. Hence
-  $z \in L_{G' + ab}(q)$.
+  $z \in L_{G_1 + ab}(q)$.
 
   So the common zeros of the two linear forms are contained in
-  $L_{G' + ab}(q)$, and have codimension at least two in $L_{G'}(q)$. The
+  $L_{G_1 + ab}(q)$, and have codimension at least two in $L_{G_1}(q)$. The
   common zeros of two linearly dependent forms have codimension at most
   one.
 \end{proof}
 
-In the next lemma $L$ stands for $L_{G'}(q)$, and $\delta_z$ is the function
-of the last lemma. Its values at $q_a$ and at $q_b$ are linearly
+\emph{One interior body.} The body $x_1$ is a neighbour of both ends. To
+extend $z$ to $G$ we have to place the lifted point of $x_1$ in
+$\Pi_a \cap \Pi_b$, so the picture point $p$ of $x_1$ must satisfy
+$h_a(p) = h_b(p)$. In the other steps we first fix a general picture, and then
+look for the heights. But once $p$ is fixed, $h_a(p) = h_b(p)$ is a linear
+equation for $z$, and we do not know that $G_1$ has its deficiency rank at
+some solution of it. So we choose $p$ and $z$ together. The pairs $(z, p)$
+with $h_a(p) = h_b(p)$ form the \emph{incidence}, and the next lemma gives a
+point of it at which two given polynomials, one in $z$ and one in $p$, are
+nonzero. In the lemma $L$ stands for $L_{G_1}(q)$, and $\delta_z$ for
+$h_a - h_b$. The values of $\delta_z$ at $q_a$ and at $q_b$ are linearly
 independent forms in $z$, so the functions $\delta_z$ form a space of
 dimension at least two.
 
@@ -2897,9 +2912,9 @@ dimension at least two.
 \end{proof}
 
 We apply the lemma to the restriction of a height to $V_1$ and the picture
-point of $x_1$. The result serves both steps, with $H = G$ for one interior
-body and $H = G''$ for two. The polynomial $f$ in it stands for the
-conditions on the picture that a step needs.
+point of $x_1$. We use the result for both steps, with $H = G$ for one
+interior body and $H = G''$ for two. The polynomial $f$ in it is for further
+conditions on the picture.
 
 \begin{lemma}[Lifted pictures at a chain with one interior body]
   \label{lem:pencil-one-ear-base}
@@ -2938,57 +2953,57 @@ conditions on the picture that a step needs.
         lem:pencil-lifted-fibre-intersection, lem:pencil-ear-fibre,
         lem:pencil-three-points, lem:pencil-d-lifting-restrict,
         lem:pencil-d-condition-linear}
-  Write $G' = H[V_1]$, and let $G' + ab$ be $G'$ with an edge $ab$ added. It
-  is simple, as $a$ and $b$ are not adjacent, and
-  $\operatorname{def}_2(G' + ab) \le \operatorname{def}_2(G') - 2$
+  Write $G_1 = H[V_1]$, and let $G_1 + ab$ be $G_1$ with an edge $ab$ added.
+  It is simple, as $a$ and $b$ are not adjacent, and
+  $\operatorname{def}_2(G_1 + ab) \le \operatorname{def}_2(G_1) - 2$
   (\cref{lem:splitoff-deficiency-merged}, at $D = 3$).
 
   \emph{The picture on $V_1$.} Let $q'$ be a general picture of $H$. Then
-  $f(q') \neq 0$, and $q'$ is a picture as in part~(1) of a step for $G'$. So
-  $q'$ is an admissible picture of $G'$, and there is a polynomial $r'$ in
-  the heights of $G'$, nonzero at some point of $L_{G'}(q')$, such that $G'$
-  has its deficiency rank at $(q', z')$ for every $z' \in L_{G'}(q')$ with
-  $r'(z') \neq 0$. In particular, every body of $G'$ has at least two
-  neighbours in $G'$. So \cref{thm:pencil-jj-equality} applies to $G' + ab$,
-  and as $q'$ is general,
+  $f(q') \neq 0$, and $G_1$ lifts to full rank over $q'$. So $q'$ is an
+  admissible picture of $G_1$, and there is a polynomial $r'$ in the heights
+  of $G_1$, nonzero at some point of $L_{G_1}(q')$, such that $G_1$ has its
+  deficiency rank at $(q', z')$ for every $z' \in L_{G_1}(q')$ with
+  $r'(z') \neq 0$. In particular, every body of $G_1$ has at least two
+  neighbours in $G_1$. So \cref{thm:pencil-jj-equality} applies to
+  $G_1 + ab$, and as $q'$ is general,
   \[
-    \dim L_{G' + ab}(q') \;=\; 3 + \operatorname{def}_2(G' + ab)
-    \;\le\; 1 + \operatorname{def}_2(G') \;\le\; \dim L_{G'}(q') - 2
+    \dim L_{G_1 + ab}(q') \;=\; 3 + \operatorname{def}_2(G_1 + ab)
+    \;\le\; 1 + \operatorname{def}_2(G_1) \;\le\; \dim L_{G_1}(q') - 2
   \]
   (\cref{lem:pencil-lifting-space-deficiency}). By
   \cref{lem:pencil-flag-genericity} the linear forms
   $z' \mapsto \delta_{z'}(q'_a)$ and $z' \mapsto \delta_{z'}(q'_b)$ on
-  $L_{G'}(q')$ are linearly independent.
+  $L_{G_1}(q')$ are linearly independent.
 
   \emph{The point of $x_1$.} So the image of $z' \mapsto \delta_{z'}$ has
   dimension at least two, and the product
   $r'(z')\, \delta_{z'}(q'_a)\, \delta_{z'}(q'_b)$, a polynomial in the
-  heights $z'$ of $G'$, is nonzero at some point of $L_{G'}(q')$
+  heights $z'$ of $G_1$, is nonzero at some point of $L_{G_1}(q')$
   (\cref{lem:pencil-lifted-fibre-intersection}). For $p \in K^2$ let
   $g(p)$ be the value of $f$ at the picture $q'$ with the point of $x_1$
   moved to $p$. This polynomial is nonzero at $p = q'_{x_1}$. We apply
-  \cref{lem:pencil-one-ear-incidence} to $L_{G'}(q')$, the product and $g$.
-  This gives a height $z' \in L_{G'}(q')$ at which the product is nonzero,
+  \cref{lem:pencil-one-ear-incidence} to $L_{G_1}(q')$, the product and $g$.
+  This gives a height $z' \in L_{G_1}(q')$ at which the product is nonzero,
   and a point $p$ with $\delta_{z'}(p) = 0$ and $g(p) \neq 0$. Let $q$ be
   the picture $q'$ with the point of $x_1$ moved to $p$. Then
   $f(q) \neq 0$, so $q$ is an admissible picture of $H$. It agrees with $q'$
-  on $V_1$, so $L_{G'}(q) = L_{G'}(q')$.
+  on $V_1$, so $L_{G_1}(q) = L_{G_1}(q')$.
 
   \emph{The heights of $H$.} Let $r(z)$ be the value of the product at the
-  restriction of a height $z$ of $H$ to $V_1$. This is a polynomial in $z$
-  (\cref{lem:pencil-d-lifting-restrict}(3)). We show that it is nonzero at
-  some point of $L_H(q)$. Let $z$ be the height with restriction $z'$ to
+  restriction of a height $z$ of $H$ to $V_1$. This is a polynomial in the
+  coordinates of $z$. We show that it is nonzero at some point of $L_H(q)$.
+  Let $z$ be the height with restriction $z'$ to
   $V_1$ and with the value $h_a(p) = h_b(p)$ at $x_1$, where $h_a$ and $h_b$
   are the affine functions of $z'$ at $a$ and $b$. The closed neighbourhoods
-  of $a$ and of $b$ in $H$ are those in $G'$ with $x_1$ added, and $z$ agrees
+  of $a$ and of $b$ in $H$ are those in $G_1$ with $x_1$ added, and $z$ agrees
   with $h_a$ on the first and with $h_b$ on the second. The other bodies of
-  $V_1$ have the same closed neighbourhoods in $H$ as in $G'$. So
+  $V_1$ have the same closed neighbourhoods in $H$ as in $G_1$. So
   $z \in L_H(q)$ (\cref{lem:pencil-ear-fibre}(1)), and $r(z) \neq 0$.
 
   Now let $z$ be any height in $L_H(q)$ with $r(z) \neq 0$, and let $z'$ be
-  its restriction to $V_1$, which lies in $L_{G'}(q)$
+  its restriction to $V_1$, which lies in $L_{G_1}(q)$
   (\cref{lem:pencil-d-lifting-restrict}(1)). As $r'(z') \neq 0$, the graph
-  $G'$ has its deficiency rank at $(q, z)$
+  $G_1$ has its deficiency rank at $(q, z)$
   (\cref{lem:pencil-d-lifting-restrict}(2)), which is (1). Let $h_a$ and
   $h_b$ be the affine functions with which $z$ agrees on the closed
   neighbourhoods of $a$ and of $b$ in $H$. A vector of $K^4$ with last
@@ -3012,44 +3027,10 @@ conditions on the picture that a step needs.
   written in terms of $z$.
 \end{fmlnote}
 
-It remains to count, with the joins of points of $K^4$. The next lemma has
-the coordinates of such a join, which are polynomials in those of the two
-points. We also use them for the explicit polygons of the next subsection.
-
-\begin{lemma}[The coordinates of a join in dimension three]
-  \label{lem:pencil-join-flat}
-  % Pins, in order: the join of two vectors of K^4; its image under the isomorphism; the last
-  % sentence. In the Lean a vector of K^4 has its height at index 2.
-  \lean{CombinatorialRigidity.Molecular.pointJoin,
-    CombinatorialRigidity.Molecular.flatScrewEquiv_pointJoin,
-    CombinatorialRigidity.Molecular.linearIndependent_pointJoin_of_flat}
-  \leanok
-  \uses{def:join, def:extensor, def:screw-space}
-  For a vector $p$ of $K^4$ with coordinates $p_1, \dots, p_4$ let
-  $\bar p = (p_1, p_2, p_4) \in K^3$. There is a linear isomorphism of
-  $\bigwedge^2 K^4$ onto $K^3 \times K^3$ that sends the join $p \vee p'$
-  (\cref{def:join}) to
-  \[
-    \bigl(p_3\, \bar p' - p'_3\, \bar p,\ \bar p \times \bar p'\bigr)
-  \]
-  for all $p, p' \in K^4$. So a family of joins is linearly independent if
-  the family of these vectors is.
-\end{lemma}
-\begin{proof}
-  \leanok
-  Let $e_1, \dots, e_4$ be the standard basis of $K^4$. The products
-  $e_i \vee e_j$ with $i < j$ form a basis of $\bigwedge^2 K^4$, and the
-  coordinates of $p \vee p'$ in it are the $2 \times 2$ minors of the matrix
-  with rows $p$ and $p'$. Up to sign, the three minors with the third column
-  are the coordinates of $p_3\, \bar p' - p'_3\, \bar p$, and the three
-  others are those of $\bar p \times \bar p'$.
-\end{proof}
-
-At lifted points the second vector depends only on the picture, and the
-first is zero when all heights are zero. The next lemma is the case $d = 3$
-of KT Lemma~2.1~\cite[pp.~651--652]{katohTanigawa2011}
-(\cref{lem:extensor-independence}), for any four linearly independent
-vectors of $K^4$.
+\emph{The count.} The next lemma is the case $d = 3$ of KT
+Lemma~2.1~\cite[pp.~651--652]{katohTanigawa2011}
+(\cref{lem:extensor-independence}), for any four linearly independent vectors
+of $K^4$.
 
 \begin{lemma}[The joins of four independent points]
   \label{lem:pencil-tetrahedron}
@@ -3057,7 +3038,7 @@ vectors of $K^4$.
   \lean{CombinatorialRigidity.Molecular.linearIndependent_pointJoin_tetra,
     CombinatorialRigidity.Molecular.span_pointJoin_tetra_eq_top}
   \leanok
-  \uses{def:join, def:extensor, def:screw-space, lem:pencil-join-flat}
+  \uses{def:join, def:extensor, def:screw-space}
   Let $v_1, v_2, v_3, v_4 \in K^4$ be linearly independent. Then the six
   joins $v_i \vee v_j$ with $i < j$ (\cref{def:join}) are linearly
   independent, and so they span $\bigwedge^2 K^4$.
@@ -3100,9 +3081,9 @@ vectors of $K^4$.
 
   The closed neighbourhood of $x_1$ is $\{a, x_1, b\}$. As $q$ is admissible,
   the picture points of these three bodies do not lie on one line, and so
-  their lifted points $b_a$, $b_{x_1}$ and $b_b$ are linearly independent. We
+  their lifted points $p_a$, $y$ and $p_b$ are linearly independent. We
   extend them to a basis of $K^4$. By \cref{lem:pencil-tetrahedron} the two
-  joins of the chain, $b_a \vee b_{x_1}$ and $b_{x_1} \vee b_b$, are linearly
+  joins of the chain, $p_a \vee y$ and $y \vee p_b$, are linearly
   independent. Hence
   \[
     \dim(\rho + \Lambda) \;\ge\; 2 \;\ge\;
@@ -3112,20 +3093,28 @@ vectors of $K^4$.
   lifts to full rank in dimension three.
 \end{proof}
 
-\emph{Putting $x_2$ back.} With two interior bodies we begin with a lifted
-picture of $G''$, at which $x_1$ has a lifted point $y$ in
-$\Pi_a \cap \Pi_b$. In the next lemma $p_a$ and $p_b$ are the lifted points
-of $a$ and $b$, and $y_1 \in \Pi_a$ and $y_2 \in \Pi_b$ are the points at
-which we place $x_1$ and $x_2$ in $G$.
+\emph{Two interior bodies.} As at the longer chains we use the graph $G''$ in
+which $x_2$ is suppressed. Its chain $a - x_1 - b$ has one interior body, and
+so we find a lifted picture of $G''$ by \cref{lem:pencil-one-ear-base}. There
+the lifted points $p_a$ and $p_b$ of the ends lie off the plane of the other
+end. So the two planes are distinct, and $\Pi_a \cap \Pi_b$ has dimension two.
+It contains the lifted point $y$ of $x_1$, which is a neighbour of both ends.
+The vectors $p_a$, $y$, $p_b$ and a second vector $u$ of $\Pi_a \cap \Pi_b$
+are linearly independent, and their six joins span $\bigwedge^2 K^4$. So
+$\rho + \Lambda''$ is all of $\bigwedge^2 K^4$, or one of these joins is not
+in it. In the second case we gain a dimension by placing $x_1$ at a point
+$y_1$ of $\Pi_a$ and $x_2$ at a point $y_2$ of $\Pi_b$ that depend on this
+join.
 
 \begin{lemma}[Two bodies in the planes of the ends]
   \label{lem:pencil-insertion-two}
   % In the pin the subspaces are the graphs of linear functions of the first, the second and the
-  % last coordinate. Its proof moves x_1 or x_2 along a curve of its own in all four cases, and
-  % does not use the pin of lem:pencil-d-insertion(1), which is for joins in every dimension.
+  % last coordinate, which is the condition on the coordinates. The proof below does not use it.
+  % The pin's proof moves x_1 or x_2 along a curve of its own in all four cases, and does not use
+  % the pin of lem:pencil-d-insertion(1), which is for joins in every dimension.
   \lean{CombinatorialRigidity.Molecular.exists_insertion_two}
   \leanok
-  \uses{def:join, def:extensor, def:screw-space, lem:pencil-join-flat}
+  \uses{def:join, def:extensor, def:screw-space}
   Let $K$ be infinite. Let $\Pi_a$ and $\Pi_b$ be three-dimensional subspaces
   of $K^4$, on each of which the first, the second and the last coordinate
   are linearly independent. Let $p_a \in \Pi_a$, $p_b \in \Pi_b$ and
@@ -3142,7 +3131,8 @@ which we place $x_1$ and $x_2$ in $G$.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-tetrahedron, lem:pencil-d-insertion}
+  % lem:pencil-join-flat: the pin's proof computes in these coordinates.
+  \uses{lem:pencil-tetrahedron, lem:pencil-d-insertion, lem:pencil-join-flat}
   Let $U = \rho + \operatorname{span}(p_a \vee y,\ y \vee p_b)$. If
   $U = \bigwedge^2 K^4$, take $y_1 = y_2 = y$. Then $y_1 \vee y_2 = 0$, and
   the span on the left is $U$, of dimension six.
@@ -3267,16 +3257,11 @@ which we place $x_1$ and $x_2$ in $G$.
   (\cref{def:pencil-d-ear-data}, \cref{lem:pencil-d-condition-linear}). Its
   picture need not be admissible, as $y_1$ and $y_2$ can be equal. We
   therefore pass to a general placement. There, too,
-  $\dim(\rho + \Lambda) \ge n$. Indeed, of the vectors of a basis of $\rho$
-  and the three joins of the chain, some $n$ are linearly independent at
-  $(y_1, y_2)$. Their coordinates are polynomials on the space of
-  placements, so they are linearly independent wherever some minor, a
-  nonzero polynomial, does not vanish. The picture of a general placement is
-  a regular picture of $G$. Indeed, the picture points of $x_1$ and $x_2$ at
-  a placement can be any two points of $K^2$. So $q$, with the point of
-  $x_2$, is the picture of a placement, and the polynomial of
-  \cref{lem:pencil-lifted-main-picture-open} can be chosen to be nonzero at
-  this regular picture.
+  $\dim(\rho + \Lambda) \ge n$, and its picture is a regular picture of $G$
+  (the remarks after \cref{def:pencil-d-ear-data}). For the second statement
+  we need one placement whose picture is regular. The picture points of $x_1$
+  and $x_2$ at a placement can be any two points of $K^2$. So $q$, with the
+  point of $x_2$, is the picture of a placement.
 
   So there is a placement whose picture $q^*$ is a regular picture of $G$ and
   at which $\dim(\rho + \Lambda) \ge n$. Its height lies in $L_G(q^*)$
@@ -3289,19 +3274,24 @@ which we place $x_1$ and $x_2$ in $G$.
 
 \subsection{Dimension three}
 % no label until item 12 (group 8)
+In this subsection we compare the steps at $d = 3$ with those of
+\cref{sec:pencil-theorem-induction}, and give explicit polygons for this
+dimension (\cref{lem:pencil-chain-span-certificates}). No proof of
+\cref{sec:pencil-cases} uses it.
+
 At $d = 3$ there is one height, and $D = 6$. The join of two lifted
 points is the Pl\"ucker vector of the line through them
 (\cref{lem:pencil-config-point-join-rank}). The subspaces $\Pi_a$ and
 $\Pi_b$ of a chain are the planes through the lifted points of the closed
 neighbourhoods of its ends, which are the panels $\pi_a$ and $\pi_b$ of
 \cref{sec:pencil-theorem-induction}. So the steps of this chapter are at
-$d = 3$ those of that subsection, where the proposition holds at $G$ when
-$G$ lifts to full rank in dimension three. The following list compares
-them, in the order of the chapter.
+$d = 3$ those of that subsection. The proposition that is proved there by
+induction holds at $G$ if $G$ lifts to full rank in dimension three. The
+following list compares the steps, in the order of the chapter.
 \begin{itemize}
   \item \emph{A cut vertex, and a path of bridges.}
     \Cref{thm:pencil-d-cut} is \cref{rthm:pencil-theorem-cut-vertex}, and
-    \cref{thm:pencil-d-bridge} is the step at a chain of bridges. Each
+    \cref{thm:pencil-d-bridge} is the step at a path of bridges. Each
     height is restricted and extended by itself, so the proofs are the
     same for one height as for $d - 2$.
   \item \emph{The contraction.} \Cref{thm:pencil-d-contract-additive} is
@@ -3314,13 +3304,13 @@ them, in the order of the chapter.
     bodies are placed on a closed polygon with at most six vertices. In
     dimension three such polygons can be written down
     (\cref{lem:pencil-chain-span-certificates}).
-  \item \emph{Four interior bodies.} \Cref{thm:pencil-d-open-ear-four} is
-    needed only for $k = 4$. The span $\rho + \Lambda''$ of its proof
-    contains the join $y_4 \vee p_b$. If it also contains
-    $\operatorname{star}(y_1)$ and $\operatorname{star}(y_3)$, then it
-    contains the six joins of $y_1$, $y_3$, $y_4$ and $p_b$. At a general
-    placement these four vectors are linearly independent, as $y_3$ can be
-    any point, and then the six joins span $\bigwedge^2 K^4$
+  \item \emph{Four interior bodies.} We need \cref{thm:pencil-d-open-ear-four}
+    only for $k = 4$. The span $\rho + \Lambda''$ of its proof contains the
+    join $y_4 \vee p_b$. If it also contains $\operatorname{star}(y_1)$ and
+    $\operatorname{star}(y_3)$, then it contains the six joins of $y_1$,
+    $y_3$, $y_4$ and $p_b$. At a general placement $y_1$, $y_4$ and $p_b$ are
+    linearly independent, and so are the four vectors, as $y_3$ can be any
+    point. Then the six joins span $\bigwedge^2 K^4$
     (\cref{lem:pencil-tetrahedron}). This argument takes the place of
     \cref{lem:pencil-d-stars-four}.
   \item \emph{Three interior bodies.} As
@@ -3334,18 +3324,49 @@ them, in the order of the chapter.
     the $\omega \in \bigwedge^2 K^4$ with
     $\omega \wedge y_1 \wedge y_3 = 0$. A span $\rho + \Lambda''$ that
     contains it is therefore all of $\bigwedge^2 K^4$, unless every
-    $\theta \in \rho$ lies in it. \Cref{sec:pencil-theorem-induction}
-    argues from this hyperplane.
+    $\theta \in \rho$ lies in it. In \cref{sec:pencil-theorem-induction} we
+    argue from this hyperplane.
   \item \emph{One or two interior bodies.}
     \Cref{thm:pencil-lifted-open-ear-one} and
     \cref{thm:pencil-lifted-open-ear-two-orbit} are stated in dimension
-    three only, and \cref{sec:pencil-theorem-induction} sketches their
-    proofs.
+    three only, and their proofs are sketched in
+    \cref{sec:pencil-theorem-induction}.
 \end{itemize}
 
-The explicit polygons are those of the next lemma. Their joins are linearly
-independent over every field, while the construction of
-\cref{lem:pencil-d-polygons} is for a field with at least four elements.
+\emph{Explicit polygons.} We first compute the coordinates of a join of two
+vectors of $K^4$.
+
+\begin{lemma}[The coordinates of a join in dimension three]
+  \label{lem:pencil-join-flat}
+  % Pins, in order: the lemma; its last sentence. In the Lean a vector of K^4 has its height at
+  % index 2.
+  \lean{CombinatorialRigidity.Molecular.flatScrewEquiv_pointJoin,
+    CombinatorialRigidity.Molecular.linearIndependent_pointJoin_of_flat}
+  \leanok
+  \uses{def:join, def:extensor, def:screw-space}
+  For a vector $p$ of $K^4$ with coordinates $p_1, \dots, p_4$ let
+  $\bar p = (p_1, p_2, p_4) \in K^3$. There is a linear isomorphism of
+  $\bigwedge^2 K^4$ onto $K^3 \times K^3$ that sends the join $p \vee p'$
+  (\cref{def:join}) to
+  \[
+    \bigl(p_3\, \bar p' - p'_3\, \bar p,\ \bar p \times \bar p'\bigr)
+  \]
+  for all $p, p' \in K^4$. So a family of joins is linearly independent if
+  the family of these vectors is.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $e_1, \dots, e_4$ be the standard basis of $K^4$. The products
+  $e_i \vee e_j$ with $i < j$ form a basis of $\bigwedge^2 K^4$, and the
+  coordinates of $p \vee p'$ in it are the $2 \times 2$ minors of the matrix
+  with rows $p$ and $p'$. Up to sign, the three minors with the third column
+  are the coordinates of $p_3\, \bar p' - p'_3\, \bar p$, and the three
+  others are those of $\bar p \times \bar p'$.
+\end{proof}
+
+The joins of the polygons of the next lemma are linearly independent over
+every field, while the construction of \cref{lem:pencil-d-polygons} is for a
+field with at least four elements.
 
 \begin{lemma}[Four closed polygons with independent joins]
   \label{lem:pencil-chain-span-certificates}

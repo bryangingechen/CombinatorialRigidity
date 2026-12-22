@@ -15,15 +15,15 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Cont
 # One step of the induction, and the induction on the number of bodies
 
 The induction on the number of bodies that gives the attainment of the general configuration
-(`thm:pencil-step-induction`, `sec:main-component-coverage`), and open ears (`def:open-ear`).
-A graph `G` *reduces* to a property `P` of graphs (`Graph.StepApplies`, `def:pencil-step-applies`)
-when it meets the further conditions of one step of the induction, with `P` at every graph whose
-attainment that step assumes. Each of the eleven constructors is one step: the case of equal
-deficiencies (`MainComponent/Bridge.lean`), the cut vertex and the chain of bridges
-(`MainComponent/Cut.lean`), the cycle and the open ear with at least five interior bodies
-(`Grade/Chain.lean`), the open ears with four interior bodies (`Grade/Short.lean`) and with three
-(`Grade/ShortThree.lean`), and with one or two at non-adjacent ends (`MainComponent/Orbit.lean`),
-and the two contractions (`MainComponent/Contract.lean`, `MainComponent/ContractAdditive.lean`).
+(`thm:pencil-lifted-coverage`, `sec:main-component-coverage`), and open ears (`def:open-ear`). A
+graph `G` *reduces* to a property `P` of graphs (`Graph.StepApplies`) when it meets the further
+conditions of one step of the induction, with `P` at every graph whose attainment that step assumes.
+Each of the eleven constructors is one step: the case of equal deficiencies
+(`MainComponent/Bridge.lean`), the cut vertex and the chain of bridges (`MainComponent/Cut.lean`),
+the cycle and the open ear with at least five interior bodies (`Grade/Chain.lean`), the open ears
+with four interior bodies (`Grade/Short.lean`) and with three (`Grade/ShortThree.lean`), and with
+one or two at non-adjacent ends (`MainComponent/Orbit.lean`), and the two contractions
+(`MainComponent/Contract.lean`, `MainComponent/ContractAdditive.lean`).
 `Graph.StepApplies.hasLiftedRank` applies the step of the constructor. With `P` the property of
 being smaller than `G` (`Graph.FewerBodies`: satisfying the standing hypotheses, with fewer bodies),
 strong induction on the number of bodies gives the attainment at every graph satisfying the standing
@@ -41,13 +41,13 @@ adjacent, one of them of degree two.
 ## Main results
 
 * `Graph.IsOpenEar`: `def:open-ear`, an open ear `a − x 0 − ⋯ − x (k − 1) − b` on `V₁`.
-* `Graph.StepApplies`: `def:pencil-step-applies`, `G` reduces to `P`.
-* `Graph.StepApplies.hasLiftedRank`: `thm:pencil-step-induction`(1), if `G` satisfies the
+* `Graph.StepApplies`: `G` reduces to `P`, the case list of `thm:pencil-lifted-coverage`.
+* `Graph.StepApplies.hasLiftedRank`: a step of `thm:pencil-lifted-coverage`, if `G` satisfies the
   standing hypotheses and reduces to `P`, and the general configuration of every graph satisfying
   `P` attains, so does that of `G`.
 * `Graph.HasLiftedRank.of_simpleConnectedTwoLeDegree_of_stepApplies`:
-  `thm:pencil-step-induction`(2), if every graph satisfying the standing hypotheses reduces to
-  the graphs smaller than it, the general configuration of every such graph attains.
+  a step of `thm:pencil-lifted-coverage`, if every graph satisfying the standing hypotheses reduces
+  to the graphs smaller than it, the general configuration of every such graph attains.
 * `Graph.FewerBodies`: the graphs smaller than `G` (`def:pencil-lifted-hypotheses`).
 * `Graph.IsOpenEar.false_of_adj_of_degree_eq_two`: a step of `lem:pencil-lifted-chain-exists`, no
 open
@@ -339,13 +339,13 @@ theorem _root_.Graph.IsOpenEar.false_of_adj_of_degree_eq_two [Finite β]
     · exact hf.2.2.2 rfl
     · exact ht.2 ht'
 
-/-! ## Reductions and the induction (`thm:pencil-step-induction`) -/
+/-! ## Reductions and the induction (`thm:pencil-lifted-coverage`) -/
 
-/-- **One step of the induction** (`def:pencil-step-applies`): `G` reduces to `P` when it meets the
-further conditions of one step: each constructor holds the hypotheses of one step theorem beyond the
-standing hypotheses, with `P` at every graph whose attainment that step assumes: the two sides at a
-cut vertex or at a chain of bridges; `G[V₁]` at an open ear, and also `G` with `x 1` suppressed at
-three or four interior bodies and at two with the bound on the merged planar deficiency; and the
+/-- **One step of the induction** (`thm:pencil-lifted-coverage`): `G` reduces to `P` when it meets
+the further conditions of one step: each constructor holds the hypotheses of one step theorem beyond
+the standing hypotheses, with `P` at every graph whose attainment that step assumes: the two sides
+at a cut vertex or at a chain of bridges; `G[V₁]` at an open ear, and also `G` with `x 1` suppressed
+at three or four interior bodies and at two with the bound on the merged planar deficiency; and the
 contraction, with the core at an additive core. The case of equal deficiencies and the cycle assume
 none. -/
 inductive _root_.Graph.StepApplies (P : Graph α β → Prop) (G : Graph α β) : Prop
@@ -395,10 +395,10 @@ inductive _root_.Graph.StepApplies (P : Graph α β → Prop) (G : Graph α β) 
       (hatt : ∀ u ∉ W, ∀ c₁ ∈ W, ∀ c₂ ∈ W, G.Adj u c₁ → G.Adj u c₂ → c₁ = c₂)
       (hH : P (G.induce W)) (hc : P (G.rigidContract (G.induce W) r))
 
-/-- **A reduction gives attainment** (`thm:pencil-step-induction`(1)): over an infinite field,
-let `G` satisfy the standing hypotheses and reduce to `P`. If the general configuration of every
-graph satisfying `P` attains, so does that of `G`, by the step of the constructor that gives the
-reduction. -/
+/-- **A reduction gives attainment** (a step of `thm:pencil-lifted-coverage`): over an infinite
+field, let `G` satisfy the standing hypotheses and reduce to `P`. If the general configuration of
+every graph satisfying `P` attains, so does that of `G`, by the step of the constructor that gives
+the reduction. -/
 theorem _root_.Graph.StepApplies.hasLiftedRank [Infinite K] [Finite α] [Finite β]
     {P : Graph α β → Prop} {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree)
     (hP : ∀ G' : Graph α β, P G' → G'.HasLiftedRank K) (h : G.StepApplies P) : G.HasLiftedRank K :=
@@ -443,7 +443,7 @@ and connected, of minimum degree at least two, and has fewer bodies than `G`. -/
 abbrev _root_.Graph.FewerBodies (G : Graph α β) : Graph α β → Prop :=
   fun G' => G'.SimpleConnectedTwoLeDegree ∧ V(G').ncard < V(G).ncard
 
-/-- **The induction on the number of bodies** (`thm:pencil-step-induction`(2)): over an
+/-- **The induction on the number of bodies** (a step of `thm:pencil-lifted-coverage`): over an
 infinite field, if every graph satisfying the standing hypotheses reduces to the graphs smaller than
 it (`hcov`), then the general configuration of every graph satisfying the standing hypotheses
 attains: strong induction on the number of bodies, with `Graph.StepApplies.hasLiftedRank` as the

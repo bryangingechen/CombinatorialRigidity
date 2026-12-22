@@ -1197,11 +1197,13 @@ there is a pendant triangle as in
 \end{lemma}
 \begin{proof}
   \leanok
+  % lem:pencil-lifted-chain-reduces: the pin of its part (2), which is for every d, is the form of
+  % lem:deficiency-ear-merge that the Lean uses in (iv).
   \uses{lem:deficiency-sparse, lem:deficiency-add-body,
         lem:deficiency-singleton-bound, lem:deficiency-tight-rigid,
         lem:deficiency-rigid-higher, lem:deficiency-merge-rigid,
         lem:deficiency-ear-merge, lem:cut-edge-decomposition,
-        def:open-ear}
+        lem:pencil-lifted-chain-reduces, def:open-ear}
   Let $W_0$ be a planar-rigid set with as few bodies as possible, and let
   $s$ be the planar singleton value (\cref{sec:main-component-sparse}).
   Then $s(W_0) \le \operatorname{def}_2(G[W_0]) = 0$, and $s(Y) \ge 1$ for

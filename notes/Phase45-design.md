@@ -1024,7 +1024,7 @@ rebuilt prose. File and directory names and the `sec:main-component-*` labels: R
   meaning: `def:pencil-x0-attains` → `def:pencil-lifted-rank`, `def:pencil-d-x0-attains` →
   `def:pencil-d-lifted-rank`, `def:pencil-x0-standing` → `def:pencil-lifted-hypotheses`,
   `def:pencil-x0-reduces` → `def:pencil-step-applies`, `thm:pencil-x0-reduction-attains` →
-  `thm:pencil-step-induction`.
+  `thm:pencil-step-induction` (both nodes dropped at item 11, 2026-12-22).
 - `-attains` → `-lifted-rank` in the other labels (`cor:pencil-flat-attains`,
   `cor:pencil-d-flat-attains`, the `lem:pencil-d-x0-attains-*`); `def:pencil-d-lift-attains` →
   `def:pencil-d-nondeg-lift-rank`.
@@ -1202,6 +1202,19 @@ Working codenames, the coordinator's; the PI may rename them.
   - A: a diagram of the maps between the motions, `F(q)` and `L(q)`, with the kernel of `⋀²φ` and the
     dimensions, at `lem:pencil-flat-split`;
   - A: the two families of `K_{2,3}` side by side, at `rem:pencil-parameter-count`.
+  *The two induction chapters*, by their readers (2026-12-22; `induction-reader-a.md` §8, `-b.md` §7), in
+  the order of importance on which both agree at the top:
+  - both: two interior bodies at `d = 3`, the planes `Π_a` and `Π_b` meeting in a line through `y`, the
+    direction `u` on it, `p_a` and `p_b` off it, and the new points `y_1`, `y_2`, at
+    `lem:pencil-insertion-two` (A could not follow the four cases without drawing it);
+  - both: putting `x_2` back, the lines through `y_1` and `y_3` and `x` on one of them, at
+    `lem:pencil-d-insertion`;
+  - both: one interior body, `h_a` and `h_b` over the picture plane, the line where they agree, and the
+    point of `x_1` on it, at `lem:pencil-one-ear-incidence`;
+  - both: a long chain on a closed polygon, and a vertex inserted into one; the pieces of a graph, at
+    `lem:pencil-d-chain-count`;
+  - A: the three cases of `thm:pencil-lifted-theorem-s` as graphs, which `rem:pencil-additive-set-cases`
+    now describes; the ends glued, at `lem:pencil-d-glued-ends`; the view of the system `M(t)` from `W`.
 - **PENCIL-NONDEG.** Which graphs have a nondegenerate pencil realization (§7, the third
   question; the PI: "It seems like a missing piece for the story?"). First step: by exact
   computation on small graphs, whether the two necessary conditions of

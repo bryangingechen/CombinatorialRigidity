@@ -2,8 +2,8 @@
 """PENCIL-NATURAL recon, track R2 (N3/N4): which d = 3 coverage steps apply.
 
 For a simple graph G this decides, from the definitions in
-`blueprint/src/chapter/pencil-cases.tex` (sec:main-component-coverage,
-def:pencil-step-applies) and `deficiency.tex` (def:D-deficiency,
+`blueprint/src/chapter/pencil-cases.tex` (sec:pencil-first-cases,
+def:pencil-usable-chain) and `deficiency.tex` (def:D-deficiency,
 def:deficiency-merged), which clauses of X0Reduces apply, and reports the
 graphs of the class
 
