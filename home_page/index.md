@@ -201,6 +201,10 @@ working in rigidity theory can follow it, with no change to what the
 theorem says: one new chapter is read from start to finish, with examples
 and figures, and behind it six chapters give the proof in full in every
 dimension, in place of the three earlier ones.
+Phase 46, in progress, asks which multigraphs have a nondegenerate
+pencil realization, as the theorem's last claim supposes that the graph
+has one. A proof on paper says that two conditions on the graph decide
+it, and the phase formalizes that proof.
 
 ### How the pencil realization theorem is proved
 
@@ -281,6 +285,7 @@ The table below and `ROADMAP.md` carry the fine-grained status.
 |    43 | a simpler proof of the pencil realization theorem | `Molecular/` | ✓ |
 |    44 | the proof of the pencil realization theorem set against its sources in scene analysis | blueprint, `Molecular/` | ✓ |
 |    45 | the proof of the pencil realization theorem made readable: one chapter read from start to finish, and the detailed chapters rebuilt behind it | blueprint, `Molecular/` | ✓ |
+|    46 | which multigraphs have a nondegenerate pencil realization | `Molecular/` | in progress |
 
 See [`ROADMAP.md`](https://github.com/bryangingechen/CombinatorialRigidity/blob/master/ROADMAP.md)
 for the full mathematical and engineering plan,

@@ -196,18 +196,20 @@ note = "notes/Phase45d.md"
 attended = true
 done = true
 
-# Queued by the PI on 2026-11-18, behind PENCIL-READ and ahead of ORIGAMI. Attended: each opens
-# with the PI, who settles its scope. Plans: notes/Phase45-design.md section 9.4.
+# Queued by the PI on 2026-11-18, and opened with the PI on 2026-12-22, ahead of PENCIL-FIGURES, as Phase 46.
+# Its work log is notes/Phase46.md (theorem and proof: notes/PencilNondeg.md).
 [[item]]
-id = "PENCIL-FIGURES"
-title = "PENCIL-FIGURES: figures for the chain steps of the pencil proof"
-note = "notes/Phase45-design.md"
+id = "PENCIL-NONDEG"
+title = "PENCIL-NONDEG: which multigraphs have a nondegenerate pencil realization (Phase 46)"
+note = "notes/Phase46.md"
 attended = true
 done = false
 
+# Queued by the PI on 2026-11-18, ahead of ORIGAMI. Attended: it opens with the PI, who settles its
+# scope. Plan: notes/Phase45-design.md section 9.4.
 [[item]]
-id = "PENCIL-NONDEG"
-title = "PENCIL-NONDEG: which graphs have a nondegenerate pencil realization"
+id = "PENCIL-FIGURES"
+title = "PENCIL-FIGURES: figures for the chain steps of the pencil proof"
 note = "notes/Phase45-design.md"
 attended = true
 done = false

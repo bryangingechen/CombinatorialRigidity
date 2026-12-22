@@ -191,6 +191,7 @@ to `<path>` here (with Lean sources rehomed under `CombinatorialRigidity/`).
 | 43. A simpler pencil proof (post-program) — PENCIL-NATURAL | the pencil proof's route in `Molecular/Molecule/Pencil/` and its three chapters, no main result's statement (sub-lettered, 43a–43d) | ✓ Complete — one shape of proof in every dimension, the reduction on structural cases and a road map of the proof, no main result's statement changed (see `notes/Phase43d.md`; plan `notes/Phase43-design.md`) |
 | 44. The pencil proof against its sources (post-program) — PENCIL-SCENES | the exposition and citations of the three pencil chapters; in `Molecular/Molecule/Pencil/`, one rename, docstrings and the flat split in every dimension; no main result's statement | ✓ Complete — each classical piece of the three pencil chapters cites its source, the road map says what is classical and what is new, and the flat split is proved in every dimension; no main result's statement changed (see `notes/Phase44.md`; plan `notes/PencilScenes.md`) |
 | 45. The pencil proof made readable (post-program) — PENCIL-READ | the exposition of the pencil proof, and in `Molecular/Molecule/Pencil/` names and shorter proofs; no main result's statement (sub-lettered, 45a–45d) | ✓ Complete — one new chapter tells the proof from start to finish, and six chapters behind it give it in full in every dimension, in place of the three earlier ones; no main result's statement changed (see `notes/Phase45d.md`; plan `notes/Phase45-design.md`) |
+| 46. Which multigraphs have a nondegenerate pencil realization (post-program) — PENCIL-NONDEG | a characterization by two conditions on the graph, and claim (c) restated with them; `Molecular/Molecule/Pencil/` | ◐ In progress — opened 2026-12-22; proved on paper, nothing built yet (see `notes/Phase46.md`; proof `notes/PencilNondeg.md`) |
 
 The Status table is a **thin index**: each cell is a status marker plus
 at most one short scope clause and a `(see notes/PhaseN.md)` pointer —
@@ -1417,8 +1418,23 @@ Lean, some proofs follow the text's shorter arguments, claims (a) and (b) hold f
 directories are `Pencil/Lifted/` and `Pencil/EveryDimension/`. No main result's statement changed, up to names, and the
 axioms of the 21 `formalization.yaml` main results are the standard three. The rules of the writing are in
 `blueprint/AUTHORING.md`. The PI closed the phase before reading three of the chapters: the list of what is not read,
-with the findings on the Lean that wait for the PI, is `notes/pencil-read/unread-by-the-pi.md`, for the open of the next
-phase. Next: PENCIL-FIGURES's open, with the PI. Detail → `notes/Phase45d.md` + `notes/Phase45-design.md`.
+with the findings on the Lean that wait for the PI, is `notes/pencil-read/unread-by-the-pi.md`, for the open of
+PENCIL-FIGURES. Next: PENCIL-NONDEG, opened the same day as Phase 46 (§46). Detail → `notes/Phase45d.md` +
+`notes/Phase45-design.md`.
+
+### Phase 46 — Which multigraphs have a nondegenerate pencil realization (PENCIL-NONDEG, post-program)
+
+**In progress** (opened 2026-12-22 with the PI, who put it ahead of PENCIL-FIGURES; work log `notes/Phase46.md`, theorem
+and proof `notes/PencilNondeg.md`). Claim (c) of the pencil realization theorem supposes that the graph has a nondegenerate
+pencil realization, and two conditions on the graph were known to be necessary for one: (A) at every body, at most three
+among the body and its neighbours have degree at least three; (B) no triangle contains two bodies of degree at least
+three. A read-only study found a proof on paper that they are sufficient, for every finite multigraph without loops, in
+every dimension `d ≥ 3` and over every infinite field, and the coordinator checked each step. So this is a formalization
+and not research. The phase proves the characterization in Lean, first at `d = 3`; restates claim (c) with the two
+conditions; and replaces the projection proof of `lem:pencil-nondegenerate-dimensions`, about 550 lines of Lean. By the
+PI's choice it also has three consequences: nondegenerate realizations restrict to subgraphs with no hypothesis on the
+neighbours lost, adjacent bodies off every triangle can have distinct panels, and "infinite" cannot be dropped. Next:
+PENCIL-FIGURES. Detail → `notes/Phase46.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 
@@ -1453,7 +1469,8 @@ the PI queued **PENCIL-NATURAL** ahead of ORIGAMI, and opened it the same day as
 above. On 2026-11-09 the PI queued **PENCIL-SCENES** ahead of ORIGAMI, and opened it on 2026-11-12
 as Phase 44, closed 2026-11-13, §44 above. On 2026-11-15 the PI asked for **PENCIL-READ**, ahead
 of ORIGAMI, and it opened the same day as Phase 45, closed 2026-12-22, §45 above. On 2026-11-18 the PI queued **PENCIL-FIGURES** and **PENCIL-NONDEG**
-behind it, ahead of ORIGAMI, so **the next phase is PENCIL-FIGURES**, which opens with the PI.)
+behind it, ahead of ORIGAMI. On 2026-12-22 the PI put PENCIL-NONDEG first and opened it as Phase 46, §46 above, so **the
+next phase to open is PENCIL-FIGURES**, with the PI.)
 A longer **unqueued**
 idea backlog from the same survey (KT-template subvariety questions,
 e.g. Tanigawa's identified-panel-hinge Problem 1, plus known-math
@@ -1568,20 +1585,17 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
   and recon record `notes/PencilScenes.md`). **Next:** PENCIL-READ (below).
 - **PENCIL-READ** — the pencil proof made readable to a rigidity theorist: asked for by the PI on
   2026-11-15, ahead of ORIGAMI, opened with the PI the same day as Phase 45, and closed 2026-12-22 (§45 above;
-  work log `notes/Phase45d.md`, plan `notes/Phase45-design.md`). **Next:** PENCIL-FIGURES (below).
+  work log `notes/Phase45d.md`, plan `notes/Phase45-design.md`). **Next:** PENCIL-NONDEG (below).
+- **PENCIL-NONDEG** — which multigraphs have a nondegenerate pencil realization: queued by the PI on 2026-11-18 as a
+  research phase, behind PENCIL-FIGURES. A study of 2026-12-22 answered the question on paper, and the PI opened it the
+  same day, first, as the formalization of that proof: Phase 46, in progress (§46 above; work log `notes/Phase46.md`,
+  proof `notes/PencilNondeg.md`). **Next:** PENCIL-FIGURES (below).
 - **PENCIL-FIGURES** — figures for the chain steps of the pencil proof, which the new chapter
   shows only as a graph: queued by the PI on 2026-11-18, ahead of ORIGAMI, to be drawn against
   the text as Phase 45 left it (candidates: `notes/Phase45-design.md` §9.4; the codename is the
   coordinator's). On 2026-12-21 the PI asked for figures in the lifting chapter too (same place). **Its open takes the
   PI's comments on the text of Phase 45 that the PI had not read at the close**, with the findings on the Lean that wait
-  for the PI: `notes/pencil-read/unread-by-the-pi.md`. Next in the queue; not open. **Next after it:** PENCIL-NONDEG (below).
-- **PENCIL-NONDEG** — a research phase on which graphs have a nondegenerate pencil realization,
-  the counterpart for the theorem's third claim of a characterization: queued by the PI on
-  2026-11-18, ahead of ORIGAMI. Two necessary conditions are known
-  (`lem:pencil-nondegenerate-necessary`); the first step is to test by exact computation on small
-  graphs whether they suffice (`notes/Phase45-design.md` §7 and §9.4; the codename is the
-  coordinator's). They do for the 933 simple two-edge-connected graphs on 4 to 10 bodies that
-  satisfy them (`notes/scripts/natural/nondeg.py`, 2026-12-22). Not open; `HARNESS.md` binds its research side. **Next after it:** ORIGAMI's
+  for the PI: `notes/pencil-read/unread-by-the-pi.md`. Next in the queue, after Phase 46; not open. **Next after it:** ORIGAMI's
   open (below), with the PI.
 - **ORIGAMI** — the planar-blocks / "molecular origami" conjecture
   (Chen–Cruickshank–Kitson, arXiv:2309.06804, §4.3): block-and-hole

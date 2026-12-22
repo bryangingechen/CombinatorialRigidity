@@ -2,8 +2,8 @@
 
 **Status:** ✓ closed 2026-12-22 (opened 2026-11-18 with the PI), the fourth and last sub-phase of Phase 45 (PENCIL-READ),
 whose close is Phase 45's: Phase 45 is complete. All 39 items are done. The PI closed it before reading three of the
-chapters; the list of what is not read is `notes/pencil-read/unread-by-the-pi.md`. **Next: the open of PENCIL-FIGURES,
-with the PI** (*Hand-off*). Plan and the PI's words: `notes/Phase45-design.md` §1, §9; summary: ROADMAP §45.
+chapters; the list of what is not read is `notes/pencil-read/unread-by-the-pi.md`. **Next: Phase 46
+(PENCIL-NONDEG)**, opened the same day (`notes/Phase46.md`); then PENCIL-FIGURES, with the PI (*Hand-off*). Plan and the PI's words: `notes/Phase45-design.md` §1, §9; summary: ROADMAP §45.
 
 ## Current state
 
@@ -78,10 +78,11 @@ at the end of `notes/pencil-read/unread-by-the-pi.md`, with the findings on the 
 
 ## Hand-off / next phase
 
-**Next: PENCIL-FIGURES, which opens with the PI** and takes its phase number then (`PHASE-BOUNDARIES.md` *When this commit
+**Next: Phase 46 (PENCIL-NONDEG), which the PI put first on 2026-12-22 (`notes/Phase46.md`).** Then PENCIL-FIGURES,
+which opens with the PI and takes its phase number then (`PHASE-BOUNDARIES.md` *When this commit
 opens a phase*; ROADMAP's queue; candidates for the figures: design doc §9.4). Its open takes the PI's comments on the
-text listed in `notes/pencil-read/unread-by-the-pi.md`, three chapters of it whole. After it: PENCIL-NONDEG, then ORIGAMI,
-each with the PI. Dispatches can run in cloud sessions (`CLOUD.md`).
+text listed in `notes/pencil-read/unread-by-the-pi.md`, three chapters of it whole. After it: ORIGAMI, with
+the PI. Dispatches can run in cloud sessions (`CLOUD.md`).
 
 **Whoever changes a chapter reads first** `pencil-reduction.tex` whole, the rebuilt
 `pencil-realizations.tex`, which the PI passed and which shows the rules of *The main line*,
@@ -114,8 +115,6 @@ in every statement; a title says "in every dimension" only where a separate stat
 for a chapter's length; kept by the PI on 2026-12-19, after item 35's chapter: the main line
 first, the text's objects a paper's (`A_e`, inclusions, triples), one level of roadmap; and a
 term for a construction or an idea that the text repeats in words (the PI, 2026-12-19).
-
-**Left for the coordinator at this close**: the grooming of `notes/dispatch-log.md`, which a builder does not edit.
 
 ## Decisions made during this phase
 

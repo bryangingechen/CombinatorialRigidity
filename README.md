@@ -281,6 +281,11 @@ dimensions, and some open questions. Behind it, six chapters give the proof
 in full in every dimension, each result once, in place of the three earlier
 ones. Some of the Lean proofs follow shorter arguments found for the text.
 
+Phase 46, in progress, asks which multigraphs have a nondegenerate pencil
+realization, as the theorem's last claim supposes that the graph has one.
+A proof on paper says that two conditions on the graph decide it, and the
+phase formalizes that proof.
+
 See `ROADMAP.md` for the canonical hand-off doc — directory layout, status,
 mathematical plan, and engineering conventions. `DESIGN.md` carries
 cross-cutting design rationale; `TACTICS-GOLF.md` carries idiom / golfing guidance and `TACTICS-QUIRKS.md` covers build-failure rescue.

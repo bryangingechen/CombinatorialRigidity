@@ -3,7 +3,8 @@
 Phase 45 closed on 2026-12-22, at the PI's word, before the PI had read all of it (`notes/Phase45d.md`, *Decisions*).
 This is the list of what is not read, in the order of the blueprint, with the labels of today. **PENCIL-FIGURES takes
 the PI's comments on it at its open** (`notes/Phase45-design.md` §9.4), with the findings on the Lean and the two open
-points at the end of this file.
+points at the end of this file. **Phase 46 (PENCIL-NONDEG) runs first and changes some of this text**; each of its
+commits adds here what it changed.
 
 **How to use it.** Three chapters are to be read whole; the rest is passages of chapters that the PI has read. The files
 linked here are the accounts of the commits, with every call of a writer. Most were written before the labels were

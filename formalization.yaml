@@ -329,7 +329,9 @@ status:
     once, in place of the three earlier ones. In the Lean, coined names are replaced by descriptive
     ones, several steps in dimension three are derived from their forms in every dimension, the
     first two claims are proved from dimension two on, and some proofs follow the text's shorter
-    arguments. The main results' statements are unchanged, up to names.
+    arguments. The main results' statements are unchanged, up to names. Phase 46 (in progress)
+    formalizes a characterization of the multigraphs that have a nondegenerate pencil realization,
+    by two conditions on the graph; nothing of it is in the main results yet.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]          # only Lean/mathlib standard axioms; no project-specific axioms

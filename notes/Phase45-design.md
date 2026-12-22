@@ -9,7 +9,8 @@ This file is the record of the plan: the target (§0), the PI's decisions (§1, 
 diagnosis at the open (§2), the layers by stable code (§3), the test of the result (§4), the
 outline and glossary of the new chapter (§5), the simplifications found on the way (§6),
 the open questions (§7), the plan of 45b with its rename table (§8) and the rest of the rebuild,
-MERGE and RESTRUCTURE (§9). **What is still live is §7 and §9.4**, the plans of PENCIL-FIGURES and PENCIL-NONDEG.
+MERGE and RESTRUCTURE (§9). **What is still live is §7 and §9.4**, the plan of PENCIL-FIGURES. PENCIL-NONDEG opened first, on
+2026-12-22, as Phase 46 (`notes/Phase46.md`): its question is answered on paper (`notes/PencilNondeg.md`).
 At the close §5.3 to §5.17, §6, §8, §9.2 and §9.3 were shortened to verdicts; their full text is this file at commit
 `58934279`. Labels in §5 to §9 are those of their dates (`notes/pencil-read/item12-labels.md` has the last renames).
 
@@ -760,4 +761,6 @@ Working codenames, the coordinator's; the PI may rename them.
   question; the PI: "It seems like a missing piece for the story?"). First step: by exact
   computation on small graphs, whether the two necessary conditions of
   `lem:pencil-feasible-hub-conditions` suffice. *Done for the simple two-edge-connected graphs on
-  4 to 10 bodies* (2026-12-22, `notes/scripts/natural/nondeg.py`): all 933 that satisfy them have one.
+  4 to 10 bodies* (2026-12-22, `notes/scripts/natural/nondeg.py`): all 933 that satisfy them have one. **Answered the same
+  day**: they suffice for every finite multigraph without loops (`notes/PencilNondeg.md`), and the PI opened the
+  formalization, ahead of PENCIL-FIGURES, as Phase 46.

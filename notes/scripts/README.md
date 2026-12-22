@@ -6,7 +6,7 @@ first stated exception to "stdlib-only Python"; read `m2/README.md` before
 touching it), and, stated 2026-11-07 (the PI's D4, `notes/Phase43-design.md` §1),
 **nauty's `geng`** as the second: an external graph generator whose graph6 output
 a driver reads on stdin, never an import (`w4/coverstruct.py`, `strata/oneclass.py`,
-`natural/shortrows.py` and `natural/nondeg.py`) — backing the Phase-39 PENCIL research arcs. It is an *audit
+`natural/shortrows.py`, `natural/nondeg.py` and, with nauty's `multig`, `natural/nondeg_suff.py`) — backing the Phase-39 PENCIL research arcs. It is an *audit
 trail*: every numeric figure quoted in the two PENCIL workbooks
 (`notes/pencil/workbook/`, `notes/pencil/workbook/W4.md`) and in
 `notes/Phase39-design.md` is produced by a driver here, and the workbooks'
@@ -1544,6 +1544,7 @@ invocation in its own docstring (`notes/Phase43b.md`, `notes/Phase43c.md`).
 | `PYTHONHASHSEED=0 python3 notes/scripts/natural/flatprobe.py witnesses` | 1 s | ibid.: `K_{2,3}`, the doubled triangle (its explicit nondegenerate realization), the bowtie, the triangle and `C₅` with a pendant triangle, with ranks against the target and the `d = 4` planes |
 | `PYTHONHASHSEED=0 python3 notes/scripts/natural/specialprobe.py 4 5 6 7`; `… specialpanel.py 4 5 6` | 156 s; 6 s | ibid.: flatness at main pictures of `G` not admissible for `G[W]`, 23,259 of 24,446 cases found, affine at all; one plane at every body at all 1,371 |
 | `(for n in 4 5 6 7 8 9 10; do geng -c -d2 -q $n $n:$((2*n)); done) \| PYTHONHASHSEED=0 python3 notes/scripts/natural/nondeg.py`; `… nondeg.py --validate`; `(for n in 4 5 6 7; do geng -c -d2 -q $n; done) \| … nondeg.py --converse` (nauty's `geng`, external) | 10 s; < 1 s; < 1 s | `pencil-theorem.tex`, *Open questions* (Phase 45d item 10; 2026-12-22): the 933 simple two-edge-connected graphs on 4 to 10 bodies that satisfy the two conditions of `lem:pencil-feasible-hub-conditions` (1, 3, 6, 16, 52, 175, 680) each have a nondegenerate realization over ℚ, exhaustive; none found at the 553 connected graphs of minimum degree two on 4 to 7 bodies that do not satisfy them. Stdlib-only |
+| the five runs in the docstring of `notes/scripts/natural/nondeg_suff.py`: `g6 cert real`, `mg cert real`, `g6 real d4`, `g6 conv` (nauty's `geng` and `multig`, external), and `random 20000` | ~1 min each; ten bodies in four parts at once | `notes/PencilNondeg.md` §3 (Phase 46's open; 2026-12-22): at every multigraph tried that satisfies the two conditions, a nondegenerate realization over ℚ and the index choices of the proof; at `d = 4`, a random lift; none found at graphs with (A) and without (B). No rank is computed. Stdlib-only |
 
 ### `scenes/` — the PENCIL-SCENES recon and its worked examples (2026-11-09)
 
