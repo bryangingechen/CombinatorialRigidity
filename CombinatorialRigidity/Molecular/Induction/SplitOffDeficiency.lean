@@ -170,9 +170,9 @@ theorem splitOff_deficiency_le [Finite α] [Finite β] {G : Graph α β} {n : �
 /-! ### The new edge with the label `eₐ` (`lem:splitoff-deficiency-reuse`)
 
 The upper bound when the new edge `ab` takes the label `eₐ` (`G.splitOff v a b eₐ`), the form in
-which the open-ear steps of `main-component.tex` suppress a vertex of degree two
-(`sec:main-component-short`). `eₐ` does not join two parts of the extended partition, as its ends
-`v` and `a` are in one part, so the proof of `splitOff_deficiency_le` goes through. -/
+which the steps at a chain, of `blueprint/src/chapter/pencil-induction.tex`, suppress a vertex of
+degree two (`sec:pencil-d-short`). `eₐ` does not join two parts of the extended partition, as its
+ends `v` and `a` are in one part, so the proof of `splitOff_deficiency_le` goes through. -/
 
 /-- **Suppressing a vertex of degree two** (`lem:splitoff-deficiency-reuse`): under the hypotheses
 of `splitOff_deficiency_le`, with the label `eₐ` for the new edge, `def(G̃'') ≤ def(G̃)`, where

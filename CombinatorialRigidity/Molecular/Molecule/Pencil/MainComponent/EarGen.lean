@@ -11,7 +11,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Line
 /-!
 # An open ear over fixed base data
 
-The ear data (`def:pencil-ear-data`, `sec:main-component-short`): the polynomial family of
+The ear data at `d = 3`, one height (`def:pencil-d-ear-data`, `sec:pencil-d-short`, whose
+*placements* they are): the polynomial family of
 configurations from which the steps at an open ear with three and four interior bodies
 (`thm:pencil-d-open-ear-three`, `thm:pencil-d-open-ear-four`, `Grade/ShortThree.lean`,
 `Grade/Short.lean`) and at an open ear with two interior bodies at non-adjacent ends
@@ -27,31 +28,31 @@ the coordinates on `V₁` are ignored, so the same parameter space serves `G` an
 same bodies, such as `G` with an interior body suppressed. Substitution (`MvPolynomial.bind₁`) moves
 a polynomial in the picture or in the configuration points to one in the ear data, so each condition
 of a step holds off the zero set of a polynomial in `s` that is nonzero at one ear datum
-(`lem:pencil-ear-data-picture`, `lem:pencil-ear-data-open`). Any planes agreeing with `z₁` on the
-two closed neighbourhoods serve, uniqueness unused; `Graph.earExtend_mem_liftingSpace`
-(`MainComponent/Ear.lean`) chooses them in its proof and gives the height as an existential.
+(`eval_bind₁_earPicturePoly`, `exists_mvPolynomial_le_finrank_sup_span_pointJoin`). Any planes
+agreeing with `z₁` on the two closed neighbourhoods serve, uniqueness unused;
+`Graph.earExtend_mem_liftingSpace` (`MainComponent/Ear.lean`) chooses them in its proof and gives
+the height as an existential.
 
 ## Main definitions
 
 * `earPicture V₁ q₁ s`: the picture of ear data, `q₁` on `V₁` and the picture coordinates of `s` off
-  it (`def:pencil-ear-data`).
+  it (`def:pencil-d-ear-data`).
 * `earHeight V₁ z₁ xf xl X ha hb q m`: the height of ear data at the picture `q`, `z₁` on `V₁`, the
   plane `ha` at the first interior body `xf`, the plane `hb` at the last `xl`, the free heights `m`
-  at the other interior bodies `X`, and `0` elsewhere (`def:pencil-ear-data`).
-* `earConfig`: the configuration points of ear data (`def:pencil-ear-data`); `earPicturePoly`,
+  at the other interior bodies `X`, and `0` elsewhere (`def:pencil-d-ear-data`).
+* `earConfig`: the configuration points of ear data (`def:pencil-d-ear-data`); `earPicturePoly`,
   `earHeightPoly`, `earPointPoly`: the same data as polynomials in `s`.
 
 ## Main results
 
 * `eval_earPointPoly`, `earConfig_of_mem` and `Graph.earHeight_mem_liftingSpace`:
-  `lem:pencil-ear-data`, the configuration points of ear data are polynomial in `s`, on `V₁` they
-  are those of the base data, and at a picture admissible for `G` the height of ear data is a height
-  of `G`.
+  the configuration points of ear data are polynomial in `s`, on `V₁` they are those of the base
+  data, and at a picture admissible for `G` the height of ear data is a height of `G`
+  (`lem:pencil-d-ear-data` (1)).
 * `earConfig_first` and `earConfig_last`: the points of the first and last interior bodies lie on
   the planes `la`, `lb`.
-* `eval_bind₁_earPicturePoly`: `lem:pencil-ear-data-picture`, a polynomial in the picture becomes
-  one in the ear data.
-* `exists_mvPolynomial_le_finrank_sup_span_pointJoin`: `lem:pencil-ear-data-open`, along any
+* `eval_bind₁_earPicturePoly`: a polynomial in the picture becomes one in the ear data.
+* `exists_mvPolynomial_le_finrank_sup_span_pointJoin`: along any
   polynomial parametrization of the configuration points, a lower bound on
   `dim(ρ + span of joins)` holds off the zero set of a polynomial that is nonzero at the witness.
 -/
@@ -64,7 +65,7 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {α β : Type*}
 
-/-! ## The ear data over fixed base data (`def:pencil-ear-data`, `lem:pencil-ear-data`) -/
+/-! ## The ear data over fixed base data (`def:pencil-d-ear-data`, `lem:pencil-d-ear-data`) -/
 
 section EarData
 
@@ -72,20 +73,20 @@ variable (V₁ : Set α) (q₁ : α × Fin 2 → K) (z₁ : α → K) (xf xl : �
   (ha hb : Fin 3 → K)
 
 open Classical in
-/-- **The picture of ear data** `s` over the base picture `q₁` (`def:pencil-ear-data`): `q₁` on
+/-- **The picture of ear data** `s` over the base picture `q₁` (a part of `earConfig`): `q₁` on
 `V₁`, the picture coordinates `s (inl ·)` off it. -/
 noncomputable def earPicture (s : (α × Fin 2) ⊕ α → K) : α × Fin 2 → K :=
   fun p => if p.1 ∈ V₁ then q₁ p else s (Sum.inl p)
 
 open Classical in
 /-- **The height of ear data** over the base heights `z₁`, at the picture `q`
-(`def:pencil-ear-data`): `z₁` on `V₁`, the plane `ha` at the first interior body `xf`, the plane
+(a part of `earConfig`): `z₁` on `V₁`, the plane `ha` at the first interior body `xf`, the plane
 `hb` at the last `xl`, the free heights `m` at the other interior bodies `X`, and `0` elsewhere. -/
 noncomputable def earHeight (q : α × Fin 2 → K) (m : α → K) : α → K :=
   fun w => if w ∈ V₁ then z₁ w else if w = xf then ha ⬝ᵥ pencilPicturePoint q w
     else if w = xl then hb ⬝ᵥ pencilPicturePoint q w else if w ∈ X then m w else 0
 
-/-- **The configuration of ear data** (`def:pencil-ear-data`), as the configuration point function
+/-- **The configuration of ear data** (`def:pencil-d-ear-data`), as the configuration point function
 `PanelHingeFramework.ofNormals` reads: the points of `(earPicture s, earHeight … (s ∘ inr))`. -/
 noncomputable def earConfig (s : (α × Fin 2) ⊕ α → K) : α × Fin 4 → K :=
   fun p => pencilConfigPoint (earPicture V₁ q₁ s)
@@ -116,8 +117,7 @@ theorem eval_earPicturePoly (s : (α × Fin 2) ⊕ α → K) (p : α × Fin 2) :
   unfold earPicturePoly earPicture
   split_ifs <;> simp
 
-/-- **The configuration points of ear data are polynomial in the ear data**
-(`lem:pencil-ear-data`). -/
+/-- **The configuration points of ear data are polynomial in the ear data.** -/
 theorem eval_earPointPoly (s : (α × Fin 2) ⊕ α → K) (p : α × Fin 4) :
     MvPolynomial.eval s (earPointPoly V₁ q₁ z₁ xf xl X ha hb p) =
       earConfig V₁ q₁ z₁ xf xl X ha hb s p := by
@@ -138,7 +138,7 @@ theorem eval_earPointPoly (s : (α × Fin 2) ⊕ α → K) (p : α × Fin 4) :
         · by_cases hX : w ∈ X <;> simp [hw, hf, hl, hX]
   · simp [earPointPoly, earConfig, pencilConfigPoint]
 
-/-- **Pictures along the ear data** (`lem:pencil-ear-data-picture`): a polynomial in the picture
+/-- **Pictures along the ear data**: a polynomial in the picture
 becomes a polynomial in the ear data. -/
 theorem eval_bind₁_earPicturePoly (s : (α × Fin 2) ⊕ α → K) (P : MvPolynomial (α × Fin 2) K) :
     MvPolynomial.eval s (MvPolynomial.bind₁ (earPicturePoly V₁ q₁) P) =
@@ -159,8 +159,7 @@ theorem earPicture_of_mem (s : (α × Fin 2) ⊕ α → K) {w : α} (hw : w ∈ 
     earPicture V₁ q₁ s (w, i) = q₁ (w, i) := by
   simp [earPicture, hw]
 
-/-- **On `V₁` the configuration of ear data is the base configuration**
-(`lem:pencil-ear-data`). -/
+/-- **On `V₁` the configuration of ear data is the base configuration.** -/
 theorem earConfig_of_mem (s : (α × Fin 2) ⊕ α → K) {w : α} (hw : w ∈ V₁) (i : Fin 4) :
     earConfig V₁ q₁ z₁ xf xl X la lb s (w, i) = pencilConfigPoint q₁ z₁ w i := by
   fin_cases i <;> simp [earConfig, pencilConfigPoint, earPicture, earHeight, hw]
@@ -184,7 +183,7 @@ theorem earConfig_last (s : (α × Fin 2) ⊕ α → K) (hw : xl ∉ V₁) (hfl 
 end EarDataFacts
 
 open Classical in
-/-- **The heights of ear data are lifting heights** (`lem:pencil-ear-data`): at a picture
+/-- **The heights of ear data are lifting heights** (`lem:pencil-d-ear-data` (1)): at a picture
 admissible for `G`, the base heights `z₁ ∈ L_{G[V₁]}(q)`, continued by planes `la`, `lb` agreeing
 with `z₁` on the closed neighbourhoods of `a`, `b` in `G[V₁]` to the first and last interior bodies
 and freely in the middle, form a height of `G`. This is `Graph.earExtend_mem_liftingSpace` with
@@ -243,7 +242,7 @@ theorem _root_.Graph.earHeight_mem_liftingSpace [Finite α] {G : Graph α β} {V
         · exact absurd h' hva
         · exact absurd h' hvb
 
-/-! ## Openness along a polynomial parametrization (`lem:pencil-ear-data-open`)
+/-! ## Openness along a polynomial parametrization
 
 A polynomial parametrization of the configuration points, `P : α × Fin 4 → MvPolynomial σ K`, gives
 the point of body `w` at the parameter `s` as `fun j => eval s (P (w, j))`. Each bound below holds
@@ -254,7 +253,7 @@ section Transfer
 variable {σ : Type*}
 
 /-- The flat coordinates of the join of two polynomial points (a step of
-`lem:pencil-ear-data-open`), by the formula of `lem:pencil-join-flat`. -/
+`exists_mvPolynomial_le_finrank_sup_span_pointJoin`), by the formula of `lem:pencil-join-flat`. -/
 noncomputable def joinPoly (A B : Fin 4 → MvPolynomial σ K) :
     Fin 3 ⊕ Fin 3 → MvPolynomial σ K
   | Sum.inl j => A 2 * ![B 0, B 1, B 3] j - B 2 * ![A 0, A 1, A 3] j
@@ -270,13 +269,12 @@ theorem eval_joinPoly (A B : Fin 4 → MvPolynomial σ K) (s : σ → K) (t : Fi
       planarProj_apply]
     congr 2
 
-/-- **A span lower bound is open along the parametrization** (`lem:pencil-ear-data-open`): for a
-fixed subspace `ρ` and any family of joins of configuration points, `N ≤ dim(ρ ⊔ span joins)` at
-`s₀` persists off the zero set of a polynomial nonzero at `s₀`. A basis of `ρ` together with the
-joins has polynomial flat coordinates (`eval_joinPoly`), and `N` of them independent at `s₀` stay
-independent off the zero set of a maximal minor
-(`exists_polynomial_ne_zero_of_linearIndependent_at_reindex`). No admissibility and no nonzero hinge
-is asked of the witness. -/
+/-- **A span lower bound is open along the parametrization**: for a fixed subspace `ρ` and any
+family of joins of configuration points, `N ≤ dim(ρ ⊔ span joins)` at `s₀` persists off the zero set
+of a polynomial nonzero at `s₀`. A basis of `ρ` together with the joins has polynomial flat
+coordinates (`eval_joinPoly`), and `N` of them independent at `s₀` stay independent off the zero set
+of a maximal minor (`exists_polynomial_ne_zero_of_linearIndependent_at_reindex`). No admissibility
+and no nonzero hinge is asked of the witness. -/
 theorem exists_mvPolynomial_le_finrank_sup_span_pointJoin {ι : Type*}
     (ρ : Submodule K (ScrewSpace K 2)) (P : α × Fin 4 → MvPolynomial σ K) (u w : ι → α)
     {s₀ : σ → K} {N : ℕ}

@@ -12,15 +12,15 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # The step at three interior bodies of an open ear, in dimensions three to six
 
-The step `thm:pencil-d-open-ear-three` (`blueprint/src/chapter/pencil-d.tex`,
-`sec:pencil-d-short`), with `m` heights, `1 ≤ m ≤ 4`, that is `3 ≤ d ≤ 6`:
-`Graph.HasLiftedRankGrade.of_openEar_three`.
+The step `thm:pencil-d-open-ear-three` (`blueprint/src/chapter/pencil-d.tex`), with `m` heights,
+`1 ≤ m ≤ 4`, that is `3 ≤ d ≤ 6`: `Graph.HasLiftedRankGrade.of_openEar_three`.
 
 * `exists_mvPolynomial_earDataGrade_starsCond_three`: the third condition on the ear data, off a
   nonzero polynomial, when `2 ≤ m` and `dim ρ ≤ 2` (`not_starGrade_sup_le_of_finrank_le_two`,
   `Grade/Stars.lean`) or `d + κ ≤ 6` (by stars-three).
 * `Graph.HasLiftedRankGrade.of_openEar_three`: the factoring through `G″` with the insertion
-  hypothesis at the base data (`Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base`), the picture
+  hypothesis at the base data (`Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base`,
+  `lem:pencil-d-chain-suppressed`), the picture
   off glued-ends' polynomial for `G[V₁]` and the heights off planes-meet's for `G″`.
 * `Graph.HasLiftedRank.of_openEar_three` (`thm:pencil-lifted-open-ear-three`): the open ear with
   three interior bodies at `d = 3`, derived from the last at one height (the last section).

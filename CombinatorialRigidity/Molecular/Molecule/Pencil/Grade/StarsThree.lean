@@ -10,14 +10,14 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Stars
 /-!
 # A span containing two stars, at three interior bodies, in every dimension
 
-The node `lem:pencil-d-stars-three` of `blueprint/src/chapter/pencil-d.tex`, `sec:pencil-d-short`,
-in dimension `d = k + 1`, on `V = Fin (k + 2) → K`: `exists_mvPolynomial_starsThree`.
+The node `lem:pencil-d-stars-three` of `blueprint/src/chapter/pencil-d.tex`, in dimension
+`d = k + 1`, on `V = Fin (k + 2) → K`: `exists_mvPolynomial_starsThree`.
 
 Its proof is that of `lem:pencil-d-stars-four` (`exists_mvPolynomial_starsFour`, `Grade/Stars.lean`)
 on the forms on `⋀²`: the dual kernel curve for the family `starsFamily` at two interior points,
 the first-order steps `forall_normalsJoin_eq_zero_of_firstOrder` and
 `forall_mem_normalsJoin_eq_zero_of_pivot`, and the bound
-`finrank_add_two_le_of_forall_ιMulti_eq_zero` of `lem:pencil-d-two-stars` (3). The chapter's
+`finrank_add_two_le_of_forall_ιMulti_eq_zero` (`lem:pencil-d-form-radical`). The chapter's
 statement and proof follow it (`notes/Cleanup42.md`, R-13, aligned). The source (SHORT-CORE
 workbook, S32) reads the annihilators in `⋀^(d-1)` and first finds four independent points, which
 takes `κ ≤ 1` and `p_a`, `p_b` independent; here a coordinate of `y₁ ∨ y₃` takes that step's

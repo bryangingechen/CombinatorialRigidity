@@ -115,12 +115,13 @@ bodies, and proves it at $G$. Every step ends with
 configuration they need. \Cref{sec:pencil-d-induction} describes the
 scheme that the steps share. \Cref{sec:pencil-d-cut} proves the steps at
 a cut vertex and along a path of bridges, \cref{sec:pencil-d-contract}
-the two contractions, and \cref{sec:pencil-d-long} the steps at a cycle
-and at an open ear with at least five interior bodies. Two subsections
-below prove the other steps:
+the two contractions, \cref{sec:pencil-d-long} the steps at a cycle and
+at an open ear with at least five interior bodies, and
+\cref{sec:pencil-d-short} the one at an open ear with four. Two
+subsections below prove the other steps:
 \begin{itemize}
-  \item an open ear with three or four interior bodies
-    (\cref{sec:main-component-short});
+  \item an open ear with three interior bodies
+    (\cref{thm:pencil-lifted-open-ear-three});
   \item an open ear with one or two interior bodies whose ends are not
     adjacent (\cref{sec:main-component-orbit}).
 \end{itemize}
@@ -341,17 +342,13 @@ for an open ear with at least five interior bodies are those of
   there. The screw space has dimension six.
 \end{proof}
 
-\subsection{Open ears with three or four interior bodies}
-\label{sec:main-component-short}
+\subsection{Four independent points, and open ears with three interior bodies}
 
-The ear steps for an open ear $a - x_1 - \cdots - x_k - b$ on $V_1$ with $k = 3$ and $k = 4$
-interior bodies, whose ends may be adjacent, are the case $d = 3$ of
-\cref{thm:pencil-d-open-ear-three} and of \cref{thm:pencil-d-open-ear-four}
-(\cref{sec:pencil-d-short}). This subsection holds the geometry of lines
-in the screw space $\bigwedge^2 K^4$ at $d = 3$ that the steps at one and
-two interior bodies use (\cref{sec:main-component-orbit}). Ranks are
-computed with the joins of the points as hinges
-(\cref{lem:pencil-config-point-join-rank}).
+The step at an open ear with three interior bodies is the case $d = 3$ of
+\cref{thm:pencil-d-open-ear-three}, and with four it is
+\cref{thm:pencil-d-open-ear-four}. The first lemma is about the screw space
+$\bigwedge^2 K^4$ at $d = 3$, and the step with two interior bodies uses it
+(\cref{sec:main-component-orbit}).
 
 The next lemma is the case $d = 3$ of KT
 Lemma~2.1~\cite[pp.~651--652]{katohTanigawa2011}
@@ -374,153 +371,6 @@ vectors of $K^4$.
   products $e_i \wedge e_j$, $i < j$, of the vectors of a basis
   $e_0, \dots, e_3$ are a basis of $\bigwedge^2 K^4$, and
   $p_i \vee p_j = p_i \wedge p_j$ (\cref{def:extensor}).
-\end{proof}
-
-In the steps of every dimension, whose insertion lemma (\cref{lem:pencil-d-insertion}) runs the
-proof of the next lemma, the points $y$ and $y'$ are those of
-$x_1$ and $x_3$, in either order. Then $W$ is the span for $G''$, with the join
-$y \vee y'$ at its edge $x_1 x_3$, and $W_t$ is the span for $G$ with
-$x_2$ put back at $y + t u$.
-
-\begin{lemma}[Putting a body back next to a neighbour]
-  \label{lem:pencil-insertion}
-  \lean{CombinatorialRigidity.Molecular.exists_insertion_gain_grade}
-  \leanok
-  \uses{def:extensor, lem:pencil-join-flat}
-  Let $K$ be infinite, let $\rho \subseteq \bigwedge^2 K^4$ be a subspace
-  and $F$ a finite family in $\bigwedge^2 K^4$, let $y, y', u \in K^4$, and
-  let $W = \rho + \operatorname{span} F + K\,(y \vee y')$. For $t \in K$
-  write $W_t = \rho + \operatorname{span} F +
-  \operatorname{span}\bigl(y \vee (y + t u),\ (y + t u) \vee y'\bigr)$.
-  If $y \vee u \notin W$, then $\dim W_t \ge \dim W + 1$ for some
-  $t \neq 0$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  Write $R = \rho + \operatorname{span} F$. For $t \neq 0$,
-  $y \vee (y + t u) = t\,(y \vee u)$ and
-  $(y + t u) \vee y' = v_t$ with $v_t = y \vee y' + t\,(u \vee y')$.
-  So $W_t$ contains $R$, $y \vee u$ and $v_t$. A vector $v$ outside a
-  subspace $S$ has $v + t w \notin S$ for one of any two distinct nonzero
-  values of $t$, since otherwise $S$ contains $w$ and then $v$. As $K$ is
-  infinite, two such values exist.
-
-  If $y \vee y' \in R$, then $W = R$, and
-  $\dim W_t \ge \dim\bigl(R + K\,(y \vee u)\bigr)
-  = \dim W + 1$ for every $t \neq 0$.
-
-  Otherwise $\dim W = \dim R + 1$, and
-  $y \vee y' \notin R + K\,(y \vee u)$, since a relation
-  $y \vee y' = r + c\,(y \vee u)$ with $r \in R$ has $c \neq 0$ and
-  puts $y \vee u$ in $W$. So some $t \neq 0$ has
-  $v_t \notin R + K\,(y \vee u)$, and $\dim W_t \ge \dim R + 2 =
-  \dim W + 1$.
-\end{proof}
-
-The ear data below parametrize the second stage of the configuration.
-They serve the step with three interior bodies, and the step
-with two interior bodies at non-adjacent ends
-(\cref{thm:pencil-lifted-open-ear-two-orbit}). In the step with three
-interior bodies, the same ear data also give configurations of
-$G''$, whose ear has the same first and last interior bodies.
-
-\begin{definition}[The ear data over fixed base data]
-  \label{def:pencil-ear-data}
-  \lean{CombinatorialRigidity.Molecular.earPicture, CombinatorialRigidity.Molecular.earHeight,
-    CombinatorialRigidity.Molecular.earConfig}
-  \leanok
-  \uses{def:pencil-lifting-space, def:pencil-admissible-picture, def:pencil-d-configuration}
-  Let $a - x_1 - \cdots - x_k - b$ be an open ear of $G$ on $V_1$ with $k \ge 2$. Fix \emph{base
-  data}: a picture $q_1$, heights $z_1 \in L_{G[V_1]}(q_1)$, and $h_a, h_b \in K^3$ with
-  $z_1(w) = h_a \cdot (q_1(w), 1)$ on the closed neighbourhood of $a$ in $G[V_1]$, and likewise $h_b$
-  at $b$. The \emph{ear data} are a point $s$ giving every body a point of $K^2$ and a value in $K$.
-  They give the picture $q(s)$, equal to $q_1$ on $V_1$ and to the points of $s$ elsewhere, and
-  the height $z(s)$, equal to $z_1$ on $V_1$, to $h_a \cdot (q(s)_{x_1}, 1)$ at $x_1$, to
-  $h_b \cdot (q(s)_{x_k}, 1)$ at $x_k$, to the value of $s$ at the other interior bodies, and to
-  $0$ elsewhere. The configuration of $s$ is $(q(s), z(s))$.
-\end{definition}
-
-\begin{lemma}[An open ear over fixed base data]
-  \label{lem:pencil-ear-data}
-  \lean{Graph.earHeight_mem_liftingSpace, CombinatorialRigidity.Molecular.eval_earPointPoly,
-    CombinatorialRigidity.Molecular.earConfig_of_mem}
-  \leanok
-  \uses{def:pencil-ear-data, def:pencil-lifting-space, def:pencil-admissible-picture,
-        def:pencil-d-configuration}
-  If $q(s)$ is admissible for $G$, then $z(s) \in L_G(q(s))$. The points of the configuration
-  $(q(s), z(s))$ are polynomial in $s$, and on $V_1$ they are those of $(q_1, z_1)$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-ear-fibre}
-  The lifting space of $G[V_1]$ and the closed neighbourhoods of $a$ and $b$ in $G[V_1]$ read
-  the picture only on $V_1$, where $q(s)$ is $q_1$. So $z(s)$
-  agrees with an affine function of the picture on the closed neighbourhood in $G$ of every body
-  of $V_1$. At $a$ this neighbourhood is the one in $G[V_1]$ together with $x_1$, and $z(s)$
-  agrees with $h_a$ on it. At $b$ it is the one in $G[V_1]$ together with $x_k$, which differs
-  from $x_1$ as $k \ge 2$, and $z(s)$ agrees with $h_b$ on it. At any other body of $V_1$ it lies
-  inside $V_1$, where $z(s)$ is $z_1$. As $z(s)$ vanishes off $V(G)$,
-  \cref{lem:pencil-ear-fibre}(1) applies.
-
-  Every coordinate of a point of the configuration is a constant, a coordinate of $s$, or, at
-  $x_1$ and $x_k$, affine in the picture coordinates of $s$. This proves the polynomial claim. On
-  $V_1$ the coordinates are those of the base data.
-\end{proof}
-
-The next two lemmas make each condition of the steps a polynomial
-condition on the ear data.
-
-\begin{lemma}[Pictures along the ear data]
-  \label{lem:pencil-ear-data-picture}
-  \lean{CombinatorialRigidity.Molecular.eval_bind₁_earPicturePoly}
-  \leanok
-  \uses{def:pencil-ear-data, def:pencil-admissible-picture}
-  If $P$ is a polynomial in the picture, $s \mapsto P(q(s))$ is a polynomial in $s$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  Every coordinate of $q(s)$ is a constant or a coordinate of $s$ (\cref{def:pencil-ear-data}), so
-  substituting them for the picture's coordinates in $P$ gives a polynomial in $s$.
-\end{proof}
-
-\begin{lemma}[Openness along a polynomial parametrization]
-  \label{lem:pencil-ear-data-open}
-  \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_le_finrank_sup_span_pointJoin}
-  \leanok
-  \uses{def:pencil-d-configuration}
-  Let the points of a configuration be polynomial in a parameter $s$. If, at one parameter,
-  $\dim(\rho + \operatorname{span} F) \ge n$ for a fixed subspace
-  $\rho \subseteq \bigwedge^2 K^4$ and a family $F$ of joins of points of the configuration, there
-  is a polynomial in $s$, nonzero there, such that this bound holds wherever it does not vanish.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-join-flat}
-  Take a basis of $\rho$ together with $F$. The coordinates of its members are polynomial in $s$
-  (\cref{lem:pencil-join-flat}), and $n$ of them are linearly independent at the given parameter.
-  They stay independent wherever a maximal minor of their coordinate matrix, nonzero there, does
-  not vanish.
-\end{proof}
-
-\begin{theorem}[An open ear with four interior bodies]
-  \label{thm:pencil-lifted-open-ear-four}
-  \lean{Graph.HasLiftedRank.of_openEar_four}
-  \leanok
-  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses,
-        def:graph-operations}
-  Let $K$ be infinite and let $G$ satisfy the standing hypotheses, with
-  an open ear $a - x_1 - x_2 - x_3 - x_4 - b$ on $V_1$ whose ends $a$ and
-  $b$ may be adjacent. Let $G''$ be $G$ with $x_2$ suppressed: the
-  splitting-off $G_{x_2}^{x_1 x_3}$ (\cref{def:graph-operations}) whose
-  new edge $x_1 x_3$ carries the label of the deleted edge $x_1 x_2$. If
-  the general configurations of $G[V_1]$ and of $G''$ attain, then the
-  general configuration of $G$ attains.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{thm:pencil-d-open-ear-four}
-  This is \cref{thm:pencil-d-open-ear-four} at $d = 3$, where $D = 6$, with one height and four
-  interior bodies.
 \end{proof}
 
 \begin{theorem}[An open ear with three interior bodies]
@@ -556,7 +406,7 @@ condition on the ear data.
   are adjacent when $p_1 = 1$. For $k \ge 5$,
   \cref{thm:pencil-d-open-ear-long} applies, at $d = 3$. For $k = 3, 4$,
   \cref{thm:pencil-lifted-open-ear-three} and
-  \cref{thm:pencil-lifted-open-ear-four} apply, since suppressing $x_2$
+  \cref{thm:pencil-d-open-ear-four} apply, since suppressing $x_2$
   leaves the $\theta$-graph with paths of $p_1$, $p_2$ and $p_3 - 1$
   edges. For $k = 2$ the only ear step is
   \cref{thm:pencil-lifted-open-ear-two-orbit}, which asks that the ends not
@@ -602,7 +452,7 @@ The hypothesis on the merged deficiency places the planes of the two
 ends. At a solution $(z, h)$ of the lifting system of $G[V_1]$
 (\cref{def:pencil-lifting-system}), let $\pi_a$ and $\pi_b$ be
 the graphs of $h_a$ and $h_b$, the planes of $a$ and $b$
-(\cref{sec:main-component-short}). As $z_b = h_b \cdot (q_b, 1)$, the
+(\cref{lem:pencil-d-condition-linear}). As $z_b = h_b \cdot (q_b, 1)$, the
 point $p_b$ lies on $\pi_a$ exactly when $h_a - h_b$ vanishes at
 $(q_b, 1)$, and likewise for $p_a$ and $\pi_b$. If both held, $z$ would be
 a height of $G[V_1] + ab$, the graph $G[V_1]$ with the edge $ab$ added.
@@ -651,9 +501,9 @@ $p_a \vee y$ and $y \vee p_b$. Unless $W$ is the whole screw space,
 one of the other four lies outside $W$. We then place $x_1$ on $\pi_a$
 and $x_2$ on $\pi_b$, on lines through $y$ chosen for that join, and the
 span gains a dimension (\cref{lem:pencil-insertion-two}). The heights
-follow the points through the ear data (\cref{def:pencil-ear-data}). A
-general ear datum gives the configuration of $G$, as in the second stage
-of \cref{sec:main-component-short}.
+follow the points, in a placement of the ear (\cref{def:pencil-d-ear-data}).
+A general placement gives the configuration of $G$, as in the proof of
+\cref{lem:pencil-d-chain-suppressed}.
 
 We prove the independence and the incidence first, then the
 configuration and the step with one interior body, and then the
@@ -899,7 +749,7 @@ lemma are the new points of the two interior bodies.
   So if $u \vee x_2 \notin W$, some $t \neq 0$ gives dimension at least
   $\dim W + 1$, since a vector outside a subspace stays outside it after
   adding $t$ times another for some $t \neq 0$ (as in the proof of
-  \cref{lem:pencil-insertion}). It remains to choose $u$ and $\sigma$ with
+  \cref{lem:pencil-d-insertion}(1)). It remains to choose $u$ and $\sigma$ with
   $u \vee x_2 \notin W$. If $y \vee u_0 \notin W$, take $u = u_0$ and
   $\sigma = 0$. Otherwise, for $\sigma \notin \{0, 1\}$, the join
   $u \vee x_2$ is modulo $W$ a nonzero multiple of $u_0 \vee p_b$ when
@@ -935,8 +785,8 @@ lemma are the new points of the two interior bodies.
   \uses{lem:pencil-one-ear-base, lem:pencil-lifted-main-picture-open,
         lem:pencil-lifted-fibre-intersection, lem:block-rank-ear,
         lem:pencil-config-point-join-rank, lem:pencil-insertion-two,
-        def:pencil-ear-data, lem:pencil-ear-data, lem:pencil-ear-data-picture,
-        lem:pencil-ear-data-open, lem:pencil-d-lifting-restrict,
+        def:pencil-d-ear-data, lem:pencil-d-ear-data,
+        lem:pencil-d-lifting-restrict,
         lem:splitoff-deficiency-reuse,
         lem:deficiency-ear, lem:pencil-d-lifted-one-witness}
   Write $f = \operatorname{def}(\tilde G[V_1])$, and compute ranks with the
@@ -971,18 +821,19 @@ lemma are the new points of the two interior bodies.
   y_2 \vee p_b)$.
 
   \emph{The configuration of $G$.} Take as base data the restriction of
-  $(q, z)$ to $V_1$, with the affine functions of $\pi_a$ and $\pi_b$
-  (\cref{def:pencil-ear-data}). The points $y_1$ and $y_2$ at $x_1$ and
-  $x_2$ are the configuration of one ear datum of $G$. So the bound
-  $\dim(\rho + \Lambda) \ge \min(s + 1, 6)$ holds off the zero set of a
-  polynomial in the ear data that is nonzero there
-  (\cref{lem:pencil-ear-data-open}). The regular-picture condition of $G$ is
-  a polynomial condition on the ear data too, nonzero at the ear datum
-  with picture $q$ (\cref{lem:pencil-ear-data-picture}). At a common
-  non-root the picture is a regular picture of $G$, so the hinges are
-  nonzero, and the heights lie in $L_G$ (\cref{lem:pencil-ear-data}). The
-  rank of $G[V_1]$ and $\rho$ are those of the base data
-  (\cref{lem:pencil-d-lifting-restrict}(2)).
+  $(q, z)$ to $V_1$, with the planes $\pi_a$ and $\pi_b$
+  (\cref{def:pencil-d-ear-data}). The points $y_1$ and $y_2$ at $x_1$ and
+  $x_2$ are a placement of the ear of $G$. So the bound
+  $\dim(\rho + \Lambda) \ge \min(s + 1, 6)$ holds for a general
+  placement: some of the vectors that span $\rho + \Lambda$ are linearly
+  independent at this placement, and they are so wherever some minor of
+  their coordinates, a polynomial on the space of placements, does not
+  vanish. The picture of a general placement is a regular picture of $G$,
+  since $q$ is regular, and it is the picture of a placement
+  (\cref{lem:pencil-lifted-main-picture-open}). At a placement with both
+  properties the hinges are nonzero, and the heights lie in $L_G$
+  (\cref{lem:pencil-d-ear-data}(1)). The rank of $G[V_1]$ and $\rho$ are
+  those of the base data (\cref{lem:pencil-d-lifting-restrict}(2)).
 
   \emph{The count.} $\operatorname{def}(\tilde G_1) \le
   \operatorname{def}(\tilde G)$ (\cref{lem:splitoff-deficiency-reuse}), and
@@ -1053,7 +904,7 @@ $W$ is the set contracted.
     & \raggedright an open ear (\cref{thm:pencil-lifted-open-ear-three})
     & \raggedright $G[V_1]$, and $G$ with $x_2$ suppressed \tabularnewline
   \raggedright a usable chain with $k = 4$
-    & \raggedright an open ear (\cref{thm:pencil-lifted-open-ear-four})
+    & \raggedright an open ear (\cref{thm:pencil-d-open-ear-four})
     & \raggedright $G[V_1]$, and $G$ with $x_2$ suppressed \tabularnewline
   \raggedright a usable chain with $k \ge 5$
     & \raggedright an open ear (\cref{thm:pencil-d-open-ear-long})
@@ -1156,7 +1007,7 @@ from the count of the bodies of degree two.
   \leanok
   \uses{cor:pencil-d-jj-flat, thm:pencil-d-cut, thm:pencil-d-bridge,
         thm:pencil-d-cycle, thm:pencil-d-open-ear-long,
-        thm:pencil-lifted-open-ear-four, thm:pencil-lifted-open-ear-three,
+        thm:pencil-d-open-ear-four, thm:pencil-lifted-open-ear-three,
         thm:pencil-lifted-open-ear-two-orbit, thm:pencil-lifted-open-ear-one,
         cor:pencil-d-contract-rigid, thm:pencil-d-contract-additive}
   (1) Each clause of \cref{def:pencil-step-applies}, and each alternative
@@ -1166,7 +1017,7 @@ from the count of the bodies of degree two.
   and the path of bridges (\cref{thm:pencil-d-cut},
   \cref{thm:pencil-d-bridge}), the cycle (\cref{thm:pencil-d-cycle}),
   the open ears (\cref{thm:pencil-d-open-ear-long},
-  \cref{thm:pencil-lifted-open-ear-four},
+  \cref{thm:pencil-d-open-ear-four},
   \cref{thm:pencil-lifted-open-ear-three},
   \cref{thm:pencil-lifted-open-ear-two-orbit},
   \cref{thm:pencil-lifted-open-ear-one}) and the two contractions

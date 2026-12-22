@@ -14,7 +14,7 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # Glued ends in the plane bound the relative screws
 
-The node `lem:pencil-d-glued-ends` of `blueprint/src/chapter/pencil-d.tex`, `sec:pencil-d-short`:
+The node `lem:pencil-d-glued-ends` of `blueprint/src/chapter/pencil-d.tex`:
 `Graph.exists_mvPolynomial_gluedEnds`. For a simple graph `G` with at least three members in every
 closed neighbourhood and bodies `a`, `b` with disjoint closed neighbourhoods, a nonzero polynomial
 `g` in the picture has, wherever `g(q) ≠ 0` and `r ≤ 2` (`r` the dimension of the differences

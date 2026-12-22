@@ -165,7 +165,7 @@ on.
 In the coverage in dimension $d$, a chain with more than $\ell$
 interior bodies is settled by an ear step with at least three interior
 bodies; at $d = 3$ these are \cref{thm:pencil-lifted-open-ear-three},
-\cref{thm:pencil-lifted-open-ear-four} and \cref{thm:pencil-d-open-ear-long}. A
+\cref{thm:pencil-d-open-ear-four} and \cref{thm:pencil-d-open-ear-long}. A
 core is settled by the contraction (\cref{thm:pencil-d-contract-additive}).
 The general configuration of $G$ attains in dimension three
 (\cref{thm:pencil-lifted-coverage}).
@@ -346,361 +346,25 @@ in dimension $d$ (\cref{lem:pencil-d-lifted-rank-of-le}).
   rigidity read at $D$ and additivity in the plane.
 \end{proof}
 
-\subsection{Open ears with three or more interior bodies in every dimension}
-\label{sec:pencil-d-short}
+\subsection{Open ears with three interior bodies in every dimension}
 
-This section proves the ear steps of the induction in dimension $d$ at
-an open ear $a - x_1 - \cdots - x_k - b$ on $V_1$ (\cref{def:open-ear})
-with $k \ge 3$ interior bodies, whose ends may be adjacent. Let $G''$ be
-$G$ with $x_2$ suppressed: the splitting-off $G_{x_2}^{x_1 x_3}$
-(\cref{def:graph-operations}) whose new edge $x_1 x_3$ carries the label
-of the deleted edge $x_1 x_2$. It has the same $G[V_1]$, and the open ear
-$a - x_1 - x_3 - \cdots - x_k - b$ on $V_1$ with $k - 1$ interior
-bodies. The steps assume that the general configurations of $G[V_1]$ and
-of $G''$ attain in dimension $d$. With four or more interior bodies the
-step holds in every dimension (\cref{thm:pencil-d-open-ear-four}), and
-with three in dimensions three to six
-(\cref{thm:pencil-d-open-ear-three}). At $d = 3$ they are
-\cref{thm:pencil-lifted-open-ear-four}, the first step at one height, and
-\cref{thm:pencil-lifted-open-ear-three}. By
-\cref{thm:pencil-d-chain-or-core}, the coverage in dimension $d \ge 5$
-needs an ear step only at chains with four or more interior bodies, and
-at $d = 4$ it also needs the step at three.
-
-We compute ranks with joins in place of hinges. The motions of a subgraph
-at a configuration, the space $\rho \subseteq \bigwedge^2 K^{d+1}$ of the
-relative screws of $a$ and $b$ in $G[V_1]$, the span
-$\Lambda \subseteq \bigwedge^2 K^{d+1}$ of the joins of the ear and the ear
-rank formula are those of \cref{eq:pencil-chain-rank}. We write $(\star)$
-for the chain bound (\cref{eq:pencil-chain-bound}). A configuration of $G$
-over a regular picture of $G$, with heights in $L_G(q)^{d-2}$, at which
-$G[V_1]$ has its target, has rank at least $\operatorname{tgt}_d(G)$ as
-soon as $(\star)$ holds.
-
-We count against $G''$. Let $W$ be the span of $\rho$ and the joins of
-the ear of $G''$. Where $G[V_1]$ and $G''$ have their targets, the ear
-rank formula at $G''$ bounds $\dim W$ below, and $(\star)$ asks for at
-most one dimension more. To gain it we put $x_2$ back on a line through
-the point $y_1$ of $x_1$ or the point $y_3$ of $x_3$
-(\cref{lem:pencil-d-insertion}). This raises the span by one unless $W$
-contains every line through that point. It therefore suffices that $W$
-be all of $\bigwedge^2 K^{d+1}$ whenever it contains every line through
-$y_1$ and every line through $y_3$, at a general choice of the points of
-the ear.
-
-At $d = 3$ the lines through two points span a hyperplane of
-$\bigwedge^2 K^4$, and one linear form decides whether $W$ is
-everything. In dimension $d$ the lines through two points span a subspace
-of codimension $\binom{d-1}{2}$, which is one at $d = 3$ and three at
-$d = 4$ (\cref{lem:pencil-d-two-stars}). We work instead with the annihilator of
-$W$, and move the points of the ear along lines to first order
-(\cref{lem:pencil-d-kernel-curve}). With four or more interior bodies the
-point $y_3$ is free, and at general points of the ear $W$ is everything
-whenever it contains both stars, for every subspace $\rho$
-(\cref{lem:pencil-d-stars-four}). With three,
-$y_1$ and $y_3$ lie in the planes $\Pi_a$ and $\Pi_b$ of the ends. The
-conclusion then holds for every $\rho$ when $\Pi_a$ and $\Pi_b$ meet in a
-subspace of small dimension (\cref{lem:pencil-d-stars-three}). We show
-with the lifting planes of $G[V_1]$ that they do whenever $W$ contains
-the lines through $y_1$ and $y_3$ without being everything
-(\cref{lem:pencil-d-glued-ends}, \cref{lem:pencil-d-planes-meet}). We
-first collect the linear algebra, then the ear data, and then prove the
-two steps.
-
-Throughout this section $D = \binom{d+1}{2}$ is the dimension of
-$\bigwedge^2 K^{d+1}$. We write $\wedge$ for the product of
-$\bigwedge K^{d+1}$, so that the join of $u, w \in K^{d+1}$ is
-$u \vee w = u \wedge w$ (\cref{def:join}). The \emph{star} of
-$y \in K^{d+1}$ is the span $\operatorname{star}(y)$ of the joins
-$y \vee u$, $u \in K^{d+1}$: the lines through $y$. A \emph{form} on a
-vector space is a linear map from it to $K$. For a subspace $U$ of
-$\bigwedge^2 K^{d+1}$ we write $U^{\circ}$ for its \emph{annihilator},
-the forms $\varphi$ on $\bigwedge^2 K^{d+1}$ with $\varphi(c) = 0$ for
-every $c \in U$. Then $\dim U^{\circ} = D - \dim U$,
-$(U + U')^{\circ} = U^{\circ} \cap U'^{\circ}$, and $U \subseteq U'$ if
-and only if $U'^{\circ} \subseteq U^{\circ}$. For a vector space $V$,
-the \emph{radical} of a form $\varphi$ on $\bigwedge^2 V$ is the subspace
-of the $x \in V$ with $\varphi(x \wedge u) = 0$ for every $u \in V$.
-
-% Source: SHORT-CORE workbook (notes/attacks/short-core/workbook.md), S1 (at d = 4)
-% and S22 (every d); part (3) is the divisibility step of S32 and S35. Parts (2) and (3)
-% are stated on the forms on the exterior square, as the Lean proves them
-% (notes/Phase42-design.md section 1, 2026-10-31). Part (1)'s proof extends y, y' to a basis, where the Lean
-% (starGrade_sup_starGrade_eq_ker) takes a section of the quotient map (notes/Cleanup42.md,
-% R-11).
-\begin{lemma}[The lines through two points, in every dimension]
-  \label{lem:pencil-d-two-stars}
-  \lean{CombinatorialRigidity.Molecular.starGrade,
-        CombinatorialRigidity.Molecular.starGrade_sup_starGrade_eq_ker,
-        CombinatorialRigidity.Molecular.finrank_starGrade_sup_starGrade,
-        CombinatorialRigidity.Molecular.dualAnnihilator_starGrade_sup_starGrade,
-        CombinatorialRigidity.Molecular.mem_dualAnnihilator_starGrade_sup_starGrade_iff,
-        CombinatorialRigidity.Molecular.finrank_add_two_le_of_forall_ιMulti_eq_zero}
-  \leanok
-  \uses{def:join, def:extensor}
-  Let $d \ge 3$, let $y, y' \in K^{d+1}$ be linearly independent, and let
-  $Q = K^{d+1} / \langle y, y' \rangle$, with $\bar x$ the image of $x$.
-  Let $\pi \colon \bigwedge^2 K^{d+1} \to \bigwedge^2 Q$ be the map
-  induced by the quotient.
-  \begin{enumerate}
-    \item $\operatorname{star}(y) + \operatorname{star}(y')$ is the
-      kernel of $\pi$. It has dimension $2d - 1$ and codimension
-      $\binom{d-1}{2}$.
-    \item Its annihilator is the set of the forms $\psi \circ \pi$, for
-      the forms $\psi$ on $\bigwedge^2 Q$. A form on
-      $\bigwedge^2 K^{d+1}$ lies in it if and only if $y$ and $y'$ lie in
-      its radical.
-    \item If $V$ is a finite-dimensional vector space and a nonzero form on
-      $\bigwedge^2 V$ has a subspace $A$ of $V$ in its radical, then
-      $\dim A + 2 \le \dim V$.
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-d-embedding-join}
-  (1) Extend $e_1 = y$ and $e_2 = y'$ to a basis $e_1, \dots, e_{d+1}$ of
-  $K^{d+1}$. Then $\bar e_3, \dots, \bar e_{d+1}$ is a basis of $Q$. The
-  star of $y$ is spanned by the $e_1 \wedge e_j$, and that of $y'$ by the
-  $e_2 \wedge e_j$. So their sum is spanned by the basis vectors
-  $e_i \wedge e_j$, $i < j$, with $i \le 2$, which are
-  $2(d + 1) - 3 = 2d - 1$ in number. The map $\pi$ sends
-  $e_i \wedge e_j$ to $\bar e_i \wedge \bar e_j$, by the identity for
-  joins in \cref{lem:pencil-d-embedding-join}, which holds for every
-  linear map. The image $\bar e_i \wedge \bar e_j$ is zero when
-  $i \le 2$, and the products with $3 \le i < j$ go to a basis of
-  $\bigwedge^2 Q$. So the kernel is the sum of the stars, and its
-  codimension is $\dim \bigwedge^2 Q = \binom{d-1}{2}$.
-
-  (2) By (1) the sum of the stars is the kernel of $\pi$, and the forms
-  that vanish on the kernel of a linear map are exactly those that factor
-  through it. The sum is spanned by the joins $y \vee u$ and $y' \vee u$,
-  so a form vanishes on it exactly when it vanishes at these joins, that
-  is, when $y$ and $y'$ lie in its radical.
-
-  (3) Let $\varphi$ be a nonzero form on $\bigwedge^2 V$ with
-  $A$ in its radical. The products $u \wedge w$ span $\bigwedge^2 V$, so
-  some pair has $\varphi(u \wedge w) \neq 0$. Then $u \notin A$, as $A$
-  lies in the radical. And $w \notin A + K u$, since for $a \in A$ and
-  $c \in K$,
-  $\varphi(u \wedge (a + c u)) = -\varphi(a \wedge u) = 0$. So
-  $A + K u + K w$ has dimension $\dim A + 2$, and $\dim A + 2 \le \dim V$.
-
-  At $d = 3$ the codimension is one, so the sum of the stars is a
-  hyperplane. In dimension $d$ the codimension
-  is $\binom{d-1}{2}$, which is $3$ at $d = 4$ and $6$ at $d = 5$.
-\end{proof}
-
-\begin{fmlnote}
-  For (1), the proof above extends $y$ and $y'$ to a basis of $K^{d+1}$,
-  and finds the kernel of $\pi$ and the dimensions from the basis
-  vectors $e_i \wedge e_j$. The formalization uses no basis. It takes a
-  linear section $s$ of the quotient map $K^{d+1} \to Q$, and writes
-  $P(x) = s(\bar x)$.
-
-  For $u, w \in K^{d+1}$ we have
-  $u \vee w - Pu \vee Pw = (u - Pu) \vee w - (w - Pw) \vee Pu$. Here
-  $u - Pu$ and $w - Pw$ lie in $\langle y, y' \rangle$, so the right-hand
-  side lies in the sum of the stars. Let $\bigwedge^2 P$ be the map that
-  $P$ induces. As the joins span $\bigwedge^2 K^{d+1}$, the difference
-  $\omega - \bigwedge^2 P(\omega)$ lies in the sum of the stars for
-  every $\omega \in \bigwedge^2 K^{d+1}$. The map $\bigwedge^2 P$
-  factors through $\pi$, so it vanishes on the kernel of $\pi$. Hence
-  every element of the kernel of $\pi$ lies in the sum of the stars.
-
-  The dimensions follow by rank--nullity, as $\pi$ is onto
-  $\bigwedge^2 Q$.
-\end{fmlnote}
-
-% Source: SHORT-CORE workbook, S19 (c), parts I1 and I2. The Lean runs the proof of
-% lem:pencil-insertion at every d (exists_insertion_gain_grade).
-\begin{lemma}[Putting a body back next to a neighbour, in every dimension]
-  \label{lem:pencil-d-insertion}
-  \lean{CombinatorialRigidity.Molecular.exists_insertion_of_starGrade_sup}
-  \leanok
-  \uses{def:join, lem:pencil-d-two-stars}
-  Let $K$ be infinite and $d \ge 3$. Let $R \subseteq \bigwedge^2 K^{d+1}$
-  be a subspace, let $y, y' \in K^{d+1}$ have last coordinate $1$, and
-  let $W = R + K\,(y \vee y')$. If $W$ does not contain
-  $\operatorname{star}(y) + \operatorname{star}(y')$, or
-  $W = \bigwedge^2 K^{d+1}$, then some $x \in K^{d+1}$ with last
-  coordinate $1$ has
-  \[
-    \dim\bigl(R + \operatorname{span}(y \vee x,\ x \vee y')\bigr)
-    \;\ge\; \min(\dim W + 1,\ D).
-  \]
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-insertion}
-  If $W = \bigwedge^2 K^{d+1}$, take $x = y$. Then $y \vee x = 0$, and
-  the span is $W$, of dimension $D$.
-
-  Suppose that $\operatorname{star}(y) \not\subseteq W$. Every line
-  through $y$ is $y \vee u$ with $u$ of last coordinate $0$, since
-  $y \vee v = y \vee (v - \omega\, y)$ when $\omega$ is the last
-  coordinate of $v$. So some such $u$ has $y \vee u \notin W$. The proof
-  of \cref{lem:pencil-insertion} uses only that $K$ is infinite, and it
-  holds in $\bigwedge^2 K^{d+1}$ as it stands. With $R$ in place of
-  $\rho + \operatorname{span} F$, it gives $t \neq 0$ with
-  \[
-    \dim\bigl(R + \operatorname{span}(y \vee (y + tu),\
-    (y + tu) \vee y')\bigr) \;\ge\; \dim W + 1.
-  \]
-  Take $x = y + tu$, which has last coordinate $1$. If
-  $\operatorname{star}(y') \not\subseteq W$, the same argument with $y$
-  and $y'$ exchanged gives $x = y' + tu$, as the exchange changes $W$
-  and the span only by signs of their generators.
-
-  At $d = 3$ this is \cref{lem:pencil-insertion}, which does not use the
-  dimension.
-\end{proof}
-
-% Source: SHORT-CORE workbook, S6 (the tangent lemma, proved there by the Smith form
-% over K[[t]]) and S35 (its form for any target space). The proof follows the Lean
-% (exists_mvPolynomial_kernel_curve, its parameters a subspace of a coordinate space, with
-% exists_mulVec_add_mulVec_eq_zero): the rank bounded along the line, with no field K(t) and
-% no power series (notes/Cleanup42.md, R-9).
-\begin{lemma}[A kernel vector to first order along a line]
-  \label{lem:pencil-d-kernel-curve}
-  \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_kernel_curve}
-  \leanok
-  Let $K$ be infinite, let $Y$ be a finite-dimensional vector space over
-  $K$, and let $M(y)$ be an $N \times n$ matrix whose entries are
-  polynomials in $y \in Y$. Let $m$ be the least dimension of
-  $\ker M(y)$ over $y \in Y$. There is a nonzero polynomial $\mu$ on $Y$
-  such that $\dim \ker M(y) = m$ wherever $\mu(y) \neq 0$. Let
-  $\mu(y_0) \neq 0$ and $w \in Y$, and write
-  $M(y_0 + tw) = M(y_0) + t\, M_w + t^2 M_2(t)$, with $M_w$ a matrix over
-  $K$ and $M_2(t)$ polynomial in $t$. Then for every
-  $\xi_0 \in \ker M(y_0)$ some $\xi_1 \in K^n$ has
-  \[
-    M(y_0)\, \xi_1 + M_w\, \xi_0 \;=\; 0.
-  \]
-\end{lemma}
-\begin{proof}
-  \leanok
-  The largest rank of $M(y)$ is $n - m$. Some minor of size $n - m$ is
-  nonzero at a point of this rank; let $\mu$ be this minor. Wherever
-  $\mu(y) \neq 0$ the rank is at least $n - m$, hence equal to $n - m$,
-  and $\dim \ker M(y) = m$.
-
-  Let $\mu(y_0) \neq 0$ and $\xi_0 \in \ker M(y_0)$, let $r = n - m$ be
-  the rank of $M(y_0)$, and suppose that no $\xi_1$ exists. Then
-  $M_w\, \xi_0$ is not in the range of $M(y_0)$, for if
-  $M_w\, \xi_0 = M(y_0)\, \xi$, then $\xi_1 = -\xi$ would do. Choose
-  $u_1, \dots, u_r \in K^n$ such that $M(y_0)\, u_1, \dots, M(y_0)\, u_r$
-  is a basis of this range. For $t \in K$ consider the $r + 1$ vectors
-  \[
-    M(y_0 + tw)\, u_1,\ \dots,\ M(y_0 + tw)\, u_r,\quad
-    M_w\, \xi_0 + t\, M_2(t)\, \xi_0.
-  \]
-  Their coordinates are polynomials in $t$, and at $t = 0$ they are the
-  vectors $M(y_0)\, u_j$ and $M_w\, \xi_0$, which are linearly
-  independent. So some minor of size $r + 1$ of their coordinate matrix
-  is nonzero at $t = 0$. It is a nonzero polynomial in $t$, and as $K$
-  is infinite it has a non-root $t \neq 0$, at which the $r + 1$ vectors
-  are linearly independent. They lie in the range of $M(y_0 + tw)$: the
-  first $r$ by definition, and the last as
-  \[
-    M(y_0 + tw)\,(t^{-1} \xi_0) \;=\; t^{-1} M(y_0)\, \xi_0
-    + M_w\, \xi_0 + t\, M_2(t)\, \xi_0
-  \]
-  and $M(y_0)\, \xi_0 = 0$. So $M(y_0 + tw)$ has rank at least $r + 1$,
-  more than the largest rank $n - m$. This contradiction gives $\xi_1$.
-\end{proof}
-
-% Source: SHORT-CORE workbook, S35 (every d >= 3, every subspace rho); at d = 4 also S7, S8.
-% The proof follows the Lean (exists_mvPolynomial_starsFour, eq_zero_of_starsFour_firstOrder,
-% exists_mvPolynomial_dual_kernel_curve): forms on the exterior square, where S35 works in the
-% (d-3)-rd exterior power and the quotient by y_1, y_3 (notes/Cleanup42.md, R-8).
-\begin{lemma}[A span containing two stars, at four or more interior bodies]
-  \label{lem:pencil-d-stars-four}
-  \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_starsFour}
-  \leanok
-  \uses{def:join}
-  Let $K$ be infinite, $d \ge 3$ and $k \ge 4$. Let
-  $\rho \subseteq \bigwedge^2 K^{d+1}$ and $\Pi_a, \Pi_b \subseteq K^{d+1}$
-  be subspaces with $\Pi_a \neq 0$, and let $p_a, p_b \in K^{d+1}$. For
-  $y = (y_1, y_3, y_4, \dots, y_k)$ with $y_1 \in \Pi_a$,
-  $y_3, \dots, y_{k-1} \in K^{d+1}$ and $y_k \in \Pi_b$, let $J(y)$ be the
-  span of the $k$ joins
-  \[
-    p_a \vee y_1,\quad y_1 \vee y_3,\quad y_i \vee y_{i+1}\
-    (3 \le i \le k - 1),\quad y_k \vee p_b,
-  \]
-  and let $W(y) = \rho + J(y)$. There is a nonzero polynomial in $y$ such
-  that wherever it does not vanish, $y_1$ and $y_3$ are linearly
-  independent, and $W(y) = \bigwedge^2 K^{d+1}$ whenever $W(y)$ contains
-  $\operatorname{star}(y_1) + \operatorname{star}(y_3)$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-d-two-stars, lem:pencil-d-kernel-curve,
-        lem:pencil-lifted-fibre-intersection}
-  Write $\Sigma(y) = \operatorname{star}(y_1) + \operatorname{star}(y_3)$,
-  and let $Y = \Pi_a \times (K^{d+1})^{k-3} \times \Pi_b$ be the space of
-  the tuples $y$. Fix a basis of $\rho$, the standard basis
-  $e_1, \dots, e_{d+1}$ of $K^{d+1}$ and a basis of
-  $\bigwedge^2 K^{d+1}$. Let $F(y)$ be the family of the basis vectors of
-  $\rho$, the $k$ joins that span $J(y)$, and the joins $y_1 \vee e_l$ and
-  $y_3 \vee e_l$, and let $M(y)$ be the matrix whose rows are the
-  coordinates of its members. Its entries are polynomials in $y$. A form
-  $\varphi$ on $\bigwedge^2 K^{d+1}$ is the vector $\xi$ of its values on
-  the basis, and $M(y)\, \xi$ is the vector of its values on $F(y)$. So
-  $\varphi$ kills $F(y)$ exactly when $M(y)\, \xi = 0$.
-
-  Let $\mu$ be the polynomial of \cref{lem:pencil-d-kernel-curve} for
-  $M$ on $Y$. Take $a \neq 0$ in $\Pi_a$ and $u \notin K a$. At the tuple
-  with $y_1 = a$, $y_3 = u$ and its other points $0$, which lies in $Y$,
-  the join $y_1 \vee y_3$ is nonzero, so one of its coordinates, a
-  polynomial $\nu$ in $y$, is nonzero there. As $\mu$ and $\nu$ are each
-  nonzero at a point of $Y$, so is $\mu \nu$
-  (\cref{lem:pencil-lifted-fibre-intersection}). Let $y \in Y$ have
-  $\mu(y)\, \nu(y) \neq 0$. Then $y_1 \vee y_3 \neq 0$, so $y_1$ and $y_3$
-  are linearly independent.
-
-  Suppose that $W(y) \supseteq \Sigma(y)$ and
-  $W(y) \neq \bigwedge^2 K^{d+1}$, and let $\varphi_0$ be a nonzero form
-  in $W(y)^{\circ}$. It lies in $\Sigma(y)^{\circ}$, so $y_1$ and $y_3$
-  lie in its radical (\cref{lem:pencil-d-two-stars} (2)), and
-  $\varphi_0$ kills $F(y)$.
-
-  For $w \in K^{d+1}$, move $y_3$ along the line $y_3 + tw$ and keep the
-  other points, so that the tuple stays in $Y$. As the join is bilinear,
-  each member $f$ of $F(y)$ becomes $f + t f_w + t^2 f'_w$, where
-  $f_w = 0$ for the basis vectors of $\rho$ and for the joins that do not
-  involve $y_3$, and $f_w$ is $y_1 \vee w$ for $y_1 \vee y_3$,
-  $w \vee y_4$ for $y_3 \vee y_4$, and $w \vee e_l$ for $y_3 \vee e_l$.
-  The vector of $\varphi_0$ lies in $\ker M(y)$, and
-  \cref{lem:pencil-d-kernel-curve} gives a form $\varphi_1$ with
-  $\varphi_1(f) + \varphi_0(f_w) = 0$ for every member $f$ of $F(y)$. So
-  $\varphi_1$ kills $\rho$, and
-  $\varphi_1(y_3 \vee v) + \varphi_0(w \vee v) = 0$ for every
-  $v \in K^{d+1}$, by linearity from the $v = e_l$.
-
-  Suppose now that $\varphi_0(w \vee y_4) = 0$. Then $\varphi_1$ kills
-  every join of $J(y)$: for those that do not involve $y_3$, $f_w = 0$;
-  $\varphi_0(y_1 \vee w) = 0$, as $y_1$ lies in the radical of
-  $\varphi_0$; and $\varphi_0(w \vee y_4) = 0$. So $\varphi_1$ kills
-  $W(y)$, which contains $\Sigma(y)$, and
-  $\varphi_0(w \vee v) = -\varphi_1(y_3 \vee v) = 0$ for every $v$: $w$
-  lies in the radical of $\varphi_0$.
-
-  At $w = y_4$ this applies, as $y_4 \vee y_4 = 0$, so $y_4$ lies in the
-  radical of $\varphi_0$. Then every $w$ has
-  $\varphi_0(w \vee y_4) = -\varphi_0(y_4 \vee w) = 0$, so every $w$ lies
-  in the radical of $\varphi_0$. The joins span $\bigwedge^2 K^{d+1}$, so
-  $\varphi_0 = 0$. This contradiction proves the lemma. The argument does
-  not use that $y_1$ and $y_3$ are linearly independent.
-
-  At $d = 3$ and $k = 4$ a span containing both stars contains the six
-  joins of $y_1$, $y_3$, $y_4$ and $p_b$, which span $\bigwedge^2 K^4$
-  when the four points are linearly independent
-  (\cref{lem:pencil-tetrahedron}). In dimension $d$ the joins of four
-  points span at most six of the $D$ dimensions, and the argument above
-  takes the place of the tetrahedron. It uses only that $y_3$ is free and that the joins of $J(y)$ other than
-  $y_1 \vee y_3$ and $y_3 \vee y_4$ do not involve it.
-\end{proof}
+This section proves the ear step at an open ear $a - x_1 - x_2 - x_3 - b$
+on $V_1$ (\cref{def:open-ear}), in dimensions three to six
+(\cref{thm:pencil-d-open-ear-three}). As in \cref{sec:pencil-d-short},
+$G''$ is $G$ with $x_2$ suppressed, $\rho$ is the space of the relative
+screws of $a$ and $b$ in $G[V_1]$, and $y_1$ and $y_3$ are the points of
+$x_1$ and $x_3$. Let $W$ be the span of $\rho$ and the joins of the ear of
+$G''$. By \cref{lem:pencil-d-chain-suppressed} and
+\cref{lem:pencil-d-insertion}, it is enough that at general $y_1$ and $y_3$
+the space $W$ is all of $\bigwedge^2 K^{d+1}$ whenever it contains
+$\operatorname{star}(y_1) + \operatorname{star}(y_3)$. The two points lie in
+the planes $\Pi_a$ and $\Pi_b$ of the ends. The condition holds for every
+$\rho$ when $\Pi_a$ and $\Pi_b$ meet in a subspace of small dimension
+(\cref{lem:pencil-d-stars-three}). Otherwise the lifting planes of $G[V_1]$
+show that $W$ is too small to contain the two stars
+(\cref{lem:pencil-d-glued-ends}, \cref{lem:pencil-d-planes-meet}). For a
+subspace $U$ of $\bigwedge^2 K^{d+1}$ we write $U^{\circ}$ for the space of
+the forms on $\bigwedge^2 K^{d+1}$ that are zero on $U$.
 
 % Source: SHORT-CORE workbook, S32 (with S22 and the curves of S6): the bound d + kappa <= 6
 % and the radical of Pi_a + Pi_b. The statement and the proof follow the Lean
@@ -730,8 +394,8 @@ of the $x \in V$ with $\varphi(x \wedge u) = 0$ for every $u \in V$.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-two-stars, lem:pencil-d-kernel-curve,
-        lem:pencil-lifted-fibre-intersection}
+  \uses{lem:pencil-d-two-stars, lem:pencil-d-form-radical,
+        lem:pencil-d-kernel-curve, lem:pencil-lifted-fibre-intersection}
   We follow the proof of \cref{lem:pencil-d-stars-four}, at the pairs
   $y = (y_1, y_3)$ of $Y = \Pi_a \times \Pi_b$. Write
   $\Sigma(y) = \operatorname{star}(y_1) + \operatorname{star}(y_3)$ and
@@ -790,7 +454,7 @@ of the $x \in V$ with $\varphi(x \wedge u) = 0$ for every $u \in V$.
 
   So $\Pi_a + \Pi_b$, a subspace of dimension $6 - \kappa$, lies in the
   radical of the nonzero form $\varphi_0$, and
-  $6 - \kappa + 2 \le d + 1$ by \cref{lem:pencil-d-two-stars} (3). That
+  $6 - \kappa + 2 \le d + 1$ by \cref{lem:pencil-d-form-radical}. That
   is, $d + \kappa \ge 7$, against the hypothesis.
 \end{proof}
 
@@ -798,354 +462,11 @@ The bound $d + \kappa \le 6$ cannot be dropped. Let
 $U = \Pi_a + \Pi_b$, of dimension $6 - \kappa$, and let $\rho$ be the
 span of the joins $u \vee v$ with $u \in U$ and $v \in K^{d+1}$. The
 points $p_a$, $y_1$, $y_3$ and $p_b$ lie in $U$, so the three joins and
-both stars lie in $\rho$, and $W(y_1, y_3) = \rho$ for every pair. By
-the argument of part~(1) of \cref{lem:pencil-d-two-stars}, $\rho$ is the
-kernel of the map $\bigwedge^2 K^{d+1} \to \bigwedge^2(K^{d+1}/U)$. It
-is a proper subspace when $\dim K^{d+1}/U = d - 5 + \kappa \ge 2$, that
-is, when $d + \kappa \ge 7$.
-
-The ear data parametrize the points of the bodies of the ear over fixed
-base data, as at $d = 3$ (\cref{def:pencil-ear-data}). In dimension $d$
-the plane of an end is a three-dimensional subspace of $K^{d+1}$, the
-image of a map of affine heights (\cref{lem:pencil-d-condition-linear}).
-
-% Source: SHORT-CORE workbook, S20 (step 3: the ear points are affine-linear in the ear
-% data) and S38 (rescaling a point changes neither W nor the stars).
-\begin{definition}[The ear data over fixed base data, in every dimension]
-  \label{def:pencil-d-ear-data}
-  \lean{CombinatorialRigidity.Molecular.earPictureGrade,
-        CombinatorialRigidity.Molecular.earHeightGrade,
-        CombinatorialRigidity.Molecular.earConfigGrade}
-  \leanok
-  \uses{def:open-ear, def:pencil-d-configuration, def:pencil-lifting-space, def:pencil-ear-data}
-  Let $d \ge 3$, and let $a - x_1 - \cdots - x_k - b$ be an open ear of
-  $G$ on $V_1$ with $k \ge 2$ (\cref{def:open-ear}). Fix \emph{base
-  data}: a picture $q_1$, heights $z_1 \in L_{G[V_1]}(q_1)^{d-2}$, and
-  injective linear maps $\sigma_a, \sigma_b \colon K^3 \to K^{d+1}$ that
-  keep the first, the second and the last coordinate, such that the point
-  of the configuration $(q_1, z_1)$ (\cref{def:pencil-d-configuration})
-  at each member $w$ of the closed neighbourhood of $a$ in $G[V_1]$ is
-  $\sigma_a(q_1(w), 1)$, and likewise with $\sigma_b$ at $b$. The
-  \emph{ear data} are a point $s$ giving every body a point of $K^2$ and
-  $d - 2$ values in $K$. They give the picture $q(s)$, equal to $q_1$ on
-  $V_1$ and to the points of $s$ elsewhere, and the configuration
-  $(q(s), z(s))$ whose point is that of $(q_1, z_1)$ at each body of
-  $V_1$, $\sigma_a(q(s)_{x_1}, 1)$ at $x_1$, $\sigma_b(q(s)_{x_k}, 1)$ at
-  $x_k$, and $(q(s)_x, s_x, 1)$ at every other interior body $x$, where
-  $s_x \in K^{d-2}$ are the values of $s$ at $x$. The heights $z(s)$
-  vanish at every other body.
-\end{definition}
-
-We write $\Pi_a$ and $\Pi_b$ for the images of $\sigma_a$ and
-$\sigma_b$, and $p_a \in \Pi_a$ and $p_b \in \Pi_b$ for the points of
-$a$ and $b$. At $d = 3$ the map $\sigma_a$ is
-$(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
-\omega)$, and these are the ear data of \cref{def:pencil-ear-data}.
-
-% Source: SHORT-CORE workbook, S20 and S38. Part (3)'s proof here takes a multihomogeneous
-% component; the Lean (exists_mvPolynomial_earDataGrade_of_smul) takes a coefficient in the
-% scaling variables instead, with MvPolynomial.sumAlgEquiv (notes/Cleanup42.md, R-10).
-\begin{lemma}[An open ear over fixed base data, in every dimension]
-  \label{lem:pencil-d-ear-data}
-  \lean{Graph.earHeightGrade_mem_liftingSpaceGrade,
-        CombinatorialRigidity.Molecular.eval_earPointPolyGrade,
-        CombinatorialRigidity.Molecular.earConfigGrade_of_mem,
-        CombinatorialRigidity.Molecular.eval_bind₁_earPicturePolyGrade,
-        CombinatorialRigidity.Molecular.earConfigGrade_first,
-        CombinatorialRigidity.Molecular.earConfigGrade_last,
-        CombinatorialRigidity.Molecular.earConfigGrade_of_mem_X,
-        CombinatorialRigidity.Molecular.exists_earConfigGrade_eq,
-        CombinatorialRigidity.Molecular.exists_mvPolynomial_earDataGrade_of_smul}
-  \leanok
-  \uses{def:pencil-d-ear-data, def:pencil-lifting-space,
-        def:pencil-admissible-picture, lem:pencil-d-condition-linear}
-  Let $K$ be infinite, and let base data and ear data be as in
-  \cref{def:pencil-d-ear-data}.
-  \begin{enumerate}
-    \item If $q(s)$ is admissible for $G$, then
-      $z(s) \in L_G(q(s))^{d-2}$. The points of $(q(s), z(s))$ are
-      polynomial in $s$, and on $V_1$ they are those of $(q_1, z_1)$. A
-      polynomial in the picture, read at $q(s)$, is a polynomial in $s$.
-    \item As $s$ ranges over the ear data, the points of $x_1$, of $x_k$
-      and of each other interior body range independently over the
-      vectors with last coordinate $1$ of $\Pi_a$, of $\Pi_b$ and of
-      $K^{d+1}$.
-    \item Let $X$ be a set of interior bodies, and let $C$ be a condition
-      on the families $(y_x)_{x \in X}$ of vectors with
-      $y_{x_1} \in \Pi_a$, $y_{x_k} \in \Pi_b$ and $y_x \in K^{d+1}$
-      otherwise, unchanged when one vector is multiplied by a nonzero
-      scalar. If $C$ holds off the zero set of a nonzero polynomial in the
-      family, then it holds at the points of the ear data off the zero set
-      of a nonzero polynomial in $s$.
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-ear-data, lem:pencil-ear-data-picture,
-        lem:pencil-ear-fibre, lem:pencil-lifted-fibre-intersection}
-  (1) At $d = 3$ this is \cref{lem:pencil-ear-data} with
-  \cref{lem:pencil-ear-data-picture}, and their proofs hold height by
-  height. As $\sigma_a$ keeps the first, the second and the last
-  coordinate, its $i$-th height coordinate is a linear form
-  $\lambda^i_a$ on $K^3$, and the $i$-th height of $\sigma_a(u, 1)$ is
-  $\lambda^i_a \cdot (u, 1)$. So each height $z^i(s)$ agrees with the
-  affine function $\lambda^i_a$ on the closed neighbourhood of $a$ in $G$,
-  which is that in $G[V_1]$ together with $x_1$. Likewise at $b$, whose
-  closed neighbourhood gains $x_k \neq x_1$. At every other body of $V_1$
-  the closed neighbourhood lies in $V_1$, where $z^i(s)$ is the $i$-th
-  height of $z_1$. So
-  \cref{lem:pencil-ear-fibre} (1) applies to each height. Every
-  coordinate of a point is a constant, a coordinate of $s$, or, at $x_1$
-  and $x_k$, affine in the picture coordinates of $s$. Every coordinate
-  of $q(s)$ is a constant or a coordinate of $s$.
-
-  (2) The vector $\sigma_a(\xi, \eta, \omega)$ has last coordinate
-  $\omega$, and $\sigma_a$ maps $K^3$ onto $\Pi_a$. So the vectors of
-  $\Pi_a$ with last coordinate $1$ are the $\sigma_a(u, 1)$, $u \in K^2$,
-  and $\sigma_a(u, 1)$ is the point of $x_1$ when its picture is $u$.
-  Likewise at $x_k$. At every other interior body $x$ the point
-  $(q(s)_x, s_x, 1)$ is any vector with last coordinate $1$. These points
-  read disjoint coordinates of $s$, as $k \ge 2$.
-
-  (3) Let $f$ be the polynomial, and write $f = \sum_\alpha f_\alpha$,
-  where $f_\alpha$ is homogeneous of degree $\alpha_x$ in $y_x$ for each
-  $x \in X$. Some $f_\alpha$ is nonzero. The last coordinate is a nonzero
-  linear form on each of $\Pi_a$, $\Pi_b$ and $K^{d+1}$, as
-  $\sigma_a(0, 0, 1)$ and $\sigma_b(0, 0, 1)$ have last coordinate $1$.
-  So $f_\alpha$ times the product of the last coordinates of the $y_x$ is
-  a nonzero polynomial, and it has a non-root, as $K$ is infinite.
-  Dividing each $y_x$ there by its last coordinate multiplies $f_\alpha$
-  by a nonzero scalar. So $f_\alpha$ is nonzero at a family of vectors
-  with last coordinate $1$, which by (2) are the points of some ear
-  datum. Hence $g(s) = f_\alpha(y(s))$, where $y(s)$ is the family of
-  points of $s$ at $X$, is a nonzero polynomial in $s$.
-
-  Let $g(s) \neq 0$, and write $y = y(s)$. For $\lambda \in K^X$,
-  $f((\lambda_x y_x)_x) = \sum_\beta \lambda^\beta f_\beta(y)$ is a
-  polynomial in $\lambda$ whose coefficient at $\lambda^\alpha$ is
-  $f_\alpha(y) \neq 0$. So its product with $\prod_x \lambda_x$ is a
-  nonzero polynomial, and at a non-root every $\lambda_x$ is nonzero and
-  $f$ does not vanish at $(\lambda_x y_x)_x$. There $C$ holds, and hence
-  it holds at $y$.
-\end{proof}
-
-\begin{fmlnote}
-  For (3), the proof above takes a nonzero multihomogeneous component
-  $f_\alpha$ of $f$, and sets $g(s) = f_\alpha(y(s))$. The formalization
-  does not use the components $f_\alpha$. It takes
-  $h(\lambda, s) = f((\lambda_x y_x(s))_x)$, read as a polynomial in
-  $\lambda \in K^X$ whose coefficients are polynomials in $s$. For $g$
-  it takes a nonzero coefficient of $h$.
-
-  The polynomial $h$ is nonzero. Indeed, take a family as in (3) at
-  which $f$ does not vanish and whose vectors have nonzero last
-  coordinates. Let $\lambda$ hold these last coordinates. By (2) there
-  is an ear datum $s$ whose points are the vectors of the family divided
-  by their last coordinates. Then $h(\lambda, s)$ is the value of $f$ at
-  the family.
-
-  The coefficient of $\lambda^\alpha$ in $h$ is $f_\alpha(y(s))$, so the
-  two proofs take the same polynomial.
-\end{fmlnote}
-
-\begin{lemma}[Openness along a polynomial parametrization, in every dimension]
-  \label{lem:pencil-d-ear-data-open}
-  \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_le_finrank_ofNormals_bind_grade,
-        CombinatorialRigidity.Molecular.exists_mvPolynomial_le_finrank_sup_span_normalsJoin}
-  \leanok
-  \uses{def:pencil-d-configuration, def:join}
-  Let the points of a configuration in dimension $d$ be polynomial in a
-  parameter $s$.
-  \begin{enumerate}
-    \item If, at one parameter, every hinge of a graph $H$ is nonzero and
-      the rank of $H$ is at least $n$, there is a polynomial in $s$,
-      nonzero there, such that the rank of $H$ is at least $n$ wherever
-      it does not vanish.
-    \item If, at one parameter, $\dim(\rho + \operatorname{span} F) \ge n$
-      for a fixed subspace $\rho \subseteq \bigwedge^2 K^{d+1}$ and a
-      family $F$ of joins of points of the configuration, there is a
-      polynomial in $s$, nonzero there, such that this bound holds
-      wherever it does not vanish.
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-ear-data-open, lem:rank-polynomial-of-le-finrank,
-        lem:pencil-d-join-independence-open}
-  At $d = 3$, part (2) is \cref{lem:pencil-ear-data-open}, and its proof holds
-  in dimension $d$. For (1), substitute the points into the polynomial of
-  \cref{lem:rank-polynomial-of-le-finrank}, taken in the coordinates of
-  normals in $K^{d+1}$, which asks for the nonzero hinges. For (2), take
-  a basis of $\rho$ together with $F$. The coordinates of a join
-  $u \vee w$ are the $2 \times 2$ minors of $u$ and $w$, as in the proof
-  of \cref{lem:pencil-d-join-independence-open}, so the coordinates of
-  the members of $F$ are polynomial in $s$. Some $n$ of these vectors are
-  linearly independent at the given parameter, and they stay independent
-  wherever a maximal minor of their coordinate matrix, nonzero there,
-  does not vanish.
-\end{proof}
-
-% Source: SHORT-CORE workbook, S20 (the factoring at d = 4, with S19's inputs), with
-% S35 for the third condition at every d >= 3 and k >= 4.
-\begin{theorem}[An open ear with four or more interior bodies, in every dimension]
-  \label{thm:pencil-d-open-ear-four}
-  \lean{Graph.HasLiftedRankGrade.of_openEar_four}
-  \leanok
-  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses, def:open-ear,
-        def:graph-operations}
-  Let $K$ be infinite and $d \ge 3$, and let $G$ satisfy the standing
-  hypotheses (\cref{def:pencil-lifted-hypotheses}), with an open ear
-  $a - x_1 - \cdots - x_k - b$ on $V_1$ (\cref{def:open-ear}), $k \ge 4$,
-  whose ends $a$ and $b$ may be adjacent. Let $G''$ be $G$ with $x_2$
-  suppressed: the splitting-off $G_{x_2}^{x_1 x_3}$
-  (\cref{def:graph-operations}) whose new edge $x_1 x_3$ carries the
-  label of the deleted edge $x_1 x_2$. If the general configurations of
-  $G[V_1]$ and of $G''$ attain in dimension $d$
-  (\cref{def:pencil-d-lifted-rank}), then the general configuration of $G$
-  attains in dimension $d$.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-lifted-main-picture-open, lem:pencil-ear-fibre,
-        lem:pencil-d-lifting-restrict, lem:pencil-lifted-fibre-intersection,
-        lem:pencil-d-condition-linear, def:pencil-d-ear-data,
-        lem:pencil-d-ear-data, lem:pencil-d-ear-data-open,
-        lem:pencil-d-config-realization,
-        lem:pencil-d-stars-four, lem:block-rank-ear,
-        def:relative-screws, def:panel-support-extensor,
-        lem:pencil-d-insertion, lem:splitoff-deficiency-reuse,
-        lem:deficiency-ear, lem:pencil-d-lifted-one-witness}
-  Write $f = \operatorname{def}_d(G[V_1])$. We choose the configuration
-  in two stages:
-  first base data at which $G[V_1]$ and $G''$ have their targets, and
-  then a general ear datum, taken twice, once for $G''$ and once for $G$
-  after $x_2$ is put back.
-
-  \emph{The first stage: base data.} Take a picture $q^*$ off the zero
-  sets of the regular-picture polynomial of $G$
-  (\cref{lem:pencil-lifted-main-picture-open}) and of the polynomials of the
-  attainment at $G[V_1]$ and at $G''$ in dimension $d$. Then $q^*$ is a
-  regular picture of $G$, and it is admissible for $G[V_1]$ and for $G''$.
-  In $L_{G''}(q^*)^{d-2}$ the heights at which $G''$ has its target
-  contain a nonempty Zariski-open subset. So do the heights whose
-  restriction to $V_1$ gives $G[V_1]$ its target. Indeed, the ear of
-  $G''$ has $k - 1 \ge 2$ interior bodies, so each height of $G[V_1]$ at
-  $q^*$ is the restriction of a height of $G''$
-  (\cref{lem:pencil-ear-fibre} (2)), applied to each of the $d - 2$
-  heights. And a polynomial in the heights of $G[V_1]$, read at the
-  restriction, is a polynomial in the heights of $G''$
-  (\cref{lem:pencil-d-lifting-restrict}). The two subsets meet
-  (\cref{lem:pencil-lifted-fibre-intersection}); let $z^*$ lie in both.
-
-  The base data (\cref{def:pencil-d-ear-data}) are the restriction
-  $(q_1, z_1)$ of $(q^*, z^*)$ to $V_1$, and the maps $\sigma_a$ and
-  $\sigma_b$ whose images $\Pi_a$ and $\Pi_b$ are spanned by the points
-  of $(q^*, z^*)$ at the closed neighbourhoods of $a$ and $b$ in $G''$
-  (\cref{lem:pencil-d-condition-linear}). These neighbourhoods contain
-  those in $G[V_1]$, and also $x_1$ and $x_k$. So $(q^*, z^*)$ is the
-  configuration of one ear datum $s^*$. Let $\rho$ be the relative screws
-  of $a, b$ in $G[V_1]$ at $(q^*, z^*)$. The rank of $G[V_1]$ and its
-  relative screws read only the points on $V_1$
-  (\cref{lem:pencil-d-lifting-restrict}(2)), which the ear data do not move
-  (\cref{lem:pencil-d-ear-data} (1)). So at every ear datum, in the
-  configurations of $G$ and of $G''$ alike, $G[V_1]$ has its target and
-  the relative screws $\rho$.
-
-  \emph{The second stage, for $G''$.} We ask three conditions of the ear
-  data, each off the zero set of a polynomial in the ear data that is
-  nonzero at some ear datum. The first two are that $G''$ has rank at
-  least its target, and that the picture is admissible for $G''$. Both
-  hold at $s^*$, where the hinges of $G''$ are nonzero
-  (\cref{lem:pencil-d-config-realization}). So
-  \cref{lem:pencil-d-ear-data-open} (1) and \cref{lem:pencil-d-ear-data}
-  (1) give the polynomials. The third condition is on the points
-  $y_1, y_3, \dots, y_k$ of $x_1, x_3, \dots, x_k$: $y_1$ and $y_3$ are
-  linearly independent, and the span
-  \[
-    W \;=\; \rho + \operatorname{span}(p_a \vee y_1,\ y_1 \vee y_3,\
-    y_3 \vee y_4,\ \dots,\ y_{k-1} \vee y_k,\ y_k \vee p_b)
-  \]
-  of $\rho$ and the joins of the ear of $G''$ is all of
-  $\bigwedge^2 K^{d+1}$ whenever it contains
-  $\operatorname{star}(y_1) + \operatorname{star}(y_3)$. By
-  \cref{lem:pencil-d-stars-four} it holds off the zero set of a nonzero
-  polynomial in the points, and it is unchanged when a point is
-  multiplied by a nonzero scalar. So it holds off the zero set of a
-  nonzero polynomial in the ear data (\cref{lem:pencil-d-ear-data} (3)).
-
-  Take an ear datum $s$ off all three zero sets. The joins of the ear of
-  $G''$ are nonzero, as the points of adjacent bodies have distinct
-  pictures and last coordinate $1$. The graph $G''$ has $|V_1| + k - 1$
-  bodies and rank at least its target, and $G[V_1]$ has its target. So
-  the ear rank formula at $G''$ (\cref{lem:block-rank-ear}), whose ear
-  has $k - 1$ interior bodies, gives
-  \[
-    D(|V_1| - 1) - f + (D - 1)k + \dim W - D \;\ge\;
-    D(|V_1| + k - 2) - \operatorname{def}_d(G''),
-  \]
-  that is, $\dim W \ge k + f - \operatorname{def}_d(G'')$.
-
-  \emph{Putting $x_2$ back.} Keep the other points of $s$ and give $x_2$
-  a point $x$ with last coordinate $1$. As $x_2$ is a middle body of the
-  ear of $G$, this is an ear datum of $G$ (\cref{lem:pencil-d-ear-data}
-  (2)). Let $\Lambda$ be the span of the $k + 1$ joins of its ear, and
-  let $R$ be the span of $\rho$ and of the joins of the ear of $G''$
-  other than $y_1 \vee y_3$. Then $W = R + K\,(y_1 \vee y_3)$ and
-  $\rho + \Lambda = R + \operatorname{span}(y_1 \vee x,\ x \vee y_3)$. By
-  the third condition, $W$ contains both stars only if it is
-  everything. So some $x$ has
-  $\dim(\rho + \Lambda) \ge \min(\dim W + 1, D)$
-  (\cref{lem:pencil-d-insertion}).
-
-  \emph{The configuration of $G$.} The ear datum just built may have a
-  vanishing join, but the span bound of \cref{lem:pencil-d-ear-data-open}
-  (2) asks for none. So $\dim(\rho + \Lambda) \ge \min(\dim W + 1, D)$
-  holds off the zero set of a polynomial in the ear data of $G$ that is
-  nonzero there. The condition that the picture be a regular picture of $G$
-  is polynomial too, and it holds at $s^*$. Take an ear datum off both
-  zero sets. Its picture $q$ is a regular picture of $G$, so its joins are
-  nonzero, and its heights lie in $L_G(q)^{d-2}$
-  (\cref{lem:pencil-d-ear-data} (1)). As at every ear datum, $G[V_1]$ has
-  its target and the relative screws $\rho$.
-
-  \emph{The count.} We have
-  $\operatorname{def}_d(G'') \le \operatorname{def}_d(G)$
-  (\cref{lem:splitoff-deficiency-reuse}, at $D$) and
-  $\operatorname{def}_d(G) \ge f + k + 1 - D$ (\cref{lem:deficiency-ear}).
-  So
-  \[
-    \min(\dim W + 1, D) \;\ge\;
-    \min\bigl(k + 1 + f - \operatorname{def}_d(G),\ D\bigr)
-    \;=\; k + 1 + f - \operatorname{def}_d(G),
-  \]
-  which is $(\star)$. By the ear rank formula at $G$ the configuration
-  has rank at least $\operatorname{tgt}_d(G)$. As $G$ has a body,
-  \cref{lem:pencil-d-lifted-one-witness} applies, and the general
-  configuration of $G$ attains in dimension $d$.
-
-  At $d = 3$ and $k = 4$ this is \cref{thm:pencil-lifted-open-ear-four}.
-\end{proof}
-
-\begin{fmlnote}
-  The proof above is in one pass. The formalization proves the theorem
-  in a factored order, in two parts.
-
-  The first part is a step that it shares with
-  \cref{thm:pencil-d-open-ear-three}. This step makes the two stages and
-  the count for an ear with at least three interior bodies. It takes as
-  a hypothesis that $x_2$ can be put back: at the base data, there is a
-  nonzero polynomial in the ear data with the following property. At
-  each of its non-roots whose picture is admissible for $G''$, some
-  point $x$ with last coordinate $1$ has
-  $\dim(\rho + \Lambda) \ge \min(\dim W + 1, D)$.
-
-  The second part proves this hypothesis afterwards, for all base data
-  and every subspace $\rho$. By \cref{lem:pencil-d-stars-four}, off the
-  zero set of a nonzero polynomial in the points, $W$ is everything
-  whenever it contains both stars. This condition is moved to the ear
-  data by \cref{lem:pencil-d-ear-data} (3). The point $x$ is then given
-  by \cref{lem:pencil-d-insertion}.
-\end{fmlnote}
+both stars lie in $\rho$, and $W(y_1, y_3) = \rho$ for every pair. Extend
+a basis of $U$ to a basis of $K^{d+1}$. Then $\rho$ is spanned by the joins
+of two basis vectors of which at least one lies in $U$. So $\rho$ is a proper
+subspace when at least two basis vectors lie outside $U$, that is, when
+$d + 1 - (6 - \kappa) \ge 2$, or $d + \kappa \ge 7$.
 
 % Source: SHORT-CORE workbook, S28 (the gluing), S29 (the dichotomy) and S30 (Case 1);
 % S14 and S15 are the model at r = 0, and S25 gives the use of the dimension of the
@@ -1398,7 +719,7 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
 % dim rho <= 2 by glued-ends or a common member of the closed neighbourhoods of a and b, with
 % no component or path step (notes/Cleanup42.md, R-14). The Lean factors through G'' with the
 % insertion hypothesis at the first stage's base data (of_openEar_splitOff_of_base), R-12's
-% factoring, which thm:pencil-d-open-ear-four's formalization note names.
+% factoring, which is lem:pencil-d-chain-suppressed.
 \begin{theorem}[An open ear with three interior bodies, in dimensions three to six]
   \label{thm:pencil-d-open-ear-three}
   \lean{Graph.HasLiftedRankGrade.of_openEar_three}
@@ -1417,17 +738,15 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:pencil-d-open-ear-four, def:pencil-admissible-picture,
+  \uses{lem:pencil-d-chain-suppressed, def:pencil-admissible-picture,
         def:pencil-lifting-planes, lem:pencil-d-glued-ends,
         lem:pencil-d-planes-meet, lem:pencil-lifted-fibre-intersection,
         lem:pencil-d-two-stars, lem:pencil-d-stars-three,
-        lem:pencil-d-ear-data, lem:pencil-d-ear-data-open,
-        lem:pencil-d-insertion, lem:block-rank-ear,
-        lem:splitoff-deficiency-reuse, lem:deficiency-ear,
-        lem:pencil-d-lifted-one-witness}
-  We follow the proof of \cref{thm:pencil-d-open-ear-four}, with the open
-  ear $a - x_1 - x_3 - b$ of $G''$. Only the first stage and the third
-  condition on the ear data change.
+        lem:pencil-d-ear-data, lem:pencil-d-insertion}
+  We apply \cref{lem:pencil-d-chain-suppressed}, with the open ear
+  $a - x_1 - x_3 - b$ of $G''$. So we take a general lifted picture
+  $(q^*, z^*)$ of $G''$ and its base data, and show that $x_2$ can be put
+  back at a general placement $(y_1, y_3)$ of this ear.
 
   As $G[V_1]$ attains, it has an admissible picture
   (\cref{def:pencil-d-lifted-rank}). So every closed neighbourhood in
@@ -1435,24 +754,22 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
   (\cref{def:pencil-admissible-picture}), and every body of $G[V_1]$ has
   degree at least two there.
 
-  \emph{The first stage.} Take $q^*$ as there. If $a$ and $b$ are not
-  adjacent and have no common neighbour in $G[V_1]$, take $q^*$ also off
+  \emph{The base data.} If $a$ and $b$ are not
+  adjacent and have no common neighbour in $G[V_1]$, take $q^*$ off
   the zero set of the polynomial of \cref{lem:pencil-d-glued-ends} for
   $G[V_1]$. Let $r$ be the dimension of the space of differences
   $h_b - h_a$ over the lifting planes $h$ of $G[V_1]$ at $q^*$
   (\cref{def:pencil-lifting-planes}). In $L_{G''}(q^*)^{d-2}$, take $z^*$
-  as there and also off the zero set of the polynomial of
+  off the zero set of the polynomial of
   \cref{lem:pencil-d-planes-meet} for $G''$ and its ear
-  $a - x_1 - x_3 - b$. Each of the three polynomials is nonzero somewhere
-  on this linear space, so they have a common non-root
-  (\cref{lem:pencil-lifted-fibre-intersection}, applied twice). The base data
-  are as there, with one more property: the planes $\Pi_a$ and $\Pi_b$,
+  $a - x_1 - x_3 - b$, which is nonzero somewhere on this linear space.
+  Then the planes $\Pi_a$ and $\Pi_b$ of the base data,
   spanned by the points of the closed neighbourhoods of $a$ and $b$ in
   $G''$, meet in a subspace of dimension $\kappa = 3 - \min(d - 2, r)$.
   They contain the points $p_a$ and $p_b$ of $a$ and $b$.
 
-  \emph{The third condition.} We show that, off the zero set of a nonzero
-  polynomial in the ear data, the points $y_1 \in \Pi_a$ and
+  \emph{The condition on $W$.} We show that, for a general placement, the
+  points $y_1 \in \Pi_a$ and
   $y_3 \in \Pi_b$ of $x_1$ and $x_3$ are linearly independent, and
   \[
     W \;=\; \rho + \operatorname{span}(p_a \vee y_1,\ y_1 \vee y_3,\
@@ -1481,8 +798,7 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
   (\cref{lem:pencil-d-two-stars}), so $W$ does not contain it. So the
   condition holds wherever $y_1$ and $y_3$ are independent. As they have
   last coordinate $1$, this is so wherever the first coordinates of the
-  pictures of $x_1$ and $x_3$ differ, which is the non-vanishing of a
-  nonzero polynomial in the ear data.
+  pictures of $x_1$ and $x_3$ differ, and so for a general placement.
 
   If $r = 3$, then $\kappa = 3 - \min(d - 2, 3)$ is $1$ at $d = 4$ and
   $0$ at $d = 5, 6$. So $d + \kappa \le 6$, and as $p_a \in \Pi_a$ and
@@ -1490,13 +806,11 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
   the zero set of a nonzero polynomial in
   $(y_1, y_3) \in \Pi_a \times \Pi_b$. The
   condition is unchanged when $y_1$ or $y_3$ is multiplied by a nonzero
-  scalar, so it holds off the zero set of a nonzero polynomial in the ear
-  data (\cref{lem:pencil-d-ear-data} (3)).
+  scalar, so it holds for a general placement
+  (\cref{lem:pencil-d-ear-data}(2)).
 
-  The rest is the proof of \cref{thm:pencil-d-open-ear-four} at $k = 3$:
-  the second stage for $G''$ with this third condition, putting $x_2$
-  back, the configuration of $G$, and the count, where
-  $\operatorname{def}_d(G) \ge \operatorname{def}_d(G[V_1]) + 4 - D$.
+  So $x_2$ can be put back at a general placement
+  (\cref{lem:pencil-d-insertion}(2)).
 
   At $d = 3$ this is \cref{thm:pencil-lifted-open-ear-three}.
 \end{proof}
@@ -1520,7 +834,8 @@ when $\operatorname{def}_3(G) = \operatorname{def}_d(G)$
 \cref{thm:pencil-d-chain-or-core} gives a chain with more than $\ell$
 interior bodies or a core in dimension $d$, where $\ell = 2$ at $d = 4$
 and $\ell = 3$ from $d = 5$ on. An open ear step settles the first
-(\cref{sec:pencil-d-short}, \cref{sec:pencil-d-long}), and the
+(\cref{thm:pencil-d-open-ear-three}, \cref{sec:pencil-d-short},
+\cref{sec:pencil-d-long}), and the
 contraction the second (\cref{thm:pencil-d-contract-additive}). So the
 coverage in dimension $d \ge 4$ needs no step in dimension $d$ at a chain
 with one or two interior bodies. \Cref{sec:pencil-theorem-every-dimension}

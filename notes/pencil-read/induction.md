@@ -930,7 +930,7 @@ of §9 for this group, and no edge is new.
 
 - `Graph.HasLiftedRank.of_additiveContract` and `.of_rigidContract`, at `d = 3`, have the hypotheses of the
   statements for `m` heights at `m = 1`, so they should follow by `Graph.hasLiftedRankGrade_one_iff`, as at the
-  other steps. This is from reading: nothing was compiled. Their callers are in `MainComponent/Coverage.lean` and
+  other steps. Checked on 2026-12-22 in a scratch file: both compile in that form. Their callers are in `MainComponent/Coverage.lean` and
   `MainComponent/Contract.lean`, and `Coverage.lean` would import `Grade/ContractAdditive.lean`, which makes no
   cycle. About 500 lines would go: the two theorems, `simpleConnectedTwoLeDegree_induce_of_deficiency_two_eq_zero`,
   `contractConfigPoly` with its evaluation, `finrank_span_rigidityRows_induce_contractHeight_eq`, and the forms at
@@ -1050,3 +1050,106 @@ dimension" of `pencil-d.tex` loses the sentence on what is left of it, as nothin
 as before and 1,179 pins for 1,178. All gates were run, `lake lint` among them, and all the printed pages looked at.
 
 **Not checked.** The web page, but for a search. The paper of Katoh and Tanigawa was not opened.
+
+## Group 4, first commit: "Chains with four or more interior bodies" (2026-12-22)
+
+The subsection is written, with the label `sec:pencil-d-short`: the step at a chain with four or more interior
+bodies, in every dimension, and the part of it that three interior bodies share. One builder wrote it and ran
+out of context before the gates. A second put it on group 3's commit, read it as a referee, and corrected it.
+
+**The order.** `G''` and its chain bound (`eq:pencil-chain-bound-suppressed`, for `k ≥ 2`); a form and its
+radical; `lem:pencil-d-two-stars`, note; **new** `lem:pencil-d-form-radical`; `lem:pencil-d-insertion`;
+`lem:pencil-d-kernel-curve`; `lem:pencil-d-stars-four`; `def:pencil-d-ear-data`, note; `lem:pencil-d-ear-data`;
+the base data of a lifted picture of `G''`; **new** `lem:pencil-d-chain-suppressed`, note;
+`thm:pencil-d-open-ear-four`.
+
+**Where the rows went.** Absorbed, and their labels go: `lem:pencil-insertion`, `def:pencil-ear-data`,
+`lem:pencil-ear-data`, `lem:pencil-ear-data-picture`, `lem:pencil-ear-data-open`,
+`thm:pencil-lifted-open-ear-four`, `lem:pencil-d-ear-data-open`, and `sec:main-component-short`. What is left of
+the case of three interior bodies stands in the two old chapters under new headings without labels, with new
+openings. `lem:pencil-tetrahedron` stays in `main-component.tex`.
+
+### Written anew
+
+- *The step from `G''`*, cut out of the proof at four or more interior bodies. It assumes that over the base data
+  of a general lifted picture of `G''`, `x_2` can be put back at a general placement so that the span has one
+  dimension more, or is everything. The theorem then cites it, the stars lemma, the ear data and the insertion.
+- *The gain* (`lem:pencil-d-insertion` (1)) and *the radical bound*, each proved in full.
+- *The ear data* without the lemmas at `d = 3`: part (1) from `lem:pencil-ear-fibre` (1); part (2) by a
+  coefficient in the scaling variables, as in the Lean.
+- *Openness*: a few sentences in the proof of the step, with `lem:rank-polynomial-of-le-finrank`.
+
+Every proof was derived again by hand, and every count. No old proof was wrong.
+
+### Departures from the plan
+
+1. "Placement" is the family `y` of lifted points itself, not a parameter. So the old part (2) of
+   `lem:pencil-d-ear-data` belongs to the definition, and the old part (3) is (2).
+2. `lem:pencil-d-two-stars` (1) counts a basis. The kernel of `⋀²` of the quotient is in its note, with both
+   inclusions (item 15). The note on the multihomogeneous component goes, as text and Lean now agree.
+
+### Calls
+
+- The span is written `ρ + Λ''`; `U` is used only in `lem:pencil-d-insertion`, for a general `R`.
+- The pin of the shared step allows any interior body but `x_1` and `x_k` in place of `x_2`, the only case used.
+  A source comment says it.
+- `lem:pencil-d-join-independence-open` is not cited: it varies the picture or the heights, and a placement
+  varies both, with a basis of `ρ` in the family. The functional `μ` of `lem:pencil-d-polygon-star` has no place.
+- The overview's table cites, for three or four interior bodies, the subsection and the theorem at three.
+
+### Corrected in the draft by the second builder
+
+- The opening: the bound to reach is also at most `D`; the span contains *Plücker vectors* of lines.
+- The shared step: "every hinge is nondegenerate" is now "every extensor of the framework on `G''` is nonzero",
+  after the joins. The statement says what `G''` is. A sentence that told the theorem's proof before it is gone.
+- Four missing edges. `lem:pencil-d-two-stars` now has `def:screw-space`, and `lem:pencil-d-embedding-join`, cited
+  in its note; `lem:pencil-d-ear-data` has `lem:pencil-d-condition-linear`, cited after the definition.
+- Old chapters: `pencil-d.tex` cited the subsection for a step at three interior bodies; "of which *at least* one
+  lies in `U`" after `lem:pencil-d-stars-three`; the opening list of `main-component.tex`.
+
+### The counts
+
+729 nodes for 734: seven absorbed, two new. 1,160 pins for 1,178: 19 names go, and
+`Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base` is new (the first builder expected 1,159). The 19 are the
+sum of the stars as a kernel and its annihilator (2), the pictures, heights and evaluations of ear data at both
+grades (14), and the openness lemmas (3). 27 nodes with four or more pins for 29: `lem:pencil-d-two-stars` had
+six, `lem:pencil-d-ear-data` nine. The same 5 missing edges. The last three totals are 98, 144, 203 for 98, 151,
+204: seven fewer edges without a Lean basis, and one pin fewer outside the closure of the main results, that of
+`dualAnnihilator_starGrade_sup_starGrade`. 48 overfull boxes, as before.
+
+### Findings on the Lean (nothing changed; for the PI)
+
+- `dualAnnihilator_starGrade_sup_starGrade` (`Grade/Stars.lean`) has neither pin nor caller, and can go. The other
+  unpinned names all have callers.
+- `starGrade_sup_starGrade_eq_ker` then serves only `finrank_starGrade_sup_starGrade`. With Mathlib's
+  `Module.Basis.exteriorPower` the Lean could count basis vectors as the text does, and the note would go.
+- `exists_mvPolynomial_earDataGrade_of_smul` looks avoidable, and with it `lem:pencil-d-ear-data` (2),
+  `starsCond_of_smul` and `starGrade_smul`. State both star lemmas on the affine space of placements, with the
+  kernel curve along `y + tw` for `w` of last coordinate zero. At four, `w = y_4 − y_3` has `φ_0(w ∨ y_4) = 0`, as
+  `y_3` lies in the radical. So `y_4` lies in it, then every `w` of last coordinate zero, and with `y_3`
+  everything. At three, `p_a − y_1` in the same way. By hand only; the text would get shorter too.
+- `Graph.HasLiftedRank.of_openEar_four`, at `d = 3`, is one application of the statement for `m` heights, with one
+  caller in the project, `MainComponent/Coverage.lean`: as group 3 found for its two.
+- Of the ear data at `d = 3` (`MainComponent/EarGen.lean`), `earHeight` and `Graph.earHeight_mem_liftingSpace`
+  serve every grade; the rest serves only the step with two interior bodies (`MainComponent/Orbit.lean`).
+
+### For the later groups
+
+- **Group 4, second commit**: `lem:pencil-d-chain-suppressed` covers `k = 3`. The text before the theorem says when
+  an `x` as in `eq:pencil-chain-put-back` exists. `lem:pencil-d-ear-data` (2) is for the scaling, and
+  `lem:pencil-d-form-radical` gives `6 − κ ≤ d − 1`. The proof in `pencil-d.tex` already cites these.
+- **Group 5**: `eq:pencil-chain-bound-suppressed` holds at `k = 2`, where `x_3 = b`; `def:pencil-d-ear-data`,
+  `lem:pencil-d-ear-data` (1) and `lem:pencil-d-insertion` (1) are cited already by the proof with two orbits.
+- **Figure**: `x_2` put back on a line through `y_1`, beside the chain of `G''`.
+
+### The coordinator's read (2026-12-22)
+
+The subsection was read whole at the landing, with both star lemmas, the insertion, the kernel along a line and
+the shared step derived again: nothing to change. After the rebase on groups 2 and 6: 725 nodes for 730 and 1,161
+pins for 1,179, with the same names as above going and coming. All gates were run, `lake lint` among them, and all
+the printed pages looked at.
+
+### Not checked
+
+Whether a Lean change above compiles, or shortens the Lean. The text at three interior bodies in the old chapters
+was read only where this commit changed it.

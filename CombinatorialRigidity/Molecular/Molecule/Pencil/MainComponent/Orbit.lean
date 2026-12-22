@@ -58,9 +58,9 @@ gives `dim W`, `W` the span of `ρ` and the two joins of its ear. Placing `x 0` 
 and `x 1` on that of `b` then gains a dimension unless `W` is the whole screw space
 (`exists_insertion_two`, `lem:pencil-insertion-two`), and with
 `Graph.deficiency_induce_add_le_of_ear` (`lem:deficiency-ear`) this is `(⋆)` at two interior bodies.
-The heights follow the points through the ear data (`def:pencil-ear-data`,
-`MainComponent/EarGen.lean`), and a general ear datum gives the configuration of `G`, as in the
-second stage of `sec:main-component-short`.
+The heights follow the points through the ear data (`def:pencil-d-ear-data`,
+`MainComponent/EarGen.lean`), and a general ear datum gives the configuration of `G`, as in
+`lem:pencil-d-chain-suppressed`.
 
 ## Main results
 

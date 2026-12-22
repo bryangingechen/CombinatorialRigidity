@@ -13,7 +13,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Flat
 /-!
 # Two closed neighbourhoods of an ear meet in a subspace of general dimension
 
-The node `lem:pencil-d-planes-meet` of `blueprint/src/chapter/pencil-d.tex`, `sec:pencil-d-short`:
+The node `lem:pencil-d-planes-meet` of `blueprint/src/chapter/pencil-d.tex`:
 `Graph.exists_mvPolynomial_planesMeet`, with the space of differences of lifting planes
 `Graph.liftingPlanesDiff` (the `r` of the chapter).
 

@@ -12,12 +12,12 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Cut
 /-!
 # Two stars, the insertion and the kernel curve, in every dimension
 
-The linear algebra of the open ears with four or more interior bodies in
-`blueprint/src/chapter/pencil-d.tex`, `sec:pencil-d-short`: the four nodes `lem:pencil-d-two-stars`,
-`lem:pencil-d-insertion`, `lem:pencil-d-kernel-curve` and `lem:pencil-d-stars-four`, in dimension
-`d = k + 1`, on `V = Fin (k + 2) → K` with `D = screwDim k`. The arguments are those of the
-SHORT-CORE workbook (`notes/attacks/short-core/workbook.md`), S1, S6, S19, S22 and S35, as the
-chapter cites them.
+The linear algebra of the chains with four or more interior bodies in
+`blueprint/src/chapter/pencil-induction.tex`, `sec:pencil-d-short`: the five nodes
+`lem:pencil-d-two-stars`, `lem:pencil-d-form-radical`, `lem:pencil-d-insertion`,
+`lem:pencil-d-kernel-curve` and `lem:pencil-d-stars-four`, in dimension `d = k + 1`, on
+`V = Fin (k + 2) → K` with `D = screwDim k`. The arguments are those of the SHORT-CORE workbook
+(`notes/attacks/short-core/workbook.md`), S1, S6, S19, S22 and S35.
 
 The *star* of `y` is `starGrade y`, the span of the joins `normalsJoin y u`: the lines through `y`.
 An annihilator is a `Submodule.dualAnnihilator` in `Module.Dual K (⋀[K]^2 V)`, the forms on `⋀²`,
@@ -25,17 +25,18 @@ as in the chapter. No exterior power past `⋀²` is used. The *radical* of a fo
 set of `x` with `φ (x ∧ u) = 0` for every `u`.
 
 * `starGrade`, `starGrade_sup_starGrade_eq_ker`, `finrank_starGrade_sup_starGrade`,
-  `dualAnnihilator_starGrade_sup_starGrade`, `mem_dualAnnihilator_starGrade_sup_starGrade_iff`,
-  `finrank_add_two_le_of_forall_ιMulti_eq_zero`:
-  `lem:pencil-d-two-stars`. (1) Two stars sum to the kernel of `⋀²` of the quotient map by
-  `⟨y, y'⟩`, of dimension `2d - 1`; (2) their annihilator is the forms through that map, those with
-  `y` and `y'` in their radical; (3) a nonzero form on `⋀² V` whose radical
-  holds `A` has `dim A + 2 ≤ dim V`. `starGrade_smul`: the star of a nonzero multiple is the
-  same, for the scale invariance of the stars condition (`Grade/Short.lean`).
-* `exists_insertion_gain_grade`: `lem:pencil-insertion`, putting a body back at `y + t u` between
-  `y` and `y'` raises the span by one for some `t ≠ 0` when `y ∨ u` lies outside it.
-* `exists_insertion_of_starGrade_sup`: `lem:pencil-d-insertion`, the insertion between two affine
-  points when `W` does not hold both stars, or is everything.
+  `dualAnnihilator_starGrade_sup_starGrade`, `mem_dualAnnihilator_starGrade_sup_starGrade_iff`:
+  `lem:pencil-d-two-stars`. (1) Two stars sum to a space of dimension `2d - 1`, which is the kernel
+  of `⋀²` of the quotient map by `⟨y, y'⟩`; (2) their annihilator is the forms with `y` and `y'` in
+  their radical, which are the forms through that map.
+* `finrank_add_two_le_of_forall_ιMulti_eq_zero`: `lem:pencil-d-form-radical`, a nonzero form on
+  `⋀² V` whose radical holds `A` has `dim A + 2 ≤ dim V`.
+* `starGrade_smul`: the star of a nonzero multiple is the same, for the scale invariance of the
+  stars condition (`Grade/Short.lean`).
+* `exists_insertion_gain_grade`: `lem:pencil-d-insertion` (1), putting a body back at `y + t u`
+  between `y` and `y'` raises the span by one for some `t ≠ 0` when `y ∨ u` lies outside it.
+* `exists_insertion_of_starGrade_sup`: `lem:pencil-d-insertion` (2), the insertion between two
+  affine points when `W` does not hold both stars, or is everything.
 * `exists_mvPolynomial_kernel_curve`: `lem:pencil-d-kernel-curve`, its parameters a subspace `L` of
   `σ → K`. `exists_mvPolynomial_dual_kernel_curve` reads it on the forms killing a family.
 * `exists_mvPolynomial_starsFour`: `lem:pencil-d-stars-four`, on the family `starsFamily`, with the
@@ -78,12 +79,12 @@ theorem starGrade_smul {c : K} (hc : c ≠ 0) (y : Fin (k + 2) → K) :
   rw [starGrade, starGrade, h, ← Set.smul_set_range]
   exact Submodule.span_smul_eq_of_isUnit _ _ hc.isUnit
 
-/-- `lem:pencil-d-two-stars`, part (1), the kernel. For any `y`, `y'`, the sum of their stars is
-the kernel of `⋀²` of the quotient map `K^(k+2) → K^(k+2) ⧸ ⟨y, y'⟩`. The stars lie in it, as
-`ȳ ∧ ū = 0`. Conversely let `P = s ∘ mkQ` for a linear section `s` of the quotient map. Then
+/-- The kernel, from which `lem:pencil-d-two-stars` (1) follows. For any `y`, `y'`, the sum of their
+stars is the kernel of `⋀²` of the quotient map `K^(k+2) → K^(k+2) ⧸ ⟨y, y'⟩`. The stars lie in it,
+as `ȳ ∧ ū = 0`. Conversely let `P = s ∘ mkQ` for a linear section `s` of the quotient map. Then
 `a ∨ b - P a ∨ P b = (a - P a) ∨ b - (b - P b) ∨ P a`, and `a - P a`, `b - P b ∈ ⟨y, y'⟩`, so every
 `ω` is `⋀²P ω` modulo the sum of the stars, and `⋀²P ω = ⋀²s (⋀²mkQ ω)` vanishes on the kernel. The
-chapter argues with a basis extending `y`, `y'` instead (`notes/Cleanup42.md`, R-11). -/
+chapter counts vectors of a basis extending `y`, `y'` instead, and its note tells this proof. -/
 theorem starGrade_sup_starGrade_eq_ker (y y' : Fin (k + 2) → K) :
     starGrade y ⊔ starGrade y' =
       LinearMap.ker (exteriorPower.map 2 (Submodule.span K {y, y'}).mkQ) := by
@@ -163,15 +164,15 @@ theorem finrank_starGrade_sup_starGrade {y y' : Fin (k + 2) → K}
     simp [Nat.choose_succ_succ', Nat.choose_one_right]; omega
   omega
 
-/-- `lem:pencil-d-two-stars`, part (2). The annihilator of the sum of two stars, among the forms on
-`⋀²`, is the set of forms that factor through `⋀²` of the quotient map by `⟨y, y'⟩`: the range of
+/-- The annihilator of the sum of two stars (`lem:pencil-d-two-stars` (2)), among the forms on
+`⋀²`, as the set of forms that factor through `⋀²` of the quotient map by `⟨y, y'⟩`: the range of
 that map's dual, as the sum is its kernel (`starGrade_sup_starGrade_eq_ker`). -/
 theorem dualAnnihilator_starGrade_sup_starGrade (y y' : Fin (k + 2) → K) :
     (starGrade y ⊔ starGrade y').dualAnnihilator =
       LinearMap.range (exteriorPower.map 2 (Submodule.span K {y, y'}).mkQ).dualMap := by
   rw [starGrade_sup_starGrade_eq_ker, LinearMap.range_dualMap_eq_dualAnnihilator_ker]
 
-/-- `lem:pencil-d-two-stars`, part (2), as membership. A form `φ` on `⋀²` annihilates the sum of
+/-- `lem:pencil-d-two-stars`, part (2). A form `φ` on `⋀²` annihilates the sum of
 the stars of `y` and `y'` iff both lie in its radical: `φ (y ∨ u) = φ (y' ∨ u) = 0` for every `u`.
 The joins `y ∨ u` and `y' ∨ u` span the sum. -/
 theorem mem_dualAnnihilator_starGrade_sup_starGrade_iff {y y' : Fin (k + 2) → K}
@@ -197,7 +198,7 @@ theorem eq_zero_of_forall_ιMulti_two_eq_zero {V : Type*} [AddCommGroup V] [Modu
   rw [LinearMap.compAlternatingMap_apply, hv]
   exact h _ _
 
-/-- `lem:pencil-d-two-stars`, part (3), the bound, on any finite-dimensional `V`. A nonzero form
+/-- `lem:pencil-d-form-radical`, on any finite-dimensional `V`. A nonzero form
 `φ` on `⋀² V` whose radical holds the subspace `A` (`φ (x ∧ u) = 0` for `x ∈ A` and every `u`) has
 `dim A + 2 ≤ dim V`. Some `φ (u ∧ w)` is nonzero (`eq_zero_of_forall_ιMulti_two_eq_zero`). Then
 `u ∉ A`, and `w ∉ A + K u`, as `φ (u ∧ (a + c u)) = -φ (a ∧ u) = 0` for `a ∈ A`. -/
@@ -230,7 +231,7 @@ theorem finrank_add_two_le_of_forall_ιMulti_eq_zero {V : Type*} [AddCommGroup V
   have h3 := Submodule.finrank_le (A ⊔ K ∙ u ⊔ K ∙ w)
   omega
 
-/-! ## Putting a body back next to a neighbour (`lem:pencil-insertion`, `lem:pencil-d-insertion`) -/
+/-! ## Putting a body back next to a neighbour (`lem:pencil-d-insertion`) -/
 
 /-- A step of `lem:pencil-d-insertion`: if `y` has last coordinate `1` and its star is not in `W`,
 some `u` with last coordinate `0` has `y ∨ u ∉ W`, as `y ∨ v = y ∨ (v - v_last • y)`. -/
@@ -243,8 +244,8 @@ theorem exists_notMem_normalsJoin_of_not_starGrade_le {y : Fin (k + 2) → K}
   refine ⟨v + (-v (Fin.last (k + 1))) • y, by simp [hy], ?_⟩
   rwa [normalsJoin_add_right, normalsJoin_smul_right, normalsJoin_self, smul_zero, add_zero]
 
-/-- **Putting a body back next to a neighbour raises the span** (`lem:pencil-insertion`, and the
-gain in `lem:pencil-d-insertion`'s proof), at every grade, with `R` for `ρ + span F`. If
+/-- **Putting a body back next to a neighbour raises the span** (`lem:pencil-d-insertion` (1)), at
+every grade. If
 `y ∨ u ∉ W = R + K (y ∨ y')` over an infinite field, some `t ≠ 0` has
 `dim (R + span (y ∨ (y + t u), (y + t u) ∨ y')) ≥ dim W + 1`. That span holds `R`, `y ∨ u` and
 `(y + t u) ∨ y'`. If `y ∨ y' ∈ R`, `t = 1` will do; otherwise `y ∨ y' ∉ R + K (y ∨ u)`, and the
@@ -288,12 +289,12 @@ theorem exists_insertion_gain_grade [Infinite K] (R : Submodule K (⋀[K]^2 (Fin
       ← Submodule.finrank_sup_span_singleton hnot]
     exact Submodule.finrank_mono (hle t ht)
 
-/-- `lem:pencil-d-insertion` (SHORT-CORE workbook, S19 (c)). Over an infinite field, let `y₁`, `y₃`
-have last coordinate `1`, and `W = R + K (y₁ ∨ y₃)`. If `W` holds both stars only when `W = ⋀²`,
-some `x₂` with last coordinate `1` has `dim (R + span (y₁ ∨ x₂, x₂ ∨ y₃)) ≥ min (dim W + 1) D`.
-When both stars lie in `W`, `W = ⋀²` and `x₂ = y₁` will do. Otherwise some `y ∨ u ∉ W`, with `y`
-one of the two points and `u` of last coordinate `0`
-(`exists_notMem_normalsJoin_of_not_starGrade_le`), and `x₂ = y + t u` by
+/-- `lem:pencil-d-insertion` (2) (SHORT-CORE workbook, S19 (c)). Over an infinite field, let `y₁`,
+`y₃` have last coordinate `1`, and `W = R + K (y₁ ∨ y₃)`. If `W` holds both stars only when
+`W = ⋀²`, some `x₂` with last coordinate `1` has
+`dim (R + span (y₁ ∨ x₂, x₂ ∨ y₃)) ≥ min (dim W + 1) D`. When both stars lie in `W`, `W = ⋀²` and
+`x₂ = y₁` will do. Otherwise some `y ∨ u ∉ W`, with `y` one of the two points and `u` of last
+coordinate `0` (`exists_notMem_normalsJoin_of_not_starGrade_le`), and `x₂ = y + t u` by
 `exists_insertion_gain_grade`, the roles of `y₁`, `y₃` exchanged up to sign when `y = y₃`. -/
 theorem exists_insertion_of_starGrade_sup [Infinite K] (R : Submodule K (⋀[K]^2 (Fin (k + 2) → K)))
     (y₁ y₃ : Fin (k + 2) → K) (hy₁ : y₁ (Fin.last (k + 1)) = 1) (hy₃ : y₃ (Fin.last (k + 1)) = 1)

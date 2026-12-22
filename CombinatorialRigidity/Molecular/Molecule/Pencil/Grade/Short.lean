@@ -14,9 +14,9 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # The step at four or more interior bodies of an open ear, in every dimension
 
-The step `thm:pencil-d-open-ear-four` (`blueprint/src/chapter/pencil-d.tex`,
+The step `thm:pencil-d-open-ear-four` (`blueprint/src/chapter/pencil-induction.tex`,
 `sec:pencil-d-short`), with the factoring through `G″` it shares with the step at three interior
-bodies (which uses the variant `_of_base`).
+bodies (`lem:pencil-d-chain-suppressed`, the variant `_of_base`).
 
 * `splitOff_ear_succAbove`: suppressing the second interior body `x 1` of an ear with `k + 3`
   interior bodies and relinking `e 1` to `x 0 − x 2` leaves an ear on `V₁` with `k + 2` interior
@@ -30,10 +30,10 @@ bodies (which uses the variant `_of_base`).
   `ρ`), and their bridge to the hinge framework `ofNormals` through `complementScrew`;
   `joinRelScrews_le_span_of_mem_closedNbhd`: when the closed neighbourhoods of the two vertices
   meet, their relative screws lie in the span of two joins.
-* `Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base`: the step factored through `G″`, at grade
-  `m + 1`, given that the suppressed body can be put back (`hins`), asked only at the base data of
-  the first stage and for `G[V₁]`'s own `joinRelScrews`. It serves the step at three interior
-  bodies.
+* `Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base` (`lem:pencil-d-chain-suppressed`): the step
+  factored through `G″`, at grade `m + 1`, given that the suppressed body can be put back (`hins`),
+  asked only at the base data of the first stage and for `G[V₁]`'s own `joinRelScrews`. It serves
+  the step at three interior bodies.
 * `Graph.HasLiftedRankGrade.of_openEar_splitOff`: its corollary with `hins` for every `ρ`, `Pq = 1`
   and `Rz = 1`, whose `hins` can be met from four interior bodies on (not at three); the hinges
   become joins through `complementScrew`.
@@ -44,9 +44,9 @@ bodies (which uses the variant `_of_base`).
   (`lem:pencil-d-insertion`), for an ear of `G″` with `n + 2` interior bodies; the steps at three
   and at four or more interior bodies both call it.
 * `Graph.HasLiftedRankGrade.of_openEar_four` (`thm:pencil-d-open-ear-four`): the factoring, its
-  `hins` discharged by `lem:pencil-d-stars-four`, `lem:pencil-d-ear-data` (3) and
+  `hins` discharged by `lem:pencil-d-stars-four`, `lem:pencil-d-ear-data` (2) and
   `lem:pencil-d-insertion`.
-* `Graph.HasLiftedRank.of_openEar_four` (`thm:pencil-lifted-open-ear-four`): the open ear with four
+* `Graph.HasLiftedRank.of_openEar_four` (`thm:pencil-d-open-ear-four`): the open ear with four
   interior bodies at `d = 3`, derived from the last at one height (the last section).
 
 Helpers whose homes are other files, moved with the next commit that edits those files
@@ -471,9 +471,10 @@ theorem finrank_sup_map_complementScrew {k : ℕ} (ρ : Submodule K (ScrewSpace 
     simp
   rw [← LinearEquiv.finrank_map_eq (complementScrew K k).symm, Submodule.map_sup, hΛ]
 
-/-! ## The relative screws in `⋀²` (the chapter's `ρ`, `sec:pencil-d-short`) -/
+/-! ## The relative screws in `⋀²` (the chapter's `ρ`) -/
 
-/-- The motions of `H` at the points `c`, in `⋀²` (`sec:pencil-d-short`): the assignments `S` with
+/-- The motions of `H` at the points `c`, in `⋀²` (`blueprint/src/chapter/pencil-induction.tex`, the
+subsection *Chains*): the assignments `S` with
 `S u − S w ∈ K (c u ∨ c w)` at every link `u w` of `H`. On a graph with no links this is
 everything. -/
 noncomputable def joinMotions {k : ℕ} (H : Graph α β) (c : α → Fin (k + 2) → K) :
@@ -488,7 +489,7 @@ theorem mem_joinMotions {k : ℕ} {H : Graph α β} {c : α → Fin (k + 2) → 
     S ∈ joinMotions H c ↔ ∀ f u w, H.IsLink f u w → S u - S w ∈ K ∙ normalsJoin (c u) (c w) := by
   simp [joinMotions, Submodule.mem_iInf]
 
-/-- The relative screws of `a, b` in `H` at the points `c`, in `⋀²` (`sec:pencil-d-short`'s `ρ`):
+/-- The relative screws of `a, b` in `H` at the points `c`, in `⋀²` (the `ρ` of that subsection):
 the differences `S b − S a` over the motions `joinMotions H c`. -/
 noncomputable def joinRelScrews {k : ℕ} (H : Graph α β) (c : α → Fin (k + 2) → K) (a b : α) :
     Submodule K (⋀[K]^2 (Fin (k + 2) → K)) :=
@@ -558,7 +559,8 @@ theorem map_relScrews_ofNormals_eq_joinRelScrews {k : ℕ} {G H : Graph α β} {
     · simp [BodyHingeFramework.screwDiff_apply]
 
 open Classical in
-/-- **The factoring through `G″`, with its insertion hypothesis at the base data only.**
+/-- **The factoring through `G″`, with its insertion hypothesis at the base data only**
+(`lem:pencil-d-chain-suppressed`).
 At grade `m + 1`, the ear on `V₁` through `x` with `k + 1` interior bodies attains grade `m`, given
 that `G[V₁]` and `G″ = G.splitOff v u w e₀` do and that the suppressed body `v` can be put back
 (`hins`). `hins` is asked only at the base data of the first stage: a picture `q` off the polynomial
@@ -864,7 +866,7 @@ theorem span_range_smul_eq {ι V : Type*} [AddCommGroup V] [Module K V] (x : ι 
 
 /-- The stars condition of `lem:pencil-d-stars-four` and `lem:pencil-d-stars-three` holds at the
 interior points `Y` if it holds at their nonzero multiples `c i • Y i`, as rescaling changes neither
-the span of the joins nor the stars (the `hC` of `lem:pencil-d-ear-data` (3)). -/
+the span of the joins nor the stars (the `hC` of `lem:pencil-d-ear-data` (2)). -/
 theorem starsCond_of_smul {k n : ℕ} (ρ : Submodule K (⋀[K]^2 (Fin (k + 2) → K)))
     (pa pb : Fin (k + 2) → K) (Y : Fin (n + 2) → Fin (k + 2) → K) (c : Fin (n + 2) → K)
     (hc : ∀ i, c i ≠ 0)
@@ -1182,13 +1184,13 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_four [Infinite K] [Finite α]
 
 /-! ## The case `d = 3`: the open ear with four interior bodies at one height -/
 
-/-- **An open ear with four interior bodies** (`thm:pencil-lifted-open-ear-four`). Let `G` satisfy
-the standing hypotheses, with an open ear `a − x 0 − x 1 − x 2 − x 3 − b` on `V₁` whose ends may be
-adjacent, and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed, the freed
-label `e 1` relinked to `x 0 − x 2`. If the general configurations of `G[V₁]` and of `G″` attain, so
-does that of `G`.
+/-- **An open ear with four interior bodies** (`thm:pencil-d-open-ear-four` at `d = 3`). Let `G`
+satisfy the standing hypotheses, with an open ear `a − x 0 − x 1 − x 2 − x 3 − b` on `V₁` whose ends
+may be adjacent, and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed, the
+freed label `e 1` relinked to `x 0 − x 2`. If the general configurations of `G[V₁]` and of `G″`
+attain, so does that of `G`.
 
-This is `Graph.HasLiftedRankGrade.of_openEar_four` (`thm:pencil-d-open-ear-four`) at one height,
+This is `Graph.HasLiftedRankGrade.of_openEar_four` at one height,
 `m = 1`, `n = 0`, through `Graph.hasLiftedRankGrade_one_iff`. -/
 theorem _root_.Graph.HasLiftedRank.of_openEar_four [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 4 → α} {a b : α}

@@ -11,7 +11,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Flat
 # The geometry of lines for the open-ear steps
 
 The geometry of lines that the open-ear steps use: the tetrahedron of six independent joins
-(`sec:main-component-short`), and the insertion of two bodies at the ends of an ear
+(`lem:pencil-tetrahedron`), and the insertion of two bodies at the ends of an ear
 (`lem:pencil-insertion-two`, `sec:main-component-orbit`). Everything is read in the screw space
 `ScrewSpace K 2 = Λ²K⁴`, in the flat coordinates `(σ S, π S)` of `flatScrewEquiv`
 (`MainComponent/Flat.lean`, `lem:pencil-join-flat`; the chapter writes `τ` for `π`). The join of two

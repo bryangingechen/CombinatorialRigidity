@@ -1691,16 +1691,646 @@ $q$, and then at $(q, z)$ for general heights $z$.
 \end{proof}
 
 \subsection{Chains with four or more interior bodies}
-% takes sec:pencil-d-short, absorbs sec:main-component-short (group 4)
+\label{sec:pencil-d-short}
 The joins of a chain with fewer than $D - 1$ interior bodies cannot span
-$\bigwedge^2 K^{d+1}$ alone, and the step also uses the graph $G''$
-obtained from $G$ by suppressing $x_2$, that is, by deleting it and
-joining its two neighbours by an edge. When $x_2$ is put back, the span
-gains a dimension unless it contains every line through the point of
-$x_1$ and every line through that of $x_3$. With four or more interior
-bodies in general position such a span is everything
-(\cref{lem:pencil-d-stars-four}), and the step holds in every dimension
-(\cref{thm:pencil-d-open-ear-four}).
+$\bigwedge^2 K^{d+1}$ alone. At such a chain we also assume that a second
+graph lifts to full rank, the graph $G''$ obtained from $G$ by
+\emph{suppressing} $x_2$, that is, by deleting $x_2$ and joining its two
+neighbours by an edge. With four or more interior bodies the step then
+holds in every dimension (\cref{thm:pencil-d-open-ear-four}).
+
+Let $a - x_1 - \cdots - x_k - b$ be a chain of $G$ on $V_1$ with
+$k \ge 2$, and write $x_3 = b$ if $k = 2$. Then $G''$ is the
+splitting-off $G_{x_2}^{x_1 x_3}$ (\cref{def:graph-operations}). It has
+the same subgraph $G[V_1]$ as $G$, and its chain on $V_1$ is that of $G$
+without $x_2$, with $k - 1$ interior bodies. At a lifted picture of $G''$
+let $\Lambda''$ be the span of the joins of this chain. If these joins
+are nonzero, and if $G[V_1]$ and $G''$ have their deficiency ranks there,
+then the chain bound (\cref{eq:pencil-chain-bound}) holds for $G''$:
+\begin{equation}
+  \label{eq:pencil-chain-bound-suppressed}
+  \dim(\rho + \Lambda'') \;\ge\; k + \operatorname{def}_d(G[V_1])
+  - \operatorname{def}_d(G'').
+\end{equation}
+As $\operatorname{def}_d(G'') \le \operatorname{def}_d(G)$
+(\cref{lem:splitoff-deficiency-reuse}), the right side of the chain bound
+for $G$ is at most $\dim(\rho + \Lambda'') + 1$. It is also at most $D$.
+So it is enough to put $x_2$ back in such a way that $\rho + \Lambda$ has at
+least one dimension more than $\rho + \Lambda''$, or is all of
+$\bigwedge^2 K^{d+1}$.
+
+For this we keep the lifted points of the other bodies, and place $x_2$ on
+a line through the lifted point $y_1$ of $x_1$ or $y_3$ of $x_3$. A
+dimension is gained for a suitable point of a suitable line, unless
+$\rho + \Lambda''$ contains the Pl\"ucker vectors of all lines through
+$y_1$ and of all lines through $y_3$ (\cref{lem:pencil-d-insertion}). For
+$k \ge 4$ the point $y_3$ can be any point of the space. When the points of
+the chain are general, a span that contains the vectors of all these lines
+is then everything, whatever $\rho$ is (\cref{lem:pencil-d-stars-four}). We
+first prove these two facts about joins. Then we fix the lifted points at
+$V_1$, let those of the chain vary (\cref{def:pencil-d-ear-data}), and prove
+the step.
+
+A \emph{form} on a vector space is a linear map from it to $K$. For a
+vector space $V$, the \emph{radical} of a form $\varphi$ on
+$\bigwedge^2 V$ is the subspace of the $x \in V$ with
+$\varphi(x \wedge u) = 0$ for every $u \in V$. On $V = K^{d+1}$ the
+product $x \wedge u$ is the join $x \vee u$ (\cref{def:join}).
+
+\begin{lemma}[The lines through two points]
+  \label{lem:pencil-d-two-stars}
+  % Pins, in order: star(y); part (1); part (2).
+  \lean{CombinatorialRigidity.Molecular.starGrade,
+        CombinatorialRigidity.Molecular.finrank_starGrade_sup_starGrade,
+        CombinatorialRigidity.Molecular.mem_dualAnnihilator_starGrade_sup_starGrade_iff}
+  \leanok
+  \uses{def:join, def:extensor, def:screw-space}
+  Let $d \ge 3$. For $y \in K^{d+1}$ let $\operatorname{star}(y)$ be the
+  subspace of $\bigwedge^2 K^{d+1}$ that consists of the joins $y \vee u$
+  with $u \in K^{d+1}$. Let $y, y' \in K^{d+1}$.
+  \begin{enumerate}
+    \item If $y$ and $y'$ are linearly independent, then
+      $\operatorname{star}(y) + \operatorname{star}(y')$ has dimension
+      $2d - 1$, and so codimension $\binom{d-1}{2}$ in
+      $\bigwedge^2 K^{d+1}$.
+    \item A form on $\bigwedge^2 K^{d+1}$ is zero on
+      $\operatorname{star}(y) + \operatorname{star}(y')$ if and only if
+      $y$ and $y'$ lie in its radical.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  % The lemma in \uses is for the formalization's proof of (1), in the note below.
+  \uses{lem:pencil-d-embedding-join}
+  (1) Extend $e_1 = y$ and $e_2 = y'$ to a basis $e_1, \dots, e_{d+1}$ of
+  $K^{d+1}$. The products $e_i \vee e_j$ with $i < j$ form a basis of
+  $\bigwedge^2 K^{d+1}$. The star of $y$ is spanned by the
+  $e_1 \vee e_j$, and that of $y'$ by the $e_2 \vee e_j$. So their sum is
+  spanned by the members of this basis with $i \le 2$, which are
+  $d + (d - 1) = 2d - 1$ in number. The $\binom{d-1}{2}$ others are those
+  with $3 \le i < j \le d + 1$.
+
+  (2) The sum of the stars is spanned by the joins $y \vee u$ and
+  $y' \vee u$ with $u \in K^{d+1}$. A form is zero at all of them exactly
+  when $y$ and $y'$ lie in its radical.
+\end{proof}
+
+\begin{fmlnote}
+  For part (1), the proof above counts vectors of a basis of
+  $\bigwedge^2 K^{d+1}$. The formalization uses the quotient
+  $Q = K^{d+1} / \langle y, y' \rangle$ and the map
+  $\pi \colon \bigwedge^2 K^{d+1} \to \bigwedge^2 Q$ that it induces. It
+  shows that the sum of the stars is the kernel of $\pi$. The dimension
+  $\binom{d-1}{2}$ of $\bigwedge^2 Q$ is then the codimension of the sum,
+  and no basis that contains $y$ and $y'$ is needed.
+
+  Write $\bar u$ for the image of $u$ in $Q$. The stars lie in the kernel,
+  as $\bar y \wedge \bar u = 0$ and $\bar y' \wedge \bar u = 0$ for every
+  $u$. For the converse, let $P$ be the quotient map followed by a linear
+  section of it, so that $u - Pu \in \langle y, y' \rangle$ for every $u$.
+  Then
+  \[
+    u \vee w - Pu \vee Pw \;=\; (u - Pu) \vee w - (w - Pw) \vee Pu
+  \]
+  lies in the sum of the stars for all $u$ and $w$. As
+  $(\bigwedge^2 P)(u \vee w) = Pu \vee Pw$
+  (\cref{lem:pencil-d-embedding-join}), $\omega - (\bigwedge^2 P)(\omega)$
+  lies in it for every $\omega \in \bigwedge^2 K^{d+1}$. If
+  $\pi(\omega) = 0$, then $(\bigwedge^2 P)(\omega) = 0$, and so $\omega$
+  lies in it.
+\end{fmlnote}
+
+At $d = 3$ the codimension is one, and at $d = 4$ it is three. So a span
+that contains both stars need not be everything. If it is not, then some
+nonzero form is zero on it, and $y$ and $y'$ lie in the radical of this
+form. The radical cannot be large, which we use at a chain with three
+interior bodies (\cref{lem:pencil-d-stars-three}).
+
+\begin{lemma}[The radical of a form]
+  \label{lem:pencil-d-form-radical}
+  \lean{CombinatorialRigidity.Molecular.finrank_add_two_le_of_forall_ιMulti_eq_zero}
+  \leanok
+  Let $V$ be a finite-dimensional vector space over $K$, and let $A$ be a
+  subspace of $V$ that is contained in the radical of a nonzero form on
+  $\bigwedge^2 V$. Then $\dim A + 2 \le \dim V$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Let $\varphi$ be the form. The products $u \wedge w$ span
+  $\bigwedge^2 V$, so $\varphi(u \wedge w) \neq 0$ for some $u, w \in V$.
+  As $A$ lies in the radical, $u \notin A$. Moreover
+  $w \notin A + K u$, since
+  $\varphi(u \wedge (a + c u)) = -\varphi(a \wedge u) = 0$ for $a \in A$
+  and $c \in K$. So $A + K u + K w$ has dimension $\dim A + 2$.
+\end{proof}
+
+\emph{Putting $x_2$ back.} In the next lemma $y$ and $y'$ stand for the
+lifted points of $x_1$ and $x_3$, in either order, and $x$ is the point
+at which we place $x_2$. The space $R$ is the span of $\rho$ and of the
+joins at the edges that the chains of $G$ and $G''$ have in common. So
+$R + K\,(y \vee y')$ is $\rho + \Lambda''$, and
+$R + \operatorname{span}(y \vee x,\ x \vee y')$ is $\rho + \Lambda$.
+
+\begin{lemma}[Putting a body back]
+  \label{lem:pencil-d-insertion}
+  % Pins, in order: parts (1) and (2).
+  \lean{CombinatorialRigidity.Molecular.exists_insertion_gain_grade,
+        CombinatorialRigidity.Molecular.exists_insertion_of_starGrade_sup}
+  \leanok
+  \uses{def:join, lem:pencil-d-two-stars}
+  Let $K$ be infinite and $d \ge 3$. Let $R$ be a subspace of
+  $\bigwedge^2 K^{d+1}$, let $y, y' \in K^{d+1}$, and let
+  $U = R + K\,(y \vee y')$.
+  \begin{enumerate}
+    \item Let $u \in K^{d+1}$ with $y \vee u \notin U$. Then for some
+      $t \neq 0$ in $K$ the vector $x = y + tu$ has
+      \[
+        \dim\bigl(R + \operatorname{span}(y \vee x,\ x \vee y')\bigr)
+        \;\ge\; \dim U + 1.
+      \]
+    \item Let $y$ and $y'$ have last coordinate $1$, and suppose that $U$
+      is all of $\bigwedge^2 K^{d+1}$ if it contains
+      $\operatorname{star}(y) + \operatorname{star}(y')$
+      (\cref{lem:pencil-d-two-stars}). Then some $x \in K^{d+1}$ with
+      last coordinate $1$ has
+      \[
+        \dim\bigl(R + \operatorname{span}(y \vee x,\ x \vee y')\bigr)
+        \;\ge\; \min(\dim U + 1,\ D).
+      \]
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  (1) Let $t \neq 0$ and $x = y + tu$. Then $y \vee x = t\,(y \vee u)$ and
+  $x \vee y' = v_t$, where $v_t = y \vee y' + t\,(u \vee y')$. So the span
+  on the left is $R_1 + K v_t$ with $R_1 = R + K\,(y \vee u)$. As
+  $y \vee u \notin R$, we have $\dim R_1 = \dim R + 1$.
+
+  If $y \vee y' \in R$, then $U = R$, and every $t \neq 0$ will do.
+
+  Otherwise $\dim U = \dim R + 1$. We claim that $y \vee y' \notin R_1$.
+  Suppose that $y \vee y' = r + c\,(y \vee u)$ with $r \in R$ and
+  $c \in K$. Then $c \neq 0$, as $y \vee y' \notin R$, and so
+  $y \vee u \in U$, against the hypothesis. If $v_s$ and $v_t$ both lie in
+  $R_1$ for some $s \neq t$, then so does
+  $t\, v_s - s\, v_t = (t - s)\,(y \vee y')$, against the claim. So
+  $v_t \in R_1$ for at most one $t$. As $K$ is infinite, some $t \neq 0$
+  has $v_t \notin R_1$, and then
+  $\dim(R_1 + K v_t) = \dim R + 2 = \dim U + 1$.
+
+  (2) If $U = \bigwedge^2 K^{d+1}$, take $x = y$. Then $y \vee x = 0$, and
+  the span is $U$, of dimension $D$.
+
+  Otherwise one of the two stars is not contained in $U$. Suppose that it
+  is the star of $y$. If $v \in K^{d+1}$ has last coordinate $\omega$, then
+  $y \vee v = y \vee (v - \omega y)$, and $v - \omega y$ has last
+  coordinate $0$. So some $u$ with last coordinate $0$ has
+  $y \vee u \notin U$. The vector $x = y + tu$ of (1) has last coordinate
+  $1$ and is as required. If it is the star of $y'$, exchange $y$ and
+  $y'$. This changes the joins only by signs, and so it changes neither
+  $U$ nor the span on the left.
+\end{proof}
+
+\emph{General points of a chain.} It remains to see when
+$\rho + \Lambda''$ is everything if it contains the two stars. Suppose
+that a nonzero form is zero on it. We move one point of the chain along a
+line and follow the form to first order. The forms that are zero on
+finitely many vectors make up the kernel of a matrix, whose entries are
+here polynomials in the points of the chain. The next lemma is about such
+kernels.
+
+\begin{lemma}[A kernel vector to first order along a line]
+  \label{lem:pencil-d-kernel-curve}
+  \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_kernel_curve}
+  \leanok
+  Let $K$ be infinite, let $Y$ be a finite-dimensional vector space over
+  $K$, and let $M(y)$ be an $N \times n$ matrix whose entries are
+  polynomials in $y \in Y$. Let $m$ be the least dimension of
+  $\ker M(y)$ over $y \in Y$. There is a nonzero polynomial $\mu$ on $Y$
+  with the following two properties at every $y_0 \in Y$ with
+  $\mu(y_0) \neq 0$.
+  \begin{enumerate}
+    \item $\dim \ker M(y_0) = m$.
+    \item Let $w \in Y$, and write
+      $M(y_0 + tw) = M(y_0) + t\, M_w + t^2 M_2(t)$ for $t \in K$, with
+      $M_w$ a matrix over $K$ and $M_2(t)$ polynomial in $t$. Then for
+      every $\xi_0 \in \ker M(y_0)$ there is a $\xi_1 \in K^n$ with
+      \[
+        M(y_0)\, \xi_1 + M_w\, \xi_0 \;=\; 0.
+      \]
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  The largest rank of $M(y)$ over $y \in Y$ is $r = n - m$. Some minor of
+  $M$ of size $r$ is nonzero at a point where the rank is $r$. Let $\mu$
+  be this minor, and let $\mu(y_0) \neq 0$. Then $M(y_0)$ has rank $r$,
+  which is (1).
+
+  For (2), suppose that there is no $\xi_1$. Then $M_w\, \xi_0$ is not in
+  the range of $M(y_0)$. Choose $u_1, \dots, u_r \in K^n$ such that
+  $M(y_0)\, u_1, \dots, M(y_0)\, u_r$ is a basis of this range. For
+  $t \in K$ consider the $r + 1$ vectors
+  \[
+    M(y_0 + tw)\, u_1,\ \dots,\ M(y_0 + tw)\, u_r,\quad
+    M_w\, \xi_0 + t\, M_2(t)\, \xi_0.
+  \]
+  Their coordinates are polynomials in $t$. At $t = 0$ they are the
+  vectors $M(y_0)\, u_j$ and $M_w\, \xi_0$, which are linearly
+  independent. So some minor of size $r + 1$ of their coordinate matrix is
+  a nonzero polynomial in $t$, and as $K$ is infinite, it is nonzero at
+  some $t \neq 0$. At this $t$ the $r + 1$ vectors are linearly
+  independent. They lie in the range of $M(y_0 + tw)$. For the last one
+  this holds as $M(y_0)\, \xi_0 = 0$, and so
+  \[
+    M(y_0 + tw)\,(t^{-1} \xi_0) \;=\;
+    M_w\, \xi_0 + t\, M_2(t)\, \xi_0 .
+  \]
+  Hence $M(y_0 + tw)$ has rank at least $r + 1$, more than the largest
+  rank. This contradiction proves (2).
+\end{proof}
+
+\begin{lemma}[General points of a chain with four or more interior bodies]
+  \label{lem:pencil-d-stars-four}
+  \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_starsFour}
+  \leanok
+  \uses{def:join, lem:pencil-d-two-stars}
+  Let $K$ be infinite, $d \ge 3$ and $k \ge 4$. Let
+  $\rho \subseteq \bigwedge^2 K^{d+1}$ and $\Pi_a, \Pi_b \subseteq K^{d+1}$
+  be subspaces with $\Pi_a \neq 0$, and let $p_a, p_b \in K^{d+1}$. For
+  $y = (y_1, y_3, y_4, \dots, y_k)$ with $y_1 \in \Pi_a$,
+  $y_3, \dots, y_{k-1} \in K^{d+1}$ and $y_k \in \Pi_b$, let
+  $\Lambda''(y)$ be the span of the $k$ joins
+  \[
+    p_a \vee y_1,\quad y_1 \vee y_3,\quad y_i \vee y_{i+1}\
+    (3 \le i \le k - 1),\quad y_k \vee p_b.
+  \]
+  There is a nonzero polynomial in $y$ such that wherever it does not
+  vanish, $y_1$ and $y_3$ are linearly independent, and
+  $\rho + \Lambda''(y)$ is all of $\bigwedge^2 K^{d+1}$ if it contains
+  $\operatorname{star}(y_1) + \operatorname{star}(y_3)$
+  (\cref{lem:pencil-d-two-stars}).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-kernel-curve, lem:pencil-lifted-fibre-intersection}
+  Let $Y = \Pi_a \times (K^{d+1})^{k-3} \times \Pi_b$ be the space of the
+  families $y$, and let $e_1, \dots, e_{d+1}$ be the standard basis of
+  $K^{d+1}$. Let $F(y)$ be the family that consists of a basis of $\rho$,
+  of the $k$ joins that span $\Lambda''(y)$, and of the joins
+  $y_1 \vee e_l$ and $y_3 \vee e_l$ for $1 \le l \le d + 1$. Fix a basis
+  of $\bigwedge^2 K^{d+1}$, and let $M(y)$ be the matrix whose rows are
+  the coordinates of the members of $F(y)$. Its entries are polynomials
+  in $y$. We write a form on $\bigwedge^2 K^{d+1}$ as the vector of its
+  values at the basis. Then $\ker M(y)$ is the space of the forms that are
+  zero at every member of $F(y)$.
+
+  \emph{The polynomial.} Let $\mu$ be the polynomial of
+  \cref{lem:pencil-d-kernel-curve} for $M$ on $Y$. Take $c \neq 0$ in
+  $\Pi_a$ and $c' \notin K c$. The family with $y_1 = c$, $y_3 = c'$ and
+  its other vectors zero lies in $Y$, as $k \ge 4$, and $y_1 \vee y_3$ is
+  nonzero there. So one of the coordinates of $y_1 \vee y_3$, a polynomial
+  $\nu$ in $y$, is nonzero at some point of $Y$. Then so is $\mu \nu$
+  (\cref{lem:pencil-lifted-fibre-intersection}). Let $y \in Y$ with
+  $\mu(y)\, \nu(y) \neq 0$. Then $y_1 \vee y_3 \neq 0$, so $y_1$ and $y_3$
+  are linearly independent. Suppose that $\rho + \Lambda''(y)$ contains
+  the two stars and is not everything. Let $\varphi_0$ be a nonzero form
+  that is zero on it. Then $\varphi_0 \in \ker M(y)$, and $y_1$ and $y_3$
+  lie in the radical of $\varphi_0$ (\cref{lem:pencil-d-two-stars}(2)).
+
+  \emph{Moving $y_3$.} Let $w \in K^{d+1}$. We replace $y_3$ by
+  $y_3 + tw$ for $t \in K$ and keep the other vectors. As $k \ge 4$, the
+  family stays in $Y$. Of the members of $F(y)$, the join $y_1 \vee y_3$
+  changes by $t\,(y_1 \vee w)$, the join $y_3 \vee y_4$ by
+  $t\,(w \vee y_4)$, and the joins $y_3 \vee e_l$ by $t\,(w \vee e_l)$. The
+  others do not change. By \cref{lem:pencil-d-kernel-curve} there is a
+  form $\varphi_1$ with
+  \begin{align*}
+    \varphi_1(y_1 \vee y_3) &\;=\; -\varphi_0(y_1 \vee w), &
+    \varphi_1(y_3 \vee y_4) &\;=\; -\varphi_0(w \vee y_4), \\
+    \varphi_1(y_3 \vee e_l) &\;=\; -\varphi_0(w \vee e_l)
+    \quad (1 \le l \le d + 1), &&
+  \end{align*}
+  which is zero at the other members of $F(y)$. The first of these values
+  is zero, as $y_1$ lies in the radical of $\varphi_0$.
+
+  Suppose that $\varphi_0(w \vee y_4) = 0$. Then $\varphi_1$ is zero on
+  $\rho$ and at every join that spans $\Lambda''(y)$, so it is zero on
+  $\rho + \Lambda''(y)$. This space contains $\operatorname{star}(y_3)$, so
+  $\varphi_0(w \vee e_l) = -\varphi_1(y_3 \vee e_l) = 0$ for every $l$. So
+  $w$ lies in the radical of $\varphi_0$.
+
+  \emph{The contradiction.} The vector $w = y_4$ has
+  $\varphi_0(w \vee y_4) = 0$, so $y_4$ lies in the radical of
+  $\varphi_0$. Then $\varphi_0(w \vee y_4) = 0$ for every
+  $w \in K^{d+1}$, and so every $w$ lies in the radical. As the joins span
+  $\bigwedge^2 K^{d+1}$, this gives $\varphi_0 = 0$, a contradiction.
+\end{proof}
+
+\emph{The lifted pictures.} We now fix the lifted points of the bodies of
+$V_1$, and let those of the interior bodies vary. Over an admissible
+picture, and with heights in the lifting space, the lifted points of the
+closed neighbourhood of an end $a$ span a three-dimensional subspace of
+$K^{d+1}$, on which the first, the second and the last coordinate are
+linearly independent (\cref{lem:pencil-d-condition-linear}). We fix such a
+subspace for each end.
+
+\begin{definition}[The placements of a chain]
+  \label{def:pencil-d-ear-data}
+  % Pins, in order: the lifted points of a placement, for d - 2 heights; the same at d = 3,
+  % for one height and for the lifted point at d = 3.
+  \lean{CombinatorialRigidity.Molecular.earConfigGrade,
+        CombinatorialRigidity.Molecular.earConfig}
+  \leanok
+  \uses{def:open-ear, def:pencil-d-configuration, def:pencil-lifting-space}
+  Let $d \ge 3$, and let $a - x_1 - \cdots - x_k - b$ be a chain of a
+  multigraph $G$ on $V_1$ with $k \ge 2$ (\cref{def:open-ear}).
+  \emph{Base data} for the chain consist of a lifted picture $(q_1, z_1)$
+  of $G[V_1]$ in dimension $d$ (\cref{def:pencil-d-configuration}) with
+  $z_1 \in L_{G[V_1]}(q_1)^{d-2}$ (\cref{def:pencil-lifting-space}), and of
+  two three-dimensional subspaces $\Pi_a$ and $\Pi_b$ of $K^{d+1}$, on each
+  of which the first, the second and the last coordinate are linearly
+  independent, such that $\Pi_a$ contains the lifted points of $(q_1, z_1)$
+  at the closed neighbourhood of $a$ in $G[V_1]$, and $\Pi_b$ those at the
+  closed neighbourhood of $b$.
+
+  A \emph{placement} of the chain over these data is a family
+  $y = (y_1, \dots, y_k)$ of vectors of $K^{d+1}$ with last coordinate $1$,
+  such that $y_1 \in \Pi_a$ and $y_k \in \Pi_b$. Its lifted picture is the
+  lifted picture $(q(y), z(y))$ of $G$ with lifted point $y_i$ at $x_i$ for
+  $1 \le i \le k$, and with the lifted points of $(q_1, z_1)$ at the bodies
+  of $V_1$.
+\end{definition}
+
+The first, the second and the last coordinate are coordinates on $\Pi_a$
+and on $\Pi_b$. So each of the two subspaces is the image of a linear map
+like the $\sigma_v$ of \cref{lem:pencil-d-condition-linear}, and the
+vectors $y_1$ and $y_k$ of a placement are determined by the picture of
+$x_1$ and $x_k$, which can be any two points of $K^2$. The placements form
+an affine space of dimension $4 + (k - 2)d$, and the coordinates of the
+lifted points are affine functions on it. A property holds for a
+\emph{general} placement if it holds off the zero set of a nonzero
+polynomial on this space. The rank of $G[V_1]$ at $(q(y), z(y))$ and the
+space $\rho$ depend only on the lifted points at the bodies of $V_1$, so
+they are the same for all placements $y$.
+
+\begin{fmlnote}
+  In the formalization a placement is given by a point of $K^2$ and $d - 2$
+  further numbers for every body, and those that the definition above does
+  not use are ignored. So the chain of $G$ and that of $G''$, which has one
+  body fewer, have the same space of parameters. The subspaces $\Pi_a$ and
+  $\Pi_b$ are given by the $d - 2$ linear functions of the first, the
+  second and the last coordinate that express the other coordinates on
+  them.
+\end{fmlnote}
+
+\begin{lemma}[The lifted pictures of the placements]
+  \label{lem:pencil-d-ear-data}
+  % Pins, in order: parts (1) and (2); part (1) for one height.
+  \lean{Graph.earHeightGrade_mem_liftingSpaceGrade,
+        CombinatorialRigidity.Molecular.exists_mvPolynomial_earDataGrade_of_smul,
+        Graph.earHeight_mem_liftingSpace}
+  \leanok
+  \uses{def:pencil-d-ear-data, def:pencil-lifting-space,
+        def:pencil-admissible-picture, lem:pencil-d-condition-linear}
+  Let $d \ge 3$, let $a - x_1 - \cdots - x_k - b$ be a chain of a
+  multigraph $G$ on $V_1$ with $k \ge 2$, and fix base data for it
+  (\cref{def:pencil-d-ear-data}).
+  \begin{enumerate}
+    \item If the picture $q(y)$ of a placement $y$ is an admissible
+      picture of $G$ (\cref{def:pencil-admissible-picture}), then
+      $z(y) \in L_G(q(y))^{d-2}$.
+    \item Let $K$ be infinite, and let $C$ be a condition on the families
+      $y = (y_1, \dots, y_k)$ of vectors with $y_1 \in \Pi_a$,
+      $y_k \in \Pi_b$ and $y_i \in K^{d+1}$ for $1 < i < k$. Suppose that
+      $C$ does not change when one of the vectors is multiplied by a
+      nonzero scalar, and that it holds off the zero set of a nonzero
+      polynomial in the family. Then $C$ holds for a general placement.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-ear-fibre, lem:pencil-lifted-fibre-intersection}
+  (1) On $\Pi_a$ every coordinate is a linear function of the first, the
+  second and the last one. The last coordinate of a lifted point is $1$,
+  and the first two are its picture. So at the bodies whose lifted points
+  lie in $\Pi_a$, each of the $d - 2$ heights of $z(y)$ agrees with an
+  affine function of the picture. The closed neighbourhood of $a$ in $G$
+  consists of such bodies, as it is the one in $G[V_1]$ with $x_1$ added.
+  The same holds at $b$ with $\Pi_b$, where $x_k$ is added, and
+  $x_k \neq x_1$. The closed neighbourhood of any other body of $V_1$ is
+  contained in $V_1$, where $(q(y), z(y))$ is $(q_1, z_1)$, and
+  $z_1 \in L_{G[V_1]}(q_1)^{d-2}$. So \cref{lem:pencil-ear-fibre}(1)
+  applies to each height of $z(y)$.
+
+  (2) Let $f$ be the nonzero polynomial in the family. For
+  $\lambda \in K^k$ and a placement $y$ let
+  $h(\lambda, y) = f(\lambda_1 y_1, \dots, \lambda_k y_k)$. This is a
+  polynomial in $\lambda$ and $y$. It is nonzero at some $(\lambda, y)$.
+  Indeed, the last coordinate is a nonzero linear form on $\Pi_a$, on
+  $\Pi_b$ and on $K^{d+1}$. So there is a family at which $f$ is nonzero
+  and all its vectors have a nonzero last coordinate
+  (\cref{lem:pencil-lifted-fibre-intersection}). Let $\lambda$ be the
+  vector of these last coordinates, and let $y$ be the placement that
+  consists of the vectors divided by them. Then $h(\lambda, y)$ is the
+  value of $f$ at the family.
+
+  Regard $h$ as a polynomial in $\lambda$ whose coefficients are
+  polynomials in $y$. One of the coefficients, $g(y)$, is a nonzero
+  polynomial. Let $y$ be a placement with $g(y) \neq 0$. Then
+  $h(\lambda, y)$ is a nonzero polynomial in $\lambda$, and so is its
+  product with $\lambda_1 \cdots \lambda_k$. So $h(\lambda, y) \neq 0$ for
+  some $\lambda$ with all $\lambda_i$ nonzero, and $C$ holds for the family
+  $(\lambda_i y_i)$. Hence it holds for $y$.
+\end{proof}
+
+\emph{The step from $G''$.} Let $k \ge 3$, and let $(q, z)$ be a lifted
+picture of $G''$ with $q$ admissible and $z \in L_{G''}(q)^{d-2}$. Its
+restriction to $V_1$ has heights in $L_{G[V_1]}(q)^{d-2}$
+(\cref{lem:pencil-d-lifting-restrict}(1)). Let $\Pi_a$ and $\Pi_b$ be the
+spans of its lifted points at the closed neighbourhoods of $a$ and of $b$
+in $G''$. The restriction, $\Pi_a$ and $\Pi_b$ are base data for the chain
+of $G''$, and also for that of $G$
+(\cref{lem:pencil-d-condition-linear}). We call them \emph{the base data of
+$(q, z)$}. As $x_1$ and $x_k$ are neighbours of $a$ and of $b$ in $G''$,
+the lifted points of $(q, z)$ at the interior bodies are a placement of the
+chain of $G''$ over these data.
+
+A property holds for a \emph{general lifted picture} of $G''$ if it holds
+for general heights $z \in L_{G''}(q)^{d-2}$ over a general picture $q$ of
+$G''$. The next lemma gives the step at a chain with three or more
+interior bodies, provided that at a general placement $x_2$ can be put back
+with the gain of one dimension.
+
+\begin{lemma}[A chain, from the graph with one body suppressed]
+  \label{lem:pencil-d-chain-suppressed}
+  % The pin is for any interior body other than x_1 and x_k in place of x_2, has the inequality
+  % def(G'') <= def(G) as a hypothesis (lem:splitoff-deficiency-reuse), and asks for x only at the
+  % placements whose picture is admissible for G'', as that of a general placement is.
+  \lean{Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base}
+  \leanok
+  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses,
+        def:open-ear, def:graph-operations, def:pencil-d-ear-data,
+        def:join}
+  Let $K$ be infinite and $d \ge 3$. Let $G$ be a simple connected graph
+  of minimum degree at least two, with a chain
+  $a - x_1 - \cdots - x_k - b$ on $V_1$ with $k \ge 3$
+  (\cref{def:open-ear}). Let $G''$ be $G$ with $x_2$ suppressed, that is,
+  the splitting-off $G_{x_2}^{x_1 x_3}$ (\cref{def:graph-operations}). Let
+  $G[V_1]$ and $G''$ lift to full rank in dimension $d$
+  (\cref{def:pencil-d-lifted-rank}). Suppose that over the base data of a
+  general lifted picture of $G''$ the following holds for a general
+  placement $(y_1, y_3, \dots, y_k)$ of the chain of $G''$
+  (\cref{def:pencil-d-ear-data}): there is a vector $x \in K^{d+1}$ with
+  last coordinate $1$ such that
+  \begin{equation}
+    \label{eq:pencil-chain-put-back}
+    \dim(\rho + \Lambda) \;\ge\;
+    \min\bigl(\dim(\rho + \Lambda'') + 1,\ D\bigr).
+  \end{equation}
+  Here $\rho$ is the space of the relative screws of $a$ and $b$ in
+  $G[V_1]$, and $\Lambda''$ and $\Lambda$ are the spans of the joins of the
+  chains of $G''$ and of $G$ at the placements $(y_1, y_3, \dots, y_k)$
+  and $(y_1, x, y_3, \dots, y_k)$. Then $G$ lifts to full rank in dimension
+  $d$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-lifted-main-picture-open, lem:pencil-ear-fibre,
+        lem:pencil-lifted-fibre-intersection,
+        lem:pencil-d-lifting-restrict, lem:pencil-d-condition-linear,
+        lem:pencil-d-config-realization, lem:pencil-d-ear-data,
+        def:relative-screws, def:panel-support-extensor,
+        lem:rank-polynomial-of-le-finrank, lem:block-rank-ear,
+        lem:splitoff-deficiency-reuse, lem:deficiency-ear,
+        lem:pencil-d-lifted-one-witness}
+  \emph{The base data.} A picture of $G$ restricts to a picture of $G''$. A
+  general picture $q$ of $G$ is regular
+  (\cref{lem:pencil-lifted-main-picture-open}). It is also a picture as in
+  part~(1) of a step for $G[V_1]$ and for $G''$, and in particular
+  admissible for $G''$. Over a general $q$ the following three properties
+  hold for general heights $z \in L_{G''}(q)^{d-2}$.
+  \begin{itemize}
+    \item $G''$ has its deficiency rank at $(q, z)$.
+    \item $G[V_1]$ has its deficiency rank at $(q, z)$. This is the
+      property of general heights that follows from
+      \cref{lem:pencil-ear-fibre}(2), for the chain of $G''$, which has
+      $k - 1 \ge 2$ interior bodies.
+    \item Over the base data of $(q, z)$, a general placement of the chain
+      of $G''$ has a vector $x$ as in \cref{eq:pencil-chain-put-back}.
+  \end{itemize}
+  So there are such a $q$ and heights $z$ with all three properties
+  (\cref{lem:pencil-lifted-fibre-intersection}, applied twice). We fix the
+  base data of $(q, z)$. At every placement over them, of the chain of
+  $G''$ or of that of $G$, the graph $G[V_1]$ has its deficiency rank, and
+  the space $\rho$ is the same.
+
+  \emph{A placement for $G''$.} Let $y^0$ be the placement of the chain of
+  $G''$ that $(q, z)$ gives. As $q$ is admissible for $G''$, the lifted
+  points of adjacent bodies are linearly independent there
+  (\cref{lem:pencil-d-config-realization}). So the joins of the chain are
+  nonzero at $y^0$, and hence at a general placement, as their coordinates
+  are polynomials on the space of placements. Likewise every extensor of
+  the framework on $G''$ is nonzero at $y^0$
+  (\cref{def:panel-support-extensor}). The rank of $G''$ is its deficiency
+  rank at $y^0$, and so it is at least that at a general placement
+  (\cref{lem:rank-polynomial-of-le-finrank}). Hence there is a placement
+  $(y_1, y_3, \dots, y_k)$ at which the joins are nonzero, the rank of
+  $G''$ is at least its deficiency rank, and there is a vector $x$ as in
+  \cref{eq:pencil-chain-put-back}. At this placement the chain bound holds
+  for $G''$, which is \cref{eq:pencil-chain-bound-suppressed}.
+
+  \emph{The count.} Let
+  $n = k + 1 + \operatorname{def}_d(G[V_1]) - \operatorname{def}_d(G)$,
+  the right side of the chain bound for $G$. Then $n \le D$
+  (\cref{lem:deficiency-ear}). By \cref{eq:pencil-chain-bound-suppressed}
+  and $\operatorname{def}_d(G'') \le \operatorname{def}_d(G)$
+  (\cref{lem:splitoff-deficiency-reuse}), also
+  $\dim(\rho + \Lambda'') + 1 \ge n$. So $\dim(\rho + \Lambda) \ge n$ at
+  the placement $(y_1, x, y_3, \dots, y_k)$ of the chain of $G$, by
+  \cref{eq:pencil-chain-put-back}.
+
+  \emph{The lifted picture of $G$.} The picture of this placement need not
+  be admissible, as $x$ can be $y_1$, for example. We therefore pass to a
+  general placement of the chain of $G$. There, too,
+  $\dim(\rho + \Lambda) \ge n$. Indeed, take a basis of $\rho$ and the
+  $k + 1$ joins of the chain. At the placement $(y_1, x, y_3, \dots, y_k)$
+  some $n$ of these vectors are linearly independent. Their coordinates
+  are polynomials on the space of placements, so they are linearly
+  independent wherever some minor, a nonzero polynomial, does not vanish.
+  The picture of a general placement is a regular picture of $G$. Indeed,
+  the picture $q$ of $G$ is that of a placement, whose vectors at the
+  bodies other than $x_2$ are those of $y^0$, and the polynomial of
+  \cref{lem:pencil-lifted-main-picture-open} can be chosen to be nonzero
+  at $q$.
+
+  So there is a placement $y$ of the chain of $G$ such that $q(y)$ is a
+  regular picture of $G$ and $\dim(\rho + \Lambda) \ge n$. Then
+  $z(y) \in L_G(q(y))^{d-2}$ (\cref{lem:pencil-d-ear-data}(1)). The graph
+  $G[V_1]$ has its deficiency rank at $(q(y), z(y))$, and the chain bound
+  holds there. As $q(y)$ is admissible, the joins of the chain are
+  nonzero. So $\operatorname{rank}(q(y), z(y))$ is at least the deficiency
+  rank of $G$ (\cref{eq:pencil-chain-bound}), and $G$ lifts to full rank
+  in dimension $d$ (\cref{lem:pencil-d-lifted-one-witness}).
+\end{proof}
+
+\begin{fmlnote}
+  In the formalization the assumption that $x_2$ can be put back is made
+  about explicit polynomials: a nonzero polynomial $f$ in the picture, and
+  for each admissible picture $q$ of $G''$ a polynomial in the heights that
+  is nonzero at some point of $L_{G''}(q)^{d-2}$. It is assumed at the
+  lifted pictures $(q, z)$ at which both are nonzero. So a proof that uses
+  the lemma can name them. With four or more interior bodies both are $1$,
+  and with three they come from \cref{lem:pencil-d-glued-ends} and
+  \cref{lem:pencil-d-planes-meet}. The new edge of $G''$ is the edge
+  $x_1 x_2$ of $G$ with its end $x_2$ replaced by $x_3$, as in
+  \cref{lem:splitoff-deficiency-reuse}.
+\end{fmlnote}
+
+A vector $x$ as in \cref{eq:pencil-chain-put-back} exists at every
+placement at which $\rho + \Lambda''$ is all of $\bigwedge^2 K^{d+1}$ if it
+contains $\operatorname{star}(y_1) + \operatorname{star}(y_3)$. This is
+\cref{lem:pencil-d-insertion}(2) for $y = y_1$ and $y' = y_3$, with the
+space $R$ described before it.
+
+\begin{theorem}[A chain with four or more interior bodies]
+  \label{thm:pencil-d-open-ear-four}
+  % Pins, in order: the theorem, for d - 2 heights; the theorem at d = 3 and k = 4, for one
+  % height.
+  \lean{Graph.HasLiftedRankGrade.of_openEar_four,
+        Graph.HasLiftedRank.of_openEar_four}
+  \leanok
+  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses, def:open-ear,
+        def:graph-operations}
+  Let $K$ be infinite and $d \ge 3$. Let $G$ be a simple connected graph
+  of minimum degree at least two, with a chain
+  $a - x_1 - \cdots - x_k - b$ on $V_1$ with $k \ge 4$
+  (\cref{def:open-ear}). Let $G''$ be $G$ with $x_2$ suppressed, that is,
+  the splitting-off $G_{x_2}^{x_1 x_3}$ (\cref{def:graph-operations}). If
+  $G[V_1]$ and $G''$ lift to full rank in dimension $d$
+  (\cref{def:pencil-d-lifted-rank}), then $G$ lifts to full rank in
+  dimension $d$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-d-chain-suppressed, lem:pencil-d-stars-four,
+        lem:pencil-d-ear-data, lem:pencil-d-insertion}
+  We apply \cref{lem:pencil-d-chain-suppressed}. Take the base data of a
+  lifted picture $(q, z)$ of $G''$ with $q$ admissible and
+  $z \in L_{G''}(q)^{d-2}$. Let $\rho$ be the space of the relative screws
+  of $a$ and $b$ in $G[V_1]$ there, and let $p_a$ and $p_b$ be the lifted
+  points of $a$ and $b$. By \cref{lem:pencil-d-stars-four} the following
+  condition on the families $(y_1, y_3, \dots, y_k)$ of vectors, with
+  $y_1 \in \Pi_a$ and $y_k \in \Pi_b$, holds off the zero set of a nonzero
+  polynomial:
+  $\rho + \Lambda''$ is all of $\bigwedge^2 K^{d+1}$ if it contains
+  $\operatorname{star}(y_1) + \operatorname{star}(y_3)$. When a vector is
+  multiplied by a nonzero scalar, neither $\Lambda''$ nor the stars change.
+  So the condition holds for a general placement of the chain of $G''$
+  (\cref{lem:pencil-d-ear-data}(2)). At such a placement there is a vector
+  $x$ as in \cref{eq:pencil-chain-put-back}
+  (\cref{lem:pencil-d-insertion}(2)).
+\end{proof}
 
 \subsection{Chains with three interior bodies}
 % no label until item 12 (group 4)
