@@ -3,12 +3,12 @@
 
 This chapter completes the proof that over an infinite field every simple
 connected graph of minimum degree at least two lifts to full rank in every
-dimension $d \ge 2$ (\cref{thm:pencil-d-coverage}). For $d \ge 3$ the proof
-is the induction of \cref{sec:pencil-d-induction}. It remains to show that
+dimension $d \ge 2$ (\cref{thm:pencil-lifted-rank}). For $d \ge 3$ the proof
+is the induction of \cref{sec:pencil-induction-statement}. It remains to show that
 at every such graph $G$ one of the base cases or one of the steps applies,
 and that the smaller graphs of the step are again simple and connected, with
 minimum degree at least two. At $d = 2$ no induction is needed, and the
-theorem is \cref{cor:pencil-d-jj-flat}. Base case~(2) of the reduction uses
+theorem is \cref{cor:pencil-equal-deficiencies}. Base case~(2) of the reduction uses
 the theorem (\cref{sec:pencil-reduction}).
 
 The first subsection has five cases that are the same in every dimension
@@ -26,10 +26,10 @@ those of \cref{sec:pencil-theorem-prelim}, and the field $K$ occurs only in
 statements about lifted pictures. The graphs of the induction are the simple
 connected graphs of minimum degree at least two, and a graph is smaller than
 $G$ if it is one of them and has fewer bodies than $G$
-(\cref{def:pencil-lifted-hypotheses}). A set $W$ of at least two bodies of
+(\cref{def:pencil-induction-graphs}). A set $W$ of at least two bodies of
 $G$ is \emph{rigid in dimension $d$} if
 $\operatorname{def}_d(G[W]) = 0$, and \emph{planar-rigid} if
-$\operatorname{def}_2(G[W]) = 0$ (\cref{sec:main-component-sparse}).
+$\operatorname{def}_2(G[W]) = 0$ (\cref{sec:deficiency-sparse}).
 
 \subsection{The first five cases}
 \label{sec:pencil-first-cases}
@@ -42,10 +42,10 @@ the two sides and the set to be contracted. The list at its end has the
 theorem that applies in each case.
 
 \begin{lemma}[Graphs whose bodies all have degree two]
-  \label{lem:pencil-lifted-cycle-reduces}
+  \label{lem:pencil-all-degree-two}
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_cycle_of_forall_degree_eq_two}
   \leanok
-  \uses{def:pencil-lifted-hypotheses}
+  \uses{def:pencil-induction-graphs}
   Let $G$ be a simple connected graph whose bodies all have degree two.
   Then $G$ is a cycle: its bodies are $a, x_1, \dots, x_k, b$, all
   distinct, with $k \ge 1$, and its edges are those of a path
@@ -54,7 +54,7 @@ theorem that applies in each case.
 \begin{proof}
   \leanok
   % def:open-ear: the pin's proof takes a longest chain in place of a longest path.
-  \uses{def:open-ear}
+  \uses{def:pencil-chain}
   Let $a - x_1 - \cdots - x_k - b$ be a longest path of $G$. Then
   $k \ge 1$, as a body and its two neighbours form a path. The body $a$
   has a neighbour $a'$ other than $x_1$, which lies on the path, as the
@@ -71,14 +71,14 @@ in its side. So we continue the bridge to a path of bridges until both ends
 of the path have degree at least three.
 
 \begin{lemma}[The two sides at a bridge or a cut vertex]
-  \label{lem:pencil-lifted-cut-reduces}
+  \label{lem:pencil-cut-two-sides}
   % Pins, in order: parts (1) and (2).
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_bridgePath_of_not_twoEdgeConnected,
         Graph.SimpleConnectedTwoLeDegree.exists_cutVertex_of_not_connected}
   \leanok
-  \uses{def:pencil-lifted-hypotheses, def:cut-edges-2ec}
+  \uses{def:pencil-induction-graphs, def:cut-edges-2ec}
   Let $G$ be a graph of the induction
-  (\cref{def:pencil-lifted-hypotheses}).
+  (\cref{def:pencil-induction-graphs}).
   \begin{enumerate}
     \item If $G$ is not two-edge-connected (\cref{def:cut-edges-2ec}),
       then $V(G)$ is the disjoint union of sets $V_1$, $V_2$ and
@@ -96,7 +96,7 @@ of the path have degree at least three.
 \begin{proof}
   \leanok
   % def:open-ear: in the pin's proof the path of bridges is a chain on V_1 u V_2.
-  \uses{def:open-ear}
+  \uses{def:pencil-chain}
   Both parts use the following fact. Let $V_1 \subseteq V(G)$, let
   $a \in V_1$ be such that no other body of $V_1$ has a neighbour outside
   $V_1$, and let $a$ have at least two neighbours in $V_1$. Then $G[V_1]$
@@ -146,7 +146,7 @@ In the fifth case we contract a planar-rigid set that is contained in no
 larger one. If $\operatorname{def}_2(G) > 0$, it is not all of $V(G)$.
 
 \begin{lemma}[A maximal planar-rigid set]
-  \label{lem:pencil-lifted-planar-rigid-reduces}
+  \label{lem:pencil-maximal-planar-rigid}
   \lean{Graph.exists_rigidCore_of_deficiency_two_pos}
   \leanok
   \uses{def:D-deficiency}
@@ -173,47 +173,47 @@ of the following cases, which we take in order, assuming in each that those
 before it fail.
 \begin{enumerate}
   \item \emph{Every body of $G$ has degree two.} Then $G$ is a cycle
-    (\cref{lem:pencil-lifted-cycle-reduces}), and
-    \cref{thm:pencil-d-cycle} applies.
+    (\cref{lem:pencil-all-degree-two}), and
+    \cref{thm:pencil-cycle} applies.
   \item \emph{$\operatorname{def}_2(G) = \operatorname{def}_d(G)$.} Then
-    \cref{cor:pencil-d-jj-flat} applies.
+    \cref{cor:pencil-equal-deficiencies} applies.
   \item \emph{$G$ is not two-edge-connected.} Then $G$ has a path of
     bridges between two sides $G[V_1]$ and $G[V_2]$ that are smaller than
-    $G$ (\cref{lem:pencil-lifted-cut-reduces}(1)), and
-    \cref{thm:pencil-d-bridge} applies.
+    $G$ (\cref{lem:pencil-cut-two-sides}(1)), and
+    \cref{thm:pencil-path-of-bridges} applies.
   \item \emph{$G - v$ is disconnected for some body $v$.} Then $G$ has a
     cut vertex $v$ with two sides $G[V_1]$ and $G[V_2]$ that are smaller
-    than $G$ (\cref{lem:pencil-lifted-cut-reduces}(2)), and
-    \cref{thm:pencil-d-cut} applies.
+    than $G$ (\cref{lem:pencil-cut-two-sides}(2)), and
+    \cref{thm:pencil-cut-vertex} applies.
   \item \emph{$G$ has a planar-rigid set.} As $G$ is connected,
     $\operatorname{def}_2(G) > \operatorname{def}_d(G) \ge 0$
     (\cref{lem:deficiency-antitone}). So $G$ has a planar-rigid set
     $W \neq V(G)$ such that no body outside $W$ is adjacent to two bodies
-    of $W$ (\cref{lem:pencil-lifted-planar-rigid-reduces}). As $G$ is
+    of $W$ (\cref{lem:pencil-maximal-planar-rigid}). As $G$ is
     two-edge-connected, $G/W$ is smaller than $G$
-    (\cref{lem:pencil-contract-standing}(2), \cref{lem:reduction-measure}),
-    and \cref{cor:pencil-d-contract-rigid} applies.
+    (\cref{lem:pencil-contract-induction-graph}(2), \cref{lem:reduction-measure}),
+    and \cref{cor:pencil-contract-planar-rigid} applies.
 \end{enumerate}
 When the five cases fail, $G$ is two-edge-connected and has no planar-rigid
 set, $G - v$ is connected for every body $v$, and some body has degree at
 least three.
 
 \subsection{Maximal chains}
-% no label until item 12 (group 6)
+\label{sec:pencil-maximal-chains}
 When the five cases fail, every body of degree two lies on a chain whose
-ends have degree at least three (\cref{lem:pencil-lifted-chain-exists}). The
+ends have degree at least three (\cref{lem:pencil-maximal-chain-exists}). The
 graph without the interior bodies of such a chain, and the graph with one of
 them suppressed, are again graphs of the induction
-(\cref{lem:pencil-lifted-chain-standing}).
+(\cref{lem:pencil-maximal-chain-smaller-graphs}).
 
 \begin{definition}[A maximal chain]
-  \label{def:pencil-lifted-chain}
-  % The pin also says that the interior bodies have degree two, which follows from def:open-ear.
+  \label{def:pencil-maximal-chain}
+  % The pin also says that the interior bodies have degree two, which follows from def:pencil-chain.
   \lean{Graph.IsChain}
   \leanok
-  \uses{def:open-ear}
+  \uses{def:pencil-chain}
   Let $G$ be a multigraph. A chain $a - x_1 - \cdots - x_k - b$ of $G$ on a
-  set $V_1 \subseteq V(G)$ (\cref{def:open-ear}) is \emph{maximal} if
+  set $V_1 \subseteq V(G)$ (\cref{def:pencil-chain}) is \emph{maximal} if
   $k \ge 1$ and $a$ and $b$ have degree at least three in $G$.
 \end{definition}
 
@@ -221,14 +221,14 @@ The interior bodies of a chain have degree two. So a maximal chain is not
 part of a longer one.
 
 \begin{lemma}[Every body of degree two lies on a maximal chain]
-  \label{lem:pencil-lifted-chain-exists}
+  \label{lem:pencil-maximal-chain-exists}
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_isChain}
   \leanok
-  \uses{def:pencil-lifted-chain, def:pencil-lifted-hypotheses}
-  Let $G$ be a graph of the induction (\cref{def:pencil-lifted-hypotheses})
+  \uses{def:pencil-maximal-chain, def:pencil-induction-graphs}
+  Let $G$ be a graph of the induction (\cref{def:pencil-induction-graphs})
   such that $G - v$ is connected for every body $v$ and some body has degree
   at least three. Then every body of degree two is an interior body of a
-  maximal chain of $G$ (\cref{def:pencil-lifted-chain}).
+  maximal chain of $G$ (\cref{def:pencil-maximal-chain}).
 \end{lemma}
 \begin{proof}
   \leanok
@@ -252,16 +252,16 @@ part of a longer one.
 \end{proof}
 
 \begin{lemma}[The smaller graphs at a maximal chain]
-  \label{lem:pencil-lifted-chain-standing}
+  \label{lem:pencil-maximal-chain-smaller-graphs}
   % Pins, in order: parts (1) and (2). The second is for any body of degree two whose two
   % neighbours are not adjacent, in place of x_2.
   \lean{Graph.IsChain.simpleConnectedTwoLeDegree_induce, Graph.SimpleConnectedTwoLeDegree.splitOff}
   \leanok
-  \uses{def:pencil-lifted-chain, def:pencil-lifted-hypotheses,
+  \uses{def:pencil-maximal-chain, def:pencil-induction-graphs,
         def:graph-operations}
-  Let $G$ be a graph of the induction (\cref{def:pencil-lifted-hypotheses}),
+  Let $G$ be a graph of the induction (\cref{def:pencil-induction-graphs}),
   and let $a - x_1 - \cdots - x_k - b$ be a maximal chain of $G$ on $V_1$
-  (\cref{def:pencil-lifted-chain}).
+  (\cref{def:pencil-maximal-chain}).
   \begin{enumerate}
     \item If $G - v$ is connected for every body $v$, then $G[V_1]$ is a
       graph of the induction.
@@ -300,21 +300,21 @@ part of a longer one.
 \end{fmlnote}
 
 Both graphs have fewer bodies than $G$. So they are smaller than $G$
-(\cref{def:pencil-lifted-hypotheses}).
+(\cref{def:pencil-induction-graphs}).
 
 \subsection{Additive sets}
-\label{sec:pencil-d-deficiency}
+\label{sec:pencil-additive-sets}
 When no step at a chain applies, we contract an additive set. In a graph
 without a planar-rigid set, a maximal set that is rigid in dimension $d$ is
 additive if it is not all of $V(G)$
-(\cref{lem:pencil-d-maximal-rigid-core}). In this subsection we find such
+(\cref{lem:pencil-maximal-rigid-additive}). In this subsection we find such
 sets in two cases: at a chain on $V_1$ with two or more interior bodies,
 when $V_1$ contains a set that is rigid in dimension $d$
-(\cref{lem:pencil-d-chain-core}), and when no two bodies of degree two are
+(\cref{lem:pencil-chain-additive}), and when no two bodies of degree two are
 adjacent and $\operatorname{def}_3(G) > 0$
-(\cref{lem:pencil-d-core-positive-deficiency}).
+(\cref{lem:pencil-additive-positive-deficiency}).
 
-We recall the definition from \cref{sec:pencil-d-contract}. An additive set
+We recall the definition from \cref{sec:pencil-contraction}. An additive set
 of $G$ in dimension $d$ is a set $W \subsetneq V(G)$ that is rigid in
 dimension $d$, such that no body outside $W$ is adjacent to two bodies of $W$,
 and
@@ -330,7 +330,7 @@ dimension $d$, and the inequality is for planar deficiencies.
 edges. For $X \subseteq V(G)$ let $e(X)$ be the number of edges of $G[X]$.
 The singleton value $s_D(X) = D(|X| - 1) - (D - 1)\,e(X)$ is the value in
 dimension $d$ of the partition of $X$ into single bodies, and we write
-$s = s_3$ for the case $d = 2$ (\cref{sec:main-component-sparse}). The graph
+$s = s_3$ for the case $d = 2$ (\cref{sec:deficiency-sparse}). The graph
 $G$ is \emph{sparse} if $s(X) \ge 1$ for every set $X$ of at least two
 bodies. This holds if and only if $G$ has no planar-rigid set. Indeed,
 $\operatorname{def}_2(G[X]) \ge s(X)$, and the converse is
@@ -340,7 +340,7 @@ $\operatorname{def}_2(G[X]) \ge s(X)$, and the converse is
   \label{eq:pencil-least-singleton-value}
   s(W) \;\le\; s(X) \qquad \text{whenever } W \subseteq X \subseteq V(G)
 \end{equation}
-(\cref{lem:deficiency-additive-core}).
+(\cref{lem:deficiency-additive-set}).
 
 This in turn holds if $W$ is maximal among the sets that are rigid in
 dimension $d$. For suppose that $s(X) < s(W)$ for some $X \supseteq W$, and
@@ -353,30 +353,30 @@ most $s(X) - s(Z) < 0$ (\cref{lem:deficiency-singleton-bound}). Then the
 value of $P$ in dimension $d$ is not positive either
 (\cref{lem:deficiency-planar-nonpos}). If $Z = X$, that value is zero. So $X$
 is rigid in dimension $d$, against the choice of $W$. This is the argument of
-\cref{lem:deficiency-core-bound-d}.
+\cref{lem:deficiency-maximal-rigid-bound}.
 
 If $\operatorname{def}_d(G) = 0$, then $V(G)$ itself is the only maximal set.
 We then take a set that is maximal among those that do not contain a certain
 body $x$ of degree two.
 
 \begin{lemma}[A maximal rigid set is additive]
-  \label{lem:pencil-d-maximal-rigid-core}
+  \label{lem:pencil-maximal-rigid-additive}
   % The pin has a set X_0 of at most one body in place of x. At the empty X_0 it also gives an
   % additive set when def_d(G) > 0, without a condition on x.
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt}
   \leanok
-  \uses{def:pencil-lifted-hypotheses, def:rigid-contraction}
+  \uses{def:pencil-induction-graphs, def:rigid-contraction}
   Let $d \ge 3$, and let $G$ be a graph of the induction
-  (\cref{def:pencil-lifted-hypotheses}) with no planar-rigid set. Let $x$ be
+  (\cref{def:pencil-induction-graphs}) with no planar-rigid set. Let $x$ be
   a body of degree two that has at most one neighbour in every set that is
   rigid in dimension $d$ and does not contain $x$. If there is such a set,
   then $G$ has an additive set in dimension $d$
-  (\cref{sec:pencil-d-deficiency}).
+  (\cref{sec:pencil-additive-sets}).
 \end{lemma}
 \begin{proof}
   \leanok
   \uses{lem:deficiency-sparse, lem:deficiency-add-body,
-        lem:deficiency-core-bound-d, lem:deficiency-additive-core}
+        lem:deficiency-maximal-rigid-bound, lem:deficiency-additive-set}
   Let $W$ be maximal among the sets that are rigid in dimension $d$ and do
   not contain $x$. Then $W \neq V(G)$. No body $u \notin W$ is adjacent to
   two bodies of $W$. For $u = x$ this is the hypothesis. For $u \neq x$ the
@@ -386,25 +386,25 @@ body $x$ of degree two.
   The graph $G$ is sparse (\cref{lem:deficiency-sparse}). The body $x$ has
   two edges, and at most one of them goes to a body of $W$. So
   \cref{eq:pencil-least-singleton-value} holds, by part~(2) of
-  \cref{lem:deficiency-core-bound-d} for $X_0 = \{x\}$, and
+  \cref{lem:deficiency-maximal-rigid-bound} for $X_0 = \{x\}$, and
   \cref{eq:pencil-additive-planar} follows
-  (\cref{lem:deficiency-additive-core}).
+  (\cref{lem:deficiency-additive-set}).
 \end{proof}
 
 At a chain with two or more interior bodies we can take $x = x_1$.
 
 \begin{lemma}[An additive set at a chain with two or more interior bodies]
-  \label{lem:pencil-d-chain-core}
+  \label{lem:pencil-chain-additive}
   % Pins, in order: cases (1) and (2). Both also say that the additive set does not contain x_1.
   \lean{Graph.IsOpenEar.exists_additiveCoreAt_of_deficiency_induce_eq_zero,
         Graph.IsOpenEar.exists_additiveCoreAt_of_partitionDef_nonpos}
   \leanok
-  \uses{def:open-ear, def:pencil-lifted-hypotheses, def:rigid-contraction}
+  \uses{def:pencil-chain, def:pencil-induction-graphs, def:rigid-contraction}
   Let $d \ge 3$ and $D = \binom{d+1}{2}$, and let $G$ be a graph of the
-  induction (\cref{def:pencil-lifted-hypotheses}) with no planar-rigid set.
+  induction (\cref{def:pencil-induction-graphs}) with no planar-rigid set.
   Let $a - x_1 - \cdots - x_k - b$ be a chain of $G$ on $V_1$
-  (\cref{def:open-ear}) with $k \ge 2$. In each of the following two cases
-  $G$ has an additive set in dimension $d$ (\cref{sec:pencil-d-deficiency}).
+  (\cref{def:pencil-chain}) with $k \ge 2$. In each of the following two cases
+  $G$ has an additive set in dimension $d$ (\cref{sec:pencil-additive-sets}).
   \begin{enumerate}
     \item $V_1$ contains a set that is rigid in dimension $d$.
     \item $D(|V_1| - 1) - (D - 1)\,e(V_1) \le 0$, where $e(V_1)$ is the
@@ -414,8 +414,8 @@ At a chain with two or more interior bodies we can take $x = x_1$.
 \begin{proof}
   \leanok
   \uses{lem:deficiency-sparse, lem:deficiency-zero-connected,
-        lem:pencil-d-maximal-rigid-core}
-  (1) We apply \cref{lem:pencil-d-maximal-rigid-core} with $x = x_1$, which
+        lem:pencil-maximal-rigid-additive}
+  (1) We apply \cref{lem:pencil-maximal-rigid-additive} with $x = x_1$, which
   lies outside $V_1$. Let $W$ be a set that is rigid in dimension $d$, with
   $x_1 \notin W$. Every body of $W$ has at least two neighbours in $W$
   (\cref{lem:deficiency-zero-connected}). The body $x_2$ has only two
@@ -431,15 +431,15 @@ If no two bodies of degree two are adjacent, then every maximal chain has one
 interior body. In that case we count the edges at the bodies of degree two.
 
 \begin{lemma}[Counting the bodies of degree two]
-  \label{lem:pencil-lifted-sparse-count}
+  \label{lem:pencil-degree-two-count}
   % Pins, in order: part (1), that a body of degree two lies outside every set of at most three
   % bodies; the first and the second claim of part (2).
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_degree_eq_two_notMem,
         Graph.SimpleConnectedTwoLeDegree.two_mul_ncard_le_ncard_edgeSet,
         Graph.SimpleConnectedTwoLeDegree.partitionDef_three_induce_diff_nonpos}
   \leanok
-  \uses{def:pencil-lifted-hypotheses, def:D-deficiency}
-  Let $G$ be a graph of the induction (\cref{def:pencil-lifted-hypotheses}),
+  \uses{def:pencil-induction-graphs, def:D-deficiency}
+  Let $G$ be a graph of the induction (\cref{def:pencil-induction-graphs}),
   and let $m$ be the number of its bodies of degree two.
   \begin{enumerate}
     \item If $G$ has no planar-rigid set, then $m \ge 4$.
@@ -478,27 +478,27 @@ kind, which uses the minimality of their graphs (KT Lemmas~4.5
 and~4.6~\cite[pp.~663--664]{katohTanigawa2011}). By part~(2),
 $V(G) \setminus \{x\}$ contains a set that is rigid in dimension three
 (\cref{lem:deficiency-sparse}), which we use in the case analysis in
-dimension three (\cref{thm:pencil-lifted-theorem-s}). From dimension four on
+dimension three (\cref{thm:pencil-additive-set}). From dimension four on
 we use the next lemma.
 
 \begin{lemma}[An additive set at positive deficiency in dimension three]
-  \label{lem:pencil-d-core-positive-deficiency}
+  \label{lem:pencil-additive-positive-deficiency}
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_core_of_deficiency_three_pos}
   \leanok
-  \uses{def:pencil-lifted-hypotheses, def:rigid-contraction}
+  \uses{def:pencil-induction-graphs, def:rigid-contraction}
   Let $d \ge 3$, and let $G$ be a graph of the induction
-  (\cref{def:pencil-lifted-hypotheses}) with no planar-rigid set, in which
+  (\cref{def:pencil-induction-graphs}) with no planar-rigid set, in which
   no two bodies of degree two are adjacent. If
   $\operatorname{def}_3(G) > 0$, then $G$ has an additive set in dimension
-  $d$ (\cref{sec:pencil-d-deficiency}).
+  $d$ (\cref{sec:pencil-additive-sets}).
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-lifted-sparse-count, lem:deficiency-sparse,
+  \uses{lem:pencil-degree-two-count, lem:deficiency-sparse,
         lem:deficiency-tight-part, lem:deficiency-rigid-higher,
         lem:deficiency-planar-nonpos, lem:deficiency-singleton-bound,
-        lem:deficiency-core-bound-d, lem:deficiency-add-body,
-        lem:deficiency-additive-core}
+        lem:deficiency-maximal-rigid-bound, lem:deficiency-add-body,
+        lem:deficiency-additive-set}
   \emph{A rigid set.} Let $P$ be a partition of $V(G)$ whose value in
   dimension three is $\operatorname{def}_3(G) > 0$. The partition into
   single bodies has the value $6(|V(G)| - 1) - 5|E(G)|$, which is negative
@@ -520,10 +520,10 @@ we use the next lemma.
   \emph{$W$ is additive.} Suppose that $s(X) < s(W)$ for some set
   $X \supseteq W$, and take such an $X$ with $|X|$ least. Then
   $s(W) \le s(Q)$ whenever $W \subseteq Q \subsetneq X$, and so $X$ is
-  rigid in dimension $d$ (part~(1) of \cref{lem:deficiency-core-bound-d}),
+  rigid in dimension $d$ (part~(1) of \cref{lem:deficiency-maximal-rigid-bound}),
   against the choice of $W$. So \cref{eq:pencil-least-singleton-value}
   holds, and \cref{eq:pencil-additive-planar} follows
-  (\cref{lem:deficiency-additive-core}). If a body $u \notin W$ were
+  (\cref{lem:deficiency-additive-set}). If a body $u \notin W$ were
   adjacent to $t \ge 2$ bodies of $W$, then
   $s(W \cup \{u\}) = s(W) + 3 - 2t < s(W)$
   (\cref{lem:deficiency-add-body}). So no body outside $W$ is adjacent to
@@ -540,22 +540,22 @@ we use the next lemma.
 \end{fmlnote}
 
 \subsection{The theorem in dimension three}
-\label{sec:main-component-coverage}
+\label{sec:pencil-cases-three}
 In dimension three there is a step at chains of every length, but the steps
 at a chain with one or two interior bodies have a condition on the
 deficiencies. We call a maximal chain usable if its step applies
 (\cref{def:pencil-usable-chain}). If no maximal chain of $G$ is usable, and
 the first five cases fail, then $G$ has an additive set
-(\cref{thm:pencil-lifted-theorem-s}). So every graph of the induction lifts
-to full rank in dimension three (\cref{thm:pencil-lifted-coverage}).
+(\cref{thm:pencil-additive-set}). So every graph of the induction lifts
+to full rank in dimension three (\cref{thm:pencil-lifted-rank-three}).
 
 \begin{definition}[A usable chain]
   \label{def:pencil-usable-chain}
   \lean{Graph.ChainUsable}
   \leanok
-  \uses{def:pencil-lifted-chain, def:D-deficiency, def:deficiency-merged}
+  \uses{def:pencil-maximal-chain, def:D-deficiency, def:deficiency-merged}
   Let $a - x_1 - \cdots - x_k - b$ be a maximal chain of a multigraph $G$ on
-  $V_1$ (\cref{def:pencil-lifted-chain}). It is \emph{usable} if one of the
+  $V_1$ (\cref{def:pencil-maximal-chain}). It is \emph{usable} if one of the
   following holds.
   \begin{enumerate}
     \item $k \ge 3$.
@@ -572,23 +572,23 @@ to full rank in dimension three (\cref{thm:pencil-lifted-coverage}).
 
 At $d = 3$, where $D - 1 = 5$, the steps at a chain with $k \ge 3$ interior
 bodies have no condition on the deficiencies
-(\cref{thm:pencil-d-open-ear-long}, \cref{thm:pencil-d-open-ear-four},
-\cref{thm:pencil-d-open-ear-three}). For $k = 2$ the hypotheses of the step
-are those of~(2) (\cref{thm:pencil-lifted-open-ear-two-orbit}). For $k = 1$
-the step has three hypotheses (\cref{thm:pencil-lifted-open-ear-one}). When
+(\cref{thm:pencil-chain-long}, \cref{thm:pencil-chain-four},
+\cref{thm:pencil-chain-three}). For $k = 2$ the hypotheses of the step
+are those of~(2) (\cref{thm:pencil-chain-two}). For $k = 1$
+the step has three hypotheses (\cref{thm:pencil-chain-one}). When
 $G$ has no planar-rigid set, two of them always hold, and the third follows
 from~(3).
 
 \begin{lemma}[A chain with one interior body in a graph without a planar-rigid set]
-  \label{lem:pencil-lifted-chain-reduces}
+  \label{lem:pencil-chain-one-no-planar-rigid}
   % Pins, in order: parts (1) and (2). The first has sparsity as its hypothesis, the second is for
   % a chain of any length in a multigraph.
   \lean{Graph.IsOpenEar.not_adj_and_two_le_pairDelta_two,
         Graph.IsOpenEar.deficiency_induce_le}
   \leanok
-  \uses{def:open-ear, def:D-deficiency, def:deficiency-merged}
+  \uses{def:pencil-chain, def:D-deficiency, def:deficiency-merged}
   Let $G$ be a simple graph with no planar-rigid set, and let $a - x_1 - b$
-  be a chain of $G$ on $V_1$ (\cref{def:open-ear}).
+  be a chain of $G$ on $V_1$ (\cref{def:pencil-chain}).
   \begin{enumerate}
     \item The ends $a$ and $b$ are not adjacent, and
       $\operatorname{def}_2(G[V_1]; a, b) + 2 \le
@@ -612,34 +612,34 @@ from~(3).
 
 Suppose now that no maximal chain of $G$ is usable. As no maximal chain with
 one interior body is, every body $x$ of degree two is as in
-\cref{lem:pencil-d-maximal-rigid-core}. So it is enough to find a set that is
+\cref{lem:pencil-maximal-rigid-additive}. So it is enough to find a set that is
 rigid in dimension three and does not contain all the bodies of degree two.
 
 \begin{theorem}[An additive set when no chain is usable]
-  \label{thm:pencil-lifted-theorem-s}
+  \label{thm:pencil-additive-set}
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_additiveCore}
   \leanok
-  \uses{def:pencil-usable-chain, def:pencil-lifted-chain,
-        def:pencil-lifted-hypotheses, def:rigid-contraction}
-  Let $G$ be a graph of the induction (\cref{def:pencil-lifted-hypotheses})
+  \uses{def:pencil-usable-chain, def:pencil-maximal-chain,
+        def:pencil-induction-graphs, def:rigid-contraction}
+  Let $G$ be a graph of the induction (\cref{def:pencil-induction-graphs})
   with no planar-rigid set, such that $G - v$ is connected for every body $v$
   and some body has degree at least three. If no maximal chain of $G$
-  (\cref{def:pencil-lifted-chain}) is usable (\cref{def:pencil-usable-chain}),
+  (\cref{def:pencil-maximal-chain}) is usable (\cref{def:pencil-usable-chain}),
   then $G$ has an additive set in dimension three
-  (\cref{sec:pencil-d-deficiency}).
+  (\cref{sec:pencil-additive-sets}).
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:deficiency-sparse, lem:pencil-lifted-sparse-count,
-        lem:pencil-lifted-chain-exists, lem:deficiency-two-body-chain,
+  \uses{lem:deficiency-sparse, lem:pencil-degree-two-count,
+        lem:pencil-maximal-chain-exists, lem:deficiency-two-body-chain,
         lem:deficiency-tight-rigid, lem:deficiency-merge-rigid,
-        lem:deficiency-zero-connected, lem:pencil-d-maximal-rigid-core,
-        lem:pencil-d-chain-core, lem:pencil-d-core-positive-deficiency}
+        lem:deficiency-zero-connected, lem:pencil-maximal-rigid-additive,
+        lem:pencil-chain-additive, lem:pencil-additive-positive-deficiency}
   In this proof a rigid set is a set that is rigid in dimension three.
 
   \emph{A body of degree two outside a rigid set.} Let $x$ be a body of
   degree two and $Y$ a rigid set with $x \notin Y$. We show that $G$ then
-  has an additive set. By \cref{lem:pencil-d-maximal-rigid-core} it is
+  has an additive set. By \cref{lem:pencil-maximal-rigid-additive} it is
   enough that $x$ has at most one neighbour in every rigid set $W$ with
   $x \notin W$. Suppose that both neighbours $a$ and $b$ of $x$ lie in such
   a set $W$. Every body of $W$ has at least two neighbours in $W$
@@ -653,9 +653,9 @@ rigid in dimension three and does not contain all the bodies of degree two.
   the hypothesis.
 
   \emph{The three cases.} It remains to find $x$ and $Y$. At least four
-  bodies of $G$ have degree two (\cref{lem:pencil-lifted-sparse-count}(1)),
+  bodies of $G$ have degree two (\cref{lem:pencil-degree-two-count}(1)),
   and each of them is an interior body of a maximal chain
-  (\cref{lem:pencil-lifted-chain-exists}). As no maximal chain is usable,
+  (\cref{lem:pencil-maximal-chain-exists}). As no maximal chain is usable,
   each has one or two interior bodies. As $G$ has no planar-rigid set, it is
   sparse (\cref{lem:deficiency-sparse}).
   \begin{enumerate}
@@ -679,7 +679,7 @@ rigid in dimension three and does not contain all the bodies of degree two.
       which have degree at least three. So no two bodies of degree two are
       adjacent. Let $x$ be a body of degree two. Then
       $s_6(V(G) \setminus \{x\}) \le 0$
-      (\cref{lem:pencil-lifted-sparse-count}(2)), and so
+      (\cref{lem:pencil-degree-two-count}(2)), and so
       $V(G) \setminus \{x\}$ contains a rigid set $Y$
       (\cref{lem:deficiency-sparse}).
   \end{enumerate}
@@ -688,44 +688,44 @@ rigid in dimension three and does not contain all the bodies of degree two.
   The proof above finds the additive set in all three cases by its first
   paragraph. The formalization does so only in the cases~(2) and~(3), and only
   when $\operatorname{def}_3(G) = 0$. In case~(1) it applies
-  \cref{lem:pencil-d-chain-core}(1). In case~(3) with
+  \cref{lem:pencil-chain-additive}(1). In case~(3) with
   $\operatorname{def}_3(G) > 0$ it applies
-  \cref{lem:pencil-d-core-positive-deficiency}. Both lemmas are also used for
-  \cref{thm:pencil-d-chain-or-core}. In case~(2) with
+  \cref{lem:pencil-additive-positive-deficiency}. Both lemmas are also used for
+  \cref{thm:pencil-chain-or-additive-set}. In case~(2) with
   $\operatorname{def}_3(G) > 0$ it takes a maximal rigid set of $G$, which is
   not $V(G)$, and no body $x$ is needed.
 \end{fmlnote}
 
 \begin{theorem}[The theorem in dimension three]
-  \label{thm:pencil-lifted-coverage}
+  \label{thm:pencil-lifted-rank-three}
   % Pins, in order: the theorem; that at every graph of the induction the hypotheses of one of the
   % theorems of the proof hold, with smaller graphs; the list of these hypotheses (the note below).
   \lean{Graph.SimpleConnectedTwoLeDegree.hasLiftedRank,
         Graph.SimpleConnectedTwoLeDegree.stepApplies, Graph.StepApplies}
   \leanok
-  \uses{def:pencil-lifted-hypotheses, def:pencil-d-lifted-rank}
+  \uses{def:pencil-induction-graphs, def:pencil-lifted-rank}
   Let $K$ be infinite. Then every simple connected graph of minimum degree at
   least two lifts to full rank in dimension three
-  (\cref{def:pencil-d-lifted-rank}).
+  (\cref{def:pencil-lifted-rank}).
 \end{theorem}
 \begin{proof}
   \leanok
   \uses{def:cut-edges-2ec, def:D-deficiency, def:deficiency-merged,
-        def:graph-operations, def:rigid-contraction, def:open-ear,
-        lem:pencil-lifted-cycle-reduces, thm:pencil-d-cycle,
-        cor:pencil-d-jj-flat, lem:pencil-lifted-cut-reduces,
-        thm:pencil-d-bridge, thm:pencil-d-cut,
-        lem:pencil-lifted-planar-rigid-reduces, lem:deficiency-antitone,
-        lem:pencil-contract-standing, lem:reduction-measure,
-        cor:pencil-d-contract-rigid, def:pencil-usable-chain,
-        def:pencil-lifted-chain, lem:pencil-lifted-chain-standing,
-        thm:pencil-d-open-ear-long, thm:pencil-d-open-ear-four,
-        thm:pencil-d-open-ear-three, thm:pencil-lifted-open-ear-two-orbit,
-        lem:pencil-lifted-chain-reduces, thm:pencil-lifted-open-ear-one,
-        lem:deficiency-sparse, thm:pencil-lifted-theorem-s,
-        lem:pencil-contract-standing-rigid, thm:pencil-d-contract-additive}
+        def:graph-operations, def:rigid-contraction, def:pencil-chain,
+        lem:pencil-all-degree-two, thm:pencil-cycle,
+        cor:pencil-equal-deficiencies, lem:pencil-cut-two-sides,
+        thm:pencil-path-of-bridges, thm:pencil-cut-vertex,
+        lem:pencil-maximal-planar-rigid, lem:deficiency-antitone,
+        lem:pencil-contract-induction-graph, lem:reduction-measure,
+        cor:pencil-contract-planar-rigid, def:pencil-usable-chain,
+        def:pencil-maximal-chain, lem:pencil-maximal-chain-smaller-graphs,
+        thm:pencil-chain-long, thm:pencil-chain-four,
+        thm:pencil-chain-three, thm:pencil-chain-two,
+        lem:pencil-chain-one-no-planar-rigid, thm:pencil-chain-one,
+        lem:deficiency-sparse, thm:pencil-additive-set,
+        lem:pencil-rigid-set-induction-graph, thm:pencil-contract-additive}
   We use strong induction on $|V(G)|$, and so assume that every graph smaller
-  than $G$ (\cref{def:pencil-lifted-hypotheses}) lifts to full rank in
+  than $G$ (\cref{def:pencil-induction-graphs}) lifts to full rank in
   dimension three. In the five cases of \cref{sec:pencil-first-cases}, $G$
   lifts to full rank too. Suppose that they fail. Then $G$ is
   two-edge-connected and has no planar-rigid set, $G - v$ is connected for
@@ -735,20 +735,20 @@ rigid in dimension three and does not contain all the bodies of degree two.
   $a - x_1 - \cdots - x_k - b$ of $G$ on $V_1$ is usable
   (\cref{def:pencil-usable-chain}). The graph $G[V_1]$ is smaller than $G$,
   and for $k \ge 2$ so is the graph $G''$ obtained from $G$ by suppressing
-  $x_2$ (\cref{lem:pencil-lifted-chain-standing}). So $G$ lifts to full rank
-  by the step at the chain. This is \cref{thm:pencil-d-open-ear-long} for
-  $k \ge 5$, \cref{thm:pencil-d-open-ear-four} for $k = 4$,
-  \cref{thm:pencil-d-open-ear-three} for $k = 3$, and
-  \cref{thm:pencil-lifted-open-ear-two-orbit} for $k = 2$. For $k = 1$ it is
-  \cref{thm:pencil-lifted-open-ear-one}, whose hypotheses hold by
-  \cref{lem:pencil-lifted-chain-reduces}.
+  $x_2$ (\cref{lem:pencil-maximal-chain-smaller-graphs}). So $G$ lifts to full rank
+  by the step at the chain. This is \cref{thm:pencil-chain-long} for
+  $k \ge 5$, \cref{thm:pencil-chain-four} for $k = 4$,
+  \cref{thm:pencil-chain-three} for $k = 3$, and
+  \cref{thm:pencil-chain-two} for $k = 2$. For $k = 1$ it is
+  \cref{thm:pencil-chain-one}, whose hypotheses hold by
+  \cref{lem:pencil-chain-one-no-planar-rigid}.
 
   \emph{No usable chain.} Otherwise $G$ has an additive set $W$ in dimension
-  three (\cref{thm:pencil-lifted-theorem-s}). The graph $G[W]$ is smaller than
-  $G$, as $W \neq V(G)$ (\cref{lem:pencil-contract-standing-rigid}), and so
-  is $G/W$ (\cref{lem:pencil-contract-standing}(2),
+  three (\cref{thm:pencil-additive-set}). The graph $G[W]$ is smaller than
+  $G$, as $W \neq V(G)$ (\cref{lem:pencil-rigid-set-induction-graph}), and so
+  is $G/W$ (\cref{lem:pencil-contract-induction-graph}(2),
   \cref{lem:reduction-measure}). So $G$ lifts to full rank by
-  \cref{thm:pencil-d-contract-additive}.
+  \cref{thm:pencil-contract-additive}.
 \end{proof}
 \begin{fmlnote}
   The formalization separates the case analysis, which is about graphs only,
@@ -760,27 +760,27 @@ rigid in dimension three and does not contain all the bodies of degree two.
 \end{fmlnote}
 
 \subsection{Dimension four and higher, and the theorem}
-\label{sec:pencil-d-coverage}
+\label{sec:pencil-cases-higher}
 From dimension four on, one more case needs no smaller graph. If
 $\operatorname{def}_3(G) = \operatorname{def}_d(G)$, then $G$ lifts to full
 rank in dimension $d$, as it does in dimension three
-(\cref{lem:pencil-d-lifted-rank-of-le}). In the graphs that are left, we find
+(\cref{lem:pencil-lifted-rank-of-le}). In the graphs that are left, we find
 a chain with three or more interior bodies, or an additive set, by counting
-edges (\cref{thm:pencil-d-chain-or-core}). This proves
-\cref{thm:pencil-d-coverage}.
+edges (\cref{thm:pencil-chain-or-additive-set}). This proves
+\cref{thm:pencil-lifted-rank}.
 
 % Source: SHORT-CORE workbook (notes/attacks/short-core/workbook.md), S53 (a).
 \begin{lemma}[Counting edges when every maximal chain has few interior bodies]
-  \label{lem:pencil-d-chain-count}
+  \label{lem:pencil-chain-edge-count}
   % The pin has the bound -(l + 1) in place of 0, which is what the proof gives.
   \lean{Graph.IsChain.partitionDef_induce_le}
   \leanok
-  \uses{def:pencil-lifted-chain, def:pencil-lifted-hypotheses, def:D-deficiency}
+  \uses{def:pencil-maximal-chain, def:pencil-induction-graphs, def:D-deficiency}
   Let $d \ge 3$ and $D = \binom{d+1}{2}$, and let $\ell \ge 1$ with
   $3(\ell + 1) \le D$. Let $G$ be a graph of the induction
-  (\cref{def:pencil-lifted-hypotheses}) such that $G - v$ is connected for
+  (\cref{def:pencil-induction-graphs}) such that $G - v$ is connected for
   every body $v$ and some body has degree at least three. Suppose that every
-  maximal chain of $G$ (\cref{def:pencil-lifted-chain}) has at most $\ell$
+  maximal chain of $G$ (\cref{def:pencil-maximal-chain}) has at most $\ell$
   interior bodies. Then for every maximal chain of $G$, on $V_1$ say,
   \[
     D(|V_1| - 1) - (D - 1)\,e(V_1) \;<\; 0,
@@ -789,14 +789,14 @@ edges (\cref{thm:pencil-d-chain-or-core}). This proves
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-lifted-chain-exists, def:open-ear}
+  \uses{lem:pencil-maximal-chain-exists, def:pencil-chain}
   The \emph{pieces} of $G$ are its maximal chains, and its edges that join two
   bodies of degree at least three. We regard such an edge as a path without
   interior bodies, and do not distinguish a chain from its reverse.
 
   \emph{Every edge lies on exactly one piece.} Let $x$ be a body of degree
   two. It is an interior body of a maximal chain
-  (\cref{lem:pencil-lifted-chain-exists}). The two bodies next to $x$ on the
+  (\cref{lem:pencil-maximal-chain-exists}). The two bodies next to $x$ on the
   chain are its two neighbours. So we find the chain by walking from $x$ in
   both directions, through bodies of degree two, up to the first body of
   degree at least three. Hence $x$ is an interior body of exactly one piece.
@@ -848,45 +848,45 @@ where there is a long chain if the graph has no proper rigid
 subgraph~\cite[pp.~664--665]{katohTanigawa2011}.
 
 % Source: SHORT-CORE workbook (notes/attacks/short-core/workbook.md), S53 (b),
-% with S52 and the ONE-CLASS lemma, both formalized in sec:pencil-d-deficiency.
+% with S52 and the ONE-CLASS lemma, both formalized in sec:pencil-additive-sets.
 \begin{theorem}[A chain with more than $\ell$ interior bodies, or an additive set]
-  \label{thm:pencil-d-chain-or-core}
+  \label{thm:pencil-chain-or-additive-set}
   % In case (3) the pin also says that both deficiencies are zero and that every maximal chain has
   % one interior body.
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_chain_or_core}
   \leanok
-  \uses{def:pencil-lifted-chain, def:pencil-lifted-hypotheses,
+  \uses{def:pencil-maximal-chain, def:pencil-induction-graphs,
         def:rigid-contraction, def:D-deficiency}
   Let $d \ge 3$ and $D = \binom{d+1}{2}$, and let $\ell \ge 1$ with
   $3(\ell + 1) \le D$. Let $G$ be a graph of the induction
-  (\cref{def:pencil-lifted-hypotheses}) with no planar-rigid set, such that
+  (\cref{def:pencil-induction-graphs}) with no planar-rigid set, such that
   $G - v$ is connected for every body $v$ and some body has degree at least
   three. Then at least one of the following holds.
   \begin{enumerate}
-    \item Some maximal chain of $G$ (\cref{def:pencil-lifted-chain}) has more
+    \item Some maximal chain of $G$ (\cref{def:pencil-maximal-chain}) has more
       than $\ell$ interior bodies.
     \item $G$ has an additive set in dimension $d$
-      (\cref{sec:pencil-d-deficiency}).
+      (\cref{sec:pencil-additive-sets}).
     \item $\operatorname{def}_3(G) = \operatorname{def}_d(G)$.
   \end{enumerate}
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:deficiency-sparse, lem:pencil-d-chain-count,
-        lem:pencil-d-chain-core, lem:pencil-lifted-chain-exists,
-        lem:pencil-d-core-positive-deficiency,
+  \uses{lem:deficiency-sparse, lem:pencil-chain-edge-count,
+        lem:pencil-chain-additive, lem:pencil-maximal-chain-exists,
+        lem:pencil-additive-positive-deficiency,
         lem:deficiency-rigid-higher}
   Suppose that every maximal chain has at most $\ell$ interior bodies.
   Suppose first that some maximal chain has two or more. Then $G$ has an
-  additive set in dimension $d$, by \cref{lem:pencil-d-chain-count} and
-  \cref{lem:pencil-d-chain-core}(2).
+  additive set in dimension $d$, by \cref{lem:pencil-chain-edge-count} and
+  \cref{lem:pencil-chain-additive}(2).
 
   Otherwise every maximal chain has one interior body. Every body of degree
   two is the interior body of a maximal chain
-  (\cref{lem:pencil-lifted-chain-exists}), so its neighbours are the ends of
+  (\cref{lem:pencil-maximal-chain-exists}), so its neighbours are the ends of
   this chain, which have degree at least three. Hence no two bodies of degree
   two are adjacent. If $\operatorname{def}_3(G) > 0$, then $G$ has an additive
-  set in dimension $d$ (\cref{lem:pencil-d-core-positive-deficiency}). If
+  set in dimension $d$ (\cref{lem:pencil-additive-positive-deficiency}). If
   $\operatorname{def}_3(G) = 0$, then $\operatorname{def}_d(G) = 0$
   (\cref{lem:deficiency-rigid-higher}).
 \end{proof}
@@ -895,8 +895,8 @@ The condition $3(\ell + 1) \le D$ allows only $\ell = 1$ at $d = 3$, where
 $D = 6$. At $d = 4$, where $D = 10$, it allows $\ell = 2$. From $d = 5$ on,
 where $D \ge 15$, it allows $\ell = 3$. We do not need a larger $\ell$, as
 there is a step at every chain with four or more interior bodies
-(\cref{thm:pencil-d-open-ear-four}). So we use the step at a chain with three
-interior bodies (\cref{thm:pencil-d-open-ear-three}) only in dimensions three
+(\cref{thm:pencil-chain-four}). So we use the step at a chain with three
+interior bodies (\cref{thm:pencil-chain-three}) only in dimensions three
 and four.
 
 At $d = 3$ the theorem does not complete the induction. With $\ell = 1$ the
@@ -914,44 +914,44 @@ dimension at least two, and in $K^5$ in dimension at least one. From $d = 5$
 on they can meet only in zero, and then there is no place for $x_1$.
 
 % Source: SHORT-CORE workbook (notes/attacks/short-core/workbook.md), S53 (b), through
-% thm:pencil-d-chain-or-core. Its case without a planar-rigid set, on at least four bodies,
+% thm:pencil-chain-or-additive-set. Its case without a planar-rigid set, on at least four bodies,
 % is the coverage (A) that the NONDEG workbook (notes/attacks/nondeg/workbook.md) consumes
 % in S25, S26 and S38.
 \begin{theorem}[The graphs of the induction lift to full rank]
-  \label{thm:pencil-d-coverage}
+  \label{thm:pencil-lifted-rank}
   % Pins, in order: the two claims.
   \lean{Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade,
         Graph.HasLiftedRankGrade.of_twoEdgeConnected}
   \leanok
-  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses,
+  \uses{def:pencil-lifted-rank, def:pencil-induction-graphs,
         def:cut-edges-2ec}
   Let $K$ be infinite and $d \ge 2$. Every simple connected graph of minimum
   degree at least two lifts to full rank in dimension $d$
-  (\cref{def:pencil-d-lifted-rank}). In particular, every simple
+  (\cref{def:pencil-lifted-rank}). In particular, every simple
   two-edge-connected graph (\cref{def:cut-edges-2ec}) on at least three
   bodies lifts to full rank in dimension $d$.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:pencil-lifted-coverage,
-        lem:pencil-lifted-cut-reduces, thm:pencil-d-bridge, thm:pencil-d-cut,
-        lem:pencil-lifted-cycle-reduces, thm:pencil-d-cycle,
-        cor:pencil-d-jj-flat, lem:deficiency-antitone,
-        lem:pencil-lifted-planar-rigid-reduces,
-        lem:pencil-contract-standing, lem:reduction-measure,
-        cor:pencil-d-contract-rigid, lem:pencil-d-lifted-rank-of-le,
-        thm:pencil-d-chain-or-core, def:pencil-lifted-chain,
-        lem:pencil-lifted-chain-standing, thm:pencil-d-open-ear-long,
-        thm:pencil-d-open-ear-four, thm:pencil-d-open-ear-three,
-        lem:pencil-contract-standing-rigid,
-        thm:pencil-d-contract-additive, lem:two-edge-connected-degree}
+  \uses{thm:pencil-lifted-rank-three,
+        lem:pencil-cut-two-sides, thm:pencil-path-of-bridges, thm:pencil-cut-vertex,
+        lem:pencil-all-degree-two, thm:pencil-cycle,
+        cor:pencil-equal-deficiencies, lem:deficiency-antitone,
+        lem:pencil-maximal-planar-rigid,
+        lem:pencil-contract-induction-graph, lem:reduction-measure,
+        cor:pencil-contract-planar-rigid, lem:pencil-lifted-rank-of-le,
+        thm:pencil-chain-or-additive-set, def:pencil-maximal-chain,
+        lem:pencil-maximal-chain-smaller-graphs, thm:pencil-chain-long,
+        thm:pencil-chain-four, thm:pencil-chain-three,
+        lem:pencil-rigid-set-induction-graph,
+        thm:pencil-contract-additive, lem:two-edge-connected-degree}
   Let $G$ be a simple connected graph of minimum degree at least two. At
   $d = 2$ the deficiencies $\operatorname{def}_2(G)$ and
   $\operatorname{def}_d(G)$ are the same, and the first claim is
-  \cref{cor:pencil-d-jj-flat}. At $d = 3$ it is
-  \cref{thm:pencil-lifted-coverage}. Let $d \ge 4$ and
+  \cref{cor:pencil-equal-deficiencies}. At $d = 3$ it is
+  \cref{thm:pencil-lifted-rank-three}. Let $d \ge 4$ and
   $D = \binom{d+1}{2}$. We use strong induction on $|V(G)|$, and so assume
-  that every graph smaller than $G$ (\cref{def:pencil-lifted-hypotheses})
+  that every graph smaller than $G$ (\cref{def:pencil-induction-graphs})
   lifts to full rank in dimension $d$. In the five cases of
   \cref{sec:pencil-first-cases}, $G$ lifts to full rank in dimension $d$ too.
   Suppose that they fail. Then $G$ is two-edge-connected and has no
@@ -959,26 +959,26 @@ on they can meet only in zero, and then there is no place for $x_1$.
   degree at least three. Let $\ell = 2$ if $d = 4$, and $\ell = 3$ if
   $d \ge 5$. Then $3(\ell + 1) \le D$, as $D = 10$ at $d = 4$ and $D \ge 15$
   from $d = 5$ on. So one of the three cases of
-  \cref{thm:pencil-d-chain-or-core} holds.
+  \cref{thm:pencil-chain-or-additive-set} holds.
   \begin{enumerate}
     \item \emph{$G$ has a maximal chain $a - x_1 - \cdots - x_k - b$ on $V_1$}
-      (\cref{def:pencil-lifted-chain}) \emph{with $k > \ell$.} So $k \ge 3$,
+      (\cref{def:pencil-maximal-chain}) \emph{with $k > \ell$.} So $k \ge 3$,
       and $k = 3$ only if $d = 4$. The graph $G[V_1]$ and the graph $G''$
       obtained from $G$ by suppressing $x_2$ are smaller than $G$
-      (\cref{lem:pencil-lifted-chain-standing},
+      (\cref{lem:pencil-maximal-chain-smaller-graphs},
       \cref{lem:reduction-measure}). So $G$ lifts to full rank by
-      \cref{thm:pencil-d-open-ear-long} if $k \ge D - 1$, by
-      \cref{thm:pencil-d-open-ear-four} if $4 \le k \le D - 2$, and by
-      \cref{thm:pencil-d-open-ear-three} if $k = 3$.
+      \cref{thm:pencil-chain-long} if $k \ge D - 1$, by
+      \cref{thm:pencil-chain-four} if $4 \le k \le D - 2$, and by
+      \cref{thm:pencil-chain-three} if $k = 3$.
     \item \emph{$G$ has an additive set $W$ in dimension $d$.} The graph
-      $G[W]$ is smaller than $G$ (\cref{lem:pencil-contract-standing-rigid}),
-      and so is $G/W$ (\cref{lem:pencil-contract-standing}(2),
+      $G[W]$ is smaller than $G$ (\cref{lem:pencil-rigid-set-induction-graph}),
+      and so is $G/W$ (\cref{lem:pencil-contract-induction-graph}(2),
       \cref{lem:reduction-measure}). So $G$ lifts to full rank by
-      \cref{thm:pencil-d-contract-additive}.
+      \cref{thm:pencil-contract-additive}.
     \item \emph{$\operatorname{def}_3(G) = \operatorname{def}_d(G)$.} As $G$
       lifts to full rank in dimension three
-      (\cref{thm:pencil-lifted-coverage}), it does so in dimension $d$
-      (\cref{lem:pencil-d-lifted-rank-of-le}).
+      (\cref{thm:pencil-lifted-rank-three}), it does so in dimension $d$
+      (\cref{lem:pencil-lifted-rank-of-le}).
   \end{enumerate}
 
   For the second claim, let $G$ be a simple two-edge-connected graph on at
@@ -989,29 +989,30 @@ on they can meet only in zero, and then there is no place for $x_1$.
 \end{proof}
 
 The reduction uses the second claim, which gives the realizations of its
-base case~(2) (\cref{lem:pencil-d-distinct-statement}).
+base case~(2) (\cref{lem:pencil-reduction-simple}).
 
 \subsection{Examples}
+\label{sec:pencil-cases-examples}
 The theta graphs show which chains are usable, and two further graphs have no
 usable chain. No proof uses this subsection.
 
 \begin{remark}[Theta graphs]
-  \label{rem:pencil-lifted-theta}
+  \label{rem:pencil-theta-graphs}
   A \emph{theta graph} consists of two bodies $a$ and $b$ and of three
   paths from $a$ to $b$ that have no other body in common. Let the paths
   have $p_1 \le p_2 \le p_3$ edges, with $p_2 \ge 2$. Then the graph is
   simple and connected, of minimum degree two. The two shorter paths form a
   cycle $C$, and the longest path is a maximal chain
   $a - x_1 - \cdots - x_k - b$ on $V(C)$ with $k = p_3 - 1$ interior bodies
-  (\cref{def:pencil-lifted-chain}). Its ends are adjacent exactly when
+  (\cref{def:pencil-maximal-chain}). Its ends are adjacent exactly when
   $p_1 = 1$.
 
   Suppose first that $p_3 \ge 4$, so that $k \ge 3$. The steps at such a
   chain have no condition on the deficiencies. The cycle $C$ lifts to full
-  rank in dimension three (\cref{thm:pencil-d-cycle}). If $k \ge 5$, then so
-  does the theta graph (\cref{thm:pencil-d-open-ear-long}). If $k$ is $3$ or
+  rank in dimension three (\cref{thm:pencil-cycle}). If $k \ge 5$, then so
+  does the theta graph (\cref{thm:pencil-chain-long}). If $k$ is $3$ or
   $4$, then the graph with $x_2$ suppressed must lift to full rank too
-  (\cref{thm:pencil-d-open-ear-three}, \cref{thm:pencil-d-open-ear-four}).
+  (\cref{thm:pencil-chain-three}, \cref{thm:pencil-chain-four}).
   That graph is the theta graph whose paths have $p_1$, $p_2$ and $p_3 - 1$
   edges. So by induction on the number of bodies we are left with the theta
   graphs with $p_3 \le 3$. There are seven, and each has
@@ -1064,12 +1065,12 @@ usable chain. No proof uses this subsection.
   From dimension four on no step is needed at the seven graphs. There
   $\operatorname{def}_d(G) = \operatorname{def}_3(G) = 0$, so the result in
   dimension three gives the one in dimension $d$
-  (\cref{lem:pencil-d-lifted-rank-of-le}).
+  (\cref{lem:pencil-lifted-rank-of-le}).
 \end{remark}
 
 \begin{remark}[The three cases of the additive set]
   \label{rem:pencil-additive-set-cases}
-  Each of the three cases in the proof of \cref{thm:pencil-lifted-theorem-s}
+  Each of the three cases in the proof of \cref{thm:pencil-additive-set}
   occurs. The theta graph $(1, 3, 3)$ is in case~(2).
 
   A graph in case~(1) consists of a $4$-cycle $c_0 c_1 c_2 c_3$ and of two

@@ -14,11 +14,11 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Statement
 /-!
 # Nondegenerate pencil realizations and the conditioned pair
 
-The closed neighbourhoods (`def:pencil-closed-nbhd`, in `sec:pencil-extension`) and the definition
-of a nondegenerate pencil realization by points (`def:pencil-nondegenerate`, in
-`sec:pencil-duality`), and the facts about them that the induction of the conditioned pair uses. A
-pencil hub is a body of degree at least three, and a pencil realization is nondegenerate when
-the points at the two ends of every link are independent, the normals of the hubs
+The closed neighbourhoods (`def:pencil-closed-nbhd`, in `sec:pencil-hinge-of-edge`) and the
+definition of a nondegenerate pencil realization by points (`def:pencil-nondegenerate`, in
+`sec:pencil-realization-three`), and the facts about them that the induction of the conditioned pair
+uses. A pencil hub is a body of degree at least three, and a pencil realization is nondegenerate
+when the points at the two ends of every link are independent, the normals of the hubs
 among each body and its neighbours are independent, and, at each body that is not a hub, the points
 of the body and its neighbours are independent (`def:pencil-nondegenerate`). The conditioned pair
 asks of a multigraph a pencil realization at the deficiency rank, an adjacent-distinct one when it
@@ -28,11 +28,11 @@ is simple, and a nondegenerate one at the deficiency rank when it is also nondeg
 The file also proves that a nondegenerate realization restricts to a subgraph, except at a hub of
 the graph that is not one of the subgraph; that the point of a body is orthogonal to the normals of
 its closed neighbourhood, so that a feasible graph has at most three members in each closed
-hub-neighbourhood and no triangle with two hubs (`lem:pencil-feasible-hub-conditions`); and that two
+hub-neighbourhood and no triangle with two hubs (`lem:pencil-nondegenerate-necessary`); and that two
 hubs with three common neighbours whose points are independent have no nondegenerate realization
-(`lem:pencil-lifted-two-hubs-obstruction`). The last sections compare the degrees and neighbourhoods
+(`lem:pencil-three-common-neighbours`). The last sections compare the degrees and neighbourhoods
 of a graph with those of the sides of a cut crossed by at most one edge, for the cut cases of the
-lift in every dimension (`lem:pencil-d-lift-two-sides`, `lem:pencil-d-lift-cut-edge`): a side with
+lift in every dimension (`lem:pencil-lift-two-sides`, `lem:pencil-lift-cut-edge`): a side with
 the far end of the crossing edge, and a side that no edge leaves.
 
 ## Main definitions
@@ -49,15 +49,15 @@ the far end of the crossing edge, and a side that no edge leaves.
 ## Main results
 
 * `Graph.three_le_ncard_closedNbhd`: in a simple graph, a body of degree at least two has at least
-  three members in its closed neighbourhood (`def:pencil-lifted-hypotheses`).
+  three members in its closed neighbourhood (`def:pencil-induction-graphs`).
 * `dotProduct_point_eq_zero_of_mem_closedNbhd` and `dotProduct_point_eq_zero_of_isLink`: the point
   of a body is orthogonal to the normals of its closed neighbourhood, so the two ends of a link are
   mutually incident (`lem:pencil-mutually-incident`, part (1)).
 * `PencilNondegFeasible.hub_conditions`: a feasible graph has at most three members in each closed
-  hub-neighbourhood, and no triangle with two pencil hubs (`lem:pencil-feasible-hub-conditions`).
+  hub-neighbourhood, and no triangle with two pencil hubs (`lem:pencil-nondegenerate-necessary`).
 * `not_isNondegPencilRealization_of_two_hubs_three_common`: two hubs with three common neighbours
   whose points are independent have no nondegenerate realization
-  (`lem:pencil-lifted-two-hubs-obstruction`).
+  (`lem:pencil-three-common-neighbours`).
 * `Graph.deficiency_induce_union_singleton`: the deficiency of a side of a cut crossed by one edge,
   with the far end of that edge, is that of the side plus one (`lem:cut-edge-decomposition`, (3)).
 -/
@@ -76,7 +76,7 @@ variable {α β : Type*}
 
 The definitions of `def:pencil-closed-nbhd` and `def:pencil-nondegenerate`, the statement of
 `thm:pencil-realization-theorem`, and the bound on closed neighbourhoods behind the hypotheses on
-the graphs of the induction (`def:pencil-lifted-hypotheses`). -/
+the graphs of the induction (`def:pencil-induction-graphs`). -/
 
 /-- **A pencil hub** (the degree condition of `N_{≥3}[v]` in `def:pencil-closed-nbhd`): a body of
 `G` of degree at least three. The pencil condition constrains the hinges at a body only at a hub:
@@ -102,7 +102,7 @@ def _root_.Graph.closedNbhd (G : Graph α β) (v : α) : Set α :=
   {w | w = v ∨ ∃ e, G.IsLink e v w}
 
 /-- **The closed neighbourhood of a body of `G` lies in `V(G)`** (a step of
-`thm:pencil-jj-equality` and of many lemmas of `sec:pencil-claim-c`). -/
+`thm:pencil-lifting-space-dim` and of many lemmas of `sec:pencil-claim-c`). -/
 theorem _root_.Graph.closedNbhd_subset_vertexSet {G : Graph α β} {v : α} (hv : v ∈ V(G)) :
     G.closedNbhd v ⊆ V(G) := by
   rintro w (rfl | ⟨e, he⟩)
@@ -117,7 +117,7 @@ theorem _root_.Graph.mem_closedNbhd_comm {G : Graph α β} {v w : α} (h : w ∈
   · exact Or.inr ⟨e, he.symm⟩
 
 /-- **In a simple graph, a body of degree at least two has at least three members in its closed
-neighbourhood** (`def:pencil-lifted-hypotheses`): its neighbours, which in a simple graph are as
+neighbourhood** (`def:pencil-induction-graphs`): its neighbours, which in a simple graph are as
 many as
 its degree, and itself, which is none of them, as `G` has no loops. From it
 `Graph.SimpleConnectedTwoLeDegree.three_le_ncard_closedNbhd` (`MainComponent/Cut.lean`) gives the
@@ -154,7 +154,7 @@ def IsNondegPencilRealization (G : Graph α β) (F : BodyHingeFramework K 2 α �
   (∀ v ∈ V(G), ¬ G.PencilHub v → LinearIndepOn K point (G.closedNbhd v))
 
 /-- **Nondegeneracy-feasibility** (the existence form of `def:pencil-nondegenerate`, the hypothesis
-of `lem:pencil-feasible-hub-conditions`): `G` has a nondegenerate pencil realization
+of `lem:pencil-nondegenerate-necessary`): `G` has a nondegenerate pencil realization
 (`IsNondegPencilRealization`) over `K`. With `G.Simple`, it is the condition under which
 `PencilClaims` asks for a generic realization, and neither condition can be dropped. `K₄` is simple
 and not feasible, as each of its closed hub-neighbourhoods has four members
@@ -167,7 +167,7 @@ def PencilNondegFeasible (K : Type*) [Field K] (G : Graph α β) : Prop :=
     IsNondegPencilRealization G F normal point
 
 /-- **A generic pencil realization** (`def:pencil-nondegenerate`, at the deficiency rank of
-`def:pencil-d-rank-hypothesis`): a nondegenerate pencil
+`def:pencil-deficiency-rank`): a nondegenerate pencil
 realization (`IsNondegPencilRealization`) of `G` whose rigidity rows span a space of dimension
 `screwDim 2 * (|V(G)| - 1) - G.deficiency n`, in `ℤ`, as in `HasPencilRealization`; the pencil form
 of `HasGenericFullRankRealization`. Generic names the property, not an algebraic independence of the
@@ -204,8 +204,8 @@ neighbourhoods lie in those of `G`, so each condition at `H` follows from one at
 independence of the points of the closed neighbourhood of a body that is a hub of `G` and not of
 `H`, which the realization of `G` does not ask. `IsNondegPencilRealization.mono` takes it as a
 hypothesis; `PencilNondegFeasible.mono` gives it at such a body of degree at most one in `H`, and
-`exists_isNondegPencilRealization_restrict_of_demoted` (`lem:pencil-generic-steer`) chooses a
-realization of `G` that restricts when every such body loses only neighbours that are not hubs. -/
+`exists_isNondegPencilRealization_restrict_of_demoted` (`lem:pencil-nondegenerate-restrict`) chooses
+a realization of `G` that restricts when every such body loses only neighbours that are not hubs. -/
 
 /-- **A pencil hub of a subgraph is one of the graph**: for `H ≤ G`, a body of `H` is one of `G`
 (`Graph.vertexSet_mono`), and its degree in `G` is at least that in `H` (`Graph.degree_mono`, for a
@@ -230,7 +230,7 @@ theorem _root_.Graph.closedNbhd_mono {G H : Graph α β}
   · exact Or.inr ⟨e, hlink.of_le hle⟩
 
 /-- **A nondegenerate pencil realization restricts to a subgraph** (a step of
-`lem:pencil-generic-steer`): for `H ≤ G`, the framework on `H` with the same supporting
+`lem:pencil-nondegenerate-restrict`): for `H ≤ G`, the framework on `H` with the same supporting
 extensors, normals and points is a nondegenerate realization of `H`,
 given the independence of the points of the closed neighbourhood in `H` of each body of `H` that is
 a hub of `G` and not of `H` (`hdemote`). Each other condition at `H` is one at `G` on a smaller set
@@ -256,7 +256,7 @@ theorem IsNondegPencilRealization.mono {G H : Graph α β} [G.LocallyFinite]
   · exact (hnbhdLI v (hV hv) hGhub).mono (Graph.closedNbhd_mono hle v)
 
 /-- **Feasibility restricts to a subgraph whose demoted hubs have degree at most one** (a step of
-`lem:pencil-d-lift-two-sides` and of `lem:pencil-d-lift-cut-edge`): if each body of `H ≤ G` that
+`lem:pencil-lift-two-sides` and of `lem:pencil-lift-cut-edge`): if each body of `H ≤ G` that
 is a hub of `G` is a hub of `H` or has degree at most one in `H`, and `G` is nondegeneracy-feasible,
 so is `H`. The realization
 restricts (`IsNondegPencilRealization.mono`). At a body `v` of degree at most one in `H` that is not
@@ -359,7 +359,7 @@ theorem dotProduct_normal_eq_zero_of_mem_closedNbhd
   · exact dotProduct_point_eq_zero_of_isLink h hlink.symm
 
 /-- **A nondegenerate realization has at most three members in each closed hub-neighbourhood** (a
-step of `lem:pencil-feasible-hub-conditions`, its first part): for `v ∈ V(G)`, the normals of
+step of `lem:pencil-nondegenerate-necessary`, its first part): for `v ∈ V(G)`, the normals of
 `G.closedHubNbhd v` are orthogonal to the nonzero point of `v`
 (`dotProduct_point_eq_zero_of_mem_closedHubNbhd`), so they span a subspace of the vectors orthogonal
 to it, of dimension `3` (`finrank_toDualPerp_single_eq`); being independent, they span one of
@@ -460,15 +460,15 @@ theorem finrank_toDualPerp_triple_eq {n : Fin 3 → Fin 4 → K} (hn : LinearInd
 
 A triangle with two pencil hubs is not nondegeneracy-feasible, and two hubs with three common
 neighbours whose points are independent have no nondegenerate realization with those points
-(`lem:pencil-feasible-hub-conditions`, `lem:pencil-lifted-two-hubs-obstruction`). In each, the
+(`lem:pencil-nondegenerate-necessary`, `lem:pencil-three-common-neighbours`). In each, the
 normals
 of the two hubs are independent, and the vectors orthogonal to both form a space of dimension `2`
 (`finrank_toDualPerp_pair_eq`), which holds no three independent vectors
 (`not_linearIndependent_of_dotProduct_eq_zero_pair`). The first also serves
-`lem:pencil-generic-steer` (`MainComponent/GenericSteer.lean`). -/
+`lem:pencil-nondegenerate-restrict` (`MainComponent/GenericSteer.lean`). -/
 
 /-- **Three vectors orthogonal to two independent vectors are dependent** (a step of
-`lem:pencil-feasible-hub-conditions` and `lem:pencil-lifted-two-hubs-obstruction`): they lie in
+`lem:pencil-nondegenerate-necessary` and `lem:pencil-three-common-neighbours`): they lie in
 `n_a^⊥ ∩ n_b^⊥`, of dimension two (`finrank_toDualPerp_pair_eq`). -/
 theorem not_linearIndependent_of_dotProduct_eq_zero_pair {na nb : Fin 4 → K}
     (hab : LinearIndependent K ![na, nb]) (p : Fin 3 → Fin 4 → K)
@@ -490,7 +490,7 @@ theorem not_linearIndependent_of_dotProduct_eq_zero_pair {na nb : Fin 4 → K}
   omega
 
 /-- **A triangle with two pencil hubs is not nondegeneracy-feasible** (a step of
-`lem:pencil-feasible-hub-conditions`, its second part): let `x, y, z` be the triangle, with `y` and
+`lem:pencil-nondegenerate-necessary`, its second part): let `x, y, z` be the triangle, with `y` and
 `z` hubs. At a nondegenerate realization the normals of `y` and `z` are independent, both lying in
 the closed hub-neighbourhood of `y`, and the three points of the triangle are orthogonal to both
 (`dotProduct_point_eq_zero_of_isLink`, along its edges). If `x` is not a hub, the points of
@@ -579,7 +579,7 @@ theorem not_pencilNondegFeasible_of_triangle_two_hubs {G : Graph α β}
     fin_cases i
     exacts [hxV, hyV, hzV]
 
-/-- **Feasibility bounds the hub neighbourhoods** (`lem:pencil-feasible-hub-conditions`): if `G` is
+/-- **Feasibility bounds the hub neighbourhoods** (`lem:pencil-nondegenerate-necessary`): if `G` is
 nondegeneracy-feasible, every closed hub-neighbourhood has at most three members
 (`ncard_closedHubNbhd_le_three_of_isNondegPencilRealization`; it is empty at a body outside `V(G)`),
 and no triangle contains two pencil hubs (`not_pencilNondegFeasible_of_triangle_two_hubs`). -/
@@ -600,7 +600,7 @@ theorem PencilNondegFeasible.hub_conditions [Finite α] {G : Graph α β}
       · exact hw hlink.left_mem
     rw [hempty]; simp
 
-/-- **Two hubs with three common neighbours** (`lem:pencil-lifted-two-hubs-obstruction`, its first
+/-- **Two hubs with three common neighbours** (`lem:pencil-three-common-neighbours`, its first
 part): if `a ≠ b` are pencil hubs of `G` with common neighbours `x, y, z` whose points are linearly
 independent, the realization is not nondegenerate. Its normals at `a` and `b` would be independent,
 both lying in the closed hub-neighbourhood of `x`, and the three independent points would each be
@@ -631,13 +631,13 @@ theorem not_isNondegPencilRealization_of_two_hubs_three_common
 
 /-! ## Degrees in an induced graph
 
-The cut cases of the lift (`lem:pencil-d-lift-two-sides` and `lem:pencil-d-lift-cut-edge`)
+The cut cases of the lift (`lem:pencil-lift-two-sides` and `lem:pencil-lift-cut-edge`)
 compare the degree of a body in a side, an induced graph `G[S]`, with its degree in `G`. A body of
 `S` keeps its degree when every link of `G` from it ends in `S`; the sections below apply this to
 each kind of side. -/
 
 /-- **A body whose links all end in `S` keeps its degree in `G[S]`** (a step of
-`lem:pencil-d-lift-two-sides` and `lem:pencil-d-lift-cut-edge`): for `v ∈ S` such that every link of
+`lem:pencil-lift-two-sides` and `lem:pencil-lift-cut-edge`): for `v ∈ S` such that every link of
 `G` from `v` ends in `S`, `v` has the same degree in `G.induce S` as in `G`, as its loops and its
 other edges are those of `G` (`Graph.degree_eq_ncard_add_ncard`). -/
 theorem _root_.Graph.degree_induce_eq_of_isLink_mem [Finite β] {G : Graph α β} {S : Set α} {v : α}
@@ -658,7 +658,7 @@ theorem _root_.Graph.degree_induce_eq_of_isLink_mem [Finite β] {G : Graph α β
 
 /-! ## The side of a cut with the far end of the crossing edge
 
-In the cut-edge case of the lift (`lem:pencil-d-lift-cut-edge`, `Grade/LiftCutEdge.lean`), let one
+In the cut-edge case of the lift (`lem:pencil-lift-cut-edge`, `Grade/LiftCutEdge.lean`), let one
 edge `e₀` join `u₀ ∈ V₁` to `w₀ ∉ V₁`, the only edge crossing `V₁`. When both sides have at least
 two bodies, the case uses each side with the far end of `e₀`, `G[V₁ ∪ {w₀}]`, rather than `G[V₁]`:
 each body of `V₁` keeps its degree there, so that no hub of `G` in `V₁` stops being one, and `w₀`
@@ -752,7 +752,7 @@ theorem _root_.Graph.isLink_induce_union_singleton_of_isLink [Finite β] {G : Gr
       have huv : u = v := huw.trans hvw.symm
       exact absurd (huv ▸ hlG) (G.not_isLoopAt e v)
 
-/-- **Feasibility passes to `G[V₁ ∪ {w₀}]`** (a step of `lem:pencil-d-lift-cut-edge`):
+/-- **Feasibility passes to `G[V₁ ∪ {w₀}]`** (a step of `lem:pencil-lift-cut-edge`):
 for a loopless `G`, `V₁ ⊆ V(G)`, and `e₀`, `u₀`, `w₀` as in
 `Graph.degree_induce_union_singleton_of_mem`, if `G` is nondegeneracy-feasible, so is
 `G.induce (V₁ ∪ {w₀})`, by `PencilNondegFeasible.mono`: a hub of `G` in `V₁` keeps its degree, and
@@ -898,7 +898,7 @@ theorem _root_.Graph.closedHubNbhd_induce_union_singleton [Finite β] {G : Graph
 
 /-! ## A side that no edge leaves
 
-When no edge crosses `V₁` (`lem:pencil-d-lift-two-sides`), nondegenerate realizations of `G[V₁]`
+When no edge crosses `V₁` (`lem:pencil-lift-two-sides`), nondegenerate realizations of `G[V₁]`
 and of `G[V(G) \ V₁]` together form one of `G` (`hasNondegLiftRank_of_cutEdges_eq_empty`,
 `Grade/LiftSmall.lean`). For a set `S` such that every
 link of `G` from a body of `S` ends in `S`, the degree, the closed hub-neighbourhood and the closed

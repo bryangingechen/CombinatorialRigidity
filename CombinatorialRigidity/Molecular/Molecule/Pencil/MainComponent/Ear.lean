@@ -14,10 +14,10 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Flat
 The lemmas on an ear that the steps of the induction on the general configuration at a cycle and at
 an ear use (`blueprint/src/chapter/pencil-induction.tex`): the rank and the relative screws of a
 path and the rank along an open ear (`lem:block-rank-path`, `lem:relative-screws-path`,
-`lem:block-rank-ear`, of `sec:molecular-rigidity-matrix-blocks`), the deficiency along an ear
+`lem:block-rank-chain`, of `sec:molecular-rigidity-matrix-blocks`), the deficiency along an ear
 (`lem:deficiency-ear`, `lem:deficiency-ear-merge`, of `sec:molecular-deficiency-rigid`), the heights
-of an ear (`lem:pencil-ear-fibre`), four closed polygons with independent joins
-(`lem:pencil-chain-span-certificates`) and the spans of the hinges that the polarity
+of an ear (`lem:pencil-chain-heights`), four closed polygons with independent joins
+(`lem:pencil-four-polygons`) and the spans of the hinges that the polarity
 (`lem:polarity-join`) gives from spans of joins. The steps at one or two interior bodies are in
 `MainComponent/Orbit.lean`; the cycle and the open ears with at least five, four and three interior
 bodies are derived from their every-dimension forms (`Grade/Chain.lean`, `Grade/Short.lean`,
@@ -25,8 +25,8 @@ bodies are derived from their every-dimension forms (`Grade/Chain.lean`, `Grade/
 
 An ear on `V₁` is a path `a − x 0 − ⋯ − x (k − 1) − b` with ends `a, b ∈ V₁` and interior bodies
 outside `V₁`, every other edge lying inside `V₁`; it is closed when `a = b`, and open when `a ≠ b`,
-when the blueprint calls it a chain on `V₁` (`def:open-ear`). The path is given as in `Cut.lean`:
-its interior bodies `x : Fin k → α` (injective where a lemma needs it), the sequence
+when the blueprint calls it a chain on `V₁` (`def:pencil-chain`). The path is given as in
+`Cut.lean`: its interior bodies `x : Fin k → α` (injective where a lemma needs it), the sequence
 `pathVertex a x b` of its bodies, and its `k + 1` edges `e i`, linking consecutive members
 (`hpath`); `hsep` says that every edge off the path lies inside `V₁`.
 
@@ -45,7 +45,7 @@ lowers the target.
 
 ## Main definitions
 
-* `certPt`: the six points `Y₀, …, Y₅` of `lem:pencil-chain-span-certificates`.
+* `certPt`: the six points `Y₀, …, Y₅` of `lem:pencil-four-polygons`.
 
 ## Main results
 
@@ -56,7 +56,7 @@ lowers the target.
 * `BodyHingeFramework.span_range_le_relScrews_path` and
   `BodyHingeFramework.relScrews_path_le_span_range`: `lem:relative-screws-path`, the relative screws
   of the ends of a path are the span of its hinges.
-* `BodyHingeFramework.finrank_span_rigidityRows_ear_eq`: `lem:block-rank-ear`, an open ear adds
+* `BodyHingeFramework.finrank_span_rigidityRows_ear_eq`: `lem:block-rank-chain`, an open ear adds
   `(D − 1)(k + 1) + dim(ρ + Λ) − D` to the rank of `G[V₁]`, `ρ` the relative screws of `a, b` in
   `G[V₁]` and `Λ` the span of the ear's hinges, whether or not `a` and `b` are adjacent.
 * `Graph.deficiency_induce_add_le_of_ear`: `lem:deficiency-ear`, `def(G[V₁]) + k + 1 − D ≤ def(G)`
@@ -64,20 +64,20 @@ lowers the target.
 * `Graph.deficiency_induce_le_of_ear_of_merge`: `lem:deficiency-ear-merge` (`k ≥ 0`, the interior
   bodies not necessarily distinct), `def(G[V₁]) ≤ def(G)` when some partition of `V₁` attaining
   `def(G[V₁])` already puts the ear's ends `a, b` in one part.
-* `Graph.mem_liftingSpace_of_ear` and `Graph.earExtend_mem_liftingSpace`: `lem:pencil-ear-fibre`, at
-  an admissible picture membership in `L_G(q)` is decided on `V₁`, and every height of `G[V₁]`
-  extends to `G`, freely at the middle bodies of an open ear.
+* `Graph.mem_liftingSpace_of_ear` and `Graph.earExtend_mem_liftingSpace`:
+  `lem:pencil-chain-heights`, at an admissible picture membership in `L_G(q)` is decided on `V₁`,
+  and every height of `G[V₁]` extends to `G`, freely at the middle bodies of an open ear.
 * `linearIndependent_pointJoin_certTriangle`, `linearIndependent_pointJoin_certSquare`,
   `linearIndependent_pointJoin_certPentagon` and `linearIndependent_pointJoin_certHexagon`:
-  `lem:pencil-chain-span-certificates`, the closed polygons on the points `certPt` have independent
+  `lem:pencil-four-polygons`, the closed polygons on the points `certPt` have independent
   joins over every field.
 * `span_supportExtensor_eq_top_of_linearIndependent` and
   `card_le_finrank_of_linearIndependent_pointJoin`: independent joins at links bound the span of
   the hinges there from below, and six of them span the screw space. The second is a step of
-  `thm:pencil-lifted-open-ear-one`.
+  `thm:pencil-chain-one`.
 * `span_supportExtensor_comp_eq_map_pointJoin` and `finrank_sup_map_screwComplementIso`: the span of
   the hinges at a family of links is the polar image of the span of the joins, so a bound on
-  `dim(ρ + Λ)` is one on a span of joins (steps of `thm:pencil-lifted-open-ear-two-orbit`).
+  `dim(ρ + Λ)` is one on a span of joins (steps of `thm:pencil-chain-two`).
 * `induce_splitOff_ear`: splitting off an interior body of an open ear keeps `G[V₁]`.
 -/
 
@@ -272,9 +272,9 @@ theorem finrank_span_rigidityRows_path_le [Finite α] (P : Graph α β)
       obtain ⟨i, rfl⟩ := honly f u w h
       exact ⟨⟨i, by simpa using Nat.lt_succ_iff.mp i.isLt, rfl⟩, h⟩)] at hfin
 
-/-! ## The rank along an open ear (`lem:block-rank-ear`) -/
+/-! ## The rank along an open ear (`lem:block-rank-chain`) -/
 
-/-- **Rank addition along an open ear** (`lem:block-rank-ear`): adding an open ear
+/-- **Rank addition along an open ear** (`lem:block-rank-chain`): adding an open ear
 `a − x 0 − ⋯ − x (k − 1) − b` with nonzero hinges to `G[V₁]` adds `(D − 1)(k + 1) + dim(ρ ⊔ Λ) − D`
 to the rank, `ρ` the relative screws of `a, b` in `G[V₁]` and `Λ` the span of the ear's hinges,
 whether or not `a` and `b` are adjacent. The 2-cut identity for link-partitioning sides
@@ -539,17 +539,17 @@ theorem _root_.Graph.deficiency_induce_le_of_ear_of_merge [Finite α] {G : Graph
     _ = G.partitionDef n g := hdef_eq.symm
     _ ≤ G.deficiency n := G.partitionDef_le_deficiency n g
 
-/-! ## The heights of an ear (`lem:pencil-ear-fibre`)
+/-! ## The heights of an ear (`lem:pencil-chain-heights`)
 
 At an admissible picture a closed neighbourhood with at most three members imposes nothing
 (`Graph.IsAdmissiblePicture.exists_dotProduct_of_ncard_closedNbhd_le_three`,
 `lem:pencil-three-points`), so the interior bodies of an ear are free: membership in `L_G(q)` is
 decided on `V₁`, and the heights of `G[V₁]` extend to `G`, affinely at `x 0` and `x (k − 1)` and
-freely in the middle (`lem:pencil-ear-fibre`). -/
+freely in the middle (`lem:pencil-chain-heights`). -/
 
 /-- **The closed neighbourhood of an interior body of an ear lies in the body and its two neighbours
-on the path** (a step of `lem:pencil-ear-fibre`, whose proof states it, and of
-`thm:pencil-lifted-open-ear-one`). -/
+on the path** (a step of `lem:pencil-chain-heights`, whose proof states it, and of
+`thm:pencil-chain-one`). -/
 theorem _root_.Graph.closedNbhd_ear_subset {G : Graph α β} {V₁ : Set α} {k : ℕ}
     {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} (hinj : Function.Injective x)
     (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
@@ -576,7 +576,7 @@ theorem _root_.Graph.closedNbhd_ear_subset {G : Graph α β} {V₁ : Set α} {k 
   · exact absurd (hsep f _ _ hf (fun j h => hfe ⟨j, h⟩)).1 (hxV₁ i)
 
 /-- **An interior body of an ear has at most three members in its closed neighbourhood** (a step of
-`lem:pencil-ear-fibre`, `lem:pencil-one-ear-base` and `thm:pencil-d-cycle`):
+`lem:pencil-chain-heights`, `lem:pencil-chain-one-base` and `thm:pencil-cycle`):
 `Graph.closedNbhd_ear_subset`, counted. -/
 theorem _root_.Graph.ncard_closedNbhd_ear_le_three {G : Graph α β} {V₁ : Set α} {k : ℕ}
     {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} (hinj : Function.Injective x)
@@ -589,7 +589,7 @@ theorem _root_.Graph.ncard_closedNbhd_ear_le_three {G : Graph α β} {V₁ : Set
     (Set.toFinite _)).trans ((Set.ncard_insert_le _ _).trans
       (Nat.succ_le_succ (Set.ncard_pair_le _ _)))
 
-/-- **Membership in the lifting space is decided on `V₁`** (`lem:pencil-ear-fibre`, its first
+/-- **Membership in the lifting space is decided on `V₁`** (`lem:pencil-chain-heights`, its first
 claim): at an admissible picture the interior bodies of an ear, open or closed, impose nothing
 (`lem:pencil-three-points`), so a height that vanishes off `V(G)` and agrees with an affine function
 of the picture on the closed neighbourhood of every body of `V₁` lies in `L_G(q)`. -/
@@ -610,8 +610,8 @@ theorem _root_.Graph.mem_liftingSpace_of_ear [Finite α] {G : Graph α β} {V₁
   · exact hq.exists_dotProduct_of_ncard_closedNbhd_le_three (hcover ▸ Or.inr ⟨i, rfl⟩)
       (G.ncard_closedNbhd_ear_le_three hinj hxV₁ ha hb hpath hsep i) z
 
-/-- **The closed neighbourhood of a body of `V₁` along an ear** (a step of `lem:pencil-ear-fibre`,
-whose proof states it, and of the ear and cycle steps) lies
+/-- **The closed neighbourhood of a body of `V₁` along an ear** (a step of
+`lem:pencil-chain-heights`, whose proof states it, and of the ear and cycle steps) lies
 in its closed neighbourhood in `G[V₁]`, together with `x 0` at `a` and `x (k − 1)` at `b`. -/
 theorem _root_.Graph.mem_closedNbhd_induce_of_ear {G : Graph α β} {V₁ : Set α} {k : ℕ}
     {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} (hk : 1 ≤ k)
@@ -669,8 +669,8 @@ theorem _root_.Graph.mem_closedNbhd_induce_of_ear {G : Graph α β} {V₁ : Set 
   · exact absurd (hsep f v w hf (fun j h => hfe ⟨j, h⟩)).2 hwV
 
 open Classical in
-/-- **The heights of an open ear extend** (`lem:pencil-ear-fibre`, its second claim): for an open
-ear with `k ≥ 2` and a picture `q` admissible for `G`, every height `z₁` of `G[V₁]` is the
+/-- **The heights of an open ear extend** (`lem:pencil-chain-heights`, its second claim): for an
+open ear with `k ≥ 2` and a picture `q` admissible for `G`, every height `z₁` of `G[V₁]` is the
 restriction to `V₁` (`Graph.liftingRestrict`) of a height of `G` that takes the values of `m` at the
 middle bodies `x 1, …, x (k − 2)`. Extend `z₁` at `x 0` and `x (k − 1)` by the affine functions with
 which it agrees on the closed neighbourhoods of `a` and of `b` in `G[V₁]`, by `m` at the middle
@@ -749,10 +749,10 @@ theorem _root_.Graph.earExtend_mem_liftingSpace [Finite α] {G : Graph α β} {V
 /-! ## The edges of an ear
 
 The edges `e i` of an ear in terms of its bodies, read off `hpath`, which the proofs of
-`thm:pencil-d-open-ear-long` and `thm:pencil-d-open-ear-four` use. -/
+`thm:pencil-chain-long` and `thm:pencil-chain-four` use. -/
 
-/-- **The first ear edge** (a step of `thm:pencil-d-open-ear-long` and
-`thm:pencil-d-open-ear-four`): `e 0` joins `a` and `x 0`. -/
+/-- **The first ear edge** (a step of `thm:pencil-chain-long` and
+`thm:pencil-chain-four`): `e 0` joins `a` and `x 0`. -/
 theorem ear_isLink_first {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
     (hpath : ∀ i : Fin (k + 1),
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ)) (hk : 1 ≤ k) :
@@ -762,8 +762,8 @@ theorem ear_isLink_first {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : �
   rwa [h2, pathVertex_val_succ, show (Fin.castSucc (⟨0, (by omega)⟩ : Fin (k + 1))) = 0 from rfl,
     pathVertex_zero] at h
 
-/-- **The last ear edge** (a step of `thm:pencil-d-open-ear-long` and
-`thm:pencil-d-open-ear-four`): `e k` joins `x (k − 1)`
+/-- **The last ear edge** (a step of `thm:pencil-chain-long` and
+`thm:pencil-chain-four`): `e k` joins `x (k − 1)`
 and
 `b`. -/
 theorem ear_isLink_last {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
@@ -780,15 +780,15 @@ theorem ear_isLink_last {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α
 /-! ## Splitting off an interior body of an open ear
 
 `G.splitOff v u w e₀` for an interior body `v` of an open ear `a − x 0 − ⋯ − x (k − 1) − b` on `V₁`
-keeps `G[V₁]` (`induce_splitOff_ear`, a step of `thm:pencil-lifted-open-ear-two-orbit`,
-`thm:pencil-d-open-ear-three` and `thm:pencil-d-open-ear-four`). The steps at three and at four
+keeps `G[V₁]` (`induce_splitOff_ear`, a step of `thm:pencil-chain-two`,
+`thm:pencil-chain-three` and `thm:pencil-chain-four`). The steps at three and at four
 interior bodies themselves are `Graph.HasLiftedRank.of_openEar_three` (`Grade/ShortThree.lean`) and
 `Graph.HasLiftedRank.of_openEar_four` (`Grade/Short.lean`), derived from the every-dimension
 forms. -/
 
 /-- **Splitting off an interior body keeps `G[V₁]`** (a step of
-`thm:pencil-lifted-open-ear-two-orbit`, `thm:pencil-d-open-ear-three` and
-`thm:pencil-d-open-ear-four`): if `v` is an interior body of the ear, `u ∉ V₁`, and `e₀` links no
+`thm:pencil-chain-two`, `thm:pencil-chain-three` and
+`thm:pencil-chain-four`): if `v` is an interior body of the ear, `u ∉ V₁`, and `e₀` links no
 two bodies of `V₁` in `G`, then `G[V₁]` is a subgraph of `G.splitOff v u w e₀`, and is its subgraph
 induced on `V₁`. -/
 theorem induce_splitOff_ear {G : Graph α β} {V₁ : Set α} {k : ℕ} {x : Fin k → α}
@@ -816,16 +816,16 @@ theorem induce_splitOff_ear {G : Graph α β} {V₁ : Set α} {k : ℕ} {x : Fin
       rcases he₀ y y' hf with h | h
       exacts [h hy, h hy']
 
-/-! ## Four closed polygons with independent joins (`lem:pencil-chain-span-certificates`)
+/-! ## Four closed polygons with independent joins (`lem:pencil-four-polygons`)
 
 The points `Y₀, …, Y₅` of `certPt`, with integer coordinates and heights `0, 0, 1, 1, 0, 0`, close
 into an `n`-gon for `n = 3, 4, 5, 6` whose `n` joins are independent over every field. The proofs
-read the joins in the flat coordinates of `lem:pencil-join-flat`
+read the joins in the flat coordinates of `lem:pencil-join-coordinates`
 (`linearIndependent_pointJoin_of_flat`) and write each coefficient of a vanishing combination as an
 integer combination of its coordinates (`linear_combination`), which holds in every characteristic;
 each coordinate matrix also has a maximal minor `±1`, the chapter's argument. -/
 
-/-- **The closed triangle, in flat coordinates** (a step of `lem:pencil-chain-span-certificates`):
+/-- **The closed triangle, in flat coordinates** (a step of `lem:pencil-four-polygons`):
 the flat coordinates of the joins of the closed triangle `Y₀Y₁Y₂Y₀` are independent over every
 field. -/
 theorem linearIndependent_flat_triangle :
@@ -859,7 +859,7 @@ theorem linearIndependent_flat_triangle :
   fin_cases i
   exacts [hg0, hg1, hg2]
 
-/-- **The closed square, in flat coordinates** (a step of `lem:pencil-chain-span-certificates`): the
+/-- **The closed square, in flat coordinates** (a step of `lem:pencil-four-polygons`): the
 same for `Y₀Y₁Y₂Y₃Y₀`. -/
 theorem linearIndependent_flat_square :
     LinearIndependent K ![((![0, 0, 0] : Fin 3 → K), (![1, -1, -1] : Fin 3 → K)),
@@ -897,7 +897,7 @@ theorem linearIndependent_flat_square :
   fin_cases i
   exacts [hg0, hg1, hg2, hg3]
 
-/-- **The closed pentagon, in flat coordinates** (a step of `lem:pencil-chain-span-certificates`):
+/-- **The closed pentagon, in flat coordinates** (a step of `lem:pencil-four-polygons`):
 the same for `Y₀ ⋯ Y₄Y₀`. -/
 theorem linearIndependent_flat_pentagon :
     LinearIndependent K ![((![0, 0, 0] : Fin 3 → K), (![1, -1, -1] : Fin 3 → K)),
@@ -939,7 +939,7 @@ theorem linearIndependent_flat_pentagon :
   fin_cases i
   exacts [hg0, hg1, hg2, hg3, hg4]
 
-/-- **The closed hexagon, in flat coordinates** (a step of `lem:pencil-chain-span-certificates`):
+/-- **The closed hexagon, in flat coordinates** (a step of `lem:pencil-four-polygons`):
 the same for `Y₀ ⋯ Y₅Y₀`. -/
 theorem linearIndependent_flat_hexagon :
     LinearIndependent K ![((![0, 0, 0] : Fin 3 → K), (![1, -1, -1] : Fin 3 → K)),
@@ -985,13 +985,13 @@ theorem linearIndependent_flat_hexagon :
   fin_cases i
   exacts [hg0, hg1, hg2, hg3, hg4, hg5]
 
-/-- **The six points `Y₀, …, Y₅` of `lem:pencil-chain-span-certificates`**, with heights
+/-- **The six points `Y₀, …, Y₅` of `lem:pencil-four-polygons`**, with heights
 `0, 0, 1, 1, 0, 0`. The steps at a cycle and at a long open ear do not use them: their polygons are
-those of `lem:pencil-d-polygons`. -/
+those of `lem:pencil-polygons`. -/
 def certPt : Fin 6 → Fin 4 → K :=
   ![![1, 0, 0, 1], ![0, -1, 0, 1], ![0, 0, 1, 1], ![-1, 0, 1, 1], ![0, 0, 0, 1], ![-1, -1, 0, 1]]
 
-/-- **The closed triangle has independent joins** (`lem:pencil-chain-span-certificates`, at
+/-- **The closed triangle has independent joins** (`lem:pencil-four-polygons`, at
 `n = 3`): the joins of the closed triangle `Y₀Y₁Y₂Y₀` are independent over every field. -/
 theorem linearIndependent_pointJoin_certTriangle :
     LinearIndependent K (fun i : Fin 3 =>
@@ -1002,7 +1002,7 @@ theorem linearIndependent_pointJoin_certTriangle :
   fin_cases i <;> refine Prod.ext ?_ ?_ <;> funext j <;> fin_cases j <;>
     simp [certPt, planarProj_apply, cross_apply]
 
-/-- **The closed square has independent joins** (`lem:pencil-chain-span-certificates`, at `n = 4`):
+/-- **The closed square has independent joins** (`lem:pencil-four-polygons`, at `n = 4`):
 the joins of the closed square `Y₀Y₁Y₂Y₃Y₀` are independent over every field. -/
 theorem linearIndependent_pointJoin_certSquare :
     LinearIndependent K (fun i : Fin 4 =>
@@ -1013,7 +1013,7 @@ theorem linearIndependent_pointJoin_certSquare :
   fin_cases i <;> refine Prod.ext ?_ ?_ <;> funext j <;> fin_cases j <;>
     simp [certPt, planarProj_apply, cross_apply, one_add_one_eq_two]
 
-/-- **The closed pentagon has independent joins** (`lem:pencil-chain-span-certificates`, at
+/-- **The closed pentagon has independent joins** (`lem:pencil-four-polygons`, at
 `n = 5`): the joins of the closed pentagon `Y₀ ⋯ Y₄Y₀` are independent over every field. -/
 theorem linearIndependent_pointJoin_certPentagon :
     LinearIndependent K (fun i : Fin 5 =>
@@ -1024,7 +1024,7 @@ theorem linearIndependent_pointJoin_certPentagon :
   fin_cases i <;> refine Prod.ext ?_ ?_ <;> funext j <;> fin_cases j <;>
     simp [certPt, planarProj_apply, cross_apply]
 
-/-- **The closed hexagon has independent joins** (`lem:pencil-chain-span-certificates`, at `n = 6`):
+/-- **The closed hexagon has independent joins** (`lem:pencil-four-polygons`, at `n = 6`):
 the joins of the closed hexagon `Y₀ ⋯ Y₅Y₀` are independent over every field. Longer cycles, and an
 open ear with `k ≥ 5`, reach it by collapsing several bodies onto one point; an open ear with two
 interior bodies uses three of its joins. -/
@@ -1040,7 +1040,7 @@ theorem linearIndependent_pointJoin_certHexagon :
 /-! ## Independent joins span the hinges
 
 The polarity (`lem:polarity-join`) moves a span of hinges to a span of joins, for the proofs of
-`thm:pencil-lifted-open-ear-one` and `thm:pencil-lifted-open-ear-two-orbit`. The blueprint does this
+`thm:pencil-chain-one` and `thm:pencil-chain-two`. The blueprint does this
 once, in the subsection "Chains" of `blueprint/src/chapter/pencil-induction.tex`. -/
 
 /-- **The meet at a link lies on the `ofNormals` hinge there**, in either orientation (a step of
@@ -1064,7 +1064,7 @@ theorem screwComplementIso_pointJoin (p p' : Fin 4 → K) :
   rfl
 
 /-- **The hinges of `ofNormals` along a family of links are the polar images of the joins** (a step
-of `thm:pencil-lifted-open-ear-two-orbit`, which moves
+of `thm:pencil-chain-two`, which moves
 `ρ + Λ` from hinges to joins): the span of the hinges at the labels `g i`, linking `u i` to `w i`,
 is the image under the polarity of the span of the
 joins `c (u i, ·) ∧ c (w i, ·)`. Each hinge is the meet at its recorded ends, which is `±` the polar
@@ -1104,7 +1104,7 @@ theorem span_supportExtensor_comp_eq_map_pointJoin {H : Graph α β} {ends : β 
     exact Submodule.span_mono (by rintro _ rfl; exact ⟨i, rfl⟩) this
 
 /-- **`dim(ρ + ι Λ) = dim(ι⁻¹ ρ + Λ)`** for the polarity `ι = screwComplementIso` (a step of
-`thm:pencil-lifted-open-ear-two-orbit`): the companion of
+`thm:pencil-chain-two`): the companion of
 `span_supportExtensor_comp_eq_map_pointJoin`
 that moves a bound on `ρ + (the hinge span)` to one on a span of joins. -/
 theorem finrank_sup_map_screwComplementIso (ρ Λ : Submodule K (ScrewSpace K 2)) :
@@ -1117,7 +1117,7 @@ theorem finrank_sup_map_screwComplementIso (ρ Λ : Submodule K (ScrewSpace K 2)
   rw [← LinearEquiv.finrank_map_eq (screwComplementIso (K := K)).symm, Submodule.map_sup, hΛ]
 
 /-- **Independent joins bound a span of hinges from below** (a step of
-`thm:pencil-lifted-open-ear-one`): a submodule containing the hinges at `m` links with independent
+`thm:pencil-chain-one`): a submodule containing the hinges at `m` links with independent
 joins has dimension at least `m`. -/
 theorem card_le_finrank_of_linearIndependent_pointJoin {G : Graph α β} {ends : β → α × α}
     (hends : Graph.RecordsLinks G ends)

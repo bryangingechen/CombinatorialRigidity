@@ -12,7 +12,7 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # The step at three interior bodies of an open ear, in dimensions three to six
 
-The step `thm:pencil-d-open-ear-three` (`blueprint/src/chapter/pencil-induction.tex`), with `m`
+The step `thm:pencil-chain-three` (`blueprint/src/chapter/pencil-induction.tex`), with `m`
 heights, `1 ≤ m ≤ 4`, that is `3 ≤ d ≤ 6`: `Graph.HasLiftedRankGrade.of_openEar_three`.
 
 * `exists_mvPolynomial_earDataGrade_starsCond_three`: the third condition on the ear data, off a
@@ -20,9 +20,9 @@ heights, `1 ≤ m ≤ 4`, that is `3 ≤ d ≤ 6`: `Graph.HasLiftedRankGrade.of_
   `Grade/Stars.lean`) or `d + κ ≤ 6` (by stars-three).
 * `Graph.HasLiftedRankGrade.of_openEar_three`: the factoring through `G″` with the insertion
   hypothesis at the base data (`Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base`,
-  `lem:pencil-d-chain-suppressed`), the picture
+  `lem:pencil-chain-suppressed`), the picture
   off glued-ends' polynomial for `G[V₁]` and the heights off planes-meet's for `G″`.
-* `Graph.HasLiftedRank.of_openEar_three` (`thm:pencil-d-open-ear-three`): the open ear with
+* `Graph.HasLiftedRank.of_openEar_three` (`thm:pencil-chain-three`): the open ear with
   three interior bodies at `d = 3`, derived from the last at one height (the last section).
 -/
 
@@ -34,7 +34,7 @@ open scoped Graph Matrix
 
 variable {K : Type*} [Field K] {α β : Type*} {m : ℕ}
 
-/-- **The third condition at three interior bodies** (a step of `thm:pencil-d-open-ear-three`).
+/-- **The third condition at three interior bodies** (a step of `thm:pencil-chain-three`).
 Let the ear of `G″` be `a − x 0 − x 2 − b`, with base data `(q₁, z₁)` and planes `Π_a`, `Π_b` the
 images of `gradeSigma la`, `gradeSigma lb`, and let `pa ∈ Π_a`, `pb ∈ Π_b`. If `2 ≤ m` and
 `dim ρ ≤ 2` (the only use of `2 ≤ m`, for the dimension of the two stars), or `d + κ ≤ 6` with
@@ -114,7 +114,7 @@ theorem exists_mvPolynomial_earDataGrade_starsCond_three [Infinite K] {V₁ : Se
         ((x ∘ Fin.succAbove 1) i, j) := funext fun i => funext (hY i)
     exact hg s hs
 
-/-- `thm:pencil-d-open-ear-three`: let `G` satisfy the standing hypotheses, with an open ear
+/-- `thm:pencil-chain-three`: let `G` satisfy the standing hypotheses, with an open ear
 `a − x 0 − x 1 − x 2 − b` on `V₁` of three interior bodies, its ends possibly adjacent, and let
 `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed. If the general
 configurations of `G[V₁]` and `G″` attain with `m` heights, `1 ≤ m ≤ 4` (dimension `d = m + 2`
@@ -241,7 +241,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_three [Infinite K] [Finite α
 
 /-! ## The case `d = 3`: the open ear with three interior bodies at one height -/
 
-/-- **An open ear with three interior bodies** (`thm:pencil-d-open-ear-three`, at `d = 3`). Let `G`
+/-- **An open ear with three interior bodies** (`thm:pencil-chain-three`, at `d = 3`). Let `G`
 satisfy the standing hypotheses, with an open ear `a − x 0 − x 1 − x 2 − b` on `V₁` whose ends may
 be adjacent, and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed, the
 freed label `e 1` relinked to `x 0 − x 2`. If the general configurations of `G[V₁]` and of `G″`

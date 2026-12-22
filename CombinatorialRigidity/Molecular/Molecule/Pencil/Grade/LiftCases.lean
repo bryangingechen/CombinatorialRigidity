@@ -12,20 +12,21 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Gene
 /-!
 # The pendant, the ear and the pendant triangle
 
-The nodes `lem:pencil-d-lift-pendant`, `lem:pencil-d-lift-ear` and
-`lem:pencil-d-lift-pendant-triangle` of `blueprint/src/chapter/pencil-nondegenerate.tex`
-(`sec:pencil-d-smaller-graphs`, `sec:pencil-d-ear`): three cases of the induction on the bodies.
-Each is the lift step across a deleted body or two, with (T1) and (T2) the hypotheses (a) and (b) of
-`lem:pencil-d-lift-transfer`: (T1) a nondegenerate realization of `H` extends (the steer lemma gives
-a realization of `G` restricting to one of `H`; the polynomial `E` is a product of minors of the
-closed hub-neighbourhoods in `G`, and at the ear one of `b_a · n_b`, `b_b · n_a`), (T2) the lift
-maps extend (`lift_transfer`), and the rank is the transferred one plus the deleted bodies'.
+The nodes `lem:pencil-lift-degree-one`, `lem:pencil-lift-degree-two` and
+`lem:pencil-lift-pendant-triangle` of `blueprint/src/chapter/pencil-nondegenerate.tex`
+(`sec:pencil-smaller-graphs`, `sec:pencil-degree-two-body`): three cases of the induction on the
+bodies. Each is the lift step across a deleted body or two, with (T1) and (T2) the hypotheses (a)
+and (b) of `lem:pencil-lift-smaller-graph`: (T1) a nondegenerate realization of `H` extends (the
+steer lemma gives a realization of `G` restricting to one of `H`; the polynomial `E` is a product of
+minors of the closed hub-neighbourhoods in `G`, and at the ear one of `b_a · n_b`, `b_b · n_a`),
+(T2) the lift maps extend (`lift_transfer`), and the rank is the transferred one plus the deleted
+bodies'.
 
 * `hasNondegLiftRank_of_pendant`: a body of degree one; the cut is its edge, the rank adds `D - 1`
   (`pendant_rank`).
 * `hasNondegLiftRank_of_ear`: a body `x` of degree two with hub neighbours `a ≠ b`, under the new
   predicate `EarLiftCondition` (the lifts of `G - x` agree at `x`: `ζ_x = φ_a(b⁰_x) = φ_b(b⁰_x)`);
-  the rank by `lem:block-rank-ear`.
+  the rank by `lem:block-rank-chain`.
 * `hasNondegLiftRank_of_pendantTriangle`: adjacent bodies of degree two joined to a body of degree
   at least four; their lifts are read off that of `c`, and the triangle is rigid of rank `2D`.
 -/
@@ -166,7 +167,7 @@ omit [Field K] in
 theorem bnPoint_one (b n : α → Fin 4 → K) : (fun w i => bnPoint b n (w, 1, i)) = n := rfl
 
 
-/-! ## `lem:pencil-d-lift-pendant` -/
+/-! ## `lem:pencil-lift-degree-one` -/
 
 section Pendant
 
@@ -595,7 +596,7 @@ theorem closedHubNbhd_eq_empty_of_notMem {y : α} (hy : y ∉ V(G)) : G.closedHu
   · exact hy hw.1
   · exact hy he.left_mem
 
-/-- **`lem:pencil-d-lift-pendant`.** -/
+/-- **`lem:pencil-lift-degree-one`.** -/
 theorem hasNondegLiftRank_of_pendant [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : Graph α β}
     (hS : G.Simple) (hfeas : PencilNondegFeasible K G) {v u : α} (hv : G.degree v = 1)
     (hvu : G.Adj v u) :
@@ -665,10 +666,10 @@ theorem hasNondegLiftRank_of_pendant [Infinite K] [Finite α] [Finite β] (r : �
 
 end Pendant
 
-/-! ## `lem:pencil-d-lift-ear` -/
+/-! ## `lem:pencil-lift-degree-two` -/
 
-/-- **The ear's condition** (`lem:pencil-d-lift-ear`'s hypothesis, `lem:pencil-d-ear-free`'s
-consequence). -/
+/-- **The ear's condition** (`lem:pencil-lift-degree-two`'s hypothesis,
+`lem:pencil-rest-lifts-trivial`'s consequence). -/
 def EarLiftCondition (G : Graph α β) (hubSel nbrSel : α → Fin 3 → Option α) (x a b : α) : Prop :=
   HoldsGenerally (K := K) G hubSel nbrSel fun b0 P0 =>
     ∀ lam ∈ baseLiftSpace (G.induce (V(G) \ {x})) b0 P0, ∀ (ha : b0 x ∈ P0 a) (hb : b0 x ∈ P0 b),
@@ -785,8 +786,8 @@ theorem ear_hinges_linearIndependent {k : ℕ} {ends : β → α × α}
     panelSupportExtensor_swap (nv x) (nv b), LinearIndependent.pair_neg_left_iff,
     LinearIndependent.pair_neg_right_iff] <;> exact h0
 
-/-- **The rank at the ear** (of `hasNondegLiftRank_of_ear`): `lem:block-rank-ear` with one interior
-body adds at least `2(D - 1) + 2 - D = D`, and `def_d(H) ≤ def_d(G)`. -/
+/-- **The rank at the ear** (of `hasNondegLiftRank_of_ear`): `lem:block-rank-chain` with one
+interior body adds at least `2(D - 1) + 2 - D = D`, and `def_d(H) ≤ def_d(G)`. -/
 theorem ear_rank [Finite α] [Finite β] (hS : G.Simple) (hNx : ∀ y, G.Adj x y → y = a ∨ y = b)
     (hxa : G.Adj x a) (hxb : G.Adj x b) (hab : a ≠ b) {r : ℕ} {ends : β → α × α}
     (hends : Graph.RecordsLinks G ends) {b0 : α → Fin 4 → K}
@@ -1049,7 +1050,7 @@ theorem not_three_le_of_orth {p q w m l : Fin 4 → K} (hli : LinearIndependent 
   rw [finrank_span_eq_card hli, finrank_dotPerp, finrank_span_eq_card hml] at h1
   simp at h1
 
-/-- **`lem:pencil-d-lift-ear`.** -/
+/-- **`lem:pencil-lift-degree-two`.** -/
 theorem hasNondegLiftRank_of_ear [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : Graph α β}
     (hS : G.Simple) (hfeas : PencilNondegFeasible K G) {x a b : α} (hx : G.degree x = 2)
     (hxa : G.Adj x a) (hxb : G.Adj x b) (hab : a ≠ b) (ha : G.PencilHub a) (hb : G.PencilHub b)
@@ -1180,7 +1181,7 @@ theorem hasNondegLiftRank_of_ear [Infinite K] [Finite α] [Finite β] (r : ℕ) 
 
 end Ear
 
-/-! ## `lem:pencil-d-lift-pendant-triangle` -/
+/-! ## `lem:pencil-lift-pendant-triangle` -/
 
 section PendantTriangle
 
@@ -1645,7 +1646,7 @@ theorem pendantTri_rank [Finite α] [Finite β] (hS : G.Simple)
   rw [Graph.vertexSet_induce] at hH
   linarith
 
-/-- **`lem:pencil-d-lift-pendant-triangle`.** The pin takes (T1), (T2) and the rank of the
+/-- **`lem:pencil-lift-pendant-triangle`.** The pin takes (T1), (T2) and the rank of the
 chapter's proof in the template of `hasNondegLiftRank_of_pendant`: (T1) the steer lemma and the
 minors of the closed hub-neighbourhoods (`pendantTri_T1`), (T2) the maps of `c` read off at the two
 bodies (`pendantTri_T2`), the rank by the cut vertex `c` (`pendantTri_rank`). -/

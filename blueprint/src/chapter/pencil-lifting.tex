@@ -9,7 +9,7 @@ body a vector of $K^{d+1}$, its lifted point. Over an admissible
 picture, and with heights in a linear space $L(q)$, the lifting space,
 the lifted points are the normals of a pencil realization of $G$ in
 dimension $d$ in which adjacent bodies have distinct panels
-(\cref{lem:pencil-d-config-realization}). In
+(\cref{lem:pencil-lifted-picture-realization}). In
 \cref{sec:pencil-theorem-lifting}, at $d = 3$, they are the points of
 the bodies instead, and the subsection on dimension three compares the
 two.
@@ -20,7 +20,7 @@ their rank that the induction on lifted pictures uses
 (\cref{sec:pencil-induction}, \cref{sec:pencil-cases}) shows that over
 an infinite field the general lifted picture of a simple connected graph
 whose bodies all have degree at least two has the deficiency rank
-(\cref{thm:pencil-d-coverage}). This gives base case~(2) of
+(\cref{thm:pencil-lifted-rank}). This gives base case~(2) of
 \cref{thm:pencil-reduction}, a simple two-edge-connected graph. The
 induction for claim (c) uses the lifting space as well.
 
@@ -49,7 +49,7 @@ $\operatorname{def}_2(G)$ and a general point of $K^N$ are those of
 \cref{sec:pencil-theorem-prelim}.
 
 \subsection{Lifted pictures}
-\label{sec:pencil-d-carrier}
+\label{sec:pencil-lifted-pictures}
 
 This subsection defines admissible pictures, heights and the lifting
 space $L(q)$, which are the same in every dimension, and then the
@@ -58,7 +58,7 @@ picture the lifted points of each closed neighbourhood span a
 three-dimensional subspace exactly when the heights lie in $L(q)$, and
 that the lifted picture is then a pencil realization with linearly
 independent normals at adjacent bodies
-(\cref{lem:pencil-d-config-realization}). The later subsections are
+(\cref{lem:pencil-lifted-picture-realization}). The later subsections are
 about the rank of this realization.
 
 For vectors $x, y \in K^{d+1}$, the panel-support extensor $C(x, y)$ is
@@ -132,7 +132,7 @@ of $G$ and whose faces are the closed neighbourhoods
 picture in Whiteley's survey~\cite[\S 8.3]{whiteley1996}.
 
 Adding a globally affine height does not change the rank of a lifted
-picture (\cref{lem:pencil-d-rank-scale-shift}). The next lemma gives the
+picture (\cref{lem:pencil-rank-scale-shift}). The next lemma gives the
 dimension of the space of these heights. The induction uses it where it
 contracts a subgraph.
 
@@ -169,7 +169,7 @@ A lifted picture in dimension $d$ has $d - 2$ heights. We define it from
 $d = 2$ on, where it has none.
 
 \begin{definition}[Lifted picture]
-  \label{def:pencil-d-configuration}
+  \label{def:pencil-lifted-picture}
   % Pins, in order: the lifted point, for d - 2 heights; the lifted point at d = 3, for one
   % height (the formalization note below); that with no height the lifted point is (q_v, 1);
   % that with one height the frameworks of the two lifted points have one rank. Four pins: the
@@ -208,7 +208,7 @@ height, and $b_v = (x_v, y_v, z_v, 1)$ is the lifted point of
 \begin{fmlnote}
   In the text the lifted point has one definition, for every number of
   heights, and so has the property that the general lifted picture has
-  the deficiency rank (\cref{def:pencil-d-lifted-rank}, in the next
+  the deficiency rank (\cref{def:pencil-lifted-rank}, in the next
   subsection). The formalization has two definitions of each. The first
   is for every number of heights, which are one map on the pairs of a
   body and an index. The second is at $d = 3$, for one height, a map on
@@ -217,9 +217,9 @@ height, and $b_v = (x_v, y_v, z_v, 1)$ is the lifted point of
 
   The formalization has the second because of the results that are
   proved at $d = 3$ only, among them the induction in dimension three
-  (\cref{thm:pencil-lifted-coverage}). Some of them compute with the
+  (\cref{thm:pencil-lifted-rank-three}). Some of them compute with the
   determinant of four lifted points in coordinates, as for the vector
-  $n_v$ of \cref{lem:pencil-config-distinct-realization}. And the height
+  $n_v$ of \cref{lem:pencil-lifted-points-realization}. And the height
   is then itself an element of $L(q)$, a map on the bodies.
 \end{fmlnote}
 
@@ -238,7 +238,7 @@ for the projection of $K^{d+1}$ to the first, the second and the last
 coordinate, so that $\phi(b_w) = (q_w, 1)$ at every body $w$.
 
 \begin{lemma}[The lifted points of a closed neighbourhood]
-  \label{lem:pencil-d-condition-linear}
+  \label{lem:pencil-lifted-closed-nbhd}
   % Pins, in order: the last sentence, for heights that are zero outside V(G)
   % (fmlnote:pencil-lifting-space); at d = 3, that a nonzero vector orthogonal to the lifted
   % points of N[v] is a multiple of n^1; the map sigma_v.
@@ -250,11 +250,11 @@ coordinate, so that $\phi(b_w) = (q_w, 1)$ at every body $w$.
         Graph.IsAdmissiblePicture.exists_smul_eq_interpolant,
         CombinatorialRigidity.Molecular.gradeSigma}
   \leanok
-  \uses{def:pencil-d-configuration, def:pencil-lifting-space,
+  \uses{def:pencil-lifted-picture, def:pencil-lifting-space,
         def:pencil-admissible-picture}
   Let $d \ge 3$, let $q$ be an admissible picture of a multigraph $G$,
   let $(q, z)$ be a lifted picture in dimension $d$
-  (\cref{def:pencil-d-configuration}), and let $v$ be a body of $G$.
+  (\cref{def:pencil-lifted-picture}), and let $v$ be a body of $G$.
   The lifted points $b_w$ with $w \in N[v]$ span a subspace of $K^{d+1}$
   of dimension at most three if and only if every height agrees on
   $N[v]$ with an affine function of the picture: there are
@@ -322,7 +322,7 @@ face~\cite[p.~271]{whiteley1984} and which here follows from
 admissibility.
 
 \begin{lemma}[A lifted picture is a pencil realization]
-  \label{lem:pencil-d-config-realization}
+  \label{lem:pencil-lifted-picture-realization}
   % Pins, in order: the realization, with independent normals at adjacent bodies; that G has
   % one at the deficiency rank when rank(q, z) is the deficiency rank; that the lifted points
   % of two bodies at distinct points of the picture are linearly independent.
@@ -330,12 +330,12 @@ admissibility.
         Graph.IsAdmissiblePicture.hasGradedDistinctPencilRealization,
         CombinatorialRigidity.Molecular.linearIndependent_pencilConfigPointGrade_pair}
   \leanok
-  \uses{def:pencil-d-configuration, def:pencil-admissible-picture,
-        def:pencil-d-distinct-realization, lem:pencil-d-point-configuration,
+  \uses{def:pencil-lifted-picture, def:pencil-admissible-picture,
+        def:pencil-d-distinct-realization, lem:pencil-independent-normals,
         def:pencil-lifting-space}
   Let $d \ge 3$, let $q$ be an admissible picture of a multigraph $G$,
   and let $(q, z)$ be a lifted picture in dimension $d$ with
-  $z \in L(q)^{d-2}$ (\cref{def:pencil-d-configuration}). Let $C$ be the
+  $z \in L(q)^{d-2}$ (\cref{def:pencil-lifted-picture}). Let $C$ be the
   panel-hinge framework on $G$ whose normals are the lifted points
   $b_v$, and let $\Pi_v$ be the span of the lifted points $b_w$ with
   $w \in N[v]$. Then $(C, b, \Pi)$ is a pencil realization of $G$ in
@@ -347,21 +347,21 @@ admissibility.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-condition-linear}
+  \uses{lem:pencil-lifted-closed-nbhd}
   Each $b_v$ is nonzero, as its last coordinate is $1$. Let $uv$ be an
   edge, so that $q_u \neq q_v$. A relation $\lambda b_u + \mu b_v = 0$
   has $\lambda + \mu = 0$ in the last coordinate and
   $\lambda (q_u - q_v) = 0$ in the first two, so $\lambda = \mu = 0$.
   Hence $b_u$ and $b_v$ are linearly independent. As $z \in L(q)^{d-2}$,
   each $\Pi_v$ has dimension three
-  (\cref{lem:pencil-d-condition-linear}), and it contains $b_w$ for
+  (\cref{lem:pencil-lifted-closed-nbhd}), and it contains $b_w$ for
   every $w \in N[v]$, among them $b_v$. So $(C, b, \Pi)$ is a pencil
-  realization (part~(1) of \cref{lem:pencil-d-point-configuration}).
+  realization (part~(1) of \cref{lem:pencil-independent-normals}).
   Its framework $C$ is the one whose rank is
   $\operatorname{rank}(q, z)$.
 \end{proof}
 
-In the polar form of this realization (\cref{sec:pencil-d-realization}),
+In the polar form of this realization (\cref{sec:pencil-realization-definition}),
 the polar of the hinge of an edge $uv$ is the line through the points
 $b_u$ and $b_v$, and the lines at a body $v$ lie in the plane $\Pi_v$
 through the lifted points of $N[v]$. So $\Pi_v$ is not the panel of $v$,
@@ -375,8 +375,8 @@ is at most the deficiency rank (\cref{sec:pencil-nondegenerate}).
   linearly independent normals at adjacent bodies. Its normals
   determine its hinges, and the normals of each closed neighbourhood
   $N[v]$ lie in the three-dimensional subspace $\Pi_v$
-  (\cref{lem:pencil-d-mutual-incidence},
-  \cref{lem:pencil-d-point-configuration}). So such a realization is
+  (\cref{lem:pencil-adjacent-incidence},
+  \cref{lem:pencil-independent-normals}). So such a realization is
   given by a family of points $b_v$ of projective $d$-space, with a
   plane $\Pi_v$ through the points of each closed neighbourhood. Over
   an admissible picture $q$, the lifted points of a lifted picture
@@ -387,18 +387,18 @@ is at most the deficiency rank (\cref{sec:pencil-nondegenerate}).
   That the normals of $N[v]$ lie in a three-dimensional subspace is a
   condition on the rank of these vectors, which is not linear in them.
   Over a fixed admissible picture $q$ it is linear in the heights
-  (\cref{lem:pencil-d-condition-linear}): the lifted pictures over $q$
+  (\cref{lem:pencil-lifted-closed-nbhd}): the lifted pictures over $q$
   that satisfy it are those with heights in the linear space
   $L(q)^{d-2}$. So the induction can be about a general picture with
-  general heights in $L(q)$ (\cref{def:pencil-d-lifted-rank}). At zero
+  general heights in $L(q)$ (\cref{def:pencil-lifted-rank}). At zero
   heights the rank is known from the plane. Let $K$ be infinite, and
   let $G$ be a simple connected graph whose bodies all have degree at
   least two. At a general picture $q$, the lifted picture $(q, 0)$ is
   short of the deficiency rank by
   $\operatorname{def}_2(G) - \operatorname{def}_d(G)$
-  (\cref{thm:pencil-d-flat-rank}, \cref{thm:pencil-jj-equality}), and
+  (\cref{thm:pencil-flat-rank}, \cref{thm:pencil-lifting-space-dim}), and
   the induction shows that general heights in $L(q)$ make up the
-  difference (\cref{thm:pencil-d-coverage}).
+  difference (\cref{thm:pencil-lifted-rank}).
 
   \Cref{sec:pencil-theorem-lifting} says this in dimension three, where
   the lifted points are the points of the bodies. There a projective
@@ -411,19 +411,20 @@ is at most the deficiency rank (\cref{sec:pencil-nondegenerate}).
 \end{remark}
 
 \subsection{The general lifted picture}
+\label{sec:pencil-general-lifted-picture}
 
 The induction on lifted pictures proves one property of each graph $G$
 that it treats: at a general picture $q$ and at general heights in
 $L(q)$, the lifted picture has the deficiency rank
-(\cref{def:pencil-d-lifted-rank}). This subsection defines the property,
+(\cref{def:pencil-lifted-rank}). This subsection defines the property,
 and shows that $G$ has it once a single lifted picture with heights in
 $L(q)$ has that rank, over a regular picture, that is, an admissible
 picture at which $\dim L(q)$ is least
-(\cref{lem:pencil-d-lifted-one-witness}). Over an infinite field the
+(\cref{lem:pencil-one-lifted-picture}). Over an infinite field the
 property gives $G$ a pencil realization at the deficiency rank with
 linearly independent normals at adjacent bodies
-(\cref{lem:pencil-d-lifted-rank-distinct}), and the reduction uses it in
-this form only (\cref{lem:pencil-d-distinct-statement}).
+(\cref{lem:pencil-lifted-rank-distinct}), and the reduction uses it in
+this form only (\cref{lem:pencil-reduction-simple}).
 
 A property of the points of $K^N$ holds at a \emph{general} point if it
 holds off the zero set of a nonzero polynomial on $K^N$
@@ -436,13 +437,13 @@ this space off the zero set of a polynomial that is nonzero at some
 point of it.
 
 \begin{definition}[The general lifted picture has the deficiency rank]
-  \label{def:pencil-d-lifted-rank}
+  \label{def:pencil-lifted-rank}
   % Pins, in order: the property, for d - 2 heights; the property at d = 3, for one height and
   % for the lifted point at d = 3; that the two are equivalent at one height (the formalization
-  % note after def:pencil-d-configuration).
+  % note after def:pencil-lifted-picture).
   \lean{Graph.HasLiftedRankGrade, Graph.HasLiftedRank, Graph.hasLiftedRankGrade_one_iff}
   \leanok
-  \uses{def:pencil-d-configuration, def:pencil-admissible-picture,
+  \uses{def:pencil-lifted-picture, def:pencil-admissible-picture,
         def:pencil-lifting-space, def:D-deficiency}
   Let $d \ge 2$ and $D = \binom{d+1}{2}$, and let $G$ be a multigraph.
   \begin{enumerate}
@@ -456,7 +457,7 @@ point of it.
         D(|V(G)| - 1) - \operatorname{def}_d(G)
       \]
       for every $z \in L(q)^{d-2}$ with $r(z) \neq 0$
-      (\cref{def:pencil-d-configuration}, \cref{def:D-deficiency}).
+      (\cref{def:pencil-lifted-picture}, \cref{def:D-deficiency}).
     \item The \emph{general lifted picture of $G$ has the deficiency rank
       in dimension $d$} if there is a nonzero polynomial $f$ in the
       coordinates of a picture such that $G$ lifts to full rank over every
@@ -482,46 +483,46 @@ lemmas that give a realization from this property.
 The induction on lifted pictures proves the property in every dimension
 $d \ge 3$, over an infinite field, for every simple connected graph
 whose bodies all have degree at least two
-(\cref{thm:pencil-d-coverage}). This chapter proves the property in two cases, with $K$
+(\cref{thm:pencil-lifted-rank}). This chapter proves the property in two cases, with $K$
 infinite and $G$ connected. The first is that
 $\dim L(q) \le 3 + \operatorname{def}_d(G)$ at some admissible picture
 $q$. Then the lifted picture $(q, 0)$, at zero heights, has the
-deficiency rank (\cref{cor:pencil-d-flat-lifted-rank}). The second is
+deficiency rank (\cref{cor:pencil-flat-lifted-rank}). The second is
 that $G$ is simple, all its bodies have degree at least two, and
 $\operatorname{def}_2(G) = \operatorname{def}_d(G)$
-(\cref{cor:pencil-d-jj-flat}). The property also passes from a dimension
+(\cref{cor:pencil-equal-deficiencies}). The property also passes from a dimension
 $d'$ to $d$ if $2 \le d' \le d$ and
 $\operatorname{def}_{d'}(G) = \operatorname{def}_d(G)$
-(\cref{lem:pencil-d-lifted-rank-of-le}).
+(\cref{lem:pencil-lifted-rank-of-le}).
 
 \begin{lemma}[A pencil realization from the general lifted picture]
-  \label{lem:pencil-d-lifted-rank-distinct}
+  \label{lem:pencil-lifted-rank-distinct}
   \lean{Graph.HasLiftedRankGrade.hasGradedDistinctPencilRealization}
   \leanok
-  \uses{def:pencil-d-lifted-rank, def:pencil-d-distinct-realization}
+  \uses{def:pencil-lifted-rank, def:pencil-d-distinct-realization}
   Let $K$ be infinite and $d \ge 3$, and let $G$ be a multigraph. If
   the general lifted picture of $G$ has the deficiency rank in
-  dimension $d$ (\cref{def:pencil-d-lifted-rank}), then $G$ has a pencil
+  dimension $d$ (\cref{def:pencil-lifted-rank}), then $G$ has a pencil
   realization at the deficiency rank in dimension $d$ with linearly
   independent normals at adjacent bodies
   (\cref{def:pencil-d-distinct-realization}).
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-config-realization}
-  Let $f$ be the polynomial of \cref{def:pencil-d-lifted-rank}. As $K$
+  \uses{lem:pencil-lifted-picture-realization}
+  Let $f$ be the polynomial of \cref{def:pencil-lifted-rank}. As $K$
   is infinite and $f$ is nonzero, some picture $q$ has $f(q) \neq 0$.
   It is admissible, and for its polynomial $r$ some
   $z \in L(q)^{d-2}$ has $r(z) \neq 0$. Then
   $\operatorname{rank}(q, z)$ is the deficiency rank, and the lifted
   picture $(q, z)$ is a pencil realization of $G$ at the deficiency
   rank with linearly independent normals at adjacent bodies
-  (\cref{lem:pencil-d-config-realization}).
+  (\cref{lem:pencil-lifted-picture-realization}).
 \end{proof}
 
 In each step of the induction we construct one lifted picture of $G$ at
 the deficiency rank. The rest of the subsection shows that one suffices
-(\cref{lem:pencil-d-lifted-one-witness}). If one lifted picture over an
+(\cref{lem:pencil-one-lifted-picture}). If one lifted picture over an
 admissible picture has rank at least $N$, then so has every lifted
 picture at which a certain polynomial in the picture and the heights is
 nonzero (\cref{lem:rank-polynomial-of-le-finrank}). So it remains to
@@ -624,7 +625,7 @@ $\dim L(q)$, so the inequality holds at every admissible picture $q$
 when $\dim L(q_0)$ is least.
 
 \begin{definition}[Regular picture]
-  \label{def:pencil-min-lifting-picture}
+  \label{def:pencil-regular-picture}
   \lean{Graph.IsMinLiftingPicture}
   \leanok
   \uses{def:pencil-lifting-space, def:pencil-admissible-picture}
@@ -649,15 +650,15 @@ of the bodies and the closed neighbourhoods: the least dimension of the
 space of scenes over a picture, less three.
 
 \begin{lemma}[A general picture is regular]
-  \label{lem:pencil-lifted-main-picture-open}
+  \label{lem:pencil-general-picture-regular}
   % Pins, in order: that G has a regular picture; the first statement; that a general picture
   % is regular.
   \lean{Graph.exists_isMinLiftingPicture, Graph.IsMinLiftingPicture.exists_mvPolynomial,
         Graph.exists_mvPolynomial_isMinLiftingPicture}
   \leanok
-  \uses{def:pencil-min-lifting-picture}
+  \uses{def:pencil-regular-picture}
   Let $q_0$ be a regular picture of a multigraph $G$
-  (\cref{def:pencil-min-lifting-picture}). Then a general picture of $G$
+  (\cref{def:pencil-regular-picture}). Then a general picture of $G$
   is regular, and the polynomial of this property can be chosen to be
   nonzero at $q_0$. If $K$ is infinite and $G$ is loopless, with
   $|N[v]| \ge 3$ at every body $v$, then $G$ has a regular picture, and
@@ -698,27 +699,27 @@ space of scenes over a picture, less three.
 \end{proof}
 
 \begin{lemma}[One lifted picture suffices]
-  \label{lem:pencil-d-lifted-one-witness}
+  \label{lem:pencil-one-lifted-picture}
   % Pins, in order: the lemma; the lemma at d = 3, for one height and for the lifted point at
-  % d = 3 (the formalization note after def:pencil-d-configuration).
+  % d = 3 (the formalization note after def:pencil-lifted-picture).
   \lean{Graph.hasLiftedRankGrade_of_exists, Graph.hasLiftedRank_of_exists}
   \leanok
-  \uses{def:pencil-min-lifting-picture, def:pencil-d-lifted-rank}
+  \uses{def:pencil-regular-picture, def:pencil-lifted-rank}
   Let $d \ge 2$ and $D = \binom{d+1}{2}$, and let $G$ be a multigraph
   with at least one body. Let $q_0$ be a regular picture of $G$
-  (\cref{def:pencil-min-lifting-picture}), and let
+  (\cref{def:pencil-regular-picture}), and let
   $z_0 \in L(q_0)^{d-2}$ be heights with
   \[
     \operatorname{rank}(q_0, z_0) \;\ge\;
     D(|V(G)| - 1) - \operatorname{def}_d(G).
   \]
   Then the general lifted picture of $G$ has the deficiency rank in
-  dimension $d$ (\cref{def:pencil-d-lifted-rank}).
+  dimension $d$ (\cref{def:pencil-lifted-rank}).
 \end{lemma}
 \begin{proof}
   \leanok
   \uses{def:pencil-lifting-system, lem:pencil-polynomial-section,
-        lem:pencil-d-config-realization, def:panel-support-extensor,
+        lem:pencil-lifted-picture-realization, def:panel-support-extensor,
         lem:rank-polynomial-of-le-finrank,
         lem:relative-deficiency-rank-bound}
   \emph{The rank.} Let $(q, z)$ be a lifted picture of $G$ over an
@@ -744,7 +745,7 @@ space of scenes over a picture, less three.
   rank whenever $q$ is admissible and $s(q, z) \neq 0$.
 
   \emph{Heights at a general picture.} Let $f_0$ be the polynomial of
-  the proof of \cref{lem:pencil-lifted-main-picture-open} for $q_0$: it
+  the proof of \cref{lem:pencil-general-picture-regular} for $q_0$: it
   has $f_0(q_0) \neq 0$, and every picture $q$ with $f_0(q) \neq 0$ is
   admissible. For $i = 1, \dots, d - 2$ the height $z_0^i$ lies in
   $L(q_0)$, so it is the height of a solution $x_0^i$ of the lifting
@@ -778,26 +779,26 @@ space of scenes over a picture, less three.
   coordinates of the heights. Then $r(\hat z(q)) \neq 0$, and
   $\operatorname{rank}(q, z)$ is the deficiency rank at every $z$ with
   $r(z) \neq 0$. So $f$ and $r$ are as
-  \cref{def:pencil-d-lifted-rank} requires.
+  \cref{def:pencil-lifted-rank} requires.
 \end{proof}
 
 \subsection{Linear maps of the lifted points}
-\label{sec:pencil-d-stable}
+\label{sec:pencil-lifted-linear-maps}
 
 This subsection compares the rank of a lifted picture with the ranks at
 other heights and in other dimensions, by linear maps of the lifted
 points. An invertible linear change of the heights does not change the
 rank, nor does the addition of globally affine heights
-(\cref{lem:pencil-d-rank-scale-shift}). The embedding of a lower
+(\cref{lem:pencil-rank-scale-shift}). The embedding of a lower
 dimension $d' \ge 2$, which appends $d - d'$ zero heights, adds
 $(D - D')(|V(G)| - 1)$ to the rank on a connected multigraph, where
-$D' = \binom{d'+1}{2}$ (\cref{lem:pencil-d-embed-config-rank}). So the
+$D' = \binom{d'+1}{2}$ (\cref{lem:pencil-zero-heights-rank}). So the
 property that the general lifted picture has the deficiency rank passes
 from $d'$ to $d$ if the two deficiencies of $G$ are equal
-(\cref{lem:pencil-d-lifted-rank-of-le}), which the induction in
+(\cref{lem:pencil-lifted-rank-of-le}), which the induction in
 dimension $d \ge 4$ uses at $d' = 3$. The subsection ends with the same
 embedding for pencil realizations
-(\cref{lem:pencil-d-embed-realization}), which the proof of claim (c)
+(\cref{lem:pencil-embed-realization}), which the proof of claim (c)
 uses.
 
 In all of these the normals of a panel-hinge framework are mapped by one
@@ -821,7 +822,7 @@ the one map $\psi_g$ maps its extensors. It is invertible if $g$ is, and
 injective if $g$ is.
 
 \begin{lemma}[An invertible linear map of the normals]
-  \label{lem:pencil-d-rank-collineation}
+  \label{lem:pencil-rank-collineation}
   % Pins, in order: the lemma; the lemma at d = 3, which the proofs at d = 3 call.
   \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade,
         CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv}
@@ -836,7 +837,7 @@ injective if $g$ is.
 \begin{proof}
   \leanok
   \uses{def:panel-support-extensor, def:meet-complement-iso,
-        lem:pencil-d-embedding-join, lem:screw-map-rows}
+        lem:pencil-embedding-join, lem:screw-map-rows}
   At every edge $uv$ of $G$, the map $\psi_g$ takes the extensor
   $C(b_u, b_v)$ of the first framework to the extensor $C(b'_u, b'_v)$ of
   the second, by the formula for $\psi_g$ before the lemma. As $g$ is
@@ -856,19 +857,19 @@ every dimension (p.~75).
 A linear change of the heights of a lifted picture is a linear map of
 its lifted points, and so is the addition of globally affine heights.
 The contraction step of the induction uses the next lemma to subtract a
-constant height (\cref{thm:pencil-d-contract-additive}), and the last
-one for a homothety (\cref{lem:pencil-d-contract-magnified-rank}).
+constant height (\cref{thm:pencil-contract-additive}), and the last
+one for a homothety (\cref{lem:pencil-contract-magnified-rank}).
 
 \begin{lemma}[Changes of the heights that preserve the rank]
-  \label{lem:pencil-d-rank-scale-shift}
+  \label{lem:pencil-rank-scale-shift}
   % Pins, in order: the lemma; the lemma at d = 3, for one height and a nonzero scalar t, which
   % the proofs at d = 3 call.
   \lean{Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts,
         Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts}
   \leanok
-  \uses{def:pencil-d-configuration, def:pencil-lifting-space}
+  \uses{def:pencil-lifted-picture, def:pencil-lifting-space}
   Let $d \ge 2$, and let $(q, z)$ be a lifted picture of a multigraph
-  $G$ in dimension $d$ (\cref{def:pencil-d-configuration}). Let $T$ be
+  $G$ in dimension $d$ (\cref{def:pencil-lifted-picture}). Let $T$ be
   an invertible $(d-2) \times (d-2)$ matrix over $K$, and let
   $a = (a^1, \dots, a^{d-2})$ be globally affine heights,
   $a^i \in \mathrm{Aff}(q)$ (\cref{def:pencil-lifting-space}). Then
@@ -880,7 +881,7 @@ one for a homothety (\cref{lem:pencil-d-contract-magnified-rank}).
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-rank-collineation}
+  \uses{lem:pencil-rank-collineation}
   Let $a^i_w = \alpha^i x_w + \beta^i y_w + \gamma^i$ at every body
   $w$, and let $\alpha = (\alpha^1, \dots, \alpha^{d-2})$, with $\beta$
   and $\gamma$ likewise. Write a vector of $K^{d+1}$ as
@@ -897,7 +898,7 @@ one for a homothety (\cref{lem:pencil-d-contract-magnified-rank}).
   \omega)$. At every body $w$ the lifted point of $(q, z)$ is
   $(x_w, y_w, z_w, 1)$ with $z_w = (z^1_w, \dots, z^{d-2}_w)$, and $g$
   takes it to $(x_w, y_w, T z_w + a_w, 1)$, the lifted point of
-  $(q, Tz + a)$. So \cref{lem:pencil-d-rank-collineation} applies.
+  $(q, Tz + a)$. So \cref{lem:pencil-rank-collineation} applies.
 \end{proof}
 
 So the rank depends only on $q$ and on the span of the heights
@@ -911,7 +912,7 @@ $t > 0$~\cite[p.~85]{sugihara1984}.
 The second kind of linear map is the embedding of a lower dimension.
 
 \begin{definition}[Embedding a lower dimension]
-  \label{def:pencil-d-embedding}
+  \label{def:pencil-embedding}
   % Pins, in order: the embedding; the screw embedding; that the screw embedding is injective
   % (the paragraph after the definition).
   % Formalized and not pinned: that the embedding is injective
@@ -947,16 +948,16 @@ is $\psi_g$ for $g = \iota$, and the next lemma is the formula for
 $\psi_g$ at this map.
 
 \begin{lemma}[The screw embedding of the extensor of two normals]
-  \label{lem:pencil-d-embedding-join}
+  \label{lem:pencil-embedding-join}
   % Pins, in order: the second statement; the first.
   \lean{CombinatorialRigidity.Molecular.screwEmbed_panelSupportExtensor,
         CombinatorialRigidity.Molecular.exteriorPower_map_normalsJoin}
   \leanok
-  \uses{def:pencil-d-embedding, def:panel-support-extensor}
+  \uses{def:pencil-embedding, def:panel-support-extensor}
   Let $d', d \ge 1$, and let $g \colon K^{d'+1} \to K^{d+1}$ be a
   linear map. Then $(\bigwedge^2 g)(x \vee y) = gx \vee gy$ for all
   $x, y \in K^{d'+1}$. So for $2 \le d' \le d$ the screw embedding
-  $\psi$ of \cref{def:pencil-d-embedding} has
+  $\psi$ of \cref{def:pencil-embedding} has
   \[
     \psi\bigl(C(x, y)\bigr) \;=\; C(\iota x, \iota y)
     \qquad \text{for all } x, y \in K^{d'+1}
@@ -983,7 +984,7 @@ motion is again a map $S$ from the bodies to the screw space such that
 $S(u) - S(v)$ is a multiple of $C_e$ at every edge $e$ with ends $u$ and
 $v$, and $\operatorname{rank} R(G, C) = D'|V(G)| - \dim Z(G, C)$ in
 dimension $d'$, for the space $Z(G, C)$ of the motions
-(\cref{sec:pencil-d-realization}).
+(\cref{sec:pencil-realization-definition}).
 
 \begin{lemma}[An injective map of screw spaces adds to the rank]
   \label{lem:screw-embedding-rank}
@@ -1057,7 +1058,7 @@ For a lifted picture, the embedding of the lifted points appends zero
 heights.
 
 \begin{lemma}[Zero heights add to the rank]
-  \label{lem:pencil-d-embed-config-rank}
+  \label{lem:pencil-zero-heights-rank}
   % Pins, in order: the heights (z', 0); the rank; the last statement.
   % Formalized and not pinned: that the lifted point of (q, (z', 0)) is the image under the
   % embedding of that of (q, z')
@@ -1066,12 +1067,12 @@ heights.
         Graph.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_padHeights,
         Graph.padHeights_mem_liftingSpaceGrade}
   \leanok
-  \uses{def:pencil-d-configuration, def:pencil-d-embedding,
+  \uses{def:pencil-lifted-picture, def:pencil-embedding,
         def:pencil-lifting-space}
   Let $2 \le d' \le d$, with $D' = \binom{d'+1}{2}$ and
   $D = \binom{d+1}{2}$. Let $(q, z')$ be a lifted picture of a
   connected multigraph $G$ in dimension $d'$
-  (\cref{def:pencil-d-configuration}), with the heights
+  (\cref{def:pencil-lifted-picture}), with the heights
   $z' = (z^1, \dots, z^{d'-2})$, and let
   $(z', 0) = (z^1, \dots, z^{d'-2}, 0, \dots, 0)$ be the $d - 2$
   heights obtained from them by appending $d - d'$ zero heights. Then
@@ -1085,14 +1086,14 @@ heights.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-embedding-join, lem:screw-embedding-rank}
+  \uses{lem:pencil-embedding-join, lem:screw-embedding-rank}
   Let $b'_v$ be the lifted point of $(q, z')$ at a body $v$. The
   lifted point of $(q, (z', 0))$ at $v$ is $\iota(b'_v)$, as $\iota$
   inserts its zeros before the last coordinate
-  (\cref{def:pencil-d-embedding}). So at every edge $uv$ the extensor
+  (\cref{def:pencil-embedding}). So at every edge $uv$ the extensor
   of the framework of $(q, (z', 0))$ is
   $C(\iota b'_u, \iota b'_v) = \psi(C(b'_u, b'_v))$
-  (\cref{lem:pencil-d-embedding-join}). This framework is therefore
+  (\cref{lem:pencil-embedding-join}). This framework is therefore
   $\psi C'$, where $C'$ is the framework of $(q, z')$ and $\psi$ is the
   screw embedding, which is injective. Now
   \cref{lem:screw-embedding-rank} gives the rank. The zero height lies
@@ -1106,31 +1107,31 @@ $d \ge d'$ once $\operatorname{def}_2(G) + 3 \le \binom{d'+1}{2}$
 $\operatorname{def}_2(G) \le 3$.
 
 \begin{lemma}[The general lifted picture in a lower dimension]
-  \label{lem:pencil-d-lifted-rank-of-le}
+  \label{lem:pencil-lifted-rank-of-le}
   \lean{Graph.HasLiftedRankGrade.of_le}
   \leanok
-  \uses{def:pencil-d-lifted-rank, def:D-deficiency}
+  \uses{def:pencil-lifted-rank, def:D-deficiency}
   Let $K$ be infinite, let $G$ be a connected multigraph, and let
   $2 \le d' \le d$ with
   $\operatorname{def}_{d'}(G) = \operatorname{def}_d(G)$
   (\cref{def:D-deficiency}). If the general lifted picture of $G$ has
   the deficiency rank in dimension $d'$
-  (\cref{def:pencil-d-lifted-rank}), then it has the deficiency rank in
+  (\cref{def:pencil-lifted-rank}), then it has the deficiency rank in
   dimension $d$.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-embed-config-rank, lem:pencil-d-lifted-one-witness,
-        lem:pencil-lifted-main-picture-open}
+  \uses{lem:pencil-zero-heights-rank, lem:pencil-one-lifted-picture,
+        lem:pencil-general-picture-regular}
   Let $D' = \binom{d'+1}{2}$ and $D = \binom{d+1}{2}$, and let $f$ be
-  the polynomial of \cref{def:pencil-d-lifted-rank} in dimension $d'$.
+  the polynomial of \cref{def:pencil-lifted-rank} in dimension $d'$.
   As $K$ is infinite and $f$ is nonzero, some picture $q_1$ has
   $f(q_1) \neq 0$, and it is admissible. So $G$ is loopless, with
   $|N[v]| \ge 3$ at every body $v$ (the paragraph after
   \cref{def:pencil-admissible-picture}), and there is a nonzero
   polynomial $f'$ in the coordinates of a picture such that every
   picture $q$ with $f'(q) \neq 0$ is regular
-  (\cref{lem:pencil-lifted-main-picture-open}). As $K$ is infinite,
+  (\cref{lem:pencil-general-picture-regular}). As $K$ is infinite,
   some picture $q_0$ has $f(q_0)\, f'(q_0) \neq 0$. It is regular. For
   its polynomial $r$, some $z' \in L(q_0)^{d'-2}$ has $r(z') \neq 0$,
   so that
@@ -1143,15 +1144,15 @@ $\operatorname{def}_2(G) \le 3$.
          + (D - D')(|V(G)| - 1) \\
       &= D(|V(G)| - 1) - \operatorname{def}_d(G)
   \end{align*}
-  (\cref{lem:pencil-d-embed-config-rank}). A connected multigraph has
+  (\cref{lem:pencil-zero-heights-rank}). A connected multigraph has
   at least one body, so the general lifted picture of $G$ has the
   deficiency rank in dimension $d$
-  (\cref{lem:pencil-d-lifted-one-witness}).
+  (\cref{lem:pencil-one-lifted-picture}).
 \end{proof}
 
 The embedding also takes a pencil realization in dimension $d'$ to one
 in dimension $d$, which the proof of claim (c) uses at $d' = 3$
-(\cref{lem:pencil-d-nondegenerate-feasible}). We state this from
+(\cref{lem:pencil-nondegenerate-dimensions}). We state this from
 $d' = 2$ on.
 
 % Formalized and not pinned:
@@ -1174,10 +1175,10 @@ pin, and Jackson and Jord\'an call a body-and-pin framework
 line~\cite[p.~259]{jacksonJordan2008pin}. Over an admissible picture
 $q$, the planar framework of $q$ is such a realization, as the hinge
 of an edge is the point where the lines of its two ends meet
-(\cref{def:pencil-d-configuration}).
+(\cref{def:pencil-lifted-picture}).
 
 \begin{lemma}[A pencil realization from a lower dimension]
-  \label{lem:pencil-d-embed-realization}
+  \label{lem:pencil-embed-realization}
   % Pins, in order: the realization; the last statement, for a realization of rank
   % D'(|V(G)| - 1) - def_{d''}(G) with any d'' (the formalization note below); the same with
   % linearly independent normals at adjacent bodies.
@@ -1185,12 +1186,12 @@ of an edge is the point where the lines of its two ends meet
         CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_le,
         CombinatorialRigidity.Molecular.hasGradedDistinctPencilRealization_of_le}
   \leanok
-  \uses{def:pencil-d-embedding, def:pencil-d-realization,
-        def:pencil-d-rank-hypothesis, def:pencil-d-distinct-realization,
+  \uses{def:pencil-embedding, def:pencil-d-realization,
+        def:pencil-deficiency-rank, def:pencil-d-distinct-realization,
         def:D-deficiency}
   Let $2 \le d' \le d$, with $D' = \binom{d'+1}{2}$ and
   $D = \binom{d+1}{2}$, and let $\iota$ and $\psi$ be the embedding and
-  the screw embedding (\cref{def:pencil-d-embedding}). Let
+  the screw embedding (\cref{def:pencil-embedding}). Let
   $(C, b, \Pi)$ be a pencil realization of a multigraph $G$ in
   dimension $d'$ (\cref{def:pencil-d-realization}), with $\Pi_v = K^3$
   at $d' = 2$. Let $\psi C$ have the extensor $\psi(C_e)$ at each edge
@@ -1208,11 +1209,11 @@ of an edge is the point where the lines of its two ends meet
   $C$ has the deficiency rank
   $D'(|V(G)| - 1) - \operatorname{def}_{d'}(G)$ in dimension $d'$, then
   $\psi C$ has the deficiency rank in dimension $d$
-  (\cref{def:pencil-d-rank-hypothesis}, \cref{def:D-deficiency}).
+  (\cref{def:pencil-deficiency-rank}, \cref{def:D-deficiency}).
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:screw-embedding-rank, lem:pencil-d-embedding-join,
+  \uses{lem:screw-embedding-rank, lem:pencil-embedding-join,
         lem:panel-support-extensor-join, lem:meet-two-hyperplanes,
         lem:decomposable-extensor-span-unique}
   Let $e$ be an edge with ends $u$ and $v$. Its hinge $A_e$ is the
@@ -1224,7 +1225,7 @@ of an edge is the point where the lines of its two ends meet
   basis of $B$. Then $A_e = y_1^{\perp} \cap y_2^{\perp}$, so $C_e$ is
   a multiple of $C(y_1, y_2)$ (\cref{lem:meet-two-hyperplanes}), and a
   nonzero one, as $C_e \neq 0$. Hence $\psi(C_e)$ is the same multiple of
-  $C(\iota y_1, \iota y_2)$ (\cref{lem:pencil-d-embedding-join}). As
+  $C(\iota y_1, \iota y_2)$ (\cref{lem:pencil-embedding-join}). As
   $\iota$ is injective, $\iota y_1$ and $\iota y_2$ are linearly
   independent, and $C(\iota y_1, \iota y_2)$ is an extensor of the
   $(d-2)$-flat $(\iota B)^{\perp}$, the polar in $K^{d+1}$
@@ -1262,20 +1263,20 @@ of an edge is the point where the lines of its two ends meet
   no such hypothesis. It is stated once for the pencil realizations and
   once for those with linearly independent normals at adjacent bodies,
   as the two notions have separate definitions in the formalization
-  (\cref{def:pencil-d-rank-hypothesis},
+  (\cref{def:pencil-deficiency-rank},
   \cref{def:pencil-d-distinct-realization}).
 \end{fmlnote}
 
 \subsection{The flat lifted picture}
-\label{sec:pencil-d-flat}
+\label{sec:pencil-flat}
 
 Over an admissible picture $q$ of a connected multigraph $G$, the
 \emph{flat} lifted picture $(q, 0)$, whose heights are all zero, has
 rank $D(|V(G)| - 1) + 3 - \dim L(q)$, which is at most
 $D(|V(G)| - 1) - \operatorname{def}_2(G)$
-(\cref{thm:pencil-d-flat-rank}). So the general lifted picture of $G$
+(\cref{thm:pencil-flat-rank}). So the general lifted picture of $G$
 has the deficiency rank if $\dim L(q) \le 3 + \operatorname{def}_d(G)$
-at one admissible picture $q$ (\cref{cor:pencil-d-flat-lifted-rank}),
+at one admissible picture $q$ (\cref{cor:pencil-flat-lifted-rank}),
 which the next subsection shows for the graphs with
 $\operatorname{def}_2(G) = \operatorname{def}_d(G)$. The last lemma
 describes the motions of the flat lifted picture, and the induction uses
@@ -1309,7 +1310,7 @@ are the families of affine functions in the next definition.
 The name is from dimension three. Let $(q, z)$ be a lifted picture in
 dimension three over an admissible picture, with $z \in L(q)$. The plane
 $\Pi_v$ through the lifted points of $N[v]$ is the graph of the affine
-function of the height at $v$ (\cref{lem:pencil-d-condition-linear}). By
+function of the height at $v$ (\cref{lem:pencil-lifted-closed-nbhd}). By
 the proof of the next lemma these functions are a family of lifting
 planes. In the terms of scene analysis they are the planes of the faces
 of a scene over $q$ (\cref{sec:pencil-theorem-sources}).
@@ -1403,7 +1404,7 @@ polyhedra~\cite[p.~84]{sugihara1984}.
   (\cref{lem:pencil-lifting-planes-dim}). As the screw space has
   dimension three,
   $\operatorname{rank} R(G, C) = 3|V(G)| - \dim Z(G, C)
-  = 3|V(G)| - \dim L(q)$ (\cref{sec:pencil-d-realization}).
+  = 3|V(G)| - \dim L(q)$ (\cref{sec:pencil-realization-definition}).
 \end{proof}
 
 \begin{fmlnote}
@@ -1422,7 +1423,7 @@ plates and bars in the plane~\cite[Proposition~4.1]{whiteley1984}
 
 The next lemma bounds $\dim L(q)$ from below by the planar deficiency.
 At a general picture the bound is an equality
-(\cref{thm:pencil-jj-equality}).
+(\cref{thm:pencil-lifting-space-dim}).
 
 \begin{lemma}[A lower bound on the lifting space]
   \label{lem:pencil-lifting-space-deficiency}
@@ -1472,7 +1473,7 @@ At a general picture the bound is an equality
   the same count, on the motions that are constant on the parts of a
   partition. The formalization uses it here because other proofs use
   it too: it is the bound on the rank of a lifted picture in the proof
-  of \cref{lem:pencil-d-lifted-one-witness}.
+  of \cref{lem:pencil-one-lifted-picture}.
 \end{fmlnote}
 
 For a simple graph, the partition into singletons gives
@@ -1485,22 +1486,22 @@ deficiency~\cite[Lemma~4.1]{jacksonJordan2006pin}.
 The rank of the flat lifted picture is the \emph{flat rank}.
 
 \begin{theorem}[The flat rank]
-  \label{thm:pencil-d-flat-rank}
+  \label{thm:pencil-flat-rank}
   % Pins, in order: the rank; the rank at d = 3, for the lifted point at d = 3 (the formalization
-  % note after def:pencil-d-configuration); the bound.
+  % note after def:pencil-lifted-picture); the bound.
   % Formalized and not pinned: the bound and the case of equality at d = 3
   % (Graph.finrank_span_rigidityRows_ofNormals_flat_le, ..._flat_eq_iff). The case of equality is
-  % the third pin of cor:pencil-d-flat-lifted-rank, which is for the deficiency in every dimension.
+  % the third pin of cor:pencil-flat-lifted-rank, which is for the deficiency in every dimension.
   \lean{Graph.finrank_span_rigidityRows_ofNormals_flat_grade,
         Graph.finrank_span_rigidityRows_ofNormals_flat,
         Graph.finrank_span_rigidityRows_ofNormals_flat_le_grade}
   \leanok
-  \uses{def:pencil-d-configuration, def:pencil-lifting-space,
+  \uses{def:pencil-lifted-picture, def:pencil-lifting-space,
         def:D-deficiency}
   Let $d \ge 2$ and $D = \binom{d+1}{2}$, let $G$ be a connected
   multigraph, and let $q$ be an admissible picture of $G$. Then the
   flat lifted picture $(q, 0)$ in dimension $d$, whose $d - 2$ heights
-  are all zero (\cref{def:pencil-d-configuration}), has
+  are all zero (\cref{def:pencil-lifted-picture}), has
   \[
     \operatorname{rank}(q, 0) \;=\; D(|V(G)| - 1) + 3 - \dim L(q)
   \]
@@ -1512,14 +1513,14 @@ The rank of the flat lifted picture is the \emph{flat rank}.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-embed-config-rank, lem:pencil-lifting-planes-motions,
+  \uses{lem:pencil-zero-heights-rank, lem:pencil-lifting-planes-motions,
         lem:pencil-lifting-space-deficiency}
   The lifted picture of $q$ in dimension two has no height. Its
   framework is the planar framework of $q$, of rank
   $\operatorname{rank}(q) = 3|V(G)| - \dim L(q)$
   (\cref{lem:pencil-lifting-planes-motions}). The heights of $(q, 0)$
   are obtained from it by appending $d - 2$ zero heights. As $G$ is
-  connected, \cref{lem:pencil-d-embed-config-rank} with $d' = 2$ and
+  connected, \cref{lem:pencil-zero-heights-rank} with $d' = 2$ and
   $D' = 3$ gives
   \begin{align*}
     \operatorname{rank}(q, 0)
@@ -1534,12 +1535,12 @@ The rank of the flat lifted picture is the \emph{flat rank}.
 \end{proof}
 
 The next corollary says when the flat lifted picture can be the one
-lifted picture of \cref{lem:pencil-d-lifted-one-witness}.
+lifted picture of \cref{lem:pencil-one-lifted-picture}.
 
 \begin{corollary}[When the flat lifted picture has the deficiency rank]
-  \label{cor:pencil-d-flat-lifted-rank}
+  \label{cor:pencil-flat-lifted-rank}
   % Pins, in order: the last statement; the last statement at d = 3, for one height and the
-  % property at d = 3 (the formalization note after def:pencil-d-configuration), which the proof
+  % property at d = 3 (the formalization note after def:pencil-lifted-picture), which the proof
   % of the case of equal deficiencies at d = 3 calls; the first equivalence, for the deficiency
   % in every dimension.
   % Formalized and not pinned: the second equivalence
@@ -1548,12 +1549,12 @@ lifted picture of \cref{lem:pencil-d-lifted-one-witness}.
         Graph.hasLiftedRank_of_finrank_liftingSpace_le,
         Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff_grade}
   \leanok
-  \uses{def:pencil-d-configuration, def:pencil-d-lifted-rank,
+  \uses{def:pencil-lifted-picture, def:pencil-lifted-rank,
         def:D-deficiency}
   Let $d \ge 2$ and $D = \binom{d+1}{2}$, let $G$ be a connected
   multigraph, and let $q$ be an admissible picture of $G$. Then the
   flat lifted picture $(q, 0)$ in dimension $d$
-  (\cref{def:pencil-d-configuration}) has the deficiency rank
+  (\cref{def:pencil-lifted-picture}) has the deficiency rank
   $D(|V(G)| - 1) - \operatorname{def}_d(G)$ if and only if
   $\dim L(q) = 3 + \operatorname{def}_d(G)$, that is, if and only if
   $\dim L(q) = 3 + \operatorname{def}_2(G)$ and
@@ -1561,15 +1562,15 @@ lifted picture of \cref{lem:pencil-d-lifted-one-witness}.
   (\cref{def:D-deficiency}). If
   $\dim L(q) \le 3 + \operatorname{def}_d(G)$, then the general lifted
   picture of $G$ has the deficiency rank in dimension $d$
-  (\cref{def:pencil-d-lifted-rank}).
+  (\cref{def:pencil-lifted-rank}).
 \end{corollary}
 \begin{proof}
   \leanok
-  \uses{thm:pencil-d-flat-rank, lem:pencil-lifting-space-deficiency,
-        lem:deficiency-antitone, def:pencil-min-lifting-picture,
-        lem:pencil-d-lifted-one-witness}
+  \uses{thm:pencil-flat-rank, lem:pencil-lifting-space-deficiency,
+        lem:deficiency-antitone, def:pencil-regular-picture,
+        lem:pencil-one-lifted-picture}
   The first equivalence is the formula for the rank in
-  \cref{thm:pencil-d-flat-rank}. As $G$ is connected, it has a body,
+  \cref{thm:pencil-flat-rank}. As $G$ is connected, it has a body,
   and $\operatorname{def}_d(G) \le \operatorname{def}_2(G)$, as
   $d \ge 2$ (\cref{lem:deficiency-antitone}). So every admissible
   picture $q'$ of $G$ has
@@ -1583,19 +1584,19 @@ lifted picture of \cref{lem:pencil-d-lifted-one-witness}.
 
   Now let $\dim L(q) \le 3 + \operatorname{def}_d(G)$. Then
   $\dim L(q) \le \dim L(q')$ for every admissible picture $q'$, by the
-  chain, so $q$ is regular (\cref{def:pencil-min-lifting-picture}). At
+  chain, so $q$ is regular (\cref{def:pencil-regular-picture}). At
   $q' = q$ the chain gives $\dim L(q) = 3 + \operatorname{def}_d(G)$,
   so $\operatorname{rank}(q, 0)$ is the deficiency rank. The heights of
   $(q, 0)$ are zero, and lie in $L(q)^{d-2}$. So the general lifted
   picture of $G$ has the deficiency rank in dimension $d$
-  (\cref{lem:pencil-d-lifted-one-witness}).
+  (\cref{lem:pencil-one-lifted-picture}).
 \end{proof}
 
 The flat rank also follows from a description of the motions of the flat
 lifted picture by the lifting planes over $q$, and
 \cref{sec:pencil-theorem-lifting} proves it in this way at $d = 3$. The
 first statement of the description holds at all heights, and a lemma of
-the induction uses it there (\cref{lem:pencil-d-glued-ends}).
+the induction uses it there (\cref{lem:pencil-relative-screws-bound}).
 
 Let $C$ be the framework of a lifted picture $(q, z)$. Its extensor at
 an edge $e$ with ends $u$ and $v$ is
@@ -1621,10 +1622,10 @@ for them.
         CombinatorialRigidity.Molecular.joinMotionsPlanes_surjective,
         CombinatorialRigidity.Molecular.mem_ker_joinMotionsPlanes_iff}
   \leanok
-  \uses{def:pencil-lifting-planes, def:pencil-d-configuration, def:join}
+  \uses{def:pencil-lifting-planes, def:pencil-lifted-picture, def:join}
   Let $d \ge 2$, let $q$ be an admissible picture of a multigraph $G$,
   and let $(q, z)$ be a lifted picture in dimension $d$, with lifted
-  points $b_v$ (\cref{def:pencil-d-configuration}). Let
+  points $b_v$ (\cref{def:pencil-lifted-picture}). Let
   $\bigwedge^2 \phi$ be the linear map of $\bigwedge^2 K^{d+1}$ to
   $\bigwedge^2 K^3$ that is induced by the projection $\phi$ to the
   first, the second and the last coordinate. Identify a join $x \vee y$
@@ -1646,7 +1647,7 @@ for them.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{def:pencil-d-embedding}
+  \uses{def:pencil-embedding}
   For bodies $u$ and $v$, let $f_{uv}$ be the affine function of
   $(q_u, 1) \vee (q_v, 1)$, which vanishes at $q_u$ and at $q_v$. If
   $q_u \neq q_v$, it is nonzero, as $(q_u, 1)$ and $(q_v, 1)$ are then
@@ -1663,7 +1664,7 @@ for them.
 
   (1) Let $z = 0$. Then $b_v = \iota(q_v, 1)$ at every body $v$, for
   the embedding $\iota$ of $K^3$ in $K^{d+1}$
-  (\cref{def:pencil-d-embedding}, with $d' = 2$), and
+  (\cref{def:pencil-embedding}, with $d' = 2$), and
   $\phi \circ \iota$ is the identity of $K^3$. So the map
   $\bigwedge^2 \iota$ that $\iota$ induces, which takes $x \vee y$ to
   $\iota x \vee \iota y$, has
@@ -1705,22 +1706,22 @@ dimension $D - 3$. Hence
 \]
 (\cref{lem:pencil-lifting-planes-dim}), and
 $\operatorname{rank}(q, 0) = D|V(G)| - \dim Z(G, C)$ is the flat rank
-of \cref{thm:pencil-d-flat-rank}. At $d = 3$, part~(1) is Whiteley's
+of \cref{thm:pencil-flat-rank}. At $d = 3$, part~(1) is Whiteley's
 description of plates in a plane, joined at points, that move normal to
 the plane~\cite[\S 5.1]{whiteley1984}.
 
 \subsection{The dimension of the lifting space}
-\label{sec:main-component-jj}
+\label{sec:pencil-lifting-space-dim}
 
 Over an infinite field, a general picture $q$ of a simple graph $G$
 with at least one body, whose bodies all have degree at least two, has
 $\dim L(q) = 3 + \operatorname{def}_2(G)$
-(\cref{thm:pencil-jj-equality}). The lower bound is that of the last
+(\cref{thm:pencil-lifting-space-dim}). The lower bound is that of the last
 subsection, and the upper bound follows from Katoh and Tanigawa's
 theorem in the plane (\cref{thm:theorem-55-6-rows}). So when $G$ is
 connected and $\operatorname{def}_2(G) = \operatorname{def}_d(G)$, the
 general lifted picture of $G$ has the deficiency rank, which is one case
-of the induction (\cref{cor:pencil-d-jj-flat}).
+of the induction (\cref{cor:pencil-equal-deficiencies}).
 
 The planar framework of an admissible picture $q$ has rank
 $\operatorname{rank}(q) = 3|V(G)| - \dim L(q)$
@@ -1741,7 +1742,7 @@ change when each normal is multiplied by a nonzero scalar, which
 changes no panel.
 
 \begin{lemma}[The planar framework at a general picture]
-  \label{lem:pencil-jj-chart}
+  \label{lem:pencil-planar-framework-general}
   % Pins, in order: the lemma, for the panel-hinge framework with the normals (q_v, 1); two steps
   % of its proof, in every dimension and over every field: that multiplying each normal by a
   % nonzero scalar multiplies the extensor of an edge by the scalars of its two ends, and that it
@@ -1821,7 +1822,7 @@ $\operatorname{def}_2(G) = 0$, while every height lies in $L(q)$ over an
 admissible picture $q$, and $\dim L(q) = 5$.
 
 \begin{theorem}[The dimension of the lifting space]
-  \label{thm:pencil-jj-equality}
+  \label{thm:pencil-lifting-space-dim}
   % Pins, in order: the first statement, with |N[v]| >= 3 at every body for the degrees; the
   % second statement, at every regular picture; that some regular picture has
   % dim L(q) = 3 + def_2(G).
@@ -1829,11 +1830,11 @@ admissible picture $q$, and $\dim L(q) = 5$.
         Graph.IsMinLiftingPicture.finrank_liftingSpace_eq,
         Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq}
   \leanok
-  \uses{def:pencil-lifting-space, def:pencil-min-lifting-picture,
+  \uses{def:pencil-lifting-space, def:pencil-regular-picture,
         def:D-deficiency}
   Let $K$ be infinite, and let $G$ be a simple graph with at least one
   body, whose bodies all have degree at least two. Then a general
-  picture $q$ of $G$ is regular (\cref{def:pencil-min-lifting-picture})
+  picture $q$ of $G$ is regular (\cref{def:pencil-regular-picture})
   and has
   \[
     \dim L(q) \;=\; 3 + \operatorname{def}_2(G)
@@ -1844,16 +1845,16 @@ admissible picture $q$, and $\dim L(q) = 5$.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-jj-chart, lem:pencil-lifted-main-picture-open,
+  \uses{lem:pencil-planar-framework-general, lem:pencil-general-picture-regular,
         lem:pencil-lifting-planes-motions,
         lem:pencil-lifting-space-deficiency}
   The graph $G$ is loopless, and $|N[v]| \ge 3$ at every body $v$, as
   $v$ has at least two neighbours. So there is a nonzero polynomial
   $f_1$ in the coordinates of a picture such that every picture $q$
   with $f_1(q) \neq 0$ is regular
-  (\cref{lem:pencil-lifted-main-picture-open}). A body of $G$ and two
+  (\cref{lem:pencil-general-picture-regular}). A body of $G$ and two
   of its neighbours are three bodies, so $|V(G)| \ge 2$, and
-  \cref{lem:pencil-jj-chart} gives a nonzero polynomial $f_2$ such that
+  \cref{lem:pencil-planar-framework-general} gives a nonzero polynomial $f_2$ such that
   $\operatorname{rank}(q) \ge 3(|V(G)| - 1) - \operatorname{def}_2(G)$
   at every picture $q$ with $f_2(q) \neq 0$. Let $f = f_1 f_2$, which
   is nonzero.
@@ -1873,7 +1874,7 @@ admissible picture $q$, and $\dim L(q) = 5$.
   (\cref{sec:pencil-theorem-prelim}). It is regular, with
   $\dim L(q) = 3 + \operatorname{def}_2(G)$. Let $q'$ be a regular
   picture of $G$. Then $\dim L(q') \le \dim L(q)$, as $q$ is
-  admissible (\cref{def:pencil-min-lifting-picture}), and
+  admissible (\cref{def:pencil-regular-picture}), and
   $\dim L(q') \ge 3 + \operatorname{def}_2(G)$, as $q'$ is admissible.
   So $\dim L(q') = 3 + \operatorname{def}_2(G)$.
 \end{proof}
@@ -1888,7 +1889,7 @@ picture~\cite[Theorem~3.1]{whiteley1989}.
 
 Let $K$ and $G$ be as in the theorem, with $G$ connected, and let $q$
 be a regular picture of $G$. By the theorem and
-\cref{thm:pencil-d-flat-rank}, the flat lifted picture $(q, 0)$ in
+\cref{thm:pencil-flat-rank}, the flat lifted picture $(q, 0)$ in
 dimension $d \ge 2$ has rank
 $D(|V(G)| - 1) - \operatorname{def}_2(G)$. As
 $\operatorname{def}_d(G) \le \operatorname{def}_2(G)$
@@ -1898,25 +1899,25 @@ two deficiencies are equal, the flat lifted picture has the deficiency
 rank, and with it the general one.
 
 \begin{corollary}[Equal deficiencies]
-  \label{cor:pencil-d-jj-flat}
+  \label{cor:pencil-equal-deficiencies}
   % Pins, in order: the corollary, with |N[v]| >= 3 at every body for the degrees; the corollary
   % at d = 3, for one height and the property at d = 3 (the formalization note after
-  % def:pencil-d-configuration), which the steps of the induction at d = 3 call.
+  % def:pencil-lifted-picture), which the steps of the induction at d = 3 call.
   \lean{Graph.hasLiftedRankGrade_of_deficiency_two_eq,
         Graph.hasLiftedRank_of_deficiency_two_eq_three}
   \leanok
-  \uses{def:pencil-d-lifted-rank, def:D-deficiency}
+  \uses{def:pencil-lifted-rank, def:D-deficiency}
   Let $K$ be infinite and $d \ge 2$, and let $G$ be a simple connected
   graph whose bodies all have degree at least two. If
   $\operatorname{def}_2(G) = \operatorname{def}_d(G)$
   (\cref{def:D-deficiency}), then the general lifted picture of $G$ has
   the deficiency rank in dimension $d$
-  (\cref{def:pencil-d-lifted-rank}).
+  (\cref{def:pencil-lifted-rank}).
 \end{corollary}
 \begin{proof}
   \leanok
-  \uses{thm:pencil-jj-equality, cor:pencil-d-flat-lifted-rank}
-  As $G$ is connected, it has a body. By \cref{thm:pencil-jj-equality},
+  \uses{thm:pencil-lifting-space-dim, cor:pencil-flat-lifted-rank}
+  As $G$ is connected, it has a body. By \cref{thm:pencil-lifting-space-dim},
   some regular picture $q$ of $G$ has
   \[
     \dim L(q) \;=\; 3 + \operatorname{def}_2(G)
@@ -1924,7 +1925,7 @@ rank, and with it the general one.
   \]
   It is admissible, so the general lifted picture of $G$ has the
   deficiency rank in dimension $d$
-  (\cref{cor:pencil-d-flat-lifted-rank}).
+  (\cref{cor:pencil-flat-lifted-rank}).
 \end{proof}
 
 At $d = 2$ the hypothesis on the deficiencies holds for every graph,
@@ -1932,14 +1933,14 @@ and the corollary says that the planar framework of a general picture
 has rank $3(|V(G)| - 1) - \operatorname{def}_2(G)$. In dimension
 $d \ge 3$ the induction on lifted pictures uses the corollary in two
 places: as its case of a graph with equal deficiencies
-(\cref{thm:pencil-d-coverage}), and at the set $W$ of bodies that a step
+(\cref{thm:pencil-lifted-rank}), and at the set $W$ of bodies that a step
 contracts when $\operatorname{def}_2(G[W]) = 0$, where
 $\operatorname{def}_d(G[W]) = 0$ too
-(\cref{cor:pencil-d-contract-rigid}).
+(\cref{cor:pencil-contract-planar-rigid}).
 
 \begin{remark}[Equal deficiencies in one dimension and in all]
-  \label{rem:pencil-d-flat-class}
-  From $d = 3$ on, the hypothesis of \cref{cor:pencil-d-jj-flat} does
+  \label{rem:pencil-equal-deficiencies-all}
+  From $d = 3$ on, the hypothesis of \cref{cor:pencil-equal-deficiencies} does
   not depend on the dimension. Let $G$ be a connected multigraph with
   $\operatorname{def}_2(G) = \operatorname{def}_d(G)$ for one
   $d \ge 3$. Then
@@ -1963,10 +1964,11 @@ $\operatorname{def}_d(G[W]) = 0$ too
   $\operatorname{def}_{d'}(G) \le \operatorname{def}_2(G) = t$
   (\cref{lem:deficiency-antitone}). In dimension $d$ the corollary also
   follows from its case in a lower dimension $d' \ge 2$, by
-  \cref{lem:pencil-d-lifted-rank-of-le}.
+  \cref{lem:pencil-lifted-rank-of-le}.
 \end{remark}
 
 \subsection{Dimension three}
+\label{sec:pencil-lifting-three}
 
 At $d = 3$ the lifted points, vectors of $K^4$, are the normals of the
 panels in the realization of this chapter, and the points of the
@@ -1974,7 +1976,7 @@ bodies in that of \cref{sec:pencil-theorem-lifting}, where the panel of
 a body is the plane through the lifted points of its closed
 neighbourhood. This subsection shows that the second is a pencil
 realization too, that the first is its polar, and that the two have
-one rank (\cref{lem:pencil-config-point-join-rank}). It then gives the
+one rank (\cref{lem:pencil-lifted-points-lines}). It then gives the
 results of the chapter at $d = 3$ beside the statements of
 \cref{sec:pencil-theorem-lifting}.
 
@@ -1984,7 +1986,7 @@ $z$, and we write $p_v = (x_v, y_v, z_v, 1)$ for its lifted points, as
 for a vector of $K^4$, so that $\zeta$ is the coordinate of the height.
 
 \begin{lemma}[The lines through the lifted points]
-  \label{lem:pencil-config-point-join-rank}
+  \label{lem:pencil-lifted-points-lines}
   % Pins, in order: the equality of the ranks; the framework C', with a fixed nonzero element
   % at a label that is not an edge of G (fmlnote:pencil-lifting-space); that its elements are
   % nonzero over an admissible picture.
@@ -1992,11 +1994,11 @@ for a vector of $K^4$, so that $\zeta$ is the coordinate of the height.
         CombinatorialRigidity.Molecular.pencilConfigFramework,
         Graph.IsAdmissiblePicture.pencilConfigFramework_supportExtensor_ne_zero}
   \leanok
-  \uses{def:pencil-d-configuration, def:pencil-admissible-picture,
+  \uses{def:pencil-lifted-picture, def:pencil-admissible-picture,
         def:body-hinge-framework, def:extensor, lem:polarity-join,
         lem:screw-map-rows}
   Let $d = 3$, and let $(q, z)$ be a lifted picture of a multigraph $G$
-  (\cref{def:pencil-d-configuration}), with lifted points $p_v$. Let
+  (\cref{def:pencil-lifted-picture}), with lifted points $p_v$. Let
   $C'$ be the body-hinge framework on $G$
   (\cref{def:body-hinge-framework}) with the extensor
   $C'_e = p_u \vee p_v$ at every edge $e$ with ends $u$ and $v$
@@ -2019,19 +2021,19 @@ for a vector of $K^4$, so that $\zeta$ is the coordinate of the height.
 
   Let $q$ be admissible, and let $uv$ be an edge, so that
   $q_u \neq q_v$. Then $p_u$ and $p_v$ are linearly independent (the
-  proof of \cref{lem:pencil-d-config-realization}), and $p_u \vee p_v$
+  proof of \cref{lem:pencil-lifted-picture-realization}), and $p_u \vee p_v$
   is the extensor of the line that they span.
 \end{proof}
 
 \begin{lemma}[The lifted points as the points of the bodies]
-  \label{lem:pencil-config-distinct-realization}
+  \label{lem:pencil-lifted-points-realization}
   % Pins, in order: the realization; the vector n_v; that n_v is nonzero exactly when the three
   % lifted points are linearly independent.
   \lean{Graph.IsAdmissiblePicture.hasPencilPanelRealization_pencilConfigFramework,
         CombinatorialRigidity.Molecular.pencilNormalOfPicture,
         CombinatorialRigidity.Molecular.pencilNormalOfPicture_ne_zero_iff}
   \leanok
-  \uses{lem:pencil-config-point-join-rank, def:pencil-panel-realization,
+  \uses{lem:pencil-lifted-points-lines, def:pencil-realization,
         def:pencil-lifting-space, def:pencil-admissible-picture}
   Let $d = 3$, let $q$ be an admissible picture of a multigraph $G$,
   and let $(q, z)$ be a lifted picture with $z \in L(q)$
@@ -2044,9 +2046,9 @@ for a vector of $K^4$, so that $\zeta$ is the coordinate of the height.
   for three members $w_1$, $w_2$ and $w_3$ of $N[v]$ whose vectors
   $(q_{w_i}, 1)$ are linearly independent. Then $n_v$ is nonzero, and
   $n_v^{\perp}$ is the plane through the lifted points of $N[v]$. With
-  the framework $C'$ of \cref{lem:pencil-config-point-join-rank},
+  the framework $C'$ of \cref{lem:pencil-lifted-points-lines},
   $(C', n, p)$ is a pencil realization of $G$ of rank
-  $\operatorname{rank}(q, z)$ (\cref{def:pencil-panel-realization}), in
+  $\operatorname{rank}(q, z)$ (\cref{def:pencil-realization}), in
   which the points $p_u$ and $p_v$ are linearly independent at every
   edge $uv$.
 \end{lemma}
@@ -2057,13 +2059,13 @@ for a vector of $K^4$, so that $\zeta$ is the coordinate of the height.
   and $p_{w_3}$ are linearly independent. So $n_v$ is nonzero, and
   $n_v^{\perp}$ is the plane that they span. As $z \in L(q)$, all the
   lifted points of $N[v]$ lie in this plane
-  (\cref{lem:pencil-d-condition-linear}).
+  (\cref{lem:pencil-lifted-closed-nbhd}).
 
   Let $e$ be an edge with ends $u$ and $v$. Both ends lie in $N[u]$ and
   in $N[v]$, so $p_u$ and $p_v$ lie in $n_u^{\perp}$ and in
   $n_v^{\perp}$. They are linearly independent, and the hinge of $e$ in
   $C'$ is the line $A_e$ through them
-  (\cref{lem:pencil-config-point-join-rank}). So
+  (\cref{lem:pencil-lifted-points-lines}). So
   $p_v \in A_e \subseteq n_v^{\perp}$, and likewise at $u$. Each $p_v$
   is nonzero, as its last coordinate is $1$, and $p_v \cdot n_v = 0$,
   as $v \in N[v]$. So $(C', n, p)$ is a pencil realization. Its rank is
@@ -2073,18 +2075,18 @@ for a vector of $K^4$, so that $\zeta$ is the coordinate of the height.
 The points $p_u$ and $p_v$ of adjacent bodies are distinct, as their
 vectors are linearly independent
 (\cref{def:pencil-distinct-realization}). So $(C', n, p)$ is the pencil
-realization of \cref{rlem:pencil-theorem-lifting}: the lifted point of a
+realization of \cref{rlem:pencil-theorem-lifted-picture}: the lifted point of a
 body is its point, the hinge of an edge is the line through the lifted
 points of its two ends, and the panel of a body $v$ is the plane
 $n_v^{\perp}$ through the lifted points of $N[v]$.
 
-The realization $(C, b, \Pi)$ of \cref{lem:pencil-d-config-realization}
+The realization $(C, b, \Pi)$ of \cref{lem:pencil-lifted-picture-realization}
 is its polar. Indeed, at $d = 3$ its normals are $b_v = p_v$, its
 subspaces are $\Pi_v = n_v^{\perp}$, and its extensors are
 $C_e = C(p_u, p_v) = *(p_u \vee p_v) = *C'_e$
 (\cref{lem:polarity-join}). So it is the pencil realization
 $(*C', p, n)$ with the normals $p_v$ and the points $n_v$
-(\cref{lem:pencil-d-agrees-three}), which is the polar of $(C', n, p)$
+(\cref{lem:pencil-realization-agrees-three}), which is the polar of $(C', n, p)$
 (\cref{lem:pencil-self-dual}).
 
 The panels of adjacent bodies can coincide in $(C', n, p)$: at $z = 0$
@@ -2103,27 +2105,27 @@ results of the chapter correspond to those of that subsection, in which
 $G$ is a simple graph, as follows.
 \begin{itemize}
   \item \emph{Lifted pictures.} The two statements of
-    \cref{rlem:pencil-theorem-lifting} are the last statement of
-    \cref{lem:pencil-d-condition-linear}, with one height, and
-    \cref{lem:pencil-config-distinct-realization}. If
+    \cref{rlem:pencil-theorem-lifted-picture} are the last statement of
+    \cref{lem:pencil-lifted-closed-nbhd}, with one height, and
+    \cref{lem:pencil-lifted-points-realization}. If
     $z_w = \alpha x_w + \beta y_w + \gamma$ for every $w \in N[v]$, the
     plane $\Pi_v = n_v^{\perp}$ is
     $\zeta = \alpha \xi + \beta \eta + \gamma \omega$, and $n_v$ is a
     nonzero multiple of $n^1 = (\alpha, \beta, -1, \gamma)$.
   \item \emph{The general lifted picture.} The property of
-    \cref{def:pencil-d-lifted-rank} is the one that
+    \cref{def:pencil-lifted-rank} is the one that
     \cref{sec:pencil-theorem-lifting} defines before
-    \cref{rprop:pencil-theorem-lifting}, and that proposition is
-    \cref{thm:pencil-lifted-coverage}. The realization that
-    \cref{lem:pencil-d-lifted-rank-distinct} gives has distinct panels
+    \cref{rprop:pencil-theorem-general-lifted-picture}, and that proposition is
+    \cref{thm:pencil-lifted-rank-three}. The realization that
+    \cref{lem:pencil-lifted-rank-distinct} gives has distinct panels
     at adjacent bodies. Its polar, with distinct points, is the one that
     \cref{sec:pencil-theorem-lifting} derives from the proposition.
     \Cref{rlem:pencil-theorem-one-witness} is a case of
-    \cref{lem:pencil-d-lifted-one-witness}, as an admissible picture
+    \cref{lem:pencil-one-lifted-picture}, as an admissible picture
     with $\dim L(q) = 3 + \operatorname{def}_2(G)$ is regular
     (\cref{lem:pencil-lifting-space-deficiency}).
   \item \emph{Linear maps of the lifted points.} With one height,
-    \cref{lem:pencil-d-rank-scale-shift} says that
+    \cref{lem:pencil-rank-scale-shift} says that
     $\operatorname{rank}(q, tz + a) = \operatorname{rank}(q, z)$ for a
     scalar $t \neq 0$ and a globally affine height $a$. The collineation
     of \cref{sec:pencil-theorem-lifting} that takes $(q, z)$ to
@@ -2131,8 +2133,8 @@ $G$ is a simple graph, as follows.
     of the panels here. The embedding of a lower dimension has $d' = 2$:
     on a connected multigraph, a zero height adds $3(|V(G)| - 1)$ to the
     rank of the planar framework
-    (\cref{lem:pencil-d-embed-config-rank}).
-  \item \emph{The flat lifted picture.} \Cref{thm:pencil-d-flat-rank} at
+    (\cref{lem:pencil-zero-heights-rank}).
+  \item \emph{The flat lifted picture.} \Cref{thm:pencil-flat-rank} at
     $d = 3$ is \cref{rthm:pencil-theorem-flat-rank}, where $(q, 0)$ is
     called the flat picture; its lifted points and the hinges of $C'$
     lie in the plane $\zeta = 0$. The proof there is that of
@@ -2141,15 +2143,15 @@ $G$ is a simple graph, as follows.
     $C'_e = p_u \vee p_v$. \Cref{rlem:pencil-theorem-lower-bound} is
     \cref{lem:pencil-lifting-space-deficiency}, with the same proof.
   \item \emph{The dimension of the lifting space.}
-    \Cref{thm:pencil-jj-equality} is
+    \Cref{thm:pencil-lifting-space-dim} is
     \cref{rthm:pencil-theorem-lifting-dim}. It is about the plane, and
-    does not depend on $d$. \Cref{cor:pencil-d-jj-flat} at $d = 3$ is
+    does not depend on $d$. \Cref{cor:pencil-equal-deficiencies} at $d = 3$ is
     the case $\operatorname{def}_2(G) = \operatorname{def}_3(G)$ of the
     induction of \cref{sec:pencil-theorem-induction}.
 \end{itemize}
 
 \Cref{lem:pencil-lifted-lose-nothing} is a converse of
-\cref{lem:pencil-config-distinct-realization}. Over an infinite field, a
+\cref{lem:pencil-lifted-points-realization}. Over an infinite field, a
 projective transformation takes every pencil realization with distinct
 points at adjacent bodies, in which the points of no closed
 neighbourhood lie on a line, to one with the points of a lifted picture
@@ -2157,6 +2159,7 @@ $(q, z)$ over an admissible picture, with $z \in L(q)$, and its rank is
 $\operatorname{rank}(q, z)$.
 
 \subsection{Examples and remarks}
+\label{sec:pencil-lifting-examples}
 
 No later proof uses this subsection. Its examples are the theta graph of
 \cref{sec:pencil-theorem-lifting} (\cref{ex:pencil-theta}), an
@@ -2178,7 +2181,7 @@ pictures and a comparison with the scenes of scene analysis follow.
   $q$ has rank $3 \cdot 6 - 4 = 14$
   (\cref{lem:pencil-lifting-planes-motions}), and the flat lifted
   picture has rank $14 + 3 \cdot 5 = 29$
-  (\cref{thm:pencil-d-flat-rank}).
+  (\cref{thm:pencil-flat-rank}).
 
   Modulo $\mathrm{Aff}(q)$, the lifting space is spanned by the height
   $z$ with $z_b = 2$, $z_4 = 1$ and $z = 0$ at the other bodies. Its
@@ -2189,9 +2192,9 @@ pictures and a comparison with the scenes of scene analysis follow.
   $b$ are not adjacent. A height of $L(q)$ is globally affine, or it is
   a nonzero multiple of $z$ plus a globally affine height. So its lifted
   picture has rank $29$ in the first case, and rank $30$ in the second
-  (\cref{lem:pencil-d-rank-scale-shift}). Over $\Q$ the general lifted
+  (\cref{lem:pencil-rank-scale-shift}). Over $\Q$ the general lifted
   picture of $G$ has the deficiency rank
-  (\cref{lem:pencil-d-lifted-one-witness}).
+  (\cref{lem:pencil-one-lifted-picture}).
 \end{example}
 
 \begin{example}[An admissible picture that is not regular]
@@ -2213,12 +2216,12 @@ pictures and a comparison with the scenes of scene analysis follow.
   function on the line. So $\dim L(q) = 5 - 1 = 4$, and $q$ is not
   regular. At $d = 3$ the flat lifted picture has rank
   $6 \cdot 4 + 3 - 4 = 23$ over $q$, and rank $24$, the deficiency rank,
-  over a regular picture (\cref{thm:pencil-d-flat-rank}).
+  over a regular picture (\cref{thm:pencil-flat-rank}).
 
   At a general picture every height of the lifting space is globally
   affine. So a height of $L(q)$ that is not globally affine does not
   extend to the general pictures, and this is why
-  \cref{lem:pencil-d-lifted-one-witness} assumes a regular picture.
+  \cref{lem:pencil-one-lifted-picture} assumes a regular picture.
 \end{example}
 
 \begin{example}[One height is not enough in dimension four]
@@ -2233,12 +2236,12 @@ pictures and a comparison with the scenes of scene analysis follow.
   three has rank at most $6 \cdot 6 - 1 = 35$
   (\cref{lem:relative-deficiency-rank-bound}), and appending a zero
   height adds $(10 - 6) \cdot 6 = 24$ to its rank
-  (\cref{lem:pencil-d-embed-config-rank}). So in dimension four
+  (\cref{lem:pencil-zero-heights-rank}). So in dimension four
   $\operatorname{rank}(q, (z^1, 0)) \le 59$, while the general lifted
   picture of $G$ has the deficiency rank $10 \cdot 6 = 60$
-  (\cref{thm:pencil-d-cycle}). So the two heights of a lifted picture at
+  (\cref{thm:pencil-cycle}). So the two heights of a lifted picture at
   the deficiency rank are independent modulo $\mathrm{Aff}(q)$
-  (\cref{lem:pencil-d-rank-scale-shift}).
+  (\cref{lem:pencil-rank-scale-shift}).
 \end{example}
 
 The next two statements bound the dimension of the lifting space and the
@@ -2298,9 +2301,9 @@ them.
 \end{corollary}
 \begin{proof}
   \leanok
-  \uses{thm:pencil-jj-equality, lem:pencil-lifting-space-dim-le}
+  \uses{thm:pencil-lifting-space-dim, lem:pencil-lifting-space-dim-le}
   The statement does not involve a field, and we apply
-  \cref{thm:pencil-jj-equality} over $\Q$, which is infinite. It gives
+  \cref{thm:pencil-lifting-space-dim} over $\Q$, which is infinite. It gives
   a picture $q$ of $G$ that is regular, and so admissible, with
   $\dim L(q) = 3 + \operatorname{def}_2(G)$. By
   \cref{lem:pencil-lifting-space-dim-le}, $\dim L(q) \le |V(G)|$, with
@@ -2320,7 +2323,7 @@ them.
 
   The lifted pictures $(q, z)$ over the general pictures $q$, with
   $z \in L(q)$, have $2|V(G)| + \dim L(q) = 2|V(G)| + 3 +
-  \operatorname{def}_2(G)$ parameters (\cref{thm:pencil-jj-equality}):
+  \operatorname{def}_2(G)$ parameters (\cref{thm:pencil-lifting-space-dim}):
   two at each body for the picture, and $\dim L(q)$ for the height over
   each picture. By \cref{cor:pencil-deficiency-count} this is at most
   $3|V(G)|$, with equality exactly when every body has degree two. The
@@ -2388,7 +2391,7 @@ analysis, whose sources \cref{sec:pencil-theorem-sources} names.
   heights of the scenes of $S_G$ over $q$, and over an admissible
   picture the heights determine the scene. At $d = 3$, the points and
   the panels of the pencil realization $(C', n, p)$ of
-  \cref{lem:pencil-config-distinct-realization} are the points and the
+  \cref{lem:pencil-lifted-points-realization} are the points and the
   planes of the faces of the scene with the heights $z$.
 
   In the polar of this realization the lifted points are the normals of
@@ -2447,7 +2450,7 @@ analysis, whose sources \cref{sec:pencil-theorem-sources} names.
   In their proof generic coordinates are algebraically independent over
   $\Q$, and points are moved within small Euclidean
   neighbourhoods~\cite[pp.~9, 12]{jacksonJordan2006pin}. The proof of
-  \cref{thm:pencil-jj-equality} uses KT Theorem~5.6 at $d = 2$ instead,
+  \cref{thm:pencil-lifting-space-dim} uses KT Theorem~5.6 at $d = 2$ instead,
   and holds over every infinite field. When the equations of the scenes
   are independent at a general picture, the dimension is
   Whiteley's~\cite[Theorem~3.1, p.~84]{whiteley1989}: it is
@@ -2458,7 +2461,7 @@ analysis, whose sources \cref{sec:pencil-theorem-sources} names.
   At $d = 3$ and $z = 0$ the maps $S$ of \cref{lem:pencil-flat-split}
   are the motions of the framework $C'$ whose hinges are the lines
   through the lifted points, which lie in the plane $\zeta = 0$
-  (\cref{lem:pencil-config-point-join-rank}). Part~(1) of that lemma is
+  (\cref{lem:pencil-lifted-points-lines}). Part~(1) of that lemma is
   then Whiteley's description of plates in a plane, joined at points,
   that move normal to the plane~\cite[\S 5.1]{whiteley1984}. In it the
   motion of a plate is a rotation about a line of the plane with
@@ -2508,9 +2511,9 @@ analysis, whose sources \cref{sec:pencil-theorem-sources} names.
   not an edge of $G$ (the note after \cref{def:pencil-d-realization}),
   and the panel-hinge framework with normals $b$ can have zero there.
   So the framework of the formalization in
-  \cref{lem:pencil-d-config-realization} is the second framework of the
-  note after \cref{lem:pencil-d-point-configuration}, and the framework
-  $C'$ of \cref{lem:pencil-config-point-join-rank} has the extensor of
+  \cref{lem:pencil-lifted-picture-realization} is the second framework of the
+  note after \cref{lem:pencil-independent-normals}, and the framework
+  $C'$ of \cref{lem:pencil-lifted-points-lines} has the extensor of
   two fixed basis vectors at such a label. The rigidity matrix has no
   row there, so the ranks are those of the text.
 
@@ -2518,5 +2521,5 @@ analysis, whose sources \cref{sec:pencil-theorem-sources} names.
   takes to be zero for an infinite set. So a statement with one of
   these numbers is for a finite set of bodies, which is a hypothesis of
   the lemmas that count bodies
-  (\cref{lem:pencil-feasible-hub-conditions}).
+  (\cref{lem:pencil-nondegenerate-necessary}).
 \end{fmlnote}

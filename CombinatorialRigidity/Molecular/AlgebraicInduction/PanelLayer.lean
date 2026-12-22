@@ -260,7 +260,7 @@ theorem exists_linearMap_normalsJoin_eq (ψ₁ ψ₂ : (Fin (k + 2) → K) →�
   simp [Matrix.det_fin_two]
 
 /-- **A linear map takes the join of two normals to the join of their images** (a step of
-`lem:pencil-d-embedding-join`): `⋀²f (n₁ ∨ n₂) = f n₁ ∨ f n₂` for a linear map
+`lem:pencil-embedding-join`): `⋀²f (n₁ ∨ n₂) = f n₁ ∨ f n₂` for a linear map
 `f : K^(k'+2) → K^(k+2)`, the defining property of `exteriorPower.map` on the join
 `normalsJoin n₁ n₂ = exteriorPower.ιMulti K 2 ![n₁, n₂]` (`exteriorPower.map_apply_ιMulti`). -/
 theorem exteriorPower_map_normalsJoin (f : (Fin (k' + 2) → K) →ₗ[K] (Fin (k + 2) → K))
@@ -586,7 +586,7 @@ theorem extensorInPanel_panelSupportExtensor_gen {k : ℕ} [NeZero k] {n₁ n₂
 /-- **The panel support extensor lies in both panels** (`ExtensorInPanel`,
 `def:genuine-hinge-realization`): for linearly independent `n₁ n₂ : K⁴`, `C(n₁, n₂)` lies in the
 panel of `n₁` and in that of `n₂`, the same vectors serving for both: the case `k = 2` of
-`extensorInPanel_panelSupportExtensor_gen`. It serves `lem:cycle-pencil-realization`. -/
+`extensorInPanel_panelSupportExtensor_gen`. It serves `lem:pencil-triangle-and-four-cycle`. -/
 theorem extensorInPanel_panelSupportExtensor {n₁ n₂ : Fin 4 → K}
     (h : LinearIndependent K ![n₁, n₂]) :
     ExtensorInPanel (panelSupportExtensor (k := 2) n₁ n₂) n₁ ∧

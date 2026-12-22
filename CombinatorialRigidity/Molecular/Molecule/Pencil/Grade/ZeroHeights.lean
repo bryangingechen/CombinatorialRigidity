@@ -12,8 +12,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Witness
 /-!
 # Zero heights
 
-`lem:pencil-d-embed-config-rank` (`blueprint/src/chapter/pencil-lifting.tex`,
-`sec:pencil-d-stable`), for the lifted pictures, the configurations of the names below:
+`lem:pencil-zero-heights-rank` (`blueprint/src/chapter/pencil-lifting.tex`,
+`sec:pencil-lifted-linear-maps`), for the lifted pictures, the configurations of the names below:
 appending `m − m'` zero heights to the `m'` heights `z'` of a configuration `(q, z')`
 (`padHeights`) moves it from dimension `d' = m' + 2` to dimension `d = m + 2`, and adds
 `(D − D')(|V(G)| − 1)` to its rank on a connected graph, where `D' = screwDim (m' + 1)` and
@@ -35,11 +35,11 @@ So the panel-hinge framework of `(q, z)` is that of `(q, z')` mapped along the s
 
 * `pencilConfigPointGrade_padHeights`: the point of `(q, z)` is `ι` of the point of `(q, z')`.
 * `Graph.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_padHeights`: the rank of
-  `(q, z)` is that of `(q, z')` plus `(D − D')(|V(G)| − 1)` (`lem:pencil-d-embed-config-rank`).
+  `(q, z)` is that of `(q, z')` plus `(D − D')(|V(G)| − 1)` (`lem:pencil-zero-heights-rank`).
 * `Graph.padHeights_mem_liftingSpaceGrade`: heights in `L(q)^m'` pad to heights in `L(q)^m`.
 * `Graph.HasLiftedRankGrade.of_le`: if the general lifted picture has the deficiency rank in
   dimension `m' + 2`, it has it in dimension `m + 2` when the two deficiencies are equal
-  (`lem:pencil-d-lifted-rank-of-le`).
+  (`lem:pencil-lifted-rank-of-le`).
 -/
 
 @[expose] public section
@@ -50,14 +50,14 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {α β : Type*} {m' m : ℕ}
 
-/-- **The heights with zero heights appended** (`lem:pencil-d-embed-config-rank`): for `m'`
+/-- **The heights with zero heights appended** (`lem:pencil-zero-heights-rank`): for `m'`
 heights `z'`, the `m` heights `(z'^1, …, z'^m', 0, …, 0)`, that is, `z'` at each height `i < m'`
 and `0` at the others. The lemmas take `m' ≤ m`; for `m < m'` it drops the heights from `m` on. -/
 def padHeights (m : ℕ) (z : α × Fin m' → K) : α × Fin m → K :=
   fun p => if hp : (p.2 : ℕ) < m' then z (p.1, p.2.castLT hp) else 0
 
 /-- **The point of the padded configuration is `ι` of the point** (a step of
-`lem:pencil-d-embed-config-rank`): for `m' ≤ m`, the point of `(q, z)` with the zero heights
+`lem:pencil-zero-heights-rank`): for `m' ≤ m`, the point of `(q, z)` with the zero heights
 appended (`padHeights`) is the image under the embedding `ι` (`gradeEmbed`, at the grades
 `m' + 1 ≤ m + 1`) of the point of `(q, z')`. Both have the coordinates `x_w`, `y_w`, the heights
 of `z'`, then zeros, and `1` last (`gradeEmbed_apply_castLE`, `gradeEmbed_apply_eq_zero`,
@@ -87,7 +87,7 @@ theorem pencilConfigPointGrade_padHeights (h : m' ≤ m) (q : α × Fin 2 → K)
         · rw [gradeEmbed_apply_eq_zero _ _ (by simp; omega) (by simp)]
           simp [padHeights, hi]
 
-/-- **Zero heights add to the rank** (`lem:pencil-d-embed-config-rank`): for a connected `G` and
+/-- **Zero heights add to the rank** (`lem:pencil-zero-heights-rank`): for a connected `G` and
 `m' ≤ m`, the configuration `(q, z)` that appends `m − m'` zero heights to `z'` (`padHeights`) has,
 in dimension `m + 2`, the row rank of `(q, z')` in dimension `m' + 2` plus
 `(D − D')(|V(G)| − 1)`, where `D' = screwDim (m' + 1)` and `D = screwDim (m + 1)`, stated in `ℤ`
@@ -116,7 +116,7 @@ theorem _root_.Graph.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_
   rw [hF]
   exact BodyHingeFramework.finrank_span_rigidityRows_map_injective _ (screwEmbed_injective _) hG
 
-/-- **Padded heights stay in the lifting space** (`lem:pencil-d-embed-config-rank`): if each of
+/-- **Padded heights stay in the lifting space** (`lem:pencil-zero-heights-rank`): if each of
 the `m'` heights `z'` lies in the lifting space `L(q)` (`Graph.liftingSpaceGrade`), so does each
 height of `padHeights m z'`, a height of `z'` or the zero height, which the subspace `L(q)`
 contains. -/
@@ -129,7 +129,7 @@ theorem _root_.Graph.padHeights_mem_liftingSpaceGrade {G : Graph α β} {q : α 
   · simpa [padHeights, hi] using hz (i.castLT hi)
   · simp [padHeights, hi, ← Pi.zero_def]
 
-/-- **The general lifted picture in a lower dimension** (`lem:pencil-d-lifted-rank-of-le`): let `K`
+/-- **The general lifted picture in a lower dimension** (`lem:pencil-lifted-rank-of-le`): let `K`
 be infinite and `G` connected, `m' ≤ m` with `def_{m'+2}(G) = def_{m+2}(G)`. If the general lifted
 picture of `G` has the deficiency rank in dimension `m' + 2` (`Graph.HasLiftedRankGrade`), it has
 it in dimension `m + 2`.

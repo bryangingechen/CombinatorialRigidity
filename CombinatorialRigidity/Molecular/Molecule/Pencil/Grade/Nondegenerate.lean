@@ -10,17 +10,17 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Embedding
 /-!
 # Nondegenerate pencil realizations in every dimension
 
-`def:pencil-d-nondegenerate` and `lem:pencil-d-nondegenerate-three`
+`def:pencil-d-nondegenerate` and `lem:pencil-nondegenerate-three`
 (`blueprint/src/chapter/pencil-realizations.tex`, `sec:pencil-nondegenerate` and
-`sec:pencil-duality`), and nondegeneracy under linear maps, for `lem:pencil-d-lift-realization` and
-`lem:pencil-d-nondegenerate-feasible` (`blueprint/src/chapter/pencil-nondegenerate.tex`). A pencil
-realization in grade `k` (dimension `d = k + 1`) is *nondegenerate*
-(`IsNondegPencilPlaneRealization`) when its normals and subspaces satisfy `PencilNondegConditions`:
-the normals of the two ends of every link are linearly independent, those of the closed
-neighbourhood of a body that is not a hub are, and the subspaces of at least two members of a closed
-hub-neighbourhood meet in dimension at most `4 - |S|`. The multigraph is *nondegeneracy-feasible*
-(`GradedPencilNondegFeasible`) when it has one, and has a *generic* one
-(`HasGradedNondegPencilRealization`) when the rows of one span the deficiency rank.
+`sec:pencil-realization-three`), and nondegeneracy under linear maps, for
+`lem:pencil-lift-realization` and `lem:pencil-nondegenerate-dimensions`
+(`blueprint/src/chapter/pencil-nondegenerate.tex`). A pencil realization in grade `k` (dimension
+`d = k + 1`) is *nondegenerate* (`IsNondegPencilPlaneRealization`) when its normals and subspaces
+satisfy `PencilNondegConditions`: the normals of the two ends of every link are linearly
+independent, those of the closed neighbourhood of a body that is not a hub are, and the subspaces of
+at least two members of a closed hub-neighbourhood meet in dimension at most `4 - |S|`. The
+multigraph is *nondegeneracy-feasible* (`GradedPencilNondegFeasible`) when it has one, and has a
+*generic* one (`HasGradedNondegPencilRealization`) when the rows of one span the deficiency rank.
 
 In dimension three, with `Π_v = n_v^⊥`, the conditions are those of `IsNondegPencilRealization` on
 the polarity's image (`isNondegPencilPlaneRealization_two_iff`, through
@@ -89,7 +89,7 @@ theorem iInf_dotPerp_span_singleton_eq {N : ℕ} (n : α → Fin N → K) (S : F
   exact ⟨fun h i => h i i.2, fun h w hw => h ⟨w, hw⟩⟩
 
 /-- **The dimension of an intersection of orthogonals** (a step of
-`lem:pencil-d-nondegenerate-three`): `dim ⋂_{w ∈ S} n_w^⊥ + |S| ≤ N` exactly when the `n_w`,
+`lem:pencil-nondegenerate-three`): `dim ⋂_{w ∈ S} n_w^⊥ + |S| ≤ N` exactly when the `n_w`,
 `w ∈ S`, are linearly independent. -/
 theorem finrank_iInf_dotPerp_add_card_le_iff {N : ℕ} (n : α → Fin N → K) (S : Finset α) :
     Module.finrank K (⨅ w ∈ S, dotPerp (K ∙ n w) : Submodule K (Fin N → K)) + S.card ≤ N ↔
@@ -111,7 +111,7 @@ theorem finrank_iInf_dotPerp_add_card_le_iff {N : ℕ} (n : α → Fin N → K) 
   rw [hiff]
   omega
 
-/-- **The conditions in dimension three** (a step of `lem:pencil-d-nondegenerate-three`): with
+/-- **The conditions in dimension three** (a step of `lem:pencil-nondegenerate-three`): with
 `Π_v = n_v^⊥` and `n_v ≠ 0`, the three conditions on `b` and `Π` are those of
 `IsNondegPencilRealization` on the points `b` and the normals `n`, without the realization. -/
 theorem pencilNondegConditions_dotPerp_iff {G : Graph α β} {b n : α → Fin 4 → K}
@@ -138,7 +138,7 @@ theorem pencilNondegConditions_dotPerp_iff {G : Graph α β} {b n : α → Fin 4
       subst ht'
       exact LinearIndepOn.singleton (hn w (ht hw).1.1)
 
-/-- **Nondegeneracy in dimension three** (`lem:pencil-d-nondegenerate-three`): a pencil realization
+/-- **Nondegeneracy in dimension three** (`lem:pencil-nondegenerate-three`): a pencil realization
 in dimension three with normals `b` and subspaces `n^⊥` is nondegenerate exactly when its image
 under the polarity, with normals `n` and points `b`, is. -/
 theorem isNondegPencilPlaneRealization_two_iff {G : Graph α β} {F : BodyHingeFramework K 2 α β}
@@ -199,7 +199,7 @@ theorem HasPencilPlaneRealization.congr_plane {k : ℕ} {G : Graph α β}
   rw [← hpl u huv.left_mem, ← hpl v huv.right_mem]
   exact h.2.2.2 e u v huv
 
-/-- **Nondegeneracy-feasibility in dimension three** (`lem:pencil-d-nondegenerate-three`). -/
+/-- **Nondegeneracy-feasibility in dimension three** (`lem:pencil-nondegenerate-three`). -/
 theorem gradedPencilNondegFeasible_two_iff (G : Graph α β) :
     GradedPencilNondegFeasible K 2 G ↔ PencilNondegFeasible K G := by
   constructor
@@ -214,7 +214,7 @@ theorem gradedPencilNondegFeasible_two_iff (G : Graph α β) :
     have hn : ∀ v ∈ V(G), normal v ≠ 0 := hnd.1.1.2.1
     exact (pencilNondegConditions_dotPerp_iff hn).2 hnd.2
 
-/-- **A generic pencil realization in dimension three** (`lem:pencil-d-nondegenerate-three`): the
+/-- **A generic pencil realization in dimension three** (`lem:pencil-nondegenerate-three`): the
 two definitions ask for the same rank. -/
 theorem hasGradedNondegPencilRealization_two_iff (n : ℕ) (G : Graph α β) :
     HasGradedNondegPencilRealization K 2 n G ↔ HasNondegPencilRealization K n G := by
@@ -242,7 +242,7 @@ theorem finrank_map_of_injOn {V W : Type*} [AddCommGroup V] [Module K V] [AddCom
   refine LinearMap.finrank_range_of_inj fun x y hxy => Subtype.ext (h x.2 y.2 hxy)
 
 /-- **Nondegeneracy pulls back along a map injective on the subspaces**
-(`lem:pencil-d-lift-realization`, the step on the conditions). -/
+(`lem:pencil-lift-realization`, the step on the conditions). -/
 theorem PencilNondegConditions.of_map {N N' : ℕ} {G : Graph α β} {b : α → Fin N → K}
     {plane : α → Submodule K (Fin N → K)} (p : (Fin N → K) →ₗ[K] (Fin N' → K))
     (hinj : ∀ v ∈ V(G), Set.InjOn p (plane v))
@@ -267,7 +267,7 @@ theorem PencilNondegConditions.of_map {N N' : ℕ} {G : Graph α β} {b : α →
     omega
 
 /-- **Nondegeneracy is kept by an injective linear map** (a step of
-`lem:pencil-d-nondegenerate-feasible`). -/
+`lem:pencil-nondegenerate-dimensions`). -/
 theorem PencilNondegConditions.map {N N' : ℕ} {G : Graph α β} {b : α → Fin N → K}
     {plane : α → Submodule K (Fin N → K)} (p : (Fin N → K) →ₗ[K] (Fin N' → K))
     (hp : Function.Injective p) (h : PencilNondegConditions G b plane) :
@@ -294,7 +294,7 @@ theorem PencilNondegConditions.map {N N' : ℕ} {G : Graph α β} {b : α → Fi
     omega
 
 /-- **The embedding of a nondegenerate realization is nondegenerate**
-(a step of `lem:pencil-d-nondegenerate-feasible`). -/
+(a step of `lem:pencil-nondegenerate-dimensions`). -/
 theorem IsNondegPencilPlaneRealization.map_gradeEmbed {k' k : ℕ} [NeZero k'] (h : k' ≤ k)
     {G : Graph α β} {F : BodyHingeFramework K k' α β} {normal : α → Fin (k' + 2) → K}
     {plane : α → Submodule K (Fin (k' + 2) → K)}

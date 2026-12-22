@@ -291,7 +291,7 @@ A fifth continuation (phases~39--40) strengthens the multigraph form of
 Theorem~5.6 in the hinge-coplanar model, in dimension three. A
 \emph{pencil realization} gives each body of a hinge-coplanar realization
 a point of its panel, through which every hinge at the body passes
-(\cref{def:pencil-panel-realization}). The hinges at a body then form a
+(\cref{def:pencil-realization}). The hinges at a body then form a
 pencil of lines through a point in a plane. In the molecular reading, the
 panel is the plane of an atom's bonds and the point is the atom's centre.
 Over every infinite field, every spanning multigraph $G$ has a pencil
@@ -324,18 +324,18 @@ space (\cref{def:pencil-lifting-space}).
 
 For every simple connected graph of minimum degree at least two, the
 general lifted picture has the deficiency rank
-(\cref{thm:pencil-lifted-coverage}). The proof is a strong induction on
+(\cref{thm:pencil-lifted-rank-three}). The proof is a strong induction on
 the number of bodies. There are steps at a cut vertex, at a path of
 bridges, at a cycle and at a chain of bodies of degree two, and steps by
 contraction (\cref{sec:pencil-induction}). A case analysis shows that
 some step applies to every such graph (\cref{sec:pencil-cases}). Over an
 admissible picture adjacent bodies have distinct points, so the first
 statement follows (in every dimension,
-\cref{lem:pencil-d-distinct-statement}). The second does not follow in
+\cref{lem:pencil-reduction-simple}). The second does not follow in
 this way. At $K_{2,3}$, no lifted picture over a general picture is
-nondegenerate (\cref{lem:pencil-lifted-two-hubs-obstruction}). The
+nondegenerate (\cref{lem:pencil-three-common-neighbours}). The
 second statement is instead the case of dimension three of the
-nondegenerate claim in every dimension (\cref{thm:pencil-d-generic}).
+nondegenerate claim in every dimension (\cref{thm:pencil-nondegenerate-rank}).
 
 The first step of phase~40 extended Theorems~5.5 and~5.6 and the
 molecular conjecture to dimension two. It also proved a form of
@@ -349,17 +349,17 @@ Jackson and Jord\'an's rank formula for these frameworks, as an equality
 for the dimension of the lifting space at a general picture. We derive
 that equality from the planar case of the non-spanning form of
 Theorem~5.6, so that it too holds over every infinite field
-(\cref{sec:main-component-jj}).
+(\cref{sec:pencil-lifting-space-dim}).
 
 A sixth continuation (phase~42) proves the pencil realization theorem in
-projective $d$-space for every $d \ge 3$ (\cref{cor:pencil-d-claims}). There the
+projective $d$-space for every $d \ge 3$ (\cref{cor:pencil-claims}). There the
 hinges at a body form a pencil when they lie in a hyperplane and contain a
 common $(d-3)$-flat of it. Over every infinite field, every multigraph
 with at least one body has a pencil realization at the deficiency rank in
 dimension $d$. If it is simple, it has one in which adjacent bodies have
 distinct hyperplanes, and if it also has a nondegenerate pencil
 realization, it has a nondegenerate one at the deficiency rank
-(\cref{cor:pencil-d-claims}). A pencil realization at the
+(\cref{cor:pencil-claims}). A pencil realization at the
 deficiency rank is in particular a hinge-coplanar one, so the theorem
 strengthens KT Theorem~5.6 in every dimension. Its proof runs the
 induction of \cref{sec:pencil-induction} once with $d - 2$ heights, calling
@@ -389,13 +389,13 @@ and gave a Lean declaration to each claim the chapters made without one.
 Phase~43 made the proof of the pencil realization theorem simpler,
 without changing what it proves. The theorem in dimension three is the
 case $d = 3$ of the theorem in every dimension
-(\cref{cor:pencil-d-claims}), with the cases of the reduction
+(\cref{cor:pencil-claims}), with the cases of the reduction
 proved once, in every dimension (\cref{sec:pencil-reduction}). The reduction runs on structural cases (\cref{thm:pencil-reduction}),
 and the two cases of the three-dimensional case analysis that the proof
 does not need are gone: where no other step applies,
-\cref{thm:pencil-lifted-theorem-s} finds a rigid set to contract. A remark
+\cref{thm:pencil-additive-set} finds a rigid set to contract. A remark
 shows why the nondegenerate claim is not proved by the induction on lifted
-pictures (\cref{rem:pencil-lifted-flatness}). The two statements of
+pictures (\cref{rem:pencil-planar-rigid-one-panel}). The two statements of
 phase~39 are gone, as special cases of the theorem's claims that no
 proof used.
 Phase~44 set the proof against its sources in scene analysis: the

@@ -987,10 +987,10 @@ lemma edgeSet_rigidContract (G H : Graph α β) (r : α) :
   simp [rigidContract, edgeSet_deleteEdges]
 
 /-- **Contracting an induced subgraph keeps a graph loopless** (a step of
-`lem:pencil-d-nonsimple-case`): if `G` is loopless and `r ∈ X`, the contraction of `G[X]` to `r`
-is loopless. Its edges are the edges of `G` not in `G[X]`, each with an end outside `X`. That end
-is fixed by `collapseTo r X`, and the other goes to `r ∈ X` or is fixed, so the two stay distinct.
-Contracting a subgraph that leaves out an edge with both ends in it makes that edge a loop
+`lem:pencil-reduction-parallel-edges`): if `G` is loopless and `r ∈ X`, the contraction of `G[X]` to
+`r` is loopless. Its edges are the edges of `G` not in `G[X]`, each with an end outside `X`. That
+end is fixed by `collapseTo r X`, and the other goes to `r ∈ X` or is fixed, so the two stay
+distinct. Contracting a subgraph that leaves out an edge with both ends in it makes that edge a loop
 (`def:rigid-contraction`). -/
 lemma Loopless.rigidContract_induce {G : Graph α β} (hG : G.Loopless) {X : Set α} {r : α}
     (hr : r ∈ X) : (G.rigidContract (G.induce X) r).Loopless := by

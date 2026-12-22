@@ -14,17 +14,17 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Realization
 
 The three lemmas of linear algebra that the cases of the reduction in every dimension use
 (`sec:pencil-reduction`, `blueprint/src/chapter/pencil-reduction.tex`; the first is stated in
-`sec:pencil-extension`, `blueprint/src/chapter/pencil-realizations.tex`, with its converse), at
+`sec:pencil-hinge-of-edge`, `blueprint/src/chapter/pencil-realizations.tex`, with its converse), at
 grade `k`, in `K^(k+2)`. In the polar form of a pencil realization (`HasPencilPlaneRealization`),
 a hinge at a link `uv` that lies in the panels of `u` and `v` and passes through the orthogonals of
 their three-dimensional subspaces `Π_u`, `Π_v` is the hinge `C_B` of a two-dimensional subspace
 `B ⊆ Π_u ∩ Π_v` containing the two normals: the extensor of a basis of `B^⊥`. Every such `B`
-gives one, distinct subspaces giving independent hinges (`lem:pencil-d-two-pencil-extension`), and
-there are no other hinges (`lem:pencil-d-two-pencil-hinges`). A linear automorphism `g` of
+gives one, distinct subspaces giving independent hinges (`lem:pencil-hinge-in-two-pencils`), and
+there are no other hinges (`lem:pencil-every-hinge-in-two-pencils`). A linear automorphism `g` of
 `K^(k+2)` moves a pencil realization to one of the same rank, the normals and subspaces by `g` and
-the hinges by the screw map of its inverse transpose (`lem:pencil-d-projective-transport`), and some
+the hinges by the screw map of its inverse transpose (`lem:pencil-realization-linear-map`), and some
 `g` puts the normals `b_u` and `g b_v` of a cut edge, independent, in `Π_u ∩ gΠ_v`
-(`lem:pencil-d-cut-reposition`). At grade `2` the converse, in the point form, is
+(`lem:pencil-move-one-side`). At grade `2` the converse, in the point form, is
 `exists_extensor_two_pencils_iff`, whose forward half is the general one with `Π = q^⊥`, and the
 last, read for points `b` and planes `Π`, is the move of the cut case in dimension three
 (`sec:pencil-theorem-reduction`).
@@ -36,14 +36,14 @@ last, read for points `b` and planes `Π`, is the move of the cut case in dimens
 ## Main results
 
 * `perpExtensor_two_pencils`, `linearIndependent_perpExtensor_pair`: the two parts of
-  `lem:pencil-d-two-pencil-extension`.
+  `lem:pencil-hinge-in-two-pencils`.
 * `exists_eq_smul_perpExtensor`, `exists_extensor_two_pencils_iff_grade`: the two statements of
-  `lem:pencil-d-two-pencil-hinges`.
+  `lem:pencil-every-hinge-in-two-pencils`.
 * `exists_extensor_two_pencils_iff`, with its forward half `exists_extensor_two_pencils`: part (2)
   of `lem:pencil-mutually-incident`, the statement at `d = 3`, for points.
 * `hasPencilPlaneRealization_mapExtensor_screwEquivOfLinearEquiv`:
-  `lem:pencil-d-projective-transport`.
-* `exists_reposition_planes`: `lem:pencil-d-cut-reposition`.
+  `lem:pencil-realization-linear-map`.
+* `exists_reposition_planes`: `lem:pencil-move-one-side`.
 -/
 
 @[expose] public section
@@ -55,9 +55,9 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {α β : Type*}
 
-/-! ## `lem:pencil-d-two-pencil-extension` and `lem:pencil-d-two-pencil-hinges` -/
+/-! ## `lem:pencil-hinge-in-two-pencils` and `lem:pencil-every-hinge-in-two-pencils` -/
 
-/-- **The hinge of a two-dimensional subspace** (`C_B` of `lem:pencil-d-two-pencil-extension`): for
+/-- **The hinge of a two-dimensional subspace** (`C_B` of `lem:pencil-hinge-in-two-pencils`): for
 a subspace `B` of `K^(k+2)` of dimension two, the extensor of a basis of its orthogonal `B^⊥`, of
 dimension `k` (`exists_extensor_eq_perpExtensor`); `0` when `B^⊥` does not have dimension `k`. -/
 noncomputable def perpExtensor {k : ℕ} (B : Submodule K (Fin (k + 2) → K)) : ScrewSpace K k :=
@@ -68,7 +68,7 @@ noncomputable def perpExtensor {k : ℕ} (B : Submodule K (Fin (k + 2) → K)) :
   else 0
 
 /-- **`C_B` is the extensor of a basis of `B^⊥`** (the definition of `C_B` in
-`lem:pencil-d-two-pencil-extension`): for `B` of dimension two, `B^⊥` has dimension `k`
+`lem:pencil-hinge-in-two-pencils`): for `B` of dimension two, `B^⊥` has dimension `k`
 (`finrank_dotPerp`), and `perpExtensor B` is the extensor of `k` linearly independent vectors that
 span it. -/
 theorem exists_extensor_eq_perpExtensor {k : ℕ} {B : Submodule K (Fin (k + 2) → K)}
@@ -86,7 +86,7 @@ theorem exists_extensor_eq_perpExtensor {k : ℕ} {B : Submodule K (Fin (k + 2) 
   · rw [finrank_span_eq_card hli, Fintype.card_fin, h]
   · rw [perpExtensor, dite_eq_left h, ScrewSpace.val_mk]
 
-/-- **A hinge in two pencils, in every dimension** (`lem:pencil-d-two-pencil-extension`, part (1)):
+/-- **A hinge in two pencils, in every dimension** (`lem:pencil-hinge-in-two-pencils`, part (1)):
 if a two-dimensional `B` contains `b_u` and `b_v` and lies in `Π_u` and in `Π_v`, then `C_B` is
 nonzero, lies in the panels with normals `b_u` and `b_v` (`ExtensorInPanel`), and passes through
 `Π_u^⊥` and `Π_v^⊥` (`ExtensorThroughSubspace`). The vectors of `C_B` span `B^⊥`
@@ -111,7 +111,7 @@ theorem perpExtensor_two_pencils {k : ℕ} {B Pu Pv : Submodule K (Fin (k + 2) �
   rw [h0, ScrewSpace.val_zero] at hval
   exact (extensor_ne_zero_iff_linearIndependent p).2 hli hval.symm
 
-/-- **Every hinge in two pencils is some `C_B`** (`lem:pencil-d-two-pencil-hinges`, its first
+/-- **Every hinge in two pencils is some `C_B`** (`lem:pencil-every-hinge-in-two-pencils`, its first
 statement): a nonzero `C` in the panels of `b_u` and `b_v` that passes through `Π_u^⊥` and `Π_v^⊥`
 is a nonzero multiple of `C_B` for a two-dimensional `B ⊆ Π_u ∩ Π_v` containing `b_u` and `b_v`. As
 `C ≠ 0` and lies in the panel of `b_u`, it is the extensor of independent vectors orthogonal to
@@ -157,13 +157,13 @@ theorem exists_eq_smul_perpExtensor {k : ℕ} {C : ScrewSpace K k}
   refine ⟨c, fun h0 => hC ?_, hCeq⟩
   rw [hCeq, h0, zero_smul]
 
-/-- **When a hinge in two pencils exists** (`lem:pencil-d-two-pencil-hinges`, its second
+/-- **When a hinge in two pencils exists** (`lem:pencil-every-hinge-in-two-pencils`, its second
 statement): for `b_u ≠ 0`, a nonzero `C` in the panels of `b_u` and `b_v` that passes through
 `Π_u^⊥` and `Π_v^⊥` exists if and only if `b_u, b_v ∈ Π_u ∩ Π_v` and `dim (Π_u ∩ Π_v) ≥ 2`. Such a
 `C` is a multiple of `C_B` for some `B` (`exists_eq_smul_perpExtensor`), which gives the
 conditions. Conversely, let `B` be the span of `b_u` and `b_v` if they are independent, and
 otherwise of `b_u` and a vector of `Π_u ∩ Π_v` independent of it
-(`exists_mem_linearIndependent_pair`); then part (1) of `lem:pencil-d-two-pencil-extension` applies
+(`exists_mem_linearIndependent_pair`); then part (1) of `lem:pencil-hinge-in-two-pencils` applies
 (`perpExtensor_two_pencils`). -/
 theorem exists_extensor_two_pencils_iff_grade {k : ℕ} {bu bv : Fin (k + 2) → K}
     {Pu Pv : Submodule K (Fin (k + 2) → K)} (hbu : bu ≠ 0) :
@@ -229,7 +229,7 @@ theorem exists_extensor_two_pencils {n_u n_v pt_u pt_v : Fin 4 → K}
       (Pv := dotPerp (K ∙ pt_v)) hu_ne).2 ⟨⟨hmem hu_inc, hmem hcv⟩, ⟨hmem hcu, hmem hv_inc⟩, hdim⟩
 
 /-- **The two-pencil extension step and its converse** (`lem:pencil-mutually-incident`, part (2),
-the statement of `lem:pencil-d-two-pencil-hinges` at `d = 3`, for points): let
+the statement of `lem:pencil-every-hinge-in-two-pencils` at `d = 3`, for points): let
 `n_u ≠ 0`, `pt_u ⬝ᵥ n_u = 0` and `pt_v ⬝ᵥ n_v = 0`. The two bodies are mutually incident, that is,
 `pt_u ⬝ᵥ n_v = 0` and `pt_v ⬝ᵥ n_u = 0`, iff some nonzero `C : ScrewSpace K 2` lies in both panels
 and passes through both points. The forward direction is `exists_extensor_two_pencils`, and the
@@ -249,7 +249,7 @@ theorem exists_extensor_two_pencils_iff {n_u n_v pt_u pt_v : Fin 4 → K} (hu_ne
     exact ⟨dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint hC h_nv h_tu,
            dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint hC h_nu h_tv⟩
 
-/-- **The hinges of two different subspaces are independent** (`lem:pencil-d-two-pencil-extension`,
+/-- **The hinges of two different subspaces are independent** (`lem:pencil-hinge-in-two-pencils`,
 part (2)), for `k ≥ 1`: if `B ≠ B'` both have dimension two, `C_B` and `C_{B'}` are linearly
 independent. Otherwise `C_{B'} = a • C_B`, which lies in the panel of every vector of `B`
 (`ExtensorInPanel.smul`); as `C_{B'} ≠ 0`, every expression of it as an extensor has vectors
@@ -278,9 +278,9 @@ theorem linearIndependent_perpExtensor_pair {k : ℕ} [NeZero k]
     exact dotProduct_eq_zero_of_mem_span_range hperp hy
   exact hne (Submodule.eq_of_le_of_finrank_eq hmem (by rw [hB, hB']))
 
-/-- **Two planes through a normal** (the two independent hinges of `lem:pencil-d-base-case` and
-`lem:pencil-d-nonsimple-case`): a three-dimensional `P` containing `b ≠ 0` has two different
-two-dimensional subspaces `B₁ ≠ B₂` containing `b`: `B₁ = span {b, c₁}` for some `c₁ ∈ P`
+/-- **Two planes through a normal** (the two independent hinges of `lem:pencil-reduction-two-bodies`
+and `lem:pencil-reduction-parallel-edges`): a three-dimensional `P` containing `b ≠ 0` has two
+different two-dimensional subspaces `B₁ ≠ B₂` containing `b`: `B₁ = span {b, c₁}` for some `c₁ ∈ P`
 independent of `b`, and `B₂ = span {b, c₂}` for some `c₂ ∈ P` off `B₁`. Their hinges are linearly
 independent (`linearIndependent_perpExtensor_pair`). -/
 theorem exists_two_planes_of_mem {n : ℕ} {P : Submodule K (Fin n → K)} {b : Fin n → K}
@@ -301,10 +301,10 @@ theorem exists_two_planes_of_mem {n : ℕ} {P : Submodule K (Fin n → K)} {b : 
   · rw [Submodule.span_le, Set.insert_subset_iff, Set.singleton_subset_iff]; exact ⟨hbP, hc₂⟩
   · rw [h]; exact Submodule.subset_span (Set.mem_insert_of_mem _ rfl)
 
-/-! ## `lem:pencil-d-projective-transport` -/
+/-! ## `lem:pencil-realization-linear-map` -/
 
 /-- **Moving a pencil realization by a linear map, in every dimension**
-(`lem:pencil-d-projective-transport`): let `g` be a linear automorphism of `K^(k+2)` and `h` its
+(`lem:pencil-realization-linear-map`): let `g` be a linear automorphism of `K^(k+2)` and `h` its
 inverse transpose, `h x ⬝ g y = x ⬝ y`. A pencil realization `(F, b, Π)` of `G` moves to one with
 the hinges `Λ_h(C_e)` (`BodyHingeFramework.mapExtensor` by the screw map
 `BodyHingeFramework.screwEquivOfLinearEquiv h`, `def:induced-screw-map`), the normals `g b_v` and
@@ -359,9 +359,9 @@ theorem hasPencilPlaneRealization_mapExtensor_screwEquivOfLinearEquiv {k : ℕ} 
   rw [BodyHingeFramework.mapExtensor_supportExtensor]
   exact (map_ne_zero_iff _ (LinearEquiv.injective _)).2 (hSnz e)
 
-/-! ## `lem:pencil-d-cut-reposition` -/
+/-! ## `lem:pencil-move-one-side` -/
 
-/-- **Moving one side of a cut edge, in every dimension** (`lem:pencil-d-cut-reposition`): for
+/-- **Moving one side of a cut edge, in every dimension** (`lem:pencil-move-one-side`): for
 nonzero `b_u ∈ Π_u` and `b_v ∈ Π_v`, with `Π_u` and `Π_v` three-dimensional, some linear
 automorphism `g` of `K^(k+2)` makes `b_u` and `g b_v` linearly independent and puts both in
 `Π_u ∩ g Π_v`. Take `c ∈ Π_u` independent of `b_u` and `c' ∈ Π_v` independent of `b_v`

@@ -12,9 +12,9 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Carrier
 /-!
 # Closed polygons with independent joins, in every dimension
 
-The polygon half of `sec:pencil-d-long` (`blueprint/src/chapter/pencil-induction.tex`): the five
-nodes `lem:pencil-d-polygon-star`, `lem:pencil-d-polygon-insert`, `lem:pencil-d-polygon-normal`,
-`lem:pencil-d-polygons` and `lem:pencil-d-polygon-collapse`, the placements behind a long cycle and
+The polygon half of `sec:pencil-cycle-long-chains` (`blueprint/src/chapter/pencil-induction.tex`):
+the five nodes `lem:pencil-polygon-star`, `lem:pencil-polygon-insert`, `lem:pencil-polygon-normal`,
+`lem:pencil-polygons` and `lem:pencil-polygon-collapse`, the placements behind a long cycle and
 a long open ear in dimension `d = k + 1` (Phase 40's `d = 3` hexagon made `d`-general). The
 constructions are those of the CERT workbook (`notes/attacks/cert/workbook.md`), S1, S2, S4, S5, S6
 and S7, as the chapter cites them.
@@ -27,15 +27,15 @@ points `gradeMk 0 0 0 1`, `gradeMk 1 0 0 1`, `gradeMk 0 1 0 1` are the chapter's
 and `screwDim (m + 1)` is `D`.
 
 * `linearIndependent_polygon_vertices` and `exists_linearEquiv_polygon_normal`:
-  `lem:pencil-d-polygon-normal`, parts (1) and (2). Three consecutive vertices are independent,
+  `lem:pencil-polygon-normal`, parts (1) and (2). Three consecutive vertices are independent,
   and a last-coordinate-preserving linear equivalence puts them at `p₁, p₀, p₂`.
-* `exists_normalsJoin_notMem_span_polygon`: `lem:pencil-d-polygon-star`, a vertex and a vector
+* `exists_normalsJoin_notMem_span_polygon`: `lem:pencil-polygon-star`, a vertex and a vector
   whose join leaves the span of the polygon's joins, when `n < D`.
-* `exists_insertNth_linearIndependent_join`: `lem:pencil-d-polygon-insert`, a vertex inserted after
+* `exists_insertNth_linearIndependent_join`: `lem:pencil-polygon-insert`, a vertex inserted after
   `Y i` keeps the joins independent, over a field of at least four elements.
-* `exists_polygon_linearIndependent_join`: `lem:pencil-d-polygons`, an `n`-gon with independent
+* `exists_polygon_linearIndependent_join`: `lem:pencil-polygons`, an `n`-gon with independent
   joins and `Y (-1), Y 0, Y 1 = p₁, p₀, p₂`, for `3 ≤ n ≤ D`.
-* `polygonCollapse`, `polygonCollapseEdge` and their lemmas: `lem:pencil-d-polygon-collapse`, at
+* `polygonCollapse`, `polygonCollapseEdge` and their lemmas: `lem:pencil-polygon-collapse`, at
   index level. The chapter's closed `N`-gon `Y` is not in these statements: a consumer places the
   body `c j` at `Y (polygonCollapse N M j)`, and the lemmas say which `N` edges of the cycle on `M`
   bodies carry the joins `J_0, ..., J_{N-1}`.
@@ -52,9 +52,9 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {k m : ℕ}
 
-/-! ## Three consecutive vertices (`lem:pencil-d-polygon-normal`) -/
+/-! ## Three consecutive vertices (`lem:pencil-polygon-normal`) -/
 
-/-- `lem:pencil-d-polygon-normal`, part (1) (CERT workbook, S1). In a closed `n`-gon with `3 ≤ n`
+/-- `lem:pencil-polygon-normal`, part (1) (CERT workbook, S1). In a closed `n`-gon with `3 ≤ n`
 and independent joins, any three consecutive vertices `Y (i - 1)`, `Y i`, `Y (i + 1)` are
 linearly independent. The join `J (i - 1)` is nonzero, so the first two are independent; a
 relation `Y (i + 1) = α Y (i - 1) + β Y i` makes `J i = -α J (i - 1)`, a nontrivial relation
@@ -116,7 +116,7 @@ theorem linearIndependent_gradeMk_P :
   simp at h0 h1 hl
   intro j; fin_cases j <;> simp <;> grind
 
-/-- `lem:pencil-d-polygon-normal`, part (2) (CERT workbook, S2 (a)). For a closed `n`-gon with
+/-- `lem:pencil-polygon-normal`, part (2) (CERT workbook, S2 (a)). For a closed `n`-gon with
 independent joins and every vertex of last coordinate `1`, and any index `i`, a linear
 equivalence `g` of the ambient space keeps the last coordinate, sends `Y (i - 1)`, `Y i`, `Y (i
 + 1)` to `p₁`, `p₀`, `p₂`, and the polygon `g (Y j)` has independent joins and last coordinates
@@ -194,14 +194,14 @@ theorem exists_linearEquiv_polygon_normal {n : ℕ} [NeZero n] (hn : 3 ≤ n)
   simp only [Function.comp_apply, LinearEquiv.coe_coe, exteriorPower_map_normalsJoin]
 
 
-/-! ## A line through a vertex off the span of the joins (`lem:pencil-d-polygon-star`) -/
+/-! ## A line through a vertex off the span of the joins (`lem:pencil-polygon-star`) -/
 
 /-- The exterior square of `K^(k+2)` has dimension `D = screwDim k`. -/
 theorem finrank_exteriorPower_two_eq_screwDim :
     Module.finrank K (⋀[K]^2 (Fin (k + 2) → K)) = screwDim k := by
   rw [exteriorPower.finrank_eq, Module.finrank_pi, Fintype.card_fin]
 
-/-- `lem:pencil-d-polygon-star` (CERT workbook, S4). A closed `n`-gon with independent joins and `n
+/-- `lem:pencil-polygon-star` (CERT workbook, S4). A closed `n`-gon with independent joins and `n
 < D = screwDim k` has a vertex `Y i` and a vector `u` with `Y i ∨ u` outside the span `W(Y)` of
 its joins. If the vertices span the space, every join lies in `W(Y)` by linearity in the first
 point, and the joins span `⋀²` (`exteriorPower.ιMulti_span`), against `dim W(Y) = n < D`.
@@ -263,7 +263,7 @@ theorem exists_normalsJoin_notMem_span_polygon {n : ℕ} [NeZero n]
     rw [LinearMap.mem_ker, hφ, hψ₂Y, zero_mul, sub_zero] at this
     exact mul_ne_zero hψ₁ hψ₂u this
 
-/-! ## Inserting a vertex (`lem:pencil-d-polygon-insert`) -/
+/-! ## Inserting a vertex (`lem:pencil-polygon-insert`) -/
 
 /-- A line `v + t • w` with `v ∉ S` meets the subspace `S` for at most one parameter `t`: two such
 parameters force `w ∈ S`, hence `v ∈ S`. -/
@@ -277,7 +277,7 @@ theorem eq_of_add_smul_mem_of_add_smul_mem {V : Type*} [AddCommGroup V] [Module 
     exact (S.smul_mem_iff (sub_ne_zero.2 hne)).1 this
   exact hv (by simpa using S.sub_mem h₁ (S.smul_mem t₁ hw))
 
-/-- `lem:pencil-d-polygon-insert` (CERT workbook, S5). Let `K` have at least four elements, `Y` be a
+/-- `lem:pencil-polygon-insert` (CERT workbook, S5). Let `K` have at least four elements, `Y` be a
 closed `n`-gon with independent joins and last coordinates `1`, and `Y i ∨ u ∉ W(Y)`. Then some
 `y` of last coordinate `1` makes the `(n + 1)`-gon with `y` inserted after `Y i` (`Fin.insertNth
 i.succ y Y`) have independent joins. Take `y = (Y i + t u) / (1 + t ω)`, `ω` the last coordinate
@@ -383,9 +383,9 @@ theorem exists_insertNth_linearIndependent_join (hK : 4 ≤ ENat.card K) {n : �
   change _ ≤ Module.finrank K S
   omega
 
-/-! ## Closed polygons with independent joins (`lem:pencil-d-polygons`) -/
+/-! ## Closed polygons with independent joins (`lem:pencil-polygons`) -/
 
-/-- The base case of `lem:pencil-d-polygons`: the triangle `(p₀, p₁, p₂)` has independent joins.
+/-- The base case of `lem:pencil-polygons`: the triangle `(p₀, p₁, p₂)` has independent joins.
 Three `2 × 2` minors (`exists_linearMap_normalsJoin_eq`, on the coordinate pairs `0, 1`, `0,
 last` and `1, last`) separate the three joins, in place of the chapter's basis of `⋀²`. -/
 theorem linearIndependent_join_triangle :
@@ -408,7 +408,7 @@ theorem linearIndependent_join_triangle :
   simp [Fin.sum_univ_three, h01, h0L, h1L] at e01 e0L e1L
   intro j; fin_cases j <;> simp <;> grind
 
-/-- The induction behind `lem:pencil-d-polygons`: for every `n` with `n + 3 ≤ D`, an `(n + 3)`-gon
+/-- The induction behind `lem:pencil-polygons`: for every `n` with `n + 3 ≤ D`, an `(n + 3)`-gon
 with independent joins and last coordinates `1`. The base is the triangle
 (`linearIndependent_join_triangle`), the step the star and the insertion
 (`exists_normalsJoin_notMem_span_polygon`, `exists_insertNth_linearIndependent_join`). -/
@@ -427,7 +427,7 @@ theorem exists_polygon_linearIndependent_join_aux (hK : 4 ≤ ENat.card K) :
     · rw [Fin.insertNth_apply_same]; exact hy1
     · rw [Fin.insertNth_apply_succAbove]; exact hY1 j
 
-/-- `lem:pencil-d-polygons` (CERT workbook, S6 (C1), with S2 (a) at `i = 0`). Over a field of at
+/-- `lem:pencil-polygons` (CERT workbook, S6 (C1), with S2 (a) at `i = 0`). Over a field of at
 least four elements, for every `3 ≤ n ≤ D = screwDim (m + 1)` there is a closed `n`-gon with
 independent joins, last coordinates `1`, and `Y (-1) = p₁`, `Y 0 = p₀`, `Y 1 = p₂`: the polygon
 of `exists_polygon_linearIndependent_join_aux`, moved by `exists_linearEquiv_polygon_normal` at
@@ -444,9 +444,9 @@ theorem exists_polygon_linearIndependent_join (hK : 4 ≤ ENat.card K) {n : ℕ}
   rw [zero_add] at h2
   exact ⟨fun j => g (Y j), hlast, hli, h0, h1, h2⟩
 
-/-! ## Many bodies on a closed polygon (`lem:pencil-d-polygon-collapse`) -/
+/-! ## Many bodies on a closed polygon (`lem:pencil-polygon-collapse`) -/
 
-/-- The placement of `lem:pencil-d-polygon-collapse` (CERT workbook, S7), at index level: the map
+/-- The placement of `lem:pencil-polygon-collapse` (CERT workbook, S7), at index level: the map
 from the `M` bodies of a long cycle (or the `M = k + 1` bodies `c_0, ..., c_k` of an ear) to the `N`
 vertices of a closed `N`-gon, `j ↦ N - 1` if `j + 1 = M`, else `min j (N - 2)`. The bodies
 `c_{N-2}, ..., c_{M-2}` share the vertex `N - 2`, and the last body sits at `N - 1`. A consumer
@@ -456,7 +456,7 @@ def polygonCollapse (N M : ℕ) [NeZero N] (j : Fin M) : Fin N :=
     have := NeZero.pos N; split_ifs <;> omega⟩
 
 /-- The edge of the cycle on `M` bodies carrying the join `J_l` of the `N`-gon
-(a step of `lem:pencil-d-polygon-collapse`): `l ↦ l` for `l + 2 < N`, else `l + (M - N)` (so `N
+(a step of `lem:pencil-polygon-collapse`): `l ↦ l` for `l + 2 < N`, else `l + (M - N)` (so `N
 - 2 ↦ M - 2` and `N - 1 ↦ M - 1`). The edge `e` is the one from the body `e` to the body `e +
 1`. -/
 def polygonCollapseEdge (N M : ℕ) [NeZero M] (l : Fin N) : Fin M :=
@@ -473,7 +473,7 @@ theorem val_polygonCollapseEdge {N M : ℕ} [NeZero M] (hNM : N ≤ M) (l : Fin 
 theorem val_polygonCollapse {N M : ℕ} [NeZero N] (j : Fin M) :
     (polygonCollapse N M j : ℕ) = if (j : ℕ) + 1 = M then N - 1 else min j (N - 2) := rfl
 
-/-- `lem:pencil-d-polygon-collapse`, at index level. For `2 ≤ N ≤ M`, the edge `e =
+/-- `lem:pencil-polygon-collapse`, at index level. For `2 ≤ N ≤ M`, the edge `e =
 polygonCollapseEdge N M l` runs from the body `e` to the body `e + 1`, and `polygonCollapse N M e =
 l` and `polygonCollapse N M (e + 1) = l + 1`. So with the body `c j` at `Y (polygonCollapse N M j)`,
 the join at this edge is `Y l ∨ Y (l + 1) = J_l`, so the `N` edges carry `J_0, ..., J_{N-1}`, as the
@@ -501,7 +501,7 @@ theorem val_neg_one_fin {N : ℕ} [NeZero N] : ((-1 : Fin N) : ℕ) = N - 1 := b
     simp
   · rw [Fin.val_neg', Fin.val_one', Nat.mod_eq_of_lt h, Nat.mod_eq_of_lt (by omega)]
 
-/-- The first body sits at the vertex `0`: a step of `thm:pencil-d-open-ear-long`, where `a` is at
+/-- The first body sits at the vertex `0`: a step of `thm:pencil-chain-long`, where `a` is at
 `Y 0`. -/
 theorem polygonCollapse_zero {N M : ℕ} [NeZero N] [NeZero M] (hM : 2 ≤ M) :
     polygonCollapse N M 0 = 0 := by
@@ -509,14 +509,14 @@ theorem polygonCollapse_zero {N M : ℕ} [NeZero N] [NeZero M] (hM : 2 ≤ M) :
   split_ifs <;> omega
 
 /-- The second body sits at the vertex `1`, for `3 ≤ N` and `3 ≤ M`: a step of
-`thm:pencil-d-open-ear-long`, where `x_1` is at `Y 1`. -/
+`thm:pencil-chain-long`, where `x_1` is at `Y 1`. -/
 theorem polygonCollapse_one {N M : ℕ} [NeZero N] [NeZero M] (hN : 3 ≤ N) (hM : 3 ≤ M) :
     polygonCollapse N M 1 = 1 := by
   rw [Fin.ext_iff, val_polygonCollapse, Fin.val_one', Fin.val_one', Nat.mod_eq_of_lt (by omega),
     Nat.mod_eq_of_lt (by omega)]
   split_ifs <;> omega
 
-/-- The last body sits at the last vertex: a step of `thm:pencil-d-open-ear-long`, where `x_k` is at
+/-- The last body sits at the last vertex: a step of `thm:pencil-chain-long`, where `x_k` is at
 `Y (-1) = Y (D - 1)`, for `M = k + 1`. The end body `b` of an ear, at `Y 0`, is the consumer's
 placement. -/
 theorem polygonCollapse_neg_one {N M : ℕ} [NeZero N] [NeZero M] :

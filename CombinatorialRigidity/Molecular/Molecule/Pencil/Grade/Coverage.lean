@@ -13,12 +13,12 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Chains
 /-!
 # The coverage in every dimension
 
-The theorem of `sec:pencil-d-coverage` (`blueprint/src/chapter/pencil-cases.tex`), and the
+The theorem of `sec:pencil-cases-higher` (`blueprint/src/chapter/pencil-cases.tex`), and the
 adjacent-distinct realizations that it gives.
 
 ## Main results
 
-* `Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade`: `thm:pencil-d-coverage`, every graph
+* `Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade`: `thm:pencil-lifted-rank`, every graph
   satisfying the standing hypotheses attains the grade `m`. At `m = 0` it is the case of equal
   deficiencies, at `m = 1` the coverage in dimension three, and from `m = 2` on it is by strong
   induction on `V(G).ncard`, with the chapter's cases in its order (bridge path, cut vertex, cycle,
@@ -26,7 +26,7 @@ adjacent-distinct realizations that it gives.
 * `Graph.HasLiftedRankGrade.of_twoEdgeConnected`: its last claim, a simple 2-edge-connected graph on
   at least three bodies.
 * `Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected`:
-  `lem:pencil-d-distinct-statement`, an adjacent-distinct realization of a simple 2-edge-connected
+  `lem:pencil-reduction-simple`, an adjacent-distinct realization of a simple 2-edge-connected
   graph on at least three bodies.
 -/
 
@@ -46,11 +46,11 @@ private theorem exists_chainBound {m : ℕ} (hm : 2 ≤ m) :
   · exact ⟨3, (by decide : 3 * (3 + 1) ≤ Graph.bodyBarDim 5).trans
       (Graph.bodyBarDim_mono (by omega)), Or.inr rfl⟩
 
-/-! ## The coverage (`thm:pencil-d-coverage`) -/
+/-! ## The coverage (`thm:pencil-lifted-rank`) -/
 
-/-- **The coverage, in every dimension** (`thm:pencil-d-coverage`), in dimension `d = m + 2 ≥ 2`. At
-`m = 0` it is the corollary of equal deficiencies (`Graph.hasLiftedRankGrade_of_deficiency_two_eq`),
-with `def₂(G) = def₂(G)`. -/
+/-- **The coverage, in every dimension** (`thm:pencil-lifted-rank`), in dimension `d = m + 2 ≥ 2`.
+At `m = 0` it is the corollary of equal deficiencies
+(`Graph.hasLiftedRankGrade_of_deficiency_two_eq`), with `def₂(G) = def₂(G)`. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade [Infinite K] [Finite α]
     [Finite β] {m : ℕ}
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) : G.HasLiftedRankGrade K m := by
@@ -134,7 +134,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade [Infinite K] 
       (ih' _ hW) (ih' _ hc)
   · exact absurd (h3.trans hn.symm) hemb
 
-/-- **The coverage, its last claim** (`thm:pencil-d-coverage`): a simple 2-edge-connected graph on
+/-- **The coverage, its last claim** (`thm:pencil-lifted-rank`): a simple 2-edge-connected graph on
 at least three bodies. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_twoEdgeConnected [Infinite K] [Finite α] [Finite β]
     {m : ℕ} {G : Graph α β} (hS : G.Simple) (hV : 3 ≤ V(G).ncard)
@@ -142,10 +142,10 @@ theorem _root_.Graph.HasLiftedRankGrade.of_twoEdgeConnected [Infinite K] [Finite
   Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade
     (Graph.SimpleConnectedTwoLeDegree.of_twoEdgeConnected hS htec (by omega))
 
-/-! ## Adjacent-distinct realizations (`lem:pencil-d-distinct-statement`) -/
+/-! ## Adjacent-distinct realizations (`lem:pencil-reduction-simple`) -/
 
 /-- **Simple 2-edge-connected graphs have adjacent-distinct realizations, in every dimension**
-(`lem:pencil-d-distinct-statement`): over an infinite field, every simple 2-edge-connected graph on
+(`lem:pencil-reduction-simple`): over an infinite field, every simple 2-edge-connected graph on
 at least three bodies has an adjacent-distinct pencil realization in dimension `m + 2 ≥ 2`. Its
 general configuration attains (`Graph.HasLiftedRankGrade.of_twoEdgeConnected`), and an attaining
 configuration gives one (`Graph.HasLiftedRankGrade.hasGradedDistinctPencilRealization`). -/

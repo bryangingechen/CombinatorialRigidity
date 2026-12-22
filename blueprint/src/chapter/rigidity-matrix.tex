@@ -738,7 +738,7 @@ so the joint rows span a space of dimension $D - \dim U$.
 
 The next lemma glues two subgraphs that share two bodies. We state it
 for any two subgraphs whose edges together are those of $G$, not only
-for induced subgraphs: \cref{lem:block-rank-ear} below glues $G[V_1]$ to
+for induced subgraphs: \cref{lem:block-rank-chain} below glues $G[V_1]$ to
 a path, which is not an induced subgraph when its ends are adjacent.
 
 \begin{lemma}[Rank gluing at two shared bodies]
@@ -820,7 +820,7 @@ a path, which is not an induced subgraph when its ends are adjacent.
 We apply \cref{lem:block-rank-two-cut} to a path attached to $G[V_1]$ at
 two bodies $a \neq b$. Such a path is a chain on $V_1$, also called an
 open ear, if its other bodies are the bodies outside $V_1$
-(\cref{def:open-ear}). The rank and the relative screws of a path come
+(\cref{def:pencil-chain}). The rank and the relative screws of a path come
 first.
 
 \begin{lemma}[The rank of a path]
@@ -874,7 +874,7 @@ first.
 \end{proof}
 
 \begin{lemma}[Rank addition along a chain]
-  \label{lem:block-rank-ear}
+  \label{lem:block-rank-chain}
   \lean{CombinatorialRigidity.Molecular.BodyHingeFramework.finrank_span_rigidityRows_ear_eq}
   \leanok
   \uses{def:relative-screws, def:rigidity-matrix}

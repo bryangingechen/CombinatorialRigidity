@@ -13,7 +13,7 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
 The lemmas of `blueprint/src/chapter/pencil-lifting.tex` on the lifting planes, in its subsection
 on the flat lifted picture, and the joins of two points in flat coordinates that the open-ear steps
-at one and two interior bodies use (`lem:pencil-join-flat`, `sec:main-component-orbit`). The
+at one and two interior bodies use (`lem:pencil-join-coordinates`, `sec:pencil-chain-one-two`). The
 lifting planes `F(q)` (`Graph.liftingPlanes`) are the families of affine functions `h_v` on `K²`
 such that across every link `h_u − h_v` vanishes at the picture points of both ends, and evaluating
 `h_w` at `q_w` maps them onto the lifting space `L(q)` (`lem:pencil-lifting-planes-dim`). `F(q)` is
@@ -22,7 +22,7 @@ also the motion space of the panel-hinge framework in the plane with normals `(x
 partition bound gives `dim L(q) ≥ 3 + def₂(G)` (`lem:pencil-lifting-space-deficiency`).
 
 The flat rank reads the rank of a flat configuration `(q, 0)`, with all heights zero, off this
-plane framework: in every dimension in `Grade/Flat.lean` (`thm:pencil-d-flat-rank`), and in
+plane framework: in every dimension in `Grade/Flat.lean` (`thm:pencil-flat-rank`), and in
 dimension three, with its corollaries, in `MainComponent/FlatRank.lean` (pinned there too).
 The flat split (`lem:pencil-flat-split`, `Grade/GluedEnds.lean`) reads the motions of a flat
 configuration as lifting planes. Families range over all of `α`, unconstrained off `V(G)`: each
@@ -30,21 +30,21 @@ body off `V(G)` adds `3` to `dim F(q)` and to the dimension of the motions of th
 and these terms cancel in its rank (`fmlnote:pencil-lifting-space`).
 
 The flat coordinates (`flatScrewEquiv`) are a linear isomorphism `S ↦ (σ S, π S)` of the screw
-space of `K⁴` onto `K³ × K³` (`lem:pencil-join-flat`), which reads the components of `S` in the
-splitting `Λ²K⁴ = W′ ⊕ W_Π`, where `W_Π` is spanned by the lines of the plane `z = 0` and `W′` by
-the products `e_i ∧ e_z`. The coordinates `σ` and `π` are alternating forms on `K⁴`, lifted to the
-screw space along `exteriorPower.alternatingMapLinearEquiv` as in `Molecule/ScrewVelocity.lean`,
+space of `K⁴` onto `K³ × K³` (`lem:pencil-join-coordinates`), which reads the components of `S` in
+the splitting `Λ²K⁴ = W′ ⊕ W_Π`, where `W_Π` is spanned by the lines of the plane `z = 0` and `W′`
+by the products `e_i ∧ e_z`. The coordinates `σ` and `π` are alternating forms on `K⁴`, lifted to
+the screw space along `exteriorPower.alternatingMapLinearEquiv` as in `Molecule/ScrewVelocity.lean`,
 over every field, so no basis of the screw space is chosen; `flatScrewEquiv` is surjective by an
 explicit right inverse, and both sides have dimension `6`.
 
 The second part of the file writes the join `p ∧ p'` of two points of `K⁴` in flat coordinates, as
-`(p_z p̄′ − p′_z p̄, p̄ × p̄′)` with `p̄ = (p_x, p_y, p_w)` (`lem:pencil-join-flat`), gives the
-algebra of the join (it is alternating and bilinear), and gives the flat coordinates of a join as
-one vector on `Fin 3 ⊕ Fin 3`. The explicit closed polygons (`lem:pencil-chain-span-certificates`)
-and the open-ear steps (`sec:main-component-orbit`) use them. The extensions across a one-body ear
-and a pendant triangle, and the triangle on three bodies (`sec:pencil-d-smaller-graphs`,
-`sec:pencil-d-ear`), use the incidences of a join: at independent points it is nonzero, it lies in
-every panel that holds both points, and it passes through both.
+`(p_z p̄′ − p′_z p̄, p̄ × p̄′)` with `p̄ = (p_x, p_y, p_w)` (`lem:pencil-join-coordinates`), gives
+the algebra of the join (it is alternating and bilinear), and gives the flat coordinates of a join
+as one vector on `Fin 3 ⊕ Fin 3`. The explicit closed polygons (`lem:pencil-four-polygons`)
+and the open-ear steps (`sec:pencil-chain-one-two`) use them. The extensions across a one-body ear
+and a pendant triangle, and the triangle on three bodies (`sec:pencil-smaller-graphs`,
+`sec:pencil-degree-two-body`), use the incidences of a join: at independent points it is nonzero, it
+lies in every panel that holds both points, and it passes through both.
 
 ## Main definitions
 
@@ -64,7 +64,7 @@ every panel that holds both points, and it passes through both.
   `lem:pencil-lifting-planes-motions`.
 * `Graph.three_add_deficiency_le_finrank_liftingSpace`: `lem:pencil-lifting-space-deficiency`.
 * `flatScrewEquiv`, `pointJoin`, `flatScrewEquiv_pointJoin` and
-  `linearIndependent_pointJoin_of_flat`: `lem:pencil-join-flat`.
+  `linearIndependent_pointJoin_of_flat`: `lem:pencil-join-coordinates`.
 * `pointJoin_swap`, `pointJoin_self`, `pointJoin_add_smul_left`, `pointJoin_zero_left`,
   `pointJoin_add_left`, `pointJoin_smul_left`, `pointJoin_sub_left`, `pointJoin_add_right`,
   `pointJoin_smul_right` and `pointJoin_sub_right`: the join is alternating and bilinear.
@@ -391,14 +391,14 @@ def flatPiForm : (Fin 4 → K) [⋀^Fin 2]→ₗ[K] (Fin 3 → K) where
   map_eq_zero_of_eq' v i j hij hne := by fin_cases i <;> fin_cases j <;> simp_all
 
 /-- **The `W′` coordinate of a screw** (the first factor of the isomorphism of
-`lem:pencil-join-flat`): the lift of `flatSigmaForm` to the screw space. -/
+`lem:pencil-join-coordinates`): the lift of `flatSigmaForm` to the screw space. -/
 noncomputable def flatSigma : ScrewSpace K 2 →ₗ[K] (Fin 3 → K) :=
   (exteriorPower.alternatingMapLinearEquiv flatSigmaForm) ∘ₗ
     (ScrewSpace.equivExteriorPower K 2).toLinearMap
 
 /-- **The `W_Π` coordinate of a screw** (the second factor of the isomorphism of
-`lem:pencil-join-flat`): the lift of `flatPiForm` to the screw space. It is `gradePi` at `m = 1`
-(`Grade/GluedEnds.lean`), read through `ScrewSpace.equivExteriorPower K 2`. -/
+`lem:pencil-join-coordinates`): the lift of `flatPiForm` to the screw space. It is `gradePi` at
+`m = 1` (`Grade/GluedEnds.lean`), read through `ScrewSpace.equivExteriorPower K 2`. -/
 noncomputable def flatPi : ScrewSpace K 2 →ₗ[K] (Fin 3 → K) :=
   (exteriorPower.alternatingMapLinearEquiv flatPiForm) ∘ₗ
     (ScrewSpace.equivExteriorPower K 2).toLinearMap
@@ -439,8 +439,8 @@ theorem flatPi_flatRebuild (p : (Fin 3 → K) × (Fin 3 → K)) :
     planarProj_apply]
   funext k; fin_cases k <;> simp [cross_apply]
 
-/-- **The flat coordinates of a screw** (`lem:pencil-join-flat`): `S ↦ (σ S, π S)` is a linear
-equivalence `ScrewSpace K 2 ≃ K³ × K³`, the splitting `Λ²K⁴ = W′ ⊕ W_Π` in coordinates, where
+/-- **The flat coordinates of a screw** (`lem:pencil-join-coordinates`): `S ↦ (σ S, π S)` is a
+linear equivalence `ScrewSpace K 2 ≃ K³ × K³`, the splitting `Λ²K⁴ = W′ ⊕ W_Π` in coordinates, where
 `W_Π` is spanned by the lines of the plane `z = 0`. It is surjective by an explicit right inverse,
 and both sides have dimension `6`. -/
 noncomputable def flatScrewEquiv : ScrewSpace K 2 ≃ₗ[K] (Fin 3 → K) × (Fin 3 → K) := by
@@ -459,16 +459,17 @@ noncomputable def flatScrewEquiv : ScrewSpace K 2 ≃ₗ[K] (Fin 3 → K) × (Fi
 
 The hinge of `pointJoinFramework` at a label is the join of two configuration points, and the flat
 coordinates `flatScrewEquiv` read it as `(p_z p̄′ − p′_z p̄, p̄ × p̄′)`, `p̄` the planar part
-(`lem:pencil-join-flat`). So the independence of a family of joins of points with integer
+(`lem:pencil-join-coordinates`). So the independence of a family of joins of points with integer
 coordinates is that of a family of integer vectors (the certificates of
-`lem:pencil-chain-span-certificates`, `MainComponent/Ear.lean`). -/
+`lem:pencil-four-polygons`, `MainComponent/Ear.lean`). -/
 
-/-- **The join `p ∧ p'` of two points of `K⁴`, as a screw** (a step of `lem:pencil-join-flat`): the
-hinge of `pointJoinFramework` at a label whose two ends have the points `p` and `p'`. -/
+/-- **The join `p ∧ p'` of two points of `K⁴`, as a screw** (a step of
+`lem:pencil-join-coordinates`): the hinge of `pointJoinFramework` at a label whose two ends have the
+points `p` and `p'`. -/
 def pointJoin (p p' : Fin 4 → K) : ScrewSpace K 2 :=
   ScrewSpace.mk (extensor ![p, p']) (extensor_mem_exteriorPower _)
 
-/-- **A join in flat coordinates** (`lem:pencil-join-flat`): `p ∧ p'` is sent to
+/-- **A join in flat coordinates** (`lem:pencil-join-coordinates`): `p ∧ p'` is sent to
 `(p_z p̄′ − p′_z p̄, p̄ × p̄′)`, where `p̄ = planarProj p`. -/
 theorem flatScrewEquiv_pointJoin (p p' : Fin 4 → K) :
     flatScrewEquiv (pointJoin p p')
@@ -546,8 +547,8 @@ theorem pointJoin_sub_right (p r p' : Fin 4 → K) :
   rw [pointJoin_swap, pointJoin_sub_left, pointJoin_swap p p', pointJoin_swap r p']
   abel
 
-/-- **Independence of joins is read in flat coordinates** (`lem:pencil-join-flat`): a family of
-joins is linearly independent when the family of its flat coordinates is. -/
+/-- **Independence of joins is read in flat coordinates** (`lem:pencil-join-coordinates`): a family
+of joins is linearly independent when the family of its flat coordinates is. -/
 theorem linearIndependent_pointJoin_of_flat {ι : Type*} {p p' : ι → Fin 4 → K}
     {w : ι → (Fin 3 → K) × (Fin 3 → K)} (hw : LinearIndependent K w)
     (hpw : ∀ i, (p i 2 • planarProj (p' i) - p' i 2 • planarProj (p i),
@@ -561,7 +562,7 @@ theorem linearIndependent_pointJoin_of_flat {ι : Type*} {p p' : ι → Fin 4 �
   exact LinearIndependent.of_comp (flatScrewEquiv (K := K)).toLinearMap (hcomp ▸ hw)
 
 /-- **Three configuration points over independent picture points are independent** (a step of
-`thm:pencil-lifted-open-ear-one`), at every height: the planar projection sends them to the picture
+`thm:pencil-chain-one`), at every height: the planar projection sends them to the picture
 points. -/
 theorem linearIndependent_pencilConfigPoint_triple {q : α × Fin 2 → K} (z : α → K) {u v w : α}
     (h : LinearIndependent K ![pencilPicturePoint q u, pencilPicturePoint q v,

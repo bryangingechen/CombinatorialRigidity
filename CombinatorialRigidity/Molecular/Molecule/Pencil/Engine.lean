@@ -11,8 +11,8 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.PanelHingeForms
 /-!
 # The pencil chart in coordinates, and `cross₃` of independent vectors
 
-Two parts of the proof of `lem:pencil-generic-steer` (`sec:pencil-d-smaller-graphs`), on the chart
-of `Chart.lean`.
+Two parts of the proof of `lem:pencil-nondegenerate-restrict` (`sec:pencil-smaller-graphs`), on the
+chart of `Chart.lean`.
 
 The first writes the chart in coordinates. A point `q : α × Fin 4 × Fin 4 → K` gives the parameters
 `PencilSeed.ofCoord q`: at each body `v`, `hubNormal v` is `q (v, 0, ·)`, and the padding vector `j`
@@ -27,7 +27,7 @@ The second gives two facts on `cross₃`. `cross₃` of three independent vector
 multiple of any nonzero vector orthogonal to them, which writing a given nondegenerate realization
 in the chart uses (`exists_pencilSeed_of_nondeg_of_selectors`, `Reseed.lean`). And the `cross₃` of
 three distinct standard basis vectors is a nonzero multiple of the fourth, for
-`lem:pencil-generic-steer` (`MainComponent/GenericSteer.lean`).
+`lem:pencil-nondegenerate-restrict` (`MainComponent/GenericSteer.lean`).
 
 ## Main definitions
 
@@ -66,17 +66,18 @@ construction at `PencilSeed.ofCoord q`, as evaluation is a ring homomorphism and
 of `cross₃ x y z` as `det[x, y, z, e_i]`; the slots of the hub selector (`hubSlotNormalPoly`); and
 the points (`pencilChartPointPoly`). -/
 
-/-- **The parameters of the chart at a coordinate point** (a step of `lem:pencil-generic-steer`):
-`hubNormal v` is `q (v, 0, ·)`, and the padding vector `j` of both `fillHub v` and `fillNbr v` is
-`q (v, j.succ, ·)`. So only parameters whose two triples of padding vectors agree have coordinates;
-`PencilSeed.toCoord` (`Steer.lean`) gives back the `hubNormal` and `fillHub` of any parameters. -/
+/-- **The parameters of the chart at a coordinate point** (a step of
+`lem:pencil-nondegenerate-restrict`): `hubNormal v` is `q (v, 0, ·)`, and the padding vector `j` of
+both `fillHub v` and `fillNbr v` is `q (v, j.succ, ·)`. So only parameters whose two triples of
+padding vectors agree have coordinates; `PencilSeed.toCoord` (`Steer.lean`) gives back the
+`hubNormal` and `fillHub` of any parameters. -/
 def PencilSeed.ofCoord (q : α × Fin 4 × Fin 4 → K) : PencilSeed K α where
   hubNormal v i := q (v, 0, i)
   fillHub v j i := q (v, j.succ, i)
   fillNbr v j i := q (v, j.succ, i)
 
-/-- **A variable of the coordinate space** (a step of `lem:pencil-generic-steer`): `X (v, role, i)`,
-the coordinate `i` of the vector `role` at body `v` (`pencilXPoly_eval`). -/
+/-- **A variable of the coordinate space** (a step of `lem:pencil-nondegenerate-restrict`):
+`X (v, role, i)`, the coordinate `i` of the vector `role` at body `v` (`pencilXPoly_eval`). -/
 noncomputable def pencilXPoly (role : Fin 4) (v : α) (i : Fin 4) :
     MvPolynomial (α × Fin 4 × Fin 4) K :=
   MvPolynomial.X (v, role, i)
@@ -86,15 +87,15 @@ theorem pencilXPoly_eval (role : Fin 4) (v : α) (q : α × Fin 4 × Fin 4 → K
     MvPolynomial.eval q (pencilXPoly role v i) = q (v, role, i) := by
   rw [pencilXPoly, MvPolynomial.eval_X]
 
-/-- **The coordinates of `cross₃` are determinants** (a step of `lem:pencil-generic-steer`):
-`cross₃ x y z i = det[x, y, z, e_i]`, the value of `dotProduct_cross₃` at the standard basis vector
-`e_i = Pi.single i 1` (`dotProduct_single_one`). So they are polynomials in the coordinates of `x`,
-`y` and `z` (`cross₃Poly`). -/
+/-- **The coordinates of `cross₃` are determinants** (a step of
+`lem:pencil-nondegenerate-restrict`): `cross₃ x y z i = det[x, y, z, e_i]`, the value of
+`dotProduct_cross₃` at the standard basis vector `e_i = Pi.single i 1` (`dotProduct_single_one`). So
+they are polynomials in the coordinates of `x`, `y` and `z` (`cross₃Poly`). -/
 theorem cross₃_apply (x y z : Fin 4 → K) (i : Fin 4) :
     cross₃ x y z i = Matrix.det (Matrix.of ![x, y, z, Pi.single i 1]) := by
   rw [← dotProduct_single_one (cross₃ x y z) i, dotProduct_cross₃]
 
-/-- **`cross₃` of vectors of polynomials** (a step of `lem:pencil-generic-steer`): for
+/-- **`cross₃` of vectors of polynomials** (a step of `lem:pencil-nondegenerate-restrict`): for
 `X Y Z : Fin 4 → MvPolynomial σ K`, the coordinate `i` is `det[X, Y, Z, e_i]`, as in `cross₃_apply`
 (`cross₃Poly_eval`). -/
 noncomputable def cross₃Poly {σ : Type*} (X Y Z : Fin 4 → MvPolynomial σ K) (i : Fin 4) :
@@ -113,8 +114,9 @@ theorem cross₃Poly_eval {σ : Type*} (X Y Z : Fin 4 → MvPolynomial σ K) (q 
   fin_cases a <;> simp [RingHom.mapMatrix_apply, Pi.single_apply]
 
 /-- **Slot `slot` of `v`'s hub selector as a vector of polynomials** (a step of
-`lem:pencil-generic-steer`): the variables of the `hubNormal` of the body in it, or of the padding
-vector `slot` of `v` if it is empty; the form of `hubSlotNormal` (`hubSlotNormalPoly_eval`). -/
+`lem:pencil-nondegenerate-restrict`): the variables of the `hubNormal` of the body in it, or of the
+padding vector `slot` of `v` if it is empty; the form of `hubSlotNormal` (`hubSlotNormalPoly_eval`).
+-/
 noncomputable def hubSlotNormalPoly (hubSel : α → Fin 3 → Option α) (v : α) (slot : Fin 3) :
     Fin 4 → MvPolynomial (α × Fin 4 × Fin 4) K :=
   match hubSel v slot with
@@ -139,9 +141,9 @@ theorem hubSlotNormalPoly_eval_funext (hubSel : α → Fin 3 → Option α) (v :
       = hubSlotNormal (PencilSeed.ofCoord q) hubSel v slot :=
   funext fun j => hubSlotNormalPoly_eval hubSel v slot q j
 
-/-- **The point of the chart as a vector of polynomials** (a step of `lem:pencil-generic-steer`):
-`cross₃Poly` of the three slots of `v`'s hub selector (`hubSlotNormalPoly`); the form of
-`pencilChartPoint` (`pencilChartPointPoly_eval`). -/
+/-- **The point of the chart as a vector of polynomials** (a step of
+`lem:pencil-nondegenerate-restrict`): `cross₃Poly` of the three slots of `v`'s hub selector
+(`hubSlotNormalPoly`); the form of `pencilChartPoint` (`pencilChartPointPoly_eval`). -/
 noncomputable def pencilChartPointPoly (hubSel : α → Fin 3 → Option α) (v : α) :
     Fin 4 → MvPolynomial (α × Fin 4 × Fin 4) K :=
   cross₃Poly (hubSlotNormalPoly hubSel v 0) (hubSlotNormalPoly hubSel v 1)
@@ -164,13 +166,13 @@ A family of points of the chart independent at some `q₀` is independent at eve
 polynomial nonzero at `q₀`, by `exists_polynomial_ne_zero_of_linearIndependent_at_reindex` in the
 coordinates of `K⁴` (`pencilChartPointPoly_eval`). This needs no infinite field. Over an infinite
 field, finitely many polynomials, each nonzero at some point, have a common non-root
-(`exists_common_eval_ne_zero_of_forall_exists`). As in the proof of `lem:pencil-generic-steer`, each
-condition then holds at one point. -/
+(`exists_common_eval_ne_zero_of_forall_exists`). As in the proof of
+`lem:pencil-nondegenerate-restrict`, each condition then holds at one point. -/
 
 /-- **Points of the chart independent at `q₀` stay so off the zero set of a polynomial** (a step of
-`lem:pencil-generic-steer`): for `ends : ι → α`, with `ι` finite, if the points of the chart at
-`ends i`, for `i` in a set `s`, are linearly independent at `q₀`, there is a polynomial, nonzero at
-`q₀`, at whose every non-root they are independent.
+`lem:pencil-nondegenerate-restrict`): for `ends : ι → α`, with `ι` finite, if the points of the
+chart at `ends i`, for `i` in a set `s`, are linearly independent at `q₀`, there is a polynomial,
+nonzero at `q₀`, at whose every non-root they are independent.
 `exists_common_seed_linearIndepOn_pencilChartPoint` (`Steer.lean`) uses it at `ends := id`. -/
 theorem exists_polynomial_ne_zero_of_linearIndependent_pencilChartPoint
     {ι : Type*} [Finite ι] (hubSel : α → Fin 3 → Option α) (ends : ι → α)
@@ -189,10 +191,10 @@ theorem exists_polynomial_ne_zero_of_linearIndependent_pencilChartPoint
     h
 
 /-- **Finitely many polynomials, each nonzero at some point, have a common non-root** (a step of
-`lem:pencil-generic-steer`): over an infinite field, if each of finitely many polynomials is nonzero
-at some point, then at some point they are all nonzero. Each is then a nonzero polynomial, and
-`MvPolynomial.exists_eval_ne_zero_of_forall_ne_zero` (`Mathlib/Algebra/MvPolynomial/Funext.lean`)
-takes a non-root of their product. -/
+`lem:pencil-nondegenerate-restrict`): over an infinite field, if each of finitely many polynomials
+is nonzero at some point, then at some point they are all nonzero. Each is then a nonzero
+polynomial, and `MvPolynomial.exists_eval_ne_zero_of_forall_ne_zero`
+(`Mathlib/Algebra/MvPolynomial/Funext.lean`) takes a non-root of their product. -/
 theorem exists_common_eval_ne_zero_of_forall_exists [Infinite K] {σ ι : Type*} [Finite ι]
     (P : ι → MvPolynomial σ K) (h : ∀ i, ∃ q : σ → K, MvPolynomial.eval q (P i) ≠ 0) :
     ∃ q : σ → K, ∀ i, MvPolynomial.eval q (P i) ≠ 0 :=
@@ -203,8 +205,8 @@ theorem exists_common_eval_ne_zero_of_forall_exists [Infinite K] {σ ι : Type*}
 /-! ## `cross₃` of three independent vectors orthogonal to a point
 
 To write a nondegenerate realization in the chart (the converse in the proof of
-`lem:pencil-generic-steer`), the point of each body is written as `cross₃` of the normals of its
-closed hub-neighbourhood, which are independent, orthogonal to the point and at most three,
+`lem:pencil-nondegenerate-restrict`), the point of each body is written as `cross₃` of the normals
+of its closed hub-neighbourhood, which are independent, orthogonal to the point and at most three,
 completed by padding vectors to an independent triple orthogonal to the point
 (`exists_fill_cross₃_eq_smul_of_selector`, `Reseed.lean`). `cross₃` of three independent vectors
 and a nonzero vector orthogonal to them lie in the space of the vectors orthogonal to the three, of
@@ -214,9 +216,9 @@ nonzero scalar at each point, which, as that proof notes, changes neither its no
 line of any hinge. -/
 
 /-- **`cross₃` of three independent vectors is a multiple of any nonzero vector orthogonal to them**
-(a step of `lem:pencil-generic-steer`): for independent `n₁, n₂, n₃` and `q ≠ 0` orthogonal to the
-three, `cross₃ n₁ n₂ n₃ = c • q` for some `c ≠ 0`. Both lie in the space of the vectors orthogonal
-to the three (`cross₃_dotProduct_fst` and its siblings), of dimension `1`
+(a step of `lem:pencil-nondegenerate-restrict`): for independent `n₁, n₂, n₃` and `q ≠ 0` orthogonal
+to the three, `cross₃ n₁ n₂ n₃ = c • q` for some `c ≠ 0`. Both lie in the space of the vectors
+orthogonal to the three (`cross₃_dotProduct_fst` and its siblings), of dimension `1`
 (`finrank_toDualPerp_triple_eq`), which `q` spans; and `cross₃ n₁ n₂ n₃ ≠ 0`
 (`cross₃_ne_zero_iff_linearIndependent`). -/
 theorem exists_smul_cross₃_eq_of_linearIndependent {n₁ n₂ n₃ q : Fin 4 → K}
@@ -254,13 +256,14 @@ Three distinct standard basis vectors of `K⁴` are independent
 (`exists_smul_cross₃_pi_single`), which is nonzero and orthogonal to the three. So a point of the
 chart whose hub slots are three distinct standard basis vectors is a nonzero multiple of the fourth
 (`exists_smul_pencilChartPoint_of_hubSlotNormal_eq_pi_single`), as
-`lem:pencil-generic-steer` uses (`exists_coord_linearIndependent_pencilChartPoint_of_other_nonhub`,
+`lem:pencil-nondegenerate-restrict` uses
+(`exists_coord_linearIndependent_pencilChartPoint_of_other_nonhub`,
 `MainComponent/GenericSteer.lean`). Only the independence of such points matters there, which a
 nonzero scalar at each point does not change. -/
 
 /-- **Three distinct standard basis vectors of `K⁴` are linearly independent** (a step of
-`lem:pencil-generic-steer`): they are the vectors of `Pi.basisFun K (Fin 4)` at the injective
-`![a, b, c]`. -/
+`lem:pencil-nondegenerate-restrict`): they are the vectors of `Pi.basisFun K (Fin 4)` at the
+injective `![a, b, c]`. -/
 theorem linearIndependent_pi_single_triple {a b c : Fin 4} (hab : a ≠ b) (hac : a ≠ c)
     (hbc : b ≠ c) :
     LinearIndependent K ![(Pi.single a (1 : K) : Fin 4 → K), Pi.single b 1, Pi.single c 1] := by
@@ -274,9 +277,10 @@ theorem linearIndependent_pi_single_triple {a b c : Fin 4} (hab : a ≠ b) (hac 
   rwa [heq] at h
 
 /-- **`cross₃` of three distinct standard basis vectors is a nonzero multiple of the fourth** (a
-step of `lem:pencil-generic-steer`): for distinct `a, b, c, d : Fin 4`, `cross₃ e_a e_b e_c` is a
-nonzero multiple of `e_d`, by `exists_smul_cross₃_eq_of_linearIndependent` at `q := e_d`, which is
-nonzero and orthogonal to `e_a`, `e_b` and `e_c` (`dotProduct_single_one`). -/
+step of `lem:pencil-nondegenerate-restrict`): for distinct `a, b, c, d : Fin 4`,
+`cross₃ e_a e_b e_c` is a nonzero multiple of `e_d`, by `exists_smul_cross₃_eq_of_linearIndependent`
+at `q := e_d`, which is nonzero and orthogonal to `e_a`, `e_b` and `e_c` (`dotProduct_single_one`).
+-/
 theorem exists_smul_cross₃_pi_single {a b c d : Fin 4} (had : a ≠ d) (hbd : b ≠ d) (hcd : c ≠ d)
     (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
     ∃ e : K, e ≠ 0 ∧ cross₃ (Pi.single a (1 : K)) (Pi.single b 1) (Pi.single c 1)
@@ -295,8 +299,8 @@ theorem exists_smul_cross₃_pi_single {a b c d : Fin 4} (had : a ≠ d) (hbd : 
   exact exists_smul_cross₃_eq_of_linearIndependent hLI hd_ne hq1 hq2 hq3
 
 /-- **A point of the chart whose hub slots are distinct standard basis vectors** (a step of
-`lem:pencil-generic-steer`): if slot `i` of `v`'s hub selector is `e_{σ i}`, for an injective
-`σ : Fin 3 → Fin 4` that misses `d`, the point of `v` is a nonzero multiple of `e_d`
+`lem:pencil-nondegenerate-restrict`): if slot `i` of `v`'s hub selector is `e_{σ i}`, for an
+injective `σ : Fin 3 → Fin 4` that misses `d`, the point of `v` is a nonzero multiple of `e_d`
 (`exists_smul_cross₃_pi_single`). -/
 theorem exists_smul_pencilChartPoint_of_hubSlotNormal_eq_pi_single
     {seed : PencilSeed K α} {hubSel : α → Fin 3 → Option α} {v : α} {σ : Fin 3 → Fin 4} {d : Fin 4}

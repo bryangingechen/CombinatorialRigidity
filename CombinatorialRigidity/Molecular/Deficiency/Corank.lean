@@ -47,7 +47,7 @@ variable {α β : Type*}
 A partition of `V(G)` is *tight* when its value is the deficiency (`def:tight-partition`, after
 Jackson and Jordán 2008, §2), and tight partitions exist (`lem:exists-tight-partition`). The change
 in value when several parts are merged into one (`lem:partitionDef-merge`) is in
-`sec:main-component-sparse`. The rest of the section is `sec:jacobs-tight-partitions`: from that
+`sec:deficiency-sparse`. The rest of the section is `sec:jacobs-tight-partitions`: from that
 identity Jackson and Jordán's Lemma 3.2(a)
 (`lem:tight-partition-subfamily`), a consequence of its part (b) (`lem:tight-partition-parts`), and
 two consequences of part (a) that they draw in the proofs of their Theorems 3.4 and 5.3: two parts

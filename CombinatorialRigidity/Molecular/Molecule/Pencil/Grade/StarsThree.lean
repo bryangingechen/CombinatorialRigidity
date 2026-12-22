@@ -10,14 +10,14 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Stars
 /-!
 # A span containing two stars, at three interior bodies, in every dimension
 
-The node `lem:pencil-d-stars-three` of `blueprint/src/chapter/pencil-induction.tex`, in dimension
+The node `lem:pencil-stars-three` of `blueprint/src/chapter/pencil-induction.tex`, in dimension
 `d = k + 1`, on `V = Fin (k + 2) → K`: `exists_mvPolynomial_starsThree`.
 
-Its proof is that of `lem:pencil-d-stars-four` (`exists_mvPolynomial_starsFour`, `Grade/Stars.lean`)
+Its proof is that of `lem:pencil-stars-four` (`exists_mvPolynomial_starsFour`, `Grade/Stars.lean`)
 on the forms on `⋀²`: the dual kernel curve for the family `starsFamily` at two interior points,
 the first-order steps `forall_normalsJoin_eq_zero_of_firstOrder` and
 `forall_mem_normalsJoin_eq_zero_of_pivot`, and the bound
-`finrank_add_two_le_of_forall_ιMulti_eq_zero` (`lem:pencil-d-form-radical`). The chapter's
+`finrank_add_two_le_of_forall_ιMulti_eq_zero` (`lem:pencil-form-radical`). The chapter's
 statement and proof follow it (`notes/Cleanup42.md`, R-13, aligned). The source (SHORT-CORE
 workbook, S32) reads the annihilators in `⋀^(d-1)` and first finds four independent points, which
 takes `κ ≤ 1` and `p_a`, `p_b` independent; here a coordinate of `y₁ ∨ y₃` takes that step's
@@ -30,7 +30,7 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {k : ℕ}
 
-/-- `lem:pencil-d-stars-three` (SHORT-CORE workbook, S32), on forms as
+/-- `lem:pencil-stars-three` (SHORT-CORE workbook, S32), on forms as
 `exists_mvPolynomial_starsFour`, at `d = k + 1` (here `k` is the grade). `Sa = Π_a` and `Sb = Π_b`
 have dimension `3` and meet in dimension `κ` with `d + κ ≤ 6`, and `pa ∈ Π_a`, `pb ∈ Π_b`. The
 chain `Y 0, Y 1` is `y₁ ∈ Π_a`, `y₃ ∈ Π_b`; `J` is the span of the joins `pa ∨ y₁`, `y₁ ∨ y₃` and

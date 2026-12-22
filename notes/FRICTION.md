@@ -116,10 +116,10 @@ to be re-derived by re-reading entries later.
 - **Friction:** `lem:panel-hinge-dual-molecular` (`molecule-modelling.tex`, seven pins) pins
   `PanelHingeFramework.supportExtensor_ofNormals_smul` and `…infinitesimalMotions_ofNormals_smul`
   for its part (2). Both are declared in `Pencil/MainComponent/Bridge.lean`, and nothing outside
-  that file calls them: the second calls the first, and the proof of `lem:pencil-jj-chart` calls
+  that file calls them: the second calls the first, and the proof of `lem:pencil-planar-framework-general` calls
   the first and, through the rank form, the second. With the dropped node gone, that lemma's pin
   reached the duality lemma through them, a missing edge of `scripts/blueprint-deps.py`, so
-  `lem:pencil-jj-chart` pins the two as well, as steps of its proof.
+  `lem:pencil-planar-framework-general` pins the two as well, as steps of its proof.
 - **Proposed fix:** decide where the two belong. Either the duality lemma's part (2) is proved
   from them in Lean, so that its pins have a caller in its chapter, or it loses the two pins and
   its part (2) is text.
@@ -199,7 +199,7 @@ to be re-derived by re-reading entries later.
 
 ### [resolved] [blueprint] The closed neighbourhood is pinned on the definition of nondegeneracy, so nodes that use only the neighbourhood depend on that definition
 - **Where it bit:** Phase 45d item 5 (2026-12-03), ordering `pencil-realizations.tex`:
-  `lem:pencil-d-point-configuration`, in the first subsection, has `\uses{def:pencil-nondegenerate}`,
+  `lem:pencil-independent-normals`, in the first subsection, has `\uses{def:pencil-nondegenerate}`,
   which is in the fifth, for `Graph.closedNbhd` alone.
 - **Friction:** `def:pencil-nondegenerate` pins `Graph.PencilHub`, `Graph.closedHubNbhd` and
   `Graph.closedNbhd` beside the definition itself. More than ten nodes name it in their `\uses`,
@@ -210,7 +210,7 @@ to be re-derived by re-reading entries later.
   chapter's notation paragraph defines the term; no label is renamed. It is a new node, so it is
   the PI's (Phase 45d's label round, or item 21's stop).
 - **Since item 26 (2026-12-08):** three statements of that chapter have the edge, the new
-  `lem:pencil-d-mutual-incidence` in the first subsection among them, and the definition is in
+  `lem:pencil-adjacent-incidence` in the first subsection among them, and the definition is in
   the sixth. The symbols `N[v]` and `N_{≥3}[v]` get their definition in the overview's
   preliminaries (item 10), which is where the node would stand.
 - **Since item 33 (2026-12-17):** measured with `scripts/blueprint-deps.py`, unpinning the two
@@ -219,16 +219,16 @@ to be re-derived by re-reading entries later.
   the ten nodes (`notes/pencil-read/realizations.md`, *The pins (item 33, 2026-12-17)*).
 - **Resolution (Phase 45d item 34, 2026-12-17):** the PI approved the split; the new node
   `def:pencil-closed-nbhd`, pinned on `Graph.closedNbhd` and `Graph.closedHubNbhd`, stands before
-  `lem:pencil-d-mutual-incidence` in `pencil-realizations.tex`, and the ten `\uses` cite it, so
+  `lem:pencil-adjacent-incidence` in `pencil-realizations.tex`, and the ten `\uses` cite it, so
   the chapter has no edge that points forward. `def:pencil-nondegenerate` keeps two pins. One
-  edge the old ancestry hid, `lem:pencil-d-chain-count` to `def:D-deficiency`, showed as missing
+  edge the old ancestry hid, `lem:pencil-chain-edge-count` to `def:D-deficiency`, showed as missing
   and was added (`realizations.md`, *The splits (item 34, 2026-12-17)*).
 - **Status:** resolved.
 
 ### [resolved] [process] A text commit that restates a node cannot move a pin off it, as the docstring names the node
 - **Where it bit:** Phase 45d item 26 (2026-12-08), a commit of text with no Lean. The PI gave
   the incidence `b_w ∈ Π_v` a lemma of its own, and part (2) of
-  `lem:pencil-d-point-configuration` lost it. The pin
+  `lem:pencil-independent-normals` lost it. The pin
   `HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd` belongs on the new node alone.
 - **Friction:** its docstring's lead names the old node, so moving the pin is a finding of
   `scripts/check-docstring-labels.py`, and `blueprint/lint.sh` check 9 fails. The docstring is
@@ -241,7 +241,7 @@ to be re-derived by re-reading entries later.
   a coordinator: a text item that moves a statement between nodes is scheduled with a docstring
   edit, or after the Lean item that touches the same declarations.
 - **Resolution (Phase 45d item 22, 2026-12-08):** the three declarations are pinned on
-  `lem:pencil-d-mutual-incidence` alone, the half moved there from the later node, and their
+  `lem:pencil-adjacent-incidence` alone, the half moved there from the later node, and their
   docstrings, with the header of `Grade/Realization.lean`, name it.
 - **Status:** resolved
 
@@ -288,7 +288,7 @@ to be re-derived by re-reading entries later.
 
 Phase 45d item 2. On 2026-11-24 the PI asked of `exists_reposition_cross_incidences`: "Is the pin
 unused in the exposition as well? If so, then we can delete it." The answer recorded was that it
-was used, as the second statement of `lem:pencil-d-cut-reposition`. That statement was there to
+was used, as the second statement of `lem:pencil-move-one-side`. That statement was there to
 carry the pin (item 1 kept it from the merged `d = 3` node), nothing in the Lean called the
 declaration, and no other node's proof cited the statement: the first statement, read at `d = 3`,
 already gave the overview's lemma. The fifth round (2026-12-02) dropped both. **Proposed check**,
@@ -305,7 +305,7 @@ by `git log -S`; `grep -rnw` finds neither in `CombinatorialRigidity`).
 ### [open] [process] A merge of two nodes can drop a pin, and no gate sees it
 
 Phase 45d, items 5 and 11. Item 5 merged `lem:two-pencil-extension` and
-`lem:two-pencil-extension-iff` into `lem:pencil-d-two-pencil-extension` and kept three of their
+`lem:two-pencil-extension-iff` into `lem:pencil-hinge-in-two-pencils` and kept three of their
 four pins. `exists_extensor_two_pencils`, which two Lean files call, was pinned by no node
 afterwards. `checkdecls` reads only the names that are pinned. `blueprint/lint.sh` check 9 reads
 the labels in docstrings, and this docstring's label was still a live node.
@@ -527,7 +527,7 @@ occurrence each.
 - **Status:** idiom (resolved in-proof).
 
 ### [mirror-candidate] 42l's home debts: six `dotPerp` lemmas sit in `Pencil/Grade/Feasible.lean`
-- **Where it bit:** Phase 42l, build 2 (`lem:pencil-d-nondegenerate-feasible`),
+- **Where it bit:** Phase 42l, build 2 (`lem:pencil-nondegenerate-dimensions`),
   `Pencil/Grade/Feasible.lean`: `dotPerp_sup`, `dotPerp_inf`, `dotPerp_antitone`, `dotPerp_top`,
   `finrank_dotPerp_add` and `finrank_dotPerp_span_singleton_of_ne_zero` are about `dotPerp`, which
   `Pencil/Grade/Realization.lean` defines beside `finrank_dotPerp` and `dotPerp_dotPerp`.
@@ -545,7 +545,7 @@ occurrence each.
   `Grade/Realization.lean`).
 
 ### [mirror-candidate] 42k build 2: the one-edge count and the two-body edge lemma sit in `Pencil/Grade/Arms.lean`
-- **Where it bit:** Phase 42k, build 2 (`lem:pencil-d-base-case`), `Pencil/Grade/Arms.lean`:
+- **Where it bit:** Phase 42k, build 2 (`lem:pencil-reduction-two-bodies`), `Pencil/Grade/Arms.lean`:
   `finrank_span_rigidityRows_of_single_edge` (a framework on two bodies and one edge with a
   nonzero hinge has rank `D − 1`, its target) is about `BodyHingeFramework` rows and the
   deficiency, beside `BodyHingeFramework.finrank_span_rigidityRows_add_deficiency_le`
@@ -667,7 +667,7 @@ occurrence each.
 - **Status:** idiom.
 
 ### [idiom] `LinearIndependent.map'` returns `f ∘ ![a, b]`, not `![f a, f b]`; `dotPerp` has no antitone lemma
-- **Where it bit:** Phase 42c, `lem:pencil-d-embed-realization`: `linearIndependent_gradeEmbed_pair`
+- **Where it bit:** Phase 42c, `lem:pencil-embed-realization`: `linearIndependent_gradeEmbed_pair`
   (`Pencil/Grade/Embedding.lean`) and `exists_eq_panelSupportExtensor_of_ne_zero` (a basis of a
   submodule, through `Submodule.subtype`; `Pencil/Grade/Realization.lean`).
 - **Friction:** both close by `convert h.map' f hker using 1; funext i; fin_cases i <;> rfl`, the
@@ -682,7 +682,7 @@ occurrence each.
 
 ### [idiom] `gradeEmbed`'s coordinate lemmas index by `Fin.castLE`; a configuration point's height by `i.castSucc.succ.succ`
 - **Where it bit:** Phase 42c, `pencilConfigPointGrade_padHeights` (`Pencil/Grade/ZeroHeights.lean`,
-  `lem:pencil-d-embed-config-rank`), after `Fin.cases`, `Fin.cases`, `Fin.lastCases` on the index.
+  `lem:pencil-zero-heights-rank`), after `Fin.cases`, `Fin.cases`, `Fin.lastCases` on the index.
 - **Friction:** at a height `i < m'`, `gradeEmbed_apply_castLE` needs the index as `Fin.castLE _ j`:
   a `Fin.ext (by simp)` identity `i.castSucc.succ.succ = Fin.castLE _ ((i.castLT hi).succ.succ)`,
   then `← Fin.succ_castSucc` twice to reach `pencilConfigPointGrade_apply_height`'s form. At the
@@ -6069,7 +6069,7 @@ limitations. Worth a once-over so future agents don't re-litigate.
 - **Status:** resolved in-proof (one `lake lean` cycle).
 
 ### [idiom] Configuration points at every grade: `rfl` between the ranks at `k := 1 + 1` and `k := 2` times out; the simp-normal height index is `i.castSucc.succ.succ`
-- **Where it bit:** Phase 42b, `Pencil/Grade/Carrier.lean` (`def:pencil-d-configuration`).
+- **Where it bit:** Phase 42b, `Pencil/Grade/Carrier.lean` (`def:pencil-lifted-picture`).
 - **Friction 1:** the row ranks of `ofNormals (k := 1 + 1)` at `pencilConfigPointGrade q z` and of
   `ofNormals (k := 2)` at `pencilConfigPoint q (fun v => z (v, 0))` are definitionally equal, but
   `rfl` hit *"(deterministic) timeout at `isDefEq`"* (200k heartbeats), and `simp only` with the

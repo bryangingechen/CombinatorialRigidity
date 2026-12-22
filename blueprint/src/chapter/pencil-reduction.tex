@@ -13,7 +13,7 @@ multigraph with at least one body has a pencil realization at the
 deficiency rank in dimension $d$, and a simple graph has one in which
 adjacent bodies have distinct panels. These are claims (a) and (b) of
 the pencil realization theorem in every dimension
-(\cref{cor:pencil-d-claims}), and at $d = 3$ those of
+(\cref{cor:pencil-claims}), and at $d = 3$ those of
 \cref{thm:pencil-realization-theorem}.
 
 The chapter is in the order of the induction. Its first subsection
@@ -45,6 +45,7 @@ $\operatorname{def}_d(G)$ and the value of a partition in dimension $d$
 are those of \cref{sec:pencil-theorem-prelim}.
 
 \subsection{The induction}
+\label{sec:pencil-reduction-induction}
 
 The reduction is an induction on the number of bodies $|V(G)|$, over
 loopless multigraphs. It has two base cases, and two steps. The first base case
@@ -52,7 +53,7 @@ is a multigraph on at most two bodies. The second is not a small graph:
 it is a simple two-edge-connected graph on any number $|V(G)| \ge 3$
 of bodies, to which neither step applies. The loops of a multigraph are added at the
 end, each with a hinge at its body
-(\cref{lem:pencil-d-loop-case}). We state the induction for an
+(\cref{lem:pencil-reduction-loops}). We state the induction for an
 arbitrary property, and apply it in
 \cref{thm:pencil-d-realization-theorem}, at the end of the chapter.
 
@@ -115,7 +116,7 @@ of a multigraph $G$ as $(C, b, \Pi)$ (\cref{def:pencil-d-realization}).
 The hinge of an edge $e$ is a $(d-2)$-flat $A_e$, a subspace of
 $K^{d+1}$ of dimension $d - 1$. Its extensor $C_e$ is the extensor of a
 basis of $A_e$, which is nonzero and determined up to a nonzero scalar
-(\cref{sec:pencil-d-realization}). We also say hinge for the extensor
+(\cref{sec:pencil-realization-definition}). We also say hinge for the extensor
 of a hinge. So we give an edge the hinge $C_e$, and a hinge is nonzero,
 or two hinges are linearly independent, when their extensors are.
 Each body $v$ has a normal vector $b_v \in K^{d+1}$, whose hyperplane
@@ -127,7 +128,7 @@ framework with the hinges $C_e$ (\cref{def:rigidity-matrix}). The
 \emph{deficiency rank} of $G$ in dimension $d$ is
 $D(|V(G)| - 1) - \operatorname{def}_d(G)$, and a pencil realization at
 the deficiency rank is one with $\operatorname{rank} R(G, C)$ equal to
-it (\cref{def:pencil-d-rank-hypothesis}). The property of $G$ is the
+it (\cref{def:pencil-deficiency-rank}). The property of $G$ is the
 following: it has a pencil realization at the deficiency rank in
 dimension $d$, and one with linearly independent normals at adjacent
 bodies, that is, distinct panels
@@ -142,17 +143,17 @@ multigraphs at which each step uses the property.
     & \raggedright \emph{Smaller multigraphs used} \tabularnewline
   \hline
   \raggedright (1) at most two bodies
-    & \raggedright \cref{lem:pencil-d-base-case}
+    & \raggedright \cref{lem:pencil-reduction-two-bodies}
     & \raggedright none \tabularnewline
   \raggedright (2) a simple two-edge-connected graph
-    & \raggedright \cref{lem:pencil-d-distinct-statement}
+    & \raggedright \cref{lem:pencil-reduction-simple}
     & \raggedright none \tabularnewline
   \raggedright (3) a cut, with sides $V_1$ and $V_2$
-    & \raggedright \cref{lem:pencil-d-cut-case}
+    & \raggedright \cref{lem:pencil-reduction-cut}
     & \raggedright $G[V_1]$ and $G[V_2]$, each with fewer
       bodies \tabularnewline
   \raggedright (4) parallel edges $e$ and $f$ between $u$ and $w$
-    & \raggedright \cref{lem:pencil-d-nonsimple-case}
+    & \raggedright \cref{lem:pencil-reduction-parallel-edges}
     & \raggedright the contraction $G/\{u, w\}$ of every edge between
       $u$ and $w$, with one body fewer \tabularnewline
 \end{tabular}
@@ -162,6 +163,7 @@ multigraphs at which each step uses the property.
 Katoh and Tanigawa's induction.
 
 \subsection{Base case (1): at most two bodies}
+\label{sec:pencil-reduction-two-bodies}
 
 Base case~(1) is proved directly. A loopless multigraph on at most two
 bodies is one body, or two bodies joined by some number of edges. Let
@@ -181,24 +183,24 @@ $b_v$. In projective terms, $B$ is a line through the points $b_u$ and
 $b_v$ in the planes $\Pi_u$ and $\Pi_v$. For such a subspace $B$ we
 write $C_B$ for the extensor of $B^{\perp}$, which is determined up to
 a nonzero scalar. If $B \neq B'$, then $C_B$ and $C_{B'}$ are linearly
-independent (\cref{lem:pencil-d-two-pencil-extension}).
+independent (\cref{lem:pencil-hinge-in-two-pencils}).
 
 \begin{lemma}[At most two bodies]
-  \label{lem:pencil-d-base-case}
+  \label{lem:pencil-reduction-two-bodies}
   \lean{CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_ncard_le_two,
         CombinatorialRigidity.Molecular.hasGradedDistinctPencilRealization_of_ncard_le_two}
   \leanok
-  \uses{def:pencil-d-rank-hypothesis, def:pencil-d-distinct-realization}
+  \uses{def:pencil-deficiency-rank, def:pencil-d-distinct-realization}
   Let $d \ge 3$. Every loopless multigraph $G$ with
   $1 \le |V(G)| \le 2$ has a
   pencil realization at the deficiency rank in dimension $d$
-  (\cref{def:pencil-d-rank-hypothesis}). If it is simple, it has one
+  (\cref{def:pencil-deficiency-rank}). If it is simple, it has one
   with linearly independent normals at adjacent bodies
   (\cref{def:pencil-d-distinct-realization}).
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-two-pencil-extension, lem:theorem-55-base,
+  \uses{lem:pencil-hinge-in-two-pencils, lem:theorem-55-base,
         def:rigidity-matrix, def:hinge-constraint, def:D-deficiency, lem:case-II-placement-old-rows-extract, lem:edge-rows-independent, lem:isInfRigidOn-of-relative-count, lem:relative-deficiency-rank-bound, lem:two-vertex-zero-dof}
   Let $D = \binom{d+1}{2}$, and let $m$ be the number of edges of $G$.
   We read ranks off the motions. For a pencil realization $(C, b, \Pi)$
@@ -218,7 +220,7 @@ independent (\cref{lem:pencil-d-two-pencil-extension}).
   The flats $B_1^{\perp}$ and $B_2^{\perp}$ lie in the panel
   $b_0^{\perp}$ and contain $\Pi_0^{\perp}$, and their extensors
   $C_1 = C_{B_1}$ and $C_2 = C_{B_2}$ are linearly independent
-  (\cref{lem:pencil-d-two-pencil-extension}).
+  (\cref{lem:pencil-hinge-in-two-pencils}).
   \begin{itemize}
     \item If $m = 0$, then $\operatorname{rank} R(G, C) = 0$. The
       deficiency is $0$ on one body, and $D$ on two bodies, attained by
@@ -244,7 +246,7 @@ independent (\cref{lem:pencil-d-two-pencil-extension}).
   If $m = 1$, take linearly independent $b_u, b_v \in K^{d+1}$
   and a three-dimensional subspace $\Pi_0$ containing both, and let
   $\Pi_u = \Pi_v = \Pi_0$. Give the edge the hinge $C_B$ with $B$ the
-  span of $b_u$ and $b_v$ (\cref{lem:pencil-d-two-pencil-extension}).
+  span of $b_u$ and $b_v$ (\cref{lem:pencil-hinge-in-two-pencils}).
   Then $\operatorname{rank} R(G, C) = D - 1$, as before.
 \end{proof}
 
@@ -262,7 +264,7 @@ independent (\cref{lem:pencil-d-two-pencil-extension}).
   deficiency rank (\cref{lem:relative-deficiency-rank-bound}), which is
   $D - 1$ here. The two bounds are one lemma of the formalization, which
   also gives the rank of a family of lifts on two bodies joined by an edge
-  (\cref{lem:pencil-d-lift-small}).
+  (\cref{lem:pencil-lift-small}).
 
   At $m \ge 2$, the proof above computes the deficiency from the
   partition into singletons. The formalization uses two of the edges
@@ -272,10 +274,11 @@ independent (\cref{lem:pencil-d-two-pencil-extension}).
   negative, so the deficiency of the whole multigraph is $0$. These
   steps are one lemma of the formalization, which also gives the
   deficiency of the subgraph induced on the two ends of the parallel
-  edges in step~(4) (\cref{lem:pencil-d-nonsimple-case}).
+  edges in step~(4) (\cref{lem:pencil-reduction-parallel-edges}).
 \end{fmlnote}
 
 \subsection{Base case (2): a simple two-edge-connected graph}
+\label{sec:pencil-reduction-simple}
 
 In base case~(2) a simple two-edge-connected graph is not reduced to
 smaller graphs. Its realization is a lifted picture. Lifted pictures,
@@ -295,7 +298,7 @@ crossed by at most one edge, and a multigraph with no such cut is
 two-edge-connected, by definition (\cref{def:cut-edges-2ec}).
 
 \begin{lemma}[A simple two-edge-connected graph]
-  \label{lem:pencil-d-distinct-statement}
+  \label{lem:pencil-reduction-simple}
   \lean{Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected}
   \leanok
   \uses{def:pencil-d-distinct-realization, def:cut-edges-2ec}
@@ -308,17 +311,18 @@ two-edge-connected, by definition (\cref{def:cut-edges-2ec}).
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{thm:pencil-d-coverage, lem:pencil-d-lifted-rank-distinct}
+  \uses{thm:pencil-lifted-rank, lem:pencil-lifted-rank-distinct}
   The general lifted picture of $G$ has the deficiency
-  rank in dimension $d$ (\cref{thm:pencil-d-coverage}). As $K$ is
+  rank in dimension $d$ (\cref{thm:pencil-lifted-rank}). As $K$ is
   infinite, some lifted picture of $G$ over an admissible
   picture then has this rank. It is a pencil realization whose normals
   are the lifted points, which are linearly independent at adjacent
-  bodies (\cref{lem:pencil-d-lifted-rank-distinct}). At $d = 2$ the
+  bodies (\cref{lem:pencil-lifted-rank-distinct}). At $d = 2$ the
   lifted picture has no height, and the lemma holds with the same proof.
 \end{proof}
 
 \subsection{Step (3): a cut}
+\label{sec:pencil-reduction-cut}
 
 In step~(3) a cut of $G$ is crossed by at most one edge. We realize
 its two sides $G[V_1]$ and $G[V_2]$
@@ -330,14 +334,14 @@ $b_v$, and there need not be one. So we first move the realization of
 $G[V_2]$ by an invertible linear map $g$ of $K^{d+1}$, after which $b_u$
 and $g b_v$ span such a subspace of $\Pi_u \cap g\Pi_v$.
 
-The step uses two lemmas. By \cref{lem:pencil-d-projective-transport},
+The step uses two lemmas. By \cref{lem:pencil-realization-linear-map},
 a pencil realization moved by an invertible linear map is a pencil
-realization of the same rank. \Cref{lem:pencil-d-cut-reposition} gives
-the map $g$. \Cref{lem:pencil-d-cut-case} is the step, and its proof
+realization of the same rank. \Cref{lem:pencil-move-one-side} gives
+the map $g$. \Cref{lem:pencil-reduction-cut} is the step, and its proof
 uses both.
 
 \begin{lemma}[Moving a pencil realization by a linear map]
-  \label{lem:pencil-d-projective-transport}
+  \label{lem:pencil-realization-linear-map}
   \lean{CombinatorialRigidity.Molecular.hasPencilPlaneRealization_mapExtensor_screwEquivOfLinearEquiv}
   \leanok
   \uses{def:pencil-d-realization, def:induced-screw-map}
@@ -376,7 +380,7 @@ uses both.
 \end{proof}
 
 \begin{lemma}[Moving one side of a cut edge]
-  \label{lem:pencil-d-cut-reposition}
+  \label{lem:pencil-move-one-side}
   \lean{CombinatorialRigidity.Molecular.exists_reposition_planes}
   \leanok
   Let $d \ge 3$, let $b_u, b_v \in K^{d+1}$ be nonzero, and let
@@ -398,34 +402,34 @@ uses both.
 \end{proof}
 
 \begin{lemma}[A cut]
-  \label{lem:pencil-d-cut-case}
+  \label{lem:pencil-reduction-cut}
   \lean{CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_cutEdges,
         CombinatorialRigidity.Molecular.hasGradedDistinctPencilRealization_of_cutEdges}
   \leanok
-  \uses{def:pencil-d-rank-hypothesis, def:pencil-d-distinct-realization,
+  \uses{def:pencil-deficiency-rank, def:pencil-d-distinct-realization,
         def:cut-edges-2ec}
   Let $d \ge 3$, and let $G$ be a multigraph that is not
   two-edge-connected, so that at most one edge crosses some nonempty
   proper subset $V_1 \subsetneq V(G)$. Let $V_2 = V(G) \setminus V_1$. If
   $G[V_1]$ and $G[V_2]$ each have a pencil realization at the deficiency
-  rank in dimension $d$ (\cref{def:pencil-d-rank-hypothesis}), then so
+  rank in dimension $d$ (\cref{def:pencil-deficiency-rank}), then so
   does $G$. The same holds for pencil realizations at the deficiency
   rank with linearly independent normals at adjacent bodies
   (\cref{def:pencil-d-distinct-realization}).
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-cut-reposition, lem:pencil-d-projective-transport,
-        lem:pencil-d-two-pencil-extension, lem:block-rank-cut,
+  \uses{lem:pencil-move-one-side, lem:pencil-realization-linear-map,
+        lem:pencil-hinge-in-two-pencils, lem:block-rank-cut,
         lem:cut-edge-decomposition, lem:relative-deficiency-rank-bound}
   Let $D = \binom{d+1}{2}$, and let $c \le 1$ be the number of edges
   that cross $V_1$. For $i = 1, 2$, let $(C^i, b^i, \Pi^i)$ be a pencil
   realization of $G[V_i]$ at the deficiency rank. If $c = 0$, let $g$ be
   the identity. If $c = 1$, let the edge $e$ that crosses join
   $u \in V_1$ to $v \in V_2$, and let $g$ be the map of
-  \cref{lem:pencil-d-cut-reposition} for $b^1_u, \Pi^1_u$ and
+  \cref{lem:pencil-move-one-side} for $b^1_u, \Pi^1_u$ and
   $b^2_v, \Pi^2_v$. Let $h$ be the inverse transpose of $g$. By
-  \cref{lem:pencil-d-projective-transport},
+  \cref{lem:pencil-realization-linear-map},
   $(\Lambda_h C^2, g b^2, g\Pi^2)$ is a pencil realization of $G[V_2]$
   at the deficiency rank.
 
@@ -437,7 +441,7 @@ uses both.
   $\Pi_u \cap \Pi_v$. Let $C_e = C_B$, the extensor of the flat
   $B^{\perp}$, which lies in the panels of $u$ and $v$ and contains the
   flats $\Pi_u^{\perp}$ and $\Pi_v^{\perp}$
-  (\cref{lem:pencil-d-two-pencil-extension}). Every hinge of $G$ now
+  (\cref{lem:pencil-hinge-in-two-pencils}). Every hinge of $G$ now
   lies in the panels of its two ends and contains the flats of both. So
   $(C, b, \Pi)$ is a pencil realization of $G$ in dimension $d$.
 
@@ -459,11 +463,12 @@ uses both.
 
   \emph{Independent normals.} If $b^1$ and $b^2$ are linearly
   independent at adjacent bodies, so is $g b^2$
-  (\cref{lem:pencil-d-projective-transport}), and at $e$ the normals
+  (\cref{lem:pencil-realization-linear-map}), and at $e$ the normals
   $b_u$ and $b_v$ are independent.
 \end{proof}
 
 \subsection{Step (4): parallel edges}
+\label{sec:pencil-reduction-parallel-edges}
 
 In step~(4), $G$ is loopless and has two parallel edges $e$ and $f$,
 with ends $u$ and
@@ -477,23 +482,23 @@ $e$ and the hinge of the other edges between $u$ and $w$ are linearly
 independent, so that $u$ and $w$ have the same screw in every motion.
 
 \begin{lemma}[Parallel edges; cf.\ KT Lemma~6.2]
-  \label{lem:pencil-d-nonsimple-case}
+  \label{lem:pencil-reduction-parallel-edges}
   \lean{CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_parallel}
   \leanok
-  \uses{def:pencil-d-rank-hypothesis, def:rigid-contraction}
+  \uses{def:pencil-deficiency-rank, def:rigid-contraction}
   Let $d \ge 3$, and let $G$ be a loopless multigraph with
   $|V(G)| \ge 3$ in
   which $m \ge 2$ edges join two bodies $u \neq w$. Let $G/\{u, w\}$
   be the contraction of the subgraph $G[\{u, w\}]$ to $u$
   (\cref{def:rigid-contraction}). If $G/\{u, w\}$ has a pencil
   realization at the deficiency rank in dimension $d$
-  (\cref{def:pencil-d-rank-hypothesis}), then so does $G$.
+  (\cref{def:pencil-deficiency-rank}), then so does $G$.
 \end{lemma}
 \begin{proof}
   \leanok
   \uses{def:D-deficiency, def:rigid-subgraph, def:rigid-contraction,
         lem:pencil-contraction-deficiency, lem:reduction-measure,
-        lem:pencil-d-two-pencil-extension, lem:rank-parallel-full,
+        lem:pencil-hinge-in-two-pencils, lem:rank-parallel-full,
         def:rigidity-matrix, def:hinge-constraint,
         lem:two-vertex-zero-dof}
   The construction is that of KT
@@ -510,7 +515,7 @@ independent, so that $u$ and $w$ have the same screw in every motion.
   join $u$ and $w$. Its partition into singletons has value
   $D - (D - 1)m < 0$, so $\operatorname{def}_d(H) = 0$
   (\cref{def:D-deficiency}), as in base case~(1)
-  (\cref{lem:pencil-d-base-case}). So $H$ is a rigid subgraph
+  (\cref{lem:pencil-reduction-two-bodies}). So $H$ is a rigid subgraph
   (\cref{def:rigid-subgraph}), proper as $|V(G)| \ge 3$.
   The edges of $G/\{u, w\}$ are those of $G$ that are not in $H$, with
   the end $w$ replaced by $u$. It has $|V(G)| - 1$ bodies
@@ -529,7 +534,7 @@ independent, so that $u$ and $w$ have the same screw in every motion.
   $e'$ of $G$ not in $H$. The flats $B_1^{\perp}$ and $B_2^{\perp}$ lie
   in the panel of $b'_u$ and contain $\Pi'^{\perp}_u$, and their
   extensors $C_{B_1}$ and $C_{B_2}$ are linearly independent
-  (\cref{lem:pencil-d-two-pencil-extension}). An edge of $G$ with an end
+  (\cref{lem:pencil-hinge-in-two-pencils}). An edge of $G$ with an end
   at $w$ has that end at $u$ in $G/\{u, w\}$, and $b_w = b_u$ and
   $\Pi_w = \Pi_u$. So every hinge is nonzero, lies in the panels of its
   two ends and contains the flats of both, and $(C, b, \Pi)$ is a pencil
@@ -578,6 +583,7 @@ independent, so that $u$ and $w$ have the same screw in every motion.
 \end{fmlnote}
 
 \subsection{The loops}
+\label{sec:pencil-reduction-loops}
 
 The induction is over loopless multigraphs, and the loops of a
 multigraph are added once, at the end. In the proof of
@@ -587,23 +593,23 @@ $L$ a hinge at its body, and show that this changes neither the rank
 nor the deficiency.
 
 \begin{lemma}[Loops]
-  \label{lem:pencil-d-loop-case}
+  \label{lem:pencil-reduction-loops}
   \lean{CombinatorialRigidity.Molecular.hasGradedPencilRealization_of_forall_isLoopAt}
   \leanok
-  \uses{def:pencil-d-rank-hypothesis}
+  \uses{def:pencil-deficiency-rank}
   Let $d \ge 3$, let $G$ be a multigraph, and let $L$ be a set of loops
   of $G$. If $G - L$ has a
   pencil realization at the deficiency rank in dimension $d$
-  (\cref{def:pencil-d-rank-hypothesis}), then so does $G$.
+  (\cref{def:pencil-deficiency-rank}), then so does $G$.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-two-pencil-extension, def:hinge-constraint,
+  \uses{lem:pencil-hinge-in-two-pencils, def:hinge-constraint,
         def:D-deficiency}
   Let $(C', b, \Pi)$ be a pencil realization of $G - L$ at the
   deficiency rank, and extend $C'$ to an extensor $C_e$ at each edge $e$
   of $G$, as follows. At a loop of $L$ at a body $v$, let $C_e = C_B$
-  (\cref{lem:pencil-d-two-pencil-extension}), with $u = v$ and a
+  (\cref{lem:pencil-hinge-in-two-pencils}), with $u = v$ and a
   two-dimensional subspace $B$ of $\Pi_v$ containing $b_v$, which
   exists as $\Pi_v$ has dimension three. The flat $B^{\perp}$ lies in
   the panel of $v$ and contains $\Pi_v^{\perp}$. The hinge constraint
@@ -619,19 +625,20 @@ nor the deficiency.
 \end{proof}
 
 \subsection{The theorem}
+\label{sec:pencil-reduction-theorem}
 
 It remains to apply the induction (\cref{thm:pencil-reduction}) to the
 property that the four lemmas prove in its four cases, and then to add
-the loops (\cref{lem:pencil-d-loop-case}).
+the loops (\cref{lem:pencil-reduction-loops}).
 
 \begin{theorem}[Pencil realizations at the deficiency rank, in every dimension]
   \label{thm:pencil-d-realization-theorem}
   \lean{Graph.graded_pencil_realization_theorem}
   \leanok
-  \uses{def:pencil-d-rank-hypothesis, def:pencil-d-distinct-realization}
+  \uses{def:pencil-deficiency-rank, def:pencil-d-distinct-realization}
   Let $K$ be an infinite field and $d \ge 2$. Every multigraph with at
   least one body has a pencil realization at the deficiency rank in
-  dimension $d$ (\cref{def:pencil-d-rank-hypothesis}), and one with
+  dimension $d$ (\cref{def:pencil-deficiency-rank}), and one with
   linearly independent normals at adjacent bodies
   (\cref{def:pencil-d-distinct-realization}) when it is simple. At
   $d = 2$, \cref{def:pencil-d-realization} is read as it stands, with
@@ -639,9 +646,9 @@ the loops (\cref{lem:pencil-d-loop-case}).
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:pencil-reduction, lem:pencil-d-loop-case,
-        lem:pencil-d-base-case, lem:pencil-d-cut-case,
-        lem:pencil-d-distinct-statement, lem:pencil-d-nonsimple-case}
+  \uses{thm:pencil-reduction, lem:pencil-reduction-loops,
+        lem:pencil-reduction-two-bodies, lem:pencil-reduction-cut,
+        lem:pencil-reduction-simple, lem:pencil-reduction-parallel-edges}
   Say that a multigraph has property $\mathcal P$ if it has a pencil
   realization at the deficiency rank in dimension $d$, and one with
   linearly independent normals at adjacent bodies when it is simple. We
@@ -653,11 +660,11 @@ the loops (\cref{lem:pencil-d-loop-case}).
   $\Pi_v = K^3$ at every body $v$. Let $G$ be a loopless multigraph.
 
   \emph{Base case~(1): at most two bodies.} If $1 \le |V(G)| \le 2$,
-  \cref{lem:pencil-d-base-case} gives $\mathcal P$.
+  \cref{lem:pencil-reduction-two-bodies} gives $\mathcal P$.
 
   \emph{Base case~(2): a simple two-edge-connected graph.} Let $G$ be simple and
   two-edge-connected, with $|V(G)| \ge 3$. Then
-  \cref{lem:pencil-d-distinct-statement} gives a realization at the
+  \cref{lem:pencil-reduction-simple} gives a realization at the
   deficiency rank with independent normals at adjacent bodies, and this
   is $\mathcal P$.
 
@@ -667,7 +674,7 @@ the loops (\cref{lem:pencil-d-loop-case}).
   crossed by at most one edge. Its sides $G[V_1]$ and $G[V_2]$ have
   $1 \le |V_i| < |V(G)|$, and
   they are loopless, and simple when $G$ is. So both have $\mathcal P$.
-  Then \cref{lem:pencil-d-cut-case} gives $G$ a realization at the
+  Then \cref{lem:pencil-reduction-cut} gives $G$ a realization at the
   deficiency rank, and one with independent normals at adjacent bodies
   when $G$ is simple, since both sides then have one. This is
   $\mathcal P$ for $G$.
@@ -680,20 +687,20 @@ the loops (\cref{lem:pencil-d-loop-case}).
   join two bodies $u \neq w$. The contraction $G/\{u, w\}$ has
   $|V(G)| - 1 \ge 2$ bodies. It is loopless, as $G$ is and every edge
   between $u$ and $w$ is deleted. So $G/\{u, w\}$ has $\mathcal P$, and
-  \cref{lem:pencil-d-nonsimple-case} gives $G$ a realization at the
+  \cref{lem:pencil-reduction-parallel-edges} gives $G$ a realization at the
   deficiency rank. As $G$ is not simple, this is $\mathcal P$.
 
   \emph{The loops.} Now let $G$ be any multigraph with at least one
   body, and $L$ its set of loops. Then $G - L$ is loopless, with the
   bodies of $G$, so it has $\mathcal P$, and
-  \cref{lem:pencil-d-loop-case} gives $G$ a realization at the
+  \cref{lem:pencil-reduction-loops} gives $G$ a realization at the
   deficiency rank. If $G$ is simple, it is loopless, and has
   $\mathcal P$ itself.
 \end{proof}
 
 At $d = 2$ the theorem is Katoh and Tanigawa's theorem in the plane.
 There a pencil realization is a hinge-coplanar panel realization (the
-paragraph before \cref{lem:pencil-d-embed-realization}), so the first
+paragraph before \cref{lem:pencil-embed-realization}), so the first
 claim is KT Theorem~5.6 for multigraphs
 (\cref{thm:theorem-55-6-multigraph}). For a simple graph on at least two
 bodies the second claim follows from the same theorem with normals in
@@ -704,12 +711,13 @@ condition on the flats $\Pi_v^{\perp}$ adds to the panel-hinge theorem
 from $d = 3$ on.
 
 \subsection{Dimension three}
+\label{sec:pencil-reduction-three}
 
 At $d = 3$ the flat $\Pi_v^{\perp}$ of a body $v$ is a point $p_v$ of
 the panel of $v$, and a pencil realization $(C, b, \Pi)$ in dimension
 three is a pencil realization $(C, b, p)$ as
 \cref{sec:pencil-theorem-statement} defines it, with the points $p_v$
-(\cref{lem:pencil-d-agrees-three}). The hinge of an edge is then a line
+(\cref{lem:pencil-realization-agrees-three}). The hinge of an edge is then a line
 in the panels of its two ends through their points. This subsection
 derives claims (a) and (b) of \cref{thm:pencil-realization-theorem}
 from \cref{thm:pencil-d-realization-theorem}, and gives each case of
@@ -724,47 +732,47 @@ in which they have distinct points. At $d = 3$
 in the form with distinct panels. The polarity exchanges the points and
 the panels of a pencil realization and preserves its rank, so it takes
 each form of claim (b) to the other
-(\cref{lem:pencil-d-rank-agrees-three}).
+(\cref{lem:pencil-claims-three}).
 
 The cases of the induction at $d = 3$ are as follows, in the order of
 \cref{thm:pencil-reduction}.
 \begin{itemize}
   \item \emph{Base case~(1): at most two bodies.} In the proof of
-    \cref{lem:pencil-d-base-case}, $\Pi_0 = p^{\perp}$ for a point $p$
+    \cref{lem:pencil-reduction-two-bodies}, $\Pi_0 = p^{\perp}$ for a point $p$
     of the panel $b_0^{\perp}$, and the two independent hinges $C_1$
     and $C_2$ are two lines through $p$ in that panel. In the
     realization with independent normals, the two bodies have distinct
     panels and one point $p$, and the hinge is the line where the
     panels meet, which passes through $p$.
   \item \emph{Base case~(2): a simple two-edge-connected graph.} The
-    realizations of \cref{lem:pencil-d-distinct-statement} are lifted
+    realizations of \cref{lem:pencil-reduction-simple} are lifted
     pictures in which the lifted point of a body is its normal $b_v$.
     The polarity takes them to pencil realizations of the same rank
     with distinct points at adjacent bodies
-    (\cref{lem:pencil-d-rank-agrees-three}), as the hypothesis of
+    (\cref{lem:pencil-claims-three}), as the hypothesis of
     \cref{rthm:pencil-theorem-reduction} requires. In
     \cref{sec:pencil-theorem-lifting} the lifted point of a body is its
     point $p_v$, so there a lifted picture has distinct points at
     adjacent bodies without the polarity
-    (\cref{rlem:pencil-theorem-lifting}).
+    (\cref{rlem:pencil-theorem-lifted-picture}).
   \item \emph{Step~(3): a cut.} The edge $e$ that crosses the cut can
     be given a hinge exactly when its ends $u$ and $v$ are mutually
     incident, that is, when the point of each lies in the panel of the
     other (\cref{lem:pencil-mutually-incident}). In
-    \cref{lem:pencil-d-projective-transport} the map $h$ takes
+    \cref{lem:pencil-realization-linear-map} the map $h$ takes
     $\Pi_v^{\perp}$ onto $(g\Pi_v)^{\perp}$, so the point $p_v$ moves
     by $h$, as the hinges do, and the normals move by $g$. After the
-    move in the proof of \cref{lem:pencil-d-cut-case}, the incidences
+    move in the proof of \cref{lem:pencil-reduction-cut}, the incidences
     $b_v \in \Pi_u$ and $b_u \in \Pi_v$ mean that $u$ and $v$ are
     mutually incident, and the hinge of $e$ is the line where the
     panels of its ends meet, which passes through both points.
   \item \emph{Step~(4): parallel edges.} In the proof of
-    \cref{lem:pencil-d-nonsimple-case}, $\Pi'_u = p^{\perp}$ for the
+    \cref{lem:pencil-reduction-parallel-edges}, $\Pi'_u = p^{\perp}$ for the
     point $p$ of the contracted body. The hinge of $e$ is one line
     through $p$ in the panel of that body, and the hinge of the other
     edges between $u$ and $w$ is a second.
   \item \emph{The loops.} The hinge of a loop at $v$ in
-    \cref{lem:pencil-d-loop-case} is a line of the panel of $v$ through
+    \cref{lem:pencil-reduction-loops} is a line of the panel of $v$ through
     its point.
 \end{itemize}
 
@@ -774,7 +782,7 @@ two bodies joined by one edge, are the polars of those above, with the
 points and the panels exchanged: there the two bodies have distinct
 points, and the hinge is the line through them, which lies in both
 panels. Its move at a cut is \cref{rlem:pencil-theorem-move}, which is
-\cref{lem:pencil-d-cut-reposition} with $p_u$, $p_v$, $\pi_u$ and
+\cref{lem:pencil-move-one-side} with $p_u$, $p_v$, $\pi_u$ and
 $\pi_v$ in place of $b_u$, $b_v$, $\Pi_u$ and $\Pi_v$. In the other
 constructions the two ends of an edge have one point and one panel, as
 they do in the polar.

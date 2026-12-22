@@ -11,19 +11,19 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Cont
 # Contraction at a core of planar deficiency zero
 
 The step of the induction on the general configuration at a core of planar deficiency zero
-at `d = 3` (`cor:pencil-d-contract-rigid`, in `sec:pencil-d-contract`,
+at `d = 3` (`cor:pencil-contract-planar-rigid`, in `sec:pencil-contraction`,
 `blueprint/src/chapter/pencil-induction.tex`), a corollary of the step at an additive core
-(`thm:pencil-d-contract-additive`, `MainComponent/ContractAdditive.lean`). Let
+(`thm:pencil-contract-additive`, `MainComponent/ContractAdditive.lean`). Let
 `W ⊊ V(G)` with `|W| ≥ 2` induce a core `H = G[W]` with `def₂(H) = 0`, let `r ∈ W`, and let no body
 outside `W` be adjacent to two bodies of `W` (for a simple `G`, the simplicity of the contraction
 `G/H = G.rigidContract (G.induce W) r`). If the general configuration of `G/H` attains, so does that
 of `G`.
 
-`H` satisfies the standing hypotheses (`lem:pencil-contract-standing-rigid` at `n = 2`), so it is
+`H` satisfies the standing hypotheses (`lem:pencil-rigid-set-induction-graph` at `n = 2`), so it is
 connected, and `0 ≤ def₃(H) ≤ def₂(H) = 0` (`Graph.Connected.deficiency_three_le_deficiency_two`,
 `lem:deficiency-antitone`): both deficiencies of `H` vanish, and the general configuration of `H`
 attains by the case of equal deficiencies (`Graph.hasLiftedRank_of_deficiency_two_eq_three`,
-`cor:pencil-d-jj-flat`). Contracting `H` does not change the planar deficiency
+`cor:pencil-equal-deficiencies`). Contracting `H` does not change the planar deficiency
 (`Graph.rigidContract_deficiency_eq`, `lem:pencil-contraction-deficiency`), so
 `def₂(H) + def₂(G/H) = def₂(G)`, and the step at an additive core applies. The two steps read Katoh
 and Tanigawa's contraction case (KT 2011 §6.2, Lemma 6.3), which contracts any proper rigid subgraph
@@ -32,8 +32,8 @@ whose contraction is simple, on configurations.
 ## Main results
 
 * `Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_two_eq_zero`: a step of
-  `cor:pencil-d-contract-rigid`, the case `n = 2` of `lem:pencil-contract-standing-rigid`.
-* `Graph.HasLiftedRank.of_rigidContract`: `cor:pencil-d-contract-rigid` at `d = 3`.
+  `cor:pencil-contract-planar-rigid`, the case `n = 2` of `lem:pencil-rigid-set-induction-graph`.
+* `Graph.HasLiftedRank.of_rigidContract`: `cor:pencil-contract-planar-rigid` at `d = 3`.
 -/
 
 @[expose] public section
@@ -45,13 +45,13 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {α β : Type*}
 
-/-! ## The standing hypotheses at the core, at `n = 2` (`lem:pencil-contract-standing-rigid`) -/
+/-! ## The standing hypotheses at the core, at `n = 2` (`lem:pencil-rigid-set-induction-graph`) -/
 
 /-- **A core of planar deficiency zero satisfies the standing hypotheses** (a step of
-`cor:pencil-d-contract-rigid`): if `G` is simple, `W ⊆ V(G)` has at least two bodies and
+`cor:pencil-contract-planar-rigid`): if `G` is simple, `W ⊆ V(G)` has at least two bodies and
 `def₂(G[W]) = 0`, then `G[W]` is simple, connected, and of minimum degree at least two. The case
 `n = 2` of `Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero`
-(`lem:pencil-contract-standing-rigid`, `MainComponent/ContractCurve.lean`). -/
+(`lem:pencil-rigid-set-induction-graph`, `MainComponent/ContractCurve.lean`). -/
 theorem _root_.Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_two_eq_zero [Finite α]
     [Finite β]
     {G : Graph α β} (hS : G.Simple) {W : Set α} (hW : W ⊆ V(G)) (hW2 : 2 ≤ W.ncard)
@@ -59,21 +59,22 @@ theorem _root_.Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_two_eq_zero
   Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero hS hW hW2 (n := 2)
     (by rw [Graph.bodyBarDim_two]; norm_num) hdef
 
-/-! ## Contraction at a core of planar deficiency zero (`cor:pencil-d-contract-rigid` at `d = 3`) -/
+/-! ## Contraction at a core of planar deficiency zero (`cor:pencil-contract-planar-rigid` at
+`d = 3`) -/
 
-/-- **Contraction at a core of planar deficiency zero** (`cor:pencil-d-contract-rigid` at `d = 3`;
-after Katoh and Tanigawa's contraction case, KT 2011 §6.2, Lemma 6.3): over an infinite field, let
-`G` be simple and 2-edge-connected, let `W ⊊ V(G)` with `|W| ≥ 2` and `def₂(G[W]) = 0`, such that no
-body outside `W` is adjacent to two bodies of `W` (`hatt`), and let `G/H` be the contraction of
-`H = G[W]` to `r ∈ W`. If the general configuration of `G/H` attains, then the general configuration
-of `G` attains.
+/-- **Contraction at a core of planar deficiency zero** (`cor:pencil-contract-planar-rigid` at
+`d = 3`; after Katoh and Tanigawa's contraction case, KT 2011 §6.2, Lemma 6.3): over an infinite
+field, let `G` be simple and 2-edge-connected, let `W ⊊ V(G)` with `|W| ≥ 2` and `def₂(G[W]) = 0`,
+such that no body outside `W` is adjacent to two bodies of `W` (`hatt`), and let `G/H` be the
+contraction of `H = G[W]` to `r ∈ W`. If the general configuration of `G/H` attains, then the
+general configuration of `G` attains.
 
 Proof. `H` satisfies the standing hypotheses
 (`Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_two_eq_zero`), and `def₃(H) ≤ def₂(H) = 0`
 (`Graph.Connected.deficiency_three_le_deficiency_two`), with `Graph.deficiency_nonneg`, forces
 `def₃(H) = 0`, so the general configuration of `H` attains
-(`Graph.hasLiftedRank_of_deficiency_two_eq_three`, `cor:pencil-d-jj-flat`). Contracting `H` does not
-change the planar deficiency (`Graph.rigidContract_deficiency_eq`), so
+(`Graph.hasLiftedRank_of_deficiency_two_eq_three`, `cor:pencil-equal-deficiencies`). Contracting `H`
+does not change the planar deficiency (`Graph.rigidContract_deficiency_eq`), so
 `def₂(H) + def₂(G/H) = def₂(G)`, and `Graph.HasLiftedRank.of_additiveContract` applies. -/
 theorem _root_.Graph.HasLiftedRank.of_rigidContract [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hS : G.Simple) (htec : G.TwoEdgeConnected) {W : Set α} {r : α}

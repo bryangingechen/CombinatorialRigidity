@@ -17,8 +17,8 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 
 The realization chain of `sec:pencil-realization`
 (`blueprint/src/chapter/pencil-realizations.tex`), in dimension `d`: the definition
-(`sec:pencil-d-realization`), the incidence at adjacent bodies and the realizations with
-independent adjacent normals (`sec:pencil-extension`), and those at the deficiency rank
+(`sec:pencil-realization-definition`), the incidence at adjacent bodies and the realizations with
+independent adjacent normals (`sec:pencil-hinge-of-edge`), and those at the deficiency rank
 (`sec:pencil-nondegenerate`). Its leaf is `ExtensorThroughSubspace`, the form
 in which `def:pencil-d-realization` states that a hinge contains a subspace (the definition's
 formalization note): a screw element passes through a subspace `A` of `K^(k+2)` when it is the
@@ -31,7 +31,7 @@ panel realization with a three-dimensional subspace `Π_v ∋ b_v` of `K^(k+2)` 
 hinge at `v` passing through `Π_v^⊥`. The orthogonal `Π^⊥` is that of the dot product
 (`dotPerp`), which is nondegenerate, so `(Π^⊥)^⊥ = Π` and `Π^⊥` has the complementary dimension.
 At grade `2`, `Π_v = q_v^⊥` gives the pencil realizations of `Pencil/Statement.lean` with the points
-`q` (`lem:pencil-d-agrees-three`), and at grade `1` the subspaces are all of `K^3` and the
+`q` (`lem:pencil-realization-agrees-three`), and at grade `1` the subspaces are all of `K^3` and the
 definition is hinge-coplanarity.
 
 ## Main definitions
@@ -40,37 +40,37 @@ definition is hinge-coplanarity.
 * `ExtensorThroughSubspace`: a hinge contains a subspace, as `def:pencil-d-realization` states it.
 * `HasPencilPlaneRealization`: `def:pencil-d-realization`.
 * `PanelHingeFramework.toPatchedBodyHinge`: the panel hinges at the edges, a fixed nonzero hinge
-  off them (the framework of `lem:pencil-d-point-configuration`).
+  off them (the framework of `lem:pencil-independent-normals`).
 
 ## Main results
 
 * `extensorThroughSubspace_span_singleton_iff`: through the span of one vector is through the
-  vector (a step of `lem:pencil-d-agrees-three`).
+  vector (a step of `lem:pencil-realization-agrees-three`).
 * `exists_hasPencilPlaneRealization_one_iff`: at grade `1` a pencil realization is a hinge-coplanar
   panel realization (dimension two, which `def:pencil-d-realization` does not state; the text
-  before `lem:pencil-d-embed-realization` tells it).
+  before `lem:pencil-embed-realization` tells it).
 * `hasPencilPlaneRealization_two_iff` and `exists_hasPencilPlaneRealization_two_iff`:
-  `lem:pencil-d-agrees-three`.
+  `lem:pencil-realization-agrees-three`.
 * `span_range_eq_of_extensor_eq_grade` (now in `Meet.lean`): equal nonzero extensors span the same
   subspace, in every grade.
 * `extensorInPanel_panelSupportExtensor_iff`, `extensorThroughSubspace_panelSupportExtensor_iff`
   and `exists_eq_panelSupportExtensor_of_ne_zero`: the panels and the orthogonals of a hinge of two
-  panels, and every nonzero extensor is one (steps of `lem:pencil-d-embed-realization`).
+  panels, and every nonzero extensor is one (steps of `lem:pencil-embed-realization`).
 * `HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd`: the subspace of a body contains
   the normals of its closed neighbourhood, the incidence at adjacent bodies
-  (`lem:pencil-d-mutual-incidence`).
+  (`lem:pencil-adjacent-incidence`).
 * `PanelHingeFramework.hasPencilPlaneRealization_toPatchedBodyHinge`,
   `PanelHingeFramework.span_rigidityRows_toPatchedBodyHinge` and
   `HasPencilPlaneRealization.supportExtensor_eq_smul_panelSupportExtensor`:
-  `lem:pencil-d-point-configuration`.
-* `HasGradedPencilRealization`: `def:pencil-d-rank-hypothesis`, the realization at the deficiency
+  `lem:pencil-independent-normals`.
+* `HasGradedPencilRealization`: `def:pencil-deficiency-rank`, the realization at the deficiency
   rank.
-* `hasGradedPencilRealization_two_iff`: the first equivalence of `lem:pencil-d-rank-agrees-three`.
+* `hasGradedPencilRealization_two_iff`: the first equivalence of `lem:pencil-claims-three`.
 * `HasGradedDistinctPencilRealization`: `def:pencil-d-distinct-realization`, with independent
 normals at
   every link.
 * `hasGradedDistinctPencilRealization_two_iff`: the second equivalence of
-  `lem:pencil-d-rank-agrees-three`.
+  `lem:pencil-claims-three`.
 -/
 
 @[expose] public section
@@ -86,7 +86,7 @@ variable {α β : Type*}
 /-! ## The orthogonal of a subspace -/
 
 /-- **The orthogonal of a subspace for the dot product** (the notation `Π^⊥` of
-`sec:pencil-d-realization`): the vectors `x` of `K^n` with `x ⬝ᵥ y = 0` for every `y ∈ P`
+`sec:pencil-realization-definition`): the vectors `x` of `K^n` with `x ⬝ᵥ y = 0` for every `y ∈ P`
 (`mem_dotPerp`). It is `LinearMap.BilinForm.orthogonal` for the dot product `dotProductBilin`, which
 is reflexive and nondegenerate, so `dotPerp (dotPerp P) = P` (`dotPerp_dotPerp`) and
 `dim (dotPerp P) = n - dim P` (`finrank_dotPerp`). -/
@@ -148,7 +148,7 @@ theorem dotPerp_top {N : ℕ} : dotPerp (⊤ : Submodule K (Fin N → K)) = ⊥ 
   LinearMap.BilinForm.orthogonal_top_eq_bot nondegenerate_dotProductBilin
 
 /-- **A linear automorphism moves orthogonals by its inverse transpose** (a step of
-`lem:pencil-d-projective-transport`): if `h x ⬝ g y = x ⬝ y` for all `x, y`, then
+`lem:pencil-realization-linear-map`): if `h x ⬝ g y = x ⬝ y` for all `x, y`, then
 `(g P)^⊥ = h (P^⊥)`. The map `h` sends `P^⊥` into `(g P)^⊥`, as `h x ⬝ g y = x ⬝ y = 0`, and onto
 it, as both have the dimension of `P^⊥` (`finrank_dotPerp`, `LinearEquiv.finrank_map_eq`). -/
 theorem dotPerp_map_eq {n : ℕ} (g h : (Fin n → K) ≃ₗ[K] (Fin n → K))
@@ -212,8 +212,8 @@ def ExtensorThroughSubspace {k : ℕ} (C : ScrewSpace K k) (A : Submodule K (Fin
   ∃ p : Fin k → Fin (k + 2) → K,
     C.val = extensor p ∧ A ≤ Submodule.span K (Set.range p)
 
-/-- **Through the span of one vector** (a step of `lem:pencil-d-agrees-three`): a screw element
-passes through the span of `q` exactly when it passes through the point `q`. -/
+/-- **Through the span of one vector** (a step of `lem:pencil-realization-agrees-three`): a screw
+element passes through the span of `q` exactly when it passes through the point `q`. -/
 theorem extensorThroughSubspace_span_singleton_iff {k : ℕ} (C : ScrewSpace K k)
     (q : Fin (k + 2) → K) :
     ExtensorThroughSubspace C (Submodule.span K {q}) ↔ ExtensorThroughPoint C q := by
@@ -248,7 +248,7 @@ def HasPencilPlaneRealization {k : ℕ} (G : Graph α β) (F : BodyHingeFramewor
 
 /-- **At grade `1` a pencil realization is a hinge-coplanar panel realization** (dimension two of
 `def:pencil-d-realization`, which the blueprint states from dimension three on; the text before
-`lem:pencil-d-embed-realization` tells this case): take every subspace to be `K³`, whose orthogonal
+`lem:pencil-embed-realization` tells this case): take every subspace to be `K³`, whose orthogonal
 is `0`; a hinge in a panel is an extensor (`ExtensorInPanel`), so it passes through `0`. -/
 theorem exists_hasPencilPlaneRealization_one_iff {G : Graph α β}
     {F : BodyHingeFramework K 1 α β} {normal : α → Fin 3 → K} :
@@ -263,9 +263,9 @@ theorem exists_hasPencilPlaneRealization_one_iff {G : Graph α β}
     rw [hbot]
     exact ⟨⟨p, hp, bot_le⟩, ⟨p', hp', bot_le⟩⟩
 
-/-- **Pencil realizations in dimension three** (`lem:pencil-d-agrees-three`): at grade `2`, with
-`plane v = q_v^⊥` at each body `v` (`dotPerp (K ∙ point v)`), a framework is a pencil realization
-in dimension three exactly when it is a pencil realization with the points `point`
+/-- **Pencil realizations in dimension three** (`lem:pencil-realization-agrees-three`): at grade
+`2`, with `plane v = q_v^⊥` at each body `v` (`dotPerp (K ∙ point v)`), a framework is a pencil
+realization in dimension three exactly when it is a pencil realization with the points `point`
 (`HasPencilPanelRealization`). The subspace
 `q^⊥` is three-dimensional exactly when `q ≠ 0` (`finrank_dotPerp`), it contains `b` exactly when
 `q ⬝ᵥ b = 0`, and its orthogonal is the span of `q` (`dotPerp_dotPerp`), through which a hinge
@@ -291,10 +291,10 @@ theorem hasPencilPlaneRealization_two_iff {G : Graph α β} {F : BodyHingeFramew
     rw [hthrough e u h.left_mem, hthrough e v h.right_mem]
 
 /-- **Pencil realizations in dimension three, for some subspaces and some points**
-(`lem:pencil-d-agrees-three`): at grade `2`, a hinge-coplanar panel realization with the normals
-`normal` is a pencil realization in dimension three for some subspaces exactly when it is a pencil
-realization (`HasPencilPanelRealization`) for some points. Every three-dimensional subspace of `K⁴`
-is `q^⊥` for a nonzero `q` (`exists_eq_dotPerp_span_singleton`), so
+(`lem:pencil-realization-agrees-three`): at grade `2`, a hinge-coplanar panel realization with the
+normals `normal` is a pencil realization in dimension three for some subspaces exactly when it is a
+pencil realization (`HasPencilPanelRealization`) for some points. Every three-dimensional subspace
+of `K⁴` is `q^⊥` for a nonzero `q` (`exists_eq_dotPerp_span_singleton`), so
 `hasPencilPlaneRealization_two_iff` applies to points chosen on `V(G)`. -/
 theorem exists_hasPencilPlaneRealization_two_iff {G : Graph α β}
     {F : BodyHingeFramework K 2 α β} {normal : α → Fin 4 → K} :
@@ -351,7 +351,7 @@ theorem linearIndependent_single_zero_one {k : ℕ} :
   exact ⟨h0, h1⟩
 
 /-- **The panel support extensor passes through the orthogonal of a subspace containing both
-normals** (a step of `lem:pencil-d-point-configuration`): for `k ≥ 1`, linearly independent
+normals** (a step of `lem:pencil-independent-normals`): for `k ≥ 1`, linearly independent
 `n₁ n₂ : K^(k+2)` and a subspace `A` containing both, `C(n₁, n₂)` passes through `A^⊥`
 (`ExtensorThroughSubspace`). It is the extensor of `k` vectors orthogonal to `n₁` and `n₂`
 (`exists_extensor_eq_panelSupportExtensor_gen`), independent as `C(n₁, n₂) ≠ 0`
@@ -374,7 +374,7 @@ theorem extensorThroughSubspace_panelSupportExtensor {k : ℕ} [NeZero k]
   exacts [h₁, h₂]
 
 /-- **The vectors of a panel support extensor span the common orthogonal of its normals** (a step
-of `lem:pencil-d-embed-realization`): for `k ≥ 1` and linearly independent `n₁ n₂ : K^(k+2)`, every
+of `lem:pencil-embed-realization`): for `k ≥ 1` and linearly independent `n₁ n₂ : K^(k+2)`, every
 family `p` of `k` vectors with extensor `C(n₁, n₂)` spans the orthogonal of `span {n₁, n₂}`. The
 witness of `exists_extensor_eq_panelSupportExtensor_gen` spans it
 (`span_range_eq_dotPerp_of_linearIndependent`), and as `C(n₁, n₂) ≠ 0`, `p` has the same span
@@ -394,7 +394,7 @@ theorem span_range_eq_dotPerp_of_panelSupportExtensor_eq {k : ℕ} [NeZero k]
       exacts [(hperp i).1, (hperp i).2]
 
 /-- **The panels containing the panel support extensor** (a step of
-`lem:pencil-d-embed-realization`): for `k ≥ 1` and linearly independent `n₁ n₂ : K^(k+2)`,
+`lem:pencil-embed-realization`): for `k ≥ 1` and linearly independent `n₁ n₂ : K^(k+2)`,
 `C(n₁, n₂)` lies in the panel of `x` (`ExtensorInPanel`) exactly when `x ∈ span {n₁, n₂}`. Every
 family with extensor `C(n₁, n₂)` spans the orthogonal of `span {n₁, n₂}`
 (`span_range_eq_dotPerp_of_panelSupportExtensor_eq`), and `x` is orthogonal to that orthogonal
@@ -415,7 +415,7 @@ theorem extensorInPanel_panelSupportExtensor_iff {k : ℕ} [NeZero k]
   exact ⟨fun ⟨p, hp, hpx⟩ => (key p hp).2 hpx, fun hx => ⟨q, hq, (key q hq).1 hx⟩⟩
 
 /-- **The orthogonals the panel support extensor passes through** (a step of
-`lem:pencil-d-embed-realization`): for `k ≥ 1` and linearly independent `n₁ n₂ : K^(k+2)`,
+`lem:pencil-embed-realization`): for `k ≥ 1` and linearly independent `n₁ n₂ : K^(k+2)`,
 `C(n₁, n₂)` passes through the orthogonal of a subspace `P` (`ExtensorThroughSubspace`) exactly
 when `n₁ ∈ P` and `n₂ ∈ P`. If both lie in `P`, this is
 `extensorThroughSubspace_panelSupportExtensor`. Conversely, the family spans the orthogonal of
@@ -435,7 +435,7 @@ theorem extensorThroughSubspace_panelSupportExtensor_iff {k : ℕ} [NeZero k]
   rwa [dotPerp_dotPerp, dotPerp_dotPerp, Submodule.span_le, Set.pair_subset_iff] at hle'
 
 /-- **A nonzero screw element in two independent panels is a multiple of their panel support
-extensor** (a step of `lem:pencil-d-point-configuration`; the remark after
+extensor** (a step of `lem:pencil-independent-normals`; the remark after
 `def:coplanar-panel-realization`): if `C ≠ 0` lies in the panels of the linearly
 independent `n₁` and `n₂` (`ExtensorInPanel`), then `C = c • C(n₁, n₂)` for some `c ≠ 0`. The two
 panels give families `p`, orthogonal to `n₁`, and `p'`, orthogonal to `n₂`, with extensor `C`; as
@@ -467,7 +467,7 @@ theorem exists_smul_panelSupportExtensor_eq_of_extensorInPanel {k : ℕ}
   · rw [ScrewSpace.val_smul, panelSupportExtensor_eq_complementIso_extensor, hp]
     exact hcval.symm
 
-/-- **A nonzero extensor is the hinge of two panels** (a step of `lem:pencil-d-embed-realization`):
+/-- **A nonzero extensor is the hinge of two panels** (a step of `lem:pencil-embed-realization`):
 if `C ≠ 0` is the extensor of `k` vectors `p` of `K^(k+2)`, then `C = C(n₁, n₂)` for some linearly
 independent `n₁, n₂`. The vectors `p` are independent, so their span has dimension `k` and its
 orthogonal dimension `2` (`finrank_dotPerp`); for a basis `w₁, w₂` of that orthogonal, `C` lies in
@@ -500,7 +500,7 @@ theorem exists_eq_panelSupportExtensor_of_ne_zero {k : ℕ} {C : ScrewSpace K k}
 
 /-! ## Pencil realizations with independent adjacent normals
 
-`lem:pencil-d-point-configuration`. The hinge of a panel-hinge framework at a label off `E(G)` is
+`lem:pencil-independent-normals`. The hinge of a panel-hinge framework at a label off `E(G)` is
 read at whatever bodies `ends` names, and may be zero, while `HasCoplanarPanelRealization` asks
 for a nonzero hinge at every label. So the framework of part (1) is `toPatchedBodyHinge`, which
 keeps the panel hinges at the edges and puts a fixed nonzero one elsewhere, as
@@ -511,7 +511,7 @@ namespace PanelHingeFramework
 
 open Classical in
 /-- **The body-hinge interpretation patched off the edges** (the framework of
-`lem:pencil-d-point-configuration`): the body-hinge framework on `P.graph` whose hinge at an edge
+`lem:pencil-independent-normals`): the body-hinge framework on `P.graph` whose hinge at an edge
 `e` is that of `P.toBodyHinge`, the panel support extensor `C(b_u, b_v)` of the normals at
 `(u, v) = P.ends e`, and whose hinge at a label off `E(P.graph)` is the fixed nonzero
 `C(e₀, e₁)` of two standard basis vectors (`linearIndependent_single_zero_one`). Its rows are those
@@ -545,7 +545,7 @@ theorem toPatchedBodyHinge_supportExtensor_of_not_mem {k : ℕ} (P : PanelHingeF
   exact ite_eq_right he
 
 /-- **The patched framework has the rows of the panel-hinge framework**
-(`lem:pencil-d-point-configuration`): the two agree at every link, whose label is an edge, so they
+(`lem:pencil-independent-normals`): the two agree at every link, whose label is an edge, so they
 have the same span of rigidity rows (`span_rigidityRows_eq_of_supportExtensor_agree`). -/
 theorem span_rigidityRows_toPatchedBodyHinge {k : ℕ} (P : PanelHingeFramework K k α β) :
     Submodule.span K P.toPatchedBodyHinge.rigidityRows =
@@ -554,7 +554,7 @@ theorem span_rigidityRows_toPatchedBodyHinge {k : ℕ} (P : PanelHingeFramework 
     P.toPatchedBodyHinge_supportExtensor_of_mem he.edge_mem
 
 /-- **Normals that put each closed neighbourhood in the subspace of its body give a pencil
-realization** (`lem:pencil-d-point-configuration`, part (1)): for `k ≥ 1`, let the normals of `P`
+realization** (`lem:pencil-independent-normals`, part (1)): for `k ≥ 1`, let the normals of `P`
 be nonzero on `V(G)` (`hne`) and linearly independent at the ends of every link (`hind`), and let
 `plane v` be three-dimensional (`hdim`) and contain the normal of every member of the closed
 neighbourhood of `v` (`hmem`), at each body `v`. Then the patched framework
@@ -618,7 +618,7 @@ variable {k : ℕ} {G : Graph α β} {F : BodyHingeFramework K k α β}
   {normal : α → Fin (k + 2) → K} {plane : α → Submodule K (Fin (k + 2) → K)}
 
 /-- **In a pencil realization, the hinge of a link with independent normals is a nonzero multiple of
-their panel support extensor** (`lem:pencil-d-point-configuration`, part (2)): if `e` links `u` and
+their panel support extensor** (`lem:pencil-independent-normals`, part (2)): if `e` links `u` and
 `v` in `G` and `normal u`, `normal v` are linearly independent, then
 `F.supportExtensor e = c • C(normal u, normal v)` for some `c ≠ 0`. The hinge is nonzero and lies in
 both panels (`HasCoplanarPanelRealization`), so
@@ -631,7 +631,7 @@ theorem supportExtensor_eq_smul_panelSupportExtensor
     (h.1.2.2.2 e u v huv).2 hind
 
 /-- **In a pencil realization, the subspace of a body contains the normals of its closed
-neighbourhood** (`lem:pencil-d-mutual-incidence`): for `v ∈ V(G)` and `w` in the closed
+neighbourhood** (`lem:pencil-adjacent-incidence`): for `v ∈ V(G)` and `w` in the closed
 neighbourhood `G.closedNbhd v`, `normal w ∈ plane v`. For `w = v` this is part of the definition.
 For a link `e` from `v` to `w`, the hinge passes through `plane v`'s orthogonal, the extensor of a
 family `p` whose span contains it, and lies in the panel of `w`, the extensor of a family `p'`
@@ -656,7 +656,7 @@ end HasPencilPlaneRealization
 /-! ## The deficiency rank in every dimension -/
 
 /-- **A pencil realization at the deficiency rank, in every dimension**
-(`def:pencil-d-rank-hypothesis`): a pencil realization in dimension `d = k + 1`
+(`def:pencil-deficiency-rank`): a pencil realization in dimension `d = k + 1`
 (`HasPencilPlaneRealization`) of `G` at grade `k`, for some framework, normals and subspaces,
 whose rigidity rows span a space of dimension `screwDim k * (|V(G)| - 1) - G.deficiency n`, in `ℤ`.
 The arguments are in the order of `HasPencilRealization`: the field `K`, the grade `k`, the
@@ -671,7 +671,7 @@ def HasGradedPencilRealization (K : Type*) [Field K] (k n : ℕ) (G : Graph α �
     (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ)
       = screwDim k * ((V(G).ncard : ℤ) - 1) - G.deficiency n
 
-/-- **At the deficiency rank in dimension three** (`lem:pencil-d-rank-agrees-three`, first
+/-- **At the deficiency rank in dimension three** (`lem:pencil-claims-three`, first
 equivalence): a graph has a pencil realization at the deficiency rank in dimension three
 (`HasGradedPencilRealization` at grade `2`) exactly when it has one in the sense of
 `HasPencilRealization`. It is `exists_hasPencilPlaneRealization_two_iff` at one framework and its
@@ -703,7 +703,7 @@ def HasGradedDistinctPencilRealization (K : Type*) [Field K] (k n : ℕ) (G : Gr
       = screwDim k * ((V(G).ncard : ℤ) - 1) - G.deficiency n
 
 /-- **Adjacent-distinct, at the deficiency rank in dimension three**
-(`lem:pencil-d-rank-agrees-three`, second equivalence): a graph has an adjacent-distinct pencil
+(`lem:pencil-claims-three`, second equivalence): a graph has an adjacent-distinct pencil
 realization in dimension three (`HasGradedDistinctPencilRealization` at grade `2`), with independent
 normals at the ends of every link, exactly when it has one in the sense of
 `HasDistinctPencilRealization`, with independent points. The polarity

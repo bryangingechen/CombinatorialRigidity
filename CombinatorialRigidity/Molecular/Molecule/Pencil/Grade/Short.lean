@@ -14,9 +14,9 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # The step at four or more interior bodies of an open ear, in every dimension
 
-The step `thm:pencil-d-open-ear-four` (`blueprint/src/chapter/pencil-induction.tex`,
-`sec:pencil-d-short`), with the factoring through `G″` it shares with the step at three interior
-bodies (`lem:pencil-d-chain-suppressed`, the variant `_of_base`).
+The step `thm:pencil-chain-four` (`blueprint/src/chapter/pencil-induction.tex`,
+`sec:pencil-chain-four`), with the factoring through `G″` it shares with the step at three interior
+bodies (`lem:pencil-chain-suppressed`, the variant `_of_base`).
 
 * `splitOff_ear_succAbove`: suppressing the second interior body `x 1` of an ear with `k + 3`
   interior bodies and relinking `e 1` to `x 0 − x 2` leaves an ear on `V₁` with `k + 2` interior
@@ -30,7 +30,7 @@ bodies (`lem:pencil-d-chain-suppressed`, the variant `_of_base`).
   `ρ`), and their bridge to the hinge framework `ofNormals` through `complementScrew`;
   `joinRelScrews_le_span_of_mem_closedNbhd`: when the closed neighbourhoods of the two vertices
   meet, their relative screws lie in the span of two joins.
-* `Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base` (`lem:pencil-d-chain-suppressed`): the step
+* `Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base` (`lem:pencil-chain-suppressed`): the step
   factored through `G″`, at grade `m + 1`, given that the suppressed body can be put back (`hins`),
   asked only at the base data of the first stage and for `G[V₁]`'s own `joinRelScrews`. It serves
   the step at three interior bodies.
@@ -41,12 +41,12 @@ bodies (`lem:pencil-d-chain-suppressed`, the variant `_of_base`).
   the joins of the ear of `G` are those of the ear of `G″` but one, with the two at the body put
   back, from three interior bodies on (the step at three uses them too).
 * `exists_insertion_earDataGrade`: putting the suppressed body back at the ear data
-  (`lem:pencil-d-insertion`), for an ear of `G″` with `n + 2` interior bodies; the steps at three
+  (`lem:pencil-insertion`), for an ear of `G″` with `n + 2` interior bodies; the steps at three
   and at four or more interior bodies both call it.
-* `Graph.HasLiftedRankGrade.of_openEar_four` (`thm:pencil-d-open-ear-four`): the factoring, its
-  `hins` discharged by `lem:pencil-d-stars-four`, `lem:pencil-d-ear-data` (2) and
-  `lem:pencil-d-insertion`.
-* `Graph.HasLiftedRank.of_openEar_four` (`thm:pencil-d-open-ear-four`): the open ear with four
+* `Graph.HasLiftedRankGrade.of_openEar_four` (`thm:pencil-chain-four`): the factoring, its
+  `hins` discharged by `lem:pencil-stars-four`, `lem:pencil-chain-placements` (2) and
+  `lem:pencil-insertion`.
+* `Graph.HasLiftedRank.of_openEar_four` (`thm:pencil-chain-four`): the open ear with four
   interior bodies at `d = 3`, derived from the last at one height (the last section).
 
 Helpers whose homes are other files, moved with the next commit that edits those files
@@ -74,7 +74,7 @@ theorem coe_succAbove_one {n : ℕ} (j : Fin (n + 2)) :
     ((1 : Fin (n + 3)).succAbove j : ℕ) = if (j : ℕ) < 1 then (j : ℕ) else (j : ℕ) + 1 := by
   rw [Fin.val_succAbove, Fin.val_one]
 
-/-- **Suppressing the second interior body of an ear** (a step of `thm:pencil-d-open-ear-four`):
+/-- **Suppressing the second interior body of an ear** (a step of `thm:pencil-chain-four`):
 suppressing `x 1` of an ear with `k + 3` interior bodies and relinking `e 1` to `x 0 − x 2` leaves
 the ear `a − x ∘ succAbove 1 − b` on `V₁`, with the labels `e ∘ succAbove 2`; and `x 1` has degree
 two. -/
@@ -497,7 +497,7 @@ noncomputable def joinRelScrews {k : ℕ} (H : Graph α β) (c : α → Fin (k +
     LinearMap.proj a)
 
 /-- **The relative screws when the closed neighbourhoods meet** (a step of
-`thm:pencil-d-open-ear-three`): if `t` lies in the closed neighbourhoods of both `a` and `b` in `H`
+`thm:pencil-chain-three`): if `t` lies in the closed neighbourhoods of both `a` and `b` in `H`
 (it is `a`, `b`, or a common neighbour), every motion has `S b − S a = (S b − S t) + (S t − S a)`,
 a combination of the joins `c a ∨ c t` and `c t ∨ c b`, so the relative screws lie in their
 span. -/
@@ -560,7 +560,7 @@ theorem map_relScrews_ofNormals_eq_joinRelScrews {k : ℕ} {G H : Graph α β} {
 
 open Classical in
 /-- **The factoring through `G″`, with its insertion hypothesis at the base data only**
-(`lem:pencil-d-chain-suppressed`).
+(`lem:pencil-chain-suppressed`).
 At grade `m + 1`, the ear on `V₁` through `x` with `k + 1` interior bodies attains grade `m`, given
 that `G[V₁]` and `G″ = G.splitOff v u w e₀` do and that the suppressed body `v` can be put back
 (`hins`). `hins` is asked only at the base data of the first stage: a picture `q` off the polynomial
@@ -864,9 +864,9 @@ theorem span_range_smul_eq {ι V : Type*} [AddCommGroup V] [Module K V] (x : ι 
     rw [this]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
 
-/-- The stars condition of `lem:pencil-d-stars-four` and `lem:pencil-d-stars-three` holds at the
+/-- The stars condition of `lem:pencil-stars-four` and `lem:pencil-stars-three` holds at the
 interior points `Y` if it holds at their nonzero multiples `c i • Y i`, as rescaling changes neither
-the span of the joins nor the stars (the `hC` of `lem:pencil-d-ear-data` (2)). -/
+the span of the joins nor the stars (the `hC` of `lem:pencil-chain-placements` (2)). -/
 theorem starsCond_of_smul {k n : ℕ} (ρ : Submodule K (⋀[K]^2 (Fin (k + 2) → K)))
     (pa pb : Fin (k + 2) → K) (Y : Fin (n + 2) → Fin (k + 2) → K) (c : Fin (n + 2) → K)
     (hc : ∀ i, c i ≠ 0)
@@ -967,8 +967,8 @@ theorem span_joins_succAbove_two {k n : ℕ} (P : Fin (n + 5) → Fin (k + 2) �
       · exact Submodule.subset_span ⟨1, rfl⟩
       · exact Submodule.subset_span ⟨2, rfl⟩
 
-/-- **Putting the suppressed body back** (a step of `thm:pencil-d-open-ear-four` and
-`thm:pencil-d-open-ear-three`, by `lem:pencil-d-insertion`). Let `a − x 0 − ⋯ − x (n + 2) − b` be
+/-- **Putting the suppressed body back** (a step of `thm:pencil-chain-four` and
+`thm:pencil-chain-three`, by `lem:pencil-insertion`). Let `a − x 0 − ⋯ − x (n + 2) − b` be
 an ear of `G` with `n + 3` interior bodies, and `a − x 0 − x 2 − ⋯ − x (n + 2) − b` the ear of
 `G″`, without `x 1`. At ear data `s` where the third condition holds at the points `Y` of the
 interior bodies of `G″` (the span `W` of `ρ` and the joins of the ear of `G″` is everything
@@ -1088,10 +1088,10 @@ theorem exists_insertion_earDataGrade [Infinite K] {V₁ : Set α} {q₁ : α ×
   refine le_of_eq_of_le ?_ (hmin.trans_eq (by rw [hfinal]))
   exact congrArg (fun r => min (r + 1) (screwDim (m + 1))) hL
 
-/-! ## The open ear with four or more interior bodies (`thm:pencil-d-open-ear-four`) -/
+/-! ## The open ear with four or more interior bodies (`thm:pencil-chain-four`) -/
 
 
-/-- `thm:pencil-d-open-ear-four`: let `G` satisfy the standing hypotheses, with an open ear
+/-- `thm:pencil-chain-four`: let `G` satisfy the standing hypotheses, with an open ear
 `a − x 0 − ⋯ − x (n + 3) − b` on `V₁` of `n + 4 ≥ 4` interior bodies, its ends possibly adjacent,
 and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed. If the general
 configurations of `G[V₁]` and `G″` attain with `m` heights, so does that of `G`. The proof is
@@ -1184,7 +1184,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_four [Infinite K] [Finite α]
 
 /-! ## The case `d = 3`: the open ear with four interior bodies at one height -/
 
-/-- **An open ear with four interior bodies** (`thm:pencil-d-open-ear-four` at `d = 3`). Let `G`
+/-- **An open ear with four interior bodies** (`thm:pencil-chain-four` at `d = 3`). Let `G`
 satisfy the standing hypotheses, with an open ear `a − x 0 − x 1 − x 2 − x 3 − b` on `V₁` whose ends
 may be adjacent, and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed, the
 freed label `e 1` relinked to `x 0 − x 2`. If the general configurations of `G[V₁]` and of `G″`

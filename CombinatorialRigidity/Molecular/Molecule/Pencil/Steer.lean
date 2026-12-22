@@ -10,7 +10,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Reseed
 /-!
 # Parameters as coordinates, and new parameters at a common non-root
 
-Steps of the proof of `lem:pencil-generic-steer` (`sec:pencil-d-smaller-graphs`),
+Steps of the proof of `lem:pencil-nondegenerate-restrict` (`sec:pencil-smaller-graphs`),
 which `MainComponent/GenericSteer.lean` puts together: realizations written in the chart
 (`Reseed.lean`) give the conditions asked, each at some coordinate point, and a common non-root of
 the polynomials of these conditions (`Engine.lean`) gives parameters of the chart at which all of
@@ -59,9 +59,9 @@ variable {α β : Type*}
 
 /-! ## Parameters as a coordinate point -/
 
-/-- **Parameters as a coordinate point** (a step of `lem:pencil-generic-steer`): the coordinate `i`
-of the vector `0` at a body `v` is `hubNormal v i`, and that of the vector `j.succ` is
-`fillHub v j i`, the two fields that `PencilSeed.ofCoord` reads back
+/-- **Parameters as a coordinate point** (a step of `lem:pencil-nondegenerate-restrict`): the
+coordinate `i` of the vector `0` at a body `v` is `hubNormal v i`, and that of the vector `j.succ`
+is `fillHub v j i`, the two fields that `PencilSeed.ofCoord` reads back
 (`PencilSeed.ofCoord_toCoord_hubNormal`, `PencilSeed.ofCoord_toCoord_fillHub`). The padding
 `fillNbr` is lost, as `PencilSeed.ofCoord` gives `fillNbr` the padding of `fillHub`; the points of
 the chart do not read it (`pencilChartPoint_ofCoord_toCoord`). -/
@@ -85,7 +85,7 @@ theorem PencilSeed.ofCoord_toCoord_fillHub (seed : PencilSeed K α) :
 /-! ## The same points -/
 
 /-- **Parameters with the same `hubNormal` and `fillHub` have the same points** (a step of
-`lem:pencil-generic-steer`): the slots of the hub selector read only these two fields
+`lem:pencil-nondegenerate-restrict`): the slots of the hub selector read only these two fields
 (`hubSlotNormal`). So a new `fillNbr` (`exists_fillNbr_pencilChartWF_of_standing`) keeps every
 condition on the points, and so does the read-back of a coordinate point
 (`pencilChartPoint_ofCoord_toCoord`). -/
@@ -102,7 +102,7 @@ theorem pencilChartPoint_congr {seed seed' : PencilSeed K α} (hubSel : α → F
   simp only [pencilChartPoint, hslot]
 
 /-- **The points of the chart at `PencilSeed.ofCoord seed.toCoord` are those at `seed`** (a step of
-`lem:pencil-generic-steer`): `PencilSeed.ofCoord` reads back `hubNormal` and `fillHub`
+`lem:pencil-nondegenerate-restrict`): `PencilSeed.ofCoord` reads back `hubNormal` and `fillHub`
 (`PencilSeed.ofCoord_toCoord_hubNormal`, `PencilSeed.ofCoord_toCoord_fillHub`), and the points
 read no other field (`pencilChartPoint_congr`). So a condition on the points that holds at `seed`
 holds at the coordinate point `seed.toCoord`, where the polynomials of `Engine.lean` evaluate. -/
@@ -115,15 +115,16 @@ theorem pencilChartPoint_ofCoord_toCoord (seed : PencilSeed K α) (hubSel : α �
 
 /-! ## A new `fillNbr` -/
 
-/-- **A new `fillNbr` makes the parameters well formed** (a step of `lem:pencil-generic-steer`):
-given the conditions of `PencilChartWF` that do not read `fillNbr` (`hsel_hub`, `hsel_nbr`,
-`hhub_LI` and `hpt_LI`: the two selectors list their sets, the slots of the hub selector are
-independent, and so are the points of the two ends of each link), and, at each body that is not a
-hub, the independence of the slots that the neighbour selector fills (`hnbr_some`), there are
-parameters `seed'` with the `hubNormal` and `fillHub` of `seed` that are well formed. At each body
-that is not a hub, `exists_extend_linearIndependent` completes the points at the filled slots to an
-independent triple, whose vectors at the empty slots are the new `fillNbr`. The points of the chart
-do not read `fillNbr`, so they do not change, and neither do the four other conditions. -/
+/-- **A new `fillNbr` makes the parameters well formed** (a step of
+`lem:pencil-nondegenerate-restrict`): given the conditions of `PencilChartWF` that do not read
+`fillNbr` (`hsel_hub`, `hsel_nbr`, `hhub_LI` and `hpt_LI`: the two selectors list their sets, the
+slots of the hub selector are independent, and so are the points of the two ends of each link), and,
+at each body that is not a hub, the independence of the slots that the neighbour selector fills
+(`hnbr_some`), there are parameters `seed'` with the `hubNormal` and `fillHub` of `seed` that are
+well formed. At each body that is not a hub, `exists_extend_linearIndependent` completes the points
+at the filled slots to an independent triple, whose vectors at the empty slots are the new
+`fillNbr`. The points of the chart do not read `fillNbr`, so they do not change, and neither do the
+four other conditions. -/
 theorem exists_fillNbr_pencilChartWF_of_standing {G : Graph α β} {seed : PencilSeed K α}
     {hubSel nbrSel : α → Fin 3 → Option α}
     (hsel_hub : ∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v))
@@ -177,8 +178,8 @@ theorem exists_fillNbr_pencilChartWF_of_standing {G : Graph α β} {seed : Penci
 /-! ## Points independent on finitely many sets at one coordinate point -/
 
 /-- **Points of the chart independent on finitely many sets at one coordinate point** (a step of
-`lem:pencil-generic-steer`): over an infinite field, with finitely many bodies, if for each of
-finitely many sets `S i` the points of the chart are linearly independent on `S i` at some
+`lem:pencil-nondegenerate-restrict`): over an infinite field, with finitely many bodies, if for each
+of finitely many sets `S i` the points of the chart are linearly independent on `S i` at some
 coordinate point, then at one coordinate point they are independent on every `S i`. Each condition
 holds off the zero set of a polynomial nonzero at its own coordinate point
 (`exists_polynomial_ne_zero_of_linearIndependent_pencilChartPoint`, `Engine.lean`, at `ends := id`),
@@ -224,8 +225,8 @@ theorem linearIndepOn_triple_of_linearIndependent {V : Type*} [AddCommGroup V] [
   funext i; fin_cases i <;> rfl
 
 /-- **The filled slots of a neighbour selector are independent when the points of the closed
-neighbourhood are** (a step of `lem:pencil-generic-steer`): if `nbrSel v` lists `G.closedNbhd v` and
-the points of the chart are linearly independent on `G.closedNbhd v`, then
+neighbourhood are** (a step of `lem:pencil-nondegenerate-restrict`): if `nbrSel v` lists
+`G.closedNbhd v` and the points of the chart are linearly independent on `G.closedNbhd v`, then
 `nbrSlotPoint seed hubSel nbrSel v` is linearly independent on the slots that `nbrSel v` fills. Such
 a slot holds the point of its member (`nbrSlotPoint`), and these slots are the members, one each
 (`IsFin3SelectorOf.exists_equiv_isSome`, `Chart.lean`). A partial converse of

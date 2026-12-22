@@ -15,9 +15,9 @@ The deficiency `def(G̃)` of `Molecular/Deficiency.lean` at a cut of the multigr
 Discrete Comput. Geom. **45**, Lemma 3.1), the deficiency at a cut of at most one edge (KT
 Lemma 3.6), the merged deficiency and the value of a partition at a vertex 2-cut, and the
 deficiency at a cut vertex. The blueprint presents the file in `sec:molecular-deficiency`, except
-`partitionDef_map` (`lem:deficiency-additive-core`, in `sec:molecular-induction-inherited`), and
+`partitionDef_map` (`lem:deficiency-additive-set`, in `sec:molecular-induction-inherited`), and
 `ne_of_deficiencyMerged_lt`, a step of the open-ear steps
-(`sec:main-component-orbit`).
+(`sec:pencil-chain-one-two`).
 
 ## Main definitions
 
@@ -961,7 +961,7 @@ theorem exists_cut_decomposition_of_not_twoEdgeConnected [DecidableEq β] [Finit
 (`def:deficiency-merged`), at most the deficiency (`deficiencyMerged_le_deficiency`,
 `lem:deficiency-merge-rigid`), and below it only at two distinct vertices
 (`ne_of_deficiencyMerged_lt`). `partitionDef_map` gives the value of a partition of the image of
-`G` under a map of its vertices (`lem:deficiency-additive-core`).
+`G` under a map of its vertices (`lem:deficiency-additive-set`).
 `partitionDef_split_of_vertexTwoCut` splits the value of a partition at two sets of vertices that
 meet in two vertices, nonadjacent if distinct, and share no crossing edge; the next section takes
 its case of a cut vertex
@@ -989,7 +989,7 @@ theorem partitionDef_le_deficiencyMerged [Finite α] (G : Graph α β) (n : ℕ)
     G.partitionDef n f ≤ G.deficiencyMerged n u v :=
   le_ciSup (G.bddAbove_range_partitionDef_merged n u v) (⟨f, hf⟩ : {f : α → α // f u = f v})
 
-/-- **The value of a partition of an image graph** (`lem:deficiency-additive-core` (1)): for a
+/-- **The value of a partition of an image graph** (`lem:deficiency-additive-set` (1)): for a
 map `c` of the vertices, the labeling `h` of `G.map c` has the value of the labeling `h ∘ c` of
 `G`, `(G.map c).partitionDef n h = G.partitionDef n (h ∘ c)`. The parts correspond, as
 `h '' (c '' V(G)) = (h ∘ c) '' V(G)`, and so do the crossing edges. -/
@@ -1094,8 +1094,8 @@ theorem deficiencyMerged_le_deficiency [Finite α] (G : Graph α β) (n : ℕ) (
   exact ciSup_le fun w => G.partitionDef_le_deficiency n w.1
 
 /-- **A merged deficiency below the deficiency merges two distinct vertices** (a step of
-`lem:pencil-one-ear-base`, `thm:pencil-lifted-open-ear-one` and
-`thm:pencil-lifted-open-ear-two-orbit`): if
+`lem:pencil-chain-one-base`, `thm:pencil-chain-one` and
+`thm:pencil-chain-two`): if
 `def(G̃; u, v) < def(G̃)` then `u ≠ v`, as at `u = v` every labeling puts `u` and `v` in one part,
 so `def(G̃; u, u)` bounds the value of each. -/
 theorem ne_of_deficiencyMerged_lt [Finite α] {G : Graph α β} {n : ℕ} {u v : α}

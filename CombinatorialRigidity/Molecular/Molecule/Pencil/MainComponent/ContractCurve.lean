@@ -11,13 +11,13 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Conf
 /-!
 # The contraction curve and the rescaled lifting system
 
-The lemmas of `sec:pencil-d-contract` (`blueprint/src/chapter/pencil-induction.tex`) that the step
-at an additive core (`thm:pencil-d-contract-additive`; at `d = 3`
+The lemmas of `sec:pencil-contraction` (`blueprint/src/chapter/pencil-induction.tex`) that the step
+at an additive core (`thm:pencil-contract-additive`; at `d = 3`
 `MainComponent/ContractAdditive.lean`, for `m` heights `Grade/ContractAdditive.lean`) uses, with the
 standing hypotheses at the core and at the contraction, which the structural coverage also uses
-(`sec:main-component-coverage`). The step reads Katoh and Tanigawa's contraction case (KT 2011 §6.2,
+(`sec:pencil-cases-three`). The step reads Katoh and Tanigawa's contraction case (KT 2011 §6.2,
 Lemma 6.3) on configurations; the step at a core of planar deficiency zero
-(`cor:pencil-d-contract-rigid`, `MainComponent/Contract.lean`) is its corollary.
+(`cor:pencil-contract-planar-rigid`, `MainComponent/Contract.lean`) is its corollary.
 
 Let `r ∈ W`, let `H = G[W]` be the core, and let `G/H = G.rigidContract (G.induce W) r` be the
 contraction of `H` to `r` (`def:rigid-contraction`): it keeps every edge of `G` not inside `W`, with
@@ -39,7 +39,7 @@ At `t = 0` the kernel is bounded through the core heights of its solutions, whic
 and through the limit map into `L_{G/H}(q)` (`lem:pencil-contract-kernel-bound`), and every height
 of `G/H` vanishing at `r` agrees off `W` with the heights of a solution of `M(0)`
 (`lem:pencil-contract-limit`). Along the curve the core has its rank over `q`, by a collineation of
-`K⁴` (`lem:pencil-d-contract-magnified-rank`), and near the collapsed placement, where every core
+`K⁴` (`lem:pencil-contract-magnified-rank`), and near the collapsed placement, where every core
 body has the normal of `r`, the rows of the edges outside the core, with the columns of `W` deleted,
 keep the rank of `G/H` (`lem:pencil-contract-degenerate-rank`).
 
@@ -69,7 +69,7 @@ two bodies of `W`. For a simple `G` it is equivalent to the simplicity of `G/H`;
   `dim L_G(q(t)) ≤ dim ker M(t)` at `t ≠ 0`
   (`Graph.finrank_liftingSpace_le_finrank_ker_contractLiftingMatrix`).
 * `Graph.finrank_span_rigidityRows_induce_contractHeight_eq`:
-  `lem:pencil-d-contract-magnified-rank` at `d = 3`, at `t ≠ 0` the rank of `H` at `(q(t), z(t))` is
+  `lem:pencil-contract-magnified-rank` at `d = 3`, at `t ≠ 0` the rank of `H` at `(q(t), z(t))` is
   its rank at `(q, z)`.
 * `Graph.liftingRestrict_mem_liftingSpace_induce_of_contract` and
   `Graph.finrank_ker_contractLiftingMatrix_zero_add_three_le`: `lem:pencil-contract-kernel-bound`,
@@ -86,16 +86,16 @@ two bodies of `W`. For a simple `G` it is equivalent to the simplicity of `G/H`;
   zero set the rows of the edges outside the core, with the columns of `W` deleted, have rank at
   least `N` (KT eqs. (6.5) and (6.9)).
 * `Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero`:
-  `lem:pencil-contract-standing-rigid`, an induced subgraph of a simple `G` on at least two bodies,
-  of deficiency zero at some `n` with `bodyBarDim n ≥ 1`, satisfies the standing hypotheses.
-* `Graph.simpleConnectedTwoLeDegree_rigidContract_induce`: `lem:pencil-contract-standing`, given
-  `hatt`, `G/H` is simple (`Graph.rigidContract_induce_simple`) and satisfies the standing
+  `lem:pencil-rigid-set-induction-graph`, an induced subgraph of a simple `G` on at least two
+  bodies, of deficiency zero at some `n` with `bodyBarDim n ≥ 1`, satisfies the standing hypotheses.
+* `Graph.simpleConnectedTwoLeDegree_rigidContract_induce`: `lem:pencil-contract-induction-graph`,
+  given `hatt`, `G/H` is simple (`Graph.rigidContract_induce_simple`) and satisfies the standing
   hypotheses.
 
 The file also uses the lifting system with weights `Graph.weightedLiftingMatrix`
 (`MainComponent/Carrier.lean`), the collineation lemma
 `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`
-(`lem:pencil-d-rank-collineation` at `d = 3`, `MainComponent/Configuration.lean`) and the rank
+(`lem:pencil-rank-collineation` at `d = 3`, `MainComponent/Configuration.lean`) and the rank
 polynomial
 `PanelHingeFramework.exists_rankPolynomial_of_rigidOn_linking_set_proj_eval`
 (`lem:rank-polynomial-proj-eval`, `AlgebraicInduction/CaseI.lean`).
@@ -316,7 +316,7 @@ theorem _root_.Graph.exists_contractHeight_eq [Fintype α] {G : Graph α β} {W 
     by_cases hwW : w ∈ W <;> simp [contractHeight_apply, hx, hwW, ht]
 
 /-- **At `t ≠ 0` the kernel of `M(t)` is at least `L_G(q(t))`** (the dimension bound of
-`lem:pencil-contract-lifting-kernel`, a step of `thm:pencil-d-contract-additive`): `L_G(q(t))` lies
+`lem:pencil-contract-lifting-kernel`, a step of `thm:pencil-contract-additive`): `L_G(q(t))` lies
 in the image of `ker M(t)` under `contractHeight` (`Graph.exists_contractHeight_eq`), so
 `dim L_G(q(t)) ≤ dim ker M(t)`. -/
 theorem _root_.Graph.finrank_liftingSpace_le_finrank_ker_contractLiftingMatrix [Fintype α]
@@ -332,16 +332,16 @@ theorem _root_.Graph.finrank_liftingSpace_le_finrank_ker_contractLiftingMatrix [
     exact ⟨x, hx, rfl⟩
   exact (Submodule.finrank_mono hle).trans (Submodule.finrank_map_le _ _)
 
-/-! ## The core's rank along the curve, by a collineation (`lem:pencil-d-contract-magnified-rank`)
+/-! ## The core's rank along the curve, by a collineation (`lem:pencil-contract-magnified-rank`)
 -/
 
 /-- **The core's rank along the curve is its rank over the fixed picture**
-(`lem:pencil-d-contract-magnified-rank` at `d = 3`): at `t ≠ 0`, the configuration of `H = G[W]` at
+(`lem:pencil-contract-magnified-rank` at `d = 3`): at `t ≠ 0`, the configuration of `H = G[W]` at
 `(q(t), z(t))` is the image of the configuration at `(q, z)`, with `z` the core heights of the
 unknowns before the scaling by `t`, under the collineation
 `(x, y, ζ, w) ↦ (t x + (1 − t) x_r w, t y + (1 − t) y_r w, t ζ, w)` of `K⁴`, so
 `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`
-(`lem:pencil-d-rank-collineation` at `d = 3`) gives the same rank at both. -/
+(`lem:pencil-rank-collineation` at `d = 3`) gives the same rank at both. -/
 theorem _root_.Graph.finrank_span_rigidityRows_induce_contractHeight_eq {G : Graph α β}
     {W : Set α} {r : α} (q : α × Fin 2 → K) {t : K} (ht : t ≠ 0) (x : α ⊕ (α × Fin 3) → K)
     {ends : β → α × α}
@@ -1018,10 +1018,10 @@ theorem PanelHingeFramework.exists_rankPolynomial_rigidContract_induce_proj [Fin
         rintro _ ⟨i, rfl⟩
         exact hmem i))
 
-/-! ## The standing hypotheses at a rigid core (`lem:pencil-contract-standing-rigid`) -/
+/-! ## The standing hypotheses at a rigid core (`lem:pencil-rigid-set-induction-graph`) -/
 
 /-- **A rigid core satisfies the standing hypotheses, at any `n`**
-(`lem:pencil-contract-standing-rigid`): if `G` is simple, `W ⊆ V(G)` has at least two bodies and
+(`lem:pencil-rigid-set-induction-graph`): if `G` is simple, `W ⊆ V(G)` has at least two bodies and
 `G[W]` has deficiency zero at some `n` with `bodyBarDim n ≥ 1`, then `G[W]` is simple, connected,
 and of minimum degree at least two (`Graph.connected_of_isKDof_zero`,
 `Graph.two_le_degree_of_isKDof_zero`). Its case `n = 2` is
@@ -1036,10 +1036,10 @@ theorem _root_.Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero [Fi
     (Set.nonempty_of_ncard_ne_zero (s := W) (by omega))
   two_le_degree := fun _ hv => Graph.two_le_degree_of_isKDof_zero hn hdef hv hW2
 
-/-! ## The standing hypotheses at the contraction (`lem:pencil-contract-standing`) -/
+/-! ## The standing hypotheses at the contraction (`lem:pencil-contract-induction-graph`) -/
 
-/-- **`G/H` is simple** (a step of `lem:pencil-contract-standing` and of
-`thm:pencil-d-contract-additive`): if `G` is simple and no body outside `W` is adjacent to two
+/-- **`G/H` is simple** (a step of `lem:pencil-contract-induction-graph` and of
+`thm:pencil-contract-additive`): if `G` is simple and no body outside `W` is adjacent to two
 bodies of `W` (`hatt`), then `G.rigidContract (G.induce W) r` is simple. Otherwise some body outside
 `W` has edges to two distinct bodies of `W` (`Graph.exists_isLink_pair_of_rigidContract_not_simple`,
 from the proof of KT Claim 6.6, at `H = G[W]`), which `hatt` excludes. -/
@@ -1169,7 +1169,7 @@ theorem _root_.Graph.three_le_ncard_closedNbhd_rigidContract_pair [Finite α] {G
     rwa [collapseTo_of_not_mem hvW] at this
 
 /-- **Every closed neighbourhood of `G/H` has at least three members** (a step of
-`lem:pencil-contract-standing` and of `thm:pencil-d-contract-additive`). At `r`: `G` is
+`lem:pencil-contract-induction-graph` and of `thm:pencil-contract-additive`). At `r`: `G` is
 2-edge-connected, so at least two edges leave `W`, and their ends outside `W` are distinct, by
 `hatt` and as `G` has no parallel edges; with `r` itself, three members. At a body outside `W`: the
 collapse is injective on its closed neighbourhood in `G` (`hatt`), which has at least three members,
@@ -1230,7 +1230,7 @@ theorem _root_.Graph.three_le_ncard_closedNbhd_rigidContract [Finite α] [Finite
       _ = (Graph.collapseTo r W '' G.closedNbhd v).ncard := hinj.ncard_image.symm
       _ ≤ _ := Set.ncard_le_ncard hsub (Set.toFinite _)
 
-/-- **`G/H` is connected** (a step of `lem:pencil-contract-standing`): the contraction of a
+/-- **`G/H` is connected** (a step of `lem:pencil-contract-induction-graph`): the contraction of a
 connected graph at an induced core is connected, as a walk of `G` collapses to a walk of `G/H`. -/
 theorem _root_.Graph.connected_rigidContract_induce {G : Graph α β} (hG : G.Connected)
     {W : Set α} {r : α} : (G.rigidContract (G.induce W) r).Connected := by
@@ -1251,9 +1251,9 @@ theorem _root_.Graph.connected_rigidContract_induce {G : Graph α β} (hG : G.Co
       exact ih
     · exact ih.tail ⟨e, Graph.isLink_rigidContract_of_isLink he hboth⟩
 
-/-- **`G/H` satisfies the standing hypotheses** (`lem:pencil-contract-standing`): if `G` satisfies
-them and is 2-edge-connected, `r ∈ W ⊊ V(G)` and no body outside `W` is adjacent to two bodies of
-`W`, then `G/H` is simple (`Graph.rigidContract_induce_simple`), connected
+/-- **`G/H` satisfies the standing hypotheses** (`lem:pencil-contract-induction-graph`): if `G`
+satisfies them and is 2-edge-connected, `r ∈ W ⊊ V(G)` and no body outside `W` is adjacent to two
+bodies of `W`, then `G/H` is simple (`Graph.rigidContract_induce_simple`), connected
 (`Graph.connected_rigidContract_induce`), and of minimum degree at least two, as every closed
 neighbourhood has at least three members (`Graph.three_le_ncard_closedNbhd_rigidContract`) and `G/H`
 has no loops. -/
@@ -1281,7 +1281,7 @@ theorem _root_.Graph.simpleConnectedTwoLeDegree_rigidContract_induce [Finite α]
 
 open Classical in
 /-- **The contraction curve as polynomials in `t`** (a step of
-`thm:pencil-d-contract-additive`):
+`thm:pencil-contract-additive`):
 its value at `t` is `contractPicture` at `t` (`eval_contractPicturePoly`). -/
 noncomputable def contractPicturePoly (W : Set α) (r : α) (q : α × Fin 2 → K) :
     α × Fin 2 → MvPolynomial Unit K :=
@@ -1299,7 +1299,7 @@ theorem eval_contractPicturePoly (W : Set α) (r : α) (q : α × Fin 2 → K) (
 
 open Classical in
 /-- **The configurations along the curve as polynomials in `t`** (a step of
-`thm:pencil-d-contract-additive`): the polynomial curve, and the heights `contractHeight` of a
+`thm:pencil-contract-additive`): the polynomial curve, and the heights `contractHeight` of a
 family `Z` of unknowns of `M(t)` polynomial in `t`. Its value at `t` is the configuration at
 `(q(t), z(t))` (`eval_contractConfigPoly`). -/
 noncomputable def contractConfigPoly (W : Set α) (r : α) (q : α × Fin 2 → K)

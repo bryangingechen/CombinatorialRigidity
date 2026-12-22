@@ -583,7 +583,7 @@ theorem exists_smul_eq_of_mem_range_map_subtype_grade {d : ℕ}
   exact hy
 
 /-- **Extensors of two bases of one subspace are proportional**, in every grade (the change of
-basis of `lem:pencil-d-two-pencil-extension`): if `v : Fin j → K^(d+1)` is linearly independent and
+basis of `lem:pencil-hinge-in-two-pencils`): if `v : Fin j → K^(d+1)` is linearly independent and
 every `u i` lies in the span of the `v i`, then `extensor u = c • extensor v` for some `c`. Both
 lie in the image of `⋀^j W`, `W = span (range v)`, which is a line
 (`finrank_exteriorPower_self_eq_one`). `span_range_eq_of_extensor_eq_grade` is a converse. -/

@@ -432,13 +432,13 @@ are not minimal (\cref{sec:pencil-reduction},
 The induction on lifted pictures also contracts a set $W$ of bodies of a
 sparse graph, in its case analysis, and that step is proved when the
 planar deficiencies of $G[W]$ and of the contraction add up to at most
-that of $G$ (\cref{sec:pencil-d-contract}). The next lemma gives
+that of $G$ (\cref{sec:pencil-contraction}). The next lemma gives
 this inequality at a set $W$ of least singleton value among the sets
 that contain it. Bodies, the values of partitions, singleton values and
-sparse graphs are those of \cref{sec:main-component-sparse}.
+sparse graphs are those of \cref{sec:deficiency-sparse}.
 
-\begin{lemma}[The planar deficiencies of a core and its contraction add up to at most that of the graph]
-  \label{lem:deficiency-additive-core}
+\begin{lemma}[The planar deficiencies of a subgraph and its contraction add up to at most that of the graph]
+  \label{lem:deficiency-additive-set}
   \lean{Graph.partitionDef_map, Graph.deficiency_induce_add_deficiency_rigidContract_le}
   \leanok
   \uses{def:D-deficiency, def:rigid-contraction}
@@ -1303,9 +1303,9 @@ of their Lemma~4.8(ii). We prove the minimality there
 (\cref{lem:reduction-step-pos}).
 
 A chain is a path whose interior vertices have degree two
-(\cref{def:open-ear}). Some steps of the induction on lifted pictures, at
+(\cref{def:pencil-chain}). Some steps of the induction on lifted pictures, at
 a chain with two or more interior vertices
-(\cref{sec:pencil-d-short}), suppress one of these vertices, and
+(\cref{sec:pencil-chain-four}), suppress one of these vertices, and
 keep one of its two edges as the new edge that joins its neighbours.
 
 \begin{lemma}[Suppressing a vertex of degree two]
@@ -1344,7 +1344,7 @@ keep one of its two edges as the new edge that joins its neighbours.
 \end{fmlnote}
 
 The steps at a chain whose ends are not adjacent
-(\cref{sec:main-component-orbit}) compare a graph with the graph
+(\cref{sec:pencil-chain-one-two}) compare a graph with the graph
 obtained from it by adding an edge.
 
 \begin{lemma}[Splitting off with a gap in the merged deficiency]

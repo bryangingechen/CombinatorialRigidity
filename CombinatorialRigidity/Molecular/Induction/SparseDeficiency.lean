@@ -13,8 +13,8 @@ public import CombinatorialRigidity.Mathlib.Combinatorics.Graph.Delete
 
 Estimates on the values of partitions (`def:D-deficiency`) that the induction on lifted pictures
 uses, stated with `partitionDef` (`Molecular/Deficiency.lean`). The blueprint presents them in
-`sec:main-component-sparse` and `sec:molecular-deficiency-chains`, except
-`lem:deficiency-additive-core`, which follows the contraction
+`sec:deficiency-sparse` and `sec:molecular-deficiency-chains`, except
+`lem:deficiency-additive-set`, which follows the contraction
 (`sec:molecular-induction-inherited`). For
 `X ⊆ V(G)`, the *singleton value* `s_D(X) = (G.induce X).partitionDef n id` is the value
 `D(|X| - 1) - (D - 1)e(X)` of the partition of `G[X]` into single vertices, and `s = s_3` is its
@@ -42,7 +42,7 @@ if `def₃(G[W]) = 0`, and `G` is *sparse* if `s(X) ≥ 1` for every `X ⊆ V(G)
   lower the value, so two vertices of such a set have `deficiencyMerged = deficiency`.
 * `Graph.deficiency_three_induce_eq_zero_of_tight` (`lem:deficiency-tight-rigid`): a tight set is
   rigid.
-* `Graph.deficiency_induce_add_deficiency_rigidContract_le` (`lem:deficiency-additive-core`):
+* `Graph.deficiency_induce_add_deficiency_rigidContract_le` (`lem:deficiency-additive-set`):
   `def₂(G[W]) + def₂(G / G[W]) ≤ def₂(G)` when `s(W) ≤ s(X)` for every `X` with `W ⊆ X ⊆ V(G)`.
 * `Graph.not_adj_and_deficiencyMerged_two_add_two_le` (`lem:deficiency-one-body-chain`): at the ends
   of a chain of one vertex, the planar merged deficiency falls at least two below `def₂`.
@@ -59,13 +59,13 @@ Further estimates hold at every `n`, with *rigid at `n`* meaning
   rigid at `n` is rigid at every `m ≥ n`.
 * `Graph.deficiency_induce_eq_zero_of_le`,
   `Graph.partitionDef_induce_id_le_of_maximal_of_three_le_bodyBarDim`
-  (`lem:deficiency-core-bound-d`): a maximal set `W` rigid at `n` that avoids a set `X₀` of at most
-  one vertex has `s(W) ≤ s(X)` for every `X ⊇ W`.
+  (`lem:deficiency-maximal-rigid-bound`): a maximal set `W` rigid at `n` that avoids a set `X₀` of
+  at most one vertex has `s(W) ≤ s(X)` for every `X ⊇ W`.
 * `Graph.IsTightPartition.deficiency_induce_eq_zero` (`lem:deficiency-tight-part`): each part of a
   tight partition has deficiency zero, at every `n`.
 
 `Graph.deficiencyMerged_le_deficiency` and `Graph.partitionDef_map`, which
-`lem:deficiency-merge-rigid` and `lem:deficiency-additive-core` also pin, are in
+`lem:deficiency-merge-rigid` and `lem:deficiency-additive-set` also pin, are in
 `Molecular/Deficiency/Cut.lean`.
 -/
 
@@ -572,14 +572,14 @@ theorem deficiency_three_induce_eq_zero_of_tight [Finite α] [Finite β] {G : Gr
     have : (0 : ℤ) ≤ ((G.induce X).crossingEdges f).ncard := by positivity
     linarith
 
-/-! ## The core bound (`lem:deficiency-core-bound-d`) -/
+/-! ## The core bound (`lem:deficiency-maximal-rigid-bound`) -/
 
 /-- **A set above a rigid set with no smaller singleton value is rigid, at every `D ≥ 3`**
-(`lem:deficiency-core-bound-d` (1)): let `D ≥ 3`, let `s(Z) ≥ 1` for every `Z ⊆ Y` with `|Z| ≥ 2`,
-let `W ⊆ Y` be nonempty with `def(G̃[W]) = 0`, let `s(Y) ≤ s(W)`, and let `s(W) ≤ s(Q)` for every
-`Q` with `W ⊆ Q ⊊ Y`. Then `def(G̃[Y]) = 0`. Merging the parts of a partition that meet `W` does not
-lower its value (`exists_partitionDef_le_mergeOn`), and the part `Q ⊇ W` of the result bounds its
-planar value by `s(Y) - s(Q) ≤ 0` if `Q ≠ Y`, so its value at `D` is at most zero
+(`lem:deficiency-maximal-rigid-bound` (1)): let `D ≥ 3`, let `s(Z) ≥ 1` for every `Z ⊆ Y` with
+`|Z| ≥ 2`, let `W ⊆ Y` be nonempty with `def(G̃[W]) = 0`, let `s(Y) ≤ s(W)`, and let `s(W) ≤ s(Q)`
+for every `Q` with `W ⊆ Q ⊊ Y`. Then `def(G̃[Y]) = 0`. Merging the parts of a partition that meet
+`W` does not lower its value (`exists_partitionDef_le_mergeOn`), and the part `Q ⊇ W` of the result
+bounds its planar value by `s(Y) - s(Q) ≤ 0` if `Q ≠ Y`, so its value at `D` is at most zero
 (`partitionDef_nonpos_of_partitionDef_two_nonpos`). -/
 theorem deficiency_induce_eq_zero_of_le [Finite α] [Finite β] {G : Graph α β} {n : ℕ}
     (hn : 3 ≤ bodyBarDim n) {W Y : Set α}
@@ -614,7 +614,7 @@ theorem deficiency_induce_eq_zero_of_le [Finite α] [Finite β] {G : Graph α β
   exact partitionDef_nonpos_of_partitionDef_two_nonpos hn (by linarith)
 
 /-- **A maximal rigid set bounds the singleton values above it, at every `D ≥ 3`**
-(`lem:deficiency-core-bound-d` (2)): let `D ≥ 3`, let `G` be sparse, let `W` be nonempty with
+(`lem:deficiency-maximal-rigid-bound` (2)): let `D ≥ 3`, let `G` be sparse, let `W` be nonempty with
 `def(G̃[W]) = 0`, and let `X₀` be empty or one vertex outside `W` that sends at most two edges into
 each set avoiding it and at most one into `W`. If `W` is maximal among the sets of deficiency zero
 that contain it and avoid `X₀`, then `s(W) ≤ s(X)` for every `X` with `W ⊆ X ⊆ V(G)`. The proof
@@ -673,10 +673,10 @@ theorem partitionDef_induce_id_le_of_maximal_of_three_le_bodyBarDim [Finite α] 
       deficiency_induce_eq_zero_of_le hn hsub hWX hWne hWd hlt.le hIH
     exact hWX' (hmax X hWX (fun y hy => ⟨hXV hy, fun hyX₀ => hx y hyX₀ hy⟩) hXd).symm
 
-/-! ## The additive core (`lem:deficiency-additive-core`) -/
+/-! ## The additive core (`lem:deficiency-additive-set`) -/
 
 /-- **Deleting the edges of `G[W]` keeps the value of a labeling constant on `W`** (a step of
-`lem:deficiency-additive-core`): none of the deleted edges is across the labeling. -/
+`lem:deficiency-additive-set`): none of the deleted edges is across the labeling. -/
 lemma partitionDef_deleteEdges_induce_eq {G : Graph α β} {n : ℕ} {W : Set α} {f : α → α}
     (hf : ∀ u ∈ W, ∀ w ∈ W, f u = f w) :
     (G.deleteEdges E(G.induce W)).partitionDef n f = G.partitionDef n f := by
@@ -696,7 +696,7 @@ lemma partitionDef_deleteEdges_induce_eq {G : Graph α β} {n : ℕ} {W : Set α
       exact ⟨⟨he, hnot⟩, x, y, ⟨hl, hnot⟩, hne⟩
   simp only [partitionDef, numParts, vertexSet_deleteEdges, hce]
 
-/-- **The planar deficiencies of a core and its contraction** (`lem:deficiency-additive-core` (2)):
+/-- **The planar deficiencies of a core and its contraction** (`lem:deficiency-additive-set` (2)):
 let `G` be sparse, let `r ∈ W ⊆ V(G)`, and let `s(W) ≤ s(X)` for every `X` with `W ⊆ X ⊆ V(G)`. Then
 `def₂(G[W]) + def₂(G / G[W]) ≤ def₂(G)`, where `G / G[W]` contracts `G[W]` to `r`. The singletons
 are optimal, so `def₂(G[W]) ≤ s(W)` (`partitionDef_le_partitionDef_id`); a partition of `G / G[W]`

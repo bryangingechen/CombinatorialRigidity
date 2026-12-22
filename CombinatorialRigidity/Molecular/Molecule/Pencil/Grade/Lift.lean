@@ -13,25 +13,26 @@ public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 /-!
 # Steering and lifting nondegenerate realizations in every dimension
 
-The parametrization of `sec:main-component-statements` and the first nodes of `sec:pencil-d-lift`,
+The parametrization of `sec:pencil-parametrization` and the first nodes of `sec:pencil-lifts`,
 in `blueprint/src/chapter/pencil-nondegenerate.tex`:
 
-* `def:pencil-d-steer`, `lem:pencil-d-steer`: the dimension-three chart `steerPoint`, `steerNormal`
-  on the parameters `Γ(G)` (`PencilSeed.ofGamma`) is polynomial (`isPolyFun_steerPoint`,
-  `isPolyFun_steerNormal`), the set `steerSet` (`U(G)`) of its nondegenerate points is Zariski-open
-  (`isZariskiOpen_steerSet`), every nondegenerate realization is in it up to scalars
-  (`exists_mem_steerSet_of_isNondeg`), and it is nonempty exactly when `G` is nondegeneracy-feasible
-  (`steerSet_nonempty_iff`); `HoldsGenerally` is `def:pencil-d-general-nondegenerate`.
-* `def:pencil-d-lift`, `def:pencil-d-lifted-realization`: the lift of a dimension-three realization
+* `def:pencil-parametrization`, `lem:pencil-parametrization`: the dimension-three chart
+  `steerPoint`, `steerNormal` on the parameters `Γ(G)` (`PencilSeed.ofGamma`) is polynomial
+  (`isPolyFun_steerPoint`, `isPolyFun_steerNormal`), the set `steerSet` (`U(G)`) of its
+  nondegenerate points is Zariski-open (`isZariskiOpen_steerSet`), every nondegenerate realization
+  is in it up to scalars (`exists_mem_steerSet_of_isNondeg`), and it is nonempty exactly when `G` is
+  nondegeneracy-feasible (`steerSet_nonempty_iff`); `HoldsGenerally` is
+  `def:pencil-general-nondegenerate`.
+* `def:pencil-lift`, `def:pencil-lifted-realization`: the lift of a dimension-three realization
   by maps on its bodies and forms on its planes (`liftVec`, `baseLiftSpace`, `IsTrivialLift`,
   `liftMaps`, `liftNormal`, `liftSubspace`).
-* `lem:pencil-d-lift-realization`: a lift is a nondegenerate realization
+* `lem:pencil-lift-realization`: a lift is a nondegenerate realization
   (`IsNondegPencilPlaneRealization.lift`).
-* `lem:pencil-d-lift-maps`, `lem:pencil-d-lift-transport`: `L(b⁰)` does not depend on `Π⁰`
+* `lem:pencil-lift-maps`, `lem:pencil-lift-transport`: `L(b⁰)` does not depend on `Π⁰`
   (`mem_liftMaps_iff`), and scaling or transporting by an automorphism keeps `𝓛` and the rank
   (`liftSmul_mem_baseLiftSpace_iff`, `liftTransport_mem_baseLiftSpace_iff`,
   `finrank_span_rigidityRows_ofNormals_smul`, `finrank_liftNormal_transport`).
-* `def:pencil-d-nondeg-lift-rank`: `HasNondegLiftRank`.
+* `def:pencil-nondegenerate-lifted-rank`: `HasNondegLiftRank`.
 -/
 
 @[expose] public section
@@ -45,9 +46,9 @@ variable {K : Type*} [Field K] {α β : Type*}
 
 /-! ## A parametrization in dimension three -/
 
-/-- **The parameters of the chart at a point `s ∈ Γ(G)`** (a step of `def:pencil-d-steer`): at every
-body `v`, the vector `m_v` (index `0`), the auxiliary vectors of the three hub slots (`1`–`3`) and
-of the three neighbour slots (`4`–`6`). -/
+/-- **The parameters of the chart at a point `s ∈ Γ(G)`** (a step of `def:pencil-parametrization`):
+at every body `v`, the vector `m_v` (index `0`), the auxiliary vectors of the three hub slots
+(`1`–`3`) and of the three neighbour slots (`4`–`6`). -/
 def PencilSeed.ofGamma (s : α × Fin 7 × Fin 4 → K) : PencilSeed K α where
   hubNormal v i := s (v, 0, i)
   fillHub v j i := s (v, ⟨j + 1, by omega⟩, i)
@@ -65,17 +66,17 @@ theorem PencilSeed.ofGamma_toGamma (seed : PencilSeed K α) :
   simp only [PencilSeed.ofGamma, PencilSeed.toGamma, PencilSeed.mk.injEq]
   refine ⟨rfl, ?_, ?_⟩ <;> funext v j i <;> fin_cases j <;> rfl
 
-/-- **The points `b⁰_v(s)`** of the chart on `Γ(G)` (`def:pencil-d-steer`). -/
+/-- **The points `b⁰_v(s)`** of the chart on `Γ(G)` (`def:pencil-parametrization`). -/
 noncomputable def steerPoint (hubSel : α → Fin 3 → Option α) (s : α × Fin 7 × Fin 4 → K) :
     α → Fin 4 → K :=
   pencilChartPoint (PencilSeed.ofGamma s) hubSel
 
-/-- **The vectors `n_v(s)`** of the chart on `Γ(G)` (`def:pencil-d-steer`). -/
+/-- **The vectors `n_v(s)`** of the chart on `Γ(G)` (`def:pencil-parametrization`). -/
 noncomputable def steerNormal (hubSel nbrSel : α → Fin 3 → Option α) (G : Graph α β)
     (s : α × Fin 7 × Fin 4 → K) : α → Fin 4 → K :=
   pencilChartNormal (PencilSeed.ofGamma s) hubSel nbrSel G
 
-/-- **The points are polynomials in `s`** (a step of `lem:pencil-d-steer`). -/
+/-- **The points are polynomials in `s`** (a step of `lem:pencil-parametrization`). -/
 theorem isPolyFun_steerPoint (hubSel : α → Fin 3 → Option α) (v : α) (i : Fin 4) :
     IsPolyFun fun s : α × Fin 7 × Fin 4 → K => steerPoint hubSel s v i := by
   have hslot : ∀ j i, IsPolyFun fun s : α × Fin 7 × Fin 4 → K =>
@@ -84,7 +85,7 @@ theorem isPolyFun_steerPoint (hubSel : α → Fin 3 → Option α) (v : α) (i :
     rcases h : hubSel v j with _ | w <;> simp only [hubSlotNormal, h] <;> exact isPolyFun_apply _
   exact isPolyFun_cross₃ (hslot 0) (hslot 1) (hslot 2) i
 
-/-- **The vectors `n_v` are polynomials in `s`** (a step of `lem:pencil-d-steer`). -/
+/-- **The vectors `n_v` are polynomials in `s`** (a step of `lem:pencil-parametrization`). -/
 theorem isPolyFun_steerNormal (hubSel nbrSel : α → Fin 3 → Option α) (G : Graph α β) (v : α)
     (i : Fin 4) :
     IsPolyFun fun s : α × Fin 7 × Fin 4 → K => steerNormal hubSel nbrSel G s v i := by
@@ -100,7 +101,8 @@ theorem isPolyFun_steerNormal (hubSel nbrSel : α → Fin 3 → Option α) (G : 
       · exact isPolyFun_steerPoint hubSel w i
     exact isPolyFun_cross₃ (hslot 0) (hslot 1) (hslot 2) i
 
-/-- **`b⁰_w · n_v = 0` on every closed neighbourhood** (`lem:pencil-d-steer`), at every `s`. -/
+/-- **`b⁰_w · n_v = 0` on every closed neighbourhood** (`lem:pencil-parametrization`), at every `s`.
+-/
 theorem steerPoint_dotProduct_steerNormal {G : Graph α β} {hubSel nbrSel : α → Fin 3 → Option α}
     (hHubSel : ∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v))
     (hNbrSel : ∀ v, ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v))
@@ -114,8 +116,8 @@ theorem steerPoint_dotProduct_steerNormal {G : Graph α β} {hubSel nbrSel : α 
     · exact Or.inr ⟨e, he.symm⟩
   · exact dotProduct_pencilChartPoint_pencilChartNormal_of_mem_closedNbhd _ hv (hNbrSel v hv) hw
 
-/-- **The set `U(G)`** (`def:pencil-d-steer`): the parameters at which every `b⁰_v` and `n_v`,
-`v ∈ V(G)`, is nonzero and `(b⁰, n^⊥)` is a nondegenerate realization in dimension three. -/
+/-- **The set `U(G)`** (`def:pencil-parametrization`): the parameters at which every `b⁰_v` and
+`n_v`, `v ∈ V(G)`, is nonzero and `(b⁰, n^⊥)` is a nondegenerate realization in dimension three. -/
 def steerSet (G : Graph α β) (hubSel nbrSel : α → Fin 3 → Option α) :
     Set (α × Fin 7 × Fin 4 → K) :=
   {s | (∀ v ∈ V(G), steerPoint hubSel s v ≠ 0 ∧ steerNormal hubSel nbrSel G s v ≠ 0) ∧
@@ -150,7 +152,7 @@ theorem mem_steerSet_iff {G : Graph α β} {hubSel nbrSel : α → Fin 3 → Opt
       ⟨fun e u v he => h1 u v ⟨e, he⟩, h2, h3⟩⟩
 
 
-/-- **`U(G)` is Zariski-open** (`lem:pencil-d-steer`). -/
+/-- **`U(G)` is Zariski-open** (`lem:pencil-parametrization`). -/
 theorem isZariskiOpen_steerSet [Finite α] {G : Graph α β} {hubSel nbrSel : α → Fin 3 → Option α}
     (hHubSel : ∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v))
     (hNbrSel : ∀ v, ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v)) :
@@ -192,7 +194,8 @@ theorem mem_steerSet_of_pencilChartWF {G : Graph α β} {hubSel nbrSel : α → 
     exact hubNormal_ne_zero_of_pencilHub _ (hWF.1 v) (hWF.2.2.1 v) hv
   · exact pencilChartNormal_ne_zero_of_not_pencilHub _ hv (hWF.2.2.2.1 v hv)
 
-/-- **Every nondegenerate realization is in the chart, up to scalars** (`lem:pencil-d-steer`). -/
+/-- **Every nondegenerate realization is in the chart, up to scalars**
+(`lem:pencil-parametrization`). -/
 theorem exists_mem_steerSet_of_isNondeg {G : Graph α β} {hubSel nbrSel : α → Fin 3 → Option α}
     (hHubSel : ∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v))
     (hNbrSel : ∀ v, ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v))
@@ -215,8 +218,8 @@ theorem exists_mem_steerSet_of_isNondeg {G : Graph α β} {hubSel nbrSel : α �
   · obtain ⟨d, hd, hdeq⟩ := hnm v hv hhub
     rw [hdeq, Submodule.span_singleton_smul_eq hd.isUnit]
 
-/-- **`U(G)` is nonempty exactly when `G` is nondegeneracy-feasible** (from `lem:pencil-d-steer`,
-part (3)). -/
+/-- **`U(G)` is nonempty exactly when `G` is nondegeneracy-feasible** (from
+`lem:pencil-parametrization`, part (3)). -/
 theorem steerSet_nonempty_iff {G : Graph α β} {hubSel nbrSel : α → Fin 3 → Option α}
     (hHubSel : ∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v))
     (hNbrSel : ∀ v, ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v)) :
@@ -230,7 +233,7 @@ theorem steerSet_nonempty_iff {G : Graph α β} {hubSel nbrSel : α → Fin 3 �
     exact ⟨s, hs⟩
 
 /-- **A property holds at a general nondegenerate realization in dimension three**
-(`def:pencil-d-general-nondegenerate`): at `r(s) = (b⁰(s), n(s)^⊥)` for every `s` in a nonempty
+(`def:pencil-general-nondegenerate`): at `r(s) = (b⁰(s), n(s)^⊥)` for every `s` in a nonempty
 Zariski-open subset of `U(G)`, the non-roots in `U(G)` of a polynomial on `Γ(G)` nonzero somewhere
 on `U(G)`. -/
 def HoldsGenerally (G : Graph α β) (hubSel nbrSel : α → Fin 3 → Option α)
@@ -242,7 +245,7 @@ def HoldsGenerally (G : Graph α β) (hubSel nbrSel : α → Fin 3 → Option α
 
 /-! ## The coordinates of a lift -/
 
-/-- **The coordinates of a lift** (the `b_v` of `def:pencil-d-lifted-realization`):
+/-- **The coordinates of a lift** (the `b_v` of `def:pencil-lifted-realization`):
 `(p₁, p₂, p₃, u₁, …, u_r, p₄)`, the `r` new coordinates inserted before the last one, as
 `gradeEmbed` inserts its zeros. -/
 def liftVec {r : ℕ} (p : Fin 4 → K) (u : Fin r → K) : Fin (r + 1 + 1 + 2) → K :=
@@ -285,7 +288,7 @@ theorem liftVecEquiv_apply {r : ℕ} (x : (Fin 4 → K) × (Fin r → K)) :
 
 /-! ## Lifts -/
 
-/-- **The lift space** `𝓛(b⁰, Π⁰)` (`def:pencil-d-lift`): pairs `(ζ, φ)` of a map `ζ` on the bodies
+/-- **The lift space** `𝓛(b⁰, Π⁰)` (`def:pencil-lift`): pairs `(ζ, φ)` of a map `ζ` on the bodies
 and a linear form `φ_v` on `Π⁰_v` at every body, with `ζ_w = φ_v(b⁰_w)` for every body `v` and
 every `w` in its closed neighbourhood (asked when `b⁰_w ∈ Π⁰_v`, which a realization gives). The
 lifts are scenes, in Whiteley's scene analysis in higher dimensions (Whiteley 1984, §7.2,
@@ -308,19 +311,19 @@ theorem mem_baseLiftSpace {G : Graph α β} {b0 : α → Fin 4 → K} {P0 : α �
     lam ∈ baseLiftSpace G b0 P0 ↔ ∀ v ∈ V(G), ∀ w ∈ G.closedNbhd v, ∀ h : b0 w ∈ P0 v,
       lam.1 w = lam.2 v ⟨b0 w, h⟩ := Iff.rfl
 
-/-- **A trivial lift** (`def:pencil-d-lift`): one form `ψ` on `K⁴` with `ζ_v = ψ(b⁰_v)` and
+/-- **A trivial lift** (`def:pencil-lift`): one form `ψ` on `K⁴` with `ζ_v = ψ(b⁰_v)` and
 `φ_v = ψ|Π⁰_v` at every body. The trivial lifts are the restrictions of Whiteley's flat scenes,
 which give all faces one hyperplane (Whiteley 1984, p. 292). -/
 def IsTrivialLift (G : Graph α β) (b0 : α → Fin 4 → K) (P0 : α → Submodule K (Fin 4 → K))
     (lam : (α → K) × ((v : α) → Module.Dual K (P0 v))) : Prop :=
   ∃ ψ : Module.Dual K (Fin 4 → K), ∀ v ∈ V(G), lam.1 v = ψ (b0 v) ∧ lam.2 v = ψ.domRestrict (P0 v)
 
-/-- **The maps of the lifts** `L(b⁰)` (`def:pencil-d-lift`). -/
+/-- **The maps of the lifts** `L(b⁰)` (`def:pencil-lift`). -/
 def liftMaps (G : Graph α β) (b0 : α → Fin 4 → K) (P0 : α → Submodule K (Fin 4 → K)) :
     Submodule K (α → K) :=
   (baseLiftSpace G b0 P0).map (LinearMap.fst K _ _)
 
-/-- **The normals of a lift** (`def:pencil-d-lifted-realization`), from the maps `ζ^i` of its `r`
+/-- **The normals of a lift** (`def:pencil-lifted-realization`), from the maps `ζ^i` of its `r`
 parameters. -/
 def liftNormal {r : ℕ} (b0 : α → Fin 4 → K) (ζ : Fin r → α → K) (v : α) :
     Fin (r + 1 + 1 + 2) → K :=
@@ -338,7 +341,7 @@ theorem liftProj_comp_liftPlaneMap {r : ℕ} (P : Submodule K (Fin 4 → K))
     (φ : Fin r → Module.Dual K P) : liftProj ∘ₗ liftPlaneMap P φ = P.subtype := by
   ext x; simp [liftPlaneMap_apply, liftProj_liftVec]
 
-/-- **The subspaces of a lift** (`def:pencil-d-lifted-realization`). -/
+/-- **The subspaces of a lift** (`def:pencil-lifted-realization`). -/
 def liftSubspace {r : ℕ} {P0 : α → Submodule K (Fin 4 → K)}
     (lam : Fin r → (α → K) × ((v : α) → Module.Dual K (P0 v))) (v : α) :
     Submodule K (Fin (r + 1 + 1 + 2) → K) :=
@@ -360,7 +363,7 @@ theorem injOn_liftProj_liftSubspace {r : ℕ} {P0 : α → Submodule K (Fin 4 �
 
 /-! ## Lifts are nondegenerate realizations -/
 
-/-- **Lifts are nondegenerate realizations** (`lem:pencil-d-lift-realization`): the lift
+/-- **Lifts are nondegenerate realizations** (`lem:pencil-lift-realization`): the lift
 by `λ`, with the hinges `C(b_u, b_v)` (`toPatchedBodyHinge` of the panel-hinge framework with the
 normals of the lift; its rows are those of the panel-hinge framework,
 `PanelHingeFramework.span_rigidityRows_toPatchedBodyHinge`), is a nondegenerate pencil realization
@@ -415,7 +418,7 @@ theorem IsNondegPencilPlaneRealization.lift {r : ℕ} {G : Graph α β}
   · rw [liftSubspace, LinearMap.finrank_range_of_inj (hinj v)]
     exact hnd.1.2.1 v hv
 
-/-- **The maps of the lifts** (`lem:pencil-d-lift-maps`, part (1)): `ζ ∈ L(b⁰)` exactly when
+/-- **The maps of the lifts** (`lem:pencil-lift-maps`, part (1)): `ζ ∈ L(b⁰)` exactly when
 at every body `v` some form `ψ_v` on `K⁴` has `ζ_w = ψ_v(b⁰_w)` on the closed neighbourhood of
 `v`. So `L(b⁰)` does not depend on `Π⁰`, and the normals of a lift (`liftNormal`) read only the
 maps `ζ^i`. -/
@@ -436,13 +439,13 @@ theorem mem_liftMaps_iff {G : Graph α β} {b0 : α → Fin 4 → K} {P0 : α �
     choose! ψ hψ using h
     refine ⟨(ζ, fun v => (ψ v).domRestrict (P0 v)), fun v hv w hw _ => hψ v hv w hw, rfl⟩
 
-/-- Scaling the maps of a lift by `c_v` (`lem:pencil-d-lift-maps`, part (2)). -/
+/-- Scaling the maps of a lift by `c_v` (`lem:pencil-lift-maps`, part (2)). -/
 def liftSmul {P0 : α → Submodule K (Fin 4 → K)} (c : α → K)
     (lam : (α → K) × ((v : α) → Module.Dual K (P0 v))) :
     (α → K) × ((v : α) → Module.Dual K (P0 v)) :=
   (fun v => c v * lam.1 v, lam.2)
 
-/-- **Scaling the normals** (`lem:pencil-d-lift-maps`, part (2)): with `c_v ≠ 0`,
+/-- **Scaling the normals** (`lem:pencil-lift-maps`, part (2)): with `c_v ≠ 0`,
 `(ζ, φ) ↦ ((c_v ζ_v), φ)` maps `𝓛(b⁰, Π⁰)` onto `𝓛(cb⁰, Π⁰)` (it is a bijection of the ambient
 space, with inverse at `c⁻¹`). -/
 theorem liftSmul_mem_baseLiftSpace_iff {G : Graph α β} {b0 : α → Fin 4 → K}
@@ -492,13 +495,13 @@ theorem liftNormal_smul {r : ℕ} (b0 : α → Fin 4 → K) (ζ : Fin r → α �
   simp only [liftNormal, liftVec, gradeMk_smul, Pi.smul_apply, smul_eq_mul, Matrix.smul_cons]
   rfl
 
-/-- Transporting the forms of a lift along `g` (`lem:pencil-d-lift-transport`). -/
+/-- Transporting the forms of a lift along `g` (`lem:pencil-lift-transport`). -/
 def liftTransport {P0 : α → Submodule K (Fin 4 → K)} (g : (Fin 4 → K) ≃ₗ[K] (Fin 4 → K))
     (lam : (α → K) × ((v : α) → Module.Dual K (P0 v))) :
     (α → K) × ((v : α) → Module.Dual K ((P0 v).map (g : (Fin 4 → K) →ₗ[K] (Fin 4 → K)))) :=
   (lam.1, fun v => lam.2 v ∘ₗ (g.submoduleMap (P0 v)).symm.toLinearMap)
 
-/-- **Transporting by an automorphism** (`lem:pencil-d-lift-transport`):
+/-- **Transporting by an automorphism** (`lem:pencil-lift-transport`):
 `(ζ, φ) ↦ (ζ, φ ∘ g⁻¹)` maps `𝓛(b⁰, Π⁰)` onto `𝓛(gb⁰, gΠ⁰)` (it is a bijection, with inverse at
 `g⁻¹`). -/
 theorem liftTransport_mem_baseLiftSpace_iff {G : Graph α β} {b0 : α → Fin 4 → K}
@@ -535,9 +538,9 @@ theorem liftAut_liftVec {r : ℕ} (g : (Fin 4 → K) ≃ₗ[K] (Fin 4 → K)) (p
   rw [← liftVecEquiv_apply (p, u), LinearEquiv.symm_apply_apply]
   rfl
 
-/-- **Both maps keep the rank** (`lem:pencil-d-lift-transport`): the lift of
+/-- **Both maps keep the rank** (`lem:pencil-lift-transport`): the lift of
 `(gb⁰, gΠ⁰)` by the transported maps has the normals `g̃ b_v` (`liftAut`), and a collineation
-keeps the rank (`lem:pencil-d-rank-collineation`); scaling is
+keeps the rank (`lem:pencil-rank-collineation`); scaling is
 `finrank_span_rigidityRows_ofNormals_smul`. -/
 theorem finrank_liftNormal_transport {r : ℕ} {G : Graph α β} {ends : β → α × α}
     (hlinks : Graph.RecordsLinks G ends)
@@ -552,7 +555,7 @@ theorem finrank_liftNormal_transport {r : ℕ} {G : Graph α β} {ends : β → 
 /-! ## Nondegenerate realizations that lift to full rank -/
 
 /-- **The nondegenerate realizations of `G` lift to full rank in dimension `r + 3`**
-(`def:pencil-d-nondeg-lift-rank`): a polynomial `Q` in the coordinates of the normals `b⁰_v`,
+(`def:pencil-nondegenerate-lifted-rank`): a polynomial `Q` in the coordinates of the normals `b⁰_v`,
 `v ∈ V(G)`, homogeneous in each, nonzero at the normals of some nondegenerate realization in
 dimension three, such that every nondegenerate realization in dimension three with `Q(b⁰) ≠ 0` has
 a lift of rank `tgt = D(|V(G)| − 1) − def_d(G)`, the rank of the panel-hinge framework with the

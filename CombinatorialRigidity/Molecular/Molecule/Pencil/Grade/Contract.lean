@@ -11,7 +11,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Cont
 /-!
 # The core's rank along the contraction curve, in every dimension
 
-`lem:pencil-d-contract-magnified-rank` (`blueprint/src/chapter/pencil-induction.tex`): the rank of
+`lem:pencil-contract-magnified-rank` (`blueprint/src/chapter/pencil-induction.tex`): the rank of
 the core `H = G[W]` at the configuration `(q(t), z(t))` with `m` heights is its rank at `(q, z)`,
 the form at grade `m + 1` of `Graph.finrank_span_rigidityRows_induce_contractHeight_eq`
 (`MainComponent/ContractCurve.lean`).
@@ -31,7 +31,7 @@ namespace CombinatorialRigidity.Molecular
 variable {K : Type*} [Field K] {α β : Type*} {m : ℕ}
 
 /-- **The core's rank along the curve, in every dimension**
-(`lem:pencil-d-contract-magnified-rank`): at `t ≠ 0`, with one vector of unknowns `x i` of the
+(`lem:pencil-contract-magnified-rank`): at `t ≠ 0`, with one vector of unknowns `x i` of the
 rescaled lifting system for each of the `m` heights, the configuration of `H = G[W]` at
 `(q(t), z(t))`, where `z(t)` has the heights `contractHeight W t (x i)`, has the row rank of its
 configuration at `(q, z)`, `z` the core heights of the unknowns before the scaling by `t`. The

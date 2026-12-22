@@ -835,12 +835,13 @@ theorem deficiency_le_deficiency_of_le_vertexSet_eq [Finite α] [Finite β]
   -- Step 4: `⨆ f, partitionDef H' n f ≤ H.deficiency n` via `partitionDef_le_deficiency`.
   exact hpd.trans (H.partitionDef_le_deficiency n f)
 
-/-- **Two bodies joined by two edges or more are rigid** (a step of `lem:pencil-d-base-case` and
-`lem:pencil-d-nonsimple-case`): if `V(G) = {x, y}` with `x ≠ y` and two distinct edges `e₁, e₂`
-join `x` and `y`, then `def(G̃) = 0`, for `D = bodyBarDim n ≥ 2`. The restriction to `{e₁, e₂}` is
-a `0`-dof-graph (`isKDof_zero_of_parallel_pair`, `lem:two-vertex-zero-dof`), more edges on the
-same vertices do not raise the deficiency (`deficiency_le_deficiency_of_le_vertexSet_eq`), and a
-deficiency is never negative (`deficiency_nonneg`). -/
+/-- **Two bodies joined by two edges or more are rigid** (a step of
+`lem:pencil-reduction-two-bodies` and `lem:pencil-reduction-parallel-edges`): if `V(G) = {x, y}`
+with `x ≠ y` and two distinct edges `e₁, e₂` join `x` and `y`, then `def(G̃) = 0`, for
+`D = bodyBarDim n ≥ 2`. The restriction to `{e₁, e₂}` is a `0`-dof-graph
+(`isKDof_zero_of_parallel_pair`, `lem:two-vertex-zero-dof`), more edges on the same vertices do not
+raise the deficiency (`deficiency_le_deficiency_of_le_vertexSet_eq`), and a deficiency is never
+negative (`deficiency_nonneg`). -/
 theorem isKDof_zero_of_vertexSet_eq_pair [Finite α] [Finite β] {G : Graph α β} {n : ℕ}
     (hD : 2 ≤ bodyBarDim n) {x y : α} {e₁ e₂ : β} (hxy : x ≠ y)
     (hl₁ : G.IsLink e₁ x y) (hl₂ : G.IsLink e₂ x y) (hne : e₁ ≠ e₂) (hVG : V(G) = {x, y}) :

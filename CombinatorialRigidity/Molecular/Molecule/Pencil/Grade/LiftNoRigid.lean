@@ -12,7 +12,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Gene
 /-!
 # Lifts of full rank without a planar-rigid set
 
-`lem:pencil-d-lift-no-rigid` of `blueprint/src/chapter/pencil-nondegenerate.tex`: a graph that
+`lem:pencil-lift-no-planar-rigid` of `blueprint/src/chapter/pencil-nondegenerate.tex`: a graph that
 satisfies the standing hypotheses, is nondegeneracy-feasible and has no planar-rigid set, and whose
 general configuration attains in dimension `d = r + 3`, has nondegenerate realizations that lift to
 full rank in dimension `d` (`hasNondegLiftRank_of_forall_deficiency_two_ne_zero`).
@@ -27,8 +27,8 @@ other heights of an attaining `z` are a lift of it
 points rescale to a configuration over an admissible picture
 (`exists_pencilConfigPoint_of_dotProduct`), and `q` is a main picture.
 
-Two steps are stated for any graph with no planar-rigid set, for `lem:pencil-d-ear-free`: the
-distinct planes (`exists_planeDiff_ne_zero_poly`) and `dim L̃` at a configuration
+Two steps are stated for any graph with no planar-rigid set, for `lem:pencil-rest-lifts-trivial`:
+the distinct planes (`exists_planeDiff_ne_zero_poly`) and `dim L̃` at a configuration
 (`finrank_baseLiftSpaceTilde_pencilConfigPoint`).
 -/
 
@@ -216,11 +216,12 @@ theorem eq_zero_of_liftTildeOfLk_eq_zero [Fintype α] {G : Graph α β} {q : α 
   · rcases c with w | ⟨v, i⟩
     exacts [(hinl w).2, (hinr v).2 i]
 
-/-- **`dim L̃` at a configuration** (a step of `lem:pencil-d-lift-no-rigid`, `dim 𝓛 = dim L(q)`): at
-the points of a configuration `(q, z)` with `z ∈ L(q)`, `L̃` has the dimension of the solutions of
-the lifting system at `q` plus that of the free coordinates (`liftFreeCoords`), which does not
-depend on `(q, z)`. A form at a body `v` of `G` is the form of its affine coefficients along the
-plane `h_v` of `z`, moved by its third coordinate along the normal of that plane. -/
+/-- **`dim L̃` at a configuration** (a step of `lem:pencil-lift-no-planar-rigid`,
+`dim 𝓛 = dim L(q)`): at the points of a configuration `(q, z)` with `z ∈ L(q)`, `L̃` has the
+dimension of the solutions of the lifting system at `q` plus that of the free coordinates
+(`liftFreeCoords`), which does not depend on `(q, z)`. A form at a body `v` of `G` is the form of
+its affine coefficients along the plane `h_v` of `z`, moved by its third coordinate along the normal
+of that plane. -/
 theorem finrank_baseLiftSpaceTilde_pencilConfigPoint_ker [Fintype α] {G : Graph α β}
     {q : α × Fin 2 → K} {z : α → K} (hz : z ∈ G.liftingSpace q) :
     Module.finrank K (baseLiftSpaceTilde G (pencilConfigPoint q z)) =
@@ -260,7 +261,7 @@ theorem finrank_baseLiftSpaceTilde_pencilConfigPoint [Finite α] {G : Graph α �
   have := Fintype.ofFinite α
   rw [finrank_baseLiftSpaceTilde_pencilConfigPoint_ker hz, Graph.finrank_ker_liftingMatrix hq]
 
-/-- **`L(b⁰) = L(q)` at a configuration** (`lem:pencil-d-lift-no-rigid`): at the points of a
+/-- **`L(b⁰) = L(q)` at a configuration** (`lem:pencil-lift-no-planar-rigid`): at the points of a
 configuration `(q, z)` with `z ∈ L(q)`, a map `ζ` is the map of a lift exactly when it agrees on
 every closed neighbourhood with an affine function of the picture, as the height `z` is one
 there. -/
@@ -297,14 +298,14 @@ theorem mem_liftMaps_pencilConfigPoint_iff {G : Graph α β} {q : α × Fin 2 �
 /-! ## The planes of a general solution -/
 
 /-- **The planes of a general solution are pairwise distinct** (a step of
-`lem:pencil-d-lift-no-rigid` and of `lem:pencil-d-ear-free`): let `G` be simple, with at least three
-members in every closed neighbourhood and `def₂(G[Y]) ≠ 0` for every set `Y` of at least two bodies.
-Off the zero set of a nonzero polynomial in the picture, some polynomial `ℓ` is nonzero at a
-solution of the lifting system, and at every non-root of `ℓ` the planes of any two distinct bodies
-differ. `P` is the product of the polynomials of `exists_planes_separate`
-(`lem:pencil-lifted-planes-separate`), and `ℓ` the product of one coordinate of `h_u − h_w` per
+`lem:pencil-lift-no-planar-rigid` and of `lem:pencil-rest-lifts-trivial`): let `G` be simple, with
+at least three members in every closed neighbourhood and `def₂(G[Y]) ≠ 0` for every set `Y` of at
+least two bodies. Off the zero set of a nonzero polynomial in the picture, some polynomial `ℓ` is
+nonzero at a solution of the lifting system, and at every non-root of `ℓ` the planes of any two
+distinct bodies differ. `P` is the product of the polynomials of `exists_planes_separate`
+(`lem:pencil-panels-distinct`), and `ℓ` the product of one coordinate of `h_u − h_w` per
 pair, nonzero at one solution (`exists_mem_forall_eval_ne_zero`,
-`lem:pencil-lifted-fibre-intersection`). -/
+`lem:pencil-two-polynomials`). -/
 theorem exists_planeDiff_ne_zero_poly [Infinite K] [Fintype α] [Finite β] {G : Graph α β}
     (hSimple : G.Simple) (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard)
     (hS : ∀ Y ⊆ V(G), 2 ≤ Y.ncard → (G.induce Y).deficiency 2 ≠ 0) :
@@ -384,14 +385,14 @@ theorem sum_smul_pencilConfigPoint_eq_zero {q : α × Fin 2 → K} {z : α → K
   funext j
   fin_cases j <;> simp [Finset.sum_apply, pencilConfigPoint, h0, h1, h2, hz]
 
-/-- **A realization in dimension three as a configuration** (a step of `lem:pencil-d-lift-no-rigid`,
-on the least lift space): let the points `b` and normals `n` have `b_w · n_v = 0` on every closed
-neighbourhood, `b_v` of nonzero last coordinate and `n_v` of nonzero third coordinate at every body,
-the points of adjacent bodies independent, and at every body three members of its closed
-neighbourhood with independent points. Rescaled to last coordinate `1`, the points are those of a
-configuration `(q', z')` over an admissible picture with `z' ∈ L(q')`, and `dim L̃` is unchanged
-(`finrank_baseLiftSpaceTilde_smul`). The Lean asks for the two nonzero coordinates, which hold at a
-general realization. -/
+/-- **A realization in dimension three as a configuration** (a step of
+`lem:pencil-lift-no-planar-rigid`, on the least lift space): let the points `b` and normals `n` have
+`b_w · n_v = 0` on every closed neighbourhood, `b_v` of nonzero last coordinate and `n_v` of nonzero
+third coordinate at every body, the points of adjacent bodies independent, and at every body three
+members of its closed neighbourhood with independent points. Rescaled to last coordinate `1`, the
+points are those of a configuration `(q', z')` over an admissible picture with `z' ∈ L(q')`, and
+`dim L̃` is unchanged (`finrank_baseLiftSpaceTilde_smul`). The Lean asks for the two nonzero
+coordinates, which hold at a general realization. -/
 theorem exists_pencilConfigPoint_of_dotProduct {G : Graph α β} {b n : α → Fin 4 → K}
     (hbn : ∀ v ∈ V(G), ∀ w ∈ G.closedNbhd v, b w ⬝ᵥ n v = 0)
     (hb3 : ∀ v ∈ V(G), b v 3 ≠ 0) (hn2 : ∀ v ∈ V(G), n v 2 ≠ 0)
@@ -456,16 +457,16 @@ theorem exists_pencilConfigPoint_of_dotProduct {G : Graph α β} {b n : α → F
 
 /-! ## Without a planar-rigid set -/
 
-/-- **The lift of a configuration by its other heights** (a step of `lem:pencil-d-lift-no-rigid`):
-the lift of the configuration `(q, z⁰)` in dimension three by the columns `z¹, …, z^r` has the
-points of the configuration `(q, z)` with `r + 1` heights. -/
+/-- **The lift of a configuration by its other heights** (a step of
+`lem:pencil-lift-no-planar-rigid`): the lift of the configuration `(q, z⁰)` in dimension three by
+the columns `z¹, …, z^r` has the points of the configuration `(q, z)` with `r + 1` heights. -/
 theorem liftNormal_pencilConfigPoint {r : ℕ} (q : α × Fin 2 → K) (z : α × Fin (r + 1) → K)
     (w : α) :
     liftNormal (pencilConfigPoint q fun v => z (v, 0)) (fun i v => z (v, i.succ)) w =
       pencilConfigPointGrade q z w :=
   gradeMk_ext rfl rfl (Fin.cons_self_tail fun i => z (w, i)) rfl
 
-/-- **Lifts of full rank without a planar-rigid set** (`lem:pencil-d-lift-no-rigid`): let `K`
+/-- **Lifts of full rank without a planar-rigid set** (`lem:pencil-lift-no-planar-rigid`): let `K`
 be infinite and `d = r + 3`, and let `G` satisfy the standing hypotheses, be
 nondegeneracy-feasible and have `def₂(G[Y]) ≠ 0` for every set `Y` of at least two bodies. If the
 general configuration of `G` attains in dimension `d`, then the nondegenerate realizations of

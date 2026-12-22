@@ -235,7 +235,7 @@ fi
 APPENDIX_TEXFILE='chapter/retrospective.tex'
 NOAPPENDIX_TEXFILES="$(printf '%s\n' $TEXFILES | grep -v "^${APPENDIX_TEXFILE}\$" || true)"
 
-VOCAB_WORDS='brick|motive|producers?|green-modulo'
+VOCAB_WORDS='brick|motive|producers?|green-modulo|cross-incidences?'
 # shellcheck disable=SC2086
 { grep -inE "(^|[^A-Za-z0-9_:.-])($VOCAB_WORDS)(\$|[^A-Za-z0-9_-])" $NOAPPENDIX_TEXFILES || true; } \
     > "$TMP/vocab-words.txt"

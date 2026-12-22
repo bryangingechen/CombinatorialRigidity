@@ -10,14 +10,14 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Flat
 /-!
 # The dimension of the lifting space
 
-The lemmas of `sec:main-component-jj` (`blueprint/src/chapter/pencil-lifting.tex`). Let `G` be
-simple, with at least three members in every closed neighbourhood. The theorem on the dimension of
-the lifting space (`thm:pencil-jj-equality`) says that at a general picture the bound
+The lemmas of `sec:pencil-lifting-space-dim` (`blueprint/src/chapter/pencil-lifting.tex`). Let `G`
+be simple, with at least three members in every closed neighbourhood. The theorem on the dimension
+of the lifting space (`thm:pencil-lifting-space-dim`) says that at a general picture the bound
 `dim L(q) ≥ 3 + def₂(G)` of `lem:pencil-lifting-space-deficiency` is an equality; over the reals it
 is Jackson and Jordán's theorem on pin-collinear body-and-pin frameworks, as the section explains.
-With the flat rank it settles the case of equal deficiencies (`cor:pencil-d-jj-flat`, here at
-`d = 3`; in every dimension, `Grade/ContractAdditive.lean`), and the contraction and ear steps use
-it at the smaller graphs they compare with `G`.
+With the flat rank it settles the case of equal deficiencies (`cor:pencil-equal-deficiencies`, here
+at `d = 3`; in every dimension, `Grade/ContractAdditive.lean`), and the contraction and ear steps
+use it at the smaller graphs they compare with `G`.
 
 The proof draws the equality from the planar case of KT Theorem 5.6 (`thm:theorem-55-6-rows` at
 `d = 2`, `PanelHingeFramework.finrank_span_rigidityRows_genuine_recordsLinks_of_theorem_55_gen`),
@@ -26,8 +26,8 @@ the plane of rank `3(|V(G)| − 1) − def₂(G)`. Its rank polynomial is nonzer
 third coordinates `c_v` are nonzero. Multiplying each normal by a nonzero scalar keeps the rank
 (`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_smul`), so where the rank polynomial is
 nonzero at the normals `c_v · (x_v, y_v, 1)` the plane framework with normals `(x_v, y_v, 1)` has at
-least that rank (`lem:pencil-jj-chart`), and this is a nonzero polynomial in the picture
-coordinates. As the rank is `3|V(G)| − dim L(q)` (`lem:pencil-lifting-planes-motions`),
+least that rank (`lem:pencil-planar-framework-general`), and this is a nonzero polynomial in the
+picture coordinates. As the rank is `3|V(G)| − dim L(q)` (`lem:pencil-lifting-planes-motions`),
 `dim L(q) ≤ 3 + def₂(G)` there.
 
 The graph `G` sits anywhere in the bodies `α` and the labels `β`, and every polynomial is in the
@@ -39,16 +39,16 @@ its polynomial with its other conditions on the picture.
 * `PanelHingeFramework.supportExtensor_ofNormals_smul`,
   `PanelHingeFramework.infinitesimalMotions_ofNormals_smul` and
   `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_smul`: a step of the proof of
-  `lem:pencil-jj-chart`, which pins the first two; they are also part (2) of
+  `lem:pencil-planar-framework-general`, which pins the first two; they are also part (2) of
   `lem:panel-hinge-dual-molecular`, and pinned there too. Rescaling every body's normal by a
   nonzero scalar rescales each hinge and leaves the motions and the rank unchanged.
 * `Graph.exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPicturePoint`:
-  `lem:pencil-jj-chart`.
+  `lem:pencil-planar-framework-general`.
 * `Graph.exists_mvPolynomial_finrank_liftingSpace_eq`,
   `Graph.IsMinLiftingPicture.finrank_liftingSpace_eq` and
-  `Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq`: `thm:pencil-jj-equality`, at a general
-  picture, at every regular picture and at one picture.
-* `Graph.hasLiftedRank_of_deficiency_two_eq_three`: `cor:pencil-d-jj-flat`, at `d = 3`.
+  `Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq`: `thm:pencil-lifting-space-dim`, at a
+  general picture, at every regular picture and at one picture.
+* `Graph.hasLiftedRank_of_deficiency_two_eq_three`: `cor:pencil-equal-deficiencies`, at `d = 3`.
 -/
 
 @[expose] public section
@@ -61,10 +61,10 @@ variable {k : ℕ}
 variable {K : Type*} [Field K]
 variable {α β : Type*}
 
-/-! ## Rescaling the panel normals (a step of `lem:pencil-jj-chart`) -/
+/-! ## Rescaling the panel normals (a step of `lem:pencil-planar-framework-general`) -/
 
 /-- **The panel support extensor is homogeneous in its second normal** (a step of
-`lem:pencil-jj-chart` and of `lem:panel-hinge-dual-molecular`; on the
+`lem:pencil-planar-framework-general` and of `lem:panel-hinge-dual-molecular`; on the
 extensor of `def:panel-support-extensor`):
 `panelSupportExtensor n₁ (c • n₂) = c • panelSupportExtensor n₁ n₂`, from
 `panelSupportExtensor_smul_left` and antisymmetry (`panelSupportExtensor_swap`). -/
@@ -73,9 +73,9 @@ theorem panelSupportExtensor_smul_right (c : K) (n₁ n₂ : Fin (k + 2) → K) 
   rw [panelSupportExtensor_swap (c • n₂) n₁, panelSupportExtensor_smul_left,
     panelSupportExtensor_swap n₁ n₂, smul_neg, neg_neg]
 
-/-- **Rescaling the normals rescales each hinge** (`lem:pencil-jj-chart`, a step of its proof;
-`lem:panel-hinge-dual-molecular`, its part (2)): at the normals `c_a · n_a`, the support extensor at
-`e` is `c_u c_v` times the one at the normals `n_a`, where `(u, v) = ends e`. -/
+/-- **Rescaling the normals rescales each hinge** (`lem:pencil-planar-framework-general`, a step of
+its proof; `lem:panel-hinge-dual-molecular`, its part (2)): at the normals `c_a · n_a`, the support
+extensor at `e` is `c_u c_v` times the one at the normals `n_a`, where `(u, v) = ends e`. -/
 theorem PanelHingeFramework.supportExtensor_ofNormals_smul (G : Graph α β) (ends : β → α × α)
     (q : α × Fin (k + 2) → K) (c : α → K) (e : β)
     {hlinks : Graph.RecordsLinks G ends} :
@@ -88,10 +88,10 @@ theorem PanelHingeFramework.supportExtensor_ofNormals_smul (G : Graph α β) (en
     funext i; simp
   rw [hsm, hsm, panelSupportExtensor_smul_left, panelSupportExtensor_smul_right, smul_smul]
 
-/-- **Per-body rescaling leaves the motions unchanged** (`lem:pencil-jj-chart`, a step of its
-proof; `lem:panel-hinge-dual-molecular`, its part (2)): if every `c_a` is nonzero, the framework
-at the normals `c_a · n_a` has the motions of the framework at the normals `n_a`, since each hinge
-spans the same line (`PanelHingeFramework.supportExtensor_ofNormals_smul`). -/
+/-- **Per-body rescaling leaves the motions unchanged** (`lem:pencil-planar-framework-general`, a
+step of its proof; `lem:panel-hinge-dual-molecular`, its part (2)): if every `c_a` is nonzero, the
+framework at the normals `c_a · n_a` has the motions of the framework at the normals `n_a`, since
+each hinge spans the same line (`PanelHingeFramework.supportExtensor_ofNormals_smul`). -/
 theorem PanelHingeFramework.infinitesimalMotions_ofNormals_smul (G : Graph α β)
     (ends : β → α × α) (q : α × Fin (k + 2) → K) {c : α → K} (hc : ∀ a, c a ≠ 0)
     {hlinks : Graph.RecordsLinks G ends} :
@@ -102,8 +102,9 @@ theorem PanelHingeFramework.infinitesimalMotions_ofNormals_smul (G : Graph α β
   rw [PanelHingeFramework.supportExtensor_ofNormals_smul]
   exact (Submodule.span_singleton_smul_eq (mul_ne_zero (hc _) (hc _)).isUnit _).symm
 
-/-- **Per-body rescaling leaves the rank unchanged** (a step of `lem:pencil-jj-chart`): the rank
-form of `PanelHingeFramework.infinitesimalMotions_ofNormals_smul`, through
+/-- **Per-body rescaling leaves the rank unchanged** (a step of
+`lem:pencil-planar-framework-general`): the rank form of
+`PanelHingeFramework.infinitesimalMotions_ofNormals_smul`, through
 `BodyHingeFramework.span_rigidityRows_eq_of_infinitesimalMotions_eq`. -/
 theorem PanelHingeFramework.finrank_span_rigidityRows_ofNormals_smul [Finite α] (G : Graph α β)
     (ends : β → α × α) (q : α × Fin (k + 2) → K) {c : α → K} (hc : ∀ a, c a ≠ 0)
@@ -115,13 +116,14 @@ theorem PanelHingeFramework.finrank_span_rigidityRows_ofNormals_smul [Finite α]
   rw [BodyHingeFramework.span_rigidityRows_eq_of_infinitesimalMotions_eq _ _
     (PanelHingeFramework.infinitesimalMotions_ofNormals_smul G ends q hc)]
 
-/-! ## The planar framework at a general picture (`lem:pencil-jj-chart`) -/
+/-! ## The planar framework at a general picture (`lem:pencil-planar-framework-general`) -/
 
-/-- **The planar framework at a general picture** (`lem:pencil-jj-chart`; the planar case of KT
-Theorem 5.6, at the normals `(x_v, y_v, 1)`), over an infinite field. For a simple graph `G` on at
-least two bodies, anywhere in `α` and `β`, there are a selector `ends` recording every link and a
-nonzero polynomial `P` in the picture coordinates such that at every picture `q` off the zero set of
-`P` the plane framework at the normals `(x_v, y_v, 1)` has rank at least `3(|V(G)| − 1) − def₂(G)`.
+/-- **The planar framework at a general picture** (`lem:pencil-planar-framework-general`; the planar
+case of KT Theorem 5.6, at the normals `(x_v, y_v, 1)`), over an infinite field. For a simple graph
+`G` on at least two bodies, anywhere in `α` and `β`, there are a selector `ends` recording every
+link and a nonzero polynomial `P` in the picture coordinates such that at every picture `q` off the
+zero set of `P` the plane framework at the normals `(x_v, y_v, 1)` has rank at least
+`3(|V(G)| − 1) − def₂(G)`.
 
 Proof. The planar case of KT Theorem 5.6, which does not ask `G` to have every body as a vertex
 (`PanelHingeFramework.finrank_span_rigidityRows_genuine_recordsLinks_of_theorem_55_gen`,
@@ -196,13 +198,13 @@ theorem _root_.Graph.exists_mvPolynomial_le_finrank_span_rigidityRows_pencilPict
     rw [← hQ₀rank]
     exact_mod_cast hle
 
-/-! ## The dimension of the lifting space (`thm:pencil-jj-equality`) -/
+/-! ## The dimension of the lifting space (`thm:pencil-lifting-space-dim`) -/
 
-/-- **The dimension of the lifting space at a general picture** (`thm:pencil-jj-equality`; over the
-reals, Jackson and Jordán's theorem on pin-collinear body-and-pin frameworks; drawn from the planar
-case of KT Theorem 5.6). Let `G` be simple, with at least one body and at least three members in
-every closed neighbourhood, anywhere in `α` and `β`. There is a nonzero polynomial `P` in the
-picture coordinates such that every picture `q` with `P(q) ≠ 0` is a regular picture with
+/-- **The dimension of the lifting space at a general picture** (`thm:pencil-lifting-space-dim`;
+over the reals, Jackson and Jordán's theorem on pin-collinear body-and-pin frameworks; drawn from
+the planar case of KT Theorem 5.6). Let `G` be simple, with at least one body and at least three
+members in every closed neighbourhood, anywhere in `α` and `β`. There is a nonzero polynomial `P` in
+the picture coordinates such that every picture `q` with `P(q) ≠ 0` is a regular picture with
 `dim L(q) = 3 + def₂(G)`.
 
 Proof. The regular pictures contain the non-roots of one nonzero polynomial
@@ -237,8 +239,8 @@ theorem _root_.Graph.exists_mvPolynomial_finrank_liftingSpace_eq [Infinite K] [F
   push_cast at hrk
   linarith
 
-/-- **The dimension of the lifting space at every regular picture** (`thm:pencil-jj-equality`, its
-last claim). Under the hypotheses of
+/-- **The dimension of the lifting space at every regular picture** (`thm:pencil-lifting-space-dim`,
+its last claim). Under the hypotheses of
 `Graph.exists_mvPolynomial_finrank_liftingSpace_eq`, every regular picture has
 `dim L(q) = 3 + def₂(G)`: some regular picture does, regular pictures share the least dimension, and
 `lem:pencil-lifting-space-deficiency` bounds it below. -/
@@ -255,8 +257,8 @@ theorem _root_.Graph.IsMinLiftingPicture.finrank_liftingSpace_eq [Infinite K] [F
   have hlow := Graph.three_add_deficiency_le_finrank_liftingSpace hq.1 hV
   linarith
 
-/-- **The dimension of the lifting space at one picture** (`thm:pencil-jj-equality`, the existential
-form): some regular picture has `dim L(q) = 3 + def₂(G)`. -/
+/-- **The dimension of the lifting space at one picture** (`thm:pencil-lifting-space-dim`, the
+existential form): some regular picture has `dim L(q) = 3 + def₂(G)`. -/
 theorem _root_.Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq [Infinite K] [Finite α]
     [Finite β] {G : Graph α β} (hSimple : G.Simple) (hV : V(G).Nonempty)
     (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard) :
@@ -266,12 +268,12 @@ theorem _root_.Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq [Infinit
   obtain ⟨q, hq⟩ := MvPolynomial.exists_eval_ne_zero hP₀
   exact ⟨q, hP q hq⟩
 
-/-- **Equal deficiencies, at `d = 3`** (`cor:pencil-d-jj-flat`, its second pin):
+/-- **Equal deficiencies, at `d = 3`** (`cor:pencil-equal-deficiencies`, its second pin):
 over an infinite field, if `G` is connected and simple, with at least three members in every closed
 neighbourhood, and `def₂(G) = def₃(G)`, then the general configuration of `G` attains. The theorem
 on the dimension of the lifting space gives a regular picture with
 `dim L(q) = 3 + def₂(G) = 3 + def₃(G)` (`Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq`),
-and `Graph.hasLiftedRank_of_finrank_liftingSpace_le` (`cor:pencil-d-flat-lifted-rank`, at `d = 3`)
+and `Graph.hasLiftedRank_of_finrank_liftingSpace_le` (`cor:pencil-flat-lifted-rank`, at `d = 3`)
 applies. -/
 theorem _root_.Graph.hasLiftedRank_of_deficiency_two_eq_three [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.Connected) (hSimple : G.Simple)

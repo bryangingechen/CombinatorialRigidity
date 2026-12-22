@@ -10,14 +10,14 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.LiftCases
 /-!
 # A cut edge between two sides
 
-The node `lem:pencil-d-lift-cut-edge` of `blueprint/src/chapter/pencil-nondegenerate.tex`,
-`sec:pencil-d-smaller-graphs`: let `uv` be the only edge from `V₁ ∋ u` to `V₂ = V(G) \ V₁ ∋ v`, and
+The node `lem:pencil-lift-cut-edge` of `blueprint/src/chapter/pencil-nondegenerate.tex`,
+`sec:pencil-smaller-graphs`: let `uv` be the only edge from `V₁ ∋ u` to `V₂ = V(G) \ V₁ ∋ v`, and
 `G₁ = G[V₁ ∪ {v}]`, `G₂ = G[V₂ ∪ {u}]`. The sides are nondegeneracy-feasible, and if their
 nondegenerate realizations lift to full rank, so do those of `G` (`hasNondegLiftRank_of_cutEdge`).
 Each side is a `lift_transfer`, and the two are combined at one general realization and one lift
 (`HoldsGenerally.and`, `MvPolynomial.exists_mem_eval_ne_zero₂`).
 
-* (T1), hypothesis (a) of `lem:pencil-d-lift-transfer`, by the glue (`exists_cutEdge_glue`): a
+* (T1), hypothesis (a) of `lem:pencil-lift-smaller-graph`, by the glue (`exists_cutEdge_glue`): a
   nondegenerate realization `(b, n^⊥)` of `G₁` and one `(c, m^⊥)` of `G₂` glue to one of `G` after a
   linear automorphism `g` of `K⁴` moves the second, with `g c_u = b_u`, `g c_v = b_v`
   (`exists_frame_linearEquiv`). The only conditions of `G` that read both sides are at `u` and at
@@ -44,7 +44,7 @@ variable {K : Type*} [Field K] {α β : Type*}
 /-! ## Two properties that hold generally -/
 
 /-- **Two properties that hold generally hold together** (the first fact after
-`def:pencil-d-general-nondegenerate`): the product of the two polynomials is nonzero somewhere on
+`def:pencil-general-nondegenerate`): the product of the two polynomials is nonzero somewhere on
 `U(G)`, as two nonempty Zariski-open subsets of `U(G)` meet. -/
 theorem HoldsGenerally.and [Infinite K] [Finite α] {G : Graph α β}
     {hubSel nbrSel : α → Fin 3 → Option α}
@@ -107,7 +107,7 @@ theorem exists_basis_frame {x₀ x₁ f₀ f₁ : Fin 4 → K} (hx : LinearIndep
   refine ⟨basisOfLinearIndependentOfCardEqFinrank hli (by simp), ?_⟩
   simp [h₂₀, h₂₁, h₃₀, h₃₁]
 
-/-- **A frame map** (the glue of `lem:pencil-d-lift-cut-edge`): for independent pairs `b_u, b_v`
+/-- **A frame map** (the glue of `lem:pencil-lift-cut-edge`): for independent pairs `b_u, b_v`
 and `c_u, c_v`, independent `t, n` orthogonal to `b_u, b_v` and independent `m, t'` orthogonal to
 `c_u, c_v`, a linear automorphism `g` of `K⁴` with `g c_u = b_u`, `g c_v = b_v`,
 `g x ⬝ t = x ⬝ m` and `g x ⬝ n = x ⬝ t'`. It maps a frame `c_u, c_v, y₂, y₃` dual to `m, t'` to one
@@ -148,7 +148,7 @@ theorem exists_frame_linearEquiv {bu bv cu cv t n m t' : Fin 4 → K}
   · rw [hb3n, hc3t]
 
 /-- **A vector of the plane `{b_u, b_v}^⊥` off a line and, when asked, off a subspace** (the choice
-of the moved normal in `lem:pencil-d-lift-cut-edge`): for independent `b_u, b_v`, a nonzero `n`,
+of the moved normal in `lem:pencil-lift-cut-edge`): for independent `b_u, b_v`, a nonzero `n`,
 and `w` in the plane off `N` when `q` holds, some `t` in the plane is independent of `n` and off
 `N` when `q` holds. The plane has dimension two, so it is not the line of `n`; and no
 vector space is the union of two proper subspaces. -/
@@ -206,7 +206,7 @@ variable {G : Graph α β} {V₁ : Set α} {e : β} {u v : α}
 
 /-- **A nondegenerate realization of `G` restricts to `G[V₁ ∪ {v}]`**, with the same normals and
 points, `uv` the only edge from `V₁ ∋ u` to `v ∉ V₁` (the restriction of
-`lem:pencil-d-lift-cut-edge`; the realization form of
+`lem:pencil-lift-cut-edge`; the realization form of
 `PencilNondegFeasible.induce_union_singleton`): the bodies of `V₁` keep their degrees, and `v` has
 the closed neighbourhood `{v, u}`. -/
 theorem IsNondegPencilRealization.induce_union_singleton [Finite β] [G.Loopless]
@@ -236,7 +236,7 @@ theorem IsNondegPencilRealization.induce_union_singleton [Finite β] [G.Loopless
   exact ((LinearIndepOn.pair_iff_linearIndependent huv).2 (hnd.2.1 e v u he.symm)).mono hsub
 
 /-- **The conditions of a glued realization at the bodies of one side** (of
-`lem:pencil-d-lift-cut-edge`): let `(b, n^⊥)` be a nondegenerate realization of `G[V₁ ∪ {v}]`, and
+`lem:pencil-lift-cut-edge`): let `(b, n^⊥)` be a nondegenerate realization of `G[V₁ ∪ {v}]`, and
 `B`, `N` agree with `b` on `V₁ ∪ {v}` and with `n` on `V₁`, with `N_v` off the span of the rest of
 the closed hub-neighbourhood of `u` when `v` is a hub of `G`. Then the conditions of
 `exists_isNondeg_dotPerp_iff` for `G` hold at every body of `V₁`. Its closed neighbourhood is
@@ -293,7 +293,7 @@ theorem cutEdge_side [Finite β] [G.Loopless] (he : G.IsLink e u v) (hu : u ∈ 
 
 open Classical in
 /-- **Two realizations of the sides that agree at the ends of `uv` glue** (of
-`lem:pencil-d-lift-cut-edge`): if `(b, n^⊥)` and `(b', n'^⊥)` are nondegenerate realizations of
+`lem:pencil-lift-cut-edge`): if `(b, n^⊥)` and `(b', n'^⊥)` are nondegenerate realizations of
 `G[V₁ ∪ {v}]` and `G[V₂ ∪ {u}]` with `b'_u = b_u` and `b'_v = b_v`, `n'_v` off the span of the
 rest of the closed hub-neighbourhood of `u` in `n` when `v` is a hub, and `n_u` likewise at `v`,
 then each body with its own side's normal and vector is a nondegenerate realization of `G`
@@ -365,7 +365,7 @@ theorem cutEdge_glue [Finite β] [G.Loopless] (he : G.IsLink e u v) (hu : u ∈ 
   · rcases hside y hy with h | h
     exacts [(hs₁ h).2.2.2.2.2 hnh, (hs₂ h).2.2.2.2.2 hnh]
 
-/-- **The glue of `lem:pencil-d-lift-cut-edge`**: nondegenerate realizations `(b, n^⊥)` of
+/-- **The glue of `lem:pencil-lift-cut-edge`**: nondegenerate realizations `(b, n^⊥)` of
 `G[V₁ ∪ {v}]` and `(c, m^⊥)` of `G[V₂ ∪ {u}]`, with `n` independent on the closed
 hub-neighbourhood of `u` in `G` and `m` on that of `v`, glue to a nondegenerate realization of `G`
 with the normals `b` on `V₁ ∪ {v}` and the vectors `n` on `V₁`. The second is moved by a frame
@@ -653,9 +653,9 @@ theorem cutEdge_rank [Finite α] [Finite β] [G.Loopless] (he : G.IsLink e u v) 
 
 end Glue
 
-/-! ## `lem:pencil-d-lift-cut-edge` -/
+/-! ## `lem:pencil-lift-cut-edge` -/
 
-/-- **`lem:pencil-d-lift-cut-edge`.** Let `G` be simple and nondegeneracy-feasible, and `uv` the
+/-- **`lem:pencil-lift-cut-edge`.** Let `G` be simple and nondegeneracy-feasible, and `uv` the
 only edge from `V₁ ∋ u` to `V₂ = V(G) \ V₁ ∋ v`. Then `G₁ = G[V₁ ∪ {v}]` and `G₂ = G[V₂ ∪ {u}]` are
 nondegeneracy-feasible (`PencilNondegFeasible.induce_union_singleton`), and if their
 nondegenerate realizations lift to full rank, so do those of `G`. Each side is a `lift_transfer`

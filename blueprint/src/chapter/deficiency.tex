@@ -41,7 +41,7 @@ these results.
 
 The last two subsections prove estimates that the induction on lifted
 pictures uses, in the proof of the pencil realization theorem
-(\cref{sec:pencil-theorem-induction}). \Cref{sec:main-component-sparse}
+(\cref{sec:pencil-theorem-induction}). \Cref{sec:deficiency-sparse}
 bounds the values of the partitions of a sparse graph, one with few
 edges on every set of vertices, in every dimension.
 \Cref{sec:molecular-deficiency-chains} applies these bounds at the two
@@ -906,7 +906,7 @@ $V_1$, possibly equal, and whose other vertices lie outside $V_1$ is an
 ear on $V_1$. It is \emph{closed} if its ends are equal. The next two
 lemmas compare the deficiency of $G$ with that of $G[V_1]$ when $G$
 consists of $G[V_1]$ and one ear. If the ends of the ear differ, it is
-then a chain on $V_1$ (\cref{def:open-ear}).
+then a chain on $V_1$ (\cref{def:pencil-chain}).
 
 \begin{lemma}[The deficiency along a chain or a closed ear]
   \label{lem:deficiency-ear}
@@ -1180,7 +1180,7 @@ $k$-dof-graphs with two vertices, and with one.
 \end{proof}
 
 \subsection{The deficiency of a sparse graph}
-\label{sec:main-component-sparse}
+\label{sec:deficiency-sparse}
 
 This subsection and the next prove estimates on partitions that the
 pencil chapters use in their induction on lifted pictures
@@ -1189,11 +1189,11 @@ $G$ \emph{bodies}, as those chapters do. The induction ends with a case
 analysis, which shows that one of its steps applies to every simple
 connected graph whose bodies all have degree at least two. In its last
 case we contract a set of bodies that we find by counting edges, at
-$d = 3$ (\cref{thm:pencil-lifted-theorem-s}) and in every dimension
-$d \ge 3$ (\cref{thm:pencil-d-chain-or-core}). This subsection proves
+$d = 3$ (\cref{thm:pencil-additive-set}) and in every dimension
+$d \ge 3$ (\cref{thm:pencil-chain-or-additive-set}). This subsection proves
 the estimates that the case analysis uses. The induction on
 nondegenerate realizations uses some of them too
-(\cref{sec:pencil-d-no-rigid}, \cref{sec:pencil-d-ear}).
+(\cref{sec:pencil-no-planar-rigid}, \cref{sec:pencil-degree-two-body}).
 
 Let $d$ be a dimension, and $D = \binom{d+1}{2}$. We call the
 $D$-deficiency $\operatorname{def}_{\tilde G}(P)$ of a partition $P$ of
@@ -1239,13 +1239,13 @@ third, merging the parts of a partition that meet a set of deficiency
 zero does not lower its value (\cref{lem:deficiency-merge-rigid}). The
 fourth shows that in a sparse graph a maximal set rigid in dimension $d$
 has the least singleton value among the sets that contain it
-(\cref{lem:deficiency-core-bound-d}). In the case analysis we contract
+(\cref{lem:deficiency-maximal-rigid-bound}). In the case analysis we contract
 such a set $W$. The step of the induction that contracts $W$ is proved
 when the planar deficiencies of $G[W]$ and of the contraction add up to
-at most that of $G$ (\cref{sec:pencil-d-contract}). At a set of least
+at most that of $G$ (\cref{sec:pencil-contraction}). At a set of least
 singleton value they do. The lemma that shows it is stated with the
 contraction of a subgraph, and so it is in the next chapter
-(\cref{lem:deficiency-additive-core}).
+(\cref{lem:deficiency-additive-set}).
 
 \begin{lemma}[The singletons bound the partitions of a sparse graph]
   \label{lem:deficiency-singleton-bound}
@@ -1489,7 +1489,7 @@ notation~\cite[\S2]{jacksonJordan2008}.
 
 Jackson and Jord\'an~\cite[Lemma~3.2(b)]{jacksonJordan2008} state the
 next lemma at $D = 6$. In the case analysis it gives rigid sets, as the
-parts of a tight partition (\cref{lem:pencil-d-core-positive-deficiency}).
+parts of a tight partition (\cref{lem:pencil-additive-positive-deficiency}).
 
 \begin{lemma}[A part of a tight partition has deficiency zero]
   \label{lem:deficiency-tight-part}
@@ -1515,10 +1515,10 @@ parts of a tight partition (\cref{lem:pencil-d-core-positive-deficiency}).
 
 The fourth group is one lemma. In the case analysis we apply its
 part~(2) with $X_0 = \{x\}$, where $x$ is a body of degree two that is not in
-the set to be contracted (\cref{lem:pencil-d-maximal-rigid-core}).
+the set to be contracted (\cref{lem:pencil-maximal-rigid-additive}).
 
 \begin{lemma}[A maximal rigid set bounds the singleton values above it, in every dimension]
-  \label{lem:deficiency-core-bound-d}
+  \label{lem:deficiency-maximal-rigid-bound}
   \lean{Graph.deficiency_induce_eq_zero_of_le,
         Graph.partitionDef_induce_id_le_of_maximal_of_three_le_bodyBarDim}
   \leanok
@@ -1569,11 +1569,11 @@ the set to be contracted (\cref{lem:pencil-d-maximal-rigid-core}).
 \label{sec:molecular-deficiency-chains}
 
 The two lemmas of this subsection are for the step of the induction on
-lifted pictures that removes a chain (\cref{def:open-ear}) with one
+lifted pictures that removes a chain (\cref{def:pencil-chain}) with one
 interior body, and for its case analysis at a chain with two. The first
 lemma gives two hypotheses of that step
-(\cref{lem:pencil-lifted-chain-reduces}). The second gives a rigid set
-in the case analysis (\cref{thm:pencil-lifted-theorem-s}).
+(\cref{lem:pencil-chain-one-no-planar-rigid}). The second gives a rigid set
+in the case analysis (\cref{thm:pencil-additive-set}).
 
 Let $V_1$ be a set of bodies of $G$. A chain on $V_1$ is a path
 $a - x_1 - \cdots - x_k - b$ as in \cref{lem:deficiency-ear}, with
@@ -1586,7 +1586,7 @@ and satisfy
   \operatorname{def}_2(G[V_1]; a, b) + 2 \;\le\;
   \operatorname{def}_2(G[V_1]),
 \]
-in the notation of \cref{sec:main-component-sparse}. With one interior
+in the notation of \cref{sec:deficiency-sparse}. With one interior
 body, both conditions hold when $G$ is sparse
 (\cref{lem:deficiency-one-body-chain}). With two, the inequality need
 not hold. If the ends are not adjacent and it fails, they lie in a rigid

@@ -11,7 +11,7 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.PanelLayer
 /-!
 # Independence of joins is an open condition, in every dimension
 
-`lem:pencil-d-join-independence-open` (`blueprint/src/chapter/pencil-induction.tex`): a finite
+`lem:pencil-join-independence-open` (`blueprint/src/chapter/pencil-induction.tex`): a finite
 family of joins `b_u ∧ b_v ∈ ⋀² K^(m+3)` of configuration points, linearly independent at one
 picture (resp. one list of heights), stays independent off the zero set of a polynomial in the
 picture (resp. the heights) that is nonzero there. The coordinates of a join are the `2 × 2` minors
@@ -33,7 +33,7 @@ namespace CombinatorialRigidity.Molecular
 variable {K : Type*} [Field K] {α : Type*} {m : ℕ}
 
 /-- **Independence of joins of polynomial points is Zariski-open** (the shared step of
-`lem:pencil-d-join-independence-open`): if the points `g p w ∈ K^(k+2)` have coordinates `pt w j`
+`lem:pencil-join-independence-open`): if the points `g p w ∈ K^(k+2)` have coordinates `pt w j`
 polynomial in the parameters `p : σ → K`, and the joins `g p₀ (u i) ∧ g p₀ (v i)` are linearly
 independent, they stay independent off the zero set of a polynomial nonzero at `p₀`: a nonzero
 maximal minor of the `2 × 2`-minor coordinates `normalsJoinPoly`
@@ -77,7 +77,7 @@ theorem exists_mvPolynomial_linearIndependent_normalsJoin {k : ℕ} {σ ι : Typ
   exact (hP p hp).comp (fun i => ⟨i, trivial⟩) (fun _ _ h => congrArg Subtype.val h)
 
 /-- **Independence of joins is Zariski-open in the picture, in every dimension**
-(`lem:pencil-d-join-independence-open`, heights fixed): if the joins
+(`lem:pencil-join-independence-open`, heights fixed): if the joins
 `b_(u i) ∧ b_(v i)` of the configuration points (`pencilConfigPointGrade`) are linearly
 independent at `(q₀, z)`, they are independent at `(q, z)` whenever `P q ≠ 0`, for a polynomial `P`
 in the picture nonzero at `q₀`. The hinges' independence follows, `complementIso` being an
@@ -97,7 +97,7 @@ theorem exists_mvPolynomial_linearIndependent_join_picture_grade {ι : Type*} [F
   simp [pencilConfigPointGrade]
 
 /-- **Independence of joins is Zariski-open in the heights, in every dimension**
-(`lem:pencil-d-join-independence-open`, picture fixed): if the joins of the configuration points
+(`lem:pencil-join-independence-open`, picture fixed): if the joins of the configuration points
 are linearly independent at `(q, z₀)`, they are independent at `(q, z)` whenever `R z ≠ 0`, for a
 polynomial `R` in the heights nonzero at `z₀`. -/
 theorem exists_mvPolynomial_linearIndependent_join_heights_grade {ι : Type*} [Finite ι]

@@ -10,38 +10,39 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Spar
 /-!
 # Cores in every dimension
 
-The lemmas that find a core in every dimension `d = n` (`sec:pencil-d-deficiency`,
+The lemmas that find a core in every dimension `d = n` (`sec:pencil-additive-sets`,
 `blueprint/src/chapter/pencil-cases.tex`, where a core is an *additive set*), with
 `D = bodyBarDim n`. A set `W` is *rigid at `n`* if
 `def(G̃[W]) = 0` at `n`. A *core at `n`* is a set `W ⊊ V(G)` of at least two bodies, rigid at `n`,
 with no body outside `W` adjacent to two bodies of `W`, and a body `r ∈ W` with
 `def₂(G[W]) + def₂(G / G[W]) ≤ def₂(G)`: rigidity is read at `D`, additivity in the plane. At
 `n = 3` it is the core of `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore`
-(`thm:pencil-lifted-theorem-s`, `MainComponent/CoverageTheoremS.lean`), whose proof finds it by the
+(`thm:pencil-additive-set`, `MainComponent/CoverageTheoremS.lean`), whose proof finds it by the
 lemmas here at `n = 3`; they also give the core of
-`Graph.SimpleConnectedTwoLeDegree.exists_chain_or_core` (`thm:pencil-d-chain-or-core`,
+`Graph.SimpleConnectedTwoLeDegree.exists_chain_or_core` (`thm:pencil-chain-or-additive-set`,
 `Grade/Chains.lean`).
 
 A maximal set rigid at `n` that avoids at most one body, of degree at most two, is a core, by the
-core bound at `n` (`lem:deficiency-core-bound-d`, `Molecular/Induction/SparseDeficiency.lean`). It
-gives the core at an open ear with two or more interior bodies whose side holds a set rigid at `n`,
-which is SHORT-CORE's S52 (`notes/attacks/short-core/`). The core of a graph with `def₃(G) > 0` and
-no two bodies of degree two adjacent, a set of least singleton value among those rigid at `n`, is
-ONE-CLASS's lemma (`notes/Phase42-design.md` §2.3); it reads the parts of a tight partition at
-`n = 3`, which are rigid at every `n ≥ 3` (`lem:deficiency-rigid-higher`).
+core bound at `n` (`lem:deficiency-maximal-rigid-bound`,
+`Molecular/Induction/SparseDeficiency.lean`). It gives the core at an open ear with two or more
+interior bodies whose side holds a set rigid at `n`, which is SHORT-CORE's S52
+(`notes/attacks/short-core/`). The core of a graph with `def₃(G) > 0` and no two bodies of degree
+two adjacent, a set of least singleton value among those rigid at `n`, is ONE-CLASS's lemma
+(`notes/Phase42-design.md` §2.3); it reads the parts of a tight partition at `n = 3`, which are
+rigid at every `n ≥ 3` (`lem:deficiency-rigid-higher`).
 
 ## Main results
 
 * `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt`:
-  `lem:pencil-d-maximal-rigid-core`, a maximal set rigid at `n` that avoids at most one body, of
+  `lem:pencil-maximal-rigid-additive`, a maximal set rigid at `n` that avoids at most one body, of
   degree at most two, is a core at `n`.
 * `Graph.SimpleConnectedTwoLeDegree.exists_core_of_deficiency_three_pos`:
-  `lem:pencil-d-core-positive-deficiency`, a core at every `n ≥ 3` when `def₃(G) > 0` and no two
+  `lem:pencil-additive-positive-deficiency`, a core at every `n ≥ 3` when `def₃(G) > 0` and no two
   bodies of degree two are adjacent.
 * `Graph.IsOpenEar.exists_additiveCoreAt_of_deficiency_induce_eq_zero`,
-  `Graph.IsOpenEar.exists_additiveCoreAt_of_partitionDef_nonpos`: `lem:pencil-d-chain-core`, a core
-  at `n` avoiding the first interior body of an open ear with two or more interior bodies whose side
-  `V₁` holds a set of two or more bodies rigid at `n` (1), or has `s_D(V₁) ≤ 0` (2).
+  `Graph.IsOpenEar.exists_additiveCoreAt_of_partitionDef_nonpos`: `lem:pencil-chain-additive`, a
+  core at `n` avoiding the first interior body of an open ear with two or more interior bodies whose
+  side `V₁` holds a set of two or more bodies rigid at `n` (1), or has `s_D(V₁) ≤ 0` (2).
 -/
 
 @[expose] public section
@@ -54,7 +55,7 @@ variable {α β : Type*} [Finite α] [Finite β]
 
 /-! ## A maximal rigid set is a core -/
 
-/-- **A maximal set rigid at `n` is a core at `n`** (`lem:pencil-d-maximal-rigid-core`): let
+/-- **A maximal set rigid at `n` is a core at `n`** (`lem:pencil-maximal-rigid-additive`): let
 `D ≥ 3`, and let `G` satisfy the standing hypotheses and be sparse. Let `X₀` be a set of at most
 one body, each of degree at most two and with at most one neighbour in every set rigid at `n` that
 avoids `X₀`, and let `X₀` be nonempty when `def_n(G) = 0`. Let `Y` be a set of at least two bodies,
@@ -65,8 +66,8 @@ A body outside `W` and `X₀`
 with two neighbours in `W` would enlarge it (`Graph.deficiency_induce_insert_eq_zero`,
 `lem:deficiency-add-body`); then `s(W) ≤ s(X)` for every `X ⊇ W`
 (`Graph.partitionDef_induce_id_le_of_maximal_of_three_le_bodyBarDim`,
-`lem:deficiency-core-bound-d`), and `Graph.deficiency_induce_add_deficiency_rigidContract_le`
-(`lem:deficiency-additive-core`) gives the inequality. -/
+`lem:deficiency-maximal-rigid-bound`), and `Graph.deficiency_induce_add_deficiency_rigidContract_le`
+(`lem:deficiency-additive-set`) gives the inequality. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree) {n : ℕ} (hD : 3 ≤ Graph.bodyBarDim n)
     (hSv : ∀ X ⊆ V(G), 2 ≤ X.ncard → 1 ≤ (G.induce X).partitionDef 2 id)
@@ -109,7 +110,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt {
 
 /-! ## A core when the deficiency at `n = 3` is positive -/
 
-/-- **A core at every `n ≥ 3` when `def₃(G) > 0`** (`lem:pencil-d-core-positive-deficiency`): let
+/-- **A core at every `n ≥ 3` when `def₃(G) > 0`** (`lem:pencil-additive-positive-deficiency`): let
 `n ≥ 3`, and let `G` satisfy the standing hypotheses and be sparse, with no two bodies of degree two
 adjacent. If `def₃(G) > 0`, then `G` has a core at `n`. It is a set `W` of least singleton value
 `s(W)` among the sets of at least two bodies rigid at `n`.
@@ -117,13 +118,13 @@ adjacent. If `def₃(G) > 0`, then `G` has a core at `n`. It is a set `W` of lea
 Each part of a tight partition `P` at `n = 3` is rigid at `n = 3`
 (`Graph.IsTightPartition.deficiency_induce_eq_zero`, `lem:deficiency-tight-part`), so at `n`. The
 singletons have value `6(|V(G)| − 1) − 5|E(G)| < 0` (by the first claim of
-`lem:pencil-lifted-sparse-count`(2)),
+`lem:pencil-degree-two-count`(2)),
 so some part `Z` has two or more bodies, and `s(Z) < s(V(G))`, as `P` has planar value at least one
 (`lem:deficiency-singleton-bound`). So `s(W) ≤ s(Z) < s(V(G))` and `W ≠ V(G)`. A set `X ⊇ W` with
 `s(X) < s(W)`, of least size, would be rigid at `n` (`Graph.deficiency_induce_eq_zero_of_le`,
-`lem:deficiency-core-bound-d`), against the choice of `W`. So `s(W) ≤ s(X)` for every `X ⊇ W`: no
-body outside `W` has two neighbours in it (`lem:deficiency-add-body`), and
-`Graph.deficiency_induce_add_deficiency_rigidContract_le` (`lem:deficiency-additive-core`) gives the
+`lem:deficiency-maximal-rigid-bound`), against the choice of `W`. So `s(W) ≤ s(X)` for every
+`X ⊇ W`: no body outside `W` has two neighbours in it (`lem:deficiency-add-body`), and
+`Graph.deficiency_induce_add_deficiency_rigidContract_le` (`lem:deficiency-additive-set`) gives the
 inequality. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_core_of_deficiency_three_pos {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree) {n : ℕ} (hn : 3 ≤ n)
@@ -232,7 +233,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_core_of_deficiency_three_
 /-! ## A core at a long chain -/
 
 /-- **A core at an open ear of two or more interior bodies, from a rigid set in its side**
-(`lem:pencil-d-chain-core` (1)): let `D ≥ 3`, let `G` satisfy the standing hypotheses and be
+(`lem:pencil-chain-additive` (1)): let `D ≥ 3`, let `G` satisfy the standing hypotheses and be
 sparse, and let `a − x 0 − ⋯ − x (k − 1) − b` be an open ear of `G` on `V₁` with `k ≥ 2`. If a set
 `Y ⊆ V₁` of at least two bodies is rigid at `n` (`def(G̃[Y]) = 0`), then `G` has a core at `n` that
 avoids `x 0`.
@@ -300,7 +301,7 @@ theorem _root_.Graph.IsOpenEar.exists_additiveCoreAt_of_deficiency_induce_eq_zer
     (hnbr c hadj).resolve_right fun h => hx₂W (h ▸ hc)
   rw [ha c₁ hc₁ h₁, ha c₂ hc₂ h₂]
 
-/-- **A core at an open ear of two or more interior bodies** (`lem:pencil-d-chain-core` (2)): let
+/-- **A core at an open ear of two or more interior bodies** (`lem:pencil-chain-additive` (2)): let
 `D ≥ 3`, let `G` satisfy the standing hypotheses and be sparse, and let
 `a − x 0 − ⋯ − x (k − 1) − b` be an open ear of `G` on `V₁` with `k ≥ 2` and `s_D(V₁) ≤ 0`. Then
 `G` has a core at `n` that avoids `x 0`.

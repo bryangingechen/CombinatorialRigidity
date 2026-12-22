@@ -14,7 +14,7 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # Glued ends in the plane bound the relative screws
 
-The node `lem:pencil-d-glued-ends` of `blueprint/src/chapter/pencil-induction.tex`:
+The node `lem:pencil-relative-screws-bound` of `blueprint/src/chapter/pencil-induction.tex`:
 `Graph.exists_mvPolynomial_gluedEnds`. For a simple graph `G` with at least three members in every
 closed neighbourhood and bodies `a`, `b` with disjoint closed neighbourhoods, a nonzero polynomial
 `g` in the picture has, wherever `g(q) ≠ 0` and `r ≤ 2` (`r` the dimension of the differences
@@ -33,7 +33,7 @@ parts fill `Z⁰(q)`, `G[X]` joins `a` to `b` (a split of `X` would give `r ≥ 
 differences.
 
 The file also proves the flat split in every dimension (`lem:pencil-flat-split`,
-`sec:pencil-d-flat`, `blueprint/src/chapter/pencil-lifting.tex`): `⋀²π` maps the motions
+`sec:pencil-flat`, `blueprint/src/chapter/pencil-lifting.tex`): `⋀²π` maps the motions
 `joinMotions` at the configuration `(q, z)` to the lifting planes `F(q)`
 (`gradePi_comp_mem_liftingPlanes`, `joinMotionsPlanes`), onto at the flat configuration `z = 0`
 (`exists_mem_joinMotions_gradePi_eq`, `joinMotionsPlanes_surjective`), and on a connected graph
@@ -584,10 +584,10 @@ theorem _root_.Graph.exists_partitionDef_eq_add_of_not_connBetween [Finite α] [
   rw [hScard, hwithin, Set.ncard_empty] at hmerge
   exact ⟨f', by push_cast at hmerge; linarith⟩
 
-/-! ## Glued ends bound the relative screws (`lem:pencil-d-glued-ends`) -/
+/-! ## Glued ends bound the relative screws (`lem:pencil-relative-screws-bound`) -/
 
-/-- **`lem:pencil-d-glued-ends`**: let `G` be simple with at least three members in every closed
-neighbourhood, and `a`, `b` bodies with disjoint closed neighbourhoods. There is a nonzero
+/-- **`lem:pencil-relative-screws-bound`**: let `G` be simple with at least three members in every
+closed neighbourhood, and `a`, `b` bodies with disjoint closed neighbourhoods. There is a nonzero
 polynomial `g` in the picture such that at every `q` with `g(q) ≠ 0` and `r ≤ 2`, where `r` is the
 dimension of the differences `h_b − h_a` of the lifting planes, and for every number `m` of
 heights and every heights `z`, the relative screws `ρ` of `a`, `b` in `⋀²` have `dim ρ ≤ r`.

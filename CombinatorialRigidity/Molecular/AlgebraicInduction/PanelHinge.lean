@@ -505,7 +505,7 @@ the proof of `lem:case-I-realization`. The formal proofs of `lem:case-I-realizat
 `lem:case-II-realization`, `lem:case-III-candidate-dispatch-d3`, `lem:case-III-chain-discriminator`,
 `lem:case-cut-edge-realization-gp`, `lem:generic-realization-of-rigid`,
 `lem:theorem-55-base-producer-empty`, `lem:theorem-55-base-producer-single` and
-`lem:pencil-jj-chart` use it as well. -/
+`lem:pencil-planar-framework-general` use it as well. -/
 theorem exists_generalPosition_polynomial [Finite α] (G : Graph α β) (ends : β → α × α)
     (hlinks : Graph.RecordsLinks G ends := by link_tac) :
     ∃ Q : MvPolynomial (α × Fin (k + 2)) K,

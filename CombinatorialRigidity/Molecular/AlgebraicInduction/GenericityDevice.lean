@@ -28,7 +28,7 @@ file proves:
   (`lem:case-II-placement-old-rows-extract`), and of the motions of one with zero hinges on a
   connected graph (`lem:screw-embedding-rank`); the bound on the rank by the deficiency
   (`lem:relative-deficiency-rank-bound`, in `sec:molecular-deficiency-rank-bound`), an equality
-  for one edge between two bodies (`lem:pencil-d-base-case`);
+  for one edge between two bodies (`lem:pencil-reduction-two-bodies`);
 * independent rows from a bound on the rank (`lem:independent-rows-of-rank`) and from rigidity
   (`lem:case-II-placement-old-rows-extract`);
 * a polynomial in the normals off whose zeros a bound on the rank holds (`lem:genericity-device`,
@@ -465,9 +465,9 @@ theorem BodyHingeFramework.finrank_span_rigidityRows_add_deficiency_le
   zify [h1] at hcompl hhub hsplit ⊢
   linarith
 
-/-- **One edge between two bodies has rank `D − 1`** (a step of `lem:pencil-d-base-case`): if `G`
-has two bodies and one edge `e`, whose hinge is nonzero, the rows of the framework span a space of
-dimension `D(|V(G)| − 1) − def(G̃) = D − 1`, as the deficiency is `1`
+/-- **One edge between two bodies has rank `D − 1`** (a step of `lem:pencil-reduction-two-bodies`):
+if `G` has two bodies and one edge `e`, whose hinge is nonzero, the rows of the framework span a
+space of dimension `D(|V(G)| − 1) − def(G̃) = D − 1`, as the deficiency is `1`
 (`Graph.deficiency_of_single_edge`). The rows are at least the `D − 1` independent rows of `e`
 (`BodyHingeFramework.exists_independent_rigidityRows_of_edge`, `lem:edge-rows-independent`), and
 at most the target (`BodyHingeFramework.finrank_span_rigidityRows_add_deficiency_le`,

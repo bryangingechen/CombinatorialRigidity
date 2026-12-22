@@ -10,14 +10,14 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Configuratio
 /-!
 # Coplanarity is linear in the heights, in every dimension
 
-`lem:pencil-d-condition-linear` (`blueprint/src/chapter/pencil-lifting.tex`,
-`sec:pencil-d-carrier`): over an admissible picture `q`, the points of the configuration `(q, z)`
-with `m` heights at the closed neighbourhood of a body `v` span a subspace of `K^(m+3)` of dimension
-at most three exactly when each height `z^i` agrees there with an affine function `h_i ⬝ᵥ (x, y, 1)`
-of the picture. They then span the image `Π_v` of the injective linear map `σ_h : K³ → K^(m+3)`,
-`c ↦ (c 0, c 1, (h_i ⬝ᵥ c)_i, c 2)` (`gradeSigma`), and `Π_v^⊥` is spanned by the `m` independent
-vectors `n^i = (h_i 0, h_i 1, -e_i, h_i 2)` (`gradeSigmaPerp`). In particular `z ∈ L(q)^m` exactly
-when every closed neighbourhood spans at most three dimensions.
+`lem:pencil-lifted-closed-nbhd` (`blueprint/src/chapter/pencil-lifting.tex`,
+`sec:pencil-lifted-pictures`): over an admissible picture `q`, the points of the configuration
+`(q, z)` with `m` heights at the closed neighbourhood of a body `v` span a subspace of `K^(m+3)` of
+dimension at most three exactly when each height `z^i` agrees there with an affine function
+`h_i ⬝ᵥ (x, y, 1)` of the picture. They then span the image `Π_v` of the injective linear map
+`σ_h : K³ → K^(m+3)`, `c ↦ (c 0, c 1, (h_i ⬝ᵥ c)_i, c 2)` (`gradeSigma`), and `Π_v^⊥` is spanned by
+the `m` independent vectors `n^i = (h_i 0, h_i 1, -e_i, h_i 2)` (`gradeSigmaPerp`). In particular
+`z ∈ L(q)^m` exactly when every closed neighbourhood spans at most three dimensions.
 
 The projection `π` of `K^(m+3)` to the coordinates `0`, `1` and the last takes the point of `w` to
 its homogeneous picture point. Admissibility makes `π` map the span `S` of a closed neighbourhood
@@ -75,7 +75,7 @@ theorem finrank_range_gradeSigma (h : Fin m → Fin 3 → K) :
   rw [LinearMap.finrank_range_of_inj (gradeSigma_injective h)]
   simp
 
-/-- **The vectors `n^i` orthogonal to the image of `σ_h`** (`lem:pencil-d-condition-linear`):
+/-- **The vectors `n^i` orthogonal to the image of `σ_h`** (`lem:pencil-lifted-closed-nbhd`):
 `n^i = (a^i, c^i, -e_i, e^i)` for `h_i = (a^i, c^i, e^i)`, where `e_i` is the `i`-th standard basis
 vector of the heights, so that
 `n^i ⬝ᵥ (ξ, η, ζ, ω) = a^i ξ + c^i η - ζ^i + e^i ω` (`gradeSigmaPerp_dotProduct_gradeMk`). -/
@@ -107,7 +107,7 @@ theorem linearIndependent_gradeSigmaPerp (h : Fin m → Fin 3 → K) :
   rw [this]
   exact (Pi.linearIndependent_single_one (Fin m) K).neg
 
-/-- **`Π^⊥` is spanned by the `n^i`** (a clause of `lem:pencil-d-condition-linear`): the orthogonal
+/-- **`Π^⊥` is spanned by the `n^i`** (a clause of `lem:pencil-lifted-closed-nbhd`): the orthogonal
 of the
 image of `σ_h` (`dotPerp`) is the span of the `m` vectors `gradeSigmaPerp h i`. Each is orthogonal
 to the image (`gradeSigmaPerp_dotProduct_gradeSigma`), they are independent
@@ -146,7 +146,7 @@ theorem pencilConfigPointGrade_eq_gradeSigma_iff (q : α × Fin 2 → K) (z : α
     exact gradeMk_ext rfl rfl (funext hw) rfl
 
 /-- **The points of a closed neighbourhood span the image of `σ_h`**
-(the second sentence of `lem:pencil-d-condition-linear`): over an admissible picture, if every
+(the second sentence of `lem:pencil-lifted-closed-nbhd`): over an admissible picture, if every
 height
 agrees on the closed neighbourhood of `v ∈ V(G)` with the affine function `h_i`, the span of the
 points there is the image `Π_v` of `σ_h`. It lies in the image
@@ -178,7 +178,7 @@ theorem _root_.Graph.IsAdmissiblePicture.span_pencilConfigPointGrade_closedNbhd_
   exact ⟨t i, ht i, rfl⟩
 
 /-- **Coplanarity is linear in the heights, at one body** (the first sentence of
-`lem:pencil-d-condition-linear`): over an admissible picture, the points of the configuration
+`lem:pencil-lifted-closed-nbhd`): over an admissible picture, the points of the configuration
 `(q, z)` with `m` heights at the closed neighbourhood of `v ∈ V(G)` span a subspace of dimension at
 most three exactly when each height agrees there with an affine function `h_i ⬝ᵥ (x, y, 1)` of the
 picture.
@@ -236,7 +236,7 @@ theorem _root_.Graph.IsAdmissiblePicture.finrank_span_pencilConfigPointGrade_clo
     rw [hq.span_pencilConfigPointGrade_closedNbhd_eq_range hv hh, finrank_range_gradeSigma]
 
 /-- **`z ∈ L(q)^m` exactly when every closed neighbourhood spans at most three dimensions**
-(`lem:pencil-d-condition-linear`, its last sentence): over an admissible picture, heights `z`
+(`lem:pencil-lifted-closed-nbhd`, its last sentence): over an admissible picture, heights `z`
 vanishing off `V(G)` lie in `L(q)^m` (`Graph.liftingSpaceGrade`) exactly when the points of every
 closed neighbourhood span a subspace of dimension at most three. It is
 `Graph.IsAdmissiblePicture.finrank_span_pencilConfigPointGrade_closedNbhd_le_iff` at every body.

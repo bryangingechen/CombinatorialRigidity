@@ -14,24 +14,24 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Carr
 The lemmas of `blueprint/src/chapter/pencil-lifting.tex` that read a configuration, a lifted picture
 at `d = 3`, as a pencil realization (most are in its subsection on dimension three), over the
 definitions of `Carrier.lean`, and the configuration form of
-`lem:pencil-lifted-two-hubs-obstruction` (`sec:pencil-nondeg-remarks`). The plane normal of a body
+`lem:pencil-three-common-neighbours` (`sec:pencil-claim-c-remarks`). The plane normal of a body
 (`pencilNormalOfPicture`) is nonzero when its three bodies have independent configuration points,
 which they have at every height when their picture points are independent; at a height in `L(q)`,
 when its three bodies lie in the closed neighbourhood, it is orthogonal to the configuration points
-of the whole closed neighbourhood (a step of `lem:pencil-config-distinct-realization`).
+of the whole closed neighbourhood (a step of `lem:pencil-lifted-points-realization`).
 
 The point-join framework (`pointJoinFramework`) has at each edge the join `p_u ∧ p_v` of the points
 of its ends; with a fixed nonzero hinge off `E(G)`, it is the framework `F_p` of
-`lem:pencil-config-point-join-rank` (`pencilConfigFramework`), whose rank is the rank of the
+`lem:pencil-lifted-points-lines` (`pencilConfigFramework`), whose rank is the rank of the
 configuration. Over an admissible picture and a height in `L(q)`, `F_p` with the plane normals and
 the configuration points is a pencil realization with adjacent points independent
-(`lem:pencil-config-distinct-realization`). An invertible linear map of `K⁴` applied to the points
-keeps the rank (`lem:pencil-d-rank-collineation` at `d = 3`), and so do scaling the heights and
-adding a globally affine height (`lem:pencil-d-rank-scale-shift` at `d = 3`). Over an admissible
+(`lem:pencil-lifted-points-realization`). An invertible linear map of `K⁴` applied to the points
+keeps the rank (`lem:pencil-rank-collineation` at `d = 3`), and so do scaling the heights and
+adding a globally affine height (`lem:pencil-rank-scale-shift` at `d = 3`). Over an admissible
 picture, a height lies in
 `L(q)` exactly when the points of every closed neighbourhood lie in a plane, and if the heights
 there are `a x + b y + c`, every nonzero vector orthogonal to these points is a multiple of
-`(a, b, -1, c)` (`lem:pencil-d-condition-linear` at `d = 3`). Conversely, a pencil realization with
+`(a, b, -1, c)` (`lem:pencil-lifted-closed-nbhd` at `d = 3`). Conversely, a pencil realization with
 independent
 points at adjacent bodies and three independent points in every closed neighbourhood is taken by an
 invertible linear map of `K⁴` to such a configuration, of the same rank
@@ -45,16 +45,16 @@ the point-join framework (the polarity is an invertible map of the screw space;
 `finrank_span_rigidityRows_pencilConfigFramework`), and the hinge is nonzero at every link as soon
 as the picture points differ. `ofNormals` at the plane normals would give the wrong rank: at a
 general picture, adjacent planes coincide on the whole fibre whenever the two bodies lie in a common
-planar-rigid set (`thm:pencil-jj-equality` there), as at every edge of a triangle, and at a flat
-configuration they coincide at every edge; `panelSupportExtensor n n = 0` there, and a zero hinge
-welds its bodies (its hinge-row block is every functional).
+planar-rigid set (`thm:pencil-lifting-space-dim` there), as at every edge of a triangle, and at a
+flat configuration they coincide at every edge; `panelSupportExtensor n n = 0` there, and a zero
+hinge welds its bodies (its hinge-row block is every functional).
 
 ## Main definitions
 
 * `pointJoinFramework`: the body-hinge framework whose hinge at each label is the join of the points
   of its two ends.
 * `pencilConfigFramework`: the point-join framework of a configuration, with a fixed nonzero hinge
-  off `E(G)`; the framework `F_p` of `lem:pencil-config-point-join-rank`.
+  off `E(G)`; the framework `F_p` of `lem:pencil-lifted-points-lines`.
 
 ## Main results
 
@@ -63,20 +63,20 @@ welds its bodies (its hinge-row block is every functional).
 * `linearIndependent_pencilConfigPoint_of_linearIndependent_pencilPicturePoint`: independent picture
   points give independent configuration points, at every height.
 * `dotProduct_pencilNormalOfPicture_eq_zero_of_mem_closedNbhd`:
-  a step of `lem:pencil-config-distinct-realization`.
+  a step of `lem:pencil-lifted-points-realization`.
 * `finrank_span_rigidityRows_pencilConfigFramework` and
   `Graph.IsAdmissiblePicture.pencilConfigFramework_supportExtensor_ne_zero`:
-  `lem:pencil-config-point-join-rank`.
+  `lem:pencil-lifted-points-lines`.
 * `Graph.IsAdmissiblePicture.hasPencilPanelRealization_pencilConfigFramework`:
-  `lem:pencil-config-distinct-realization`.
+  `lem:pencil-lifted-points-realization`.
 * `not_isNondeg_pencilConfigPoint_of_two_hubs_three_common`: the configuration form of
-  `lem:pencil-lifted-two-hubs-obstruction`.
+  `lem:pencil-three-common-neighbours`.
 * `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`:
-  `lem:pencil-d-rank-collineation` at `d = 3`.
+  `lem:pencil-rank-collineation` at `d = 3`.
 * `Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts`:
-  `lem:pencil-d-rank-scale-shift` at `d = 3`.
+  `lem:pencil-rank-scale-shift` at `d = 3`.
 * `Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar` and
-  `Graph.IsAdmissiblePicture.exists_smul_eq_interpolant`: `lem:pencil-d-condition-linear` at
+  `Graph.IsAdmissiblePicture.exists_smul_eq_interpolant`: `lem:pencil-lifted-closed-nbhd` at
   `d = 3`.
 * `HasPencilPanelRealization.exists_liftedPicture`, with
   `BodyHingeFramework.finrank_span_rigidityRows_eq_pointJoinFramework` and
@@ -96,7 +96,7 @@ variable {α β : Type*}
 /-! ## The plane normals -/
 
 /-- **The plane normal is nonzero exactly when its three configuration points are independent**
-(`lem:pencil-config-distinct-realization`, that `n_v` is nonzero): `pencilNormalOfPicture` is the
+(`lem:pencil-lifted-points-realization`, that `n_v` is nonzero): `pencilNormalOfPicture` is the
 `cross₃` of the three configuration points, and `cross₃_ne_zero_iff_linearIndependent` applies. -/
 theorem pencilNormalOfPicture_ne_zero_iff (q : α × Fin 2 → K) (z : α → K) (sel : α → Fin 3 → α)
     (v : α) :
@@ -110,8 +110,8 @@ theorem pencilNormalOfPicture_ne_zero_iff (q : α × Fin 2 → K) (z : α → K)
   exact cross₃_ne_zero_iff_linearIndependent _ _ _
 
 /-- **Independent picture points give independent configuration points, at every height** (a step of
-`lem:pencil-config-distinct-realization`, `lem:pencil-d-condition-linear`,
-`lem:pencil-lifted-two-hubs-obstruction` and `lem:pencil-lifted-conjunct-three`): the linear map
+`lem:pencil-lifted-points-realization`, `lem:pencil-lifted-closed-nbhd`,
+`lem:pencil-three-common-neighbours` and `lem:pencil-lifted-picture-nondegenerate`): the linear map
 `f : K⁴ →ₗ[K] K³` that drops the height coordinate (keeping the coordinates `0`, `1` and `3`) takes
 each configuration point `pencilConfigPoint q z w` to the picture point `pencilPicturePoint q w`, so
 a family of configuration points whose images are independent is independent
@@ -133,7 +133,7 @@ theorem linearIndependent_pencilConfigPoint_of_linearIndependent_pencilPicturePo
   rwa [heq]
 
 /-- **The plane of a selector at `v` contains the whole closed neighbourhood**
-(a step of `lem:pencil-config-distinct-realization`): at a height `z ∈ L(q)` and a body `v` of `G`
+(a step of `lem:pencil-lifted-points-realization`): at a height `z ∈ L(q)` and a body `v` of `G`
 whose selector `sel v` names three members of `G.closedNbhd v`, the normal
 `N = pencilNormalOfPicture q z sel v` is orthogonal to the configuration point of every member of
 the closed neighbourhood, not only to the three it is computed from. By `dotProduct_cross₃`,
@@ -197,7 +197,7 @@ theorem dotProduct_pencilNormalOfPicture_eq_zero_of_mem_closedNbhd {G : Graph α
 
 /-! ## The configuration as a pencil realization -/
 
-/-- **The point-join framework** (the framework of `lem:pencil-config-point-join-rank`, before its
+/-- **The point-join framework** (the framework of `lem:pencil-lifted-points-lines`, before its
 patch): the body-hinge framework on `G` whose supporting extensor at every label `e` is the join
 `p_u ∧ p_v` of the points at `(u, v) = ends e`, the hinge of a pencil realization with the points
 `p` as concurrency points. At a label off `E(G)` it is the join at whatever `ends` names, possibly
@@ -209,7 +209,7 @@ def pointJoinFramework (G : Graph α β) (ends : β → α × α) (p : α → Fi
     (extensor_mem_exteriorPower _)
 
 /-- **`ofNormals` at the points is the polarity image of the point-join framework** (a step of
-`lem:pencil-config-point-join-rank`): the
+`lem:pencil-lifted-points-lines`): the
 panel-hinge framework whose panel normal at each body is its point `p_v` has, at every label, the
 meet `panelSupportExtensor p_u p_v` of the two polar planes, which the polarity `screwComplementIso`
 takes the join `p_u ∧ p_v` to (`screwComplementIso_mk_extensor`, over every field). -/
@@ -229,7 +229,7 @@ theorem ofNormals_toBodyHinge_eq_mapExtensor_pointJoinFramework (G : Graph α β
   exact congrArg (BodyHingeFramework.mk (k := 2) G) hsupp
 
 open Classical in
-/-- **The configuration as a pencil framework** (`lem:pencil-config-point-join-rank`): the framework
+/-- **The configuration as a pencil framework** (`lem:pencil-lifted-points-lines`): the framework
 `F_p` of the configuration points `p_w = pencilConfigPoint q z w`, the point-join framework patched
 off `E(G)`. At a label `e ∈ E(G)` the supporting extensor is the join `p_u ∧ p_v` at
 `(u, v) = ends e`; off `E(G)` it is the fixed nonzero join of two standard basis vectors, as in
@@ -268,7 +268,7 @@ theorem pencilConfigFramework_supportExtensor_of_not_mem_edgeSet {G : Graph α �
   ite_eq_right he
 
 /-- **The configuration framework has the rank of `ofNormals` at the configuration points**
-(`lem:pencil-config-point-join-rank`): the patch agrees with the point-join framework on every link,
+(`lem:pencil-lifted-points-lines`): the patch agrees with the point-join framework on every link,
 so the two have the same span of rigidity rows (`span_rigidityRows_eq_of_supportExtensor_agree`);
 the polarity, an invertible map of the screw space, takes the point-join framework to `ofNormals`
 (`ofNormals_toBodyHinge_eq_mapExtensor_pointJoinFramework`) and keeps the rank
@@ -290,7 +290,7 @@ theorem finrank_span_rigidityRows_pencilConfigFramework (G : Graph α β) (ends 
     BodyHingeFramework.finrank_span_rigidityRows_mapExtensor]
 
 /-- **The hinges of the configuration framework are nonzero over an admissible picture**
-(`lem:pencil-config-point-join-rank`): at a label of `E(G)`, `ends` names the two ends of a link,
+(`lem:pencil-lifted-points-lines`): at a label of `E(G)`, `ends` names the two ends of a link,
 whose picture points differ, so their configuration points are independent at every height
 (`linearIndependent_pencilConfigPoint_pair`) and their join is nonzero; off `E(G)` the patch is
 nonzero (`extensor_stdBasis_pair_ne_zero`). -/
@@ -311,7 +311,7 @@ theorem _root_.Graph.IsAdmissiblePicture.pencilConfigFramework_supportExtensor_n
     exact extensor_stdBasis_pair_ne_zero hval
 
 /-- **A configuration over an admissible picture is a pencil realization**
-(`lem:pencil-config-distinct-realization`): over an admissible picture `q` and a height `z ∈ L(q)`,
+(`lem:pencil-lifted-points-realization`): over an admissible picture `q` and a height `z ∈ L(q)`,
 with a selector `sel` that names at every body of `G` three members of its closed neighbourhood with
 independent picture points, the configuration framework `pencilConfigFramework G ends q z`, the
 plane normals `pencilNormalOfPicture q z sel` and the configuration points `pencilConfigPoint q z`
@@ -381,7 +381,7 @@ theorem _root_.Graph.IsAdmissiblePicture.hasPencilPanelRealization_pencilConfigF
     · exact ⟨(hkey e v u he.symm).2.2.2, (hkey e v u he.symm).2.2.1⟩
 
 /-- **The configuration form of the two-hubs obstruction**
-(`lem:pencil-lifted-two-hubs-obstruction`):
+(`lem:pencil-three-common-neighbours`):
 let `a ≠ b` be pencil hubs of `G` with common neighbours `x`, `y` and `z`. Over a picture at which
 the picture points of `x`, `y` and `z` are not collinear, no height `h` gives a nondegenerate
 realization with the configuration points as concurrency points, whatever the framework and the
@@ -429,7 +429,7 @@ theorem pointJoinFramework_comp_eq_mapExtensor (G : Graph α β) (ends : β → 
   exact congrArg (BodyHingeFramework.mk (k := 2) G) hsupp
 
 /-- **An invertible linear map of the normals preserves the rank, at `d = 3`**
-(`lem:pencil-d-rank-collineation`, at `d = 3`): if the panel normals `p'` are the images of `p`
+(`lem:pencil-rank-collineation`, at `d = 3`): if the panel normals `p'` are the images of `p`
 under one invertible linear map `g` of `K⁴` at every body of `G`, the panel-hinge
 frameworks with normals `p` and with normals `p'` have the same row rank. This is
 `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade`, the form in every
@@ -446,7 +446,7 @@ theorem PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv {G :
   PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade (k := 2) hends g hp
 
 /-- **Scaling the height and adding a globally affine height keep the rank, at `d = 3`**
-(`lem:pencil-d-rank-scale-shift`, at `d = 3`): for `t ≠ 0` and `a ∈ Aff(q)` (`Graph.affineLifts`),
+(`lem:pencil-rank-scale-shift`, at `d = 3`): for `t ≠ 0` and `a ∈ Aff(q)` (`Graph.affineLifts`),
 the configurations `(q, z)` and `(q, t • z + a)` have the same row rank at `ofNormals` of their
 points. This is `Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts`,
 the form in every dimension, at one height (`m = 1`), read through
@@ -472,10 +472,10 @@ theorem _root_.Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts {G
   rw [he] at h
   exact h
 
-/-! ## Coplanarity is linear in the heights (`lem:pencil-d-condition-linear` at `d = 3`) -/
+/-! ## Coplanarity is linear in the heights (`lem:pencil-lifted-closed-nbhd` at `d = 3`) -/
 
 /-- **Coplanar closed neighbourhoods force `z ∈ L(q)` over an admissible picture** (the converse
-half of `lem:pencil-d-condition-linear` at `d = 3`): if a height `z` vanishes off `V(G)` and, at
+half of `lem:pencil-lifted-closed-nbhd` at `d = 3`): if a height `z` vanishes off `V(G)` and, at
 every body `v`
 of `G`, some nonzero `n : K⁴` is orthogonal to the configuration point of every member of the closed
 neighbourhood of `v`, then `z ∈ L(q)`.
@@ -521,7 +521,7 @@ theorem _root_.Graph.IsAdmissiblePicture.mem_liftingSpace_of_coplanar {G : Graph
   linear_combination this
 
 /-- **`z ∈ L(q)` exactly when every closed neighbourhood is coplanar, over an admissible picture**
-(the case `d = 3` of `lem:pencil-d-condition-linear`, its last sentence): a height `z` that
+(the case `d = 3` of `lem:pencil-lifted-closed-nbhd`, its last sentence): a height `z` that
 vanishes off `V(G)` lies in
 `L(q)` exactly when, at every body of `G`, the configuration points of the closed neighbourhood are
 orthogonal to a nonzero vector. The converse is
@@ -543,7 +543,7 @@ theorem _root_.Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar {G : Grap
       ht hw
 
 /-- **Every nonzero normal of a closed neighbourhood is a multiple of the interpolant**
-(`lem:pencil-d-condition-linear` at `d = 3`, the vector `n^1`): over an admissible picture, at a
+(`lem:pencil-lifted-closed-nbhd` at `d = 3`, the vector `n^1`): over an admissible picture, at a
 body `v` where
 `z` agrees on the closed neighbourhood with the affine function `h`, every nonzero `n : K⁴`
 orthogonal to the points of the whole closed neighbourhood is a nonzero multiple of

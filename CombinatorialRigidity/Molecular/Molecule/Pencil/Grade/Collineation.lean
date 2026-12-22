@@ -11,8 +11,8 @@ public import CombinatorialRigidity.Molecular.MeetHyperplanes
 /-!
 # An invertible linear map of the normals keeps the rank, at every grade
 
-`lem:pencil-d-rank-collineation` (`blueprint/src/chapter/pencil-lifting.tex`,
-`sec:pencil-d-stable`), at the grade `k` of the screw space `ScrewSpace K k`, in dimension
+`lem:pencil-rank-collineation` (`blueprint/src/chapter/pencil-lifting.tex`,
+`sec:pencil-lifted-linear-maps`), at the grade `k` of the screw space `ScrewSpace K k`, in dimension
 `d = k + 1`, as the directory `Pencil/Grade/` states its results.
 `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`
 (`MainComponent/Configuration.lean`) states the lemma at `k = 2`, as this file's lemma.
@@ -26,7 +26,7 @@ the hinge at the images of its normals, and it keeps the rank
 ## Main results
 
 * `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade`:
-  `lem:pencil-d-rank-collineation`.
+  `lem:pencil-rank-collineation`.
 -/
 
 @[expose] public section
@@ -39,7 +39,7 @@ variable {K : Type*} [Field K] {k : ℕ}
 variable {α β : Type*}
 
 /-- **An invertible linear map of the normals preserves the rank, at every grade**
-(`lem:pencil-d-rank-collineation`): if the panel normals `p'` are the images of `p` under one
+(`lem:pencil-rank-collineation`): if the panel normals `p'` are the images of `p` under one
 invertible linear map `g` of `K^(k+2)` at every body of `G`, the panel-hinge frameworks with normals
 `p` and with normals `p'` have the same row rank. The automorphism `M = * ∘ ⋀² g ∘ *⁻¹` of the screw
 space takes the hinge at the normals `x` and `y` to the hinge at `g x` and `g y`

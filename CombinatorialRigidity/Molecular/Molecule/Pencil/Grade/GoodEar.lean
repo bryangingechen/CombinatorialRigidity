@@ -10,9 +10,9 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Good
 /-!
 # A body of degree two in a minimal planar-rigid set, with the set
 
-The node `lem:pencil-d-good-ear` of `blueprint/src/chapter/pencil-nondegenerate.tex`,
-`sec:pencil-d-ear`, with its parts (1) to (4) and the properties of the minimal planar-rigid set
-`W₀` that its proof uses (`Graph.IsPencilGoodEar`). The proof starts from
+The node `lem:pencil-triangle-or-degree-two` of `blueprint/src/chapter/pencil-nondegenerate.tex`,
+`sec:pencil-degree-two-body`, with its parts (1) to (4) and the properties of the minimal
+planar-rigid set `W₀` that its proof uses (`Graph.IsPencilGoodEar`). The proof starts from
 `Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle`, which returns `W₀`.
 
 * (2): the ends keep two neighbours in `X = W₀ \ {x}` by the triangle step
@@ -31,7 +31,8 @@ The node `lem:pencil-d-good-ear` of `blueprint/src/chapter/pencil-nondegenerate.
 ## Main results
 
 * `Graph.IsPencilGoodEar`: `W₀`, `x`, `a`, `b` with the parts (1) to (4) of the node.
-* `Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle`: `lem:pencil-d-good-ear`.
+* `Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle`:
+  `lem:pencil-triangle-or-degree-two`.
 -/
 
 @[expose] public section
@@ -42,10 +43,10 @@ namespace CombinatorialRigidity.Molecular
 
 variable {α β : Type*}
 
-/-- **A body of degree two in a minimal planar-rigid set** (`lem:pencil-d-good-ear`, parts (1) to
-(4), second outcome): `W₀`, `x ∈ W₀` and the neighbours `a`, `b` of `x`. The singleton value `s`
-of the node, at `D = 3`, is `partitionDef 2 id` (`bodyBarDim 2 = 3`); `deficiency n` is `def_d` at
-`d = n`, with `D = Graph.bodyBarDim n`. -/
+/-- **A body of degree two in a minimal planar-rigid set** (`lem:pencil-triangle-or-degree-two`,
+parts (1) to (4), second outcome): `W₀`, `x ∈ W₀` and the neighbours `a`, `b` of `x`. The singleton
+value `s` of the node, at `D = 3`, is `partitionDef 2 id` (`bodyBarDim 2 = 3`); `deficiency n` is
+`def_d` at `d = n`, with `D = Graph.bodyBarDim n`. -/
 structure _root_.Graph.IsPencilGoodEar (G : Graph α β) (W₀ : Set α) (x a b : α) : Prop where
   subset : W₀ ⊆ V(G)
   /-- `s(W₀) ≤ 0`, in the proof of the node. -/
@@ -79,9 +80,9 @@ structure _root_.Graph.IsPencilGoodEar (G : Graph α β) (W₀ : Set α) (x a b 
     ∀ w ∈ W₀, G.Adj u w → G.PencilHub w
   hub_of_outside : ∀ w ∈ W₀, (∃ u ∈ V(G) \ W₀, G.Adj w u) → G.PencilHub w
 
-/-- **Links into a set are at most its neighbours there** (a step of `lem:pencil-d-good-ear` (1)):
-in a simple graph, the edges from `v` into `W` are at most as many as the neighbours of `v` in
-`W`. -/
+/-- **Links into a set are at most its neighbours there** (a step of
+`lem:pencil-triangle-or-degree-two` (1)): in a simple graph, the edges from `v` into `W` are at most
+as many as the neighbours of `v` in `W`. -/
 theorem _root_.Graph.ncard_setOf_isLink_le_ncard_adj [Finite α] {G : Graph α β} [G.Simple]
     (v : α) (W : Set α) :
     ({e | ∃ z ∈ W, G.IsLink e v z} : Set β).ncard ≤ ({w | w ∈ W ∧ G.Adj v w} : Set α).ncard := by
@@ -100,9 +101,9 @@ theorem _root_.Graph.ncard_setOf_isLink_le_ncard_adj [Finite α] {G : Graph α �
     rw [heq] at h
     exact h.unique_edge h₂.choose_spec.2
 
-/-- **A graph of deficiency below `D` is preconnected** (a step of `lem:pencil-d-good-ear` (2)): if
-`H` is not preconnected, the component `V'` of a body is a proper part with no edge across, so
-`def₂(H) = def₂(H[V']) + def₂(H[V(H) \ V']) + 3 ≥ 3`
+/-- **A graph of deficiency below `D` is preconnected** (a step of
+`lem:pencil-triangle-or-degree-two` (2)): if `H` is not preconnected, the component `V'` of a body
+is a proper part with no edge across, so `def₂(H) = def₂(H[V']) + def₂(H[V(H) \ V']) + 3 ≥ 3`
 (`Graph.deficiency_eq_of_cutEdges_ncard_le_one`, `Graph.deficiency_nonneg`). -/
 theorem _root_.Graph.preconnected_of_deficiency_two_lt [Finite α] [Finite β] {H : Graph α β}
     (h : H.deficiency 2 < 3) : H.Preconnected := by
@@ -130,10 +131,10 @@ theorem _root_.Graph.preconnected_of_deficiency_two_lt [Finite α] [Finite β] {
   push_cast at hdec
   linarith
 
-/-- **A tight set has planar deficiency at most one** (a step of `lem:pencil-d-good-ear` (2)):
-let `s(Z) ≥ 1` for every `Z ⊆ X` with `|Z| ≥ 2` and `s(X) ≤ 1`. A labeling injective on `X` has the
-value `s(X)`, a constant one the value `0`, and otherwise a part `Z` with `2 ≤ |Z| < |X|` has value
-at most `s(X) - s(Z) ≤ 0` (`Graph.partitionDef_add_partitionDef_induce_id_le`,
+/-- **A tight set has planar deficiency at most one** (a step of `lem:pencil-triangle-or-degree-two`
+(2)): let `s(Z) ≥ 1` for every `Z ⊆ X` with `|Z| ≥ 2` and `s(X) ≤ 1`. A labeling injective on `X`
+has the value `s(X)`, a constant one the value `0`, and otherwise a part `Z` with `2 ≤ |Z| < |X|`
+has value at most `s(X) - s(Z) ≤ 0` (`Graph.partitionDef_add_partitionDef_induce_id_le`,
 `lem:deficiency-singleton-bound`). -/
 theorem _root_.Graph.deficiency_two_induce_le_one_of_tight [Finite α] [Finite β] {G : Graph α β}
     {X : Set α} (hSv : ∀ Z ⊆ X, 2 ≤ Z.ncard → 1 ≤ (G.induce Z).partitionDef 2 id)
@@ -178,10 +179,10 @@ lemma three_le_bodyBarDim {n : ℕ} (hn : 3 ≤ n) : 3 ≤ Graph.bodyBarDim n :=
   nlinarith
 
 /-- **A body of degree two in a minimal planar-rigid set, with the set, or a pendant triangle**
-(`lem:pencil-d-good-ear`): let `G` satisfy the standing hypotheses and be two-edge-connected on at
-least four bodies, with every closed hub-neighbourhood of at most three members, no triangle
-containing two pencil hubs, and a planar-rigid set. Then `G` has a pendant triangle, or a set `W₀`
-and `x`, `a`, `b` with `Graph.IsPencilGoodEar`.
+(`lem:pencil-triangle-or-degree-two`): let `G` satisfy the standing hypotheses and be
+two-edge-connected on at least four bodies, with every closed hub-neighbourhood of at most three
+members, no triangle containing two pencil hubs, and a planar-rigid set. Then `G` has a pendant
+triangle, or a set `W₀` and `x`, `a`, `b` with `Graph.IsPencilGoodEar`.
 
 The set is that of `Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle`,
 and (1) is its output. (2) is the triangle step at `x` and an end that had one neighbour

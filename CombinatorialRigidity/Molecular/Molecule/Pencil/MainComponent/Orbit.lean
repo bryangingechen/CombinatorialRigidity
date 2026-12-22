@@ -13,17 +13,17 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Brid
 
 The steps of the induction on the general configuration at an open ear on `V₁` with one or two
 interior bodies, `a − x 0 − b` or `a − x 0 − x 1 − b`, whose ends `a` and `b` are not adjacent
-(`thm:pencil-lifted-open-ear-one`, `thm:pencil-lifted-open-ear-two-orbit`,
-`sec:main-component-orbit`). An
+(`thm:pencil-chain-one`, `thm:pencil-chain-two`,
+`sec:pencil-chain-one-two`). An
 ear is given as in `MainComponent/Ear.lean`. Both steps assume
 `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`: every partition of `V₁` with `a` and `b` in one part falls at
 least two below the planar deficiency of `G[V₁]`, so `a ≠ b` (`Graph.ne_of_deficiencyMerged_lt`),
 which the steps therefore do not assume. With one interior body the step also assumes
 `def₃(G[V₁]) ≤ def₃(G)`; with two, no bound on `def₃(G)`, but that the general configuration of
 `G₁ = G.splitOff (x 1) (x 0) b (e 1)`, `G` with `x 1` suppressed and the label `e 1` of `x 0 − x 1`
-relinked to `x 0 − b`, attains. The steps follow the scheme of `sec:pencil-d-induction`
+relinked to `x 0 − b`, attains. The steps follow the scheme of `sec:pencil-induction-statement`
 (`MainComponent/Cut.lean`), with the ear rank formula
-(`BodyHingeFramework.finrank_span_rigidityRows_ear_eq`, `lem:block-rank-ear`) for the count: they
+(`BodyHingeFramework.finrank_span_rigidityRows_ear_eq`, `lem:block-rank-chain`) for the count: they
 prove the chain bound `(⋆)` (`blueprint/src/chapter/pencil-induction.tex`, "Chains") at one and at
 two interior bodies, a lower bound on `dim(ρ + Λ)`, where `ρ` is the space of relative screws of `a`
 and `b` in `G[V₁]` and `Λ` the span of the joins of the ear.
@@ -33,21 +33,21 @@ one-body ear `a − x 0 − b` on `V₁` leaves `G[V₁]` with the edge `ab` add
 (`Graph.splitOff_oneEar`), whose planar deficiency is at least two below that of `G[V₁]`
 (`Graph.splitOff_deficiency_add_le_of_deficiencyMerged`, `lem:splitoff-deficiency-merged`). So at a
 general picture its lifting space is at least two smaller than that of `G[V₁]`, by the theorem on
-the dimension of the lifting space at `G[V₁] + ab` (`thm:pencil-jj-equality`) and
+the dimension of the lifting space at `G[V₁] + ab` (`thm:pencil-lifting-space-dim`) and
 `lem:pencil-lifting-space-deficiency` at `G[V₁]`, and the two incidence functionals
 `(z, h) ↦ (h_a − h_b) · (q_a, 1)` and `(z, h) ↦ (h_a − h_b) · (q_b, 1)` are independent on the
 solutions of the lifting system of `G[V₁]` (`Graph.two_le_finrank_map_planeDiff`,
-`lem:pencil-flag-genericity`). At a general solution the point of each end lies off the plane of the
-other.
+`lem:pencil-end-points-planes`). At a general solution the point of each end lies off the plane of
+the other.
 
 With one interior body, `(⋆)` asks no more than `dim(ρ + Λ) ≥ 2`, as `def₃(G[V₁]) ≤ def₃(G)`, and
 the two joins of the ear give this at every admissible picture. A solution for `G` restricts to one
 for `G[V₁]` at which `h_a − h_b` vanishes at the picture point of `x 0`, so the picture of `x 0` is
 chosen together with the solution, as a point of their incidence off the zero sets of a polynomial
-in the solution and of one in the picture (`exists_incidence`, `lem:pencil-one-ear-incidence`). This
-gives the base configuration (`Graph.exists_oneEar_base`, `lem:pencil-one-ear-base`), stated for any
-simple graph with such an ear and any polynomial in the picture, so that the step with two interior
-bodies can apply it to `G₁`.
+in the solution and of one in the picture (`exists_incidence`, `lem:pencil-chain-one-incidence`).
+This gives the base configuration (`Graph.exists_oneEar_base`, `lem:pencil-chain-one-base`), stated
+for any simple graph with such an ear and any polynomial in the picture, so that the step with two
+interior bodies can apply it to `G₁`.
 
 With two interior bodies the count is against `G₁`. It has the one-body ear `a − x 0 − b` on `V₁`
 and the same `G[V₁]`, it is simple with `a` and `b` not adjacent, and its deficiency is at most that
@@ -58,27 +58,27 @@ gives `dim W`, `W` the span of `ρ` and the two joins of its ear. Placing `x 0` 
 and `x 1` on that of `b` then gains a dimension unless `W` is the whole screw space
 (`exists_insertion_two`, `lem:pencil-insertion-two`), and with
 `Graph.deficiency_induce_add_le_of_ear` (`lem:deficiency-ear`) this is `(⋆)` at two interior bodies.
-The heights follow the points through the ear data (`def:pencil-d-ear-data`,
+The heights follow the points through the ear data (`def:pencil-chain-placements`,
 `MainComponent/EarGen.lean`), and a general ear datum gives the configuration of `G`, as in
-`lem:pencil-d-chain-suppressed`.
+`lem:pencil-chain-suppressed`.
 
 ## Main results
 
-* `Graph.HasLiftedRank.of_openEar_one`: `thm:pencil-lifted-open-ear-one`, if `G` satisfies the
+* `Graph.HasLiftedRank.of_openEar_one`: `thm:pencil-chain-one`, if `G` satisfies the
 standing
   hypotheses, with an open ear `a − x 0 − b` on `V₁` whose ends are not adjacent,
   `def₃(G[V₁]) ≤ def₃(G)` and `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`, the general configuration of
   `G` attains when that of `G[V₁]` does.
-* `Graph.HasLiftedRank.of_openEar_two_of_splitOff`: `thm:pencil-lifted-open-ear-two-orbit`, the same
+* `Graph.HasLiftedRank.of_openEar_two_of_splitOff`: `thm:pencil-chain-two`, the same
   with two interior bodies, `a − x 0 − x 1 − b`, under the bound on the merged deficiency alone,
   when the general configurations of `G[V₁]` and of `G₁` attain.
-* `Graph.exists_oneEar_base`: `lem:pencil-one-ear-base`, the base configuration of a one-body ear;
+* `Graph.exists_oneEar_base`: `lem:pencil-chain-one-base`, the base configuration of a one-body ear;
   `incidencePoly` and `eval_incidencePoly`, steps of it.
-* `Graph.splitOff_oneEar`: a step of `lem:pencil-one-ear-base`, suppressing the body of a one-body
+* `Graph.splitOff_oneEar`: a step of `lem:pencil-chain-one-base`, suppressing the body of a one-body
   ear leaves `G[V₁]` with the edge `ab` added.
-* `exists_incidence`: `lem:pencil-one-ear-incidence`, an incidence meets two open conditions;
+* `exists_incidence`: `lem:pencil-chain-one-incidence`, an incidence meets two open conditions;
   `exists_dotProduct_eq_zero_ne_zero`, a step of it.
-* `splitOff_ear_two` and `splitOff_ear_two_simple`: steps of `thm:pencil-lifted-open-ear-two-orbit`,
+* `splitOff_ear_two` and `splitOff_ear_two_simple`: steps of `thm:pencil-chain-two`,
   `G₁` has the open ear `a − x 0 − b` on `V₁`, and is simple with non-adjacent ends when `G` is.
 -/
 
@@ -92,7 +92,7 @@ variable {K : Type*} [Field K] {α β : Type*}
 
 /-! ## Suppressing the body of a one-body ear -/
 
-/-- **Suppressing the body of a one-body ear** (a step of `lem:pencil-one-ear-base`): if
+/-- **Suppressing the body of a one-body ear** (a step of `lem:pencil-chain-one-base`): if
 `H` has the open ear `a − x 0 − b` on `V₁`, then suppressing `x 0` and relinking its label `e 0` to
 `a − b` leaves the bodies `V₁`, keeps every link of `H[V₁]`, and grows the closed neighbourhoods of
 `a` and `b` by each other only; and every link of `H` with the label `e 0` has `x 0` as an end. -/
@@ -134,10 +134,10 @@ theorem _root_.Graph.splitOff_oneEar {H : Graph α β} {V₁ : Set α} {x : Fin 
     · exact Or.inr (Or.inl ⟨rfl, rfl⟩)
     · exact Or.inr (Or.inr ⟨rfl, rfl⟩)
 
-/-! ## An incidence meets two open conditions (`lem:pencil-one-ear-incidence`) -/
+/-! ## An incidence meets two open conditions (`lem:pencil-chain-one-incidence`) -/
 
 /-- **A point on the zero line of one affine function and off that of another** (a step of
-`lem:pencil-one-ear-incidence`): read `c, d ∈ K³` as the affine functions `q ↦ c · (q, 1)` and
+`lem:pencil-chain-one-incidence`): read `c, d ∈ K³` as the affine functions `q ↦ c · (q, 1)` and
 `q ↦ d · (q, 1)` on `K²`. If `c` is nonconstant and `d` is not a multiple of `c`, some `q` has
 `c(q) = 0 ≠ d(q)`: an affine function vanishing on the zero line of a nonconstant one is a multiple
 of it. -/
@@ -179,14 +179,14 @@ theorem exists_dotProduct_eq_zero_ne_zero {c d : Fin 3 → K} (hc : c 0 ≠ 0 �
     · simp [hc]
     · simpa using e2
 
-/-- **An incidence meets two open conditions** (`lem:pencil-one-ear-incidence`). Let `K` be
+/-- **An incidence meets two open conditions** (`lem:pencil-chain-one-incidence`). Let `K` be
 infinite, `L` a subspace of `K^σ` for a finite `σ`, and `D : K^σ → K³` linear with `dim D(L) ≥ 2`,
 `D z` read as the affine function `q ↦ D z · (q, 1)` on `K²`. Let `A` be a polynomial in the
 coordinates of `σ`, nonzero somewhere on `L`, and `B` a nonzero polynomial on `K²`. Then some
 `z ∈ L` and `q ∈ K²` have `D z · (q, 1) = 0`, `A(z) ≠ 0` and `B(q) ≠ 0`.
 
 Proof. Some `z₀ ∈ L` has `A(z₀) ≠ 0` and `D z₀` nonconstant
-(`MvPolynomial.exists_mem_eval_ne_zero₂`, `lem:pencil-lifted-fibre-intersection`), and some `u ∈ L`
+(`MvPolynomial.exists_mem_eval_ne_zero₂`, `lem:pencil-two-polynomials`), and some `u ∈ L`
 has
 `D u` not a multiple of `D z₀`. For `q ∈ K²` and `s ∈ K`, the point `s (D u (q) z₀ − D z₀ (q) u)` of
 `L` and `q` lie on the incidence, and `A` at that point is a polynomial in `(q, s)`. It is nonzero
@@ -281,12 +281,12 @@ theorem exists_incidence [Infinite K] {σ : Type*} [Finite σ] {L : Submodule K 
   · rw [MvPolynomial.eval_rename] at hptB
     exact hptB
 
-/-! ## The base configuration of a one-body ear (`lem:pencil-one-ear-base`) -/
+/-! ## The base configuration of a one-body ear (`lem:pencil-chain-one-base`) -/
 
-/-- **The incidence functional as a polynomial** (a step of `lem:pencil-one-ear-base`): for
+/-- **The incidence functional as a polynomial** (a step of `lem:pencil-chain-one-base`): for
 `u ∈ K³`, `(z, h) ↦ (h_a − h_b) · u`, a linear polynomial in the coordinates of the lifting system,
 the heights `z` and the coefficient vectors `h` (`eval_incidencePoly`). At `u = (q_a, 1)` and
-`u = (q_b, 1)` it gives the two functionals of `lem:pencil-flag-genericity`. -/
+`u = (q_b, 1)` it gives the two functionals of `lem:pencil-end-points-planes`. -/
 noncomputable def incidencePoly (a b : α) (u : Fin 3 → K) : MvPolynomial (α ⊕ (α × Fin 3)) K :=
   ∑ i, MvPolynomial.C (u i) *
     (MvPolynomial.X (Sum.inr (a, i)) - MvPolynomial.X (Sum.inr (b, i)))
@@ -296,7 +296,7 @@ theorem eval_incidencePoly (a b : α) (u : Fin 3 → K) (x : α ⊕ (α × Fin 3
   simp [incidencePoly, dotProduct, planeDiff_apply, mul_comm]
 
 open Classical in
-/-- **The base configuration of a one-body ear** (`lem:pencil-one-ear-base`). Let `K` be infinite
+/-- **The base configuration of a one-body ear** (`lem:pencil-chain-one-base`). Let `K` be infinite
 and `H` simple, with an open ear `a − x 0 − b` on `V₁` whose ends are not adjacent; let
 `G′ = H[V₁]`, let the general configuration of `G′` attain, with `def₂(G′; a, b) + 2 ≤ def₂(G′)`,
 and let `B` be a nonzero polynomial in the picture coordinates whose non-roots are admissible for
@@ -311,14 +311,14 @@ Proof. `H` with `x 0` suppressed is `G′ + ab`, `G′` with the edge `ab` added
 `def₂(G′ + ab) + 2 ≤ def₂(G′)` (`Graph.splitOff_deficiency_add_le_of_deficiencyMerged`,
 `lem:splitoff-deficiency-merged`). At a picture `q′` off `B`, off the polynomial of the attainment
 at `G′` and off that of the theorem on the dimension of the lifting space at `G′ + ab`
-(`Graph.exists_mvPolynomial_finrank_liftingSpace_eq`, `thm:pencil-jj-equality`), the lifting space
-of `G′ + ab` is at least two smaller than that of `G′`
+(`Graph.exists_mvPolynomial_finrank_liftingSpace_eq`, `thm:pencil-lifting-space-dim`), the lifting
+space of `G′ + ab` is at least two smaller than that of `G′`
 (`Graph.three_add_deficiency_le_finrank_liftingSpace`, `lem:pencil-lifting-space-deficiency`), so
 `(z, h) ↦ h_a − h_b` has rank at least two on the solutions for `G′`
-(`Graph.two_le_finrank_map_planeDiff`, `lem:pencil-flag-genericity`). `exists_incidence` then gives
-a solution for `G′` off `A`, the product of the polynomial in the heights of the attainment at `G′`
-and the two incidence functionals at `q′`, and a picture point of `x 0`, with `q′` elsewhere, off
-`B` and at which `h_a − h_b` vanishes. Moving `x 0` there gives `q`, and the solution extends to
+(`Graph.two_le_finrank_map_planeDiff`, `lem:pencil-end-points-planes`). `exists_incidence` then
+gives a solution for `G′` off `A`, the product of the polynomial in the heights of the attainment at
+`G′` and the two incidence functionals at `q′`, and a picture point of `x 0`, with `q′` elsewhere,
+off `B` and at which `h_a − h_b` vanishes. Moving `x 0` there gives `q`, and the solution extends to
 `x 0`, with the value of the plane of `a` there as its height and the coefficients of the plane
 through the three points of its closed neighbourhood
 (`Graph.IsAdmissiblePicture.exists_dotProduct_of_ncard_closedNbhd_le_three`,
@@ -567,10 +567,10 @@ theorem _root_.Graph.exists_oneEar_base [Infinite K] [Fintype α] [Finite β] {H
     rw [pencilConfigPoint_liftingRestrict V(G') q' _ hw t]
     fin_cases t <;> simp [pencilConfigPoint, hqV₁ w hw']
 
-/-! ## An open ear with one interior body (`thm:pencil-lifted-open-ear-one`) -/
+/-! ## An open ear with one interior body (`thm:pencil-chain-one`) -/
 
 open Classical in
-/-- **An open ear with one interior body** (`thm:pencil-lifted-open-ear-one`). Let `G` satisfy the
+/-- **An open ear with one interior body** (`thm:pencil-chain-one`). Let `G` satisfy the
 standing hypotheses, with an open ear `a − x 0 − b` on `V₁` whose ends are not adjacent, and let
 `def₃(G[V₁]) ≤ def₃(G)` and `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`. If the general configuration of
 `G[V₁]` attains, so does that of `G`.
@@ -582,7 +582,7 @@ the ear are independent (`linearIndependent_pointJoin_pair`) and `dim(ρ + Λ) �
 (`card_le_finrank_of_linearIndependent_pointJoin`). The ear rank formula then adds at least
 `5 · 2 + 2 − 6 = 6` to the rank, no less than the growth
 `6 − def₃(G) + def₃(G[V₁])` of the target, and `Graph.hasLiftedRank_of_exists`
-(`lem:pencil-d-lifted-one-witness`) concludes. -/
+(`lem:pencil-one-lifted-picture`) concludes. -/
 theorem _root_.Graph.HasLiftedRank.of_openEar_one [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 1 → α} {a b : α}
     {e : Fin 2 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁)
@@ -663,7 +663,7 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_one [Infinite K] [Finite α] [Fini
 /-! ## Suppressing the second interior body of a two-body ear -/
 
 /-- **Suppressing the second interior body of a two-body ear** (a step of
-`thm:pencil-lifted-open-ear-two-orbit`): suppressing `x 1` and relinking `e 1` to `x 0 − b` leaves
+`thm:pencil-chain-two`): suppressing `x 1` and relinking `e 1` to `x 0 − b` leaves
 the
 ear `a − x 0 − b` on `V₁`, with the labels `e 0, e 1`. -/
 theorem splitOff_ear_two {G : Graph α β} {V₁ : Set α} {x : Fin 2 → α} {a b : α}
@@ -718,7 +718,7 @@ theorem splitOff_ear_two {G : Graph α β} {V₁ : Set α} {x : Fin 2 → α} {a
     · exact absurd rfl (hfe 1)
 
 /-- **Suppressing the second interior body of a two-body ear keeps the graph simple and the ends not
-adjacent** (a step of `thm:pencil-lifted-open-ear-two-orbit`): if `G` is simple and `a` and `b` are
+adjacent** (a step of `thm:pencil-chain-two`): if `G` is simple and `a` and `b` are
 not
 adjacent in it, the same holds of `G.splitOff (x 1) (x 0) b (e 1)`. -/
 theorem splitOff_ear_two_simple {G : Graph α β} (hS : G.Simple) {V₁ : Set α} {x : Fin 2 → α}
@@ -764,11 +764,11 @@ theorem splitOff_ear_two_simple {G : Graph α β} (hS : G.Simple) {V₁ : Set α
     · exact hab h
 
 
-/-! ## Two interior bodies at non-adjacent ends (`thm:pencil-lifted-open-ear-two-orbit`) -/
+/-! ## Two interior bodies at non-adjacent ends (`thm:pencil-chain-two`) -/
 
 open Classical in
 /-- **An open ear with two interior bodies at non-adjacent ends**
-(`thm:pencil-lifted-open-ear-two-orbit`). Let `G` satisfy the standing hypotheses, with an open ear
+(`thm:pencil-chain-two`). Let `G` satisfy the standing hypotheses, with an open ear
 `a − x 0 − x 1 − b` on `V₁` whose ends are not adjacent, let `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`,
 and let `G₁ = G.splitOff (x 1) (x 0) b (e 1)` be `G` with `x 1` suppressed, the freed label `e 1`
 relinked to `x 0 − b`. If the general configurations of `G[V₁]` and of `G₁` attain, so does that of

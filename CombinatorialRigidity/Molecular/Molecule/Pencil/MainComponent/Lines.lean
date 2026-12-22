@@ -12,10 +12,10 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Flat
 
 The geometry of lines that the open-ear steps use: the tetrahedron of six independent joins
 (`lem:pencil-tetrahedron`), and the insertion of two bodies at the ends of an ear
-(`lem:pencil-insertion-two`, `sec:main-component-orbit`). Everything is read in the screw space
+(`lem:pencil-insertion-two`, `sec:pencil-chain-one-two`). Everything is read in the screw space
 `ScrewSpace K 2 = Λ²K⁴`, in the flat coordinates `(σ S, π S)` of `flatScrewEquiv`
-(`MainComponent/Flat.lean`, `lem:pencil-join-flat`). The join of two points `p, p' ∈ K⁴` is the
-screw `p ∧ p'` (`pointJoin`); a point is affine when its last coordinate is `1`, and at infinity
+(`MainComponent/Flat.lean`, `lem:pencil-join-coordinates`). The join of two points `p, p' ∈ K⁴` is
+the screw `p ∧ p'` (`pointJoin`); a point is affine when its last coordinate is `1`, and at infinity
 when it is `0`.
 
 The insertion needs no polynomial. A vector `v ∉ S` has `v + t w ∉ S` for one of any two distinct
@@ -34,7 +34,7 @@ lies outside the span.
 * `linearIndependent_pointJoin_tetra` and `span_pointJoin_tetra_eq_top`: `lem:pencil-tetrahedron`,
   the six joins of four independent points are independent, so they span `Λ²K⁴` (the case `d = 3` of
   KT 2011 Lemma 2.1).
-* `linearIndependent_pointJoin_pair`: a step of `thm:pencil-lifted-open-ear-one`, the two joins
+* `linearIndependent_pointJoin_pair`: a step of `thm:pencil-chain-one`, the two joins
   through the middle one of three independent points are independent.
 * `exists_ne_zero_add_smul_notMem`: a vector off a subspace stays off it along a line, at some
   nonzero parameter.
@@ -97,7 +97,7 @@ theorem span_pointJoin_tetra_eq_top {p : Fin 4 → Fin 4 → K} (hp : LinearInde
     (by rw [Fintype.card_fin, screwSpace_finrank]; rfl)
 
 /-- **The two joins through the middle one of three independent points are independent** (a step of
-`thm:pencil-lifted-open-ear-one`): extend `p, u, r` to a basis of `K⁴`; the joins `p ∧ u`, `u ∧ r`
+`thm:pencil-chain-one`): extend `p, u, r` to a basis of `K⁴`; the joins `p ∧ u`, `u ∧ r`
 are
 two of the six joins of its tetrahedron. -/
 theorem linearIndependent_pointJoin_pair {p u r : Fin 4 → K}

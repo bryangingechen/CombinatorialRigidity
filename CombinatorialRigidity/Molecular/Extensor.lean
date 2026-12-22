@@ -157,7 +157,7 @@ theorem extensor_eq_zero_of_not_injective {d j : ℕ} {v : Fin j → Fin (d + 1)
 `extensor (update v i (c • v i)) = c • extensor v`, as `ιMulti` is linear in each vector
 (`MultilinearMap.map_update_smul`). So a nonzero scalar factor of an extensor can be moved into one
 of its vectors, as in the proofs of `lem:extensor-affine-representation`,
-`lem:panel-support-extensor-join` and `lem:pencil-generic-steer`. -/
+`lem:panel-support-extensor-join` and `lem:pencil-nondegenerate-restrict`. -/
 theorem extensor_update_smul {d j : ℕ} (v : Fin j → Fin (d + 1) → K) (i : Fin j)
     (c : K) : extensor (Function.update v i (c • v i)) = c • extensor v := by
   have h := (ExteriorAlgebra.ιMulti K j (M := Fin (d + 1) → K)).map_update_smul v i c (v i)

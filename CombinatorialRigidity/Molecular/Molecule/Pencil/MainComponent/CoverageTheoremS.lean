@@ -10,37 +10,37 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.TheoremS
 /-!
 # Usable chains, a core when no chain is usable, and the structural coverage
 
-The structural coverage (`thm:pencil-lifted-coverage`, `sec:main-component-coverage`): every graph
+The structural coverage (`thm:pencil-lifted-rank-three`, `sec:pencil-cases-three`): every graph
 satisfying the standing hypotheses reduces to the graphs smaller than it (`Graph.StepApplies`). So,
 over an infinite field, the general configuration of every such graph attains. The proof takes the
 cases of the chapter in order (`sec:pencil-first-cases`): a graph that is not 2-connected
-(`lem:pencil-lifted-cut-reduces`, `MainComponent/CoverageCut.lean`); a cycle
-(`lem:pencil-lifted-cycle-reduces`, `MainComponent/CoverageChain.lean`); equal deficiencies `def₂(G)
+(`lem:pencil-cut-two-sides`, `MainComponent/CoverageCut.lean`); a cycle
+(`lem:pencil-all-degree-two`, `MainComponent/CoverageChain.lean`); equal deficiencies `def₂(G)
 = def₃(G)`; and a planar-rigid set, where `G` contracts a maximal one
-(`lem:pencil-lifted-planar-rigid-reduces`). Otherwise `G` is sparse: every set `X` of at least two
+(`lem:pencil-maximal-planar-rigid`). Otherwise `G` is sparse: every set `X` of at least two
 bodies has singleton value `s(X) ≥ 1`. Its bodies of degree two lie on chains
-(`lem:pencil-lifted-chain-exists`). A usable chain (`def:pencil-usable-chain`) gives an ear step, at
-one interior body by `lem:pencil-lifted-chain-reduces`. If no chain is usable, there is a core
-(`thm:pencil-lifted-theorem-s`), at which `G` contracts. The lemmas that find cores in every
-dimension find it at `n = 3` (`Grade/TheoremS.lean`, `sec:pencil-d-deficiency`), with the count of
-the bodies of degree two (`MainComponent/SparseCount.lean`, `lem:pencil-lifted-sparse-count`).
+(`lem:pencil-maximal-chain-exists`). A usable chain (`def:pencil-usable-chain`) gives an ear step,
+at one interior body by `lem:pencil-chain-one-no-planar-rigid`. If no chain is usable, there is a
+core (`thm:pencil-additive-set`), at which `G` contracts. The lemmas that find cores in every
+dimension find it at `n = 3` (`Grade/TheoremS.lean`, `sec:pencil-additive-sets`), with the count of
+the bodies of degree two (`MainComponent/SparseCount.lean`, `lem:pencil-degree-two-count`).
 
 ## Main results
 
 * `Graph.ChainUsable`: `def:pencil-usable-chain`, a usable chain.
 * `Graph.IsOpenEar.not_adj_and_two_le_pairDelta_two`, `Graph.IsOpenEar.deficiency_induce_le`:
-  `lem:pencil-lifted-chain-reduces`, the hypotheses of the step at one interior body.
-* `Graph.IsChain.stepApplies_of_chainUsable`: a step of `thm:pencil-lifted-coverage`, a usable
+  `lem:pencil-chain-one-no-planar-rigid`, the hypotheses of the step at one interior body.
+* `Graph.IsChain.stepApplies_of_chainUsable`: a step of `thm:pencil-lifted-rank-three`, a usable
   chain gives a reduction.
-* `Graph.exists_rigidCore_of_deficiency_two_pos`: `lem:pencil-lifted-planar-rigid-reduces`, a
+* `Graph.exists_rigidCore_of_deficiency_two_pos`: `lem:pencil-maximal-planar-rigid`, a
   maximal planar-rigid set.
 * `Graph.SimpleConnectedTwoLeDegree.stepApplies_of_deficiency_two_rigid`: a case of
-  `thm:pencil-lifted-coverage`, contraction at a maximal planar-rigid set.
-* `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore`: `thm:pencil-lifted-theorem-s`, a core when
+  `thm:pencil-lifted-rank-three`, contraction at a maximal planar-rigid set.
+* `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore`: `thm:pencil-additive-set`, a core when
 no
   chain is usable.
 * `Graph.SimpleConnectedTwoLeDegree.stepApplies` and
-  `Graph.SimpleConnectedTwoLeDegree.hasLiftedRank`: `thm:pencil-lifted-coverage`, the structural
+  `Graph.SimpleConnectedTwoLeDegree.hasLiftedRank`: `thm:pencil-lifted-rank-three`, the structural
   coverage and the attainment it gives.
 -/
 
@@ -66,14 +66,14 @@ variable [Finite α] [Finite β]
 
 /-! ## The reductions at a usable chain and at a planar-rigid set -/
 
-/-- **An additive core gives a reduction** (a step of `thm:pencil-lifted-coverage`): let `G` satisfy
-the
+/-- **An additive core gives a reduction** (a step of `thm:pencil-lifted-rank-three`): let `G`
+satisfy the
 standing hypotheses and be 2-edge-connected, and let `W ⊊ V(G)` have `|W| ≥ 2`, `def₃(G[W]) = 0` and
 `def₂(G[W]) + def₂(G/G[W]) ≤ def₂(G)`, with no body outside `W` adjacent to two bodies of `W`. Then
 `G` reduces to the graphs smaller than it, by the clause of contraction at an additive core
 (`Graph.StepApplies.additiveContract`): `G[W]` and `G/G[W]` satisfy the standing hypotheses
-(`lem:pencil-contract-standing-rigid`, `lem:pencil-contract-standing`) and have fewer bodies than
-`G` (`lem:reduction-measure`). -/
+(`lem:pencil-rigid-set-induction-graph`, `lem:pencil-contract-induction-graph`) and have fewer
+bodies than `G` (`lem:reduction-measure`). -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_additiveCore {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree)
     (htec : G.TwoEdgeConnected) {W : Set α} {r : α} (hr : r ∈ W) (hWss : W ⊂ V(G))
@@ -89,12 +89,12 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_additiveCore {G :
   · exact Graph.simpleConnectedTwoLeDegree_rigidContract_induce hG htec hr hWss hatt
   · exact Graph.rigidContract_vertexSet_ncard_lt hWss.subset hW2
 
-/-- **Contraction at a planar-rigid set** (a step of `thm:pencil-lifted-coverage`): let `G`
+/-- **Contraction at a planar-rigid set** (a step of `thm:pencil-lifted-rank-three`): let `G`
 satisfy the standing hypotheses and be 2-edge-connected, and let `W ⊊ V(G)` have `|W| ≥ 2` and
 `def₂(G[W]) = 0`, with no body outside `W` adjacent to two bodies of `W`. Then `G` reduces to the
 graphs smaller than it, by the contraction clause (`Graph.StepApplies.rigidContract`): `G/G[W]`
-satisfies the standing hypotheses (`lem:pencil-contract-standing`) and has fewer bodies than `G`
-(`lem:reduction-measure`). -/
+satisfies the standing hypotheses (`lem:pencil-contract-induction-graph`) and has fewer bodies than
+`G` (`lem:reduction-measure`). -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_rigidCore {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree)
     (htec : G.TwoEdgeConnected) {W : Set α} {r : α} (hr : r ∈ W) (hWss : W ⊂ V(G))
@@ -105,7 +105,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_rigidCore {G : Gr
     ⟨Graph.simpleConnectedTwoLeDegree_rigidContract_induce hG htec hr hWss hatt,
       Graph.rigidContract_vertexSet_ncard_lt hWss.subset hW2⟩
 
-/-- **A maximal planar-rigid set** (`lem:pencil-lifted-planar-rigid-reduces`): with
+/-- **A maximal planar-rigid set** (`lem:pencil-maximal-planar-rigid`): with
 `def₂(G) > 0` and a planar-rigid set `Y`, a maximal planar-rigid set `W ⊇ Y`
 (`Graph.exists_maximal_deficiency_induce_eq_zero`) is proper, as `def₂(G) > 0`, and no body outside
 `W` is adjacent to two bodies of `W`, as such a body would enlarge it
@@ -130,9 +130,9 @@ theorem _root_.Graph.exists_rigidCore_of_deficiency_two_pos {G : Graph α β}
   have := hmax (insert u W) (Set.subset_insert _ _) (Set.insert_subset huV hWV) hins
   exact hu (this ▸ Set.mem_insert u W)
 
-/-- **Contraction at a maximal planar-rigid set** (a step of `thm:pencil-lifted-coverage`): let `G`
-satisfy the standing hypotheses and be 2-edge-connected, with `def₂(G) > 0` and a planar-rigid set
-`Y`. Then `G` reduces to the graphs smaller than it, by the contraction clause at a maximal
+/-- **Contraction at a maximal planar-rigid set** (a step of `thm:pencil-lifted-rank-three`): let
+`G` satisfy the standing hypotheses and be 2-edge-connected, with `def₂(G) > 0` and a planar-rigid
+set `Y`. Then `G` reduces to the graphs smaller than it, by the contraction clause at a maximal
 planar-rigid set `W ⊇ Y` (`Graph.exists_rigidCore_of_deficiency_two_pos`). -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_deficiency_two_rigid {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree) (htec : G.TwoEdgeConnected) (hpos : 0 < G.deficiency 2)
@@ -145,8 +145,8 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_deficiency_two_ri
 
 omit [Finite β] in
 /-- If the merged deficiency `defₙ(G[V₁]; a, b)` at the ends of an open ear equals `defₙ(G[V₁])`,
-then `defₙ(G[V₁]) ≤ defₙ(G)` (`lem:pencil-lifted-chain-reduces`(2), and a step of
-`lem:pencil-d-good-ear`): some partition of `G[V₁]` with `a` and `b` in one part attains
+then `defₙ(G[V₁]) ≤ defₙ(G)` (`lem:pencil-chain-one-no-planar-rigid`(2), and a step of
+`lem:pencil-triangle-or-degree-two`): some partition of `G[V₁]` with `a` and `b` in one part attains
 `defₙ(G[V₁])`, and putting the interior bodies into that part does not change its value
 (`Graph.deficiency_induce_le_of_ear_of_merge`, `lem:deficiency-ear-merge`). -/
 theorem _root_.Graph.IsOpenEar.deficiency_induce_le {G : Graph α β} {V₁ : Set α} {k : ℕ}
@@ -162,7 +162,7 @@ theorem _root_.Graph.IsOpenEar.deficiency_induce_le {G : Graph α β} {V₁ : Se
   exact hpeq
 
 /-- At an open ear with one interior body of a sparse graph, the ends `a` and `b` are not adjacent
-and `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])` (`lem:pencil-lifted-chain-reduces`(1)), by
+and `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])` (`lem:pencil-chain-one-no-planar-rigid`(1)), by
 `Graph.not_adj_and_deficiencyMerged_two_add_two_le` (`lem:deficiency-one-body-chain`). -/
 theorem _root_.Graph.IsOpenEar.not_adj_and_two_le_pairDelta_two {G : Graph α β} {V₁ : Set α}
     {x : Fin 1 → α} {a b : α} {e : Fin 2 → β} (hear : G.IsOpenEar V₁ x a b e)
@@ -175,14 +175,15 @@ theorem _root_.Graph.IsOpenEar.not_adj_and_two_le_pairDelta_two {G : Graph α β
     (hear.cover ▸ Set.subset_union_left) (hear.notMem 0) hear.left_mem hear.right_mem hear.ne
     h₀ h₁
 
-/-- **A usable chain gives a reduction** (a step of `thm:pencil-lifted-coverage`): let `G` satisfy
+/-- **A usable chain gives a reduction** (a step of `thm:pencil-lifted-rank-three`): let `G` satisfy
 the standing hypotheses and be sparse, with `G − v` connected for every body `v`. If a chain on `V₁`
 is usable, then `G` reduces to the graphs smaller than it, by the ear clause of its number of
 interior bodies. The graphs `G[V₁]` and, at two to four interior bodies, `G` with `x 1` suppressed
-satisfy the standing hypotheses (`lem:pencil-lifted-chain-standing`) and have fewer bodies than `G`
-(`lem:reduction-measure`). At one interior body, sparsity makes `a` and `b` not adjacent, with
-`def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])` (`lem:deficiency-one-body-chain`), and `def₃(G[V₁]; a, b) =
-def₃(G[V₁])` gives `def₃(G[V₁]) ≤ def₃(G)` (`Graph.IsOpenEar.deficiency_induce_le`). -/
+satisfy the standing hypotheses (`lem:pencil-maximal-chain-smaller-graphs`) and have fewer bodies
+than `G` (`lem:reduction-measure`). At one interior body, sparsity makes `a` and `b` not adjacent,
+with `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])` (`lem:deficiency-one-body-chain`), and
+`def₃(G[V₁]; a, b) = def₃(G[V₁])` gives `def₃(G[V₁]) ≤ def₃(G)`
+(`Graph.IsOpenEar.deficiency_induce_le`). -/
 theorem _root_.Graph.IsChain.stepApplies_of_chainUsable {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree)
     (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected)
@@ -211,29 +212,29 @@ theorem _root_.Graph.IsChain.stepApplies_of_chainUsable {G : Graph α β}
 
 /-! ## A core when no chain is usable, and the structural coverage -/
 
-/-- **A core when no chain is usable** (`thm:pencil-lifted-theorem-s`): let `G` satisfy the standing
+/-- **A core when no chain is usable** (`thm:pencil-additive-set`): let `G` satisfy the standing
 hypotheses, with `G − v` connected for every body `v`, some body of degree other than two, and no
 planar-rigid set. If no chain of `G` is usable, then there are `W ⊊ V(G)` with `|W| ≥ 2` and
 `def₃(G[W]) = 0`, no body outside `W` adjacent to two bodies of `W`, and `r ∈ W`, with
 `def₂(G[W]) + def₂(G/G[W]) ≤ def₂(G)`.
 
 Every core comes from `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt`
-(`lem:pencil-d-maximal-rigid-core`) at `n = 3`, directly or through
+(`lem:pencil-maximal-rigid-additive`) at `n = 3`, directly or through
 `Graph.IsOpenEar.exists_additiveCoreAt_of_deficiency_induce_eq_zero`, or from
 `Graph.SimpleConnectedTwoLeDegree.exists_core_of_deficiency_three_pos`. Suppose there is no core. A
 chain with two interior bodies then has adjacent ends: otherwise, as it is not usable, its ends lie
 in a rigid set inside `V₁` (`Graph.exists_deficiency_three_induce_eq_zero_of_deficiency_two_lt`,
-`lem:deficiency-two-body-chain`), which gives a core avoiding `x 0` (`lem:pencil-d-chain-core`). A
+`lem:deficiency-two-body-chain`), which gives a core avoiding `x 0` (`lem:pencil-chain-additive`). A
 body `x` of degree two and a rigid set avoiding it give a core, with `X₀ = {x}`: a neighbour of `x`
 in a rigid set avoiding `x` has degree at least three, and two of them would make `a − x − b` a
 usable chain (`Graph.deficiencyMerged_eq_deficiency_of_mem`). When `def₃(G) > 0`, every rigid set
 gives a core, with `X₀ = ∅`. If two bodies of degree two are adjacent, their chain has two interior
 bodies, and its `4`-cycle is rigid; when `def₃(G) = 0`, some body of degree two lies off it
-(`lem:pencil-lifted-sparse-count`). Otherwise, when `def₃(G) = 0`, `V(G) \ {x}` contains a rigid set
+(`lem:pencil-degree-two-count`). Otherwise, when `def₃(G) = 0`, `V(G) \ {x}` contains a rigid set
 for
-every body `x` of degree two (`lem:pencil-lifted-sparse-count`, `lem:deficiency-sparse`), and when
+every body `x` of degree two (`lem:pencil-degree-two-count`, `lem:deficiency-sparse`), and when
 `def₃(G) > 0`, `Graph.SimpleConnectedTwoLeDegree.exists_core_of_deficiency_three_pos`
-(`lem:pencil-d-core-positive-deficiency`) gives a core. -/
+(`lem:pencil-additive-positive-deficiency`) gives a core. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_additiveCore {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree)
     (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected)
@@ -354,13 +355,13 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_additiveCore {G : Graph �
         omega
       exact hcore (hG.exists_core_of_deficiency_three_pos le_rfl hSv hhubs hpos)
 
-/-- **The sparse case of the structural coverage** (a step of `thm:pencil-lifted-coverage`): let `G`
-satisfy the standing hypotheses and be 2-edge-connected, with `G − v` connected for every body `v`,
-some body of degree other than two, and no planar-rigid set. Then `G` reduces to the graphs smaller
-than it: at a usable chain (`Graph.IsChain.stepApplies_of_chainUsable`), or, when no chain is
-usable, by contraction at the core that `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore` gives
-(`Graph.SimpleConnectedTwoLeDegree.stepApplies_of_additiveCore`). This covers the sparse theta
-graphs, at a usable chain or a core (`rem:pencil-lifted-theta`): the one whose paths have `1`, `3`
+/-- **The sparse case of the structural coverage** (a step of `thm:pencil-lifted-rank-three`): let
+`G` satisfy the standing hypotheses and be 2-edge-connected, with `G − v` connected for every body
+`v`, some body of degree other than two, and no planar-rigid set. Then `G` reduces to the graphs
+smaller than it: at a usable chain (`Graph.IsChain.stepApplies_of_chainUsable`), or, when no chain
+is usable, by contraction at the core that `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore`
+gives (`Graph.SimpleConnectedTwoLeDegree.stepApplies_of_additiveCore`). This covers the sparse theta
+graphs, at a usable chain or a core (`rem:pencil-theta-graphs`): the one whose paths have `1`, `3`
 and `3` edges has no usable chain, as its two longer paths are chains with two interior bodies and
 adjacent ends. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_sparse {G : Graph α β}
@@ -378,12 +379,12 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies_of_sparse {G : Graph
     obtain ⟨W, r, hr, hWss, hW2, hdef3, hadd, hatt⟩ := hG.exists_additiveCore h2c hhub hS hu
     exact hG.stepApplies_of_additiveCore htec hr hWss hW2 hdef3 hadd hatt
 
-/-- **The structural coverage** (`thm:pencil-lifted-coverage`): every graph satisfying the standing
-hypotheses reduces to the graphs smaller than it. The cases of the table, in order: `G` not
-2-edge-connected, or `G − v` disconnected for a body `v` (`lem:pencil-lifted-cut-reduces`); every
+/-- **The structural coverage** (`thm:pencil-lifted-rank-three`): every graph satisfying the
+standing hypotheses reduces to the graphs smaller than it. The cases of the table, in order: `G` not
+2-edge-connected, or `G − v` disconnected for a body `v` (`lem:pencil-cut-two-sides`); every
 body
-of degree two (`lem:pencil-lifted-cycle-reduces`); `def₂(G) = def₃(G)` (`Graph.StepApplies.flat`); a
-planar-rigid set (`lem:pencil-lifted-planar-rigid-reduces`), where `def₂(G) > def₃(G) ≥ 0`
+of degree two (`lem:pencil-all-degree-two`); `def₂(G) = def₃(G)` (`Graph.StepApplies.flat`); a
+planar-rigid set (`lem:pencil-maximal-planar-rigid`), where `def₂(G) > def₃(G) ≥ 0`
 (`lem:deficiency-antitone`); otherwise the sparse case
 (`Graph.SimpleConnectedTwoLeDegree.stepApplies_of_sparse`). -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies {G : Graph α β}
@@ -412,7 +413,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.stepApplies {G : Graph α β}
   push Not at hrig
   exact hG.stepApplies_of_sparse h2c htec hcyc hrig
 
-/-- **The general configuration attains** (`thm:pencil-lifted-coverage`): over an infinite field,
+/-- **The general configuration attains** (`thm:pencil-lifted-rank-three`): over an infinite field,
 the general configuration of every graph satisfying the standing hypotheses (simple and connected,
 of minimum degree at least two) attains, by the induction on the number of bodies
 (`Graph.HasLiftedRank.of_simpleConnectedTwoLeDegree_of_stepApplies`) with the structural coverage as

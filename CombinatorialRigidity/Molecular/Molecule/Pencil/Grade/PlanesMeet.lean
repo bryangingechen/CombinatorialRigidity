@@ -13,7 +13,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Flat
 /-!
 # Two closed neighbourhoods of an ear meet in a subspace of general dimension
 
-The node `lem:pencil-d-planes-meet` of `blueprint/src/chapter/pencil-induction.tex`:
+The node `lem:pencil-planes-meet` of `blueprint/src/chapter/pencil-induction.tex`:
 `Graph.exists_mvPolynomial_planesMeet`, with the space of differences of lifting planes
 `Graph.liftingPlanesDiff` (`def:pencil-lifting-planes-diff`, the `E` of the chapter).
 
@@ -55,7 +55,7 @@ theorem _root_.Graph.liftingPlanesDiff_eq_top_of_notMem {G : Graph α β} {q : �
   have hv : v ≠ b := fun h => hb (h ▸ he.right_mem)
   simp [hu, hv]
 
-/-- **A fixed inverse reads the plane off the heights** (a step of `lem:pencil-d-planes-meet`):
+/-- **A fixed inverse reads the plane off the heights** (a step of `lem:pencil-planes-meet`):
 at a body `v` of an admissible picture there are three members `t` of the closed neighbourhood and
 a matrix `N` such that every affine function `h` agreeing with a height `z` on the closed
 neighbourhood is `N` applied to the values of `z` at `t`. `N` is the inverse of the matrix of the
@@ -77,7 +77,7 @@ theorem exists_inv_of_isAdmissiblePicture {G : Graph α β} {q : α × Fin 2 →
     rfl
   rw [← this, Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hu, Matrix.one_mulVec]
 
-/-- **The intersection of two images of `σ`** (a step of `lem:pencil-d-planes-meet`): the common
+/-- **The intersection of two images of `σ`** (a step of `lem:pencil-planes-meet`): the common
 vectors of the images of `σ_la` and `σ_lb` have dimension `3 − rank` of the rows `lb i − la i`:
 they are `σ_la` of the common kernel of the forms `ξ ↦ (lb i − la i) ⬝ᵥ ξ`. -/
 theorem finrank_inf_range_gradeSigma (la lb : Fin m → Fin 3 → K) :
@@ -125,7 +125,7 @@ theorem finrank_inf_range_gradeSigma (la lb : Fin m → Fin 3 → K) :
 
 
 /-- The ear's two interior links and the two ends, read off the path (a step of
-`lem:pencil-d-planes-meet`). -/
+`lem:pencil-planes-meet`). -/
 theorem isLink_ear_two {G : Graph α β} {y : Fin 2 → α} {a b : α} {e : Fin 3 → β}
     (hpath : ∀ i : Fin 3, G.IsLink (e i) (pathVertex a y b i.castSucc) (pathVertex a y b i.succ)) :
     G.IsLink (e 0) a (y 0) ∧ G.IsLink (e 1) (y 0) (y 1) ∧ G.IsLink (e 2) (y 1) b := by
@@ -142,7 +142,7 @@ theorem isLink_ear_two {G : Graph α β} {y : Fin 2 → α} {a b : α} {e : Fin 
 
 
 /-- At a body of an admissible picture, a vector orthogonal to every picture point of the closed
-neighbourhood is zero (a step of `lem:pencil-d-planes-meet`). -/
+neighbourhood is zero (a step of `lem:pencil-planes-meet`). -/
 theorem eq_zero_of_dotProduct_closedNbhd {G : Graph α β} {q : α × Fin 2 → K}
     (hq : G.IsAdmissiblePicture q) {v : α} (hv : v ∈ V(G)) {x : Fin 3 → K}
     (hx : ∀ w ∈ G.closedNbhd v, x ⬝ᵥ pencilPicturePoint q w = 0) : x = 0 := by
@@ -151,7 +151,7 @@ theorem eq_zero_of_dotProduct_closedNbhd {G : Graph α β} {q : α × Fin 2 → 
   rw [this]
   exact Matrix.mulVec_zero N
 
-/-- **The ear extension** (a step of `lem:pencil-d-planes-meet`, *The differences for G*): a
+/-- **The ear extension** (a step of `lem:pencil-planes-meet`, *The differences for G*): a
 family of lifting planes of `G[V₁]` extends along the open ear `a − y 0 − y 1 − b` to one of `G`
 with the same values at `a` and `b`. The two new planes are `h_a + c₁ ℓ₁` and
 `h_a + c₁ ℓ₁ + c₂ ℓ₂`, where `ℓ₁, ℓ₂, ℓ₃` are the cross products of the picture points of
@@ -297,7 +297,7 @@ theorem exists_mem_liftingPlanes_extend_ear {G : Graph α β} {V₁ : Set α} {y
 
 
 /-- **A height with prescribed planes at two bodies is a family of lifting planes** (a step of
-`lem:pencil-d-planes-meet`): a height `z ∈ L(q)` and affine functions `ha`, `hb` agreeing with `z`
+`lem:pencil-planes-meet`): a height `z ∈ L(q)` and affine functions `ha`, `hb` agreeing with `z`
 on the closed neighbourhoods of two bodies `a ≠ b` of `G` extend to a family in `F(q)`, as in
 `Graph.finrank_liftingPlanes`. -/
 theorem exists_mem_liftingPlanes_of_mem_liftingSpace {G : Graph α β} {q : α × Fin 2 → K}
@@ -328,7 +328,7 @@ theorem exists_mem_liftingPlanes_of_mem_liftingSpace {G : Graph α β} {q : α �
   · rw [sub_dotProduct, ← hH u hu v hvu, ← hH v hv v (Or.inl rfl), sub_self]
 
 /-- **`Φ` of a family of lifting planes agrees with it on the closed neighbourhoods** (a step of
-`lem:pencil-d-planes-meet`): at a body `v` of `G`, `Φ h` takes the value `h_v ⬝ (x_w, y_w, 1)` at
+`lem:pencil-planes-meet`): at a body `v` of `G`, `Φ h` takes the value `h_v ⬝ (x_w, y_w, 1)` at
 every `w` in the closed neighbourhood of `v`. -/
 theorem _root_.Graph.liftingPlanesEval_apply_of_mem_closedNbhd {G : Graph α β}
     {q : α × Fin 2 → K} {h : α → Fin 3 → K} (hh : h ∈ G.liftingPlanes q) {v w : α}
@@ -342,7 +342,7 @@ theorem _root_.Graph.liftingPlanesEval_apply_of_mem_closedNbhd {G : Graph α β}
     simpa [Graph.liftingPlanesEval, hwV] using this
 
 
-/-- `lem:pencil-d-planes-meet`: at an admissible picture of `G`, whose open ear `a − y 0 − y 1 − b`
+/-- `lem:pencil-planes-meet`: at an admissible picture of `G`, whose open ear `a − y 0 − y 1 − b`
 on `V₁` has two interior bodies, general heights cut `Π_a ∩ Π_b` to dimension `3 − min(m, r)`, where
 `r` is the dimension of the differences of lifting planes of `G[V₁]`. `R` is rank openness
 (`exists_mvPolynomial_le_finrank_span_of_repr`) for the rows `lb i − la i`, which are linear in `z`

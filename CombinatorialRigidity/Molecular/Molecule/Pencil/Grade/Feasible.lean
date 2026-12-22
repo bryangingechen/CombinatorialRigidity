@@ -12,8 +12,8 @@ public import CombinatorialRigidity.Mathlib.Algebra.MvPolynomial.Monad
 /-!
 # Nondegeneracy-feasibility in every dimension
 
-`lem:pencil-d-nondegenerate-feasible` (`blueprint/src/chapter/pencil-nondegenerate.tex`,
-`sec:pencil-d-generic`): in grade `k ≥ 2` a multigraph on finitely many bodies is
+`lem:pencil-nondegenerate-dimensions` (`blueprint/src/chapter/pencil-nondegenerate.tex`,
+`sec:pencil-claim-c-theorem`): in grade `k ≥ 2` a multigraph on finitely many bodies is
 nondegeneracy-feasible (`GradedPencilNondegFeasible`) exactly when its conditions are met by some
 point configuration and subspaces (`gradedPencilNondegFeasible_iff`).
 
@@ -140,7 +140,7 @@ theorem isZariskiOpen_ne_zero {σ : Type*} {n : ℕ} (f : (σ → K) → Fin n �
   exact (linearIndependent_unique_iff (v := fun _ : (Set.univ : Set Unit) => f s)).symm
 
 /-- **Two nonempty Zariski-open sets meet**, over an infinite field
-(`lem:pencil-lifted-fibre-intersection` in the ambient space). -/
+(`lem:pencil-two-polynomials` in the ambient space). -/
 theorem IsZariskiOpen.exists_mem_inter [Infinite K] {σ : Type*} {U V : Set (σ → K)}
     (hU : IsZariskiOpen U) (hV : IsZariskiOpen V) {s₁ s₂ : σ → K} (h₁ : s₁ ∈ U) (h₂ : s₂ ∈ V) :
     ∃ s, s ∈ U ∧ s ∈ V := by
@@ -155,7 +155,7 @@ theorem IsZariskiOpen.exists_mem_inter [Infinite K] {σ : Type*} {U V : Set (σ 
 /-! ## A pencil realization from its incidences -/
 
 /-- **A pencil realization from normals and subspaces** (part (1) of
-`lem:pencil-d-point-configuration`, with some framework): nonzero normals on `V(G)`, independent at
+`lem:pencil-independent-normals`, with some framework): nonzero normals on `V(G)`, independent at
 the ends of every link, and three-dimensional subspaces containing the normals of the closed
 neighbourhoods give a pencil realization. On a nonempty `α` it is `toPatchedBodyHinge` at the
 selector `G.endsOf`; on an empty `α`, a constant nonzero hinge. -/
@@ -337,7 +337,7 @@ theorem rowsMap_apply_eq_zero {N : ℕ} {r : Fin 4 → Fin N → K} {P : Submodu
   mem_dotPerp.1 ht x hx
 
 /-- **One projection for a set of three subspaces** (a step of
-`lem:pencil-d-nondegenerate-feasible`): three-dimensional `P₁, P₂, P₃ ∋ b ≠ 0`, pairwise meeting
+`lem:pencil-nondegenerate-dimensions`): three-dimensional `P₁, P₂, P₃ ∋ b ≠ 0`, pairwise meeting
 in dimension at most two and all three in dimension at most one, have a linear map `π` to `K⁴`,
 injective on each, whose images meet in dimension at most one. Its rows are a form `f` with
 `f(b) ≠ 0` and forms `μ_i` vanishing on `P_i` (`exists_forms_three`). -/
@@ -415,7 +415,7 @@ theorem exists_rowsMap_three {N : ℕ} {b : Fin N → K} (hb : b ≠ 0)
       _ = 1 := finrank_span_singleton (by simp)
 
 /-- **One projection for a set of two subspaces** (a step of
-`lem:pencil-d-nondegenerate-feasible`): three-dimensional `P₁ ≠ P₂ ∋ b ≠ 0` have a linear map to
+`lem:pencil-nondegenerate-dimensions`): three-dimensional `P₁ ≠ P₂ ∋ b ≠ 0` have a linear map to
 `K⁴`, injective on both, whose images meet in dimension at most two. Its rows are `f` with
 `f(b) ≠ 0`, `μ_i` vanishing on `P_i` and not on the other, and `g` vanishing at `b`. -/
 theorem exists_rowsMap_two {N : ℕ} {b : Fin N → K} (hb : b ≠ 0)
@@ -530,7 +530,7 @@ theorem comp_eq_vec3 {N M : ℕ} (π : (Fin N → K) →ₗ[K] (Fin M → K)) (�
   funext j; fin_cases j <;> rfl
 
 /-- **The image of a subspace is the orthogonal of `ν`** (a step of
-`lem:pencil-d-nondegenerate-feasible`): where `ν = πβ₀ × πβ₁ × πβ₂ ≠ 0`, for a spanning family
+`lem:pencil-nondegenerate-dimensions`): where `ν = πβ₀ × πβ₁ × πβ₂ ≠ 0`, for a spanning family
 `β` of `P`, `π` is injective on `P` and `πP = ν^⊥`. -/
 theorem map_eq_dotPerp_cross₃ {N : ℕ} {π : (Fin N → K) →ₗ[K] (Fin 4 → K)}
     {P : Submodule K (Fin N → K)} {β : Fin 3 → Fin N → K}
@@ -587,7 +587,7 @@ theorem exists_injOn_of_finrank_eq_three {N : ℕ} {P : Submodule K (Fin N → K
     simpa [ι, Fin.castSucc_injective, Function.Injective.extend_apply] using this
   exact congrArg Subtype.val (e.injective (hι h))
 
-/-- **One projection for one set** (a step of `lem:pencil-d-nondegenerate-feasible`, (b) at one
+/-- **One projection for one set** (a step of `lem:pencil-nondegenerate-dimensions`, (b) at one
 body and one set): `exists_rowsMap_two` or `exists_rowsMap_three`, as a nondegenerate set has at
 most three members. -/
 theorem exists_injOn_finrank_iInf_map_le {N : ℕ} {G : Graph α β} {b : α → Fin N → K}
@@ -650,7 +650,7 @@ theorem exists_injOn_finrank_iInf_map_le {N : ℕ} {G : Graph α β} {b : α →
     · rw [Finset.iInf_insert, Finset.iInf_insert, Finset.iInf_singleton, h, ← inf_assoc]; omega
 
 /-- **A projection to `K⁴` keeping nondegeneracy** (the core of
-`lem:pencil-d-nondegenerate-feasible`): a linear map `π : K^N → K⁴` injective on every `Π_v` and
+`lem:pencil-nondegenerate-dimensions`): a linear map `π : K^N → K⁴` injective on every `Π_v` and
 satisfying (b) at every body and set. Each requirement is the independence of vectors with
 polynomial coordinates in the entries of `π` (`ν_w`, the `cross₃` of `π` on a basis of `Π_w`), so
 open, and holds at some `π` (`exists_injOn_of_finrank_eq_three`,
@@ -741,7 +741,7 @@ theorem exists_proj_of_pencilNondegConditions [Infinite K] [Finite α] {N : ℕ}
   exact ((hreq x hSV).1 (hx (.inr (v, S)) ⟨hv, hS, h2⟩)).2
 
 /-- **Nondegeneracy-feasibility does not depend on the dimension**
-(`lem:pencil-d-nondegenerate-feasible`), at grade `k ≥ 2`, that is `d = k + 1 ≥ 3`. -/
+(`lem:pencil-nondegenerate-dimensions`), at grade `k ≥ 2`, that is `d = k + 1 ≥ 3`. -/
 theorem gradedPencilNondegFeasible_iff [Infinite K] [Finite α] {k : ℕ} (hk : 2 ≤ k)
     (G : Graph α β) : GradedPencilNondegFeasible K k G ↔ PencilNondegFeasible K G := by
   rw [← gradedPencilNondegFeasible_two_iff]

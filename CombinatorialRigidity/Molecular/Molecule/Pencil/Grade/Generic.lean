@@ -11,8 +11,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Reduction
 /-!
 # The generic conjunct and the headline, in every dimension
 
-`thm:pencil-d-generic` and `cor:pencil-d-claims` of
-`blueprint/src/chapter/pencil-nondegenerate.tex`, `sec:pencil-d-generic`.
+`thm:pencil-nondegenerate-rank` and `cor:pencil-claims` of
+`blueprint/src/chapter/pencil-nondegenerate.tex`, `sec:pencil-claim-c-theorem`.
 
 * `HasNondegLiftRank.hasGradedNondegPencilRealization` (the last step): a lift of full rank is
   a generic realization in dimension `r + 3` (`IsNondegPencilPlaneRealization.lift`).
@@ -24,8 +24,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Reduction
   (`Grade/LiftNoRigid.lean`), and the good ear or pendant triangle of `Grade/GoodEar.lean`, whose
   ear arm gets its condition from `holdsGenerally_earFree` (`Grade/EarFree.lean`) at the selectors
   `hasNondegLiftRank_of_ear` is given.
-* `hasGradedNondegPencilRealization_of_simple` (`thm:pencil-d-generic`), and
-  `Graph.graded_pencil_claims` (`cor:pencil-d-claims`): the three conjuncts, the first two being
+* `hasGradedNondegPencilRealization_of_simple` (`thm:pencil-nondegenerate-rank`), and
+  `Graph.graded_pencil_claims` (`cor:pencil-claims`): the three conjuncts, the first two being
   `Graph.graded_pencil_realization_theorem`'s (`Grade/Reduction.lean`).
 -/
 
@@ -41,9 +41,9 @@ variable {K : Type*} [Field K] {α β : Type*}
 /-! ## From the lifts to a realization in dimension `d` -/
 
 /-- **A lift of full rank gives a generic realization** (the last step of
-`thm:pencil-d-generic`, part (2)): a lift of rank `tgt_d(G)` at a realization with `Q(b⁰) ≠ 0` is a
-nondegenerate realization in dimension `r + 3` (`IsNondegPencilPlaneRealization.lift`), whose rows
-are those of the panel-hinge framework. -/
+`thm:pencil-nondegenerate-rank`, part (2)): a lift of rank `tgt_d(G)` at a realization with
+`Q(b⁰) ≠ 0` is a nondegenerate realization in dimension `r + 3`
+(`IsNondegPencilPlaneRealization.lift`), whose rows are those of the panel-hinge framework. -/
 theorem HasNondegLiftRank.hasGradedNondegPencilRealization {r : ℕ} {G : Graph α β}
     (h : HasNondegLiftRank K r G) :
     HasGradedNondegPencilRealization K (r + 1 + 1) (r + 1 + 2) G := by
@@ -53,7 +53,7 @@ theorem HasNondegLiftRank.hasGradedNondegPencilRealization {r : ℕ} {G : Graph 
   rw [PanelHingeFramework.span_rigidityRows_toPatchedBodyHinge]
   exact hrank
 
-/-! ## The theorem (`thm:pencil-d-generic`) -/
+/-! ## The theorem (`thm:pencil-nondegenerate-rank`) -/
 
 /-- On three bodies a simple two-edge-connected graph is a triangle. -/
 theorem adj_of_twoEdgeConnected_ncard_eq_three [Finite α] [Finite β] {G : Graph α β}
@@ -73,7 +73,7 @@ theorem adj_of_twoEdgeConnected_ncard_eq_three [Finite α] [Finite β] {G : Grap
   omega
 
 /-- **The nondegenerate realizations of a simple graph with a body lift to full rank**, if it has
-any (`thm:pencil-d-generic`, the induction). -/
+any (`thm:pencil-nondegenerate-rank`, the induction). -/
 theorem hasNondegLiftRank_of_simple [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : Graph α β}
     (hS : G.Simple) (hne : V(G).Nonempty) (hfeas : PencilNondegFeasible K G) :
     HasNondegLiftRank K r G := by
@@ -187,7 +187,7 @@ theorem hasNondegLiftRank_of_simple [Infinite K] [Finite α] [Finite β] (r : �
       exact hW.adj_a.ne rfl
     · exact Set.ncard_lt_ncard (Set.sdiff_ssubset_left_iff.2 ⟨x, hW.adj_a.left_mem, rfl⟩)
 
-/-- **The generic conjunct, in every dimension** (`thm:pencil-d-generic`), in dimension
+/-- **The generic conjunct, in every dimension** (`thm:pencil-nondegenerate-rank`), in dimension
 `d = m + 2 ≥ 3`. -/
 theorem hasGradedNondegPencilRealization_of_simple [Infinite K] [Finite α] [Finite β] {m : ℕ}
     (hm : 1 ≤ m) {G : Graph α β} (hS : G.Simple) (hne : V(G).Nonempty)
@@ -197,7 +197,7 @@ theorem hasGradedNondegPencilRealization_of_simple [Infinite K] [Finite α] [Fin
   exact (hasNondegLiftRank_of_simple r hS hne
     ((gradedPencilNondegFeasible_iff (by omega) G).1 hfeas)).hasGradedNondegPencilRealization
 
-/-- **The conditioned pair, in every dimension** (`cor:pencil-d-claims`), in dimension
+/-- **The conditioned pair, in every dimension** (`cor:pencil-claims`), in dimension
 `d = m + 2 ≥ 3`. The first two conjuncts hold at `m = 0` too
 (`Graph.graded_pencil_realization_theorem`). The hypothesis `1 ≤ m` is for the third
 (`hasGradedNondegPencilRealization_of_simple`). -/

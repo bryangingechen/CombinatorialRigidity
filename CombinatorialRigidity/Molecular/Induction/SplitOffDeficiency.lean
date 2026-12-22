@@ -171,7 +171,7 @@ theorem splitOff_deficiency_le [Finite α] [Finite β] {G : Graph α β} {n : �
 
 The upper bound when the new edge `ab` takes the label `eₐ` (`G.splitOff v a b eₐ`), the form in
 which the steps at a chain, of `blueprint/src/chapter/pencil-induction.tex`, suppress a vertex of
-degree two (`sec:pencil-d-short`). `eₐ` does not join two parts of the extended partition, as its
+degree two (`sec:pencil-chain-four`). `eₐ` does not join two parts of the extended partition, as its
 ends `v` and `a` are in one part, so the proof of `splitOff_deficiency_le` goes through. -/
 
 /-- **Suppressing a vertex of degree two** (`lem:splitoff-deficiency-reuse`): under the hypotheses
@@ -190,7 +190,7 @@ theorem splitOff_deficiency_le_of_eq_left [Finite α] [Finite β] {G : Graph α 
 /-! ### Splitting off with a gap in the merged deficiency (`lem:splitoff-deficiency-merged`)
 
 The steps at a chain with one or two interior bodies in `pencil-induction.tex` use this bound
-(`sec:main-component-orbit`). Let `G' = G[V(G) ∖ {v}]`, and let `H` be `G` split off at `v` with the
+(`sec:pencil-chain-one-two`). Let `G' = G[V(G) ∖ {v}]`, and let `H` be `G` split off at `v` with the
 label `e₀`, all of whose links in `G` are at `v`. Then `H` is `G'` with one more edge `e₀` joining
 `a` and `b`. A partition that separates `a` and `b` has one more edge across it in `H` than in `G'`,
 so its value drops by `D - 1`; one with `a` and `b` in one part has value at most the merged

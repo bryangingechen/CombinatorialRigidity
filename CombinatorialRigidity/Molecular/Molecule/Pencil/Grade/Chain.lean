@@ -14,8 +14,8 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # A cycle and a long open ear, in every dimension
 
-The last two nodes of `sec:pencil-d-long` (`blueprint/src/chapter/pencil-induction.tex`): the cycle
-and long-ear steps in dimension `m + 2`, the forms with `m` heights of
+The last two nodes of `sec:pencil-cycle-long-chains` (`blueprint/src/chapter/pencil-induction.tex`):
+the cycle and long-ear steps in dimension `m + 2`, the forms with `m` heights of
 `Graph.HasLiftedRank.of_cycle` and `Graph.HasLiftedRank.of_openEar` (derived from them, at the end
 of this file), on closed polygons with independent joins (`Grade/Polygon.lean`). The placements
 follow the CERT workbook (S6 (C1) and S7 (a) for the cycle, S6 (C1) with S2 (a) and S7 (b) for the
@@ -34,8 +34,8 @@ isomorphism from the joins to the hinges.
 
 ## Main results
 
-* `Graph.HasLiftedRankGrade.of_cycle`: `thm:pencil-d-cycle`.
-* `Graph.HasLiftedRankGrade.of_openEar`: `thm:pencil-d-open-ear-long`.
+* `Graph.HasLiftedRankGrade.of_cycle`: `thm:pencil-cycle`.
+* `Graph.HasLiftedRankGrade.of_openEar`: `thm:pencil-chain-long`.
 * `Graph.HasLiftedRankGrade.of_cycle_of_certificate`, `Graph.HasLiftedRankGrade.of_openEar_of_cert`:
   the steps at any independent joins.
 * `Graph.HasLiftedRank.of_cycle`, `Graph.HasLiftedRank.of_openEar`: the same two nodes at `d = 3`,
@@ -83,12 +83,12 @@ theorem card_le_finrank_of_linearIndependent_normalsJoin {α β : Type*} {G : Gr
     exact Submodule.mem_span_singleton_self _
   exact (Submodule.span_le.mpr (by rintro _ rfl; exact hT i)) hmem
 
-/-! ## A cycle, in every dimension (`thm:pencil-d-cycle`) -/
+/-! ## A cycle, in every dimension (`thm:pencil-cycle`) -/
 
 variable {α β : Type*}
 
 /-- **The closed neighbourhoods of the ends of the edge `ab` of a cycle** (a step of
-`thm:pencil-d-cycle`): on the cycle `a − x 0 − ⋯ − x (k − 1) − b − a`,
+`thm:pencil-cycle`): on the cycle `a − x 0 − ⋯ − x (k − 1) − b − a`,
 `k ≥ 1`, the closed neighbourhood of `a` lies in `{a, b, x 0}`, and that of `b` in
 `{b, a, x (k − 1)}`. The cycle is given as an edge `f` from `a` to `b` and the path
 `a − x 0 − ⋯ − x (k − 1) − b`, an open ear on `{a, b}` as in `MainComponent/Ear.lean`: its interior
@@ -144,7 +144,7 @@ theorem _root_.Graph.closedNbhd_cycle_subset {G : Graph α β} {k : ℕ} {x : Fi
       · exact Or.inr (Or.inl h2)
 
 /-- **A cycle attains once `min (k + 2) D` of its edges have independent joins at some picture and
-heights** (a step of `thm:pencil-d-cycle`: the picture and the count): the cycle is the edge `f`
+heights** (a step of `thm:pencil-cycle`: the picture and the count): the cycle is the edge `f`
 together with the open ear `a - x₁ - ⋯ - x_k - b`, `D = screwDim (m + 1)`. Every closed
 neighbourhood has three members, so every height is a lifting height of the cycle
 (`Graph.liftingRestrict` of the given heights, `exists_dotProduct_of_ncard_closedNbhd_le_three`),
@@ -403,11 +403,11 @@ theorem _root_.Graph.HasLiftedRankGrade.of_cycle_of_certificate [Infinite K] [Fi
 theorem three_le_screwDim_succ : 3 ≤ screwDim (m + 1) :=
   (Nat.choose_le_choose 2 (by omega : 3 ≤ m + 1 + 2)).trans' (by decide)
 
-/-- **A cycle attains, in every dimension** (`thm:pencil-d-cycle`, CERT S6 (C1) and S7 (a)): a
+/-- **A cycle attains, in every dimension** (`thm:pencil-cycle`, CERT S6 (C1) and S7 (a)): a
 cycle on `k + 2` bodies, the open ear `a - x₁ - ⋯ - x_k - b` and one edge `ab`, attains at `m`
 heights over an infinite field. The placement puts a closed `N`-gon with independent joins,
 `N = min (k + 2) D`, under the bodies: `c j` at the vertex `polygonCollapse N (k + 2) j`
-(`lem:pencil-d-polygon-collapse`), which is `j` when `N = k + 2`. `polygonCollapseEdge` then picks
+(`lem:pencil-polygon-collapse`), which is `j` when `N = k + 2`. `polygonCollapseEdge` then picks
 `N` distinct cyclic edges carrying `J₀, …, J_{N-1}`, and the certificate lemma does the rest. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_cycle [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} {f : β}
@@ -462,10 +462,10 @@ theorem _root_.Graph.HasLiftedRankGrade.of_cycle [Infinite K] [Finite α] [Finit
   obtain ⟨h1, h2⟩ := polygonCollapse_polygonCollapseEdge (by omega) (min_le_left _ _) l
   rw [h1, h2]
 
-/-! ## An open ear with `D − 1` or more interior bodies (`thm:pencil-d-open-ear-long`) -/
+/-! ## An open ear with `D − 1` or more interior bodies (`thm:pencil-chain-long`) -/
 
 /-- **An open ear attains once `n` of its edges have independent joins, at heights that are
-lifting heights** (a step of `thm:pencil-d-open-ear-long`: the picture, the heights and the count):
+lifting heights** (a step of `thm:pencil-chain-long`: the picture, the heights and the count):
 `G[V₁]`
 attains, the heights `zs` are lifting heights of `G` at every admissible picture, and the joins of
 the `n` ear edges are independent at `(q₀, zs)` and `k + 1 + def(G[V₁]) ≤ n + def(G)`. The picture
@@ -559,10 +559,10 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_of_cert [Infinite K] [Finite 
         ⊔ Submodule.span K (Set.range (F.supportExtensor ∘ e))) : ℤ) := by exact_mod_cast hdim
   linarith
 
-/-- **A long open ear attains, in every dimension** (`thm:pencil-d-open-ear-long`, CERT S6 (C1)
+/-- **A long open ear attains, in every dimension** (`thm:pencil-chain-long`, CERT S6 (C1)
 with S2 (a) and S7 (b)): an open ear with `k ≥ D - 1` interior bodies on `V₁`, over an infinite
 field, passes attainment of `G[V₁]` to `G`. The placement puts the normalized `D`-gon `Y` under the
-ear (`lem:pencil-d-polygon-collapse`, for the `k + 1` bodies `a, x 0, …, x (k - 1)`): `x i` at
+ear (`lem:pencil-polygon-collapse`, for the `k + 1` bodies `a, x 0, …, x (k - 1)`): `x i` at
 `Y (polygonCollapse D (k + 1) (i + 1))` and every other body at `p₀`, so `a` and `b` are at `Y 0`,
 and every height vanishes on `V₁`, on `x 0` (at `p₂`) and on `x (k - 1)` (at `p₁`), hence is a
 lifting height of `G` (`Graph.mem_liftingSpace_of_ear`). The `D` ear edges carry `J₀, …, J_{D-1}`,
@@ -669,7 +669,7 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar [Infinite K] [Finite α] [Fin
 
 /-! ## The case `d = 3`: the cycle and the long chain at one height -/
 
-/-- **A cycle, at `d = 3`** (`thm:pencil-d-cycle`): over an infinite field, the cycle
+/-- **A cycle, at `d = 3`** (`thm:pencil-cycle`): over an infinite field, the cycle
 `a − x 0 − ⋯ − x (k − 1) − b − a` on `k + 2 ≥ 3` bodies attains, with no further hypothesis; its
 edges are the path edges `e i` and an edge `f` from `a` to `b`.
 
@@ -686,7 +686,7 @@ theorem _root_.Graph.HasLiftedRank.of_cycle [Infinite K] [Finite α] [Finite β]
   Graph.hasLiftedRankGrade_one_iff.1 <|
     Graph.HasLiftedRankGrade.of_cycle (m := 1) hk hcover hinj hxa hxb hab hf hpath honly
 
-/-- **An open ear with at least five interior bodies, at `d = 3`** (`thm:pencil-d-open-ear-long`):
+/-- **An open ear with at least five interior bodies, at `d = 3`** (`thm:pencil-chain-long`):
 over an infinite field, let `G` satisfy the standing hypotheses, with
 `V(G) = V₁ ∪ {x 0, …, x (k − 1)}`, the interior bodies distinct and outside `V₁`, and let the path
 `a − x 0 − ⋯ − x (k − 1) − b`

@@ -13,9 +13,9 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Cut
 # Two stars, the insertion and the kernel curve, in every dimension
 
 The linear algebra of the chains with four or more interior bodies in
-`blueprint/src/chapter/pencil-induction.tex`, `sec:pencil-d-short`: the five nodes
-`lem:pencil-d-two-stars`, `lem:pencil-d-form-radical`, `lem:pencil-d-insertion`,
-`lem:pencil-d-kernel-curve` and `lem:pencil-d-stars-four`, in dimension `d = k + 1`, on
+`blueprint/src/chapter/pencil-induction.tex`, `sec:pencil-chain-four`: the five nodes
+`lem:pencil-two-stars`, `lem:pencil-form-radical`, `lem:pencil-insertion`,
+`lem:pencil-form-moving-family` and `lem:pencil-stars-four`, in dimension `d = k + 1`, on
 `V = Fin (k + 2) → K` with `D = screwDim k`. The arguments are those of the SHORT-CORE workbook
 (`notes/attacks/short-core/workbook.md`), S1, S6, S19, S22 and S35.
 
@@ -27,24 +27,24 @@ set of `x` with `φ (x ∧ u) = 0` for every `u`.
 * `starGrade`: `def:pencil-star`.
 * `starGrade_sup_starGrade_eq_ker`, `finrank_starGrade_sup_starGrade`,
   `dualAnnihilator_starGrade_sup_starGrade`, `mem_dualAnnihilator_starGrade_sup_starGrade_iff`:
-  `lem:pencil-d-two-stars`. (1) Two stars sum to a space of dimension `2d - 1`, which is the kernel
+  `lem:pencil-two-stars`. (1) Two stars sum to a space of dimension `2d - 1`, which is the kernel
   of `⋀²` of the quotient map by `⟨y, y'⟩`; (2) their annihilator is the forms with `y` and `y'` in
   their radical, which are the forms through that map.
-* `finrank_add_two_le_of_forall_ιMulti_eq_zero`: `lem:pencil-d-form-radical`, a nonzero form on
+* `finrank_add_two_le_of_forall_ιMulti_eq_zero`: `lem:pencil-form-radical`, a nonzero form on
   `⋀² V` whose radical holds `A` has `dim A + 2 ≤ dim V`.
 * `starGrade_smul`: the star of a nonzero multiple is the same, for the scale invariance of the
   stars condition (`Grade/Short.lean`).
-* `exists_insertion_gain_grade`: `lem:pencil-d-insertion` (1), putting a body back at `y + t u`
+* `exists_insertion_gain_grade`: `lem:pencil-insertion` (1), putting a body back at `y + t u`
   between `y` and `y'` raises the span by one for some `t ≠ 0` when `y ∨ u` lies outside it.
-* `exists_insertion_of_starGrade_sup`: `lem:pencil-d-insertion` (2), the insertion between two
+* `exists_insertion_of_starGrade_sup`: `lem:pencil-insertion` (2), the insertion between two
   affine points when `W` does not hold both stars, or is everything.
-* `exists_mvPolynomial_dual_kernel_curve`: `lem:pencil-d-kernel-curve`, its parameters a subspace
-  `L` of `σ → K`. It is `exists_mvPolynomial_kernel_curve`, on the kernel of a matrix with
+* `exists_mvPolynomial_dual_kernel_curve`: `lem:pencil-form-moving-family`, its parameters a
+  subspace `L` of `σ → K`. It is `exists_mvPolynomial_kernel_curve`, on the kernel of a matrix with
   polynomial entries, read on the forms killing a family.
-* `exists_mvPolynomial_starsFour`: `lem:pencil-d-stars-four`, on the family `starsFamily`, with the
+* `exists_mvPolynomial_starsFour`: `lem:pencil-stars-four`, on the family `starsFamily`, with the
   first-order argument `eq_zero_of_starsFour_firstOrder`. The family, at two interior points, also
-  serves `lem:pencil-d-stars-three` (`Grade/StarsThree.lean`).
-* `not_starGrade_sup_le_of_finrank_le_two`: a step of `thm:pencil-d-open-ear-three`
+  serves `lem:pencil-stars-three` (`Grade/StarsThree.lean`).
+* `not_starGrade_sup_le_of_finrank_le_two`: a step of `thm:pencil-chain-three`
   (`Grade/ShortThree.lean`). At independent points, `ρ` of dimension at most `2` and the three
   joins of the ear do not span both stars once `d ≥ 4`.
 
@@ -61,7 +61,7 @@ open scoped Matrix
 
 variable {K : Type*} [Field K] {k : ℕ}
 
-/-! ## The star of a point and two stars (`lem:pencil-d-two-stars`) -/
+/-! ## The star of a point and two stars (`lem:pencil-two-stars`) -/
 
 /-- The star of `y` (`def:pencil-star`): the span of the joins `y ∨ u`, `u ∈ K^(k+2)`, the lines
 through `y`. -/
@@ -81,7 +81,7 @@ theorem starGrade_smul {c : K} (hc : c ≠ 0) (y : Fin (k + 2) → K) :
   rw [starGrade, starGrade, h, ← Set.smul_set_range]
   exact Submodule.span_smul_eq_of_isUnit _ _ hc.isUnit
 
-/-- The kernel, from which `lem:pencil-d-two-stars` (1) follows. For any `y`, `y'`, the sum of their
+/-- The kernel, from which `lem:pencil-two-stars` (1) follows. For any `y`, `y'`, the sum of their
 stars is the kernel of `⋀²` of the quotient map `K^(k+2) → K^(k+2) ⧸ ⟨y, y'⟩`. The stars lie in it,
 as `ȳ ∧ ū = 0`. Conversely let `P = s ∘ mkQ` for a linear section `s` of the quotient map. Then
 `a ∨ b - P a ∨ P b = (a - P a) ∨ b - (b - P b) ∨ P a`, and `a - P a`, `b - P b ∈ ⟨y, y'⟩`, so every
@@ -139,7 +139,7 @@ theorem starGrade_sup_starGrade_eq_ker (y y' : Fin (k + 2) → K) :
       rw [hP, exteriorPower.map_comp, LinearMap.comp_apply, LinearMap.mem_ker.mp hω, map_zero]
     simpa [h0] using hL ω
 
-/-- `lem:pencil-d-two-stars`, part (1), the dimension. For linearly independent `y`, `y'`, the sum
+/-- `lem:pencil-two-stars`, part (1), the dimension. For linearly independent `y`, `y'`, the sum
 of their stars has dimension `2d - 1 = 2k + 1`, and codimension `binom(d - 1, 2) = k.choose 2` in
 `⋀²`, of dimension `D = screwDim k`. By rank–nullity: the sum is the kernel of `⋀²` of the quotient
 map (`starGrade_sup_starGrade_eq_ker`), which is onto `⋀²` of a quotient of dimension `k`. -/
@@ -166,7 +166,7 @@ theorem finrank_starGrade_sup_starGrade {y y' : Fin (k + 2) → K}
     simp [Nat.choose_succ_succ', Nat.choose_one_right]; omega
   omega
 
-/-- The annihilator of the sum of two stars (`lem:pencil-d-two-stars` (2)), among the forms on
+/-- The annihilator of the sum of two stars (`lem:pencil-two-stars` (2)), among the forms on
 `⋀²`, as the set of forms that factor through `⋀²` of the quotient map by `⟨y, y'⟩`: the range of
 that map's dual, as the sum is its kernel (`starGrade_sup_starGrade_eq_ker`). -/
 theorem dualAnnihilator_starGrade_sup_starGrade (y y' : Fin (k + 2) → K) :
@@ -174,7 +174,7 @@ theorem dualAnnihilator_starGrade_sup_starGrade (y y' : Fin (k + 2) → K) :
       LinearMap.range (exteriorPower.map 2 (Submodule.span K {y, y'}).mkQ).dualMap := by
   rw [starGrade_sup_starGrade_eq_ker, LinearMap.range_dualMap_eq_dualAnnihilator_ker]
 
-/-- `lem:pencil-d-two-stars`, part (2). A form `φ` on `⋀²` annihilates the sum of
+/-- `lem:pencil-two-stars`, part (2). A form `φ` on `⋀²` annihilates the sum of
 the stars of `y` and `y'` iff both lie in its radical: `φ (y ∨ u) = φ (y' ∨ u) = 0` for every `u`.
 The joins `y ∨ u` and `y' ∨ u` span the sum. -/
 theorem mem_dualAnnihilator_starGrade_sup_starGrade_iff {y y' : Fin (k + 2) → K}
@@ -200,7 +200,7 @@ theorem eq_zero_of_forall_ιMulti_two_eq_zero {V : Type*} [AddCommGroup V] [Modu
   rw [LinearMap.compAlternatingMap_apply, hv]
   exact h _ _
 
-/-- `lem:pencil-d-form-radical`, on any finite-dimensional `V`. A nonzero form
+/-- `lem:pencil-form-radical`, on any finite-dimensional `V`. A nonzero form
 `φ` on `⋀² V` whose radical holds the subspace `A` (`φ (x ∧ u) = 0` for `x ∈ A` and every `u`) has
 `dim A + 2 ≤ dim V`. Some `φ (u ∧ w)` is nonzero (`eq_zero_of_forall_ιMulti_two_eq_zero`). Then
 `u ∉ A`, and `w ∉ A + K u`, as `φ (u ∧ (a + c u)) = -φ (a ∧ u) = 0` for `a ∈ A`. -/
@@ -233,9 +233,9 @@ theorem finrank_add_two_le_of_forall_ιMulti_eq_zero {V : Type*} [AddCommGroup V
   have h3 := Submodule.finrank_le (A ⊔ K ∙ u ⊔ K ∙ w)
   omega
 
-/-! ## Putting a body back next to a neighbour (`lem:pencil-d-insertion`) -/
+/-! ## Putting a body back next to a neighbour (`lem:pencil-insertion`) -/
 
-/-- A step of `lem:pencil-d-insertion`: if `y` has last coordinate `1` and its star is not in `W`,
+/-- A step of `lem:pencil-insertion`: if `y` has last coordinate `1` and its star is not in `W`,
 some `u` with last coordinate `0` has `y ∨ u ∉ W`, as `y ∨ v = y ∨ (v - v_last • y)`. -/
 theorem exists_notMem_normalsJoin_of_not_starGrade_le {y : Fin (k + 2) → K}
     (hy : y (Fin.last (k + 1)) = 1) {W : Submodule K (⋀[K]^2 (Fin (k + 2) → K))}
@@ -246,7 +246,7 @@ theorem exists_notMem_normalsJoin_of_not_starGrade_le {y : Fin (k + 2) → K}
   refine ⟨v + (-v (Fin.last (k + 1))) • y, by simp [hy], ?_⟩
   rwa [normalsJoin_add_right, normalsJoin_smul_right, normalsJoin_self, smul_zero, add_zero]
 
-/-- **Putting a body back next to a neighbour raises the span** (`lem:pencil-d-insertion` (1)), at
+/-- **Putting a body back next to a neighbour raises the span** (`lem:pencil-insertion` (1)), at
 every grade. If
 `y ∨ u ∉ W = R + K (y ∨ y')` over an infinite field, some `t ≠ 0` has
 `dim (R + span (y ∨ (y + t u), (y + t u) ∨ y')) ≥ dim W + 1`. That span holds `R`, `y ∨ u` and
@@ -291,7 +291,7 @@ theorem exists_insertion_gain_grade [Infinite K] (R : Submodule K (⋀[K]^2 (Fin
       ← Submodule.finrank_sup_span_singleton hnot]
     exact Submodule.finrank_mono (hle t ht)
 
-/-- `lem:pencil-d-insertion` (2) (SHORT-CORE workbook, S19 (c)). Over an infinite field, let `y₁`,
+/-- `lem:pencil-insertion` (2) (SHORT-CORE workbook, S19 (c)). Over an infinite field, let `y₁`,
 `y₃` have last coordinate `1`, and `W = R + K (y₁ ∨ y₃)`. If `W` holds both stars only when
 `W = ⋀²`, some `x₂` with last coordinate `1` has
 `dim (R + span (y₁ ∨ x₂, x₂ ∨ y₃)) ≥ min (dim W + 1) D`. When both stars lie in `W`, `W = ⋀²` and
@@ -324,11 +324,11 @@ theorem exists_insertion_of_starGrade_sup [Infinite K] (R : Submodule K (⋀[K]^
     obtain ⟨t, -, ht⟩ := exists_insertion_gain_grade R y₁ y₃ u hu
     exact ⟨y₁ + t • u, by simp [hy₁, hu3], (min_le_left _ _).trans ht⟩
 
-/-! ## A kernel vector to first order along a line (`lem:pencil-d-kernel-curve`) -/
+/-! ## A kernel vector to first order along a line (`lem:pencil-form-moving-family`) -/
 
-/-- Rank is open (a step of `lem:pencil-d-kernel-curve`): for a family `G s` whose coordinates in a
-basis `b` are polynomials in `s`, if `N ≤ dim span (G s₀)`, some polynomial `Q` with `Q s₀ ≠ 0` has
-`N ≤ dim span (G s)` wherever `Q s ≠ 0`. Take `N` members independent at `s₀`; they stay
+/-- Rank is open (a step of `lem:pencil-form-moving-family`): for a family `G s` whose coordinates
+in a basis `b` are polynomials in `s`, if `N ≤ dim span (G s₀)`, some polynomial `Q` with `Q s₀ ≠ 0`
+has `N ≤ dim span (G s)` wherever `Q s ≠ 0`. Take `N` members independent at `s₀`; they stay
 independent off the zero set of one of their minors
 (`exists_polynomial_ne_zero_of_linearIndependent_at_reindex`). -/
 theorem exists_mvPolynomial_le_finrank_span_of_repr {σ ι κ E : Type*} [Finite κ]
@@ -365,7 +365,7 @@ theorem exists_mvPolynomial_le_finrank_span_of_repr {σ ι κ E : Type*} [Finite
         rintro _ ⟨i, rfl⟩; exact ⟨_, rfl⟩))
 
 open Polynomial in
-/-- The first-order step of `lem:pencil-d-kernel-curve`. Over an infinite field, if
+/-- The first-order step of `lem:pencil-form-moving-family`. Over an infinite field, if
 no matrix `A + t Mw + t² M₂(t)` has rank above that of `A`, every `ξ₀` with `A ξ₀ = 0` has `ξ₁`
 with `A ξ₁ + Mw ξ₀ = 0`. Otherwise `Mw ξ₀ ∉ range A`, so vectors `A u_j` forming a basis of
 `range A`, with `Mw ξ₀`, are independent; the family `(A + t Mw + t² M₂(t)) u_j`,
@@ -435,9 +435,9 @@ theorem exists_mulVec_add_mulVec_eq_zero [Infinite K] {ι κ : Type*} [Finite ι
   have h2 : Module.finrank K (LinearMap.range (Mt t).mulVecLin) ≤ Module.finrank K R := hrank t
   omega
 
-/-- `lem:pencil-d-kernel-curve` (SHORT-CORE workbook, S6 and S35) for the kernel of a matrix `M`,
-with the parameters a subspace `L` of `σ → K` and the entries polynomials in the coordinates `σ`.
-Over an infinite field,
+/-- `lem:pencil-form-moving-family` (SHORT-CORE workbook, S6 and S35) for the kernel of a matrix
+`M`, with the parameters a subspace `L` of `σ → K` and the entries polynomials in the coordinates
+`σ`. Over an infinite field,
 some `μ`, nonzero at a point of `L`, has at every `y₀ ∈ L` with `μ y₀ ≠ 0`: the kernel of `M(y₀)`
 has the least dimension over `L`; and for `w ∈ L` with
 `M(y₀ + t w) = M(y₀) + t Mw + t² M₂(t)` for every `t`, every `ξ₀` with `M(y₀) ξ₀ = 0` has `ξ₁` with
@@ -483,7 +483,7 @@ theorem exists_mvPolynomial_kernel_curve [Infinite K] {σ ι κ : Type*} [Finite
     rw [← hcurve t]
     exact (hmax _ (L.add_mem hy₀ (L.smul_mem t hw))).trans hgen
 
-/-- `lem:pencil-d-kernel-curve`, the kernel curve read on forms. Let `F y` be a family in
+/-- `lem:pencil-form-moving-family`, the kernel curve read on forms. Let `F y` be a family in
 `E` whose coordinates in a basis `b` are polynomials `c` in `y`. Some `μ`, nonzero at a point of
 `L`, has at every `y₀ ∈ L` with `μ y₀ ≠ 0`, for `w ∈ L` with
 `F (y₀ + t w) = F y₀ + t F₁ + t² F₂` for every `t`: every form `φ₀` killing `F y₀` has a form `φ₁`
@@ -526,15 +526,15 @@ theorem exists_mvPolynomial_dual_kernel_curve [Infinite K] {σ ι κ E : Type*} 
   rw [hφ φ₀ (F₁ i), ← h]
   simp [LinearMap.sum_apply, Module.Basis.coord_apply, mul_comm]
 
-/-! ## A span containing two stars, at four or more interior bodies (`lem:pencil-d-stars-four`) -/
+/-! ## A span containing two stars, at four or more interior bodies (`lem:pencil-stars-four`) -/
 
 /-- A form on `⋀² K^(k+2)` that vanishes at every join is zero. -/
 theorem eq_zero_of_forall_normalsJoin_eq_zero {φ : Module.Dual K (⋀[K]^2 (Fin (k + 2) → K))}
     (h : ∀ u w, φ (normalsJoin u w) = 0) : φ = 0 :=
   eq_zero_of_forall_ιMulti_two_eq_zero h
 
-/-- A step of the first-order argument of `lem:pencil-d-stars-three`
-(`eq_zero_of_starsFour_firstOrder` makes it inline for `lem:pencil-d-stars-four`). Let the form `φ₁`
+/-- A step of the first-order argument of `lem:pencil-stars-three`
+(`eq_zero_of_starsFour_firstOrder` makes it inline for `lem:pencil-stars-four`). Let the form `φ₁`
 kill a subspace `W` that holds the star of `y`, with `φ₁ (y ∨ e_l) + φ₀ (u ∨ e_l) = 0` for each
 standard basis vector `e_l`. Then `u` lies in the radical of `φ₀`: by linearity
 `φ₁ (y ∨ v) + φ₀ (u ∨ v) = 0` for every `v`, and `y ∨ v ∈ W`. -/
@@ -551,7 +551,7 @@ theorem forall_normalsJoin_eq_zero_of_firstOrder {y u : Fin (k + 2) → K}
     AddHom.coe_mk, LinearMap.zero_apply] at h
   rwa [hW _ (hle (normalsJoin_mem_starGrade y v)), zero_add] at h
 
-/-- The pivot of the first-order argument of `lem:pencil-d-stars-three` (as at `Y 2` in
+/-- The pivot of the first-order argument of `lem:pencil-stars-three` (as at `Y 2` in
 `eq_zero_of_starsFour_firstOrder`). Let `p ∈ S`, and let each `u ∈ S` with `φ₀ (p ∨ u) = 0` lie in
 the radical of `φ₀`. Then all of `S` does: `p` does, as `p ∨ p = 0`, and then `φ₀ (p ∨ u) = 0` for
 every `u`. -/
@@ -562,8 +562,8 @@ theorem forall_mem_normalsJoin_eq_zero_of_pivot {S : Submodule K (Fin (k + 2) �
   have hp' := h p hp (by rw [normalsJoin_self, map_zero])
   exact fun u hu => h u hu (hp' u)
 
-/-- The points of the stars family (a step of `lem:pencil-d-stars-four` and
-`lem:pencil-d-stars-three`): the path `pa, Y 0, …, Y (n + 1), pb`, then the standard basis
+/-- The points of the stars family (a step of `lem:pencil-stars-four` and
+`lem:pencil-stars-three`): the path `pa, Y 0, …, Y (n + 1), pb`, then the standard basis
 vectors `e_l`. -/
 noncomputable def starsPoint {n : ℕ} (pa pb : Fin (k + 2) → K) (Y : Fin (n + 2) → Fin (k + 2) → K) :
     Fin (n + 4) ⊕ Fin (k + 2) → Fin (k + 2) → K :=
@@ -584,7 +584,7 @@ def starsEnds {n : ℕ} :
     (Sum.elim (fun l => (Sum.inl (0 : Fin (n + 2)).succ.castSucc, Sum.inr l))
       (fun l => (Sum.inl (1 : Fin (n + 2)).succ.castSucc, Sum.inr l)))
 
-/-- The stars family (a step of `lem:pencil-d-stars-four` and `lem:pencil-d-stars-three`): the
+/-- The stars family (a step of `lem:pencil-stars-four` and `lem:pencil-stars-three`): the
 vectors `bρ`, a basis of `ρ` where the proof uses it, the `n + 3` joins of the path
 `pa, Y 0, …, Y (n + 1), pb`, which span `J(y)`, and the joins `Y 0 ∨ e_l`, `Y 1 ∨ e_l`, which span
 the stars of `y₁ = Y 0` and `y₃ = Y 1`. Stars-four takes it at `n + 1`, stars-three at `n = 0`. -/
@@ -677,7 +677,7 @@ theorem pathVertex_zero_single {n : ℕ} (w : Fin (k + 2) → K) (idx : Fin (n +
   · have : (idx : ℕ) ≠ 2 := by omega
     simp [this]
 
-/-- The first-order argument of `lem:pencil-d-stars-four`. Let `W = ρ + J(y)`, `J(y)` the span of
+/-- The first-order argument of `lem:pencil-stars-four`. Let `W = ρ + J(y)`, `J(y)` the span of
 the joins `J_j` of the path `pa, Y 0, …, Y (n + 2), pb`, hold the stars of `Y 0` and `Y 1`, and let
 `Y 0` lie in the radical of the form `φ₀`. Suppose that for every `w` some form `φ₁` kills `ρ`, has
 `φ₁ J_j + φ₀ J_j' = 0` for each `j`, `J_j'` the coefficient of `t` in `J_j` when `Y 1` moves to
@@ -731,7 +731,7 @@ theorem eq_zero_of_starsFour_firstOrder {n : ℕ} (ρ : Submodule K (⋀[K]^2 (F
   exact eq_zero_of_forall_normalsJoin_eq_zero fun w u =>
     key w (by rw [normalsJoin_swap, map_neg, hY2, neg_zero]) u
 
-/-- `lem:pencil-d-stars-four` (SHORT-CORE workbook, S35), for `n + 4` interior bodies, the
+/-- `lem:pencil-stars-four` (SHORT-CORE workbook, S35), for `n + 4` interior bodies, the
 chapter's `k` (here `k` is the grade, `d = k + 1`). The chain `Y 0, Y 1, …, Y (n + 2)` is
 `y₁, y₃, …, y_{n+4}`, with `y₁` in `Sa = Π_a ≠ 0` and the last in `Sb = Π_b`; `J(y)` is the span
 of the `n + 4` joins of the path `pa, y₁, y₃, …, y_{n+4}, pb`, and `W(y) = ρ + J(y)`. Some
@@ -865,9 +865,9 @@ theorem exists_mvPolynomial_starsFour [Infinite K] {n : ℕ}
       (Pi.basisFun K (Fin (k + 2))).ext fun l => by simpa [normalsJoinLin] using hl l
     simpa [normalsJoinLin] using LinearMap.congr_fun hlin v
 
-/-! ## The stars condition when `ρ` is small (a step of `thm:pencil-d-open-ear-three`) -/
+/-! ## The stars condition when `ρ` is small (a step of `thm:pencil-chain-three`) -/
 
-/-- **The stars condition when `ρ` is small** (a step of `thm:pencil-d-open-ear-three`, at
+/-- **The stars condition when `ρ` is small** (a step of `thm:pencil-chain-three`, at
 `r ≤ 2`): in dimension `d = k + 1 ≥ 4`, at linearly independent `y₁ = Y 0`, `y₃ = Y 1`, the span
 `W` of `ρ` and the joins `pa ∨ y₁`, `y₁ ∨ y₃` and `y₃ ∨ pb` does not hold both stars when
 `dim ρ ≤ 2`: the stars span `2d − 1 = 2k + 1` dimensions (`finrank_starGrade_sup_starGrade`), and

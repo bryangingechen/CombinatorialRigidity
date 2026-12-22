@@ -11,8 +11,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Realization
 /-!
 # A configuration over an admissible picture is a pencil realization
 
-`lem:pencil-d-config-realization` (`blueprint/src/chapter/pencil-lifting.tex`): over an admissible
-planar
+`lem:pencil-lifted-picture-realization` (`blueprint/src/chapter/pencil-lifting.tex`): over an
+admissible planar
 picture `q` with `m` heights `z` in the lifting space `L(q)^m`, the panel-hinge framework
 `PanelHingeFramework.ofNormals (k := m + 1)` at the configuration points
 `pencilConfigPointGrade q z`, with `Π_v` the span of the points of the closed neighbourhood of `v`,
@@ -24,7 +24,7 @@ link. At the deficiency rank, `G` has an adjacent-distinct pencil realization in
 * `Graph.IsAdmissiblePicture.hasPencilPlaneRealization_ofNormals_pencilConfigPointGrade`: the
   first sentence of the chapter's statement, on `P.toPatchedBodyHinge`, with independence at links.
 * `Graph.HasLiftedRankGrade.hasGradedDistinctPencilRealization`: the attaining form
-  (`lem:pencil-d-lifted-rank-distinct`).
+  (`lem:pencil-lifted-rank-distinct`).
 * `Graph.IsAdmissiblePicture.hasGradedDistinctPencilRealization`: the existential form at the
   deficiency rank.
 -/
@@ -52,8 +52,8 @@ theorem pictureProj_pencilConfigPointGrade (q : α × Fin 2 → K) (z : α × Fi
   fin_cases i <;> simp [pictureProj, pencilPicturePoint]
 
 /-- **Independent picture points give independent configuration points, at every grade** (a step
-of `lem:pencil-d-config-realization`): the projection to the coordinates `0`, `1` and the last takes
-`pencilConfigPointGrade q z w` to `pencilPicturePoint q w`, so independence lifts
+of `lem:pencil-lifted-picture-realization`): the projection to the coordinates `0`, `1` and the last
+takes `pencilConfigPointGrade q z w` to `pencilPicturePoint q w`, so independence lifts
 (`LinearIndependent.of_comp`), as at one height
 (`linearIndependent_pencilConfigPoint_of_linearIndependent_pencilPicturePoint`). -/
 theorem linearIndependent_pencilConfigPointGrade_of_linearIndependent_pencilPicturePoint
@@ -66,7 +66,7 @@ theorem linearIndependent_pencilConfigPointGrade_of_linearIndependent_pencilPict
   exact pictureProj_pencilConfigPointGrade q z (t i)
 
 /-- **Distinct picture points give independent configuration points, at every grade** (a step of
-`lem:pencil-d-config-realization`): a relation `s b_u + t b_v = 0` has `s + t = 0` in the last
+`lem:pencil-lifted-picture-realization`): a relation `s b_u + t b_v = 0` has `s + t = 0` in the last
 coordinate, so `s (q_u − q_v) = 0` in the picture coordinates, as at one height
 (`linearIndependent_pencilConfigPoint_pair`). -/
 theorem linearIndependent_pencilConfigPointGrade_pair {q : α × Fin 2 → K} (z : α × Fin m → K)
@@ -92,9 +92,9 @@ theorem linearIndependent_pencilConfigPointGrade_pair {q : α × Fin 2 → K} (z
 /-! ## The closed neighbourhood spans three dimensions -/
 
 /-- **The points of a closed neighbourhood lie in a space of dimension at most three**
-(a step of `lem:pencil-d-config-realization`): if the heights `z` lie in `L(q)^m` and `v ∈ V(G)`,
-each height column is `h_i ⬝ᵥ (x_w, y_w, 1)` on the closed neighbourhood, so its configuration
-points are the images of the picture points under the linear map
+(a step of `lem:pencil-lifted-picture-realization`): if the heights `z` lie in `L(q)^m` and
+`v ∈ V(G)`, each height column is `h_i ⬝ᵥ (x_w, y_w, 1)` on the closed neighbourhood, so its
+configuration points are the images of the picture points under the linear map
 `c ↦ (c 0, c 1, (h_i ⬝ᵥ c)_i, c 2)` from `K³`, which has rank at most three. -/
 theorem finrank_span_pencilConfigPointGrade_closedNbhd_le {G : Graph α β}
     {q : α × Fin 2 → K} {z : α × Fin m → K} (hz : z ∈ G.liftingSpaceGrade q m) {v : α}
@@ -117,8 +117,8 @@ theorem finrank_span_pencilConfigPointGrade_closedNbhd_le {G : Graph α β}
 /-! ## The configuration is a pencil realization -/
 
 /-- **A configuration over an admissible picture is a pencil realization with independent normals**
-(`lem:pencil-d-config-realization`, its first sentence): for `q` admissible and `m` heights `z` in
-`L(q)^m`, the patched body-hinge framework (`PanelHingeFramework.toPatchedBodyHinge`) of
+(`lem:pencil-lifted-picture-realization`, its first sentence): for `q` admissible and `m` heights
+`z` in `L(q)^m`, the patched body-hinge framework (`PanelHingeFramework.toPatchedBodyHinge`) of
 `PanelHingeFramework.ofNormals (k := m + 1)` at the points `pencilConfigPointGrade q z`, with
 `Π_v` the span of the points of the closed neighbourhood of `v`, is a pencil realization of `G`
 (`HasPencilPlaneRealization`), and the normals at the ends of every link are independent. The
@@ -161,11 +161,11 @@ theorem _root_.Graph.IsAdmissiblePicture.hasPencilPlaneRealization_ofNormals_pen
     exact ⟨t i, ht i, rfl⟩
 
 /-- **A configuration over an admissible picture at the deficiency rank gives an adjacent-distinct
-pencil realization in every dimension** (`lem:pencil-d-config-realization`): if `q` is admissible,
-the `m` heights `z` lie in `L(q)^m`, and the row rank of `ofNormals (k := m + 1)` at the points
-`pencilConfigPointGrade q z` is `screwDim (m + 1) (|V(G)| − 1) − def_{m+2}(G)`, then `G` has an
-adjacent-distinct pencil realization in dimension `m + 2` (`HasGradedDistinctPencilRealization` at
-grade `m + 1`, the deficiency taken at `n = m + 2`). The realization is the patched framework of
+pencil realization in every dimension** (`lem:pencil-lifted-picture-realization`): if `q` is
+admissible, the `m` heights `z` lie in `L(q)^m`, and the row rank of `ofNormals (k := m + 1)` at the
+points `pencilConfigPointGrade q z` is `screwDim (m + 1) (|V(G)| − 1) − def_{m+2}(G)`, then `G` has
+an adjacent-distinct pencil realization in dimension `m + 2` (`HasGradedDistinctPencilRealization`
+at grade `m + 1`, the deficiency taken at `n = m + 2`). The realization is the patched framework of
 `Graph.IsAdmissiblePicture.hasPencilPlaneRealization_ofNormals_pencilConfigPointGrade`, whose rows
 are those of `ofNormals` (`PanelHingeFramework.span_rigidityRows_toPatchedBodyHinge`). -/
 theorem _root_.Graph.IsAdmissiblePicture.hasGradedDistinctPencilRealization {G : Graph α β}
@@ -183,7 +183,7 @@ theorem _root_.Graph.IsAdmissiblePicture.hasGradedDistinctPencilRealization {G :
   exact hrank
 
 /-- **The general configuration attaining gives an adjacent-distinct pencil realization, in every
-dimension** (`lem:pencil-d-lifted-rank-distinct`): over an infinite field,
+dimension** (`lem:pencil-lifted-rank-distinct`): over an infinite field,
 `Graph.HasLiftedRankGrade K m G` gives `HasGradedDistinctPencilRealization K (m + 1) (m + 2) G`.
 The nonzero picture polynomial `P` has a non-root `q` (`MvPolynomial.exists_eval_ne_zero`), which
 is admissible, with heights `z ∈ L(q)^m` off the zero set of the height polynomial, where the rank

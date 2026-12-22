@@ -87,7 +87,7 @@ In a chapter:
 - Draw in the picture what the caption and the text name, with the text's
   own symbols; keep greys and black, so the SVG reads on any background.
 - Two distinct planes that meet in a line: draw a fold, one upright and one
-  level (`pencil-cross-incidences.tex`), never two halves of one flat
+  level (`pencil-mutually-incident.tex`), never two halves of one flat
   parallelogram, which reads as a single plane (Phase 45a's cold read).
 - The script needs `tikz` and `preview` (both in BasicTeX) and `pdftocairo`
   (poppler). There is no `standalone` class in BasicTeX, hence `preview`.

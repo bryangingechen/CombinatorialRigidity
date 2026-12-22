@@ -10,17 +10,17 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.TheoremS
 /-!
 # Chains in every dimension
 
-The count of edges along the chains, and what it gives, in `sec:pencil-d-coverage`
+The count of edges along the chains, and what it gives, in `sec:pencil-cases-higher`
 (`blueprint/src/chapter/pencil-cases.tex`), with `D = bodyBarDim n`.
 
 ## Main results
 
-* `Graph.IsChain.partitionDef_induce_le`: `lem:pencil-d-chain-count`, when every chain has at most
-  `ℓ` interior bodies and `3 (ℓ + 1) ≤ D`, the singleton value of the side `V₁` of a chain is at
-  most `-(ℓ + 1)`.
-* `Graph.SimpleConnectedTwoLeDegree.exists_chain_or_core`: `thm:pencil-d-chain-or-core`, a chain
-  with more than `ℓ` interior bodies, or a core at `n`, or every chain has one interior body and
-  `def₃ = def_n = 0`.
+* `Graph.IsChain.partitionDef_induce_le`: `lem:pencil-chain-edge-count`, when every chain has at
+  most `ℓ` interior bodies and `3 (ℓ + 1) ≤ D`, the singleton value of the side `V₁` of a chain is
+  at most `-(ℓ + 1)`.
+* `Graph.SimpleConnectedTwoLeDegree.exists_chain_or_core`: `thm:pencil-chain-or-additive-set`, a
+  chain with more than `ℓ` interior bodies, or a core at `n`, or every chain has one interior body
+  and `def₃ = def_n = 0`.
 
 The interior sets of the chains partition the bodies of degree two (a chain through a body of
 degree two is unique up to reversal, `Graph.IsChain.range_subset_of_mem`), and the edges at the
@@ -39,7 +39,7 @@ namespace CombinatorialRigidity.Molecular
 
 variable {α β : Type*}
 
-/-- **Counting edges when every chain has few interior bodies** (`lem:pencil-d-chain-count`). -/
+/-- **Counting edges when every chain has few interior bodies** (`lem:pencil-chain-edge-count`). -/
 theorem _root_.Graph.IsChain.partitionDef_induce_le [Finite α] [Finite β] {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree) (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected)
     (hhub : ∃ w ∈ V(G), G.degree w ≠ 2) {n ℓ : ℕ} (hℓ : 3 * (ℓ + 1) ≤ Graph.bodyBarDim n)
@@ -182,7 +182,7 @@ theorem _root_.Graph.IsChain.partitionDef_induce_le [Finite α] [Finite β] {G :
   linarith
 
 /-- **A chain with many interior bodies, a core, or rigidity in dimension three**
-(`thm:pencil-d-chain-or-core`). -/
+(`thm:pencil-chain-or-additive-set`). -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_chain_or_core [Finite α] [Finite β]
     {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree) (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected)

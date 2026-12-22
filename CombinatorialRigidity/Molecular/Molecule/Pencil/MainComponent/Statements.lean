@@ -13,8 +13,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Generic
 The proof of the pencil realization theorem (`thm:pencil-realization-theorem`), over an infinite
 field. The conditioned pair at every graph with at least one body (the general claim of
 `thm:pencil-realization-theorem`) is the case `d = 3` of the conditioned pair in every dimension
-(`Graph.graded_pencil_claims`, `cor:pencil-d-claims`), read through the bridges
-of `lem:pencil-d-rank-agrees-three` and `lem:pencil-d-nondegenerate-three`; at a graph on the whole
+(`Graph.graded_pencil_claims`, `cor:pencil-claims`), read through the bridges
+of `lem:pencil-claims-three` and `lem:pencil-nondegenerate-three`; at a graph on the whole
 ambient body set it is the pencil realization theorem.
 
 ## Main results
@@ -36,11 +36,11 @@ variable {K : Type*} [Field K] {α β : Type*}
 /-- **The conditioned pair at every nonempty multigraph** (the general claim of
 `thm:pencil-realization-theorem`): over an infinite field, for finite `α`
 and `β`, every graph with at least one body satisfies the conditioned pair at `n = 3`. It is the
-case `m = 1` (`d = 3`) of `Graph.graded_pencil_claims` (`cor:pencil-d-claims`):
+case `m = 1` (`d = 3`) of `Graph.graded_pencil_claims` (`cor:pencil-claims`):
 its three conjuncts are those of `PencilClaims K 3` through `hasGradedPencilRealization_two_iff`,
-`hasGradedDistinctPencilRealization_two_iff` (`lem:pencil-d-rank-agrees-three`),
+`hasGradedDistinctPencilRealization_two_iff` (`lem:pencil-claims-three`),
 `hasGradedNondegPencilRealization_two_iff` and `gradedPencilNondegFeasible_two_iff`
-(`lem:pencil-d-nondegenerate-three`). -/
+(`lem:pencil-nondegenerate-three`). -/
 theorem pencilClaims_of_nonempty [Finite α] [Finite β] [Infinite K] (G : Graph α β)
     (hne : V(G).Nonempty) : PencilClaims K 3 G := by
   obtain ⟨hbare, hdist, hgen⟩ := Graph.graded_pencil_claims (K := K) (m := 1) le_rfl hne

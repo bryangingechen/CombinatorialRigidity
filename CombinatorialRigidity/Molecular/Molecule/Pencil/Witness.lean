@@ -10,7 +10,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Chart
 /-!
 # Distinct standard basis vectors in the slots of a selector
 
-A step of the proof of `lem:pencil-generic-steer` (`sec:pencil-d-smaller-graphs`): for a hub
+A step of the proof of `lem:pencil-nondegenerate-restrict` (`sec:pencil-smaller-graphs`): for a hub
 `h` of `G` with two neighbours `w₁` and `w₂`, whose other neighbours are not hubs, parameters
 of the chart at which the points of `h`, `w₁` and `w₂` are linearly independent. Each body `w` has
 the standard basis vector `e_{idx w}` of `K⁴` as its `hubNormal`, for an index map
@@ -104,14 +104,14 @@ private theorem vec3_ne {x y z d : Fin 4} (hx : x ≠ d) (hy : y ≠ d) (hz : z 
   · exact hz
 
 /-- **Distinct indices other than `d` for the slots of a selector** (a step of
-`lem:pencil-generic-steer`): for a selector `sel` of `S` and an index map `idx` injective on `S`
-with `idx w ≠ d` for `w ∈ S`, there is an injective `σ : Fin 3 → Fin 4` with `σ i ≠ d` for every `i`
-and `σ i = idx w` whenever `sel` puts `w` in slot `i`. With `e_{σ i}` in slot `i`, the three slots
-are distinct standard basis vectors other than `e_d`, and their `cross₃` is a nonzero multiple of
-`e_d` (`exists_smul_cross₃_pi_single`, `Engine.lean`). The indices of the empty slots depend on
-those of the members, as an index fixed for a slot alone can be that of a member in another slot.
-The proof takes the eight cases of which slots are empty, and the three lemmas above give the
-indices of the empty ones. -/
+`lem:pencil-nondegenerate-restrict`): for a selector `sel` of `S` and an index map `idx` injective
+on `S` with `idx w ≠ d` for `w ∈ S`, there is an injective `σ : Fin 3 → Fin 4` with `σ i ≠ d` for
+every `i` and `σ i = idx w` whenever `sel` puts `w` in slot `i`. With `e_{σ i}` in slot `i`, the
+three slots are distinct standard basis vectors other than `e_d`, and their `cross₃` is a nonzero
+multiple of `e_d` (`exists_smul_cross₃_pi_single`, `Engine.lean`). The indices of the empty slots
+depend on those of the members, as an index fixed for a slot alone can be that of a member in
+another slot. The proof takes the eight cases of which slots are empty, and the three lemmas above
+give the indices of the empty ones. -/
 theorem exists_injective_extension_of_isFin3SelectorOf {S : Set α} {sel : Fin 3 → Option α}
     (hsel : IsFin3SelectorOf S sel) {idx : α → Fin 4} {d : Fin 4}
     (hd : ∀ w ∈ S, idx w ≠ d) (hinj : Set.InjOn idx S) :

@@ -12,8 +12,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Realization
 /-!
 # Embedding a lower dimension
 
-`def:pencil-d-embedding` and `lem:pencil-d-embedding-join`
-(`blueprint/src/chapter/pencil-lifting.tex`, `sec:pencil-d-stable`): for grades
+`def:pencil-embedding` and `lem:pencil-embedding-join`
+(`blueprint/src/chapter/pencil-lifting.tex`, `sec:pencil-lifted-linear-maps`): for grades
 `k' ≤ k`, that is dimensions `d' = k' + 1 ≤ d = k + 1`, the embedding `ι : K^(k'+2) → K^(k+2)`
 inserts `k − k'` zero coordinates before the last one (`gradeEmbed`), and the screw embedding
 `φ : ScrewSpace K k' → ScrewSpace K k` is `* ∘ ⋀²ι ∘ *⁻¹`, for the complement isomorphisms
@@ -41,7 +41,7 @@ and `D′(|V(G)ᶜ| + 1)` (`finrank_infinitesimalMotions_of_supportExtensor_eq_z
 `AlgebraicInduction/GenericityDevice.lean`), count the bodies off `V(G)`, and rank–nullity at both
 grades cancels them.
 
-`lem:pencil-d-embed-realization`: for `1 ≤ k' ≤ k`, a pencil realization at grade `k'`
+`lem:pencil-embed-realization`: for `1 ≤ k' ≤ k`, a pencil realization at grade `k'`
 (`HasPencilPlaneRealization`) maps to one at grade `k`, with the hinges `φ C_e`, the normals `ι b_v`
 and the subspaces `ι Π_v`. A nonzero hinge is `C(w₁, w₂)` for independent `w₁, w₂`
 (`exists_eq_panelSupportExtensor_of_ne_zero`), and the panels and orthogonals of `C(w₁, w₂)` are
@@ -60,7 +60,7 @@ formalization note).
 
 * `gradeEmbed_injective`, `screwEmbed_injective`: both are injective, `⋀²ι` by
   `exteriorPower.map_injective_field`.
-* `screwEmbed_panelSupportExtensor`: `φ C(u, w) = C(ι u, ι w)` (`lem:pencil-d-embedding-join`),
+* `screwEmbed_panelSupportExtensor`: `φ C(u, w) = C(ι u, ι w)` (`lem:pencil-embedding-join`),
   through `⋀²f (u ∨ w) = f u ∨ f w` for a linear map `f` (`exteriorPower_map_normalsJoin`,
   `AlgebraicInduction/PanelLayer.lean`).
 * `BodyHingeFramework.finrank_span_rigidityRows_map_injective`: for `φ` injective and `G` connected,
@@ -68,7 +68,7 @@ formalization note).
 * `HasPencilPlaneRealization.map_gradeEmbed`, `hasGradedPencilRealization_of_le`,
   `hasGradedDistinctPencilRealization_of_le`: a pencil realization in a lower dimension gives one
   in a higher dimension, and so does one at the deficiency rank, with linearly independent normals
-  at adjacent bodies or not (`lem:pencil-d-embed-realization`).
+  at adjacent bodies or not (`lem:pencil-embed-realization`).
 -/
 
 @[expose] public section
@@ -79,7 +79,7 @@ variable {K : Type*} [Field K] {k' k : ℕ}
 
 /-! ## The embedding `ι` -/
 
-/-- **The index map of the embedding `ι`** (for `def:pencil-d-embedding`): for `k' ≤ k`, the map
+/-- **The index map of the embedding `ι`** (for `def:pencil-embedding`): for `k' ≤ k`, the map
 `Fin (k' + 2) → Fin (k + 2)` that takes the last index to the last index and is `Fin.castLE`
 elsewhere. The embedding `gradeEmbed` extends by zero along it. -/
 def gradeEmbedIndex (h : k' ≤ k) : Fin (k' + 2) → Fin (k + 2) :=
@@ -100,7 +100,7 @@ theorem gradeEmbedIndex_injective (h : k' ≤ k) : Function.Injective (gradeEmbe
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
     simp_all [Fin.ext_iff] <;> omega
 
-/-- **The embedding `ι`** (`def:pencil-d-embedding`): for grades `k' ≤ k`, the linear map
+/-- **The embedding `ι`** (`def:pencil-embedding`): for grades `k' ≤ k`, the linear map
 `K^(k'+2) → K^(k+2)` that inserts `k − k'` zero coordinates before the last one,
 `ι (x₀, …, x_k', x_(k'+1)) = (x₀, …, x_k', 0, …, 0, x_(k'+1))`. It is the extension by zero along
 `gradeEmbedIndex`; its coordinates are `gradeEmbed_apply_castLE`, `gradeEmbed_apply_eq_zero` and
@@ -133,13 +133,13 @@ theorem gradeEmbed_apply_eq_zero (h : k' ≤ k) (x : Fin (k' + 2) → K) {j : Fi
   | last => subst hi; simp at hj₂
   | cast i => subst hi; simp at hj₁; omega
 
-/-- **`ι` is injective** (a clause of `def:pencil-d-embedding`): every coordinate of its argument
+/-- **`ι` is injective** (a clause of `def:pencil-embedding`): every coordinate of its argument
 is a coordinate of its value (`gradeEmbed_apply_gradeEmbedIndex`). -/
 theorem gradeEmbed_injective (h : k' ≤ k) : Function.Injective (gradeEmbed (K := K) h) :=
   fun x y hxy => funext fun i => by
     simpa [gradeEmbed_apply_gradeEmbedIndex] using congr_fun hxy (gradeEmbedIndex h i)
 
-/-- **`ι` keeps two vectors independent** (a step of `lem:pencil-d-embed-realization`): if
+/-- **`ι` keeps two vectors independent** (a step of `lem:pencil-embed-realization`): if
 `n₁, n₂ ∈ K^(k'+2)` are linearly independent, so are `ι n₁, ι n₂`, as `ι` is injective
 (`LinearIndependent.map'`). -/
 theorem linearIndependent_gradeEmbed_pair (h : k' ≤ k) {n₁ n₂ : Fin (k' + 2) → K}
@@ -151,7 +151,7 @@ theorem linearIndependent_gradeEmbed_pair (h : k' ≤ k) {n₁ n₂ : Fin (k' + 
 
 /-! ## The screw embedding `φ` -/
 
-/-- **The screw embedding `φ`** (`def:pencil-d-embedding`): for grades `k' ≤ k`, the linear map
+/-- **The screw embedding `φ`** (`def:pencil-embedding`): for grades `k' ≤ k`, the linear map
 `ScrewSpace K k' → ScrewSpace K k` that is the inverse of the complement isomorphism
 `* : ⋀² K^(k'+2) ≃ ⋀^k' K^(k'+2)` (`complementIso`, `def:meet-complement-iso`), followed by the map
 `⋀²ι` of `⋀² K^(k'+2)` into `⋀² K^(k+2)` that `ι = gradeEmbed h` induces
@@ -172,7 +172,7 @@ theorem screwEmbed_apply (h : k' ≤ k) (C : ScrewSpace K k') :
       (exteriorPower.map 2 (gradeEmbed h) ((complementIso (k := k') (j := 2) (by omega)).symm C)) :=
   rfl
 
-/-- **`φ` is injective** (`def:pencil-d-embedding`): `⋀²ι` is injective as `ι` is
+/-- **`φ` is injective** (`def:pencil-embedding`): `⋀²ι` is injective as `ι` is
 (`exteriorPower.map_injective_field`, over a field), and `φ` is its composite with two linear
 isomorphisms. -/
 theorem screwEmbed_injective (h : k' ≤ k) : Function.Injective (screwEmbed (K := K) h) :=
@@ -180,9 +180,9 @@ theorem screwEmbed_injective (h : k' ≤ k) : Function.Injective (screwEmbed (K 
     (exteriorPower.map_injective_field (gradeEmbed_injective h)).comp
       (complementIso (k := k') (j := 2) (by omega)).symm.injective
 
-/-! ## The hinge of two panels (`lem:pencil-d-embedding-join`) -/
+/-! ## The hinge of two panels (`lem:pencil-embedding-join`) -/
 
-/-- **The screw embedding of the extensor of two normals** (`lem:pencil-d-embedding-join`, its
+/-- **The screw embedding of the extensor of two normals** (`lem:pencil-embedding-join`, its
 second statement): for normals `n₁, n₂ ∈ K^(k'+2)`, `φ` takes the panel support extensor
 `C(n₁, n₂)` to `C(ι n₁, ι n₂)`. The
 extensor is `*(n₁ ∨ n₂)` (`panelSupportExtensor`), so `φ C(n₁, n₂) = *(⋀²ι (n₁ ∨ n₂))`
@@ -308,12 +308,12 @@ theorem finrank_span_rigidityRows_map_injective [Finite α] (F : BodyHingeFramew
 
 end BodyHingeFramework
 
-/-! ## A pencil realization in a lower dimension (`lem:pencil-d-embed-realization`) -/
+/-! ## A pencil realization in a lower dimension (`lem:pencil-embed-realization`) -/
 
 variable {α β : Type*}
 
 /-- **The screw embedding of a hinge in a panel and through an orthogonal** (a step of
-`lem:pencil-d-embed-realization`): for `1 ≤ k' ≤ k`, let `C ≠ 0` at grade `k'` lie in the panel of
+`lem:pencil-embed-realization`): for `1 ≤ k' ≤ k`, let `C ≠ 0` at grade `k'` lie in the panel of
 `n` and pass through the orthogonal of a subspace `P`. Then `φ C` lies in the panel of `ι n` and
 passes through the orthogonal of `ι P`. The hinge is `C(w₁, w₂)` for independent `w₁, w₂`
 (`exists_eq_panelSupportExtensor_of_ne_zero`), and then `n ∈ span {w₁, w₂}`
@@ -338,7 +338,7 @@ theorem screwEmbed_extensorInPanel_and_extensorThroughSubspace [NeZero k'] (h : 
   simpa [Submodule.map_span, Set.image_pair] using Submodule.mem_map_of_mem (f := gradeEmbed h) hn
 
 /-- **A pencil realization in a lower dimension is one in every higher dimension**
-(`lem:pencil-d-embed-realization`, the realization): for `1 ≤ k' ≤ k`, a pencil realization of `G`
+(`lem:pencil-embed-realization`, the realization): for `1 ≤ k' ≤ k`, a pencil realization of `G`
 at grade `k'` with hinges `C_e`, normals `b_v` and subspaces `Π_v` gives one at grade `k` with the
 hinges `φ C_e` (`F.map (screwEmbed h)`), the normals `ι b_v` and the subspaces `ι Π_v`. At each end
 of a link, `screwEmbed_extensorInPanel_and_extensorThroughSubspace`; the normals and hinges stay
@@ -367,7 +367,7 @@ theorem HasPencilPlaneRealization.map_gradeEmbed [NeZero k'] (h : k' ≤ k) {G :
     exact (Submodule.equivMapOfInjective _ (gradeEmbed_injective h) _).finrank_eq.symm
 
 /-- **A pencil realization at the deficiency rank in a lower dimension gives one in every higher
-dimension** (`lem:pencil-d-embed-realization`, its last statement, as the lemma's formalization
+dimension** (`lem:pencil-embed-realization`, its last statement, as the lemma's formalization
 note has it): for `1 ≤ k' ≤ k` and `G` connected, a
 pencil realization at grade `k'` whose rows span `D′(|V(G)| − 1) − def_n(G)`
 (`HasGradedPencilRealization`) gives one at grade `k` whose rows span `D(|V(G)| − 1) − def_n(G)`, at
@@ -385,7 +385,7 @@ theorem hasGradedPencilRealization_of_le [Finite α] [NeZero k'] (h : k' ≤ k) 
   ring
 
 /-- **A pencil realization with independent adjacent normals in a lower dimension gives one in
-every higher dimension** (`lem:pencil-d-embed-realization`, its last statement with linearly
+every higher dimension** (`lem:pencil-embed-realization`, its last statement with linearly
 independent normals at adjacent bodies): as `hasGradedPencilRealization_of_le`, for
 `HasGradedDistinctPencilRealization`; independent normals at a link stay independent under `ι`
 (`linearIndependent_gradeEmbed_pair`). -/

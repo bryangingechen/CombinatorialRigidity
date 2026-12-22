@@ -23,19 +23,20 @@ cut edge, of the span of `b_u` and `g b_v` once the second side has been moved b
 ends of two of them, and reads the rank off the motions. The theorem is `Grade/Reduction.lean`.
 They serve
 every `d ≥ 3`, `d = 3` included (grade `2`, read through `hasGradedPencilRealization_two_iff` and
-`hasGradedDistinctPencilRealization_two_iff`, `lem:pencil-d-rank-agrees-three`).
+`hasGradedDistinctPencilRealization_two_iff`, `lem:pencil-claims-three`).
 
 ## Main results
 
-* `hasGradedPencilRealization_of_parallel`: `lem:pencil-d-nonsimple-case`, with
+* `hasGradedPencilRealization_of_parallel`: `lem:pencil-reduction-parallel-edges`, with
   `BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify`, the rank after two bodies are
   identified.
-* `hasGradedPencilRealization_of_forall_isLoopAt`: `lem:pencil-d-loop-case`.
+* `hasGradedPencilRealization_of_forall_isLoopAt`: `lem:pencil-reduction-loops`.
 * `hasGradedPencilRealization_of_ncard_le_two`,
-  `hasGradedDistinctPencilRealization_of_ncard_le_two`: `lem:pencil-d-base-case`, both forms.
+  `hasGradedDistinctPencilRealization_of_ncard_le_two`: `lem:pencil-reduction-two-bodies`, both
+  forms.
 * `hasGradedPencilRealization_of_cutEdges`, `hasGradedDistinctPencilRealization_of_cutEdges`:
-  `lem:pencil-d-cut-case`, both forms, from `exists_hasPencilPlaneRealization_of_cutEdges` and the
-  glue `exists_hasPencilPlaneRealization_glue`.
+  `lem:pencil-reduction-cut`, both forms, from `exists_hasPencilPlaneRealization_of_cutEdges` and
+  the glue `exists_hasPencilPlaneRealization_glue`.
 * `exists_contragredient_linearEquiv`: every linear automorphism of `Kⁿ` has a contragredient (its
   inverse transpose), the move of the second side of a cut.
 -/
@@ -51,13 +52,13 @@ variable {K : Type*} [Field K] {α β : Type*}
 
 /-! ## The loops -/
 
-/-- **The loops, in every dimension** (`lem:pencil-d-loop-case`): let every edge of `L` be a loop
-of `G`. If `G ＼ L` has a pencil realization at the deficiency rank (`HasGradedPencilRealization`),
-so does `G`. Keep the realization of `G ＼ L`, and give a loop of `L` at `v` the hinge `C_B` of
-`B = span {b_v, c}` for some `c ∈ Π_v` independent of `b_v` (`exists_mem_linearIndependent_pair`):
-nonzero, in the panel of `v` and through `Π_v^⊥` (`perpExtensor_two_pencils`). The rows of a loop
-are zero (`BodyHingeFramework.hingeRow_self`), so the rows span the same space, and deleting loops
-changes neither the bodies nor the deficiency
+/-- **The loops, in every dimension** (`lem:pencil-reduction-loops`): let every edge of `L` be a
+loop of `G`. If `G ＼ L` has a pencil realization at the deficiency rank
+(`HasGradedPencilRealization`), so does `G`. Keep the realization of `G ＼ L`, and give a loop of `L`
+at `v` the hinge `C_B` of `B = span {b_v, c}` for some `c ∈ Π_v` independent of `b_v`
+(`exists_mem_linearIndependent_pair`): nonzero, in the panel of `v` and through `Π_v^⊥`
+(`perpExtensor_two_pencils`). The rows of a loop are zero (`BodyHingeFramework.hingeRow_self`), so
+the rows span the same space, and deleting loops changes neither the bodies nor the deficiency
 (`Graph.deficiency_deleteEdges_eq_of_forall_isLoopAt`). `Graph.graded_pencil_realization_theorem`
 applies it once, with `L` the set of all loops of `G`, to the realization of the loopless `G ＼ L`
 that the reduction gives. It holds at every grade `k` and every `n`. -/
@@ -134,9 +135,10 @@ theorem hasGradedPencilRealization_of_forall_isLoopAt {k n : ℕ} {G : Graph α 
 
 /-! ## The base case -/
 
-/-- **A three-dimensional subspace through `e₀` and `e₁`** (a step of `lem:pencil-d-base-case`): for
-`k ≥ 1`, the span of the first three standard basis vectors of `K^(k+2)`, which are independent, has
-dimension three and contains `e₀ = Pi.single 0 1` and `e₁ = Pi.single 1 1`. -/
+/-- **A three-dimensional subspace through `e₀` and `e₁`** (a step of
+`lem:pencil-reduction-two-bodies`): for `k ≥ 1`, the span of the first three standard basis vectors
+of `K^(k+2)`, which are independent, has dimension three and contains `e₀ = Pi.single 0 1` and
+`e₁ = Pi.single 1 1`. -/
 theorem exists_plane_single_zero_one {k : ℕ} [NeZero k] :
     ∃ P : Submodule K (Fin (k + 2) → K), Module.finrank K P = 3 ∧
       (Pi.single 0 1 : Fin (k + 2) → K) ∈ P ∧ (Pi.single 1 1 : Fin (k + 2) → K) ∈ P := by
@@ -150,8 +152,8 @@ theorem exists_plane_single_zero_one {k : ℕ} [NeZero k] :
   · simp only [f, Pi.basisFun_apply]; rfl
 
 /-- **The edges of a loopless graph on at most two bodies join its two bodies** (a step of
-`lem:pencil-d-base-case`): if `G` is loopless, has at most two bodies and an edge, then it has
-exactly two bodies `x ≠ y`, and every edge links `x` and `y`. -/
+`lem:pencil-reduction-two-bodies`): if `G` is loopless, has at most two bodies and an edge, then it
+has exactly two bodies `x ≠ y`, and every edge links `x` and `y`. -/
 theorem exists_pair_of_ncard_le_two_of_edgeSet_nonempty {G : Graph α β} [Finite α]
     (hloop : G.Loopless) (hV2 : V(G).ncard ≤ 2) (hE : E(G).Nonempty) :
     ∃ x y, x ≠ y ∧ V(G) = {x, y} ∧ ∀ f ∈ E(G), G.IsLink f x y := by
@@ -173,9 +175,9 @@ theorem exists_pair_of_ncard_le_two_of_edgeSet_nonempty {G : Graph α β} [Finit
   · exact hab.symm
   · exact absurd rfl hab.ne
 
-/-- **At most two bodies, in every dimension** (`lem:pencil-d-base-case`, at the deficiency rank):
-every loopless multigraph with one or two bodies has a pencil realization at the deficiency rank
-(`HasGradedPencilRealization`). Every body gets the normal `b = e₀` and a three-dimensional
+/-- **At most two bodies, in every dimension** (`lem:pencil-reduction-two-bodies`, at the deficiency
+rank): every loopless multigraph with one or two bodies has a pencil realization at the deficiency
+rank (`HasGradedPencilRealization`). Every body gets the normal `b = e₀` and a three-dimensional
 `Π ∋ b` (`exists_plane_single_zero_one`), and the edges the hinges `C₁ = C_{B₁}` and `C₂ = C_{B₂}`
 of two different planes through `b` in `Π` (`exists_two_planes_of_mem`), which lie in the panel of
 `b`, pass through `Π^⊥` and are independent (`perpExtensor_two_pencils`,
@@ -255,8 +257,8 @@ theorem hasGradedPencilRealization_of_ncard_le_two [Finite α] [Finite β] {m : 
     rw [hB1, hVG, Set.ncard_pair hxy, hdef0]
     push_cast; ring
 
-/-- **At most two bodies, adjacent-distinct** (`lem:pencil-d-base-case`, its second claim): every
-simple multigraph with one or two bodies has an adjacent-distinct pencil realization at the
+/-- **At most two bodies, adjacent-distinct** (`lem:pencil-reduction-two-bodies`, its second claim):
+every simple multigraph with one or two bodies has an adjacent-distinct pencil realization at the
 deficiency rank (`HasGradedDistinctPencilRealization`). It has at most one edge. With none, the
 realization of `hasGradedPencilRealization_of_ncard_le_two` has no link. With one edge `xy`, give
 `x` the normal `e₀`, `y` the normal `e₁`, every body a three-dimensional `Π` containing both
@@ -312,10 +314,10 @@ Every linear automorphism `g` of `Kⁿ` has a contragredient `h`, its inverse tr
 `g x ⬝ᵥ h y = x ⬝ᵥ y` (`exists_contragredient_linearEquiv`). The cut-edge cases in every dimension
 move one side of a cut by `g` and its hinges by the screw map of `h` (here and in
 `Grade/LiftCutEdge.lean`). The choice of `g` is `exists_reposition_planes`
-(`lem:pencil-d-cut-reposition`, `Grade/TwoPencil.lean`). -/
+(`lem:pencil-move-one-side`, `Grade/TwoPencil.lean`). -/
 
 /-- **Every linear automorphism of `Kⁿ` has a contragredient** (used with
-`lem:pencil-d-projective-transport` at a cut edge): for
+`lem:pencil-realization-linear-map` at a cut edge): for
 `g : Kⁿ ≃ₗ Kⁿ` there is a linear automorphism `h` with `g x ⬝ᵥ h y = x ⬝ᵥ y` for all `x, y`, the
 inverse transpose of `g`: with `A = LinearMap.toMatrix' g`, `h` is `Matrix.toLinearEquiv'` of
 `(A⁻¹)ᵀ`. `contragredient` (`MeetHyperplanes.lean`) gives the same map as a linear map; the moves
@@ -341,7 +343,7 @@ theorem exists_contragredient_linearEquiv {n : ℕ} (g : (Fin n → K) ≃ₗ[K]
 
 open Classical in
 /-- **Gluing pencil realizations across a cut, in every dimension** (a step of
-`lem:pencil-d-cut-case`): let `V₁ ⊂ V(G)` be nonempty and crossed by at most one edge, and
+`lem:pencil-reduction-cut`): let `V₁ ⊂ V(G)` be nonempty and crossed by at most one edge, and
 `V₂ = V(G) \ V₁`. Pencil realizations of `G[V₁]` and `G[V₂]` whose rows span at least their
 deficiency ranks, and a nonzero hinge `C` in the panels of both ends of every link from `V₁` to
 `V₂` and through the orthogonals of both subspaces, glue to a pencil realization of `G` at the
@@ -446,7 +448,7 @@ theorem exists_hasPencilPlaneRealization_glue [Finite α] [Finite β] {k n : ℕ
           simp only [hu₁, hv₁, ↓reduceIte]
           first | exact ⟨h2, h1⟩ | exact ⟨h4, h3⟩
 
-/-- **The cut-edge case, both forms at once** (the step of `lem:pencil-d-cut-case` that its two
+/-- **The cut-edge case, both forms at once** (the step of `lem:pencil-reduction-cut` that its two
 forms share): pencil realizations of the two sides of a cut crossed by at most one edge, at their
 deficiency ranks, give one of `G`, whose normals are independent at every link when those of the
 two sides are. If an edge `uv` crosses, move the second side by the `g` of
@@ -482,7 +484,7 @@ theorem exists_hasPencilPlaneRealization_of_cutEdges [Finite α] [Finite β] {m 
   obtain ⟨u₀, hu₀⟩ := hne
   -- The move `g` of the second side (with `h`, `h x ⬝ g y = x ⬝ y`) and the hinge `C` of the
   -- crossing link: the identity and any nonzero hinge when no edge crosses; otherwise the move of
-  -- `lem:pencil-d-cut-reposition` and the hinge `C_B` of `B = span {b_u, g b_v}`.
+  -- `lem:pencil-move-one-side` and the hinge `C_B` of `B = span {b_u, g b_v}`.
   obtain ⟨g, h, hgh, C, hCne, hcross⟩ : ∃ g h : (Fin (m + 1 + 2) → K) ≃ₗ[K] (Fin (m + 1 + 2) → K),
       (∀ x y, h x ⬝ᵥ g y = x ⬝ᵥ y) ∧ ∃ C : ScrewSpace K (m + 1), C ≠ 0 ∧
       ∀ e u v, G.IsLink e u v → u ∈ V₁ → v ∉ V₁ →
@@ -548,8 +550,8 @@ theorem exists_hasPencilPlaneRealization_of_cutEdges [Finite α] [Finite β] {m 
         simp only [hu₁, hv₁, ↓reduceIte]
         exact LinearIndependent.pair_symm_iff.mp (hcross e v u hl.symm hv₁ hu₁).2
 
-/-- **The cut-edge case, in every dimension** (`lem:pencil-d-cut-case`, at the deficiency rank): if
-at most one edge crosses a nonempty `V₁ ⊂ V(G)`, and `G[V₁]` and `G[V(G) \ V₁]` have pencil
+/-- **The cut-edge case, in every dimension** (`lem:pencil-reduction-cut`, at the deficiency rank):
+if at most one edge crosses a nonempty `V₁ ⊂ V(G)`, and `G[V₁]` and `G[V(G) \ V₁]` have pencil
 realizations at the deficiency rank (`HasGradedPencilRealization`), so does `G`
 (`exists_hasPencilPlaneRealization_of_cutEdges`). -/
 theorem hasGradedPencilRealization_of_cutEdges [Finite α] [Finite β] {m : ℕ}
@@ -564,7 +566,7 @@ theorem hasGradedPencilRealization_of_cutEdges [Finite α] [Finite β] {m : ℕ}
     exists_hasPencilPlaneRealization_of_cutEdges hssub hne hcut h₁ hr₁ h₂ hr₂
   exact ⟨F, normal, plane, h, hr⟩
 
-/-- **The cut-edge case, adjacent-distinct** (`lem:pencil-d-cut-case`, its second claim): if at
+/-- **The cut-edge case, adjacent-distinct** (`lem:pencil-reduction-cut`, its second claim): if at
 most one edge crosses a nonempty `V₁ ⊂ V(G)`, and `G[V₁]` and `G[V(G) \ V₁]` have adjacent-distinct
 pencil realizations (`HasGradedDistinctPencilRealization`), so does `G`
 (`exists_hasPencilPlaneRealization_of_cutEdges`). -/
@@ -582,14 +584,14 @@ theorem hasGradedDistinctPencilRealization_of_cutEdges [Finite α] [Finite β] {
 
 /-! ## Parallel edges -/
 
-/-- **The rank after two bodies are identified** (a step of `lem:pencil-d-nonsimple-case`): let
-`F` and `Fc` be frameworks on the bodies `α`, and `a ≠ b` two bodies, such that the motions of `F`
-are the motions of `Fc` with `S b = S a` (`hF`), and a motion of `Fc` stays one when its value at
-`b` is changed (`hfree`, as when `b` is on no edge of `Fc`). Then the rows of `F` have rank `D` more
-than those of `Fc`. The difference `S ↦ S b − S a` maps the motions of `Fc` onto the screw space,
-with kernel the motions of `F`, so `F` has `D` fewer motions, and the rank is `D |α|` less the
-dimension of the motions (`finrank_span_rigidityRows_add_finrank_infinitesimalMotions`). It serves
-the step at parallel edges, where `Fc` realizes the contraction of the two ends. -/
+/-- **The rank after two bodies are identified** (a step of `lem:pencil-reduction-parallel-edges`):
+let `F` and `Fc` be frameworks on the bodies `α`, and `a ≠ b` two bodies, such that the motions of
+`F` are the motions of `Fc` with `S b = S a` (`hF`), and a motion of `Fc` stays one when its value
+at `b` is changed (`hfree`, as when `b` is on no edge of `Fc`). Then the rows of `F` have rank `D`
+more than those of `Fc`. The difference `S ↦ S b − S a` maps the motions of `Fc` onto the screw
+space, with kernel the motions of `F`, so `F` has `D` fewer motions, and the rank is `D |α|` less
+the dimension of the motions (`finrank_span_rigidityRows_add_finrank_infinitesimalMotions`). It
+serves the step at parallel edges, where `Fc` realizes the contraction of the two ends. -/
 theorem BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify {k : ℕ} [Finite α]
     (F Fc : BodyHingeFramework K k α β) {a b : α} (hab : a ≠ b)
     (hF : ∀ S : α → ScrewSpace K k, F.IsInfinitesimalMotion S ↔
@@ -626,10 +628,10 @@ theorem BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify {k : ℕ
   have hS : Module.finrank K (ScrewSpace K k) = screwDim k := screwSpace_finrank k
   omega
 
-/-- **Parallel edges, in every dimension** (`lem:pencil-d-nonsimple-case`; cf. Katoh and Tanigawa
-2011, Lemma 6.2, p. 673): let two edges `e₁ ≠ e₂` join two bodies `a ≠ b` of a multigraph `G` on at
-least three bodies, and let `H' = G[{a, b}]`, the subgraph with every edge joining `a` and `b`. If
-the contraction `G.rigidContract H' a` has a pencil realization at the deficiency rank
+/-- **Parallel edges, in every dimension** (`lem:pencil-reduction-parallel-edges`; cf. Katoh and
+Tanigawa 2011, Lemma 6.2, p. 673): let two edges `e₁ ≠ e₂` join two bodies `a ≠ b` of a multigraph
+`G` on at least three bodies, and let `H' = G[{a, b}]`, the subgraph with every edge joining `a` and
+`b`. If the contraction `G.rigidContract H' a` has a pencil realization at the deficiency rank
 (`HasGradedPencilRealization`), so does `G`. `H'` is a proper rigid subgraph
 (`Graph.isKDof_zero_of_vertexSet_eq_pair`), so the contraction has one body fewer and the
 deficiency of `G` (`Graph.rigidContract_deficiency_eq`). Give `b` the normal and subspace of `a` in

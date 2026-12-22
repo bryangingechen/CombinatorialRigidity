@@ -11,11 +11,11 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.GoodEar
 /-!
 # Extending the points of the rigid set, and the rest of it lifts only trivially
 
-`lem:pencil-d-ear-extend` and `lem:pencil-d-ear-free` of
-`blueprint/src/chapter/pencil-nondegenerate.tex`, `sec:pencil-d-ear`.
+`lem:pencil-rest-points` and `lem:pencil-rest-lifts-trivial` of
+`blueprint/src/chapter/pencil-nondegenerate.tex`, `sec:pencil-degree-two-body`.
 
-`lem:pencil-d-ear-extend` (`exists_earExtend_poly`): at the good ear `W₀`, `x` of
-`lem:pencil-d-good-ear`, with
+`lem:pencil-rest-points` (`exists_earExtend_poly`): at the good ear `W₀`, `x` of
+`lem:pencil-triangle-or-degree-two`, with
 `X = W₀ \ {x}`, the points `b_v(t)` of `X` read from the hubs of `G` in `X` alone (a selector
 `hubSelL` of `H_L[v]`, `Γ_L` read inside `Γ(G)`'s parameter type) are, off the zero set of a
 nonzero polynomial `E_L`, nonzero multiples of the points `b⁰_v(s)` of some `s ∈ Γ(G)`.
@@ -32,8 +32,9 @@ nonzero polynomial `E_L`, nonzero multiples of the points `b⁰_v(s)` of some `s
   complete the independent normals of its closed hub-neighbourhood, orthogonal to `b_v(t)`, to a
   triple whose `cross₃` is a nonzero multiple of it (`exists_fill_cross₃_eq_smul_of_selector`).
 
-`lem:pencil-d-ear-free` (`holdsGenerally_earFree`): at a general nondegenerate realization of `G`
-in dimension three, every lift of `Y = G[X]` is trivial, so the ear's condition holds. Four steps:
+`lem:pencil-rest-lifts-trivial` (`holdsGenerally_earFree`): at a general nondegenerate realization
+of `G` in dimension three, every lift of `Y = G[X]` is trivial, so the ear's condition holds. Four
+steps:
 
 * The algebra at one realization (`earFree_of_finrank_baseLiftSpaceTilde_le`): (a) closed
   neighbourhoods of rank three, (b) the points of `X` spanning and (c) `dim L̃ ≤ 4 +` the free
@@ -156,7 +157,7 @@ theorem linearIndepOn_hubNormal_of_selector {s : Set α} {v : α}
   funext i
   simp only [Function.comp_apply, hubSlotNormal, he i]
 
-/-! ## `lem:pencil-d-ear-extend` -/
+/-! ## `lem:pencil-rest-points` -/
 
 /-- **A vector of `A` off `S`**, for `dim S ≤ 2`, when `dim A ≥ 3`, or `dim A ≥ 2` and `A` misses a
 vector of `S`: otherwise `A ≤ S`, so `A = S` by dimension. -/
@@ -173,7 +174,7 @@ theorem exists_mem_notMem_of_finrank {V : Type*} [AddCommGroup V] [Module K V]
   · have := Submodule.eq_of_le_of_finrank_eq hle (by omega)
     exact hmA (this ▸ hmS)
 
-/-- **The polynomial `E_L`** (a step of `lem:pencil-d-ear-extend`, conditions (a) and (b)): off its
+/-- **The polynomial `E_L`** (a step of `lem:pencil-rest-points`, conditions (a) and (b)): off its
 zero set every chart point `b_v(t)`, `v ∈ X`, is nonzero, and has nonzero dot product with `m_u`
 for every `u` its selector does not list. Each condition is open and holds where the vectors of
 its slots (and `m_u`) are the standard basis. -/
@@ -244,7 +245,7 @@ theorem exists_earExtend_cond_poly [Infinite K] [Finite α] {X : Set α} {H : α
   exact ⟨fun v hv => hRA v t (hta v (Finset.mem_univ _)) hv,
     fun v hv u hu => hRB (v, u) t (htb _ (Finset.mem_univ _)) hv hu⟩
 
-/-- **Choosing the normals outside, one at a time** (a step of `lem:pencil-d-ear-extend`, the
+/-- **Choosing the normals outside, one at a time** (a step of `lem:pencil-rest-points`, the
 extension): let `C` have at most three members, `m` be independent on `C ∩ X`, and each
 `u ∈ C \ X` have a subspace `A_u` of dimension at least three, or of dimension at least two missing
 `m_v` for some `v ∈ C ∩ X`. Then some `n` with `n_u ∈ A_u` at every `u` makes `m` on `X`, `n` off
@@ -322,7 +323,7 @@ theorem exists_linearIndepOn_of_finrank [Finite α] {C X : Set α} [DecidablePre
     rw [← Set.image_congr heq, hFu]
     exact hyS
 
-/-- **Extending the points of the rigid set** (`lem:pencil-d-ear-extend`): let `K` be infinite, `G`
+/-- **Extending the points of the rigid set** (`lem:pencil-rest-points`): let `K` be infinite, `G`
 nondegeneracy-feasible, `W₀`, `x`, `a`, `b` a good ear (`Graph.IsPencilGoodEar`) and
 `X = W₀ \ {x}`. Read `Γ_L` inside `Γ(G)`'s parameter type, its point `b_v(t)` at a selector
 `hubSelL v` of `H_L[v]`, the pencil hubs of `G` in the closed neighbourhood of `v` in `G[X]`.
@@ -333,8 +334,8 @@ Proof. `E_L` is `exists_earExtend_cond_poly`'s. At `t`, put `m_h = t(h, 0)` at e
 and, outside `X`, a normal `n_u ∈ A_u = {b_w(t) : w ∈ X, w ~ u}^⊥`. The closed hub-neighbourhood
 of `v ∈ X` in `G` is `H_L[v]`, whose `m` are independent and orthogonal to `b_v(t)`, and hubs `u`
 outside `W₀` (`x` is not a hub). Each such `u` has at most two neighbours in `X` (part (3) of
-`lem:pencil-d-good-ear`), so `dim A_u ≥ 2`; then `v` is a hub, and either `u` has no other
-neighbour in `X` and `A_u = b_v(t)^⊥`, or a second one `v₂`, not adjacent to `v` (no triangle
+`lem:pencil-triangle-or-degree-two`), so `dim A_u ≥ 2`; then `v` is a hub, and either `u` has no
+other neighbour in `X` and `A_u = b_v(t)^⊥`, or a second one `v₂`, not adjacent to `v` (no triangle
 with two hubs), and `m_v ∉ A_u` by (b). So `exists_linearIndepOn_of_finrank` makes the normals of
 each closed hub-neighbourhood independent at some point of `∏ A_u`, an open condition there, and
 `exists_mem_forall_eval_ne_zero` gives one point for every `v ∈ X`. The auxiliary vectors of `v`
@@ -466,13 +467,14 @@ theorem exists_earExtend_poly [Infinite K] [Finite α] {G : Graph α β}
   rw [steerPoint, PencilSeed.ofGamma_toGamma]
   exact hc
 
-/-! ## `lem:pencil-d-ear-free`: the algebra at one realization -/
+/-! ## `lem:pencil-rest-lifts-trivial`: the algebra at one realization -/
 
 open Classical in
-/-- **The trivial lifts and the free coordinates, in `L̃`** (a step of `lem:pencil-d-ear-free`): the
-form `c` on `K⁴` gives the map `w ↦ c · b⁰_w` and the form `c` at every body; the free coordinates
-`e` (`liftFreeCoords`) are added, the third coordinate of the form at a body `v` of `G` moved along
-a vector `n_v` (a normal of the points of its closed neighbourhood) instead of the third axis. -/
+/-- **The trivial lifts and the free coordinates, in `L̃`** (a step of
+`lem:pencil-rest-lifts-trivial`): the form `c` on `K⁴` gives the map `w ↦ c · b⁰_w` and the form `c`
+at every body; the free coordinates `e` (`liftFreeCoords`) are added, the third coordinate of the
+form at a body `v` of `G` moved along a vector `n_v` (a normal of the points of its closed
+neighbourhood) instead of the third axis. -/
 noncomputable def liftTildeOfTrivial (G : Graph α β) (b0 n : α → Fin 4 → K) :
     (Fin 4 → K) × (α ⊕ α × Fin 4 → K) →ₗ[K] (α ⊕ α × Fin 4 → K) where
   toFun ce := Sum.elim (fun w => ce.1 ⬝ᵥ b0 w + ce.2 (.inl w))
@@ -542,8 +544,8 @@ theorem eq_zero_of_liftTildeOfTrivial_eq_zero {G : Graph α β} {b0 n : α → F
       · exact he.2 v hv i hi
     · simpa [liftTildeOfTrivial, hv] using hc (.inr (v, i))
 
-/-- **Every lift is trivial under the three conditions** (a step of `lem:pencil-d-ear-free`, the
-algebra at one realization): let the points of every closed neighbourhood of `G` lie in its
+/-- **Every lift is trivial under the three conditions** (a step of `lem:pencil-rest-lifts-trivial`,
+the algebra at one realization): let the points of every closed neighbourhood of `G` lie in its
 subspace, of dimension at most three, and span at least three dimensions (a); let the points of
 `V(G)` span `K⁴` (b); and let `dim L̃ ≤ 4 +` the free coordinates (c). Then every lift is
 trivial.
@@ -631,10 +633,10 @@ theorem isTrivialLift_of_finrank_baseLiftSpaceTilde_le [Finite α] {G : Graph α
   rw [key p ((heq v hv).symm ▸ hp) hp]
   simp
 
-/-- **The ear's condition from the trivial lifts of the rest** (a step of `lem:pencil-d-ear-free`,
-the consequence): if every lift of `G[X]`, `X ⊆ V(G) \ {x}`, is trivial and `a, b ∈ X`, then a
-lift of `G − x`, a lift of `G[X]` too, has forms at `a` and `b` that are restrictions of one form
-`ψ`, so they agree at `b⁰_x`. -/
+/-- **The ear's condition from the trivial lifts of the rest** (a step of
+`lem:pencil-rest-lifts-trivial`, the consequence): if every lift of `G[X]`, `X ⊆ V(G) \ {x}`, is
+trivial and `a, b ∈ X`, then a lift of `G − x`, a lift of `G[X]` too, has forms at `a` and `b` that
+are restrictions of one form `ψ`, so they agree at `b⁰_x`. -/
 theorem earLift_of_isTrivialLift {G : Graph α β} {X : Set α} {b0 : α → Fin 4 → K}
     {P0 : α → Submodule K (Fin 4 → K)} {x a b : α} (hX : X ⊆ V(G) \ {x}) (ha : a ∈ X) (hb : b ∈ X)
     (htriv : ∀ lam ∈ baseLiftSpace (G.induce X) b0 P0, IsTrivialLift (G.induce X) b0 P0 lam) :
@@ -647,14 +649,14 @@ theorem earLift_of_isTrivialLift {G : Graph α β} {X : Set α} {b0 : α → Fin
   rw [(hψ a (by simpa using ha)).2, (hψ b (by simpa using hb)).2]
   rfl
 
-/-- **The rest of the rigid set lifts only trivially, at one realization** (`lem:pencil-d-ear-free`,
-sub-lemma (1)): at a good ear, with `X = W₀ \ {x}` and `Y = G[X]`, let the points of every closed
-neighbourhood of `G` lie in its subspace, of dimension at most three (as at a realization in
-`U(G)`), and let the points satisfy (a), (b) and (c) for `Y`. Then the predicate of
-`holdsGenerally_earFree` holds there: the closed neighbourhoods of `Y` have rank exactly three, the
-points of `X` span, every lift of `Y` is trivial (`isTrivialLift_of_finrank_baseLiftSpaceTilde_le`),
-and the ear's condition holds (`earLift_of_isTrivialLift`; `a, b ∈ X` as `x` is not linked to
-itself). -/
+/-- **The rest of the rigid set lifts only trivially, at one realization**
+(`lem:pencil-rest-lifts-trivial`, sub-lemma (1)): at a good ear, with `X = W₀ \ {x}` and `Y = G[X]`,
+let the points of every closed neighbourhood of `G` lie in its subspace, of dimension at most three
+(as at a realization in `U(G)`), and let the points satisfy (a), (b) and (c) for `Y`. Then the
+predicate of `holdsGenerally_earFree` holds there: the closed neighbourhoods of `Y` have rank
+exactly three, the points of `X` span, every lift of `Y` is trivial
+(`isTrivialLift_of_finrank_baseLiftSpaceTilde_le`), and the ear's condition holds
+(`earLift_of_isTrivialLift`; `a, b ∈ X` as `x` is not linked to itself). -/
 theorem earFree_of_finrank_baseLiftSpaceTilde_le [Finite α] {G : Graph α β} (hS : G.Simple)
     {W₀ : Set α} {x a b : α} (hW : G.IsPencilGoodEar W₀ x a b) {b0 : α → Fin 4 → K}
     {P0 : α → Submodule K (Fin 4 → K)}
@@ -691,11 +693,11 @@ theorem earFree_of_finrank_baseLiftSpaceTilde_le [Finite α] {G : Graph α β} (
   · exact fun h => hW.adj_a.ne (h ▸ rfl)
   · exact fun h => hW.adj_b.ne (h ▸ rfl)
 
-/-! ## `lem:pencil-d-ear-free`: a configuration of the rest -/
+/-! ## `lem:pencil-rest-lifts-trivial`: a configuration of the rest -/
 
 /-- **The points of a configuration span `K⁴` when two planes differ** (a step of
-`lem:pencil-d-ear-free`, (b) at the configuration of `Y`): a form vanishing on the points vanishes
-on two closed neighbourhoods, so it is a multiple of both plane normals
+`lem:pencil-rest-lifts-trivial`, (b) at the configuration of `Y`): a form vanishing on the points
+vanishes on two closed neighbourhoods, so it is a multiple of both plane normals
 (`Graph.IsAdmissiblePicture.exists_smul_eq_interpolant`), which are independent
 (`planeNormal_pair`). -/
 theorem span_pencilConfigPoint_eq_top [Fintype α] {G : Graph α β} {q : α × Fin 2 → K}
@@ -729,9 +731,9 @@ theorem span_pencilConfigPoint_eq_top [Fintype α] {G : Graph α β} {q : α × 
   exact Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le S)
     (by rw [Module.finrank_fin_fun]; omega))
 
-/-- **A configuration of the rest of the rigid set** (`lem:pencil-d-ear-free`, sub-lemma (2), the
-configuration of `Y`): let `Y` be simple with a body, at least three members in every closed
-neighbourhood, `def₂(Y[Z]) ≠ 0` for every `Z` of at least two bodies and `def₂(Y) = 1`. Some
+/-- **A configuration of the rest of the rigid set** (`lem:pencil-rest-lifts-trivial`, sub-lemma
+(2), the configuration of `Y`): let `Y` be simple with a body, at least three members in every
+closed neighbourhood, `def₂(Y[Z]) ≠ 0` for every `Z` of at least two bodies and `def₂(Y) = 1`. Some
 admissible picture `q`, with the picture points of any three distinct bodies independent, has a
 solution `(z, h)` of the lifting system whose planes differ at any two distinct bodies; its points
 span `K⁴` and `dim L̃ = 4 +` the free coordinates.
@@ -815,12 +817,12 @@ theorem _root_.Graph.IsPencilGoodEar.rest [Finite α] {G : Graph α β} (hS : G.
   · rw [Graph.vertexSet_induce]
     exact Set.nonempty_of_ncard_ne_zero (by have := hW.three_le; omega)
 
-/-! ## `lem:pencil-d-ear-free`: the configuration in `Γ_L` -/
+/-! ## `lem:pencil-rest-lifts-trivial`: the configuration in `Γ_L` -/
 
 /-- **Plane normals on part of a closed neighbourhood are independent** (a step of
-`lem:pencil-d-ear-free`, the configuration in `Γ_L`, by the argument of
-`lem:pencil-lifted-conjunct-three`): at a solution of the lifting system whose planes differ at any
-two
+`lem:pencil-rest-lifts-trivial`, the configuration in `Γ_L`, by the argument of
+`lem:pencil-lifted-picture-nondegenerate`): at a solution of the lifting system whose planes differ
+at any two
 distinct bodies, over a picture with the picture points of any three distinct bodies independent,
 the plane normals of at most three members of the closed neighbourhood of `v` are independent, if
 `v` is one of them when there are three. Two distinct planes have independent normals
@@ -899,10 +901,10 @@ theorem linearIndepOn_planeNormal_of_subset [Fintype α] {Y : Graph α β} {q : 
   rw [hST]
   exact linearIndepOn_triple_of_linearIndependent _ (planeNormal_triple hLId)
 
-/-- **Chart points at given multiples** (a step of `lem:pencil-d-ear-free`, `t₀ ∈ Γ_L`): vectors
-`m` independent on each `H v` and orthogonal to a nonzero `B v` there are the vectors `m_h` of some
-`t` whose chart points are nonzero multiples of the `B v`; the auxiliary vectors of `v` complete
-them (`exists_fill_cross₃_eq_smul_of_selector`). -/
+/-- **Chart points at given multiples** (a step of `lem:pencil-rest-lifts-trivial`, `t₀ ∈ Γ_L`):
+vectors `m` independent on each `H v` and orthogonal to a nonzero `B v` there are the vectors `m_h`
+of some `t` whose chart points are nonzero multiples of the `B v`; the auxiliary vectors of `v`
+complete them (`exists_fill_cross₃_eq_smul_of_selector`). -/
 theorem exists_steerPoint_eq_smul {X : Set α} {H : α → Set α}
     {hubSelL : α → Fin 3 → Option α} (hL : ∀ v ∈ X, IsFin3SelectorOf (H v) (hubSelL v))
     {m B : α → Fin 4 → K} (hB : ∀ v ∈ X, B v ≠ 0) (hLI : ∀ v ∈ X, LinearIndepOn K m (H v))
@@ -925,7 +927,7 @@ theorem exists_steerPoint_eq_smul {X : Set α} {H : α → Set α}
   rw [steerPoint, PencilSeed.ofGamma_toGamma]
   exact hc
 
-/-- **The configuration in `Γ_L`** (a step of `lem:pencil-d-ear-free`, `t₀ ∈ Γ_L`): at a
+/-- **The configuration in `Γ_L`** (a step of `lem:pencil-rest-lifts-trivial`, `t₀ ∈ Γ_L`): at a
 solution `(z, h)` of the lifting system of `Y = G[W₀ \ {x}]` as `exists_earFree_config` gives it,
 some `t₀` has every chart point `b_v(t₀)`, `v ∈ X`, at the selector `hubSelL v` of `H_L[v]` a
 nonzero multiple of the configuration point `b_v`. The `m_h` are the plane normals
@@ -984,7 +986,7 @@ theorem exists_earFree_gammaL [Fintype α] [Finite β] {G : Graph α β}
       Fin.sum_univ_three] at this ⊢
     linear_combination -this
 
-/-! ## `lem:pencil-d-ear-free`: into `G` -/
+/-! ## `lem:pencil-rest-lifts-trivial`: into `G` -/
 
 /-- The span of an independent family on a set has the size of the set. -/
 theorem finrank_span_image_of_linearIndepOn {V : Type*} [AddCommGroup V] [Module K V]
@@ -994,7 +996,7 @@ theorem finrank_span_image_of_linearIndepOn {V : Type*} [AddCommGroup V] [Module
   exact finrank_span_set_eq_ncard hr.id_image
 
 /-- **`dim L̃ ≤ N` is Zariski-open** in parameters on which the points are polynomial (a step of
-`lem:pencil-d-ear-free`, (c)): at each point where it holds, the polynomial of the section
+`lem:pencil-rest-lifts-trivial`, (c)): at each point where it holds, the polynomial of the section
 (`Matrix.exists_mvPolynomial_section_mulVec_eq_zero` on `liftMatrixPoly`, at `z₀ = 0`), composed
 with the points, bounds `dim L̃` by its value there, as in
 `exists_holdsGenerally_finrank_baseLiftSpaceTilde_le`. -/
@@ -1012,8 +1014,8 @@ theorem isZariskiOpen_finrank_baseLiftSpaceTilde_le [Finite α] {σ : Type*}
   rw [← baseLiftSpaceTilde_eq_ker, ← baseLiftSpaceTilde_eq_ker] at hle
   exact hle.trans hs₀
 
-/-- **The three conditions are Zariski-open** (a step of `lem:pencil-d-ear-free`): (a) as the
-independence of a fixed triple `sel v` at every body, (b) as the independence of the points on a
+/-- **The three conditions are Zariski-open** (a step of `lem:pencil-rest-lifts-trivial`): (a) as
+the independence of a fixed triple `sel v` at every body, (b) as the independence of the points on a
 fixed set `r`, and (c) (`isZariskiOpen_finrank_baseLiftSpaceTilde_le`). -/
 theorem isZariskiOpen_earFreeCond [Finite α] {σ : Type*} {P : (σ → K) → α → Fin 4 → K}
     (hP : ∀ v i, IsPolyFun fun s => P s v i) (G : Graph α β) (sel : α → Fin 3 → α) (r : Set α)
@@ -1026,7 +1028,7 @@ theorem isZariskiOpen_earFreeCond [Finite α] {σ : Type*} {P : (σ → K) → �
       (isZariskiOpen_finrank_baseLiftSpaceTilde_le hP G N))
 
 /-- **The three conditions do not change when the points are rescaled** on `V(G)` by nonzero
-scalars (a step of `lem:pencil-d-ear-free`; `finrank_baseLiftSpaceTilde_smul` for (c)). -/
+scalars (a step of `lem:pencil-rest-lifts-trivial`; `finrank_baseLiftSpaceTilde_smul` for (c)). -/
 theorem earFreeCond_of_smul {G : Graph α β} {sel : α → Fin 3 → α} {r : Set α} {N : ℕ}
     {B B' : α → Fin 4 → K} (hsel : ∀ v ∈ V(G), ∀ i, sel v i ∈ V(G)) (hr : r ⊆ V(G))
     (hc : ∀ v ∈ V(G), ∃ c : K, c ≠ 0 ∧ B' v = c • B v)
@@ -1042,7 +1044,7 @@ theorem earFreeCond_of_smul {G : Graph α β} {sel : α → Fin 3 → α} {r : S
   funext i
   simp [hceq _ (hsel v hv i), Units.smul_def]
 
-/-- **The rest of the rigid set lifts only trivially** (`lem:pencil-d-ear-free`): let `K` be
+/-- **The rest of the rigid set lifts only trivially** (`lem:pencil-rest-lifts-trivial`): let `K` be
 infinite, `G` simple and nondegeneracy-feasible, `W₀`, `x`, `a`, `b` a good ear
 (`Graph.IsPencilGoodEar`), `X = W₀ \ {x}` and `Y = G[X]`. At a general nondegenerate realization of
 `G` in dimension three, at any selectors of `G`, the points of every closed neighbourhood of `Y`

@@ -13,8 +13,8 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # Planar pictures, the lifting space and the main pictures
 
-The definitions of `sec:pencil-d-carrier` at `d = 3` and of the subsection on the general lifted
-picture (`blueprint/src/chapter/pencil-lifting.tex`), and their lemmas that do not read a
+The definitions of `sec:pencil-lifted-pictures` at `d = 3` and of the subsection on the general
+lifted picture (`blueprint/src/chapter/pencil-lifting.tex`), and their lemmas that do not read a
 configuration as a pencil realization (those are in `Configuration.lean`). A planar picture
 `q : α × Fin 2 → K` places each body `v` at `q_v = (x_v, y_v)`, and a height `z : α → K` lifts
 it to the configuration
@@ -23,7 +23,7 @@ ends of every link sit at distinct points and no closed neighbourhood lies on a 
 (`Graph.IsAdmissiblePicture`). The lifting space `L(q)` is the space of heights that agree on every
 closed neighbourhood with an affine function of the picture (`Graph.liftingSpace`); over an
 admissible picture, these are the heights at which the configuration points of every closed
-neighbourhood lie in a plane (`lem:pencil-d-condition-linear`). In the language of scene analysis,
+neighbourhood lie in a plane (`lem:pencil-lifted-closed-nbhd`). In the language of scene analysis,
 `L(q)` is the space of heights of the liftings of `q`, for the incidence structure whose faces are
 the closed neighbourhoods, and the heights of one affine function at every body
 (`Graph.affineLifts`) are its trivial liftings (Whiteley 1996, §8.3). The regular pictures are
@@ -37,20 +37,20 @@ The lifting system (`Graph.liftingMatrix`) is a matrix of polynomials in the pic
 solutions pair a height in `L(q)` with the affine functions that it agrees with on the closed
 neighbourhoods. With the polynomial section of a kernel (`lem:pencil-polynomial-section`), it
 extends a height at a regular picture to heights at the general picture, which proves
-`lem:pencil-d-lifted-one-witness` (`Graph.hasLiftedRankGrade_of_exists`, in `Grade/Witness.lean`):
+`lem:pencil-one-lifted-picture` (`Graph.hasLiftedRankGrade_of_exists`, in `Grade/Witness.lean`):
 if one configuration over a regular picture has the deficiency rank, the general configuration
-attains. For `lem:pencil-lifted-main-picture-open`, the bodies placed on a parabola give an
+attains. For `lem:pencil-general-picture-regular`, the bodies placed on a parabola give an
 admissible picture, and the non-roots of a nonzero polynomial are regular pictures. The difference
 of the planes at two bodies (`planeDiff`) serves the steps at an open ear with one or two interior
 bodies
-(`sec:main-component-orbit`), and the lifting system with weights (`Graph.weightedLiftingMatrix`)
-the contraction step (`sec:pencil-d-contract`).
+(`sec:pencil-chain-one-two`), and the lifting system with weights (`Graph.weightedLiftingMatrix`)
+the contraction step (`sec:pencil-contraction`).
 
 Pictures are uncurried, `q : α × Fin 2 → K`, as are the normals `α × Fin 4 → K` that
 `PanelHingeFramework.ofNormals` takes and the variables of the rank polynomials. `HasLiftedRank`
 asks for a nonempty Zariski-open set of attaining heights over each picture, not for one height, so
 that a step can meet them with the non-roots of another polynomial on the same fibre `L(q)`
-(`lem:pencil-lifted-fibre-intersection`).
+(`lem:pencil-two-polynomials`).
 
 ## Main definitions
 
@@ -83,7 +83,7 @@ that a step can meet them with the non-roots of another polynomial on the same f
   of the lifting system form `L(q)`, and over an admissible picture the solutions form a space of
   dimension `dim L(q)`.
 * `Graph.two_le_finrank_map_planeDiff`: the incidence functionals at two bodies are independent
-  (`lem:pencil-flag-genericity`).
+  (`lem:pencil-end-points-planes`).
 * `Graph.exists_isMinLiftingPicture`, `Graph.IsMinLiftingPicture.exists_mvPolynomial` and
   `Graph.exists_mvPolynomial_isMinLiftingPicture`: the main pictures exist and contain the non-roots
   of a nonzero polynomial.
@@ -139,7 +139,7 @@ theorem _root_.Graph.isAdmissiblePicture_congr {G : Graph α β} {q q' : α × F
     rw [this]
 
 /-- **An admissible picture puts three members in every closed neighbourhood** (a step of
-`lem:pencil-one-ear-base`): at a body `v` of `G`, the closed
+`lem:pencil-chain-one-base`): at a body `v` of `G`, the closed
 neighbourhood has at least three members, as the three members with independent picture points that
 admissibility gives are pairwise distinct. -/
 theorem _root_.Graph.IsAdmissiblePicture.three_le_ncard_closedNbhd [Finite α] {G : Graph α β}
@@ -152,7 +152,7 @@ theorem _root_.Graph.IsAdmissiblePicture.three_le_ncard_closedNbhd [Finite α] {
   rwa [Set.ncard_range_of_injective htinj, Nat.card_eq_fintype_card, Fintype.card_fin] at this
 
 /-- **A closed neighbourhood inside three bodies has independent picture points** (a step of
-`thm:pencil-lifted-open-ear-one`): at an admissible picture, if the
+`thm:pencil-chain-one`): at an admissible picture, if the
 closed neighbourhood of a body `v` of `G` lies in `{u₀, u₁, u₂}`, the homogeneous picture points of
 `u₀`, `u₁` and `u₂` are linearly independent, as the three members that admissibility gives span
 `K³` and lie among them. -/
@@ -181,7 +181,7 @@ off `V(G)` and, at every body `v` of `G`, agree on the closed neighbourhood `G.c
 affine function of the picture: some `h : Fin 3 → K` has `z w = h ⬝ᵥ (x_w, y_w, 1)` for every `w` in
 the neighbourhood. Over an admissible picture, a height that vanishes off `V(G)` lies in `L(q)`
 exactly when the configuration points of every closed neighbourhood lie in a plane
-(`Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar`, `lem:pencil-d-condition-linear`). In the
+(`Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar`, `lem:pencil-lifted-closed-nbhd`). In the
 language of scene analysis, `L(q)` is the space of heights of the liftings of `q`, for the incidence
 structure whose faces are the closed neighbourhoods (Whiteley 1996, §8.3). As its heights vanish off
 `V(G)`, `dim L(q)` is the dimension of a space of heights on `V(G)`, also when `G` does not contain
@@ -223,7 +223,7 @@ theorem _root_.Graph.liftingSpace_congr {G : Graph α β} {q q' : α × Fin 2 �
     forall₂_congr fun w hw => ?_
   rw [hpp w (hN v hv w hw)]
 
-/-- **The regular pictures** (`def:pencil-min-lifting-picture`): the admissible pictures whose
+/-- **The regular pictures** (`def:pencil-regular-picture`): the admissible pictures whose
 lifting space has the least dimension among all admissible pictures. The docstrings of the later
 files call them the main pictures. `Graph.hasLiftedRankGrade_of_exists` takes its configuration
 over a regular picture `q₀`, so that `dim L(q) ≥ dim L(q₀)` at every admissible picture `q`. -/
@@ -299,7 +299,7 @@ theorem _root_.Graph.three_le_finrank_liftingSpace [Finite α] {G : Graph α β}
 
 /-! ## Configuration points and plane normals -/
 
-/-- **The homogeneous configuration point** (`def:pencil-d-configuration`, the lifted point at
+/-- **The homogeneous configuration point** (`def:pencil-lifted-picture`, the lifted point at
 `d = 3`, for one height): the point
 `p_w = (x_w, y_w, z_w, 1) ∈ K⁴` of the configuration `(q, z)` at the body `w`. Its coordinates are
 affine in the picture and the height, and its first, second and fourth coordinates are those of the
@@ -307,7 +307,7 @@ homogeneous picture point (`pencilPicturePoint`). -/
 def pencilConfigPoint (q : α × Fin 2 → K) (z : α → K) (w : α) : Fin 4 → K :=
   ![q (w, 0), q (w, 1), z w, 1]
 
-/-- **The plane normal of a configuration** (`lem:pencil-config-distinct-realization`, the vector
+/-- **The plane normal of a configuration** (`lem:pencil-lifted-points-realization`, the vector
 `n_v` of its statement): at the body `v`, the `cross₃` of the configuration points of the three
 bodies that `sel v` names, a normal of the plane through them, polynomial in `(q, z)`. The selector
 is a plain triple of bodies, not an `IsFin3SelectorOf`, which lists every member of a set of at
@@ -325,7 +325,7 @@ noncomputable def pencilNormalOfPicture (q : α × Fin 2 → K) (z : α → K) (
 /-! ## The general configuration attains -/
 
 /-- **The general lifted picture of `G` has the deficiency rank, at `d = 3`**
-(`def:pencil-d-lifted-rank`, for one height that is a map on the bodies; the docstrings below say
+(`def:pencil-lifted-rank`, for one height that is a map on the bodies; the docstrings below say
 that the general configuration of `G` attains): for some endpoint
 selector `ends` recording every link of `G` and some nonzero polynomial `P` in the picture
 coordinates, every picture `q` off the zero set of `P` is admissible, and the heights `z ∈ L(q)` at
@@ -334,10 +334,10 @@ subset of `L(q)`: the non-roots in `L(q)` of a polynomial `R` in the height coor
 one of which lies in `L(q)`.
 
 The rank is that of `PanelHingeFramework.ofNormals G ends` at the configuration points (the polar of
-the point-join framework, of the same rank, `lem:pencil-config-point-join-rank`, with nonzero hinges
+the point-join framework, of the same rank, `lem:pencil-lifted-points-lines`, with nonzero hinges
 wherever adjacent picture points differ). The open set of attaining heights lets a step meet them
 with the non-roots of another polynomial that is nonzero somewhere on the same fibre `L(q)`
-(`lem:pencil-lifted-fibre-intersection`).
+(`lem:pencil-two-polynomials`).
 
 `P ≠ 0` means "off a proper Zariski-closed set of pictures" only over an infinite field: over a
 finite field a nonzero polynomial can vanish at every point (`X ^ |K| − X`), and `HasLiftedRank`
@@ -358,7 +358,7 @@ def _root_.Graph.HasLiftedRank (K : Type*) [Field K] (G : Graph α β) : Prop :=
 /-! ## The hinges of a configuration over an admissible picture -/
 
 /-- **Configuration points over distinct picture points are independent** (a step of
-`lem:pencil-config-point-join-rank`): two configuration points `p_u = (x_u, y_u, z_u, 1)` and
+`lem:pencil-lifted-points-lines`): two configuration points `p_u = (x_u, y_u, z_u, 1)` and
 `p_v = (x_v, y_v, z_v, 1)` whose picture points differ are linearly independent, whatever the
 heights: a relation `s p_u + t p_v = 0` has `s + t = 0` in the last coordinate, so
 `s (q_u − q_v) = 0` in the picture coordinates. -/
@@ -407,7 +407,7 @@ theorem linearIndependent_pencilPicturePoint_pair {q : α × Fin 2 → K} {u v :
   exact ⟨hs, by rwa [hs, zero_add] at h2⟩
 
 /-- **The hinges of a configuration over an admissible picture are nonzero** (a step of
-`lem:pencil-d-lifted-one-witness`, at `d = 3`): over an admissible picture `q`, at every height
+`lem:pencil-one-lifted-picture`, at `d = 3`): over an admissible picture `q`, at every height
 `z`, the framework `ofNormals G ends` at the configuration points has a nonzero support extensor at
 every link: the extensor is nonzero exactly when the two endpoint points are independent
 (`PanelHingeFramework.toBodyHinge_supportExtensor_ne_zero_iff`), and adjacent picture points differ
@@ -435,7 +435,7 @@ theorem eval_pencilPicturePointPoly (q : α × Fin 2 → K) (w : α) (i : Fin 3)
   fin_cases i <;> simp [pencilPicturePointPoly, pencilPicturePoint]
 
 /-- **Admissibility is Zariski-open** (the openness noted after `def:pencil-admissible-picture`; a
-step of `lem:pencil-d-lifted-one-witness` and `lem:pencil-lifted-main-picture-open`):
+step of `lem:pencil-one-lifted-picture` and `lem:pencil-general-picture-regular`):
 around an admissible picture `q₀` there is a polynomial `P` in the picture coordinates, nonzero at
 `q₀`, off whose zero set every picture is admissible. `P` is the product of one coordinate
 difference per ordered pair of adjacent bodies (in a coordinate in which their picture points at
@@ -646,10 +646,10 @@ theorem _root_.Graph.finrank_ker_liftingMatrix [Fintype α] {G : Graph α β} {q
       exact congr_fun h0 i
     · exact h3 v hv i
 
-/-! ## The incidence functionals at two bodies (`lem:pencil-flag-genericity`) -/
+/-! ## The incidence functionals at two bodies (`lem:pencil-end-points-planes`) -/
 
 /-- **The difference of the planes at `a` and `b`** (the function `δ_z` in the statement of
-`lem:pencil-flag-genericity`): at a solution `(z, h)` of the lifting system, `h_a − h_b`, the
+`lem:pencil-end-points-planes`): at a solution `(z, h)` of the lifting system, `h_a − h_b`, the
 coefficients of the difference of the affine functions at `a` and `b`. -/
 def planeDiff (a b : α) : (α ⊕ (α × Fin 3) → K) →ₗ[K] (Fin 3 → K) :=
   LinearMap.funLeft K K (fun i => Sum.inr (a, i)) - LinearMap.funLeft K K (fun i => Sum.inr (b, i))
@@ -658,7 +658,7 @@ theorem planeDiff_apply (a b : α) (x : α ⊕ (α × Fin 3) → K) (i : Fin 3) 
     planeDiff a b x i = x (Sum.inr (a, i)) - x (Sum.inr (b, i)) := rfl
 
 /-- **The projection to the heights is injective on the kernel of the lifting system** at an
-admissible picture (a step of `lem:pencil-flag-genericity`): the three independent picture points
+admissible picture (a step of `lem:pencil-end-points-planes`): the three independent picture points
 that admissibility gives in each closed neighbourhood determine the affine coefficients. The proof
 derives it from `Graph.finrank_ker_liftingMatrix` by rank–nullity. -/
 theorem _root_.Graph.injective_liftingMatrix_ker_proj [Fintype α] {G : Graph α β}
@@ -674,7 +674,7 @@ theorem _root_.Graph.injective_liftingMatrix_ker_proj [Fintype α] {G : Graph α
   rw [← LinearMap.ker_eq_bot]
   exact Submodule.finrank_eq_zero.mp (by omega)
 
-/-- **The incidence functionals at the two ends are independent** (`lem:pencil-flag-genericity`):
+/-- **The incidence functionals at the two ends are independent** (`lem:pencil-end-points-planes`):
 let `H` have the bodies of `G'`, and let every closed neighbourhood in `H` lie in that of the same
 body in `G'`, except that the one of `a` may also contain `b` and the one of `b` may also contain
 `a` (as when `H` joins `a` and `b`). If `q` is admissible for `G'` and
@@ -821,7 +821,7 @@ theorem _root_.Graph.weightedLiftingMatrix_mulVec_eq_zero_iff {σ : Type*} [Fint
 /-! ## An admissible picture exists -/
 
 /-- **Three points on a parabola at pairwise distinct parameters are not collinear** (a step of
-`lem:pencil-lifted-main-picture-open`): the `3 × 3` determinant of `(a, a², 1)`, `(b, b², 1)` and
+`lem:pencil-general-picture-regular`): the `3 × 3` determinant of `(a, a², 1)`, `(b, b², 1)` and
 `(c, c², 1)` is the Vandermonde product `(b − a)(a − c)(b − c)`, its columns permuted, which is
 nonzero at pairwise distinct parameters. -/
 private theorem det_moment_curve_triple (a b c : K) :
@@ -830,10 +830,10 @@ private theorem det_moment_curve_triple (a b c : K) :
   simp [Matrix.det_fin_three]
   ring
 
-/-- **An admissible planar picture exists** (a step of `lem:pencil-lifted-main-picture-open`):
+/-- **An admissible planar picture exists** (a step of `lem:pencil-general-picture-regular`):
 over an infinite field, when `G` is loopless and every closed neighbourhood has at
 least three members, as at a graph that satisfies the standing hypotheses
-(`def:pencil-lifted-hypotheses`). The parabola `w ↦ (φ w, φ w ^ 2)`, at an injective `φ : α → K` (an
+(`def:pencil-induction-graphs`). The parabola `w ↦ (φ w, φ w ^ 2)`, at an injective `φ : α → K` (an
 enumeration of `α`, `Fin.valEmbedding` and `Infinite.natEmbedding K`), puts distinct bodies at
 distinct points, and any three distinct members of a closed neighbourhood (a subset of three
 members, `Set.exists_subset_card_eq` and `Set.ncard_eq_three`) at points that are not collinear
@@ -872,7 +872,7 @@ theorem _root_.Graph.exists_isAdmissiblePicture [Infinite K] [Finite α] {G : Gr
         Matrix.linearIndependent_rows_iff_det_ne_zero.mpr hdetne
       exact hLI
 
-/-- **A regular picture exists** (`lem:pencil-lifted-main-picture-open`): admissible pictures exist
+/-- **A regular picture exists** (`lem:pencil-general-picture-regular`): admissible pictures exist
 (`Graph.exists_isAdmissiblePicture`), so the natural number `dim L(q)` attains its least value at
 some admissible `q`, which is then a regular picture. -/
 theorem _root_.Graph.exists_isMinLiftingPicture [Infinite K] [Finite α] {G : Graph α β}
@@ -889,7 +889,7 @@ theorem _root_.Graph.exists_isMinLiftingPicture [Infinite K] [Finite α] {G : Gr
 
 /-! ## A general picture is regular -/
 
-/-- **The regular pictures around a regular picture** (`lem:pencil-lifted-main-picture-open`): at
+/-- **The regular pictures around a regular picture** (`lem:pencil-general-picture-regular`): at
 every regular picture `q₀`, some polynomial in the picture coordinates, nonzero at `q₀`, has only
 regular pictures as non-roots. Admissibility is open around `q₀`
 (`Graph.IsAdmissiblePicture.exists_mvPolynomial`, the polynomial `Padm`), and the polynomial section
@@ -916,7 +916,7 @@ theorem _root_.Graph.IsMinLiftingPicture.exists_mvPolynomial [Finite α] {G : Gr
     rwa [Graph.finrank_ker_liftingMatrix hadm, Graph.finrank_ker_liftingMatrix hq₀.1] at this
   exact ⟨hadm, fun q' hq' => hle.trans (hq₀.2 q' hq')⟩
 
-/-- **A general picture is regular** (`lem:pencil-lifted-main-picture-open`): some nonzero
+/-- **A general picture is regular** (`lem:pencil-general-picture-regular`): some nonzero
 polynomial in the picture coordinates has only regular pictures as non-roots;
 `Graph.IsMinLiftingPicture.exists_mvPolynomial` at the regular picture of
 `Graph.exists_isMinLiftingPicture`. -/

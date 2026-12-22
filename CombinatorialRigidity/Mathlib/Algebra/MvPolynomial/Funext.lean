@@ -26,7 +26,7 @@ that is nonzero at one realization is a *nonzero* `MvPolynomial`, hence non-vani
 `Mathlib/LinearAlgebra/Matrix/Rank.lean`.
 
 `MvPolynomial.exists_mem_eval_ne_zero₂` is the fibre-wise form, the blueprint's
-`lem:pencil-lifted-fibre-intersection`: two nonvanishing loci restricted to a submodule still meet,
+`lem:pencil-two-polynomials`: two nonvanishing loci restricted to a submodule still meet,
 proved by moving along the line through their two witnesses and invoking `Polynomial.funext` on
 the univariate restriction. The generic-point argument for the set `X₀` of the pencil's main
 component needs it, since the two witnesses `exists_eval_ne_zero₂` would otherwise supply need
@@ -112,7 +112,7 @@ affine-linear substitution) that are each nonzero (evaluating at `t = 0`, `t = 1
 hypotheses). Their product is nonzero, so by `Polynomial.funext` it has a non-root, which is a
 common non-root of both restrictions.
 
-The fibre `L(q)` of the pencil's `X₀` argument (`lem:pencil-lifted-fibre-intersection`) is such a
+The fibre `L(q)` of the pencil's `X₀` argument (`lem:pencil-two-polynomials`) is such a
 submodule: the generic point of `X₀` intersects the attaining heights with the nondegenerate ones
 inside one fibre, two open conditions that must be shown to meet *inside* `L(q)`, not merely
 somewhere in the ambient space. -/

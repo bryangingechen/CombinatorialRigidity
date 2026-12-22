@@ -11,7 +11,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Witness
 /-!
 # Nondegenerate realizations of a subgraph
 
-The proof of `lem:pencil-generic-steer` (`sec:pencil-d-smaller-graphs`), on the chart of
+The proof of `lem:pencil-nondegenerate-restrict` (`sec:pencil-smaller-graphs`), on the chart of
 `Chart.lean`; the lemma's other pin, a nondegenerate realization written in the chart at given
 selectors, is `exists_pencilSeed_of_nondeg_of_selectors` (`Reseed.lean`). It takes finitely many
 conditions, each holding at some coordinate point of the chart, to one coordinate point at which
@@ -46,10 +46,10 @@ variable {K : Type*} [Field K] {α β : Type*}
 /-! ## Independent points at a hub and two of its neighbours -/
 
 /-- **Independent points at a hub and two of its neighbours** (a step of
-`lem:pencil-generic-steer`): let `G` be simple and nondegeneracy-feasible, `h` a hub of `G` with
-neighbours `w₁ ≠ w₂` such that the other neighbours of `h` are not hubs (`hother`), and `hubSel` a
-selector of the closed hub-neighbourhood of every body. Then at some coordinate point the points of
-the chart at `h`, `w₁` and `w₂` are linearly independent.
+`lem:pencil-nondegenerate-restrict`): let `G` be simple and nondegeneracy-feasible, `h` a hub of `G`
+with neighbours `w₁ ≠ w₂` such that the other neighbours of `h` are not hubs (`hother`), and
+`hubSel` a selector of the closed hub-neighbourhood of every body. Then at some coordinate point the
+points of the chart at `h`, `w₁` and `w₂` are linearly independent.
 
 The closed hub-neighbourhood of `h` lies in `{h, w₁, w₂}`. As no triangle of `G` has two hubs
 (`not_pencilNondegFeasible_of_triangle_two_hubs`), that of `w₁` does not contain `w₂`, nor that of
@@ -332,12 +332,12 @@ theorem exists_coord_linearIndependent_pencilChartPoint_of_other_nonhub
 /-! ## A realization of `G` nondegenerate on `H` -/
 
 /-- **The closed neighbourhood is the body and its neighbours** (a step of
-`lem:pencil-generic-steer`). -/
+`lem:pencil-nondegenerate-restrict`). -/
 theorem _root_.Graph.closedNbhd_eq_insert (G : Graph α β) (v : α) :
     G.closedNbhd v = insert v (N(G, v)) := rfl
 
 /-- **Independent points on the closed neighbourhood in `H` of a hub of `G`** (a step of
-`lem:pencil-generic-steer`): let `G` be simple and nondegeneracy-feasible, `H ≤ G`, and
+`lem:pencil-nondegenerate-restrict`): let `G` be simple and nondegeneracy-feasible, `H ≤ G`, and
 `seed₀` well-formed parameters of the chart of `G` at the selectors `hubSel` and `nbrSel`
 (`PencilChartWF`). A hub `v` of `G` that is a body but not a hub of `H`, whose neighbours in `G`
 that are not its neighbours in `H` are not hubs of `G` (`hdem`), has a coordinate point at which the
@@ -403,7 +403,7 @@ theorem exists_coord_linearIndepOn_closedNbhd_of_demoted [Finite α]
     rw [Graph.closedNbhd_eq_insert, hNuw]
     exact linearIndepOn_triple_of_linearIndependent _ hq
 
-/-- **A realization of `G` nondegenerate on a subgraph** (`lem:pencil-generic-steer`): over
+/-- **A realization of `G` nondegenerate on a subgraph** (`lem:pencil-nondegenerate-restrict`): over
 an infinite field, let `G` be simple and nondegeneracy-feasible, and `H ≤ G` such that whenever
 a hub of `G` is a body but not a hub of `H`, its neighbours in `G` that are not its neighbours in
 `H` are not hubs of `G` (`hdem`). Then `G` has a nondegenerate realization whose restriction to `H`,

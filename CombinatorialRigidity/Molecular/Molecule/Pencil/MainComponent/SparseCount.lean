@@ -11,7 +11,7 @@ public import CombinatorialRigidity.Molecular.Induction.SparseDeficiency
 /-!
 # Counting the bodies of degree two, and the `4`-cycle of a chain
 
-The deficiency counting that finds a core when no chain is usable (`thm:pencil-lifted-theorem-s`),
+The deficiency counting that finds a core when no chain is usable (`thm:pencil-additive-set`),
 at
 `d = 3`.
 
@@ -20,7 +20,7 @@ at
 * `Graph.SimpleConnectedTwoLeDegree.exists_degree_eq_two_notMem`,
   `Graph.SimpleConnectedTwoLeDegree.two_mul_ncard_le_ncard_edgeSet` and
   `Graph.SimpleConnectedTwoLeDegree.partitionDef_three_induce_diff_nonpos`:
-  `lem:pencil-lifted-sparse-count`, a sparse graph has at least four bodies of degree two, and if no
+  `lem:pencil-degree-two-count`, a sparse graph has at least four bodies of degree two, and if no
   two of its `m` bodies of degree two are adjacent, then `2m ≤ |E(G)|` and `s₆(V(G) \ {x}) ≤ 0` for
   every body `x` of degree two.
 * `Graph.IsOpenEar.deficiency_three_induce_cycle`: the `4`-cycle of a chain with two interior
@@ -35,7 +35,7 @@ namespace CombinatorialRigidity.Molecular
 
 variable {α β : Type*} [Finite α] [Finite β]
 
-/-! ## Counting bodies of degree two (`lem:pencil-lifted-sparse-count`) -/
+/-! ## Counting bodies of degree two (`lem:pencil-degree-two-count`) -/
 
 /-- The degree sum `2|E|` over `V(G)` is at least `3|V| − |D₂|`, `D₂` the bodies of degree two. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.three_mul_sub_le_two_mul_ncard {G : Graph α β}
@@ -65,7 +65,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.three_mul_sub_le_two_mul_ncard {
   push_cast [hD] at hsum
   linarith
 
-/-- **Counting bodies of degree two** (`lem:pencil-lifted-sparse-count`(1)): if `G` satisfies the
+/-- **Counting bodies of degree two** (`lem:pencil-degree-two-count`(1)): if `G` satisfies the
 standing hypotheses and is sparse, at least four bodies have degree two, so one of them lies outside
 any set `s` of at most three bodies. Sparsity at `V(G)` gives `2|E(G)| ≤ 3|V(G)| − 4`, while
 `3|V(G)| − |D₂| ≤ 2|E(G)|`, `D₂` the bodies of degree two
@@ -93,7 +93,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_degree_eq_two_notMem {G :
   have := Set.ncard_le_ncard hsub (Set.toFinite _)
   omega
 
-/-- **Counting bodies of degree two** (`lem:pencil-lifted-sparse-count`(2), the first claim): the
+/-- **Counting bodies of degree two** (`lem:pencil-degree-two-count`(2), the first claim): the
 edges at the bodies of degree two are distinct when no two such bodies are adjacent. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.two_mul_ncard_le_ncard_edgeSet {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree) (hhubs : ∀ v w, G.degree v = 2 → G.Adj v w → 3 ≤ G.degree w)
@@ -122,7 +122,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.two_mul_ncard_le_ncard_edgeSet {
     finsum_mem_congr rfl hcard, finsum_mem_const, smul_eq_mul] at this
   omega
 
-/-- **Counting bodies of degree two** (`lem:pencil-lifted-sparse-count`(2), the second claim): let
+/-- **Counting bodies of degree two** (`lem:pencil-degree-two-count`(2), the second claim): let
 `G` satisfy the standing hypotheses, with every neighbour of a body of degree two of degree at least
 three. Then `s₆(V(G) \ {x}) ≤ 0` for every body `x` of degree two, the value at `d = 3` of the
 partition of `G − x` into singletons. With `m` bodies of degree two, their `2m` links are distinct
@@ -165,7 +165,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.partitionDef_three_induce_diff_n
 /-! ## The `4`-cycle of a chain with two interior bodies -/
 
 /-- The `4`-cycle of an open ear with two interior bodies and adjacent ends is rigid in a sparse
-graph (a step of `thm:pencil-lifted-theorem-s`): the set `{a, x 0, x 1, b}` of four bodies spans the
+graph (a step of `thm:pencil-additive-set`): the set `{a, x 0, x 1, b}` of four bodies spans the
 links `e 0`, `e 1`, `e 2` and `a − b`, so its singleton value is at most `1`, and it is tight, hence
 rigid (`Graph.deficiency_three_induce_eq_zero_of_tight`, `lem:deficiency-tight-rigid`). -/
 theorem _root_.Graph.IsOpenEar.deficiency_three_induce_cycle {G : Graph α β} {V₁ : Set α}

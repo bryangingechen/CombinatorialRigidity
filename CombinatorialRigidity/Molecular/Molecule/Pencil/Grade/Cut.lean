@@ -12,15 +12,15 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # Cut vertices and paths of bridges, in every dimension
 
-The lemmas of `sec:pencil-d-cut` (`blueprint/src/chapter/pencil-induction.tex`), in dimension
-`m + 2`: heights restrict to a subgraph height by height (`lem:pencil-d-lifting-restrict`); two
+The lemmas of `sec:pencil-cut` (`blueprint/src/chapter/pencil-induction.tex`), in dimension
+`m + 2`: heights restrict to a subgraph height by height (`lem:pencil-heights-restrict`); two
 induced subgraphs that lift to full rank, and onto whose heights those of `G` restrict, have their
 deficiency ranks at one lifted picture of `G` (`lem:pencil-two-subgraphs`); and the first two steps
-of the induction on lifted pictures, at a cut vertex (`thm:pencil-d-cut`) and along a path of
-bridges (`thm:pencil-d-bridge`). A step takes the two sides, whose heights extend to `G` past one
-body (`Graph.exists_liftingRestrict_eq`, `lem:pencil-cut-fibre`), at such a lifted picture, and
-counts the rank and the deficiency, ending at `Graph.hasLiftedRankGrade_of_exists`
-(`lem:pencil-d-lifted-one-witness`). The induction in dimension three uses the steps at `m = 1`
+of the induction on lifted pictures, at a cut vertex (`thm:pencil-cut-vertex`) and along a path of
+bridges (`thm:pencil-path-of-bridges`). A step takes the two sides, whose heights extend to `G` past
+one body (`Graph.exists_liftingRestrict_eq`, `lem:pencil-heights-extend`), at such a lifted picture,
+and counts the rank and the deficiency, ending at `Graph.hasLiftedRankGrade_of_exists`
+(`lem:pencil-one-lifted-picture`). The induction in dimension three uses the steps at `m = 1`
 (`Graph.hasLiftedRankGrade_one_iff`).
 
 The step along a path of bridges counts the rank and the deficiency directly along the path, rather
@@ -38,11 +38,11 @@ its column `i` is the restriction of the column `i` of `z`
 
 * `Graph.liftingRestrict_mem_liftingSpaceGrade`, `pencilConfigPointGrade_liftingRestrict` and
   `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_liftingRestrict_grade`, with
-  `eval_restrictPoly`: `lem:pencil-d-lifting-restrict`.
+  `eval_restrictPoly`: `lem:pencil-heights-restrict`.
 * `Graph.exists_liftingRestrict_preimage_fst_eq`: a restriction onto at one height is onto at `m`.
 * `Graph.HasLiftedRankGrade.exists_finrank_eq₂`: `lem:pencil-two-subgraphs`.
-* `Graph.HasLiftedRankGrade.of_cutVertex`: `thm:pencil-d-cut`.
-* `Graph.HasLiftedRankGrade.of_bridgePath`: `thm:pencil-d-bridge`.
+* `Graph.HasLiftedRankGrade.of_cutVertex`: `thm:pencil-cut-vertex`.
+* `Graph.HasLiftedRankGrade.of_bridgePath`: `thm:pencil-path-of-bridges`.
 -/
 
 @[expose] public section
@@ -53,10 +53,10 @@ namespace CombinatorialRigidity.Molecular
 
 variable {K : Type*} [Field K] {α β : Type*} {m : ℕ}
 
-/-! ## Heights restrict to a subgraph, in every dimension (`lem:pencil-d-lifting-restrict`) -/
+/-! ## Heights restrict to a subgraph, in every dimension (`lem:pencil-heights-restrict`) -/
 
 /-- **The column `i` of the restriction of `m` heights to `X` is the restriction of their column
-`i`** (for `lem:pencil-d-lifting-restrict`, between the tuple and the one-height forms): the
+`i`** (for `lem:pencil-heights-restrict`, between the tuple and the one-height forms): the
 restriction `Graph.liftingRestrict` is generic in the type of bodies, so at `α × Fin m` with the
 preimage `Prod.fst ⁻¹' X` it is the restriction of `m` heights, and the two sides agree by
 definition. With it `eval_restrictPoly` at `MvPolynomial (α × Fin m) K` is the third claim of the
@@ -67,7 +67,7 @@ theorem _root_.Graph.liftingRestrict_preimage_fst_apply (X : Set α) (z : α × 
       Graph.liftingRestrict X (fun w => z (w, i)) w := rfl
 
 /-- **Heights of `G` restrict to heights of `G' ≤ G`, in every dimension**
-(`lem:pencil-d-lifting-restrict`, its first claim): `L_G(q)^m` is the per-column intersection
+(`lem:pencil-heights-restrict`, its first claim): `L_G(q)^m` is the per-column intersection
 (`Graph.mem_liftingSpaceGrade`), and each column of the restriction lies in `L_{G'}(q)` by the
 one-height lemma `Graph.liftingRestrict_mem_liftingSpace` (`MainComponent/Cut.lean`, at `d = 3`). -/
 theorem _root_.Graph.liftingRestrict_mem_liftingSpaceGrade {G G' : Graph α β} (hle : G' ≤ G)
@@ -77,7 +77,7 @@ theorem _root_.Graph.liftingRestrict_mem_liftingSpaceGrade {G G' : Graph α β} 
     Graph.liftingRestrict_mem_liftingSpace hle (Graph.mem_liftingSpaceGrade.1 hz i)
 
 /-- **The configuration points of `z` and of its restriction agree on `X`, in every dimension**
-(a step of `lem:pencil-d-lifting-restrict`, its second claim): the point of a body `x ∈ X` reads
+(a step of `lem:pencil-heights-restrict`, its second claim): the point of a body `x ∈ X` reads
 only the picture point and the heights at `x`, and the restriction keeps those. -/
 theorem pencilConfigPointGrade_liftingRestrict (X : Set α) (q : α × Fin 2 → K)
     (z : α × Fin m → K) {x : α} (hx : x ∈ X) :
@@ -86,7 +86,7 @@ theorem pencilConfigPointGrade_liftingRestrict (X : Set α) (q : α × Fin 2 →
   simp [pencilConfigPointGrade, Graph.liftingRestrict_apply, hx]
 
 /-- **The rank of `G'` at the restriction is its rank at `z`, in every dimension**
-(`lem:pencil-d-lifting-restrict`, its second claim): the points agree on `V(G') ⊆ X`
+(`lem:pencil-heights-restrict`, its second claim): the points agree on `V(G') ⊆ X`
 (`pencilConfigPointGrade_liftingRestrict`), and the rank reads only those, at any selector recording
 every link (`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_congr`). -/
 theorem PanelHingeFramework.finrank_span_rigidityRows_ofNormals_liftingRestrict_grade [Finite α]
@@ -122,11 +122,11 @@ such that restriction maps `L_G(q)` onto `L_{G[V₁]}(q)` and onto `L_{G[V₂]}(
 `q`. If the general configurations of `G[V₁]` and `G[V₂]` attain, there are a main picture `q` of
 `G` and heights `z ∈ L_G(q)^m` at which both have their deficiency ranks. Take `q` off the zero sets
 of the two polynomials of the attainment and of the main-picture polynomial of `G`
-(`lem:pencil-lifted-main-picture-open`). The polynomial in the heights of each `G[Vᵢ]`, read on the
+(`lem:pencil-general-picture-regular`). The polynomial in the heights of each `G[Vᵢ]`, read on the
 restriction (`eval_restrictPoly`), is nonzero somewhere on `L_G(q)^m`, and two such polynomials are
 nonzero at one point (`MvPolynomial.exists_mem_eval_ne_zero₂`,
-`lem:pencil-lifted-fibre-intersection`). The rank of `G[Vᵢ]` at the restriction is its rank at `z`
-(`lem:pencil-d-lifting-restrict`). -/
+`lem:pencil-two-polynomials`). The rank of `G[Vᵢ]` at the restriction is its rank at `z`
+(`lem:pencil-heights-restrict`). -/
 theorem _root_.Graph.HasLiftedRankGrade.exists_finrank_eq₂ [Infinite K] [Finite α]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ V₂ : Set α} (hV₁ : V₁ ⊆ V(G))
     (hV₂ : V₂ ⊆ V(G))
@@ -166,9 +166,9 @@ theorem _root_.Graph.HasLiftedRankGrade.exists_finrank_eq₂ [Infinite K] [Finit
     rwa [PanelHingeFramework.finrank_span_rigidityRows_ofNormals_liftingRestrict_grade
       (X := V(G.induce X)) subset_rfl hends₂ (hends.induce X), Graph.vertexSet_induce] at this
 
-/-! ## A cut vertex (`thm:pencil-d-cut`) -/
+/-! ## A cut vertex (`thm:pencil-cut-vertex`) -/
 
-/-- **A cut vertex** (`thm:pencil-d-cut`; dimension `m + 2`, `m` heights). If the general
+/-- **A cut vertex** (`thm:pencil-cut-vertex`; dimension `m + 2`, `m` heights). If the general
 configurations of `G[V₁]` and `G[V₂]` attain, then so does that of `G`, for `G` a standing graph
 with `V(G) = V₁ ∪ V₂`, `V₁ ∩ V₂ = {v}` and every edge inside `V₁` or inside `V₂`. In each side, `v`
 is the only body with a neighbour outside it, so the heights of the side extend to `G`
@@ -210,11 +210,11 @@ theorem _root_.Graph.HasLiftedRankGrade.of_cutVertex [Infinite K] [Finite α] [F
   rw [hcount]
   linarith
 
-/-! ## A path of bridges (`thm:pencil-d-bridge`) -/
+/-! ## A path of bridges (`thm:pencil-path-of-bridges`) -/
 
-/-- **A path of bridges** (`thm:pencil-d-bridge`; dimension `m + 2`, `m` heights). If the general
-configurations of `G[V₁]` and `G[V₂]` attain, then so does that of `G`, for `G` a standing graph on
-`V₁`, the path bodies `x 0, …, x (k − 1)` and `V₂`, joined by the path
+/-- **A path of bridges** (`thm:pencil-path-of-bridges`; dimension `m + 2`, `m` heights). If the
+general configurations of `G[V₁]` and `G[V₂]` attain, then so does that of `G`, for `G` a standing
+graph on `V₁`, the path bodies `x 0, …, x (k − 1)` and `V₂`, joined by the path
 `a − x 0 − ⋯ − x (k − 1) − b`, every other edge lying inside `V₁` or inside `V₂`. The first bridge
 is the only edge leaving `V₁` and the last one the only edge leaving `V₂`, so the heights of both
 sides extend to `G` (`Graph.exists_liftingRestrict_eq`), and both have their deficiency ranks at one

@@ -13,32 +13,32 @@ public import CombinatorialRigidity.Molecular.Molecule.Duality
 # Pencil realizations
 
 The definitions of `sec:pencil-realization` in the form with points, which its subsection on
-dimension three states (`sec:pencil-duality`), with the polarity of that subsection, a step of its
-lemma on mutually incident bodies, and the cycles of the chapter's last subsection. A pencil
-realization is a hinge-coplanar panel realization with a point in the panel
+dimension three states (`sec:pencil-realization-three`), with the polarity of that subsection, a
+step of its lemma on mutually incident bodies, and the cycles of the chapter's last subsection. A
+pencil realization is a hinge-coplanar panel realization with a point in the panel
 of each body, through which every hinge at the body passes, so that the hinges at a body form a
 pencil of lines through a point in a plane.
 
 The file defines a screw element through a point, the form in which the definition of a pencil
 realization with points states that a hinge contains the point of a body
-(`def:pencil-panel-realization`), those realizations, those at the deficiency rank (the second
-pin of `def:pencil-d-rank-hypothesis`, in `sec:pencil-nondegenerate`) and those whose adjacent
+(`def:pencil-realization`), those realizations, those at the deficiency rank (the second
+pin of `def:pencil-deficiency-rank`, in `sec:pencil-nondegenerate`) and those whose adjacent
 points are distinct (`def:pencil-distinct-realization`). It proves that the polarity
 `screwComplementIso` exchanges lying in a panel with passing through a point, and so takes a pencil
 realization to one with the normals and the points exchanged (`lem:pencil-self-dual`); that two
 hinges in one panel pass through a common point of it, so that the cycles on three and four bodies
-have rigid pencil realizations (`sec:pencil-cycle`); and that a nonzero hinge in a panel and
-through a point puts the point in the panel, the step of `lem:pencil-mutually-incident`, whose
-existence half is derived in `Grade/TwoPencil.lean`.
+have rigid pencil realizations (`sec:pencil-realization-examples`); and that a nonzero hinge in a
+panel and through a point puts the point in the panel, the step of `lem:pencil-mutually-incident`,
+whose existence half is derived in `Grade/TwoPencil.lean`.
 
 ## Main definitions
 
 * `ExtensorThroughPoint`: a screw element passes through a point, the form in which
-  `def:pencil-panel-realization` states that a hinge contains the point of a body.
-* `HasPencilPanelRealization`: a pencil realization (`def:pencil-panel-realization`).
+  `def:pencil-realization` states that a hinge contains the point of a body.
+* `HasPencilPanelRealization`: a pencil realization (`def:pencil-realization`).
 * `HasPencilRealization` and `HasDistinctPencilRealization`: a pencil realization at the deficiency
   rank, and one whose points at the two ends of every link are independent
-  (`def:pencil-d-rank-hypothesis`, in its form with points, and `def:pencil-distinct-realization`).
+  (`def:pencil-deficiency-rank`, in its form with points, and `def:pencil-distinct-realization`).
 
 ## Main results
 
@@ -51,9 +51,9 @@ existence half is derived in `Grade/TwoPencil.lean`.
 * `hasPencilPanelRealization_mapExtensor_screwComplementIso`: the self-duality of pencil
   realizations (`lem:pencil-self-dual`).
 * `exists_concurrency_point_of_extensorInPanel_pair`: two nonzero hinges in one panel pass through a
-  common point of it (a step of `lem:cycle-pencil-realization`).
+  common point of it (a step of `lem:pencil-triangle-and-four-cycle`).
 * `exists_pencilPanelRealization_cycle`: the cycles on three and four bodies have pencil
-  realizations rigid on their bodies (`lem:cycle-pencil-realization`).
+  realizations rigid on their bodies (`lem:pencil-triangle-and-four-cycle`).
 * `dotProduct_eq_zero_of_extensorInPanel_of_extensorThroughPoint`: a nonzero hinge in the panel with
   normal `n` and through `q` has `q ⬝ᵥ n = 0` (the step of part (1) of
   `lem:pencil-mutually-incident`, and the necessity in its part (2)).
@@ -71,7 +71,7 @@ variable {α β : Type*}
 
 /-! ## Extensors through a point and pencil realizations -/
 
-/-- **A screw element passes through a point** (`def:pencil-panel-realization`, the condition that a
+/-- **A screw element passes through a point** (`def:pencil-realization`, the condition that a
 hinge contains the point of a body, as its formalization note gives it): a `k`-extensor
 `C ∈ ScrewSpace K k` passes through the homogeneous point `q` when it is the extensor of `k` vectors
 whose span contains `q`. This is the projective dual of `ExtensorInPanel`
@@ -83,7 +83,7 @@ def ExtensorThroughPoint {k : ℕ} (C : ScrewSpace K k) (q : Fin (k + 2) → K) 
   ∃ p : Fin k → Fin (k + 2) → K,
     C.val = extensor p ∧ q ∈ Submodule.span K (Set.range p)
 
-/-- **A pencil realization** (`def:pencil-panel-realization`): a hinge-coplanar panel realization
+/-- **A pencil realization** (`def:pencil-realization`): a hinge-coplanar panel realization
 (`HasCoplanarPanelRealization`) of `G`, with a point `point v` at each body `v` of `G`, nonzero and
 in the body's panel (`point v ⬝ᵥ normal v = 0`), such that the supporting extensor of every link
 passes through the points of both its ends (`ExtensorThroughPoint`). The hinges at a body then lie
@@ -100,7 +100,7 @@ def HasPencilPanelRealization {k : ℕ} (G : Graph α β) (F : BodyHingeFramewor
     ExtensorThroughPoint (F.supportExtensor e) (point u) ∧
     ExtensorThroughPoint (F.supportExtensor e) (point v))
 
-/-- **A pencil realization at the deficiency rank** (`def:pencil-d-rank-hypothesis`): a pencil
+/-- **A pencil realization at the deficiency rank** (`def:pencil-deficiency-rank`): a pencil
 realization (`HasPencilPanelRealization`) of `G` at grade `2` whose rigidity rows span a space of
 dimension `screwDim 2 * (|V(G)| - 1) - G.deficiency n`, in `ℤ`. At `n = 3` this is
 `6(|V(G)| - 1) - def(G̃)`, the rank of `thm:theorem-55-6-multigraph`; the realization is at grade
@@ -123,9 +123,9 @@ The condition is not one of `HasPencilPanelRealization`, for two reasons. The po
 the normals and the points (`lem:pencil-self-dual`). And two bodies joined by two edges have no
 pencil realization at the deficiency rank with independent points: both hinges are then the line
 through the two points, and the rows span at most `screwDim 2 - 1` dimensions (the base case,
-`lem:pencil-d-base-case`, puts both bodies at one point; the chapter says this for independent
-normals, after `def:pencil-d-distinct-realization`). `PencilClaims` (`Motive.lean`) asks for an
-adjacent-distinct realization only of a simple multigraph. -/
+`lem:pencil-reduction-two-bodies`, puts both bodies at one point; the chapter says this for
+independent normals, after `def:pencil-d-distinct-realization`). `PencilClaims` (`Motive.lean`) asks
+for an adjacent-distinct realization only of a simple multigraph. -/
 def HasDistinctPencilRealization (K : Type*) [Field K] (n : ℕ) (G : Graph α β) : Prop :=
   ∃ (F : BodyHingeFramework K 2 α β) (normal point : α → Fin 4 → K),
     HasPencilPanelRealization G F normal point ∧
@@ -136,7 +136,7 @@ def HasDistinctPencilRealization (K : Type*) [Field K] (n : ℕ) (G : Graph α �
 /-! ## The dot product and spans -/
 
 /-- **A vector orthogonal to two vectors is orthogonal to their span** (a step of
-`lem:pencil-self-dual` and `lem:pencil-d-two-pencil-hinges`): if `w ⬝ᵥ p j = 0` for
+`lem:pencil-self-dual` and `lem:pencil-every-hinge-in-two-pencils`): if `w ⬝ᵥ p j = 0` for
 `j = 0, 1`, then `w ⬝ᵥ q = 0` for every `q` in the span of `p 0` and `p 1`, as `x ↦ w ⬝ᵥ x` is
 linear. -/
 theorem dotProduct_eq_zero_of_mem_span {w : Fin 4 → K} {p : Fin 2 → Fin 4 → K}
@@ -293,7 +293,7 @@ theorem finrank_toDualPerp_single_eq {n : Fin 4 → K} (hn : n ≠ 0) :
   rw [iInf_const, Set.range_const, finrank_span_singleton hn] at this
   omega
 
-/-- **Two coplanar hinges share a point** (a step of `lem:cycle-pencil-realization`): if two
+/-- **Two coplanar hinges share a point** (a step of `lem:pencil-triangle-and-four-cycle`): if two
 nonzero screw
 elements `C₁, C₂ : ScrewSpace K 2` lie in the panel with normal `n ≠ 0` (`ExtensorInPanel`), there
 is a nonzero `q` with `q ⬝ᵥ n = 0` through which both pass (`ExtensorThroughPoint`). So at a body of
@@ -355,11 +355,12 @@ theorem exists_concurrency_point_of_extensorInPanel_pair
 
 /-! ## Pencil realizations of a cycle -/
 
-/-- **A pencil realization of a cycle** (`lem:cycle-pencil-realization`; KT Lemma 5.4's realization
-of a cycle, KT p. 670, with a point at each body): a graph `G` given as a cycle (`Graph.CycleData`)
-on `cy.m ≤ 4` bodies has a pencil realization (`HasPencilPanelRealization`) that is infinitesimally
-rigid on `V(G)`. Here `3 ≤ cy.m` is `CycleData.hm`, and `cy.m ≤ 4 = k + 2` is the hypothesis of
-`exists_cycle_normals` at `k = 2`, so the triangle and the quadrilateral are both realized.
+/-- **A pencil realization of a cycle** (`lem:pencil-triangle-and-four-cycle`; KT Lemma 5.4's
+realization of a cycle, KT p. 670, with a point at each body): a graph `G` given as a cycle
+(`Graph.CycleData`) on `cy.m ≤ 4` bodies has a pencil realization (`HasPencilPanelRealization`) that
+is infinitesimally rigid on `V(G)`. Here `3 ≤ cy.m` is `CycleData.hm`, and `cy.m ≤ 4 = k + 2` is the
+hypothesis of `exists_cycle_normals` at `k = 2`, so the triangle and the quadrilateral are both
+realized.
 
 The normals `nrm i` of `exists_cycle_normals` have each consecutive pair independent
 (`normalsJoin_ne_zero_iff`), so the edge `cy.edge i` gets the nonzero meet

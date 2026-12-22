@@ -12,46 +12,46 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Steer
 /-!
 # A new body joined to two bodies, and the planes of a configuration without a planar-rigid set
 
-The steps at a graph with no planar-rigid set (`sec:pencil-d-no-rigid`) that the general
-lift uses there (`lem:pencil-d-lift-no-rigid`, `Grade/LiftNoRigid.lean`): over an infinite field, at
-a graph that satisfies the standing hypotheses and has no planar-rigid set, a configuration over a
-general picture is nondegenerate when the planes of its bodies differ, and they differ at a general
-solution of the lifting system.
+The steps at a graph with no planar-rigid set (`sec:pencil-no-planar-rigid`) that the general
+lift uses there (`lem:pencil-lift-no-planar-rigid`, `Grade/LiftNoRigid.lean`): over an infinite
+field, at a graph that satisfies the standing hypotheses and has no planar-rigid set, a
+configuration over a general picture is nondegenerate when the planes of its bodies differ, and they
+differ at a general solution of the lifting system.
 
 At a configuration `(q, z)` with `q` admissible and `z ∈ L(q)`, the plane normal of a body is a
 nonzero multiple of `(h₀, h₁, −1, h₂)`, where `h = (h₀, h₁, h₂)` gives the plane of the body, the
 affine function that agrees with the heights on its closed neighbourhood
-(`lem:pencil-d-condition-linear`). So over a picture in general position the conditions of
+(`lem:pencil-lifted-closed-nbhd`). So over a picture in general position the conditions of
 nondegeneracy on the normals reduce to conditions that certain planes differ
-(`isNondeg_pencilConfig_of_planeDiff`, `lem:pencil-lifted-conjunct-three`). The planes of two bodies
-`u` and `w` differ at a general configuration by the theorem on the dimension of the lifting space
-(`thm:pencil-jj-equality`), applied to `G` and to the graph `G_{uw} = G.addTwoEar u w`, `G` with a
-new body joined to `u` and to `w` (the graph `G'` of `lem:pencil-lifted-planes-separate`). Without a
-planar-rigid set, `def₂(G_{uw}) + 1 ≤ def₂(G)` (`addTwoEar_deficiency`), so at a general picture the
-lifting space of `G_{uw}` has the smaller dimension. The solutions of the lifting system of `G` with
-equal planes at `u` and `w` extend, injectively, to solutions for `G_{uw}`
+(`isNondeg_pencilConfig_of_planeDiff`, `lem:pencil-lifted-picture-nondegenerate`). The planes of two
+bodies `u` and `w` differ at a general configuration by the theorem on the dimension of the lifting
+space (`thm:pencil-lifting-space-dim`), applied to `G` and to the graph `G_{uw} = G.addTwoEar u w`,
+`G` with a new body joined to `u` and to `w` (the graph `G'` of `lem:pencil-panels-distinct`).
+Without a planar-rigid set, `def₂(G_{uw}) + 1 ≤ def₂(G)` (`addTwoEar_deficiency`), so at a general
+picture the lifting space of `G_{uw}` has the smaller dimension. The solutions of the lifting system
+of `G` with equal planes at `u` and `w` extend, injectively, to solutions for `G_{uw}`
 (`finrank_ker_inf_planeDiff_le`), so they form a proper subspace (`exists_planes_separate`,
-`lem:pencil-lifted-planes-separate`). Over a picture off the zero sets of finitely many polynomials,
+`lem:pencil-panels-distinct`). Over a picture off the zero sets of finitely many polynomials,
 one solution of the lifting system lies off the zero sets of finitely many more
-(`exists_mem_forall_eval_ne_zero`, from `lem:pencil-lifted-fibre-intersection`).
+(`exists_mem_forall_eval_ne_zero`, from `lem:pencil-two-polynomials`).
 
 ## Main definitions
 
 * `Graph.addTwoEar`: the graph `G_{uw}`, which is `G'` in the proof of
-  `lem:pencil-lifted-planes-separate`.
+  `lem:pencil-panels-distinct`.
 
 ## Main results
 
-* `exists_planes_separate`: `lem:pencil-lifted-planes-separate`, without a planar-rigid set the
+* `exists_planes_separate`: `lem:pencil-panels-distinct`, without a planar-rigid set the
 planes
   of two distinct bodies differ at some solution of the lifting system, over every picture off the
   zero set of one nonzero polynomial.
-* `isNondeg_pencilConfig_of_planeDiff`: `lem:pencil-lifted-conjunct-three`, with every closed
+* `isNondeg_pencilConfig_of_planeDiff`: `lem:pencil-lifted-picture-nondegenerate`, with every closed
   hub-neighbourhood of at most three members, a configuration over an admissible picture at which no
   hub and two of its hub neighbours have collinear picture points is a nondegenerate pencil
   realization when the planes differ at the two ends of every edge joining two hubs and at any two
   hubs adjacent to one body that is not a hub.
-* `exists_mem_forall_eval_ne_zero`: from `lem:pencil-lifted-fibre-intersection`, finitely many
+* `exists_mem_forall_eval_ne_zero`: from `lem:pencil-two-polynomials`, finitely many
   polynomials, each nonzero at some point of a subspace, are nonzero together at one point of it.
 -/
 
@@ -64,7 +64,7 @@ namespace CombinatorialRigidity.Molecular
 variable {K : Type*} [Field K] {α β : Type*}
 
 /-- **A new body joined to two bodies** (the graph `G'` in the proof of
-`lem:pencil-lifted-planes-separate`): for bodies `u` and `w` of `G`, the graph
+`lem:pencil-panels-distinct`): for bodies `u` and `w` of `G`, the graph
 `G_{uw} = G.addTwoEar u w` is `G` with a new body `none` and two new edges, labelled `Sum.inr u` and
 `Sum.inr w`, joining it to `u` and to `w`. It is `G.apex`, in which the new body is joined to every
 body of `G`, restricted to the old labels and the two new ones. Its bodies and edge labels lie in
@@ -194,7 +194,7 @@ theorem numParts_restrictLabel {G : Graph α β} (g : α → Option α) :
   rw [himg]
   exact (Set.InjOn.ncard_image hinj).symm
 
-/-- **A labelling with `u` and `w` in one part** (a step of `lem:pencil-lifted-planes-separate`, its
+/-- **A labelling with `u` and `w` in one part** (a step of `lem:pencil-panels-distinct`, its
 count): at a graph with no planar-rigid set, a labelling `f` of the bodies with `f w = f u`, for
 distinct bodies `u` and `w`, has value at most `def₂(G) − 1`. The part `X` of `u` has at least two
 bodies, so `s(X) ≥ 1` (`Graph.one_le_partitionDef_induce_id`, `lem:deficiency-sparse`), and every
@@ -227,7 +227,7 @@ theorem partitionDef_add_one_le_of_eq [Finite α] [Finite β] {G : Graph α β}
   linarith
 
 /-- **The planar deficiency falls when a new body is joined to two bodies** (a step of
-`lem:pencil-lifted-planes-separate`, its count): at a graph with no planar-rigid set, for distinct
+`lem:pencil-panels-distinct`, its count): at a graph with no planar-rigid set, for distinct
 bodies `u` and `w`, `def₂(G_{uw}) + 1 ≤ def₂(G)`.
 
 Proof. Let `f'` label the bodies of `G_{uw}`, and let `f` be the labelling of `V(G)` it induces
@@ -384,7 +384,7 @@ def extLift (u : α) (p : Fin 3 → K) :
       rw [← smul_dotProduct]; rfl
     all_goals rfl
 
-/-- **Equal planes extend to `G_{uw}`** (a step of `lem:pencil-lifted-planes-separate`): at a
+/-- **Equal planes extend to `G_{uw}`** (a step of `lem:pencil-panels-distinct`): at a
 picture
 `q` of `G` and any picture point `qx` of the new body, the solutions of the lifting system of `G`
 with equal planes at the bodies `u` and `w` form a space of dimension at most that of the solutions
@@ -454,7 +454,7 @@ theorem finrank_ker_inf_planeDiff_le [Fintype α] {G : Graph α β} {u w : α} (
   exact LinearMap.finrank_le_finrank_of_injective hΨ
 
 /-- **The planes of two bodies separate without a planar-rigid set**
-(`lem:pencil-lifted-planes-separate`): let `K` be infinite and `G` simple, with at least three
+(`lem:pencil-panels-distinct`): let `K` be infinite and `G` simple, with at least three
 members
 in every closed neighbourhood and no planar-rigid set, and let `u ≠ w` be bodies of `G`. There is a
 nonzero polynomial `P` in the picture coordinates such that over every picture `q` with `P(q) ≠ 0`
@@ -462,13 +462,13 @@ some solution `x` of the lifting system of `G` has different planes at `u` and `
 `planeDiff u w x ≠ 0`.
 
 Proof. The theorem on the dimension of the lifting space
-(`Graph.exists_mvPolynomial_finrank_liftingSpace_eq`, `thm:pencil-jj-equality`) gives a nonzero
-polynomial off whose zero set `dim L_G(q) = 3 + def₂(G)`, and one for `G_{uw}`, which is simple with
-at least three members in every closed neighbourhood (`addTwoEar_simple`, `addTwoEar_three_le`). The
-second involves the picture point of the new body; fixing that point at one non-root turns it into a
-nonzero polynomial in the picture coordinates of `G`, and `P` is its product with the first. Over a
-non-root `q` of `P`, the solutions for `G` have the dimension of `L_G(q)`
-(`Graph.finrank_ker_liftingMatrix`), and those for `G_{uw}` the dimension
+(`Graph.exists_mvPolynomial_finrank_liftingSpace_eq`, `thm:pencil-lifting-space-dim`) gives a
+nonzero polynomial off whose zero set `dim L_G(q) = 3 + def₂(G)`, and one for `G_{uw}`, which is
+simple with at least three members in every closed neighbourhood (`addTwoEar_simple`,
+`addTwoEar_three_le`). The second involves the picture point of the new body; fixing that point at
+one non-root turns it into a nonzero polynomial in the picture coordinates of `G`, and `P` is its
+product with the first. Over a non-root `q` of `P`, the solutions for `G` have the dimension of
+`L_G(q)` (`Graph.finrank_ker_liftingMatrix`), and those for `G_{uw}` the dimension
 `3 + def₂(G_{uw}) ≤ 2 + def₂(G)` (`addTwoEar_deficiency`). The solutions for `G` with equal planes
 at `u` and `w` have at most that dimension (`finrank_ker_inf_planeDiff_le`), so they are not all of
 them. -/
@@ -607,19 +607,19 @@ theorem eq_zero_of_dotProduct_triple {a b c d : Fin 3 → K}
     (hc : d ⬝ᵥ c = 0) : d = 0 :=
   hLI.eq_zero_of_forall_dotProduct_eq_zero fun i => by fin_cases i <;> assumption
 
-/-- **The hub normals of a configuration** (`lem:pencil-lifted-conjunct-three`): let every closed
-hub-neighbourhood of `G` have at most three members, let `q` be an admissible picture at which no
-hub and two of its hub neighbours have collinear picture points, and let `x = (z, h)` be a solution
-of the lifting system at `q`. Suppose that the planes of `x` differ at the two ends of every edge
-joining two hubs, and at any two hubs adjacent to one body that is not a hub. Then the configuration
-`(q, z)`, with the plane normal at every body computed from three members of its closed
-neighbourhood with independent picture points, is a nondegenerate pencil realization.
+/-- **The hub normals of a configuration** (`lem:pencil-lifted-picture-nondegenerate`): let every
+closed hub-neighbourhood of `G` have at most three members, let `q` be an admissible picture at
+which no hub and two of its hub neighbours have collinear picture points, and let `x = (z, h)` be a
+solution of the lifting system at `q`. Suppose that the planes of `x` differ at the two ends of
+every edge joining two hubs, and at any two hubs adjacent to one body that is not a hub. Then the
+configuration `(q, z)`, with the plane normal at every body computed from three members of its
+closed neighbourhood with independent picture points, is a nondegenerate pencil realization.
 
 Proof. The configuration is a pencil realization whose points at the two ends of every link are
 independent (`Graph.IsAdmissiblePicture.hasPencilPanelRealization_pencilConfigFramework`,
-`linearIndependent_pencilConfigPoint_pair`, `lem:pencil-config-distinct-realization`). Each normal
+`linearIndependent_pencilConfigPoint_pair`, `lem:pencil-lifted-points-realization`). Each normal
 is a nonzero multiple of `planeNormal (h v)`
-(`Graph.IsAdmissiblePicture.exists_smul_eq_interpolant`, `lem:pencil-d-condition-linear`), so
+(`Graph.IsAdmissiblePicture.exists_smul_eq_interpolant`, `lem:pencil-lifted-closed-nbhd`), so
 normals
 are independent when the planes are affinely independent (`planeNormal_pair`, `planeNormal_triple`).
 At a hub `v` with one hub neighbour this is the first condition. With two, `w₁` and `w₂`, the
@@ -770,8 +770,8 @@ theorem isNondeg_pencilConfig_of_planeDiff [Fintype α] [Finite β] {G : Graph �
     rw [← hrange, linearIndepOn_range_iff htinj]
     exact linearIndependent_pencilConfigPoint_of_linearIndependent_pencilPicturePoint z hli
 
-/-- **Finitely many open conditions on a fibre meet** (a step of `lem:pencil-d-lift-no-rigid` and
-`lem:pencil-d-ear-extend`, from `lem:pencil-lifted-fibre-intersection` by induction on their
+/-- **Finitely many open conditions on a fibre meet** (a step of `lem:pencil-lift-no-planar-rigid`
+and `lem:pencil-rest-points`, from `lem:pencil-two-polynomials` by induction on their
 number):
 over an infinite field, if each of finitely many polynomials `p i` is nonzero at some point of the
 subspace `L`, then one point of `L` makes all of them nonzero. The induction step applies

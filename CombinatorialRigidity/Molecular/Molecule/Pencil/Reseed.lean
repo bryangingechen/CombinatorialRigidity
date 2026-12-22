@@ -11,10 +11,10 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Engine
 /-!
 # A nondegenerate realization in the chart
 
-A step of the proof of `lem:pencil-generic-steer` (`sec:pencil-d-smaller-graphs`) and of
-`lem:pencil-d-steer`, the converse of the parametrization: every nondegenerate realization of `G`
-comes from the chart of `Chart.lean`, up to a nonzero scalar at the point of each body of `G` and at
-the normal of each body of `G` that is not a hub.
+A step of the proof of `lem:pencil-nondegenerate-restrict` (`sec:pencil-smaller-graphs`) and of
+`lem:pencil-parametrization`, the converse of the parametrization: every nondegenerate realization
+of `G` comes from the chart of `Chart.lean`, up to a nonzero scalar at the point of each body of `G`
+and at the normal of each body of `G` that is not a hub.
 
 `exists_pencilSeed_of_nondeg_of_selectors` writes the realization in the chart at any selectors
 that list the closed hub-neighbourhood of every body and the closed neighbourhood of every body that
@@ -67,9 +67,9 @@ The fifth condition of `PencilChartWF`, the independence of the points of the tw
 `LinearIndependent.units_smul` gives it for the points of the chart, nonzero multiples of those of
 the realization at `u, v ∈ V(G)`. -/
 
-/-- **Slot `i` of a selector at one body** (a step of `lem:pencil-generic-steer`): `normal w` if
-`sel` puts `w` in slot `i`, and `fill i` if it leaves the slot empty. At the parameters
-`⟨normal, fillHub, fillNbr⟩`, slot `i` of `hubSel v` (`hubSlotNormal`) is
+/-- **Slot `i` of a selector at one body** (a step of `lem:pencil-nondegenerate-restrict`):
+`normal w` if `sel` puts `w` in slot `i`, and `fill i` if it leaves the slot empty. At the
+parameters `⟨normal, fillHub, fillNbr⟩`, slot `i` of `hubSel v` (`hubSlotNormal`) is
 `hubSlotOf normal (hubSel v) (fillHub v) i` by definition, for any `fillNbr`; the neighbour side
 uses it with the points of the chart in place of `normal`
 (`exists_pencilSeed_of_nondeg_of_selectors`). -/
@@ -80,10 +80,10 @@ def hubSlotOf (normal : α → Fin 4 → K) (sel : Fin 3 → Option α)
   | none => fill i
 
 /-- **Completing the listed vectors to an independent triple in a subspace** (a step of
-`lem:pencil-generic-steer`): for a selector `sel` of `s`, a family `f` linearly independent on `s`
-with values in `P` there, and `3 ≤ finrank K P`, there are padding vectors `fill` such that the
-three vectors `hubSlotOf f sel fill i` lie in `P` and are linearly independent. The vectors at the
-slots that `sel` fills are independent, as these slots are the members of `s`, one each
+`lem:pencil-nondegenerate-restrict`): for a selector `sel` of `s`, a family `f` linearly independent
+on `s` with values in `P` there, and `3 ≤ finrank K P`, there are padding vectors `fill` such that
+the three vectors `hubSlotOf f sel fill i` lie in `P` and are linearly independent. The vectors at
+the slots that `sel` fills are independent, as these slots are the members of `s`, one each
 (`IsFin3SelectorOf.exists_equiv_isSome`), and `exists_extend_linearIndependent` completes them in
 `P`. -/
 theorem exists_fill_linearIndependent_hubSlotOf {P : Submodule K (Fin 4 → K)}
@@ -132,15 +132,15 @@ theorem exists_fill_linearIndependent_hubSlotOf {P : Submodule K (Fin 4 → K)}
     rw [hmat]
     exact hg'LI.map' P.subtype (Submodule.ker_subtype P)
 
-/-- **The vectors orthogonal to `t`, as a kernel** (a step of `lem:pencil-generic-steer`): `x` lies
-in the kernel of `(Pi.basisFun K (Fin 4)).toDual.flip t` iff `x ⬝ᵥ t = 0`. For `t ≠ 0` the kernel
-has dimension `3` (`finrank_toDualPerp_single_eq`, `Statement.lean`). -/
+/-- **The vectors orthogonal to `t`, as a kernel** (a step of `lem:pencil-nondegenerate-restrict`):
+`x` lies in the kernel of `(Pi.basisFun K (Fin 4)).toDual.flip t` iff `x ⬝ᵥ t = 0`. For `t ≠ 0` the
+kernel has dimension `3` (`finrank_toDualPerp_single_eq`, `Statement.lean`). -/
 theorem mem_ker_toDual_flip_iff (t x : Fin 4 → K) :
     x ∈ LinearMap.ker ((Pi.basisFun K (Fin 4)).toDual.flip t) ↔ x ⬝ᵥ t = 0 := by
   rw [LinearMap.mem_ker, LinearMap.flip_apply, piBasisFun_toDual_eq_dotProduct]
 
 /-- **Completing the listed vectors to a triple whose `cross₃` is a multiple of `t`** (a step of
-`lem:pencil-generic-steer`): for `t ≠ 0`, a selector `sel` of `s` and a family `f` linearly
+`lem:pencil-nondegenerate-restrict`): for `t ≠ 0`, a selector `sel` of `s` and a family `f` linearly
 independent on `s` and orthogonal to `t` there, there are padding vectors `fill` such that the three
 vectors `hubSlotOf f sel fill i` are linearly independent and their `cross₃` is a nonzero multiple
 of `t`. They are completed in the space of the vectors orthogonal to `t`, of dimension `3`, and
@@ -164,7 +164,8 @@ theorem exists_fill_cross₃_eq_smul_of_selector {f : α → Fin 4 → K} {t : F
   exact exists_smul_cross₃_eq_of_linearIndependent hLI3 ht (h 0) (h 1) (h 2)
 
 /-- **Completing the listed vectors to an independent triple** (a step of
-`lem:pencil-generic-steer`): `exists_fill_linearIndependent_hubSlotOf` in the whole of `K⁴`. -/
+`lem:pencil-nondegenerate-restrict`): `exists_fill_linearIndependent_hubSlotOf` in the whole of
+`K⁴`. -/
 theorem exists_fill_linearIndependent_of_selector {f : α → Fin 4 → K} {s : Set α}
     {sel : Fin 3 → Option α} (hsel : IsFin3SelectorOf s sel) (hLI : LinearIndepOn K f s) :
     ∃ fill : Fin 3 → Fin 4 → K,
@@ -175,8 +176,8 @@ theorem exists_fill_linearIndependent_of_selector {f : α → Fin 4 → K} {s : 
   exact ⟨fill, hLI3⟩
 
 /-- **A nonzero scalar at each member keeps a family independent on a set** (a step of
-`lem:pencil-generic-steer`): if `f` is linearly independent on `s` and `g w` is a nonzero multiple
-of `f w` at each `w ∈ s`, so is `g` (`LinearIndependent.units_smul`). -/
+`lem:pencil-nondegenerate-restrict`): if `f` is linearly independent on `s` and `g w` is a nonzero
+multiple of `f w` at each `w ∈ s`, so is `g` (`LinearIndependent.units_smul`). -/
 theorem LinearIndepOn.of_smul_eq {f g : α → Fin 4 → K} {s : Set α} (hLI : LinearIndepOn K f s)
     (hsc : ∀ w ∈ s, ∃ c : K, c ≠ 0 ∧ g w = c • f w) : LinearIndepOn K g s := by
   choose! c hc0 hc using hsc
@@ -188,7 +189,7 @@ theorem LinearIndepOn.of_smul_eq {f g : α → Fin 4 → K} {s : Set α} (hLI : 
   simp [Units.smul_def, hc ↑w w.2]
 
 /-- **A nondegenerate realization in the chart, at given selectors** (a step of
-`lem:pencil-d-steer`, part (3)): for a nondegenerate realization of `G` and
+`lem:pencil-parametrization`, part (3)): for a nondegenerate realization of `G` and
 selectors `hubSel` and `nbrSel` that list the closed hub-neighbourhood of every body and the closed
 neighbourhood of every body that is not a hub, there are parameters with `hubNormal = normal`, well
 formed at these selectors (`PencilChartWF`), whose point at each `v ∈ V(G)` is a nonzero multiple of
@@ -289,9 +290,9 @@ these sets has a selector (`exists_isFin3SelectorOf_of_ncard_le_three`), and
 `exists_pencilSeed_of_nondeg_of_selectors` writes the realization in the chart at the selectors
 chosen. -/
 
-/-- **A nondegenerate realization in the chart** (a step of `lem:pencil-generic-steer`): for a
-nondegenerate realization of `G`, there are parameters and selectors `hubSel` and `nbrSel` of the
-chart, well formed (`PencilChartWF`), whose point at each `v ∈ V(G)` is a nonzero multiple of
+/-- **A nondegenerate realization in the chart** (a step of `lem:pencil-nondegenerate-restrict`):
+for a nondegenerate realization of `G`, there are parameters and selectors `hubSel` and `nbrSel` of
+the chart, well formed (`PencilChartWF`), whose point at each `v ∈ V(G)` is a nonzero multiple of
 `point v`, and whose normal at each `v ∈ V(G)` that is not a hub is a nonzero multiple of
 `normal v`. The proof takes the steps of the section header.
 `exists_isNondegPencilRealization_restrict_of_demoted` (`MainComponent/GenericSteer.lean`) uses it.

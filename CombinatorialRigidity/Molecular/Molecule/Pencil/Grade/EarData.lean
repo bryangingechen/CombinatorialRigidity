@@ -13,30 +13,31 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.EarG
 /-!
 # The ear data of an open ear, and openness along a polynomial parametrization, in every dimension
 
-The ear data of `blueprint/src/chapter/pencil-induction.tex`, `sec:pencil-d-short`, over fixed base
-data in dimension `d = m + 2`, with `m` heights at grade `m + 1`: the nodes `def:pencil-d-ear-data`
-and `lem:pencil-d-ear-data`, and the openness that the proof of `lem:pencil-d-chain-suppressed`
-uses. The chapter calls the family of the points of the interior bodies a *placement* of the chain;
-the ear data `s` below are coordinates on the placements. The arguments are those of the SHORT-CORE
-workbook (`notes/attacks/short-core/workbook.md`), S20 and S38.
+The ear data of `blueprint/src/chapter/pencil-induction.tex`, `sec:pencil-chain-four`, over fixed
+base data in dimension `d = m + 2`, with `m` heights at grade `m + 1`: the nodes
+`def:pencil-chain-placements` and `lem:pencil-chain-placements`, and the openness that the proof of
+`lem:pencil-chain-suppressed` uses. The chapter calls the family of the points of the interior
+bodies a *placement* of the chain; the ear data `s` below are coordinates on the placements. The
+arguments are those of the SHORT-CORE workbook (`notes/attacks/short-core/workbook.md`), S20 and
+S38.
 
 The ear data `s : (α × Fin 2) ⊕ (α × Fin m) → K` give every body a point of `K²` (the picture) and
 `m` values (the heights). Over base data `q₁`, `z₁` on `V₁` and the planes `Π_a = range (gradeSigma
 la)`, `Π_b = range (gradeSigma lb)` of the two ends `xf`, `xl`:
 
-* `earPictureGrade`, `earHeightGrade`, `earConfigGrade`: `def:pencil-d-ear-data`, the picture, the
-  heights (column `i` is `earHeight` at `la i`, `lb i`) and the configuration of the ear data `s`;
-  `earPicturePolyGrade`, `earHeightPolyGrade` and `earPointPolyGrade` are the same as polynomials
-  in `s`.
+* `earPictureGrade`, `earHeightGrade`, `earConfigGrade`: `def:pencil-chain-placements`, the picture,
+  the heights (column `i` is `earHeight` at `la i`, `lb i`) and the configuration of the ear data
+  `s`; `earPicturePolyGrade`, `earHeightPolyGrade` and `earPointPolyGrade` are the same as
+  polynomials in `s`.
 * `Graph.earHeightGrade_mem_liftingSpaceGrade`, `eval_earPointPolyGrade`, `earConfigGrade_of_mem`,
   `eval_bind₁_earPicturePolyGrade`: the heights are lifting heights of `G`
-  (`lem:pencil-d-ear-data` (1)), the points are polynomial in `s` and those of the base data on
-  `V₁`, and a polynomial in the picture is one in `s`.
+  (`lem:pencil-chain-placements` (1)), the points are polynomial in `s` and those of the base data
+  on `V₁`, and a polynomial in the picture is one in `s`.
 * `earConfigGrade_first`, `earConfigGrade_last`, `earConfigGrade_of_mem_X`,
   `exists_earConfigGrade_eq`: the points of the ear data are the placements of
-  `def:pencil-d-ear-data`: they range independently over the vectors with last coordinate `1` of
-  `Π_a`, `Π_b` and the whole space.
-* `exists_mvPolynomial_earDataGrade_of_smul`: `lem:pencil-d-ear-data` (2), a scale-invariant
+  `def:pencil-chain-placements`: they range independently over the vectors with last coordinate `1`
+  of `Π_a`, `Π_b` and the whole space.
+* `exists_mvPolynomial_earDataGrade_of_smul`: `lem:pencil-chain-placements` (2), a scale-invariant
   condition off the zero set of a polynomial in the points holds off the zero set of one in `s`.
 * `exists_mvPolynomial_le_finrank_ofNormals_bind_grade`,
   `exists_mvPolynomial_le_finrank_sup_span_normalsJoin`: the rank of a hinge framework and the span
@@ -56,7 +57,7 @@ open scoped Graph
 
 variable {α β : Type*} {m : ℕ}
 
-/-! ## The ear data over fixed base data, in every dimension (`def:pencil-d-ear-data`) -/
+/-! ## The ear data over fixed base data, in every dimension (`def:pencil-chain-placements`) -/
 
 section EarDataGrade
 
@@ -78,8 +79,8 @@ noncomputable def earHeightGrade (q : α × Fin 2 → K) (t : α × Fin m → K)
   fun p => earHeight V₁ (fun w => z₁ (w, p.2)) xf xl X (la p.2) (lb p.2) q
     (fun w => t (w, p.2)) p.1
 
-/-- The configuration `(q(s), z(s))` of the ear data `s` (`def:pencil-d-ear-data`): the point of
-body `w` is the picture of `w`, then its `m` heights, then `1`, as `pencilConfigPointGrade`, over
+/-- The configuration `(q(s), z(s))` of the ear data `s` (`def:pencil-chain-placements`): the point
+of body `w` is the picture of `w`, then its `m` heights, then `1`, as `pencilConfigPointGrade`, over
 the picture `earPictureGrade` and the heights `earHeightGrade` at the height part of `s`. -/
 noncomputable def earConfigGrade (s : (α × Fin 2) ⊕ (α × Fin m) → K) :
     α × Fin (m + 1 + 2) → K :=
@@ -236,9 +237,10 @@ theorem earConfigGrade_congr {s s' : (α × Fin 2) ⊕ (α × Fin m) → K} {w :
 end EarDataGradeFacts
 
 open Classical in
-/-- `lem:pencil-d-ear-data` (1): over base data on `V₁` for an open ear `a - x - b` of `G` (`2 ≤ k`
-interior bodies, `a ≠ b` in `V₁`), at a picture `q` admissible for `G` the heights `z(s)` of any ear
-data lie in the grade lifting space of `G`: height by height, `Graph.earHeight_mem_liftingSpace`. -/
+/-- `lem:pencil-chain-placements` (1): over base data on `V₁` for an open ear `a - x - b` of `G`
+(`2 ≤ k` interior bodies, `a ≠ b` in `V₁`), at a picture `q` admissible for `G` the heights `z(s)`
+of any ear data lie in the grade lifting space of `G`: height by height,
+`Graph.earHeight_mem_liftingSpace`. -/
 theorem _root_.Graph.earHeightGrade_mem_liftingSpaceGrade [Finite α] {G : Graph α β}
     {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} (hk : 2 ≤ k)
     (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁)
@@ -257,7 +259,7 @@ theorem _root_.Graph.earHeightGrade_mem_liftingSpaceGrade [Finite α] {G : Graph
     G.earHeight_mem_liftingSpace hk hcover hinj hxV₁ ha hb hab hpath hsep hq
       (Graph.mem_liftingSpaceGrade.1 hz₁ i) (hla i) (hlb i) _
 
-/-! ## Ear data realize every family of points (the placements of `def:pencil-d-ear-data`) -/
+/-! ## Ear data realize every family of points (the placements of `def:pencil-chain-placements`) -/
 
 section EarDataGradeRange
 
@@ -320,7 +322,7 @@ theorem exists_earConfigGrade_eq {ι : Type*} (v : ι → α) (hv : Function.Inj
 
 end EarDataGradeRange
 
-/-! ## Scale-invariant conditions move to the ear data (`lem:pencil-d-ear-data` (2)) -/
+/-! ## Scale-invariant conditions move to the ear data (`lem:pencil-chain-placements` (2)) -/
 
 /-- Evaluating the scaling variables at `l`, after the other variables at `s` are evaluated
 coefficientwise, is evaluation of the whole polynomial at `Sum.elim l s`. -/
@@ -341,13 +343,13 @@ section EarDataGradeTransfer
 variable {V₁ : Set α} {q₁ : α × Fin 2 → K} {z₁ : α × Fin m → K} {xf xl : α} {X : Set α}
   {la lb : Fin m → Fin 3 → K}
 
-/-- `lem:pencil-d-ear-data` (2): a condition on the points of interior bodies `v i`, unchanged when
-the points are multiplied by nonzero scalars, that holds off the zero set of a polynomial nonzero on
-`Π_a` at `xf`, `Π_b` at `xl` and `K^(m+3)` elsewhere, holds at the points of the ear data off the
-zero set of a nonzero polynomial in the ear data. The proof scales the points by variables `λ`,
-takes `f` of the scaled points as a polynomial in `λ` and `s`, and a nonzero coefficient in `λ` is
-the polynomial in `s`: at its non-roots some `λ` with all entries nonzero keeps `f` nonzero, so `C`
-holds there and, by scale invariance, at the points themselves. -/
+/-- `lem:pencil-chain-placements` (2): a condition on the points of interior bodies `v i`, unchanged
+when the points are multiplied by nonzero scalars, that holds off the zero set of a polynomial
+nonzero on `Π_a` at `xf`, `Π_b` at `xl` and `K^(m+3)` elsewhere, holds at the points of the ear data
+off the zero set of a nonzero polynomial in the ear data. The proof scales the points by variables
+`λ`, takes `f` of the scaled points as a polynomial in `λ` and `s`, and a nonzero coefficient in `λ`
+is the polynomial in `s`: at its non-roots some `λ` with all entries nonzero keeps `f` nonzero, so
+`C` holds there and, by scale invariance, at the points themselves. -/
 theorem exists_mvPolynomial_earDataGrade_of_smul [Infinite K] {ι : Type*} [Finite ι]
     (v : ι → α) (hv : Function.Injective v) (hvV₁ : ∀ i, v i ∉ V₁)
     (hvX : ∀ i, v i = xf ∨ v i = xl ∨ v i ∈ X) (hfl : xl ≠ xf)
@@ -452,7 +454,7 @@ variable {σ : Type*}
 
 /-- A rank lower bound is open along a polynomial parametrization, at a witness with nonzero hinges:
 `lem:rank-polynomial-of-le-finrank` with the picture polynomial in further parameters, a step of the
-proof of `lem:pencil-d-chain-suppressed`. -/
+proof of `lem:pencil-chain-suppressed`. -/
 theorem exists_mvPolynomial_le_finrank_ofNormals_bind_grade [Finite α] [Finite β]
     (H : Graph α β) (ends : β → α × α) (hends : Graph.RecordsLinks H ends)
     (P : α × Fin (k + 2) → MvPolynomial σ K) {s₀ : σ → K}
@@ -472,7 +474,7 @@ theorem exists_mvPolynomial_le_finrank_ofNormals_bind_grade [Finite α] [Finite 
   rwa [MvPolynomial.eval_bind₁] at hs
 
 /-- A span lower bound `dim(ρ + span F) ≥ N`, for joins of polynomial points, is open along the
-parametrization (a step of `lem:pencil-d-chain-suppressed`). -/
+parametrization (a step of `lem:pencil-chain-suppressed`). -/
 theorem exists_mvPolynomial_le_finrank_sup_span_normalsJoin {ι : Type*}
     (ρ : Submodule K (⋀[K]^2 (Fin (k + 2) → K))) (P : α × Fin (k + 2) → MvPolynomial σ K)
     (u w : ι → α) {s₀ : σ → K} {N : ℕ}

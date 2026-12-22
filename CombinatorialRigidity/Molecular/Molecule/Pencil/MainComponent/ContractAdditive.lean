@@ -12,7 +12,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Brid
 # Contraction at an additive core
 
 The step of the induction on the general configuration at an additive core
-at `d = 3` (`thm:pencil-d-contract-additive`, in `sec:pencil-d-contract`,
+at `d = 3` (`thm:pencil-contract-additive`, in `sec:pencil-contraction`,
 `blueprint/src/chapter/pencil-induction.tex`): Katoh and Tanigawa's contraction case (KT 2011 §6.2,
 Lemma 6.3) read on configurations, with one height. Let `W ⊊ V(G)` with `|W| ≥ 2` induce a core
 `H = G[W]` with `def₃(H) = 0`, let `r ∈ W`, and let `G/H = G.rigidContract (G.induce W) r` be the
@@ -20,12 +20,12 @@ contraction of `H` to `r`. Let no body outside `W` be adjacent to two bodies of 
 simple `G`, the simplicity of `G/H`), and let the planar deficiencies of `H` and `G/H` add up to at
 most that of `G`, `def₂(H) + def₂(G/H) ≤ def₂(G)`. If the general configurations of `H` and of `G/H`
 attain, so does that of `G`. The step at a core of planar deficiency zero
-(`cor:pencil-d-contract-rigid`, `MainComponent/Contract.lean`) is its corollary.
+(`cor:pencil-contract-planar-rigid`, `MainComponent/Contract.lean`) is its corollary.
 
-The step follows the scheme of `sec:pencil-d-induction` (`MainComponent/Cut.lean`) in its picture
-and its count, and finds its height along the contraction curve `q(t)`, with the rescaled lifting
-system `M(t)` of `MainComponent/ContractCurve.lean`. The kernel of `M(0)` is bounded below by
-`3 + def₂(G)`, through the polynomial section of the kernel at the zero vector
+The step follows the scheme of `sec:pencil-induction-statement` (`MainComponent/Cut.lean`) in its
+picture and its count, and finds its height along the contraction curve `q(t)`, with the rescaled
+lifting system `M(t)` of `MainComponent/ContractCurve.lean`. The kernel of `M(0)` is bounded below
+by `3 + def₂(G)`, through the polynomial section of the kernel at the zero vector
 (`Matrix.exists_mvPolynomial_section_mulVec_eq_zero`), and above through the core heights of its
 solutions (`Graph.finrank_ker_contractLiftingMatrix_zero_add_three_le`). Additivity makes the two
 bounds meet, so the core heights of the solutions of `M(0)` are all of `L_H(q)`. The attainment at
@@ -44,7 +44,7 @@ attains. The block-triangular rank bound
 
 * `Graph.finrank_ker_contractLiftingMatrix_zero_eq_and_map_eq`:
   `lem:pencil-contract-additive-kernel`.
-* `Graph.HasLiftedRank.of_additiveContract`: `thm:pencil-d-contract-additive` at `d = 3`.
+* `Graph.HasLiftedRank.of_additiveContract`: `thm:pencil-contract-additive` at `d = 3`.
 -/
 
 @[expose] public section
@@ -132,7 +132,7 @@ theorem _root_.Graph.finrank_ker_contractLiftingMatrix_zero_eq_and_map_eq [Infin
       Module.finrank K (L.map (contractCoreRestrict W)) := by linarith
   exact_mod_cast h'
 
-/-- **Contraction at an additive core** (`thm:pencil-d-contract-additive` at `d = 3`): over an
+/-- **Contraction at an additive core** (`thm:pencil-contract-additive` at `d = 3`): over an
 infinite field, let `G` be simple and 2-edge-connected, let `W ⊊ V(G)` with `|W| ≥ 2` and
 `def₃(G[W]) = 0`, such that no body outside `W` is adjacent to two bodies of `W` (`hatt`), and let
 `G/H` be the contraction of `H = G[W]` to `r ∈ W`. If `def₂(H) + def₂(G/H) ≤ def₂(G)` and the
@@ -226,7 +226,7 @@ theorem _root_.Graph.HasLiftedRank.of_additiveContract [Infinite K] [Finite α] 
     (right_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul hq)))
   obtain ⟨-, hqHdim⟩ := hJH q (right_ne_zero_of_mul (left_ne_zero_of_mul hq))
   have hPmq := right_ne_zero_of_mul hq
-  -- an attaining height of `G/H`, shifted to vanish at `r` (`lem:pencil-d-rank-scale-shift`)
+  -- an attaining height of `G/H`, shifted to vanish at `r` (`lem:pencil-rank-scale-shift`)
   set z' : α → K := (1 : K) • z₁ + (G.rigidContract (G.induce W) r).affineLiftMap q ![0, 0, -z₁ r]
     with hz'def
   have hz'L : z' ∈ (G.rigidContract (G.induce W) r).liftingSpace q := by
@@ -276,7 +276,7 @@ theorem _root_.Graph.HasLiftedRank.of_additiveContract [Infinite K] [Finite α] 
   obtain ⟨hdimL, honto⟩ := Graph.finrank_ker_contractLiftingMatrix_zero_eq_and_map_eq (K := K) hr hW
     hadd (hmain q hPmq).1 hqHadm hqcadm
     hqHdim hqcdim
-  -- two open conditions in `ker M(0)` (`lem:pencil-lifted-fibre-intersection`)
+  -- two open conditions in `ker M(0)` (`lem:pencil-two-polynomials`)
   set PA : MvPolynomial (α ⊕ (α × Fin 3)) K :=
     MvPolynomial.rename Sum.inl (restrictPoly W RH) with hPAdef
   have hPA : ∀ x, MvPolynomial.eval x PA = MvPolynomial.eval (contractCoreRestrict W x) RH := by
@@ -373,7 +373,7 @@ theorem _root_.Graph.HasLiftedRank.of_additiveContract [Infinite K] [Finite α] 
     pencilConfigPoint (contractPicture W r q t) (contractHeight W t xt) p.1 p.2
   have hzt := Graph.contractHeight_mem_liftingSpace hxt
   -- the core's rank: attained over `q`, read along the curve
-  -- (`lem:pencil-d-contract-magnified-rank`)
+  -- (`lem:pencil-contract-magnified-rank`)
   have hmemH := Graph.liftingRestrict_mem_liftingSpace_induce_of_contract hW hxt
   have hH0 := hattH (contractCoreRestrict W xt) (by rw [contractCoreRestrict_apply]; exact hmemH)
     hPAt

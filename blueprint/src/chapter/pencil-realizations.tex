@@ -4,7 +4,7 @@
 This chapter defines pencil realizations in every dimension $d \ge 3$
 and proves the facts about them that the later chapters use. Those
 chapters prove the pencil realization theorem in dimension $d$
-(\cref{cor:pencil-d-claims}). At $d = 3$ it gives the theorem of
+(\cref{cor:pencil-claims}). At $d = 3$ it gives the theorem of
 \cref{sec:pencil-theorem-statement}, by the polarity of projective
 $3$-space, which exchanges the points and the panels of a pencil
 realization.
@@ -25,7 +25,7 @@ multigraph $G$ may have parallel edges and loops, and its vertices are
 its bodies.
 
 \subsection{The definition}
-\label{sec:pencil-d-realization}
+\label{sec:pencil-realization-definition}
 
 A $k$-flat of projective $d$-space is a subspace of $K^{d+1}$ of
 dimension $k + 1$: a point, a line, a plane and a hyperplane are the
@@ -95,7 +95,7 @@ The polar of a hinge is a line, so the polars of the hinges at $v$ are
 lines through the point $b_v$ in the plane $\Pi_v$: a pencil of lines,
 in every dimension. We call this description of a pencil realization
 its \emph{polar form}. The later chapters work with it, and
-\cref{sec:pencil-extension} describes the hinges of an edge in it.
+\cref{sec:pencil-hinge-of-edge} describes the hinges of an edge in it.
 
 At $d = 3$ the flat of $v$ is a point of its panel:
 $\Pi_v = p_v^{\perp}$ for a nonzero $p_v \in K^4$ with
@@ -103,9 +103,9 @@ $p_v \cdot b_v = 0$. The condition at $v$ is then
 $p_v \in A_e \subseteq b_v^{\perp}$, so every hinge at $v$ is a line
 through the point $p_v$ in the plane $b_v^{\perp}$, as in
 \cref{sec:pencil-theorem-statement} (\cref{fig:pencil}). Dimension
-three is the subject of \cref{sec:pencil-duality}. Dimension two, where
+three is the subject of \cref{sec:pencil-realization-three}. Dimension two, where
 $\Pi_v = K^3$ and the flat is empty, is described before
-\cref{lem:pencil-d-embed-realization}.
+\cref{lem:pencil-embed-realization}.
 
 \begin{fmlnote}
   In the formalization a body-hinge framework has an element $C_e$ of
@@ -127,7 +127,7 @@ $\Pi_v = K^3$ and the flat is empty, is described before
 \end{fmlnote}
 
 \begin{remark}[Why a $(d-3)$-flat]
-  \label{rem:pencil-d-strongest}
+  \label{rem:pencil-why-flat}
   The hinges at a body $v$ lie between the flat $\Pi_v^{\perp}$ and the
   panel $b_v^{\perp}$, whose dimensions differ by two. So they form a
   one-parameter family, and their extensors span a space of dimension
@@ -148,7 +148,7 @@ $\Pi_v = K^3$ and the flat is empty, is described before
 \end{remark}
 
 \subsection{The hinge of an edge}
-\label{sec:pencil-extension}
+\label{sec:pencil-hinge-of-edge}
 
 In each construction of the reduction an edge is given its hinge after
 its two ends have their normals and subspaces
@@ -171,7 +171,7 @@ such line is a hinge, and different lines give linearly independent
 extensors. By the second there are no other hinges.
 
 \begin{lemma}[A hinge in two pencils]
-  \label{lem:pencil-d-two-pencil-extension}
+  \label{lem:pencil-hinge-in-two-pencils}
   % Pins, in order: the extensor C_B; part (1), as conditions on C_B (the formalization note
   % after def:pencil-d-realization); part (2).
   \lean{CombinatorialRigidity.Molecular.perpExtensor,
@@ -212,12 +212,12 @@ extensors. By the second there are no other hinges.
 \end{proof}
 
 \begin{lemma}[Every hinge in two pencils]
-  \label{lem:pencil-d-two-pencil-hinges}
+  \label{lem:pencil-every-hinge-in-two-pencils}
   % Pins, in order: the first statement, for the extensor of A; the second.
   \lean{CombinatorialRigidity.Molecular.exists_eq_smul_perpExtensor,
         CombinatorialRigidity.Molecular.exists_extensor_two_pencils_iff_grade}
   \leanok
-  \uses{lem:pencil-d-two-pencil-extension, def:genuine-hinge-realization,
+  \uses{lem:pencil-hinge-in-two-pencils, def:genuine-hinge-realization,
         def:pencil-d-realization}
   Let $d \ge 3$, let $b_u, b_v \in K^{d+1}$ be nonzero, and let
   $\Pi_u \ni b_u$ and $\Pi_v \ni b_v$ be three-dimensional subspaces of
@@ -229,7 +229,7 @@ extensors. By the second there are no other hinges.
   is $B^{\perp}$ for a two-dimensional subspace $B$ with
   $b_u, b_v \in B \subseteq \Pi_u \cap \Pi_v$, and its extensor is a
   nonzero multiple of $C_B$
-  (\cref{lem:pencil-d-two-pencil-extension}). So such a flat $A$ exists
+  (\cref{lem:pencil-hinge-in-two-pencils}). So such a flat $A$ exists
   if and only if $b_u$ and $b_v$ lie in $\Pi_u \cap \Pi_v$ and
   $\dim(\Pi_u \cap \Pi_v) \ge 2$.
 \end{lemma}
@@ -248,15 +248,15 @@ extensors. By the second there are no other hinges.
   these conditions let $B$ be the span of $b_u$ and $b_v$ if they are
   linearly independent, and otherwise the span of $b_u$ and a vector of
   $\Pi_u \cap \Pi_v$ independent of $b_u$. Then $B^{\perp}$ is such a
-  flat (\cref{lem:pencil-d-two-pencil-extension}, part~(1)).
+  flat (\cref{lem:pencil-hinge-in-two-pencils}, part~(1)).
 \end{proof}
 
 In the reduction the two conditions hold as follows. On two bodies, at
 parallel edges and at a loop, both ends of the edge have one subspace,
-which contains both normals (\cref{lem:pencil-d-base-case},
-\cref{lem:pencil-d-nonsimple-case}, \cref{lem:pencil-d-loop-case}). At
+which contains both normals (\cref{lem:pencil-reduction-two-bodies},
+\cref{lem:pencil-reduction-parallel-edges}, \cref{lem:pencil-reduction-loops}). At
 a cut edge one side is first moved by a linear map of $K^{d+1}$, after
-which they hold (\cref{lem:pencil-d-cut-reposition}). At $d = 3$ two
+which they hold (\cref{lem:pencil-move-one-side}). At $d = 3$ two
 three-dimensional subspaces of $K^4$ meet in dimension at least two,
 and only the first condition remains. From $d = 4$ on the second is a
 further condition when $b_u$ and $b_v$ are linearly dependent.
@@ -288,7 +288,7 @@ number of edges at it, with a loop counted twice.
 \end{fmlnote}
 
 \begin{lemma}[The incidence at adjacent bodies]
-  \label{lem:pencil-d-mutual-incidence}
+  \label{lem:pencil-adjacent-incidence}
   \lean{CombinatorialRigidity.Molecular.HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd}
   \leanok
   \uses{def:pencil-d-realization, def:pencil-closed-nbhd}
@@ -327,10 +327,10 @@ The \emph{panel-hinge framework} on $G$ with normals $b$ has
 $C_e = C(b_u, b_v)$ at every edge $e$ with ends $u$ and $v$
 (\cref{def:panel-hinge-framework}). The realizations of the later
 chapters by lifted pictures are frameworks of this kind
-(\cref{lem:pencil-d-config-realization}).
+(\cref{lem:pencil-lifted-picture-realization}).
 
 \begin{lemma}[Realizations with independent adjacent normals]
-  \label{lem:pencil-d-point-configuration}
+  \label{lem:pencil-independent-normals}
   % Pins, in order: part (1), for the second framework of the formalization note below;
   % part (2); that the rigidity matrices of the two frameworks of the note have one row space.
   \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.hasPencilPlaneRealization_toPatchedBodyHinge,
@@ -398,7 +398,7 @@ chapters by lifted pictures are frameworks of this kind
   and the two frameworks have the same rank.
 \end{fmlnote}
 
-By \cref{lem:pencil-d-mutual-incidence} the hypothesis of part~(1)
+By \cref{lem:pencil-adjacent-incidence} the hypothesis of part~(1)
 holds in every pencil realization. So when the normals are linearly
 independent at adjacent bodies, $b$ and $\Pi$ determine the hinges of a
 pencil realization $(C, b, \Pi)$, and its extensors up to nonzero
@@ -428,13 +428,13 @@ dimension $d$ has a larger rank
 (\cref{sec:pencil-theorem-every-dimension}).
 
 \begin{definition}[Pencil realization at the deficiency rank]
-  \label{def:pencil-d-rank-hypothesis}
+  \label{def:pencil-deficiency-rank}
   % Pins, in order: that G has such a realization; the same at d = 3 for a realization
   % (C, n, p) given by its points (the formalization note below).
   \lean{CombinatorialRigidity.Molecular.HasGradedPencilRealization,
         CombinatorialRigidity.Molecular.HasPencilRealization}
   \leanok
-  \uses{def:pencil-d-realization, def:pencil-panel-realization,
+  \uses{def:pencil-d-realization, def:pencil-realization,
         def:D-deficiency, def:rigidity-matrix}
   Let $d \ge 3$. A pencil realization $(C, b, \Pi)$ of a multigraph $G$
   in dimension $d$ (\cref{def:pencil-d-realization}) is \emph{at the
@@ -459,14 +459,14 @@ dimension $d$ has a larger rank
   own, and the rank required is
   $D(|V(G)| - 1) - \operatorname{def}_{d'}(G)$. The theorems are stated
   with $d' = d$, as above (\cref{thm:pencil-d-realization-theorem},
-  \cref{cor:pencil-d-claims}). The embedding of a lower dimension takes
+  \cref{cor:pencil-claims}). The embedding of a lower dimension takes
   a realization to a higher dimension and does not change the dimension
   of the deficiency, so it is stated for every $d'$
-  (\cref{lem:pencil-d-embed-realization}). At $d = 3$ the formalization
+  (\cref{lem:pencil-embed-realization}). At $d = 3$ the formalization
   states the first definition a second time, for a realization
   $(C, n, p)$ given by its points (the note after
-  \cref{def:pencil-panel-realization}). The two statements are
-  equivalent (\cref{lem:pencil-d-rank-agrees-three}).
+  \cref{def:pencil-realization}). The two statements are
+  equivalent (\cref{lem:pencil-claims-three}).
 \end{fmlnote}
 
 \begin{definition}[Independent normals at adjacent bodies]
@@ -474,7 +474,7 @@ dimension $d$ has a larger rank
   % Pin: that G has such a realization at the deficiency rank.
   \lean{CombinatorialRigidity.Molecular.HasGradedDistinctPencilRealization}
   \leanok
-  \uses{def:pencil-d-rank-hypothesis}
+  \uses{def:pencil-deficiency-rank}
   Let $d \ge 3$. A pencil realization $(C, b, \Pi)$ of a multigraph $G$
   in dimension $d$ has \emph{linearly independent normals at adjacent
   bodies} if $b_u$ and $b_v$ are linearly independent at every edge
@@ -486,10 +486,10 @@ distinct, so these are the realizations in which adjacent bodies have
 distinct panels, and claim (b) is about those of them at the deficiency
 rank. The normals and the subspaces determine such a realization, whose
 hinge at each edge is the flat where the panels of its two ends meet
-(\cref{lem:pencil-d-point-configuration}). A loop is an edge whose two
+(\cref{lem:pencil-independent-normals}). A loop is an edge whose two
 ends are one body, so a multigraph with a loop has no realization of
 this kind. Two bodies joined by two edges have none at the deficiency
-rank: the deficiency rank is $D$ (\cref{lem:pencil-d-base-case}), and
+rank: the deficiency rank is $D$ (\cref{lem:pencil-reduction-two-bodies}), and
 both hinges are the flat where the two panels meet, so the rank is
 $D - 1$. This is why the condition is not part of the definition of a
 pencil realization, and why claim (b) is about simple graphs.
@@ -507,7 +507,7 @@ the closed neighbourhoods $N[v]$ and $N_{\ge 3}[v]$ of a body $v$
         CombinatorialRigidity.Molecular.HasGradedNondegPencilRealization}
   \leanok
   \uses{def:pencil-d-realization, def:pencil-closed-nbhd,
-        def:pencil-d-rank-hypothesis}
+        def:pencil-deficiency-rank}
   Let $d \ge 3$. A pencil realization $(C, b, \Pi)$ of a multigraph $G$
   in dimension $d$ (\cref{def:pencil-d-realization}) is
   \emph{nondegenerate in dimension $d$} if
@@ -537,7 +537,7 @@ and four in no point. Condition (iii) is that the points $b_w$ with
 $w \in N[v]$ do not lie on a line when there are three of them.
 
 Every $w \in N[v]$ has $b_v \in \Pi_w$
-(\cref{lem:pencil-d-mutual-incidence}). So if $|N_{\ge 3}[v]| \ge 4$,
+(\cref{lem:pencil-adjacent-incidence}). So if $|N_{\ge 3}[v]| \ge 4$,
 the subspaces of four of its bodies meet in the nonzero vector $b_v$,
 against (ii), whose bound at $|T| = 4$ is zero. So a multigraph with a
 pencil realization that is nondegenerate in dimension $d$ has
@@ -556,13 +556,13 @@ which is a condition on the minors of that size. The conditions of
 nondegeneracy in dimension three are open too. The induction for claim
 (c) uses this: it chooses the points and the panels of a realization in
 dimension three at a general point of a space of parameters
-(\cref{lem:pencil-d-steer}).
+(\cref{lem:pencil-parametrization}).
 
 At $d = 3$ the theorem's claim (c) is about another condition on a
 pencil realization, which is stated for its points and is called
 nondegenerate there (\cref{sec:pencil-theorem-statement}). The polarity
 takes the realizations that satisfy one condition to those that satisfy
-the other (\cref{lem:pencil-d-nondegenerate-three}). So we say
+the other (\cref{lem:pencil-nondegenerate-three}). So we say
 nondegenerate in dimension $d$ for the conditions above, at $d = 3$
 too.
 
@@ -579,7 +579,7 @@ too.
 \end{remark}
 
 \subsection{Dimension three}
-\label{sec:pencil-duality}
+\label{sec:pencil-realization-three}
 
 At $d = 3$ the flat of a body is a point, and a pencil realization can
 be given by its normals and these points. This is the definition of
@@ -589,7 +589,7 @@ derives the three claims of that theorem from the theorem in every
 dimension, by the polarity of projective $3$-space.
 
 \begin{definition}[Pencil realization in dimension three, by points]
-  \label{def:pencil-panel-realization}
+  \label{def:pencil-realization}
   % Pins, in order: the definition; that a hinge contains the point, as a condition on the
   % extensor (the formalization note below).
   \lean{CombinatorialRigidity.Molecular.HasPencilPanelRealization,
@@ -624,22 +624,22 @@ under the polarity (\cref{lem:pencil-self-dual}).
   the second definition in every dimension $d$, with $n_v$ and $p_v$ in
   $K^{d+1}$, and every result uses it at $d = 3$. From $d = 4$ on its
   condition is weaker than that of \cref{def:pencil-d-realization}
-  (\cref{rem:pencil-d-strongest}).
+  (\cref{rem:pencil-why-flat}).
 \end{fmlnote}
 
 \begin{lemma}[The two definitions in dimension three]
-  \label{lem:pencil-d-agrees-three}
+  \label{lem:pencil-realization-agrees-three}
   % Pins, in order: the first statement; the second.
   \lean{CombinatorialRigidity.Molecular.hasPencilPlaneRealization_two_iff,
         CombinatorialRigidity.Molecular.exists_hasPencilPlaneRealization_two_iff}
   \leanok
-  \uses{def:pencil-d-realization, def:pencil-panel-realization}
+  \uses{def:pencil-d-realization, def:pencil-realization}
   Let $d = 3$, let $C$ be a body-hinge framework on $G$, and at each
   body $v$ of $G$ let $b_v, p_v \in K^4$ with $p_v \neq 0$, and
   $\Pi_v = p_v^{\perp}$. Then $(C, b, \Pi)$ is a pencil realization in
   dimension three (\cref{def:pencil-d-realization}) exactly when
   $(C, b, p)$ is a pencil realization with normals $b_v$ and points
-  $p_v$ (\cref{def:pencil-panel-realization}). Consequently, for
+  $p_v$ (\cref{def:pencil-realization}). Consequently, for
   vectors $b_v \in K^4$, there are subspaces $\Pi_v$ such that
   $(C, b, \Pi)$ is a pencil realization in dimension three exactly when
   there are points $p_v$ such that $(C, b, p)$ is a pencil realization.
@@ -664,7 +664,7 @@ framework, with one rank.
 
 At $d = 3$, with $\Pi_v = p_v^{\perp}$, the incidence at adjacent bodies
 and the condition for an edge to have a hinge
-(\cref{sec:pencil-extension}) are conditions on the points and the
+(\cref{sec:pencil-hinge-of-edge}) are conditions on the points and the
 normals.
 
 \begin{lemma}[Mutually incident bodies]
@@ -674,11 +674,11 @@ normals.
         CombinatorialRigidity.Molecular.dotProduct_point_eq_zero_of_isLink,
         CombinatorialRigidity.Molecular.exists_extensor_two_pencils_iff}
   \leanok
-  \uses{def:pencil-panel-realization, def:pencil-closed-nbhd}
+  \uses{def:pencil-realization, def:pencil-closed-nbhd}
   Let $d = 3$.
   \begin{enumerate}
     \item If $(C, n, p)$ is a pencil realization of a multigraph $G$
-      (\cref{def:pencil-panel-realization}), then $p_v \cdot n_w = 0$
+      (\cref{def:pencil-realization}), then $p_v \cdot n_w = 0$
       for every body $v$ and every $w \in N[v]$, the closed
       neighbourhood of $v$ (\cref{def:pencil-closed-nbhd}). In
       particular $p_u \cdot n_v = 0$ and $p_v \cdot n_u = 0$ at every
@@ -691,7 +691,7 @@ normals.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-two-pencil-hinges,
+  \uses{lem:pencil-every-hinge-in-two-pencils,
         lem:decomposable-extensor-span-unique}
   (1) If $w = v$, then $p_v \cdot n_v = 0$ by definition. Otherwise an
   edge $e$ joins $v$ and $w$, and $p_v \in A_e \subseteq n_w^{\perp}$.
@@ -706,7 +706,7 @@ normals.
   is a line $A$ with
   $\Pi_u^{\perp} + \Pi_v^{\perp} \subseteq A \subseteq
   n_u^{\perp} \cap n_v^{\perp}$
-  (\cref{lem:pencil-d-two-pencil-hinges}), and it contains $p_u$ and
+  (\cref{lem:pencil-every-hinge-in-two-pencils}), and it contains $p_u$ and
   $p_v$, which span $\Pi_u^{\perp}$ and $\Pi_v^{\perp}$.
 \end{proof}
 
@@ -715,7 +715,7 @@ are mutually incident: the point of each lies in the panel of the other
 (\cref{sec:pencil-theorem-prelim}). By part~(1), adjacent bodies of a
 pencil realization are mutually incident. So the panels of the bodies
 of $N[v]$ all contain the point $p_v$, and the panel of $v$ contains
-their points. Part~(2) is \cref{rlem:pencil-theorem-cross-incidences}:
+their points. Part~(2) is \cref{rlem:pencil-theorem-mutually-incident}:
 two bodies can be joined by an edge exactly when they are mutually
 incident.
 
@@ -741,10 +741,10 @@ dimension $d$ is a line, and a line is a hinge only when $d = 3$.
         CombinatorialRigidity.Molecular.extensorInPanel_screwComplementIso_of_extensorThroughPoint,
         CombinatorialRigidity.Molecular.extensorThroughPoint_screwComplementIso_of_extensorInPanel}
   \leanok
-  \uses{def:pencil-panel-realization, lem:polarity-join,
+  \uses{def:pencil-realization, lem:polarity-join,
         thm:projective-invariance}
   Let $d = 3$, and let $(C, n, p)$ be a pencil realization of a
-  multigraph $G$ (\cref{def:pencil-panel-realization}), with hinges
+  multigraph $G$ (\cref{def:pencil-realization}), with hinges
   $A_e$. Let $*$ be the polarity of $\bigwedge^2 K^4$
   (\cref{lem:polarity-join}), and let $*C$ be the framework on $G$ with
   the extensor $*C_e$ at each edge $e$
@@ -775,7 +775,7 @@ same rank, as $*$ is a linear automorphism of the screw space
 \begin{fmlnote}
   The proof above takes the polar of the hinge $A_e$. The formalization
   has no such subspace (the note after
-  \cref{def:pencil-panel-realization}). So it proves two statements
+  \cref{def:pencil-realization}). So it proves two statements
   about a nonzero element $C = y_1 \vee y_2$ of $\bigwedge^2 K^4$ and a
   vector $x$, where $*C = C(y_1, y_2)$ is the extensor of a basis
   $z_1, z_2$ of $y_1^{\perp} \cap y_2^{\perp}$. If $x$ lies in the span
@@ -793,9 +793,9 @@ first is the condition of \cref{def:pencil-d-distinct-realization}.
   % Pin: that G has such a realization at the deficiency rank.
   \lean{CombinatorialRigidity.Molecular.HasDistinctPencilRealization}
   \leanok
-  \uses{def:pencil-panel-realization, def:pencil-d-rank-hypothesis}
+  \uses{def:pencil-realization, def:pencil-deficiency-rank}
   Let $d = 3$. A pencil realization $(C, n, p)$ of a multigraph $G$
-  (\cref{def:pencil-panel-realization}) has \emph{distinct points at
+  (\cref{def:pencil-realization}) has \emph{distinct points at
   adjacent bodies} if $p_u$ and $p_v$ are linearly independent at every
   edge $uv$.
 \end{definition}
@@ -809,17 +809,17 @@ polar of a realization of one form is of the other, which gives the
 second statement of the next lemma. The first is for claim (a).
 
 \begin{lemma}[Claims (a) and (b) in dimension three]
-  \label{lem:pencil-d-rank-agrees-three}
+  \label{lem:pencil-claims-three}
   % Pins, in order: the first statement, for the two predicates of the formalization note
-  % after def:pencil-d-rank-hypothesis; the second.
+  % after def:pencil-deficiency-rank; the second.
   \lean{CombinatorialRigidity.Molecular.hasGradedPencilRealization_two_iff,
         CombinatorialRigidity.Molecular.hasGradedDistinctPencilRealization_two_iff}
   \leanok
-  \uses{def:pencil-d-rank-hypothesis, def:pencil-d-distinct-realization,
+  \uses{def:pencil-deficiency-rank, def:pencil-d-distinct-realization,
         def:pencil-distinct-realization}
   Let $d = 3$, and let $G$ be a multigraph. Then $G$ has a pencil
   realization $(C, b, \Pi)$ in dimension three at the deficiency rank
-  (\cref{def:pencil-d-rank-hypothesis}) exactly when it has a pencil
+  (\cref{def:pencil-deficiency-rank}) exactly when it has a pencil
   realization $(C, n, p)$ at the deficiency rank. It has a pencil
   realization at the deficiency rank with linearly independent normals
   at adjacent bodies (\cref{def:pencil-d-distinct-realization}) exactly
@@ -828,10 +828,10 @@ second statement of the next lemma. The first is for claim (a).
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-d-agrees-three, lem:pencil-self-dual, lem:screw-map-rows}
+  \uses{lem:pencil-realization-agrees-three, lem:pencil-self-dual, lem:screw-map-rows}
   A pencil realization $(C, b, \Pi)$ in dimension three is the pencil
   realization $(C, b, p)$ for points $p_v$ with $\Pi_v = p_v^{\perp}$
-  (\cref{lem:pencil-d-agrees-three}). It is one framework, with one
+  (\cref{lem:pencil-realization-agrees-three}). It is one framework, with one
   rank, which gives the first statement.
 
   For the second, let $(C, n, p)$ be a pencil realization at the
@@ -853,10 +853,10 @@ the points and the normals at the closed neighbourhoods of
   \lean{CombinatorialRigidity.Molecular.IsNondegPencilRealization,
         CombinatorialRigidity.Molecular.HasNondegPencilRealization}
   \leanok
-  \uses{def:pencil-panel-realization, def:pencil-closed-nbhd,
-        def:pencil-d-rank-hypothesis}
+  \uses{def:pencil-realization, def:pencil-closed-nbhd,
+        def:pencil-deficiency-rank}
   Let $d = 3$. A pencil realization $(C, n, p)$ of a multigraph $G$
-  (\cref{def:pencil-panel-realization}) is \emph{nondegenerate} if
+  (\cref{def:pencil-realization}) is \emph{nondegenerate} if
   \begin{enumerate}
     \item[(i)] the points $p_u$ and $p_v$ are linearly independent at
       every edge $uv$;
@@ -891,7 +891,7 @@ multigraph with a nondegenerate realization. The induction for claim
 (c) uses both (\cref{sec:pencil-theorem-nondegenerate}).
 
 \begin{lemma}[Two necessary conditions]
-  \label{lem:pencil-feasible-hub-conditions}
+  \label{lem:pencil-nondegenerate-necessary}
   \lean{CombinatorialRigidity.Molecular.PencilNondegFeasible.hub_conditions}
   \leanok
   \uses{def:pencil-nondegenerate}
@@ -939,7 +939,7 @@ vectors $p_w \in K^4$ with $w$ in a set $T$ are linearly independent
 exactly when the subspaces $p_w^{\perp}$ meet in dimension $4 - |T|$.
 
 \begin{lemma}[Nondegeneracy in dimension three]
-  \label{lem:pencil-d-nondegenerate-three}
+  \label{lem:pencil-nondegenerate-three}
   % Pins, in order: the first statement; that G has a realization of one kind exactly when it
   % has one of the other; the same at the deficiency rank.
   \lean{CombinatorialRigidity.Molecular.isNondegPencilPlaneRealization_two_iff,
@@ -947,9 +947,9 @@ exactly when the subspaces $p_w^{\perp}$ meet in dimension $4 - |T|$.
         CombinatorialRigidity.Molecular.hasGradedNondegPencilRealization_two_iff}
   \leanok
   \uses{def:pencil-d-nondegenerate, def:pencil-nondegenerate,
-        lem:pencil-d-agrees-three}
+        lem:pencil-realization-agrees-three}
   Let $d = 3$, and let $(C, n, p)$ be a pencil realization of a
-  multigraph $G$ (\cref{def:pencil-panel-realization}). Then
+  multigraph $G$ (\cref{def:pencil-realization}). Then
   $(C, n, \Pi)$ with $\Pi_v = p_v^{\perp}$ is nondegenerate in dimension
   three (\cref{def:pencil-d-nondegenerate}) exactly when the polar
   $(*C, p, n)$ is nondegenerate (\cref{def:pencil-nondegenerate}). So
@@ -961,8 +961,8 @@ exactly when the subspaces $p_w^{\perp}$ meet in dimension $4 - |T|$.
 \begin{proof}
   \leanok
   \uses{lem:pencil-self-dual, lem:screw-map-rows,
-        lem:pencil-d-rank-agrees-three}
-  Both are pencil realizations (\cref{lem:pencil-d-agrees-three},
+        lem:pencil-claims-three}
+  Both are pencil realizations (\cref{lem:pencil-realization-agrees-three},
   \cref{lem:pencil-self-dual}). Conditions (i) and (iii) of
   \cref{def:pencil-nondegenerate} for the polar $(*C, p, n)$ are on its
   points $n$. They are conditions (i) and
@@ -979,9 +979,9 @@ exactly when the subspaces $p_w^{\perp}$ meet in dimension $4 - |T|$.
 
   For the last two statements, every pencil realization in dimension
   three is $(C, n, \Pi)$ with $\Pi_v = p_v^{\perp}$ for a pencil
-  realization $(C, n, p)$ (\cref{lem:pencil-d-agrees-three}), and its
+  realization $(C, n, p)$ (\cref{lem:pencil-realization-agrees-three}), and its
   polar has the same rank (\cref{lem:screw-map-rows}), as in the proof
-  of \cref{lem:pencil-d-rank-agrees-three}. Conversely, let
+  of \cref{lem:pencil-claims-three}. Conversely, let
   $(C', n', p')$ be a nondegenerate pencil realization. Its polar
   $(*C', p', n')$ is a pencil realization of the same rank. The
   conditions compared above are on the normals, the points and the
@@ -991,19 +991,19 @@ exactly when the subspaces $p_w^{\perp}$ meet in dimension $4 - |T|$.
 
 So at $d = 3$ the three claims of
 \cref{thm:pencil-realization-theorem} follow from those of the theorem
-in every dimension (\cref{cor:pencil-d-claims}). For claim (a), and for
+in every dimension (\cref{cor:pencil-claims}). For claim (a), and for
 claim (b) with distinct panels, the realization $(C, b, \Pi)$ is the
 realization $(C, b, p)$ with $\Pi_v = p_v^{\perp}$
-(\cref{lem:pencil-d-agrees-three}). For claim (b) with distinct points,
+(\cref{lem:pencil-realization-agrees-three}). For claim (b) with distinct points,
 and for claim (c), it is the polar of that realization
-(\cref{lem:pencil-d-rank-agrees-three},
-\cref{lem:pencil-d-nondegenerate-three}). That a multigraph has a
+(\cref{lem:pencil-claims-three},
+\cref{lem:pencil-nondegenerate-three}). That a multigraph has a
 pencil realization that is nondegenerate in dimension $d$ exactly when
 it has a nondegenerate pencil realization is
-\cref{lem:pencil-d-nondegenerate-feasible}, in the last chapter.
+\cref{lem:pencil-nondegenerate-dimensions}, in the last chapter.
 
 \subsection{Examples and remarks}
-\label{sec:pencil-cycle}
+\label{sec:pencil-realization-examples}
 
 No later proof uses this subsection. It gives the triangle and the
 $4$-cycle pencil realizations at the deficiency rank, states a
@@ -1022,13 +1022,13 @@ cycles on at most four bodies. The induction on lifted pictures has a
 step of its own for cycles (\cref{sec:pencil-theorem-induction}).
 
 \begin{lemma}[Pencil realizations of the triangle and the $4$-cycle]
-  \label{lem:cycle-pencil-realization}
+  \label{lem:pencil-triangle-and-four-cycle}
   \lean{CombinatorialRigidity.Molecular.exists_pencilPanelRealization_cycle}
   \leanok
-  \uses{def:cycle-data, def:pencil-panel-realization}
+  \uses{def:cycle-data, def:pencil-realization}
   Let $d = 3$, and let $G$ be a cycle on $m$ bodies
   (\cref{def:cycle-data}) with $3 \le m \le 4$. Then $G$ has a pencil
-  realization $(C, n, p)$ (\cref{def:pencil-panel-realization}) that is
+  realization $(C, n, p)$ (\cref{def:pencil-realization}) that is
   infinitesimally rigid on $V(G)$: every motion of it has the same
   screw at all the bodies of $G$ (\cref{def:trivial-motions-rigid}).
 \end{lemma}
@@ -1054,7 +1054,7 @@ step of its own for cycles (\cref{sec:pencil-theorem-induction}).
   Let $p_i$ be a nonzero vector of both. Then $p_i \cdot n_i = 0$, and
   both hinges at $v_i$ contain $p_i$. So every hinge contains the
   points of both of its ends, and $(C, n, p)$ is a pencil realization
-  (\cref{def:pencil-panel-realization}). The extensors of its $m$
+  (\cref{def:pencil-realization}). The extensors of its $m$
   hinges are linearly independent, so every motion has the same screw
   at all the bodies of $G$ (\cref{lem:cycle-realization-rigid}).
 \end{proof}
@@ -1083,9 +1083,9 @@ molecular framework is not a pencil realization
   \lean{CombinatorialRigidity.Molecular.det_point_eq_zero_of_mem_closedNbhd,
         Graph.exists_mvPolynomial_eval_point_eq_zero_of_hasPencilPanelRealization}
   \leanok
-  \uses{def:pencil-panel-realization, def:pencil-closed-nbhd}
+  \uses{def:pencil-realization, def:pencil-closed-nbhd}
   Let $d = 3$, and let $(C, n, p)$ be a pencil realization of a
-  multigraph $G$ (\cref{def:pencil-panel-realization}). If
+  multigraph $G$ (\cref{def:pencil-realization}). If
   $w_1, \dots, w_4 \in N[v]$ for a body $v$, where $N[v]$ is the closed
   neighbourhood of $v$ (\cref{def:pencil-closed-nbhd}), then
   \[

@@ -902,7 +902,7 @@ private theorem k23_deficiency_two : (K₂₃).deficiency 2 = 0 := by
   · exact Graph.deficiency_nonneg _ 2 ⟨Sum.inl 0, by simp⟩
 
 /-- **`K_{2,3}` satisfies the standing hypotheses** (`Graph.SimpleConnectedTwoLeDegree`,
-`def:pencil-lifted-hypotheses`): it is simple, connected as a `0`-dof-graph with a body
+`def:pencil-induction-graphs`): it is simple, connected as a `0`-dof-graph with a body
 (`Graph.connected_of_isKDof_zero`), and each body has degree three or two (`k23_degree`). -/
 private theorem k23_simpleConnectedTwoLeDegree : (K₂₃).SimpleConnectedTwoLeDegree where
   simple := ofSimpleGraph_simple _
@@ -920,10 +920,11 @@ private theorem k23_not_adj_of_degree_two {x₁ x₂ : Fin 2 ⊕ Fin 3} (h₁ : 
   simp at he
 
 /-- **`K_{2,3}` has a good ear** (`Graph.IsPencilGoodEar`, by
-`Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle`, `lem:pencil-d-good-ear`): it
-satisfies the standing hypotheses (`k23_simpleConnectedTwoLeDegree`), it is two-edge-connected as a
-`0`-dof-graph (`Graph.twoEdgeConnected_of_isKDof_zero`), it has five bodies, its closed
-hub-neighbourhoods and triangles meet the conditions of a nondegeneracy-feasible graph
+`Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle`,
+`lem:pencil-triangle-or-degree-two`): it satisfies the standing hypotheses
+(`k23_simpleConnectedTwoLeDegree`), it is two-edge-connected as a `0`-dof-graph
+(`Graph.twoEdgeConnected_of_isKDof_zero`), it has five bodies, its closed hub-neighbourhoods and
+triangles meet the conditions of a nondegeneracy-feasible graph
 (`PencilNondegFeasible.hub_conditions`), and its own body set is planar-rigid
 (`k23_deficiency_two`). The other outcome, a pendant triangle, asks two adjacent bodies of degree
 two, which `K_{2,3}` lacks (`k23_not_adj_of_degree_two`). -/
@@ -937,8 +938,8 @@ private theorem k23_exists_goodEar : ∃ W₀ x a b, (K₂₃).IsPencilGoodEar W
   · exact h
 
 /-- **The good-ear arm of the generic conjunct, at `K_{2,3}`**: `holdsGenerally_earFree`
-(`lem:pencil-d-ear-free`) over `ℝ` at the complete bipartite graph `K_{2,3}`, with every hypothesis
-discharged. `K_{2,3}` is simple (`ofSimpleGraph_simple`) and nondegeneracy-feasible
+(`lem:pencil-rest-lifts-trivial`) over `ℝ` at the complete bipartite graph `K_{2,3}`, with every
+hypothesis discharged. `K_{2,3}` is simple (`ofSimpleGraph_simple`) and nondegeneracy-feasible
 (`k23_pencilNondegFeasible`). It has a good ear `W₀`, `x`, `a`, `b` (`Graph.IsPencilGoodEar`), as it
 satisfies the standing hypotheses, has planar deficiency zero and has no two adjacent bodies of
 degree two; and feasibility gives selectors of its closed hub-neighbourhoods and closed
