@@ -11,8 +11,8 @@ public import Mathlib.Data.Fin.SuccPred
 # Upstream candidates: `i + 1` in `Fin` across `succAbove`
 
 The project inserts a vertex into a closed polygon (`Fin.insertNth` into a `Fin n`-indexed
-cycle, `Molecular/Molecule/Pencil/Grade/Polygon.lean`), so it reads the cyclic successor `j + 1`
-of an index before and after `i.succ.succAbove`. These are the index facts that make the
+cycle, `Molecular/Molecule/Pencil/EveryDimension/Polygon.lean`), so it reads the cyclic successor
+`j + 1` of an index before and after `i.succ.succAbove`. These are the index facts that make the
 inserted polygon's edges line up with the old ones.
 
 The Lean namespace is the upstream one (`Fin`), so promotion to mathlib is a copy-paste. See

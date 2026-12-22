@@ -27,7 +27,7 @@ The second gives two facts on `cross₃`. `cross₃` of three independent vector
 multiple of any nonzero vector orthogonal to them, which writing a given nondegenerate realization
 in the chart uses (`exists_pencilSeed_of_nondeg_of_selectors`, `Reseed.lean`). And the `cross₃` of
 three distinct standard basis vectors is a nonzero multiple of the fourth, for
-`lem:pencil-nondegenerate-restrict` (`MainComponent/GenericSteer.lean`).
+`lem:pencil-nondegenerate-restrict` (`Lifted/GenericSteer.lean`).
 
 ## Main definitions
 
@@ -258,7 +258,7 @@ chart whose hub slots are three distinct standard basis vectors is a nonzero mul
 (`exists_smul_pencilChartPoint_of_hubSlotNormal_eq_pi_single`), as
 `lem:pencil-nondegenerate-restrict` uses
 (`exists_coord_linearIndependent_pencilChartPoint_of_other_nonhub`,
-`MainComponent/GenericSteer.lean`). Only the independence of such points matters there, which a
+`Lifted/GenericSteer.lean`). Only the independence of such points matters there, which a
 nonzero scalar at each point does not change. -/
 
 /-- **Three distinct standard basis vectors of `K⁴` are linearly independent** (a step of

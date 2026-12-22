@@ -449,7 +449,7 @@ chain for exactly the fact mathlib already states directly:
 (`@[simp]`, `Mathlib.Data.Set.Card`). Reach for it (or its `.symm`)
 first; `simpa using h` also fires since it's tagged `@[simp]`. Cost:
 40-cleanup B5 found four two-step chains doing exactly this
-(`MainComponent/Flat.lean`, `Pencil/Motive.lean`, `Pencil/Witness.lean`).
+(`Lifted/Flat.lean`, `Pencil/Motive.lean`, `Pencil/Witness.lean`).
 
 ### A `Set` of a polynomial's roots — use `Polynomial.finite_setOfPred_isRoot`, not `.roots.toFinset`
 
@@ -461,7 +461,7 @@ the `Multiset.mem_toFinset` / `Polynomial.mem_roots hp` unfold pair
 from the membership step — `Set.mem_ofPred_eq` (or nothing at all)
 is enough once the target is stated over `{x | p.IsRoot x}` instead of
 `↑p.roots.toFinset`. Two sites, same shape, in 40-cleanup B5
-(`MainComponent/Bridge.lean` and a file since deleted; Phase 43c deleted both sites).
+(`Lifted/Bridge.lean` and a file since deleted; Phase 43c deleted both sites).
 
 ---
 
@@ -1565,8 +1565,8 @@ your independence fact is the other way round, swap with `LinearIndependent.pair
 contragredient of `g` (the `h` with `g x ⬝ᵥ h y = x ⬝ᵥ y`, packaged as an `≃ₗ`) is
 `Matrix.toLinearEquiv' ((toMatrix' g)⁻¹ᵀ)`; get its `Invertible` instance via
 `Matrix.invertibleOfIsUnitDet` + the field fact `isUnit_iff_ne_zero` (no `IsUnit.ring_inverse`
-lemma). All from `exists_reposition_planes` (`Pencil/Grade/TwoPencil.lean`) and
-`exists_contragredient_linearEquiv` (`Pencil/Grade/Arms.lean`); first met in Phase 39 W3-L4, in a
+lemma). All from `exists_reposition_planes` (`Pencil/EveryDimension/TwoPencil.lean`) and
+`exists_contragredient_linearEquiv` (`Pencil/EveryDimension/Arms.lean`); first met in Phase 39 W3-L4, in a
 `K⁴` form of the first that Phase 45d deleted with its node's second statement.
 
 ## 24. Need a conjunction hypothesis both destructured *and* passed whole to a sibling lemma — use `.1`/`.2.1`/… projections, not `obtain`
@@ -1590,7 +1590,7 @@ G.crossingEdges f` itself, not just its pieces): `rintro e ⟨heG, x, y, hlink, 
 `rcases`/`obtain` clear a bare local hypothesis, so `obtain ⟨heG, x, y, hlink, hxy⟩ := id he`
 destructures while leaving `he` untouched for reuse (`Graph.deficiency_induce_le_of_ear_of_merge`
 and `Graph.splitOff_deficiency_le_of_eq_left`, `Induction/SplitOffDeficiency.lean` /
-`MainComponent/Ear.lean`, Phase 40h B2).
+`Lifted/Ear.lean`, Phase 40h B2).
 
 ## 25. "Injective near `q₀`, with a polynomial inverse" — left-multiply by a left inverse at `q₀`, not a nonzero minor
 
@@ -1668,7 +1668,7 @@ mechanism runs in reverse to **fold** a raw expression back into a named `def`: 
 `exists_eq_ciSup_of_finite` produces `hf : G.partitionDef n f = ⨆ f : {f // f u = f v},
 G.partitionDef n f.1`, `rw [← Graph.deficiencyMerged] at hf` recognizes the `iSup` as
 `deficiencyMerged`'s own body and folds it, no `change`/`show` needed. (Phase 40-cleanup B6b,
-`MainComponent/{Contract,ContractAdditive,ContractCurve,Configuration,CoverageCut}.lean`,
+`Lifted/{Contract,ContractAdditive,ContractCurve,Configuration,CoverageCut}.lean`,
 `Induction/SparseDeficiency.lean`.)
 
 **A genuine keep: a bundled morphism's `{ toFun := …, map_add' := ⋯, … }` structure literal,

@@ -15,7 +15,7 @@ bilinear map, but mathlib does not state that it is reflexive or nondegenerate, 
 of `LinearMap.BilinForm.orthogonal_orthogonal` (and nondegeneracy that of
 `LinearMap.BilinForm.finrank_orthogonal`). The combinatorial-rigidity project uses both for the
 orthogonal of a subspace of `K^n` under the dot product (`dotPerp`, in
-`Molecular/Molecule/Pencil/Grade/Realization.lean`).
+`Molecular/Molecule/Pencil/EveryDimension/Realization.lean`).
 
 Mirror path: `Mathlib/LinearAlgebra/Matrix/BilinearForm.lean`. Promotion to mathlib is a
 copy-paste into the upstream file, next to `Matrix.nondegenerate_toBilin'_iff`.

@@ -29,7 +29,7 @@ realization to one with the normals and the points exchanged (`lem:pencil-self-d
 hinges in one panel pass through a common point of it, so that the cycles on three and four bodies
 have rigid pencil realizations (`sec:pencil-realization-examples`); and that a nonzero hinge in a
 panel and through a point puts the point in the panel, the step of `lem:pencil-mutually-incident`,
-whose existence half is derived in `Grade/TwoPencil.lean`.
+whose existence half is derived in `EveryDimension/TwoPencil.lean`.
 
 ## Main definitions
 

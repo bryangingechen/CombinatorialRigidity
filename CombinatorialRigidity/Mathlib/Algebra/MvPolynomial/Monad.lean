@@ -18,7 +18,7 @@ field and a pointwise evaluation meet as. It is `aeval_bind₁` up to the defini
 
 The combinatorial-rigidity project uses it to evaluate a rank polynomial at configuration points
 built from a picture and a height (`Graph.hasLiftedRankGrade_of_exists`,
-`Molecular/Molecule/Pencil/Grade/Witness.lean`).
+`Molecular/Molecule/Pencil/EveryDimension/Witness.lean`).
 
 Mirror path: `Mathlib/Algebra/MvPolynomial/Monad.lean`. Promotion to mathlib is a copy-paste into
 the upstream file, next to `MvPolynomial.aeval_bind₁`.

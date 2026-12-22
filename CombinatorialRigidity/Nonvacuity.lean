@@ -11,8 +11,8 @@ public import CombinatorialRigidity.JacobsTheorem
 public import CombinatorialRigidity.LamanTheorem
 public import CombinatorialRigidity.Molecular.GenericLift.HingeGeneric
 public import CombinatorialRigidity.Molecular.GenericLift.PanelGeneric
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Generic
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Statements
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Generic
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Statements
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Pair
 public import CombinatorialRigidity.PebbleGame.Correctness
 public import Mathlib.Combinatorics.SimpleGraph.Star

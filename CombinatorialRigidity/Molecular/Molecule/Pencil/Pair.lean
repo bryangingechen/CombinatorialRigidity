@@ -5,7 +5,7 @@ Authors: Bryan Gin-ge Chen
 -/
 module
 
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.TwoPencil
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.TwoPencil
 
 /-!
 # Two bodies joined by two edges

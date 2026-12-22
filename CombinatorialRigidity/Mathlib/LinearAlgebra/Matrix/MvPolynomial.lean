@@ -32,7 +32,7 @@ the preimage `x` of `z₀` solves `S(q) x = z₀`, and `Z(q) = adj S(q) z₀ = d
 
 The combinatorial-rigidity project uses this to transport a point of the lifting space of a
 planar picture to nearby pictures (`Graph.hasLiftedRankGrade_of_exists`,
-`Molecular/Molecule/Pencil/Grade/Witness.lean`).
+`Molecular/Molecule/Pencil/EveryDimension/Witness.lean`).
 
 Mirror path: `Mathlib/LinearAlgebra/Matrix/MvPolynomial.lean`. Promotion to mathlib is a
 copy-paste into the upstream file.

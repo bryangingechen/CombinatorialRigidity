@@ -11,7 +11,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Reseed
 # Parameters as coordinates, and new parameters at a common non-root
 
 Steps of the proof of `lem:pencil-nondegenerate-restrict` (`sec:pencil-smaller-graphs`),
-which `MainComponent/GenericSteer.lean` puts together: realizations written in the chart
+which `Lifted/GenericSteer.lean` puts together: realizations written in the chart
 (`Reseed.lean`) give the conditions asked, each at some coordinate point, and a common non-root of
 the polynomials of these conditions (`Engine.lean`) gives parameters of the chart at which all of
 them hold.
@@ -184,7 +184,7 @@ coordinate point, then at one coordinate point they are independent on every `S 
 holds off the zero set of a polynomial nonzero at its own coordinate point
 (`exists_polynomial_ne_zero_of_linearIndependent_pencilChartPoint`, `Engine.lean`, at `ends := id`),
 and these polynomials have a common non-root (`exists_common_eval_ne_zero_of_forall_exists`).
-`exists_isNondegPencilRealization_restrict_of_demoted` (`MainComponent/GenericSteer.lean`) uses it
+`exists_isNondegPencilRealization_restrict_of_demoted` (`Lifted/GenericSteer.lean`) uses it
 with the sets `{v}` at a hub `v` of `G`, the closed neighbourhood of every other body, the two ends
 of every pair of adjacent bodies, and the closed neighbourhood in `H` of each hub of `G` that is a
 body but not a hub of `H`. -/
@@ -248,7 +248,7 @@ theorem linearIndepOn_nbrSlotPoint_isSome_of_pencilChartPoint {G : Graph α β} 
 rows are the same, and so is their span. The rows at a link are given by the forms of
 `hingeRowBlock e`, those that vanish on the line of the hinge (`hingeRowBlock_apply`), and a
 nonzero multiple spans the same line (`Submodule.span_singleton_smul_eq`). The lift uses it when it
-rescales normals (`Grade/Lift.lean`, `Grade/LiftWitness.lean`). -/
+rescales normals (`EveryDimension/Lift.lean`, `EveryDimension/LiftWitness.lean`). -/
 theorem span_rigidityRows_eq_of_supportExtensor_proportional {k : ℕ}
     (F₁ F₂ : BodyHingeFramework K k α β) (hg : F₁.graph = F₂.graph)
     (hprop : ∀ e u v, F₁.graph.IsLink e u v →

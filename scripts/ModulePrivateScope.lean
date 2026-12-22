@@ -15,7 +15,7 @@ A witness for `CombinatorialRigidity/LEAN-OPS.md` *What a conversion breaks*, wr
 `@[expose] public section`, a `def`'s body is public scope. A proof inside it is too, a `have` in
 its tactic block included, even one proved by a nested `by`; only a `by` block given as a term,
 such as a proof argument, is elaborated in private scope. So `flatScrewEquiv`
-(`Pencil/MainComponent/Flat.lean`) could not name its private helpers in a `have`, while
+(`Pencil/Lifted/Flat.lean`) could not name its private helpers in a `have`, while
 `Matroid.ofSubmodular` (`Matroid/Constructions/Submodular.lean`) names its own inside proof
 arguments.
 

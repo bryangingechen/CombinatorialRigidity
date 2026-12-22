@@ -613,7 +613,7 @@ status:
     literature_dependencies: []
 
   - declaration: "CombinatorialRigidity.Molecular.pencil_realization_theorem"
-    file: "CombinatorialRigidity/Molecular/Molecule/Pencil/MainComponent/Statements.lean"
+    file: "CombinatorialRigidity/Molecular/Molecule/Pencil/Lifted/Statements.lean"
     description: >-
       The pencil realization theorem (phases 39-40, closed 2026-09-29; posed and proved by this
       project, 2026; no literature source found): over any infinite field, every spanning multigraph
@@ -629,7 +629,7 @@ status:
     literature_dependencies: []
 
   - declaration: "CombinatorialRigidity.Molecular.pencilClaims_of_nonempty"
-    file: "CombinatorialRigidity/Molecular/Molecule/Pencil/MainComponent/Statements.lean"
+    file: "CombinatorialRigidity/Molecular/Molecule/Pencil/Lifted/Statements.lean"
     description: >-
       The pencil realization theorem in its general form (phase 40): over any infinite field, every
       multigraph with at least one body, spanning or not, satisfies the conditioned pencil pair at
@@ -644,7 +644,7 @@ status:
     literature_dependencies: []
 
   - declaration: "Graph.graded_pencil_claims"
-    file: "CombinatorialRigidity/Molecular/Molecule/Pencil/Grade/Generic.lean"
+    file: "CombinatorialRigidity/Molecular/Molecule/Pencil/EveryDimension/Generic.lean"
     description: >-
       The pencil realization theorem in every dimension (phase 42; posed and proved by this project,
       2026; no literature source found): over any infinite field and in every dimension d >= 3,
@@ -968,7 +968,7 @@ alignment:
 
     - source: "The pencil realization theorem (posed and proved by this project, 2026; no literature source found)"
       lean: "CombinatorialRigidity.Molecular.pencil_realization_theorem, CombinatorialRigidity.Molecular.pencilClaims_of_nonempty"
-      module: "CombinatorialRigidity/Molecular/Molecule/Pencil/MainComponent/Statements.lean"
+      module: "CombinatorialRigidity/Molecular/Molecule/Pencil/Lifted/Statements.lean"
       status: "proved"
       note: >-
         The conclusion is CombinatorialRigidity.Molecular.PencilClaims K 3 G, over any infinite
@@ -982,7 +982,7 @@ alignment:
 
     - source: "The pencil realization theorem in every dimension (posed and proved by this project, 2026; no literature source found)"
       lean: "Graph.graded_pencil_claims"
-      module: "CombinatorialRigidity/Molecular/Molecule/Pencil/Grade/Generic.lean"
+      module: "CombinatorialRigidity/Molecular/Molecule/Pencil/EveryDimension/Generic.lean"
       status: "proved"
       note: >-
         Over any infinite field and in every dimension d >= 3 (Lean's m = d - 2 >= 1, the hinges

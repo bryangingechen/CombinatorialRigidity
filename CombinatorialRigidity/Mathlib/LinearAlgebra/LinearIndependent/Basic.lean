@@ -67,7 +67,7 @@ others is the candidate vector `r̂`, with the redundant index's coefficient pin
 per-index unit `w i` keeps it independent on `s`. Immediate from the mathlib lemma applied
 to the restricted family `s.restrict v`, since `LinearIndepOn` unfolds to exactly that. The
 rigidity project uses it to transport independence along a pointwise nonzero rescaling
-(`linearIndepOn_of_forall_smul`, `Molecular/Molecule/Pencil/MainComponent/GenericBase.lean`).
+(`linearIndepOn_of_forall_smul`, `Molecular/Molecule/Pencil/Lifted/GenericBase.lean`).
 
 `LinearIndependent.pair_map` completes mathlib's `pair_iff`/`pair_symm_iff`/`pair_iff'` family
 with the missing functoriality step: an injective linear map carries an independent *pair* to an
@@ -75,8 +75,9 @@ independent pair. Mathlib has the general-family form (`LinearIndependent.map'`,
 `f`), but only for `f ∘ v`, and there is no `f ∘ ![x, y] = ![f x, f y]` bridge in
 `Data/Fin/VecNotation.lean`, so the general form cannot be used on a `![·, ·]` goal without
 hand-rolling that step — which is exactly the friction this lemma removes. The rigidity
-project's cut arms (`Molecular/Molecule/Pencil/Grade/TwoPencil.lean`, `Grade/LiftCutEdge.lean`)
-use it to push one side's adjacent independence through the repositioning automorphism.
+project's cut arms (`Molecular/Molecule/Pencil/EveryDimension/TwoPencil.lean`,
+`EveryDimension/LiftCutEdge.lean`) use it to push one side's adjacent independence through the
+repositioning automorphism.
 
 `exists_extend_linearIndependent` completes a family independent on a finset of indices to an
 independent family, when `Fintype.card ι ≤ finrank K M` (no `FiniteDimensional` hypothesis: the

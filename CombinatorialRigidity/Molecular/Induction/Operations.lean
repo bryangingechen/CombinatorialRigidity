@@ -906,7 +906,7 @@ lemma splitOff_simple {G : Graph α β} {v a b : α} {e₀ : β}
 /-- **`H_v^{ab}` is simple when `a` and `b` are not adjacent**: if `H` is simple, `a ≠ b` and no
 edge of `H` joins `a` and `b`, then `H_v^{ab}` is simple (`splitOff_simple`), as no edge of `H` is
 parallel to the new edge. `exists_oneEar_base`
-(`Molecule/Pencil/MainComponent/`) uses it. -/
+(`Molecule/Pencil/Lifted/`) uses it. -/
 lemma splitOff_simple_of_not_adj {H : Graph α β} (hS : H.Simple) {v a b : α}
     {e₀ : β} (hab : a ≠ b) (hnadj : ¬ H.Adj a b) : (H.splitOff v a b e₀).Simple := by
   refine splitOff_simple (fun f u w h => ?_) (fun f₁ f₂ u w h₁ h₂ => ?_)

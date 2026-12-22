@@ -295,7 +295,7 @@ for a nondegenerate realization of `G`, there are parameters and selectors `hubS
 the chart, well formed (`PencilChartWF`), whose point at each `v ∈ V(G)` is a nonzero multiple of
 `point v`, and whose normal at each `v ∈ V(G)` that is not a hub is a nonzero multiple of
 `normal v`. The proof takes the steps of the section header.
-`exists_isNondegPencilRealization_restrict_of_demoted` (`MainComponent/GenericSteer.lean`) uses it.
+`exists_isNondegPencilRealization_restrict_of_demoted` (`Lifted/GenericSteer.lean`) uses it.
 -/
 theorem exists_pencilSeed_of_nondeg [Finite α] [Finite β]
     {G : Graph α β} {F : BodyHingeFramework K 2 α β} {normal point : α → Fin 4 → K}

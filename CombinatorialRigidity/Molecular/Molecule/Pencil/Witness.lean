@@ -26,7 +26,7 @@ that differs from `d` and is `idx w` at the slot of each member `w`. The empty s
 that the members leave, as `Fin 4` has four elements and at most three are taken. Which these are
 depends on the indices of the members, so the proof takes the eight cases of which slots are empty.
 `exists_coord_linearIndependent_pencilChartPoint_of_other_nonhub`
-(`MainComponent/GenericSteer.lean`) uses it.
+(`Lifted/GenericSteer.lean`) uses it.
 -/
 
 @[expose] public section

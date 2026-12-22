@@ -120,7 +120,7 @@ theorem _root_.Graph.mem_closedNbhd_comm {G : Graph α β} {v w : α} (h : w ∈
 neighbourhood** (`def:pencil-induction-graphs`): its neighbours, which in a simple graph are as
 many as
 its degree, and itself, which is none of them, as `G` has no loops. From it
-`Graph.SimpleConnectedTwoLeDegree.three_le_ncard_closedNbhd` (`MainComponent/Cut.lean`) gives the
+`Graph.SimpleConnectedTwoLeDegree.three_le_ncard_closedNbhd` (`Lifted/Cut.lean`) gives the
 bound of the standing hypotheses. -/
 theorem _root_.Graph.three_le_ncard_closedNbhd [Finite α] {G : Graph α β} (hS : G.Simple)
     {v : α} (hdeg : 2 ≤ G.degree v) : 3 ≤ (G.closedNbhd v).ncard := by
@@ -465,7 +465,7 @@ normals
 of the two hubs are independent, and the vectors orthogonal to both form a space of dimension `2`
 (`finrank_toDualPerp_pair_eq`), which holds no three independent vectors
 (`not_linearIndependent_of_dotProduct_eq_zero_pair`). The first also serves
-`lem:pencil-nondegenerate-restrict` (`MainComponent/GenericSteer.lean`). -/
+`lem:pencil-nondegenerate-restrict` (`Lifted/GenericSteer.lean`). -/
 
 /-- **Three vectors orthogonal to two independent vectors are dependent** (a step of
 `lem:pencil-nondegenerate-necessary` and `lem:pencil-three-common-neighbours`): they lie in
@@ -658,13 +658,14 @@ theorem _root_.Graph.degree_induce_eq_of_isLink_mem [Finite β] {G : Graph α β
 
 /-! ## The side of a cut with the far end of the crossing edge
 
-In the cut-edge case of the lift (`lem:pencil-lift-cut-edge`, `Grade/LiftCutEdge.lean`), let one
-edge `e₀` join `u₀ ∈ V₁` to `w₀ ∉ V₁`, the only edge crossing `V₁`. When both sides have at least
-two bodies, the case uses each side with the far end of `e₀`, `G[V₁ ∪ {w₀}]`, rather than `G[V₁]`:
-each body of `V₁` keeps its degree there, so that no hub of `G` in `V₁` stops being one, and `w₀`
-has degree `1` when `G` is loopless, which `PencilNondegFeasible.mono` allows. Its links are those
-of `G[V₁]` and `e₀` (`Graph.isLink_induce_union_singleton_of_isLink`), so that removing `e₀` lowers
-its rank by at most `D - 1` (`BodyHingeFramework.finrank_span_rigidityRows_le_add_of_links_subset`,
+In the cut-edge case of the lift (`lem:pencil-lift-cut-edge`, `EveryDimension/LiftCutEdge.lean`),
+let one edge `e₀` join `u₀ ∈ V₁` to `w₀ ∉ V₁`, the only edge crossing `V₁`. When both sides have at
+least two bodies, the case uses each side with the far end of `e₀`, `G[V₁ ∪ {w₀}]`, rather than
+`G[V₁]`: each body of `V₁` keeps its degree there, so that no hub of `G` in `V₁` stops being one,
+and `w₀` has degree `1` when `G` is loopless, which `PencilNondegFeasible.mono` allows. Its links
+are those of `G[V₁]` and `e₀` (`Graph.isLink_induce_union_singleton_of_isLink`), so that removing
+`e₀` lowers its rank by at most `D - 1`
+(`BodyHingeFramework.finrank_span_rigidityRows_le_add_of_links_subset`,
 `RigidityMatrix/Bricks.lean`), and its deficiency is that of `G[V₁]` plus one
 (`Graph.deficiency_induce_union_singleton`). A link of `G` crossing `V₁` is `e₀` by
 `Graph.eq_cutEdge_of_isLink_crossing` (`Molecular/Deficiency/Cut.lean`). -/
@@ -900,7 +901,7 @@ theorem _root_.Graph.closedHubNbhd_induce_union_singleton [Finite β] {G : Graph
 
 When no edge crosses `V₁` (`lem:pencil-lift-two-sides`), nondegenerate realizations of `G[V₁]`
 and of `G[V(G) \ V₁]` together form one of `G` (`hasNondegLiftRank_of_cutEdges_eq_empty`,
-`Grade/LiftSmall.lean`). For a set `S` such that every
+`EveryDimension/LiftSmall.lean`). For a set `S` such that every
 link of `G` from a body of `S` ends in `S`, the degree, the closed hub-neighbourhood and the closed
 neighbourhood of a body of `S` are the same in `G[S]` as in `G`; the case applies this to both
 sides. -/

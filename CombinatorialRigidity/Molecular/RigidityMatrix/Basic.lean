@@ -384,9 +384,9 @@ theorem mapExtensor_supportExtensor (F : BodyHingeFramework K k α β)
 /-- **The framework mapped along a linear map of screw spaces** (`lem:screw-embedding-rank`): for a
 body-hinge framework `F` at grade `k'` and a linear map `φ : ScrewSpace K k' → ScrewSpace K k`, the
 framework at grade `k` on the same multigraph whose supporting extensor at each edge label `e` is
-`φ C(p(e))`. When `φ` is the screw embedding (`screwEmbed`, `Pencil/Grade/Embedding.lean`), a hinge
-of two panels goes to the hinge of the embedded panels (`screwEmbed_panelSupportExtensor`). Unlike
-`mapExtensor`, it may change the grade. -/
+`φ C(p(e))`. When `φ` is the screw embedding (`screwEmbed`, `Pencil/EveryDimension/Embedding.lean`),
+a hinge of two panels goes to the hinge of the embedded panels (`screwEmbed_panelSupportExtensor`).
+Unlike `mapExtensor`, it may change the grade. -/
 def map (F : BodyHingeFramework K k' α β) (φ : ScrewSpace K k' →ₗ[K] ScrewSpace K k) :
     BodyHingeFramework K k α β where
   graph := F.graph

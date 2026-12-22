@@ -1871,7 +1871,7 @@ to the lemma's syntactic shape with `rfl` equations — `have hGcf : G.rigidCont
 Gc.map f := rfl` then `rw [hGcf] at hne hN`, and `have hVH : V(G.induce W) = W := rfl` then
 `rw [hVH] at h` on the lemma instance — so the final match is syntactic. Worked case:
 `PanelHingeFramework.exists_rankPolynomial_rigidContract_induce_proj`
-(`Molecule/Pencil/MainComponent/ContractCurve.lean`, moved from `Contract.lean` at the Phase 40k
+(`Molecule/Pencil/Lifted/ContractCurve.lean`, moved from `Contract.lean` at the Phase 40k
 split).
 
 ## 39. Rank-nullity on a linear map into/out of a `Submodule`/`Submodule.Quotient` over a heavy carrier `whnf`-times-out — run it on the *plain `Pi`* (un-restricted) map
@@ -3076,7 +3076,7 @@ variable `[Finite V]` was unused in three lemmas not needing finiteness, and the
 
 **Same rule, `open … in`.** `open Classical in` (needed to synthesize `Decidable (w ∈ V(G))` for
 an `if w ∈ V(G) then … else …` body, e.g. `Graph.affineLiftMap`/`Graph.affineLiftMap_apply` in
-`Molecule/Pencil/MainComponent/Carrier.lean`, Phase 40b CARRIER C2) hits the identical
+`Molecule/Pencil/Lifted/Carrier.lean`, Phase 40b CARRIER C2) hits the identical
 `"unexpected token 'open'; expected 'lemma'"` when placed *after* the doc comment; move it above,
 mirroring the file's existing `Graph.liftingMatrix` precedent (`open Classical in` immediately
 before its own doc comment).
@@ -4334,7 +4334,7 @@ rw [show x '' {i : Fin k | i.val < 0} = ∅ by simp, Set.union_empty]   -- goal
 have := h; rwa [image_val_lt_eq_range] at this                          -- hypothesis
 ```
 
-**Worked case:** Phase 40e (CUTBRIDGE) build 2, `Molecule/Pencil/MainComponent/Cut.lean`,
+**Worked case:** Phase 40e (CUTBRIDGE) build 2, `Molecule/Pencil/Lifted/Cut.lean`,
 `BodyHingeFramework.add_le_finrank_span_rigidityRows_induce_union_range_of_bridgePath` — the base
 case and the final re-indexing of the path telescope, where the deficiency twin
 `Graph.deficiency_induce_union_range_of_bridgePath` closes both by `simp`/`simpa`.
@@ -4375,7 +4375,7 @@ is then left unsynthesized.
 first with `have h := f ?_`, which does open the goal, and then `obtain … := h`.
 
 **Worked case:** 40-cleanup task 16, `exists_insertion_four`
-(`Molecule/Pencil/MainComponent/Lines.lean`), whose tetrahedron argument is the hypothesis it passes
+(`Molecule/Pencil/Lifted/Lines.lean`), whose tetrahedron argument is the hypothesis it passes
 to `exists_insertion_of_star_sup_star`.
 
 ---
@@ -4420,7 +4420,7 @@ i => …) = fun i => … from funext fun i => by rw [hev, hev]]` spelled out at 
 lines per site.
 
 **Worked case:** 40-cleanup task 18, `Graph.HasLiftedRank.of_openEar_splitOff`
-(`Molecule/Pencil/MainComponent/Short.lean`), whose two span bounds (`hNt`, `hspan₀`) come out of
+(`Molecule/Pencil/Lifted/Short.lean`), whose two span bounds (`hNt`, `hspan₀`) come out of
 `exists_mvPolynomial_le_finrank_sup_span_pointJoin` in the evaluated form.
 
 ---
@@ -4475,14 +4475,14 @@ uses…*.
 one `linter.flexible` *"Try this: simp only [...]"* suggestion per occurrence — but each
 suggestion is captured against the ONE branch the chain happened to report it from, not the union
 of what every branch needs. Phase 40g build 2
-(`linearIndependent_flat_{triangle,square,pentagon,hexagon}`, `MainComponent/Ear.lean`):
+(`linearIndependent_flat_{triangle,square,pentagon,hexagon}`, `Lifted/Ear.lean`):
 `fin_cases … <;> simp [certPt, planarProj_apply, cross_apply] <;> norm_num` drew *"Used `tac1 <;>
 tac2` where `(tac1; tac2)` would suffice"* on two of the four goals and *"`norm_num` does
 nothing"* on the other two — the `;` form fails outright (*"No goals to be solved"*), because
 `simp` alone already closes most goals, leaving only a residual `1 + 1 = 2` on the rest. Phase 40h
-B1 (`klein_liftPlane`, `MainComponent/Lines.lean`): a `simp […] at e00 … e21` spike drew thirty
+B1 (`klein_liftPlane`, `Lifted/Lines.lean`): a `simp […] at e00 … e21` spike drew thirty
 flexible warnings under `lake lean`; `simp?` gave one 34-lemma list — for one position, not all.
-Phase 40n B1 (`addTwoEar_isLink_iff`, `MainComponent/GenericBase.lean`): a `<;>`-chained `simp
+Phase 40n B1 (`addTwoEar_isLink_iff`, `Lifted/GenericBase.lean`): a `<;>`-chained `simp
 [Graph.addTwoEar]` across 8 `rcases` branches drew 9 flexible warnings, each one's own "Try this" a
 *different, incomplete* lemma set (each assumes the other goals already closed).
 
@@ -4530,13 +4530,13 @@ before `Set` did (FRICTION [idiom] *Two small elaboration traps re-proving the 2
 1. **The named subset lemma**, when there is one: `Set.sep_subset _ _` for `{x ∈ s | p x} ⊆ s`;
    `edgesIn_subset_edgeSet _` in `pathGraph_three_square_isLaman3` (`Nonvacuity.lean`).
 2. **The set argument**: `hsv {x ∈ V(G) | f x = f u} (fun x hx => hx.1) hZ2` in
-   `partitionDef_add_one_le_of_eq` (`MainComponent/GenericBase.lean`), or `(s := …)` by name. If
+   `partitionDef_add_one_le_of_eq` (`Lifted/GenericBase.lean`), or `(s := …)` by name. If
    `linter.unusedVariables` then flags the point binder, write it `_`.
 3. **An ascribed binder**: `fun g' (hg' : g' ∈ G.crossingEdges id) => hg'.1` in
-   `Graph.HasLiftedRankGrade.of_cycle_of_certificate` (`Grade/Chain.lean`), the same with `f` in
+   `Graph.HasLiftedRankGrade.of_cycle_of_certificate` (`EveryDimension/Chain.lean`), the same with `f` in
    `Connected.numParts_le_ncard_crossingEdges_add_one` (`Molecular/Deficiency/Corank.lean`), and
    `fun (h : w ∈ N(G, y) \ {v}) => hnadj h.1` with its `u` twin in `Graph.SimpleConnectedTwoLeDegree.splitOff`
-   (`MainComponent/CoverageCut.lean`).
+   (`Lifted/CoverageCut.lean`).
 
 **Calibration.** These six sites were the bump's G4, each a blocker in turn (75 modules sat behind
 the `Deficiency.lean` one). With G2's one set passed where a predicate is expected
@@ -4676,7 +4676,7 @@ open its proof with `classical` only for what else it needs (`Finset.induction_o
 Give the caller's implicit arguments explicitly if unification is still slow. Related to § 66 (a
 frozen `Classical.decEq` against a derived instance under `rw`).
 
-**Calibration.** Phase 42m build 6: `exists_linearIndepOn_of_finrank` (`Pencil/Grade/EarFree.lean`)
+**Calibration.** Phase 42m build 6: `exists_linearIndepOn_of_finrank` (`Pencil/EveryDimension/EarFree.lean`)
 under `open Classical in` failed at `exists_earExtend_poly`'s call; with the binder it closed.
 
 ---
@@ -4698,8 +4698,8 @@ goal; unfolding the `def`s and `Matrix.vecCons` chains exhausts the budget.
 type ascription restating any `![…]` hypothesis in the `def`'s spelling, defeq: `have e₁' : c =
 c₁ • planeNormal h := e₁`), then apply `hLI s t h0`.
 
-**Calibration.** Phase 42m build 3 (`exists_basis_frame`, `Pencil/Grade/LiftCutEdge.lean`, a
+**Calibration.** Phase 42m build 3 (`exists_basis_frame`, `Pencil/EveryDimension/LiftCutEdge.lean`, a
 pair-flip into a lemma generic in `{N}`) and build 6b (`span_pencilConfigPoint_eq_top`,
-`Pencil/Grade/EarFree.lean`): each closed once the hypothesis was bound first.
+`Pencil/EveryDimension/EarFree.lean`): each closed once the hypothesis was bound first.
 
 ---
