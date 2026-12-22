@@ -78,21 +78,22 @@ stays where the text and the Lean still differ.
 ## Lean with neither a caller nor a node: a question for the PI
 
 By `python3 notes/pencil-read/rebuild/slice8_lean_graph.py unused CombinatorialRigidity/Molecular/Molecule/Pencil`, a
-search of names in the code without its comments. Decision 5 (a) of 45b's close deletes such Lean, and names the lemmas it
-meant. These came later, so nothing is deleted. 27 declarations, 315 lines:
+search of names in the code without its comments: 22 declarations, 215 lines. (The first version of this list, in commit
+`369f9b41`, had 27: the script did not count `foo.mp` as a use of `foo`. It is corrected.) Decision 5 (a) of 45b's
+close deletes such Lean, and names the lemmas it meant. These came later, so nothing is deleted.
 
-- *Formalize a clause that the text states* (keep, or cite them): `Graph.finrank_liftingSpace_eq_three_add_deficiency_iff`,
+- *Delete*, nine declarations, about 100 lines. The four at `d = 3` of `MainComponent/FlatRank.lean`: the bound and the case of
+  equality of the flat rank, the second equivalence of its corollary, and
+  `Graph.hasLiftedRank_of_finrank_liftingSpace_eq_three`. And five helpers: `Graph.liftingRestrict_preimage_fst_apply`,
+  `span_supportExtensor_eq_top_of_linearIndependent`, `flatSigma_pointJoin`, `flatPi_pointJoin` and
+  `pencilPicturePoint_extPicture_some`.
+- *Delete, against an earlier answer*: `dualAnnihilator_starGrade_sup_starGrade`, that a form is zero on two stars exactly
+  when it factors through the projection from their line. At 45b's close the PI kept this sentence of
+  `lem:pencil-d-two-stars` with its Lean (decision 5 (c), S9). The rebuilt chapter does not have the sentence (its part (2)
+  is on the radical), and no proof uses it. Either the sentence comes back or the Lean goes.
+- *Keep*, as each formalizes a clause that the text states: `Graph.finrank_liftingSpace_eq_three_add_deficiency_iff`,
   the second equivalence of `cor:pencil-d-flat-lifted-rank`; `dotPerp_range_gradeSigma` with the four that only it uses, a
   clause of `lem:pencil-d-condition-linear`; `exists_hasPencilPlaneRealization_one_iff`, dimension two;
   `Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar`, the condition at `d = 3`.
-- *Cases at `d = 3` that nothing uses* (delete): the four of `MainComponent/FlatRank.lean`, the bound and the equality case of the flat rank,
-  the equality case of its corollary, and `Graph.hasLiftedRank_of_finrank_liftingSpace_eq_three`.
-- *Helpers that nothing uses* (delete): `Graph.liftingRestrict_preimage_fst_apply`,
-  `dualAnnihilator_starGrade_sup_starGrade`, `Graph.weightedLiftingMatrix_mulVec_eq_zero_iff`,
-  `Graph.contractLiftingMatrix_mulVec_eq_zero_iff` with `Graph.eval_contractWeight`,
-  `span_supportExtensor_eq_top_of_linearIndependent`, `flatSigma_pointJoin`, `flatPi_pointJoin`,
-  `addTwoEar_isLink_inl`, `mem_addTwoEar_closedNbhd_some`, `pencilPicturePoint_extPicture_some`.
-- *`simp` lemmas*, whose uses such a search does not see (keep): `pencilXPoly_eval`,
+- *Keep*, as they are `simp` lemmas, whose uses such a search does not see: `pencilXPoly_eval`,
   `pencilConfigPointGrade_apply_zero` and `_one`, `toPatchedBodyHinge_graph`.
-
-The recommendation is in the parentheses. Whether each deletion compiles is not tested.

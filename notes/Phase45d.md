@@ -265,7 +265,7 @@ scheduled:
 - **`S` for motions** (the PI, 2026-12-08, at 6.7): "S standing for motions might be confusing
   someday given that we also care about spaces of stresses in this area, but we can dea with
   that later." Not scheduled; item 13 puts it at the close.
-- **Lean with neither a caller nor a node**, 27 declarations, not deleted, for the PI: the list, with a
+- **Lean with neither a caller nor a node**, 22 declarations, not deleted, for the PI: the list, with a
   recommendation for each group, is the last section of `notes/pencil-read/item13-rows.md`.
 - **The lower bound on `dim L(q)`, a finding by the same rule** (group 4's call 2; `lifting.md`,
   C18): the text counts on `F(q)`, and the Lean applies `lem:relative-deficiency-rank-bound`. With

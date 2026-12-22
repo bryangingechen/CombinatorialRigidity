@@ -47,6 +47,9 @@ sources at the working tree (no build) and has six commands:
 
 Modules are dotted names (`CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Chain`) or paths
 to `.lean` files. Written 2026-11-18 for slice 8; run from anywhere.
+Corrected 2026-12-22: `dead` counted a dotted name by its last component only, so that `foo.mp` was
+not a use of `foo` and its set could be too large. `merge-dead-lists.txt` was made before; what 45c
+deleted from it was checked by the build.
 """
 
 import re
@@ -257,17 +260,17 @@ def dead(scope, roots, keep_pinned=False, kept=frozenset(), unused=False):
         if len(hits) != 1:
             sys.exit(f"root {r!r} matches {len(hits)} declarations")
         chosen.add(hits[0])
-    # every dotted identifier in the project's code, by its last component, with its qualifier
-    # (the component before it), file and line
+    # every dotted identifier in the project's code, by each of its components (`foo.mp` is a use
+    # of `foo`), with its qualifier (the component before it), file and line
     occurrences = {}
     token = re.compile(r"[\w'.]+")
     for p in sources():
         for lineno, text in enumerate(code(p).split("\n"), 1):
             for t in token.findall(text):
                 parts = [c for c in t.split(".") if c]
-                if parts:
-                    q = parts[-2] if len(parts) > 1 else ""
-                    occurrences.setdefault(parts[-1], []).append((p, lineno, q))
+                for i, part in enumerate(parts):
+                    q = parts[i - 1] if i else ""
+                    occurrences.setdefault(part, []).append((p, lineno, q))
     namespaces = {}
     for p in {d[0] for d in index}:
         namespaces[p] = {c for m in re.finditer(r"^namespace ([\w.]+)", code(p), re.M)
