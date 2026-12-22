@@ -17,8 +17,8 @@ path and the rank along an open ear (`lem:block-rank-path`, `lem:relative-screws
 `lem:block-rank-ear`, of `sec:molecular-rigidity-matrix-blocks`), the deficiency along an ear
 (`lem:deficiency-ear`, `lem:deficiency-ear-merge`, of `sec:molecular-deficiency-rigid`), the heights
 of an ear (`lem:pencil-ear-fibre`), four closed polygons with independent joins
-(`lem:pencil-chain-span-certificates`) and the span of the hinges that independent joins give
-(`lem:pencil-ear-hinge-span`). The steps at one or two interior bodies are in
+(`lem:pencil-chain-span-certificates`) and the spans of the hinges that the polarity
+(`lem:polarity-join`) gives from spans of joins. The steps at one or two interior bodies are in
 `MainComponent/Orbit.lean`; the cycle and the open ears with at least five, four and three interior
 bodies are derived from their every-dimension forms (`Grade/Chain.lean`, `Grade/Short.lean`,
 `Grade/ShortThree.lean`).
@@ -72,8 +72,9 @@ lowers the target.
   `lem:pencil-chain-span-certificates`, the closed polygons on the points `certPt` have independent
   joins over every field.
 * `span_supportExtensor_eq_top_of_linearIndependent` and
-  `card_le_finrank_of_linearIndependent_pointJoin`: `lem:pencil-ear-hinge-span`, independent joins
-  at links bound the span of the hinges there from below, and six of them span the screw space.
+  `card_le_finrank_of_linearIndependent_pointJoin`: independent joins at links bound the span of
+  the hinges there from below, and six of them span the screw space. The second is a step of
+  `thm:pencil-lifted-open-ear-one`.
 * `span_supportExtensor_comp_eq_map_pointJoin` and `finrank_sup_map_screwComplementIso`: the span of
   the hinges at a family of links is the polar image of the span of the joins, so a bound on
   `dim(ρ + Λ)` is one on a span of joins (steps of `thm:pencil-lifted-open-ear-two-orbit`).
@@ -1036,14 +1037,16 @@ theorem linearIndependent_pointJoin_certHexagon :
   fin_cases i <;> refine Prod.ext ?_ ?_ <;> funext j <;> fin_cases j <;>
     simp [certPt, planarProj_apply, cross_apply, one_add_one_eq_two]
 
-/-! ## Independent joins span the hinges (`lem:pencil-ear-hinge-span`)
+/-! ## Independent joins span the hinges
 
-The polarity (`lem:polarity-join`) moves a span of these hinges to a span of joins, for the proof
-of `thm:pencil-lifted-open-ear-two-orbit`. -/
+The polarity (`lem:polarity-join`) moves a span of hinges to a span of joins, for the proofs of
+`thm:pencil-lifted-open-ear-one` and `thm:pencil-lifted-open-ear-two-orbit`. The blueprint does this
+once, in the subsection "Chains" of `blueprint/src/chapter/pencil-induction.tex`. -/
 
 /-- **The meet at a link lies on the `ofNormals` hinge there**, in either orientation (a step of
-`lem:pencil-ear-hinge-span` and of `span_supportExtensor_comp_eq_map_pointJoin`): the hinge spans
-the meet's line (`span_supportExtensor_ofNormals_eq`). -/
+`card_le_finrank_of_linearIndependent_pointJoin` and of
+`span_supportExtensor_comp_eq_map_pointJoin`): the hinge spans the meet's line
+(`span_supportExtensor_ofNormals_eq`). -/
 theorem panelSupportExtensor_mem_span_ofNormals {G : Graph α β} {ends : β → α × α}
     (hends : Graph.RecordsLinks G ends)
     (p : α → Fin 4 → K) {f : β} {u w : α} (hf : G.IsLink f u w) :
@@ -1053,9 +1056,8 @@ theorem panelSupportExtensor_mem_span_ofNormals {G : Graph α β} {ends : β →
   rw [span_supportExtensor_ofNormals_eq hends _ hf]
   exact Submodule.mem_span_singleton_self _
 
-/-- **The polarity sends a join to the meet** of the planes with those normals (a step of
-`lem:pencil-ear-hinge-span`: `lem:polarity-join` at `pointJoin`, from
-`screwComplementIso_mk_extensor`). -/
+/-- **The polarity sends a join to the meet** of the planes with those normals:
+`lem:polarity-join` at `pointJoin`, from `screwComplementIso_mk_extensor`. -/
 theorem screwComplementIso_pointJoin (p p' : Fin 4 → K) :
     screwComplementIso (pointJoin p p') = panelSupportExtensor p p' := by
   rw [pointJoin, screwComplementIso_mk_extensor]
@@ -1114,9 +1116,9 @@ theorem finrank_sup_map_screwComplementIso (ρ Λ : Submodule K (ScrewSpace K 2)
     simp
   rw [← LinearEquiv.finrank_map_eq (screwComplementIso (K := K)).symm, Submodule.map_sup, hΛ]
 
-/-- **Independent joins bound a span of hinges from below** (`lem:pencil-ear-hinge-span`, its first
-claim): a submodule containing the hinges at `m` links with independent joins has dimension at least
-`m`. -/
+/-- **Independent joins bound a span of hinges from below** (a step of
+`thm:pencil-lifted-open-ear-one`): a submodule containing the hinges at `m` links with independent
+joins has dimension at least `m`. -/
 theorem card_le_finrank_of_linearIndependent_pointJoin {G : Graph α β} {ends : β → α × α}
     (hends : Graph.RecordsLinks G ends)
     (p : α → Fin 4 → K) {ι : Type*} [Fintype ι] (u w : ι → α) (g : ι → β)
@@ -1139,10 +1141,9 @@ theorem card_le_finrank_of_linearIndependent_pointJoin {G : Graph α β} {ends :
   have hmem := panelSupportExtensor_mem_span_ofNormals hends p (hg i)
   exact (Submodule.span_le.mpr (by rintro _ rfl; exact hT i)) hmem
 
-/-- **Six independent joins at links span the whole screw space** (`lem:pencil-ear-hinge-span`, its
-second claim): the hinges at any set of labels containing those links span `ScrewSpace K 2`, as
-their span has dimension at least six (`card_le_finrank_of_linearIndependent_pointJoin`), that of
-the screw space. -/
+/-- **Six independent joins at links span the whole screw space**: the hinges at any set of labels
+containing those links span `ScrewSpace K 2`, as their span has dimension at least six
+(`card_le_finrank_of_linearIndependent_pointJoin`), that of the screw space. -/
 theorem span_supportExtensor_eq_top_of_linearIndependent {G : Graph α β} {ends : β → α × α}
     (hends : Graph.RecordsLinks G ends)
     (p : α → Fin 4 → K) (u w : Fin 6 → α) (f : Fin 6 → β) (hf : ∀ i, G.IsLink (f i) (u i) (w i))

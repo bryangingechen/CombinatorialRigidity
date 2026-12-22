@@ -1261,3 +1261,114 @@ example derived again: nothing to change. The two points that item 15 left are m
 
 Whether a Lean change above compiles; the sizes are estimates from reading. The other statements that cite the
 re-aimed label were read at the citation only.
+
+## Group 5: "Chains with one or two interior bodies, in dimension three" (2026-12-22)
+
+The eighth subsection of `pencil-induction.tex` is written, with the label `sec:main-component-orbit`: the two
+steps at `d = 3`, in the letters and the words of the chapter. The old subsection of that label is gone.
+
+**The order.** The condition on the ends (`eq:pencil-chain-ends`, new); the idea at one interior body, then at
+two; what the condition says of the two planes; `lem:pencil-flag-genericity`; `lem:pencil-one-ear-incidence`;
+`lem:pencil-one-ear-base`, note (new); `lem:pencil-join-flat`; `lem:pencil-tetrahedron`;
+`thm:pencil-lifted-open-ear-one`; `lem:pencil-insertion-two`; `thm:pencil-lifted-open-ear-two-orbit`.
+
+**Where the rows went.** Eight of the nine nodes are there, with their labels. `lem:pencil-ear-hinge-span` is
+folded: its label goes (departure 1). Left in `main-component.tex`: `sec:main-component-chain` has only the
+four explicit polygons ("Closed polygons with independent joins"), and "Open ears with three interior bodies"
+has the theorem at `d = 3` and the remark on `θ`-graphs, both with new openings. The glossary's entry "flat
+coordinates" went, as nothing there uses it.
+
+### Written anew
+
+- *The insertion at two interior bodies* (`lem:pencil-insertion-two`), with a shorter proof. If a join with
+  the second point `u` of the line `Π_a ∩ Π_b` lies outside `U`, one body stays at `y`, and the other is
+  placed by `lem:pencil-d-insertion` (1): at `y + tu`, `p_b + tu` or `p_a + tu`. If `p_a ∨ p_b` does, both
+  bodies move, to `(1 − t)y + tp_a` and `(1 − t)y + tp_b` with `t ≠ 0, 1`, and the span is `U + K (p_a ∨
+  p_b)`: no limit is needed.
+- *The first three lemmas in heights*, with `δ_z = h_a − h_b` as in the overview, in place of the solutions
+  `(z, h)` of the lifting system. The note after `lem:pencil-one-ear-base` says why the two are equivalent,
+  and why the Lean has the solutions.
+- *The last part of the step at two interior bodies*, the pass to a general placement, in full. It is the
+  argument of `lem:pencil-d-chain-suppressed`, which is for `k ≥ 3`, as `G''` has no space of placements at `k
+  = 2`.
+
+Every proof was derived again by hand, with its hypotheses and counts. No old proof was wrong.
+
+### Departures from the plan
+
+1. `lem:pencil-ear-hinge-span` is not kept. Its content is that the extensors at edges with independent joins
+   are independent, and "Chains" says once, for every `d`, that `*` is an isomorphism and that we compute with
+   joins. So the step at one interior body has two independent joins in `Λ`, and the bound. Its pin
+   `card_le_finrank_of_linearIndependent_pointJoin` is now an unpinned step of that theorem's Lean.
+2. `lem:pencil-flag-genericity` is stated for `G' + ab`, the one case used. The pin has any graph whose closed
+   neighbourhoods are contained in those of `G' + ab`. A source comment says it.
+3. `lem:pencil-join-flat` and `lem:pencil-tetrahedron` stand after the lemmas on heights, where the count
+   begins, and not first. So the subsection opens on its difficulty.
+
+### Calls
+
+- `lem:pencil-join-flat` is not used by a proof of the subsection: the polygons of "Dimension three" are its
+  users. It stays here, as planned, since `pointJoin`, pinned there, is in the statements of the tetrahedron
+  and the insertion. The splitting `W' ⊕ W_Π` left its statement. `flatScrewEquiv` is unpinned, as in the
+  plan's table.
+- The lifted points of the ends are `p_a` and `p_b` in the insertion and the step that uses it, as in group
+  4's proof.
+- No formalization note at the insertion: the difference has no reason but history. It is a finding, below.
+
+### The counts
+
+724 nodes for 725: one absorbed. 1,158 pins for 1,161: `flatScrewEquiv`,
+`card_le_finrank_of_linearIndependent_pointJoin` and `span_supportExtensor_eq_top_of_linearIndependent` go,
+and none is new. 26 nodes with four or more pins for 27 (`lem:pencil-join-flat` had four). 3 missing edges for
+5: the edges to `def:screw-space` are there. The last three totals are 94, 149, 202 for 96, 142, 203. The
+seven more without a Lean basis are what the text cites and the Lean does another way: `def:open-ear` and
+`def:join`, `lem:pencil-d-insertion`, `lem:pencil-ear-fibre`, and `lem:pencil-d-condition-linear`. 44 overfull
+boxes for 48.
+
+### Findings on the Lean (nothing changed; for the PI)
+
+- *The hypothesis that `a` and `b` are not adjacent is implied* by `def_2(G[V_1]; a, b) + 2 ≤ def_2(G[V_1])`.
+  If an edge joins two parts, their union loses `3` and gains at least `2`, so the maximum with `a` and `b` in
+  one part is at least `def_2 − 1`. So `hnadj` can go from `Graph.exists_oneEar_base` and from both steps,
+  with a lemma beside `Graph.ne_of_deficiencyMerged_lt`; `Graph.not_adj_and_deficiencyMerged_two_add_two_le`
+  and a clause of the usable chain would get shorter. By hand only. The text keeps the hypothesis, as its pins
+  have it.
+- *The text's insertion is simpler than the Lean's.* `exists_insertion_two` could use
+  `exists_insertion_gain_grade` at `k = 2` in three cases and one computation in the fourth, and
+  `exists_insertion_two_aux` would go (55 lines). But `Grade/Stars.lean` imports `MainComponent/Lines.lean`,
+  so the lemma has to move, to `Grade/Stars.lean` or after it; and its joins are `pointJoin`, in `ScrewSpace K
+  2`, where the other has `normalsJoin`, in `⋀[K]^2 (Fin 4 → K)`.
+- `span_supportExtensor_eq_top_of_linearIndependent` (`MainComponent/Ear.lean`) has neither pin nor caller,
+  and can go.
+- `Graph.HasLiftedRank.of_openEar_one` could compute with joins as the step at two interior bodies does
+  (`span_supportExtensor_comp_eq_map_pointJoin`, `finrank_sup_map_screwComplementIso`). Then
+  `card_le_finrank_of_linearIndependent_pointJoin` would go too.
+- `Graph.two_le_finrank_map_planeDiff` has one caller, at `G' + ab`.
+
+### For the later groups
+
+- **Group 7**: the condition on the ends is `eq:pencil-chain-ends`. `pencil-d.tex` says why the steps are not
+  extended (two three-dimensional subspaces of `K^{d+1}` can meet only in zero from `d = 5` on); the new text
+  says only that they are used in dimension three.
+- **Group 8**: `lem:pencil-join-flat` is just before "Dimension three", and its lead-in names the polygons
+  there. The vectors of the isomorphism are `p_3 p̄' − p'_3 p̄` and `p̄ × p̄'`, with no names `σ`, `τ`.
+  `lem:pencil-chain-span-certificates` now reaches `def:screw-space` through it, so that debt is paid.
+- **Item 10**: the overview tells the insertion at two interior bodies by the old curves ("each on a line
+  through the old point `p_{x_1}`"); now `x_2` or `x_1` may also be placed on a line through `p_b` or `p_a`.
+  Its sentence "Multiplying a height by a nonzero scalar …" matches the proof of the incidence lemma, which
+  multiplies by `t`.
+- **Figure**: the planes `Π_a` and `Π_b`, their line with `y` and `u`, and `p_a`, `p_b` off the other plane.
+
+### The coordinator's read (2026-12-22)
+
+The subsection was read whole at the landing, its statements against their pins, and every proof derived again,
+with the claim that the condition on the ends implies that they are not adjacent: nothing to change but two line
+breaks. After the rebase on group 4, `lem:pencil-ear-hinge-span` and the old heading over the tetrahedron are gone
+from `main-component.tex`, whose second subsection there is now "An example", for group 8.
+
+### Not checked
+
+Whether a Lean change above compiles, or shortens the Lean. The web page was only searched for "??"; the
+printed pages were looked at. The overview's account of the two steps was read against the new text, and not
+changed but for one citation (`lem:pencil-config-point-join-rank` for the folded lemma). KT Lemma 2.1 was not
+opened: the sentence is the old one.

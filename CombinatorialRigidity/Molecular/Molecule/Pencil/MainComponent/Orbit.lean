@@ -579,8 +579,8 @@ Proof. `Graph.exists_oneEar_base` at `G`, with the main-picture polynomial of `G
 picture `q` of `G` and heights `z ∈ L_G(q)` at which `G[V₁]` has its target. The closed
 neighbourhood of `x 0` is `{a, x 0, b}`, whose picture points are not collinear, so the two joins of
 the ear are independent (`linearIndependent_pointJoin_pair`) and `dim(ρ + Λ) ≥ 2`
-(`card_le_finrank_of_linearIndependent_pointJoin`, `lem:pencil-ear-hinge-span`). The ear rank
-formula then adds at least `5 · 2 + 2 − 6 = 6` to the rank, no less than the growth
+(`card_le_finrank_of_linearIndependent_pointJoin`). The ear rank formula then adds at least
+`5 · 2 + 2 − 6 = 6` to the rank, no less than the growth
 `6 − def₃(G) + def₃(G[V₁])` of the target, and `Graph.hasLiftedRank_of_exists`
 (`lem:pencil-d-lifted-one-witness`) concludes. -/
 theorem _root_.Graph.HasLiftedRank.of_openEar_one [Infinite K] [Finite α] [Finite β]

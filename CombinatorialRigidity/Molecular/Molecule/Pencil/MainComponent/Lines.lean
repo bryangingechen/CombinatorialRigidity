@@ -14,9 +14,9 @@ The geometry of lines that the open-ear steps use: the tetrahedron of six indepe
 (`lem:pencil-tetrahedron`), and the insertion of two bodies at the ends of an ear
 (`lem:pencil-insertion-two`, `sec:main-component-orbit`). Everything is read in the screw space
 `ScrewSpace K 2 = Λ²K⁴`, in the flat coordinates `(σ S, π S)` of `flatScrewEquiv`
-(`MainComponent/Flat.lean`, `lem:pencil-join-flat`; the chapter writes `τ` for `π`). The join of two
-points `p, p' ∈ K⁴` is the screw `p ∧ p'` (`pointJoin`); a point is affine when its last coordinate
-is `1`, and at infinity when it is `0`.
+(`MainComponent/Flat.lean`, `lem:pencil-join-flat`). The join of two points `p, p' ∈ K⁴` is the
+screw `p ∧ p'` (`pointJoin`); a point is affine when its last coordinate is `1`, and at infinity
+when it is `0`.
 
 The insertion needs no polynomial. A vector `v ∉ S` has `v + t w ∉ S` for one of any two distinct
 nonzero `t` (`exists_ne_zero_add_smul_notMem`), two of which an infinite field supplies. At two
