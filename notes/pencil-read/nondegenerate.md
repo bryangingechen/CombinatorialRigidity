@@ -4,7 +4,8 @@ The details of the overview's section 7 (`sec:pencil-theorem-nondegenerate`) and
 (`sec:pencil-theorem-every-dimension`): claim (c), in one chapter, `pencil-nondegenerate.tex`, which replaces
 `main-component.tex` and `pencil-d.tex`. Both are deleted, so the rebuild of the three old chapters as six is
 complete. Written by the coordinator, 2026-12-22. "mc 118" is row 118 of `main-component.tex` in slice 9's node
-table (`rebuild/slice9-node-table.md`), "pd 92" row 92 of `pencil-d.tex`.
+table (`rebuild/slice9-node-table.md`), "pd 92" row 92 of `pencil-d.tex`. This is the account of the chapter's first
+version; item 11 redrafted it the same day, with another order and one more node (`nondegenerate-reads.md`).
 
 ## The outline
 

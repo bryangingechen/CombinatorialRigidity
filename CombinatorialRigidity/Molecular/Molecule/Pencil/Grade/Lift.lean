@@ -549,15 +549,14 @@ theorem finrank_liftNormal_transport {r : ℕ} {G : Graph α β} {ends : β → 
   PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade hlinks (liftAut r g)
     fun w _ => (liftAut_liftVec g (b0 w) _).symm
 
-/-! ## The general lift attains -/
+/-! ## Nondegenerate realizations that lift to full rank -/
 
-/-- **The general lift attains in dimension `r + 3`** (`def:pencil-d-nondeg-lift-rank`): a
-polynomial
-`Q` in the coordinates of the normals `b⁰_v`, `v ∈ V(G)`, homogeneous in each, nonzero at the
-normals of some nondegenerate realization in dimension three, such that every nondegenerate
-realization in dimension three with `Q(b⁰) ≠ 0` has a lift of rank
-`tgt = D(|V(G)| − 1) − def_d(G)`, the rank of the panel-hinge framework with the normals of the lift
-(at a selector `ends` of the links; the rank does not depend on it). -/
+/-- **The nondegenerate realizations of `G` lift to full rank in dimension `r + 3`**
+(`def:pencil-d-nondeg-lift-rank`): a polynomial `Q` in the coordinates of the normals `b⁰_v`,
+`v ∈ V(G)`, homogeneous in each, nonzero at the normals of some nondegenerate realization in
+dimension three, such that every nondegenerate realization in dimension three with `Q(b⁰) ≠ 0` has
+a lift of rank `tgt = D(|V(G)| − 1) − def_d(G)`, the rank of the panel-hinge framework with the
+normals of the lift (at a selector `ends` of the links; the rank does not depend on it). -/
 def HasNondegLiftRank (K : Type*) [Field K] (r : ℕ) (G : Graph α β) : Prop :=
   ∃ (ends : β → α × α) (_ : Graph.RecordsLinks G ends)
     (Q : MvPolynomial (α × Fin 4) K),

@@ -2846,7 +2846,7 @@ a line, the rank is five and the deficiency one. In a triangle no body
 has degree three, so by~(iii) the three points are not on a line, and
 the three hinges are independent, as in
 \cref{sec:pencil-theorem-examples}. The rank is twelve, the deficiency
-rank. Let $V(G)$ be the disjoint union of nonempty sets $V_1$ and $V_2$
+rank (\cref{lem:pencil-d-lift-small}). Let $V(G)$ be the disjoint union of nonempty sets $V_1$ and $V_2$
 with no edge between them. Every closed neighbourhood lies in $V_1$ or in
 $V_2$. So a nondegenerate realization of $G$ restricts to one of
 $G[V_1]$ and one of $G[V_2]$, and nondegenerate realizations of $G[V_1]$
@@ -2855,7 +2855,7 @@ of motions of the two sides, so the ranks add. The deficiencies add too,
 plus six, by the deficiency at a cut with no edge across
 (\cref{sec:pencil-theorem-reduction}). So the deficiency ranks add, and
 realizations of the two sides at their deficiency ranks form one of $G$
-at its deficiency rank (\cref{lem:pencil-d-lift-small}).
+at its deficiency rank (\cref{lem:pencil-d-lift-two-sides}).
 
 \emph{Putting bodies back.} In each of the other steps we take
 nondegenerate realizations of one or two smaller graphs at their
@@ -3592,8 +3592,8 @@ nondegenerate realization in dimension three has $d - 3$ lifts that give
 the deficiency rank in dimension $d$
 (\cref{def:pencil-d-nondeg-lift-rank}). It is enough to find such lifts at
 one realization where the space of lifts is smallest
-(\cref{lem:pencil-d-lift-one-witness}). At $d = 3$ there are no lifts to
-choose, and this is the statement of
+(\cref{lem:pencil-d-lift-one-witness}). At $d = 3$ no lift is chosen, and
+this is the statement of
 \cref{rthm:pencil-theorem-nondegenerate}.
 
 A step passes from a smaller graph $H$ to $G$ by restricting the lifts
@@ -3601,9 +3601,10 @@ of $G$ to $H$. Besides the condition of
 \cref{sec:pencil-theorem-nondegenerate} under which the missing bodies
 can be put back, the lifts of $H$ must extend to $G$
 (\cref{lem:pencil-d-lift-transfer}). On at most two bodies and at a
-triangle any $d - 3$ lifts give the deficiency rank, and at two sides with no
-edge between them the lifts are the pairs of lifts of the sides
-(\cref{lem:pencil-d-lift-small}). At a cut edge, at a body of degree one
+triangle any $d - 3$ lifts give the deficiency rank
+(\cref{lem:pencil-d-lift-small}), and at two sides with no edge between
+them the lifts are the pairs of lifts of the sides
+(\cref{lem:pencil-d-lift-two-sides}). At a cut edge, at a body of degree one
 and at a pendant triangle the lifts of the smaller graphs extend
 (\cref{lem:pencil-d-lift-cut-edge}, \cref{lem:pencil-d-lift-pendant},
 \cref{lem:pencil-d-lift-pendant-triangle}). Without a planar-rigid set,
@@ -3834,7 +3835,7 @@ has both comparisons. The lifts by which claim (c) is
 proved in dimension $d \ge 4$ are scenes in $4$-space over points of
 $3$-space, in Whiteley's extension of scene analysis to higher
 dimensions~\cite[Definition~7.2]{whiteley1984}. His correspondence with
-frameworks does not extend to them (\cref{sec:pencil-d-lift}).
+frameworks does not extend to them (\cref{rem:pencil-d-lift-scenes}).
 
 \emph{What is new.} As far as we have found, the following are new. No
 source that we have read considers hinges at a body that are both
@@ -4005,7 +4006,7 @@ reading the rank off a framework in the plane
 zero height contributes (\cref{lem:pencil-d-embed-config-rank}). The
 induction for claim (c) in \cref{sec:pencil-claim-c} is about the lifts
 of a general nondegenerate realization in dimension three
-(\cref{def:pencil-d-nondeg-lift-rank}). At $d = 3$ there are no lifts, and
+(\cref{def:pencil-d-nondeg-lift-rank}). At $d = 3$ no lift is chosen, and
 its statement is that of \cref{rthm:pencil-theorem-nondegenerate}
 (\cref{sec:pencil-nondeg-remarks}).
 
@@ -4088,8 +4089,8 @@ terms of the later chapters that differ from ours are these.
       is $D = 3$, the case $d = 2$ \tabularnewline
   \raggedright a general nondegenerate realization has the deficiency
     rank
-    & \raggedright $G$ has nondegenerate lifts of full rank in dimension
-      three (\cref{def:pencil-d-nondeg-lift-rank}) \tabularnewline
+    & \raggedright the nondegenerate realizations of $G$ lift to full
+      rank in dimension three (\cref{def:pencil-d-nondeg-lift-rank}) \tabularnewline
 \end{tabular}
 \end{center}
 

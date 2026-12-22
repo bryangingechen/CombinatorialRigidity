@@ -10,7 +10,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Reseed
 /-!
 # Parameters as coordinates, and new parameters at a common non-root
 
-Steps of the proof of `lem:pencil-generic-steer` (`sec:main-component-statements`),
+Steps of the proof of `lem:pencil-generic-steer` (`sec:pencil-d-smaller-graphs`),
 which `MainComponent/GenericSteer.lean` puts together: realizations written in the chart
 (`Reseed.lean`) give the conditions asked, each at some coordinate point, and a common non-root of
 the polynomials of these conditions (`Engine.lean`) gives parameters of the chart at which all of

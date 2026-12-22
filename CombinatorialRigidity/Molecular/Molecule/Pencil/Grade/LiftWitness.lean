@@ -17,8 +17,8 @@ The two nodes of `blueprint/src/chapter/pencil-nondegenerate.tex` that follow
 `def:pencil-d-nondeg-lift-rank`:
 
 * `lem:pencil-d-lift-one-witness`: `HasNondegLiftRank` is homogeneous in each body (`bodyWeight`);
-  one lift of least `dim L̃` (`baseLiftSpaceTilde`) of the target rank gives the general lift
-  attaining (`hasNondegLiftRank_of_least`); the least value is taken generally
+  one lift of the target rank at a realization of least `dim L̃` (`baseLiftSpaceTilde`) is enough
+  (`hasNondegLiftRank_of_least`); the least value is taken generally
   (`exists_holdsGenerally_finrank_baseLiftSpaceTilde_le`), so a general realization with one
   suffices (`hasNondegLiftRank_of_holdsGenerally`).
 * `lem:pencil-d-lift-transfer`: the lifts of a subgraph that attain form a nonempty Zariski-open
@@ -331,9 +331,9 @@ theorem finrank_liftNormal_le [Finite α] [Finite β] {r : ℕ} {G : Graph α β
 
 /-- **One lift suffices** (`lem:pencil-d-lift-one-witness`, part (2)): a nondegenerate realization
 `r* = (b*, Π*)` in dimension three at which `dim L̃(b*)` is least, with a lift of rank `tgt_d(G)`,
-makes the general lift attain. The Lean takes the lift's maps through `L̃` by the polynomial section
-of `A(b⁰)` (`Matrix.exists_mvPolynomial_section_mulVec_eq_zero`, one per lift parameter); the rank
-polynomial (`PanelHingeFramework.exists_rankPolynomial_of_le_finrank_linking`) and the
+is enough for `HasNondegLiftRank`. The Lean takes the lift's maps through `L̃` by the polynomial
+section of `A(b⁰)` (`Matrix.exists_mvPolynomial_section_mulVec_eq_zero`, one per lift parameter);
+the rank polynomial (`PanelHingeFramework.exists_rankPolynomial_of_le_finrank_linking`) and the
 homogenization (`exists_weightedHomogeneousComponent_of_eval_ne_zero`) complete it. -/
 theorem hasNondegLiftRank_of_least [Infinite K] [Finite α] [Finite β] {r : ℕ} {G : Graph α β}
     {F : BodyHingeFramework K 2 α β} {b : α → Fin 4 → K} {P : α → Submodule K (Fin 4 → K)}
@@ -589,7 +589,7 @@ theorem exists_holdsGenerally_finrank_baseLiftSpaceTilde_le [Finite α] {G : Gra
 
 /-- **One lift suffices, at a general realization** (`lem:pencil-d-lift-one-witness`, part (3)):
 if a general nondegenerate realization in dimension three has a lift of rank `tgt_d(G)`, the
-general lift attains. `dim L̃` takes its least value generally
+nondegenerate realizations of `G` lift to full rank. `dim L̃` takes its least value generally
 (`exists_holdsGenerally_finrank_baseLiftSpaceTilde_le`), and two nonempty Zariski-open subsets of
 `U(G)` meet. -/
 theorem hasNondegLiftRank_of_holdsGenerally [Infinite K] [Finite α] [Finite β] {r : ℕ}
@@ -772,8 +772,8 @@ theorem exists_steer_selectors [Finite α] [Finite β] {G : Graph α β}
   exact ⟨hubSel, nbrSel, hWF.1, hWF.2.1⟩
 
 /-- **Lifts restrict to a subgraph** (`lem:pencil-d-lift-transfer`): for `H = G[V']`, under (T1) and
-(T2), the hypotheses (a) and (b) of the node, if the general lift of `H` attains, then at a general
-nondegenerate realization `r⁰` of `G` in dimension three, `r⁰|_H` is a nondegenerate realization of
+(T2), the hypotheses (a) and (b) of the node, if the nondegenerate realizations of `H` lift to full
+rank, then at a general nondegenerate realization `r⁰` of `G` in dimension three, `r⁰|_H` is one of
 `H`, and the `λ ∈ 𝓛(r⁰)^m` at which the panel-hinge framework on `H` with the normals of the lift by
 `λ` has rank `tgt_d(H)` form a nonempty Zariski-open subset of `𝓛(r⁰)^m` (open in the coordinates of
 the maps `ζ^i`, on which the lift's normals depend). -/

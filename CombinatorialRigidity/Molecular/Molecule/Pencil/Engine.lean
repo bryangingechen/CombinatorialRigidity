@@ -11,7 +11,7 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.PanelHingeForms
 /-!
 # The pencil chart in coordinates, and `cross₃` of independent vectors
 
-Two parts of the proof of `lem:pencil-generic-steer` (`sec:main-component-statements`), on the chart
+Two parts of the proof of `lem:pencil-generic-steer` (`sec:pencil-d-smaller-graphs`), on the chart
 of `Chart.lean`.
 
 The first writes the chart in coordinates. A point `q : α × Fin 4 × Fin 4 → K` gives the parameters

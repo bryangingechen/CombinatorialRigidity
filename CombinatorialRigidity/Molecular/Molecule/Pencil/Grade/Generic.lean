@@ -14,19 +14,19 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Reduction
 `thm:pencil-d-generic` and `cor:pencil-d-claims` of
 `blueprint/src/chapter/pencil-nondegenerate.tex`, `sec:pencil-d-generic`.
 
-* `HasNondegLiftRank.hasGradedNondegPencilRealization` (the last step): an attaining general lift is
+* `HasNondegLiftRank.hasGradedNondegPencilRealization` (the last step): a lift of full rank is
   a generic realization in dimension `r + 3` (`IsNondegPencilPlaneRealization.lift`).
-* `hasNondegLiftRank_of_simple`: the general lift attains at every simple nondegeneracy-feasible
-  graph with a body, by strong induction on the number of bodies, following the case split of the
-  conditioned pair in dimension three, here on the general lift; at `r = 0` it gives the generic
-  conjunct of `thm:pencil-realization-theorem` (`pencilClaims_of_nonempty`). The arms: at most two
-  bodies, a cut with no crossing edge, a cut edge or a pendant body (`Grade/LiftCutEdge.lean`,
-  `Grade/LiftCases.lean`), a triangle, no rigid subgraph (`Grade/LiftNoRigid.lean`), and the good
-  ear or pendant triangle of `Grade/GoodEar.lean`, whose ear arm gets its condition from
-  `holdsGenerally_earFree` (`Grade/EarFree.lean`) at the selectors `hasNondegLiftRank_of_ear` is
-given. * `hasGradedNondegPencilRealization_of_simple` (`thm:pencil-d-generic`), and
-  `Graph.graded_pencil_claims` (`cor:pencil-d-claims`): the three conjuncts,
-  the first two being `Graph.graded_pencil_realization_theorem`'s (`Grade/Reduction.lean`).
+* `hasNondegLiftRank_of_simple`: the nondegenerate realizations of a simple graph with a body lift
+  to full rank, if it has any, by strong induction on the number of bodies; at `r = 0` it gives the
+  generic conjunct of `thm:pencil-realization-theorem` (`pencilClaims_of_nonempty`). The arms: at
+  most two bodies, a cut with no crossing edge, a cut edge or a pendant body
+  (`Grade/LiftCutEdge.lean`, `Grade/LiftCases.lean`), a triangle, no rigid subgraph
+  (`Grade/LiftNoRigid.lean`), and the good ear or pendant triangle of `Grade/GoodEar.lean`, whose
+  ear arm gets its condition from `holdsGenerally_earFree` (`Grade/EarFree.lean`) at the selectors
+  `hasNondegLiftRank_of_ear` is given.
+* `hasGradedNondegPencilRealization_of_simple` (`thm:pencil-d-generic`), and
+  `Graph.graded_pencil_claims` (`cor:pencil-d-claims`): the three conjuncts, the first two being
+  `Graph.graded_pencil_realization_theorem`'s (`Grade/Reduction.lean`).
 -/
 
 @[expose] public section
@@ -40,7 +40,7 @@ variable {K : Type*} [Field K] {α β : Type*}
 
 /-! ## From the lifts to a realization in dimension `d` -/
 
-/-- **An attaining general lift gives a generic realization** (the last step of
+/-- **A lift of full rank gives a generic realization** (the last step of
 `thm:pencil-d-generic`, part (2)): a lift of rank `tgt_d(G)` at a realization with `Q(b⁰) ≠ 0` is a
 nondegenerate realization in dimension `r + 3` (`IsNondegPencilPlaneRealization.lift`), whose rows
 are those of the panel-hinge framework. -/
@@ -72,8 +72,8 @@ theorem adj_of_twoEdgeConnected_ncard_eq_three [Finite α] [Finite β] {G : Grap
   rw [Set.ncard_sdiff (Set.pair_subset hu hv), Set.ncard_pair huv] at h1
   omega
 
-/-- **The general lift attains at every simple nondegeneracy-feasible multigraph with a body**
-(`thm:pencil-d-generic`, the induction). -/
+/-- **The nondegenerate realizations of a simple graph with a body lift to full rank**, if it has
+any (`thm:pencil-d-generic`, the induction). -/
 theorem hasNondegLiftRank_of_simple [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : Graph α β}
     (hS : G.Simple) (hne : V(G).Nonempty) (hfeas : PencilNondegFeasible K G) :
     HasNondegLiftRank K r G := by

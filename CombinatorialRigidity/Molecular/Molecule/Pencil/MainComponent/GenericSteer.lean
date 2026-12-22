@@ -11,7 +11,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Witness
 /-!
 # Nondegenerate realizations of a subgraph
 
-The proof of `lem:pencil-generic-steer` (`sec:main-component-statements`), on the chart of
+The proof of `lem:pencil-generic-steer` (`sec:pencil-d-smaller-graphs`), on the chart of
 `Chart.lean`; the lemma's other pin, a nondegenerate realization written in the chart at given
 selectors, is `exists_pencilSeed_of_nondeg_of_selectors` (`Reseed.lean`). It takes finitely many
 conditions, each holding at some coordinate point of the chart, to one coordinate point at which

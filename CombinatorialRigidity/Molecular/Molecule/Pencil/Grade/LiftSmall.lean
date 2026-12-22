@@ -12,20 +12,20 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 /-!
 # Few bodies, a triangle, and a disconnected multigraph
 
-The node `lem:pencil-d-lift-small` of `blueprint/src/chapter/pencil-nondegenerate.tex`,
-`sec:pencil-d-smaller-graphs`.
+Two nodes of `blueprint/src/chapter/pencil-nondegenerate.tex`.
 
-* Part (1): on at most two bodies (`hasNondegLiftRank_of_ncard_le_two`) and at a triangle
-  (`hasNondegLiftRank_of_triangle`) every lift of every nondegenerate realization has the target
-  rank, so `Q = 1` serves (`hasNondegLiftRank_of_forall`). On two bodies the rank is that of one
-  hinge (`finrank_span_rigidityRows_of_single_edge`); at a triangle the three hinges are independent
-  (`finrank_triangle`, by `linearIndependent_normalsJoin_triangle`).
-* Part (2), a cut that no edge crosses (`hasNondegLiftRank_of_cutEdges_eq_empty`): the sides are
-  feasible, a realization restricts to each (`IsNondegPencilPlaneRealization.induce`) and two of
-  the sides glue (`exists_isNondegPencilPlaneRealization_glue`); the lifts glue body by body, the
-  ranks add (`finrank_span_rigidityRows_cutVertex_eq`, with the sides disjoint) and so do the
-  targets (`deficiency_eq_of_cutEdges_ncard_le_one`). The polynomial is the product of the sides'.
-  It needs no `G.Simple` and no `[Infinite K]`.
+* `lem:pencil-d-lift-small`: on at most two bodies (`hasNondegLiftRank_of_ncard_le_two`) and at a
+  triangle (`hasNondegLiftRank_of_triangle`) every lift of every nondegenerate realization has the
+  target rank, so `Q = 1` serves (`hasNondegLiftRank_of_forall`). On two bodies the rank is that of
+  one hinge (`finrank_span_rigidityRows_of_single_edge`); at a triangle the three hinges are
+  independent (`finrank_triangle`, by `linearIndependent_normalsJoin_triangle`).
+* `lem:pencil-d-lift-two-sides` (`sec:pencil-d-smaller-graphs`), a cut that no edge crosses
+  (`hasNondegLiftRank_of_cutEdges_eq_empty`): the sides are feasible, a realization restricts to
+  each (`IsNondegPencilPlaneRealization.induce`) and two of the sides glue
+  (`exists_isNondegPencilPlaneRealization_glue`); the lifts glue body by body, the ranks add
+  (`finrank_span_rigidityRows_cutVertex_eq`, with the sides disjoint) and so do the targets
+  (`deficiency_eq_of_cutEdges_ncard_le_one`). The polynomial is the product of the sides'. It needs
+  no `G.Simple` and no `[Infinite K]`.
 -/
 
 @[expose] public section
@@ -60,14 +60,14 @@ theorem LinearIndepOn.triple {N : ℕ} {f : α → Fin N → K} {S : Set α} (h 
   convert this using 1
   funext i; fin_cases i <;> rfl
 
-/-! ## `lem:pencil-d-lift-small` (1) -/
+/-! ## `lem:pencil-d-lift-small` -/
 
 section Small
 
 variable {G : Graph α β}
 
 /-- **`Q = 1`**: if every lift by `0` of every nondegenerate realization has the target rank, the
-general lift attains. -/
+nondegenerate realizations of `G` lift to full rank. -/
 theorem hasNondegLiftRank_of_forall {r : ℕ} (hfeas : PencilNondegFeasible K G)
     {ends : β → α × α} (hends : Graph.RecordsLinks G ends)
     (h : ∀ (F : BodyHingeFramework K 2 α β) (b0 : α → Fin 4 → K)
@@ -158,7 +158,7 @@ theorem finrank_triangle [Finite α] {k : ℕ} {p q w : α} (hpq : p ≠ q) (hqw
   change screwDim k * (V(G).ncard - 1) = _
   rw [hV, Set.ncard_eq_three.2 ⟨p, q, w, hpq, hpw, hqw, rfl⟩]
 
-/-- **`lem:pencil-d-lift-small` (1), at most two bodies.** The ambient `[Nonempty α]` is a carrier
+/-- **`lem:pencil-d-lift-small`, at most two bodies.** The ambient `[Nonempty α]` is a carrier
 artifact: over an empty `α` with edge labels, `HasNondegLiftRank` asks for a selector `β → α × α`,
 which does not exist. -/
 theorem hasNondegLiftRank_of_ncard_le_two [Finite α] [Finite β] [Nonempty α] (r : ℕ)
@@ -197,7 +197,7 @@ theorem hasNondegLiftRank_of_ncard_le_two [Finite α] [Finite β] [Nonempty α] 
     exact linearIndependent_liftNormal _ (hnd.2.1 e _ _ (hends.isLink (hlinks e he)))
   exact finrank_span_rigidityRows_of_single_edge (m := r + 1) rfl hxy (hlinks e he) hVG hEe hC
 
-/-- **`lem:pencil-d-lift-small` (1), the triangle.** -/
+/-- **`lem:pencil-d-lift-small`, the triangle.** -/
 theorem hasNondegLiftRank_of_triangle [Finite α] [Finite β] (r : ℕ) (hS : G.Simple)
     (hfeas : PencilNondegFeasible K G) (h3 : V(G).ncard = 3)
     (hadj : ∀ u ∈ V(G), ∀ v ∈ V(G), u ≠ v → G.Adj u v) :
@@ -245,7 +245,7 @@ theorem hasNondegLiftRank_of_triangle [Finite α] [Finite β] (r : ℕ) (hS : G.
 
 end Small
 
-/-! ## `lem:pencil-d-lift-small` (2) -/
+/-! ## `lem:pencil-d-lift-two-sides` -/
 
 section Disconnected
 
@@ -386,7 +386,7 @@ theorem IsNondegPencilPlaneRealization.induce [Finite β] {k : ℕ} {F : BodyHin
   ⟨h.1.restrict (Graph.induce_le hSV), h.2.induce hSV hS⟩
 
 open Classical in
-/-- **`lem:pencil-d-lift-small` (2), no edge between `V₁` and its complement.** The sides are
+/-- **`lem:pencil-d-lift-two-sides`, no edge between `V₁` and its complement.** The sides are
 nondegeneracy-feasible (`PencilNondegFeasible.mono`, as no body of a side loses a neighbour). A
 nondegenerate realization of `G` restricts to each side
 (`IsNondegPencilPlaneRealization.induce`), two of the sides glue to one of `G`

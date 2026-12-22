@@ -10,12 +10,12 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.LiftCutEdge
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.GenericBase
 
 /-!
-# The general lift attains without a planar-rigid set
+# Lifts of full rank without a planar-rigid set
 
 `lem:pencil-d-lift-no-rigid` of `blueprint/src/chapter/pencil-nondegenerate.tex`: a graph that
 satisfies the standing hypotheses, is nondegeneracy-feasible and has no planar-rigid set, and whose
-general configuration attains in dimension `d = r + 3`, has its general lift attaining in dimension
-`d` (`hasNondegLiftRank_of_forall_deficiency_two_ne_zero`).
+general configuration attains in dimension `d = r + 3`, has nondegenerate realizations that lift to
+full rank in dimension `d` (`hasNondegLiftRank_of_forall_deficiency_two_ne_zero`).
 
 A nondegenerate configuration `(q, z⁰)` over a general picture is the realization `r*` in dimension
 three (`isNondeg_pencilConfig_of_planeDiff`, `MainComponent/GenericBase.lean`): its first height
@@ -465,11 +465,11 @@ theorem liftNormal_pencilConfigPoint {r : ℕ} (q : α × Fin 2 → K) (z : α �
       pencilConfigPointGrade q z w :=
   gradeMk_ext rfl rfl (Fin.cons_self_tail fun i => z (w, i)) rfl
 
-/-- **The general lift attains without a planar-rigid set** (`lem:pencil-d-lift-no-rigid`): let `K`
+/-- **Lifts of full rank without a planar-rigid set** (`lem:pencil-d-lift-no-rigid`): let `K`
 be infinite and `d = r + 3`, and let `G` satisfy the standing hypotheses, be
 nondegeneracy-feasible and have `def₂(G[Y]) ≠ 0` for every set `Y` of at least two bodies. If the
-general configuration of `G` attains in dimension `d`, then the general lift of `G` attains in
-dimension `d`.
+general configuration of `G` attains in dimension `d`, then the nondegenerate realizations of
+`G` lift to full rank in dimension `d`.
 
 Proof. A picture `q` off the zero sets of the attaining polynomial, the main-picture polynomial
 (`Graph.exists_mvPolynomial_isMinLiftingPicture`), the determinants of every three distinct bodies

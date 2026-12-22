@@ -1215,6 +1215,20 @@ Working codenames, the coordinator's; the PI may rename them.
     `lem:pencil-d-chain-count`;
   - A: the three cases of `thm:pencil-lifted-theorem-s` as graphs, which `rem:pencil-additive-set-cases`
     now describes; the ends glued, at `lem:pencil-d-glued-ends`; the view of the system `M(t)` from `W`.
+  *The chapter on nondegenerate realizations*, by its readers (2026-12-22; `nondegenerate-reader-a.md` §8,
+  `-b.md` §7), in the order of importance on which both agree at the top:
+  - both: the minimal planar-rigid set `W_0` with `x`, `a`, `b`, the rest `X` and an outside body `y` with two
+    neighbours in `X`, and beside it (B) the pendant triangle, at `lem:pencil-d-good-ear`;
+  - both: the gluing at a cut edge, the two lines with the four planes through them and the map `g`, at
+    `lem:pencil-d-lift-cut-edge`;
+  - both: a lift at the body `x`, the line where `π_a` and `π_b` meet with `p_x` on it, and the values
+    `φ_a(p_x)` and `φ_b(p_x)`, equal or not, at `lem:pencil-d-lift-ear` or `rem:pencil-d-lift-cycle`;
+  - both: the nine-body example, three planes with two bodies on each line where two of them meet, at
+    `rem:pencil-lifted-flatness`;
+  - B: a small graph for each case of the induction, at its table;
+  - A: three lines in three-space with a point on each, at `d = 4`, for `lem:pencil-d-nondegenerate-feasible`; the
+    coordinate tetrahedron, for `lem:pencil-generic-steer`; and the picture, the first height, the realization in
+    `K^4` and the other heights as a tower, for `lem:pencil-d-lift-no-rigid`.
 - **PENCIL-NONDEG.** Which graphs have a nondegenerate pencil realization (§7, the third
   question; the PI: "It seems like a missing piece for the story?"). First step: by exact
   computation on small graphs, whether the two necessary conditions of

@@ -12,9 +12,9 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.LiftCases
 
 The node `lem:pencil-d-lift-cut-edge` of `blueprint/src/chapter/pencil-nondegenerate.tex`,
 `sec:pencil-d-smaller-graphs`: let `uv` be the only edge from `V₁ ∋ u` to `V₂ = V(G) \ V₁ ∋ v`, and
-`G₁ = G[V₁ ∪ {v}]`, `G₂ = G[V₂ ∪ {u}]`. The sides are nondegeneracy-feasible, and if their general
-lifts attain, so does that of `G` (`hasNondegLiftRank_of_cutEdge`). Each side is a `lift_transfer`,
-and the two are combined at one general realization and one general lift
+`G₁ = G[V₁ ∪ {v}]`, `G₂ = G[V₂ ∪ {u}]`. The sides are nondegeneracy-feasible, and if their
+nondegenerate realizations lift to full rank, so do those of `G` (`hasNondegLiftRank_of_cutEdge`).
+Each side is a `lift_transfer`, and the two are combined at one general realization and one lift
 (`HoldsGenerally.and`, `MvPolynomial.exists_mem_eval_ne_zero₂`).
 
 * (T1), hypothesis (a) of `lem:pencil-d-lift-transfer`, by the glue (`exists_cutEdge_glue`): a
@@ -657,13 +657,13 @@ end Glue
 
 /-- **`lem:pencil-d-lift-cut-edge`.** Let `G` be simple and nondegeneracy-feasible, and `uv` the
 only edge from `V₁ ∋ u` to `V₂ = V(G) \ V₁ ∋ v`. Then `G₁ = G[V₁ ∪ {v}]` and `G₂ = G[V₂ ∪ {u}]` are
-nondegeneracy-feasible (`PencilNondegFeasible.induce_union_singleton`), and if their general lifts
-attain, so does that of `G`. Each side is a `lift_transfer` ((T1) `cutEdge_T1`, (T2)
-`cutEdge_T2`); at a general realization both hold (`HoldsGenerally.and`), the lifts of the
-target rank on each side are the non-roots of a polynomial in the coordinates of their maps, and
-the image of the lift space in those coordinates, a subspace, holds a common non-root
-(`MvPolynomial.exists_mem_eval_ne_zero₂`), of the target rank on `G` (`cutEdge_rank`). One lift
-suffices (`hasNondegLiftRank_of_holdsGenerally`). -/
+nondegeneracy-feasible (`PencilNondegFeasible.induce_union_singleton`), and if their
+nondegenerate realizations lift to full rank, so do those of `G`. Each side is a `lift_transfer`
+((T1) `cutEdge_T1`, (T2) `cutEdge_T2`); at a general realization both hold (`HoldsGenerally.and`),
+the lifts of the target rank on each side are the non-roots of a polynomial in the coordinates of
+their maps, and the image of the lift space in those coordinates, a subspace, holds a common
+non-root (`MvPolynomial.exists_mem_eval_ne_zero₂`), of the target rank on `G` (`cutEdge_rank`). One
+lift suffices (`hasNondegLiftRank_of_holdsGenerally`). -/
 theorem hasNondegLiftRank_of_cutEdge [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : Graph α β}
     (hS : G.Simple) (hfeas : PencilNondegFeasible K G) {V₁ : Set α} {e : β} {u v : α}
     (he : G.IsLink e u v) (hu : u ∈ V₁) (hv : v ∉ V₁) (hV₁ : V₁ ⊆ V(G))

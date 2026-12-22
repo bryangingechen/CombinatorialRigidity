@@ -32,8 +32,8 @@ hub-neighbourhood and no triangle with two hubs (`lem:pencil-feasible-hub-condit
 hubs with three common neighbours whose points are independent have no nondegenerate realization
 (`lem:pencil-lifted-two-hubs-obstruction`). The last sections compare the degrees and neighbourhoods
 of a graph with those of the sides of a cut crossed by at most one edge, for the cut cases of the
-lift in every dimension (`lem:pencil-d-lift-small`, `lem:pencil-d-lift-cut-edge`): a side with the
-far end of the crossing edge, and a side that no edge leaves.
+lift in every dimension (`lem:pencil-d-lift-two-sides`, `lem:pencil-d-lift-cut-edge`): a side with
+the far end of the crossing edge, and a side that no edge leaves.
 
 ## Main definitions
 
@@ -256,7 +256,7 @@ theorem IsNondegPencilRealization.mono {G H : Graph α β} [G.LocallyFinite]
   · exact (hnbhdLI v (hV hv) hGhub).mono (Graph.closedNbhd_mono hle v)
 
 /-- **Feasibility restricts to a subgraph whose demoted hubs have degree at most one** (a step of
-`lem:pencil-d-lift-small`, (2), and of `lem:pencil-d-lift-cut-edge`): if each body of `H ≤ G` that
+`lem:pencil-d-lift-two-sides` and of `lem:pencil-d-lift-cut-edge`): if each body of `H ≤ G` that
 is a hub of `G` is a hub of `H` or has degree at most one in `H`, and `G` is nondegeneracy-feasible,
 so is `H`. The realization
 restricts (`IsNondegPencilRealization.mono`). At a body `v` of degree at most one in `H` that is not
@@ -631,13 +631,13 @@ theorem not_isNondegPencilRealization_of_two_hubs_three_common
 
 /-! ## Degrees in an induced graph
 
-The cut cases of the lift (`lem:pencil-d-lift-small`, (2), and `lem:pencil-d-lift-cut-edge`)
+The cut cases of the lift (`lem:pencil-d-lift-two-sides` and `lem:pencil-d-lift-cut-edge`)
 compare the degree of a body in a side, an induced graph `G[S]`, with its degree in `G`. A body of
 `S` keeps its degree when every link of `G` from it ends in `S`; the sections below apply this to
 each kind of side. -/
 
 /-- **A body whose links all end in `S` keeps its degree in `G[S]`** (a step of
-`lem:pencil-d-lift-small` and `lem:pencil-d-lift-cut-edge`): for `v ∈ S` such that every link of
+`lem:pencil-d-lift-two-sides` and `lem:pencil-d-lift-cut-edge`): for `v ∈ S` such that every link of
 `G` from `v` ends in `S`, `v` has the same degree in `G.induce S` as in `G`, as its loops and its
 other edges are those of `G` (`Graph.degree_eq_ncard_add_ncard`). -/
 theorem _root_.Graph.degree_induce_eq_of_isLink_mem [Finite β] {G : Graph α β} {S : Set α} {v : α}
@@ -898,7 +898,7 @@ theorem _root_.Graph.closedHubNbhd_induce_union_singleton [Finite β] {G : Graph
 
 /-! ## A side that no edge leaves
 
-When no edge crosses `V₁` (`lem:pencil-d-lift-small`, (2)), nondegenerate realizations of `G[V₁]`
+When no edge crosses `V₁` (`lem:pencil-d-lift-two-sides`), nondegenerate realizations of `G[V₁]`
 and of `G[V(G) \ V₁]` together form one of `G` (`hasNondegLiftRank_of_cutEdges_eq_empty`,
 `Grade/LiftSmall.lean`). For a set `S` such that every
 link of `G` from a body of `S` ends in `S`, the degree, the closed hub-neighbourhood and the closed

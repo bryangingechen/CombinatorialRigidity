@@ -1,7 +1,7 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as six (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1 to 9 and 14 to 39 of 39 closed (the PI reopened 19 as item 22). **The
+(PENCIL-READ). Items 1 to 9, 11 and 14 to 39 of 39 closed (the PI reopened 19 as item 22). **The
 reduction chapter, `pencil-reduction.tex`, is the exemplar** (signed off 2026-12-02,
 *Decisions*): the pattern for the other chapters is that file and the rebuilt realizations
 chapter, with `blueprint/AUTHORING.md` principles A to F. **All six chapters are written, and the
@@ -10,11 +10,11 @@ lifting chapter, `pencil-lifting.tex` (item 6, 2026-12-19 to 21; `notes/pencil-r
 a wish for figures. Not read by the PI: the two chapters on the induction, `pencil-induction.tex` and
 `pencil-cases.tex` (item 7, redrafted at item 11, 2026-12-22; `notes/pencil-read/induction.md`,
 `induction-reads.md`); the chapter on nondegenerate realizations,
-`pencil-nondegenerate.tex` (item 9, 2026-12-22; `notes/pencil-read/nondegenerate.md`); item 38, the
+`pencil-nondegenerate.tex` (item 9, redrafted at item 11, 2026-12-22;
+`notes/pencil-read/nondegenerate.md`, `nondegenerate-reads.md`); item 38, the
 overview's paragraph on why the proof uses lifted pictures; items 37 and 39, on dimension two.
 
-**Next: item 11's last part**: act on the two reads of the chapter on nondegenerate realizations, which
-are in (2026-12-22); then item 10, the overview's own edits.
+**Next: item 10**, the overview's own edits, by its list below; then item 12, the table of labels, for the PI.
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -76,10 +76,12 @@ the overview (its entry has where the cut sentences are).
   lemma, the reduction's proof with its case "The loops", the figure's caption, the
   dimension-`d` paragraph, "Where the cases of the reduction are proved", "What is new" (read
   by the coordinator on 2026-12-02, who would pass them);
-- of `pencil-nondegenerate.tex`: all. Of `pencil-theorem.tex` with it (item 9): the paragraphs on the
+- of `pencil-nondegenerate.tex`: all (redrafted at item 11). Of `pencil-theorem.tex` with it (item 9): the paragraphs on the
   parametrization and on lifts in sections 7 to 9, and its last subsection, "Two remarks on the lifting
-  space", whose remarks are moved (`nondegenerate.md`, *Outside the chapter*).
-- of `pencil-realizations.tex`: item 37's sentence after `def:pencil-d-realization`; the PI has read
+  space", whose remarks are moved (`nondegenerate.md`, *Outside the chapter*); and the few citations and one row of
+  the dictionary that item 11 changed (`nondegenerate-reads.md`, *Outside the chapter*).
+- of `pencil-realizations.tex`: item 37's sentence after `def:pencil-d-realization`; the last two sentences of the
+  paragraph on open conditions before "At `d = 3`", which were wrong (item 11, 2026-12-22); the PI has read
   the rest whole (item 35). Of `pencil-theorem.tex` with it: item 37's sentence in section 8's
   paragraph "Pencil realizations in dimension `d`"; the citations that item 35 re-aimed
   (`realizations.md`, *The rebuild, (a)*, *(b)* and *(d)*); the theorem's Lean note, "Where the
@@ -193,12 +195,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
   opening of `pencil-realizations.tex` (2026-12-18): not passed; a rebuild approved, item 35.
 - [x] **31. The audit of the realizations chapter's second version, and its wording fixes**
   (`notes/pencil-read/realizations-lean-audit-2.md`): faithful; nine fixes, the last 2026-12-17.
-- [x] **33. The nodes of `pencil-realizations.tex` with four or more pins** (the PI,
-  2026-12-17: "Let's fix all of them."; principle D). Landed 2026-12-17 (docstrings only): four
-  nodes to three pins, two split by item 34 (`realizations.md`, *The pins*).
-- [x] **34. The two splits of item 33** (the PI, 2026-12-17: "The suggested splits look
-  reasonable."). Landed 2026-12-17 (docstrings only): `lem:pencil-d-two-pencil-hinges` and
-  `def:pencil-closed-nbhd` are new (`realizations.md`, *The splits (item 34)*).
+- [x] **33, 34. The nodes of `pencil-realizations.tex` with four or more pins, and two splits** (the PI,
+  2026-12-17: "Let's fix all of them."; "The suggested splits look reasonable."). Landed 2026-12-17,
+  docstrings only; two new nodes (`realizations.md`, *The pins*, *The splits (item 34)*).
 - [x] **35. The realizations chapter rebuilt on the outline of 32 (e)** (the PI, 2026-12-18: "1-3
   sound good, and let's try the rules that you suggest."), by `blueprint/AUTHORING.md` principle F,
   *The main line*; (a) on 2026-12-18, (b) to (e) on 2026-12-19, then four Lean files' docstrings.
@@ -220,62 +219,52 @@ One commit each unless the item says otherwise. Sections are named by their labe
   section 9, a sentence of section 1, `rem:pencil-why-lifting` cut to its form in every
   dimension (`lifting.md`, *Item 38*, with the writer's four calls). Not read by the PI.
 - [x] **39. Claims (a) and (b) from `d = 2`** (the PI, 2026-12-20, chose "Open a Lean item
-  (Recommended)"; the question as put, and the witness: `lifting.md`, C24, C25). Landed 2026-12-21,
-  one Lean commit with its three nodes: `1 ≤ m` dropped from the coverage theorem, its two
-  corollaries and `Graph.graded_pencil_realization_theorem`; claim (c), and with it the main
-  result, stays from `d = 3` (`lifting.md`, *Item 39*, with five calls). Not read by the PI.
-- [x] **6. Lifting pictures** (`pencil-lifting.tex`, `sec:pencil-lifting`; section 4 and section
-  8's embedding). Landed 2026-12-19 to 21, in an opening and six groups of commits, with item 14's
-  three nodes; `pencil.tex` is deleted. Plan, nodes with their fates, decisions C1 to C25 and each
-  commit's account, with its calls: `notes/pencil-read/lifting.md`.
-- [x] **7. The induction on lifted pictures** (section 6), in two chapters, the steps
-  (`pencil-induction.tex`) and the case analysis (`pencil-cases.tex`), as it runs long; 2026-12-21
-  and 22, eight groups: `notes/pencil-read/induction.md`.
+  (Recommended)"; `lifting.md`, C24, C25). Landed 2026-12-21, one Lean commit with its three nodes; claim (c), and
+  with it the main result, stays from `d = 3` (`lifting.md`, *Item 39*, with five calls). Not read by the PI.
+- [x] **6. Lifting pictures** (`pencil-lifting.tex`; section 4 and section 8's embedding), 2026-12-19 to 21, with
+  item 14's three nodes; `pencil.tex` is deleted. Plan, decisions C1 to C25, accounts: `notes/pencil-read/lifting.md`.
+- [x] **7. The induction on lifted pictures** (section 6), in two chapters, `pencil-induction.tex` and
+  `pencil-cases.tex`; 2026-12-21 and 22, eight groups: `notes/pencil-read/induction.md`.
 - [x] **8. The near-empty Lean files folded** (`e06f2946`): three declarations moved unchanged.
-- [x] **9. Nondegenerate realizations** (`pencil-nondegenerate.tex`; section 7 and section 8's
-  lifts), landed 2026-12-22 in one commit. `main-component.tex` and `pencil-d.tex` are deleted.
-  The outline, the fates, the calls and the findings on the Lean: `notes/pencil-read/nondegenerate.md`.
-- [ ] **10. The new chapter's own edits**: section 6's paragraph on three or four interior bodies
-  by the radical argument; section 8's sentences on the range and on `d = 7`; section 9's
-  additions (that the pairing proof existed, its idea, a link to the last commit that formalized
-  it; the paragraph of open questions, decision 9; the Maxwell–Cremona and Whiteley's-count
-  remarks are moved there, item 9); its guide to the details re-aimed at six chapters (its rows are, since item 9). Decision 9's
-  five entries of `notes/IdeaBacklog.md`, checked present or added. From item 14: one sentence
-  on how large the pencil realizations are among the molecular frameworks, and in the
-  paragraph of open questions, what the other families of pencil realizations are.
-  *From item 21*: `N[v]`, `N_{≥3}[v]` and `T` defined in the preliminaries and used in
-  statements and conditions (6.7; the two have their node, `def:pencil-closed-nbhd`, in the
-  realizations chapter since item 34, and the preliminaries cite it); in the section on the induction
-  is introduced, why the class is larger than the two-edge-connected graphs, with the example
-  at `d = 3` and "ear decomposition" once (7.1, from the reduction chapter). **Moved, not
-  rewritten**: the sentences that item 28 cut are lines 279 to 293 of
-  `blueprint/src/chapter/pencil-reduction.tex` at `3f9421c5` (from "The induction on lifted
-  pictures"; `git show 3f9421c5:blueprint/src/chapter/pencil-reduction.tex`), and the example
-  in them is a checked fact (*Current state* has its command).
-- [ ] **11. Two reads of each rebuilt chapter, of the whole chapter, at its completion** (the
-  PI, 2026-12-02 and 2026-12-03, *Decisions*; they were cold reads of new prose only, at the
-  end), so that a read's findings reach the next chapter's builder; banked in
-  `notes/pencil-read/`, with their fixes. The first reader is the cold reader of design doc §4.
-  The second is given the exemplar and the PI's six rounds
-  (`notes/pencil-read/exemplar-rounds.md`), and reads for what those rounds
-  found, which the five cold reads of `pencil-theorem.tex` did not report. The reduction
-  chapter's reads run beside item 5's (the coordinator's scheduling). A carried note or proof
-  is read with the rest: the thirteen notes of item 15, item 14's three nodes and its remark,
-  and the exemplar's prose of the fifth round and of item 17 among them.
-  *Done (2026-12-03)* for the realizations and the reduction chapters, each banked with its
-  merge (`notes/pencil-read/realizations.md`, with a Lean audit, and `reduction.md`). *Done
-  (2026-12-21)* for the lifting chapter (`lifting-reads.md`), in two text commits and a Lean commit.
-  *Done (2026-12-22)* for `pencil-induction.tex` and `pencil-cases.tex`, both redrafted
-  (`induction-reads.md`, with three calls, the debts for item 10 and the findings on the Lean).
-  *Open*: `pencil-nondegenerate.tex`, whose two reports are banked (`nondegenerate-reader-a.md`, `-b.md`)
-  and not acted on.
+- [x] **9. Nondegenerate realizations** (`pencil-nondegenerate.tex`; section 7 and section 8's lifts), 2026-12-22,
+  one commit; `main-component.tex` and `pencil-d.tex` are deleted: `notes/pencil-read/nondegenerate.md`.
+- [ ] **10. The new chapter's own edits** (`pencil-theorem.tex`), in parts, a commit each or fewer:
+  (a) *The induction, sections 5, 6 and 8, as the chapters now have it*: three and four interior bodies by the radical
+  argument, for `3 ≤ d ≤ 6`; two by `lem:pencil-insertion-two`'s, which moves one body; one argument for the
+  additive set, in place of the table of six sets `W` split by `def_3(G)`; the sentences on `d = 7`; "Two arguments
+  … carried out differently" completed; the citation of the count for `(6/5)|V(G)|`; "by two"; `k ≥ 0`.
+  (b) *Letters and terms*: `μ_t z` for `z(t)`; `ℓ` and `p` for `λ` and `m`; `G''`, `Λ''` for the graph with `x_2`
+  suppressed; "path of bridges"; "maximal chain", "usable chain" and "star"; the dictionary's obsolete rows out;
+  `N[v]`, `N_{≥3}[v]` and `T` defined in the preliminaries, citing `def:pencil-closed-nbhd`, and used in
+  statements and conditions (6.7).
+  (c) *Claim (c), sections 7 to 9*, by `nondegenerate-reads.md`, *For item 10*: what `lem:pencil-generic-steer` says; what
+  both tell in full, told shorter here.
+  (d) *The class of the induction* (7.1, from the reduction chapter): why it is larger than the two-edge-connected
+  graphs, with the example at `d = 3` and "ear decomposition" once. **Moved, not rewritten**: the sentences that item
+  28 cut are lines 279 to 293 of `blueprint/src/chapter/pencil-reduction.tex` at `3f9421c5` (from "The induction on
+  lifted pictures"; `git show 3f9421c5:blueprint/src/chapter/pencil-reduction.tex`), and the example in them is a
+  checked fact (*Current state* has its command).
+  (e) *Section 9's additions*: that the pairing proof existed, its idea, a link to the last commit that formalized it;
+  the paragraph of open questions (decision 9), with what the other families of pencil realizations are and
+  whether the two necessary conditions suffice (true for 253 graphs, `nondegenerate-reads.md`); one sentence on how
+  large the pencil realizations are among the molecular frameworks (item 14). Decision 9's five entries of
+  `notes/IdeaBacklog.md`, checked present or added.
+  The details, with places: *For item 10* in `induction-reads.md` and `nondegenerate-reads.md`, *Item 10* in
+  `induction.md`. The guide to the details is re-aimed at six chapters since item 9, and the two remarks are moved.
+- [x] **11. Two reads of each rebuilt chapter, whole, at its completion** (the PI, 2026-12-02 and 12-03,
+  *Decisions*): a cold reader (design doc §4), and one with the exemplar and the PI's six rounds
+  (`notes/pencil-read/exemplar-rounds.md`). The reports and the merges are in `notes/pencil-read/`: `realizations.md`
+  and `reduction.md` (2026-12-03), `lifting-reads.md` (12-21), `induction-reads.md` and `nondegenerate-reads.md` (12-22).
 - [ ] **12. The table of labels and names** (decision 7), put to the PI and applied by a
   committed script: the labels 45b's rule left reading badly, the `-d-` infix where the twin is
   gone, the `sec:main-component-*` labels, the file and directory names. With them the two labels
   and the figure file that keep "cross-incidences" (`rlem:pencil-theorem-cross-incidences`,
   `fig:pencil-cross-incidences`, `figures/pencil-cross-incidences`), and then the word's entry in
   `blueprint/lint.sh`'s vocabulary check. *From item 28*: labels for the seven subsections of
-  `pencil-reduction.tex`, which has none and names them by position (7.10; `reduction.md`, P10).
+  `pencil-reduction.tex`, which has none and names them by position (7.10; `reduction.md`, P10). *From item 11*: the
+  subsections of the last three chapters marked `% no label until item 12`; the new labels
+  `lem:pencil-d-lift-two-sides`, `rem:pencil-d-lift-cycle` and `eq:pencil-put-back`; and `lem:pencil-generic-steer`,
+  `sec:main-component-statements`, whose names say nothing of what they are.
 - [x] **14. How large the pencil realizations are among the molecular frameworks** (added by the
   PI, landed 2026-11-24; *Decisions*; `MainComponent/Parameters.lean`): (a)
   `lem:pencil-closed-nbhd-det`, here; (b) its other three nodes are item 6's, its question 10's.
@@ -319,14 +308,13 @@ scheduled:
 
 ## Hand-off / next phase
 
-**All six chapters are written** (items 1, 5, 6, 7 and 9), and the reads of all but the last are acted
-on. **Next is item 11's last part**: act on the two reads of `pencil-nondegenerate.tex`, banked in
-`notes/pencil-read/` (places are lines of the reader copy at `4c0368dc`), as for the induction chapters
-(`induction-reads.md`): a merge with each finding fixed, recorded or judged wrong, and the fixes in a text
-commit. Its largest finding, by both readers: the hypotheses on lifts are not empty at `d = 3`, as the chapter
-says. After it item 10, whose debts are in `induction-reads.md`, *For item 10*, and in the accounts (*Item 10* in
-`induction.md`). The findings on the Lean, for the PI, are lists in the same accounts; the largest is that the
-steps at `d = 3` follow from the general ones (about 500 lines).
+**All six chapters are written, and their reads are acted on** (items 1, 5, 6, 7, 9 and 11). **Next is item 10, part (a)**:
+read `pencil-theorem.tex` sections 5, 6 and 8 beside `pencil-induction.tex` and `pencil-cases.tex`, and make the changes of
+(a), each checked in the chapter it cites; the overview has its figures and is read by the PI, so change a sentence only where
+the list or a chapter requires it, and add each changed place to the list of prose not read (*Current state*). Then (b) to
+(e), item 12's table for the PI, and the close.
+The findings on the Lean, for the PI, are lists in `induction.md`, `induction-reads.md`, `nondegenerate.md` and
+`nondegenerate-reads.md`; the largest is that the steps at `d = 3` follow from the general ones (about 500 lines).
 Open with the PI, to read: the chapters above; item 39's text, with its five calls; item 38's text, with its
 four calls; item 37's two sentences, with its calls; item 20's 105 places
 (`notes/pencil-read/item20-objects.md`). The audit of item 26's chapter:
@@ -434,7 +422,7 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
 - **The builders' calls, 2026-11-24 to 2026-12-22**, each marked in its file, in
   `notes/pencil-read/`: `realizations.md` (items 11, 26, 34 and 32 (d), not passed by the PI),
   `reduction.md` (items 11, 28 and 32 (b)), `lifting.md` (item 6, with the coordinator's C1 to C10),
-  `induction.md` (item 7) and `nondegenerate.md` (item 9). Item 16: the loop lemma takes any set `L` of
+  `induction.md` (item 7), `nondegenerate.md` (item 9), and the three `-reads.md` files (item 11). Item 16: the loop lemma takes any set `L` of
   loops. Item 29: the sum is over the labels `f` takes on `V(G)`.
 - **The PI's read of 2026-12-21.** Words: `lifting.md`, *The PI's read of groups 2 to 6, and
   figures*. The lifting chapter is read whole, its calls standing. The wish for figures goes to

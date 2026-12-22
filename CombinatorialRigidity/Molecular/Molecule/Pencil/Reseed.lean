@@ -11,10 +11,10 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Engine
 /-!
 # A nondegenerate realization in the chart
 
-A step of the proof of `lem:pencil-generic-steer` (`sec:main-component-statements`), the converse of
-the parametrization there: every nondegenerate realization of `G` comes from the chart of
-`Chart.lean`, up to a nonzero scalar at the point of each body of `G` and at the normal of each body
-of `G` that is not a hub.
+A step of the proof of `lem:pencil-generic-steer` (`sec:pencil-d-smaller-graphs`) and of
+`lem:pencil-d-steer`, the converse of the parametrization: every nondegenerate realization of `G`
+comes from the chart of `Chart.lean`, up to a nonzero scalar at the point of each body of `G` and at
+the normal of each body of `G` that is not a hub.
 
 `exists_pencilSeed_of_nondeg_of_selectors` writes the realization in the chart at any selectors
 that list the closed hub-neighbourhood of every body and the closed neighbourhood of every body that
