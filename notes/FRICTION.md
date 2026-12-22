@@ -3560,6 +3560,13 @@ occurrence each.
   entry on row literals above).
 - **Status:** idiom.
 
+### [idiom] Dropping a hypothesis can unpin an implicit index: `(m := m)` at a `have` with no stated type
+- **Where it bit:** `Graph.graded_pencil_realization_theorem` (`Grade/Reduction.lean`), Phase 45d
+  item 39, when `hm : 1 ≤ m` went from `Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected`.
+- **Friction:** `have hd := … hS hV htec` failed with *"don't know how to synthesize implicit argument
+  `m`"*. The dropped argument was the only one that mentioned `m`, and the `have` states no type.
+- **Status:** idiom. Pass the index by name. A call in the statement's own position needs nothing.
+
 ## Anti-patterns / known dead ends
 
 Tried-and-rejected approaches, deprecated patterns, and tactic

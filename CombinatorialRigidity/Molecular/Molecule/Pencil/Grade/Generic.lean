@@ -167,7 +167,7 @@ theorem hasNondegLiftRank_of_simple [Infinite K] [Finite α] [Finite β] (r : �
   swap
   · push Not at hrig
     exact hasNondegLiftRank_of_forall_deficiency_two_ne_zero r hG hfeas hrig
-      (hG.hasLiftedRankGrade (by omega))
+      hG.hasLiftedRankGrade
   obtain ⟨hF1, hF2⟩ := hfeas.hub_conditions
   rcases hG.exists_goodEar_or_pendantTriangle htec h4 hF1 hF2 hrig with
     ⟨x₁, x₂, c, h₁, h₂, h₁₂, h₁c, h₂c, hc⟩ | ⟨W₀, x, a, b, hW⟩
@@ -197,15 +197,18 @@ theorem hasGradedNondegPencilRealization_of_simple [Infinite K] [Finite α] [Fin
   exact (hasNondegLiftRank_of_simple r hS hne
     ((gradedPencilNondegFeasible_iff (by omega) G).1 hfeas)).hasGradedNondegPencilRealization
 
-/-- **The conditioned pair, in every dimension** (`cor:pencil-d-claims`). -/
+/-- **The conditioned pair, in every dimension** (`cor:pencil-d-claims`), in dimension
+`d = m + 2 ≥ 3`. The first two conjuncts hold at `m = 0` too
+(`Graph.graded_pencil_realization_theorem`). The hypothesis `1 ≤ m` is for the third
+(`hasGradedNondegPencilRealization_of_simple`). -/
 theorem _root_.Graph.graded_pencil_claims [Infinite K] [Finite α] [Finite β] {m : ℕ}
     (hm : 1 ≤ m) {G : Graph α β} (hne : V(G).Nonempty) :
     HasGradedPencilRealization K (m + 1) (m + 2) G ∧
       (G.Simple → HasGradedDistinctPencilRealization K (m + 1) (m + 2) G) ∧
       (G.Simple → GradedPencilNondegFeasible K (m + 1) G →
         HasGradedNondegPencilRealization K (m + 1) (m + 2) G) :=
-  ⟨(Graph.graded_pencil_realization_theorem hm hne).1,
-    (Graph.graded_pencil_realization_theorem hm hne).2,
+  ⟨(Graph.graded_pencil_realization_theorem hne).1,
+    (Graph.graded_pencil_realization_theorem hne).2,
     fun hS hfeas => hasGradedNondegPencilRealization_of_simple hm hS hne hfeas⟩
 
 end CombinatorialRigidity.Molecular

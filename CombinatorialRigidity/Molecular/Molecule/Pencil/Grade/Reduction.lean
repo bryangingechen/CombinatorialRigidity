@@ -16,7 +16,7 @@ number of bodies, with two base cases and two steps: at most two vertices; simpl
 two-edge-connected; not two-edge-connected; two-edge-connected and not simple. Then the theorem
 that assembles it in every dimension (`sec:pencil-reduction`,
 `blueprint/src/chapter/pencil-reduction.tex`): over an infinite field and in every dimension
-`d = m + 2 ≥ 3`, every multigraph with a body has a pencil realization at the deficiency rank
+`d = m + 2 ≥ 2`, every multigraph with a body has a pencil realization at the deficiency rank
 (`HasGradedPencilRealization`), and an adjacent-distinct one (`HasGradedDistinctPencilRealization`)
 when it is simple. The reduction realizes the loopless multigraph `G ＼ L`, for `L` the set of loops
 of `G`, and the loops get their hinges once, at the end. The lemma on loops and the cases on at
@@ -94,7 +94,7 @@ theorem _root_.Graph.pencil_reduction {P : Graph α β → Prop}
 /-! ## The theorem -/
 
 /-- **Pencil realizations at the deficiency rank, in every dimension**
-(`thm:pencil-d-realization-theorem`): over an infinite field and in dimension `d = m + 2 ≥ 3`,
+(`thm:pencil-d-realization-theorem`): over an infinite field and in dimension `d = m + 2 ≥ 2`,
 every multigraph with at least one body has a pencil realization at the deficiency rank
 (`HasGradedPencilRealization`), and an adjacent-distinct one
 (`HasGradedDistinctPencilRealization`) when it is simple. `Graph.pencil_reduction` applies to the
@@ -109,9 +109,11 @@ statement (`Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected`), with
 hypothesis. For the set `L` of loops of `G`, `G ＼ L` is loopless with the bodies of `G`, and
 `hasGradedPencilRealization_of_forall_isLoopAt` gives `G` the realization of `G ＼ L` with its
 loops' hinges added. A simple `G` is loopless, so the reduction applies to `G` itself for the
-adjacent-distinct conjunct. -/
+adjacent-distinct conjunct. At `m = 0` a pencil realization is a hinge-coplanar panel realization in
+the plane (`exists_hasPencilPlaneRealization_one_iff`), and the statement is Katoh and Tanigawa's
+Theorem 5.6 there. -/
 theorem _root_.Graph.graded_pencil_realization_theorem [Infinite K] [Finite α] [Finite β]
-    {m : ℕ} (hm : 1 ≤ m) {G : Graph α β} (hne : V(G).Nonempty) :
+    {m : ℕ} {G : Graph α β} (hne : V(G).Nonempty) :
     HasGradedPencilRealization K (m + 1) (m + 2) G ∧
       (G.Simple → HasGradedDistinctPencilRealization K (m + 1) (m + 2) G) := by
   classical
@@ -164,7 +166,8 @@ theorem _root_.Graph.graded_pencil_realization_theorem [Infinite K] [Finite α] 
         (Graph.rigidContract_vertexSet_ncard_lt hsub hcard.ge)).1, fun h => absurd h hS⟩
   · -- simple and two-edge-connected: an adjacent-distinct realization, with no induction hypothesis
     intro G hS hV htec
-    have hd := Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected (K := K) hS hV htec hm
+    have hd := Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected (K := K) (m := m)
+      hS hV htec
     obtain ⟨F, normal, plane, h, -, hr⟩ := id hd
     exact ⟨⟨F, normal, plane, h, hr⟩, fun _ => hd⟩
 

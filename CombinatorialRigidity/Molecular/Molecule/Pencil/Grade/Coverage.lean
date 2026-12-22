@@ -18,9 +18,10 @@ The two nodes of `sec:pencil-d-coverage` (`blueprint/src/chapter/pencil-d.tex`).
 ## Main results
 
 * `Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade`: `thm:pencil-d-coverage`, every graph
-  satisfying the standing hypotheses attains the grade `m ≥ 1`, by strong induction on `V(G).ncard`
-  with the chapter's cases in its order (bridge path, cut vertex, cycle, flat, rigid core,
-  embedding, then a chain or an additive core).
+  satisfying the standing hypotheses attains the grade `m`. At `m = 0` it is the case of equal
+  deficiencies, at `m = 1` the coverage in dimension three, and from `m = 2` on it is by strong
+  induction on `V(G).ncard`, with the chapter's cases in its order (bridge path, cut vertex, cycle,
+  flat, rigid core, embedding, then a chain or an additive core).
 * `Graph.HasLiftedRankGrade.of_twoEdgeConnected`: its last claim, a simple 2-edge-connected graph on
   at least three bodies.
 * `Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected`:
@@ -46,12 +47,15 @@ private theorem exists_chainBound {m : ℕ} (hm : 2 ≤ m) :
 
 /-! ## The coverage (`thm:pencil-d-coverage`) -/
 
-/-- **The coverage, in every dimension** (`thm:pencil-d-coverage`). -/
+/-- **The coverage, in every dimension** (`thm:pencil-d-coverage`), in dimension `d = m + 2 ≥ 2`. At
+`m = 0` it is the corollary of equal deficiencies (`Graph.hasLiftedRankGrade_of_deficiency_two_eq`),
+with `def₂(G) = def₂(G)`. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade [Infinite K] [Finite α]
     [Finite β] {m : ℕ}
-    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) (hm : 1 ≤ m) : G.HasLiftedRankGrade K m :=
-      by
-  obtain rfl | hm2 : m = 1 ∨ 2 ≤ m := by omega
+    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) : G.HasLiftedRankGrade K m := by
+  obtain rfl | rfl | hm2 : m = 0 ∨ m = 1 ∨ 2 ≤ m := by omega
+  · exact Graph.hasLiftedRankGrade_of_deficiency_two_eq hG.connected hG.simple
+      hG.three_le_ncard_closedNbhd rfl
   · exact Graph.hasLiftedRankGrade_one_iff.2 hG.hasLiftedRank
   induction h : V(G).ncard using Nat.strong_induction_on generalizing G with
   | _ N ih =>
@@ -94,7 +98,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade [Infinite K] 
   push Not at hrig
   -- the embedding
   by_cases hemb : G.deficiency 3 = G.deficiency (m + 2)
-  · exact Graph.HasLiftedRankGrade.of_le hG.connected hm hemb
+  · exact Graph.HasLiftedRankGrade.of_le hG.connected (by omega) hemb
       (Graph.hasLiftedRankGrade_one_iff.2 hG.hasLiftedRank)
   -- a chain or a core
   obtain ⟨ℓ, hℓ, hℓm⟩ := exists_chainBound hm2
@@ -133,21 +137,21 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade [Infinite K] 
 at least three bodies. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_twoEdgeConnected [Infinite K] [Finite α] [Finite β]
     {m : ℕ} {G : Graph α β} (hS : G.Simple) (hV : 3 ≤ V(G).ncard)
-    (htec : G.TwoEdgeConnected) (hm : 1 ≤ m) : G.HasLiftedRankGrade K m :=
+    (htec : G.TwoEdgeConnected) : G.HasLiftedRankGrade K m :=
   Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade
-    (Graph.SimpleConnectedTwoLeDegree.of_twoEdgeConnected hS htec (by omega)) hm
+    (Graph.SimpleConnectedTwoLeDegree.of_twoEdgeConnected hS htec (by omega))
 
 /-! ## Adjacent-distinct realizations (`lem:pencil-d-distinct-statement`) -/
 
 /-- **Simple 2-edge-connected graphs have adjacent-distinct realizations, in every dimension**
 (`lem:pencil-d-distinct-statement`): over an infinite field, every simple 2-edge-connected graph on
-at least three bodies has an adjacent-distinct pencil realization in dimension `m + 2`. Its general
-configuration attains (`Graph.HasLiftedRankGrade.of_twoEdgeConnected`), and an attaining
+at least three bodies has an adjacent-distinct pencil realization in dimension `m + 2 ≥ 2`. Its
+general configuration attains (`Graph.HasLiftedRankGrade.of_twoEdgeConnected`), and an attaining
 configuration gives one (`Graph.HasLiftedRankGrade.hasGradedDistinctPencilRealization`). -/
 theorem _root_.Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected [Infinite K]
     [Finite α] [Finite β] {m : ℕ} {G : Graph α β} (hS : G.Simple) (hV : 3 ≤ V(G).ncard)
-    (htec : G.TwoEdgeConnected) (hm : 1 ≤ m) :
+    (htec : G.TwoEdgeConnected) :
     HasGradedDistinctPencilRealization K (m + 1) (m + 2) G :=
-  (Graph.HasLiftedRankGrade.of_twoEdgeConnected hS hV htec hm).hasGradedDistinctPencilRealization
+  (Graph.HasLiftedRankGrade.of_twoEdgeConnected hS hV htec).hasGradedDistinctPencilRealization
 
 end CombinatorialRigidity.Molecular

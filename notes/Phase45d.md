@@ -1,7 +1,7 @@
 # Phase 45d — RESTRUCTURE: the three pencil chapters rebuilt as five (work log)
 
 **Status:** in progress, opened 2026-11-18 with the PI; the fourth and last sub-phase of Phase 45
-(PENCIL-READ). Items 1 to 6, 8 and 14 to 38 of 39 closed (the PI reopened 19 as item 22). **The
+(PENCIL-READ). Items 1 to 6, 8 and 14 to 39 of 39 closed (the PI reopened 19 as item 22). **The
 reduction chapter, `pencil-reduction.tex`, is the exemplar** (signed off 2026-12-02,
 *Decisions*): the pattern for the other four chapters is that file and the rebuilt realizations
 chapter, with `blueprint/AUTHORING.md` principles A to F. The realizations chapter landed
@@ -14,9 +14,8 @@ of their own (item 36, landed 2026-12-19). **The three long chapters are release
 groups of commits (`notes/pencil-read/lifting.md`); `pencil.tex` is deleted. The PI read group 1
 and item 36's subsection (2026-12-20), with one point, the remark `rem:pencil-why-lifting`, and
 groups 2 to 6 (2026-12-21), with a wish for figures. Not read by the PI: item 38, the overview's
-paragraph on why the proof uses lifted pictures; item 37, two pointers to where dimension two is
-told. **Next: item 39**, the Lean
-change for `d = 2`, then the lifting chapter's two reads (item 11) and item 7.
+paragraph on why the proof uses lifted pictures; items 37 and 39, on dimension two (39, the Lean
+change, landed 2026-12-21). **Next: the lifting chapter's two reads** (item 11), then item 7.
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -35,7 +34,9 @@ cite, dimension two told once, and each result at `d = 3` beside the overview's 
 Seventeen nodes of the old chapters are merged or dropped, and `pencil.tex` is deleted. The
 plan, the decisions C1 to C25 and the account of each commit, with its calls, are
 `notes/pencil-read/lifting.md`. Groups 3 to 5 and item 37 are verified (C14, C17, C19, C21, C22);
-group 6 is not yet. The next commit is item 39.
+of group 6 the gates were re-run, and its statements were not read against their pins: item 11's
+second reader takes that. Item 39 is landed (2026-12-21). The next commit is item 11's merge of the
+two reads.
 
 **What the stop has changed in the pattern**, for every chapter's builder, beside the exemplar
 (which shows those that apply to it, since item 28; the realizations chapter shows the one
@@ -89,8 +90,10 @@ the overview (its entry has where the cut sentences are).
   incidence, one in that proof and one in that table (item 26). Of the old chapters: the openings of
   `pencil.tex` and of `sec:pencil-d-nondegenerate`; two citations of the new lemma in `pencil-d.tex`
   (item 26).
-- of `pencil-reduction.tex`: nothing (the chapter on 2026-12-19, item 36's subsection and the
-  small changes on 2026-12-20). With it, not read: one sentence of `pencil-theorem.tex`, the
+- of `pencil-reduction.tex`: item 39's sentences on `d = 2`, in `lem:pencil-d-distinct-statement`
+  and `thm:pencil-d-realization-theorem` with their proofs, and the paragraph after the second; the
+  rest is read (2026-12-19 and 20). With it, not read: item 39's paragraph of section 8 of
+  `pencil-theorem.tex`; one sentence of `pencil-theorem.tex`, the
   order of the three cases on at least three bodies in the reduction's proof; and the rules of
   `blueprint/AUTHORING.md` as worded, principle C's *Where a proof ends* since item 36 among them.
 - of `pencil-theorem.tex`, item 20's 105 rewritten places: `notes/pencil-read/item20-objects.md`.
@@ -228,11 +231,11 @@ One commit each unless the item says otherwise. Sections are named by their labe
   Landed 2026-12-20, text only: a paragraph of the overview's section 4, the literature in its
   section 9, a sentence of section 1, `rem:pencil-why-lifting` cut to its form in every
   dimension (`lifting.md`, *Item 38*, with the writer's four calls). Not read by the PI.
-- [ ] **39. Claims (a) and (b) from `d = 2`** (the PI, 2026-12-20, chose "Open a Lean item
-  (Recommended)"; the question as put, and the witness: `lifting.md`, C24, C25). One Lean commit,
-  after group 6: `1 ≤ m` dropped from the coverage theorem, its two corollaries and
-  `Graph.graded_pencil_realization_theorem`, and one sentence at the theorem, that at `d = 2` it
-  is the planar theorem. Claim (c) stays from `d = 3`.
+- [x] **39. Claims (a) and (b) from `d = 2`** (the PI, 2026-12-20, chose "Open a Lean item
+  (Recommended)"; the question as put, and the witness: `lifting.md`, C24, C25). Landed 2026-12-21,
+  one Lean commit with its three nodes: `1 ≤ m` dropped from the coverage theorem, its two
+  corollaries and `Graph.graded_pencil_realization_theorem`; claim (c), and with it the main
+  result, stays from `d = 3` (`lifting.md`, *Item 39*, with five calls). Not read by the PI.
 - [x] **6. Lifting pictures** (`pencil-lifting.tex`, `sec:pencil-lifting`; section 4 and section
   8's embedding). Landed 2026-12-19 to 21, in an opening and six groups of commits: "Lifted
   pictures", with the note on the ambient sets (read by the PI 2026-12-20), "The general lifted
@@ -355,13 +358,16 @@ scheduled:
 ## Hand-off / next phase
 
 **Item 6 is landed (2026-12-19 to 21), with items 38 and 37: the lifting chapter is whole.**
-**The next concrete commit is item 39**, one Lean commit: `1 ≤ m` dropped from the coverage
-theorem, its two corollaries and `Graph.graded_pencil_realization_theorem`, with the statements
-of their nodes, and one sentence at the theorem, that at `d = 2` it is the planar theorem. Its
-builder reads `notes/pencil-read/lifting.md`, C24 and C25, which name the declarations, the
-callers and the nodes, as a hypothesis to re-read. **Then the lifting chapter's two reads** (item
-11), and item 7, which opens as item 6 did, with an outline. There is no stop at item 6. Open
-with the PI, to read: item 38's text, with its four calls; item 37's two sentences, with its calls; item 20's 105 places (`notes/pencil-read/item20-objects.md`).
+Item 39 is landed (2026-12-21).
+**The next concrete commit is item 11's, for the lifting chapter**: two fresh readers of
+`pencil-lifting.tex` whole, read-only, and one text commit that banks both reports in
+`notes/pencil-read/` and makes the fixes, as `notes/pencil-read/realizations.md` has it for item
+5's. The first is the cold reader of design doc §4, given the rendered text and the reader's brief
+alone. The second is given the exemplar and `notes/pencil-read/exemplar-rounds.md`, and reads
+group 6's statements against their pins. **Then item 7**, which opens as item 6 did, with an
+outline. There is no stop at item 6. Open
+with the PI, to read: item 39's text, with its five calls; item 38's text, with its four calls; item
+37's two sentences, with its calls; item 20's 105 places (`notes/pencil-read/item20-objects.md`).
 The audit of item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, the rebuilt
@@ -483,4 +489,5 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   PENCIL-FIGURES (design doc §9.4), by the coordinator's reading; no figure is drawn in 45d.
 - **Dimension two (the PI, 2026-12-20).** The PI's question, the coordinator's two questions as
   put and the PI's choices: `lifting.md`, C24 and C25. Item 39 is opened, a Lean change, after
-  group 6; group 6 waits for the usage window's reset, which the PI chose over extra usage.
+  group 6; group 6 waits for the usage window's reset, which the PI chose over extra usage. Landed
+  2026-12-21 (`lifting.md`, *Item 39*).

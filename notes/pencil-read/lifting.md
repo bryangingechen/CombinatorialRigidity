@@ -2456,6 +2456,56 @@ was only partly true of it. Its entry now has this chapter, with the PI's words 
 coordinator's candidates (`notes/Phase45-design.md` §9.4). No figure is drawn in 45d, and items 7
 and 9 leave their figures to that phase too.
 
+## Item 39: claims (a) and (b) from dimension two (2026-12-21)
+
+One Lean commit with its nodes, by the coordinator, from C24 and C25, each re-read on the source.
+
+**The Lean.** `1 ≤ m` is dropped from `Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade`,
+`Graph.HasLiftedRankGrade.of_twoEdgeConnected`,
+`Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected` and
+`Graph.graded_pencil_realization_theorem`. The new case `m = 0` of the first is
+`Graph.hasLiftedRankGrade_of_deficiency_two_eq` with `rfl`, as C24 had it. The lemmas of the other
+cases of the reduction (`Grade/Arms.lean`) were stated for every `m` already.
+`Graph.graded_pencil_claims`, the main result, keeps `1 ≤ m`, which its third conjunct uses, and its
+statement is unchanged: no main result's statement changes.
+
+**The nodes.** `thm:pencil-d-coverage`, `lem:pencil-d-distinct-statement` and
+`thm:pencil-d-realization-theorem` say `d ≥ 2`. `cor:pencil-d-claims` and the overview's
+`rthm:pencil-theorem-every-dimension` stay at `d ≥ 3`, with claim (c). The coverage's proof at
+`d = 2` is `cor:pencil-d-jj-flat`. After the theorem's proof, the sentence the PI asked for, a
+paragraph: at `d = 2` the theorem is Katoh and Tanigawa's in the plane. In section 8 of the overview,
+a paragraph with a pointer to it, and why claim (c) starts at `d = 3` (condition (ii) at
+`Π_w = K^3`, C24).
+
+**The credits, read on their sources.** KT Theorem 5.6 (p. 670) is for every multigraph, and
+`thm:theorem-55-6-multigraph`, for `d ≥ 2`, every infinite field and every multigraph with a body,
+gives a hinge-coplanar panel realization at the deficiency rank: at `d = 2` that is the first claim,
+word for word. The second, for a simple graph on at least two bodies, follows from
+`thm:theorem-55-6-rows`, whose normals are in general position. Jackson and Jordán's Theorem 7.2 (b)
+(the report, p. 21) is the first claim over the reals, for a multigraph with no isolated vertices.
+
+**The calls, for the PI.**
+
+1. *The reduction's other lemmas still say `d ≥ 3`* (at most two bodies, a cut with its two lemmas,
+   parallel edges, loops), and the theorem's proof says that they hold at `d = 2` with the same
+   proofs. Each proof was read at `d = 2`, where `Π_v = K^3` and `D = 3`, and each pin is for every
+   `m`. The other way is `d ≥ 2` in five more statements of the exemplar and in the definitions of
+   the realizations chapter, whose text is about a `(d−3)`-flat.
+2. *Two statements end with the reading of the definition at `d = 2`*, in the words of
+   `lem:pencil-d-embed-realization`, since a statement is read alone in the dependency graph.
+3. *A paragraph, not one sentence, at the theorem*: the two claims have different sources.
+4. *The openings are not changed*: that of the reduction chapter and the overview's section 8 say
+   "in every dimension `d ≥ 3`", which is where the pencil condition says something.
+5. *`exists_hasPencilPlaneRealization_one_iff` is still unpinned*: no node of the item is about it.
+
+**The gates** (2026-12-21), all green: `lake build` of the whole project, with no warning;
+`lake lint`; `blueprint/verify.sh`; `blueprint/lint.sh`; `scripts/check-docstring-labels.py` (0);
+`scripts/blueprint-deps.py`, every total the parent's (742 nodes, 1195 pins, 31, 9, 98, 155, 206);
+the instance at `m = 0` compiled, and the axioms of the theorem, the coverage and
+`Graph.graded_pencil_claims` are `propext`, `Classical.choice` and `Quot.sound`. Not looked at in a
+browser. Two spikes of Phase 43, `N1Spike.lean` and `NormalSpike.lean` in `notes/pencil-natural/`,
+pass the dropped hypothesis; they are frozen records of their tree, and are not updated.
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.

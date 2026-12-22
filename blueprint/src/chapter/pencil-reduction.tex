@@ -299,10 +299,12 @@ two-edge-connected, by definition (\cref{def:cut-edges-2ec}).
   \lean{Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected}
   \leanok
   \uses{def:pencil-d-distinct-realization, def:cut-edges-2ec}
-  Let $K$ be infinite and $d \ge 3$. Every simple two-edge-connected
+  Let $K$ be infinite and $d \ge 2$. Every simple two-edge-connected
   graph $G$ with $|V(G)| \ge 3$ has a pencil realization at the
   deficiency rank in dimension $d$ with linearly independent normals at
-  adjacent bodies (\cref{def:pencil-d-distinct-realization}).
+  adjacent bodies (\cref{def:pencil-d-distinct-realization}). At
+  $d = 2$, \cref{def:pencil-d-realization} is read as it stands, with
+  $\Pi_v = K^3$ at every body $v$.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -312,7 +314,8 @@ two-edge-connected, by definition (\cref{def:cut-edges-2ec}).
   infinite, some lifted picture of $G$ over an admissible
   picture then has this rank. It is a pencil realization whose normals
   are the lifted points, which are linearly independent at adjacent
-  bodies (\cref{lem:pencil-d-lifted-rank-distinct}).
+  bodies (\cref{lem:pencil-d-lifted-rank-distinct}). At $d = 2$ the
+  lifted picture has no height, and the lemma holds with the same proof.
 \end{proof}
 
 \subsection{Step (3): a cut}
@@ -626,11 +629,13 @@ the loops (\cref{lem:pencil-d-loop-case}).
   \lean{Graph.graded_pencil_realization_theorem}
   \leanok
   \uses{def:pencil-d-rank-hypothesis, def:pencil-d-distinct-realization}
-  Let $K$ be an infinite field and $d \ge 3$. Every multigraph with at
+  Let $K$ be an infinite field and $d \ge 2$. Every multigraph with at
   least one body has a pencil realization at the deficiency rank in
   dimension $d$ (\cref{def:pencil-d-rank-hypothesis}), and one with
   linearly independent normals at adjacent bodies
-  (\cref{def:pencil-d-distinct-realization}) when it is simple.
+  (\cref{def:pencil-d-distinct-realization}) when it is simple. At
+  $d = 2$, \cref{def:pencil-d-realization} is read as it stands, with
+  $\Pi_v = K^3$ at every body $v$.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -642,8 +647,10 @@ the loops (\cref{lem:pencil-d-loop-case}).
   linearly independent normals at adjacent bodies when it is simple. We
   check the two base cases and the two steps of
   \cref{thm:pencil-reduction} for $\mathcal P$, which then holds for
-  every loopless multigraph $G$ with $|V(G)| \ge 1$. Let $G$ be a
-  loopless multigraph.
+  every loopless multigraph $G$ with $|V(G)| \ge 1$. The lemmas on at
+  most two bodies, on a cut, on parallel edges and on loops are stated
+  for $d \ge 3$. They hold at $d = 2$ with the same proofs, where
+  $\Pi_v = K^3$ at every body $v$. Let $G$ be a loopless multigraph.
 
   \emph{Base case~(1): at most two bodies.} If $1 \le |V(G)| \le 2$,
   \cref{lem:pencil-d-base-case} gives $\mathcal P$.
@@ -683,6 +690,18 @@ the loops (\cref{lem:pencil-d-loop-case}).
   deficiency rank. If $G$ is simple, it is loopless, and has
   $\mathcal P$ itself.
 \end{proof}
+
+At $d = 2$ the theorem is Katoh and Tanigawa's theorem in the plane.
+There a pencil realization is a hinge-coplanar panel realization (the
+paragraph before \cref{lem:pencil-d-embed-realization}), so the first
+claim is KT Theorem~5.6 for multigraphs
+(\cref{thm:theorem-55-6-multigraph}). For a simple graph on at least two
+bodies the second claim follows from the same theorem with normals in
+general position (\cref{thm:theorem-55-6-rows}). Over the reals, and for
+a multigraph without isolated vertices, the first claim is also a theorem
+of Jackson and Jord\'an~\cite[Theorem~7.2]{jacksonJordan2006pin}. So the
+condition on the flats $\Pi_v^{\perp}$ adds to the panel-hinge theorem
+from $d = 3$ on.
 
 \subsection{Dimension three}
 
