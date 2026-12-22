@@ -102,6 +102,16 @@ this file, they win.
   branch is unchanged, and no remote-tracking ref moved. Don't push, and
   don't add checks for these. Step 4's per-dispatch checks still run.
 
+## Cloud dispatch
+
+When the PI asks for dispatches in the cloud (first on 2026-12-22, for Phase
+45d), or the phase note says that the phase runs there, read **`CLOUD.md`**
+before the first dispatch. It replaces the `Agent` call, the keepalive and
+the wait of step 3, and the builds of steps 4 and 5, which then don't run on
+this machine; the rating, the rung, the verification tiers and the stops hold.
+Never dispatch with the `Agent` tool's `isolation: "remote"`: it runs the
+agent on this machine and doesn't say so.
+
 ## Dispatch playbook
 
 Standing guideline, distilled 2026-07 from the concluded two-repo

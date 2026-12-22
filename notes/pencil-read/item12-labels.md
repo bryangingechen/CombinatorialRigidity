@@ -21,6 +21,8 @@ cite the text.
 
 ## For the PI to decide
 
+**Answered, 2026-12-22**: Q1 as written; Q2 as proposed; Q3 not now, as proposed (`notes/Phase45d.md`, *Decisions*).
+
 - **Q1. The table as a whole**, or the rows to change. The names most worth a look are those cited most:
   `def:pencil-lifted-picture`, `def:pencil-lifted-rank` (`G` lifts to full rank), `thm:pencil-lifted-rank` (the graphs
   of the induction do) with `thm:pencil-lifted-rank-three`, `def:pencil-regular-picture`, `def:pencil-chain`,

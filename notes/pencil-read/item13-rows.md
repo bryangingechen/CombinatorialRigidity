@@ -77,6 +77,9 @@ stays where the text and the Lean still differ.
 
 ## Lean with neither a caller nor a node: a question for the PI
 
+**Answered, 2026-12-22**: the ten under the two *Delete* groups go, the twelve under *Keep* stay (`notes/Phase45d.md`,
+*Decisions*).
+
 By `python3 notes/pencil-read/rebuild/slice8_lean_graph.py unused CombinatorialRigidity/Molecular/Molecule/Pencil`, a
 search of names in the code without its comments: 22 declarations, 215 lines. (The first version of this list, in commit
 `369f9b41`, had 27: the script did not count `foo.mp` as a use of `foo`. It is corrected.) Decision 5 (a) of 45b's

@@ -14,7 +14,8 @@ a wish for figures. Not read by the PI: the two chapters on the induction, `penc
 `notes/pencil-read/nondegenerate.md`, `nondegenerate-reads.md`); item 38, the
 overview's paragraph on why the proof uses lifted pictures; items 37 and 39, on dimension two.
 
-**Next: the PI's answers on item 12's table** (`notes/pencil-read/item12-labels.md`), then the rename, then item 13, the close.
+**Next: item 12's rename of the labels**, approved by the PI on 2026-12-22 (*Decisions*), then its directory move, then
+item 13: the ten deletions, and the close. Dispatches run in cloud sessions since 2026-12-22 (`CLOUD.md`).
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -225,11 +226,13 @@ One commit each unless the item says otherwise. Sections are named by their labe
   *Decisions*): a cold reader (design doc §4), and one with the exemplar and the PI's six rounds
   (`notes/pencil-read/exemplar-rounds.md`). The reports and the merges are in `notes/pencil-read/`: `realizations.md`
   and `reduction.md` (2026-12-03), `lifting-reads.md` (12-21), `induction-reads.md` and `nondegenerate-reads.md` (12-22).
-- [ ] **12. The table of labels and names** (decision 7). **Written, 2026-12-22, and with the PI**:
-  `notes/pencil-read/item12-labels.md`, 167 labels, 18 subsections that get one, and three questions (the table, the two
-  Lean directories, the Lean file names). Nothing is renamed. After the PI's answers:
-  `python3 notes/scripts/labels/rename_pencil_labels_45d.py --write`, with the changes by hand that the file lists; then
-  `lake build`, as docstrings change in about seventy Lean files, and the other gates; one commit.
+- [ ] **12. The table of labels and names** (decision 7). **Approved by the PI, 2026-12-22**, as written, with Q2 and Q3 as
+  proposed (`notes/pencil-read/item12-labels.md`; *Decisions*). Two commits:
+  (a) the labels: `python3 notes/scripts/labels/rename_pencil_labels_45d.py --write`, with the changes by hand that the file
+  lists (*With it, by hand, in the same commit*); a full `lake build`, as docstrings change in about seventy Lean files, and
+  the other gates;
+  (b) the directories: `Pencil/MainComponent/` becomes `Pencil/Lifted/`, `Pencil/Grade/` becomes `Pencil/EveryDimension/`, with
+  the imports and every live path that names them; the files in them keep their names. Not in the trial on a copy.
 - [x] **14. How large the pencil realizations are among the molecular frameworks** (added by the
   PI, landed 2026-11-24; *Decisions*; `MainComponent/Parameters.lean`): (a)
   `lem:pencil-closed-nbhd-det`, here; (b) its other three nodes are item 6's, its question 10's.
@@ -252,6 +255,8 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `formalization.yaml` printing the axioms of Phase 44's close; `intro.tex`, `README.md` and
   `home_page/index.md` re-summarized; the queue row's `done` set, the row the PI's to flip.
   At the stop the PI is given the list of prose not yet read (*Current state*).
+  To do in it, first, one Lean commit: the ten deletions the PI approved on 2026-12-22, the two *Delete* groups of the last
+  section of `notes/pencil-read/item13-rows.md`, with the docstrings that name them; the twelve others stay.
   Done, 2026-12-22: `README.md`, `home_page/index.md`, `formalization.yaml` and `intro.tex` say what
   the six chapters are, and no longer "main component"; at the close only "in progress" changes there. Every row of
   the table, and MERGE's lists (a) to (g), are accounted for: `notes/pencil-read/item13-rows.md`.
@@ -265,8 +270,6 @@ scheduled:
 - **`S` for motions** (the PI, 2026-12-08, at 6.7): "S standing for motions might be confusing
   someday given that we also care about spaces of stresses in this area, but we can dea with
   that later." Not scheduled; item 13 puts it at the close.
-- **Lean with neither a caller nor a node**, 22 declarations, not deleted, for the PI: the list, with a
-  recommendation for each group, is the last section of `notes/pencil-read/item13-rows.md`.
 - **The lower bound on `dim L(q)`, a finding by the same rule** (group 4's call 2; `lifting.md`,
   C18): the text counts on `F(q)`, and the Lean applies `lem:relative-deficiency-rank-bound`. With
   it, for the PI: whether the Lean states `Z(G, C) = F(q)` as the linear equivalence its proof builds.
@@ -274,11 +277,12 @@ scheduled:
 ## Hand-off / next phase
 
 **All six chapters are written, their reads are acted on, and the overview follows them** (items 1, 5, 6, 7 and 9 to
-11). Item 12's table of labels is with the PI
-(`notes/pencil-read/item12-labels.md`, Q1 to Q3), and nothing is renamed before the answers.
-**The next concrete task is the rename**, on the PI's answers: `rename_pencil_labels_45d.py --write`, the changes by hand
-that `item12-labels.md` lists, `lake build` and the other gates, one commit. Then the rest of the close (item 13): the
-full build, the axioms of the 21 main results, the words "in progress", the queue row. What did not wait for the answers is
+11). The PI answered item 12's three questions and the one on unused Lean on 2026-12-22 (*Decisions*).
+**The next concrete task is item 12 (a), the rename of the labels**, one commit: the script with `--write`, the changes by
+hand that `item12-labels.md` lists, `lake build` and the other gates. Then 12 (b), the directories; then item 13's ten
+deletions (these three by one cloud worker, one commit each, at the PI's word of 2026-12-22); then the rest of the
+close: the full build, the axioms of the 21 main results, the words "in progress", the
+queue row. What did not wait for the answers is
 done: the summaries for readers, and the account of the old chapters (`notes/pencil-read/item13-rows.md`).
 The findings on the Lean, for the PI, are lists in `induction.md`, `induction-reads.md`, `nondegenerate.md` and
 `nondegenerate-reads.md`; the largest is that the steps at `d = 3` follow from the general ones (about 500 lines).
@@ -342,3 +346,9 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   *One lemma for two steps*). On one lemma for the heights at a cut vertex and at a path of bridges:
   "Yes, nice find." On "`G` lifts to full rank": "I think that's acceptable." On the formula with
   `det g` in the collineation lemma, once explained: "Yes, let's just drop it."
+- **Item 12, the unused Lean, and the cloud (the PI, 2026-12-22).** Chosen from the options as put. The table of labels:
+  "Approve as written". The directories: "Directories now, files later (Recommended)". The unused Lean: "Delete all ten
+  (Recommended)", `dualAnnihilator_starGrade_sup_starGrade` among them, which replaces decision 5 (c) of 45b's close for that
+  one. The dispatches: "Push cloud/45d (Recommended)", with `master` pushed only at the PI's word; the procedure is `CLOUD.md`.
+  One worker for item 12 (a), 12 (b) and the ten deletions, three commits: "Yes, please proceed with one worker." A read-only
+  study beside it, to prepare the open of PENCIL-NONDEG, which stays unopened: "Yes, please proceed with a parallel study."

@@ -18,10 +18,11 @@ Project conventions (what the code looks like) live in `ROADMAP.md` and
 start: `CLEANUP.md` (the discipline for cleanup rounds; read it before
 opening a `notes/PhaseN-cleanup.md`), `PHASE-BOUNDARIES.md` (the full phase
 open and close checklists), `REFS.md` (citation detail and reading the
-reference PDFs in `.refs/`) and `HARNESS.md` (the binding rules for
+reference PDFs in `.refs/`), `HARNESS.md` (the binding rules for
 research-side agent work: attack tracks under `/attack <name>`, evidence and
 reproducibility, how the harness itself changes; its retired predecessor
-`RESEARCH-ARC.md` stays as history). The auto-loaded `CLAUDE.md` suite is a
+`RESEARCH-ARC.md` stays as history) and `CLOUD.md` (dispatching a phase's build
+agents to cloud sessions). The auto-loaded `CLAUDE.md` suite is a
 per-session token budget: when it grows, **extract, don't delete**, to
 read-on-demand references like these (and `notes/coordinate-phase-rescue.md`).
 
