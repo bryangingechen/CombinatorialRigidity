@@ -186,16 +186,15 @@ note = "notes/Phase44.md"
 attended = true
 done = true
 
-# Attended throughout: the PI asked for it on 2026-11-15, ahead of ORIGAMI, and it opened the same
-# day as Phase 45. Sub-lettered; 45a (PAPER), 45b (GROUNDWORK) and 45c (MERGE) closed 2026-11-18.
-# RESTRUCTURE (45d) opened the same day and has two stops with the PI. The row stays attended
-# until the PI flips it (the PI, 2026-11-18). Plan: notes/Phase45-design.md section 9.
+# Asked for by the PI on 2026-11-15, ahead of ORIGAMI, and opened the same day as Phase 45, attended
+# throughout. Four sub-phases, 45a (PAPER), 45b (GROUNDWORK), 45c (MERGE) and 45d (RESTRUCTURE); closed
+# with the PI on 2026-12-22. Its work log is notes/Phase45d.md (plan: notes/Phase45-design.md).
 [[item]]
 id = "PENCIL-READ"
-title = "PENCIL-READ: the pencil proof made readable (Phase 45; 45a to 45c closed, 45d open)"
+title = "PENCIL-READ: the pencil proof made readable (Phase 45)"
 note = "notes/Phase45d.md"
 attended = true
-done = false
+done = true
 
 # Queued by the PI on 2026-11-18, behind PENCIL-READ and ahead of ORIGAMI. Attended: each opens
 # with the PI, who settles its scope. Plans: notes/Phase45-design.md section 9.4.

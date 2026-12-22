@@ -196,7 +196,7 @@ the blueprint's account of the proof against its
 sources in scene analysis (Whiteley, Sugihara), with no change to what it
 proves: it now says which parts of the proof are classical and
 which, as far as we have found, are new.
-Phase 45, in progress, rewrites that account so that a mathematician
+Phase 45 rewrote that account so that a mathematician
 working in rigidity theory can follow it, with no change to what the
 theorem says: one new chapter is read from start to finish, with examples
 and figures, and behind it six chapters give the proof in full in every
@@ -280,7 +280,7 @@ The table below and `ROADMAP.md` carry the fine-grained status.
 |    42 | the pencil realization theorem in every dimension: a proof on paper, then its formalization | `Molecular/` | ✓ |
 |    43 | a simpler proof of the pencil realization theorem | `Molecular/` | ✓ |
 |    44 | the proof of the pencil realization theorem set against its sources in scene analysis | blueprint, `Molecular/` | ✓ |
-|    45 | the proof of the pencil realization theorem made readable: one chapter read from start to finish, and the detailed chapters rebuilt behind it | blueprint, `Molecular/` | in progress |
+|    45 | the proof of the pencil realization theorem made readable: one chapter read from start to finish, and the detailed chapters rebuilt behind it | blueprint, `Molecular/` | ✓ |
 
 See [`ROADMAP.md`](https://github.com/bryangingechen/CombinatorialRigidity/blob/master/ROADMAP.md)
 for the full mathematical and engineering plan,

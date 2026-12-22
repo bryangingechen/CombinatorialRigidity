@@ -1,0 +1,170 @@
+# The text of Phase 45 that the PI has not read
+
+Phase 45 closed on 2026-12-22, at the PI's word, before the PI had read all of it (`notes/Phase45d.md`, *Decisions*).
+This is the list of what is not read, in the order of the blueprint, with the labels of today. **PENCIL-FIGURES takes
+the PI's comments on it at its open** (`notes/Phase45-design.md` §9.4), with the findings on the Lean and the two open
+points at the end of this file.
+
+**How to use it.** Three chapters are to be read whole; the rest is passages of chapters that the PI has read. The files
+linked here are the accounts of the commits, with every call of a writer. Most were written before the labels were
+renamed on 2026-12-22, and `item12-labels.md` has the table of old and new names. Files without a directory are in
+`notes/pencil-read/`; chapters are in `blueprint/src/chapter/`.
+
+**In brief**
+
+| Chapter | Not read |
+|---|---|
+| `pencil-theorem.tex`, the overview | the passages below |
+| `pencil-realizations.tex` | three sentences |
+| `pencil-lifting.tex` | what the two reads and the later commits changed |
+| `pencil-reduction.tex` | dimension two |
+| `pencil-induction.tex` | **all** |
+| `pencil-cases.tex` | **all** |
+| `pencil-nondegenerate.tex` | **all** |
+| `intro.tex`, `deficiency.tex`, `molecular-induction.tex`, `rigidity-matrix.tex` | a few sentences each |
+
+## 1. The overview, `pencil-theorem.tex`
+
+Two files list places over the whole chapter, and are to be read beside this section:
+
+- **`item10-overview.md`**: every place changed to follow the six chapters (2026-12-22). In it are three proofs of
+  section 6 that are now other proofs (three interior bodies, two interior bodies, the additive set), and the four new
+  paragraphs of section 9.
+- **`item20-objects.md`**: 105 places reworded so that no mathematical object acts (2026-12-17), eight of them changed
+  in content.
+
+By section, what is not in those two files or stands out in them:
+
+- **"The theorem"** (`sec:pencil-theorem-statement`)
+  - the note after `thm:pencil-realization-theorem`;
+  - in "The plan of the proof", the sentence on why the proof uses lifted pictures (item 38);
+  - the places of this section and of section 9 that changed with the end of the lifting chapter (four in the two;
+    `lifting.md`, *Group 6*).
+- **"Preliminaries"** (`sec:pencil-theorem-prelim`): "Closed neighbourhoods" (item 10).
+- **"Examples"** (`sec:pencil-theorem-examples`): "Mutually incident bodies" with
+  `rlem:pencil-theorem-mutually-incident`; the caption of `fig:pencil-mutually-incident`; here and later in the
+  chapter, the citations of `lem:pencil-mutually-incident`, the lemma on mutual incidence (item 26).
+- **"Lifting pictures"** (`sec:pencil-theorem-lifting`)
+  - the proof of `lem:pencil-lifted-lose-nothing` (`∧` for `∨`);
+  - "Why lifted pictures", a paragraph (item 38, with the writer's four calls: `lifting.md`, *Item 38*);
+  - the sentences after `rlem:pencil-theorem-one-witness`, with the term "regular picture".
+- **"The reduction"** (`sec:pencil-theorem-reduction`): "Why every multigraph" and the paragraph after it; the proof of
+  `rthm:pencil-theorem-reduction`, with its last case "The loops" and the order of the three cases on at least three
+  bodies; the caption of `fig:pencil-reduction-cases`.
+- **"The induction on lifted pictures"** (`sec:pencil-theorem-induction`): "The class of graphs", moved here from the
+  reduction chapter; "Shorter chains", "Some step always applies", and all from `rthm:pencil-theorem-additive-set` to
+  the end (`item10-overview.md`, (a), (b) and (d)).
+- **"Nondegenerate realizations"** (`sec:pencil-theorem-nondegenerate`)
+  - before the definition of nondegeneracy, the sentence on the degree (item 11);
+  - "A parametrization", and the account of claim (c) from there on (items 9 and 10; `item10-overview.md`, (c)).
+- **"Every dimension"** (`sec:pencil-theorem-every-dimension`)
+  - "The reduction", the paragraph on its cases in dimension `d`;
+  - in "Pencil realizations in dimension `d`", the sentence on dimension two (item 37, with its calls: `lifting.md`,
+    *Item 37*), and in "Nondegeneracy in dimension `d`" the sentence on the bound `4 - |T|` (item 11);
+  - the paragraph on claims (a) and (b) at `d = 2`, and why claim (c) starts at `d = 3` (item 39);
+  - in "Lifted pictures in dimension `d`", two sentences: that the lifted picture has any heights, and that the
+    condition holds exactly when they lie in `L(q)`;
+  - "Third", the ranges of the chain steps, and "Claim (c)", on lifts (items 9 and 10).
+- **"Classical and new; where the details are"** (`sec:pencil-theorem-sources`)
+  - "Lifting pictures": Crapo and Whiteley's Example 4.4, and the last paragraph, on two places in the sources
+    (item 38);
+  - "What is new"; "How many pencil realizations there are"; "Open questions"; "An earlier proof at three interior
+    bodies";
+  - "Where the details are", with its table; above all the sentence on the flat rank in every dimension, and three rows
+    of the table (item 5);
+  - "Where the cases of the reduction are proved"; "Other proofs in the later chapters";
+  - "The two forms in the later chapters": the sentences before the dictionary, and the dictionary, with the row on
+    regular pictures.
+- **"Two remarks on the lifting space"** (`sec:pencil-theorem-remarks`): the subsection is new. Its two remarks,
+  `rem:pencil-maxwell-cremona` and `rem:pencil-whiteley-count`, are moved here from an old chapter (`nondegenerate.md`,
+  *Outside the chapter*).
+- **Citations** re-aimed when the realizations chapter was rebuilt (`realizations.md`, *The rebuild, (a)*, *(b)* and
+  *(d)*), and when the last chapter was redrafted, with one row of the dictionary (`nondegenerate-reads.md`, *Outside
+  the chapter*).
+
+## 2. `pencil-realizations.tex`
+
+The PI has read the rest whole.
+
+- "The definition" (`sec:pencil-realization-definition`): the sentence on dimension two after
+  `def:pencil-d-realization` (item 37); and a sentence of the note after it, not said to be read.
+- "The deficiency rank, distinct panels and nondegeneracy": the last two sentences of the paragraph on open conditions,
+  before "At `d = 3`". They were wrong, and are corrected (2026-12-22).
+
+## 3. `pencil-lifting.tex`
+
+The PI has read the chapter whole (2026-12-20 and 21). Not read is what changed after that:
+
+- **what the two reads changed**: the lists *Prose that is new or substantially changed since the PI read the chapter*
+  of `lifting-reads.md`, one for the first three subsections and one for the last four. The chapter's three examples
+  (`ex:pencil-theta`, `ex:pencil-not-regular`, `ex:pencil-seven-cycle`) are in the second;
+- `lem:pencil-planar-framework-general`, its lead-in and its proof, which is another proof (`lifting-reads.md`, *The
+  Lean commit*);
+- the chapter's opening, where it names the two chapters on the induction;
+- `def:pencil-lifted-rank`, in two parts since 2026-12-22, with "lifts to full rank over `q`", and the paragraph after
+  it on the full rank;
+- `lem:pencil-rank-collineation`, which states the rank alone, with its proof and the remark on the inverse transpose
+  after it (the PI's answer of 2026-12-21; `induction.md`, *One lemma for two steps*);
+- not said to be read: a sentence of the note after `lem:panel-hinge-dual-molecular` (`molecule-modelling.tex`), and a
+  phrase of `rem:pencil-whiteley-count`, now in the overview.
+
+## 4. `pencil-reduction.tex`
+
+The PI has read the rest (2026-12-19 and 20).
+
+- Item 39's sentences on `d = 2`, in `lem:pencil-reduction-simple` and `thm:pencil-d-realization-theorem` with their
+  proofs, and the paragraph after the second (`lifting.md`, *Item 39*, with its five calls).
+
+## 5. `pencil-induction.tex` and `pencil-cases.tex`: all
+
+Section `sec:pencil-induction`, the steps, and section `sec:pencil-cases`, the case analysis. Written on 2026-12-21 and
+22, and redrafted by their two reads. The plan and the writers' calls: `induction.md`. The reads, what they changed and
+three calls: `induction-reads.md`.
+
+## 6. `pencil-nondegenerate.tex`: all
+
+Section `sec:pencil-claim-c`, claim (c) in every dimension. Written and redrafted on 2026-12-22. The first version with
+nine calls: `nondegenerate.md`. The reads, what they changed and four calls: `nondegenerate-reads.md`.
+
+## 7. Outside the pencil chapters
+
+- `intro.tex`: the sentences that name the pencil chapters and say what each has, in "Organization of the blueprint" and
+  "Reading this blueprint".
+- `deficiency.tex`: the openings of "The deficiency of a sparse graph" and "The ends of a chain with one or two interior
+  bodies", and the words "chain" and "closed ear" before `lem:deficiency-ear`.
+- `molecular-induction.tex`, `rigidity-matrix.tex`: the sentences on chains, before the lemmas on suppressing a body and
+  before `lem:block-rank-chain`; the title of `lem:deficiency-additive-set`.
+- The rules of `blueprint/AUTHORING.md` as they are worded, principle C's *Where a proof ends* among them.
+
+The items of this section on the three older chapters, and the changes of 2026-12-22 in section 3, were not on the work
+log's list. They were found at the close, in the history of the files.
+
+## The findings on the Lean
+
+Nothing was changed for these. Each list is short, and says what was compiled and what was only read.
+
+- **The largest: the steps of the induction at `d = 3` follow from the general ones**, each by one application. At the
+  contraction both theorems compile in that form, and about 500 lines would go (`induction.md`, *Group 2*, *Findings on
+  the Lean*). The same holds at a cycle and long chains (*Group 3*), at four or more interior bodies (*Group 4, first
+  commit*) and at three (*Group 4, second commit*). The names of the Lean files in `Pencil/Lifted/` and
+  `Pencil/EveryDimension/` wait for this (`item12-labels.md`, Q3).
+- The search for an additive set without its split into cases: the shorter proof compiled (`induction.md`, *Group 7*).
+- The star lemmas on the affine space of placements, about 100 lines, by hand only (*Group 4*, both commits).
+- "Not adjacent" is implied at one and two interior bodies; a simpler insertion (*Group 5*; `induction-reads.md`, last
+  section).
+- For claim (c): `nondegenerate.md`, *Findings on the Lean*, and `nondegenerate-reads.md`, last section.
+- In the lifting chapter, statements with pins that nothing uses, and perhaps a term for the graphs "simple, connected,
+  every body of degree at least two" (`lifting-reads.md`, *Recorded, not done*). The induction chapters say "graph of the
+  induction" since (`def:pencil-induction-graphs`).
+
+## Two open points
+
+From the work log's *Blockers*, not scheduled.
+
+- **`S` for motions** (the PI, 2026-12-08, at 6.7 of `item21-for-the-pi.md`): "S standing for motions might be confusing
+  someday given that we also care about spaces of stresses in this area, but we can dea with
+  that later."
+- **The lower bound on `dim L(q)`** (`lem:pencil-lifting-space-deficiency`; `lifting.md`, C18): the text counts on
+  `F(q)`, and the Lean applies `lem:relative-deficiency-rank-bound`. By the rule that the simpler argument wins, the Lean
+  would follow the text. With it, whether the Lean states `Z(G, C) = F(q)` as the linear equivalence that its proof
+  builds.

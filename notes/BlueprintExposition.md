@@ -2063,6 +2063,48 @@ on what is classical in four with no word changed, and renamed the flat split's 
 letter was the chapter's map of affine heights. It found no formalization aside.
 **Result: unchanged, 0 pending / 50 done / 1 closed as superseded** (of 51).
 
+### Phase 45 (PENCIL-READ: the pencil proof made readable; seven chapters in place of three)
+
+**No new entries — judged at the close (2026-12-22).** The phase is exposition from end to end. It wrote the overview,
+`pencil-theorem.tex`, which is now the account of the proof as a whole, in place of the road map of 43d, and rebuilt the
+three pencil chapters as six (`notes/Phase45-design.md`; `notes/Phase45d.md`). No node turned out harder than it was
+scoped. Where an argument changed, it became shorter or was told once for every dimension: the step at three interior
+bodies, for `3 ≤ d ≤ 6` (`thm:pencil-chain-three`); the additive set, without a split into cases
+(`thm:pencil-additive-set`); the planar framework at a general picture (`lem:pencil-planar-framework-general`); parallel
+edges, by motions (`lem:pencil-reduction-parallel-edges`). Each is written out in full in its proof. The end-to-end read
+of each chapter was made by two fresh readers at its completion (`notes/pencil-read/`, the files `*-reads.md`,
+`realizations.md` and `reduction.md`), and found no false theorem.
+
+**The labels of this file.** Phase 45 renamed most pencil labels, and the entries above name the nodes that are left by
+their labels of today. They speak of `pencil.tex`, `main-component.tex` and `pencil-d.tex` as they stood, and also name
+labels that are gone. Retired by Phase 45, with where the content is now:
+
+| Label | Now |
+|---|---|
+| `thm:pencil-lifted-open-ear`, `thm:pencil-lifted-open-ear-four`, `thm:pencil-lifted-open-ear-three` | cases of `thm:pencil-chain-long`, `thm:pencil-chain-four`, `thm:pencil-chain-three` |
+| `thm:pencil-lifted-contract-additive`, `cor:pencil-lifted-contract-rigid` | cases of `thm:pencil-contract-additive`, `cor:pencil-contract-planar-rigid` |
+| `lem:pencil-cut-nondegeneracy` | a case of `lem:pencil-move-one-side` |
+| `lem:two-pencil-extension-iff` | part (2) of `lem:pencil-hinge-in-two-pencils`, since split off as `lem:pencil-every-hinge-in-two-pencils` |
+| `lem:pencil-rigid-good-ear` | part of `lem:pencil-triangle-or-degree-two` |
+| `def:pencil-step-applies` | the list of cases that opens `pencil-induction.tex`, and the proof of `thm:pencil-lifted-rank-three` |
+| `def:pencil-claims`, `thm:pencil-lifted-main-component`, `rem:pencil-lifted-main-component`, `lem:pencil-jj-embed-edges` | dropped |
+| `fmlnote:pencil-lifting-planes`, `fmlnote:pencil-jj-embed-edges` | `fmlnote:pencil-lifting-space` |
+| `sec:pencil-roadmap` | the overview, `sec:pencil-theorem` |
+| `sec:main-component`, `sec:main-component-carrier`, `sec:main-component-flat`, `sec:pencil-d-chains`, `sec:pencil-d-reduction`, `sec:pencil-d-nondegenerate` | subsections of the old chapters |
+
+Retired before Phase 45, by round 4 of the post-Phase-40 cleanup, by Phase 43 (43b, 43c and 43d) or earlier (the
+entries, those sections and the git history have each): `lem:case-III-claim-6-11-base`, `lem:case-III-claim612-points-affineIndep-witness`,
+`lem:case-III-seed-rank-bridge`, `lem:deficiency-core-bound`, `lem:extensor-pair-through-given-point`,
+`lem:pencil-chain-side-distance`, `lem:pencil-contract-core-plane`, `lem:pencil-contract-core-rank`,
+`lem:pencil-curve-limit`, `lem:pencil-cut-case`, `lem:pencil-degree-two-chain`, `lem:pencil-generic-one-ear`,
+`lem:pencil-generic-pendant-triangle`, `lem:pencil-nonsimple-case`, `lem:pencil-splitoff-curve`,
+`lem:pencil-splitoff-ear-extension`, `lem:pencil-splitoff-flexes`, `lem:pencil-weighted-lifting-system-local`,
+`lem:pencil-x0-distinct-statement`, `def:pencil-main-component-statements`, `sec:main-component-splitoff`,
+`sec:pencil-girth-chain`, `sec:pencil-main-component-route`, `thm:pencil-conditional-realization-main-component`,
+`thm:pencil-conditional-realization-pair`, `thm:pencil-generic-step`, `thm:pencil-x0-base-generic`,
+`thm:pencil-x0-contract-rigid`, `thm:pencil-x0-generic-attains`, `thm:pencil-x0-splitoff`.
+**Result: unchanged, 0 pending / 50 done / 1 closed as superseded** (of 51).
+
 ## Retroactive coverage
 
 - **Molecular program (Phases 17–22a): scanned 2026-06-04** — candidates folded

@@ -190,7 +190,7 @@ to `<path>` here (with Lean sources rehomed under `CombinatorialRigidity/`).
 | ⋮ Cleanup round (ARREARS: what HOMES left) | the blueprint's dependency-graph debt, the friction log's archive sweep, the splits of four molecular files past the size cap, and `RecordsLinks` moved to `Graph` with its link hypotheses restated (Lean, blueprint edges and notes; no main result's statement) | ✓ Complete — the blueprint's missing dependency edges 16 to 0, the four files split, the link hypotheses in `RecordsLinks` terms (three weakened at the PI's word), no main result's statement changed (see `notes/Phase42-arrears.md`; round manual: `CLEANUP.md`) |
 | 43. A simpler pencil proof (post-program) — PENCIL-NATURAL | the pencil proof's route in `Molecular/Molecule/Pencil/` and its three chapters, no main result's statement (sub-lettered, 43a–43d) | ✓ Complete — one shape of proof in every dimension, the reduction on structural cases and a road map of the proof, no main result's statement changed (see `notes/Phase43d.md`; plan `notes/Phase43-design.md`) |
 | 44. The pencil proof against its sources (post-program) — PENCIL-SCENES | the exposition and citations of the three pencil chapters; in `Molecular/Molecule/Pencil/`, one rename, docstrings and the flat split in every dimension; no main result's statement | ✓ Complete — each classical piece of the three pencil chapters cites its source, the road map says what is classical and what is new, and the flat split is proved in every dimension; no main result's statement changed (see `notes/Phase44.md`; plan `notes/PencilScenes.md`) |
-| 45. The pencil proof made readable (post-program) — PENCIL-READ | the exposition of the pencil proof: one new chapter read start to finish, then the three pencil chapters rebuilt against it (sub-lettered, 45a to 45c closed, 45d open); no main result's statement | ◐ In progress — 45d (RESTRUCTURE, the three chapters rebuilt as six) opened 2026-11-18; its first chapter, the reduction, is written, and on 2026-12-02, after six rounds of comments, the PI signed it off as the pattern for the other four; the work log's small agent tasks queued before the chapters are done (the Lean file fold, S18, S19, the lettered-list renderer and the moves of decision 4, which put the partition lemmas in the deficiency chapter, landed; the incidence lemma tried and not adopted, then adopted at the stop and landed); the second chapter, pencil realizations, is written (2026-12-03), the first from the pattern alone; the two reads of each of the two chapters, with an audit of the second against the Lean, are merged and acted on; the PI's short stop was held 2026-12-08, and both chapters are rewritten by its answers; an audit of the rewritten realizations chapter against the Lean found its statements faithful and twelve wordings to fix, all made, eleven on 2026-12-08, two of them with the incidence lemma, and the last by the PI's choice on 2026-12-17; the PI began the read on 2026-12-08 and found the two chapters' openings hard to follow, a list of conventions where the chapter's logic should be; a rule for openings, from how the reference papers open their sections, is on trial, and the reduction chapter's opening is rewritten by it as a sample (2026-12-08); the two Lean changes left, tried one at a time while the PI reads, passed their tests and landed (2026-12-08), and the PI kept both; the PI passed the sample's opening on 2026-12-17 and the paragraphs that took its sentences on 2026-12-18, after four places were rewritten; the Lean names pinned to four statements of the second chapter are trimmed by the rule on pins, and two more statements are split in two, as the PI approved (both 2026-12-17); the overview's remaining sentences in which objects act were rewritten while the PI reads (2026-12-17), and wait for the PI's read; the second chapter's opening is rewritten by the rule on openings (2026-12-18), at under a quarter of its length; the PI read it as far as its first subsection (2026-12-18) and asked for the chapter to be reorganized, with less of the Lean's structure in the text, and the same day approved a rebuild of it on a new outline, with rules for ranking the text on trial; the rebuild's first part, the chapter's opening and its first subsection, the definition, is written, and the PI read and passed it (2026-12-18); the reduction chapter now says once that "hinge" also names a hinge's extensor, as the PI chose at that read; the other four subsections, on the hinge of an edge, on the three kinds of realization of the theorem's claims, on dimension three and on examples, are rebuilt (2026-12-19), at 1,121 lines where the chapter had 1,404, and the PI read and passed them the same day; the PI then read the reduction chapter, which ended the read, and released the three long chapters, with one point, that its comments on dimension three go in a subsection of their own, which is written (2026-12-19); the third chapter, on lifting pictures, is opened the same day, with its introduction, the first paragraph of each of its seven sections and a plan of six further steps; the first step is landed, in two commits (2026-12-19): the chapter's first section, with the definitions of a lifted picture in every dimension and the lemma that it is a pencil realization, a note on what the formalization fixes in advance, and the two statements that open the section on dimension three, five statements of the old chapters merged into these or dropped; the PI read this step and the reduction chapter's new subsection (2026-12-20) and asked for a comment on why the proof uses lifted pictures, which is a remark at the end of the chapter's first section; the second step is landed (2026-12-20): the section on the general lifted picture, with the statement that the induction proves and the lemma that one lifted picture suffices for it, four statements of the old chapters merged into these or dropped; the PI then asked that the overview say why the proof uses lifted pictures, or point to the remark (2026-12-20), and the overview now says so, in a paragraph of its section on lifting pictures, with the literature in its last section, while the remark keeps the form in every dimension (2026-12-20); the third step is landed (2026-12-20): the section on linear maps of the lifted points, with the changes of the heights that do not change the rank, the embedding of a lower dimension, and what a pencil realization is in dimension two, told once, two statements of the old chapters merged into these; the fourth step is landed, in two commits (2026-12-20): the section on the flat lifted picture, with the lifting planes over a picture, the planar framework of a picture, the lower bound on the dimension of the lifting space, the rank at zero heights and the description of the motions there, three statements of the old chapters merged into these or dropped; the pointers to dimension two that the PI asked for are added (2026-12-20), after the definition of a pencil realization and in the overview's section on every dimension; the fifth step is landed (2026-12-20): the section on the dimension of the lifting space, with the theorem that at a general picture it is three more than the planar deficiency, proved from Katoh and Tanigawa's theorem in the plane, the credit to Jackson and Jordán's theorem over the real numbers, and the case of the induction's statement for the graphs whose deficiencies in the plane and in dimension `d` are equal, three statements of the old chapters merged into these or dropped; the PI asked what the theorem is in dimension two (2026-12-20): there a pencil realization is a panel-hinge framework in the plane and the first two claims are the classical theorem, and the formalization, which states them from dimension three, is to state them from dimension two, a small change that the PI approved; the sixth and last step is landed (2026-12-21): the section on dimension three, which gives each result of the chapter in dimension three beside the overview's statement, and the section of examples and remarks, with the theta graph, the bound on the dimension of the lifting space by the number of bodies, a count of parameters and two remarks on scene analysis, and the short chapter that only pointed at this one is deleted; the PI has read the chapter whole (2026-12-21) and asked for figures in it, which the queued phase on figures takes; the change for dimension two is landed (2026-12-21), and the text says there that the first two claims are Katoh and Tanigawa's theorem in the plane; the two reads of this chapter are in (2026-12-21), with no false result found, and are acted on: the chapter is a tenth shorter, with a new example, a picture at which the lifting space is larger than at a general one, and two of its lemmas have shorter proofs, in the text and in Lean; the chapter on the induction is opened as two, the steps and the case analysis, and three subsections of the steps are written (2026-12-21): how a step is proved, the steps at a cut vertex and at a path of bridges, and what a chain adds to the rank, with the bound to which every step at a chain reduces, each once for every dimension, four statements of the old chapters merged into these or dropped; the contraction of a rigid set, the steps at cycles and at chains, the case analysis with the theorem in every dimension, the comparison with the overview in dimension three and the examples, are written, and both chapters are whole; the last chapter, on nondegenerate realizations, is written (2026-12-22), with claim (c) in every dimension by one induction, from dimension three on, and the two old chapters that were left are deleted; the two reads of the induction chapters are in, with no false result found, and both chapters are redrafted by them (2026-12-22), with the induction stated as a list of cases at the start, one notion of an additive set, and two new example graphs; the two reads of the last chapter found no false result, but false sentences between the results, most on dimension three, and that chapter is redrafted too (2026-12-22), with the cases of its induction as a list, base cases first, and an example of a lift that does not extend; the overview's own edits are made, and the PI approved the table of new labels, two directory names and ten deletions of unused Lean (2026-12-22); the labels and the two directory names are changed and the ten deletions made (2026-12-22); next, the close (see `notes/Phase45d.md`; plan `notes/Phase45-design.md` §9.3) |
+| 45. The pencil proof made readable (post-program) — PENCIL-READ | the exposition of the pencil proof, and in `Molecular/Molecule/Pencil/` names and shorter proofs; no main result's statement (sub-lettered, 45a–45d) | ✓ Complete — one new chapter tells the proof from start to finish, and six chapters behind it give it in full in every dimension, in place of the three earlier ones; no main result's statement changed (see `notes/Phase45d.md`; plan `notes/Phase45-design.md`) |
 
 The Status table is a **thin index**: each cell is a status marker plus
 at most one short scope clause and a `(see notes/PhaseN.md)` pointer —
@@ -1396,213 +1396,29 @@ statements read as at the open, and their axioms are the standard three, byte-id
 the sources do not shorten the route. Left for a later round: the `x0` in names and labels, the
 six duplications between `Lifted/` and `EveryDimension/` (`notes/pencil-scenes/simplify-ii.md`),
 and a general scene space, which is ORIGAMI's opening recon's to decide. Next: PENCIL-READ,
-opened 2026-11-15 as Phase 45 (§45), then ORIGAMI's open, with the PI. Detail →
+opened 2026-11-15 as Phase 45 and closed 2026-12-22 (§45). Detail →
 `notes/Phase44.md` + `notes/PencilScenes.md`.
 
-### Phase 45 — The pencil proof made readable (PENCIL-READ, post-program; sub-lettered, 45a to 45c closed, 45d open)
+### Phase 45 — The pencil proof made readable (PENCIL-READ, post-program; sub-lettered, 45a–45d)
 
-**◐ In progress** (opened 2026-11-15 with the PI; plan, the PI's decisions (§1, verbatim) and the
-layers `notes/Phase45-design.md`; work logs `notes/Phase45a.md` to `notes/Phase45d.md`). After Phase 44 the PI read
-the three pencil chapters and found them still difficult to follow, short of the goal that a
-mathematician working in rigidity theory can understand them, and asked for a phase to make them
-clear, with large rewrites allowed. The coordinator's read at the open put the trouble in the
-structure, not the sentences: the theorem is not stated plainly at the start, the road map precedes
-every definition, the chapters follow the order of the formalization so that each idea appears
-twice, there is no figure, statements are in the formalization's language, and side material sits
-in the main line (design doc §2). The PI's four decisions: a new chapter in the manner of a paper
-and then the three chapters rebuilt against it, in sequence; dimension three carries the story,
-with one section on what changes in dimension `d`; blueprint nodes may be merged, moved, restated
-or dropped and Lean declarations renamed, with every simplification found reported to the PI; and
-the reader is a rigidity theorist who has not studied Katoh and Tanigawa's proof or the earlier
-chapters. No main result's statement changes, and no Lean proof on the phase's own initiative. By
-stable code: **PAPER** (45a, closed 2026-11-18) wrote the new chapter, which replaced the road map
-`sec:pencil-roadmap`: the theorem in plain words, preliminaries, examples with figures, lifting
-pictures, the proof in dimension three with its main steps argued and the rest sketched, every
-dimension, and a guide to the details. The rebuild of `pencil.tex`, `main-component.tex` and
-`pencil-d.tex` against it is split in three: **GROUNDWORK** (45b, closed 2026-11-18) was its
-mechanical part; **MERGE** (45c, closed 2026-11-18) made the Lean changes the PI approved at 45b's
-close; and **RESTRUCTURE** (45d, open) rebuilds the three chapters as six, in the new chapter's
-order, each result once. The result is tested by cold reads: fresh readers given the rendered text and the
-reader's brief only, at the open as a baseline, during the writing and at each layer's close
-(design doc §4). **45a, closed 2026-11-18.** The new chapter is
-`blueprint/src/chapter/pencil-theorem.tex`, in nine sections: the theorem in three plain claims,
-moved there from `pencil.tex`; preliminaries; examples; lifting pictures; the reduction of the
-first two claims to simple two-edge-connected graphs; the induction on lifted pictures; the third
-claim's own induction; every dimension; and what is classical and new, with a guide to the later
-chapters and a dictionary of their terms. It has eleven figures. Five cold reads are banked in
-`notes/pencil-read/`; the two at the close found nothing false. At the close, a stop, the PI
-settled the readers' structural points item by item: the proof under the theorem is a pointer,
-each restated statement names its source in its title, the comparison with Katoh and Tanigawa's
-cases is told once, the chapter argues with points throughout and says up front that the
-formalization uses panels, and the chapter says where the question came from (design doc §1 and
-§5.17). **45b, opened and closed 2026-11-18**, did what needed no decision of the PI: the coined names
-out of the Lean and the blueprint's labels, by a table the PI approved (`X0Attains` became
-`HasLiftedRank`, `IsX0Graph` became `SimpleConnectedTwoLeDegree`; design doc §8.2), with no proof
-changed; the changes the PI agreed at 45a's close (two rank facts stated in general, a shorter
-proof of one deficiency bound, a node and a Lean proof that lifted pictures lose nothing, three
-corrections to the chapters); and a read-only inventory of the three chapters, banked in
-`notes/pencil-read/rebuild/`: the two long sections of `pencil-d.tex` read whole with no error
-found, the duplication leads verified or refuted and priced, and a table of all 262 environments,
-each with its counterpart in the other dimension, its users and a proposed fate. At its close, a
-stop, the PI settled the rest of the rebuild in ten decisions (design doc §1, verbatim, and §9):
-a result in dimension three that its every-dimension form covers is told once, as that form's
-case, and where a compiled derivation exists the Lean follows; the chain step with three interior
-bodies becomes one argument for dimensions three to six, and its proof by the pairing of lines
-goes; formalization plumbing leaves the blueprint; the lemmas about partitions move to the
-deficiency chapter; Lean left with neither a caller nor a node is deleted, the explicit polygons
-in dimension three excepted; labels and file names are renamed once, by a table the PI approves,
-at the end. **45c, MERGE, opened and closed 2026-11-18**, ran without the PI (design doc §9.2): the steps
-and lemmas in dimension three that have a compiled derivation from their every-dimension forms
-are now those derivations, the chain step with three interior bodies holds in dimensions three to
-six, the contraction theorem no longer asks connectivity and degree two, and the Lean this left
-with neither a caller nor a node is deleted: 48 declarations, 2,492 lines net. The blueprint
-moved only as far as its checks required. **45d, RESTRUCTURE, opened 2026-11-18** with the PI
-(design doc §9.3): five chapters in the order of the new chapter's sections, one per commit, the
-old three shrinking to nothing; two stops, after the first rebuilt chapter and at the close; the
-push of master held until the close, then released by the PI on 2026-12-21, with the old chapters
-still beside the rebuilt ones. The first chapter, the reduction, is written
-(`pencil-reduction.tex`). Item 14, which the PI added on 2026-11-24, is landed: two new results on
-how large the pencil realizations are among the molecular frameworks, with no main result's
-statement changed. Item 15, the thirteen one-sentence formalization notes of `pencil-d.tex`
-rewritten as prose, is landed too, and so is item 16, which the PI added the same day: the
-reduction's induction runs over loopless multigraphs, and the loops get their hinges once, at the
-end, with no main result's statement changed. At the fifth round of the first stop (2026-12-02) the PI dropped one
-lemma's unused second statement with its Lean, approved the two small Lean simplifications (S18,
-S19), and asked that the Lean follow the text wherever the text has the simpler argument.
-The step at parallel edges was restated and proved by motions the same day, in the Lean and the
-text. At the sixth round, the same day, the PI pointed at sentences in which a mathematical object
-acts ("a loop asks nothing of a motion"); the reduction chapter and the overview's subsection on
-the reduction are reworded, the rule is in `blueprint/AUTHORING.md`, and the other chapters are
-queued (item 20, and an open entry of `notes/FRICTION.md`). The PI signed off the reduction chapter the same day, as the
-pattern for the other four. On 2026-12-03 the PI changed how those four are written and read: a
-third, short stop after the realizations chapter; the three long chapters in several commits
-each, an opening commit and then one to a group of subsections; and two reads of each chapter at
-its completion, a cold reader's and one against the PI's six rounds. The work log's small items queued
-before the chapters are done: the Lean file fold, the web's lettered lists, the incidence-lemma witness (not adopted), and
-the moves of decision 4, which put the estimates on partitions in the deficiency chapter (one
-lemma, on screw spaces, waits for a home). The second chapter, pencil realizations, landed
-2026-12-03 (`pencil-realizations.tex`): the definitions of the theorem in every dimension with
-their forms in dimension three, the polarity, the hinges an edge can have, and nondegenerate
-realizations; it is the first chapter written from the pattern with no round of the PI's. Its
-two reads and an audit of its statements against the Lean were merged the same day
-(`notes/pencil-read/realizations.md`): a table sets out how
-each definition in every dimension compares with the theorem's in dimension three; one false
-sentence of a remark is corrected, and three places where the text disagreed with the
-formalization; one Lean declaration that the merge had left unpinned is pinned again; and eight
-questions on its nodes and terms wait for the PI. The reduction chapter's two reads were merged the
-same day (`notes/pencil-read/reduction.md`): as the PI had signed that chapter off, only ten
-sentences and clauses changed, those that were false or inconsistent, within the chapter or with
-the terms of the realizations chapter, and ten questions on its structure and wording wait for
-the PI. The PI's short stop was held on 2026-12-08. Its answers, of which the text is written
-and the Lean is begun: in
-dimension three a pencil realization has one name, with its points as data; the mutual
-incidence of adjacent bodies has a lemma of its own; the paragraph on dimension three follows
-each proof; the closed neighbourhood has a symbol (these landed 2026-12-08 in the realizations
-chapter, with a shorter proof that the polarity exchanges points and panels, and with three
-of its passages moved, so that it ends on nondegenerate realizations); one Lean corollary
-with no caller goes (deleted 2026-12-08),
-the incidence lemma is adopted after all (landed 2026-12-08), and three shorter Lean proofs are
-tried, each by a test the PI set; the lemma of `meet.tex` that equal nonzero extensors span the same
-subspace is stated for any number of vectors, where it had two (landed 2026-12-08); and the
-reduction chapter is revised where its two readers found it unclear (landed 2026-12-08: the
-count at parallel edges is told as the overview tells it, each paragraph on dimension three
-follows its proof, sizes are given in symbols, the terms of earlier chapters are explained, and
-four rules from the stop are in `blueprint/AUTHORING.md`). An audit
-of the rewritten realizations chapter against the Lean (2026-12-08) found every statement
-faithful to its formalization and twelve wordings to fix, three of them sentences that are
-false or misleading; eleven of the fixes were made the same day, two of them with the incidence
-lemma, and the twelfth on 2026-12-17, in the wording the PI chose. The three shorter Lean proofs that were tried
-passed the PI's tests and landed (2026-12-08: the polarity's two transport lemmas; the hinge of
-two pencils in dimension three, derived from the statement in every dimension; and the bound of
-a partition's value by the values of single bodies, now proved by the identity that the text
-gives, which the PI kept on 2026-12-17). The PI
-reads the two rewritten chapters before the three long ones are written, and began on
-2026-12-08 with their openings: they read as a list of conventions, notations and remarks
-about the text, where the logic and the organization of the chapter should be. The reference
-papers (Katoh and Tanigawa 2011, Jackson and Jordán 2010, Jordán 2016) open a section in a few
-lines on what it proves and what uses it, keep notation in one place, and define a term where
-it is first used; a rule to that effect is on trial in `blueprint/AUTHORING.md`. The reduction
-chapter's opening is rewritten by that rule as a sample for the PI (2026-12-08): what the
-chapter proves and what uses it, the order of its sections and three sentences of conventions,
-at under half the old length, with each other term explained where the chapter first uses it.
-The PI passed the sample, its opening on 2026-12-17 and the paragraphs that took its sentences on
-2026-12-18, after four places were rewritten, and approved symbols for a realization, its rank
-and its motions. On 2026-12-17 the Lean names pinned to the second chapter's statements were
-trimmed by the rule on pins, two of its statements were split in two, and the overview's remaining
-sentences in which objects act were rewritten. The second chapter's opening is rewritten by the
-rule on openings (2026-12-18): what the chapter proves and what uses it, the order of its
-sections and four sentences of conventions, at under a quarter of the old length, with each other
-term explained where the chapter first uses it and the table of its four comparisons at the
-chapter's end. The PI read it as far as its first subsection, asked for the chapter to be
-reorganized, with less of the Lean's structure in the text, and approved a rebuild on a new
-outline of five subsections; the opening and the first, the definition, are rebuilt, and the PI
-read and passed them (2026-12-18); the other four, on the hinge of an edge, on the realizations
-of the three claims, on dimension three and on examples, are rebuilt (2026-12-19), the chapter
-1,121 lines for 1,404, and the PI read and passed them the same day. The PI then read the
-reduction chapter, which ended the read, and released the three long chapters; the one point of
-that read is that the chapter's comments on dimension three go in a subsection of their own, as
-in the realizations chapter; that subsection is written (2026-12-19). The third chapter, on
-lifting pictures, is opened (2026-12-19): its introduction, the first paragraph of each of its
-seven sections, and a plan by which its results move into it in six further steps
-(`notes/pencil-read/lifting.md`). The first step is landed, in two commits (2026-12-19): the
-chapter's first section, with the definitions of a lifted picture in every dimension and the
-lemma that it is a pencil realization, a note on the formalization, and the two statements that
-open the section on dimension three. The PI read it, and the reduction chapter's new subsection,
-on 2026-12-20, and asked for a comment on why the proof uses lifted pictures: a remark at the end
-of the first section says what the coordinates give (a condition linear in the heights, and the
-rank at zero heights from the plane) and what the literature has. The second step is landed
-(2026-12-20): the section on the general lifted picture, with the statement that the induction
-proves, the lemma that one lifted picture suffices for it, told once in every dimension, and a
-name, a regular picture, for a picture at which the lifting space is smallest. The PI then asked
-that the overview say why the proof uses lifted pictures, or point to the remark (2026-12-20):
-its section on lifting pictures now has the reason, its last section the literature, and the
-remark the form in every dimension (2026-12-20). The third step is landed (2026-12-20): the
-section on linear maps of the lifted points, with the changes of the heights that do not change
-the rank, the embedding of a lower dimension, and, told once, what a pencil realization is in
-dimension two. The fourth step is landed, in two commits (2026-12-20): the section on the flat
-lifted picture, with the lifting planes over a picture, the planar framework of a picture, whose
-motions they are, the lower bound on the dimension of the lifting space by the planar
-deficiency, the rank at zero heights, told once in every dimension, the description of the
-motions at zero heights by the lifting planes, and the case of the induction's statement that
-the flat lifted picture gives. The pointers to dimension two that the PI asked for are added
-(2026-12-20): a sentence after the definition of a pencil realization, and one in the overview's
-section on every dimension, each pointing at the paragraph that tells it. The fifth step is
-landed (2026-12-20): the section on the dimension of the lifting space, with the bound on the
-planar framework of a general picture from Katoh and Tanigawa's theorem in the plane, the
-theorem that the lifting space of a general picture has dimension three more than the planar
-deficiency, the credit to Jackson and Jordán's theorem over the real numbers, and the case of
-the induction's statement for the graphs whose deficiencies in the plane and in dimension `d`
-are equal. The PI asked what the theorem is in dimension two (2026-12-20): a pencil realization
-in the plane is a panel-hinge framework, so the first two claims there are Katoh and Tanigawa's
-theorem in the plane, and the formalization, which states them from dimension three, proves them
-from dimension two with one case added; the PI approved that change. The sixth step, the
-chapter's last, is landed (2026-12-21): the section on dimension three, where the lifted points
-are the points of the bodies in the overview and the normals of the panels in this chapter, with
-each result of the chapter beside the overview's statement, and the section of examples and
-remarks, with the theta graph, the bound on the dimension of the lifting space by the number of
-bodies, a count of parameters and two remarks on the scenes of scene analysis; `pencil.tex`,
-which only pointed at this chapter, is deleted. The first two claims are proved from dimension
-two on (2026-12-21); the third, and with it the main result, is stated from dimension three.
-The chapter's two reads are in and acted on (2026-12-21): no false result was found, the chapter is a
-tenth shorter, with a new example, a picture at which the lifting space is larger than at a general
-one, and two of its lemmas have shorter proofs. **Next:** the chapter on the induction on lifted
-pictures is written (2026-12-21 and 22), as two chapters, the steps and the case analysis, each with
-its examples or its comparison with the overview in dimension three. The last chapter, on nondegenerate
-realizations, is written (2026-12-22): claim (c) in every dimension, by one induction on the number of
-bodies, in 1,910 lines where the two old files it replaces had 2,540, and with 52 pinned Lean names
-where they had 77. `main-component.tex` and `pencil-d.tex` are deleted, and two remarks on the lifting
-space are moved to the overview's end. The two reads of the induction chapters found no false result, and
-both chapters are redrafted by them (2026-12-22): the induction is stated at the start as a list of cases,
-base cases first, and the case analysis is a tenth shorter. The two reads of the last chapter found no
-false result, and it is redrafted by them the same day, on the same plan, with an example of a lift that
-does not extend. The overview's own edits have begun (2026-12-22): its account of the induction on lifted
-pictures follows the two chapters, with one short argument for the additive set in place of a table of six
-cases. So does its account of claim (c). Its last section now says what is open: among other questions, which
-graphs have a nondegenerate realization, with the 933 small graphs tested. The table of new label
-names is written and waits for the PI, and the reader-facing summaries describe the six chapters
-(`notes/Phase45d.md`).
-Detail →
-`notes/Phase45d.md` + `notes/Phase45-design.md`.
+**✓ Complete** (opened 2026-11-15 and closed 2026-12-22, both with the PI; work logs `notes/Phase45a.md` to
+`notes/Phase45d.md`; plan, with the PI's decisions verbatim, `notes/Phase45-design.md`). After Phase 44 the PI found the
+three pencil chapters still difficult to follow, and asked that a mathematician working in rigidity theory be able to
+understand them. The trouble was the structure: the chapters followed the order of the formalization, told each idea
+twice and had no figure. By stable code: **PAPER** (45a) wrote one new chapter, read from start to finish, with eleven
+figures (`pencil-theorem.tex`): the theorem in three plain claims, examples, lifted pictures, the proof in dimension
+three, what changes in dimension `d`, and what is classical and what is new. **GROUNDWORK** (45b) took the coined names
+out of the Lean and the labels, by a table the PI approved, and made an inventory of the three chapters. **MERGE** (45c)
+derived steps in dimension three from their forms in every dimension and deleted what this left unused, 2,492 lines of
+Lean net. **RESTRUCTURE** (45d) rebuilt the three chapters as six, each result told once, in every dimension that its proof covers:
+`pencil-realizations.tex`, `pencil-lifting.tex`, `pencil-reduction.tex`, `pencil-induction.tex`, `pencil-cases.tex` and
+`pencil-nondegenerate.tex`. Fresh readers read the new chapter and each of the six, and found no false theorem. In the
+Lean, some proofs follow the text's shorter arguments, claims (a) and (b) hold from dimension two on, and the
+directories are `Pencil/Lifted/` and `Pencil/EveryDimension/`. No main result's statement changed, up to names, and the
+axioms of the 21 `formalization.yaml` main results are the standard three. The rules of the writing are in
+`blueprint/AUTHORING.md`. The PI closed the phase before reading three of the chapters: the list of what is not read,
+with the findings on the Lean that wait for the PI, is `notes/pencil-read/unread-by-the-pi.md`, for the open of the next
+phase. Next: PENCIL-FIGURES's open, with the PI. Detail → `notes/Phase45d.md` + `notes/Phase45-design.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 
@@ -1636,8 +1452,8 @@ the PI opened **ARREARS**, a cleanup round of what HOMES left; it closed 2026-11
 the PI queued **PENCIL-NATURAL** ahead of ORIGAMI, and opened it the same day as Phase 43, closed 2026-11-08, §43
 above. On 2026-11-09 the PI queued **PENCIL-SCENES** ahead of ORIGAMI, and opened it on 2026-11-12
 as Phase 44, closed 2026-11-13, §44 above. On 2026-11-15 the PI asked for **PENCIL-READ**, ahead
-of ORIGAMI, and it opened the same day as Phase 45, §45 above. On 2026-11-18 the PI queued **PENCIL-FIGURES** and **PENCIL-NONDEG**
-behind it, ahead of ORIGAMI.)
+of ORIGAMI, and it opened the same day as Phase 45, closed 2026-12-22, §45 above. On 2026-11-18 the PI queued **PENCIL-FIGURES** and **PENCIL-NONDEG**
+behind it, ahead of ORIGAMI, so **the next phase is PENCIL-FIGURES**, which opens with the PI.)
 A longer **unqueued**
 idea backlog from the same survey (KT-template subvariety questions,
 e.g. Tanigawa's identified-panel-hinge Problem 1, plus known-math
@@ -1751,13 +1567,14 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
   after its read-only recons, and closed 2026-11-13 (§44 above; work log `notes/Phase44.md`, plan
   and recon record `notes/PencilScenes.md`). **Next:** PENCIL-READ (below).
 - **PENCIL-READ** — the pencil proof made readable to a rigidity theorist: asked for by the PI on
-  2026-11-15, ahead of ORIGAMI, and opened with the PI the same day as Phase 45 (§45 above; plan
-  `notes/Phase45-design.md`; 45a, 45b and 45c closed 2026-11-18; 45d, RESTRUCTURE, open). In progress. **Next after it:**
-  PENCIL-FIGURES (below).
+  2026-11-15, ahead of ORIGAMI, opened with the PI the same day as Phase 45, and closed 2026-12-22 (§45 above;
+  work log `notes/Phase45d.md`, plan `notes/Phase45-design.md`). **Next:** PENCIL-FIGURES (below).
 - **PENCIL-FIGURES** — figures for the chain steps of the pencil proof, which the new chapter
   shows only as a graph: queued by the PI on 2026-11-18, ahead of ORIGAMI, to be drawn against
-  the text as Phase 45 leaves it (candidates: `notes/Phase45-design.md` §9.4; the codename is the
-  coordinator's). On 2026-12-21 the PI asked for figures in the lifting chapter too (same place). Not open. **Next after it:** PENCIL-NONDEG (below).
+  the text as Phase 45 left it (candidates: `notes/Phase45-design.md` §9.4; the codename is the
+  coordinator's). On 2026-12-21 the PI asked for figures in the lifting chapter too (same place). **Its open takes the
+  PI's comments on the text of Phase 45 that the PI had not read at the close**, with the findings on the Lean that wait
+  for the PI: `notes/pencil-read/unread-by-the-pi.md`. Next in the queue; not open. **Next after it:** PENCIL-NONDEG (below).
 - **PENCIL-NONDEG** — a research phase on which graphs have a nondegenerate pencil realization,
   the counterpart for the theorem's third claim of a characterization: queued by the PI on
   2026-11-18, ahead of ORIGAMI. Two necessary conditions are known

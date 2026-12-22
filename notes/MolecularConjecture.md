@@ -824,11 +824,14 @@ main-component statements and folded a duplicate theorem. Summary: ROADMAP §43.
 after read-only recons, and closed 2026-11-13: the exposition of the pencil proof against its
 sources in scene analysis (Whiteley 1982, 1984, 1989; Sugihara 1984), no main result's statement
 changed. Summary: ROADMAP §44. **Phase 45** (PENCIL-READ, plan `notes/Phase45-design.md`) opened
-2026-11-15 with the PI: the exposition of the pencil proof made readable to a rigidity theorist, a
-new chapter (45a, PAPER, closed 2026-11-18) and then the three pencil chapters rebuilt
-against it (45b and 45c closed 2026-11-18; 45d, RESTRUCTURE, open, `notes/Phase45d.md`); no main result's statement changes. Summary: ROADMAP §45. Still queued, codenamed:
+2026-11-15 with the PI and closed 2026-12-22, in four sub-phases: the exposition of the pencil proof
+made readable to a rigidity theorist, by a new chapter (45a, PAPER) and then the three pencil
+chapters rebuilt behind it as six (45b, GROUNDWORK; 45c, MERGE; 45d, RESTRUCTURE,
+`notes/Phase45d.md`), no main result's statement changed. Summary: ROADMAP §45. Still queued, codenamed:
+**PENCIL-FIGURES** (figures for the pencil chapters, the next phase to open, with the PI) and **PENCIL-NONDEG**
+(which graphs have a nondegenerate pencil realization), both planned in `notes/Phase45-design.md` §9.4;
 **ORIGAMI** (the planar-blocks / molecular-origami
-conjecture, `notes/Origami.md`, the next phase to open after Phase 45, with the PI), **PIN** (a second,
+conjecture, `notes/Origami.md`, after those two, with the PI), **PIN** (a second,
 independent proof of the 2-d molecular conjecture by Jackson–Jordán 2008's
 pin-collinear route, re-scoped at 40a's close; unplanned), **UPSTREAM** (mathlib upstreaming) and
 **VERSO** (the paused verso-blueprint port).

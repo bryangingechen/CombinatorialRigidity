@@ -272,7 +272,7 @@ these sources, and says which parts of the proof are
 classical and which, as far as we have found, are new: the class of
 pencil realizations, the theorem and its three inductions.
 
-Phase 45, in progress, rewrites that account so that a mathematician
+Phase 45 rewrote that account so that a mathematician
 working in rigidity theory can follow it, again with no change to what the
 theorem says. The blueprint now has one chapter that is read from start to
 finish: the theorem in plain words, examples with figures, the proof in

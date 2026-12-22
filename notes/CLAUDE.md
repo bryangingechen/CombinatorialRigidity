@@ -33,6 +33,8 @@ edited; how this directory is organized is here.
 - **`pencil/`**: the Phase-39 (PENCIL) research corpus. Its manual,
   `notes/pencil/CLAUDE.md`, auto-loads in that subtree. Find a claim with
   `python3 notes/ledger.py --label '(BE-216)'`, not `grep`.
+- **`pencil-read/`**: Phase 45's record (the readers' reports, the PI's words, the
+  accounts of the rebuilt pencil chapters); `unread-by-the-pi.md` is still live.
 - **`attacks/`**, **`harness/`**: the research-side attack tracks and the
   harness's evidence (`HARNESS.md` binds both).
 - **`scripts/`**: the numerics harness (exact ℚ Python, plus `m2/`

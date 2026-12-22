@@ -323,7 +323,7 @@ status:
     are classical and which, as far as we have found, are new. In the Lean, the flat split is
     proved in every dimension, the three-dimensional flat rank follows from the every-dimension
     one, one definition is renamed and the docstrings cite their sources. The main results'
-    statements and axioms are unchanged. Phase 45 (in progress) rewrites the blueprint's exposition
+    statements and axioms are unchanged. Phase 45 (closed 2026-12-22) rewrote the blueprint's exposition
     of the pencil proof for a reader from rigidity theory: one new chapter read from start
     to finish, and behind it six chapters that give the proof in full in every dimension, each result
     once, in place of the three earlier ones. In the Lean, coined names are replaced by descriptive
