@@ -2,7 +2,7 @@
 """Declarations, their users and the import graph of the pencil Lean files (Phase 45b, slice 8).
 
 A read-only helper for `notes/pencil-read/rebuild/slice8-s2-duplications.md`. It reads the `.lean`
-sources at the working tree (no build) and has five commands:
+sources at the working tree (no build) and has six commands:
 
     python3 notes/pencil-read/rebuild/slice8_lean_graph.py decls <file.lean>
         every top-level declaration of the file (theorem, lemma, def, abbrev, structure,
@@ -38,6 +38,12 @@ sources at the working tree (no build) and has five commands:
         unpinned declarations follow the roots.
         With `--keep <name>` (repeatable; added at the open of Phase 45c), the named
         declaration counts as used whatever pins it, so it and what it uses stay.
+
+    python3 notes/pencil-read/rebuild/slice8_lean_graph.py unused <dir>
+        (added at Phase 45d's item 13) the declarations under <dir> with neither a caller nor a
+        blueprint pin, and those whose every use lies inside such a declaration, to a fixed
+        point; `@` marks one with an attribute (a `simp` lemma has uses that no scan of names
+        sees). Uses are counted as for `dead`.
 
 Modules are dotted names (`CombinatorialRigidity.Molecular.Molecule.Pencil.Grade.Chain`) or paths
 to `.lean` files. Written 2026-11-18 for slice 8; run from anywhere.
@@ -201,6 +207,9 @@ def main():
                         lab = re.findall(r"\\label\{([^}]*)\}", text[:m.start()])
                         hits.append(f"{lab[-1] if lab else '?'} ({tex.name})")
             print(f"{name}: {', '.join(hits) or 'no pin'}")
+    elif cmd == "unused":
+        scope = Path(sys.argv[2])
+        dead(scope if scope.is_absolute() else ROOT / scope, [], keep_pinned=True, unused=True)
     elif cmd == "dead":
         args = sys.argv[2:]
         keep = "--keep-pinned" in args
@@ -214,6 +223,11 @@ def main():
         sys.exit(__doc__)
 
 
+def has_attribute(path, start, end):
+    lines = path.read_text().split("\n")[start - 1:end]
+    return any(line.lstrip().startswith("@[") for line in lines)
+
+
 def pins():
     names = set()
     for tex in (ROOT / "blueprint" / "src").rglob("*.tex"):
@@ -222,7 +236,7 @@ def pins():
     return names
 
 
-def dead(scope, roots, keep_pinned=False, kept=frozenset()):
+def dead(scope, roots, keep_pinned=False, kept=frozenset(), unused=False):
     index = []  # (path, start, end, name)
     for p in sorted(scope.rglob("*.lean")):
         for start, end, _, name in decls(p):
@@ -289,12 +303,13 @@ def dead(scope, roots, keep_pinned=False, kept=frozenset()):
 
     # declarations with no user already (main results, pinned leaves) are not the deletion's
     already = closure(set())
-    chosen = (closure(chosen) - already) | chosen
+    chosen = already if unused else (closure(chosen) - already) | chosen
     total = 0
     for p, s, e, n in sorted(chosen, key=lambda d: (str(d[0]), d[1])):
         total += e - s + 1
         print(f"{str(p.relative_to(scope))}:{s}-{e} ({e - s + 1})  {n}"
-              f"{'  [pinned]' if is_pinned(n) else ''}")
+              f"{'  [pinned]' if is_pinned(n) else ''}"
+              f"{'  @' if unused and has_attribute(p, s, e) else ''}")
     print(f"total {len(chosen)} declarations, {total} lines")
 
 

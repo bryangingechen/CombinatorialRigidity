@@ -253,7 +253,8 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `home_page/index.md` re-summarized; the queue row's `done` set, the row the PI's to flip.
   At the stop the PI is given the list of prose not yet read (*Current state*).
   Done, 2026-12-22: `README.md`, `home_page/index.md`, `formalization.yaml` and `intro.tex` say what
-  the six chapters are, and no longer "main component"; at the close only "in progress" changes there.
+  the six chapters are, and no longer "main component"; at the close only "in progress" changes there. Every row of
+  the table, and MERGE's lists (a) to (g), are accounted for: `notes/pencil-read/item13-rows.md`.
 
 ## Blockers / open questions
 
@@ -264,11 +265,8 @@ scheduled:
 - **`S` for motions** (the PI, 2026-12-08, at 6.7): "S standing for motions might be confusing
   someday given that we also care about spaces of stresses in this area, but we can dea with
   that later." Not scheduled; item 13 puts it at the close.
-- **Declarations with neither a pin nor a caller**, not deleted, for the PI (`lifting.md`, C12,
-  C20, and the groups' accounts): `dotPerp_range_gradeSigma`, with the four that only it uses,
-  which formalizes a clause of `lem:pencil-d-condition-linear`;
-  `Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar`; `exists_hasPencilPlaneRealization_one_iff`,
-  without a pin since 35 (a); since group 4, four forms at `d = 3` of the flat rank and its corollary.
+- **Lean with neither a caller nor a node**, 27 declarations, not deleted, for the PI: the list, with a
+  recommendation for each group, is the last section of `notes/pencil-read/item13-rows.md`.
 - **The lower bound on `dim L(q)`, a finding by the same rule** (group 4's call 2; `lifting.md`,
   C18): the text counts on `F(q)`, and the Lean applies `lem:relative-deficiency-rank-bound`. With
   it, for the PI: whether the Lean states `Z(G, C) = F(q)` as the linear equivalence its proof builds.
@@ -278,9 +276,10 @@ scheduled:
 **All six chapters are written, their reads are acted on, and the overview follows them** (items 1, 5, 6, 7 and 9 to
 11). Item 12's table of labels is with the PI
 (`notes/pencil-read/item12-labels.md`, Q1 to Q3), and nothing is renamed before the answers.
-**The next concrete task is the rest of item 13 that does not wait for them**, easier while the labels are the old
-ones: every row of slice 9's node table accounted for by its fate, and MERGE's lists (a) to (g) (`notes/Phase45c.md`
-*Hand-off*) discharged or reported. After the answers: the rename (item 12), then the rest of the close.
+**The next concrete task is the rename**, on the PI's answers: `rename_pencil_labels_45d.py --write`, the changes by hand
+that `item12-labels.md` lists, `lake build` and the other gates, one commit. Then the rest of the close (item 13): the
+full build, the axioms of the 21 main results, the words "in progress", the queue row. What did not wait for the answers is
+done: the summaries for readers, and the account of the old chapters (`notes/pencil-read/item13-rows.md`).
 The findings on the Lean, for the PI, are lists in `induction.md`, `induction-reads.md`, `nondegenerate.md` and
 `nondegenerate-reads.md`; the largest is that the steps at `d = 3` follow from the general ones (about 500 lines).
 Open with the PI, to read: the chapters above; the overview's changed places (`item10-overview.md`); item 39's text, with its five calls; item 38's text, with its
