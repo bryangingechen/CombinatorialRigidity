@@ -1,7 +1,8 @@
 # Item 12 of Phase 45d: the table of labels and names, for the PI
 
 Decision 7 of `notes/Phase45-design.md` §9.1 is one table of labels at the end, approved by the PI and applied by a
-script. This is the table (2026-12-22). **Nothing is renamed yet.** A label is not printed: it is the address of a
+script. This is the table (2026-12-22). **The labels are renamed**
+(2026-12-22, `84f4edf3`), and the two directories of Q2 (`742da177`). A label is not printed: it is the address of a
 statement on the published site, the name on a node of the dependency graph, and how the Lean docstrings and the notes
 cite the text.
 

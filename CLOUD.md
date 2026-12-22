@@ -92,8 +92,12 @@ Measured 2026-12-22 on `f585ef0e`, on the VM of 4 cores, 15 GB of memory and 48 
 | `lake lint` | 18 s |
 | `inv bp`, the PDF | 139 s |
 
-So a worker has a warm tree about 12 minutes after its start. `inv web` and `checkdecls` were not measured: the
-probe's script had a fault there. `jq`, `perl` and `uvx` are on the VM. A dry run of a push to a new branch passed.
+So a worker has a warm tree about 12 minutes after its start. `jq`, `perl` and `uvx` are on the VM.
+
+The first worker, the same day (Sonnet, 33 turns, 36 minutes, three commits): `scripts/cloud-setup.sh --blueprint` took
+2 minutes, and the build beside the reading 8. All the gates of a commit, `blueprint/verify.sh` with `inv web` and
+`checkdecls` among them, took 9 minutes where nearly every module of the pencil proof rebuilds, and 3 for the deletions in
+six files. CI on the branch takes 9 to 12 minutes, so the coordinator has it for one commit before the next is pushed.
 
 ## Usage
 
@@ -111,3 +115,4 @@ dispatch too. A running worker cannot be stopped from here, so the control is at
 | Run | 5-hour window | Week | Beside it |
 |---|---|---|---|
 | the probe (Sonnet, 18 minutes, 6 turns) | 36% to 41%, not clean | 6% to 6% | this session, and up to three other workers |
+| 45d's three commits (Sonnet, 36 minutes, 33 turns) | 45% to 62%, not clean | 7% to 9% | this session's checks, and an Opus worker of another project |
