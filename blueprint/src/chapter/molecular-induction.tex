@@ -1302,9 +1302,11 @@ $(k-1)$-dof-graph. Katoh and Tanigawa use this clause only in the proof
 of their Lemma~4.8(ii). We prove the minimality there
 (\cref{lem:reduction-step-pos}).
 
-The ear steps of the pencil chapter (\cref{sec:main-component-short})
-suppress a vertex of degree two, and keep one of its two edges as the
-new edge that joins its neighbours.
+A chain is a path whose interior vertices have degree two
+(\cref{def:open-ear}). Some steps of the induction on lifted pictures, at
+a chain with two or more interior vertices
+(\cref{sec:main-component-short}), suppress one of these vertices, and
+keep one of its two edges as the new edge that joins its neighbours.
 
 \begin{lemma}[Suppressing a vertex of degree two]
   \label{lem:splitoff-deficiency-reuse}
@@ -1341,7 +1343,7 @@ new edge that joins its neighbours.
   two bounds are one theorem.
 \end{fmlnote}
 
-The ear steps of the pencil chapter whose ends are not adjacent
+The steps at a chain whose ends are not adjacent
 (\cref{sec:main-component-orbit}) compare a graph with the graph
 obtained from it by adding an edge.
 

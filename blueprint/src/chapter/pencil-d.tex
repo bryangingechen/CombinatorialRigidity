@@ -866,38 +866,15 @@ with three in dimensions three to six
 needs an ear step only at chains with four or more interior bodies, and
 at $d = 4$ it also needs the step at three.
 
-We compute ranks with joins, as in the proof of
-\cref{thm:pencil-d-flat-rank}. Let $(q, z)$ be a configuration in
-dimension $d$, with points $b$. The hinge at an edge $uv$ is
-$C(b_u, b_v) = *(b_u \vee b_v)$, where $*$ is the complement isomorphism
-of $\bigwedge^2 K^{d+1}$ onto the screw space
-(\cref{def:panel-support-extensor}). Applying $*^{-1}$ to the
-infinitesimal motions of a subgraph $H$ gives the assignments $S$ of
-elements of $\bigwedge^2 K^{d+1}$ to the bodies of $H$ with
-$S(u) - S(v) \in K\,(b_u \vee b_v)$ at every edge $uv$ of $H$. We call
-these assignments the \emph{motions} of $H$ at $(q, z)$. For bodies $a$
-and $b$ of $H$ we write $\rho \subseteq \bigwedge^2 K^{d+1}$ for the
-space of differences $S(b) - S(a)$ over the motions of $H$, the preimage
-under $*$ of the relative screws of $a, b$ in $H$
-(\cref{def:relative-screws}). As $*$ is linear and invertible, the ear
-rank formula (\cref{lem:block-rank-ear}) holds with this $\rho$ and with
-the span $\Lambda \subseteq \bigwedge^2 K^{d+1}$ of the joins of the
-ear. When these joins are nonzero, the ranks at $(q, z)$ satisfy
-\[
-  \operatorname{rank} G \;=\; \operatorname{rank} G[V_1]
-  + (D - 1)(k + 1) + \dim(\rho + \Lambda) - D.
-\]
-The target of $G$ exceeds that of $G[V_1]$ by
-$Dk - \operatorname{def}_d(G) + \operatorname{def}_d(G[V_1])$. So a
-configuration of $G$ over a regular picture of $G$, with heights in
-$L_G(q)^{d-2}$, at which $G[V_1]$ has its target, has rank at least
-$\operatorname{tgt}_d(G)$ as soon as
-\[
-  \dim(\rho + \Lambda) \;\ge\; k + 1 + \operatorname{def}_d(G[V_1])
-  - \operatorname{def}_d(G). \qquad (\star)
-\]
-At $d = 3$ this is the condition $(\star)$ of
-\cref{sec:main-component-short}.
+We compute ranks with joins in place of hinges. The motions of a subgraph
+at a configuration, the space $\rho \subseteq \bigwedge^2 K^{d+1}$ of the
+relative screws of $a$ and $b$ in $G[V_1]$, the span
+$\Lambda \subseteq \bigwedge^2 K^{d+1}$ of the joins of the ear and the ear
+rank formula are those of \cref{eq:pencil-chain-rank}. We write $(\star)$
+for the chain bound (\cref{eq:pencil-chain-bound}). A configuration of $G$
+over a regular picture of $G$, with heights in $L_G(q)^{d-2}$, at which
+$G[V_1]$ has its target, has rank at least $\operatorname{tgt}_d(G)$ as
+soon as $(\star)$ holds.
 
 We count against $G''$. Let $W$ be the span of $\rho$ and the joins of
 the ear of $G''$. Where $G[V_1]$ and $G''$ have their targets, the ear
@@ -2029,10 +2006,9 @@ $a - x_1 - \cdots - x_k - b$ on $V_1$ with $k \ge D - 1$ interior bodies
 (\cref{thm:pencil-d-open-ear-long}). At $d = 3$ they are
 \cref{thm:pencil-lifted-cycle} and \cref{thm:pencil-lifted-open-ear}, the cases
 of these two steps at one height. We compute
-ranks with joins, as in \cref{sec:pencil-d-short}. By the ear rank
-formula there, an ear whose joins span $\bigwedge^2 K^{d+1}$ adds
-$(D - 1)(k + 1)$ to the rank of $G[V_1]$, and the target grows by at
-most as much (\cref{lem:deficiency-ear}). The joins span
+ranks with joins, as in \cref{eq:pencil-chain-rank}. At an ear whose
+joins span $\bigwedge^2 K^{d+1}$ the chain bound holds
+(\cref{eq:pencil-chain-bound}). The joins span
 $\bigwedge^2 K^{d+1}$ when $D$ of them are linearly independent, which
 is an open condition (\cref{lem:pencil-d-join-independence-open}). So it
 suffices to place the bodies once, with $D$ independent joins on the
@@ -2397,12 +2373,12 @@ the point of a picture point and $d - 2$ heights.
   every hinge is nonzero (\cref{def:panel-support-extensor}). The cycle
   is the edge $ab$ together with the open ear
   $a - x_1 - \cdots - x_k - b$ on $\{a, b\}$. The edge alone has rank
-  $D - 1$ (\cref{lem:block-rank-path}, at $k = 0$). Its motions, in the
-  form of \cref{sec:pencil-d-short}, are the assignments $S$ to $a$ and
+  $D - 1$ (\cref{lem:block-rank-path}, at $k = 0$). Its motions, with
+  joins as in \cref{eq:pencil-chain-rank}, are the assignments $S$ to $a$ and
   $b$ with $S(b) - S(a) \in K\,(b_a \vee b_b)$, so its space $\rho$ is
   spanned by $b_a \vee b_b$ (\cref{lem:relative-screws-path}). By the
   ear rank formula (\cref{lem:block-rank-ear}, read with joins as in
-  \cref{sec:pencil-d-short}), the rank of $G$ at $(q, z)$ is
+  \cref{eq:pencil-chain-rank}), the rank of $G$ at $(q, z)$ is
   \[
     (D - 1) + (D - 1)(k + 1) + \lambda - D \;=\; (D - 1)\,m - D + \lambda,
   \]
@@ -2509,7 +2485,7 @@ the point of a picture point and $d - 2$ heights.
   (\cref{lem:pencil-d-config-realization}), and every hinge is nonzero
   (\cref{def:panel-support-extensor}). The $D$ independent joins of the
   ear span $\bigwedge^2 K^{d+1}$, so in the notation of
-  \cref{sec:pencil-d-short} the space $\rho + \Lambda$ is all of
+  \cref{eq:pencil-chain-rank} the space $\rho + \Lambda$ is all of
   $\bigwedge^2 K^{d+1}$. By the ear rank formula
   (\cref{lem:block-rank-ear}), the rank of $G$ at $(q, z)$ is
   $\operatorname{tgt}_d(G[V_1]) + (D - 1)(k + 1)$. By

@@ -87,19 +87,13 @@ We fix the following notation and terms.
     coverage} is the case analysis by which every graph satisfying the
     standing hypotheses admits a step of the induction at graphs smaller
     than it (\cref{thm:pencil-lifted-coverage}).
-  \item Let $a - x_1 - \cdots - x_k - b$ be an open ear of $G$ on $V_1$
-    (\cref{def:open-ear}), and take a configuration of $G$
-    whose hinges on the ear are nonzero. Then $\Lambda$ is the span of the
-    hinges of the ear, and $\rho$ is the space of relative screws of $a$
-    and $b$ in $G[V_1]$ (\cref{def:relative-screws}). The inequality
-    $(\star)$ is
-    \[
-      \dim(\rho + \Lambda) \;\ge\; k + 1 + \operatorname{def}(\tilde
-      G[V_1]) - \operatorname{def}(\tilde G).
-    \]
-    Where $G[V_1]$ has its target, $(\star)$ gives $G$ rank at least
-    $\operatorname{tgt}(G)$ (\cref{sec:main-component-short}). In the
-    contraction step, $\rho$ is instead the map of
+  \item An \emph{open ear} of $G$ on $V_1$ is a chain of $G$ on $V_1$
+    (\cref{def:open-ear}). The chains of \cref{sec:main-component-coverage}
+    are those whose ends have degree at least three
+    (\cref{def:pencil-lifted-chain}). At an open ear, $\rho$, $\Lambda$
+    and the ear rank formula are those of \cref{eq:pencil-chain-rank} at
+    $d = 3$, and $(\star)$ is the chain bound
+    (\cref{eq:pencil-chain-bound}) at $d = 3$. In the contraction step, $\rho$ is instead the map of
     \cref{lem:pencil-contract-kernel-bound}, which takes a vector $(z, h)$
     of unknowns of the rescaled lifting system to the height that agrees
     with $z$ on the core and vanishes elsewhere.
@@ -793,112 +787,12 @@ of the rank, so the step works over every infinite field.
 \subsection{Ears and cycles}
 \label{sec:main-component-chain}
 
-This subsection proves two steps of the induction, at a cycle and at an
-open ear with at least five interior bodies.
-
-\begin{definition}[Open ears]
-  \label{def:open-ear}
-  \lean{Graph.IsOpenEar}
-  \leanok
-  Let $V_1 \subseteq V(G)$. An \emph{open ear} of $G$ on $V_1$ is a path
-  $a - x_1 - \cdots - x_k - b$ ($k \ge 0$) with distinct ends
-  $a, b \in V_1$ and distinct \emph{interior bodies} $x_1, \dots, x_k$
-  outside $V_1$, such that $V(G) = V_1 \cup \{x_1, \dots, x_k\}$ and
-  every edge of $G$ off the path lies inside $V_1$.
-\end{definition}
-
-The ends $a$ and $b$ may be adjacent, by an edge off the path. An open
-ear with $k = 0$ is an edge $ab$, on $V_1 = V(G)$; the steps of the
-induction take $k \ge 1$. A \emph{closed} ear
-$c - x_1 - \cdots - x_k - c$ on $V_1$ ($k \ge 1$) meets the same
-conditions with its two ends equal to one body $c \in V_1$.
-
-The rank along an open ear has an exact formula. Let $p$ be a
-configuration of $G$ whose hinges on the ear are nonzero. Write
-$R(H, p)$ for the rigidity matrix of a subgraph $H$ of $G$ with the
-hinges of $p$ (\cref{def:pencil-d-configuration}). Let $\Lambda$ be the span
-of the hinges of the ear. Let $\rho$ be the space of relative screws of
-$a$ and $b$ in $G[V_1]$: the differences $S(b) - S(a)$ over the
-infinitesimal motions $S$ of $G[V_1]$ with these hinges
-(\cref{def:relative-screws}). Then
-\[
-  \operatorname{rank} R(G, p) \;=\; \operatorname{rank} R(G[V_1], p)
-  + 5(k + 1) + \dim(\rho + \Lambda) - 6
-\]
-(\cref{lem:block-rank-ear}, at $D = 6$). Here $5(k + 1)$ is the rank of
-the ear's path on its own, and $\Lambda$ is the space of its relative
-screws at $a$ and $b$. The path meets $G[V_1]$ only at $a$ and $b$. So
-the two row spaces meet in the span of the joint rows that confine the
-relative screw of $a$ and $b$ to $\rho + \Lambda$
-(\cref{lem:block-rank-two-cut}). That span has dimension
-$6 - \dim(\rho + \Lambda)$. The ear adds the full $5(k + 1)$ to the rank
-exactly when $\rho + \Lambda$ is the whole screw space.
-
-We follow the scheme of \cref{sec:pencil-d-induction}, with this formula
-and \cref{lem:deficiency-ear} for the count. The ear adds $k$ bodies, and
-the deficiency grows by at least $k - 5$. So the target grows by at most
-$6k - (k - 5) = 5(k + 1)$. Hence $G$ has rank at least
-$\operatorname{tgt}(G)$ at a configuration where $G[V_1]$ has its target
-and $\rho + \Lambda$ is the whole screw space. An ear with at least five
-interior bodies has at least six hinges, and at a general
-configuration they span the screw space (\cref{thm:pencil-lifted-open-ear}). With fewer interior bodies they
-cannot, and the next two subsections bound $\dim(\rho + \Lambda)$ below
-under further hypotheses (\cref{sec:main-component-short},
-\cref{sec:main-component-orbit}).
-
-\begin{lemma}[Three points impose nothing]
-  \label{lem:pencil-three-points}
-  \lean{Graph.IsAdmissiblePicture.exists_dotProduct_of_ncard_closedNbhd_le_three}
-  \leanok
-  \uses{def:pencil-admissible-picture, def:pencil-lifting-space}
-  Let $q$ be admissible for $G$, and let $v$ be a body of $G$ whose
-  closed neighbourhood has at most three members. Then every height
-  agrees with an affine function of the picture on the closed
-  neighbourhood of $v$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  By admissibility three members of the closed neighbourhood of $v$
-  have linearly independent homogeneous picture points, so they are all
-  its members, and any three values at them are taken by exactly one
-  affine function.
-\end{proof}
-
-In Whiteley's derived hypergraph of an incidence structure, a face with
-fewer than four points likewise gives no edge, and so no condition on the
-heights~\cite[Definition~3.2]{whiteley1989}.
-
-\begin{lemma}[The heights of an open ear]
-  \label{lem:pencil-ear-fibre}
-  \lean{Graph.mem_liftingSpace_of_ear,
-    Graph.earExtend_mem_liftingSpace}
-  \leanok
-  \uses{def:pencil-lifting-space, def:pencil-admissible-picture,
-        lem:pencil-d-lifting-restrict}
-  Let $a - x_1 - \cdots - x_k - b$ be an open ear of $G$ on $V_1$ with
-  $k \ge 2$, and let $q$ be admissible for $G$.
-  \begin{enumerate}
-    \item A height lies in $L_G(q)$ as soon as it agrees with an affine
-      function of the picture on the closed neighbourhood in $G$ of
-      every body of $V_1$.
-    \item Every $z^1 \in L_{G[V_1]}(q)$ is the restriction to $V_1$
-      (\cref{lem:pencil-d-lifting-restrict}) of a height $z \in L_G(q)$
-      taking any prescribed values at $x_2, \dots, x_{k-1}$.
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-three-points}
-  The closed neighbourhood of an interior body consists of the body and
-  its two neighbours on the path, and every height is affine on it
-  (\cref{lem:pencil-three-points}). This gives (1). For (2), the closed
-  neighbourhood in $G$ of a body of $V_1$ is its closed neighbourhood in
-  $G[V_1]$, together with $x_1$ at $a$ and $x_k$ at $b$. Take affine
-  functions $h_a$ and $h_b$ agreeing with $z^1$ on the closed
-  neighbourhoods of $a$ and $b$ in $G[V_1]$. Set
-  $z_{x_1} = h_a(q_{x_1})$ and $z_{x_k} = h_b(q_{x_k})$, which is
-  possible since $k \ge 2$ makes $x_1 \neq x_k$. Then (1) applies.
-\end{proof}
+This subsection has the step at a cycle and the step at an open ear with
+at least five interior bodies, which are the case $d = 3$ of
+\cref{thm:pencil-d-cycle} and of \cref{thm:pencil-d-open-ear-long}. Such
+an ear has at least six hinges. At a general configuration they span the
+screw space, and then the chain bound holds
+(\cref{eq:pencil-chain-bound}).
 
 The next three lemmas give the independence of the hinges, starting from
 the coordinates of a join.
@@ -1026,23 +920,11 @@ the coordinates of a join.
 The ear steps for an open ear $a - x_1 - \cdots - x_k - b$ on $V_1$ with $k = 3$ and $k = 4$
 interior bodies, whose ends may be adjacent, are the case $d = 3$ of
 \cref{thm:pencil-d-open-ear-three} and of \cref{thm:pencil-d-open-ear-four}
-(\cref{sec:pencil-d-short}). This subsection holds the geometry of lines in the screw space
-$\bigwedge^2 K^4$ at $d = 3$, and the count that the steps at one and two
-interior bodies use (\cref{sec:main-component-orbit}).
-
-The count is with the ear rank formula of \cref{sec:main-component-chain}.
-The target of $G$ exceeds that of $G[V_1]$ by
-$6k - \operatorname{def}(\tilde G) + \operatorname{def}(\tilde G[V_1])$.
-So a configuration of $G$ over a regular picture of $G$, at which $G[V_1]$
-has its target, has rank at least $\operatorname{tgt}(G)$ as soon as
-\[
-  \dim(\rho + \Lambda) \;\ge\; k + 1 + \operatorname{def}(\tilde G[V_1])
-  - \operatorname{def}(\tilde G). \qquad (\star)
-\]
-
-The geometry below computes ranks with the
-joins of the points as hinges (\cref{lem:pencil-config-point-join-rank}),
-in the screw space $\bigwedge^2 K^4$.
+(\cref{sec:pencil-d-short}). This subsection holds the geometry of lines
+in the screw space $\bigwedge^2 K^4$ at $d = 3$ that the steps at one and
+two interior bodies use (\cref{sec:main-component-orbit}). Ranks are
+computed with the joins of the points as hinges
+(\cref{lem:pencil-config-point-join-rank}).
 
 The next lemma is the case $d = 3$ of KT
 Lemma~2.1~\cite[pp.~651--652]{katohTanigawa2011}
@@ -1284,10 +1166,10 @@ $G[V_1]$. With one interior body we also assume
 $\operatorname{def}(\tilde G[V_1]) \le \operatorname{def}(\tilde G)$.
 With two we assume no bound on $\operatorname{def}(\tilde G)$. Instead we assume that the
 general configuration of $G_1$ attains, where $G_1$ is $G$ with $x_2$ suppressed.
-We follow the scheme of \cref{sec:pencil-d-induction}. For the count, with
-$\rho$ and $\Lambda$ as in \cref{sec:main-component-chain}, we prove the
-inequality $(\star)$ of \cref{sec:main-component-short} at $k = 1$ and
-at $k = 2$. Its derivation there holds for every $k$.
+We follow the scheme of \cref{sec:pencil-d-induction}. For the count we
+prove the chain bound $(\star)$ (\cref{eq:pencil-chain-bound}) at $k = 1$
+and at $k = 2$, with $\rho$ and $\Lambda$ as in
+\cref{eq:pencil-chain-rank}.
 
 The hypothesis on the merged deficiency places the planes of the two
 ends. At a solution $(z, h)$ of the lifting system of $G[V_1]$
@@ -1329,7 +1211,7 @@ count against a smaller graph, here $G_1$. It has the one-body ear
 $a - x_1 - b$ on $V_1$, and its deficiency is at most that of $G$
 (\cref{lem:splitoff-deficiency-reuse}). Let $W$ be the span of $\rho$ and
 the two joins of its ear. Where $G[V_1]$ and $G_1$ have their targets, the
-ear rank formula at $G_1$ (\cref{sec:main-component-chain}) gives
+rank formula at $G_1$ (\cref{eq:pencil-chain-rank}) gives
 $\dim W$, and $(\star)$ asks for at most one dimension more. We take the
 configuration of $G_1$ from the one-body step, with $G_1$ at its target
 too. There the point $y$ of $x_1$ lies on both $\pi_a$ and $\pi_b$, and

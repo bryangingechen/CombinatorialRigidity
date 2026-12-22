@@ -663,3 +663,87 @@ Re-derived by hand: every proof of the two subsections.
 **Not checked.** The web pages were built and not looked at; of the printed pages four were. The claims
 of the note on `d = 3` about the contraction, the cycle and the chains are section 3's **[L]**, not read again.
 The other statements that cite the re-aimed labels were read at the citation only.
+
+## Group 1, second commit: "Chains" (2026-12-21)
+
+The fourth subsection of `pencil-induction.tex`, 180 lines. `main-component.tex` goes from 2,742 lines to
+2,624, `pencil-d.tex` from 4,563 to 4,539.
+
+**Where the rows went.**
+
+| row | now | pins |
+|---|---|---|
+| mc 64, `def:open-ear` | "A chain on `V_1`": distinct ends, `k ≥ 0` | its one |
+| mc 65, `lem:pencil-three-points` | "The heights at a body with two neighbours", with Whiteley's credit | its one |
+| mc 66, `lem:pencil-ear-fibre` | "The heights along a chain"; part (1) for every `k`, as its pin, and no longer for `k ≥ 2` | its two |
+
+**The rank and the bound are text**, with two numbered equations, the first of the blueprint:
+`eq:pencil-chain-rank`, the rank that a chain adds, and `eq:pencil-chain-bound`, the chain bound, both at the lifted
+points of `(q, z)`, for every `d` and every `k ≥ 0`. Hypotheses: of the first, that the `k + 1` joins of the
+chain are nonzero; of the second also that `G[V_1]` has its deficiency rank at `(q, z)`. Neither needs `G[V_1]`
+connected or `q` admissible, and over an admissible picture the joins are nonzero. The bound is told as an
+**equivalence**: `rank(q, z)` is at least the deficiency rank of `G` if and only if
+`dim(ρ + Λ) ≥ k + 1 + def_d(G[V_1]) − def_d(G)`.
+
+**No declaration states either.** `lem:block-rank-ear` is the first for a body-hinge framework; the count that
+follows is inside four proofs (`Graph.HasLiftedRankGrade.of_openEar_of_cert`, `….of_openEar_splitOff_of_base`,
+and the two steps of `Orbit.lean`). The nearest is `….of_openEar_of_cert`, unpinned, which has `n` independent
+joins of the chain in place of `dim(ρ + Λ)`. A Lean lemma "`G[V_1]` has its deficiency rank and the bound holds;
+then `rank(q, z)` is at least the deficiency rank", with `joinRelScrews` as `ρ`, would serve the four, and could be
+a node. Not proposed for this phase.
+
+**Written anew.** The rank formula with joins, from the isomorphism `*`; the bound, derived from it; that the bound
+holds whenever `ρ + Λ` is everything (`k ≥ 1`, by `lem:deficiency-ear`); and, after `lem:pencil-ear-fibre`, that for
+`k ≥ 2` a polynomial in the heights of `G`, nonzero somewhere on `L_G(q)^{d−2}`, gives `G[V_1]` its
+deficiency rank. The last is the argument of "the case of two subgraphs" for one of them, cited and not repeated.
+
+**The counts**: 736 nodes, 1,187 pins, 30 nodes with four or more pins, 5 missing edges, 98 and 204 as before;
+151 `\uses` with no Lean basis for 152 (`lem:pencil-ear-fibre` no longer uses the restriction lemma). The pinned
+names of every node are the same.
+
+**What is left of the old text.** `sec:main-component-chain` has a new opening of six lines and then
+`lem:pencil-join-flat` to `thm:pencil-lifted-open-ear`. The heads of `sec:main-component-short`,
+`sec:main-component-orbit`, `sec:pencil-d-short` and `sec:pencil-d-long`, two proofs of group 3's rows and an entry of the
+glossary of `main-component.tex` cite the two equations where they told or cited the formula and the bound. In
+the old text `(⋆)` is the chain bound and "the ear rank formula" the first equation, each glossed where it is
+first used.
+
+**The builder's calls.**
+
+1. The subsection has no label, as the plan says (item 12). Its equations are cited, also for `ρ`, `Λ` and the
+   motions. They print as "Eq. (33.1)" and, on the web, "eq. 33.1", with links.
+2. The gloss for "open ear" is the sentence after the definition: "A chain is also called an open ear, an ear with
+   distinct ends".
+3. `lem:deficiency-ear` has the title "The deficiency along a chain or a closed ear", as its two ends may be
+   equal, and the chapter on the deficiency defines a closed ear. `deficiency.tex` near 1570 had the word "chain"
+   and the citation already.
+4. Two docstrings, in `Ear.lean` (that `def:open-ear` has closed ears) and `Orbit.lean` (where `(⋆)` is told).
+5. In the overview, two places: a citation in section 8 and the row of the dictionary on the chain bound.
+
+**For the later groups.**
+
+- *All*: cite the equations with `\cref`, which `lint.sh` checks, and not with `\eqref`, which it does not. An
+  equation is not a node: a proof that uses the bound has `lem:block-rank-ear` and `lem:pencil-d-lifted-one-witness`
+  in its `\uses`, and `lem:deficiency-ear` if it uses that the bound holds when `ρ + Λ` is everything.
+  `check-docstring-labels.py` does not know the prefix `eq`, so a docstring names the file and the subsection.
+- *Group 3*: the count at a cycle on `m` bodies is the chain bound at `V_1 = {a, b}`. There `G[V_1]` is the edge
+  `ab`, of deficiency one and rank `D − 1` at `(q, z)`, so it has its deficiency rank, and the right side is
+  `m − def_d(G) ≤ min(m, D)`. (Derived here, not in the text. `G[V_1]` does not lift to full rank, and the bound
+  does not ask for it.) The count at a long chain is one sentence, and its paragraph on the heights has its
+  polynomial `R_1'` after `lem:pencil-ear-fibre`.
+- *Group 4*: where `G''` and `G[V_1]` have their deficiency ranks, the equivalence at `G''` gives
+  `dim(ρ + Λ'') ≥ k + def_d(G[V_1]) − def_d(G'')`, which replaces the count in the proof at four or more interior
+  bodies. The docstrings of `joinMotions` and `joinRelScrews` in `Short.lean` name `sec:pencil-d-short` for the
+  motions and `ρ`, which are now defined in "Chains". The first paragraph of the subsection says that the joins
+  of a short chain cannot span, which "Chains" does not say.
+- *Group 5*: part (1) of `lem:pencil-ear-fibre` now covers one interior body. As `Λ` is a span of joins, two
+  independent joins give the bound at one interior body with no use of `lem:pencil-ear-hinge-span`, whose one user
+  that step is. The head of `sec:main-component-orbit` cites `sec:main-component-short` for the planes of `a` and
+  `b`, which are not told there.
+- *Groups 6 and 7*: `def:pencil-lifted-chain` still says "a chain of `G`" for one whose ends have degree at least
+  three; until it is restated, the glossary of `main-component.tex` has a sentence on the two uses.
+- *The change to `Cut.lean`* (the coordinator's): its module docstring puts `lem:pencil-three-points` in
+  `sec:main-component-chain`. It is now in "Chains", of `pencil-induction.tex`. Not touched here.
+
+**Not checked.** Of the printed pages three were looked at, and the web page in its source only. Whiteley's
+definition was not opened: the sentence is the old one. `intro.tex` still says "cycles and ears" of the steps.

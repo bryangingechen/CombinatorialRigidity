@@ -438,6 +438,178 @@ chains, and extends the heights of $G[V_1]$ along one. It then computes
 the rank that a chain adds, and so reduces the step at a chain to a lower
 bound on the dimension of one span.
 
+\begin{definition}[A chain on $V_1$]
+  \label{def:open-ear}
+  \lean{Graph.IsOpenEar}
+  \leanok
+  Let $G$ be a multigraph, and let $V_1 \subseteq V(G)$. A \emph{chain}
+  of $G$ on $V_1$ is a path $a - x_1 - \cdots - x_k - b$ of $G$, with
+  $k \ge 0$, whose \emph{ends} $a \neq b$ lie in $V_1$ and whose
+  \emph{interior bodies} $x_1, \dots, x_k$ are distinct and lie outside
+  $V_1$, such that $V(G) = V_1 \cup \{x_1, \dots, x_k\}$ and every edge
+  of $G$ off the path lies inside $V_1$.
+\end{definition}
+
+A chain is also called an \emph{open ear}, an ear with distinct ends. Its
+ends may be adjacent, by an edge off the path. Every edge at an interior
+body is on the path, so an interior body has degree two, and its closed
+neighbourhood consists of itself and its two neighbours on the path. By
+the next lemma, over an admissible picture every height satisfies the
+condition of the lifting space at such a body.
+
+\begin{lemma}[The heights at a body with two neighbours]
+  \label{lem:pencil-three-points}
+  \lean{Graph.IsAdmissiblePicture.exists_dotProduct_of_ncard_closedNbhd_le_three}
+  \leanok
+  \uses{def:pencil-admissible-picture, def:pencil-lifting-space}
+  Let $q$ be an admissible picture of a multigraph $G$
+  (\cref{def:pencil-admissible-picture}), and let $v$ be a body of $G$
+  whose closed neighbourhood has at most three members. Then for every
+  height $z$ (\cref{def:pencil-lifting-space}) there is an affine
+  function $h$ on $K^2$ with $z_w = h(q_w)$ for every $w \in N[v]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  As $q$ is admissible, three members of $N[v]$ have picture points that
+  do not lie on one line. They are all the members of $N[v]$, and an
+  affine function on $K^2$ takes any three values at three such points.
+\end{proof}
+
+In Whiteley's derived hypergraph of an incidence structure, a face with
+fewer than four points likewise gives no edge, and so no condition on the
+heights~\cite[Definition~3.2]{whiteley1989}.
+
+\begin{lemma}[The heights along a chain]
+  \label{lem:pencil-ear-fibre}
+  % Pins, in order: parts (1) and (2). The first pin also covers a path whose two ends are one
+  % body of V_1.
+  \lean{Graph.mem_liftingSpace_of_ear,
+    Graph.earExtend_mem_liftingSpace}
+  \leanok
+  \uses{def:pencil-lifting-space, def:pencil-admissible-picture}
+  Let $a - x_1 - \cdots - x_k - b$ be a chain of a multigraph $G$ on
+  $V_1$ (\cref{def:open-ear}), and let $q$ be an admissible picture of
+  $G$ (\cref{def:pencil-admissible-picture}).
+  \begin{enumerate}
+    \item A height $z$ lies in the lifting space $L_G(q)$
+      (\cref{def:pencil-lifting-space}) if at every body $v \in V_1$ it
+      agrees with an affine function of the picture on the closed
+      neighbourhood of $v$ in $G$.
+    \item If $k \ge 2$, then for every $z' \in L_{G[V_1]}(q)$ and any
+      values at $x_2, \dots, x_{k-1}$ there is a height $z \in L_G(q)$
+      with these values and with restriction $z'$ to $V_1$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-three-points}
+  (1) The closed neighbourhood of an interior body has three members, so
+  $z$ agrees with an affine function of the picture on it
+  (\cref{lem:pencil-three-points}).
+
+  (2) Let $h_a$ be an affine function on $K^2$ with $z'_w = h_a(q_w)$ at
+  every $w$ in the closed neighbourhood of $a$ in $G[V_1]$, and let $h_b$
+  be one for $b$. Let $z$ be the height of $G$ that is equal to $z'$ on
+  $V_1$, to $h_a(q_{x_1})$ at $x_1$ and to $h_b(q_{x_k})$ at $x_k$, and
+  has the given values at the other interior bodies. There is such a
+  height, as $x_1 \neq x_k$. The closed neighbourhood of $a$ in $G$ is the one in
+  $G[V_1]$ with $x_1$ added, and $z$ agrees with $h_a$ on it. Likewise
+  $z$ agrees with $h_b$ on that of $b$, where $x_k$ is added. Every other
+  body of $V_1$ has the same closed neighbourhood in $G$ as in $G[V_1]$.
+  So $z \in L_G(q)$ by (1).
+\end{proof}
+
+So for $k \ge 2$, over an admissible picture $q$, restriction maps
+$L_G(q)$ onto $L_{G[V_1]}(q)$. Suppose that $G[V_1]$ lifts to full rank,
+and let $q$ be a picture as in part~(1) of a step for $G[V_1]$. As in the
+case of two subgraphs (\cref{sec:pencil-d-induction}), there is then a
+polynomial in the $d - 2$ heights of $G$, nonzero at some point of
+$L_G(q)^{d-2}$, such that $G[V_1]$ has its deficiency rank at $(q, z)$ for
+every $z \in L_G(q)^{d-2}$ at which the polynomial is nonzero. With one
+interior body the restriction need not be onto, as the value at $x_1$ has
+to agree both with an affine function at $a$ and with one at $b$.
+
+\emph{The rank that a chain adds.} Let $(q, z)$ be a lifted picture of
+$G$ in dimension $d$, with lifted points $b_v$
+(\cref{def:pencil-d-configuration}). In its framework, the extensor at an
+edge $uv$ is the image of the join $b_u \vee b_v$ (\cref{def:join}) under
+the complement isomorphism $*$ of $\bigwedge^2 K^{d+1}$ onto the screw
+space (\cref{def:panel-support-extensor}). When $b_u$ and $b_v$ are
+linearly independent, their join is the Pl\"ucker vector of the line
+through the two points. As $*$ is an isomorphism, we compute with the
+joins in place of the extensors. A \emph{motion} of a subgraph $G'$ of $G$ at
+$(q, z)$ is then a map $S$ from $V(G')$ to $\bigwedge^2 K^{d+1}$ such that
+$S(u) - S(v)$ is a multiple of $b_u \vee b_v$ at every edge $uv$ of $G'$.
+These are the maps $*^{-1} \circ S'$ for the infinitesimal motions $S'$ of
+the panel-hinge framework on $G'$ whose normals are the lifted points
+(\cref{def:hinge-constraint}).
+
+Let $a - x_1 - \cdots - x_k - b$ be a chain of $G$ on $V_1$, and write
+$x_0 = a$ and $x_{k+1} = b$. The \emph{relative screws} of $a$ and $b$ in
+$G[V_1]$ form the subspace
+\[
+  \rho \;=\; \{\, S(b) - S(a) : S \text{ a motion of } G[V_1]
+    \text{ at } (q, z) \,\} \;\subseteq\;
+  {\textstyle\bigwedge^2} K^{d+1} .
+\]
+Let $\Lambda \subseteq \bigwedge^2 K^{d+1}$ be the span of the $k + 1$
+joins $b_{x_i} \vee b_{x_{i+1}}$ of the chain, for $0 \le i \le k$. The
+isomorphism $*$ takes $\rho$ onto the
+relative screws of $a$ and $b$ in the framework on $G[V_1]$
+(\cref{def:relative-screws}), and $\Lambda$ onto the span of the extensors
+of the chain. So by \cref{lem:block-rank-ear}, if the $k + 1$ joins of the
+chain are nonzero, then
+\begin{equation}
+  \label{eq:pencil-chain-rank}
+  \operatorname{rank}(q, z) \;=\; \operatorname{rank} G[V_1]
+  + (D - 1)(k + 1) + \dim(\rho + \Lambda) - D,
+\end{equation}
+where $\operatorname{rank} G[V_1]$ is the rank of $G[V_1]$ at $(q, z)$. Here
+$G[V_1]$ need not be connected. The number $(D - 1)(k + 1)$ is the rank of
+the path alone (\cref{lem:block-rank-path}). The path and $G[V_1]$ have
+only the bodies $a$ and $b$ in common, and $D - \dim(\rho + \Lambda)$ is
+the dimension of the intersection of their row spaces
+(\cref{lem:block-rank-two-cut}).
+
+The joins of the chain are nonzero when $q$ is admissible. Indeed, the two
+ends $u$ and $v$ of an edge then have $q_u \neq q_v$, and as the last
+coordinate of a lifted point is one, $b_u$ and $b_v$ are linearly
+independent.
+
+\emph{The chain bound.} Suppose now that the joins of the chain are
+nonzero and that $G[V_1]$ has its deficiency rank at $(q, z)$, which is
+$D(|V_1| - 1) - \operatorname{def}_d(G[V_1])$. As $|V(G)| = |V_1| + k$,
+the deficiency rank of $G$ exceeds that of $G[V_1]$ by
+$Dk + \operatorname{def}_d(G[V_1]) - \operatorname{def}_d(G)$. By
+\cref{eq:pencil-chain-rank}, $\operatorname{rank}(q, z)$ exceeds
+$\operatorname{rank} G[V_1]$ by $Dk + \dim(\rho + \Lambda) - (k + 1)$.
+Hence $\operatorname{rank}(q, z)$ is at least the deficiency rank of $G$ if
+and only if
+\begin{equation}
+  \label{eq:pencil-chain-bound}
+  \dim(\rho + \Lambda) \;\ge\; k + 1 + \operatorname{def}_d(G[V_1])
+  - \operatorname{def}_d(G).
+\end{equation}
+We call this inequality the \emph{chain bound}. So $G$ lifts to full rank
+in dimension $d$ if there are a regular picture $q$ of $G$ and heights
+$z \in L_G(q)^{d-2}$ at which $G[V_1]$ has its deficiency rank and the
+chain bound holds (\cref{lem:pencil-d-lifted-one-witness}).
+
+For $k \ge 1$ we have $\operatorname{def}_d(G) \ge
+\operatorname{def}_d(G[V_1]) + k + 1 - D$ (\cref{lem:deficiency-ear}), so
+the right side of the chain bound is at most $D$. The chain bound
+therefore holds whenever $\rho + \Lambda$ is all of
+$\bigwedge^2 K^{d+1}$.
+
+The $k + 1$ joins of a chain with $k \ge D - 1$ interior bodies can
+already span this space (\cref{thm:pencil-d-open-ear-long}). With two or
+more interior bodies, but fewer than $D - 1$, the chain bound for the
+graph in which $x_2$ is suppressed gives the one for $G$ up to one
+dimension, which is gained by the choice of the points of the chain. With
+one interior body the two joins are enough under the hypotheses of the
+step, and it remains to find the heights
+(\cref{thm:pencil-lifted-open-ear-one}).
+
 \subsection{A cycle, and long chains}
 % takes sec:pencil-d-long, absorbs sec:main-component-chain (group 3)
 A cycle on $m$ bodies has the deficiency rank at a lifted picture when

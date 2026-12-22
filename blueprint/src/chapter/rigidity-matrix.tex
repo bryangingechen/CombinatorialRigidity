@@ -818,8 +818,9 @@ a path, which is not an induced subgraph when its ends are adjacent.
 \end{proof}
 
 We apply \cref{lem:block-rank-two-cut} to a path attached to $G[V_1]$ at
-two bodies $a \neq b$; \cref{def:open-ear} calls such a path
-an open ear on $V_1$. The rank and the relative screws of a path come
+two bodies $a \neq b$. Such a path is a chain on $V_1$, also called an
+open ear, if its other bodies are the bodies outside $V_1$
+(\cref{def:open-ear}). The rank and the relative screws of a path come
 first.
 
 \begin{lemma}[The rank of a path]
@@ -872,7 +873,7 @@ first.
   $\rho_{ab}(P,p)$ contains every $C_i$.
 \end{proof}
 
-\begin{lemma}[Rank addition along an open ear]
+\begin{lemma}[Rank addition along a chain]
   \label{lem:block-rank-ear}
   \lean{CombinatorialRigidity.Molecular.BodyHingeFramework.finrank_span_rigidityRows_ear_eq}
   \leanok

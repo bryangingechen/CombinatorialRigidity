@@ -24,10 +24,11 @@ interior bodies are derived from their every-dimension forms (`Grade/Chain.lean`
 `Grade/Short.lean`, `Grade/ShortThree.lean`).
 
 An ear on `V₁` is a path `a − x 0 − ⋯ − x (k − 1) − b` with ends `a, b ∈ V₁` and interior bodies
-outside `V₁`, every other edge lying inside `V₁`; it is open when `a ≠ b` and closed when `a = b`
-(`def:open-ear`). The path is given as in `Cut.lean`: its interior bodies `x : Fin k → α` (injective
-where a lemma needs it), the sequence `pathVertex a x b` of its bodies, and its `k + 1` edges `e i`,
-linking consecutive members (`hpath`); `hsep` says that every edge off the path lies inside `V₁`.
+outside `V₁`, every other edge lying inside `V₁`; it is closed when `a = b`, and open when `a ≠ b`,
+when the blueprint calls it a chain on `V₁` (`def:open-ear`). The path is given as in `Cut.lean`:
+its interior bodies `x : Fin k → α` (injective where a lemma needs it), the sequence
+`pathVertex a x b` of its bodies, and its `k + 1` edges `e i`, linking consecutive members
+(`hpath`); `hsep` says that every edge off the path lies inside `V₁`.
 
 The rank along an open ear glues `G[V₁]` to the path itself, the subgraph
 `F.graph.restrict (Set.range e)` of its edges, by the 2-cut identity for link-partitioning sides

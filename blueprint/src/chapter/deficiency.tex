@@ -903,11 +903,12 @@ partition none of whose parts meets both sides of a cut.
 
 Let $V_1$ be a set of vertices of $G$. A path of $G$ whose ends lie in
 $V_1$, possibly equal, and whose other vertices lie outside $V_1$ is an
-ear on $V_1$; \cref{sec:main-component-chain} calls it open if its ends
-differ and closed otherwise. The next two lemmas compare the deficiency
-of $G$ with that of $G[V_1]$ when $G$ consists of $G[V_1]$ and one ear.
+ear on $V_1$. It is \emph{closed} if its ends are equal. The next two
+lemmas compare the deficiency of $G$ with that of $G[V_1]$ when $G$
+consists of $G[V_1]$ and one ear. If the ends of the ear differ, it is
+then a chain on $V_1$ (\cref{def:open-ear}).
 
-\begin{lemma}[The deficiency along an ear]
+\begin{lemma}[The deficiency along a chain or a closed ear]
   \label{lem:deficiency-ear}
   \lean{Graph.deficiency_induce_add_le_of_ear}
   \leanok
