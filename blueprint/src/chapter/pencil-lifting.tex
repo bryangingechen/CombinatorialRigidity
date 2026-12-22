@@ -16,13 +16,13 @@ two.
 
 The chapter defines the lifted pictures, and proves the facts about
 their rank that the induction on lifted pictures uses
-(\cref{sec:pencil-theorem-induction}). That induction, the subject of a
-later chapter, shows that over an infinite field the general lifted
-picture of a simple connected graph whose bodies all have degree at
-least two has the deficiency rank (\cref{thm:pencil-d-coverage}). This
-gives base case~(2) of \cref{thm:pencil-reduction}, a simple
-two-edge-connected graph. The induction for claim (c) uses the lifting
-space as well.
+(\cref{sec:pencil-theorem-induction}). That induction
+(\cref{sec:pencil-induction}, \cref{sec:pencil-cases}) shows that over
+an infinite field the general lifted picture of a simple connected graph
+whose bodies all have degree at least two has the deficiency rank
+(\cref{thm:pencil-d-coverage}). This gives base case~(2) of
+\cref{thm:pencil-reduction}, a simple two-edge-connected graph. The
+induction for claim (c) uses the lifting space as well.
 
 The first subsection has the definitions, shows that a lifted picture is
 a pencil realization, and says why the proof realizes graphs by lifted
@@ -462,7 +462,12 @@ point of it.
       for every $z \in L(q)^{d-2}$ with $r(z) \neq 0$
       (\cref{def:pencil-d-configuration}, \cref{def:D-deficiency}).
   \end{enumerate}
+  We then also say that $G$ \emph{lifts to full rank in dimension $d$}.
 \end{definition}
+
+The full rank is here the deficiency rank, which no pencil realization
+of $G$ exceeds (\cref{sec:pencil-nondegenerate}). It is
+$D(|V(G)| - 1)$ only if $\operatorname{def}_d(G) = 0$.
 
 At $d = 2$ there is no height, and the property is that a general
 picture is admissible and that its planar framework has rank
@@ -477,8 +482,7 @@ lemmas that give a realization from this property.
 The induction on lifted pictures proves the property in every dimension
 $d \ge 3$, over an infinite field, for every simple connected graph
 whose bodies all have degree at least two
-(\cref{thm:pencil-d-coverage}). Its steps are the subject of a later
-chapter. This chapter proves the property in two cases, with $K$
+(\cref{thm:pencil-d-coverage}). This chapter proves the property in two cases, with $K$
 infinite and $G$ connected. The first is that
 $\dim L(q) \le 3 + \operatorname{def}_d(G)$ at some admissible picture
 $q$. Then the lifted picture $(q, 0)$, at zero heights, has the

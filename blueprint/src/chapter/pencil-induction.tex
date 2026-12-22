@@ -1,0 +1,123 @@
+\section{The induction on lifted pictures: the steps}
+\label{sec:pencil-induction}
+
+Over an infinite field, every simple connected graph of minimum degree
+at least two lifts to full rank in every dimension $d \ge 3$
+(\cref{thm:pencil-d-coverage}), that is, its general lifted picture has
+the deficiency rank (\cref{def:pencil-d-lifted-rank}). The proof is an
+induction on the number of bodies, outlined in
+\cref{sec:pencil-theorem-induction}. A step of the induction is a
+theorem that a graph $G$ of a given form lifts to full rank if certain
+smaller graphs do, of which there are at most two. This chapter proves
+the steps. By the case analysis of \cref{sec:pencil-cases}, the steps
+and two results of \cref{sec:pencil-lifting} settle every graph of the
+induction.
+
+The first subsection is on how a step is proved: by a general picture,
+heights at which each smaller graph has its deficiency rank, and a
+count. The second has the step at a cut vertex and the step at a path
+of bridges. The third contracts a rigid set of bodies, and finds the
+lifted picture along a curve on which the set shrinks to a point. The
+other steps are at a cycle and at a chain, which is a path whose
+interior bodies have degree two. The fourth subsection reduces each step
+at a chain to a bound on the dimension of one span. The fifth has the
+cycle and the chains with at least $D - 1$ interior bodies, the sixth
+the chains with four or more, and the seventh those with three, in
+dimensions three to six. The eighth has the chains with one or two
+interior bodies, in dimension three only. The last compares the steps
+at $d = 3$ with \cref{sec:pencil-theorem-induction}.
+
+Throughout, $K$ is a field, $d \ge 3$ and $D = \binom{d+1}{2}$. A
+multigraph is finite, and may have parallel edges and loops; a simple
+graph is a multigraph with neither. The deficiency
+$\operatorname{def}_d(G)$, the planar deficiency
+$\operatorname{def}_2(G)$ and a general point of $K^N$ are those of
+\cref{sec:pencil-theorem-prelim}. Lifted pictures $(q, z)$, their rank,
+the lifting space $L(q)$ and regular pictures are those of
+\cref{sec:pencil-lifting}.
+
+\subsection{The induction}
+% takes sec:pencil-d-induction (group 1)
+The induction is on the number of bodies, at a fixed dimension $d$, over
+the simple connected graphs of minimum degree at least two. At such a
+graph $G$ a step finds one lifted picture $(q, z)$, with $q$ a regular
+picture and $z \in L(q)^{d-2}$, whose rank is at least the deficiency
+rank of $G$, and then $G$ lifts to full rank
+(\cref{lem:pencil-d-lifted-one-witness}). This subsection has what the
+steps share: how they find $(q, z)$, and why a subgraph of $G$ has at
+$(q, z)$ its rank at the restriction of $z$ to its bodies.
+
+\subsection{A cut vertex, and a path of bridges}
+% takes sec:pencil-d-cut, absorbs sec:main-component-cut (group 1)
+At a cut vertex, or along a path of bridges, $G$ has two sides with no
+other edge between them. The heights of each side extend to $G$, so
+general heights of $G$ restrict to general heights of both sides, and the
+ranks of the sides add. The two steps are \cref{thm:pencil-d-cut} and
+\cref{thm:pencil-d-bridge}.
+
+\subsection{The contraction of a rigid set}
+% takes sec:pencil-d-contract, absorbs sec:main-component-contract (group 2)
+Let $G$ be simple and two-edge-connected, and let $W$ be a proper subset
+of its bodies that is rigid in dimension $d$, such that no body outside
+$W$ is adjacent to two bodies of $W$. Then $G$ lifts to full rank if
+$G[W]$ and $G/W$ do, under a condition on the planar deficiencies of the
+three graphs (\cref{thm:pencil-d-contract-additive}). When
+$\operatorname{def}_2(G[W]) = 0$ it is enough that $G/W$ does
+(\cref{cor:pencil-d-contract-rigid}).
+
+\subsection{Chains}
+% no label until item 12 (group 1)
+In the remaining steps $G$ is a cycle, or a graph $G[V_1]$ with a path
+attached at two of its bodies. This subsection defines these paths, the
+chains, and extends the heights of $G[V_1]$ along one. It then computes
+the rank that a chain adds, and so reduces the step at a chain to a lower
+bound on the dimension of one span.
+
+\subsection{A cycle, and long chains}
+% takes sec:pencil-d-long, absorbs sec:main-component-chain (group 3)
+A cycle on $m$ bodies has the deficiency rank at a lifted picture when
+the joins along it span a space of dimension $\min(m, D)$, and a chain
+with at least $D - 1$ interior bodies has at least $D$ joins, which can
+span the whole of $\bigwedge^2 K^{d+1}$. Closed polygons whose joins are
+linearly independent, constructed one vertex at a time
+(\cref{lem:pencil-d-polygons}), give the step at a cycle
+(\cref{thm:pencil-d-cycle}) and the step at a long chain
+(\cref{thm:pencil-d-open-ear-long}).
+
+\subsection{Chains with four or more interior bodies}
+% takes sec:pencil-d-short, absorbs sec:main-component-short (group 4)
+The joins of a chain with fewer than $D - 1$ interior bodies cannot span
+$\bigwedge^2 K^{d+1}$ alone, and the step also uses the graph $G''$
+obtained from $G$ by suppressing $x_2$, that is, by deleting it and
+joining its two neighbours by an edge. When $x_2$ is put back, the span
+gains a dimension unless it contains every line through the point of
+$x_1$ and every line through that of $x_3$. With four or more interior
+bodies in general position such a span is everything
+(\cref{lem:pencil-d-stars-four}), and the step holds in every dimension
+(\cref{thm:pencil-d-open-ear-four}).
+
+\subsection{Chains with three interior bodies}
+% no label until item 12 (group 4)
+With three interior bodies, the points of $x_1$ and $x_3$ are confined to
+the planes $\Pi_a$ and $\Pi_b$ of the two ends. The argument of the last
+subsection still applies when $d + \dim(\Pi_a \cap \Pi_b) \le 6$
+(\cref{lem:pencil-d-stars-three}). In dimensions three to six, either
+this holds at general heights, or the lifting planes of $G[V_1]$ show
+that the span is too small to contain the lines through both points, and
+so the step holds (\cref{thm:pencil-d-open-ear-three}).
+
+\subsection{Chains with one or two interior bodies, in dimension three}
+% takes sec:main-component-orbit (group 5)
+The two steps of this subsection are at $d = 3$, where a lifted picture
+has one height, and they are used in dimension three only. The ends $a$
+and $b$ of the chain are not adjacent, and a condition on the planar
+deficiencies of $G[V_1]$ keeps the lifted point of each end off the plane
+of the other. The steps are \cref{thm:pencil-lifted-open-ear-one} and
+\cref{thm:pencil-lifted-open-ear-two-orbit}.
+
+\subsection{Dimension three}
+% no label until item 12 (group 8)
+At $d = 3$ the steps of this chapter are those of
+\cref{sec:pencil-theorem-induction}, listed here in the order of the
+chapter. After them come explicit closed polygons on three to six
+vertices over every field.

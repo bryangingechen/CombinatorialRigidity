@@ -16,8 +16,9 @@ and item 36's subsection (2026-12-20), with one point, the remark `rem:pencil-wh
 groups 2 to 6 (2026-12-21), with a wish for figures. Not read by the PI: item 38, the overview's
 paragraph on why the proof uses lifted pictures; items 37 and 39, on dimension two (39, the Lean
 change, landed 2026-12-21). **The lifting chapter's two reads are acted on**, in two text
-commits and one of shorter Lean proofs (item 11, `notes/pencil-read/lifting-reads.md`). **Next: item
-7**, the induction chapter, which opens with an outline.
+commits and one of shorter Lean proofs (item 11, `notes/pencil-read/lifting-reads.md`). **The induction
+is open** (item 7), as two chapters, with their openings and an outline in eight groups
+(`notes/pencil-read/induction.md`). **Next: its group 1.**
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -249,9 +250,9 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `pencil.tex` is deleted. Plan, nodes with their fates, decisions C1 to C25 and each commit's
   account, with its calls: `notes/pencil-read/lifting.md`. Left for item 10: the two remarks
   that the table moves to the overview. The mark on `lem:pencil-d-lift-realization` is item 9's.
-- [ ] **7. The induction on lifted pictures** (`pencil-induction.tex`; section 6), in several
-  commits (*Architectural choices*), or two chapters, the steps and then the case analysis, if
-  it runs long. With it: the
+- [ ] **7. The induction on lifted pictures** (section 6), in two chapters, the steps
+  (`pencil-induction.tex`) and the case analysis (`pencil-cases.tex`), as it runs long; opened 2026-12-21,
+  eight groups (`notes/pencil-read/induction.md`). With it: the
   four derived chain-step nodes merged (list (b)); the radical bound as its own lemma (list (c));
   the two new nodes of decision 6; the sentences of list (d) that live in these sections; why
   `d + κ ≤ 6`, in three sentences, at the stars-three node (decision 8, item 7).
@@ -366,10 +367,11 @@ scheduled:
 **Item 6 is landed (2026-12-19 to 21), with items 38 and 37: the lifting chapter is whole.**
 Item 39 is landed (2026-12-21).
 Item 11 is done for it (2026-12-21; `lifting-reads.md`).
-**The next concrete commit opens item 7, the induction chapter**, as item 6 opened: the outline,
-which the coordinator has ready, for `pencil-induction.tex`, with the name of the property that the
-chapter proves (`lifting-reads.md`, *The PI's two answers*) and the place of
-`lem:pencil-lifted-fibre-intersection` (the same file, *Recorded*). There is no stop at item 6. Open
+**Item 7 is open**: `pencil-induction.tex` (the steps) and `pencil-cases.tex` (the case analysis) have
+their openings. **The next concrete commit is its group 1**, first and alone: the subsections "The
+induction", "A cut vertex, and a path of bridges" and "Chains" of the first
+(`notes/pencil-read/induction.md` §4, §6, §9), in one or two commits. Then groups 2, 3, 4 and 6, which
+can be written at the same time. There is no stop at item 6. Open
 with the PI, to read: item 39's text, with its five calls; item 38's text, with its four calls; item
 37's two sentences, with its calls; item 20's 105 places (`notes/pencil-read/item20-objects.md`).
 The audit of item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.

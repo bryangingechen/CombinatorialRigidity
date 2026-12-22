@@ -1,0 +1,568 @@
+# The induction chapters: outline, groups and debts (Phase 45d, item 7)
+
+The details of the overview's section 6 (`sec:pencil-theorem-induction`) and of the induction of its
+section 8 (`sec:pencil-theorem-every-dimension`), in **two chapters**, for which item 7 allows ("if it
+runs long"): `pencil-induction.tex`, the steps, and `pencil-cases.tex`, the case analysis. This is the
+plan of eight groups, on the model of `notes/pencil-read/lifting.md`, whose decisions C1 to C25 and whose
+notation bind here. The outline is a recon's of 2026-12-21, which the coordinator accepted the same day,
+with every recommendation of section 11 (*The coordinator's decisions*, there).
+
+Counts and line numbers are at `8f9b1334`. "mc 12" is row 12 of `main-component.tex` in slice 9's node
+table, "pd 36" row 36 of `pencil-d.tex`. **[L]**: checked on the body or the signature of the Lean
+declaration. **[T]**: read in the text only. **[N]**: not checked. Unmarked facts about edges, pins
+and counts come from a script over the `.tex` files and one run of `scripts/blueprint-deps.py`.
+
+## 1. One chapter or two
+
+| | nodes | old lines | expected new lines |
+|---|---|---|---|
+| one chapter | 72 | 5,170 | 4,300 to 5,400 |
+| the steps | 54 (51 old, 3 new) | 4,120 | 3,300 to 4,100 |
+| the case analysis | 18 | 1,050 | 1,050 to 1,300 |
+
+In scope are 88 nodes (55 of mc, 33 of pd) and one remark: 16 merge, 3 are dropped, 69 stay, 3 are
+new. For scale: the lifting chapter took 2,477 old lines to 2,833 (a factor 1.14) with 36 nodes, the
+overview has 4,137, and the 19 nodes that go here are about 540 old lines. The estimates are that
+arithmetic, and no more.
+
+**Recommendation: two.** One chapter would be longer than the overview and twice the lifting chapter.
+The cut is clean: with the assignment of section 4, **no `\uses` of a step reaches a node of the case
+analysis** (script, over the statements and the proofs). The two parts have different objects, a
+lifted picture and its rank in the first, a graph and its deficiencies in the second. And they can be
+written at the same time, in two files.
+
+*In reserve.* Subsections 4 to 9 of the first chapter (chains) cite nothing of 2 and 3 (the cut and
+the contraction), so a third chapter "Chains" could start at subsection 4 without moving a node. Not
+recommended now: both halves need subsection 1. To decide, if at all, when group 4 lands.
+
+## 2. The opening commit
+
+Both files are created with their openings, a paragraph of conventions, and the headings with their
+first paragraphs. No environment moves, and the old files are not touched. `chapter/main.tex` gets both
+after `pencil-reduction.tex`, before `main-component.tex`. New labels: `sec:pencil-induction`,
+`sec:pencil-cases`. The old labels stay in the old files until a group takes them. Every label that the
+openings cite existed at the commit. Of the old words, `def:open-ear` still says "open ear" until group 1.
+
+The coordinator changed the recon's draft in its words only: the name of the property, "minimum degree",
+and no sentence that restates its subsection's title.
+
+What each claim of the openings rests on: the statements of the cited nodes **[T]**, and for each step
+the signature of its every-dimension pin **[L]**: smaller graphs, range of `d`, conditions. Two
+wordings to keep. "In dimensions three to six" is `1 ≤ m ≤ 4` with `d = m + 2`. "At a chain with one
+or two interior bodies the step has a condition": the ends are not adjacent and
+`def_2(G[V_1]; a, b) + 2 ≤ def_2(G[V_1])`, and with one also `def_3(G[V_1]) ≤ def_3(G)`; the table's
+row for one has `def_3(G[V_1]; a, b) = def_3(G[V_1])` instead, from which the others follow when there is
+no planar-rigid set (`lem:pencil-lifted-chain-reduces`, **[L]**). And one not to use: that at every such
+graph "a step applies, or `def_2(G) = def_d(G)`". It is true at `d = 3`; from `d = 4` on the graphs with
+`def_3(G) = def_d(G)` are settled by the embedding, and no step is shown to apply at them.
+
+## 3. The pairs: is the `d = 3` node a case? (question 3)
+
+Lean's grade is `m = d − 2`, and `Graph.hasLiftedRankGrade_one_iff` says that the grade-1 statement and
+the statement at `d = 3` agree **[L]**. Field: every pair has `[Infinite K]` on both sides, or none on
+either. "Separate" means that the `d = 3` declaration has a proof of its own.
+
+| `d = 3` node | every-dimension node | a case? | the `d = 3` Lean |
+|---|---|---|---|
+| `thm:pencil-lifted-cut` | `thm:pencil-d-cut` | yes; same hypotheses on `G` | separate, 72 lines |
+| `thm:pencil-lifted-bridge` | `thm:pencil-d-bridge` | yes | separate, 129 lines; its second pin (the deficiency count) is for every `n` |
+| `lem:pencil-contract-magnified-rank` | `lem:pencil-d-contract-magnified-rank` | yes, one vector of unknowns a height | separate, 26 lines |
+| `thm:pencil-lifted-contract-additive` | `thm:pencil-d-contract-additive` | yes; both `G` simple, two-edge-connected, `W ⊊ V(G)`, `\|W\| ≥ 2` | separate, 250 lines |
+| `cor:pencil-lifted-contract-rigid` | `cor:pencil-d-contract-rigid` | yes | separate, 13 lines, from the theorem above at `d = 3` |
+| `lem:pencil-lifting-restrict` | `lem:pencil-d-lifting-restrict` | yes; in Lean the `d`-form is proved **from** the one-height form | the one-height form is the source |
+| `thm:pencil-lifted-cycle` | `thm:pencil-d-cycle` | yes | derived (MERGE), `m := 1` |
+| `thm:pencil-lifted-open-ear` (`k ≥ 5`) | `thm:pencil-d-open-ear-long` (`k ≥ D − 1`) | yes | derived |
+| `thm:pencil-lifted-open-ear-four` (`k = 4`) | `thm:pencil-d-open-ear-four` (`k ≥ 4`) | yes | derived, `n := 0` |
+| `thm:pencil-lifted-open-ear-three` | `thm:pencil-d-open-ear-three` (`3 ≤ d ≤ 6`) | yes | derived |
+| `def:pencil-ear-data`, `lem:pencil-ear-data`, `lem:pencil-ear-data-picture` | `def:pencil-d-ear-data`, `lem:pencil-d-ear-data` | **yes, against the table**, which keeps them for the two-body step | `earHeightGrade` is `earHeight` at each height, by definition; the lemma in dimension `d` is proved height by height from the one at `d = 3` |
+
+All rows **[L]**. So in the text one proof serves each pair, and one formalization note, in subsection 1
+of the steps, says once that the `d = 3` pins of the cut, the bridges and the contraction have proofs of
+their own, which run the same argument at one height.
+
+**Not a case** (each a finding):
+
+1. **`lem:pencil-insertion` is not the case `d = 3` of `lem:pencil-d-insertion`** **[L]**. Its pin
+   `exists_insertion_gain_grade` is already for every dimension. From one line `y ∨ u ∉ W` it gives a
+   `t ≠ 0` at which the span gains a dimension. That is the first half of the proof of the other, whose
+   conclusion is `min(dim W + 1, D)` under a hypothesis on two stars. Proposed: **one node with two
+   parts**, both pins; the proof of the second then cites the first.
+2. **`lem:pencil-chain-span-certificates` is not a case of `lem:pencil-d-polygons`** **[L]**: explicit
+   polygons over every field, where the other needs at least four elements (`4 ≤ ENat.card K`). It has
+   no user, and stays by §9.1, decision 5, in the last subsection.
+3. **`thm:pencil-lifted-theorem-s` is not a case of `thm:pencil-d-chain-or-core`** **[L]**: the first is
+   about chains that miss their condition, the second about chains with at most `ℓ` interior bodies.
+   Neither implies the other. They share `lem:pencil-d-core-positive-deficiency` and
+   `lem:pencil-d-chain-core`.
+4. **`thm:pencil-lifted-coverage` and `thm:pencil-d-coverage`** **[L]**: the second claim of the first is
+   the case `d = 3` of the second, but the proof of the second *uses* it, at `d = 3` and through the
+   embedding. Two nodes, and no merge.
+5. **`thm:pencil-lifted-open-ear-one` and `-two-orbit` have no counterpart** in dimension `d` **[L]**.
+   `lem:pencil-lifted-sparse-count` and `lem:pencil-d-chain-count` are different counts **[L]**.
+
+## 4. The outline: the steps (`pencil-induction.tex`)
+
+"Pins" are the pins after the group, in order; the group writes their roles in the source comment. Where
+unpinning a helper raises a missing edge or an unbacked `\uses`, the pin stays (C8); this was not tried
+**[N]**, as it needs an edit.
+
+### 1. The induction (`sec:pencil-d-induction`; group 1)
+
+**The main line.** What is proved, and over which graphs. How a step is proved: (1) the picture, off the
+zero sets of the regular-picture polynomial and of those of the smaller graphs; (2) the heights: when
+restriction maps `L_G(q)^{d−2}` onto the heights of each smaller graph, the good heights of the smaller
+graphs have a common point (`lem:pencil-lifted-fibre-intersection`); (3) the count. The rank of an
+induced subgraph at `(q, z)` is its rank at the restricted heights. A step whose smaller graph is not a
+subgraph (the contraction, a suppressed body) finds its heights in its own way.
+
+| node | row | fate | pins |
+|---|---|---|---|
+| `def:pencil-lifted-hypotheses` | mc 45 | restate as "The graphs of the induction": the phrase is written out at every use, and the definition gives a name only to "smaller than `G`" (simple, connected, degrees at least two, fewer bodies) | `Graph.SimpleConnectedTwoLeDegree`, `Graph.FewerBodies`, `….three_le_ncard_closedNbhd` |
+| `lem:pencil-d-lifting-restrict` | pd 42 | keep; absorbs `lem:pencil-lifting-restrict` (mc 46). Seven pins meet | `Graph.liftingRestrict_mem_liftingSpaceGrade`, `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_liftingRestrict_grade`, `eval_restrictPoly` |
+
+Dropped: `lem:pencil-rank-congr` (mc 47): one sentence, "the rank of `G'` reads only the lifted points
+of its bodies". Its declaration has callers. `Graph.liftingRestrict_preimage_fst_apply` is left with
+neither pin nor caller **[L]**: report it.
+**Off the line**: the formalization note on the separate proofs at `d = 3` (section 3).
+**Moves here** (the coordinator, 2026-12-21; reader B, and `lifting-reads.md`, *Recorded*):
+`lem:pencil-lifted-fibre-intersection`, with its closing paragraph, from the end of the second subsection
+of `pencil-lifting.tex`, where no proof uses it. All its users come later, and the overview cites it by
+label.
+
+### 2. A cut vertex, and a path of bridges (`sec:pencil-d-cut`; group 1)
+
+**The main line.** A height of one side extends by the affine function at `v`; so general heights of `G`
+are general on both sides; the ranks add; the deficiencies add. For bridges the same from each end of the
+path, and each of the `k + 1` bridges adds `D − 1` to the rank and one to the deficiency. The chain is
+taken whole, as a side with a body of degree one has no admissible picture.
+
+| node | row | fate | pins |
+|---|---|---|---|
+| `lem:pencil-cut-fibre` | mc 48 | keep | its one |
+| `thm:pencil-d-cut` | pd 43 | keep; absorbs `thm:pencil-lifted-cut` (mc 49) | `Graph.HasLiftedRankGrade.of_cutVertex`, `Graph.HasLiftedRank.of_cutVertex` |
+| `lem:pencil-bridge-fibre` | mc 50 | keep | its one |
+| `thm:pencil-d-bridge` | pd 44 | keep; absorbs `thm:pencil-lifted-bridge` (mc 52), whose proof its proof cites | `….of_bridgePath` at both, `Graph.deficiency_induce_union_range_of_bridgePath` |
+
+### 3. The contraction of a rigid set (`sec:pencil-d-contract`; group 2)
+
+**The main line.** `G[W]` and `G/W` are graphs of the induction. On a curve `q(t)` the bodies of `W` move
+to the point of `r ∈ W`, and `q(1) = q`. The heights of `G` at `q(t)`, `t ≠ 0`, are the solutions of a
+linear system `M(t)` whose entries are polynomials in `t`; at `t = 0` its solutions give heights of
+`G/W`, and heights of `G[W]`. Additivity bounds the kernel at `t = 0` by that at a general `t`, so
+solutions extend from `t = 0` to a polynomial family, and every height of `G[W]` occurs. At all but
+finitely many `t` the rank is at least the rank of `G[W]`, magnified, plus that of the rows outside `W`,
+which at `t = 0` is the rank of `G/W`. The count.
+
+(Do not write "at small `t`": the field is arbitrary. "At all but finitely many `t`".)
+
+| node | row | fate | pins |
+|---|---|---|---|
+| `lem:pencil-contract-standing-rigid`, `lem:pencil-contract-standing` | mc 53, 54 | keep | one each |
+| `def:pencil-contract-lifting-system` | mc 55 | keep; absorbs `def:pencil-weighted-lifting-system` (mc 21) | `Graph.contractLiftingMatrix`, `contractPicture`, `contractHeight` |
+| `lem:pencil-contract-lifting-kernel`, `lem:pencil-contract-kernel-bound` | mc 56, 57 | keep | two each |
+| `lem:pencil-contract-additive-kernel` | pd 45 | keep (the bound at one height; at `d = 3` it was inside the theorem's proof) | its one |
+| `lem:pencil-contract-limit` | mc 58 | keep | its one |
+| `lem:pencil-contract-degenerate-rank` | mc 59 | restate | its one; for every `k`, any placement constant on `W` with nonzero hinges **[L]** |
+| `lem:pencil-d-contract-magnified-rank` | pd 20 | keep; absorbs `lem:pencil-contract-magnified-rank` (mc 60) | both |
+| `thm:pencil-d-contract-additive` | pd 46 | restate; absorbs `thm:pencil-lifted-contract-additive` (mc 61). **The proof is written out**: it now says "We follow the proof of" the one that goes | both |
+| `cor:pencil-d-contract-rigid` | pd 47 | keep; absorbs `cor:pencil-lifted-contract-rigid` (mc 63) | both |
+
+In the order of the table no proof cites a later node (script).
+
+### 4. Chains (group 1)
+
+**The main line.** A chain `a − x_1 − … − x_k − b` on `V_1`. A body with two neighbours imposes no
+condition on the heights, so with `k ≥ 2` a height of `G[V_1]` extends along the chain, with any values at
+`x_2, …, x_{k−1}`. With
+joins in place of hinges: the motions `S` with `S(u) − S(v) ∈ K (b_u ∨ b_v)`, the relative screws `ρ` of
+`a` and `b` in `G[V_1]`, the span `Λ` of the joins of the chain, and
+`rank G = rank G[V_1] + (D − 1)(k + 1) + dim(ρ + Λ) − D`. So a step at a chain has to prove the **chain
+bound** `(⋆)`, `dim(ρ + Λ) ≥ k + 1 + def_d(G[V_1]) − def_d(G)`. This is told once, here, for every `d`
+and `k`. It is in the old text in `sec:main-component-chain` and at the head of both "short" sections.
+
+| node | row | fate | pins |
+|---|---|---|---|
+| `def:open-ear` | mc 64 | restate as "A chain on `V_1`"; the ends are distinct. The sentence on closed ears goes, as their step is deleted | `Graph.IsOpenEar` |
+| `lem:pencil-three-points` | mc 65 | keep (credit: Whiteley 1989, Definition 3.2) | its one |
+| `lem:pencil-ear-fibre` | mc 66 | keep | its two |
+
+### 5. A cycle, and long chains (`sec:pencil-d-long`; group 3)
+
+**The main line.** Closed polygons with `m ≤ D` vertices and linearly independent joins: one more vertex
+can be inserted while the joins do not span; the start is a triangle. A cycle with
+`m ≤ D` bodies goes on such a polygon, a longer one on a polygon with `D` vertices, consecutive bodies at
+one vertex. Independence of joins is an open condition. A chain with `k ≥ D − 1` goes round a polygon with
+`D` vertices, with all of `V_1` at one vertex, so that every height is zero on `V_1`, `x_1` and `x_k` and
+extends; its joins span everything, and `(⋆)` holds whatever `ρ` is.
+
+| node | row | fate | pins |
+|---|---|---|---|
+| `lem:pencil-d-polygon-normal`, note | pd 68, 69 | keep | its two |
+| `lem:pencil-d-polygon-star`, `lem:pencil-d-polygon-insert` | pd 70, 71 | keep | one each |
+| `lem:pencil-d-polygons`, note | pd 72, 73 | keep | its one |
+| `lem:pencil-d-polygon-collapse` | pd 74 | restate: the map between index sets is the formalization's, and the text says which bodies share a vertex | at most three of six |
+| `lem:pencil-d-join-independence-open` | pd 21 | keep | its two |
+| `thm:pencil-d-cycle`, note | pd 75, 76 | keep; absorbs `thm:pencil-lifted-cycle` (mc 72) | `….of_cycle` at both; `….of_cycle_of_certificate` is unpinned |
+| `thm:pencil-d-open-ear-long` | pd 77 | keep; absorbs `thm:pencil-lifted-open-ear` (mc 73) | `….of_openEar` at both; `….of_openEar_of_cert` is unpinned |
+
+### 6. Chains with four or more interior bodies (`sec:pencil-d-short`; group 4)
+
+**The main line.** The step counts against `G''`, `G` with `x_2` suppressed: there `W = ρ + Λ''` has at
+least the dimension that `(⋆)` asks, less one. Put `x_2` back on a line through `y_1` or `y_3`: a dimension
+is gained unless `W` contains both stars. The stars of two points span the kernel of `⋀²` of a quotient.
+At a general point of the chain a nonzero form that kills `W` would have too large a radical, by moving
+the points to first order. The points of the chain over fixed data at `V_1` are polynomials in free
+parameters. The shared step, then the theorem.
+
+| node | row | fate | pins |
+|---|---|---|---|
+| `lem:pencil-d-two-stars`, note | pd 51, 52 | restate, parts (1) and (2). In the note, add the second inclusion (from `ȳ ∧ ū = 0`; item 15) | `starGrade`, `finrank_starGrade_sup_starGrade`, `mem_dualAnnihilator_starGrade_sup_starGrade_iff` |
+| **new**: the radical of a form | part (3) of pd 51 | its own lemma (list (c)): a nonzero form on `⋀²V` with `A` in its radical has `dim A + 2 ≤ dim V` | `finrank_add_two_le_of_forall_ιMulti_eq_zero`, for every finite-dimensional `V` **[L]** |
+| `lem:pencil-d-insertion` | pd 53 | restate, two parts; absorbs `lem:pencil-insertion` (mc 82) (section 3, finding 1) | `exists_insertion_gain_grade`, `exists_insertion_of_starGrade_sup` |
+| `lem:pencil-d-kernel-curve`, `lem:pencil-d-stars-four` | pd 54, 55 | keep | one each |
+| `def:pencil-d-ear-data` | pd 57 | restate; absorbs `def:pencil-ear-data` (mc 83; **changed fate**) | `earConfigGrade`, `earConfig` |
+| `lem:pencil-d-ear-data`, note | pd 58, 59 | restate; absorbs `lem:pencil-ear-data` (mc 84; **changed**) and `lem:pencil-ear-data-picture` (mc 85). Its proof of (1) now cites both | `Graph.earHeightGrade_mem_liftingSpaceGrade`, `exists_mvPolynomial_earDataGrade_of_smul`, `Graph.earHeight_mem_liftingSpace` |
+| **new**: the step from `G''` | §9.1, decision 6; note pd 62 merges into it | "Suppose that at the base data `x_2` can be put back; then the statement at `G[V_1]` and at `G''` gives it at `G`", for a chain with at least three interior bodies | `Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base` |
+| `thm:pencil-d-open-ear-four` | pd 61 | restate: the shared step and `lem:pencil-d-stars-four`; absorbs `thm:pencil-lifted-open-ear-four` (mc 87) | `….of_openEar_four` at both |
+
+Dropped: `lem:pencil-ear-data-open` (mc 86) and `lem:pencil-d-ear-data-open` (pd 60): a sentence, "a bound
+`dim ≥ n` on a span of vectors that are polynomial in a parameter is an open condition", with
+`lem:rank-polynomial-of-le-finrank`. `dualAnnihilator_starGrade_sup_starGrade` is left with neither pin nor
+caller **[L]**: report it.
+The condition that `y_1`, `y_3` be independent goes from the proof of the theorem (item 15); it stays at
+three interior bodies, where the case `r ≤ 2` uses it.
+
+### 7. Chains with three interior bodies (group 4)
+
+**The main line.** `y_1 ∈ Π_a`, `y_3 ∈ Π_b`; with `κ = dim(Π_a ∩ Π_b)` the argument works for every `ρ`
+when `d + κ ≤ 6`. The space `E` of differences `h_b − h_a` over the lifting planes of `G[V_1]`, `r = dim E ≤
+3`. If `r ≤ 2`, then `dim ρ ≤ 2`, and `W`, of dimension at most five, cannot contain two stars, which span
+`2d − 1 ≥ 7` (from `d = 4`). If `r = 3`, general heights give `κ = 3 − min(d − 2, 3)`, and
+`d + κ ≤ 6` for `d ≤ 6`. At `d = 3`, `κ ≤ 3` is enough.
+
+| node | row | fate | pins |
+|---|---|---|---|
+| `lem:pencil-d-stars-three` | pd 56 | keep, with the reason for `d + κ ≤ 6` after it (below) | its one |
+| **new**: the differences of the lifting planes at two bodies | §9.1, decision 6 | definition: `E = {h_b − h_a : h ∈ F(q)}`, `r = dim E` | `Graph.liftingPlanesDiff`, from `lem:pencil-d-planes-meet` |
+| `lem:pencil-d-glued-ends`, note | pd 63, 64 | keep. Its proof cites the first statement of `lem:pencil-flat-split` in place of its own derivation that `h ∈ F(q)` (`lifting.md`). Lifted points are `b_v`, so "let `b` be the points", beside a body `b`, goes | its one |
+| `lem:pencil-d-planes-meet`, note | pd 65, 66 | keep | `Graph.exists_mvPolynomial_planesMeet` |
+| `thm:pencil-d-open-ear-three` | pd 67 | restate from the shared step; absorbs `thm:pencil-lifted-open-ear-three` (mc 88) | `….of_openEar_three` at both |
+
+Draft of the three sentences (decision 8, item 7): "Suppose that `W` contains both stars and is not
+everything, and let `φ` be a nonzero form that is zero on `W`. Moving `y_1` in `Π_a` and `y_3` in `Π_b`
+shows that `Π_a + Π_b`, of dimension `6 − κ`, lies in the radical of `φ`. The radical of a nonzero form on
+`⋀²K^{d+1}` has dimension at most `d − 1`, so `6 − κ ≤ d − 1`, that is `d + κ ≥ 7`." Then what is not
+known: the bound cannot be dropped from the lemma (the example after it in the old text, `ρ` the span of
+the lines that meet `Π_a + Π_b`, read again **[T]**), whether the *step* holds from `d = 7` on is open,
+and the case analysis uses the step only at `d = 3` and `d = 4`.
+
+### 8. Chains with one or two interior bodies, in dimension three (`sec:main-component-orbit`; group 5)
+
+**The main line.** At a general height `p_b ∉ Π_a` and `p_a ∉ Π_b`, by the condition on the planar
+deficiencies. One interior body: its lifted point has to lie on both planes, a condition on the heights of
+`G[V_1]`, so the picture of `x_1` and the height are chosen together, as a point of an incidence; then two
+independent joins give `(⋆)`. Two interior bodies: count against `G` with `x_2` suppressed, whose lifted
+picture is that of the step at one. The points of `a`, `x_1`, `b` and the direction of `Π_a ∩ Π_b` are
+independent, so their six joins span, and one of them is outside `W`.
+
+| node | row | fate | pins |
+|---|---|---|---|
+| `lem:pencil-join-flat` | mc 67 | keep; the span at `d = 3` that the lifting chapter's last subsection can cite | `pointJoin`, `flatScrewEquiv_pointJoin`, `linearIndependent_pointJoin_of_flat` |
+| `def:pencil-line-pairing`, `lem:pencil-line-pairing-join` | mc 76, 77 | out (landed 2026-12-21) | one each |
+| `lem:pencil-tetrahedron` | mc 78 | keep (credit: KT Lemma 2.1; that of Crapo and Whiteley was for the pairing, and went with it) | its two |
+| `lem:pencil-ear-hinge-span` | mc 71 | keep. Its one user is the step at one interior body, with two joins. The clause "if `m = 6`" is used by no proof | `card_le_finrank_of_linearIndependent_pointJoin`; the other pin has no caller **[L]** |
+| `lem:pencil-flag-genericity`, `lem:pencil-one-ear-incidence`, `lem:pencil-one-ear-base` | mc 90 to 92 | keep | as now |
+| `thm:pencil-lifted-open-ear-one` | mc 93 | keep | its one |
+| `lem:pencil-insertion-two` | mc 94 | keep. "As in the proof of `lem:pencil-insertion`" becomes a citation of part (1) of the merged node, or the argument itself. The Lean has a lemma of its own, `exists_insertion_two_aux` **[L]** | its one |
+| `thm:pencil-lifted-open-ear-two-orbit` | mc 95 | keep | its one |
+
+### 9. Dimension three (group 8)
+
+A list in the order of the chapter, one item a step: the overview's restated statement, the node, and
+what is simpler at `d = 3` (one height; `D = 6`; `κ ≤ 3`; the stars span a hyperplane). It takes what is
+worth keeping of the closing paragraphs "At `d = 3` …" of the old proofs. Then
+`lem:pencil-chain-span-certificates` (mc 69), whose four pins stay, one a size, as one statement in four
+sizes; the note on their order goes.
+
+## 5. The outline: the case analysis (`pencil-cases.tex`)
+
+### 1. The first cases (group 6)
+
+**The main line.** Not two-edge-connected: a chain of bridges between two smaller graphs. `G − v`
+disconnected: two sides that are smaller graphs. All degrees two: a cycle. A planar-rigid set, with
+`def_2(G) > 0`: a maximal one is proper, and no outside body is adjacent to two of its bodies. What is left:
+`G − v` connected for every `v`, a body of degree at least three, no planar-rigid set.
+
+| node | row | fate | pins |
+|---|---|---|---|
+| `lem:pencil-lifted-cut-reduces` | mc 111 | restate as two statements on graphs | `….exists_bridgePath_of_not_twoEdgeConnected`, `….exists_cutVertex_of_not_connected` |
+| `lem:pencil-lifted-cycle-reduces` | mc 110 | restate | `….exists_cycle_of_forall_degree_eq_two` |
+| `lem:pencil-lifted-planar-rigid-reduces` | mc 114 | restate; no hypothesis on connectivity or degrees is needed **[L]** | `Graph.exists_rigidCore_of_deficiency_two_pos` |
+
+These graph lemmas exist, and both `stepApplies_of_…` and the coverage for `d ≥ 4` call them **[L]**. With
+these pins: "reduces" goes; the proof of `thm:pencil-d-coverage` cites statements, where it cites "the
+proof of part (1)" today; three of its `\uses` get a Lean basis; and the three forward edges to
+`def:pencil-step-applies`, the only ones from subsection 1 to 4, go. The `stepApplies_of_…` declarations
+keep their callers.
+
+### 2. Chains whose ends have degree at least three (group 6)
+
+| node | row | fate | pins |
+|---|---|---|---|
+| `def:pencil-lifted-chain` | mc 107 | keep, retitled: "a chain whose ends have degree at least three" (the overview's words) | `Graph.IsChain` |
+| `lem:pencil-lifted-chain-exists`, `lem:pencil-lifted-chain-standing` | mc 108, 109 | keep | one, two |
+
+### 3. Additive sets (`sec:pencil-d-deficiency`; group 6)
+
+**The main line.** The definition in prose: rigid in dimension `d`, at least two bodies, not all of `V(G)`,
+no outside body adjacent to two of its bodies, additive in the plane. No Lean definition has these
+together, so no definition node; the three statements write the conditions out, or cite the paragraph.
+Then: a maximal set rigid in dimension `d`, among those that avoid a suitable body (or among all, when
+`def_d(G) > 0`), is additive; the count of bodies of degree
+two; the two ways to find a rigid set.
+
+| node | row | fate | pins |
+|---|---|---|---|
+| `lem:pencil-lifted-sparse-count` | mc 115 | keep, plus one clause in (2): with `m` bodies of degree two, no two adjacent, `2m ≤ \|E(G)\|` | the two, and `….two_mul_ncard_le_ncard_edgeSet`. The Lean of `lem:pencil-d-core-positive-deficiency` calls it **[L]**, so its `\uses` of this node gets a basis, and its proof cites a statement and not "the count in the proof of" |
+| `lem:pencil-d-maximal-rigid-core` | pd 33 | restate ("core"); `d ≥ 2` stays | its one |
+| `lem:pencil-d-chain-core` | pd 35 | restate; `d ≥ 2` stays | its two |
+| `lem:pencil-d-core-positive-deficiency` | pd 34 | restate | its one, `3 ≤ n` |
+
+### 4. Some step always applies in dimension three (`sec:main-component-coverage`; group 7)
+
+**The main line.** The table of the steps at `d = 3` with their smaller graphs; induction; a chain that
+meets the condition of its row gives a step; when none does, an additive set; so some step always applies.
+
+| node | row | fate | pins |
+|---|---|---|---|
+| `def:pencil-step-applies` | mc 105 | restate as the table of the cases, **in the row order of the overview's table**; absorbs `def:pencil-lifted-usable-chain` (mc 112) as "meets the condition of its row" | `Graph.StepApplies`, `Graph.ChainUsable` |
+| `thm:pencil-step-induction` | mc 106 | restate | its two |
+| `lem:pencil-lifted-chain-reduces` | mc 113 | restate: "some step of the table applies" | its one |
+| `thm:pencil-lifted-theorem-s` | mc 116 | restate | its one |
+| `thm:pencil-lifted-coverage` | mc 117 | restate | its two |
+
+### 5. Dimension four and higher, and the theorem (`sec:pencil-d-coverage`; group 7)
+
+**The main line.** The first cases again, with `def_d`. Then the embedding, when
+`def_3(G) = def_d(G)`. Then the count: `ℓ = 2` at `d = 4`, `ℓ = 3` from `d = 5`. A chain with more than
+`ℓ` interior bodies has a step in dimension `d`; otherwise there is an additive set.
+
+| node | row | fate | pins |
+|---|---|---|---|
+| `lem:pencil-d-chain-count`, note | pd 48, 49 | keep | its one |
+| `thm:pencil-d-chain-or-core` | pd 50 | restate | its one |
+| `thm:pencil-d-coverage` | pd 78 | keep, `d ≥ 2` | its two |
+
+### 6. Examples (group 8)
+
+`rem:pencil-lifted-theta` (mc 89): keep. It names steps and cases, so it comes after both.
+
+`rem:pencil-maxwell-cremona` (mc 28) and `rem:pencil-jj-count` (mc 43) stay in `main-component.tex` for
+item 10. Rows mc 118 to 126 and pd 79 on are item 9's.
+
+### Order
+
+In sections 4 and 5, read in order, no `\uses` of a statement or a proof points to a later node, but for
+five edges, each cured by its group: `lem:pencil-d-insertion` to `lem:pencil-join-flat` (it came with the
+absorbed node, and has no Lean basis: drop it), `lem:pencil-d-glued-ends` to `lem:pencil-d-planes-meet`
+(re-aim at the new definition), and the three of the case analysis to `def:pencil-step-applies`.
+
+## 6. The groups
+
+| group | subsections | old lines | rows | after |
+|---|---|---|---|---|
+| 0 | the opening of both chapters | — | — | — |
+| 1 | steps 1, 2, 4 | 770 (mc 287–560, 1066–1178; pd 264–598, and 50 of 1131–1235) | mc 45 to 52, 64 to 66; pd 42 to 44 | 0 |
+| 2 | steps 3 | 870 (mc 188–203, 561–1065; pd 87–110, 599–921) | mc 21, 53 to 63; pd 20, 45 to 47 | 1 |
+| 3 | steps 5 | 570 (mc 1261–1295; pd 112–134, 2306–2812) | mc 72, 73; pd 21, 68 to 77 | 1 |
+| 4 | steps 6, 7; two commits | 1,290 (mc 1391–1551; pd 1181–2305) | mc 82 to 88; pd 51 to 67 | 1 |
+| 5 | steps 8 | 570 (mc 1179–1207, 1235–1260, 1296–1390, 1586–2003) | mc 67, 71, 76 to 78, 90 to 95 | 4's first commit |
+| 6 | cases 1, 2, 3 | 350 (mc 2193–2313, 2356–2407; pd 136–263) | mc 107 to 111, 114, 115; pd 33 to 35 | 1 |
+| 7 | cases 4, 5 | 700 (mc 2004–2192, 2314–2355, 2408–2529; pd 922–1130, 2813–2996) | mc 105, 106, 112, 113, 116, 117; pd 48 to 50, 78 | 2 to 6 |
+| 8 | steps 9, cases 6, what is left of the old openings | 60, and the glossaries (mc 1–156, pd 1–71) that item 9 does not need | mc 69, 89 | 7 |
+
+- **Group 1 is first and alone.** It fixes the scheme, the word "chain" and the chain bound, which every
+  later step cites. It may land in two commits (C9): 1 and 2, then 4.
+- **Parallel: groups 2, 3, 4 and 6**, in worktrees that start at group 1's last commit. No `\uses` joins
+  two of them, except from group 6 to `lem:pencil-contract-standing` (group 2), whose label exists
+  throughout, and from a node that group 4 drops (`lem:pencil-d-ear-data-open`) to one of group 3. **Group 5** can be written beside them: it cites the ear data of group 4, and re-aims two
+  labels if group 4's first commit has landed. **Group 7** can be drafted once group 6 stands, and lands
+  last.
+- **Only the writing is parallel.** The machine runs one `lake build` at a time, and every group changes
+  docstrings. So the gates run one group after another, on the group rebased on those before it.
+- **What the parallel groups conflict on**: the chapter file (disjoint subsections, a clean merge; group 6
+  is in the other file); the `\uses` lists of `thm:pencil-step-induction` and of `thm:pencil-d-coverage`,
+  where each group re-aims the labels it absorbs, one word each; the overview's table of "Where the details
+  are", its dictionary and the paragraphs "Other proofs" and "The two forms"; the account note and the work
+  log (each group writes its section in its return, and the coordinator adds them in landing order); the
+  counts of `blueprint-deps.py`, taken after the rebase. `RecordsLinks.lean` names a label of groups 1, 2
+  and 3 each: **group 1 rewords that docstring without labels**, and the conflict is gone.
+- **Every group** does what `lifting.md`, *The groups*, "Every group" asks. About 620 docstring mentions
+  name a label in scope; those of absorbed or dropped labels, to change with the group:
+
+| group | label | `\cref` | docstrings |
+|---|---|---|---|
+| 1 | `lem:pencil-lifting-restrict` | 10 | 9 |
+| 1 | `lem:pencil-rank-congr` | 8 | 6 |
+| 1 | `thm:pencil-lifted-cut`, `thm:pencil-lifted-bridge` | 7, 6 | 5, 18 |
+| 2 | `def:pencil-weighted-lifting-system`, `lem:pencil-contract-magnified-rank` | 1, 3 | 3, 5 |
+| 2 | `thm:pencil-lifted-contract-additive`, `cor:pencil-lifted-contract-rigid` | 8, 6 | 11, 8 |
+| 3 | `thm:pencil-lifted-cycle`, `thm:pencil-lifted-open-ear` | 7, 8 | 3, 4 |
+| 4 | `thm:pencil-lifted-open-ear-four`, `-three` | 7, 8 | 2, 2 |
+| 4 | `lem:pencil-insertion`, `def:pencil-ear-data`, `lem:pencil-ear-data` | 5, 6, 2 | 3, 9, 5 |
+| 4 | `lem:pencil-ear-data-picture`, `lem:pencil-ear-data-open`, `lem:pencil-d-ear-data-open` | 2, 2, 2 | 3, 5, 5 |
+| 7 | `def:pencil-lifted-usable-chain` | 5 | 3 |
+
+  Most of the absorbed steps are named in the title of a restated theorem of the overview
+  (`rthm:pencil-theorem-cut-vertex` and others) and in its table: re-aim both. One citation of
+  `lem:pencil-lifting-restrict` is in item 9's text.
+- **The `sec:` labels.** Kept, with the subsection that takes them: `sec:pencil-d-induction`, `-cut`,
+  `-contract`, `-long`, `-short`, `sec:main-component-orbit`, `sec:pencil-d-deficiency`,
+  `sec:main-component-coverage`, `sec:pencil-d-coverage`. Absorbed, to re-aim: `sec:main-component-cut`
+  (overview), `-contract` (`deficiency.tex`, `molecular-induction.tex`, overview), `-chain`
+  (`deficiency.tex`, overview), `-short` (`molecular-induction.tex`, overview), `sec:pencil-d-chains`
+  (overview). `sec:main-component` (`intro.tex`, `deficiency.tex`, `rigidity-matrix.tex`, eight places of
+  the overview) and `sec:pencil-d` (`intro.tex`, overview) stay on the two old files until item 9; group 8
+  re-aims the citations that mean the induction. `sec:main-component-sparse` is in `deficiency.tex` and
+  does not move.
+
+### What has to be proved in the text, and not only moved
+
+| group | |
+|---|---|
+| 1 | the bridges in full in dimension `d` (the proof now cites the one at `d = 3`); the chain bound once, for every `d` |
+| 2 | the contraction theorem in full in dimension `d` (now "We follow the proof of …"), with the bound on the rank outside `W` at all but finitely many `t` |
+| 3 | nothing new; the collapse without its index maps |
+| 4 | the shared step, statement and proof, cut out of the proof at four or more interior bodies; the ear data without the citations of the `d = 3` lemmas; the gain (part (1) of the insertion); the radical bound; the step at three from the shared step, in place of "We follow the proof of" the step at four |
+| 5 | the insertion at two interior bodies without "as in the proof of" |
+| 6 | the three graph lemmas as statements; the clause `2m ≤ \|E(G)\|` |
+| 7 | the first cases by citation of these statements |
+
+The Lean proof of each, with its size, is known (section 3); **the proofs themselves were not re-derived
+here [N]**. Each group reads both proofs before it merges.
+
+## 7. Fates changed from the table
+
+1. `def:pencil-ear-data`, `lem:pencil-ear-data` (mc 83, 84): restate and keep, to **merge** into the
+   every-dimension nodes. The table keeps them for the two-body step; that step is the case `d = 3`
+   (section 3).
+2. `lem:pencil-insertion` (mc 82): merge, as the table has it, but as **part (1)** of the node and not as
+   its case.
+3. `lem:pencil-lifted-cut-reduces`, `-cycle-reduces`, `-planar-rigid-reduces` (mc 110, 111, 114): restate,
+   and **repin** on the graph lemmas.
+4. `def:pencil-lifted-hypotheses` (mc 45): restate, and it takes "smaller than `G`" with its pin.
+5. `lem:pencil-lifted-sparse-count` (mc 115): keep, with one clause and one pin more.
+6. `def:pencil-line-pairing`, `lem:pencil-line-pairing-join` (mc 76, 77): keep, to drop (the PI,
+   2026-12-21; landed).
+
+## 8. The words and the letters
+
+The table of `lifting.md`, *The notation*, holds. The overview's section 6 has the words of the induction.
+
+| old | new |
+|---|---|
+| attains, has its target, `tgt_d(G)`, attaining heights | "`G` lifts to full rank in dimension `d`"; "`G[V_1]` has its deficiency rank at `(q, z)`" |
+| configuration, flat configuration, main component | lifted picture, flat lifted picture, nothing |
+| the standing hypotheses | "a simple connected graph of minimum degree at least two" |
+| open ear on `V_1`; chain | chain on `V_1`; chain whose ends have degree at least three |
+| core, additive core | rigid set `W`; additive set `W` |
+| reduces to the graphs smaller than it | some step applies |
+| usable chain | a chain that meets the condition of its row |
+| structural coverage | the case analysis; "some step always applies" |
+| sparse, as a hypothesis | "no planar-rigid set" (equivalent by `lem:deficiency-sparse`); "sparse" stays in `deficiency.tex` |
+| singleton value `s_D(X)` | the value of the partition of `X` into single bodies, `s_D(X)` after one definition |
+| the splitting-off whose new edge carries the label … | `G` with `x_2` suppressed; the label in a note |
+| segment | piece (the overview) |
+
+| letter | clash | ruling |
+|---|---|---|
+| `W` | the contracted set; the span `ρ + Λ''` | `W` is the set; the span is `Λ''` with `ρ` written, or `U` in a proof |
+| `ρ` | the relative screws; the restriction of solutions to `G[W]` in the contraction | relative screws; the other is in words |
+| `r` | the body of `W`; the polynomial in the heights; `dim E` | the body in the contraction; the polynomial as in `lifting.md`; `dim E` is written `dim E` in the statements of subsection 7 |
+| `H`, `G/H` | with `G/W` in the overview | `G[W]`, `G/W` |
+| `D`, `P`, `A`, `B` as polynomials | `D` the dimension, `P` a partition | lower case |
+| `π_a`, `π_b` (planes at `d = 3`), `π` (a map) | `Π_v` | `Π_a`, `Π_b`; the map is `φ` where it is the projection to the picture |
+| `ℓ` | `λ` in the overview's count | `ℓ`; item 10 changes the overview, or `λ` here (the coordinator's) |
+| `b` for the points | the body `b` | `b_v` always with its index |
+
+## 9. The debts, by group
+
+| group | debt |
+|---|---|
+| 1 | `def:open-ear`: the closed ear (mc 1083–1087). The glossary of pd 283–352 goes: each word at its first use. pd 501, 587: closing paragraphs "At `d = 3` …" |
+| 1 | "chain" for "open ear" elsewhere: a gloss at `rigidity-matrix.tex` 821 and the title of `lem:block-rank-ear`, `deficiency.tex` 1570 and at `lem:deficiency-ear`, `molecular-induction.tex` 1305 and 1344 (words only; no restatement) |
+| 2 | the missing Lean basis of the `\uses` of `lem:pencil-contract-standing` at both additive theorems, and of `lem:block-rank-contract` at `lem:pencil-contract-degenerate-rank`; pd 692, 855, 912 |
+| 3 | pd 2326–2329, 2521–2525, 2560–2564, 2704, 2810: the explicit polygons at `d = 3`, now nobody's proof; what is true goes to "Dimension three" |
+| 4 | **list (d)**: pd 1196–1199, "one linear form decides"; the lead-in of `lem:pencil-insertion` (mc 1385–1389, and 1426–1431); why `d + κ ≤ 6`, with what is not known. Also pd 1293, 1501–1507, 1646, 1931, 2063–2065, 2172, 2303; `lifting.md`'s two points on `lem:pencil-flat-split`; item 15's two |
+| 5 | the missing edges in scope (four, since the pairing went), all to `def:screw-space`: `lem:pencil-join-flat`, `lem:pencil-tetrahedron`, `lem:pencil-insertion-two` (add the `\uses`); mc 1176, "The next three lemmas" |
+| 6 | "the count in the proof of", twice; the credit for the count at degree two (KT Lemmas 4.5, 4.6) |
+| 7 | **list (d)**: "proved for `4 ≤ d ≤ 6`" in the proof of `thm:pencil-d-coverage` (pd 2990–2994). pd 925, 1034, 1113, 1125, 2974; the order of the rows |
+| 8 | `lem:pencil-chain-span-certificates`: the sixth missing edge. The glossaries; `intro.tex`; the module docstrings that name the old files; the sentence of `lifting.md`'s "Dimension three" that can cite `lem:pencil-join-flat` |
+| item 10 | the overview's paragraph on three and four interior bodies (list (d)), the sentence on `4 ≤ d ≤ 6` and "whose argument on `ρ` is different" (3507–3511, 3533–3537): the Lean now runs one argument |
+
+Credits that move with their nodes (C10): Whiteley 1989 at `lem:pencil-three-points`; KT Lemma 2.1 and
+Crapo and Whiteley 1982 at the tetrahedron; KT Lemma 6.3 and eq. (6.3) at the contraction; KT Lemmas 4.5
+and 4.6 at the two counts.
+
+## 10. Dimension two (question 7)
+
+`thm:pencil-d-coverage` is stated for `d ≥ 2` since `8f9b1334`, and the Lean has no hypothesis on `m`
+**[L]**. At `m = 0` its proof is one line, `cor:pencil-d-jj-flat` with `rfl`: no step is used.
+
+- **The steps keep "Let `d ≥ 3`".** The Lean of the cut, the bridges, the contraction, the cycle, the long
+  chain and the step at four holds at `m = 0` too **[L]**. Nothing uses it, and stating it would ask each
+  proof to be read at no height. One sentence in the note of subsection 1, or none.
+- **The case analysis says it twice**: in its opening and as the first sentence of the proof of
+  `thm:pencil-d-coverage`. Neither tells what a lifted picture is at `d = 2`; that is told at
+  `lem:pencil-d-embed-realization` (C11), and a `\cref` is enough.
+- `lem:pencil-d-maximal-rigid-core` and `lem:pencil-d-chain-core` are for `d ≥ 2`, and stay so.
+- Ranges, all **[L]**: the step at three, `1 ≤ m ≤ 4`; `thm:pencil-d-chain-or-core` and
+  `lem:pencil-d-core-positive-deficiency`, `n ≥ 3`; `lem:pencil-contract-standing-rigid`, `d ≥ 1`.
+
+## 11. The calls
+
+### The PI's
+
+1. **Two chapters, so six in place of five.** The work log allows it, so this is a report.
+2. **The pairing of lines goes, from the text and the Lean**: "1. Yes" (the PI, 2026-12-21; the question
+   and the PI's words are in `lifting-reads.md`, *The PI's two answers*). Landed 2026-12-21.
+3. **A short name for the property that the induction proves**: yes, by the PI's second answer there. The
+   openings use "`G` lifts to full rank in dimension `d`", the coordinator's proposal, which **the PI has not
+   confirmed**. `def:pencil-d-lifted-rank` defines it. If the PI chooses another, it changes there and in the two
+   files.
+4. **For the PI to know**: the two chapters say "of minimum degree at least two" for "whose bodies all
+   have degree at least two". It is the usual term of graph theory, and earlier chapters use it.
+
+### The coordinator's decisions
+
+All as recommended (2026-12-21); in item 4, a gloss and the titles, in group 1; in item 5, `ℓ`, and the
+overview changes at item 10.
+
+1. The changed fates of section 7, items 1 to 5.
+2. "Additive set" is defined in prose, as no Lean definition has its conditions together. The alternative is
+   a definition in the Lean, with three statements changed. Recommended: prose.
+3. File names, titles and the two new labels; subsections 6 and 7 of the steps as two.
+4. "Chain" in place of "open ear" in three earlier chapters: a gloss and the titles, or nothing.
+5. `ℓ` or `λ` for the bound in the count.
+6. Declarations left with neither pin nor caller, to report and not delete (C8):
+   `Graph.liftingRestrict_preimage_fst_apply`, `dualAnnihilator_starGrade_sup_starGrade`,
+   `span_supportExtensor_eq_top_of_linearIndependent`. Each is a clause of its node's statement: the clause
+   stays with its pin, or both go.
+7. A formalization note at the shared step: its Lean takes the hypothesis "`x_2` can be put back" for one
+   base datum and one `ρ`, in 49 lines of signature. The text's version should be the readable one, with the
+   difference in the note (C18).
+
+## 12. What was checked, and what was not
+
+- **Against the Lean**: every pair of section 3 (signatures of both pins; for the ear data and the
+  restriction also the bodies); the ranges of section 10; the graph lemmas of the first cases;
+  `Graph.StepApplies`, `Graph.ChainUsable`, `Graph.FewerBodies`; the order of the cases in both coverage
+  proofs; the signatures of the pins of the new nodes; the callers named above (a search of the sources).
+- **In the text only**: the main lines; the sharpness of `d + κ ≤ 6` for the lemma; the credits, whose
+  sources were not opened.
+- **By script**: 88 nodes placed, none left over; the five forward edges; no edge from the steps to the case
+  analysis; pins, citations and docstring mentions. `blueprint-deps.py` at `8f9b1334`: 742 nodes, 1,195 pins,
+  31 nodes with four or more pins, 9 missing edges (6 in scope), 98 `\uses` reached only through another
+  pinned node, 155 with no Lean basis, 206 unreached pins.
+- **Not checked**: that a helper can be unpinned without a new missing edge; any
+  proof re-derived; the sizes, which are estimates.

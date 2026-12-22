@@ -1,0 +1,82 @@
+\section{The induction on lifted pictures: the case analysis}
+\label{sec:pencil-cases}
+
+This chapter completes the induction on lifted pictures: over an infinite
+field, every simple connected graph of minimum degree at least two lifts
+to full rank in every dimension $d \ge 2$
+(\cref{thm:pencil-d-coverage}). The chapter shows that the steps of
+\cref{sec:pencil-induction} and two results of \cref{sec:pencil-lifting},
+on equal deficiencies (\cref{cor:pencil-d-jj-flat}) and on the embedding
+of a lower dimension (\cref{lem:pencil-d-lifted-rank-of-le}), settle every
+such graph, and that the smaller graphs of each step are again simple and
+connected with minimum degree at least two. Base case~(2) of the
+reduction uses the theorem (\cref{sec:pencil-reduction}). At $d = 2$ no
+induction is needed, and the theorem is \cref{cor:pencil-d-jj-flat}.
+
+The first subsection treats the graphs that have a bridge or a cut
+vertex, are a cycle, or have a planar-rigid set. The second is on the
+chains of the remaining graphs, and the third finds in them, by counting
+edges, the sets that can be contracted. The fourth completes the case
+analysis in dimension three, and gives the steps as a table. The fifth
+does so from dimension four on, where the result in dimension three
+settles the graphs with
+$\operatorname{def}_3(G) = \operatorname{def}_d(G)$, and proves the
+theorem. The last follows the theta graphs through the steps.
+
+Throughout, $d \ge 3$ unless it is said otherwise, and
+$D = \binom{d+1}{2}$. The deficiencies and the value of a partition are
+those of \cref{sec:pencil-theorem-prelim}, and the field enters only in
+the statements about lifted pictures.
+
+\subsection{The first cases}
+% (group 6)
+Let $G$ be a simple connected graph of minimum degree at least two. This
+subsection finds a step for $G$ when it is not two-edge-connected, when
+$G - v$ is disconnected for some body $v$, when every body has degree
+two, and when $G$ has a planar-rigid set, that is, a set $W$ of at least
+two bodies with $\operatorname{def}_2(G[W]) = 0$.
+
+\subsection{Chains whose ends have degree at least three}
+% (group 6)
+When none of these holds, the bodies of degree two lie on chains whose
+ends have degree at least three (\cref{lem:pencil-lifted-chain-exists}).
+The graph without the interior bodies of such a chain, and the graph with
+one of them suppressed, are again simple and connected with minimum
+degree at least two (\cref{lem:pencil-lifted-chain-standing}).
+
+\subsection{Additive sets}
+% takes sec:pencil-d-deficiency (group 6)
+The contraction needs a set $W$ that is rigid in dimension $d$ and
+\emph{additive} in the plane:
+$\operatorname{def}_2(G[W]) + \operatorname{def}_2(G/W) \le
+\operatorname{def}_2(G)$. When $G$ has no planar-rigid set, a maximal
+rigid set that avoids a suitable body is additive
+(\cref{lem:pencil-d-maximal-rigid-core}). Two conditions give $G$ such a
+set: a chain with two or more interior bodies off which enough edges lie
+(\cref{lem:pencil-d-chain-core}), and positive deficiency in dimension
+three (\cref{lem:pencil-d-core-positive-deficiency}).
+
+\subsection{Some step always applies in dimension three}
+% takes sec:main-component-coverage (group 7)
+In dimension three every chain has a step, but the steps at a chain with
+one or two interior bodies have a condition on the deficiencies. This
+subsection lists the steps with their smaller graphs in a table
+(\cref{def:pencil-step-applies}), and proves that when no chain meets its
+condition, $G$ has an additive set to contract
+(\cref{thm:pencil-lifted-theorem-s}). So some step always applies
+(\cref{thm:pencil-lifted-coverage}).
+
+\subsection{Dimension four and higher, and the theorem}
+% takes sec:pencil-d-coverage, absorbs sec:pencil-d-chains (group 7)
+The steps at a chain with one or two interior bodies are in dimension
+three only. From $d = 4$ on a count of edges takes their place: when the
+first cases do not hold and every chain has at most $\ell$ interior
+bodies, where $3(\ell + 1) \le D$, then $G$ has a set to contract, or
+$\operatorname{def}_3(G) = \operatorname{def}_d(G)$
+(\cref{thm:pencil-d-chain-or-core}). With the result in dimension three
+this proves \cref{thm:pencil-d-coverage}.
+
+\subsection{Examples}
+% (group 8)
+The theta graphs show which steps and which cases occur. No proof uses
+this subsection.
