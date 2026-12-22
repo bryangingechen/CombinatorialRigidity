@@ -81,6 +81,15 @@ form as an equivalence. It goes to GitHub's `master` once they have.
 - *Then the rank*: `hasNondegLiftRank_of_simple` at `r = 0` gives a polynomial in the points (`HasNondegLiftRank`), and
   `HoldsGenerally.and` (`LiftCutEdge.lean`) joins the two. That is a second commit, with the overview's question and `K_{2,3}`.
 Whether the first step is one session's work is not known: the four cases of the index lemma are the bulk of it.
+- *The checked cases of the index lemma* (the coordinator, 2026-12-22, by hand): for the path `t, u, v, w` with `uv` in no triangle and
+  `u`, `v` no hubs, `A_u ⊆ {t}` and `A_v ⊆ {w}`, and the indices of §2.8 are free at the four bodies in each case.
+
+**Item 7 in Lean**, after item 6 (2.6; not compiled). For every finite field `K` and every grade `k ≥ 2` there is a finite simple
+graph with `Graph.PencilHubConditions` that is not `GradedPencilNondegFeasible K k`. So "infinite" cannot be dropped from the
+characterization, nor from claim (c). The graph is `K_N` with every edge subdivided once, `N ≥ 4`: the `N` old bodies are the hubs, no
+two are adjacent, and every two have a common neighbour `x`. The second condition of `PencilNondegConditions` at `x` gives
+`dim (Π_a ⊓ Π_b) ≤ 2`, so `Π_a ≠ Π_b`, as both have dimension three. So `N` is at most the number of subspaces of `K^{k+2}`, which is
+finite, and a larger `N` is a contradiction. No count of points of a projective space is needed.
 
 **A finding on the Lean, for the PI or a later commit**: `PencilNondegFeasible.hub_conditions` (`Motive.lean`), the necessity at
 `d = 3`, is proved by itself. It would follow in one line from `gradedPencilNondegFeasible_two_iff` and
@@ -91,6 +100,8 @@ After Phase 46: PENCIL-FIGURES, then ORIGAMI, each opened with the PI.
 
 ## Decisions made during this phase
 
+- **Items 6 and 7 in one dispatch** (the coordinator, 2026-12-22), before the PI has answered on item 4: neither reads claim (c) in
+  its new form, so a change of its wording would be a commit on top.
 - **Item 5, as built** (2026-12-22). The route of the hand-off worked, for every subgraph at once and for multigraphs. At a hub `v`
   with neighbours `a`, `b` the indices are direct, shorter than §2.7: one index for `v`, two for the other hubs near `v`, the
   fourth for all other hubs (`Graph.exists_isPencilIndexing_path`). Deleted: `Lifted/GenericSteer.lean`, `Steer.lean`, and what

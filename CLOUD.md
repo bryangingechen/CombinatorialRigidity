@@ -133,3 +133,4 @@ dispatch too. A running worker cannot be stopped from here, so the control is at
 | 45d's three commits (Sonnet, 36 minutes, 33 turns) | 45% to 62%, not clean | 7% to 9% | this session's checks, and an Opus worker of another project |
 | 46's item 1, 590 lines of Lean and a node (Opus, 19 minutes, 47 turns) | 16% to 26%, not clean | 16% to 17% | this session's checks, and perhaps another project |
 | 46's items 2 and 3, two commits (Opus, 21 minutes, 49 turns) | at most 38% at the end, start not noted | 19% at the end | this session's checks |
+| 46's items 4 and 5, two commits, 900 lines of Lean fewer (Opus, 30 minutes, 91 turns) | 44% to 58%, not clean | 20% to 22% | this session's checks, and two other projects |
