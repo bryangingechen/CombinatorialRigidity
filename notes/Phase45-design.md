@@ -1180,6 +1180,15 @@ Working codenames, the coordinator's; the PI may rename them.
   it. Candidates: the line through `y₁` and `y₃` with the lines through either point; the two end
   panels with the chain's points, meeting in a line at `d = 3`; the first-order move of `y₁` in
   its panel; the projection from that line at `d = 4`.
+  *The lifting chapter too* (2026-12-21). The PI, on reading it: "I think a lot of the descriptions
+  could benefit from figures, which I guess we're adding later on." Candidates, the coordinator's, in
+  the chapter's order: a closed neighbourhood `N[v]` in the picture and its lifted points in the
+  plane `Π_v`; the planar framework of a picture, the line of each body with a pin where the lines
+  of adjacent bodies meet; the flat lifted picture with a motion normal to its plane; two pictures of
+  one graph with lifting spaces of different dimensions; the theta graph of the example, and the
+  scene `S_G`. The overview has eleven figures, of which `fig:pencil-lifted-picture` and
+  `fig:pencil-theta-fold` are the nearest, and the later chapters have none. The PI settles the
+  scope at the open, the other rebuilt chapters included or not.
 - **PENCIL-NONDEG.** Which graphs have a nondegenerate pencil realization (§7, the third
   question; the PI: "It seems like a missing piece for the story?"). First step: by exact
   computation on small graphs, whether the two necessary conditions of

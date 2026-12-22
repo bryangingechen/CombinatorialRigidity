@@ -2438,6 +2438,24 @@ that names section 9; "Where the details are" still names `sec:main-component` a
 `sec:pencil-d`; the overview's theta graph and `ex:pencil-theta` tell one computation, the
 second by citing the first. *Item 12*: labels for subsections 2, 6 and 7.
 
+## The PI's read of groups 2 to 6, and figures (2026-12-21)
+
+**PI, 2026-12-21:** at the open of a session:
+
+> Let's continue Phase 45d. I've read the new lines in blueprint/src/chapter/pencil-lifting.tex and
+> they seem OK, though I think a lot of the descriptions could benefit from figures, which I guess
+> we're adding later on.
+
+**The coordinator's readings, not the PI's words.** (1) "The new lines" are groups 2 to 6, with
+`rem:pencil-why-lifting` as item 38 cut it and the clause of the opening that names it: the PI has
+now read the chapter whole. No point is raised on the text, so the calls of groups 2 to 6 stand.
+(2) Not said to be read: the places of `pencil-theorem.tex` and `intro.tex` that changed with these
+groups, item 38's text and item 37's two sentences (the work log, *Current state*, has the list).
+(3) *Figures.* The queued phase PENCIL-FIGURES was scoped to the chain steps alone, so the PI's guess
+was only partly true of it. Its entry now has this chapter, with the PI's words and the
+coordinator's candidates (`notes/Phase45-design.md` §9.4). No figure is drawn in 45d, and items 7
+and 9 leave their figures to that phase too.
+
 ## The builder's calls, for the PI's read
 
 The coordinator's decision on each is in parentheses; the PI has read none.

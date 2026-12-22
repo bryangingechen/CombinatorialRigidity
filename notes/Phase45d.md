@@ -12,9 +12,10 @@ realizations chapter rebuilt on another outline, by rules the PI has kept, and p
 of their own (item 36, landed 2026-12-19). **The three long chapters are released, and the first,
 `pencil-lifting.tex`, is written** (item 6, 2026-12-19 to 21), in seven subsections and six
 groups of commits (`notes/pencil-read/lifting.md`); `pencil.tex` is deleted. The PI read group 1
-and item 36's subsection (2026-12-20), with one point, the remark `rem:pencil-why-lifting`. Not
-read by the PI: groups 2 to 6; item 38, the overview's paragraph on why the proof uses lifted
-pictures; item 37, two pointers to where dimension two is told. **Next: item 39**, the Lean
+and item 36's subsection (2026-12-20), with one point, the remark `rem:pencil-why-lifting`, and
+groups 2 to 6 (2026-12-21), with a wish for figures. Not read by the PI: item 38, the overview's
+paragraph on why the proof uses lifted pictures; item 37, two pointers to where dimension two is
+told. **Next: item 39**, the Lean
 change for `d = 2`, then the lifting chapter's two reads (item 11) and item 7.
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
@@ -93,16 +94,9 @@ the overview (its entry has where the cut sentences are).
   order of the three cases on at least three bodies in the reduction's proof; and the rules of
   `blueprint/AUTHORING.md` as worded, principle C's *Where a proof ends* since item 36 among them.
 - of `pencil-theorem.tex`, item 20's 105 rewritten places: `notes/pencil-read/item20-objects.md`.
-- of `pencil-lifting.tex`: the remark `rem:pencil-why-lifting`, as item 38 cut it, and the clause
-  of the opening that names it (2026-12-20); "The general lifted picture" (group 2), with a sentence added to each of
-  `def:pencil-lifting-space` and the note on the ambient sets; "Linear maps of the lifted points"
-  (group 3), with a sentence after `def:pencil-d-configuration`; "The flat lifted picture"
-  (group 4); "The dimension of the lifting space" (group 5), with a sentence of the note after
-  `lem:panel-hinge-dual-molecular` and a phrase of `rem:pencil-jj-count`; "Dimension three" after
-  its first two paragraphs of text and "Examples and remarks" (group 6), with a sentence of the
-  opening and the sentence that stands for a paragraph after each of two lemmas of group 4;
-  group 1 is read. With it, not said
-  to be read: of `pencil-theorem.tex`, item 38's paragraph "Why lifted pictures" of section 4,
+- of `pencil-lifting.tex`: nothing (group 1 on 2026-12-20, groups 2 to 6 on 2026-12-21). With it,
+  not said to be read: a sentence of the note after `lem:panel-hinge-dual-molecular` and a phrase of
+  `rem:pencil-jj-count` (group 5); of `pencil-theorem.tex`, item 38's paragraph "Why lifted pictures" of section 4,
   its sentence of section 1, and its paragraph and two sentences of section 9's "Lifting
   pictures"; two sentences of section 8 (C3), the sentence after
   `rlem:pencil-theorem-one-witness` and a row of the dictionary, with the term "regular picture";
@@ -367,9 +361,7 @@ of their nodes, and one sentence at the theorem, that at `d = 2` it is the plana
 builder reads `notes/pencil-read/lifting.md`, C24 and C25, which name the declarations, the
 callers and the nodes, as a hypothesis to re-read. **Then the lifting chapter's two reads** (item
 11), and item 7, which opens as item 6 did, with an outline. There is no stop at item 6. Open
-with the PI, to read: groups 2 to 6 of the lifting chapter, with their calls (twelve each for 2,
-3 and 5, nine and twelve for 4, eleven for 6); item 38's text, with its four calls; item 37's
-two sentences, with its calls; item 20's 105 places (`notes/pencil-read/item20-objects.md`).
+with the PI, to read: item 38's text, with its four calls; item 37's two sentences, with its calls; item 20's 105 places (`notes/pencil-read/item20-objects.md`).
 The audit of item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.
 
 **A chapter's builder reads first** `pencil-reduction.tex` whole, the rebuilt
@@ -486,6 +478,9 @@ After Phase 45: PENCIL-FIGURES and PENCIL-NONDEG, then ORIGAMI (design doc §9.4
   labels `f` takes on `V(G)`; the measure is `notes/pencil-read/item29-measure.py`. In
   `lifting.md`: item 6's outline and its fifteen calls, with the coordinator's decisions C1 to C10
   on them (2026-12-19), and the calls of each group's commit; the PI read group 1 (2026-12-20).
+- **The PI's read of 2026-12-21.** Words: `lifting.md`, *The PI's read of groups 2 to 6, and
+  figures*. The lifting chapter is read whole, its calls standing. The wish for figures goes to
+  PENCIL-FIGURES (design doc §9.4), by the coordinator's reading; no figure is drawn in 45d.
 - **Dimension two (the PI, 2026-12-20).** The PI's question, the coordinator's two questions as
   put and the PI's choices: `lifting.md`, C24 and C25. Item 39 is opened, a Lean change, after
   group 6; group 6 waits for the usage window's reset, which the PI chose over extra usage.
