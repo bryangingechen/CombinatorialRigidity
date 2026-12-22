@@ -357,10 +357,6 @@ theorem addTwoEar_three_le [Finite α] {G : Graph α β}
 def extPicture (q : α × Fin 2 → K) (qx : Fin 2 → K) : Option α × Fin 2 → K :=
   fun p => Option.elim p.1 (qx p.2) (fun a => q (a, p.2))
 
-/-- The picture point of an old body under `extPicture q qx` is its picture point under `q`. -/
-theorem pencilPicturePoint_extPicture_some (q : α × Fin 2 → K) (qx : Fin 2 → K) (a : α) :
-    pencilPicturePoint (extPicture q qx) (some a) = pencilPicturePoint q a := rfl
-
 /-- The extension of heights and planes from `G` to `G_{uw}`, a linear map: every old body keeps its
 height and its plane, and the new body gets the plane of `u` and, as its height, the value `h_u · p`
 of that plane at `p`, the new body's homogeneous picture point (`finrank_ker_inf_planeDiff_le`). -/

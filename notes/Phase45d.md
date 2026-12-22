@@ -14,7 +14,7 @@ a wish for figures. Not read by the PI: the two chapters on the induction, `penc
 `notes/pencil-read/nondegenerate.md`, `nondegenerate-reads.md`); item 38, the
 overview's paragraph on why the proof uses lifted pictures; items 37 and 39, on dimension two.
 
-**Next: item 13** (item 12 is done): the ten deletions, and the close. Dispatches run in cloud sessions since 2026-12-22 (`CLOUD.md`).
+**Next: the rest of item 13, the close** (item 12 and the ten deletions are done). Dispatches run in cloud sessions since 2026-12-22 (`CLOUD.md`).
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -254,7 +254,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
   `formalization.yaml` printing the axioms of Phase 44's close; `intro.tex`, `README.md` and
   `home_page/index.md` re-summarized; the queue row's `done` set, the row the PI's to flip.
   At the stop the PI is given the list of prose not yet read (*Current state*).
-  To do in it, first, one Lean commit: the ten deletions the PI approved on 2026-12-22, the two *Delete* groups of the last
+  Done first, 2026-12-22, in one Lean commit: the ten deletions the PI approved on 2026-12-22, the two *Delete* groups of the last
   section of `notes/pencil-read/item13-rows.md`, with the docstrings that name them; the twelve others stay.
   Done, 2026-12-22: `README.md`, `home_page/index.md`, `formalization.yaml` and `intro.tex` say what
   the six chapters are, and no longer "main component"; at the close only "in progress" changes there. Every row of
@@ -279,8 +279,9 @@ scheduled:
 11). The PI answered item 12's three questions and the one on unused Lean on 2026-12-22 (*Decisions*).
 Item 12 (a), the rename of the labels, landed 2026-12-22; the node names above and
 in closed items are the old ones. 12 (b), the directory move, landed the same day.
-**The next concrete task is item 13's ten deletions** (with 12 (a) and (b), these three by one cloud worker, one commit each, at the PI's word of 2026-12-22); then the rest of the
-close: the full build, the axioms of the 21 main results, the words "in progress", the
+Item 13's ten deletions landed the same day (with 12 (a) and (b), these three by one cloud worker, one commit each, at the PI's word of 2026-12-22).
+**The next concrete task is the rest of item 13, the
+close:** the full build, the axioms of the 21 main results, the words "in progress", the
 queue row. What did not wait for the answers is
 done: the summaries for readers, and the account of the old chapters (`notes/pencil-read/item13-rows.md`).
 The findings on the Lean, for the PI, are lists in `induction.md`, `induction-reads.md`, `nondegenerate.md` and

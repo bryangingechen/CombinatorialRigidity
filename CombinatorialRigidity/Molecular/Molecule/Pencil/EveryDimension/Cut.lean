@@ -30,9 +30,9 @@ adds up along the path (`Lifted/Cut.lean`); a single bridge is its case `k = 0`.
 
 The restriction of `m` heights `z : α × Fin m → K` to a set `X` of bodies is
 `Graph.liftingRestrict (Prod.fst ⁻¹' X) z`, the restriction of one height at the type `α × Fin m`:
-its column `i` is the restriction of the column `i` of `z`
-(`Graph.liftingRestrict_preimage_fst_apply`). So `restrictPoly (Prod.fst ⁻¹' X)` on
-`MvPolynomial (α × Fin m) K` and `eval_restrictPoly` are the third claim as they stand.
+its column `i` is, by definition, the restriction of the column `i` of `z`. So
+`restrictPoly (Prod.fst ⁻¹' X)` on `MvPolynomial (α × Fin m) K` and `eval_restrictPoly` are the
+third claim as they stand.
 
 ## Main results
 
@@ -54,17 +54,6 @@ namespace CombinatorialRigidity.Molecular
 variable {K : Type*} [Field K] {α β : Type*} {m : ℕ}
 
 /-! ## Heights restrict to a subgraph, in every dimension (`lem:pencil-heights-restrict`) -/
-
-/-- **The column `i` of the restriction of `m` heights to `X` is the restriction of their column
-`i`** (for `lem:pencil-heights-restrict`, between the tuple and the one-height forms): the
-restriction `Graph.liftingRestrict` is generic in the type of bodies, so at `α × Fin m` with the
-preimage `Prod.fst ⁻¹' X` it is the restriction of `m` heights, and the two sides agree by
-definition. With it `eval_restrictPoly` at `MvPolynomial (α × Fin m) K` is the third claim of the
-lemma as it stands, with no new declaration. -/
-theorem _root_.Graph.liftingRestrict_preimage_fst_apply (X : Set α) (z : α × Fin m → K) (w : α)
-    (i : Fin m) :
-    Graph.liftingRestrict (Prod.fst ⁻¹' X) z (w, i) =
-      Graph.liftingRestrict X (fun w => z (w, i)) w := rfl
 
 /-- **Heights of `G` restrict to heights of `G' ≤ G`, in every dimension**
 (`lem:pencil-heights-restrict`, its first claim): `L_G(q)^m` is the per-column intersection

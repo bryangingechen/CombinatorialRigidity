@@ -71,10 +71,8 @@ lowers the target.
   `linearIndependent_pointJoin_certPentagon` and `linearIndependent_pointJoin_certHexagon`:
   `lem:pencil-four-polygons`, the closed polygons on the points `certPt` have independent
   joins over every field.
-* `span_supportExtensor_eq_top_of_linearIndependent` and
-  `card_le_finrank_of_linearIndependent_pointJoin`: independent joins at links bound the span of
-  the hinges there from below, and six of them span the screw space. The second is a step of
-  `thm:pencil-chain-one`.
+* `card_le_finrank_of_linearIndependent_pointJoin`: independent joins at links bound the span of
+  the hinges there from below, a step of `thm:pencil-chain-one`.
 * `span_supportExtensor_comp_eq_map_pointJoin` and `finrank_sup_map_screwComplementIso`: the span of
   the hinges at a family of links is the polar image of the span of the joins, so a bound on
   `dim(ρ + Λ)` is one on a span of joins (steps of `thm:pencil-chain-two`).
@@ -1140,22 +1138,5 @@ theorem card_le_finrank_of_linearIndependent_pointJoin {G : Graph α β} {ends :
   rintro _ ⟨i, rfl⟩
   have hmem := panelSupportExtensor_mem_span_ofNormals hends p (hg i)
   exact (Submodule.span_le.mpr (by rintro _ rfl; exact hT i)) hmem
-
-/-- **Six independent joins at links span the whole screw space**: the hinges at any set of labels
-containing those links span `ScrewSpace K 2`, as their span has dimension at least six
-(`card_le_finrank_of_linearIndependent_pointJoin`), that of the screw space. -/
-theorem span_supportExtensor_eq_top_of_linearIndependent {G : Graph α β} {ends : β → α × α}
-    (hends : Graph.RecordsLinks G ends)
-    (p : α → Fin 4 → K) (u w : Fin 6 → α) (f : Fin 6 → β) (hf : ∀ i, G.IsLink (f i) (u i) (w i))
-    (hli : LinearIndependent K (fun i => pointJoin (p (u i)) (p (w i))))
-    {ι : Type*} (E : ι → β) (hE : ∀ i, ∃ j, f i = E j) :
-    Submodule.span K (Set.range ((PanelHingeFramework.ofNormals (k := 2) G ends
-        (fun x => p x.1 x.2)).toBodyHinge.supportExtensor ∘ E)) = ⊤ := by
-  refine Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le _) (Eq.trans_le ?_
-    (card_le_finrank_of_linearIndependent_pointJoin hends p u w f hf hli _ fun i => ?_)))
-  · rw [Fintype.card_fin, screwSpace_finrank]; rfl
-  · obtain ⟨j, hj⟩ := hE i
-    rw [hj]
-    exact Submodule.subset_span ⟨j, rfl⟩
 
 end CombinatorialRigidity.Molecular

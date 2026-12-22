@@ -477,16 +477,6 @@ theorem flatScrewEquiv_pointJoin (p p' : Fin 4 → K) :
         crossProduct (planarProj p) (planarProj p')) := by
   rw [flatScrewEquiv_apply, pointJoin, flatSigma_mk_extensor, flatPi_mk_extensor]
 
-/-- The `W′` coordinate of a join: `σ(p ∧ p') = p_z p̄′ − p′_z p̄`. -/
-theorem flatSigma_pointJoin (p p' : Fin 4 → K) :
-    flatSigma (pointJoin p p') = p 2 • planarProj p' - p' 2 • planarProj p :=
-  flatSigma_mk_extensor p p'
-
-/-- The `W_Π` coordinate of a join: `π(p ∧ p') = p̄ ×₃ p̄′`. -/
-theorem flatPi_pointJoin (p p' : Fin 4 → K) :
-    flatPi (pointJoin p p') = crossProduct (planarProj p) (planarProj p') :=
-  flatPi_mk_extensor p p'
-
 /-- The join is antisymmetric: `p′ ∧ p = −(p ∧ p′)`. -/
 theorem pointJoin_swap (p p' : Fin 4 → K) : pointJoin p' p = -pointJoin p p' := by
   refine (flatScrewEquiv (K := K)).injective ?_

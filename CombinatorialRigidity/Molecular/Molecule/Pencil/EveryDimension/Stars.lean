@@ -26,10 +26,9 @@ set of `x` with `φ (x ∧ u) = 0` for every `u`.
 
 * `starGrade`: `def:pencil-star`.
 * `starGrade_sup_starGrade_eq_ker`, `finrank_starGrade_sup_starGrade`,
-  `dualAnnihilator_starGrade_sup_starGrade`, `mem_dualAnnihilator_starGrade_sup_starGrade_iff`:
-  `lem:pencil-two-stars`. (1) Two stars sum to a space of dimension `2d - 1`, which is the kernel
-  of `⋀²` of the quotient map by `⟨y, y'⟩`; (2) their annihilator is the forms with `y` and `y'` in
-  their radical, which are the forms through that map.
+  `mem_dualAnnihilator_starGrade_sup_starGrade_iff`: `lem:pencil-two-stars`. (1) Two stars sum to
+  a space of dimension `2d - 1`, which is the kernel of `⋀²` of the quotient map by `⟨y, y'⟩`;
+  (2) their annihilator is the forms with `y` and `y'` in their radical.
 * `finrank_add_two_le_of_forall_ιMulti_eq_zero`: `lem:pencil-form-radical`, a nonzero form on
   `⋀² V` whose radical holds `A` has `dim A + 2 ≤ dim V`.
 * `starGrade_smul`: the star of a nonzero multiple is the same, for the scale invariance of the
@@ -165,14 +164,6 @@ theorem finrank_starGrade_sup_starGrade {y y' : Fin (k + 2) → K}
   have hc : (k + 2).choose 2 = 2 * k + 1 + k.choose 2 := by
     simp [Nat.choose_succ_succ', Nat.choose_one_right]; omega
   omega
-
-/-- The annihilator of the sum of two stars (`lem:pencil-two-stars` (2)), among the forms on
-`⋀²`, as the set of forms that factor through `⋀²` of the quotient map by `⟨y, y'⟩`: the range of
-that map's dual, as the sum is its kernel (`starGrade_sup_starGrade_eq_ker`). -/
-theorem dualAnnihilator_starGrade_sup_starGrade (y y' : Fin (k + 2) → K) :
-    (starGrade y ⊔ starGrade y').dualAnnihilator =
-      LinearMap.range (exteriorPower.map 2 (Submodule.span K {y, y'}).mkQ).dualMap := by
-  rw [starGrade_sup_starGrade_eq_ker, LinearMap.range_dualMap_eq_dualAnnihilator_ker]
 
 /-- `lem:pencil-two-stars`, part (2). A form `φ` on `⋀²` annihilates the sum of
 the stars of `y` and `y'` iff both lie in its radical: `φ (y ∨ u) = φ (y' ∨ u) = 0` for every `u`.
