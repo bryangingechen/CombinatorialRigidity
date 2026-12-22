@@ -1620,7 +1620,8 @@ steps: equal deficiencies, the cut vertex in full, the chain of bridges,
 the idea of the contraction, the cycle, and the chains, the longest
 argued in full and the shorter ones in outline. It ends with the case
 analysis, a graph at which only its last case applies, and the correspondence
-with the cases of Katoh and Tanigawa. \Cref{sec:main-component} proves every step.
+with the cases of Katoh and Tanigawa. Every step is proved in
+\cref{sec:pencil-induction} or in \cref{sec:main-component}.
 
 \emph{The scheme.} Every step ends with
 \cref{rlem:pencil-theorem-one-witness}. It exhibits one lifted picture
@@ -1647,7 +1648,7 @@ parts.
     through the lifted points of its bodies. So at a height $z$ of $G$
     its rank is its rank at the restriction of $z$ to $V(G')$, which
     lies in $L_{G'}(q)$ when $z \in L(q)$
-    (\cref{lem:pencil-lifting-restrict}). Suppose that the restriction
+    (\cref{lem:pencil-d-lifting-restrict}). Suppose that the restriction
     maps $L(q)$ onto $L_{G'}(q)$. Then $f'$, read at the restriction, is
     a polynomial in the heights of $G$ that does not vanish on all of
     $L(q)$. Two such polynomials have a common non-root in $L(q)$: on
@@ -1674,7 +1675,7 @@ $6(|V(G)| - 1) - \operatorname{def}_2(G)$
 \emph{A cut vertex.} This step is the model of the scheme
 (\cref{fig:pencil-cut-bridges}).
 
-\begin{restatedtheorem}[A cut vertex; \Cref{thm:pencil-lifted-cut}]
+\begin{restatedtheorem}[A cut vertex; \Cref{thm:pencil-d-cut}]
   \label{rthm:pencil-theorem-cut-vertex}
   Let $K$ be infinite, and let $G$ be a simple connected graph whose
   bodies all have degree at least two. Let $V(G) = V_1 \cup V_2$ with
@@ -1724,7 +1725,7 @@ $b \in V_2$, every other edge of $G$ lying inside $V_1$ or inside $V_2$
 edge whose deletion disconnects $G$. Let $G$ be simple and connected,
 with every body of degree at least two. If the proposition holds at
 $G[V_1]$ and at $G[V_2]$, then it holds at $G$
-(\cref{thm:pencil-lifted-bridge}). The proof is that of the cut vertex. A
+(\cref{thm:pencil-d-bridge}). The proof is that of the cut vertex. A
 height of $G[V_1]$ extends to one of $G$ by the affine function with
 which it agrees on the closed neighbourhood of $a$, as $a$ is the only
 body of $V_1$ with a neighbour outside $V_1$
@@ -3910,15 +3911,14 @@ in every dimension.
       \tabularnewline
   \raggedright The dimension of the lifting space
     & \raggedright \cref{sec:main-component-jj}
-    & \raggedright unchanged (\cref{sec:pencil-d-induction})
+    & \raggedright \cref{sec:main-component-jj}, unchanged
       \tabularnewline
   \raggedright The reduction (\cref{sec:pencil-theorem-reduction})
     & \raggedright \cref{sec:pencil-reduction}, at $d = 3$
     & \raggedright \cref{sec:pencil-reduction} \tabularnewline
   \raggedright Equal deficiencies, a cut vertex, a chain of bridges
     (\cref{sec:pencil-theorem-induction})
-    & \raggedright \cref{sec:main-component-jj},
-      \cref{sec:main-component-cut}
+    & \raggedright \cref{cor:pencil-d-jj-flat}, \cref{sec:pencil-d-cut}
     & \raggedright \cref{cor:pencil-d-jj-flat}, \cref{sec:pencil-d-cut}
       \tabularnewline
   \raggedright The contraction (sketched)

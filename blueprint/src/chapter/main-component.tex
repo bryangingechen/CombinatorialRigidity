@@ -111,8 +111,8 @@ We fix the following notation and terms.
 \Cref{sec:pencil-lifting} defines the configurations, computes the
 rank of a flat configuration and the dimension of the lifting space at
 a general picture, and settles the graphs whose two deficiencies agree
-(\cref{cor:pencil-d-jj-flat}). It also proves two lemmas used
-throughout. If one configuration $(q, z)$ with $q$ a regular
+(\cref{cor:pencil-d-jj-flat}). Two lemmas are used throughout. If one
+configuration $(q, z)$ with $q$ a regular
 picture and $z \in L(q)$ has rank $\operatorname{tgt}(G)$, then the
 general configuration of $G$ attains (\cref{lem:pencil-d-lifted-one-witness}).
 Two nonempty Zariski-open subsets of a linear space meet
@@ -125,10 +125,10 @@ the general configuration attains at none, one or two graphs with fewer
 bodies, and proves it at $G$. Every step ends with
 \cref{lem:pencil-d-lifted-one-witness}. Most steps also use
 \cref{lem:pencil-lifted-fibre-intersection} to find the heights of the one
-configuration they need. \Cref{sec:main-component-cut} describes the
-scheme that the steps share, and proves the steps at a cut vertex and
-along a chain of bridges. The four subsections after it prove the other
-steps:
+configuration they need. \Cref{sec:pencil-d-induction} describes the
+scheme that the steps share, and \cref{sec:pencil-d-cut} proves the steps
+at a cut vertex and along a path of bridges. Four subsections below prove
+the other steps:
 \begin{itemize}
   \item contraction at an additive core, which is KT Lemma~6.3 read on
     configurations, and at a core of planar deficiency zero as its
@@ -284,280 +284,6 @@ is for \cref{sec:pencil-theorem-sources}.
   three points.
 \end{remark}
 
-\subsection{Cut vertices and bridges}
-\label{sec:main-component-cut}
-
-This subsection and the five after it prove the steps of the induction,
-other than the case of equal deficiencies (\cref{cor:pencil-d-jj-flat}).
-In each step we show that the general configuration of a graph $G$
-satisfying the standing hypotheses (\cref{def:pencil-lifted-hypotheses})
-attains, assuming the same of one or two smaller graphs (of none, for a
-cycle). This subsection proves the first two steps: at a cut vertex, and
-along a chain of bridges, a path of bridges whose interior bodies have
-degree two. The shape that the steps share is plainest in these two,
-and we describe it first.
-
-Write
-\[
-  \operatorname{tgt}(G) \;=\; 6(|V(G)| - 1) - \operatorname{def}(\tilde G)
-\]
-for the deficiency rank of $G$ (\cref{def:pencil-d-rank-hypothesis}, with
-$D = 6$), and call it the \emph{target} of $G$. We end every step in the
-same way. We exhibit one configuration of $G$ over a regular picture of
-$G$, with its heights in the lifting space, whose rank is at least
-$\operatorname{tgt}(G)$. Then the general configuration of $G$ attains
-(\cref{lem:pencil-d-lifted-one-witness}). At a cut vertex and along a chain of
-bridges we find this configuration $(q, z)$ in three parts.
-\begin{enumerate}
-  \item \emph{The picture.} As $K$ is infinite, a product of nonzero
-    polynomials has a non-root. So we can take $q$ off the zero sets of
-    finitely many nonzero polynomials in the picture coordinates. One is
-    the polynomial of \cref{lem:pencil-lifted-main-picture-open} for $G$, so
-    that $q$ is a regular picture of $G$. The others are the polynomials of
-    the attainment at the smaller graphs $G'$
-    (\cref{def:pencil-d-lifted-rank}). Then for each $G'$, the heights in
-    $L_{G'}(q)$ at which $G'$ has its target contain a nonempty
-    Zariski-open subset of $L_{G'}(q)$.
-  \item \emph{The height.} Here each smaller graph $G'$ is a subgraph of
-    $G$. The rank of $G'$ depends only on the points of its own bodies.
-    So at a height $z$ of $G$ it equals the rank of $G'$ at the
-    restriction of $z$ to $V(G')$ (\cref{lem:pencil-lifting-restrict},
-    \cref{lem:pencil-rank-congr}). If the restriction maps $L_G(q)$ onto
-    $L_{G'}(q)$, the heights $z \in L_G(q)$ at which $G'$ has its target
-    therefore contain a nonempty Zariski-open subset of $L_G(q)$. Two
-    such subsets meet (\cref{lem:pencil-lifted-fibre-intersection}).
-  \item \emph{The count.} A rank-addition lemma bounds the rank of
-    $(q, z)$ below through the ranks of the smaller graphs. A deficiency
-    count shows that this bound is at least $\operatorname{tgt}(G)$.
-\end{enumerate}
-
-The later steps choose the picture and make the count in the same way,
-and vary how the height is found; each subsection says how. Often two
-open conditions still meet in one linear space, though not always in
-$L_G(q)$. One of them may ask that the hinges of an ear be independent.
-Some steps also move some bodies, with their heights, through a
-polynomial family of configurations of $G$, and we take a general member
-of the family.
-
-At a cut vertex and along a chain of bridges, the restriction maps
-$L_G(q)$ onto the lifting spaces of the two sides, at every picture $q$.
-Each side meets the rest of $G$ at one body: the cut vertex, or the end
-of the path in that side. A height of the side extends to a height of
-$G$ by the affine function with which it agrees on the closed
-neighbourhood of that body (\cref{lem:pencil-cut-fibre},
-\cref{lem:pencil-bridge-fibre}). At a cut vertex the ranks of the two
-sides add (\cref{lem:block-rank-cut-vertex}), and so do their
-deficiencies (\cref{lem:deficiency-cut-vertex}). Along a chain of
-bridges, each bridge adds at least $5$ to the rank
-(\cref{lem:block-rank-cut}) and exactly $1$ to the deficiency
-(\cref{lem:cut-edge-decomposition}).
-
-We first record the hypotheses of the steps, and the two facts that let
-us read the rank of a subgraph at a height of $G$.
-
-\begin{definition}[The standing hypotheses]
-  \label{def:pencil-lifted-hypotheses}
-  \lean{Graph.SimpleConnectedTwoLeDegree, Graph.three_le_ncard_closedNbhd,
-    Graph.SimpleConnectedTwoLeDegree.three_le_ncard_closedNbhd}
-  \leanok
-  \uses{def:pencil-closed-nbhd}
-  A graph $G$ satisfies the \emph{standing hypotheses} if it is finite,
-  simple and connected, with minimum degree at least two. Then every
-  closed neighbourhood of $G$ has at least three members: in a simple
-  graph a body has as many distinct neighbours as its degree.
-\end{definition}
-
-\begin{lemma}[Heights restrict to a subgraph]
-  \label{lem:pencil-lifting-restrict}
-  \lean{Graph.liftingRestrict_mem_liftingSpace,
-    CombinatorialRigidity.Molecular.pencilConfigPoint_liftingRestrict,
-    CombinatorialRigidity.Molecular.eval_restrictPoly}
-  \leanok
-  \uses{def:pencil-lifting-space, def:pencil-d-configuration}
-  Let $G' \le G$ and let $q$ be any picture, and write $z'$ for the
-  height that agrees with $z$ on $V(G')$ and vanishes elsewhere.
-  \begin{enumerate}
-    \item If $z \in L_G(q)$, then $z' \in L_{G'}(q)$.
-    \item The configuration points of $z'$ agree with those of $z$ at
-      the bodies of $G'$.
-    \item A polynomial in the heights of $G'$, read at $z'$, agrees
-      with a polynomial in the heights of $G$, read at $z$.
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  \leanok
-  $z'$ agrees with $z$ on $V(G')$. A closed neighbourhood in
-  $G'$ lies in the closed neighbourhood of the same body in $G$, where $z$
-  agrees with an affine function of the picture. So $z'$
-  agrees with that affine function on it too. The configuration points
-  at a body of $G'$ read only its picture point and its height. For the
-  third, substituting zero for the heights off $V(G')$ in a polynomial
-  and then evaluating at $z$ is the same as evaluating the polynomial
-  directly at $z'$, which already vanishes there.
-\end{proof}
-
-\begin{lemma}[The rank reads only the bodies of the graph]
-  \label{lem:pencil-rank-congr}
-  \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_congr}
-  \leanok
-  \uses{def:panel-hinge-framework, def:rigidity-matrix}
-  The rank of the rigidity matrix of the panel-hinge framework on $G$
-  depends only on the panel normals at the bodies of $G$, and not on
-  which end of each edge is recorded first.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{def:panel-support-extensor, def:hinge-constraint,
-        lem:span-rigidityRows-eq-of-motions-eq}
-  The hinge at an edge is built from the normals at its two ends, and
-  swapping them negates it (\cref{def:panel-support-extensor}); the
-  hinge constraint reads only the line it spans
-  (\cref{def:hinge-constraint}). So the motion spaces agree, and equal
-  motion spaces give equal row spans
-  (\cref{lem:span-rigidityRows-eq-of-motions-eq}).
-\end{proof}
-
-\begin{lemma}[The heights at a cut vertex]
-  \label{lem:pencil-cut-fibre}
-  \lean{Graph.exists_liftingRestrict_eq_of_cutVertex}
-  \leanok
-  \uses{lem:pencil-lifting-restrict}
-  Let $G = G_1 \cup G_2$ with $V(G_1) \cap V(G_2) = \{v\}$ and disjoint
-  edge sets. At every picture $q$, both restriction maps
-  $L_G(q) \to L_{G_i}(q)$ (\cref{lem:pencil-lifting-restrict}) are onto.
-\end{lemma}
-\begin{proof}
-  \leanok
-  Given $z^1 \in L_{G_1}(q)$, extend it across $V(G_2)$ by the affine
-  function of its closed neighbourhood at $v$. Every closed
-  neighbourhood of $G$ other than $N_G[v]$ lies in one side, and
-  $N_G[v] = N_1[v] \cup N_2[v]$ carries that affine function on both, so
-  the extension lies in $L_G(q)$ and restricts to $z^1$. The other side
-  is symmetric.
-\end{proof}
-
-\begin{theorem}[A cut vertex]
-  \label{thm:pencil-lifted-cut}
-  \lean{Graph.HasLiftedRank.of_cutVertex}
-  \leanok
-  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses}
-  Let $K$ be infinite and let $G$ satisfy the standing hypotheses
-  (\cref{def:pencil-lifted-hypotheses}), with $V(G) = V_1 \cup V_2$,
-  $V_1 \cap V_2 = \{v\}$ and every edge of $G$ inside $V_1$ or inside
-  $V_2$. If the general configurations of $G[V_1]$ and $G[V_2]$ attain,
-  then the general configuration of $G$ attains.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-cut-fibre, lem:block-rank-cut-vertex,
-        lem:deficiency-cut-vertex, lem:pencil-lifting-restrict,
-        lem:pencil-rank-congr, lem:pencil-lifted-fibre-intersection,
-        lem:pencil-lifted-main-picture-open, lem:pencil-d-lifted-one-witness}
-  We follow the three parts above. Take a picture $q$ off the zero sets
-  of the polynomials of the attainment at $G[V_1]$ and at $G[V_2]$, and
-  of the regular-picture polynomial of $G$
-  (\cref{lem:pencil-lifted-main-picture-open}). For $i = 1, 2$ some
-  polynomial $R_i$ in the heights is nonzero somewhere on
-  $L_{G[V_i]}(q)$, and $G[V_i]$ has its target at every height of
-  $L_{G[V_i]}(q)$ off the zero set of $R_i$. Read at the restriction to
-  $V_i$, $R_i$ is a polynomial in the heights of $G$
-  (\cref{lem:pencil-lifting-restrict}). It is nonzero somewhere on
-  $L_G(q)$, since the restriction is onto (\cref{lem:pencil-cut-fibre}).
-  So some $z \in L_G(q)$ makes both nonzero
-  (\cref{lem:pencil-lifted-fibre-intersection}).
-
-  At $(q, z)$ the rank of each side is its target
-  (\cref{lem:pencil-rank-congr}), and the rank of $G$ is their sum
-  (\cref{lem:block-rank-cut-vertex}). The deficiencies add
-  (\cref{lem:deficiency-cut-vertex}), and $|V_1| + |V_2| = |V(G)| + 1$, so
-  \[
-    \operatorname{tgt}(G[V_1]) + \operatorname{tgt}(G[V_2]) \;=\;
-    \operatorname{tgt}(G).
-  \]
-  Hence \cref{lem:pencil-d-lifted-one-witness} applies.
-\end{proof}
-
-\begin{lemma}[The heights along a chain of bridges]
-  \label{lem:pencil-bridge-fibre}
-  \lean{Graph.exists_liftingRestrict_eq_of_bridgePath}
-  \leanok
-  \uses{lem:pencil-lifting-restrict}
-  Let $G$ be $G_1 \sqcup G_2$ plus a path $a - x_1 - \cdots - x_k - b$
-  ($k \ge 0$ new vertices), with $a \in V(G_1)$, $b \in V(G_2)$, and
-  every other edge of $G$ inside $G_1$ or inside $G_2$. At every
-  picture $q$, both restriction maps $L_G(q) \to L_{G_i}(q)$ are onto.
-\end{lemma}
-\begin{proof}
-  \leanok
-  Given $z^1 \in L_{G_1}(q)$, take an affine function $h$ agreeing
-  with $z^1$ on the closed neighbourhood $N_{G_1}[a]$
-  (\cref{def:pencil-lifting-space}), and extend $z^1$ by $h$ on every
-  body outside $G_1$. The body $a$ is the only body of $G_1$ with an
-  edge leaving $G_1$: the path's own bodies and $b$ lie outside $G_1$,
-  so only the path's first edge, at $a$, can cross. So the closed
-  neighbourhood in $G$ of a body of $G_1$ other than $a$ lies in $G_1$,
-  where the extension is $z^1$; the closed neighbourhood of $a$, or of
-  a body outside $G_1$, meets $G_1$ only inside $N_{G_1}[a]$, so the
-  extension equals $h$ on all of it. The extension is therefore affine
-  on every closed neighbourhood of $G$: it lies in $L_G(q)$ and
-  restricts to $z^1$. The other restriction is symmetric.
-\end{proof}
-
-\begin{fmlnote}
-  The formal statement gives the path by the sequence
-  $a, x_1, \dots, x_k, b$ of its bodies (\texttt{pathVertex}), whose
-  consecutive terms its edges join in order. Every term but the
-  first is $b$ or some $x_i$
-  (\texttt{pathVertex\_\allowbreak{}eq\_\allowbreak{}or\_\allowbreak{}exists}),
-  and so lies outside $G_1$.
-\end{fmlnote}
-
-\begin{theorem}[A chain of bridges]
-  \label{thm:pencil-lifted-bridge}
-  \lean{Graph.HasLiftedRank.of_bridgePath,
-    Graph.deficiency_induce_union_range_of_bridgePath}
-  \leanok
-  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses}
-  Let $K$ be infinite and let $G$ satisfy the standing hypotheses. Let
-  $V(G)$ be the disjoint union of $V_1$, $V_2$ and path bodies
-  $x_1, \dots, x_k$ ($k \ge 0$), with a path $a - x_1 - \cdots - x_k - b$
-  from $a \in V_1$ to $b \in V_2$, every other edge of $G$ lying inside
-  $V_1$ or inside $V_2$. If the general configurations of $G[V_1]$ and
-  $G[V_2]$ attain, then the general configuration of $G$ attains.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-bridge-fibre, lem:block-rank-cut, lem:cut-edge-decomposition,
-        lem:pencil-lifting-restrict, lem:pencil-rank-congr,
-        lem:pencil-lifted-fibre-intersection, lem:pencil-lifted-main-picture-open,
-        lem:pencil-d-lifted-one-witness}
-  We find $q$ and $z$ as in the proof of \cref{thm:pencil-lifted-cut}, with
-  \cref{lem:pencil-bridge-fibre} for the restrictions. For $G[V_2]$ we
-  apply it from $b$, along the reversed path. We count the ranks and the
-  deficiencies directly, rather than apply the step one bridge at a
-  time. That would ask a graph with one path body as its only body to
-  attain, and no picture of such a graph is admissible.
-
-  Write $S_j = V_1 \cup \{x_1, \dots, x_j\}$. Every edge off the path
-  lies inside $V_1$ or inside $V_2$, so the only edge of $G$ leaving
-  $S_j$ is the path edge from $S_j$ to the next path body, or to $b$
-  when $j = k$. The last of these edges is a bridge between $G[S_k]$ and
-  $G[V_2]$. It adds $D - 1 = 5$ to the rank (\cref{lem:block-rank-cut};
-  every hinge is nonzero at an admissible picture) and $1$ to the
-  deficiency (\cref{lem:cut-edge-decomposition}). Inside $G[S_{j+1}]$ the
-  path body $x_{j+1}$ is joined to $S_j$ by a single edge. By the same
-  two lemmas, it adds at least $5$ to the rank and exactly $1$ to the
-  deficiency. Compared with the two sides together, the term
-  $6(|V(G)| - 1)$ is larger by $6(k + 1)$ and the deficiency by $k + 1$,
-  so
-  \[
-    \operatorname{tgt}(G) \;=\; \operatorname{tgt}(G[V_1]) +
-    \operatorname{tgt}(G[V_2]) + 5(k + 1).
-  \]
-  The rank at $(q, z)$ is at least this, so
-  \cref{lem:pencil-d-lifted-one-witness} applies.
-\end{proof}
-
 \subsection{Contraction at an additive core}
 \label{sec:main-component-contract}
 
@@ -592,7 +318,7 @@ general configuration of $G/H$ attains
 (\cref{cor:pencil-lifted-contract-rigid}). The structural coverage contracts
 both kinds of core (\cref{sec:main-component-coverage}).
 
-We follow the scheme of \cref{sec:main-component-cut}. The picture is
+We follow the scheme of \cref{sec:pencil-d-induction}. The picture is
 chosen as there, general for $H$ and for $G/H$ and a regular picture of
 $G$. The count is the block-triangular rank bound of KT eq.~(6.3): the
 rank of $G$ is at least the rank of the core plus the rank of the other
@@ -934,9 +660,9 @@ of the rank, so the step works over every infinite field.
         lem:pencil-contract-kernel-bound, lem:pencil-contract-limit,
         lem:pencil-contract-degenerate-rank,
         lem:pencil-lifted-fibre-intersection,
-        lem:pencil-contract-magnified-rank, lem:pencil-rank-congr,
+        lem:pencil-contract-magnified-rank,
         lem:block-rank-contract, lem:reduction-measure,
-        lem:pencil-lifting-restrict, lem:pencil-contract-additive-kernel}
+        lem:pencil-d-lifting-restrict, lem:pencil-contract-additive-kernel}
   \emph{The pieces.} As $W$ is proper and has at least two bodies, $G$
   has at least three. So $G$ satisfies the standing hypotheses
   (\cref{def:pencil-lifted-hypotheses}): it is connected
@@ -1016,7 +742,8 @@ of the rank, so the step works over every infinite field.
   (\cref{lem:pencil-contract-kernel-bound}(1)), and it is an attaining
   height of $H$ over $q$. So $H$ has rank $6(|W| - 1)$ at
   $(q, \rho(X(t)))$, and hence at $(q(t), z(t))$
-  (\cref{lem:pencil-contract-magnified-rank}, \cref{lem:pencil-rank-congr}).
+  (\cref{lem:pencil-contract-magnified-rank},
+  \cref{lem:pencil-d-lifting-restrict}(2)).
   As $Q$ is nonzero at $(q(t), z(t))$, the rows of the other edges there,
   with the columns of $W$ deleted, have rank at least
   $\operatorname{tgt}(G/H)$. By \cref{lem:block-rank-contract} the rank of
@@ -1107,7 +834,7 @@ relative screw of $a$ and $b$ to $\rho + \Lambda$
 $6 - \dim(\rho + \Lambda)$. The ear adds the full $5(k + 1)$ to the rank
 exactly when $\rho + \Lambda$ is the whole screw space.
 
-We follow the scheme of \cref{sec:main-component-cut}, with this formula
+We follow the scheme of \cref{sec:pencil-d-induction}, with this formula
 and \cref{lem:deficiency-ear} for the count. The ear adds $k$ bodies, and
 the deficiency grows by at least $k - 5$. So the target grows by at most
 $6k - (k - 5) = 5(k + 1)$. Hence $G$ has rank at least
@@ -1147,7 +874,7 @@ heights~\cite[Definition~3.2]{whiteley1989}.
     Graph.earExtend_mem_liftingSpace}
   \leanok
   \uses{def:pencil-lifting-space, def:pencil-admissible-picture,
-        lem:pencil-lifting-restrict}
+        lem:pencil-d-lifting-restrict}
   Let $a - x_1 - \cdots - x_k - b$ be an open ear of $G$ on $V_1$ with
   $k \ge 2$, and let $q$ be admissible for $G$.
   \begin{enumerate}
@@ -1155,7 +882,7 @@ heights~\cite[Definition~3.2]{whiteley1989}.
       function of the picture on the closed neighbourhood in $G$ of
       every body of $V_1$.
     \item Every $z^1 \in L_{G[V_1]}(q)$ is the restriction to $V_1$
-      (\cref{lem:pencil-lifting-restrict}) of a height $z \in L_G(q)$
+      (\cref{lem:pencil-d-lifting-restrict}) of a height $z \in L_G(q)$
       taking any prescribed values at $x_2, \dots, x_{k-1}$.
   \end{enumerate}
 \end{lemma}
@@ -1557,7 +1284,7 @@ $G[V_1]$. With one interior body we also assume
 $\operatorname{def}(\tilde G[V_1]) \le \operatorname{def}(\tilde G)$.
 With two we assume no bound on $\operatorname{def}(\tilde G)$. Instead we assume that the
 general configuration of $G_1$ attains, where $G_1$ is $G$ with $x_2$ suppressed.
-We follow the scheme of \cref{sec:main-component-cut}. For the count, with
+We follow the scheme of \cref{sec:pencil-d-induction}. For the count, with
 $\rho$ and $\Lambda$ as in \cref{sec:main-component-chain}, we prove the
 inequality $(\star)$ of \cref{sec:main-component-short} at $k = 1$ and
 at $k = 2$. Its derivation there holds for every $k$.
@@ -1734,8 +1461,7 @@ interior bodies can apply it to $G_1$
         thm:pencil-jj-equality, lem:pencil-lifting-space-deficiency,
         lem:pencil-flag-genericity, lem:pencil-one-ear-incidence,
         lem:pencil-lifted-fibre-intersection, lem:pencil-three-points,
-        lem:pencil-lifting-restrict,
-        lem:pencil-rank-congr}
+        lem:pencil-d-lifting-restrict}
   \emph{The smaller graph.} Let $H'$ be $H$ with $x$ suppressed: the
   splitting-off $H_x^{ab}$ (\cref{def:graph-operations}) whose new edge
   $ab$ carries the label of the edge $ax$. It is $G'$ together with the
@@ -1772,10 +1498,10 @@ interior bodies can apply it to $G_1$
   (\cref{lem:pencil-three-points}). This is a solution of the lifting
   system of $H$ at $q$, as the closed neighbourhoods of $a$ and $b$ in $H$
   are those in $G'$ with $x$ added. Read $A$ on the solutions for $H$
-  through their restriction to $V_1$ (\cref{lem:pencil-lifting-restrict}).
+  through their restriction to $V_1$ (\cref{lem:pencil-d-lifting-restrict}).
   It is nonzero at this solution. Wherever it is nonzero, both functionals
   are nonzero, and the heights give $G'$ its target
-  (\cref{lem:pencil-rank-congr}).
+  (\cref{lem:pencil-d-lifting-restrict}(2)).
 \end{proof}
 
 \begin{theorem}[An open ear with one interior body]
@@ -1798,14 +1524,14 @@ interior bodies can apply it to $G_1$
   \leanok
   \uses{lem:pencil-one-ear-base, lem:pencil-lifted-main-picture-open,
         lem:pencil-ear-hinge-span, lem:block-rank-ear,
-        lem:pencil-rank-congr, lem:pencil-d-lifted-one-witness,
+        lem:pencil-d-lifting-restrict, lem:pencil-d-lifted-one-witness,
         lem:pencil-tetrahedron}
   \emph{The configuration.} Apply \cref{lem:pencil-one-ear-base} to $G$,
   with $B$ the regular-picture polynomial of $G$
   (\cref{lem:pencil-lifted-main-picture-open}). It gives a regular picture $q$ of
   $G$, and at $q$ a solution of the lifting system of $G$ with
   $A \neq 0$. Its heights $z \in L_G(q)$ give $G[V_1]$ its target
-  (\cref{lem:pencil-rank-congr}).
+  (\cref{lem:pencil-d-lifting-restrict}(2)).
 
   \emph{The count.} The closed neighbourhood of $x_1$ is $\{a, x_1, b\}$,
   and its picture points are not collinear, as $q$ is admissible. So
@@ -1901,7 +1627,7 @@ lemma are the new points of the two interior bodies.
         lem:pencil-lifted-fibre-intersection, lem:block-rank-ear,
         lem:pencil-config-point-join-rank, lem:pencil-insertion-two,
         def:pencil-ear-data, lem:pencil-ear-data, lem:pencil-ear-data-picture,
-        lem:pencil-ear-data-open, lem:pencil-rank-congr,
+        lem:pencil-ear-data-open, lem:pencil-d-lifting-restrict,
         lem:splitoff-deficiency-reuse,
         lem:deficiency-ear, lem:pencil-d-lifted-one-witness}
   Write $f = \operatorname{def}(\tilde G[V_1])$, and compute ranks with the
@@ -1947,7 +1673,7 @@ lemma are the new points of the two interior bodies.
   non-root the picture is a regular picture of $G$, so the hinges are
   nonzero, and the heights lie in $L_G$ (\cref{lem:pencil-ear-data}). The
   rank of $G[V_1]$ and $\rho$ are those of the base data
-  (\cref{lem:pencil-rank-congr}).
+  (\cref{lem:pencil-d-lifting-restrict}(2)).
 
   \emph{The count.} $\operatorname{def}(\tilde G_1) \le
   \operatorname{def}(\tilde G)$ (\cref{lem:splitoff-deficiency-reuse}), and
@@ -1991,7 +1717,7 @@ of that row applies (\cref{lem:pencil-lifted-chain-reduces}). If no chain is
 usable, the last row applies. For each case the table names the step
 that settles it, and the smaller graphs whose attainment that step
 assumes. In the first two rows $V_1$ and $V_2$ are the two sides of a
-cut vertex or of a chain of bridges (\cref{sec:main-component-cut}), and
+cut vertex or of a path of bridges (\cref{sec:pencil-d-cut}), and
 $W$ is the set contracted.
 \begin{center}
 \begin{tabular}{p{5.4cm}p{4.4cm}p{2.8cm}}
@@ -2000,10 +1726,10 @@ $W$ is the set contracted.
     & \raggedright \emph{Smaller graphs} \tabularnewline
   \hline
   \raggedright $G$ is not $2$-edge-connected
-    & \raggedright a chain of bridges (\cref{thm:pencil-lifted-bridge})
+    & \raggedright a path of bridges (\cref{thm:pencil-d-bridge})
     & \raggedright $G[V_1]$, $G[V_2]$ \tabularnewline
   \raggedright $G - v$ is disconnected for some body $v$
-    & \raggedright a cut vertex (\cref{thm:pencil-lifted-cut})
+    & \raggedright a cut vertex (\cref{thm:pencil-d-cut})
     & \raggedright $G[V_1]$, $G[V_2]$ \tabularnewline
   \raggedright every body has degree two
     & \raggedright a cycle (\cref{thm:pencil-lifted-cycle})
@@ -2071,10 +1797,10 @@ from the count of the bodies of degree two.
   \begin{enumerate}
     \item $\operatorname{def}_2(G) = \operatorname{def}_3(G)$.
     \item $G$ has a cut vertex with sides $V_1$ and $V_2$ as in
-      \cref{thm:pencil-lifted-cut}, and $G[V_1]$ and $G[V_2]$ satisfy
+      \cref{thm:pencil-d-cut}, and $G[V_1]$ and $G[V_2]$ satisfy
       $\mathcal P$.
-    \item $G$ has a chain of bridges between $V_1$ and $V_2$ as in
-      \cref{thm:pencil-lifted-bridge}, and $G[V_1]$ and $G[V_2]$ satisfy
+    \item $G$ has a path of bridges between $V_1$ and $V_2$ as in
+      \cref{thm:pencil-d-bridge}, and $G[V_1]$ and $G[V_2]$ satisfy
       $\mathcal P$.
     \item $G$ is a cycle, given as an edge $ab$ and a path from $a$ to
       $b$ through its other bodies, as in \cref{thm:pencil-lifted-cycle}.
@@ -2120,7 +1846,7 @@ from the count of the bodies of degree two.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{cor:pencil-d-jj-flat, thm:pencil-lifted-cut, thm:pencil-lifted-bridge,
+  \uses{cor:pencil-d-jj-flat, thm:pencil-d-cut, thm:pencil-d-bridge,
         thm:pencil-lifted-cycle, thm:pencil-lifted-open-ear,
         thm:pencil-lifted-open-ear-four, thm:pencil-lifted-open-ear-three,
         thm:pencil-lifted-open-ear-two-orbit, thm:pencil-lifted-open-ear-one,
@@ -2129,8 +1855,8 @@ from the count of the bodies of degree two.
   in clauses (5) and (6), states the further conditions of one step, with
   $\mathcal P$ at the graphs that the step assumes to attain. The steps
   are equal deficiencies (\cref{cor:pencil-d-jj-flat}), the cut vertex
-  and the chain of bridges (\cref{thm:pencil-lifted-cut},
-  \cref{thm:pencil-lifted-bridge}), the cycle (\cref{thm:pencil-lifted-cycle}),
+  and the path of bridges (\cref{thm:pencil-d-cut},
+  \cref{thm:pencil-d-bridge}), the cycle (\cref{thm:pencil-lifted-cycle}),
   the open ears (\cref{thm:pencil-lifted-open-ear},
   \cref{thm:pencil-lifted-open-ear-four},
   \cref{thm:pencil-lifted-open-ear-three},
@@ -2247,7 +1973,7 @@ The next two lemmas settle the first three cases of the table.
 \end{lemma}
 \begin{proof}
   \leanok
-  (1) By the clause of a chain of bridges. As $G$ is connected but not
+  (1) By the clause of a path of bridges. As $G$ is connected but not
   2-edge-connected, some nonempty proper set $V'$ of bodies is left by
   exactly one edge; its sides are $V'$ and $V(G) \setminus V'$. Grow a
   path from that edge, keeping the two sides: an end of degree two has
@@ -2628,7 +2354,7 @@ $b$ meet.
   affine heights form a three-dimensional subspace of $L_{G[W]}(s)$
   (\cref{lem:pencil-lifting-space-affine}), so they are all of it. The
   restriction of $\bar z$ to $W$ lies in $L_{G[W]}(s)$ (part~(1) of
-  \cref{lem:pencil-lifting-restrict}). So $\bar z$ agrees on $W$ with one
+  \cref{lem:pencil-d-lifting-restrict}). So $\bar z$ agrees on $W$ with one
   affine function $g$. Let $v \in W$. As $s$ is admissible for $G[W]$,
   three members of the closed neighbourhood of $v$ in $G[W]$ have
   non-collinear picture points. At these three bodies $\bar z$ agrees

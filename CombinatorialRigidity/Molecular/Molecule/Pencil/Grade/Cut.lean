@@ -10,11 +10,11 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.MainComponent.Cut
 public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
 /-!
-# Cut vertices and chains of bridges, in every dimension
+# Cut vertices and paths of bridges, in every dimension
 
-The lemmas of `sec:pencil-d-cut` (`blueprint/src/chapter/pencil-d.tex`): heights restrict to a
-subgraph height by height (`lem:pencil-d-lifting-restrict`), and the first two steps of the
-induction in dimension `m + 2`, at a cut vertex (`thm:pencil-d-cut`) and along a chain of bridges
+The lemmas of `sec:pencil-d-cut` (`blueprint/src/chapter/pencil-induction.tex`): heights restrict to
+a subgraph height by height (`lem:pencil-d-lifting-restrict`), and the first two steps of the
+induction in dimension `m + 2`, at a cut vertex (`thm:pencil-d-cut`) and along a path of bridges
 (`thm:pencil-d-bridge`), the forms with `m` heights of `Graph.HasLiftedRank.of_cutVertex` and
 `Graph.HasLiftedRank.of_bridgePath` (`MainComponent/Cut.lean`).
 
@@ -45,7 +45,7 @@ variable {K : Type*} [Field K] {α β : Type*} {m : ℕ}
 /-! ## Heights restrict to a subgraph, in every dimension (`lem:pencil-d-lifting-restrict`) -/
 
 /-- **The column `i` of the restriction of `m` heights to `X` is the restriction of their column
-`i`** (`lem:pencil-d-lifting-restrict`, the bridge between the tuple and the one-height forms): the
+`i`** (for `lem:pencil-d-lifting-restrict`, between the tuple and the one-height forms): the
 restriction `Graph.liftingRestrict` is generic in the type of bodies, so at `α × Fin m` with the
 preimage `Prod.fst ⁻¹' X` it is the restriction of `m` heights, and the two sides agree by
 definition. With it `eval_restrictPoly` at `MvPolynomial (α × Fin m) K` is the third claim of the
@@ -66,8 +66,8 @@ theorem _root_.Graph.liftingRestrict_mem_liftingSpaceGrade {G G' : Graph α β} 
     Graph.liftingRestrict_mem_liftingSpace hle (Graph.mem_liftingSpaceGrade.1 hz i)
 
 /-- **The configuration points of `z` and of its restriction agree on `X`, in every dimension**
-(`lem:pencil-d-lifting-restrict`, its second claim): the point of a body `x ∈ X` reads only the
-picture point and the heights at `x`, and the restriction keeps those. -/
+(a step of `lem:pencil-d-lifting-restrict`, its second claim): the point of a body `x ∈ X` reads
+only the picture point and the heights at `x`, and the restriction keeps those. -/
 theorem pencilConfigPointGrade_liftingRestrict (X : Set α) (q : α × Fin 2 → K)
     (z : α × Fin m → K) {x : α} (hx : x ∈ X) :
     pencilConfigPointGrade q (Graph.liftingRestrict (Prod.fst ⁻¹' X) z) x =
@@ -195,9 +195,9 @@ theorem _root_.Graph.HasLiftedRankGrade.of_cutVertex [Infinite K] [Finite α] [F
   rw [e1, hr₁, hr₂]
   linarith
 
-/-! ## A chain of bridges, in every dimension (`thm:pencil-d-bridge`) -/
+/-! ## A path of bridges, in every dimension (`thm:pencil-d-bridge`) -/
 
-/-- **A chain of bridges, in every dimension** (`thm:pencil-d-bridge`; dimension `m + 2`, `m`
+/-- **A path of bridges, in every dimension** (`thm:pencil-d-bridge`; dimension `m + 2`, `m`
 heights). If the general configurations of `G[V₁]` and `G[V₂]` attain, then so does that of `G`,
 for `G` a standing graph on `V₁`, the path bodies `x₁, …, x_k` and `V₂`, joined by the path
 `a − x₁ − ⋯ − x_k − b`, every other edge lying inside `V₁` or inside `V₂`. This is

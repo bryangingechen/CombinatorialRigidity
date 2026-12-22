@@ -566,3 +566,100 @@ overview changes at item 10.
   pinned node, 155 with no Lean basis, 206 unreached pins.
 - **Not checked**: that a helper can be unpinned without a new missing edge; any
   proof re-derived; the sizes, which are estimates.
+
+## Group 1, first commit: "The induction", and "A cut vertex, and a path of bridges" (2026-12-21)
+
+The first two subsections of `pencil-induction.tex`, 182 and 202 lines. `main-component.tex` goes from
+3,016 lines to 2,742, `pencil-d.tex` from 4,846 to 4,563, `pencil-lifting.tex` from 2,583 to 2,549.
+
+**Where the rows went.**
+
+| row | now | pins |
+|---|---|---|
+| mc 45, `def:pencil-lifted-hypotheses` | "The graphs of the induction", with "smaller than `G`" | three: `Graph.FewerBodies` in, `Graph.three_le_ncard_closedNbhd` out |
+| pd 42, `lem:pencil-d-lifting-restrict` | kept; absorbs mc 46, `lem:pencil-lifting-restrict`, and mc 47, `lem:pencil-rank-congr` | three for eight |
+| `lem:pencil-lifted-fibre-intersection` | moved here with its closing paragraph, word for word but for one sentence | its one |
+| mc 48, `lem:pencil-cut-fibre` | kept | its one |
+| pd 43, `thm:pencil-d-cut` | absorbs mc 49, `thm:pencil-lifted-cut` | two |
+| mc 50, `lem:pencil-bridge-fibre` | kept, with the data of the theorem in its statement | its one |
+| pd 44, `thm:pencil-d-bridge` | "A path of bridges"; absorbs mc 52, `thm:pencil-lifted-bridge` | three |
+
+**Both pairs are cases.** The Lean proofs of each pair were read line by line: they are the same argument,
+at one height and at `m` heights. The roles of the pins are in source comments.
+
+**Pins that go**, all from `lem:pencil-d-lifting-restrict` and what it absorbs, but the last:
+`Graph.liftingRestrict_mem_liftingSpace`, `pencilConfigPoint_liftingRestrict`,
+`pencilConfigPointGrade_liftingRestrict`,
+`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_congr`,
+`Graph.liftingRestrict_preimage_fst_apply`, `Graph.three_le_ncard_closedNbhd`; and the second copy of
+`eval_restrictPoly`. All but the fifth have callers.
+
+**The counts**: 736 nodes for 740 (four absorbed), 1,187 pins for 1,193, 30 nodes with four or more pins
+for 31 (the restriction lemma), 5 missing edges as before, 98 `\uses` reached only through another pinned
+node for 97 (`thm:pencil-lifted-open-ear-two-orbit` cites the restriction lemma where it cited
+`lem:pencil-rank-congr`), 152 with no Lean basis for 154 (the two lemmas on the heights at a cut vertex and
+at bridges now use `def:pencil-lifting-space`), 204 unreached pins for 205.
+
+**Written anew.** The scheme as three parts, with "The case of two subgraphs": the proof that a picture as
+in part (1) has heights at which both subgraphs have their deficiency ranks, when restriction is onto for
+both. It was in the proof of `thm:pencil-d-cut`; the two theorems now cite it, and Chains can cite it for
+one subgraph and a second condition. The proof of `lem:pencil-d-lifting-restrict`(2) has the argument of
+the dropped lemma in three sentences, with its three `\uses`. The proof of the lemma on bridges names the
+one edge that leaves `V_1`. In the proof for the bridges: the only edge with one end in `S_j`, in one
+sentence for each kind of edge. After it, why the step is not its case `k = 0` repeated.
+Re-derived by hand: every proof of the two subsections.
+
+**Departures from the plan.**
+
+1. The restriction lemma has three pins and its statement has no clause "the lifted points agree": that is
+   the first sentence of the proof of (2). In the text a height is a map on `V(G)`, so `z'` is a
+   restriction, with no "vanishes elsewhere".
+2. The note after `lem:pencil-bridge-fibre`, on the sequence of the bodies of a path, is dropped: it
+   described the formal statement, with Lean names, and gave no reason.
+3. `thm:pencil-d-cycle` loses its `\uses` of `lem:pencil-d-lifting-restrict`, in group 3's text: the proof
+   does not cite it, and the Lean uses only that the lifted points agree on `V(G)`.
+4. The glossary of `pencil-d.tex` stays as "Terms of the steps in every dimension", without a label and
+   with the old words that the later old text uses, for the later groups to remove. Its items on the pencil configuration space and on "general" go, as nothing later uses them, and
+   so does the lead-in, whose facts and credits are in the lifting chapter.
+
+**The builder's calls.**
+
+1. The definition says "The graphs of the induction are …" and that `|N[v]| ≥ 3`, as its third pin does.
+2. "Part (1)" and "the case of two subgraphs" are cited by `sec:pencil-d-induction`, with no node: no
+   declaration states them.
+3. The reason in the note on `d = 3` (`fmlnote:pencil-steps-dimension-three`): the induction in dimension
+   three uses the statement with one height, and the lemmas on the restriction are for one height, so its
+   proof uses them as they stand.
+4. The overview says "a chain of bridges" and the chapter "a path of bridges". Only labels were changed
+   there, with two cells of its table and the sentence on where the steps are proved.
+5. In what is left of `main-component.tex` a "chain of bridges" is now a "path of bridges" (six places), and
+   in the docstrings of the two files `Cut.lean`.
+
+**Findings, for the PI or the coordinator.**
+
+- *The simpler argument wins*: one lemma would serve the cut vertex and the bridges. If only one body of
+  `V_1` has a neighbour outside `V_1`, then restriction maps `L_G(q)` onto `L_{G[V_1]}(q)`. After its first
+  step (`hgate`) the Lean proof of the lemma on bridges is the proof of this. The text keeps two lemmas, as
+  its pins do, and a merge would restate them in Lean.
+- `Graph.HasLiftedRank.of_cutVertex` and `.of_bridgePath` could be derived from the forms with `m` heights
+  by `Graph.hasLiftedRankGrade_one_iff`, as the other steps are; about 200 lines of Lean would go.
+  `MainComponent/Coverage.lean` imports three files of `Grade/` already. The note on `d = 3` would then
+  speak of the contraction only.
+- `Graph.liftingRestrict_preimage_fst_apply` has neither pin nor caller.
+
+**For the later groups.**
+
+- *Chains* (group 1, second commit): `lem:pencil-ear-fibre` has a `\uses` of the restriction lemma with no
+  Lean basis, as it had; `def:pencil-lifting-space` is what it uses. The gloss and the titles for "open ear"
+  in the three earlier chapters are that commit's.
+- All groups: "the rank of `G'` at `(q, z)`" and "`G'` has its deficiency rank at `(q, z)`" are defined in
+  subsection 1. Heights with a prime are heights of a smaller graph, `r'` is a polynomial in them, and `y_i`,
+  `ŷ_i` are used in the case of two subgraphs only. `L_G(q)` has its index when a second graph is about.
+- Group 2: the note on `d = 3` already names the contraction, and its last two sentences do not speak of it.
+- `RecordsLinks.lean` names no label of a step now.
+- Item 10: "chain of bridges" in the overview (nine places, with a figure's caption and two table cells),
+  and "The chain is taken whole".
+
+**Not checked.** The web pages were built and not looked at; of the printed pages four were. The claims
+of the note on `d = 3` about the contraction, the cycle and the chains are section 3's **[L]**, not read again.
+The other statements that cite the re-aimed labels were read at the citation only.

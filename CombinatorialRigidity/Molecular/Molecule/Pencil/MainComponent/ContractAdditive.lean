@@ -22,7 +22,7 @@ most that of `G`, `def₂(H) + def₂(G/H) ≤ def₂(G)`. If the general config
 attain, so does that of `G`. The step at a core of planar deficiency zero
 (`cor:pencil-lifted-contract-rigid`, `MainComponent/Contract.lean`) is its corollary.
 
-The step follows the scheme of `sec:main-component-cut` (`MainComponent/Cut.lean`) in its picture
+The step follows the scheme of `sec:pencil-d-induction` (`MainComponent/Cut.lean`) in its picture
 and its count, and finds its height along the contraction curve `q(t)`, with the rescaled lifting
 system `M(t)` of `MainComponent/ContractCurve.lean`. The kernel of `M(0)` is bounded below by
 `3 + def₂(G)`, through the polynomial section of the kernel at the zero vector

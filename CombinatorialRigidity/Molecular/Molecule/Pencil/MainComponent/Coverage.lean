@@ -48,7 +48,7 @@ adjacent, one of them of degree two.
 * `Graph.HasLiftedRank.of_simpleConnectedTwoLeDegree_of_stepApplies`:
   `thm:pencil-step-induction`(2), if every graph satisfying the standing hypotheses reduces to
   the graphs smaller than it, the general configuration of every such graph attains.
-* `Graph.FewerBodies`: the graphs smaller than `G`.
+* `Graph.FewerBodies`: the graphs smaller than `G` (`def:pencil-lifted-hypotheses`).
 * `Graph.IsOpenEar.false_of_adj_of_degree_eq_two`: a step of `lem:pencil-lifted-chain-exists`, no
 open
   ear with adjacent ends has an end of degree two.
@@ -435,7 +435,8 @@ theorem _root_.Graph.StepApplies.hasLiftedRank [Infinite K] [Finite α] [Finite 
     exact Graph.HasLiftedRank.of_additiveContract hG.simple htec hr hWss hW2 hdef3 hadd hatt
       (hP _ hH) (hP _ hc)
 
-/-- `G'` is smaller than `G`: it satisfies the standing hypotheses and has fewer bodies than `G`. -/
+/-- **`G'` is smaller than `G`** (`def:pencil-lifted-hypotheses`, its last sentence): it is simple
+and connected, of minimum degree at least two, and has fewer bodies than `G`. -/
 abbrev _root_.Graph.FewerBodies (G : Graph α β) : Graph α β → Prop :=
   fun G' => G'.SimpleConnectedTwoLeDegree ∧ V(G').ncard < V(G).ncard
 

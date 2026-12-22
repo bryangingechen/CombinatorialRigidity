@@ -46,10 +46,9 @@ dimension, and so gives them adjacent-distinct pencil realizations at
 the deficiency rank in every dimension. The section after the first
 treats the cores to contract in every dimension (\cref{sec:pencil-d-deficiency}). It uses
 estimates on partitions that the chapter on the deficiency proves in
-every dimension (\cref{sec:main-component-sparse}). The sections after it extend the
-induction of \cref{sec:main-component} to every dimension, beginning
-with its setting and the rank of a flat configuration
-(\cref{sec:pencil-d-induction}). They end with the coverage: over an
+every dimension (\cref{sec:main-component-sparse}). The sections after it
+prove steps of the induction in dimension $d$, whose first two steps are
+in \cref{sec:pencil-d-cut}. They end with the coverage: over an
 infinite field the general configuration of every graph satisfying the
 standing hypotheses attains in every dimension
 (\cref{sec:pencil-d-coverage}). The reduction is
@@ -261,74 +260,39 @@ the core. In every dimension $d \ge 3$ they give the core of
   (\cref{lem:deficiency-sparse}), and part~(1) applies.
 \end{proof}
 
-\subsection{The induction in every dimension}
-\label{sec:pencil-d-induction}
+\subsection{Terms of the steps in every dimension}
 
-From here on we extend the induction of \cref{sec:main-component} to
-every dimension $d \ge 3$, to show that the general configuration of
-every graph satisfying the standing hypotheses
-(\cref{def:pencil-lifted-hypotheses}) attains in dimension $d$
-(\cref{def:pencil-d-lifted-rank}), which \cref{thm:pencil-d-coverage}
-proves. At $d = 3$ this is \cref{thm:pencil-lifted-coverage}. As there, we argue by strong induction on
-the number of bodies, at a fixed $d$, with all $d - 2$ heights of a
-configuration general. A graph also attains in dimension $d$ when it
-attains in a lower dimension $d'$ with
-$\operatorname{def}_{d'}(G) = \operatorname{def}_d(G)$
-(\cref{lem:pencil-d-lifted-rank-of-le}).
-
-The planar objects of \cref{sec:pencil-lifting} serve in every
-dimension unchanged: the pictures and their admissibility, the lifting
-space $L(q)$ and its lifting system, and the regular pictures
-(\cref{def:pencil-min-lifting-picture}, \cref{lem:pencil-lifted-main-picture-open}).
-So does the dimension of the lifting space at a general picture,
-$3 + \operatorname{def}_2(G)$ (\cref{thm:pencil-jj-equality}), which
-concerns $L(q)$ alone. Over the reals it follows from a theorem of
-Jackson and Jord\'an~\cite[Theorem~7.1]{jacksonJordan2006pin}, through
-Whiteley's correspondence between scenes and the motions of
-frameworks~\cite{whiteley1984} (\cref{sec:main-component-jj}).
-A configuration in dimension $d$ takes each
-of its $d - 2$ heights from $L(q)$. Configurations are the lifted
-pictures of \cref{sec:pencil-d-carrier}, and over an admissible picture
-the pencil configurations are those with every height in $L(q)$
-(\cref{lem:pencil-d-condition-linear}). This section fixes the
-notation. The rank of a flat configuration is in
-\cref{sec:pencil-d-flat}, and it settles the graphs whose two
-deficiencies agree (\cref{cor:pencil-d-jj-flat}). The steps of the
-induction follow, beginning with a cut vertex and a chain of bridges
-(\cref{sec:pencil-d-cut}).
-
-We fix the following notation and terms, for $d \ge 3$ and
-$D = \binom{d+1}{2}$. At $d = 3$ they are those of
-\cref{sec:main-component}.
+The next sections prove further steps of the induction in dimension $d$
+(\cref{sec:pencil-d-induction}), after those at a cut vertex and at a
+path of bridges (\cref{sec:pencil-d-cut}). They use the following
+notation and terms, for $d \ge 3$ and $D = \binom{d+1}{2}$. At $d = 3$
+they are those of \cref{sec:main-component}.
 \begin{itemize}
   \item $\operatorname{def}_d(G)$ is the deficiency at $D$
     (\cref{def:D-deficiency}), and $\operatorname{def}_2(G)$, the
     deficiency at $3$, is the \emph{planar deficiency}. On a connected
     graph $\operatorname{def}_d(G) \le \operatorname{def}_2(G)$
     (\cref{lem:deficiency-antitone}).
-  \item The \emph{target} of $G$ in dimension $d$ is its deficiency rank
+  \item A graph satisfies the \emph{standing hypotheses} if it is a
+    simple connected graph of minimum degree at least two, and it is
+    \emph{smaller than} $G$ if it also has fewer bodies than $G$
+    (\cref{def:pencil-lifted-hypotheses}).
+  \item A \emph{configuration} $(q, z)$ in dimension $d$ is a lifted
+    picture (\cref{def:pencil-d-configuration}). The \emph{target} of $G$
+    in dimension $d$ is its deficiency rank
     $\operatorname{tgt}_d(G) = D(|V(G)| - 1) - \operatorname{def}_d(G)$
     (\cref{def:pencil-d-rank-hypothesis}). We say that $G$ \emph{has its
     target} at a configuration in dimension $d$ of rank
-    $\operatorname{tgt}_d(G)$ (\cref{def:pencil-d-configuration}).
+    $\operatorname{tgt}_d(G)$, and that a subgraph $G'$ has its target at
+    $(q, z)$ if it has its deficiency rank there
+    (\cref{sec:pencil-d-induction}).
   \item $L(q)^{d-2}$ is the space of tuples $z = (z^1, \dots, z^{d-2})$
-    of heights in $L(q)$ (\cref{def:pencil-lifting-space}), a linear
-    subspace of the space of all tuples of $d - 2$ heights. A
+    of heights in $L(q)$ (\cref{def:pencil-lifting-space}). A
     configuration $(q, z)$ with $q$ admissible and $z \in L(q)^{d-2}$ is
     \emph{attaining} if $G$ has its target at it, and its heights $z$
-    are then \emph{attaining heights}.
-  \item The configurations in dimension $d$ at which the points of every
-    closed neighbourhood span a subspace of dimension at most three form
-    the \emph{pencil configuration space} of $G$. Over an admissible
-    picture $q$ they are the configurations $(q, z)$ with
-    $z \in L(q)^{d-2}$ (\cref{lem:pencil-d-condition-linear}). The
-    \emph{main component} is the closure of the part of this space over
-    the regular pictures. As at $d = 3$, we never form it.
-  \item \emph{General} means off the zero set of a nonzero polynomial: in
-    the picture coordinates, and over each picture in the heights
-    $z \in L(q)^{d-2}$. Over an infinite field, two polynomials that are
-    each nonzero somewhere on $L(q)^{d-2}$ are nonzero together somewhere
-    on it (\cref{lem:pencil-lifted-fibre-intersection}).
+    are then \emph{attaining heights}. The general configuration of $G$
+    \emph{attains} in dimension $d$ if $G$ lifts to full rank in
+    dimension $d$ (\cref{def:pencil-d-lifted-rank}).
   \item A \emph{flat configuration} is a configuration $(q, 0)$ whose
     $d - 2$ heights are all zero. Its rank is the flat rank of
     \cref{thm:pencil-d-flat-rank}. The \emph{plane framework} $P_q$ of a
@@ -347,254 +311,7 @@ $D = \binom{d+1}{2}$. At $d = 3$ they are those of
     $\operatorname{def}_2(H) + \operatorname{def}_2(G/H) \le
     \operatorname{def}_2(G)$. So rigidity is read at $D$, and additivity
     in the plane.
-  \item A graph is \emph{smaller than} $G$ if it satisfies the standing
-    hypotheses and has fewer bodies than $G$.
 \end{itemize}
-
-\subsection{Cut vertices and bridges in every dimension}
-\label{sec:pencil-d-cut}
-
-This section proves the first two steps of the induction in dimension
-$d$: at a cut vertex (\cref{thm:pencil-d-cut}) and along a chain of
-bridges (\cref{thm:pencil-d-bridge}). At $d = 3$ they are
-\cref{thm:pencil-lifted-cut} and \cref{thm:pencil-lifted-bridge}, and we keep
-the three parts of their proofs (\cref{sec:main-component-cut}). We take
-a regular picture $q$ of $G$ off the zero sets of the polynomials of the
-attainment at the two sides. We find heights $z \in L_G(q)^{d-2}$ at
-which both sides have their targets. A rank-addition lemma and a
-deficiency count then give $(q, z)$ rank at least
-$\operatorname{tgt}_d(G)$, and the general configuration of $G$ attains
-in dimension $d$ (\cref{lem:pencil-d-lifted-one-witness}). The first part is
-planar. In the second, the restriction of heights to a side, and their
-extension back to $G$, act on each of the $d - 2$ heights separately. In
-the third, the rank-addition lemmas and the deficiency identities hold
-at every screw dimension $D$, and a bridge adds $D - 1$ to the rank
-where it adds $5$ at $d = 3$.
-
-For a subgraph $G'$ of $G$ and a configuration $(q, z)$ of $G$ in
-dimension $d$, the \emph{rank of $G'$ at $(q, z)$} is the rank of the
-panel-hinge framework on $G'$ whose normal at each body of $G'$ is its
-point in $(q, z)$ (\cref{def:pencil-d-configuration}). We say that $G'$
-\emph{has its target} at $(q, z)$ when this rank is
-$\operatorname{tgt}_d(G')$. The next lemma reads the rank of $G'$ at the
-restriction of $z$ to $V(G')$.
-
-\begin{lemma}[Heights restrict to a subgraph, in every dimension]
-  \label{lem:pencil-d-lifting-restrict}
-  \lean{Graph.liftingRestrict_preimage_fst_apply,
-        Graph.liftingRestrict_mem_liftingSpaceGrade,
-        CombinatorialRigidity.Molecular.pencilConfigPointGrade_liftingRestrict,
-        CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_liftingRestrict_grade,
-        CombinatorialRigidity.Molecular.eval_restrictPoly}
-  \leanok
-  \uses{def:pencil-d-configuration, def:pencil-lifting-space,
-        def:panel-hinge-framework}
-  Let $d \ge 3$, let $G' \le G$, let $q$ be a picture of $G$, and let
-  $z = (z^1, \dots, z^{d-2})$ be heights of $G$. Write $z'$ for the tuple
-  whose $i$-th height agrees with $z^i$ on $V(G')$ and vanishes
-  elsewhere.
-  \begin{enumerate}
-    \item If $z \in L_G(q)^{d-2}$, then $z' \in L_{G'}(q)^{d-2}$.
-    \item The points of the configurations $(q, z')$ and $(q, z)$ in
-      dimension $d$ agree at the bodies of $G'$. So the rank of $G'$ at
-      $(q, z')$ is its rank at $(q, z)$.
-    \item A polynomial in the heights of $G'$, read at $z'$, agrees with
-      a polynomial in the heights of $G$, read at $z$.
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-lifting-restrict, lem:pencil-rank-congr}
-  At $d = 3$ this is \cref{lem:pencil-lifting-restrict}, and in dimension
-  $d$ each claim holds height by height.
-
-  (1) A tuple of heights lies in $L_G(q)^{d-2}$ exactly when each of its
-  heights lies in $L_G(q)$. Each $z'^i$ is the restriction of
-  $z^i \in L_G(q)$, so it lies in $L_{G'}(q)$ by part~(1) of
-  \cref{lem:pencil-lifting-restrict}.
-
-  (2) The point of $(q, z')$ at a body $w$ is
-  $(x_w, y_w, z'^1_w, \dots, z'^{d-2}_w, 1)$
-  (\cref{def:pencil-d-configuration}). It reads only the picture point and
-  the heights at $w$, and at a body $w$ of $G'$ each $z'^i_w$ equals
-  $z^i_w$. The rank of a panel-hinge framework on $G'$ depends only on its
-  normals at the bodies of $G'$ (\cref{lem:pencil-rank-congr}). That lemma
-  concerns panel-hinge frameworks in every dimension, and its proof does
-  not use the dimension. So the two ranks agree.
-
-  (3) Substituting zero for the heights $z^i_w$ with $w \notin V(G')$ in a
-  polynomial and then evaluating at $z$ is the same as evaluating the
-  polynomial at $z'$, which already vanishes there. This is the
-  substitution of part~(3) of \cref{lem:pencil-lifting-restrict}, made in
-  each of the $d - 2$ heights.
-
-  The case $d = 3$ uses its dimension only in (2), where the point at a
-  body has one height. In dimension $d$ it has $d - 2$ heights, and each
-  is read at that body alone.
-\end{proof}
-
-\begin{theorem}[A cut vertex, in every dimension]
-  \label{thm:pencil-d-cut}
-  \lean{Graph.HasLiftedRankGrade.of_cutVertex}
-  \leanok
-  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses}
-  Let $K$ be infinite and $d \ge 3$, and let $G$ satisfy the standing
-  hypotheses (\cref{def:pencil-lifted-hypotheses}), with
-  $V(G) = V_1 \cup V_2$, $V_1 \cap V_2 = \{v\}$ and every edge of $G$
-  inside $V_1$ or inside $V_2$. If the general configurations of $G[V_1]$
-  and $G[V_2]$ attain in dimension $d$
-  (\cref{def:pencil-d-lifted-rank}), then the general configuration of $G$
-  attains in dimension $d$.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-d-lifting-restrict, lem:pencil-cut-fibre,
-        lem:block-rank-cut-vertex, lem:deficiency-cut-vertex,
-        lem:pencil-lifted-fibre-intersection, lem:pencil-lifted-main-picture-open,
-        lem:pencil-d-lifted-one-witness}
-  \emph{The picture.} For $i = 1, 2$ the attainment at $G[V_i]$ gives a
-  nonzero polynomial $P_i$ in the picture coordinates
-  (\cref{def:pencil-d-lifted-rank}). The graph $G$ has no loop, and each
-  of its closed neighbourhoods has at least three members. So some
-  nonzero polynomial $P_0$ has only regular pictures of $G$ as non-roots
-  (\cref{lem:pencil-lifted-main-picture-open}). As $K$ is infinite,
-  $P_0 P_1 P_2$ has a non-root $q$, and $q$ is a regular picture of $G$. For
-  $i = 1, 2$ the heights $y \in L_{G[V_i]}(q)^{d-2}$ at which $G[V_i]$ has
-  its target contain a nonempty Zariski-open subset of this linear space.
-  So some polynomial $R_i$ in the heights is nonzero somewhere on
-  $L_{G[V_i]}(q)^{d-2}$, and $G[V_i]$ has its target at every $y$ there
-  with $R_i(y) \neq 0$.
-
-  \emph{The heights.} Read at the restriction to $V_i$, $R_i$ agrees with
-  a polynomial $R_i'$ in the heights of $G$ (part~(3) of
-  \cref{lem:pencil-d-lifting-restrict}). Let
-  $y \in L_{G[V_i]}(q)^{d-2}$ with $R_i(y) \neq 0$. At every picture the
-  restriction maps $L_G(q)$ onto $L_{G[V_i]}(q)$
-  (\cref{lem:pencil-cut-fibre}). So each height $y^j$ is the restriction
-  of some $\hat y^j \in L_G(q)$. The tuple
-  $\hat y = (\hat y^1, \dots, \hat y^{d-2})$ lies in $L_G(q)^{d-2}$ and
-  restricts to $y$, so $R_i'(\hat y) = R_i(y) \neq 0$. Thus $R_1'$ and
-  $R_2'$ are each nonzero somewhere on the linear space $L_G(q)^{d-2}$,
-  and some $z$ in it makes both nonzero
-  (\cref{lem:pencil-lifted-fibre-intersection}). The restriction $z_i$ of $z$
-  to $V_i$ lies in $L_{G[V_i]}(q)^{d-2}$ (part~(1) of
-  \cref{lem:pencil-d-lifting-restrict}), and $R_i(z_i) = R_i'(z) \neq 0$.
-  So $G[V_i]$ has its target at $(q, z_i)$, and hence at $(q, z)$, by
-  part~(2) of the same lemma.
-
-  \emph{The count.} At $(q, z)$ the rank of $G$ is the sum of the ranks of
-  $G[V_1]$ and $G[V_2]$ (\cref{lem:block-rank-cut-vertex}), a lemma on
-  body-hinge frameworks in every dimension. As $G$ has no loop,
-  $\operatorname{def}_d(G) = \operatorname{def}_d(G[V_1]) +
-  \operatorname{def}_d(G[V_2])$ (\cref{lem:deficiency-cut-vertex}, at
-  $D$). As $|V_1| + |V_2| = |V(G)| + 1$,
-  \[
-    \operatorname{tgt}_d(G[V_1]) + \operatorname{tgt}_d(G[V_2])
-    \;=\; D(|V_1| + |V_2| - 2) - \operatorname{def}_d(G[V_1])
-    - \operatorname{def}_d(G[V_2])
-    \;=\; \operatorname{tgt}_d(G).
-  \]
-  So $(q, z)$ has rank $\operatorname{tgt}_d(G)$, with $q$ a regular picture
-  of $G$ and $z \in L_G(q)^{d-2}$. As $G$ is connected, it has a body, and
-  \cref{lem:pencil-d-lifted-one-witness} applies.
-
-  At $d = 3$ this is \cref{thm:pencil-lifted-cut}. There the dimension enters
-  in two places: the height is one vector of $L_G(q)$, and the target is
-  $6(|V(G)| - 1) - \operatorname{def}_3(G)$. In dimension $d$ the heights
-  form a tuple, which restricts and extends height by height, since
-  $L_G(q)^{d-2}$ is the product of $d - 2$ copies of $L_G(q)$. The two
-  open conditions are polynomials on this one linear space, so they still
-  meet. The rank identity and the deficiency identity hold at every $D$,
-  so the count closes with $D$ in place of $6$.
-\end{proof}
-
-\begin{theorem}[A chain of bridges, in every dimension]
-  \label{thm:pencil-d-bridge}
-  \lean{Graph.HasLiftedRankGrade.of_bridgePath}
-  \leanok
-  \uses{def:pencil-d-lifted-rank, def:pencil-lifted-hypotheses}
-  Let $K$ be infinite and $d \ge 3$, and let $G$ satisfy the standing
-  hypotheses. Let $V(G)$ be the disjoint union of $V_1$, $V_2$ and path
-  bodies $x_1, \dots, x_k$ ($k \ge 0$), with a path
-  $a - x_1 - \cdots - x_k - b$ from $a \in V_1$ to $b \in V_2$, every
-  other edge of $G$ lying inside $V_1$ or inside $V_2$. If the general
-  configurations of $G[V_1]$ and $G[V_2]$ attain in dimension $d$, then
-  the general configuration of $G$ attains in dimension $d$.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-d-lifting-restrict, lem:pencil-bridge-fibre,
-        lem:block-rank-cut, lem:cut-edge-decomposition,
-        lem:pencil-d-config-realization, def:panel-support-extensor,
-        lem:pencil-lifted-fibre-intersection, lem:pencil-lifted-main-picture-open,
-        lem:pencil-d-lifted-one-witness, thm:pencil-lifted-bridge}
-  We find $q$ and $z$ as in the proof of \cref{thm:pencil-d-cut}, with
-  \cref{lem:pencil-bridge-fibre} for the restrictions, applied to each
-  height. For $G[V_2]$ we apply it from $b$, along the reversed path. So
-  $q$ is a regular picture of $G$, $z \in L_G(q)^{d-2}$, and $G[V_1]$ and
-  $G[V_2]$ have their targets at $(q, z)$. As at $d = 3$, we count the
-  ranks and the deficiencies along the whole path at once. Applying the
-  step one bridge at a time would ask a graph whose only body is a path
-  body to attain, and no picture of such a graph is admissible.
-
-  Every hinge of the configuration $(q, z)$ is nonzero. Indeed, $q$ is
-  admissible and $z \in L_G(q)^{d-2}$, so the points $b_u$ and $b_v$ at
-  the ends of each edge are linearly independent
-  (\cref{lem:pencil-d-config-realization}). Then
-  $C(b_u, b_v) \neq 0$ (\cref{def:panel-support-extensor}).
-
-  Let $x_0 = a$ and $x_{k+1} = b$, and write
-  $S_j = V_1 \cup \{x_1, \dots, x_j\}$ for $0 \le j \le k$. Each $S_j$
-  contains $a$ and not $b$. An edge of $G$ inside $V_1$ lies inside
-  $S_j$, and an edge inside $V_2$ avoids $S_j$. The path edge
-  $x_i x_{i+1}$ has exactly one end in $S_j$ when $i = j$, and otherwise
-  none or two. So $x_j x_{j+1}$ is the only edge of $G$ leaving $S_j$.
-
-  \emph{The ranks}, all at $(q, z)$. The edge $x_k x_{k+1}$ is the only
-  edge between $S_k$ and $V(G) \setminus S_k = V_2$. So the rank of $G$
-  is at least the sum of the ranks of $G[S_k]$ and $G[V_2]$ and $D - 1$
-  (\cref{lem:block-rank-cut}). For $j < k$ the edge $x_j x_{j+1}$ joins
-  $S_j$ to $x_{j+1}$, so the rank of $G[S_{j+1}]$ is at least the rank of
-  $G[S_j]$ plus $D - 1$, by the same lemma. Hence the rank of $G$ is at
-  least
-  \[
-    \operatorname{tgt}_d(G[V_1]) + \operatorname{tgt}_d(G[V_2])
-    + (D - 1)(k + 1).
-  \]
-
-  \emph{The deficiencies.} The graph $G$ has no loop. For $j < k$ the only
-  edge leaving $S_j$ joins it to $x_{j+1}$, so
-  $\operatorname{def}_d(G[S_{j+1}]) = \operatorname{def}_d(G[S_j]) + 1$
-  (part~(3) of \cref{lem:cut-edge-decomposition}). The single edge between
-  $S_k$ and $V_2$ gives
-  \[
-    \operatorname{def}_d(G) \;=\; \operatorname{def}_d(G[S_k])
-    + \operatorname{def}_d(G[V_2]) + D - (D - 1)
-  \]
-  (part~(1) of the same lemma). So
-  $\operatorname{def}_d(G) = \operatorname{def}_d(G[V_1]) +
-  \operatorname{def}_d(G[V_2]) + k + 1$. As
-  $|V(G)| - 1 = (|V_1| - 1) + (|V_2| - 1) + (k + 1)$, the term
-  $D(|V(G)| - 1)$ exceeds the sum of those of the two sides by $D(k + 1)$,
-  and
-  \[
-    \operatorname{tgt}_d(G) \;=\; \operatorname{tgt}_d(G[V_1]) +
-    \operatorname{tgt}_d(G[V_2]) + (D - 1)(k + 1).
-  \]
-  So $(q, z)$ has rank at least $\operatorname{tgt}_d(G)$. As $G$ has a
-  body, \cref{lem:pencil-d-lifted-one-witness} applies.
-
-  At $d = 3$ this is \cref{thm:pencil-lifted-bridge}. There the dimension
-  enters in the rank that a bridge adds, $D - 1 = 5$, and in the target,
-  through $6(|V(G)| - 1)$. The rank addition at a cut edge and the
-  deficiency at a cut of one edge hold at every $D$, so in dimension $d$
-  each bridge adds $D - 1$ to the rank bound and to the target alike. The
-  hinges are nonzero in every dimension. The first, second and last
-  coordinates of the points of two adjacent bodies are their homogeneous
-  picture points, which are distinct with last coordinate $1$, and so
-  independent. The heights restrict and extend height by height, as at a
-  cut vertex.
-\end{proof}
 
 \subsection{Contraction at an additive core in every dimension}
 \label{sec:pencil-d-contract}
@@ -605,7 +322,7 @@ planar deficiency zero (\cref{cor:pencil-d-contract-rigid}). At $d = 3$
 they are \cref{thm:pencil-lifted-contract-additive} and
 \cref{cor:pencil-lifted-contract-rigid}, and we keep their proof
 (\cref{sec:main-component-contract}). The core $H = G[W]$ is additive in
-dimension $d$ (\cref{sec:pencil-d-induction}): it is rigid in dimension
+dimension $d$: it is rigid in dimension
 $d$, and the planar deficiencies of $H$ and of the contraction $G/H$ add
 up to at most that of $G$. The picture is chosen as at a cut vertex
 (\cref{sec:pencil-d-cut}). The count is the block-triangular rank bound
@@ -1815,7 +1532,7 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
         lem:pencil-d-lifting-restrict, lem:pencil-lifted-fibre-intersection,
         lem:pencil-d-condition-linear, def:pencil-d-ear-data,
         lem:pencil-d-ear-data, lem:pencil-d-ear-data-open,
-        lem:pencil-rank-congr, lem:pencil-d-config-realization,
+        lem:pencil-d-config-realization,
         lem:pencil-d-stars-four, lem:block-rank-ear,
         def:relative-screws, def:panel-support-extensor,
         lem:pencil-d-insertion, lem:splitoff-deficiency-reuse,
@@ -1851,7 +1568,7 @@ $(\xi, \eta, \omega) \mapsto (\xi, \eta, h_a \cdot (\xi, \eta, \omega),
   configuration of one ear datum $s^*$. Let $\rho$ be the relative screws
   of $a, b$ in $G[V_1]$ at $(q^*, z^*)$. The rank of $G[V_1]$ and its
   relative screws read only the points on $V_1$
-  (\cref{lem:pencil-rank-congr}), which the ear data do not move
+  (\cref{lem:pencil-d-lifting-restrict}(2)), which the ear data do not move
   (\cref{lem:pencil-d-ear-data} (1)). So at every ear datum, in the
   configurations of $G$ and of $G''$ alike, $G[V_1]$ has its target and
   the relative screws $\rho$.
@@ -2646,7 +2363,7 @@ the point of a picture point and $d - 2$ heights.
         lem:pencil-lifted-main-picture-open, lem:pencil-d-config-realization,
         def:panel-support-extensor, lem:block-rank-ear,
         lem:block-rank-path, lem:relative-screws-path, def:D-deficiency,
-        lem:pencil-d-lifted-one-witness, lem:pencil-d-lifting-restrict}
+        lem:pencil-d-lifted-one-witness}
   \emph{The placement.} Write $c_0 = a$, $c_j = x_j$ for
   $1 \le j \le k$, and $c_{m-1} = b$. The edges of $G$ are then the
   $c_j c_{j+1}$ with $0 \le j \le m - 2$, and $c_{m-1} c_0$. As $K$ is
@@ -2883,7 +2600,7 @@ adjacent-distinct realization in dimension $d$
   $D \ge 15$ from $d = 5$ on. We argue by strong induction on the number
   of bodies. Let $G$ satisfy the standing hypotheses, and suppose that
   the general configuration of every graph smaller than $G$
-  (\cref{sec:pencil-d-induction}) attains in dimension $d$.
+  (\cref{def:pencil-lifted-hypotheses}) attains in dimension $d$.
 
   \emph{The first five cases.} If $G$ is not $2$-edge-connected, the
   proof of part~(1) of \cref{lem:pencil-lifted-cut-reduces} gives a chain of

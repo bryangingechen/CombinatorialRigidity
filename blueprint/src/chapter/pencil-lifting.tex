@@ -781,40 +781,6 @@ space of scenes over a picture, less three.
   \cref{def:pencil-d-lifted-rank} requires.
 \end{proof}
 
-In a step of the induction we choose the one lifted picture by several
-conditions at once. For the picture, finitely many properties that each
-hold at a general picture hold together at some picture, as a product
-of nonzero polynomials is nonzero (\cref{sec:pencil-theorem-prelim}).
-The heights are restricted to $L(q)^{d-2}$, and there the next lemma
-applies.
-
-\begin{lemma}[Two polynomials on a linear space]
-  \label{lem:pencil-lifted-fibre-intersection}
-  \lean{MvPolynomial.exists_mem_eval_ne_zero₂}
-  \leanok
-  Let $K$ be infinite, and let $L$ be a linear subspace of $K^N$. If
-  two polynomials on $K^N$ are each nonzero at some point of $L$, then
-  both are nonzero at one point of $L$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  Let $z_1, z_2 \in L$ be points at which the first and the second
-  polynomial are nonzero. On the points $z_1 + t\,(z_2 - z_1)$ with
-  $t \in K$, each of the two is a polynomial in $t$. The first of
-  these is nonzero at $t = 0$ and the second at $t = 1$, so their
-  product is a nonzero polynomial in one variable. As $K$ is infinite,
-  it is nonzero at some $t$. The point $z_1 + t\,(z_2 - z_1)$ lies in
-  $L$, and both polynomials are nonzero there.
-\end{proof}
-
-In geometric terms, two nonempty Zariski-open subsets of a linear space
-meet. The lemma is the reason why the property of
-\cref{def:pencil-d-lifted-rank} is about every $z \in L(q)^{d-2}$ with
-$r(z) \neq 0$, and not about one $z$. Where the property is known, the
-lemma applies to its polynomial $r$ and to the polynomial of a second
-condition on the heights, and gives heights in $L(q)^{d-2}$ at which
-both are nonzero.
-
 \subsection{Linear maps of the lifted points}
 \label{sec:pencil-d-stable}
 

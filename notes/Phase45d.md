@@ -18,7 +18,7 @@ paragraph on why the proof uses lifted pictures; items 37 and 39, on dimension t
 change, landed 2026-12-21). **The lifting chapter's two reads are acted on**, in two text
 commits and one of shorter Lean proofs (item 11, `notes/pencil-read/lifting-reads.md`). **The induction
 is open** (item 7), as two chapters, with their openings and an outline in eight groups
-(`notes/pencil-read/induction.md`). **Next: its group 1.**
+(`notes/pencil-read/induction.md`); group 1's first commit is landed. **Next: its second, "Chains".**
 Plan and the PI's words: `notes/Phase45-design.md` §1, §9.
 
 ## Current state
@@ -102,6 +102,7 @@ the overview (its entry has where the cut sentences are).
   order of the three cases on at least three bodies in the reduction's proof; and the rules of
   `blueprint/AUTHORING.md` as worded, principle C's *Where a proof ends* since item 36 among them.
 - of `pencil-theorem.tex`, item 20's 105 rewritten places: `notes/pencil-read/item20-objects.md`.
+- of `pencil-induction.tex` and `pencil-cases.tex`: all.
 - of `pencil-lifting.tex`: what item 11 changed after the PI's read, listed by subsection in
   `lifting-reads.md`; the rest is read (group 1 on 2026-12-20, groups 2 to 6 on 2026-12-21). With it,
   not said to be read: a sentence of the note after `lem:panel-hinge-dual-molecular` and a phrase of
@@ -252,7 +253,7 @@ One commit each unless the item says otherwise. Sections are named by their labe
   that the table moves to the overview. The mark on `lem:pencil-d-lift-realization` is item 9's.
 - [ ] **7. The induction on lifted pictures** (section 6), in two chapters, the steps
   (`pencil-induction.tex`) and the case analysis (`pencil-cases.tex`), as it runs long; opened 2026-12-21,
-  eight groups (`notes/pencil-read/induction.md`). With it: the
+  eight groups (`notes/pencil-read/induction.md`), group 1's first commit landed. With it: the
   four derived chain-step nodes merged (list (b)); the radical bound as its own lemma (list (c));
   the two new nodes of decision 6; the sentences of list (d) that live in these sections; why
   `d + κ ≤ 6`, in three sentences, at the stars-three node (decision 8, item 7).
@@ -368,10 +369,9 @@ scheduled:
 Item 39 is landed (2026-12-21).
 Item 11 is done for it (2026-12-21; `lifting-reads.md`).
 **Item 7 is open**: `pencil-induction.tex` (the steps) and `pencil-cases.tex` (the case analysis) have
-their openings. **The next concrete commit is its group 1**, first and alone: the subsections "The
-induction", "A cut vertex, and a path of bridges" and "Chains" of the first
-(`notes/pencil-read/induction.md` §4, §6, §9), in one or two commits. Then groups 2, 3, 4 and 6, which
-can be written at the same time. There is no stop at item 6. Open
+their openings, and the first its first two subsections (2026-12-21). **The next concrete commit is group
+1's second**, alone: the subsection "Chains" (`notes/pencil-read/induction.md` §4 part 4, §6, §9, and the
+first commit's account at its end). Then groups 2, 3, 4 and 6, which can be written at the same time. There is no stop at item 6. Open
 with the PI, to read: item 39's text, with its five calls; item 38's text, with its four calls; item
 37's two sentences, with its calls; item 20's 105 places (`notes/pencil-read/item20-objects.md`).
 The audit of item 26's chapter: `notes/pencil-read/realizations-lean-audit-2.md`.

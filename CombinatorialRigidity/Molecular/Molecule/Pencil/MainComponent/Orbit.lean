@@ -21,7 +21,7 @@ least two below the planar deficiency of `G[V₁]`, so `a ≠ b` (`Graph.ne_of_d
 which the steps therefore do not assume. With one interior body the step also assumes
 `def₃(G[V₁]) ≤ def₃(G)`; with two, no bound on `def₃(G)`, but that the general configuration of
 `G₁ = G.splitOff (x 1) (x 0) b (e 1)`, `G` with `x 1` suppressed and the label `e 1` of `x 0 − x 1`
-relinked to `x 0 − b`, attains. The steps follow the scheme of `sec:main-component-cut`
+relinked to `x 0 − b`, attains. The steps follow the scheme of `sec:pencil-d-induction`
 (`MainComponent/Cut.lean`), with the ear rank formula
 (`BodyHingeFramework.finrank_span_rigidityRows_ear_eq`, `lem:block-rank-ear`) for the count: they
 prove the inequality `(⋆)` of `sec:main-component-short` at one and at

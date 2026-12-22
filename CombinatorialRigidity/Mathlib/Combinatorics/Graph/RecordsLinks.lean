@@ -156,12 +156,10 @@ the links of `G` and `G' ≤ G`, then `ends` records the links of `G'`, as a lin
 theorem RecordsLinks.mono (h : RecordsLinks G ends) (hle : G' ≤ G) : RecordsLinks G' ends :=
   h.of_isLink_imp fun _ _ _ he => he.mono hle
 
-/-- **The condition passes to an induced subgraph** (a step of `thm:pencil-lifted-cut`,
-`thm:pencil-lifted-bridge`, `thm:pencil-lifted-contract-additive` and the open-ear steps, from
-`thm:pencil-lifted-open-ear` to the steps at one to four interior bodies): if `ends` records the
-links
-of `G`, it records those of `G.induce X`, as a link of `G.induce X` is one of `G` with both ends in
-`X`. -/
+/-- **The condition passes to an induced subgraph** (used in the steps of the induction on lifted
+pictures, which read the rank of an induced subgraph of `G` at one selector of `G`): if `ends`
+records the links of `G`, it records those of `G.induce X`, as a link of `G.induce X` is one of `G`
+with both ends in `X`. -/
 theorem RecordsLinks.induce (h : RecordsLinks G ends) (X : Set α) :
     RecordsLinks (G.induce X) ends :=
   h.of_isLink_imp fun _ _ _ he => he.1
