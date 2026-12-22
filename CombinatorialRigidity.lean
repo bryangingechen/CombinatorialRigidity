@@ -102,7 +102,6 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.CoverageThe
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Flat
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.FlatRank
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.GenericBase
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.GenericSteer
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.GoodEar
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Lines
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Orbit
@@ -110,7 +109,6 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Parameters
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.SparseCount
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Statements
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Reseed
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Steer
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Witness
 public import CombinatorialRigidity.Molecular.Molecule.ProjectiveInvariance
 public import CombinatorialRigidity.Molecular.Molecule.ScrewVelocity

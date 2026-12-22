@@ -487,7 +487,7 @@ theorem finrank_span_rigidityRows_ofNormals_smul {k : ℕ} {G : Graph α β} {en
     rw [panelSupportExtensor_smul_left, panelSupportExtensor_swap (c (ends e).2 • _),
       panelSupportExtensor_smul_left, ← smul_neg, ← panelSupportExtensor_swap, smul_smul]
     rfl
-  rw [span_rigidityRows_eq_of_supportExtensor_proportional F₁ F₂ rfl hprop]
+  rw [BodyHingeFramework.span_rigidityRows_eq_of_supportExtensor_proportional F₁ F₂ rfl hprop]
 
 theorem liftNormal_smul {r : ℕ} (b0 : α → Fin 4 → K) (ζ : Fin r → α → K) (c : α → K) (v : α) :
     liftNormal (fun v => c v • b0 v) (fun i v => c v * ζ i v : Fin r → α → K) v =

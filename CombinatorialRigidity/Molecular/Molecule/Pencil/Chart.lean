@@ -15,7 +15,7 @@ The parametrization of the nondegenerate realizations (`def:pencil-parametrizati
 `sec:pencil-parametrization`), and the cross product it is built from.
 
 For `x, y, z ∈ K⁴`, `cross₃ x y z` is the vector with `cross₃ x y z ⬝ᵥ w = det[x, y, z, w]` for
-every `w`: the product `y₁ × y₂ × y₃` of that proof, and the plane normal of
+every `w`: the product `y₁ × y₂ × y₃` of the chapter, and the plane normal of
 `lem:pencil-lifted-points-realization`. It is orthogonal to `x`, `y` and `z`, linear in `z`,
 and nonzero exactly when the three are linearly independent.
 
@@ -24,23 +24,25 @@ The chart takes, at each body `v`, a vector `hubNormal v` and two triples of pad
 neighbourhood of each body in three slots (`IsFin3SelectorOf`). The normal of a hub is its
 `hubNormal`; the point of a body is the `cross₃` of the `hubNormal`s its hub selector lists, padded
 to three vectors; and the normal of a body that is not a hub is the `cross₃` of the points its
-neighbour selector lists, padded likewise. The framework of the chart has at each edge the join of
-the points of its ends (`pencilChartFramework`). At well-formed parameters (`PencilChartWF`: the
-selectors list their sets, the padded triples are independent, and so are the points of the two ends
-of every link), the chart is a nondegenerate pencil realization (`def:pencil-nondegenerate`).
+neighbour selector lists, padded likewise. At well-formed parameters (`PencilChartWF`: the selectors
+list their sets, the padded triples are independent, and so are the points of the two ends of every
+link), the points and the normals satisfy the conditions of a nondegenerate pencil realization
+(`def:pencil-nondegenerate`), and `EveryDimension/Lift.lean` gives them their hinges
+(`mem_steerSet_of_pencilChartWF`).
 
 ## Main definitions
 
 * `cross₃`: the cross product of three vectors of `K⁴`.
-* `PencilSeed`, `IsFin3SelectorOf`, `pencilChartPoint`, `pencilChartNormal`, `PencilChartWF` and
-  `pencilChartFramework`: the chart.
+* `PencilSeed`, `IsFin3SelectorOf`, `pencilChartPoint`, `pencilChartNormal` and `PencilChartWF`: the
+  chart.
 
 ## Main results
 
 * `dotProduct_cross₃`, `cross₃_dotProduct_fst` and `cross₃_ne_zero_iff_linearIndependent`: the cross
   product.
-* `isNondegPencilRealization_pencilChartFramework_of_pencilChartWF`: at well-formed parameters, the
-  chart is a nondegenerate pencil realization.
+* `linearIndepOn_pencilChartNormal_closedHubNbhd` and `linearIndepOn_pencilChartPoint_closedNbhd`:
+  at well-formed parameters, the normals are independent on every closed hub-neighbourhood, and the
+  points on the closed neighbourhood of every body that is not a hub.
 -/
 
 @[expose] public section
@@ -76,7 +78,7 @@ def cross₃Functional (x y z : Fin 4 → K) : (Fin 4 → K) →ₗ[K] K where
   map_smul' c w := Matrix.det_updateRow_smul _ 3 c w
 
 /-- **The cross product of three vectors of `K⁴`** (the product `y₁ × y₂ × y₃` of
-`lem:pencil-nondegenerate-restrict`'s proof, and the plane normal of
+`sec:pencil-parametrization`, and the plane normal of
 `lem:pencil-lifted-points-realization`): the vector that represents, through the dot product,
 the linear functional `w ↦ det[x, y, z, w]` (`cross₃Functional`). -/
 noncomputable def cross₃ (x y z : Fin 4 → K) : Fin 4 → K :=
@@ -174,12 +176,11 @@ body of its closed neighbourhood (`dotProduct_pencilChartPoint_hubNormal_of_mem_
 `dotProduct_pencilChartPoint_pencilChartNormal_of_mem_closedNbhd`), by the orthogonality of
 `cross₃`. These are the incidences of a pencil realization. -/
 
-/-- **The parameters of the pencil chart** (a step of `lem:pencil-nondegenerate-restrict`): at each
+/-- **The parameters of the pencil chart** (a step of `def:pencil-parametrization`): at each
 body, a vector `hubNormal`, the normal of a hub, and two triples of padding vectors, `fillHub` for
 the slots the hub selector leaves empty and `fillNbr` for those the neighbour selector leaves empty.
-The parametrization of `lem:pencil-nondegenerate-restrict`'s proof pads only the point. Here the
-normal of a body that is not a hub is the `cross₃` of the points of its closed neighbourhood, padded
-by its own triple, so that the two paddings can be chosen independently. -/
+The normal of a body that is not a hub is the `cross₃` of the points of its closed neighbourhood,
+padded by its own triple, so that the two paddings can be chosen independently. -/
 structure PencilSeed (K : Type*) [Field K] (α : Type*) where
   /-- At each body, its normal when it is a hub (`pencilChartNormal`). -/
   hubNormal : α → Fin 4 → K
@@ -190,7 +191,7 @@ structure PencilSeed (K : Type*) [Field K] (α : Type*) where
   the `cross₃` of `pencilChartNormal` at a body that is not a hub. -/
   fillNbr : α → Fin 3 → Fin 4 → K
 
-/-- **A selector of a set in three slots** (a step of `lem:pencil-nondegenerate-restrict`):
+/-- **A selector of a set in three slots** (a step of `def:pencil-parametrization`):
 `sel i = some w` puts `w` in slot `i`, and `sel i = none` leaves the slot empty.
 `IsFin3SelectorOf s sel` says that every member of a slot lies in `s`, that every member of `s` is
 in a slot, and that no member is in two slots; so `s` has at most three members. -/
@@ -199,7 +200,7 @@ def IsFin3SelectorOf (s : Set α) (sel : Fin 3 → Option α) : Prop :=
     (∀ i j w, sel i = some w → sel j = some w → i = j)
 
 /-- **A set of at most three members has a selector** (a step of
-`lem:pencil-nondegenerate-restrict`): the members of `s`, listed by `Finset.toList`, fill the first
+`def:pencil-parametrization`): the members of `s`, listed by `Finset.toList`, fill the first
 slots, and the others stay empty. No member is in two slots, as the list has no repeated entry
 (`List.Nodup.getElem?_inj`). -/
 theorem exists_isFin3SelectorOf_of_ncard_le_three [Finite α] {s : Set α} (hs : s.ncard ≤ 3) :
@@ -222,8 +223,25 @@ theorem exists_isFin3SelectorOf_of_ncard_le_three [Finite α] {s : Set α} (hs :
     exact Fin.ext ((List.Nodup.getElem?_inj (List.getElem?_eq_some_iff.mp hi).1 hnd).mp
       (hi.trans hj.symm))
 
+/-- **Selectors of the closed hub-neighbourhoods and closed neighbourhoods** (the fixed order of
+`def:pencil-parametrization`): they exist when every closed hub-neighbourhood has at most three
+members, as the closed neighbourhood of a body that is not a hub has at most three
+(`ncard_closedNbhd_le_three_of_not_pencilHub`). -/
+theorem exists_selectors_of_ncard_closedHubNbhd_le_three [Finite α] [Finite β]
+    {G : Graph α β}
+    (hA : ∀ v, (G.closedHubNbhd v).ncard ≤ 3) :
+    ∃ hubSel nbrSel : α → Fin 3 → Option α,
+      (∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v)) ∧
+      ∀ v, ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v) := by
+  classical
+  choose hubSel hHubSel using fun v => exists_isFin3SelectorOf_of_ncard_le_three (hA v)
+  choose nbrSel hNbrSel using fun (v : α) (hv : ¬ G.PencilHub v) =>
+    exists_isFin3SelectorOf_of_ncard_le_three (ncard_closedNbhd_le_three_of_not_pencilHub hv)
+  exact ⟨hubSel, fun v => if hv : G.PencilHub v then fun _ => none else nbrSel v hv, hHubSel,
+    fun v hv => by simpa [hv] using hNbrSel v hv⟩
+
 /-- **The slots a selector fills are the members of its set, one each** (a step of
-`lem:pencil-nondegenerate-restrict`): if `sel` lists `s`, sending each slot that `sel` fills to its
+`lem:pencil-parametrization`): if `sel` lists `s`, sending each slot that `sel` fills to its
 member is a bijection onto `s`. The member of a slot lies in `s`, every member of `s` is in a slot,
 and no member is in two, by the selector's three conditions. Through it a family is independent on
 the filled slots exactly when the family of their members is independent on `s`
@@ -241,7 +259,7 @@ theorem IsFin3SelectorOf.exists_equiv_isSome {s : Set α} {sel : Fin 3 → Optio
     obtain ⟨i, hi⟩ := hsel.2.1 x hx
     exact ⟨⟨i, by simp [hi]⟩, Subtype.ext (Option.some_injective _ ((hw _).symm.trans hi))⟩
 
-/-- Slot `i` of `v`'s hub selector as a vector (a step of `lem:pencil-nondegenerate-restrict`): the
+/-- Slot `i` of `v`'s hub selector as a vector (a step of `def:pencil-parametrization`): the
 `hubNormal` of the body in it, or `fillHub v i` if it is empty. -/
 def hubSlotNormal (seed : PencilSeed K α) (hubSel : α → Fin 3 → Option α) (v : α) (i : Fin 3) :
     Fin 4 → K :=
@@ -249,7 +267,7 @@ def hubSlotNormal (seed : PencilSeed K α) (hubSel : α → Fin 3 → Option α)
   | some w => seed.hubNormal w
   | none => seed.fillHub v i
 
-/-- **The point of the chart** (the point of `lem:pencil-nondegenerate-restrict`'s parametrization):
+/-- **The point of the chart** (the point of `def:pencil-parametrization`):
 the `cross₃` of the three slots of `v`'s hub selector (`hubSlotNormal`). -/
 noncomputable def pencilChartPoint (seed : PencilSeed K α) (hubSel : α → Fin 3 → Option α)
     (v : α) : Fin 4 → K :=
@@ -257,7 +275,7 @@ noncomputable def pencilChartPoint (seed : PencilSeed K α) (hubSel : α → Fin
     (hubSlotNormal seed hubSel v 2)
 
 /-- Slot `i` of `v`'s neighbour selector as a vector (a step of
-`lem:pencil-nondegenerate-restrict`): the point of the body in it (`pencilChartPoint`), or
+`def:pencil-parametrization`): the point of the body in it (`pencilChartPoint`), or
 `fillNbr v i` if it is empty. -/
 noncomputable def nbrSlotPoint (seed : PencilSeed K α) (hubSel nbrSel : α → Fin 3 → Option α)
     (v : α) (i : Fin 3) : Fin 4 → K :=
@@ -266,9 +284,9 @@ noncomputable def nbrSlotPoint (seed : PencilSeed K α) (hubSel nbrSel : α → 
   | none => seed.fillNbr v i
 
 open Classical in
-/-- **The normal of the chart** (the normal of `lem:pencil-nondegenerate-restrict`'s
-parametrization): `hubNormal v` at a pencil hub `v`, and at any other body the `cross₃` of the three
-slots of `v`'s neighbour selector (`nbrSlotPoint`). -/
+/-- **The normal of the chart** (the normal of `def:pencil-parametrization`): `hubNormal v` at a
+pencil hub `v`, and at any other body the `cross₃` of the three slots of `v`'s neighbour selector
+(`nbrSlotPoint`). -/
 noncomputable def pencilChartNormal (seed : PencilSeed K α) (hubSel nbrSel : α → Fin 3 → Option α)
     (G : Graph α β) (v : α) : Fin 4 → K :=
   if G.PencilHub v then seed.hubNormal v
@@ -287,7 +305,7 @@ theorem pencilChartNormal_of_not_pencilHub (seed : PencilSeed K α)
         (nbrSlotPoint seed hubSel nbrSel v 2) :=
   ite_eq_right hv
 
-/-- **Well-formed parameters of the chart** (a step of `lem:pencil-nondegenerate-restrict`): the hub
+/-- **Well-formed parameters of the chart** (a step of `def:pencil-parametrization`): the hub
 selector lists the closed hub-neighbourhood of every body; the neighbour selector lists the closed
 neighbourhood of every body that is not a hub; the three slots of the hub selector are linearly
 independent at every body, and those of the neighbour selector at every body that is not a hub, so
@@ -312,7 +330,7 @@ def PencilChartWF (G : Graph α β) (seed : PencilSeed K α) (hubSel nbrSel : α
   (∀ e u v, G.IsLink e u v →
     LinearIndependent K ![pencilChartPoint seed hubSel u, pencilChartPoint seed hubSel v])
 
-/-- **The point of the chart is nonzero** (a step of `lem:pencil-nondegenerate-restrict`) when the
+/-- **The point of the chart is nonzero** (a step of `lem:pencil-parametrization`) when the
 three slots of its hub selector are independent (`cross₃_ne_zero_iff_linearIndependent`). -/
 theorem pencilChartPoint_ne_zero (seed : PencilSeed K α) {hubSel : α → Fin 3 → Option α} {v : α}
     (hLI : LinearIndependent K
@@ -323,7 +341,7 @@ theorem pencilChartPoint_ne_zero (seed : PencilSeed K α) {hubSel : α → Fin 3
   exact (cross₃_ne_zero_iff_linearIndependent _ _ _).mpr hLI
 
 /-- **The normal of the chart at a body that is not a hub is nonzero** (a step of
-`lem:pencil-nondegenerate-restrict`) when the three slots of its neighbour selector are independent
+`lem:pencil-parametrization`) when the three slots of its neighbour selector are independent
 (`cross₃_ne_zero_iff_linearIndependent`). -/
 theorem pencilChartNormal_ne_zero_of_not_pencilHub (seed : PencilSeed K α)
     {hubSel nbrSel : α → Fin 3 → Option α} {G : Graph α β} {v : α} (hv : ¬ G.PencilHub v)
@@ -335,7 +353,7 @@ theorem pencilChartNormal_ne_zero_of_not_pencilHub (seed : PencilSeed K α)
   exact (cross₃_ne_zero_iff_linearIndependent _ _ _).mpr hLI
 
 /-- **`cross₃` of a family `f : Fin 3 → Fin 4 → K` is orthogonal to each `f i`** (a step of
-`lem:pencil-nondegenerate-restrict`): `cross₃_dotProduct_fst`, `cross₃_dotProduct_snd` or
+`lem:pencil-parametrization`): `cross₃_dotProduct_fst`, `cross₃_dotProduct_snd` or
 `cross₃_dotProduct_thd`, as `i` is `0`, `1` or `2`. -/
 theorem cross₃_dotProduct_apply_self (f : Fin 3 → Fin 4 → K) (i : Fin 3) :
     cross₃ (f 0) (f 1) (f 2) ⬝ᵥ f i = 0 := by
@@ -345,7 +363,7 @@ theorem cross₃_dotProduct_apply_self (f : Fin 3 → Fin 4 → K) (i : Fin 3) :
   · exact cross₃_dotProduct_thd _ _ _
 
 /-- **The point of the chart is orthogonal to the hub normals of its closed hub-neighbourhood** (a
-step of `lem:pencil-nondegenerate-restrict`): if `hubSel v` lists `G.closedHubNbhd v`, then
+step of `lem:pencil-parametrization`): if `hubSel v` lists `G.closedHubNbhd v`, then
 `pencilChartPoint seed hubSel v ⬝ᵥ seed.hubNormal w = 0` for every `w` in it. At `w = v`, a hub,
 this is `point v ⬝ᵥ normal v = 0`; at a neighbour `w` it puts the point of `v` in the panel of `w`.
 The selector puts `w` in some slot, and `cross₃` is orthogonal to that slot
@@ -361,7 +379,7 @@ theorem dotProduct_pencilChartPoint_hubNormal_of_mem_closedHubNbhd {G : Graph α
   exact cross₃_dotProduct_apply_self (hubSlotNormal seed hubSel v) i
 
 /-- **The normal of the chart at a body that is not a hub is orthogonal to the points of its closed
-neighbourhood** (a step of `lem:pencil-nondegenerate-restrict`): if `v` is not a hub and `nbrSel v`
+neighbourhood** (a step of `lem:pencil-parametrization`): if `v` is not a hub and `nbrSel v`
 lists `G.closedNbhd v`, then the point of every `w` in it is orthogonal to the normal of `v`. At
 `w = v` this is `point v ⬝ᵥ normal v = 0`; at a neighbour `w` it puts the point of `w` in the panel
 of `v`. The selector puts `w` in some slot, and `cross₃` is orthogonal to that slot
@@ -377,19 +395,16 @@ theorem dotProduct_pencilChartPoint_pencilChartNormal_of_mem_closedNbhd {G : Gra
   rw [← hslot]
   exact cross₃_dotProduct_apply_self (nbrSlotPoint seed hubSel nbrSel v) i
 
-/-! ## Independence and incidence at every body
+/-! ## Independence at every body
 
 When a selector lists its set, its filled slots are the members, one each
 (`IsFin3SelectorOf.exists_equiv_isSome`), so the independence of the three slots passes to the
 members: the normals of the chart are independent on every closed hub-neighbourhood
 (`linearIndepOn_pencilChartNormal_closedHubNbhd`), and its points on every closed neighbourhood
-(`linearIndepOn_pencilChartPoint_closedNbhd`), as `IsNondegPencilRealization` asks. The point of
-every body is orthogonal to its own normal and to the normal of each neighbour
-(`dotProduct_pencilChartPoint_pencilChartNormal_self`,
-`dotProduct_pencilChartPoint_pencilChartNormal_of_isLink`). -/
+(`linearIndepOn_pencilChartPoint_closedNbhd`), as `IsNondegPencilRealization` asks. -/
 
 /-- **The three slots of the hub selector as a triple** (a step of
-`lem:pencil-nondegenerate-restrict`): the triple `![f 0, f 1, f 2]` for
+`lem:pencil-parametrization`): the triple `![f 0, f 1, f 2]` for
 `f = hubSlotNormal seed hubSel v` is `f`, so the two are independent together. -/
 theorem linearIndependent_hubSlotNormal_iff (seed : PencilSeed K α) (hubSel : α → Fin 3 → Option α)
     (v : α) :
@@ -401,7 +416,7 @@ theorem linearIndependent_hubSlotNormal_iff (seed : PencilSeed K α) (hubSel : �
       hubSlotNormal seed hubSel v 2] : Fin 3 → Fin 4 → K) = hubSlotNormal seed hubSel v from by
     funext j; fin_cases j <;> rfl]
 
-/-- **The normal of the chart at a hub is nonzero** (a step of `lem:pencil-nondegenerate-restrict`):
+/-- **The normal of the chart at a hub is nonzero** (a step of `lem:pencil-parametrization`):
 if `hubSel v` lists `G.closedHubNbhd v` and its three slots are independent, then
 `seed.hubNormal v ≠ 0` at a hub `v`. The hub `v` lies in its own closed hub-neighbourhood, so in
 some slot, and the members of an independent family are nonzero (`LinearIndependent.ne_zero`). -/
@@ -419,7 +434,7 @@ theorem hubNormal_ne_zero_of_pencilHub {G : Graph α β} {v : α}
   exact ((linearIndependent_hubSlotNormal_iff seed hubSel v).mp hLI).ne_zero i
 
 /-- **The normals of the chart are independent on a closed hub-neighbourhood** (a step of
-`lem:pencil-nondegenerate-restrict`; a condition of `def:pencil-nondegenerate`): if `hubSel v` lists
+`lem:pencil-parametrization`; a condition of `def:pencil-nondegenerate`): if `hubSel v` lists
 `G.closedHubNbhd v` and its three slots are independent, then `pencilChartNormal` is linearly
 independent on `G.closedHubNbhd v`. The slots that `hubSel v` fills are its members, one each
 (`IsFin3SelectorOf.exists_equiv_isSome`), so the independence of the slots passes to the members
@@ -440,7 +455,7 @@ theorem linearIndepOn_pencilChartNormal_closedHubNbhd {G : Graph α β} {v : α}
     pencilChartNormal_of_pencilHub seed hubSel nbrSel (e i).2.1]
 
 /-- **The three slots of the neighbour selector as a triple** (a step of
-`lem:pencil-nondegenerate-restrict`): the triple `![f 0, f 1, f 2]` for
+`lem:pencil-parametrization`): the triple `![f 0, f 1, f 2]` for
 `f = nbrSlotPoint seed hubSel nbrSel v` is `f`, so the two are independent together. -/
 theorem linearIndependent_nbrSlotPoint_iff (seed : PencilSeed K α)
     (hubSel nbrSel : α → Fin 3 → Option α) (v : α) :
@@ -453,7 +468,7 @@ theorem linearIndependent_nbrSlotPoint_iff (seed : PencilSeed K α)
       = nbrSlotPoint seed hubSel nbrSel v from by funext j; fin_cases j <;> rfl]
 
 /-- **The points of the chart are independent on a closed neighbourhood** (a step of
-`lem:pencil-nondegenerate-restrict`; a condition of `def:pencil-nondegenerate`): if `nbrSel v` lists
+`lem:pencil-parametrization`; a condition of `def:pencil-nondegenerate`): if `nbrSel v` lists
 `G.closedNbhd v` and its three slots are independent, then `pencilChartPoint` is linearly
 independent on `G.closedNbhd v`. The proof is that of
 `linearIndepOn_pencilChartNormal_closedHubNbhd`, where the slot that holds `w` is the point of `w`
@@ -471,237 +486,5 @@ theorem linearIndepOn_pencilChartPoint_closedNbhd {G : Graph α β} {v : α}
       Subtype.val_injective)
   funext i
   simp only [Function.comp_apply, nbrSlotPoint, he i]
-
-/-- **The point of a body is orthogonal to its normal** (a step of
-`lem:pencil-nondegenerate-restrict`): `point v ⬝ᵥ normal v = 0` at every body `v`, hub or not, when
-its selectors list their sets. It is the case `w = v` of
-`dotProduct_pencilChartPoint_hubNormal_of_mem_closedHubNbhd` at a hub, and of
-`dotProduct_pencilChartPoint_pencilChartNormal_of_mem_closedNbhd` elsewhere. -/
-theorem dotProduct_pencilChartPoint_pencilChartNormal_self
-    {G : Graph α β} {v : α} (seed : PencilSeed K α) {hubSel nbrSel : α → Fin 3 → Option α}
-    (hHubSel : IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v))
-    (hNbrSel : ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v)) :
-    pencilChartPoint seed hubSel v ⬝ᵥ pencilChartNormal seed hubSel nbrSel G v = 0 := by
-  by_cases hv : G.PencilHub v
-  · rw [pencilChartNormal_of_pencilHub seed hubSel nbrSel hv]
-    exact dotProduct_pencilChartPoint_hubNormal_of_mem_closedHubNbhd seed hHubSel ⟨hv, Or.inl rfl⟩
-  · exact dotProduct_pencilChartPoint_pencilChartNormal_of_mem_closedNbhd seed hv (hNbrSel hv)
-      (Or.inl rfl)
-
-/-- **The point of a body is orthogonal to the normal of each neighbour** (a step of
-`lem:pencil-nondegenerate-restrict`): for a link `e` from `u` to `v`, `point v ⬝ᵥ normal u = 0` when
-the selectors list their sets. If `u` is a hub, it lies in the closed hub-neighbourhood of `v`,
-whose point is orthogonal to `hubNormal u`; otherwise `v` lies in the closed neighbourhood of `u`,
-whose normal is orthogonal to `point v`. At the reversed link it gives `point u ⬝ᵥ normal v = 0`. -/
-theorem dotProduct_pencilChartPoint_pencilChartNormal_of_isLink
-    {G : Graph α β} {e : β} {u v : α} (seed : PencilSeed K α) {hubSel nbrSel : α → Fin 3 → Option α}
-    (hHubSel : ∀ w, IsFin3SelectorOf (G.closedHubNbhd w) (hubSel w))
-    (hNbrSel : ∀ w, ¬ G.PencilHub w → IsFin3SelectorOf (G.closedNbhd w) (nbrSel w))
-    (hlink : G.IsLink e u v) :
-    pencilChartPoint seed hubSel v ⬝ᵥ pencilChartNormal seed hubSel nbrSel G u = 0 := by
-  by_cases hu : G.PencilHub u
-  · rw [pencilChartNormal_of_pencilHub seed hubSel nbrSel hu]
-    exact dotProduct_pencilChartPoint_hubNormal_of_mem_closedHubNbhd seed (hHubSel v)
-      ⟨hu, Or.inr ⟨e, hlink.symm⟩⟩
-  · exact dotProduct_pencilChartPoint_pencilChartNormal_of_mem_closedNbhd seed hu (hNbrSel u hu)
-      (Or.inr ⟨e, hlink⟩)
-
-/-! ## The framework of the chart -/
-
-open Classical in
-/-- **The framework of the chart** (the framework of `lem:pencil-nondegenerate-restrict`'s
-parametrization): at an edge `e ∈ E(G)`, whose ends `Graph.endsOf` gives
-(`Induction/Operations.lean`), the hinge is the join `extensor ![point (G.endsOf e).1, point
-(G.endsOf e).2]` of their points (`pencilChartPoint`). Every other label gets the join of two
-standard basis vectors, a fixed nonzero extensor, as every supporting extensor of a hinge-coplanar
-realization must be nonzero. -/
-noncomputable def pencilChartFramework [Inhabited α] (seed : PencilSeed K α)
-    (hubSel : α → Fin 3 → Option α) (G : Graph α β) : BodyHingeFramework K 2 α β where
-  graph := G
-  supportExtensor e :=
-    if e ∈ E(G) then
-      ScrewSpace.mk (extensor ![pencilChartPoint seed hubSel (G.endsOf e).1,
-        pencilChartPoint seed hubSel (G.endsOf e).2]) (extensor_mem_exteriorPower _)
-    else
-      ScrewSpace.mk (extensor ![(![1, 0, 0, 0] : Fin 4 → K), (![0, 1, 0, 0] : Fin 4 → K)])
-        (extensor_mem_exteriorPower _)
-
-@[simp]
-theorem pencilChartFramework_graph [Inhabited α] (seed : PencilSeed K α)
-    (hubSel : α → Fin 3 → Option α) (G : Graph α β) :
-    (pencilChartFramework seed hubSel G).graph = G := rfl
-
-/-- **The hinge of the chart framework at an edge of `G`** (a step of
-`lem:pencil-nondegenerate-restrict`): the `if` of `pencilChartFramework` at `e ∈ E(G)`. -/
-theorem pencilChartFramework_supportExtensor_of_mem_edgeSet [Inhabited α] (seed : PencilSeed K α)
-    (hubSel : α → Fin 3 → Option α) {G : Graph α β} {e : β} (he : e ∈ E(G)) :
-    (pencilChartFramework seed hubSel G).supportExtensor e =
-      ScrewSpace.mk (extensor ![pencilChartPoint seed hubSel (G.endsOf e).1,
-        pencilChartPoint seed hubSel (G.endsOf e).2]) (extensor_mem_exteriorPower _) :=
-  ite_eq_left he
-
-/-- **The hinge of the chart framework at a label off `E(G)`** (a step of
-`lem:pencil-nondegenerate-restrict`): the fixed join of two standard basis vectors. -/
-theorem pencilChartFramework_supportExtensor_of_not_mem_edgeSet [Inhabited α]
-    (seed : PencilSeed K α) (hubSel : α → Fin 3 → Option α) {G : Graph α β} {e : β}
-    (he : e ∉ E(G)) :
-    (pencilChartFramework seed hubSel G).supportExtensor e =
-      ScrewSpace.mk (extensor ![(![1, 0, 0, 0] : Fin 4 → K), (![0, 1, 0, 0] : Fin 4 → K)])
-        (extensor_mem_exteriorPower _) :=
-  ite_eq_right he
-
-/-- **The join of two standard basis vectors is nonzero**: `![1, 0, 0, 0]` and `![0, 1, 0, 0]` are
-linearly independent, by their first two coordinates, so their extensor is nonzero
-(`extensor_ne_zero_iff_linearIndependent`). -/
-theorem extensor_stdBasis_pair_ne_zero :
-    extensor (![(![1, 0, 0, 0] : Fin 4 → K), (![0, 1, 0, 0] : Fin 4 → K)]) ≠ 0 := by
-  rw [extensor_ne_zero_iff_linearIndependent, LinearIndependent.pair_iff]
-  intro c1 c2 h
-  have h0 := congr_fun h 0
-  have h1 := congr_fun h 1
-  simp only [Pi.add_apply, Pi.smul_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    smul_eq_mul, mul_one, mul_zero, add_zero, zero_add, Pi.zero_apply] at h0 h1
-  exact ⟨h0, h1⟩
-
-/-! ## The incidences of a point join -/
-
-/-- **A point join lies in the panels of both ends** (a step of
-`lem:pencil-nondegenerate-restrict`): for a link `e` from `u` to `v`, the extensor of
-`![point u, point v]` lies in the panels of `normal u` and `normal v` (`ExtensorInPanel`) when the
-selectors list their sets. The family `![point u, point v]` witnesses both: each point is orthogonal
-to its own normal (`dotProduct_pencilChartPoint_pencilChartNormal_self`) and to that of the other
-end (`dotProduct_pencilChartPoint_pencilChartNormal_of_isLink`). -/
-theorem extensorInPanel_pointJoin_pencilChartNormal_of_isLink
-    {G : Graph α β} {e : β} {u v : α} (seed : PencilSeed K α) {hubSel nbrSel : α → Fin 3 → Option α}
-    (hHubSel : ∀ w, IsFin3SelectorOf (G.closedHubNbhd w) (hubSel w))
-    (hNbrSel : ∀ w, ¬ G.PencilHub w → IsFin3SelectorOf (G.closedNbhd w) (nbrSel w))
-    (hlink : G.IsLink e u v) :
-    ExtensorInPanel
-      (ScrewSpace.mk (extensor ![pencilChartPoint seed hubSel u, pencilChartPoint seed hubSel v])
-        (extensor_mem_exteriorPower _))
-      (pencilChartNormal seed hubSel nbrSel G u) ∧
-    ExtensorInPanel
-      (ScrewSpace.mk (extensor ![pencilChartPoint seed hubSel u, pencilChartPoint seed hubSel v])
-        (extensor_mem_exteriorPower _))
-      (pencilChartNormal seed hubSel nbrSel G v) := by
-  refine ⟨⟨![pencilChartPoint seed hubSel u, pencilChartPoint seed hubSel v], ScrewSpace.val_mk _ _,
-    fun i => ?_⟩, ⟨![pencilChartPoint seed hubSel u, pencilChartPoint seed hubSel v],
-    ScrewSpace.val_mk _ _, fun i => ?_⟩⟩
-  · fin_cases i
-    · exact dotProduct_pencilChartPoint_pencilChartNormal_self seed (hHubSel u) (hNbrSel u)
-    · exact dotProduct_pencilChartPoint_pencilChartNormal_of_isLink seed hHubSel hNbrSel hlink
-  · fin_cases i
-    · exact dotProduct_pencilChartPoint_pencilChartNormal_of_isLink seed hHubSel hNbrSel hlink.symm
-    · exact dotProduct_pencilChartPoint_pencilChartNormal_self seed (hHubSel v) (hNbrSel v)
-
-/-- **A point join passes through both its points** (a step of `lem:pencil-nondegenerate-restrict`):
-the extensor of `![point u, point v]` passes through `point u` and through `point v`
-(`ExtensorThroughPoint`), with no hypothesis, as both lie in the span of the family. -/
-theorem extensorThroughPoint_pointJoin_self {u v : α} (seed : PencilSeed K α)
-    {hubSel : α → Fin 3 → Option α} :
-    ExtensorThroughPoint
-      (ScrewSpace.mk (extensor ![pencilChartPoint seed hubSel u, pencilChartPoint seed hubSel v])
-        (extensor_mem_exteriorPower _))
-      (pencilChartPoint seed hubSel u) ∧
-    ExtensorThroughPoint
-      (ScrewSpace.mk (extensor ![pencilChartPoint seed hubSel u, pencilChartPoint seed hubSel v])
-        (extensor_mem_exteriorPower _))
-      (pencilChartPoint seed hubSel v) :=
-  ⟨⟨![pencilChartPoint seed hubSel u, pencilChartPoint seed hubSel v], ScrewSpace.val_mk _ _,
-      Submodule.subset_span ⟨0, rfl⟩⟩,
-    ⟨![pencilChartPoint seed hubSel u, pencilChartPoint seed hubSel v], ScrewSpace.val_mk _ _,
-      Submodule.subset_span ⟨1, rfl⟩⟩⟩
-
-/-! ## The chart is a nondegenerate pencil realization -/
-
-/-- **At well-formed parameters the chart is a hinge-coplanar panel realization** (a step of
-`lem:pencil-nondegenerate-restrict`): `HasCoplanarPanelRealization` of `pencilChartFramework` and
-`pencilChartNormal`. The graph is `G`; the normal is nonzero at a hub
-(`hubNormal_ne_zero_of_pencilHub`) and elsewhere (`pencilChartNormal_ne_zero_of_not_pencilHub`); the
-hinge is nonzero at an edge, as the points of its ends are independent, and off `E(G)`
-(`extensor_stdBasis_pair_ne_zero`); and at a link it lies in the panels of both ends
-(`extensorInPanel_pointJoin_pencilChartNormal_of_isLink`), at the ends `Graph.endsOf` gives, which
-are those of the link up to order (`IsLink.eq_and_eq_or_eq_and_eq`). -/
-theorem hasCoplanarPanelRealization_pencilChartFramework [Inhabited α]
-    {G : Graph α β} {seed : PencilSeed K α} {hubSel nbrSel : α → Fin 3 → Option α}
-    (hWF : PencilChartWF G seed hubSel nbrSel) :
-    HasCoplanarPanelRealization G (pencilChartFramework seed hubSel G)
-      (pencilChartNormal seed hubSel nbrSel G) := by
-  obtain ⟨hHubSel, hNbrSel, hHubLI, hNbrLI, hPtLI⟩ := hWF
-  refine ⟨pencilChartFramework_graph seed hubSel G, ?_, ?_, ?_⟩
-  · intro v _
-    by_cases hv : G.PencilHub v
-    · rw [pencilChartNormal_of_pencilHub seed hubSel nbrSel hv]
-      exact hubNormal_ne_zero_of_pencilHub seed (hHubSel v) (hHubLI v) hv
-    · exact pencilChartNormal_ne_zero_of_not_pencilHub seed hv (hNbrLI v hv)
-  · intro e
-    by_cases he : e ∈ E(G)
-    · rw [pencilChartFramework_supportExtensor_of_mem_edgeSet seed hubSel he]
-      have hlink0 : G.IsLink e (G.endsOf e).1 (G.endsOf e).2 := G.isLink_endsOf he
-      intro hz
-      have hval := congrArg ScrewSpace.val hz
-      rw [ScrewSpace.val_mk, ScrewSpace.val_zero] at hval
-      exact (extensor_ne_zero_iff_linearIndependent _).mpr (hPtLI e _ _ hlink0) hval
-    · rw [pencilChartFramework_supportExtensor_of_not_mem_edgeSet seed hubSel he]
-      intro hz
-      have hval := congrArg ScrewSpace.val hz
-      rw [ScrewSpace.val_mk, ScrewSpace.val_zero] at hval
-      exact extensor_stdBasis_pair_ne_zero hval
-  · intro e u v hlink
-    have he : e ∈ E(G) := hlink.edge_mem
-    rw [pencilChartFramework_supportExtensor_of_mem_edgeSet seed hubSel he]
-    have hlink0 : G.IsLink e (G.endsOf e).1 (G.endsOf e).2 := G.isLink_endsOf he
-    rcases hlink0.eq_and_eq_or_eq_and_eq hlink with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-    · exact extensorInPanel_pointJoin_pencilChartNormal_of_isLink seed hHubSel hNbrSel hlink0
-    · exact ⟨(extensorInPanel_pointJoin_pencilChartNormal_of_isLink seed hHubSel hNbrSel hlink0).2,
-        (extensorInPanel_pointJoin_pencilChartNormal_of_isLink seed hHubSel hNbrSel hlink0).1⟩
-
-/-- **At well-formed parameters the chart is a pencil realization** (a step of
-`lem:pencil-nondegenerate-restrict`): `HasPencilPanelRealization` of the chart, from the
-hinge-coplanar realization above, the nonzero points (`pencilChartPoint_ne_zero`), the incidence
-`point v ⬝ᵥ normal v = 0` (`dotProduct_pencilChartPoint_pencilChartNormal_self`), and the pencil
-condition at every link, which holds with no hypothesis, as the hinge is the join of the points of
-its ends (`extensorThroughPoint_pointJoin_self`). -/
-theorem hasPencilPanelRealization_pencilChartFramework [Inhabited α]
-    {G : Graph α β} {seed : PencilSeed K α} {hubSel nbrSel : α → Fin 3 → Option α}
-    (hWF : PencilChartWF G seed hubSel nbrSel) :
-    HasPencilPanelRealization G (pencilChartFramework seed hubSel G)
-      (pencilChartNormal seed hubSel nbrSel G) (pencilChartPoint seed hubSel) := by
-  have hHubSel := hWF.1
-  have hNbrSel := hWF.2.1
-  have hHubLI := hWF.2.2.1
-  refine ⟨hasCoplanarPanelRealization_pencilChartFramework hWF, ?_, ?_, ?_⟩
-  · intro v _; exact pencilChartPoint_ne_zero seed (hHubLI v)
-  · intro v _; exact dotProduct_pencilChartPoint_pencilChartNormal_self seed (hHubSel v) (hNbrSel v)
-  · intro e u v hlink
-    have he : e ∈ E(G) := hlink.edge_mem
-    rw [pencilChartFramework_supportExtensor_of_mem_edgeSet seed hubSel he]
-    have hlink0 : G.IsLink e (G.endsOf e).1 (G.endsOf e).2 := G.isLink_endsOf he
-    rcases hlink0.eq_and_eq_or_eq_and_eq hlink with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-    · exact extensorThroughPoint_pointJoin_self seed
-    · exact ⟨(extensorThroughPoint_pointJoin_self seed (u := (G.endsOf e).1)
-        (v := (G.endsOf e).2)).2,
-        (extensorThroughPoint_pointJoin_self seed (u := (G.endsOf e).1)
-        (v := (G.endsOf e).2)).1⟩
-
-/-- **At well-formed parameters the chart is a nondegenerate pencil realization** (a step of
-`lem:pencil-nondegenerate-restrict`): `IsNondegPencilRealization` of `pencilChartFramework`,
-`pencilChartNormal` and `pencilChartPoint`. Its four conditions are
-`hasPencilPanelRealization_pencilChartFramework`, the independence of the points of a link
-(`PencilChartWF`), `linearIndepOn_pencilChartNormal_closedHubNbhd` and
-`linearIndepOn_pencilChartPoint_closedNbhd`. -/
-theorem isNondegPencilRealization_pencilChartFramework_of_pencilChartWF [Inhabited α]
-    {G : Graph α β} {seed : PencilSeed K α} {hubSel nbrSel : α → Fin 3 → Option α}
-    (hWF : PencilChartWF G seed hubSel nbrSel) :
-    IsNondegPencilRealization G (pencilChartFramework seed hubSel G)
-      (pencilChartNormal seed hubSel nbrSel G) (pencilChartPoint seed hubSel) := by
-  have hHubSel := hWF.1
-  have hNbrSel := hWF.2.1
-  have hHubLI := hWF.2.2.1
-  have hNbrLI := hWF.2.2.2.1
-  have hPtLI := hWF.2.2.2.2
-  exact ⟨hasPencilPanelRealization_pencilChartFramework hWF, hPtLI,
-    fun v _ => linearIndepOn_pencilChartNormal_closedHubNbhd seed (hHubSel v) (hHubLI v),
-    fun v _ hv => linearIndepOn_pencilChartPoint_closedNbhd seed (hNbrSel v hv) (hNbrLI v hv)⟩
 
 end CombinatorialRigidity.Molecular

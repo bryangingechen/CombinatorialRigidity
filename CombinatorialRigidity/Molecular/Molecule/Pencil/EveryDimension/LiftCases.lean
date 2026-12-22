@@ -5,9 +5,9 @@ Authors: Bryan Gin-ge Chen
 -/
 module
 
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Characterization
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.LiftSmall
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Ear
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.GenericSteer
 
 /-!
 # The pendant, the ear and the pendant triangle
@@ -16,8 +16,9 @@ The nodes `lem:pencil-lift-degree-one`, `lem:pencil-lift-degree-two` and
 `lem:pencil-lift-pendant-triangle` of `blueprint/src/chapter/pencil-nondegenerate.tex`
 (`sec:pencil-smaller-graphs`, `sec:pencil-degree-two-body`): three cases of the induction on the
 bodies. Each is the lift step across a deleted body or two, with (T1) and (T2) the hypotheses (a)
-and (b) of `lem:pencil-lift-smaller-graph`: (T1) a nondegenerate realization of `H` extends (the
-steer lemma gives a realization of `G` restricting to one of `H`; the polynomial `E` is a product of
+and (b) of `lem:pencil-lift-smaller-graph`: (T1) a nondegenerate realization of `H` extends
+(`exists_isNondegPencilRealization_forall_restrict` gives a realization of `G` restricting to one of
+`H`; the polynomial `E` is a product of
 minors of the closed hub-neighbourhoods in `G`, and at the ear one of `b_a · n_b`, `b_b · n_a`),
 (T2) the lift maps extend (`lift_transfer`), and the rank is the transferred one plus the deleted
 bodies'.
@@ -608,15 +609,9 @@ theorem hasNondegLiftRank_of_pendant [Infinite K] [Finite α] [Finite β] (r : �
   have hNv := eq_of_adj_of_degree_eq_one hS hv hvu
   have huv : u ≠ v := hvu.ne.symm
   have hvhub : ¬ G.PencilHub v := fun h => by have := h.2; omega
-  -- (T1)'s realization: the steer lemma, `v` being no hub
-  obtain ⟨F₀, normal₀, point₀, hndG, hndH⟩ :=
-    exists_isNondegPencilRealization_restrict_of_demoted hS hfeas
-      (Graph.induce_le Set.sdiff_subset : G.induce (V(G) \ {v}) ≤ G) (fun y hy _ _ z hyz hnyz => by
-        have hzv : z = v := by
-          by_contra hzv
-          obtain ⟨e, he⟩ := hyz
-          exact hnyz ⟨e, he, hy, he.right_mem, hzv⟩
-        exact hzv ▸ hvhub)
+  -- (T1)'s realization: one of `G` that restricts to a nondegenerate one of `G - v`
+  obtain ⟨F₀, normal₀, point₀, hndG, hres⟩ := exists_isNondegPencilRealization_forall_restrict hfeas
+  have hndH := hres (G.induce (V(G) \ {v})) (Graph.induce_le Set.sdiff_subset)
   refine ⟨⟨_, _, _, hndH⟩, fun hH => ?_⟩
   obtain ⟨hubSel, nbrSel, hHubSel, hNbrSel⟩ := exists_steer_selectors hfeas
   have hne : (steerSet (K := K) G hubSel nbrSel).Nonempty :=
@@ -1079,21 +1074,15 @@ theorem hasNondegLiftRank_of_ear [Infinite K] [Finite α] [Finite β] (r : ℕ) 
     rw [h3, ← Graph.degree_eq_ncard_adj, hx] at this
     omega
   have hxhub : ¬ G.PencilHub x := fun h => by have := h.2; omega
-  obtain ⟨F₀, normal₀, point₀, hndG, hndH⟩ :=
-    exists_isNondegPencilRealization_restrict_of_demoted hS hfeas
-      (Graph.induce_le Set.sdiff_subset : G.induce (V(G) \ {x}) ≤ G) (fun y hy _ _ z hyz hnyz => by
-        have hzx : z = x := by
-          by_contra hzx
-          obtain ⟨e, he⟩ := hyz
-          exact hnyz ⟨e, he, hy, he.right_mem, hzx⟩
-        exact hzx ▸ hxhub)
+  obtain ⟨F₀, normal₀, point₀, hndG, hres⟩ := exists_isNondegPencilRealization_forall_restrict hfeas
+  have hndH := hres (G.induce (V(G) \ {x})) (Graph.induce_le Set.sdiff_subset)
   refine ⟨⟨_, _, _, hndH⟩, fun {hubSel nbrSel} hHubSel hNbrSel hcond hH => ?_⟩
   have hne : (steerSet (K := K) G hubSel nbrSel).Nonempty :=
     (steerSet_nonempty_iff hHubSel hNbrSel).2 hfeas
   have : Inhabited α := ⟨x⟩
   have hends := Graph.recordsLinks_endsOf G
   -- (T1): `E` the minors of the closed hub-neighbourhoods in `G`, times one of `b_a · n_b`,
-  -- `b_b · n_a` nonzero at the steer lemma's realization
+  -- `b_b · n_a` nonzero at the realization of `G`
   have hind₀ : ∀ y, LinearIndepOn K (fun w i => bnPoint point₀ normal₀ (w, 1, i))
       (G.closedHubNbhd y) := fun y => by
     rw [bnPoint_one]
@@ -1647,9 +1636,10 @@ theorem pendantTri_rank [Finite α] [Finite β] (hS : G.Simple)
   linarith
 
 /-- **`lem:pencil-lift-pendant-triangle`.** The pin takes (T1), (T2) and the rank of the
-chapter's proof in the template of `hasNondegLiftRank_of_pendant`: (T1) the steer lemma and the
-minors of the closed hub-neighbourhoods (`pendantTri_T1`), (T2) the maps of `c` read off at the two
-bodies (`pendantTri_T2`), the rank by the cut vertex `c` (`pendantTri_rank`). -/
+chapter's proof in the template of `hasNondegLiftRank_of_pendant`: (T1) the realization of `G`
+that restricts and the minors of the closed hub-neighbourhoods (`pendantTri_T1`), (T2) the maps of
+`c` read off at the two bodies (`pendantTri_T2`), the rank by the cut vertex `c`
+(`pendantTri_rank`). -/
 theorem hasNondegLiftRank_of_pendantTriangle [Infinite K] [Finite α] [Finite β] (r : ℕ)
     {G : Graph α β} (hS : G.Simple) (hfeas : PencilNondegFeasible K G) {x₁ x₂ c : α}
     (h₁ : G.degree x₁ = 2) (h₂ : G.degree x₂ = 2) (h₁₂ : G.Adj x₁ x₂) (h₁c : G.Adj x₁ c)
@@ -1672,20 +1662,9 @@ theorem hasNondegLiftRank_of_pendantTriangle [Infinite K] [Finite α] [Finite β
     rintro (h | h)
     · exact h1c h.symm
     · exact h2c h.symm
-  -- (T1)'s realization: the steer lemma, the lost neighbours `x₁`, `x₂` being no hubs
-  obtain ⟨F₀, normal₀, point₀, hndG, hndH⟩ :=
-    exists_isNondegPencilRealization_restrict_of_demoted hS hfeas
-      (Graph.induce_le Set.sdiff_subset : G.induce (V(G) \ {x₁, x₂}) ≤ G)
-      (fun y hy _ _ z hyz hnyz => by
-        have hz : z = x₁ ∨ z = x₂ := by
-          by_contra hcon
-          push Not at hcon
-          obtain ⟨e, he⟩ := hyz
-          exact hnyz ⟨e, he, hy, he.right_mem, fun h => by
-            rcases h with h | h; exacts [hcon.1 h, hcon.2 h]⟩
-        rcases hz with h | h
-        · exact h ▸ hx₁hub
-        · exact h ▸ hx₂hub)
+  -- (T1)'s realization: one of `G` that restricts to a nondegenerate one of `G - {x₁, x₂}`
+  obtain ⟨F₀, normal₀, point₀, hndG, hres⟩ := exists_isNondegPencilRealization_forall_restrict hfeas
+  have hndH := hres (G.induce (V(G) \ {x₁, x₂})) (Graph.induce_le Set.sdiff_subset)
   refine ⟨⟨_, _, _, hndH⟩, fun hH => ?_⟩
   obtain ⟨hubSel, nbrSel, hHubSel, hNbrSel⟩ := exists_steer_selectors hfeas
   have hne : (steerSet (K := K) G hubSel nbrSel).Nonempty :=

@@ -632,6 +632,34 @@ theorem span_rigidityRows_eq_of_eq_off_loops (F F' : BodyHingeFramework K k α �
   exact le_antisymm (key F F' hG h)
     (key F' F hG.symm fun e u v hl huv => (h e u v (hG ▸ hl) huv).symm)
 
+/-- **Proportional hinges give the same rigidity rows**: for two frameworks on the same graph, with
+`c • F₁.supportExtensor e = F₂.supportExtensor e` for some `c ≠ 0` at every link `e`, the rigidity
+rows are the same, and so is their span. The rows at a link are given by the forms of
+`hingeRowBlock e`, those that vanish on the line of the hinge (`hingeRowBlock_apply`), and a
+nonzero multiple spans the same line (`Submodule.span_singleton_smul_eq`). The lift uses it when it
+rescales normals (`EveryDimension/Lift.lean`, `EveryDimension/LiftWitness.lean`). -/
+theorem span_rigidityRows_eq_of_supportExtensor_proportional {k : ℕ}
+    (F₁ F₂ : BodyHingeFramework K k α β) (hg : F₁.graph = F₂.graph)
+    (hprop : ∀ e u v, F₁.graph.IsLink e u v →
+      ∃ c : K, c ≠ 0 ∧ c • F₁.supportExtensor e = F₂.supportExtensor e) :
+    Submodule.span K F₁.rigidityRows = Submodule.span K F₂.rigidityRows := by
+  have hblock : ∀ e u v, F₁.graph.IsLink e u v → F₁.hingeRowBlock e = F₂.hingeRowBlock e := by
+    intro e u v hlink
+    obtain ⟨c, hc, hceq⟩ := hprop e u v hlink
+    have hspan : Submodule.span K {F₂.supportExtensor e}
+        = Submodule.span K {F₁.supportExtensor e} := by
+      rw [← hceq]; exact Submodule.span_singleton_smul_eq hc.isUnit _
+    rw [F₁.hingeRowBlock_apply, F₂.hingeRowBlock_apply, hspan]
+  have hset : F₁.rigidityRows = F₂.rigidityRows := by
+    ext φ
+    constructor
+    · rintro ⟨e, u, v, hlink, r, hr, rfl⟩
+      exact ⟨e, u, v, hg ▸ hlink, r, hblock e u v hlink ▸ hr, rfl⟩
+    · rintro ⟨e, u, v, hlink, r, hr, rfl⟩
+      have hlink₁ : F₁.graph.IsLink e u v := by rw [hg]; exact hlink
+      exact ⟨e, u, v, hlink₁, r, (hblock e u v hlink₁).symm ▸ hr, rfl⟩
+  rw [hset]
+
 /-! ## The infinitesimal motions `Z(G,p)` (`def:rigidity-matrix`)
 
 The motions as the space on which all the rows vanish (`infinitesimalMotions_eq_dualCoannihilator`),

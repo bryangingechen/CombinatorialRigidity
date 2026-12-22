@@ -10,23 +10,20 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Chart
 /-!
 # Distinct standard basis vectors in the slots of a selector
 
-A step of the proof of `lem:pencil-nondegenerate-restrict` (`sec:pencil-smaller-graphs`): for a hub
-`h` of `G` with two neighbours `w₁` and `w₂`, whose other neighbours are not hubs, parameters
-of the chart at which the points of `h`, `w₁` and `w₂` are linearly independent. Each body `w` has
-the standard basis vector `e_{idx w}` of `K⁴` as its `hubNormal`, for an index map
-`idx : α → Fin 4`, and the empty slots of the hub selectors at the three bodies are standard basis
-vectors too, so that at each of them the three slots are distinct basis vectors other than some
-`e_d`, with a different `d` at each body. The point of each is then a nonzero multiple of its `e_d`
-(`exists_smul_pencilChartPoint_of_hubSlotNormal_eq_pi_single`, `Engine.lean`), and the three points
-are independent.
+A step of `thm:pencil-nondegenerate-characterization` and of `lem:pencil-path-independent`
+(`EveryDimension/Characterization.lean`): parameters of the chart at which the points of some bodies
+are, up to nonzero scalars, different standard basis vectors. Each hub `w` has the standard basis
+vector `e_{idx w}` of `K⁴` as its `hubNormal`, for an index map `idx : α → Fin 4`, and the empty
+slots of the hub selectors are standard basis vectors too, so that at each of these bodies the three
+slots are distinct basis vectors other than some `e_d`. The point of the body is then a nonzero
+multiple of `e_d` (`exists_smul_pencilChartPoint_of_hubSlotNormal_eq_pi_single`, `Engine.lean`).
 
 This file gives the indices of the slots (`exists_injective_extension_of_isFin3SelectorOf`): for a
 selector of a set on which `idx` is injective and differs from `d`, an injective `σ : Fin 3 → Fin 4`
 that differs from `d` and is `idx w` at the slot of each member `w`. The empty slots take indices
 that the members leave, as `Fin 4` has four elements and at most three are taken. Which these are
 depends on the indices of the members, so the proof takes the eight cases of which slots are empty.
-`exists_coord_linearIndependent_pencilChartPoint_of_other_nonhub`
-(`Lifted/GenericSteer.lean`) uses it.
+`exists_steerPoint_eq_smul_pi_single` uses it.
 -/
 
 @[expose] public section
@@ -104,12 +101,12 @@ private theorem vec3_ne {x y z d : Fin 4} (hx : x ≠ d) (hy : y ≠ d) (hz : z 
   · exact hz
 
 /-- **Distinct indices other than `d` for the slots of a selector** (a step of
-`lem:pencil-nondegenerate-restrict`): for a selector `sel` of `S` and an index map `idx` injective
-on `S` with `idx w ≠ d` for `w ∈ S`, there is an injective `σ : Fin 3 → Fin 4` with `σ i ≠ d` for
-every `i` and `σ i = idx w` whenever `sel` puts `w` in slot `i`. With `e_{σ i}` in slot `i`, the
-three slots are distinct standard basis vectors other than `e_d`, and their `cross₃` is a nonzero
-multiple of `e_d` (`exists_smul_cross₃_pi_single`, `Engine.lean`). The indices of the empty slots
-depend on those of the members, as an index fixed for a slot alone can be that of a member in
+`thm:pencil-nondegenerate-characterization`): for a selector `sel` of `S` and an index map `idx`
+injective on `S` with `idx w ≠ d` for `w ∈ S`, there is an injective `σ : Fin 3 → Fin 4` with `σ i ≠
+d` for every `i` and `σ i = idx w` whenever `sel` puts `w` in slot `i`. With `e_{σ i}` in slot `i`,
+the three slots are distinct standard basis vectors other than `e_d`, and their `cross₃` is a
+nonzero multiple of `e_d` (`exists_smul_cross₃_pi_single`, `Engine.lean`). The indices of the empty
+slots depend on those of the members, as an index fixed for a slot alone can be that of a member in
 another slot. The proof takes the eight cases of which slots are empty, and the three lemmas above
 give the indices of the empty ones. -/
 theorem exists_injective_extension_of_isFin3SelectorOf {S : Set α} {sel : Fin 3 → Option α}

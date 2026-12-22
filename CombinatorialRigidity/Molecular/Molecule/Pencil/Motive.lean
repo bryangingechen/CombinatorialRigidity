@@ -118,6 +118,10 @@ def _root_.Graph.PencilHubConditions (G : Graph α β) : Prop :=
   (∀ e₁ e₂ e₃ x y z, x ≠ y → y ≠ z → x ≠ z → G.IsLink e₁ x y → G.IsLink e₂ y z →
     G.IsLink e₃ z x → G.PencilHub y → G.PencilHub z → False)
 
+/-- **The closed neighbourhood is the body and its neighbours.** -/
+theorem _root_.Graph.closedNbhd_eq_insert (G : Graph α β) (v : α) :
+    G.closedNbhd v = insert v (N(G, v)) := rfl
+
 /-- **The closed neighbourhood of a body of `G` lies in `V(G)`** (a step of
 `thm:pencil-lifting-space-dim` and of many lemmas of `sec:pencil-claim-c`). -/
 theorem _root_.Graph.closedNbhd_subset_vertexSet {G : Graph α β} {v : α} (hv : v ∈ V(G)) :
@@ -221,8 +225,9 @@ neighbourhoods lie in those of `G`, so each condition at `H` follows from one at
 independence of the points of the closed neighbourhood of a body that is a hub of `G` and not of
 `H`, which the realization of `G` does not ask. `IsNondegPencilRealization.mono` takes it as a
 hypothesis; `PencilNondegFeasible.mono` gives it at such a body of degree at most one in `H`, and
-`exists_isNondegPencilRealization_restrict_of_demoted` (`lem:pencil-nondegenerate-restrict`) chooses
-a realization of `G` that restricts when every such body loses only neighbours that are not hubs. -/
+`exists_isNondegPencilRealization_forall_restrict` (`lem:pencil-nondegenerate-restrict`,
+`EveryDimension/Characterization.lean`) chooses a realization of `G` at which it holds for every
+subgraph. -/
 
 /-- **A pencil hub of a subgraph is one of the graph**: for `H ≤ G`, a body of `H` is one of `G`
 (`Graph.vertexSet_mono`), and its degree in `G` is at least that in `H` (`Graph.degree_mono`, for a
@@ -460,6 +465,24 @@ theorem linearIndependent_triple_of_linearIndepOn (f : α → Fin 4 → K) {x y 
   convert hLI using 1
   funext i; fin_cases i <;> rfl
 
+/-- **Independence of `![f x, f y, f z]` gives independence on `{x, y, z}`**:
+`LinearIndependent K ![f x, f y, f z]` gives `LinearIndepOn K f {x, y, z}`, by mathlib's
+`linearIndepOn_range_iff` at `![x, y, z]`, whose range is `{x, y, z}`. It is injective, as
+`![f x, f y, f z]` is (`LinearIndependent.injective`), so `x`, `y`, `z` are distinct. The converse
+of `linearIndependent_triple_of_linearIndepOn`. -/
+theorem linearIndepOn_triple_of_linearIndependent {V : Type*} [AddCommGroup V] [Module K V]
+    (f : α → V) {x y z : α} (hLI : LinearIndependent K ![f x, f y, f z]) :
+    LinearIndepOn K f {x, y, z} := by
+  have hinj : Function.Injective ![x, y, z] := by
+    refine Function.Injective.of_comp (f := f) ?_
+    convert hLI.injective using 1
+    funext i; fin_cases i <;> rfl
+  have hr : Set.range ![x, y, z] = {x, y, z} := by
+    simp only [Matrix.range_cons, Matrix.range_empty, Set.union_empty, Set.singleton_union]
+  rw [← hr, linearIndepOn_range_iff hinj]
+  convert hLI using 1
+  funext i; fin_cases i <;> rfl
+
 /-- **The vectors of `K⁴` orthogonal to three independent vectors form a space of dimension `1`**:
 its dimension and that of the span of the three, which is `3` (`finrank_span_eq_card`), add up to
 `4` (`finrank_toDualPerp_add_finrank_span`). The form for three vectors of
@@ -481,8 +504,7 @@ neighbours whose points are independent have no nondegenerate realization with t
 normals
 of the two hubs are independent, and the vectors orthogonal to both form a space of dimension `2`
 (`finrank_toDualPerp_pair_eq`), which holds no three independent vectors
-(`not_linearIndependent_of_dotProduct_eq_zero_pair`). The first also serves
-`lem:pencil-nondegenerate-restrict` (`Lifted/GenericSteer.lean`). -/
+(`not_linearIndependent_of_dotProduct_eq_zero_pair`). -/
 
 /-- **Three vectors orthogonal to two independent vectors are dependent** (a step of
 `lem:pencil-nondegenerate-necessary` and `lem:pencil-three-common-neighbours`): they lie in

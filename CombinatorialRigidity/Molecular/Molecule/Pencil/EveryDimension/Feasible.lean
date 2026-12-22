@@ -6,7 +6,7 @@ Authors: Bryan Gin-ge Chen
 module
 
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Nondegenerate
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Steer
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Reseed
 public import CombinatorialRigidity.Mathlib.Algebra.MvPolynomial.Monad
 
 /-!

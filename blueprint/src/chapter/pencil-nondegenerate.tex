@@ -1256,67 +1256,92 @@ is a condition on the panels of $H$, as no body of $Z$ has degree at least
 three. But it does not follow from the conditions for $H$: a neighbour of
 a body of $Z$ can have degree at least three in $G$ and two in $H$. So we
 need a realization of $H$ that satisfies condition~(ii) for $G$ too. We
-obtain one from $G$, by the next lemma. Restricted to a subgraph $H$, a
-nondegenerate realization of $G$ satisfies all the conditions for $H$
-except possibly condition~(iii) at a body that has degree at least three
-in $G$ and at most two in $H$. The lemma shows that these conditions can
-be satisfied too if no neighbour of such a body that is missing in $H$ has
-degree at least three.
+obtain one from $G$. Restricted to a subgraph $H$, a nondegenerate
+realization of $G$ satisfies all the conditions for $H$ except possibly
+condition~(iii) at a body that has degree at least three in $G$ and at most
+two in $H$. There the condition concerns the points of a path of two edges.
+The next lemma shows that such points are independent at a general
+nondegenerate realization of $G$.
 
-\begin{lemma}[Nondegenerate realizations of a subgraph]
-  \label{lem:pencil-nondegenerate-restrict}
-  \lean{CombinatorialRigidity.Molecular.exists_isNondegPencilRealization_restrict_of_demoted}
+\begin{lemma}[Independent points on every path]
+  \label{lem:pencil-path-independent}
+  \lean{CombinatorialRigidity.Molecular.holdsGenerally_linearIndepOn_path}
   \leanok
-  \uses{def:pencil-nondegenerate}
-  Let $K$ be infinite, let $G$ be a simple graph that has a nondegenerate
-  realization, and let $H$ be a subgraph of $G$. Suppose that, at every
-  body $v$ of $H$ that has degree at least three in $G$ and at most two in
-  $H$, each neighbour of $v$ in $G$ that is not a neighbour of $v$ in $H$
-  has degree at most two in $G$. Then $G$ has a nondegenerate realization
-  whose restriction to $H$ is a nondegenerate realization of $H$.
+  \uses{def:pencil-general-nondegenerate}
+  Let $K$ be infinite, and let $G$ be a multigraph that has a nondegenerate
+  realization. At a general nondegenerate realization of $G$, the points
+  $p_v$, $p_a$ and $p_b$ are linearly independent for every body $v$ and
+  every two neighbours $a \neq b$ of $v$.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-parametrization, lem:pencil-nondegenerate-necessary}
-  Let $(p, \pi)$ be a nondegenerate realization of $G$. Closed
-  neighbourhoods in $H$ lie in those in $G$, and a body of degree at least
-  three in $H$ has degree at least three in $G$. So the restriction of
-  $(p, \pi)$ to $H$ satisfies \cref{eq:pencil-incidences} and conditions
-  (i) and (ii) for $H$, and (iii) at the bodies of degree at most two in
-  $G$. Let $v$ be one of the other bodies in (iii), of degree at least
-  three in $G$ and at most two in $H$. If $v$ has at most one neighbour in
-  $H$, then (iii) at $v$ follows from (i), or from $p_v \neq 0$. If $v$ has
-  two neighbours $u$ and $w$ in $H$, it says that $p_v$, $p_u$ and $p_w$
-  are linearly independent.
-
-  We show that, for each such $v$, the vectors $p_v$, $p_u$ and $p_w$ are
-  linearly independent at some $\mu \in \Gamma(G)$, not necessarily in
-  $U(G)$. Then some minor of their coordinates is a nonzero polynomial on
-  $\Gamma(G)$. The product of these minors and of a polynomial as in
+  \uses{lem:pencil-nondegenerate-necessary, lem:pencil-parametrization,
+        lem:pencil-two-polynomials,
+        thm:pencil-nondegenerate-characterization}
+  By condition~(i), $G$ has no loops, and it satisfies (A) and (B) of
+  \cref{thm:pencil-nondegenerate-characterization}
+  (\cref{lem:pencil-nondegenerate-necessary}). There are finitely many
+  triples $(v, a, b)$, and for each the condition is open. So it is enough
+  to find, for each triple, one $\mu \in \Gamma(G)$ at which the three
+  points are linearly independent, not necessarily in $U(G)$. The product of
+  a polynomial for each triple and of one as in
   \cref{lem:pencil-parametrization}(2) is then nonzero at some
-  $\mu \in \Gamma(G)$, as $K$ is infinite, and $(p(\mu), \pi(\mu))$ is the
-  realization we need.
+  $\mu \in U(G)$, as $K$ is infinite (\cref{lem:pencil-two-polynomials}).
 
-  Let $e_1, \dots, e_4$ be the standard basis of $K^4$. Let
-  $m_v = e_1$, $m_u = e_2$ and $m_w = e_3$, let $m_y = e_4$ at every other
-  body $y$, and choose the auxiliary vectors among $e_1, \dots, e_4$ as
-  follows. By hypothesis $N_{\ge 3}[v] \subseteq \{v, u, w\}$. So we can
-  complete the normals in the product $p_v$ to $e_1$, $e_2$ and $e_3$ in
-  some order, and $p_v = \pm e_4$. The body $v$ has degree at least three,
-  and no triangle of $G$ contains two such bodies
-  (\cref{lem:pencil-nondegenerate-necessary}). So
-  $w \notin N_{\ge 3}[u]$. Besides $u$ and $v$, the set $N_{\ge 3}[u]$
-  contains at most one body: if $u$ has degree at least three, because
-  $|N_{\ge 3}[u]| \le 3$, and otherwise because $u$ has at most one
-  neighbour other than $v$. So the normals in the product $p_u$ are
-  distinct vectors among $e_1$, $e_2$ and $e_4$, and we can complete them
-  to $p_u = \pm e_3$. In the same way $p_w = \pm e_2$.
+  If $v$ has degree at most two, the three points are independent at every
+  $\mu \in U(G)$, by condition~(iii). Let $v$ have degree at least three. As
+  in the proof of \cref{thm:pencil-nondegenerate-characterization}, we call
+  a body of degree at least three a hub, write $A_x = N_{\ge 3}[x]$, and
+  look for an index $f(w) \in \{1, 2, 3, 4\}$ at every hub $w$ that is
+  injective on $A_v$, on $A_a$ and on $A_b$, and for three different indices
+  that are free at $v$, at $a$ and at $b$.
+
+  Let $f(v) = 1$. By~(A) the set $A_v$ has at most two other members, and we
+  give them different indices $3$ and $4$, with $f(a) = 4$ if $a$ is a hub
+  and $f(b) = 3$ if $b$ is a hub. Every hub that is not in $A_v$ gets the
+  index $2$. Then $f$ is injective on $A_v$, and $2$ is free at $v$.
+
+  Consider $A_a$. It contains $v$. A hub $w \in A_a$ other than $v$ and $a$
+  is not in $A_v$, as otherwise $v$, $w$ and $a$ form a triangle with the two
+  hubs $v$ and $w$, which contradicts~(B). So $f(w) = 2$. There is at most
+  one such $w$. If $a$ is a hub, this holds as $v$ and $a$ lie in $A_a$ and
+  $|A_a| \le 3$, and otherwise as $a$ has at most one neighbour other than
+  $v$. So $f$ is injective on $A_a$, with values in $\{1, 4, 2\}$, and $3$
+  is free at $a$. In the same way $f$ is injective on $A_b$, with values in
+  $\{1, 3, 2\}$, and $4$ is free at $b$. So $p_v = \pm e_2$,
+  $p_a = \pm e_3$ and $p_b = \pm e_4$ at some $\mu \in \Gamma(G)$.
+\end{proof}
+
+So a nondegenerate realization of $G$ can be chosen to restrict to every
+subgraph at once.
+
+\begin{lemma}[Nondegenerate realizations of a subgraph]
+  \label{lem:pencil-nondegenerate-restrict}
+  \lean{CombinatorialRigidity.Molecular.exists_isNondegPencilRealization_forall_restrict}
+  \leanok
+  \uses{def:pencil-nondegenerate}
+  Let $K$ be infinite, and let $G$ be a multigraph that has a nondegenerate
+  realization. Then $G$ has a nondegenerate realization whose restriction to
+  every subgraph $H$ of $G$ is a nondegenerate realization of $H$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-path-independent, lem:pencil-nondegenerate-three}
+  By \cref{lem:pencil-path-independent}, $G$ has a nondegenerate realization
+  $(p, \pi)$ at which $p_v$, $p_a$ and $p_b$ are linearly independent for
+  every body $v$ and every two neighbours $a \neq b$ of $v$. Let $H$ be a
+  subgraph of $G$. Closed neighbourhoods in $H$ lie in those in $G$, and a
+  body of degree at least three in $H$ has degree at least three in $G$. So
+  the restriction of $(p, \pi)$ to $H$ satisfies \cref{eq:pencil-incidences}
+  and conditions (i) and (ii) for $H$. Let $v$ be a body of degree at most
+  two in $H$. If $v$ has two neighbours in $H$, then condition~(iii) at $v$
+  holds by the choice of $(p, \pi)$. If it has one, then (iii) follows
+  from~(i), and if it has none, from $p_v \neq 0$.
 \end{proof}
 
 Let $K$ be infinite, let $G$ be a simple graph that has a nondegenerate
 realization, and let $H = G - Z$ as above. By
-\cref{lem:pencil-nondegenerate-restrict}, whose hypothesis holds as the bodies of
-$Z$ have degree at most two, $G$ has a nondegenerate realization
+\cref{lem:pencil-nondegenerate-restrict}, $G$ has a nondegenerate realization
 $(p^0, \pi^0)$ whose restriction to $H$ is nondegenerate. For every body
 $y$ of $G$ let $E_y$ be a maximal minor of the coordinates of the normals
 $n_w$ with $w \in N_{\ge 3}[y]$ that is nonzero at $(p^0, \pi^0)$, and let
@@ -2074,8 +2099,9 @@ next remark explains why lifted pictures fail at such a set.
   Let $K$ be infinite. Let $G$ be a simple graph with a body $x$ of degree
   two whose neighbours $a$ and $b$ have degree three, such that
   $H = G - x$ is a cycle, and let $(p, \pi)$ be a general nondegenerate
-  realization of $G$. Its restriction to $H$ is nondegenerate
-  (\cref{lem:pencil-nondegenerate-restrict}). So at every body $v$ of $H$ the three
+  realization of $G$. Its restriction to $H$ is nondegenerate, as the points
+  of every path of two edges of $G$ are independent
+  (\cref{lem:pencil-path-independent}). So at every body $v$ of $H$ the three
   points of the closed neighbourhood in $H$ are linearly independent, and
   some linear form on $\pi_v$ has any three given values at them. Hence
   every map $V(H) \to K$ is the map of exactly one lift of

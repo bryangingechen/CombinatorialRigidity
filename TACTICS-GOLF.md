@@ -1581,7 +1581,7 @@ instead (`have hHubSel := hWF.1`, `have hHubLI := hWF.2.2.1`, …), leaving `hWF
 reuse. Projection notation sees through an arbitrary `Prop`-valued `def` unfolding to nested `And`
 (no need to `unfold` first) — the same transparency `obtain`/`rcases` rely on, just non-destructive.
 (Phase 39 W5-L2 remainder, `hasPencilPanelRealization_pencilChartFramework` /
-`isNondegPencilRealization_pencilChartFramework_of_pencilChartWF`, `Molecule/Pencil.lean`.)
+`isNondegPencilRealization_pencilChartFramework_of_pencilChartWF`, both since deleted.)
 
 The same trap bites `rintro`/`obtain` on a **membership hypothesis you also want to keep whole**
 (e.g. `e ∈ G.crossingEdges f` unfolds to `e ∈ E(G) ∧ ∃ x y, …`, and a later step needs `e ∈

@@ -231,11 +231,11 @@ theorem ofNormals_toBodyHinge_eq_mapExtensor_pointJoinFramework (G : Graph α β
 open Classical in
 /-- **The configuration as a pencil framework** (`lem:pencil-lifted-points-lines`): the framework
 `F_p` of the configuration points `p_w = pencilConfigPoint q z w`, the point-join framework patched
-off `E(G)`. At a label `e ∈ E(G)` the supporting extensor is the join `p_u ∧ p_v` at
-`(u, v) = ends e`; off `E(G)` it is the fixed nonzero join of two standard basis vectors, as in
-`pencilChartFramework` (`Molecule/Pencil/Chart.lean`), since `HasCoplanarPanelRealization` asks for
-a nonzero supporting extensor at every label of `β` (`fmlnote:pencil-lifting-space`). The
-ends are read from `ends`, not `Graph.endsOf`, so no `[Inhabited α]` is needed. -/
+off `E(G)`. At a label `e ∈ E(G)` the supporting extensor is the join `p_u ∧ p_v` at `(u, v) = ends
+e`; off `E(G)` it is the fixed nonzero join of two standard basis vectors, since
+`HasCoplanarPanelRealization` asks for a nonzero supporting extensor at every label of `β`
+(`fmlnote:pencil-lifting-space`). The ends are read from `ends`, not `Graph.endsOf`, so no
+`[Inhabited α]` is needed. -/
 noncomputable def pencilConfigFramework (G : Graph α β) (ends : β → α × α) (q : α × Fin 2 → K)
     (z : α → K) : BodyHingeFramework K 2 α β where
   graph := G
@@ -288,6 +288,19 @@ theorem finrank_span_rigidityRows_pencilConfigFramework (G : Graph α β) (ends 
       pencilConfigFramework_supportExtensor_of_mem_edgeSet ends q z he.edge_mem
   rw [hspan, ofNormals_toBodyHinge_eq_mapExtensor_pointJoinFramework G ends (pencilConfigPoint q z),
     BodyHingeFramework.finrank_span_rigidityRows_mapExtensor]
+
+/-- **The join of two standard basis vectors is nonzero**: `![1, 0, 0, 0]` and `![0, 1, 0, 0]` are
+linearly independent, by their first two coordinates, so their extensor is nonzero
+(`extensor_ne_zero_iff_linearIndependent`). -/
+theorem extensor_stdBasis_pair_ne_zero :
+    extensor (![(![1, 0, 0, 0] : Fin 4 → K), (![0, 1, 0, 0] : Fin 4 → K)]) ≠ 0 := by
+  rw [extensor_ne_zero_iff_linearIndependent, LinearIndependent.pair_iff]
+  intro c1 c2 h
+  have h0 := congr_fun h 0
+  have h1 := congr_fun h 1
+  simp only [Pi.add_apply, Pi.smul_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+    smul_eq_mul, mul_one, mul_zero, add_zero, zero_add, Pi.zero_apply] at h0 h1
+  exact ⟨h0, h1⟩
 
 /-- **The hinges of the configuration framework are nonzero over an admissible picture**
 (`lem:pencil-lifted-points-lines`): at a label of `E(G)`, `ends` names the two ends of a link,

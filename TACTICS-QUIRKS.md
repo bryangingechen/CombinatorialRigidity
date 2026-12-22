@@ -3756,7 +3756,7 @@ metavariable survives into the outer `Matrix.of`/determinant elaboration.
 **Sibling `Fin.cons`, and the plain-`def`-body trigger.** `Fin.cons (x₀ : α 0) (p : ∀ i, α i.succ)`
 has the identical dependent motive and identical failure — and it is *not* limited to `Matrix.of`: a
 plain `def` body that applies it to an index hits it too. Phase 39 `PencilSeed.toCoord`
-(`Molecule/Pencil/Steer.lean`), `Fin.cons (seed.hubNormal …) (fun j => seed.fillHub … j …) p.2.1`
+(since deleted), `Fin.cons (seed.hubNormal …) (fun j => seed.fillHub … j …) p.2.1`
 with return type `K`, failed with `Fin.cons ?m.17 (fun j ↦ ?m.28) p.2.1 has type ?m.7 p.2.1 but is
 expected to have type K`; the same whole-term ascription `(Fin.cons … : Fin 4 → K) p.2.1` fixes it.
 
@@ -3950,8 +3950,7 @@ Any `change`/`Subtype.ext` steps that referenced `(hex i).choose` transfer to `w
 projections through an unreduced `casesOn`.)
 
 **Worked case:** Phase 39 (PENCIL) W5-L5 L5-cut-v-e,
-`linearIndepOn_nbrSlotPoint_isSome_of_pencilChartPoint` (`Molecular/Molecule/Pencil/Steer.lean`) —
-the `nbrSel`-slot-to-selected-vertex reindexing for the `hnbr_some` marshalling. Its `choose` now
+`linearIndepOn_nbrSlotPoint_isSome_of_pencilChartPoint` (since deleted) — the `nbrSel`-slot-to-selected-vertex reindexing for the `hnbr_some` marshalling. Its `choose` now
 lives in `IsFin3SelectorOf.exists_equiv_isSome` (`Pencil/Chart.lean`, RECONCILE round 3 task
 38.21), whose callers reduce the match at the plain `e i`.
 

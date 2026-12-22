@@ -275,7 +275,7 @@ theorem finrank_ofNormals_congr {k : ℕ} {G : Graph α β} {ends : β → α ×
     change panelSupportExtensor (q' (ends e).1) (q' (ends e).2) =
       panelSupportExtensor (q (ends e).1) (q (ends e).2)
     rw [h _ h0.left_mem, h _ h0.right_mem]
-  rw [span_rigidityRows_eq_of_supportExtensor_proportional F₁ F₂ rfl hprop]
+  rw [BodyHingeFramework.span_rigidityRows_eq_of_supportExtensor_proportional F₁ F₂ rfl hprop]
 
 /-- Scaling and patching off `V(G)` keep a nondegenerate realization in dimension three. -/
 theorem exists_isNondeg_of_smul {G : Graph α β} {F : BodyHingeFramework K 2 α β}
@@ -676,7 +676,7 @@ theorem finrank_ofNormals_ends {k : ℕ} {G : Graph α β} {ends ends' : β → 
     · exact ⟨-1, neg_ne_zero.2 one_ne_zero, by
         rw [neg_one_smul, panelSupportExtensor_swap, neg_neg]⟩
     · exact ⟨1, one_ne_zero, one_smul _ _⟩
-  rw [span_rigidityRows_eq_of_supportExtensor_proportional F₁ F₂ rfl hprop]
+  rw [BodyHingeFramework.span_rigidityRows_eq_of_supportExtensor_proportional F₁ F₂ rfl hprop]
 
 /-- **A nondegenerate realization in dimension three from its conditions**, for normals `b` and
 vectors `n` with `b_w · n_v = 0` on every closed neighbourhood (the step of
@@ -767,10 +767,8 @@ theorem exists_steer_selectors [Finite α] [Finite β] {G : Graph α β}
     (hfeas : PencilNondegFeasible K G) :
     ∃ hubSel nbrSel : α → Fin 3 → Option α,
       (∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v)) ∧
-      (∀ v, ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v)) := by
-  obtain ⟨F, normal, point, h⟩ := hfeas
-  obtain ⟨_seed, hubSel, nbrSel, hWF, -⟩ := exists_pencilSeed_of_nondeg h
-  exact ⟨hubSel, nbrSel, hWF.1, hWF.2.1⟩
+      (∀ v, ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v)) :=
+  exists_selectors_of_ncard_closedHubNbhd_le_three hfeas.hub_conditions.1
 
 /-- **Lifts restrict to a subgraph** (`lem:pencil-lift-smaller-graph`): for `H = G[V']`, under (T1)
 and (T2), the hypotheses (a) and (b) of the node, if the nondegenerate realizations of `H` lift to

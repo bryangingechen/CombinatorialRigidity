@@ -2,18 +2,22 @@
 
 **Status:** in progress, opened 2026-12-22 with the PI, ahead of PENCIL-FIGURES. A Lean formalization, not research:
 the theorem was proved on paper (`notes/PencilNondeg.md` §2), and is in Lean in every dimension `d ≥ 3` (items 1 and 2).
-Claim (c) is restated by the two conditions (item 4), at the PI's word. **Next: item 5, paths and subgraphs.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
+Claim (c) is restated by the two conditions (item 4), at the PI's word. A nondegenerate realization can restrict to every
+subgraph (item 5). **Next: item 6, distinct points and panels.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
 
 ## Current state
 
-**Items 1 to 4 are done**, so the theorem is: a finite multigraph without loops has a pencil realization that is
+**Items 1 to 5 are done**, so the theorem is: a finite multigraph without loops has a pencil realization that is
 nondegenerate in dimension `d ≥ 3`, over an infinite field, exactly when (A) `|N_{≥3}[v]| ≤ 3` at every body `v` and (B) no
 triangle contains two bodies of degree at least three. At `d = 3` it is `pencilNondegFeasible_iff`
 (`thm:pencil-nondegenerate-characterization`), and in dimension `d` `gradedPencilNondegFeasible_iff_hub_conditions`
 (`lem:pencil-nondegenerate-dimensions`), both in `EveryDimension/Characterization.lean`. The old proof of the second, by a
 projection to `K⁴`, is deleted. Claim (c) of the pencil realization theorem is now an equivalence: a simple graph has a
 nondegenerate pencil realization at the deficiency rank if and only if (A) and (B) hold. In Lean the two conditions are
-`Graph.PencilHubConditions` (`Motive.lean`).
+`Graph.PencilHubConditions` (`Motive.lean`). At a general nondegenerate realization at `d = 3` the points of every path of two
+edges are independent (`holdsGenerally_linearIndepOn_path`, `lem:pencil-path-independent`), so some nondegenerate realization
+restricts to a nondegenerate one of every subgraph at once (`exists_isNondegPencilRealization_forall_restrict`,
+`lem:pencil-nondegenerate-restrict`). The old proof of the second is deleted.
 
 ## Architectural choices made up front
 
@@ -42,7 +46,7 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
   `pencil_realization_theorem` with (A) and (B) in place of feasibility, the old form a corollary; the witnesses of
   `Nonvacuity.lean`, `formalization.yaml`, and the axioms of the 21 main results; the overview's theorem and its text.
   **Changes a main result's statement**, at the PI's word.
-- [ ] **5. Paths and subgraphs** (2.7): the points of a path of two edges are independent at a general nondegenerate realization;
+- [x] **5. Paths and subgraphs** (2.7): the points of a path of two edges are independent at a general nondegenerate realization;
   `lem:pencil-nondegenerate-restrict` without its hypothesis on the neighbours lost, and its three uses in `LiftCases.lean`.
 - [ ] **6. Distinct points and panels** (2.8), and the overview's open question on distinct points and panels (its second
   since item 1) answered in part, `K_{2,3}` included.
@@ -57,26 +61,26 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 5, paths and subgraphs, in Lean and in the blueprint together.**
+**The next concrete commit is the first step of item 6, distinct panels: at a general nondegenerate realization at `d = 3`,
+`π_u ≠ π_v` at every edge `uv` in no triangle, in Lean and in the blueprint together.**
 
 **Item 4 waits for the PI**: they agreed to a restatement by the two conditions at the open (*Decisions*), and have not seen its
 form as an equivalence. It goes to GitHub's `master` once they have.
 
-**Item 5 in Lean** (read in the source on 2026-12-22, not compiled). The target: a finite graph without loops that has a
-nondegenerate realization has one whose restriction to *every* subgraph `H ≤ G` is nondegenerate, over an infinite field.
-- *The index lemma*: `Graph.IsPencilIndexing G {v, a, b} f t` at a hub `v` with two different neighbours, by §2.7, beside
-  `Graph.exists_isPencilIndexing_triple`, which is the case where `v` is not a hub. `exists_steerPoint_eq_smul_pi_single` turns it
-  into a parameter point, and `exists_forall_mem_of_isZariskiOpen` finds one point for all paths and for `steerSet`, as in the proof
-  of `pencilNondegFeasible_iff`. The hypothesis is `Graph.PencilHubConditions`, which a nondegenerate realization gives by
-  `hub_conditions`.
-- *The restriction*: `IsNondegPencilRealization.mono` (`Motive.lean`) asks for the independence on `H.closedNbhd v` at a body that is a
-  hub of `G` and not of `H`; there `H.closedNbhd v` has at most three members, so it is a path, an edge or `{v}`.
-- *The old proof goes*: `Lifted/GenericSteer.lean` proves the lemma in the older chart, from `hdem`. Its three users are in
-  `EveryDimension/LiftCases.lean`, which can import `Characterization.lean` (that one imports `Lift.lean` and `Witness.lean` only).
-  `LiftCutEdge.lean` imports `GenericSteer.lean` too. Once unused, delete the module, and what served it alone in `Engine.lean`,
-  `Steer.lean`, `Reseed.lean` and `Witness.lean`; `LiftWitness.lean` and `Characterization.lean` use some of these.
-- *Blueprint*: `lem:pencil-nondegenerate-restrict` with the new statement and the proof of §2.7 in the chapter's notation; its
-  uses in `pencil-nondegenerate.tex` (three `\uses`, `eq:pencil-put-back`, the remark on `d = 3`) and in the overview (two).
+**Item 6 in Lean** (the proof is §2.8; read in the source on 2026-12-22, not compiled).
+- *The statement*: a `HoldsGenerally` (`EveryDimension/Lift.lean`) on the subspaces, `P u ≠ P v` for every edge in no triangle, beside
+  `holdsGenerally_linearIndepOn_path` (`Characterization.lean`), which has the pattern: `Option` of the finitely many conditions,
+  `none` for `steerSet`, and `exists_forall_mem_of_isZariskiOpen`. The points need nothing new: they differ by condition (i).
+- *Two hubs*: condition (ii) in `steerSet` (`mem_steerSet_iff`).
+- *A third body `t` adjacent to `u` and not to `v`*: `steerPoint_dotProduct_steerNormal` gives `p_t · n_u = 0` in `steerSet`, so it is
+  enough that `p_t · n_v ≠ 0` at one parameter. For a hub `v` that is one index map at `t` with the index of `v` free there. If
+  neither is a hub, four independent points `p_t, p_u, p_v, p_w` give it: a `Graph.IsPencilIndexing G {t, u, v, w} f t'`, by the four
+  cases of §2.8. The set has four members, so all four indices are used.
+- *`u` with no neighbour but `v`*: the normal of `u` has a free auxiliary vector (`fillNbr`), and the third conclusion of
+  `exists_steerPoint_eq_smul_pi_single` says only that it is nonzero, so this case needs a parameter point of its own.
+- *Then the rank*: `hasNondegLiftRank_of_simple` at `r = 0` gives a polynomial in the points (`HasNondegLiftRank`), and
+  `HoldsGenerally.and` (`LiftCutEdge.lean`) joins the two. That is a second commit, with the overview's question and `K_{2,3}`.
+Whether the first step is one session's work is not known: the four cases of the index lemma are the bulk of it.
 
 **A finding on the Lean, for the PI or a later commit**: `PencilNondegFeasible.hub_conditions` (`Motive.lean`), the necessity at
 `d = 3`, is proved by itself. It would follow in one line from `gradedPencilNondegFeasible_two_iff` and
@@ -87,6 +91,12 @@ After Phase 46: PENCIL-FIGURES, then ORIGAMI, each opened with the PI.
 
 ## Decisions made during this phase
 
+- **Item 5, as built** (2026-12-22). The route of the hand-off worked, for every subgraph at once and for multigraphs. At a hub `v`
+  with neighbours `a`, `b` the indices are direct, shorter than §2.7: one index for `v`, two for the other hubs near `v`, the
+  fourth for all other hubs (`Graph.exists_isPencilIndexing_path`). Deleted: `Lifted/GenericSteer.lean`, `Steer.lean`, and what
+  served the old proof alone in `Engine.lean`, `Reseed.lean` and `Chart.lean` (the framework of the chart). Moved:
+  `BodyHingeFramework.span_rigidityRows_eq_of_supportExtensor_proportional` to `RigidityMatrix/Basic.lean`, `linearIndepOn_triple_of_linearIndependent`
+  and `Graph.closedNbhd_eq_insert` to `Motive.lean`, `extensor_stdBasis_pair_ne_zero` to `Lifted/Configuration.lean`.
 - **Item 4, as built** (2026-12-22). The equivalence is the coordinator's choice of form. (A) and (B) have a name,
   `Graph.PencilHubConditions`, in both `hub_conditions`, in the two characterizations and in the two theorems on the good ear.
   `→` is `gradedPencilNondegFeasible_iff_hub_conditions` with `hasGradedNondegPencilRealization_of_simple`, `←` is

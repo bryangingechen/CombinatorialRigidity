@@ -3362,7 +3362,7 @@ occurrence each.
 
 ### [idiom] `simp only [someDef, e.choose_spec]` blows `maxRecDepth` when the def's match reduces against an `Exists.choose` term — hoist a plain witness with the `choose` *tactic*
 - **Where it bit:** Phase 39 W5-L5 L5-cut-v-e,
-  `linearIndepOn_nbrSlotPoint_isSome_of_pencilChartPoint` (`Pencil/Steer.lean`) — reducing
+  `linearIndepOn_nbrSlotPoint_isSome_of_pencilChartPoint` (since deleted) — reducing
   `nbrSlotPoint seed hubSel nbrSel v ↑i` (a `match nbrSel v ↑i with …`) to
   `pencilChartPoint seed hubSel (hex i).choose` via
   `simp only [nbrSlotPoint, (hex i).choose_spec]` (with `hex i : ∃ w, nbrSel v ↑i = some w`, so
@@ -6056,7 +6056,7 @@ limitations. Worth a once-over so future agents don't re-litigate.
 
 ### [idiom] `(Set.ncard_le_ncard fun _ hw => hw.2).trans h` can't pin the two sets — state the inclusion as a typed `have`
 - **Where it bit:** RECONCILE round 3 task 38.9 (`Molecular/Molecule/Pencil/Reseed.lean`,
-  `exists_pencilSeed_of_nondeg`), bounding `(G.closedHubNbhd v).ncard ≤ 3` at `v ∉ V(G)` through
+  `exists_pencilSeed_of_nondeg`, since deleted), bounding `(G.closedHubNbhd v).ncard ≤ 3` at `v ∉ V(G)` through
   `G.closedHubNbhd v ⊆ G.closedNbhd v` (a definitional `hw.2`) and
   `ncard_closedNbhd_le_three_of_not_pencilHub`.
 - **Friction:** as the head of `.trans`, `Set.ncard_le_ncard`'s implicit `s` and `t` are not yet

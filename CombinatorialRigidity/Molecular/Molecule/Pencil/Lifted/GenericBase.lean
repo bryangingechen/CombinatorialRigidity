@@ -7,7 +7,6 @@ module
 
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.CoverageTheoremS
 public import Matroid.Graph.Constructions.Sum
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Steer
 
 /-!
 # A new body joined to two bodies, and the planes of a configuration without a planar-rigid set

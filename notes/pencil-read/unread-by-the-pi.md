@@ -172,6 +172,13 @@ log's list. They were found at the close, in the history of the files.
   - `pencil-realizations.tex`, the subsection on dimension three: the sentences before `def:pencil-nondegenerate` and before
     `lem:pencil-nondegenerate-necessary`;
   - `intro.tex`: the last claim in the paragraphs on phases 39 to 40 and 42, and the sentences on phase 46.
+- Item 5 (2026-12-22), independent points on paths, and the restriction to every subgraph:
+  - `pencil-nondegenerate.tex`, `sec:pencil-smaller-graphs`: the end of "Putting back bodies of degree at most two";
+    `lem:pencil-path-independent` with its proof, new; `lem:pencil-nondegenerate-restrict`, a new statement without the hypothesis
+    on the neighbours lost, and a new proof; the first sentences after it;
+  - `pencil-nondegenerate.tex`: the third and fourth sentences of `rem:pencil-lift-extends`;
+  - `pencil-theorem.tex`: in `sec:pencil-theorem-nondegenerate`, the middle of "Putting bodies back"; in
+    `sec:pencil-theorem-sources`, the clause on the restriction in the list of lemmas cited with their reasons only.
 
 ## The findings on the Lean
 
