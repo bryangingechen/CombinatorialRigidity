@@ -12,7 +12,8 @@ finite multigraph without loops. Then `G` has a pencil realization that is nonde
 - **(A)** `|A_v| ≤ 3` at every body `v`, and
 - **(B)** no triangle of `G` contains two hubs.
 
-**Status: proved on paper, and in Lean at `d = 3`** (`pencilNondegFeasible_iff`, Phase 46 item 1). The coordinator
+**Status: proved on paper, and in Lean** (Phase 46: `pencilNondegFeasible_iff` at `d = 3`, item 1;
+`gradedPencilNondegFeasible_iff_hub_conditions` in dimension `d`, item 2). The coordinator
 checked every step of section 2 against the definitions of the blueprint on 2026-12-22, 2.7 and 2.8 included, and found
 no gap. The Lean's conditions are those of
 `PencilNondegFeasible.hub_conditions` (`Pencil/Motive.lean`), which is the necessity at `d = 3`.

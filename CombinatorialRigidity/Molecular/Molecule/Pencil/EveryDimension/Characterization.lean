@@ -15,7 +15,8 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Witness
 over an infinite field, a finite multigraph without loops has a nondegenerate pencil realization
 exactly when it satisfies the two conditions of `PencilNondegFeasible.hub_conditions`
 (`Motive.lean`): every closed hub-neighbourhood has at most three members, and no triangle contains
-two hubs.
+two hubs. The same conditions characterize it in every dimension `d ≥ 3`
+(`lem:pencil-nondegenerate-dimensions`).
 
 By the chart of `EveryDimension/Lift.lean`, the nondegenerate realizations are the points of the
 Zariski-open set `steerSet`, so it is enough to satisfy each of its conditions at some parameters.
@@ -27,7 +28,11 @@ in `Fin 4` (`Graph.IsPencilIndexing`).
 * `Graph.exists_isPencilIndexing_pair`: the indices at the two ends of an edge.
 * `Graph.exists_isPencilIndexing_triple`: the indices at a body that is not a hub and its two
   neighbours.
-* `pencilNondegFeasible_iff`: the characterization.
+* `pencilNondegFeasible_iff`: the characterization in dimension three.
+* `gradedPencilNondegFeasible_iff_hub_conditions`: the characterization in every dimension. The
+  necessity is `GradedPencilNondegFeasible.hub_conditions` (`Nondegenerate.lean`), and the
+  sufficiency embeds a realization in dimension three.
+* `gradedPencilNondegFeasible_iff`: nondegeneracy-feasibility does not depend on the dimension.
 -/
 
 @[expose] public section
@@ -584,5 +589,35 @@ theorem pencilNondegFeasible_iff [Infinite K] [Finite α] [Finite β] {G : Graph
     · exact (h2 v hv).1
   · obtain ⟨e, he⟩ := huv
     exact LinearIndependent.pair_iff.2 ((LinearIndepOn.pair_iff _ he.ne).1 (h3 u v ⟨e, he⟩))
+
+/-- **The multigraphs with a nondegenerate pencil realization, in every dimension**
+(`lem:pencil-nondegenerate-dimensions`): the conditions of `pencilNondegFeasible_iff` characterize
+nondegeneracy-feasibility in every grade `k ≥ 2`, that is in dimension `d = k + 1 ≥ 3`. They are
+necessary over any field (`GradedPencilNondegFeasible.hub_conditions`). Conversely they give a
+nondegenerate realization in dimension three, whose embedding is nondegenerate
+(`IsNondegPencilPlaneRealization.map_gradeEmbed`). -/
+theorem gradedPencilNondegFeasible_iff_hub_conditions [Infinite K] [Finite α] [Finite β] {k : ℕ}
+    (hk : 2 ≤ k) {G : Graph α β} [G.Loopless] :
+    GradedPencilNondegFeasible K k G ↔
+      (∀ v, (G.closedHubNbhd v).ncard ≤ 3) ∧
+      (∀ e₁ e₂ e₃ x y z, x ≠ y → y ≠ z → x ≠ z → G.IsLink e₁ x y → G.IsLink e₂ y z →
+        G.IsLink e₃ z x → G.PencilHub y → G.PencilHub z → False) := by
+  refine ⟨GradedPencilNondegFeasible.hub_conditions, fun h => ?_⟩
+  obtain ⟨F, b, plane, hnd⟩ :=
+    (gradedPencilNondegFeasible_two_iff (K := K) G).2 (pencilNondegFeasible_iff.2 h)
+  exact ⟨_, _, _, hnd.map_gradeEmbed hk⟩
+
+/-- **Nondegeneracy-feasibility does not depend on the dimension**
+(`lem:pencil-nondegenerate-dimensions`), at grade `k ≥ 2`, that is `d = k + 1 ≥ 3`: both sides are
+the conditions of `gradedPencilNondegFeasible_iff_hub_conditions`, and both are false if `G` has a
+loop. -/
+theorem gradedPencilNondegFeasible_iff [Infinite K] [Finite α] [Finite β] {k : ℕ} (hk : 2 ≤ k)
+    (G : Graph α β) : GradedPencilNondegFeasible K k G ↔ PencilNondegFeasible K G := by
+  constructor <;> intro h
+  · have := h.loopless
+    exact pencilNondegFeasible_iff.2 h.hub_conditions
+  · have h' := (gradedPencilNondegFeasible_two_iff G).2 h
+    have := h'.loopless
+    exact (gradedPencilNondegFeasible_iff_hub_conditions hk).2 h'.hub_conditions
 
 end CombinatorialRigidity.Molecular

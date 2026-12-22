@@ -10,10 +10,10 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Emb
 /-!
 # Nondegenerate pencil realizations in every dimension
 
-`def:pencil-d-nondegenerate` and `lem:pencil-nondegenerate-three`
-(`blueprint/src/chapter/pencil-realizations.tex`, `sec:pencil-nondegenerate` and
-`sec:pencil-realization-three`), and nondegeneracy under linear maps, for
-`lem:pencil-lift-realization` and `lem:pencil-nondegenerate-dimensions`
+`def:pencil-d-nondegenerate`, `lem:pencil-d-nondegenerate-necessary` and
+`lem:pencil-nondegenerate-three` (`blueprint/src/chapter/pencil-realizations.tex`,
+`sec:pencil-nondegenerate` and `sec:pencil-realization-three`), and nondegeneracy under linear maps,
+for `lem:pencil-lift-realization` and `lem:pencil-nondegenerate-dimensions`
 (`blueprint/src/chapter/pencil-nondegenerate.tex`). A pencil realization in grade `k` (dimension
 `d = k + 1`) is *nondegenerate* (`IsNondegPencilPlaneRealization`) when its normals and subspaces
 satisfy `PencilNondegConditions`: the normals of the two ends of every link are linearly
@@ -27,6 +27,11 @@ the polarity's image (`isNondegPencilPlaneRealization_two_iff`, through
 `finrank_iInf_dotPerp_add_card_le_iff` and `pencilNondegConditions_dotPerp_iff`), so the two
 feasibilities and the two generic realizations agree (`gradedPencilNondegFeasible_two_iff`,
 `hasGradedNondegPencilRealization_two_iff`).
+
+Two conditions on the multigraph are necessary in every dimension and over any field: every closed
+hub-neighbourhood has at most three members, and no triangle contains two hubs
+(`GradedPencilNondegFeasible.hub_conditions`). Over an infinite field they are sufficient
+for a finite multigraph without loops (`Characterization.lean`).
 
 The conditions pull back along a linear map injective on the subspaces
 (`PencilNondegConditions.of_map`) and are kept by an injective one (`PencilNondegConditions.map`),
@@ -231,6 +236,97 @@ theorem hasGradedNondegPencilRealization_two_iff (n : ℕ) (G : Graph α β) :
     refine ⟨_, point, _, ⟨hreal, (pencilNondegConditions_dotPerp_iff hnd.1.1.2.1).2 hnd.2⟩, ?_⟩
     rw [BodyHingeFramework.finrank_span_rigidityRows_mapExtensor]
     exact hrank
+
+/-! ## Two necessary conditions -/
+
+/-- **Independent normals in the subspaces of a set of hubs** (a step of
+`lem:pencil-d-nondegenerate-necessary`): if the normals of the bodies of `W` are linearly
+independent and lie in `Π_w` for every `w ∈ S`, where `S` is a set of at least two members of one
+closed hub-neighbourhood, then `|W| + |S| ≤ 4`. -/
+theorem PencilNondegConditions.card_add_card_le {N : ℕ} {G : Graph α β} {b : α → Fin N → K}
+    {plane : α → Submodule K (Fin N → K)} (h : PencilNondegConditions G b plane) {v : α}
+    (hv : v ∈ V(G)) {S W : Finset α} (hS : (S : Set α) ⊆ G.closedHubNbhd v) (h2 : 2 ≤ S.card)
+    (hW : LinearIndepOn K b (W : Set α)) (hmem : ∀ u ∈ W, ∀ w ∈ S, b u ∈ plane w) :
+    W.card + S.card ≤ 4 := by
+  let P : Submodule K (Fin N → K) := ⨅ w ∈ S, plane w
+  have hP : ∀ u : W, b u ∈ P := fun u => by
+    simpa only [P, Submodule.mem_iInf] using hmem u u.2
+  have hW' : LinearIndependent K fun u : W => (⟨b u, hP u⟩ : P) :=
+    LinearIndependent.of_comp P.subtype hW
+  have hm := hW'.fintype_card_le_finrank
+  rw [Fintype.card_coe] at hm
+  exact (Nat.add_le_add_right hm _).trans (h.2.2 v hv S hS h2)
+
+/-- **Two necessary conditions, in every dimension** (`lem:pencil-d-nondegenerate-necessary`): if
+`G` is nondegeneracy-feasible in dimension `k + 1`, over any field, every closed hub-neighbourhood
+has at most three members, and no triangle contains two hubs. Both follow from
+`PencilNondegConditions.card_add_card_le`, as `Π_w` contains the normals of the closed neighbourhood
+of `w`. For the first, take the normal of `v` and four hubs near `v`. For the second, let `y` and
+`z` be hubs of a triangle `x, y, z`. If `x` is a hub, take the normals of `y` and `z` and the three
+hubs; otherwise take the three normals and the hubs `y` and `z`. -/
+theorem GradedPencilNondegFeasible.hub_conditions {k : ℕ} {G : Graph α β}
+    (hfeas : GradedPencilNondegFeasible K k G) :
+    (∀ v, (G.closedHubNbhd v).ncard ≤ 3) ∧
+    (∀ e₁ e₂ e₃ x y z, x ≠ y → y ≠ z → x ≠ z → G.IsLink e₁ x y → G.IsLink e₂ y z →
+      G.IsLink e₃ z x → G.PencilHub y → G.PencilHub z → False) := by
+  classical
+  obtain ⟨F, b, plane, hreal, hcond⟩ := hfeas
+  have hself : ∀ {v}, v ∈ V(G) → b v ∈ plane v := fun h => hreal.2.2.1 _ h
+  have hlink : ∀ {v w e}, G.IsLink e v w → b w ∈ plane v := fun h =>
+    hreal.normal_mem_plane_of_mem_closedNbhd h.left_mem (Or.inr ⟨_, h⟩)
+  refine ⟨fun v => ?_, fun e₁ e₂ e₃ x y z hxy hyz hxz h₁ h₂ h₃ hy hz => ?_⟩
+  · by_contra! hlt
+    obtain ⟨T, hT, hT4⟩ := Set.exists_subset_card_eq (Nat.succ_le_of_lt hlt)
+    lift T to Finset α using Set.finite_of_ncard_ne_zero (by omega)
+    rw [Set.ncard_coe_finset] at hT4
+    obtain ⟨w₀, hw₀⟩ : T.Nonempty := Finset.card_pos.1 (by omega)
+    have hv : v ∈ V(G) := by
+      obtain ⟨hhub, rfl | ⟨e, he⟩⟩ := hT hw₀
+      exacts [hhub.1, he.left_mem]
+    have := hcond.card_add_card_le hv hT (by omega) (W := {v})
+      (by simpa using LinearIndepOn.singleton (R := K) (hreal.1.2.1 v hv)) (by
+        rintro u hu w hw
+        obtain rfl := Finset.mem_singleton.1 hu
+        obtain ⟨-, rfl | ⟨e, he⟩⟩ := hT hw
+        exacts [hself hv, hlink he.symm])
+    rw [Finset.card_singleton] at this
+    omega
+  · -- Every normal of the triangle lies in the subspace of each of its bodies.
+    have hall : ∀ u ∈ ({x, y, z} : Finset α), ∀ w ∈ ({x, y, z} : Finset α), b u ∈ plane w := by
+      simp only [Finset.mem_insert, Finset.mem_singleton]
+      rintro u (rfl | rfl | rfl) w (rfl | rfl | rfl)
+      exacts [hself h₁.left_mem, hlink h₁.symm, hlink h₃, hlink h₁, hself h₁.right_mem,
+        hlink h₂.symm, hlink h₃.symm, hlink h₂, hself h₂.right_mem]
+    have hsub : ({y, z} : Finset α) ⊆ {x, y, z} := Finset.subset_insert _ _
+    have h3 : ({x, y, z} : Finset α).card = 3 :=
+      Finset.card_eq_three.2 ⟨x, y, z, hxy, hxz, hyz, rfl⟩
+    have h2 : ({y, z} : Finset α).card = 2 := Finset.card_pair hyz
+    by_cases hx : G.PencilHub x
+    · have := hcond.card_add_card_le h₁.left_mem (S := {x, y, z}) (W := {y, z}) (by
+          intro w hw
+          obtain rfl | rfl | rfl : w = x ∨ w = y ∨ w = z := by simpa using hw
+          exacts [⟨hx, Or.inl rfl⟩, ⟨hy, Or.inr ⟨_, h₁⟩⟩, ⟨hz, Or.inr ⟨_, h₃.symm⟩⟩])
+        (by omega)
+        (by simpa using (LinearIndepOn.pair_iff_linearIndependent hyz).2 (hcond.1 e₂ y z h₂))
+        fun u hu w hw => hall u (hsub hu) w hw
+      omega
+    · have := hcond.card_add_card_le h₁.right_mem (S := {y, z}) (W := {x, y, z}) (by
+          intro w hw
+          obtain rfl | rfl : w = y ∨ w = z := by simpa using hw
+          exacts [⟨hy, Or.inl rfl⟩, ⟨hz, Or.inr ⟨_, h₂⟩⟩])
+        (by omega) ((hcond.2.1 x h₁.left_mem hx).mono (by
+          intro w hw
+          obtain rfl | rfl | rfl : w = x ∨ w = y ∨ w = z := by simpa using hw
+          exacts [Or.inl rfl, Or.inr ⟨_, h₁⟩, Or.inr ⟨_, h₃.symm⟩]))
+        fun u hu w hw => hall u hu w (hsub hw)
+      omega
+
+/-- A nondegeneracy-feasible multigraph has no loops, as the normals at the ends of a link are
+independent (a step of `lem:pencil-nondegenerate-dimensions`). -/
+theorem GradedPencilNondegFeasible.loopless {k : ℕ} {G : Graph α β}
+    (hfeas : GradedPencilNondegFeasible K k G) : G.Loopless := by
+  obtain ⟨F, b, plane, -, hcond⟩ := hfeas
+  exact ⟨fun e v he => zero_ne_one ((hcond.1 e v v he).injective (a₁ := 0) (a₂ := 1) rfl)⟩
 
 /-! ## Linear maps -/
 

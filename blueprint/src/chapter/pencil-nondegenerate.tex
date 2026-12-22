@@ -1829,87 +1829,37 @@ graph is in one of its cases.
 
 \begin{lemma}[Nondegeneracy in dimension $d$ and in dimension three]
   \label{lem:pencil-nondegenerate-dimensions}
-  \lean{CombinatorialRigidity.Molecular.gradedPencilNondegFeasible_iff}
+  % Pins, in order: the first statement; the second, in dimension d (at d = 3 it is
+  % thm:pencil-nondegenerate-characterization).
+  \lean{CombinatorialRigidity.Molecular.gradedPencilNondegFeasible_iff,
+        CombinatorialRigidity.Molecular.gradedPencilNondegFeasible_iff_hub_conditions}
   \leanok
-  \uses{def:pencil-d-nondegenerate, def:pencil-nondegenerate}
+  \uses{def:pencil-d-nondegenerate, def:pencil-nondegenerate,
+        def:pencil-closed-nbhd}
   Let $K$ be infinite, let $d \ge 3$, and let $G$ be a multigraph. Then $G$
   has a pencil realization that is nondegenerate in dimension $d$
   (\cref{def:pencil-d-nondegenerate}) exactly when it has a nondegenerate
-  pencil realization (\cref{def:pencil-nondegenerate}).
+  pencil realization (\cref{def:pencil-nondegenerate}). If $G$ has no
+  loops, it has them exactly when $|N_{\ge 3}[v]| \le 3$ at every body $v$
+  and no triangle of $G$ contains two bodies of degree at least three.
 \end{lemma}
 \begin{proof}
   \leanok
-  % lem:pencil-d-embed-realization: the Lean takes the embedding of the polar of (p, pi) in
+  % lem:pencil-embed-realization: the Lean takes the embedding of the polar of (p, pi) in
   % place of the family of zero lifts.
-  \uses{lem:pencil-lift-realization, lem:pencil-adjacent-incidence,
-        lem:pencil-two-polynomials,
+  \uses{lem:pencil-d-nondegenerate-necessary,
+        thm:pencil-nondegenerate-characterization,
+        lem:pencil-lift-realization, lem:pencil-nondegenerate-three,
         lem:pencil-embed-realization}
-  If $G$ has a nondegenerate realization $(p, \pi)$, then the family of
-  $d - 3$ lifts that are all zero gives one that is nondegenerate in
-  dimension $d$ (\cref{lem:pencil-lift-realization}).
-
-  Conversely, let $(b, \Pi)$ be a pencil realization of $G$ that is
-  nondegenerate in dimension $d$. We look for a linear map
-  $g \colon K^{d+1} \to K^4$ such that, at every body $v$,
-  \begin{enumerate}
-    \item[(1)] $g$ is injective on $\Pi_v$, and
-    \item[(2)] the subspaces $g(\Pi_w)$ of $K^4$ with
-      $w \in N_{\ge 3}[v]$ have dimension three and linearly independent
-      normal vectors.
-  \end{enumerate}
-  Given $g$, let $p_v = g(b_v)$ and $\pi_v = g(\Pi_v)$. As
-  $b_w \in \Pi_v$ for every $w \in N[v]$
-  (\cref{lem:pencil-adjacent-incidence}), \cref{eq:pencil-incidences}
-  holds. In conditions (i) and (iii) the vectors $b_w$ lie in one subspace
-  $\Pi_v$, on which $g$ is injective. They are linearly independent, so
-  the vectors $p_w$ are too. Condition~(ii) is (2). So $(p, \pi)$ is a
-  nondegenerate realization of $G$.
-
-  \emph{One condition at a time.} Let $u_1$, $u_2$ and $u_3$ be a basis of
-  $\Pi_w$. The vector $g(u_1) \times g(u_2) \times g(u_3)$ is nonzero
-  exactly when $g$ is injective on $\Pi_w$, and it is then a normal vector
-  of $g(\Pi_w)$. So (1) at $v$ says that one such vector is not zero, and
-  (2) at $v$ that several are linearly independent. Their coordinates are
-  polynomials in the entries of $g$, so these are open conditions on $g$.
-  As $K$ is infinite, it is enough to find a map $g$ for each of them
-  (\cref{lem:pencil-two-polynomials}). For (1) at $v$ take a map
-  that is injective on $\Pi_v$. This is also enough for (2) at a body
-  whose set $T = N_{\ge 3}[v]$ has at most one member. Let $|T| \ge 2$. We
-  have $|T| \le 3$, as noted after \cref{def:pencil-d-nondegenerate}.
-
-  \emph{Three subspaces of $b_v^{\perp}$.} Let $B = b_v^{\perp}$, which
-  has dimension $d$. For $w \in T$ the flat $\Pi_w^{\perp}$ of $w$ has
-  dimension $d - 2$ as a subspace. It lies in $B$, as $b_v \in \Pi_w$. By
-  condition~(ii) in dimension $d$, two of these flats span at least
-  $d - 1$ dimensions, and if $|T| = 3$, then the three span $B$. Let $F_1$
-  and $F_2$ be the two flats if $|T| = 2$, and put $F_3 = B$. Let $F_1$,
-  $F_2$ and $F_3$ be the three flats if $|T| = 3$. In both cases:
-  \begin{itemize}
-    \item[($*$)] for every $i$ with $\dim F_i = d - 2$, and $j$ and $k$
-      the other two indices, a general point
-      $(\nu_1, \nu_2, \nu_3)$ of $F_1 \times F_2 \times F_3$ has
-      $F_i + K \nu_j + K \nu_k = B$.
-  \end{itemize}
-  Indeed, $B / F_i$ has dimension two. The images of $F_j$ and $F_k$ in it
-  are not zero, and together they span it. So there are vectors in $F_j$
-  and in $F_k$ whose images are linearly independent, and this is an open
-  condition on the pair $(\nu_j, \nu_k)$.
-
-  \emph{The map $g$.} By ($*$) and \cref{lem:pencil-two-polynomials},
-  some $(\nu_1, \nu_2, \nu_3) \in F_1 \times F_2 \times F_3$ satisfies
-  $F_i + K \nu_j + K \nu_k = B$ for every $i$ with $\dim F_i = d - 2$. Let
-  $f \in K^{d+1}$ be a vector outside $B$, and let
-  \[
-    g(y) \;=\; (f \cdot y,\ \nu_1 \cdot y,\ \nu_2 \cdot y,\
-    \nu_3 \cdot y) .
-  \]
-  Let $w \in T$ be the body with $\Pi_w^{\perp} = F_i$. If $y \in \Pi_w$
-  and $g(y) = 0$, then $y$ is orthogonal to $F_i$, $\nu_j$, $\nu_k$ and
-  $f$, which together span $K^{d+1}$, so $y = 0$. Hence $g$ is injective
-  on $\Pi_w$. As $\nu_i \in \Pi_w^{\perp}$, the subspace $g(\Pi_w)$ lies in
-  the hyperplane of $K^4$ in which the coordinate of $\nu_i$ is zero, and
-  so it is this hyperplane. These are different coordinate hyperplanes for
-  different $w \in T$, and their normal vectors are linearly independent.
+  If $G$ has a loop, then it has neither realization, by condition~(i) of
+  the two definitions. Let $G$ have no loops. If $G$ has a pencil
+  realization that is nondegenerate in dimension $d$, then the two
+  conditions on $G$ hold (\cref{lem:pencil-d-nondegenerate-necessary}). If
+  they hold, then $G$ has a nondegenerate realization $(p, \pi)$
+  (\cref{thm:pencil-nondegenerate-characterization}). Given $(p, \pi)$, the
+  family of $d - 3$ lifts that are all zero gives a pencil realization of
+  $G$ that is nondegenerate in dimension $d$
+  (\cref{lem:pencil-lift-realization}).
 \end{proof}
 
 \begin{theorem}[Nondegenerate realizations at the deficiency rank]

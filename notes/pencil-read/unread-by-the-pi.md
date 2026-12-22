@@ -149,6 +149,14 @@ log's list. They were found at the close, in the history of the files.
   - `pencil-theorem.tex`: in "Claim (c)" of `sec:pencil-theorem-statement`, the last two sentences; in "Open questions" of
     `sec:pencil-theorem-sources`, the first question is deleted, as it is answered, so three are left;
   - `intro.tex`: the sentence on phase 46.
+- Item 2 (2026-12-22), the characterization in dimension `d`:
+  - `pencil-realizations.tex`, "The deficiency rank, distinct panels and nondegeneracy":
+    `lem:pencil-d-nondegenerate-necessary` with its proof, new, in place of the paragraph on `|N_{≥3}[v]| ≤ 3` after
+    `def:pencil-d-nondegenerate`;
+  - `pencil-realizations.tex`, the subsection on dimension three: `lem:pencil-nondegenerate-necessary` is moved to after
+    `lem:pencil-nondegenerate-three`, with a sentence before it, a new proof (the case `d = 3` of the lemma above) and a
+    formalization note; the paragraph before `lem:pencil-nondegenerate-three` lost its last two sentences;
+  - `pencil-nondegenerate.tex`: `lem:pencil-nondegenerate-dimensions`, a second sentence in the statement and a new proof.
 
 ## The findings on the Lean
 

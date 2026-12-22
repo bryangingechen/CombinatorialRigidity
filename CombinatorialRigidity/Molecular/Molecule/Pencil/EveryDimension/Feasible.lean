@@ -10,20 +10,18 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Steer
 public import CombinatorialRigidity.Mathlib.Algebra.MvPolynomial.Monad
 
 /-!
-# Nondegeneracy-feasibility in every dimension
+# Zariski-open sets, and a pencil realization from its incidences
 
-`lem:pencil-nondegenerate-dimensions` (`blueprint/src/chapter/pencil-nondegenerate.tex`,
-`sec:pencil-claim-c-theorem`): in grade `k ≥ 2` a multigraph on finitely many bodies is
-nondegeneracy-feasible (`GradedPencilNondegFeasible`) exactly when its conditions are met by some
-point configuration and subspaces (`gradedPencilNondegFeasible_iff`).
+The *polynomial functions* of a coordinate vector (`IsPolyFun`) and the *Zariski-open* sets they cut
+out (`IsZariskiOpen`), with their closure lemmas: finitely many nonempty ones have a common point
+over an infinite field (`exists_forall_mem_of_isZariskiOpen`). And
+`exists_hasPencilPlaneRealization`, which builds a pencil realization from normals and subspaces
+with its incidences (`lem:pencil-independent-normals`).
 
-The module first sets up the *polynomial functions* of a coordinate vector (`IsPolyFun`) and the
-*Zariski-open* sets they cut out (`IsZariskiOpen`) with their closure lemmas, and
-`exists_hasPencilPlaneRealization`, which builds a pencil plane realization from a point
-configuration meeting condition (1). The feasibility proof then finds, for each body and each set of
-its hub-neighbourhood, a projection to three coordinates that is injective on the subspaces
-(`exists_rowsMap_two`, `exists_rowsMap_three`), and combines them over a Zariski-open set of
-projections.
+The last part of the module, from `exists_mem_notMem_two` on, is a proof by projection to `K⁴` that
+a nondegenerate realization in dimension `d` gives one in dimension three
+(`exists_proj_of_pencilNondegConditions`). Nothing uses it: `gradedPencilNondegFeasible_iff`
+(`Characterization.lean`) follows from the characterization by two conditions on the multigraph.
 -/
 
 @[expose] public section
@@ -739,40 +737,5 @@ theorem exists_proj_of_pencilNondegConditions [Infinite K] [Finite α] {N : ℕ}
     fun v hv S hS h2 => ?_⟩
   have hSV : ∀ w ∈ S, w ∈ V(G) := fun w hw => (hS hw).1.1
   exact ((hreq x hSV).1 (hx (.inr (v, S)) ⟨hv, hS, h2⟩)).2
-
-/-- **Nondegeneracy-feasibility does not depend on the dimension**
-(`lem:pencil-nondegenerate-dimensions`), at grade `k ≥ 2`, that is `d = k + 1 ≥ 3`. -/
-theorem gradedPencilNondegFeasible_iff [Infinite K] [Finite α] {k : ℕ} (hk : 2 ≤ k)
-    (G : Graph α β) : GradedPencilNondegFeasible K k G ↔ PencilNondegFeasible K G := by
-  rw [← gradedPencilNondegFeasible_two_iff]
-  constructor
-  · rintro ⟨F, b, plane, hreal, hcond⟩
-    have hmem : ∀ v ∈ V(G), ∀ w ∈ G.closedNbhd v, b w ∈ plane v := fun v hv w hw =>
-      hreal.normal_mem_plane_of_mem_closedNbhd hv hw
-    obtain ⟨π, hinj, hπS⟩ := exists_proj_of_pencilNondegConditions hreal.1.2.1 hreal.2.1 hmem
-      hcond
-    have hspan : ∀ {s : Set α} {v : α}, v ∈ V(G) → s ⊆ G.closedNbhd v →
-        Set.InjOn π (Submodule.span K (b '' s)) := fun {s v} hv hs =>
-      (hinj v hv).mono (Submodule.span_le.2 (by
-        rintro _ ⟨w, hw, rfl⟩; exact hmem v hv w (hs hw)))
-    have hlink : ∀ e u v, G.IsLink e u v → LinearIndependent K ![π (b u), π (b v)] := by
-      intro e u v he
-      have := (hcond.1 e u v he).map_injOn π (by
-        have h := hspan (s := {u, v}) he.left_mem (by
-          rintro x (rfl | rfl)
-          exacts [Or.inl rfl, Or.inr ⟨e, he⟩])
-        rwa [Set.image_pair, ← Matrix.range_cons_cons_empty] at h)
-      convert this using 1
-      funext i; fin_cases i <;> rfl
-    obtain ⟨F', hF'⟩ := exists_hasPencilPlaneRealization (k := 2) (G := G) (β := β)
-      (b := fun v => π (b v)) (plane := fun v => (plane v).map π)
-      (fun v hv h0 => hreal.1.2.1 v hv ((hinj v hv) (hreal.2.2.1 v hv) (plane v).zero_mem
-        (by rw [h0, map_zero])))
-      hlink (fun v hv => by rw [finrank_map_of_injOn π (hinj v hv), hreal.2.1 v hv])
-      (fun v hv w hw => Submodule.mem_map_of_mem (hmem v hv w hw))
-    refine ⟨F', _, _, hF', hlink, fun v hv hhub => ?_, fun v hv S hS h2 => hπS v hv S hS h2⟩
-    exact (hcond.2.1 v hv hhub).map_injOn π (hspan hv subset_rfl)
-  · rintro ⟨F, b, plane, hnd⟩
-    exact ⟨_, _, _, hnd.map_gradeEmbed hk⟩
 
 end CombinatorialRigidity.Molecular

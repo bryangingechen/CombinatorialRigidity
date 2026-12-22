@@ -536,12 +536,41 @@ $w \in N_{\ge 3}[v]$ meet in at most a line, three in at most a point,
 and four in no point. Condition (iii) is that the points $b_w$ with
 $w \in N[v]$ do not lie on a line when there are three of them.
 
-Every $w \in N[v]$ has $b_v \in \Pi_w$
-(\cref{lem:pencil-adjacent-incidence}). So if $|N_{\ge 3}[v]| \ge 4$,
-the subspaces of four of its bodies meet in the nonzero vector $b_v$,
-against (ii), whose bound at $|T| = 4$ is zero. So a multigraph with a
-pencil realization that is nondegenerate in dimension $d$ has
-$|N_{\ge 3}[v]| \le 3$ at every body $v$.
+\begin{lemma}[Two necessary conditions in every dimension]
+  \label{lem:pencil-d-nondegenerate-necessary}
+  \lean{CombinatorialRigidity.Molecular.GradedPencilNondegFeasible.hub_conditions}
+  \leanok
+  \uses{def:pencil-d-nondegenerate, def:pencil-closed-nbhd}
+  Let $d \ge 3$, and let $G$ be a multigraph that has a pencil
+  realization that is nondegenerate in dimension $d$
+  (\cref{def:pencil-d-nondegenerate}). Then $|N_{\ge 3}[v]| \le 3$ at
+  every body $v$, and no triangle of $G$ contains two bodies of degree
+  at least three.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-adjacent-incidence}
+  Let $(b, \Pi)$ be such a realization. We have $b_w \in \Pi_v$ for
+  every body $v$ and every $w \in N[v]$
+  (\cref{lem:pencil-adjacent-incidence}). Let $T$ be a set of at least
+  two bodies of some $N_{\ge 3}[v]$. If $m$ linearly independent vectors
+  lie in $\Pi_w$ for every $w \in T$, then $m \le 4 - |T|$, by (ii).
+
+  Suppose that some $N_{\ge 3}[v]$ contains a set $T$ of four bodies.
+  The nonzero vector $b_v$ lies in $\Pi_w$ for every $w \in T$. So
+  $1 \le 4 - 4$, a contradiction.
+
+  Let $x$, $y$ and $z$ be the bodies of a triangle, and suppose that $y$
+  and $z$ have degree at least three. Every two of the three bodies are
+  adjacent, so $b_x$, $b_y$ and $b_z$ lie in each of $\Pi_x$, $\Pi_y$ and
+  $\Pi_z$. If $x$ has degree at most two, then $N[x] = \{x, y, z\}$, and
+  the three normals are linearly independent, by (iii). They lie in
+  $\Pi_y$ and in $\Pi_z$, and $T = \{y, z\}$ is contained in
+  $N_{\ge 3}[y]$. So $3 \le 4 - 2$, a contradiction. If $x$ has degree at
+  least three, then $T = \{x, y, z\}$ is contained in $N_{\ge 3}[x]$. The
+  normals $b_y$ and $b_z$ are linearly independent, by (i). So
+  $2 \le 4 - 3$, a contradiction.
+\end{proof}
 
 Each of the three conditions is \emph{open} in the normals and the
 flats: there are finitely many polynomials in the coordinates of the
@@ -885,49 +914,7 @@ points lie in the panel $n_v^{\perp}$
 (\cref{lem:pencil-mutually-incident}). So at most three of the normals
 are linearly independent, and at most three of the points. A body $v$
 of degree at least three of a simple graph has $|N[v]| \ge 4$, which is
-why condition (iii) is stated for the bodies of degree at most two. For
-the normals, the count gives the first of two conditions on a
-multigraph with a nondegenerate realization. The induction for claim
-(c) uses both (\cref{sec:pencil-theorem-nondegenerate}).
-
-\begin{lemma}[Two necessary conditions]
-  \label{lem:pencil-nondegenerate-necessary}
-  \lean{CombinatorialRigidity.Molecular.PencilNondegFeasible.hub_conditions}
-  \leanok
-  \uses{def:pencil-nondegenerate}
-  Let $d = 3$, and let $G$ be a finite multigraph that has a
-  nondegenerate pencil realization (\cref{def:pencil-nondegenerate}).
-  Then $|N_{\ge 3}[v]| \le 3$ at every body $v$, and no triangle of $G$
-  contains two bodies of degree at least three.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{lem:pencil-mutually-incident}
-  Let $(C, n, p)$ be a nondegenerate realization of $G$. Adjacent
-  bodies are mutually incident (\cref{lem:pencil-mutually-incident}),
-  so $n_w$ lies in $p_v^{\perp}$ for every $w \in N[v]$. By (ii), the
-  normals $n_w$ with $w \in N_{\ge 3}[v]$ are linearly independent
-  vectors of the three-dimensional space $p_v^{\perp}$. So
-  $|N_{\ge 3}[v]| \le 3$.
-
-  Let $x$, $y$ and $z$ be the bodies of a triangle, with $y$ and $z$ of
-  degree at least three. By (ii) at $y$, the normals $n_y$ and $n_z$
-  are linearly independent. Each of $x$, $y$ and $z$ lies in $N[y]$ and
-  in $N[z]$, so the points $p_x$, $p_y$ and $p_z$ are orthogonal to
-  $n_y$ and to $n_z$. So they lie in the two-dimensional space
-  $W = n_y^{\perp} \cap n_z^{\perp}$, which $p_y$ and $p_z$ span, by
-  (i). If $x$ has degree at most two, then $N[x] = \{x, y, z\}$, and
-  its three points are linearly dependent, against (iii). If $x$ has
-  degree at least three, its normal $n_x$ is orthogonal to $p_y$ and
-  $p_z$, so to $W$. Then $n_x$ lies in $W^{\perp}$, the span of $n_y$
-  and $n_z$, against (ii) at $x$.
-\end{proof}
-
-At $K_4$ every body $v$ has degree three and $|N_{\ge 3}[v]| = 4$, so
-$K_4$ has no nondegenerate realization
-(\cref{sec:pencil-theorem-examples}). Over an infinite field the two
-conditions are also sufficient for a multigraph without loops
-(\cref{thm:pencil-nondegenerate-characterization}).
+why condition (iii) is stated for the bodies of degree at most two.
 
 The conditions of nondegeneracy in dimension $d$
 (\cref{def:pencil-d-nondegenerate}) are chosen so that at $d = 3$ they
@@ -989,6 +976,45 @@ exactly when the subspaces $p_w^{\perp}$ meet in dimension $4 - |T|$.
   subspaces alone. So $(*C', p', \Pi)$ with $\Pi_v = n'^{\perp}_v$ is
   nondegenerate in dimension three.
 \end{proof}
+
+The two conditions of \cref{lem:pencil-d-nondegenerate-necessary} are
+also necessary for a nondegenerate realization in dimension three. The
+induction for claim (c) uses both
+(\cref{sec:pencil-theorem-nondegenerate}).
+
+\begin{lemma}[Two necessary conditions]
+  \label{lem:pencil-nondegenerate-necessary}
+  \lean{CombinatorialRigidity.Molecular.PencilNondegFeasible.hub_conditions}
+  \leanok
+  \uses{def:pencil-nondegenerate}
+  Let $d = 3$, and let $G$ be a finite multigraph that has a
+  nondegenerate pencil realization (\cref{def:pencil-nondegenerate}).
+  Then $|N_{\ge 3}[v]| \le 3$ at every body $v$, and no triangle of $G$
+  contains two bodies of degree at least three.
+\end{lemma}
+\begin{proof}
+  \leanok
+  % lem:pencil-mutually-incident: the Lean argues with the points and the normals (the note below).
+  \uses{lem:pencil-d-nondegenerate-necessary, lem:pencil-nondegenerate-three,
+        lem:pencil-mutually-incident}
+  The multigraph $G$ has a pencil realization that is nondegenerate in
+  dimension three in the sense of \cref{def:pencil-d-nondegenerate}
+  (\cref{lem:pencil-nondegenerate-three}). So the statement is
+  \cref{lem:pencil-d-nondegenerate-necessary} at $d = 3$.
+\end{proof}
+
+\begin{fmlnote}
+  The proof above passes to the polar realization. The formalization
+  repeats the argument of \cref{lem:pencil-d-nondegenerate-necessary}
+  for the points and the normals of the given realization, with the
+  incidences of \cref{lem:pencil-mutually-incident}.
+\end{fmlnote}
+
+At $K_4$ every body $v$ has degree three and $|N_{\ge 3}[v]| = 4$, so
+$K_4$ has no nondegenerate realization
+(\cref{sec:pencil-theorem-examples}). Over an infinite field the two
+conditions are also sufficient for a multigraph without loops
+(\cref{thm:pencil-nondegenerate-characterization}).
 
 So at $d = 3$ the three claims of
 \cref{thm:pencil-realization-theorem} follow from those of the theorem

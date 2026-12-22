@@ -1,16 +1,18 @@
 # Phase 46 — PENCIL-NONDEG: which multigraphs have a nondegenerate pencil realization (work log)
 
 **Status:** in progress, opened 2026-12-22 with the PI, ahead of PENCIL-FIGURES. A Lean formalization, not research:
-the theorem is proved on paper (`notes/PencilNondeg.md` §2), and in Lean at `d = 3` (item 1). **Next: item 2, the theorem
-in dimension `d`.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
+the theorem was proved on paper (`notes/PencilNondeg.md` §2), and is in Lean in every dimension `d ≥ 3` (items 1 and 2).
+**Next: item 3, the old proof deleted.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
 
 ## Current state
 
-**Item 1 is done**: `pencilNondegFeasible_iff` (`EveryDimension/Characterization.lean`,
-`thm:pencil-nondegenerate-characterization`) is the theorem at `d = 3`. The target is one theorem: a finite multigraph
-without loops has a pencil realization that is nondegenerate in dimension `d ≥ 3`, over an infinite field, exactly when (A)
-`|N_{≥3}[v]| ≤ 3` at every body `v` and (B) no triangle contains two bodies of degree at least three. Claim (c) of the pencil
-realization theorem is then restated with (A) and (B) as its hypothesis.
+**Items 1 and 2 are done**, so the theorem is: a finite multigraph without loops has a pencil realization that is
+nondegenerate in dimension `d ≥ 3`, over an infinite field, exactly when (A) `|N_{≥3}[v]| ≤ 3` at every body `v` and (B) no
+triangle contains two bodies of degree at least three. At `d = 3` it is `pencilNondegFeasible_iff`
+(`thm:pencil-nondegenerate-characterization`), and in dimension `d` `gradedPencilNondegFeasible_iff_hub_conditions`
+(`lem:pencil-nondegenerate-dimensions`), both in `EveryDimension/Characterization.lean`. The old proof of the second, by a
+projection to `K⁴`, is still in `EveryDimension/Feasible.lean`, with no user. Claim (c) of the pencil realization theorem is
+then restated with (A) and (B) as its hypothesis (item 4).
 
 ## Architectural choices made up front
 
@@ -31,7 +33,7 @@ realization theorem is then restated with (A) and (B) as its hypothesis.
 One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 
 - [x] **1. The theorem at `d = 3`** (2.1 to 2.3): (A) and (B) give `PencilNondegFeasible K G`; with `hub_conditions`, an `iff`.
-- [ ] **2. The theorem in dimension `d`** (2.4, 2.5): the `iff` for `GradedPencilNondegFeasible`, necessity proved directly in
+- [x] **2. The theorem in dimension `d`** (2.4, 2.5): the `iff` for `GradedPencilNondegFeasible`, necessity proved directly in
   dimension `d` and over any field; `gradedPencilNondegFeasible_iff` becomes its corollary.
 - [ ] **3. The old proof deleted**: the declarations of `EveryDimension/Feasible.lean` from `exists_mem_notMem_two` on that only the
   projection used (22 of them, about 550 lines, are named in no other file; keep those the new proof uses), and the
@@ -54,37 +56,29 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 2, the theorem in dimension `d`**: necessity over any field with no projection
-(`notes/PencilNondeg.md` §2.5), the `iff`, and `gradedPencilNondegFeasible_iff` as its corollary. **Item 3 follows in the same
-dispatch, as a commit of its own**, since item 2 leaves the old proof without a user. If the `iff` does not fit, land the
-necessity alone and say so here.
+**The next concrete commit is item 3, the old proof deleted**: in `EveryDimension/Feasible.lean`, the declarations from
+`exists_mem_notMem_two` to `exists_proj_of_pencilNondegConditions`, the last one of the module since item 2. There are 22 (counted
+at `0beeeb90`). `exists_forall_mem_of_isZariskiOpen` stays, as `Characterization.lean` uses it. The other 21 are named in no
+other Lean file and pinned by no node; check each in the whole tree before it goes. The proof of
+`lem:pencil-nondegenerate-dimensions` is already the new one, and no node served the old one alone. Then look for what the
+deletion leaves without a user or a pin, in other files too, and correct the module's docstring, whose last paragraph
+describes the old proof.
 
-**Item 2 in Lean** (names read in the source on 2026-12-22, the route not compiled):
-- *Necessity*: `HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd` (`EveryDimension/Realization.lean`) puts the
-  normal `b_w` in `Π_v` for `w ∈ N[v]`; the third conjunct of `PencilNondegConditions` (`EveryDimension/Nondegenerate.lean`)
-  bounds `dim ⋂ Π_w + |S|` by 4. (A) is that bound at four hubs, whose subspaces all contain `b_v ≠ 0`; (B) is it at `{y, z}`,
-  and at `{x, y, z}` if `x` is a hub too. No finiteness of `β` is needed. The home is `Nondegenerate.lean` or `Feasible.lean`.
-- *The `iff`*: a new theorem in `EveryDimension/Characterization.lean`, from the necessity,
-  `pencilNondegFeasible_iff` and `IsNondegPencilPlaneRealization.map_gradeEmbed`, which is all that the direction `←` of
-  `gradedPencilNondegFeasible_iff` uses.
-- *The old statement as a corollary*: `gradedPencilNondegFeasible_iff` has no hypothesis on `β` or on loops today. A loop
-  makes both sides false, by condition (i), but the new proof needs `[Finite β]`. Its two users are
-  `hasGradedNondegPencilRealization_of_simple` (`Generic.lean`) and `Nonvacuity.lean`; check whether both have it. It sits in
-  `Feasible.lean`, upstream of the characterization, so it has to move downstream, and `Generic.lean` has to import that.
-- *Blueprint*: `thm:pencil-nondegenerate-characterization` is at `d = 3`, in the first subsection of the chapter. The
-  statement in dimension `d` goes to `lem:pencil-nondegenerate-dimensions`, whose proof changes with the Lean: §2.4 and
-  §2.5 in place of the projection. The necessity is told once. If it gets a node of its own in dimension `d`, then
-  `lem:pencil-nondegenerate-necessary` is its case `d = 3` and does not repeat the argument.
-
-**Item 3 in Lean** (counted at `0beeeb90`): from `exists_mem_notMem_two` to `exists_proj_of_pencilNondegConditions`,
-`Feasible.lean` has 22 declarations. `exists_forall_mem_of_isZariskiOpen` is used in `Characterization.lean` and stays. The
-other 21 are named in no other Lean file and pinned by no node. Nothing above them loses its last user:
-`isZariskiOpen_univ` is used by `isZariskiOpen_imp`. The module's docstring describes the old proof.
+**A finding on the Lean, for the PI or a later commit**: `PencilNondegFeasible.hub_conditions` (`Motive.lean`), the necessity at
+`d = 3`, is proved by itself. It would follow in one line from `gradedPencilNondegFeasible_two_iff` and
+`GradedPencilNondegFeasible.hub_conditions`, without `[Finite α]`; all its users are downstream of `Nondegenerate.lean`. The note
+after `lem:pencil-nondegenerate-necessary` would go. The two lemmas under it have other users and stay.
 
 After Phase 46: PENCIL-FIGURES, then ORIGAMI, each opened with the PI.
 
 ## Decisions made during this phase
 
+- **Item 2, as built** (2026-12-22). The necessity is `GradedPencilNondegFeasible.hub_conditions` (`Nondegenerate.lean`), over
+  any field and with no finiteness at all. It uses one count three times (`PencilNondegConditions.card_add_card_le`): `m`
+  independent normals in the subspaces of `|S|` hubs near one body give `m + |S| ≤ 4`. This is shorter than §2.5, which also
+  uses a spanning pair. `gradedPencilNondegFeasible_iff` keeps its name and gains `[Finite β]` only; loops are excluded on
+  both sides by `GradedPencilNondegFeasible.loopless`. In the blueprint the necessity is told once, in dimension `d`
+  (`lem:pencil-d-nondegenerate-necessary`, new); `lem:pencil-nondegenerate-necessary` is its case `d = 3`.
 - **Item 1, as built** (2026-12-22). The route of the hand-off worked. The choice of indices is one predicate,
   `Graph.IsPencilIndexing G S f t` (`f` the indices of the normals of the hubs, `t` those of the points of `S`), with a lemma
   each for one body, an edge, and a body with two neighbours; items 5 and 6 can add theirs. One lemma turns it into a

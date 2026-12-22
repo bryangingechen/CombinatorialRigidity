@@ -5,6 +5,7 @@ Authors: Bryan Gin-ge Chen
 -/
 module
 
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Characterization
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.EarFree
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Reduction
 
