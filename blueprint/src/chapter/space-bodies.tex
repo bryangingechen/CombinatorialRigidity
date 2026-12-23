@@ -472,6 +472,9 @@ bodies, where $d_G(P)$ is the number of edges that join different parts
 
 \begin{theorem}[The count without a metric]
   \label{thm:projective-body-count}
+  \lean{CombinatorialRigidity.SpaceForms.add_deficiency_le_finrank_projectiveBodyMotions,
+    CombinatorialRigidity.SpaceForms.exists_finrank_projectiveBodyMotions_eq}
+  \leanok
   \uses{def:projective-body-motions, def:D-deficiency}
   Let $d \ge 2$, and let $G$ be a multigraph with at least one body.
   \begin{enumerate}
@@ -487,6 +490,7 @@ bodies, where $d_G(P)$ is the number of edges that join different parts
   \end{enumerate}
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{thm:screw-motions-equiv, lem:screw-matrix-kernel,
     lem:deficiency-rank-bound, thm:pencil-d-realization-theorem}
   (1) Let $C_e$ be the extensor of a basis of $H_e$. It is not zero, and
@@ -515,6 +519,10 @@ bodies, where $d_G(P)$ is the number of edges that join different parts
 
 \begin{theorem}[Bodies and hinges in $K^d$]
   \label{thm:bodies-euclidean}
+  \lean{CombinatorialRigidity.SpaceForms.add_deficiency_le_finrank_bodyMotions,
+    CombinatorialRigidity.SpaceForms.exists_hasPanels_finrank_bodyMotions_eq,
+    CombinatorialRigidity.SpaceForms.exists_hasPencils_finrank_bodyMotions_eq}
+  \leanok
   \uses{def:body-motions, def:flat, def:body-panels, def:D-deficiency}
   Let $d \ge 2$, and let $G$ be a multigraph with at least one body.
   \begin{enumerate}
@@ -529,6 +537,7 @@ bodies, where $d_G(P)$ is the number of edges that join different parts
   \end{enumerate}
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{thm:projective-body-count, thm:body-motions-euclidean,
     lem:affine-part, lem:move-vectors, lem:projective-body-motions-map}
   (1) Let $H_e$ be the span of the vectors $\bar x$ for $x \in \ell_e$. It
@@ -554,6 +563,8 @@ bodies, where $d_G(P)$ is the number of edges that join different parts
 
 \begin{corollary}[The molecular conjecture in $K^d$]
   \label{cor:molecular-euclidean}
+  \lean{CombinatorialRigidity.SpaceForms.exists_bodyRigid_hasPanels_and_hasPencils}
+  \leanok
   \uses{def:body-rigid, def:body-panels, def:flat}
   Let $K$ be an infinite field, let $d \ge 2$, and let $G$ be a multigraph
   with at least one body. If some framework on $G$ in $K^d$ is rigid, then
@@ -561,6 +572,7 @@ bodies, where $d_G(P)$ is the number of edges that join different parts
   $d \ge 3$, some framework on $G$ in $K^d$ that has pencils is rigid.
 \end{corollary}
 \begin{proof}
+  \leanok
   \uses{thm:bodies-euclidean, lem:body-rigid-finrank}
   The space of motions of a rigid framework has dimension $D$
   (\cref{lem:body-rigid-finrank}). So
