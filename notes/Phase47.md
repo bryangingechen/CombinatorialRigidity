@@ -24,9 +24,9 @@ polynomials is `MvPolynomial.exists_mem_affineSubspace_eval_ne_zero₂`; `exists
 
 At one and two interior bodies the ends are not assumed to be nonadjacent: `def_2(G[V_1]; a, b) + 2 ≤ def_2(G[V_1])` implies it, by
 `Graph.deficiency_le_deficiencyMerged_add_one_of_adj` (`Deficiency/Cut.lean`). `Graph.StepApplies` and the usable chain keep the clause.
-The steps count with `normalsJoin` and `joinRelScrews`, as the general ones do: `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq` is the rank
-at a chain in these terms, and `Graph.HasLiftedRankGrade.of_earConfigGrade` the end of the steps at two or more interior bodies
-(`EveryDimension/Short.lean`). `earHeight` and `Graph.earHeight_mem_liftingSpace` are in `EveryDimension/EarData.lean`.
+The steps count with `normalsJoin` and `joinRelScrews`, as the general ones do. In `EveryDimension/Short.lean`,
+`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq` is the rank at a chain in these terms, and
+`Graph.HasLiftedRankGrade.of_earConfigGrade` is the end of the steps at two or more interior bodies. `earHeight` and `Graph.earHeight_mem_liftingSpace` are in `EveryDimension/EarData.lean`.
 
 Files below are in `CombinatorialRigidity/Molecular/Molecule/Pencil/`.
 
@@ -77,13 +77,16 @@ passage of the blueprint gets a line in `notes/pencil-read/unread-by-the-pi.md`,
   `hasNondegLiftRank_of_pendantTriangle`. For a nondegenerate realization of `G` with normals `n⁰`, and `V'` that contains every body of degree at least three, there is `E` with its
   variables at bodies of `V'`, homogeneous in each block, nonzero at the realization, and `E(b, n) ≠ 0` implies `LinearIndepOn K n (G.closedHubNbhd y)` for every `y`.
   The three copies of `hind₀`, the two `choose` and the first three bullets of `hT1` go. The type of `hT1` need not be written out: give the term to `lift_transfer`.
+- *Two theorems without a user since item 6* go: `BodyHingeFramework.relScrews_congr` (`RigidityMatrix/Bricks.lean`) and
+  `BodyHingeFramework.finrank_span_rigidityRows_congr` (`AlgebraicInduction/Pinning.lean`), with what then has no user, no pin and no mention in a docstring.
 - *Not taken*: `hatt` of `hasNondegLiftRank_of_forall_deficiency_two_ne_zero`. Without it that file would need the whole induction on lifted pictures, and the text keeps the
   hypothesis for this reason (the paragraph before `lem:pencil-lift-no-planar-rigid`).
 
 **Item 8, the file names** (a proposal; the PI can change any row). The two directories stay, by the PI's answer of 2026-12-22. A name says what the file has in the
 blueprint's words. Where both directories have a file on one subject, it has one name. No declaration is renamed. A script does it, with the
 table in it: `git mv`, the imports, `CombinatorialRigidity.lean`, `formalization.yaml`, and the paths in docstrings, the blueprint's comments, `ROADMAP.md`, `DESIGN.md`, the `TACTICS` files
-and the notes that are not history. Then one full build. Rows marked * wait for what items 5 to 7 leave.
+and the notes that are not history. Then one full build. The rows of `Lines` and `Short` were changed after item 6: the first file has the tetrahedron and one small
+lemma, and the second has what the steps at two or more interior bodies share, with the step at four or more.
 
 | `Lifted/` now | new | `EveryDimension/` now | new |
 |---|---|---|---|
@@ -96,15 +99,15 @@ and the notes that are not history. Then one full build. Rows marked * wait for 
 | `CoverageCut` | `SmallerGraphs` | `Configuration` | `LiftedRealization` |
 | `CoverageTheoremS` | `AdditiveSet` | `Contract` | `ContractionRank` |
 | `Cut` | `SubgraphsAndPaths` | `ContractAdditive` | `Contraction` |
-| `Ear` * | `ChainRank` | `Coverage` | `LiftedRank` |
+| `Ear` | `ChainRank` | `Coverage` | `LiftedRank` |
 | | | `Cut` | `CutVertexAndBridges` |
-| `Flat` | `LiftingPlanes` | `EarData` * | `ChainPlacements` |
+| `Flat` | `LiftingPlanes` | `EarData` | `ChainPlacements` |
 | `GenericBase` | `DistinctPanels` | `EarFree` | `TrivialLifts` |
 | `GoodEar` | `DegreeTwoBody` | `Flat` | `FlatPicture` |
-| `Lines` * | `Joins` | `Generic` | `NondegenerateRank` |
+| `Lines` | `Tetrahedron` | `Generic` | `NondegenerateRank` |
 | `Orbit` | `ShortChains` | `GluedEnds` | `RelativeScrews` |
 | `Statements` | `Theorem` | `GoodEar` | `DegreeTwoBody` |
-| | | `Short` * | `FourInteriorBodies` |
+| | | `Short` | `ChainStep` |
 | | | `ShortThree` | `ThreeInteriorBodies` |
 | | | `StarsThree` | `StarsThreeBodies` |
 | | | `TheoremS` | `AdditiveSet` |

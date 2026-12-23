@@ -31,7 +31,7 @@ bodies (`lem:pencil-chain-suppressed`, the variant `_of_base`).
   points at the bodies of the graph only.
 * `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq`: the rank at an ear
   (`lem:block-rank-chain`) with the joins and `joinRelScrews` in place of the hinges and the
-  relative screws, for the steps at every number of interior bodies up to four.
+  relative screws, for the steps at every number of interior bodies.
 * `Graph.HasLiftedRankGrade.of_earConfigGrade`: the end of the steps at two, three and four or more
   interior bodies: base data and one ear datum at which the chain bound holds give the step.
 * `Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base` (`lem:pencil-chain-suppressed`): the step

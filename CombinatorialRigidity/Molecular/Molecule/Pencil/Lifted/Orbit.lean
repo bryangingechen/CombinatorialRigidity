@@ -68,11 +68,10 @@ Both steps count with the objects of the steps in every dimension at one height:
 
 ## Main results
 
-* `Graph.HasLiftedRank.of_openEar_one`: `thm:pencil-chain-one`, if `G` satisfies the
-standing
-  hypotheses, with an open ear `a − x 0 − b` on `V₁`,
-  `def₃(G[V₁]) ≤ def₃(G)` and `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`, the general configuration of
-  `G` attains when that of `G[V₁]` does.
+* `Graph.HasLiftedRank.of_openEar_one`: `thm:pencil-chain-one`, if `G` satisfies the standing
+  hypotheses, with an open ear `a − x 0 − b` on `V₁`, `def₃(G[V₁]) ≤ def₃(G)` and
+  `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`, the general configuration of `G` attains when that of
+  `G[V₁]` does.
 * `Graph.HasLiftedRank.of_openEar_two_of_splitOff`: `thm:pencil-chain-two`, the same
   with two interior bodies, `a − x 0 − x 1 − b`, under the bound on the merged deficiency alone,
   when the general configurations of `G[V₁]` and of `G₁` attain.
@@ -588,9 +587,9 @@ picture `q` of `G` and heights `z ∈ L_G(q)` at which `G[V₁]` has its target.
 neighbourhood of `x 0` is `{a, x 0, b}`, whose picture points are not collinear, so the two joins of
 the ear are two of the six joins of a basis of `K⁴`, hence independent
 (`linearIndependent_normalsJoin_tetra`), and `dim(ρ + Λ) ≥ 2`. The ear rank formula
-(`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq`) then adds at least `5 · 2 + 2 − 6
-= 6` to the rank, no less than the growth `6 − def₃(G) + def₃(G[V₁])` of the target, and
-`Graph.hasLiftedRank_of_exists` (`lem:pencil-one-lifted-picture`) concludes. -/
+(`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq`) then adds at least
+`5 · 2 + 2 − 6 = 6` to the rank, no less than the growth `6 − def₃(G) + def₃(G[V₁])` of the target,
+and `Graph.hasLiftedRank_of_exists` (`lem:pencil-one-lifted-picture`) concludes. -/
 theorem _root_.Graph.HasLiftedRank.of_openEar_one [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 1 → α} {a b : α}
     {e : Fin 2 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁)
