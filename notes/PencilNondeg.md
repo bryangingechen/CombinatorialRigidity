@@ -19,7 +19,7 @@ finite multigraph without loops. Then `G` has a pencil realization that is nonde
 `exists_pencilHubConditions_not_gradedPencilNondegFeasible`, item 7). The coordinator
 checked every step of section 2 against the definitions of the blueprint on 2026-12-22, 2.7 and 2.8 included, and found
 no gap. The Lean's conditions are those of
-`PencilNondegFeasible.hub_conditions` (`Pencil/Motive.lean`), which is the necessity at `d = 3`.
+`Graph.PencilHubConditions` (`Pencil/Motive.lean`), and `PencilNondegFeasible.hub_conditions` is the necessity at `d = 3`.
 
 ## 2. The proof
 

@@ -675,6 +675,23 @@ status:
     comparator_config: ""
     literature_dependencies: []
 
+  - declaration: "CombinatorialRigidity.Molecular.pencilNondegFeasible_iff"
+    file: "CombinatorialRigidity/Molecular/Molecule/Pencil/EveryDimension/Characterization.lean"
+    description: >-
+      Which multigraphs have a nondegenerate pencil realization (phase 46; posed and proved by this
+      project, 2026; no literature source found): over any infinite field, a finite multigraph
+      without loops has a nondegenerate pencil realization in projective 3-space if and only if every
+      body of degree at least three has at most two neighbours of degree at least three and no
+      triangle contains two bodies of degree at least three (Graph.PencilHubConditions). The
+      multigraph need not be simple, and the realization need not have the deficiency rank. The same
+      two conditions characterize the multigraphs with a nondegenerate pencil realization in every
+      dimension d >= 3:
+      CombinatorialRigidity.Molecular.gradedPencilNondegFeasible_iff_hub_conditions.
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+    literature_dependencies: []
+
 # how it was produced. Extra per-entry fields are allowed.
 automation:                                                      # [required]
   methods:                                                       # one entry per distinct phase/run/tool
@@ -771,7 +788,7 @@ review:
   notes: >-
     No external human peer review. Confidence rests on: a fully green CI build on every push
     (Lean compile, blueprint web/PDF, and checkdecls cross-checking every blueprint \lean{...}
-    pointer against the Lean environment); per-result `#print axioms` checks (all twenty-one
+    pointer against the Lean environment); per-result `#print axioms` checks (all twenty-two
     main results use only propext / Classical.choice / Quot.sound); the lakefile's `warn.sorry`
     backstop; and continuous AI-agent review (between-phase cleanup rounds auditing
     Lean/blueprint divergence and long proofs, plus /code-review and friction-review passes),
@@ -1010,6 +1027,18 @@ alignment:
         Graph.graded_pencil_realization_theorem (phase 42k; the first two conjuncts), and the
         generic theorem CombinatorialRigidity.Molecular.hasGradedNondegPencilRealization_of_simple
         (phases 42l-42m; the third).
+
+    - source: "The multigraphs with a nondegenerate pencil realization (posed and proved by this project, 2026; no literature source found)"
+      lean: "CombinatorialRigidity.Molecular.pencilNondegFeasible_iff, CombinatorialRigidity.Molecular.gradedPencilNondegFeasible_iff_hub_conditions"
+      module: "CombinatorialRigidity/Molecular/Molecule/Pencil/EveryDimension/Characterization.lean"
+      status: "proved"
+      note: >-
+        Over any infinite field, for a finite multigraph without loops, at d = 3 and in every
+        dimension d >= 3 (phase 46). The two conditions on the multigraph are
+        Graph.PencilHubConditions. They are necessary over any field, and also without finiteness
+        (CombinatorialRigidity.Molecular.GradedPencilNondegFeasible.hub_conditions). Over every
+        finite field they are not sufficient, in any dimension d >= 3
+        (CombinatorialRigidity.Molecular.exists_pencilHubConditions_not_gradedPencilNondegFeasible).
 
 # acknowledgements - optional credits for libraries, tools, discussions, etc.
 acknowledgements: >-

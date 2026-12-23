@@ -10,10 +10,11 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Emb
 /-!
 # Nondegenerate pencil realizations in every dimension
 
-`def:pencil-d-nondegenerate`, `lem:pencil-d-nondegenerate-necessary` and
-`lem:pencil-nondegenerate-three` (`blueprint/src/chapter/pencil-realizations.tex`,
-`sec:pencil-nondegenerate` and `sec:pencil-realization-three`), and nondegeneracy under linear maps,
-for `lem:pencil-lift-realization` and `lem:pencil-nondegenerate-dimensions`
+`def:pencil-d-nondegenerate`, `lem:pencil-d-nondegenerate-necessary`,
+`lem:pencil-nondegenerate-three` and `lem:pencil-nondegenerate-necessary`
+(`blueprint/src/chapter/pencil-realizations.tex`, `sec:pencil-nondegenerate` and
+`sec:pencil-realization-three`), and nondegeneracy under linear maps, for
+`lem:pencil-lift-realization` and `lem:pencil-nondegenerate-dimensions`
 (`blueprint/src/chapter/pencil-nondegenerate.tex`). A pencil realization in grade `k` (dimension
 `d = k + 1`) is *nondegenerate* (`IsNondegPencilPlaneRealization`) when its normals and subspaces
 satisfy `PencilNondegConditions`: the normals of the two ends of every link are linearly
@@ -30,8 +31,9 @@ feasibilities and the two generic realizations agree (`gradedPencilNondegFeasibl
 
 Two conditions on the multigraph are necessary in every dimension and over any field: every hub has
 at most two neighbours that are hubs, and no triangle contains two hubs
-(`Graph.PencilHubConditions`, `GradedPencilNondegFeasible.hub_conditions`). Over an infinite field
-they are sufficient for a finite multigraph without loops (`Characterization.lean`).
+(`Graph.PencilHubConditions`, `GradedPencilNondegFeasible.hub_conditions`; at `d = 3`,
+`PencilNondegFeasible.hub_conditions`). Over an infinite field they are sufficient for a finite
+multigraph without loops (`Characterization.lean`).
 
 The conditions pull back along a linear map injective on the subspaces
 (`PencilNondegConditions.of_map`) and are kept by an injective one (`PencilNondegConditions.map`),
@@ -324,6 +326,14 @@ theorem GradedPencilNondegFeasible.hub_conditions {k : ℕ} {G : Graph α β}
           exacts [Or.inl rfl, Or.inr ⟨_, h₁⟩, Or.inr ⟨_, h₃.symm⟩]))
         fun u hu w hw => hall u hu w (hsub hw)
       omega
+
+/-- **A feasible graph satisfies the two hub conditions** (`lem:pencil-nondegenerate-necessary`):
+if `G` has a nondegenerate pencil realization, a hub has at most two neighbours that are hubs, and
+no triangle contains two hubs. It is `GradedPencilNondegFeasible.hub_conditions` in dimension three
+(`gradedPencilNondegFeasible_two_iff`). -/
+theorem PencilNondegFeasible.hub_conditions {G : Graph α β} (hfeas : PencilNondegFeasible K G) :
+    G.PencilHubConditions :=
+  ((gradedPencilNondegFeasible_two_iff G).2 hfeas).hub_conditions
 
 /-! ## Linear maps -/
 

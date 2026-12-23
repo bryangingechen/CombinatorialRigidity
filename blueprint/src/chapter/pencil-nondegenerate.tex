@@ -329,27 +329,22 @@ none.
   that $N[v] = \{v, a, b\}$ and $A_v \subseteq \{a, b\}$. We find $f$ and
   three different indices that are free at $v$, at $a$ and at $b$.
   \begin{itemize}
-    \item \emph{Both $a$ and $b$ are hubs.} They are not adjacent, as
-      otherwise $v$, $a$ and $b$ form a triangle with two hubs. So
+    \item \emph{The bodies $a$ and $b$ are not adjacent.} Then
       $b \notin A_a$ and $a \notin A_b$. The sets $A_a \setminus \{a\}$
       and $A_b \setminus \{b\}$ have at most two members each. We give
       their members the indices $3$ and $4$ so that $f$ is injective on
       each set. If the sets are disjoint, this is clear. If they share a
-      body, we give it the index $3$ and all others the index $4$. With
-      $f(a) = 1$ and $f(b) = 2$ the map $f$ is injective on $A_v$, $A_a$
-      and $A_b$. The index $2$ is free at $a$, the index $1$ at $b$ and
-      the index $3$ at $v$.
-    \item \emph{Exactly one is a hub,} say $a$. Let $f(a) = 1$, and give
-      the at most two other members of $A_a$ the indices $3$ and $4$, and
-      every other hub the index $3$. Then $2$ is free at $a$. The body $b$
-      has at most two neighbours. One of them is $v$, which is not a hub,
-      so $|A_b| \le 1$. Hence one of the indices $3$ and $4$ is free at
-      $b$. As $A_v = \{a\}$, the other one is free at $v$.
-    \item \emph{Neither is a hub.} Then $A_v = \emptyset$, and
-      $|A_a| \le 1$ and $|A_b| \le 1$ as before. We give every hub the
-      index $1$. Then $2$ is free at $a$, $3$ at $b$ and $4$ at $v$.
+      body, we give it the index $3$ and all others the index $4$. We put
+      $f(a) = 1$ if $a$ is a hub, and $f(b) = 2$ if $b$ is a hub. Then
+      $f$ is injective on $A_v$, $A_a$ and $A_b$. The index $2$ is free at
+      $a$, the index $1$ at $b$ and the index $3$ at $v$.
+    \item \emph{They are adjacent.} We take $f$ as in condition~(i) at
+      the edge $ab$, with different indices $j$, free at $a$, and $k$,
+      free at $b$. The bodies $v$, $a$ and $b$ form a triangle, so at most
+      one of $a$ and $b$ is a hub, by~(B). Hence $A_v$ has at most one
+      member. So some index other than $j$ and $k$ is free at $v$.
   \end{itemize}
-  In each case the points of $v$, $a$ and $b$ are, up to sign, three
+  In both cases the points of $v$, $a$ and $b$ are, up to sign, three
   different basis vectors, and they are linearly independent.
 \end{proof}
 

@@ -1006,21 +1006,12 @@ the two conditions of claim (c).
 \end{lemma}
 \begin{proof}
   \leanok
-  % lem:pencil-mutually-incident: the Lean argues with the points and the normals (the note below).
-  \uses{lem:pencil-d-nondegenerate-necessary, lem:pencil-nondegenerate-three,
-        lem:pencil-mutually-incident}
+  \uses{lem:pencil-d-nondegenerate-necessary, lem:pencil-nondegenerate-three}
   The multigraph $G$ has a pencil realization that is nondegenerate in
   dimension three in the sense of \cref{def:pencil-d-nondegenerate}
   (\cref{lem:pencil-nondegenerate-three}). So the statement is
   \cref{lem:pencil-d-nondegenerate-necessary} at $d = 3$.
 \end{proof}
-
-\begin{fmlnote}
-  The proof above passes to the polar realization. The formalization
-  repeats the argument of \cref{lem:pencil-d-nondegenerate-necessary}
-  for the points and the normals of the given realization, with the
-  incidences of \cref{lem:pencil-mutually-incident}.
-\end{fmlnote}
 
 At $K_4$ every body $v$ has degree three and $|N_{\ge 3}[v]| = 4$, so
 $K_4$ has no nondegenerate realization

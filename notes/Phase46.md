@@ -5,11 +5,11 @@ the theorem was proved on paper (`notes/PencilNondeg.md` §2), and is in Lean in
 Claim (c) is restated by the two conditions (item 4), at the PI's word. A nondegenerate realization can restrict to every
 subgraph (item 5), and can have different panels at every edge in no triangle, also at the deficiency rank (items 6a, 6b). Over
 a finite field the two conditions are not sufficient (item 7). Which multigraphs satisfy claim (b), added by the PI on 2026-12-22,
-is answered (item 8). **Next: item 9a, the last changes to the Lean, then 9b, the close.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
+is answered (item 8). The last changes to the Lean are made (item 9a). **Next: item 9b, the close.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
 
 ## Current state
 
-**Items 1 to 8 are done**, so the theorem is: a finite multigraph without loops has a pencil realization that is
+**Items 1 to 9a are done, and 9b, the close, is what is left.** So the theorem is: a finite multigraph without loops has a pencil realization that is
 nondegenerate in dimension `d ≥ 3`, over an infinite field, exactly when (A) every body of degree at least three has at most two
 neighbours of degree at least three, that is, `|N_{≥3}[v]| ≤ 3` at every body `v`, and (B) no triangle contains two bodies of
 degree at least three. At `d = 3` it is `pencilNondegFeasible_iff`
@@ -39,7 +39,7 @@ and two are left.
 - **Loops and infinite degrees.** `Graph.PencilHub` uses a natural-number degree, zero where infinitely many edges
   meet. The theorem assumes finitely many bodies, no loops, and local finiteness or `[Finite β]`.
 - **The proof goes through the chart that exists**: `steerSet`, `mem_steerSet_iff` (`EveryDimension/Lift.lean`), and
-  `exists_forall_mem_of_isZariskiOpen` (`EveryDimension/Feasible.lean`) reduce it to one parameter point for each condition;
+  `exists_forall_mem_of_isZariskiOpen` (`EveryDimension/ZariskiOpen.lean`) reduce it to one parameter point for each condition;
   `exists_injective_extension_of_isFin3SelectorOf` (`Witness.lean`) fills the slots of a product from an index map.
 - **Every statement lands with its blueprint node in the same commit** (forward mode). The nodes go into
   `pencil-realizations.tex` and `pencil-nondegenerate.tex`, by `blueprint/AUTHORING.md` principles A to F.
@@ -53,7 +53,7 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 - [x] **1. The theorem at `d = 3`** (2.1 to 2.3): (A) and (B) give `PencilNondegFeasible K G`; with `hub_conditions`, an `iff`.
 - [x] **2. The theorem in dimension `d`** (2.4, 2.5): the `iff` for `GradedPencilNondegFeasible`, necessity proved directly in
   dimension `d` and over any field; `gradedPencilNondegFeasible_iff` becomes its corollary.
-- [x] **3. The old proof deleted**: 21 declarations of `EveryDimension/Feasible.lean`, and two lemmas of `Realization.lean` that
+- [x] **3. The old proof deleted**: 21 declarations of `EveryDimension/Feasible.lean` (now `ZariskiOpen.lean`), and two lemmas of `Realization.lean` that
   served them alone. The proof of `lem:pencil-nondegenerate-dimensions` went with item 2; no node served it alone.
 - [x] **4. Claim (c) restated**: `Graph.graded_pencil_claims`, `PencilClaims`, `pencilClaims_of_nonempty` and
   `pencil_realization_theorem` with (A) and (B) in place of feasibility, the old form a corollary; the witnesses of
@@ -67,7 +67,7 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 - [x] **7. The finite-field example** (2.6): infinite cannot be dropped from the theorem.
 - [x] **8. Which multigraphs satisfy claim (b)**: those without loops in which the ends of every multiple edge are in a
   set of bodies whose simple graph has deficiency zero. The overview's first open question, answered.
-- [ ] **9a. The last changes to the Lean** (*Hand-off*): `EveryDimension/Feasible.lean` renamed, the necessity at `d = 3` from the
+- [x] **9a. The last changes to the Lean**: `EveryDimension/Feasible.lean` renamed `ZariskiOpen.lean`, the necessity at `d = 3` from the
   one in dimension `d`, the index lemma in two cases, and `pencilNondegFeasible_iff` a main result, with its witness.
 - [ ] **9b. The close.**
 
@@ -80,29 +80,8 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 9a**, then 9b, the close, by `PHASE-BOUNDARIES.md` *When this commit closes a phase*. The
-choices in them are settled (*Decisions*, the PI on the close). Read in the source on 2026-12-23; nothing below was compiled.
-
-**Item 9a, the Lean.** No statement of a main result changes.
-- *The rename*: `EveryDimension/Feasible.lean` becomes `EveryDimension/ZariskiOpen.lean`, as polynomial functions and Zariski-open sets
-  are what it has since item 3. Importers: `Lift.lean` and `CombinatorialRigidity.lean`; `notes/FRICTION.md` and this note name it. Its
-  one other lemma, `exists_hasPencilPlaneRealization`, goes to `Realization.lean`, after
-  `PanelHingeFramework.hasPencilPlaneRealization_toPatchedBodyHinge`, from which it follows.
-- *The necessity at `d = 3`*: `PencilNondegFeasible.hub_conditions` moves from `Motive.lean` to `EveryDimension/Nondegenerate.lean`, in one line
-  from `gradedPencilNondegFeasible_two_iff` and `GradedPencilNondegFeasible.hub_conditions`, without `[Finite α]`; all its users are
-  downstream. `not_pencilNondegFeasible_of_triangle_two_hubs` then has no user and no pin, and goes (this note said until 2026-12-23
-  that it has others). `PencilNondegFeasible.ncard_closedHubNbhd_le_three` has other users and stays. Then what those two proofs alone
-  used, by a search of each name. In the blueprint the note after `lem:pencil-nondegenerate-necessary` goes, and the edge of its
-  proof to `lem:pencil-mutually-incident`.
-- *The index lemma*: `Graph.exists_isPencilIndexing_triple` in two cases in place of three. If `a` and `b` are not adjacent,
-  `exists_index_of_not_adj` gives `f`, and the free indices are `1` at `a`, `0` at `b` and `2` at `v`, hubs or not. If they are adjacent,
-  `Graph.exists_isPencilIndexing_pair` gives `f` and two different indices, free at `a` and at `b`; by (B) at most one of the two is a
-  hub, so the hubs near `v` have at most one index, and a fourth is free at `v`. `exists_isPencilIndexing_triple_of_hub` and
-  `ncard_closedHubNbhd_le_one` go; `injOn_triple` has other users. The proof of `thm:pencil-nondegenerate-characterization`,
-  condition (iii), follows.
-- *The main result*: `pencilNondegFeasible_iff` joins `main_results` and `alignment` of `formalization.yaml`, the 22nd ("all twenty-one" is
-  there once). Its witness in `Nonvacuity.lean`, `pencilNondegFeasible_iff_witness`, says that `K_{2,3}` is nondegeneracy-feasible, by the
-  theorem from the two conditions, and takes the place of `k23_pencilNondegFeasible`, which builds a realization by hand.
+**The next concrete commit is item 9b, the close**, by `PHASE-BOUNDARIES.md` *When this commit closes a phase*. The choices in it are
+settled (*Decisions*, the PI on the close).
 
 **Item 9b, what the close touches.**
 - *Status*: the ROADMAP row 46 and §46; `README.md`, `home_page/index.md` (its *Project status* and the phase table),
@@ -125,6 +104,9 @@ After Phase 46 (the PI, 2026-12-22, *Decisions*): the Lean cleanup PENCIL-STEPS,
   `EveryDimension/Feasible.lean`, whose name is out of date" and "whether `pencilNondegFeasible_iff` becomes a main result in
   `formalization.yaml`", the PI answered: "Yes, and please go with your recommendations for those items." The recommendations: both, as
   item 9a has them.
+- **Item 9a, as built** (2026-12-23). The necessity at `d = 3` is that of dimension `d`, without `[Finite α]`; with its old proof went
+  `not_pencilNondegFeasible_of_triangle_two_hubs` and `linearIndependent_triple_of_linearIndepOn`. The two cases of
+  `Graph.exists_isPencilIndexing_triple` are `a` and `b` adjacent or not. The witness is at `K_{2,3}`.
 - **Item 8 added, and what comes after the phase (the PI, 2026-12-22).** Asked "1. Should I add this answer to Phase 46 as a small extra item
   before closing it?" (which multigraphs satisfy claim (b)), "2. Should the Lean cleanup run before PENCIL-FIGURES?" (the steps at `d = 3` from
   the general ones), and "3. For the phase after that, do you prefer ORIGAMI or IDENT-PANEL, or a short read-only study of each first?", the PI
@@ -136,35 +118,14 @@ After Phase 46 (the PI, 2026-12-22, *Decisions*): the Lean cleanup PENCIL-STEPS,
   answered: "Yes, this is approved." `Graph.PencilHubConditions` says it so, and the proofs take the bound three from
   `Graph.PencilHubConditions.ncard_closedHubNbhd_le_three`. Neither condition implies the other: `K_4` without an edge has (A) alone,
   and a body with three neighbours of degree three, in a tree, has (B) alone.
-- **Item 8, as built** (2026-12-23). (1) is `Graph.deficiency_eq_iff_forall_exists_deficiency_induce_eq_zero` (`SparseDeficiency.lean`,
-  `lem:deficiency-added-edges`), with the case of parallel edges `Graph.IsSimpleficationOf.deficiency_eq_iff`. (2) is one
-  `List.TFAE` for any `H` with `H.IsSimpleficationOf G`, in `Generic.lean`, from `m = 0` on (the text has `d ≥ 3`), and its form with
-  distinct points at `d = 3`, `Graph.hasDistinctPencilRealization_tfae`. Each direction of (i) ⇔ (ii) is a lemma over any field;
-  only claim (b) for `H` needs an infinite one. The comparison of the motions is
-  `BodyHingeFramework.infinitesimalMotions_withGraph_eq` (`AlgebraicInduction/Pinning.lean`), for any framework.
-  Checked before on small multigraphs by `notes/scripts/natural/parallel_rigid.py`.
-- **Item 7, as built** (2026-12-23), in `Characterization.lean`: `exists_pencilHubConditions_not_gradedPencilNondegFeasible`, for every
-  grade `k`, as `2 ≤ k` is not used, and `exists_pencilHubConditions_not_pencilNondegFeasible`. `N` is larger than the number of
-  subspaces of `K^{k+2}`, not of points. The overview's sentence "We make no claim about finite fields" now excepts this example.
-- **Item 6b, as built** (2026-12-23), in `Generic.lean`: `exists_isNondegPencilRealization_normal_ne` and
-  `exists_hasPencilPanelRealization_distinct`, stated with the points and normals of `def:pencil-nondegenerate`, as the overview is;
-  distinct is linearly independent there. The witness has the rank as a number, `24`.
-- **Item 6a, as built** (2026-12-23). For multigraphs: the proof does not use `G.Simple`, as it uses of a body that is not a hub
-  only that it has at most two neighbours. The condition at an edge is that the two normals are independent, one shape for all
-  cases, and no dot product is needed: the index map gives the normals too (`exists_steerNormal_eq_smul_pi_single`, of which
-  `exists_steerPoint_eq_smul_pi_single` is now a corollary). §2.8's four cases at the path `t, u, v, w` became two, `t` and `w`
-  adjacent or not. The second is one lemma, `exists_index_of_not_adj`, used three times, once in the characterization.
-- **Item 5, as built** (2026-12-22): for every subgraph at once and for multigraphs, by `Graph.exists_isPencilIndexing_path`; the
-  files `Lifted/GenericSteer.lean` and `Steer.lean` are deleted.
-- **Item 4, as built** (2026-12-22). The equivalence is the coordinator's choice of form, and `Graph.PencilHubConditions` the name of
-  (A) and (B). No further hypothesis. Part (2) of `thm:pencil-nondegenerate-rank` keeps the old form, as its proof is by feasibility.
+- **Items 4 to 8, as built.** The equivalence in claim (c) is the coordinator's choice of form; part (2) of `thm:pencil-nondegenerate-rank`
+  keeps the old one, as its proof is by feasibility. Items 5 and 6a are for multigraphs, and item 7 is for every grade `k`. Item 8 is one
+  `List.TFAE` for any `H` with `H.IsSimpleficationOf G`, checked before by `notes/scripts/natural/parallel_rigid.py`.
 - **Pushing to GitHub's `master` (the PI, 2026-12-22).** Asked whether checked Phase 46 commits other than item 4 may be pushed
   there when CI is green, and whether the `Claude-Session` line may stay in cloud workers' commits, the PI answered: "Yes, to
   both of your questions in this session." Item 4 waited for the PI's word on its statement (the entry above).
-- **Item 3, as built** (2026-12-22). `dotPerp_top` stays: `Realization.lean` and `EarFree.lean` prove the same fact inline and could
-  use it.
-- **Item 2, as built** (2026-12-22). The necessity is over any field, by one count (`PencilNondegConditions.card_add_card_le`).
-- **Item 1, as built** (2026-12-22). The choice of indices is one predicate, `Graph.IsPencilIndexing G S f t`.
+- **Items 1 and 2, as built** (2026-12-22). The choice of indices is one predicate, `Graph.IsPencilIndexing G S f t`. The necessity is over
+  any field, by one count (`PencilNondegConditions.card_add_card_le`).
 - **The open (the PI, 2026-12-22).** The question as put: "Should PENCIL-NONDEG open next, ahead of PENCIL-FIGURES, as a
   Lean formalization instead of a research phase?", with the recommendation to start "with this theorem and with claim (c)
   restated using the two conditions", and what it costs: text about to be read would change. The answer: "Yes, let's open

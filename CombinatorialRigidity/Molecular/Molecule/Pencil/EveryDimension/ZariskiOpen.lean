@@ -10,13 +10,14 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Reseed
 public import CombinatorialRigidity.Mathlib.Algebra.MvPolynomial.Monad
 
 /-!
-# Zariski-open sets, and a pencil realization from its incidences
+# Polynomial functions and Zariski-open sets
 
 The *polynomial functions* of a coordinate vector (`IsPolyFun`) and the *Zariski-open* sets they cut
-out (`IsZariskiOpen`), with their closure lemmas: finitely many nonempty ones have a common point
-over an infinite field (`exists_forall_mem_of_isZariskiOpen`). And
-`exists_hasPencilPlaneRealization`, which builds a pencil realization from normals and subspaces
-with its incidences (`lem:pencil-independent-normals`).
+out (`IsZariskiOpen`), with their closure lemmas. That a family of vectors with polynomial
+coordinates is linearly independent is an open condition (`isZariskiOpen_linearIndependent`), and
+over an infinite field finitely many nonempty Zariski-open sets have a common point
+(`exists_forall_mem_of_isZariskiOpen`). The parameters of the nondegenerate realizations of a
+multigraph form such a set (`EveryDimension/Lift.lean`).
 -/
 
 @[expose] public section
@@ -153,30 +154,6 @@ theorem exists_forall_mem_of_isZariskiOpen [Infinite K] {σ ι : Type*} [Finite 
   choose R hR0 hR using fun i => hU i (s₀ i) (hs₀ i)
   obtain ⟨s, hs⟩ := exists_common_eval_ne_zero_of_forall_exists R fun i => ⟨s₀ i, hR0 i⟩
   exact ⟨s, fun i => hR i s (hs i)⟩
-
-/-! ## A pencil realization from its incidences -/
-
-/-- **A pencil realization from normals and subspaces** (part (1) of
-`lem:pencil-independent-normals`, with some framework): nonzero normals on `V(G)`, independent at
-the ends of every link, and three-dimensional subspaces containing the normals of the closed
-neighbourhoods give a pencil realization. On a nonempty `α` it is `toPatchedBodyHinge` at the
-selector `G.endsOf`; on an empty `α`, a constant nonzero hinge. -/
-theorem exists_hasPencilPlaneRealization {k : ℕ} [NeZero k] {G : Graph α β}
-    {b : α → Fin (k + 2) → K} {plane : α → Submodule K (Fin (k + 2) → K)}
-    (hne : ∀ v ∈ V(G), b v ≠ 0)
-    (hind : ∀ e u v, G.IsLink e u v → LinearIndependent K ![b u, b v])
-    (hdim : ∀ v ∈ V(G), Module.finrank K (plane v) = 3)
-    (hmem : ∀ v ∈ V(G), ∀ w ∈ G.closedNbhd v, b w ∈ plane v) :
-    ∃ F : BodyHingeFramework K k α β, HasPencilPlaneRealization G F b plane := by
-  rcases isEmpty_or_nonempty α with hα | hα
-  · refine ⟨⟨G, fun _ => panelSupportExtensor (Pi.single 0 1) (Pi.single 1 1)⟩,
-      ⟨rfl, fun v => isEmptyElim v, fun e => ?_, fun e u => isEmptyElim u⟩,
-      fun v => isEmptyElim v, fun v => isEmptyElim v, fun e u => isEmptyElim u⟩
-    rw [panelSupportExtensor_ne_zero_iff]
-    exact linearIndependent_single_zero_one
-  · have : Inhabited α := Classical.inhabited_of_nonempty hα
-    exact ⟨_, PanelHingeFramework.hasPencilPlaneRealization_toPatchedBodyHinge
-      (PanelHingeFramework.ofNormals G G.endsOf fun p => b p.1 p.2) hne hind hdim hmem⟩
 
 theorem isZariskiOpen_linearIndependent_univ {σ ι : Type*} [Finite ι] {n : ℕ}
     (f : (σ → K) → ι → Fin n → K) (hf : ∀ i j, IsPolyFun fun s => f s i j) :

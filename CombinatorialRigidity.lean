@@ -66,7 +66,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Gen
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.GluedEnds
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.JoinIndependence
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Nondegenerate
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Feasible
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.ZariskiOpen
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.GoodEar
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Lift
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.LiftCases

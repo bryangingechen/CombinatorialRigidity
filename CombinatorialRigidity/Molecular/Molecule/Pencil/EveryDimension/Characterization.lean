@@ -247,82 +247,12 @@ theorem _root_.Graph.exists_isPencilIndexing_pair [Finite α] [Finite β] {G : G
     · exact ⟨hfA, fun w hw h => hj ⟨w, hw, by simpa using h⟩⟩
     · exact ⟨hfB, fun w hw h => hk ⟨w, hw, by simpa [huv.symm] using h⟩⟩
 
-/-- **A neighbour of a body that is not a hub, itself not a hub** (a step of
-`thm:pencil-nondegenerate-characterization`): it has at most one hub among its neighbours, as it has
-at most two neighbours. -/
-private theorem ncard_closedHubNbhd_le_one [Finite α] [Finite β] {G : Graph α β} [G.Loopless]
-    {v c : α} {e : β} (he : G.IsLink e v c) (hv : ¬ G.PencilHub v) (hc : ¬ G.PencilHub c) :
-    (G.closedHubNbhd c).ncard ≤ 1 := by
-  have hsub : G.closedHubNbhd c ⊆ G.closedNbhd c \ {v, c} := by
-    rintro w hw
-    refine ⟨hw.2, ?_⟩
-    rintro (rfl | rfl)
-    exacts [hv hw.1, hc hw.1]
-  have h1 := Set.ncard_le_ncard hsub (Set.toFinite _)
-  have h2 := Set.ncard_sdiff_add_ncard_of_subset (show ({v, c} : Set α) ⊆ G.closedNbhd c by
-    rintro w (rfl | rfl)
-    exacts [Or.inr ⟨e, he.symm⟩, Or.inl rfl]) (Set.toFinite _)
-  rw [Set.ncard_pair he.ne] at h2
-  have := ncard_closedNbhd_le_three_of_not_pencilHub hc
-  omega
-
 /-- Three different values make a map injective on `{v, a, b}`. -/
 private theorem injOn_triple {t : α → Fin 4} {v a b : α} (h1 : t v ≠ t a) (h2 : t v ≠ t b)
     (h3 : t a ≠ t b) : Set.InjOn t {v, a, b} := by
   rintro x (rfl | rfl | rfl) y (rfl | rfl | rfl) hxy
   exacts [rfl, absurd hxy h1, absurd hxy h2, absurd hxy.symm h1, rfl, absurd hxy h3,
     absurd hxy.symm h2, absurd hxy.symm h3, rfl]
-
-/-- **The indices at a body that is not a hub, with one hub among its two neighbours** (a step of
-`thm:pencil-nondegenerate-characterization`): the hub `c` has the index `0` and its point `1`, and
-the points of `v` and of the other neighbour `d` share `2` and `3`, the one of `d` avoiding the only
-hub that `d` can have near it. -/
-private theorem exists_isPencilIndexing_triple_of_hub [Finite α] [Finite β] {G : Graph α β}
-    [G.Loopless] {v c d : α} {ec ed : β} (hA : (G.closedHubNbhd c).ncard ≤ 3)
-    (hv : ¬ G.PencilHub v) (hc : G.IsLink ec v c) (hd : G.IsLink ed v d) (hcd : c ≠ d)
-    (hAv : ∀ w ∈ G.closedHubNbhd v, w = c ∨ w = d) (hhc : G.PencilHub c)
-    (hhd : ¬ G.PencilHub d) : ∃ f t, G.IsPencilIndexing {v, c, d} f t := by
-  classical
-  have hcA : c ∈ G.closedHubNbhd c := ⟨hhc, Or.inl rfl⟩
-  have h2 : (G.closedHubNbhd c \ {c}).ncard ≤ 2 := by
-    have := Set.ncard_sdiff_singleton_add_one hcA (Set.toFinite _)
-    have := hA
-    omega
-  obtain ⟨g, hg, hginj, -⟩ := exists_injOn_injOn_pair h2 h2 (p := 2) (q := 3) (by decide)
-  set f : α → Fin 4 := fun w => if w = c then 0 else g w with hf
-  obtain ⟨j, k, hjk, hj, hk, hjd⟩ : ∃ j k : Fin 4, j ≠ k ∧ (j = 2 ∨ j = 3) ∧ (k = 2 ∨ k = 3) ∧
-      ∀ w ∈ G.closedHubNbhd d, f w ≠ j := by
-    have hsub := (Set.ncard_le_one (Set.toFinite _)).1 (ncard_closedHubNbhd_le_one hd hv hhd)
-    by_cases h : ∃ w ∈ G.closedHubNbhd d, f w = 2
-    · obtain ⟨w, hw, hw2⟩ := h
-      refine ⟨3, 2, by decide, Or.inr rfl, Or.inl rfl, fun x hx => ?_⟩
-      rw [hsub x hx w hw, hw2]
-      decide
-    · push Not at h
-      exact ⟨2, 3, by decide, Or.inl rfl, Or.inr rfl, h⟩
-  refine ⟨f, fun w => if w = c then 1 else if w = d then j else k, ?_, ?_⟩
-  · have h1 : (1 : Fin 4) ≠ j ∧ (1 : Fin 4) ≠ k := by
-      rcases hj with rfl | rfl <;> rcases hk with rfl | rfl <;> decide
-    exact injOn_triple (by simpa [hc.ne, hd.ne] using h1.2.symm)
-      (by simpa [hc.ne, hd.ne, hcd.symm] using hjk.symm) (by simpa [hcd.symm] using h1.1)
-  · rintro x (rfl | rfl | rfl)
-    · refine ⟨fun y hy z hz _ => ?_, fun w hw => ?_⟩
-      · rw [(hAv y hy).resolve_right fun h => hhd (h ▸ hy.1),
-          (hAv z hz).resolve_right fun h => hhd (h ▸ hz.1)]
-      · rw [(hAv w hw).resolve_right fun h => hhd (h ▸ hw.1)]
-        rcases hk with rfl | rfl <;> simp [hf, hc.ne, hd.ne]
-    · refine ⟨fun y hy z hz hyz => ?_, fun w hw => ?_⟩
-      · by_cases h1 : y = x <;> by_cases h2 : z = x
-        · rw [h1, h2]
-        · rcases hg z with h | h <;> simp [hf, h1, h2, h] at hyz
-        · rcases hg y with h | h <;> simp [hf, h1, h2, h] at hyz
-        · exact hginj ⟨hy, h1⟩ ⟨hz, h2⟩ (by simpa [hf, h1, h2] using hyz)
-      · by_cases h1 : w = x
-        · simp [hf, h1]
-        · rcases hg w with h | h <;> simp [hf, h1, h]
-    · refine ⟨fun y hy z hz _ => (Set.ncard_le_one (Set.toFinite _)).1
-          (ncard_closedHubNbhd_le_one hd hv hhd) y hy z hz, fun w hw => ?_⟩
-      simpa [hcd.symm] using hjd w hw
 
 /-- **The indices at two bodies that are not adjacent** (a step of
 `thm:pencil-nondegenerate-characterization` and of `lem:pencil-distinct-panels`): `a` and `b` get
@@ -383,19 +313,18 @@ private theorem exists_index_of_not_adj [Finite α] [Finite β] {G : Graph α β
       rcases hg w with h | h <;> simp [h]
 
 /-- **The indices at a body with two neighbours that is not a hub** (a step of
-`thm:pencil-nondegenerate-characterization`, condition (iii)). If the neighbours `a` and `b` are
-both hubs, they are not adjacent, as no triangle has two hubs; they get the indices `0` and `1`, and
-the other members of their closed hub-neighbourhoods get `2` and `3`
-(`exists_index_of_not_adj`). If one of them is no hub, its closed hub-neighbourhood has at most one
-member. -/
+`thm:pencil-nondegenerate-characterization`, condition (iii)). If the neighbours `a` and `b` are not
+adjacent, they get the indices `0` and `1` (`exists_index_of_not_adj`), and the points of `a`, `b`
+and `v` the indices `1`, `0` and `2`. If they are adjacent, `Graph.exists_isPencilIndexing_pair`
+gives the indices of the hubs and those of the points of `a` and `b`. At most one of `a` and `b` is
+a hub, as no triangle has two, so the hubs near `v` have at most one index, and a fourth is left for
+the point of `v`. -/
 theorem _root_.Graph.exists_isPencilIndexing_triple [Finite α] [Finite β] {G : Graph α β}
     [G.Loopless] (hG : G.PencilHubConditions)
     {v a b : α} {ea eb : β} (hv : ¬ G.PencilHub v) (ha : G.IsLink ea v a) (hb : G.IsLink eb v b)
     (hab : a ≠ b) (hN : G.closedNbhd v = {v, a, b}) :
     ∃ f t, G.IsPencilIndexing {v, a, b} f t := by
   classical
-  have hA := hG.ncard_closedHubNbhd_le_three
-  have hB := hG.2
   have hva : v ≠ a := ha.ne
   have hvb : v ≠ b := hb.ne
   have hAv : ∀ w ∈ G.closedHubNbhd v, w = a ∨ w = b := by
@@ -404,12 +333,29 @@ theorem _root_.Graph.exists_isPencilIndexing_triple [Finite α] [Finite β] {G :
     rcases this with rfl | h
     · exact absurd hw.1 hv
     · exact h
-  by_cases hha : G.PencilHub a <;> by_cases hhb : G.PencilHub b
-  · -- Both are hubs, so they are not adjacent.
-    have hnadj : ∀ e, ¬ G.IsLink e a b := fun e he =>
-      hB ea e eb v a b hva hab hvb ha he hb.symm hha hhb
-    obtain ⟨f, hfa, hfb, hia, hna, hib, hnb⟩ :=
-      exists_index_of_not_adj hA hab fun ⟨e, he⟩ => hnadj e he
+  by_cases hadj : G.Adj a b
+  · obtain ⟨e, he⟩ := hadj
+    obtain ⟨f, t, ht, hft⟩ := Graph.exists_isPencilIndexing_pair hG he
+    have htab : t a ≠ t b := fun h => hab (ht (Or.inl rfl) (Or.inr rfl) h)
+    have hnot : G.PencilHub a → ¬ G.PencilHub b :=
+      hG.2 ea e eb v a b hva hab hvb ha he hb.symm
+    have hsub : (G.closedHubNbhd v).Subsingleton := by
+      intro y hy z hz
+      rcases hAv y hy with rfl | rfl <;> rcases hAv z hz with rfl | rfl
+      exacts [rfl, absurd hz.1 (hnot hy.1), absurd hy.1 (hnot hz.1), rfl]
+    obtain ⟨i, hi⟩ : ∃ i, ∀ w ∈ G.closedHubNbhd v, f w = i := by
+      rcases hsub.eq_empty_or_singleton with h | ⟨x, h⟩ <;> simp [h]
+    obtain ⟨j, hja, hjb, hji⟩ : ∃ j, j ≠ t a ∧ j ≠ t b ∧ i ≠ j :=
+      (by decide : ∀ p q r : Fin 4, ∃ j, j ≠ p ∧ j ≠ q ∧ r ≠ j) _ _ _
+    refine ⟨f, fun w => if w = v then j else t w,
+      injOn_triple (by simpa [hva.symm] using hja) (by simpa [hvb.symm] using hjb)
+        (by simpa [hva.symm, hvb.symm] using htab), ?_⟩
+    rintro x (rfl | rfl | rfl)
+    · exact ⟨hsub.injOn f, fun w hw => by simpa [hi w hw] using hji⟩
+    · simpa [hva.symm] using hft x (Or.inl rfl)
+    · simpa [hvb.symm] using hft x (Or.inr rfl)
+  · obtain ⟨f, hfa, hfb, hia, hna, hib, hnb⟩ :=
+      exists_index_of_not_adj hG.ncard_closedHubNbhd_le_three hab hadj
     refine ⟨f, fun w => if w = a then 1 else if w = b then 0 else 2,
       injOn_triple (by simp [hva, hvb]) (by simp [hva, hvb, hab.symm]) (by simp [hab.symm]), ?_⟩
     rintro x (rfl | rfl | rfl)
@@ -419,24 +365,6 @@ theorem _root_.Graph.exists_isPencilIndexing_triple [Finite α] [Finite β] {G :
       · rcases hAv w hw with rfl | rfl <;> simp [hva, hvb, hfa, hfb]
     · exact ⟨hia, fun w hw => by simpa using hna w hw⟩
     · exact ⟨hib, fun w hw => by simpa [hab.symm] using hnb w hw⟩
-  · exact exists_isPencilIndexing_triple_of_hub (hA a) hv ha hb hab hAv hha hhb
-  · obtain ⟨f, t, h⟩ := exists_isPencilIndexing_triple_of_hub (hA b) hv hb ha hab.symm
-      (fun w hw => (hAv w hw).symm) hhb hha
-    rw [Set.pair_comm b a] at h
-    exact ⟨f, t, h⟩
-  · -- Neither is a hub: one index for every hub.
-    refine ⟨fun _ => 0, fun w => if w = a then 1 else if w = b then 2 else 3,
-      injOn_triple (by simp [hva, hvb]) (by simp [hva, hvb, hab.symm]) (by simp [hab.symm]), ?_⟩
-    rintro x (rfl | rfl | rfl)
-    · refine ⟨fun y hy _ _ _ => ?_, fun w hw => ?_⟩
-      · rcases hAv y hy with rfl | rfl
-        exacts [absurd hy.1 hha, absurd hy.1 hhb]
-      · rcases hAv w hw with rfl | rfl
-        exacts [absurd hw.1 hha, absurd hw.1 hhb]
-    · exact ⟨fun y hy z hz _ => (Set.ncard_le_one (Set.toFinite _)).1
-        (ncard_closedHubNbhd_le_one ha hv hha) y hy z hz, fun w _ => by simp⟩
-    · exact ⟨fun y hy z hz _ => (Set.ncard_le_one (Set.toFinite _)).1
-        (ncard_closedHubNbhd_le_one hb hv hhb) y hy z hz, fun w _ => by simp [hab.symm]⟩
 
 /-- **The hubs near a neighbour of a hub** (a step of `lem:pencil-path-independent`): if the hub `v`
 is adjacent to `c`, at most one hub of the closed neighbourhood of `c` is neither `v` nor `c`. If

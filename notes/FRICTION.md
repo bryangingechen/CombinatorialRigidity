@@ -422,7 +422,8 @@ occurrence each.
 
 ### [idiom] A degree in `Graph.OfSimpleGraph`, and `#print axioms` of a `private` declaration
 - **Where it bit:** CLEANUP-42 round 4, task 7: `Nonvacuity.lean`'s private `k23_degree` and
-  `k23_pencilNondegFeasible` (`K_{2,3}`), and the gate's `#print axioms` of the latter.
+  `k23_pencilNondegFeasible` (`K_{2,3}`; since Phase 46 `pencilNondegFeasible_iff_witness`), and the gate's
+  `#print axioms` of the latter.
 - **Friction:** (1) no lemma gives a degree or a neighbourhood of `Graph.OfSimpleGraph H`.
   `Graph.degree_eq_ncard_adj` asks a `Simple` instance (the `[open]` entry on it), then
   `N(…, v) = {w | H.Adj v w}` by `simp [Graph.Neighbor, Graph.Adj]`; the
@@ -526,9 +527,9 @@ occurrence each.
   would not (the 42m recon's tip).
 - **Status:** idiom (resolved in-proof).
 
-### [mirror-candidate] 42l's home debts: six `dotPerp` lemmas sit in `Pencil/EveryDimension/Feasible.lean`
+### [mirror-candidate] 42l's home debts: six `dotPerp` lemmas sat in `Pencil/EveryDimension/ZariskiOpen.lean`
 - **Where it bit:** Phase 42l, build 2 (`lem:pencil-nondegenerate-dimensions`),
-  `Pencil/EveryDimension/Feasible.lean`: `dotPerp_sup`, `dotPerp_inf`, `dotPerp_antitone`, `dotPerp_top`,
+  `Pencil/EveryDimension/ZariskiOpen.lean` (then `Feasible.lean`): `dotPerp_sup`, `dotPerp_inf`, `dotPerp_antitone`, `dotPerp_top`,
   `finrank_dotPerp_add` and `finrank_dotPerp_span_singleton_of_ne_zero` are about `dotPerp`, which
   `Pencil/EveryDimension/Realization.lean` defines beside `finrank_dotPerp` and `dotPerp_dotPerp`.
   `finrank_map_of_injOn` (`Pencil/EveryDimension/Nondegenerate.lean`: a linear map injective on a subspace
@@ -6103,6 +6104,12 @@ limitations. Worth a once-over so future agents don't re-litigate.
 - **Fix:** the abstract lemma `injOn_triple` from three `≠`, each then one `simpa` at the call; the equation
   of families as a `have he`, then `rw [LinearIndepOn, he]`.
 - **Status:** idiom (resolved in-proof, one editor cycle each).
+
+### [idiom] `rw [Set.eq_empty_iff_forall_notMem.2 fun w hw => … hw.1 …]` elaborates before the set is known
+- **Where it bit:** Phase 46 item 9a, `Nonvacuity.lean` (`k23_pencilHubConditions`).
+- **Friction:** the set is still a metavariable when `rw` elaborates its argument, so `hw.1` is an "Invalid projection".
+- **Fix:** the emptiness as a `have` with its type, then `simp [hempty]`.
+- **Status:** idiom (resolved in-proof, one build cycle).
 
 ## Archived: Resolved (project-internal)
 

@@ -205,6 +205,11 @@ log's list. They were found at the close, in the history of the files.
   - `pencil-theorem.tex`, `sec:pencil-theorem-statement`: the paragraph "Parallel edges", now two;
   - `pencil-theorem.tex`, `sec:pencil-theorem-sources`: the first open question is deleted, as it is answered, so two are left;
   - `pencil-realizations.tex`: the last sentence of the paragraph after `def:pencil-d-distinct-realization`, new.
+- Item 9a (2026-12-23), the last changes to the Lean:
+  - `pencil-realizations.tex`, the subsection on dimension three: the formalization note after
+    `lem:pencil-nondegenerate-necessary` is gone, as the Lean now follows the proof;
+  - `pencil-nondegenerate.tex`, `sec:pencil-parametrization`: in the proof of `thm:pencil-nondegenerate-characterization`,
+    condition (iii) at a body with two neighbours, now in two cases in place of three.
 
 ## The findings on the Lean
 

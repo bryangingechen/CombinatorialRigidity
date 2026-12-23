@@ -28,12 +28,12 @@ satisfies the two hub conditions (`def:pencil-nondegenerate`, `thm:pencil-realiz
 The file also proves that a nondegenerate realization restricts to a subgraph, except at a hub of
 the graph that is not one of the subgraph; that the point of a body is orthogonal to the normals of
 its closed neighbourhood, so that a feasible graph has at most three members in each closed
-hub-neighbourhood and no triangle with two hubs (`lem:pencil-nondegenerate-necessary`); and that two
-hubs with three common neighbours whose points are independent have no nondegenerate realization
-(`lem:pencil-three-common-neighbours`). The last sections compare the degrees and neighbourhoods
-of a graph with those of the sides of a cut crossed by at most one edge, for the cut cases of the
-lift in every dimension (`lem:pencil-lift-two-sides`, `lem:pencil-lift-cut-edge`): a side with
-the far end of the crossing edge, and a side that no edge leaves.
+hub-neighbourhood; and that two hubs with three common neighbours whose points are independent have
+no nondegenerate realization (`lem:pencil-three-common-neighbours`). The last sections compare the
+degrees and neighbourhoods of a graph with those of the sides of a cut crossed by at most one edge,
+for the cut cases of the lift in every dimension (`lem:pencil-lift-two-sides`,
+`lem:pencil-lift-cut-edge`): a side with the far end of the crossing edge, and a side that no edge
+leaves.
 
 ## Main definitions
 
@@ -55,8 +55,8 @@ the far end of the crossing edge, and a side that no edge leaves.
 * `dotProduct_point_eq_zero_of_mem_closedNbhd` and `dotProduct_point_eq_zero_of_isLink`: the point
   of a body is orthogonal to the normals of its closed neighbourhood, so the two ends of a link are
   mutually incident (`lem:pencil-mutually-incident`, part (1)).
-* `PencilNondegFeasible.hub_conditions`: a feasible graph satisfies `Graph.PencilHubConditions`
-  (`lem:pencil-nondegenerate-necessary`).
+* `PencilNondegFeasible.ncard_closedHubNbhd_le_three`: a feasible graph has at most three members
+  in each closed hub-neighbourhood.
 * `not_isNondegPencilRealization_of_two_hubs_three_common`: two hubs with three common neighbours
   whose points are independent have no nondegenerate realization
   (`lem:pencil-three-common-neighbours`).
@@ -382,9 +382,9 @@ theorem dotProduct_normal_eq_zero_of_mem_closedNbhd
   · exact dotProduct_point_eq_zero_of_mem_closedNbhd h hv (Or.inl rfl)
   · exact dotProduct_point_eq_zero_of_isLink h hlink.symm
 
-/-- **A nondegenerate realization has at most three members in each closed hub-neighbourhood** (a
-step of `lem:pencil-nondegenerate-necessary`, its first part): for `v ∈ V(G)`, the normals of
-`G.closedHubNbhd v` are orthogonal to the nonzero point of `v`
+/-- **A nondegenerate realization has at most three members in each closed hub-neighbourhood** (the
+first condition of `lem:pencil-nondegenerate-necessary`, at one realization): for `v ∈ V(G)`, the
+normals of `G.closedHubNbhd v` are orthogonal to the nonzero point of `v`
 (`dotProduct_point_eq_zero_of_mem_closedHubNbhd`), so they span a subspace of the vectors orthogonal
 to it, of dimension `3` (`finrank_toDualPerp_single_eq`); being independent, they span one of
 dimension `(G.closedHubNbhd v).ncard` (`finrank_span_eq_card`). So `K₄`, where each closed
@@ -459,7 +459,7 @@ theorem _root_.Graph.closedHubNbhd_eq_insert {G : Graph α β} {v : α} (hv : G.
 
 /-- **A closed hub-neighbourhood of three members leaves a hub two neighbours that are hubs**: in a
 multigraph without loops the hub is not its own neighbour. With this,
-`PencilNondegFeasible.hub_conditions` gives the first of the two hub conditions. -/
+`GradedPencilNondegFeasible.hub_conditions` gives the first of the two hub conditions. -/
 theorem _root_.Graph.ncard_pencilHub_adj_le_two {G : Graph α β} [G.Loopless] {v : α}
     (hv : G.PencilHub v) (h : (G.closedHubNbhd v).ncard ≤ 3) :
     {w | G.PencilHub w ∧ G.Adj v w}.ncard ≤ 2 := by
@@ -489,29 +489,13 @@ theorem _root_.Graph.PencilHubConditions.ncard_closedHubNbhd_le_three [Finite α
 
 /-! ## Three independent vectors of `K⁴`
 
-Independence on a set `{x, y, z}` of three distinct bodies, read as that of the family
-`![f x, f y, f z]`, and the dimension `1` of the vectors orthogonal to three independent vectors.
-The triangle's obstruction below uses both. -/
-
-/-- **Independence on three distinct bodies is that of their family**: for distinct `x, y, z`,
-`LinearIndepOn K f {x, y, z}` gives `LinearIndependent K ![f x, f y, f z]`, by mathlib's
-`linearIndepOn_range_iff` at the injective `![x, y, z]`, whose range is `{x, y, z}`. -/
-theorem linearIndependent_triple_of_linearIndepOn (f : α → Fin 4 → K) {x y z : α}
-    (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) (hLI : LinearIndepOn K f {x, y, z}) :
-    LinearIndependent K ![f x, f y, f z] := by
-  have hinj : Function.Injective ![x, y, z] := by
-    intro i j hij; fin_cases i <;> fin_cases j <;> simp_all [eq_comm]
-  have hr : Set.range ![x, y, z] = {x, y, z} := by
-    simp only [Matrix.range_cons, Matrix.range_empty, Set.union_empty, Set.singleton_union]
-  rw [← hr, linearIndepOn_range_iff hinj] at hLI
-  convert hLI using 1
-  funext i; fin_cases i <;> rfl
+Independence of a family `![f x, f y, f z]`, read as that on the set `{x, y, z}` of bodies, and the
+dimension `1` of the vectors orthogonal to three independent vectors. -/
 
 /-- **Independence of `![f x, f y, f z]` gives independence on `{x, y, z}`**:
 `LinearIndependent K ![f x, f y, f z]` gives `LinearIndepOn K f {x, y, z}`, by mathlib's
 `linearIndepOn_range_iff` at `![x, y, z]`, whose range is `{x, y, z}`. It is injective, as
-`![f x, f y, f z]` is (`LinearIndependent.injective`), so `x`, `y`, `z` are distinct. The converse
-of `linearIndependent_triple_of_linearIndepOn`. -/
+`![f x, f y, f z]` is (`LinearIndependent.injective`), so `x`, `y`, `z` are distinct. -/
 theorem linearIndepOn_triple_of_linearIndependent {V : Type*} [AddCommGroup V] [Module K V]
     (f : α → V) {x y z : α} (hLI : LinearIndependent K ![f x, f y, f z]) :
     LinearIndepOn K f {x, y, z} := by
@@ -540,17 +524,16 @@ theorem finrank_toDualPerp_triple_eq {n : Fin 3 → Fin 4 → K} (hn : LinearInd
 
 /-! ## Two obstructions to nondegeneracy
 
-A triangle with two pencil hubs is not nondegeneracy-feasible, and two hubs with three common
-neighbours whose points are independent have no nondegenerate realization with those points
-(`lem:pencil-nondegenerate-necessary`, `lem:pencil-three-common-neighbours`). In each, the
-normals
-of the two hubs are independent, and the vectors orthogonal to both form a space of dimension `2`
+A graph with a closed hub-neighbourhood of more than three members is not nondegeneracy-feasible.
+And two hubs with three common neighbours whose points are independent have no nondegenerate
+realization with those points (`lem:pencil-three-common-neighbours`): the normals of the two hubs
+are independent, and the vectors orthogonal to both form a space of dimension `2`
 (`finrank_toDualPerp_pair_eq`), which holds no three independent vectors
 (`not_linearIndependent_of_dotProduct_eq_zero_pair`). -/
 
 /-- **Three vectors orthogonal to two independent vectors are dependent** (a step of
-`lem:pencil-nondegenerate-necessary` and `lem:pencil-three-common-neighbours`): they lie in
-`n_a^⊥ ∩ n_b^⊥`, of dimension two (`finrank_toDualPerp_pair_eq`). -/
+`lem:pencil-three-common-neighbours`): they lie in `n_a^⊥ ∩ n_b^⊥`, of dimension two
+(`finrank_toDualPerp_pair_eq`). -/
 theorem not_linearIndependent_of_dotProduct_eq_zero_pair {na nb : Fin 4 → K}
     (hab : LinearIndependent K ![na, nb]) (p : Fin 3 → Fin 4 → K)
     (h : ∀ i, p i ⬝ᵥ na = 0 ∧ p i ⬝ᵥ nb = 0) : ¬ LinearIndependent K p := by
@@ -570,100 +553,11 @@ theorem not_linearIndependent_of_dotProduct_eq_zero_pair {na nb : Fin 4 → K}
   rw [Fintype.card_fin, hmdim] at this
   omega
 
-/-- **A triangle with two pencil hubs is not nondegeneracy-feasible** (a step of
-`lem:pencil-nondegenerate-necessary`, its second part): let `x, y, z` be the triangle, with `y` and
-`z` hubs. At a nondegenerate realization the normals of `y` and `z` are independent, both lying in
-the closed hub-neighbourhood of `y`, and the three points of the triangle are orthogonal to both
-(`dotProduct_point_eq_zero_of_isLink`, along its edges). If `x` is not a hub, the points of
-its closed neighbourhood, which contains `x, y, z`, are independent: three independent vectors
-orthogonal to two independent ones (`not_linearIndependent_of_dotProduct_eq_zero_pair`). If `x` is
-a hub, the normals of `x, y, z` are independent, so the points of `x` and `y` lie in a space of
-dimension `1` (`finrank_toDualPerp_triple_eq`), while the points at the two ends of the link `xy`
-are independent. -/
-theorem not_pencilNondegFeasible_of_triangle_two_hubs {G : Graph α β}
-    {e₁ e₂ e₃ : β} {x y z : α} (hxy : x ≠ y) (hyz : y ≠ z) (hxz : x ≠ z)
-    (h₁ : G.IsLink e₁ x y) (h₂ : G.IsLink e₂ y z) (h₃ : G.IsLink e₃ z x)
-    (hy : G.PencilHub y) (hz : G.PencilHub z) :
-    ¬ PencilNondegFeasible K G := by
-  rintro ⟨F, normal, point, hnd⟩
-  -- `normal y, normal z` are independent: both are in the closed hub-neighbourhood of `y`.
-  have hsubyz : ({y, z} : Set α) ⊆ G.closedHubNbhd y := by
-    rintro w (rfl | rfl)
-    · exact ⟨hy, Or.inl rfl⟩
-    · exact ⟨hz, Or.inr ⟨e₂, h₂⟩⟩
-  have hLIyz : LinearIndependent K ![normal y, normal z] :=
-    (LinearIndepOn.pair_iff_linearIndependent hyz).1 ((hnd.2.2.1 y hy.1).mono hsubyz)
-  -- Every point of the triangle is orthogonal to `normal y` and `normal z` (the incidences along
-  -- its three edges).
-  have hxV : point x ⬝ᵥ normal y = 0 ∧ point x ⬝ᵥ normal z = 0 :=
-    ⟨dotProduct_point_eq_zero_of_isLink hnd.1 h₁, dotProduct_point_eq_zero_of_isLink hnd.1 h₃.symm⟩
-  have hyV : point y ⬝ᵥ normal y = 0 ∧ point y ⬝ᵥ normal z = 0 :=
-    ⟨dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₁.right_mem (Or.inl rfl),
-      dotProduct_point_eq_zero_of_isLink hnd.1 h₂⟩
-  have hzV : point z ⬝ᵥ normal y = 0 ∧ point z ⬝ᵥ normal z = 0 :=
-    ⟨dotProduct_point_eq_zero_of_isLink hnd.1 h₂.symm,
-      dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₂.right_mem (Or.inl rfl)⟩
-  by_cases hx : G.PencilHub x
-  · -- `x` is a hub too: `normal x, normal y, normal z` are independent (the closed
-    -- hub-neighbourhood of `x`), so `point x, point y` lie in `Vxyz`, of dimension `1`, while the
-    -- link `e₁` makes them independent.
-    have hsubxyz : ({x, y, z} : Set α) ⊆ G.closedHubNbhd x := by
-      rintro w (rfl | rfl | rfl)
-      · exact ⟨hx, Or.inl rfl⟩
-      · exact ⟨hy, Or.inr ⟨e₁, h₁⟩⟩
-      · exact ⟨hz, Or.inr ⟨e₃, h₃.symm⟩⟩
-    have hLI3n : LinearIndepOn K normal {x, y, z} := (hnd.2.2.1 x h₁.left_mem).mono hsubxyz
-    have hLItriple : LinearIndependent K ![normal x, normal y, normal z] :=
-      linearIndependent_triple_of_linearIndepOn normal hxy hxz hyz hLI3n
-    set Vxyz : Submodule K (Fin 4 → K) :=
-      ⨅ j : Fin 3, LinearMap.ker
-        ((Pi.basisFun K (Fin 4)).toDual.flip (![normal x, normal y, normal z] j))
-      with hVxyz
-    have hVxyzdim : Module.finrank K Vxyz = 1 := finrank_toDualPerp_triple_eq hLItriple
-    have hmemxyz : ∀ w : Fin 4 → K, w ∈ Vxyz ↔
-        ∀ j, w ⬝ᵥ (![normal x, normal y, normal z] j) = 0 := by
-      intro w
-      simp only [hVxyz, Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.flip_apply,
-        piBasisFun_toDual_eq_dotProduct]
-    have hxV3 : point x ∈ Vxyz := by
-      rw [hmemxyz]; intro j; fin_cases j
-      · simpa using dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₁.left_mem (Or.inl rfl)
-      · simpa using dotProduct_point_eq_zero_of_isLink hnd.1 h₁
-      · simpa using dotProduct_point_eq_zero_of_isLink hnd.1 h₃.symm
-    have hyV3 : point y ∈ Vxyz := by
-      rw [hmemxyz]; intro j; fin_cases j
-      · simpa using dotProduct_point_eq_zero_of_isLink hnd.1 h₁.symm
-      · simpa using dotProduct_point_eq_zero_of_mem_closedNbhd hnd.1 h₁.right_mem (Or.inl rfl)
-      · simpa using dotProduct_point_eq_zero_of_isLink hnd.1 h₂
-    have hLIxy : LinearIndependent K ![point x, point y] := hnd.2.1 e₁ x y h₁
-    have hsub2 : Submodule.span K (Set.range ![point x, point y]) ≤ Vxyz := by
-      rw [Submodule.span_le]
-      rintro _ ⟨j, rfl⟩
-      fin_cases j
-      · exact hxV3
-      · exact hyV3
-    have hdim2 : Module.finrank K (Submodule.span K (Set.range ![point x, point y])) = 2 := by
-      rw [finrank_span_eq_card hLIxy]; simp
-    have hmono := Submodule.finrank_mono hsub2
-    rw [hdim2, hVxyzdim] at hmono
-    omega
-  · -- `x` is not a hub: `point x, point y, point z` are independent (the closed neighbourhood of
-    -- `x`), three vectors orthogonal to `normal y` and `normal z`.
-    have hsubpts : ({x, y, z} : Set α) ⊆ G.closedNbhd x := by
-      rintro w (rfl | rfl | rfl)
-      · exact Or.inl rfl
-      · exact Or.inr ⟨e₁, h₁⟩
-      · exact Or.inr ⟨e₃, h₃.symm⟩
-    have hLI3p : LinearIndepOn K point {x, y, z} := (hnd.2.2.2 x h₁.left_mem hx).mono hsubpts
-    refine not_linearIndependent_of_dotProduct_eq_zero_pair hLIyz _ (fun i => ?_)
-      (linearIndependent_triple_of_linearIndepOn point hxy hxz hyz hLI3p)
-    fin_cases i
-    exacts [hxV, hyV, hzV]
-
-/-- **Feasibility bounds the hub neighbourhoods** (a step of `lem:pencil-nondegenerate-necessary`):
-if `G` is nondegeneracy-feasible, every closed hub-neighbourhood has at most three members
-(`ncard_closedHubNbhd_le_three_of_isNondegPencilRealization`; it is empty at a body outside
-`V(G)`). -/
+/-- **Feasibility bounds the hub neighbourhoods** (the first condition of
+`lem:pencil-nondegenerate-necessary`, in its second form): if `G` is nondegeneracy-feasible, every
+closed hub-neighbourhood has at most three members
+(`ncard_closedHubNbhd_le_three_of_isNondegPencilRealization`; it is empty at a body outside `V(G)`).
+-/
 theorem PencilNondegFeasible.ncard_closedHubNbhd_le_three [Finite α] {G : Graph α β}
     (hfeas : PencilNondegFeasible K G) (w : α) : (G.closedHubNbhd w).ncard ≤ 3 := by
   obtain ⟨F, normal, point, hnd⟩ := hfeas
@@ -675,20 +569,6 @@ theorem PencilNondegFeasible.ncard_closedHubNbhd_le_three [Finite α] {G : Graph
       · exact hw hxhub.1
       · exact hw hlink.left_mem
     rw [hempty]; simp
-
-/-- **A feasible graph satisfies the two hub conditions** (`lem:pencil-nondegenerate-necessary`): if
-`G` is nondegeneracy-feasible, a hub has at most two neighbours that are hubs, as its closed
-hub-neighbourhood has at most three members (`PencilNondegFeasible.ncard_closedHubNbhd_le_three`)
-and `G` has no loops, and no triangle contains two pencil hubs
-(`not_pencilNondegFeasible_of_triangle_two_hubs`). -/
-theorem PencilNondegFeasible.hub_conditions [Finite α] {G : Graph α β}
-    (hfeas : PencilNondegFeasible K G) : G.PencilHubConditions := by
-  have : G.Loopless := by
-    obtain ⟨F, normal, point, hnd⟩ := hfeas
-    exact ⟨fun e v he => zero_ne_one ((hnd.2.1 e v v he).injective (a₁ := 0) (a₂ := 1) rfl)⟩
-  exact ⟨fun v hv => Graph.ncard_pencilHub_adj_le_two hv (hfeas.ncard_closedHubNbhd_le_three v),
-    fun e₁ e₂ e₃ x y z hxy hyz hxz h₁ h₂ h₃ hy hz =>
-      not_pencilNondegFeasible_of_triangle_two_hubs hxy hyz hxz h₁ h₂ h₃ hy hz hfeas⟩
 
 /-- **Two hubs with three common neighbours** (`lem:pencil-three-common-neighbours`, its first
 part): if `a ≠ b` are pencil hubs of `G` with common neighbours `x, y, z` whose points are linearly
