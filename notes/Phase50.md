@@ -1,16 +1,14 @@
 # Phase 50 — SPACE-BODIES: bodies and hinges on the sphere and in hyperbolic space (work log)
 
-**Status:** in progress, opened 2026-12-23, beside Phase 48. Commits 1 to 7 of 8 are done. Next concrete task: commit 8, the close.
-Plan, statements and credit: `notes/SpaceForms.md`. Summary: ROADMAP §50.
+**Status:** ✓ complete, opened and closed 2026-12-23, beside Phase 48. All eight commits of the plan are done, and with them SPACE-FORMS. Plan,
+statements and credit: `notes/SpaceForms.md`. Summary: ROADMAP §50.
 
 ## Current state
 
-The next step is commit 8 (*Hand-off*). The chapter `blueprint/src/chapter/space-bodies.tex` (`sec:space-bodies`) has all nodes, green, with statements and
-proofs in full. The files: `Screws.lean`, the isomorphism of screws and alternating matrices (`screwMatrixEquiv`) and the hinge as a kernel;
-`Bodies.lean`, the space of motions without a metric (`projectiveBodyMotions`) and its isomorphism with the library's infinitesimal motions (`screwMotionsEquiv`);
-`BodyVelocities.lean`, the motions by velocities (`bodyMotions`, `bodyMotionsIn`), rigidity, and the isomorphisms with the space without a metric;
-`BodyPosition.lean`, flats, panels and pencils, and moving a framework into a geometry (`IsMovable`);
-`Molecular.lean`, the count without a metric and the theorems in `K^d`; `MolecularCurved.lean`, the theorems on `S^d` and in `H^d`.
+All five items of the plan are in Lean, and every node of `blueprint/src/chapter/space-bodies.tex` (`sec:space-bodies`) is green. The files, in `SpaceForms/`:
+`Screws` (screws are alternating matrices), `Bodies` (the space of motions without a metric), `BodyVelocities` (motions by velocities), `BodyPosition` (flats, panels, pencils,
+and moving a framework into a geometry), `Molecular` (the theorems in `K^d`), `MolecularCurved` (on `S^d` and in `H^d`). Six rows joined `formalization.yaml`'s main results,
+with witnesses at the triangle in `Nonvacuity.lean`; the main results and the witnesses use only the three standard axioms.
 
 ## Checklist (the commits of the plan)
 
@@ -21,7 +19,7 @@ proofs in full. The files: `Screws.lean`, the isomorphism of screws and alternat
 - [x] **5.** `SpaceForms/BodyPosition.lean`: `def:flat`, `def:flat-in`, `def:body-panels` and `sec:space-bodies-position`.
 - [x] **6.** `SpaceForms/Molecular.lean`: `thm:projective-body-count`, `thm:bodies-euclidean`, `cor:molecular-euclidean`.
 - [x] **7.** `thm:bodies-curved`, `cor:molecular-curved`.
-- [ ] **8.** The close, with the rows for `formalization.yaml` and their witnesses.
+- [x] **8.** The close, with the rows for `formalization.yaml` and their witnesses.
 
 ## Blockers / open questions
 
@@ -29,8 +27,7 @@ None.
 
 ## Hand-off / next phase
 
-**Next concrete commit: 8.** The close, by the checklist of `PHASE-BOUNDARIES.md`: rows for `formalization.yaml` with witnesses in `Nonvacuity.lean` (the triangle, which has
-deficiency zero, in each geometry), `#print axioms`, the status pages, and one reading of the chapter.
+SPACE-FORMS is done; no phase waits for this one. Phase 48 (`notes/Phase48.md`) stays open, and its hand-off names the next task.
 
 ## The main theorems, checked against their meaning
 

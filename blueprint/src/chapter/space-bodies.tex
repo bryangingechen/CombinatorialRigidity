@@ -402,10 +402,10 @@ that a framework can be moved away from such positions.
   For $S^d$ take $g = 1$. For $H^d$, we may suppose that the last
   coordinate of each $z_i$ is not zero (\cref{lem:move-vectors}).
   Multiply the last coordinate of all vectors by one large number $t$.
-  Then $z_i \cdot \ell z_i < 0$ for every $i$, where
-  $\ell = \operatorname{diag}(1, \dots, 1, -1)$. A vector $z$ with
-  $z \cdot \ell z < 0$ has a last coordinate that is not zero, and
-  $\pm z / \sqrt{- z \cdot \ell z}$, with the sign of this coordinate,
+  Then $z_i \cdot p z_i < 0$ for every $i$, where
+  $p = \operatorname{diag}(1, \dots, 1, -1)$. A vector $z$ with
+  $z \cdot p z < 0$ has a last coordinate that is not zero, and
+  $\pm z / \sqrt{- z \cdot p z}$, with the sign of this coordinate,
   lies in $H^d$.
 \end{proof}
 
@@ -421,9 +421,9 @@ that a framework can be moved away from such positions.
 \begin{proof}
   \leanok
   Every nonzero vector of $H$ is a multiple of a point of $S^d$ in $H$. For
-  $X = H^d$, let $x \in H^d \cap H$ and $z \in H$. For small
-  $\varepsilon > 0$ the vector $y = x + \varepsilon z$ satisfies
-  $y \cdot \ell y < 0$, so it is a multiple of a point of $H^d$ in $H$. And
+  $X = H^d$, let $p = \operatorname{diag}(1, \dots, 1, -1)$, let
+  $x \in H^d \cap H$ and $z \in H$. For small $\varepsilon > 0$ the vector
+  $y = x + \varepsilon z$ satisfies $y \cdot p y < 0$, so it is a multiple of a point of $H^d$ in $H$. And
   $z = \varepsilon^{-1} (y - x)$.
 \end{proof}
 
@@ -560,6 +560,15 @@ bodies, where $d_G(P)$ is the number of edges that join different parts
   motions of this framework has the dimension of the space of projective
   motions (\cref{thm:body-motions-euclidean}).
 \end{proof}
+
+\begin{fmlnote}
+  In the formalization the bodies are the elements of a finite type, and a
+  motion has a field for each element. An element that is not a vertex of
+  $G$ would be one more body without a hinge. So the statements (2) and (3)
+  assume that every element is a vertex of $G$. The hinges are given for
+  the edges of $G$ only. The same holds on the sphere and in hyperbolic
+  space (\cref{thm:bodies-curved}).
+\end{fmlnote}
 
 \begin{corollary}[The molecular conjecture in $K^d$]
   \label{cor:molecular-euclidean}

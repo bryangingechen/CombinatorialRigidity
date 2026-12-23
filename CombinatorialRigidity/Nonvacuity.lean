@@ -16,6 +16,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Realization
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Pair
 public import CombinatorialRigidity.PebbleGame.Correctness
 public import CombinatorialRigidity.SpaceForms.Laman
+public import CombinatorialRigidity.SpaceForms.MolecularCurved
 public import Mathlib.Combinatorics.SimpleGraph.Star
 public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
@@ -45,6 +46,13 @@ consequence of that induction and a lemma beside it.
   of a framework that is rigid in the geometry of `diag(1, 1, -1)`.
 * `laman_unitSphere_witness`, `laman_hyperboloid_witness`: Laman's theorem on the sphere and in the
   hyperbolic plane, at `K₂`, which has a rigid framework there.
+* `exists_hasPanels_finrank_bodyMotions_eq_witness`,
+  `exists_hasPencils_finrank_bodyMotions_eq_witness`: the molecular theorem and the pencil theorem
+  by velocities, at the triangle, in the plane and in 3-space. Three bodies, each two of them joined
+  by a hinge, have deficiency zero, so the frameworks that the theorems give are rigid.
+* `exists_hasPanels_unitSphere_witness`, `exists_hasPencils_unitSphere_witness`,
+  `exists_hasPanels_hyperboloid_witness`, `exists_hasPencils_hyperboloid_witness`: the same on the
+  sphere and in hyperbolic space, in dimensions two and three.
 * `linearRigidityMatroid_eq_rigidityMatroid_witness`: on two vertices, a placement at which the
   linear rigidity matroid equals the planar count matroid, and at which the row of `K₂`'s one
   edge is independent.
@@ -967,6 +975,101 @@ theorem exists_liftedPicture_witness :
     hends⟩
 
 end
+
+/-! ### The rows on bodies and hinges by velocities, at the triangle
+
+Three bodies, each two of them joined by a hinge, have deficiency zero in the plane and in 3-space
+(`top_fin_three_shadowGraph_isKDof_zero`). So the frameworks that the theorems give are rigid. -/
+
+open SpaceForms in
+/-- **The molecular theorem by velocities, at the triangle in the plane**:
+`SpaceForms.exists_hasPanels_finrank_bodyMotions_eq` at `K₃` and `d = 2`. Three bodies in the plane,
+each two of them joined at a point, have a rigid framework in which the two hinges of each body lie
+on a line. -/
+theorem exists_hasPanels_finrank_bodyMotions_eq_witness :
+    ∃ ℓ : Sym2 (Fin 3) → AffineSubspace ℝ (Fin 2 → ℝ),
+      (∀ e ∈ E((⊤ : SimpleGraph (Fin 3)).shadowGraph), IsFlat 2 (ℓ e)) ∧
+        HasPanels (⊤ : SimpleGraph (Fin 3)).shadowGraph ℓ ∧
+          BodyRigid (⊤ : SimpleGraph (Fin 3)).shadowGraph ℓ := by
+  obtain ⟨ℓ, h1, h2, h3⟩ := exists_hasPanels_finrank_bodyMotions_eq ℝ (d := 2) le_rfl
+    (shadowGraph_vertexSet (⊤ : SimpleGraph (Fin 3)))
+  rw [(top_fin_three_shadowGraph_isKDof_zero (by decide)).deficiency_eq] at h3
+  exact ⟨ℓ, h1, h2, (bodyRigid_iff_finrank_le _ ℓ).2 (by omega)⟩
+
+open SpaceForms in
+/-- **The pencil theorem by velocities, at the triangle in space**:
+`SpaceForms.exists_hasPencils_finrank_bodyMotions_eq` at `K₃` and `d = 3`. Three bodies in space,
+each two of them joined by a hinge, have a rigid framework in which the two hinges of each body are
+lines of one plane through one point. -/
+theorem exists_hasPencils_finrank_bodyMotions_eq_witness :
+    ∃ ℓ : Sym2 (Fin 3) → AffineSubspace ℝ (Fin 3 → ℝ),
+      (∀ e ∈ E((⊤ : SimpleGraph (Fin 3)).shadowGraph), IsFlat 2 (ℓ e)) ∧
+        HasPencils (⊤ : SimpleGraph (Fin 3)).shadowGraph ℓ ∧
+          BodyRigid (⊤ : SimpleGraph (Fin 3)).shadowGraph ℓ := by
+  obtain ⟨ℓ, h1, h2, h3⟩ := exists_hasPencils_finrank_bodyMotions_eq ℝ (d := 3) le_rfl
+    (shadowGraph_vertexSet (⊤ : SimpleGraph (Fin 3)))
+  rw [(top_fin_three_shadowGraph_isKDof_zero (by decide)).deficiency_eq] at h3
+  exact ⟨ℓ, h1, h2, (bodyRigid_iff_finrank_le _ ℓ).2 (by omega)⟩
+
+open SpaceForms in
+/-- **The molecular theorem on the sphere, at the triangle**:
+`SpaceForms.exists_hasPanels_unitSphere` at `K₃` and `d = 2`. The framework is rigid. -/
+theorem exists_hasPanels_unitSphere_witness :
+    ∃ H : Sym2 (Fin 3) → Submodule ℝ (Fin 3 → ℝ),
+      (∀ e ∈ E((⊤ : SimpleGraph (Fin 3)).shadowGraph), IsFlatIn (unitSphere 2) 2 (H e)) ∧
+        HasPanelsIn (unitSphere 2) (⊤ : SimpleGraph (Fin 3)).shadowGraph H ∧
+          BodyRigidIn 1 (unitSphere 2) (⊤ : SimpleGraph (Fin 3)).shadowGraph H := by
+  obtain ⟨H, h1, h2, h3⟩ := exists_hasPanels_unitSphere (d := 2) le_rfl
+    (shadowGraph_vertexSet (⊤ : SimpleGraph (Fin 3)))
+  have h := isSpaceForm_unitSphere 2
+  rw [(top_fin_three_shadowGraph_isKDof_zero (by decide)).deficiency_eq] at h3
+  exact ⟨H, h1, h2, (bodyRigidIn_iff_finrank_le h.transpose_eq h.isUnit h.span_eq_top _ H).2
+    (by omega)⟩
+
+open SpaceForms in
+/-- **The pencil theorem on the sphere, at the triangle**:
+`SpaceForms.exists_hasPencils_unitSphere` at `K₃` and `d = 3`. The framework is rigid. -/
+theorem exists_hasPencils_unitSphere_witness :
+    ∃ H : Sym2 (Fin 3) → Submodule ℝ (Fin 4 → ℝ),
+      (∀ e ∈ E((⊤ : SimpleGraph (Fin 3)).shadowGraph), IsFlatIn (unitSphere 3) 2 (H e)) ∧
+        HasPencilsIn (unitSphere 3) (⊤ : SimpleGraph (Fin 3)).shadowGraph H ∧
+          BodyRigidIn 1 (unitSphere 3) (⊤ : SimpleGraph (Fin 3)).shadowGraph H := by
+  obtain ⟨H, h1, h2, h3⟩ := exists_hasPencils_unitSphere (d := 3) le_rfl
+    (shadowGraph_vertexSet (⊤ : SimpleGraph (Fin 3)))
+  have h := isSpaceForm_unitSphere 3
+  rw [(top_fin_three_shadowGraph_isKDof_zero (by decide)).deficiency_eq] at h3
+  exact ⟨H, h1, h2, (bodyRigidIn_iff_finrank_le h.transpose_eq h.isUnit h.span_eq_top _ H).2
+    (by omega)⟩
+
+open SpaceForms in
+/-- **The molecular theorem in the hyperbolic plane, at the triangle**:
+`SpaceForms.exists_hasPanels_hyperboloid` at `K₃` and `d = 2`. The framework is rigid. -/
+theorem exists_hasPanels_hyperboloid_witness :
+    ∃ H : Sym2 (Fin 3) → Submodule ℝ (Fin 3 → ℝ),
+      (∀ e ∈ E((⊤ : SimpleGraph (Fin 3)).shadowGraph), IsFlatIn (hyperboloid 2) 2 (H e)) ∧
+        HasPanelsIn (hyperboloid 2) (⊤ : SimpleGraph (Fin 3)).shadowGraph H ∧
+          BodyRigidIn (lorentz 2) (hyperboloid 2) (⊤ : SimpleGraph (Fin 3)).shadowGraph H := by
+  obtain ⟨H, h1, h2, h3⟩ := exists_hasPanels_hyperboloid (d := 2) le_rfl
+    (shadowGraph_vertexSet (⊤ : SimpleGraph (Fin 3)))
+  have h := isSpaceForm_hyperboloid 2
+  rw [(top_fin_three_shadowGraph_isKDof_zero (by decide)).deficiency_eq] at h3
+  exact ⟨H, h1, h2, (bodyRigidIn_iff_finrank_le h.transpose_eq h.isUnit h.span_eq_top _ H).2
+    (by omega)⟩
+
+open SpaceForms in
+/-- **The pencil theorem in hyperbolic space, at the triangle**:
+`SpaceForms.exists_hasPencils_hyperboloid` at `K₃` and `d = 3`. The framework is rigid. -/
+theorem exists_hasPencils_hyperboloid_witness :
+    ∃ H : Sym2 (Fin 3) → Submodule ℝ (Fin 4 → ℝ),
+      (∀ e ∈ E((⊤ : SimpleGraph (Fin 3)).shadowGraph), IsFlatIn (hyperboloid 3) 2 (H e)) ∧
+        HasPencilsIn (hyperboloid 3) (⊤ : SimpleGraph (Fin 3)).shadowGraph H ∧
+          BodyRigidIn (lorentz 3) (hyperboloid 3) (⊤ : SimpleGraph (Fin 3)).shadowGraph H := by
+  obtain ⟨H, h1, h2, h3⟩ := exists_hasPencils_hyperboloid (d := 3) le_rfl
+    (shadowGraph_vertexSet (⊤ : SimpleGraph (Fin 3)))
+  have h := isSpaceForm_hyperboloid 3
+  rw [(top_fin_three_shadowGraph_isKDof_zero (by decide)).deficiency_eq] at h3
+  exact ⟨H, h1, h2, (bodyRigidIn_iff_finrank_le h.transpose_eq h.isUnit h.span_eq_top _ H).2
+    (by omega)⟩
 
 /-! ### The molecule and Jacobs rows, in 3-space -/
 

@@ -230,7 +230,7 @@ sources:                                                          # [required] l
     location: "Section 10"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Says that the molecular theorem holds in every metric with the same projective geometry, with the reason (phase 50, in progress)."
+    note: "Says that the molecular theorem holds in every metric with the same projective geometry, with the reason (phase 50)."
 
   - title: "Some matroids from discrete applied geometry"
     authors: ["W. Whiteley"]
@@ -381,9 +381,9 @@ status:
     motions is that in Euclidean space, up to isomorphism; over the reals, generic rigidity and the
     generic rank are the same in the three geometries, and Laman's theorem holds on the sphere and in
     the hyperbolic plane.
-    Phase 50, in progress, formalizes the theorems on bodies and hinges (the count for general hinges,
-    the molecular conjecture, the pencil realization theorem) by velocities, in Euclidean space, on
-    the sphere and in hyperbolic space.
+    Phase 50 (closed 2026-12-23) stated and proved the theorems on bodies and hinges (the lower bound
+    for general hinges, the molecular theorem, the pencil realization theorem) by velocities, without
+    screws or extensors: in K^d over any infinite field, on the sphere and in hyperbolic space.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]          # only Lean/mathlib standard axioms; no project-specific axioms
@@ -769,6 +769,73 @@ status:
     comparator_config: ""
     literature_dependencies: []
 
+  - declaration: "CombinatorialRigidity.SpaceForms.exists_hasPanels_finrank_bodyMotions_eq"
+    file: "CombinatorialRigidity/SpaceForms/Molecular.lean"
+    description: >-
+      The molecular theorem in K^d by velocities (Katoh and Tanigawa 2011, Theorem 5.6; Jackson and
+      Jordan 2008 for d = 2): for every multigraph G with at least one body, d >= 2 and every infinite
+      field K, some framework of bodies and hinges on G in K^d, in which the hinges of each body lie in
+      one hyperplane, has a space of motions of dimension exactly D + def(G~), D = d(d+1)/2. A motion is
+      a family of rigid fields of K^d, one for each body, that agree at the points of the hinges; no
+      screw or extensor occurs. No framework has fewer motions
+      (CombinatorialRigidity.SpaceForms.add_deficiency_le_finrank_bodyMotions), and the molecular
+      conjecture follows (CombinatorialRigidity.SpaceForms.exists_bodyRigid_hasPanels_and_hasPencils).
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+    literature_dependencies: []
+
+  - declaration: "CombinatorialRigidity.SpaceForms.exists_hasPencils_finrank_bodyMotions_eq"
+    file: "CombinatorialRigidity/SpaceForms/Molecular.lean"
+    description: >-
+      The pencil realization theorem in K^d by velocities: the same for d >= 3, with a framework in
+      which the hinges of each body moreover contain one flat of codimension three. In space, the hinges
+      of each body are lines of one plane through one point.
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+    literature_dependencies: []
+
+  - declaration: "CombinatorialRigidity.SpaceForms.exists_hasPanels_unitSphere"
+    file: "CombinatorialRigidity/SpaceForms/MolecularCurved.lean"
+    description: >-
+      The molecular theorem on the sphere S^d, d >= 2, by velocities. That it holds is said, with the
+      reason, by Nixon, Schulze and Whiteley 2021, Section 10.
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+    literature_dependencies: []
+
+  - declaration: "CombinatorialRigidity.SpaceForms.exists_hasPencils_unitSphere"
+    file: "CombinatorialRigidity/SpaceForms/MolecularCurved.lean"
+    description: >-
+      The pencil realization theorem on the sphere S^d, d >= 3, by velocities.
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+    literature_dependencies: []
+
+  - declaration: "CombinatorialRigidity.SpaceForms.exists_hasPanels_hyperboloid"
+    file: "CombinatorialRigidity/SpaceForms/MolecularCurved.lean"
+    description: >-
+      The molecular theorem in hyperbolic space H^d, d >= 2, by velocities. All hinges and panels
+      contain points of H^d. That it holds is said, with the reason, by Nixon, Schulze and Whiteley
+      2021, Section 10.
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+    literature_dependencies: []
+
+  - declaration: "CombinatorialRigidity.SpaceForms.exists_hasPencils_hyperboloid"
+    file: "CombinatorialRigidity/SpaceForms/MolecularCurved.lean"
+    description: >-
+      The pencil realization theorem in hyperbolic space H^d, d >= 3, by velocities. The hinges, the
+      panels and the common flats all contain points of H^d.
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+    literature_dependencies: []
+
 # how it was produced. Extra per-entry fields are allowed.
 automation:                                                      # [required]
   methods:                                                       # one entry per distinct phase/run/tool
@@ -866,7 +933,7 @@ review:
   notes: >-
     No external human peer review. Confidence rests on: a fully green CI build on every push
     (Lean compile, blueprint web/PDF, and checkdecls cross-checking every blueprint \lean{...}
-    pointer against the Lean environment); per-result `#print axioms` checks (all twenty-five
+    pointer against the Lean environment); per-result `#print axioms` checks (all thirty-one
     main results use only propext / Classical.choice / Quot.sound); the lakefile's `warn.sorry`
     backstop; and continuous AI-agent review (between-phase cleanup rounds auditing
     Lean/blueprint divergence and long proofs, plus /code-review and friction-review passes),
@@ -1127,6 +1194,12 @@ alignment:
       lean: "CombinatorialRigidity.SpaceForms.laman_unitSphere, CombinatorialRigidity.SpaceForms.laman_hyperboloid"
       module: "CombinatorialRigidity/SpaceForms/Laman.lean"
       status: "proved"
+
+    - source: "Katoh-Tanigawa 2011, Theorem 5.6 and the molecular conjecture, by velocities, in Euclidean space and in curved space (Nixon, Schulze and Whiteley 2021, Section 10, for the latter); the pencil realization theorem in the same form"
+      lean: "CombinatorialRigidity.SpaceForms.exists_hasPanels_finrank_bodyMotions_eq, CombinatorialRigidity.SpaceForms.exists_hasPencils_finrank_bodyMotions_eq, CombinatorialRigidity.SpaceForms.exists_bodyRigid_hasPanels_and_hasPencils, CombinatorialRigidity.SpaceForms.exists_hasPanels_unitSphere, CombinatorialRigidity.SpaceForms.exists_hasPencils_unitSphere, CombinatorialRigidity.SpaceForms.exists_hasPanels_hyperboloid, CombinatorialRigidity.SpaceForms.exists_hasPencils_hyperboloid"
+      module: "CombinatorialRigidity/SpaceForms/Molecular.lean, CombinatorialRigidity/SpaceForms/MolecularCurved.lean"
+      status: "proved"
+      note: "Deduced from the library's theorems on screws through a space of motions without a metric (phase 50)."
 
 # acknowledgements - optional credits for libraries, tools, discussions, etc.
 acknowledgements: >-

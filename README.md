@@ -320,12 +320,15 @@ the three geometries, and Laman's theorem holds on `S²` and in `H²`. These
 theorems are known (Pogorelov, Volkov, Izmestiev and others); new is that they
 are in Lean.
 
-Phase 50, in progress, does the same for frameworks of bodies and hinges. The
-count for general hinges, the molecular conjecture and the pencil realization
-theorem will be stated by velocities, without screws or extensors, in `K^d`,
-on the sphere and in hyperbolic space. That the molecular theorem holds in
-every such metric was said by Nixon, Schulze and Whiteley, with the reason; new
-is that it is in Lean.
+Phase 50 (closed 2026-12-23) did the same for frameworks of bodies and hinges.
+The count for general hinges, the molecular theorem of Katoh and Tanigawa and the
+pencil realization theorem are now stated by velocities, without screws or
+extensors, in `K^d` over any infinite field, on `S^d` and in `H^d`. In each of these
+geometries some framework in which the hinges of each body lie in one panel has as
+few motions as any framework on the same multigraph, and so has, from dimension
+three on, one in which the hinges of each body also contain one common flat of
+codimension three. That the molecular theorem holds in every such metric was said
+by Nixon, Schulze and Whiteley, with the reason; new is that it is in Lean.
 
 See `ROADMAP.md` for the canonical hand-off doc — directory layout, status,
 mathematical plan, and engineering conventions. `DESIGN.md` carries

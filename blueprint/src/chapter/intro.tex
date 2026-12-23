@@ -378,9 +378,11 @@ $\R^d$ and its image on $S^d$ or in $H^d$ have isomorphic spaces of motions
 (\cref{thm:joints-transfer-multiples}). So the generic rigidity matroid is the
 same in the three geometries, and Laman's theorem holds on $S^2$ and in $H^2$
 (\cref{thm:space-forms-laman}). These theorems are known, and the chapter
-says whose they are. Phase~50, in progress, does the same for frameworks of
-bodies and hinges (\cref{sec:space-bodies}). The theorems on them are
-stated there by velocities, without screws or extensors.
+says whose they are. Phase~50 did the same for frameworks of bodies and
+hinges (\cref{sec:space-bodies}). The molecular theorem and the pencil
+realization theorem are stated there by velocities, without screws or
+extensors, in $K^d$ (\cref{thm:bodies-euclidean}), on $S^d$ and in $H^d$
+(\cref{thm:bodies-curved}).
 
 \subsection*{Reading this blueprint}
 
@@ -390,8 +392,7 @@ Lean declarations. The \emph{dependency graph}, linked from the
 navigation bar, shows how the statements depend on each other. A node has
 a green border when its statement is formalized, and a green interior
 when its proof is; the graph's legend explains the other markings.
-Outside \cref{sec:space-bodies}, whose formalization is in progress,
-every node of the graph is green, from Laman's theorem to the pencil
+Every node of the graph is green, from Laman's theorem to the pencil
 realization theorem in every dimension (\cref{sec:pencil-theorem},
 \cref{sec:pencil-realization}, \cref{sec:pencil-lifting},
 \cref{sec:pencil-reduction}, \cref{sec:pencil-induction},
@@ -436,7 +437,7 @@ Phase~48, in progress, asks whether frameworks with flat rigid bodies on any set
 of joints have the rank of the framework in general position, as the closed
 neighbourhoods of a graph do.
 Phase~49 formalized \cref{sec:space-forms}.
-Phase~50, in progress, formalizes \cref{sec:space-bodies}.
+Phase~50 formalized \cref{sec:space-bodies}.
 From phase~6 on, the graph is written forward: a chapter's nodes and
 their edges come first, and the statement and proof sketch of a node not
 yet formalized are the plan for its Lean declaration. So the graph is
