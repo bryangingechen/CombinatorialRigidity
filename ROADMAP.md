@@ -1471,7 +1471,7 @@ first part of SPACE-FORMS: known theorems, new in Lean; Izmestiev 2009 sorts out
 `K^d` and in the geometry of any invertible symmetric matrix of order `d + 1`, over any field and at any points, by way of a space of motions whose
 definition has no metric (`SpaceForms.jointEquiv`). The rigid motions of `K^d`, of the sphere and of hyperbolic space are described from distances alone. Over `ℝ`, generic
 rigidity and the generic rank are the same in `ℝ^d`, on `S^d` and in `H^d`; Laman's theorem holds on `S²` and in `H²`; and the least dimension of the motions
-of a square `G²` on `S³` or in `H³` is `6 + def(G̃)`. Next of SPACE-FORMS: SPACE-BODIES (bodies and hinges), not yet planned in detail. Detail → `notes/Phase49.md`.
+of a square `G²` on `S³` or in `H³` is `6 + def(G̃)`. Next of SPACE-FORMS: SPACE-BODIES (bodies and hinges), planned in `notes/SpaceForms.md`. Detail → `notes/Phase49.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 
@@ -1648,7 +1648,7 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
 - **SPACE-FORMS** — rigidity on the sphere and in hyperbolic space: known theorems, new in Lean. Infinitesimal rigidity does not depend on
   the metric, so the theorems of the library on generic rigidity hold there too. Queued by the PI on 2026-12-23 as a long-term project, beside
   the other phases and not behind them. First **SPACE-JOINTS** (joints and bars, Laman's theorem on `S²` and `H²`), closed 2026-12-23 as Phase 49, §49 above;
-  next **SPACE-BODIES** (bodies and hinges), to be planned. Statements, commits, decisions and the credit: `notes/SpaceForms.md`.
+  next **SPACE-BODIES** (bodies and hinges: the molecular and pencil theorems by velocities, in `K^d`, on `S^d` and in `H^d`), planned. Statements, commits, decisions and the credit: `notes/SpaceForms.md`.
 - **ORIGAMI** — the planar-blocks / "molecular origami" conjecture
   (Chen–Cruickshank–Kitson, arXiv:2309.06804, §4.3): block-and-hole
   frameworks realized with each block's boundary coplanar (flat rigid

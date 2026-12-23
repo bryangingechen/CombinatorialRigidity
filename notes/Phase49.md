@@ -1,7 +1,7 @@
 # Phase 49 — SPACE-JOINTS: joints and bars on the sphere and in hyperbolic space (work log)
 
 **Status:** ✓ complete, opened and closed 2026-12-23 at the PI's word, beside Phase 48. All eight commits of the plan are done. Next of SPACE-FORMS:
-SPACE-BODIES, to be planned. Plan, statements and credit: `notes/SpaceForms.md`. Summary: ROADMAP §49.
+SPACE-BODIES, planned in the same note. Plan, statements and credit: `notes/SpaceForms.md`. Summary: ROADMAP §49.
 
 ## Current state
 
@@ -22,7 +22,7 @@ None.
 
 ## Hand-off / next phase
 
-**Next concrete task: plan SPACE-BODIES**, from its section in `notes/SpaceForms.md`; no commit of it is defined yet. What it can use:
+**Next concrete task: open SPACE-BODIES** as Phase 50, by its plan in `notes/SpaceForms.md` (commit 1 of its table). What it can use:
 `Matrix.alternating` with its lemmas; `projectiveMotions` as the pattern of a space of motions without a metric; `formFields` and `rigidFieldEquiv` for the
 fields of velocities; `HasEuclideanPartners` for the passage from `S^d` and `H^d` to `ℝ^d`.
 
