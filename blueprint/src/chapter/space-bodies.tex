@@ -583,6 +583,13 @@ bodies, where $d_G(P)$ is the number of edges that join different parts
 
 \begin{theorem}[Bodies and hinges on the sphere and in hyperbolic space]
   \label{thm:bodies-curved}
+  \lean{CombinatorialRigidity.SpaceForms.add_deficiency_le_finrank_unitSphere,
+    CombinatorialRigidity.SpaceForms.exists_hasPanels_unitSphere,
+    CombinatorialRigidity.SpaceForms.exists_hasPencils_unitSphere,
+    CombinatorialRigidity.SpaceForms.add_deficiency_le_finrank_hyperboloid,
+    CombinatorialRigidity.SpaceForms.exists_hasPanels_hyperboloid,
+    CombinatorialRigidity.SpaceForms.exists_hasPencils_hyperboloid}
+  \leanok
   \uses{def:body-motions-form, def:sphere-hyperboloid, def:flat-in,
     def:body-panels, def:D-deficiency}
   Let $d \ge 2$, let $X$ be $S^d$ or $H^d$, and let $G$ be a multigraph
@@ -601,6 +608,7 @@ Here the hinge of an edge is a flat of $X$ of codimension two, and the
 flats $P_a$ and $Q_a$ of \cref{def:body-panels} are flats of $X$ too. So in
 $H^d$ all of them contain points of $H^d$.
 \begin{proof}
+  \leanok
   \uses{thm:projective-body-count, thm:body-motions-form,
     lem:span-points, lem:move-vectors-form, lem:sphere-hyperboloid-span,
     lem:projective-body-motions-map}
@@ -621,6 +629,9 @@ $H^d$ all of them contain points of $H^d$.
 
 \begin{corollary}[The molecular conjecture on the sphere and in hyperbolic space]
   \label{cor:molecular-curved}
+  \lean{CombinatorialRigidity.SpaceForms.exists_bodyRigidIn_unitSphere,
+    CombinatorialRigidity.SpaceForms.exists_bodyRigidIn_hyperboloid}
+  \leanok
   \uses{def:body-rigid, def:body-panels, def:flat-in,
     def:sphere-hyperboloid}
   Let $d \ge 2$, let $X$ be $S^d$ or $H^d$, and let $G$ be a multigraph with
@@ -629,6 +640,7 @@ $H^d$ all of them contain points of $H^d$.
   framework on $G$ in $X$ that has pencils is rigid.
 \end{corollary}
 \begin{proof}
+  \leanok
   \uses{thm:bodies-curved, lem:body-rigid-finrank}
   As for \cref{cor:molecular-euclidean}, with \cref{thm:bodies-curved}.
 \end{proof}
