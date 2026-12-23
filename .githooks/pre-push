@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# pre-push hook — private work does not go to the public repository by mistake (CLOUD.md, *A read-only study*).
+#
+# A push to the public repository is refused when it would publish a commit that is on a branch of the private copy
+# (refs/remotes/private/*) and on no branch of origin, or a tree with a `study/` directory.
+# To publish on purpose, after the PI's word: PUBLISH=1 git push origin …
+#
+# Activation (one-time, repo-local): git config core.hooksPath .githooks
+case $2 in *[:/]CombinatorialRigidity | *[:/]CombinatorialRigidity.git) ;; *) exit 0 ;; esac      # the public repository only
+[ -z "$PUBLISH" ] || exit 0
+while read -r _ sha ref _; do
+  case $sha in *[!0]*) ;; *) continue ;; esac            # a deletion
+  new=$(git rev-list "$sha" --not --remotes=origin | wc -l)
+  free=$(git rev-list "$sha" --not --remotes=origin --remotes=private | wc -l)
+  [ "$new" -eq "$free" ] || { echo "pre-push: $((new - free)) commit(s) for $ref are only in the private copy. Nothing pushed." >&2; exit 1; }
+  [ -z "$(git ls-tree "$sha" study)" ] || { echo "pre-push: $ref has a study/ directory. Nothing pushed." >&2; exit 1; }
+done
+exit 0

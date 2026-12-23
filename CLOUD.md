@@ -62,8 +62,9 @@ return: the verdict in under 900 characters, and the sha.
 - *Keep*: what is worth keeping goes into the notes on `master`, after the coordinator has checked it.
 - *Tried* (2026-12-23): 48's first study pushed `cloud/48-study` and nothing else, and its report was complete.
 - *Private* (the PI, 2026-12-23): **a study does not push to this repository**, where every branch is public. It pushes to a
-  private one; which, and how a worker reaches it, is in the untracked `CLAUDE.local.md`. Nothing of a report comes into this
-  repository before the PI has said so. `scripts/cloud-wait.sh` watches `origin` only.
+  private copy with the same history, which is the only repository in its `sources`; its name is in the untracked `CLAUDE.local.md`.
+  `CLOUD_URL=<its url> scripts/cloud-wait.sh …` waits for it. Nothing of a report comes into this repository before the PI has
+  said so: `.githooks/pre-push` refuses a push to `origin` with a commit that only the private copy has.
 
 **Never ask for a result in messages before the last one.** Until 2026-12-22 this file asked a study for numbered
 parts with a Bash call between them. The first study sent twelve; `get_run_log` showed the last, and a bare
@@ -148,3 +149,4 @@ dispatch too. A running worker cannot be stopped from here, so the control is at
 | 47's item 7, one commit, 204 lines of Lean fewer (Opus, 20 minutes, 36 turns) | 37% to 41%, not clean | 43% to 44% | this session's review |
 | the check at 47's close: the axioms, and a read of one chapter and of every changed passage (Opus, 16 minutes, 36 turns) | 42% to 49%, not clean | 44% to 45% | this session's work, a rename and the close among it |
 | 48's first study, read-only, a report and four scripts (Opus, 21 minutes, 44 turns) | 0% to 10%, not clean | 46% to 47% | a Mythos worker and three Opus workers of another project |
+| 48's second study, read-only, a report and a script (Opus, 21 minutes) | 12% to 17%, not clean | 47% to 49% | this session's review, and a Mythos worker of another project |
