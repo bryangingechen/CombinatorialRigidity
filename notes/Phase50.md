@@ -1,17 +1,17 @@
 # Phase 50 — SPACE-BODIES: bodies and hinges on the sphere and in hyperbolic space (work log)
 
-**Status:** in progress, opened 2026-12-23, beside Phase 48. Commit 1 of 8 is done. Next concrete task: commit 2, `SpaceForms/Screws.lean`.
+**Status:** in progress, opened 2026-12-23, beside Phase 48. Commits 1 and 2 of 8 are done. Next concrete task: commit 3, `SpaceForms/Bodies.lean`.
 Plan, statements and credit: `notes/SpaceForms.md`. Summary: ROADMAP §50.
 
 ## Current state
 
-The next step is commit 2 (*Hand-off*). The chapter `blueprint/src/chapter/space-bodies.tex` (`sec:space-bodies`) has all nodes, red, with statements and
-proofs in full; it is the lemma index. No Lean yet.
+The next step is commit 3 (*Hand-off*). The chapter `blueprint/src/chapter/space-bodies.tex` (`sec:space-bodies`) has all nodes with statements and
+proofs in full; it is the lemma index. Green so far: `Screws.lean`, the isomorphism of screws and alternating matrices (`screwMatrixEquiv`) and the hinge as a kernel.
 
 ## Checklist (the commits of the plan)
 
 - [x] **1.** The phase opened; the chapter, all nodes red.
-- [ ] **2.** `SpaceForms/Screws.lean`: `def:screw-matrix`, `lem:screw-matrix-kernel`, `thm:screw-matrix-equiv`.
+- [x] **2.** `SpaceForms/Screws.lean`: `def:screw-matrix`, `lem:screw-matrix-kernel`, `thm:screw-matrix-equiv`.
 - [ ] **3.** `SpaceForms/Bodies.lean`: `def:projective-body-motions`, `thm:screw-motions-equiv`.
 - [ ] **4.** `SpaceForms/BodyVelocities.lean`: the nodes of `sec:space-bodies-definitions` but the flats, `thm:body-motions-form`, `thm:body-motions-euclidean`.
 - [ ] **5.** `SpaceForms/BodyPosition.lean`: `def:flat`, `def:flat-in`, `def:body-panels` and `sec:space-bodies-position`.
@@ -25,7 +25,8 @@ None.
 
 ## Hand-off / next phase
 
-**Next concrete commit: 2.** The matrix of a screw, its kernel for an extensor, and the isomorphism with the alternating matrices.
+**Next concrete commit: 3.** `projectiveBodyMotions`, and the isomorphism from the library's `BodyHingeFramework.infinitesimalMotions`, by `screwMatrixEquiv` at each body
+and `screwMatrix_mulVec_eq_zero_iff` at each link.
 
 ## Decisions made during this phase
 

@@ -125,5 +125,6 @@ public import CombinatorialRigidity.SpaceForms.GenericRank
 public import CombinatorialRigidity.SpaceForms.Joints
 public import CombinatorialRigidity.SpaceForms.Laman
 public import CombinatorialRigidity.SpaceForms.RigidFields
+public import CombinatorialRigidity.SpaceForms.Screws
 public import CombinatorialRigidity.SquareGraph
 public import CombinatorialRigidity.TwoCore

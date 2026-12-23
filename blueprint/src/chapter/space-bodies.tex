@@ -220,6 +220,8 @@ $\operatorname{vol}(x_1 \vee \dots \vee x_{d+1}) = \det(x_1, \dots, x_{d+1})$.
 
 \begin{definition}[The matrix of a screw]
   \label{def:screw-matrix}
+  \lean{CombinatorialRigidity.SpaceForms.screwMatrix}
+  \leanok
   \uses{def:screw-space, def:alternating-matrix}
   Let $d \ge 1$. The \emph{matrix} of $S \in \bigwedge^{d-1} K^{d+1}$ is
   the matrix $\Phi(S)$ of order $d + 1$ with
@@ -232,6 +234,9 @@ $\Phi$ is linear in $S$.
 
 \begin{lemma}[The matrix of a hinge]
   \label{lem:screw-matrix-kernel}
+  \lean{CombinatorialRigidity.SpaceForms.ker_screwMatrix_extensorScrew,
+    CombinatorialRigidity.SpaceForms.exists_eq_smul_screwMatrix}
+  \leanok
   \uses{def:screw-matrix, def:extensor}
   Let $d \ge 1$, let $z_1, \dots, z_{d-1} \in K^{d+1}$ be linearly
   independent, and let $C = z_1 \vee \dots \vee z_{d-1}$. The kernel of
@@ -239,6 +244,7 @@ $\Phi$ is linear in $S$.
   $A$ with $A z_i = 0$ for all $i$ is a multiple of $\Phi(C)$.
 \end{lemma}
 \begin{proof}
+  \leanok
   \uses{lem:alternating-iff, lem:alternating-hyperplane}
   We have
   $x \cdot \Phi(C)\, y = \det(x, y, z_1, \dots, z_{d-1})$. This is zero for
@@ -259,12 +265,15 @@ $\Phi$ is linear in $S$.
 
 \begin{theorem}[Screws and alternating matrices]
   \label{thm:screw-matrix-equiv}
+  \lean{CombinatorialRigidity.SpaceForms.screwMatrixEquiv}
+  \leanok
   \uses{def:screw-matrix}
   Let $d \ge 1$. The map $\Phi$ is a linear isomorphism from the screw
   space $\bigwedge^{d-1} K^{d+1}$ to the space of alternating matrices of
   order $d + 1$.
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{lem:screw-matrix-kernel, lem:alternating-finrank, def:screw-space}
   Both spaces have dimension $\binom{d+1}{2}$ (\cref{def:screw-space},
   \cref{lem:alternating-finrank}). So it suffices that $\Phi$ is
