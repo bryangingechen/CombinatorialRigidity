@@ -1,7 +1,7 @@
 # Phase 48 — LIFT-RANK: does a general lift of a general flat picture have the general rank? (work log)
 
 **Status:** in progress, opened 2026-12-23 at the PI's word (`notes/Phase47.md`, *Decisions*). A research phase, on paper first: no Lean is planned
-before a verdict. The first study is done, with several cases proved and no route to the whole. **Next: the verdict, with the PI** (*Hand-off*). The question, what is
+before a verdict. The first study is done, with several cases proved and no route to the whole. The PI's word is to go on (*Hand-off*). The question, what is
 proved and what is left are in `notes/LiftRank.md`. Next phase: PENCIL-FIGURES. Summary: ROADMAP §48.
 
 ## Current state
@@ -22,9 +22,8 @@ Why the proof of the pencil theorem does not carry over: for joints there is no 
 
 - [x] **1. The first study**, read-only. Its report is `study/report.md` on the branch `cloud/48-study` (`6d7dad1b`); what is worth keeping is in `notes/LiftRank.md`, its scripts in `notes/scripts/lifts/`.
 - [x] **2. The second study**, on panels with any number at a hinge: Tanigawa's Problem 1. The stop rule allows two. Its report is with the PI, and not in this repository.
-- [ ] **3. The verdict to the PI**: whether to go on, and with which case.
-
-What follows is planned after the verdict.
+- [x] **3. The verdict to the PI** (2026-12-23): the phase goes on, with panels at hinges.
+- [ ] **4. Panels at hinges**: worked on in the private repository (`CLOUD.md`, *A read-only study*).
 
 ## Blockers / open questions
 
@@ -33,7 +32,7 @@ What follows is planned after the verdict.
 
 ## Hand-off / next phase
 
-**Next concrete task: item 3**, the verdict, with the PI: whether to go on, and with which case. No dispatch before that.
+**Next concrete task: item 4.** Its state and its next step are in the private repository, which the untracked `CLAUDE.local.md` names.
 A claim of a study counts as proved after the coordinator has checked its proof.
 
 ## Decisions made during this phase
