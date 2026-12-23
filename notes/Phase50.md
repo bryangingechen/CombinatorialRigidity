@@ -1,18 +1,19 @@
 # Phase 50 — SPACE-BODIES: bodies and hinges on the sphere and in hyperbolic space (work log)
 
-**Status:** in progress, opened 2026-12-23, beside Phase 48. Commits 1 and 2 of 8 are done. Next concrete task: commit 3, `SpaceForms/Bodies.lean`.
+**Status:** in progress, opened 2026-12-23, beside Phase 48. Commits 1 to 3 of 8 are done. Next concrete task: commit 4, `SpaceForms/BodyVelocities.lean`.
 Plan, statements and credit: `notes/SpaceForms.md`. Summary: ROADMAP §50.
 
 ## Current state
 
-The next step is commit 3 (*Hand-off*). The chapter `blueprint/src/chapter/space-bodies.tex` (`sec:space-bodies`) has all nodes with statements and
-proofs in full; it is the lemma index. Green so far: `Screws.lean`, the isomorphism of screws and alternating matrices (`screwMatrixEquiv`) and the hinge as a kernel.
+The next step is commit 4 (*Hand-off*). The chapter `blueprint/src/chapter/space-bodies.tex` (`sec:space-bodies`) has all nodes with statements and
+proofs in full; it is the lemma index. Green so far: `Screws.lean`, the isomorphism of screws and alternating matrices (`screwMatrixEquiv`) and the hinge as a kernel;
+`Bodies.lean`, the space of motions without a metric (`projectiveBodyMotions`) and its isomorphism with the library's infinitesimal motions (`screwMotionsEquiv`).
 
 ## Checklist (the commits of the plan)
 
 - [x] **1.** The phase opened; the chapter, all nodes red.
 - [x] **2.** `SpaceForms/Screws.lean`: `def:screw-matrix`, `lem:screw-matrix-kernel`, `thm:screw-matrix-equiv`.
-- [ ] **3.** `SpaceForms/Bodies.lean`: `def:projective-body-motions`, `thm:screw-motions-equiv`.
+- [x] **3.** `SpaceForms/Bodies.lean`: `def:projective-body-motions`, `thm:screw-motions-equiv`.
 - [ ] **4.** `SpaceForms/BodyVelocities.lean`: the nodes of `sec:space-bodies-definitions` but the flats, `thm:body-motions-form`, `thm:body-motions-euclidean`.
 - [ ] **5.** `SpaceForms/BodyPosition.lean`: `def:flat`, `def:flat-in`, `def:body-panels` and `sec:space-bodies-position`.
 - [ ] **6.** `SpaceForms/Molecular.lean`: `thm:projective-body-count`, `thm:bodies-euclidean`, `cor:molecular-euclidean`.
@@ -25,8 +26,8 @@ None.
 
 ## Hand-off / next phase
 
-**Next concrete commit: 3.** `projectiveBodyMotions`, and the isomorphism from the library's `BodyHingeFramework.infinitesimalMotions`, by `screwMatrixEquiv` at each body
-and `screwMatrix_mulVec_eq_zero_iff` at each link.
+**Next concrete commit: 4.** The motions by velocities, `bodyMotions` in `K^d` and `bodyMotionsIn` in the geometry of a matrix, and their isomorphisms with
+`projectiveBodyMotions`, by `rigidFieldEquiv` and `formFieldsEquiv` at each body.
 
 ## Decisions made during this phase
 
@@ -34,4 +35,5 @@ and `screwMatrix_mulVec_eq_zero_iff` at each link.
   subspaces of `K^d` and for subspaces with a point in a set `X`, in the same words.
 - A motion is a family of elements of `rigidFields K d` (or `formFields p X`), so that "moves by a rigid field" is part of the type.
 - The matrix of a screw is taken with `x ⬝ Φ(S) y = vol (x ∨ y ∨ S)`. The plan has `y ⬝ Φ(S) x`, which is the negative; nothing depends on the sign.
+- `SpaceForms.equivOfMemIff` moved to the mirror, `LinearEquiv.ofMemIff`, as four more isomorphisms use it.
 - Flats are asked for only at the edges of `G`: in the lower bound this is the weaker hypothesis, and labels that are no edges carry no hinge.

@@ -150,7 +150,7 @@ variable (G : SimpleGraph V)
 (`lem:rigidityMap-ker-joint-motions`). -/
 noncomputable def kerRigidityMapEquiv (p : Framework V d) :
     LinearMap.ker (G.RigidityMap p) ≃ₗ[ℝ] jointMotions G.Adj fun a => (p a).ofLp :=
-  equivOfMemIff (LinearEquiv.piCongrRight fun _ => WithLp.linearEquiv 2 ℝ (Fin d → ℝ)) fun u => by
+  (LinearEquiv.piCongrRight fun _ => WithLp.linearEquiv 2 ℝ (Fin d → ℝ)).ofMemIff fun u => by
     have h : ∀ a b, inner ℝ (p a - p b) (u a - u b)
         = ((p a).ofLp - (p b).ofLp) ⬝ᵥ ((u a).ofLp - (u b).ofLp) := fun a b => by
       rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm]

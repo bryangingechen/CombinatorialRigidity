@@ -31,4 +31,4 @@ fields of velocities; `HasEuclideanPartners` for the passage from `S^d` and `H^d
 - The plan's decisions (a) to (d) hold: `notes/SpaceForms.md`, *Decisions*.
 - The chapter stands last among the chapters: its last subsection uses the molecule rank formula, and SPACE-BODIES will use the later chapters.
 - `S^d` and `H^d` are treated at once by the predicate `HasEuclideanPartners V p X`; a third geometry needs only a proof of it.
-- A restriction of a linear equivalence to subspaces: `equivOfMemIff` (FRICTION, the `[idiom]` entry of that name).
+- A restriction of a linear equivalence to subspaces: now the mirror's `LinearEquiv.ofMemIff` (FRICTION, the entry of that name).

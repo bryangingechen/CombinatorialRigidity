@@ -5,6 +5,7 @@ Authors: Bryan Gin-ge Chen
 -/
 module
 
+public import CombinatorialRigidity.Mathlib.Algebra.Module.Submodule.Equiv
 public import CombinatorialRigidity.SpaceForms.Distance
 public import CombinatorialRigidity.SpaceForms.RigidFields
 
@@ -130,12 +131,6 @@ theorem mulVec_mem_projectiveMotions_iff {p : Matrix n n K} (hs : pᵀ = p) {y u
   simp only [mem_projectiveMotions, mem_jointMotionsIn, h]
   simp only [dotProduct_mulVec_symm hs (y _)]
 
-/-- A linear equivalence restricts to subspaces that correspond to each other. -/
-def equivOfMemIff {M M' : Type*} [AddCommGroup M] [Module K M] [AddCommGroup M']
-    [Module K M'] (e : M ≃ₗ[K] M') {S : Submodule K M} {S' : Submodule K M'}
-    (h : ∀ x, e x ∈ S' ↔ x ∈ S) : S ≃ₗ[K] S' :=
-  (LinearEquiv.ofEq _ _ (Submodule.ext fun x => (h x).symm)).trans (e.ofSubmodule' S')
-
 section Form
 
 variable [DecidableEq n] {p : Matrix n n K}
@@ -150,7 +145,7 @@ noncomputable def mulVecEquiv {g : Matrix n n K} (hg : IsUnit g) :
 `w a = p *ᵥ u a`. -/
 noncomputable def jointMotionsInEquiv (hs : pᵀ = p) (hp : IsUnit p) (y : V → n → K) :
     jointMotionsIn p E y ≃ₗ[K] projectiveMotions E y :=
-  equivOfMemIff (LinearEquiv.piCongrRight fun _ => mulVecEquiv hp) fun _ =>
+  (LinearEquiv.piCongrRight fun _ => mulVecEquiv hp).ofMemIff fun _ =>
     mulVec_mem_projectiveMotions_iff hs
 
 @[simp]
@@ -282,7 +277,7 @@ end Main
 (`lem:projective-motions-invariance`). -/
 noncomputable def projectiveMotionsSMulEquiv {c : V → K} (hc : ∀ a, c a ≠ 0) (y : V → n → K) :
     projectiveMotions E y ≃ₗ[K] projectiveMotions E fun a => c a • y a :=
-  equivOfMemIff (LinearEquiv.piCongrRight fun a => LinearEquiv.smulOfNeZero K _ (c a) (hc a))
+  (LinearEquiv.piCongrRight fun a => LinearEquiv.smulOfNeZero K _ (c a) (hc a)).ofMemIff
     fun w => by
       have h : ∀ a b, c a • w a ⬝ᵥ c b • y b = c a * c b * (w a ⬝ᵥ y b) := fun a b => by
         rw [smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul, mul_assoc]
@@ -328,7 +323,7 @@ theorem transpose_inv_mulVec_dotProduct (hg : IsUnit g) (w y : n → K) :
 `(g⁻¹)ᵀ *ᵥ w a` (`lem:projective-motions-invariance`). -/
 noncomputable def projectiveMotionsMulVecEquiv (hg : IsUnit g) (y : V → n → K) :
     projectiveMotions E y ≃ₗ[K] projectiveMotions E fun a => g *ᵥ y a :=
-  equivOfMemIff (LinearEquiv.piCongrRight fun _ => mulVecEquiv (isUnit_transpose_inv hg)) fun w =>
+  (LinearEquiv.piCongrRight fun _ => mulVecEquiv (isUnit_transpose_inv hg)).ofMemIff fun w =>
     and_congr
       (forall_congr' fun a => by rw [← transpose_inv_mulVec_dotProduct hg (w a)]; rfl)
       (forall₃_congr fun a b _ => by

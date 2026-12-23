@@ -149,6 +149,8 @@ write the motions of bodies with these matrices. The metric disappears.
 
 \begin{definition}[Projective motions of bodies]
   \label{def:projective-body-motions}
+  \lean{CombinatorialRigidity.SpaceForms.projectiveBodyMotions}
+  \leanok
   \uses{def:alternating-matrix}
   Let $G$ be a multigraph, and let $H_e$ be a subspace of $K^n$ for each
   edge $e$ of $G$. A \emph{projective motion} of $(G, H)$ is a family of
@@ -286,6 +288,8 @@ $\Phi$ is linear in $S$.
 
 \begin{theorem}[The motions of a body-hinge framework]
   \label{thm:screw-motions-equiv}
+  \lean{CombinatorialRigidity.SpaceForms.screwMotionsEquiv}
+  \leanok
   \uses{def:rigidity-matrix, def:projective-body-motions, def:screw-matrix}
   Let $d \ge 1$, and let a body-hinge framework on $G$ be given by an
   extensor $C_e \ne 0$ at each edge $e$ (\cref{def:hinge-constraint}). Let
@@ -295,6 +299,7 @@ $\Phi$ is linear in $S$.
   of $(G, H)$.
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{thm:screw-matrix-equiv, lem:screw-matrix-kernel}
   The map $\Phi$ is an isomorphism at each body
   (\cref{thm:screw-matrix-equiv}). Let $e$ be an edge with ends $a$ and
