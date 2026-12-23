@@ -12,8 +12,8 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 # The lifting planes and the flat coordinates
 
 The lemmas of `blueprint/src/chapter/pencil-lifting.tex` on the lifting planes, in its subsection
-on the flat lifted picture, and the joins of two points in flat coordinates that the open-ear steps
-at one and two interior bodies use (`lem:pencil-join-coordinates`, `sec:pencil-chain-one-two`). The
+on the flat lifted picture, and the joins of two points in flat coordinates
+(`lem:pencil-join-coordinates`). The
 lifting planes `F(q)` (`Graph.liftingPlanes`) are the families of affine functions `h_v` on `K²`
 such that across every link `h_u − h_v` vanishes at the picture points of both ends, and evaluating
 `h_w` at `q_w` maps them onto the lifting space `L(q)` (`lem:pencil-lifting-planes-dim`). `F(q)` is
@@ -38,10 +38,8 @@ over every field, so no basis of the screw space is chosen; `flatScrewEquiv` is 
 explicit right inverse, and both sides have dimension `6`.
 
 The second part of the file writes the join `p ∧ p'` of two points of `K⁴` in flat coordinates, as
-`(p_z p̄′ − p′_z p̄, p̄ × p̄′)` with `p̄ = (p_x, p_y, p_w)` (`lem:pencil-join-coordinates`), gives
-the algebra of the join (it is alternating and bilinear), and gives the flat coordinates of a join
-as one vector on `Fin 3 ⊕ Fin 3`. The explicit closed polygons (`lem:pencil-four-polygons`)
-and the open-ear steps (`sec:pencil-chain-one-two`) use them. The extensions across a one-body ear
+`(p_z p̄′ − p′_z p̄, p̄ × p̄′)` with `p̄ = (p_x, p_y, p_w)` (`lem:pencil-join-coordinates`). The
+explicit closed polygons (`lem:pencil-four-polygons`) use this. The extensions across a one-body ear
 and a pendant triangle, and the triangle on three bodies (`sec:pencil-smaller-graphs`,
 `sec:pencil-degree-two-body`), use the incidences of a join: at independent points it is nonzero, it
 lies in every panel that holds both points, and it passes through both.
@@ -53,7 +51,6 @@ lies in every panel that holds both points, and it passes through both.
 * `flatSigma`, `flatPi` and `flatScrewEquiv`: the coordinates `σ` and `π`, and the flat
   coordinates `ScrewSpace K 2 ≃ K³ × K³`, `S ↦ (σ S, π S)`.
 * `pointJoin`: the join `p ∧ p'` of two points of `K⁴`, as a screw.
-* `flatCoords`: the flat coordinates as one vector on `Fin 3 ⊕ Fin 3`.
 
 ## Main results
 
@@ -65,9 +62,6 @@ lies in every panel that holds both points, and it passes through both.
 * `Graph.three_add_deficiency_le_finrank_liftingSpace`: `lem:pencil-lifting-space-deficiency`.
 * `flatScrewEquiv`, `pointJoin`, `flatScrewEquiv_pointJoin` and
   `linearIndependent_pointJoin_of_flat`: `lem:pencil-join-coordinates`.
-* `pointJoin_swap`, `pointJoin_self`, `pointJoin_add_smul_left`, `pointJoin_zero_left`,
-  `pointJoin_add_left`, `pointJoin_smul_left`, `pointJoin_sub_left`, `pointJoin_add_right`,
-  `pointJoin_smul_right` and `pointJoin_sub_right`: the join is alternating and bilinear.
 * `linearIndependent_pencilConfigPoint_triple`: three configuration points over independent picture
   points are independent, at every height.
 -/
@@ -477,66 +471,6 @@ theorem flatScrewEquiv_pointJoin (p p' : Fin 4 → K) :
         crossProduct (planarProj p) (planarProj p')) := by
   rw [flatScrewEquiv_apply, pointJoin, flatSigma_mk_extensor, flatPi_mk_extensor]
 
-/-- The join is antisymmetric: `p′ ∧ p = −(p ∧ p′)`. -/
-theorem pointJoin_swap (p p' : Fin 4 → K) : pointJoin p' p = -pointJoin p p' := by
-  refine (flatScrewEquiv (K := K)).injective ?_
-  rw [map_neg, flatScrewEquiv_pointJoin, flatScrewEquiv_pointJoin, Prod.neg_mk, neg_sub,
-    ← cross_anticomm]
-
-/-- The join of a point with itself vanishes: `p ∧ p = 0`. -/
-theorem pointJoin_self (p : Fin 4 → K) : pointJoin p p = 0 :=
-  (flatScrewEquiv (K := K)).injective <| by
-    rw [flatScrewEquiv_pointJoin, sub_self, cross_self, map_zero, Prod.mk_zero_zero]
-
-/-- The join is linear in its first point along a line: `(p + t r) ∧ p′ = p ∧ p′ + t (r ∧ p′)`. -/
-theorem pointJoin_add_smul_left (p r p' : Fin 4 → K) (t : K) :
-    pointJoin (p + t • r) p' = pointJoin p p' + t • pointJoin r p' := by
-  refine (flatScrewEquiv (K := K)).injective ?_
-  simp only [map_add, map_smul, flatScrewEquiv_pointJoin, Pi.add_apply, Pi.smul_apply,
-    smul_eq_mul, LinearMap.add_apply, LinearMap.smul_apply, Prod.smul_mk, Prod.mk_add_mk]
-  congr 1
-  module
-
-/-- The join vanishes when its first point is the origin: `0 ∧ p' = 0`. -/
-theorem pointJoin_zero_left (p' : Fin 4 → K) : pointJoin 0 p' = 0 := by
-  have := pointJoin_add_smul_left 0 0 p' 1
-  simp only [add_zero, smul_zero, one_smul] at this
-  exact left_eq_add.mp this
-
-/-- The join is additive in its first point: `(p + r) ∧ p′ = p ∧ p′ + r ∧ p′`. -/
-theorem pointJoin_add_left (p r p' : Fin 4 → K) :
-    pointJoin (p + r) p' = pointJoin p p' + pointJoin r p' := by
-  simpa using pointJoin_add_smul_left p r p' 1
-
-/-- The join is homogeneous in its first point: `(c • p) ∧ p′ = c • (p ∧ p′)`. -/
-theorem pointJoin_smul_left (c : K) (p p' : Fin 4 → K) :
-    pointJoin (c • p) p' = c • pointJoin p p' := by
-  have := pointJoin_add_smul_left 0 p p' c
-  rwa [zero_add, pointJoin_zero_left, zero_add] at this
-
-/-- The join is subtractive in its first point: `(p − r) ∧ p′ = p ∧ p′ − r ∧ p′`. -/
-theorem pointJoin_sub_left (p r p' : Fin 4 → K) :
-    pointJoin (p - r) p' = pointJoin p p' - pointJoin r p' := by
-  rw [sub_eq_add_neg, pointJoin_add_left, ← neg_one_smul K r, pointJoin_smul_left]
-  module
-
-/-- The join is additive in its second point: `p′ ∧ (p + r) = p′ ∧ p + p′ ∧ r`. -/
-theorem pointJoin_add_right (p r p' : Fin 4 → K) :
-    pointJoin p' (p + r) = pointJoin p' p + pointJoin p' r := by
-  rw [pointJoin_swap, pointJoin_add_left, pointJoin_swap p p', pointJoin_swap r p']
-  abel
-
-/-- The join is homogeneous in its second point: `p′ ∧ (c • p) = c • (p′ ∧ p)`. -/
-theorem pointJoin_smul_right (c : K) (p p' : Fin 4 → K) :
-    pointJoin p' (c • p) = c • pointJoin p' p := by
-  rw [pointJoin_swap, pointJoin_smul_left, pointJoin_swap p p', smul_neg]
-
-/-- The join is subtractive in its second point: `p′ ∧ (p − r) = p′ ∧ p − p′ ∧ r`. -/
-theorem pointJoin_sub_right (p r p' : Fin 4 → K) :
-    pointJoin p' (p - r) = pointJoin p' p - pointJoin p' r := by
-  rw [pointJoin_swap, pointJoin_sub_left, pointJoin_swap p p', pointJoin_swap r p']
-  abel
-
 /-- **Independence of joins is read in flat coordinates** (`lem:pencil-join-coordinates`): a family
 of joins is linearly independent when the family of its flat coordinates is. -/
 theorem linearIndependent_pointJoin_of_flat {ι : Type*} {p p' : ι → Fin 4 → K}
@@ -563,35 +497,5 @@ theorem linearIndependent_pencilConfigPoint_triple {q : α × Fin 2 → K} (z : 
   convert h using 1
   funext i
   fin_cases i <;> simp [planarProj_pencilConfigPoint]
-
-/-! ## The flat coordinates of a join -/
-
-/-- **The flat coordinates of a screw**, as one function on `Fin 3 ⊕ Fin 3`: `flatScrewEquiv`
-followed by the sum-product split. -/
-noncomputable def flatCoords : ScrewSpace K 2 ≃ₗ[K] (Fin 3 ⊕ Fin 3 → K) :=
-  (flatScrewEquiv (K := K)).trans (LinearEquiv.sumArrowLequivProdArrow (Fin 3) (Fin 3) K K).symm
-
-/-- The first three flat coordinates of a join: `p_z p̄′ − p′_z p̄`. -/
-theorem flatCoords_pointJoin_inl (p p' : Fin 4 → K) (j : Fin 3) :
-    flatCoords (pointJoin p p') (Sum.inl j) = (p 2 • planarProj p' - p' 2 • planarProj p) j := by
-  rw [flatCoords, LinearEquiv.trans_apply, flatScrewEquiv_pointJoin]
-  rfl
-
-/-- The last three flat coordinates of a join: `p̄ × p̄′`. -/
-theorem flatCoords_pointJoin_inr (p p' : Fin 4 → K) (j : Fin 3) :
-    flatCoords (pointJoin p p') (Sum.inr j) = crossProduct (planarProj p) (planarProj p') j := by
-  rw [flatCoords, LinearEquiv.trans_apply, flatScrewEquiv_pointJoin]
-  rfl
-
-/-- The screw space of `K⁴` has dimension `3 + 3`, the split `flatCoords` indexes. -/
-theorem finrank_screwSpace_two : Module.finrank K (ScrewSpace K 2) = 3 + 3 := by
-  rw [screwSpace_finrank]; rfl
-
-/-- Evaluating a cross product of polynomial vectors is the cross product of the evaluations. -/
-theorem eval_crossProduct {σ : Type*} (x : σ → K) (A B : Fin 3 → MvPolynomial σ K) (j : Fin 3) :
-    MvPolynomial.eval x (crossProduct A B j)
-      = crossProduct (fun t => MvPolynomial.eval x (A t))
-        (fun t => MvPolynomial.eval x (B t)) j := by
-  fin_cases j <;> simp [cross_apply]
 
 end CombinatorialRigidity.Molecular

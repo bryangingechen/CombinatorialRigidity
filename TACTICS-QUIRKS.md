@@ -4420,8 +4420,9 @@ i => …) = fun i => … from funext fun i => by rw [hev, hev]]` spelled out at 
 lines per site.
 
 **Worked case:** 40-cleanup task 18, `Graph.HasLiftedRank.of_openEar_splitOff`
-(`Molecule/Pencil/Lifted/Short.lean`), whose two span bounds (`hNt`, `hspan₀`) come out of
-`exists_mvPolynomial_le_finrank_sup_span_pointJoin` in the evaluated form.
+(then `Molecule/Pencil/Lifted/Short.lean`), whose two span bounds came out of the openness lemma in
+the evaluated form; now `Graph.HasLiftedRankGrade.of_earConfigGrade`
+(`Pencil/EveryDimension/Short.lean`), with `exists_mvPolynomial_le_finrank_sup_span_normalsJoin`.
 
 ---
 

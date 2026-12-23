@@ -12,8 +12,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Flat
 
 The geometry of lines that the open-ear steps use: the tetrahedron of six independent joins
 (`lem:pencil-tetrahedron`), in `⋀² K⁴`, and a vector off a subspace along a line. The join of two
-points `p, p' ∈ K⁴` is `normalsJoin p p'`; in the screw space `ScrewSpace K 2`, which is `⋀² K⁴` by
-definition, it is `pointJoin p p'` (`Lifted/Flat.lean`).
+points `p, p' ∈ K⁴` is `normalsJoin p p'`.
 
 The insertions of `sec:pencil-chain-four` and `lem:pencil-insertion-two`
 (`EveryDimension/Stars.lean`) need no polynomial. A vector `v ∉ S` has `v + t w ∉ S` for one of
@@ -23,15 +22,12 @@ supplies.
 ## Main definitions
 
 * `tetA`, `tetB`: the two ends of the six edges of the tetrahedron on `Fin 4`.
-* `liftPlane h u`: the point `(u₀, u₁, h ⬝ u, u₂)` of the plane `z = h ⬝ (x, y, w)` over `u ∈ K³`.
 
 ## Main results
 
 * `linearIndependent_normalsJoin_tetra` and `span_normalsJoin_tetra_eq_top`:
   `lem:pencil-tetrahedron`, the six joins of four independent points are independent, so they span
   `⋀² K⁴` (the case `d = 3` of KT 2011 Lemma 2.1).
-* `linearIndependent_pointJoin_pair`: a step of `thm:pencil-chain-one`, the two joins
-  through the middle one of three independent points are independent.
 * `exists_ne_zero_add_smul_notMem`: a vector off a subspace stays off it along a line, at some
   nonzero parameter.
 -/
@@ -82,27 +78,6 @@ theorem span_normalsJoin_tetra_eq_top {p : Fin 4 → Fin 4 → K} (hp : LinearIn
     Submodule.span K (Set.range fun i => normalsJoin (k := 2) (p (tetA i)) (p (tetB i))) = ⊤ :=
   (linearIndependent_normalsJoin_tetra hp).span_eq_top_of_card_eq_finrank'
     (by rw [Fintype.card_fin, exteriorPower.finrank_eq, Module.finrank_fin_fun]; rfl)
-
-/-- **The two joins through the middle one of three independent points are independent** (a step of
-`thm:pencil-chain-one`): extend `p, u, r` to a basis of `K⁴`; the joins `p ∧ u`, `u ∧ r` are two of
-the six joins of its tetrahedron. -/
-theorem linearIndependent_pointJoin_pair {p u r : Fin 4 → K}
-    (h : LinearIndependent K ![p, u, r]) :
-    LinearIndependent K ![pointJoin p u, pointJoin u r] := by
-  obtain ⟨w, hw⟩ := exists_linearIndependent_snoc_of_lt_finrank h
-    (by rw [Module.finrank_fin_fun]; omega)
-  have ht := (linearIndependent_normalsJoin_tetra hw).comp ![0, 3] (by decide)
-  have h' : LinearIndependent K ![normalsJoin (k := 2) p u, normalsJoin u r] := by
-    convert ht using 1
-    funext i
-    fin_cases i <;> rfl
-  exact h'
-
-/-! ## The points of a plane -/
-
-/-- **The point of the plane `z = h ⬝ (x, y, w)` over `u = (x, y, w)`** (a point of `π̂_h`):
-`(u₀, u₁, h ⬝ u, u₂)`. -/
-def liftPlane (h u : Fin 3 → K) : Fin 4 → K := ![u 0, u 1, h ⬝ᵥ u, u 2]
 
 /-! ## A vector off a subspace along a line -/
 

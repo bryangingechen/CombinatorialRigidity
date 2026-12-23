@@ -2052,10 +2052,8 @@ subspace for each end.
 
 \begin{definition}[The placements of a chain]
   \label{def:pencil-chain-placements}
-  % Pins, in order: the lifted points of a placement, for d - 2 heights; the same at d = 3,
-  % for one height and for the lifted point at d = 3.
-  \lean{CombinatorialRigidity.Molecular.earConfigGrade,
-        CombinatorialRigidity.Molecular.earConfig}
+  % The pin is the lifted points of a placement, for d - 2 heights.
+  \lean{CombinatorialRigidity.Molecular.earConfigGrade}
   \leanok
   \uses{def:pencil-chain, def:pencil-lifted-picture, def:pencil-lifting-space}
   Let $d \ge 3$, and let $a - x_1 - \cdots - x_k - b$ be a chain of a
@@ -2112,7 +2110,7 @@ so is that of a general placement
 
 \begin{lemma}[The lifted pictures of the placements]
   \label{lem:pencil-chain-placements}
-  % Pins, in order: the lemma; the same for one height.
+  % Pins, in order: the lemma; the lemma for one of the d - 2 heights.
   \lean{Graph.earHeightGrade_mem_liftingSpaceGrade,
         Graph.earHeight_mem_liftingSpace}
   \leanok

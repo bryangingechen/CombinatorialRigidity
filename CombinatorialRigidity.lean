@@ -91,7 +91,6 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Carrier
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Configuration
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Cut
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Ear
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.EarGen
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.ContractCurve
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Coverage
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.CoverageChain

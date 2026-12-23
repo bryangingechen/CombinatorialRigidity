@@ -8,7 +8,7 @@ module
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Chain
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.ConditionLinear
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Stars
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.EarGen
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Ear
 
 /-!
 # The ear data of an open ear, and openness along a polynomial parametrization, in every dimension
@@ -32,7 +32,8 @@ la)`, `Π_b = range (gradeSigma lb)` of the two ends `xf`, `xl`:
 * `Graph.earHeightGrade_mem_liftingSpaceGrade`, `eval_earPointPolyGrade`, `earConfigGrade_of_mem`,
   `eval_bind₁_earPicturePolyGrade`: the heights are lifting heights of `G`
   (`lem:pencil-chain-placements`), the points are polynomial in `s` and those of the base data
-  on `V₁`, and a polynomial in the picture is one in `s`.
+  on `V₁`, and a polynomial in the picture is one in `s`. The heights are lifted one at a time, by
+  `Graph.earHeight_mem_liftingSpace`.
 * `earConfigGrade_first`, `earConfigGrade_last`, `earConfigGrade_of_mem_X`,
   `exists_earConfigGrade_eq`: the points of the ear data are the placements of
   `def:pencil-chain-placements`: they range independently over the vectors with last coordinate `1`
@@ -58,6 +59,16 @@ open scoped Graph
 variable {α β : Type*} {m : ℕ}
 
 /-! ## The ear data over fixed base data, in every dimension (`def:pencil-chain-placements`) -/
+
+open Classical in
+/-- **The height of ear data** over the base heights `z₁`, at the picture `q`
+(a part of `earHeightGrade`): `z₁` on `V₁`, the plane `ha` at the first interior body `xf`, the
+plane `hb` at the last `xl`, the free heights `m` at the other interior bodies `X`, and `0`
+elsewhere. -/
+noncomputable def earHeight (V₁ : Set α) (z₁ : α → K) (xf xl : α) (X : Set α)
+    (ha hb : Fin 3 → K) (q : α × Fin 2 → K) (m : α → K) : α → K :=
+  fun w => if w ∈ V₁ then z₁ w else if w = xf then ha ⬝ᵥ pencilPicturePoint q w
+    else if w = xl then hb ⬝ᵥ pencilPicturePoint q w else if w ∈ X then m w else 0
 
 section EarDataGrade
 
@@ -235,6 +246,66 @@ theorem earConfigGrade_congr {s s' : (α × Fin 2) ⊕ (α × Fin m) → K} {w :
   simp only [earHeightGrade, earHeight, hp, ht]
 
 end EarDataGradeFacts
+
+open Classical in
+/-- **The heights of ear data are lifting heights** (`lem:pencil-chain-placements`): at a
+picture admissible for `G`, the base heights `z₁ ∈ L_{G[V₁]}(q)`, continued by planes `la`, `lb`
+agreeing with `z₁` on the closed neighbourhoods of `a`, `b` in `G[V₁]` to the first and last
+interior bodies and freely in the middle, form a height of `G`. This is
+`Graph.earExtend_mem_liftingSpace` with the planes and the free heights explicit; its proof is the
+same, through `Graph.mem_liftingSpace_of_ear`. -/
+theorem _root_.Graph.earHeight_mem_liftingSpace [Finite α] {G : Graph α β} {V₁ : Set α}
+    {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} (hk : 2 ≤ k)
+    (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁)
+    (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
+    (hpath : ∀ i : Fin (k + 1),
+      G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
+    (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
+    {q : α × Fin 2 → K} (hq : G.IsAdmissiblePicture q) {z₁ : α → K}
+    (hz₁ : z₁ ∈ (G.induce V₁).liftingSpace q) {la lb : Fin 3 → K}
+    (hla : ∀ w ∈ (G.induce V₁).closedNbhd a, z₁ w = la ⬝ᵥ pencilPicturePoint q w)
+    (hlb : ∀ w ∈ (G.induce V₁).closedNbhd b, z₁ w = lb ⬝ᵥ pencilPicturePoint q w) (m : α → K) :
+    earHeight V₁ z₁ (x ⟨0, by omega⟩) (x ⟨k - 1, by omega⟩) (Set.range x) la lb q m
+      ∈ G.liftingSpace q := by
+  have hx0l : x ⟨0, by omega⟩ ≠ x ⟨k - 1, by omega⟩ := fun h => by
+    have := hinj h; simp [Fin.ext_iff] at this; omega
+  set z := earHeight V₁ z₁ (x ⟨0, by omega⟩) (x ⟨k - 1, by omega⟩) (Set.range x) la lb q m
+    with hzdef
+  have hzV₁ : ∀ w ∈ V₁, z w = z₁ w := fun w hw => by simp [hzdef, earHeight, hw]
+  have hz0 : z (x ⟨0, by omega⟩) = la ⬝ᵥ pencilPicturePoint q (x ⟨0, by omega⟩) := by
+    simp [hzdef, earHeight, hxV₁]
+  have hzl : z (x ⟨k - 1, by omega⟩) = lb ⬝ᵥ pencilPicturePoint q (x ⟨k - 1, by omega⟩) := by
+    simp [hzdef, earHeight, hxV₁, hx0l.symm]
+  refine G.mem_liftingSpace_of_ear hcover hinj hxV₁ ha hb hpath hsep hq (fun w hw => ?_)
+    (fun v hv => ?_)
+  · rw [hcover] at hw
+    simp only [Set.mem_union, not_or] at hw
+    have h0 : w ≠ x ⟨0, by omega⟩ := fun h => hw.2 ⟨_, h.symm⟩
+    have hl : w ≠ x ⟨k - 1, by omega⟩ := fun h => hw.2 ⟨_, h.symm⟩
+    simp [hzdef, earHeight, hw.1, h0, hl, hw.2]
+  · by_cases hva : v = a
+    · subst hva
+      refine ⟨la, fun w hw => ?_⟩
+      rcases G.mem_closedNbhd_induce_of_ear (by omega) hxV₁ ha hb hpath hsep hv hw with
+        hw' | ⟨-, rfl⟩ | ⟨h, rfl⟩
+      · rw [hzV₁ w (Graph.closedNbhd_subset_vertexSet hv hw')]; exact hla w hw'
+      · exact hz0
+      · exact absurd h hab
+    · by_cases hvb : v = b
+      · subst hvb
+        refine ⟨lb, fun w hw => ?_⟩
+        rcases G.mem_closedNbhd_induce_of_ear (by omega) hxV₁ ha hb hpath hsep hv hw with
+          hw' | ⟨h, -⟩ | ⟨-, rfl⟩
+        · rw [hzV₁ w (Graph.closedNbhd_subset_vertexSet hv hw')]; exact hlb w hw'
+        · exact absurd h hva
+        · exact hzl
+      · obtain ⟨h, hh⟩ := hz₁.2 v hv
+        refine ⟨h, fun w hw => ?_⟩
+        rcases G.mem_closedNbhd_induce_of_ear (by omega) hxV₁ ha hb hpath hsep hv hw with
+          hw' | ⟨h', -⟩ | ⟨h', -⟩
+        · rw [hzV₁ w (Graph.closedNbhd_subset_vertexSet hv hw')]; exact hh w hw'
+        · exact absurd h' hva
+        · exact absurd h' hvb
 
 open Classical in
 /-- `lem:pencil-chain-placements`: over base data on `V₁` for an open ear `a - x - b` of `G`

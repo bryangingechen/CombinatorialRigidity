@@ -619,8 +619,8 @@ occurrence each.
   consumer, the scaling of the points of a chain, is gone.
 
 ### [idiom] `ScrewSpace K 2` and `⋀[K]^2 (Fin 4 → K)` are equal by `rfl`, but `rw`, `linarith` and `convert` keep them apart
-- **Where it bit:** Phase 47, `linearIndependent_pointJoin_pair` (`Lifted/Lines.lean`) from the joins in `⋀²`: `convert`
-  met the two types and failed.
+- **Where it bit:** Phase 47, item 6, a statement on `pointJoin` from the one on `normalsJoin`: `convert` met the two types
+  and failed. The steps at a chain count with `normalsJoin` only since then.
 - **Fix:** prove the statement in one of the two forms first, in a `have` whose type is written out, and close with
   `exact` (or `:=`), which unfolds. Never let a tactic that matches syntax meet both forms.
 - **Status:** resolved in-proof (usage note).
@@ -1025,7 +1025,7 @@ occurrence each.
   (1) `exact congr_fun (hli.eq_zero_of_forall_dotProduct_eq_zero fun j => ?_) i` against
   `↑⟨x, hx⟩ (Sum.inr (v, i)) = ↑0 (Sum.inr (v, i))` unified `?f i` with the whole left side, not
   `?f` with `fun i => x (Sum.inr (v, i))`. (2) `have h :=
-  card_le_finrank_of_linearIndependent_pointJoin … _ fun i => by …` left the explicit `_` (the
+  card_le_finrank_of_linearIndependent_normalsJoin … _ fun i => by …` left the explicit `_` (the
   submodule `T`) a metavariable while the tactic block ran (*"Invalid `⟨...⟩` notation: The
   expected type ?m.1 … is not an inductive type"*).
 - **Friction:** one MCP iteration each.
@@ -1087,7 +1087,7 @@ occurrence each.
   (crossProduct a b).map f = crossProduct (f ∘ a) (f ∘ b)` (or pointwise) in a
   `Mathlib/LinearAlgebra/CrossProduct.lean` mirror; `eval_crossProduct` is its `MvPolynomial.eval`
   case.
-- **Status:** open (mirror candidate).
+- **Status:** moot since Phase 47, item 6: `eval_crossProduct` lost its last use and is gone.
 
 ### [idiom] Two small elaboration traps re-proving the 2-cut layer over link-partitioning sides
 - **Where it bit:** Phase 40g build 1, `RigidityMatrix/Bricks.lean`.

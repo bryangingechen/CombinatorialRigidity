@@ -5,8 +5,7 @@ Authors: Bryan Gin-ge Chen
 -/
 module
 
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.EarData
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.EarGen
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Short
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Bridge
 
 /-!
@@ -58,9 +57,14 @@ gives `dim W`, `W` the span of `ρ` and the two joins of its ear. Placing `x 0` 
 and `x 1` on that of `b` then gains a dimension unless `W` is the whole screw space
 (`exists_insertion_two`, `lem:pencil-insertion-two`), and with
 `Graph.deficiency_induce_add_le_of_ear` (`lem:deficiency-ear`) this is `(⋆)` at two interior bodies.
-The heights follow the points through the ear data (`def:pencil-chain-placements`,
-`Lifted/EarGen.lean`), and a general ear datum gives the configuration of `G`, as in
-`lem:pencil-chain-suppressed`.
+The two points are those of an ear datum (`def:pencil-chain-placements`,
+`exists_earConfigGrade_eq`), and `Graph.HasLiftedRankGrade.of_earConfigGrade`
+(`EveryDimension/Short.lean`), which also ends the steps at three and more interior bodies, gives
+the configuration of `G`.
+
+Both steps count with the objects of the steps in every dimension at one height: the joins
+`normalsJoin`, the relative screws `joinRelScrews`, and
+`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq` for the rank.
 
 ## Main results
 
@@ -582,11 +586,11 @@ standing hypotheses, with an open ear `a − x 0 − b` on `V₁`, and let
 Proof. `Graph.exists_oneEar_base` at `G`, with the main-picture polynomial of `G`, gives a main
 picture `q` of `G` and heights `z ∈ L_G(q)` at which `G[V₁]` has its target. The closed
 neighbourhood of `x 0` is `{a, x 0, b}`, whose picture points are not collinear, so the two joins of
-the ear are independent (`linearIndependent_pointJoin_pair`) and `dim(ρ + Λ) ≥ 2`
-(`card_le_finrank_of_linearIndependent_pointJoin`). The ear rank formula then adds at least
-`5 · 2 + 2 − 6 = 6` to the rank, no less than the growth
-`6 − def₃(G) + def₃(G[V₁])` of the target, and `Graph.hasLiftedRank_of_exists`
-(`lem:pencil-one-lifted-picture`) concludes. -/
+the ear are two of the six joins of a basis of `K⁴`, hence independent
+(`linearIndependent_normalsJoin_tetra`), and `dim(ρ + Λ) ≥ 2`. The ear rank formula
+(`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq`) then adds at least `5 · 2 + 2 − 6
+= 6` to the rank, no less than the growth `6 − def₃(G) + def₃(G[V₁])` of the target, and
+`Graph.hasLiftedRank_of_exists` (`lem:pencil-one-lifted-picture`) concludes. -/
 theorem _root_.Graph.HasLiftedRank.of_openEar_one [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 1 → α} {a b : α}
     {e : Fin 2 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁)
@@ -617,12 +621,10 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_one [Infinite K] [Finite α] [Fini
   have hends : Graph.RecordsLinks G ends := Graph.recordsLinks_endsOf G
   have hr₁ := (hgood xk hxk hA).2.2 ends (hends.induce V₁)
   -- the ear rank formula, with two independent joins of the ear
-  set F := (PanelHingeFramework.ofNormals (k := 2) G ends
-    (fun p => pencilConfigPoint q z p.1 p.2)).toBodyHinge
-  have hC : ∀ i, F.supportExtensor (e i) ≠ 0 :=
+  have hear := PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq (d := 2) hends
+    (hcover ▸ Set.subset_union_left) hinj hxV₁ ha hb hab hpath hsep
+    (fun p => pencilConfigPoint q z p.1 p.2)
     fun i => hqmain.1.supportExtensor_ne_zero hends z (hpath i)
-  have hear := BodyHingeFramework.finrank_span_rigidityRows_ear_eq F hinj hxV₁ ha hb hab hpath
-    hsep hC
   have hx0G : x 0 ∈ V(G) := hcover ▸ Or.inr ⟨0, rfl⟩
   have hN : G.closedNbhd (x 0) ⊆ {a, x 0, b} := by
     intro w hw
@@ -630,37 +632,25 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_one [Infinite K] [Finite α] [Fini
     · exact Or.inr (Or.inl h)
     · exact Or.inl h
     · exact Or.inr (Or.inr h)
-  have hli := linearIndependent_pointJoin_pair (linearIndependent_pencilConfigPoint_triple z
-    (hqmain.1.linearIndependent_of_closedNbhd_subset hx0G hN))
-  have hl2 : ∀ i, G.IsLink (![e 0, e 1] i) (![a, x 0] i) (![x 0, b] i) := by
-    intro i; fin_cases i
-    · exact hpath 0
-    · exact hpath 1
-  have hdim := card_le_finrank_of_linearIndependent_pointJoin hends (pencilConfigPoint q z)
-    ![a, x 0] ![x 0, b] ![e 0, e 1] hl2
-    (by convert hli using 1; funext i; fin_cases i <;> rfl)
-    ((⟨F.graph.induce V₁, F.supportExtensor⟩ : BodyHingeFramework K 2 α β).relScrews a b
-      ⊔ Submodule.span K (Set.range (F.supportExtensor ∘ e)))
-    (fun i => Submodule.mem_sup_right (Submodule.subset_span (by fin_cases i <;> exact ⟨_, rfl⟩)))
-  rw [Fintype.card_fin] at hdim
+  obtain ⟨w, hw⟩ := exists_linearIndependent_snoc_of_lt_finrank
+    (linearIndependent_pencilConfigPoint_triple z
+      (hqmain.1.linearIndependent_of_closedNbhd_subset hx0G hN))
+    (by rw [Module.finrank_fin_fun]; omega)
+  have hli := (linearIndependent_normalsJoin_tetra hw).comp ![0, 3] (by decide)
+  have hdim : 2 ≤ Module.finrank K ↥(joinRelScrews (G.induce V₁) (pencilConfigPoint q z) a b ⊔
+      Submodule.span K (Set.range fun i : Fin 2 => normalsJoin
+        (pencilConfigPoint q z (pathVertex a x b i.castSucc))
+        (pencilConfigPoint q z (pathVertex a x b i.succ)))) := by
+    refine le_trans ?_ (Submodule.finrank_mono le_sup_right)
+    rw [finrank_span_eq_card (by convert hli using 1; funext i; fin_cases i <;> rfl),
+      Fintype.card_fin]
   -- the body count
   have hcount : (V(G).ncard : ℤ) = V₁.ncard + 1 := by
     rw [hcover]; exact_mod_cast Set.ncard_union_range_of_injective hinj hxV₁
   refine Graph.hasLiftedRank_of_exists hV ends hends hqmain hz ?_
-  have e1 : (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ)
-      = (Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) (G.induce V₁)
-          ends (fun p => pencilConfigPoint q z p.1 p.2)).toBodyHinge.rigidityRows) : ℤ)
-        + ((screwDim 2 : ℤ) - 1) * (1 + 1)
-        + (Module.finrank K ↥((⟨F.graph.induce V₁, F.supportExtensor⟩ :
-              BodyHingeFramework K 2 α β).relScrews a b
-            ⊔ Submodule.span K (Set.range (F.supportExtensor ∘ e))) : ℤ)
-        - (screwDim 2 : ℤ) := hear
-  rw [e1, hr₁, hcount]
-  have hs : (screwDim 2 : ℤ) = 6 := rfl
-  rw [hs]
-  have hdim' : (2 : ℤ) ≤ (Module.finrank K ↥((⟨F.graph.induce V₁, F.supportExtensor⟩ :
-      BodyHingeFramework K 2 α β).relScrews a b
-        ⊔ Submodule.span K (Set.range (F.supportExtensor ∘ e))) : ℤ) := by exact_mod_cast hdim
+  rw [hear, hr₁, hcount, show (screwDim 2 : ℤ) = 6 from rfl]
+  have hdim' := Int.ofNat_le.mpr hdim
+  push_cast at hdim' ⊢
   linarith
 
 /-! ## Suppressing the second interior body of a two-body ear -/
@@ -776,16 +766,14 @@ the main-picture polynomial of `G`, gives a picture `q`, and a second fibre inte
 `G[V₁]` and `G₁` have their targets, with the planes `la` at `a` and `lb` at `b`. There the point
 `y` of `x 0` lies on both planes and the point of each end off the plane of the other, and the ear
 rank formula at `G₁` gives `s = dim(ρ + span(p_a ∨ y, y ∨ p_b)) = 2 + def₃(G[V₁]) − def₃(G₁)`.
-`exists_insertion_two` gives affine points `x₁` on `la` and `x₂` on `lb` with
-`dim(ρ + Λ) ≥ min(s + 1, 6)`, `Λ` the span of `p_a ∨ x₁`, `x₁ ∨ x₂` and `x₂ ∨ p_b`, which is at
+`exists_insertion_two` gives points `y₁` in the plane of `la` and `y₂` in that of `lb` with
+`dim(ρ + Λ) ≥ min(s + 1, 6)`, `Λ` the span of `p_a ∨ y₁`, `y₁ ∨ y₂` and `y₂ ∨ p_b`, which is at
 least `3 + def₃(G[V₁]) − def₃(G)`, `(⋆)` at two interior bodies, by
 `Graph.splitOff_deficiency_le_of_eq_left` (`lem:splitoff-deficiency-reuse`) and
 `Graph.deficiency_induce_add_le_of_ear` (`lem:deficiency-ear`). Over the base data
-`(q, z|V₁, la, lb)` the points `x₁` and `x₂` of `x 0` and `x 1` are the configuration of one ear
-datum, so the span bound holds off the zero set of a polynomial in the ear data that is nonzero
-there (`exists_mvPolynomial_le_finrank_sup_span_pointJoin`). At a common non-root with the
-main-picture polynomial of `G`, where the rank of `G[V₁]` and `ρ` are those of the base data, the
-ear rank formula at `G` gives `G` its target. -/
+`(q, z|V₁, la, lb)` the points `y₁` and `y₂` of `x 0` and `x 1` are those of an ear datum
+(`exists_earConfigGrade_eq`), and `Graph.HasLiftedRankGrade.of_earConfigGrade`, at one height,
+concludes. -/
 theorem _root_.Graph.HasLiftedRank.of_openEar_two_of_splitOff [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 2 → α} {a b : α}
     {e : Fin 3 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁)
@@ -808,7 +796,6 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_two_of_splitOff [Infinite K] [Fini
   have l1 : G.IsLink (e 1) (x 0) (x 1) := hpath 1
   have l2 : G.IsLink (e 2) (x 1) b := hpath 2
   have x01 : x 0 ≠ x 1 := fun h => absurd (hinj h) (by decide)
-  have hV₁G : V₁ ⊆ V(G) := hcover ▸ Set.subset_union_left
   -- `G₁`, `G` with `x 1` suppressed: `G[V₁]` with the ear `a − x 0 − b`
   set G₁ := G.splitOff (x 1) (x 0) b (e 1) with hG₁
   obtain ⟨hcover₁, hinj₁, hxV₁₁, hpath₁, hsep₁⟩ :=
@@ -858,51 +845,32 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_two_of_splitOff [Infinite K] [Fini
   have hzla : ∀ w ∈ G₁.closedNbhd a, z w = la ⬝ᵥ pencilPicturePoint q w := hxk2 a haV₁
   have hzlb : ∀ w ∈ G₁.closedNbhd b, z w = lb ⬝ᵥ pencilPicturePoint q w := hxk2 b hbV₁
   -- the selectors
-  set ends := G.endsOf with hendsdef
+  set ends := G.endsOf
   have hends : Graph.RecordsLinks G ends := Graph.recordsLinks_endsOf G
-  set ends₁ := Function.update ends (e 1) (x 0, b) with hends₁def
-  have hends₁ : Graph.RecordsLinks G₁ ends₁ := hends.update_splitOff (hpath₁ 1)
-  have hendsI := hends.induce V₁
-  have hnot : ∀ f u w, (G.induce V₁).IsLink f u w → f ≠ e 1 := by
-    rintro f u w ⟨hf, hu, hw⟩ rfl
-    rcases he₁ u w hf with h | h
-    exacts [h hu, h hw]
-  have hendsI₁ : Graph.RecordsLinks (G₁.induce V₁) ends₁ := by
-    rw [hind]
-    exact hendsI.congr fun f u w hf => by rw [hends₁def, Function.update_of_ne (hnot f u w hf)]
-  -- the ear rank formula at `G₁`: `rank G₁ = rank G[V₁] + 4 + s`
-  set c₁ : α × Fin 4 → K := fun p => pencilConfigPoint q z p.1 p.2 with hc₁
-  set F₁ := (PanelHingeFramework.ofNormals (k := 2) G₁ ends₁ c₁).toBodyHinge with hF₁
-  have hC₁ : ∀ i, F₁.supportExtensor (![e 0, e 1] i) ≠ 0 :=
+  have hends₁ : Graph.RecordsLinks G₁ (Function.update ends (e 1) (x 0, b)) :=
+    hends.update_splitOff (hpath₁ 1)
+  -- the rank at the chain of `G₁`: `dim(ρ + span(p_a ∨ y, y ∨ p_b)) = 2 + def₃(G[V₁]) − def₃(G₁)`
+  have hear₁ := PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq (d := 2) hends₁
+    (hcover₁ ▸ Set.subset_union_left) hinj₁ hxV₁₁ ha hb hab hpath₁ hsep₁
+    (fun p => pencilConfigPoint q z p.1 p.2)
     fun i => hadm₂.supportExtensor_ne_zero hends₁ z (hpath₁ i)
-  have hear₁ := BodyHingeFramework.finrank_span_rigidityRows_ear_eq F₁ hinj₁ hxV₁₁ ha hb hab
-    hpath₁ hsep₁ hC₁
-  have hrk₁ : (Module.finrank K ↥(Submodule.span K
-      (⟨F₁.graph.induce V₁, F₁.supportExtensor⟩ : BodyHingeFramework K 2 α β).rigidityRows) : ℤ) =
-      screwDim 2 * ((V₁.ncard : ℤ) - 1) - (G.induce V₁).deficiency 3 := by
-    have h := hrkV₁ ends₁ hendsI₁
-    rw [show (G₁.induce V₁).deficiency 3 = (G.induce V₁).deficiency 3 by rw [hind]] at h
-    exact h
-  set ρM := (⟨F₁.graph.induce V₁, F₁.supportExtensor⟩ : BodyHingeFramework K 2 α β).relScrews a b
-    with hρM
-  set ρJ := ρM.map (screwComplementIso (K := K)).symm.toLinearMap with hρJ
+  rw [hrkV₁ _ (hends₁.induce V₁), PanelHingeFramework.finrank_span_rigidityRows_ofNormals_congr G₁
+    hends₁ hends₂ (fun _ _ _ => rfl), hr₂, hind] at hear₁
+  set ρ := joinRelScrews (G.induce V₁) (pencilConfigPoint q z) a b with hρ
   set pa := pencilConfigPoint q z a with hpa
   set y := pencilConfigPoint q z (x 0) with hy
   set pb := pencilConfigPoint q z b with hpb
-  rw [span_supportExtensor_comp_eq_map_pointJoin hends₁ c₁ (![e 0, e 1])
-    (fun i => pathVertex a ![x 0] b i.castSucc) (fun i => pathVertex a ![x 0] b i.succ) hpath₁,
-    finrank_sup_map_screwComplementIso] at hear₁
-  have hjoins₁ : Set.range (fun i : Fin 2 => pointJoin
-      (fun j => c₁ (pathVertex a ![x 0] b i.castSucc, j))
-      (fun j => c₁ (pathVertex a ![x 0] b i.succ, j))) = {pointJoin pa y, pointJoin y pb} := by
-    rw [show (fun i : Fin 2 => pointJoin (fun j => c₁ (pathVertex a ![x 0] b i.castSucc, j))
-      (fun j => c₁ (pathVertex a ![x 0] b i.succ, j))) = ![pointJoin pa y, pointJoin y pb] from by
-        funext i; fin_cases i <;> rfl]
+  have hjoins₁ : (Set.range fun i : Fin 2 => normalsJoin
+      (pencilConfigPoint q z (pathVertex a ![x 0] b i.castSucc))
+      (pencilConfigPoint q z (pathVertex a ![x 0] b i.succ))) =
+      {normalsJoin pa y, normalsJoin y pb} := by
+    rw [show (fun i : Fin 2 => normalsJoin
+      (pencilConfigPoint q z (pathVertex a ![x 0] b i.castSucc))
+      (pencilConfigPoint q z (pathVertex a ![x 0] b i.succ))) =
+        ![normalsJoin pa y, normalsJoin y pb] from by funext i; fin_cases i <;> rfl]
     simp only [Matrix.range_cons, Matrix.range_empty, Set.union_empty, Set.singleton_union]
   rw [hjoins₁] at hear₁
   -- the counts
-  have hcount : (V(G).ncard : ℤ) = V₁.ncard + 2 := by
-    rw [hcover]; exact_mod_cast Set.ncard_union_range_of_injective hinj hxV₁
   have hcount₁ : (V(G₁).ncard : ℤ) = V₁.ncard + 1 := by
     rw [hcover₁]; exact_mod_cast Set.ncard_union_range_of_injective hinj₁ hxV₁₁
   have hdeg2 : ∀ e' y', G.IsLink e' (x 1) y' → e' = e 1 ∨ e' = e 2 := by
@@ -920,210 +888,81 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_two_of_splitOff [Infinite K] [Fini
   have hdefG : (G.induce V₁).deficiency 3 + 2 + 1 - (Graph.bodyBarDim 3 : ℤ) ≤ G.deficiency 3 :=
     Graph.deficiency_induce_add_le_of_ear (n := 3) (k := 2) (by decide) (by omega) hcover hinj
       hxV₁ ha hb hpath hsep
-  have hs6 : (screwDim 2 : ℤ) = 6 := rfl
-  have hb6 : (Graph.bodyBarDim 3 : ℤ) = 6 := rfl
-  -- `s = dim(ρ + span(p_a ∨ y, y ∨ p_b)) = 2 + def₃(G[V₁]) − def₃(G₁)`
-  have hs : (Module.finrank K ↥(ρJ ⊔ Submodule.span K {pointJoin pa y, pointJoin y pb}) : ℤ) =
-      2 + (G.induce V₁).deficiency 3 - G₁.deficiency 3 := by
-    have h1 : (Module.finrank K (Submodule.span K F₁.rigidityRows) : ℤ) =
-        screwDim 2 * ((V(G₁).ncard : ℤ) - 1) - G₁.deficiency 3 := by
-      rw [← hr₂]
-      exact_mod_cast PanelHingeFramework.finrank_span_rigidityRows_ofNormals_congr G₁ hends₁
-        hends₂ (fun _ _ _ => rfl)
-    rw [hear₁, hrk₁, hcount₁, hs6, ← hρJ] at h1
-    push_cast at h1
-    linarith
   -- put `x 1` back (`exists_insertion_two`): `y` on both planes, the point of each end off the
   -- plane of the other
-  have hxa : x 0 ∈ G₁.closedNbhd a := Or.inr ⟨e 0, hpath₁ 0⟩
-  have hxb : x 0 ∈ G₁.closedNbhd b := Or.inr ⟨e 1, (hpath₁ 1).symm⟩
-  have hza : z a = la ⬝ᵥ pencilPicturePoint q a := hzla a (Or.inl rfl)
-  have hzb : z b = lb ⬝ᵥ pencilPicturePoint q b := hzlb b (Or.inl rfl)
   have hdiff : ∀ u, planeDiff a b xk ⬝ᵥ u = la ⬝ᵥ u - lb ⬝ᵥ u := by
     intro u; rw [← sub_dotProduct]; rfl
-  -- the planes of the ends, as subspaces
   have hmem : ∀ (l : Fin 3 → K) (v : α), pencilConfigPoint q z v ∈
       LinearMap.range (gradeSigma fun _ : Fin 1 => l) ↔ z v = l ⬝ᵥ pencilPicturePoint q v := by
     refine fun l v => ⟨?_, fun h => ⟨pencilPicturePoint q v, ?_⟩⟩
     · rintro ⟨c, hc⟩
-      have h := gradeSigma_eq_of_mem_range (m := 1) ⟨c, hc⟩ rfl
-      exact (congr_fun h 2).symm
+      exact (congr_fun (gradeSigma_eq_of_mem_range (m := 1) ⟨c, hc⟩ rfl) 2).symm
     · funext j; fin_cases j
       exacts [rfl, rfl, h.symm, rfl]
-  obtain ⟨x₁, hx₁a, x₂, hx₂b, hx₁3, hx₂3, hins⟩ := exists_insertion_two ρJ
+  obtain ⟨y₁, hy₁a, y₂, hy₂b, hy₁3, hy₂3, hins⟩ := exists_insertion_two ρ
     (finrank_range_gradeSigma fun _ : Fin 1 => la) (finrank_range_gradeSigma fun _ : Fin 1 => lb)
-    (pa := pa) (y := y) (pb := pb) ((hmem la a).2 hza) ((hmem lb b).2 hzb)
-    ((hmem la _).2 (hzla _ hxa)) ((hmem lb _).2 (hzlb _ hxb)) rfl rfl rfl
-    (fun h => hoa (by rw [hdiff, ← hza]; exact sub_eq_zero.mpr ((hmem lb a).1 h)))
-    (fun h => hob (by rw [hdiff, ← hzb]; exact sub_eq_zero.mpr ((hmem la b).1 h).symm))
-  replace hins : min (Module.finrank K
-      ↥(ρJ ⊔ Submodule.span K {pointJoin pa y, pointJoin y pb}) + 1) 6 ≤
-    Module.finrank K ↥(ρJ ⊔ Submodule.span K
-      {pointJoin pa x₁, pointJoin x₁ x₂, pointJoin x₂ pb}) := hins
-  -- the ear data of `G` over the base `(q, z|V₁, la, lb)`
-  set z₁ := Graph.liftingRestrict V₁ z with hz₁def
-  set cfg := earConfig V₁ q z₁ (x 0) (x 1) (Set.range x) la lb with hcfgdef
-  set P := earPointPoly (K := K) V₁ q z₁ (x 0) (x 1) (Set.range x) la lb with hPdef
-  have hPc : ∀ s, (fun p => MvPolynomial.eval s (P p)) = cfg s :=
-    fun s => funext (eval_earPointPoly V₁ q z₁ (x 0) (x 1) (Set.range x) la lb s)
-  have hcV₁ : ∀ s w, w ∈ V₁ → ∀ j, cfg s (w, j) = c₁ (w, j) := by
-    intro s w hw j
-    rw [hcfgdef, earConfig_of_mem s hw j, hc₁]
-    exact pencilConfigPoint_liftingRestrict V₁ q z hw j
-  set pt : ((α × Fin 2) ⊕ α → K) → α → Fin 4 → K := fun s w j => cfg s (w, j) with hpt
-  have hevpt : ∀ s w, (fun j => MvPolynomial.eval s (P (w, j))) = pt s w :=
-    fun s w => funext fun j => congrFun (hPc s) (w, j)
-  have hpta : ∀ s, pt s a = pa := fun s => funext fun j => hcV₁ s a ha j
-  have hptb : ∀ s, pt s b = pb := fun s => funext fun j => hcV₁ s b hb j
-  -- the ear datum with `x 0` at `x₁` and `x 1` at `x₂`
-  set sw : (α × Fin 2) ⊕ α → K := Sum.elim (fun p => if p.1 = x 0 then ![x₁ 0, x₁ 1] p.2
-    else if p.1 = x 1 then ![x₂ 0, x₂ 1] p.2 else q p) (fun _ => 0) with hsw
-  have hlift : ∀ l c : Fin 3 → K, liftPlane l c = gradeSigma (fun _ : Fin 1 => l) c := by
-    intro l c; funext j; fin_cases j <;> rfl
-  have hpt0 : pt sw (x 0) = x₁ := by
-    simp only [pt]
-    rw [earConfig_first sw (hxV₁ 0), hlift]
-    simpa [hsw] using gradeSigma_eq_of_mem_range (m := 1) hx₁a hx₁3
-  have hpt1 : pt sw (x 1) = x₂ := by
-    simp only [pt]
-    rw [earConfig_last sw (hxV₁ 1) x01.symm, hlift]
-    simpa [hsw, x01.symm] using gradeSigma_eq_of_mem_range (m := 1) hx₂b hx₂3
-  have hjoinsG : ∀ s, (fun i : Fin 3 =>
-      pointJoin (fun j => MvPolynomial.eval s (P (pathVertex a x b i.castSucc, j)))
-        (fun j => MvPolynomial.eval s (P (pathVertex a x b i.succ, j)))) =
-      ![pointJoin (pt s a) (pt s (x 0)), pointJoin (pt s (x 0)) (pt s (x 1)),
-        pointJoin (pt s (x 1)) (pt s b)] := by
-    intro s; funext i; rw [hevpt, hevpt]; fin_cases i <;> rfl
-  have hrange : ∀ u v w t : ScrewSpace K 2, u = v → Set.range ![u, w, t] = {v, w, t} := by
-    rintro u v w t rfl
-    simp only [Matrix.range_cons, Matrix.range_empty, Set.union_empty, Set.singleton_union]
-  -- the span bound at that ear datum, `≥ 3 + def₃(G[V₁]) − def₃(G)`
-  set n₀ := (3 + (G.induce V₁).deficiency 3 - G.deficiency 3).toNat with hn₀
-  have hNt : n₀ ≤ Module.finrank K ↥(ρJ ⊔ Submodule.span K (Set.range fun i : Fin 3 =>
-      pointJoin (fun j => MvPolynomial.eval sw (P (pathVertex a x b i.castSucc, j)))
-        (fun j => MvPolynomial.eval sw (P (pathVertex a x b i.succ, j))))) := by
-    rw [hjoinsG, hrange _ _ _ _ rfl, hpta, hpt0, hpt1, hptb]
-    refine le_trans ?_ hins
-    rw [le_min_iff]
-    constructor
-    · refine Int.toNat_le.mpr ?_
-      push_cast
-      linarith
-    · refine Int.toNat_le.mpr ?_
-      push_cast
-      rw [hb6] at hdefG
-      linarith
-  obtain ⟨Qs, hQs₀, hQs⟩ := exists_mvPolynomial_le_finrank_sup_span_pointJoin ρJ P
-    (fun i : Fin 3 => pathVertex a x b i.castSucc) (fun i => pathVertex a x b i.succ) hNt
-  -- the ear data of `G`: a common non-root `s₀`, main for `G`
-  set sstar : (α × Fin 2) ⊕ α → K := Sum.elim q (fun _ => 0) with hsstar
-  have hpicstar : earPicture V₁ q sstar = q := by
-    funext p; by_cases hp : p.1 ∈ V₁ <;> simp [earPicture, hp, hsstar]
-  have hPm'₀ : MvPolynomial.eval sstar (MvPolynomial.bind₁ (earPicturePoly V₁ q) Pm) ≠ 0 := by
-    rwa [eval_bind₁_earPicturePoly, hpicstar]
-  have hne0 : ∀ {Q : MvPolynomial ((α × Fin 2) ⊕ α) K} {s}, MvPolynomial.eval s Q ≠ 0 → Q ≠ 0 :=
-    fun h hQ => h (by rw [hQ, map_zero])
-  obtain ⟨s₀, hs₀a, hs₀b⟩ := MvPolynomial.exists_eval_ne_zero₂ (hne0 hQs₀) (hne0 hPm'₀)
-  rw [eval_bind₁_earPicturePoly] at hs₀b
-  have hqmain₀ := hmain _ hs₀b
-  -- the heights of the ear data are heights of `G`
-  have hpp : ∀ s, ∀ w ∈ V₁,
-      pencilPicturePoint (earPicture V₁ q s) w = pencilPicturePoint q w := by
-    intro s w hw; funext i; fin_cases i <;> simp [pencilPicturePoint, earPicture_of_mem s hw]
-  have hz₁G : z₁ ∈ (G.induce V₁).liftingSpace q := by
+    (pa := pa) (y := y) (pb := pb) ((hmem la a).2 (hzla a (Or.inl rfl)))
+    ((hmem lb b).2 (hzlb b (Or.inl rfl))) ((hmem la _).2 (hzla _ (Or.inr ⟨e 0, hpath₁ 0⟩)))
+    ((hmem lb _).2 (hzlb _ (Or.inr ⟨e 1, (hpath₁ 1).symm⟩))) rfl rfl rfl
+    (fun h => hoa (by rw [hdiff, ← hzla a (Or.inl rfl)]; exact sub_eq_zero.mpr ((hmem lb a).1 h)))
+    (fun h => hob (by
+      rw [hdiff, ← hzlb b (Or.inl rfl)]; exact sub_eq_zero.mpr ((hmem la b).1 h).symm))
+  -- the base data `(q, z|V₁, la, lb)`, and the ear datum with `x 0` at `y₁` and `x 1` at `y₂`
+  set z₁ : α × Fin 1 → K := fun p => Graph.liftingRestrict V₁ z p.1 with hz₁
+  have hcV₁ : ∀ w ∈ V₁, pencilConfigPointGrade q z₁ w = pencilConfigPoint q z w := fun w hw => by
+    rw [pencilConfigPointGrade_eq_pencilConfigPoint]
+    exact funext fun j => pencilConfigPoint_liftingRestrict V₁ q z hw j
+  have hbase : ∀ (l : Fin 3 → K) (t : α), t ∈ V₁ →
+      (∀ w ∈ G₁.closedNbhd t, z w = l ⬝ᵥ pencilPicturePoint q w) →
+      ∀ _ : Fin 1, ∀ w ∈ (G.induce V₁).closedNbhd t,
+        z₁ (w, 0) = l ⬝ᵥ pencilPicturePoint q w := by
+    intro l t ht hl _ w hw
+    have hwV := Graph.closedNbhd_subset_vertexSet ht hw
+    have : z₁ (w, 0) = z w := by
+      simp [hz₁, Graph.liftingRestrict_apply, show w ∈ V₁ from hwV]
+    rw [this]
+    refine hl w ?_
+    rcases hw with rfl | ⟨f, hf⟩
+    exacts [Or.inl rfl, Or.inr ⟨f, hf.of_le hle₁⟩]
+  obtain ⟨s, hs, -⟩ := exists_earConfigGrade_eq (V₁ := V₁) (q₁ := q) (z₁ := z₁) (xf := x 0)
+    (xl := x 1) (X := Set.range x) (la := fun _ => la) (lb := fun _ => lb) x hinj hxV₁
+    (fun i => Or.inr (Or.inr ⟨i, rfl⟩)) x01.symm ![y₁, y₂] (by intro i; fin_cases i <;> assumption)
+    (fun i hi => by rw [hinj hi]; exact hy₁a) (fun i hi => by rw [hinj hi]; exact hy₂b) 0
+  refine Graph.hasLiftedRankGrade_one_iff.1 <| Graph.HasLiftedRankGrade.of_earConfigGrade le_rfl
+    hcover hinj hxV₁ ha hb hab hpath hsep hends hmain hPmq (z₁ := z₁) (la := fun _ => la)
+    (lb := fun _ => lb) (xf := x 0) (xl := x 1) ?_ (hbase la a ha hzla)
+    (hbase lb b hb hzlb) ?_ rfl rfl s ?_
+  · refine Graph.mem_liftingSpaceGrade.2 fun _ => ?_
     have := Graph.liftingRestrict_mem_liftingSpace (Graph.induce_le (hcover₁ ▸
       Set.subset_union_left : V₁ ⊆ V(G₁))) hz
     rwa [hind] at this
-  have hz₁s : ∀ s, z₁ ∈ (G.induce V₁).liftingSpace (earPicture V₁ q s) := by
-    intro s
-    rw [Graph.liftingSpace_congr (G := G.induce V₁) (q := earPicture V₁ q s) (q' := q)
-      (fun w hw i => earPicture_of_mem s hw i)]
-    exact hz₁G
-  have hlas : ∀ s, ∀ p ∈ (G.induce V₁).closedNbhd a,
-      z₁ p = la ⬝ᵥ pencilPicturePoint (earPicture V₁ q s) p := by
-    intro s p hp
-    have hpV : p ∈ V₁ := Graph.closedNbhd_subset_vertexSet ha hp
-    have hp₁ : p ∈ G₁.closedNbhd a := by
-      rcases hp with rfl | ⟨f, hf⟩
-      · exact Or.inl rfl
-      · exact Or.inr ⟨f, hf.of_le hle₁⟩
-    rw [hpp s p hpV, ← hzla p hp₁]
-    simp [hz₁def, Graph.liftingRestrict_apply, hpV]
-  have hlbs : ∀ s, ∀ p ∈ (G.induce V₁).closedNbhd b,
-      z₁ p = lb ⬝ᵥ pencilPicturePoint (earPicture V₁ q s) p := by
-    intro s p hp
-    have hpV : p ∈ V₁ := Graph.closedNbhd_subset_vertexSet hb hp
-    have hp₁ : p ∈ G₁.closedNbhd b := by
-      rcases hp with rfl | ⟨f, hf⟩
-      · exact Or.inl rfl
-      · exact Or.inr ⟨f, hf.of_le hle₁⟩
-    rw [hpp s p hpV, ← hzlb p hp₁]
-    simp [hz₁def, Graph.liftingRestrict_apply, hpV]
-  have hz₀ := Graph.earHeight_mem_liftingSpace (k := 2) le_rfl hcover hinj hxV₁ ha hb hab
-    hpath hsep hqmain₀.1 (hz₁s s₀) (hlas s₀) (hlbs s₀) (fun w => s₀ (Sum.inr w))
-  -- what `G`'s frameworks read on `V₁`: `G₁`'s hinges
-  have hCG : ∀ s f u w, (G.induce V₁).IsLink f u w →
-      (PanelHingeFramework.ofNormals (k := 2) G ends (cfg s)).toBodyHinge.supportExtensor f =
-        F₁.supportExtensor f := by
-    intro s f u w hf
-    obtain ⟨-, h1, h2⟩ := hendsI.isLink hf
-    simp only [hF₁, PanelHingeFramework.toBodyHinge_supportExtensor,
-      PanelHingeFramework.ofNormals_normal, PanelHingeFramework.ofNormals_ends, hends₁def,
-      Function.update_of_ne (hnot f u w hf)]
-    congr 1 <;> funext j
-    · exact hcV₁ s _ h1 j
-    · exact hcV₁ s _ h2 j
-  have hF₁V : (⟨F₁.graph.induce V₁, F₁.supportExtensor⟩ : BodyHingeFramework K 2 α β) =
-      ⟨G.induce V₁, F₁.supportExtensor⟩ := by
-    rw [show F₁.graph = G₁ from rfl, hind]
-  have hρG : ∀ s, (⟨G.induce V₁, (PanelHingeFramework.ofNormals (k := 2) G ends
-      (cfg s)).toBodyHinge.supportExtensor⟩ : BodyHingeFramework K 2 α β).relScrews a b = ρM := by
-    intro s
-    rw [hρM, hF₁V]
-    exact BodyHingeFramework.relScrews_congr (G.induce V₁) (hCG s) a b
-  have hrkG : ∀ s, (Module.finrank K ↥(Submodule.span K (⟨G.induce V₁,
-      (PanelHingeFramework.ofNormals (k := 2) G ends (cfg s)).toBodyHinge.supportExtensor⟩ :
-        BodyHingeFramework K 2 α β).rigidityRows) : ℤ) =
-      screwDim 2 * ((V₁.ncard : ℤ) - 1) - (G.induce V₁).deficiency 3 := by
-    intro s
-    rw [BodyHingeFramework.finrank_span_rigidityRows_congr (G.induce V₁) (hCG s), ← hF₁V]
-    exact hrk₁
-  -- the ear rank formula at `G`
-  have hC : ∀ i, (PanelHingeFramework.ofNormals (k := 2) G ends
-      (cfg s₀)).toBodyHinge.supportExtensor (e i) ≠ 0 :=
-    fun i => hqmain₀.1.supportExtensor_ne_zero hends _ (hpath i)
-  have hear : (Module.finrank K ↥(Submodule.span K (PanelHingeFramework.ofNormals (k := 2) G ends
-      (cfg s₀)).toBodyHinge.rigidityRows) : ℤ)
-      = (Module.finrank K ↥(Submodule.span K (⟨G.induce V₁, (PanelHingeFramework.ofNormals
-            (k := 2) G ends (cfg s₀)).toBodyHinge.supportExtensor⟩ :
-              BodyHingeFramework K 2 α β).rigidityRows) : ℤ)
-        + ((screwDim 2 : ℤ) - 1) * (2 + 1)
-        + (Module.finrank K ↥((⟨G.induce V₁, (PanelHingeFramework.ofNormals (k := 2) G ends
-              (cfg s₀)).toBodyHinge.supportExtensor⟩ : BodyHingeFramework K 2 α β).relScrews a b
-            ⊔ Submodule.span K (Set.range ((PanelHingeFramework.ofNormals (k := 2) G ends
-              (cfg s₀)).toBodyHinge.supportExtensor ∘ e))) : ℤ)
-        - (screwDim 2 : ℤ) :=
-    BodyHingeFramework.finrank_span_rigidityRows_ear_eq _ hinj hxV₁ ha hb hab hpath hsep hC
-  rw [hrkG s₀, hρG s₀, span_supportExtensor_comp_eq_map_pointJoin hends (cfg s₀) e
-    (fun i => pathVertex a x b i.castSucc) (fun i => pathVertex a x b i.succ) hpath,
-    finrank_sup_map_screwComplementIso, ← hρJ] at hear
-  have hspan₀ := hQs s₀ hs₀a
-  refine Graph.hasLiftedRank_of_exists hV ends hends hqmain₀ hz₀ ?_
-  change _ ≤ (Module.finrank K ↥(Submodule.span K (PanelHingeFramework.ofNormals (k := 2) G ends
-    (cfg s₀)).toBodyHinge.rigidityRows) : ℤ)
-  rw [hear, hcount, hs6]
-  have h₀ : ((3 + (G.induce V₁).deficiency 3 - G.deficiency 3 : ℤ)) ≤ (n₀ : ℤ) :=
-    Int.self_le_toNat _
-  have h₁ : (n₀ : ℤ) ≤ (Module.finrank K ↥(ρJ ⊔ Submodule.span K (Set.range fun i : Fin 3 =>
-      pointJoin (fun j => MvPolynomial.eval s₀ (P (pathVertex a x b i.castSucc, j)))
-        (fun j => MvPolynomial.eval s₀ (P (pathVertex a x b i.succ, j))))) : ℤ) := by
-    exact_mod_cast hspan₀
-  rw [show (fun i : Fin 3 =>
-      pointJoin (fun j => MvPolynomial.eval s₀ (P (pathVertex a x b i.castSucc, j)))
-        (fun j => MvPolynomial.eval s₀ (P (pathVertex a x b i.succ, j)))) =
-      fun i => pointJoin (fun j => cfg s₀ (pathVertex a x b i.castSucc, j))
-        (fun j => cfg s₀ (pathVertex a x b i.succ, j))
-    from funext fun i => by rw [hevpt, hevpt]] at h₁
-  linarith
+  · rw [PanelHingeFramework.finrank_span_rigidityRows_ofNormals_congr (k := 1 + 1) (G.induce V₁)
+      (hends.induce V₁) (hends.induce V₁) (q' := fun p => pencilConfigPoint q z p.1 p.2)
+      (fun w hw j => congr_fun (hcV₁ w hw) j)]
+    rw [hind] at hrkV₁
+    exact hrkV₁ ends (hends.induce V₁)
+  · have hsa : ∀ t ∈ V₁, (fun j => earConfigGrade V₁ q z₁ (x 0) (x 1) (Set.range x) (fun _ => la)
+        (fun _ => lb) s (t, j)) = pencilConfigPoint q z t := fun t ht =>
+      (funext fun j => earConfigGrade_of_mem s ht j).trans (hcV₁ t ht)
+    have hjoins : (fun i : Fin (2 + 1) => normalsJoin
+        (fun j => earConfigGrade V₁ q z₁ (x 0) (x 1) (Set.range x) (fun _ => la) (fun _ => lb) s
+          (pathVertex a x b i.castSucc, j))
+        (fun j => earConfigGrade V₁ q z₁ (x 0) (x 1) (Set.range x) (fun _ => la) (fun _ => lb) s
+          (pathVertex a x b i.succ, j))) =
+        ![normalsJoin pa y₁, normalsJoin y₁ y₂, normalsJoin y₂ pb] := by
+      funext i
+      fin_cases i
+      · exact congrArg₂ normalsJoin (hsa a ha) (funext (hs 0))
+      · exact congrArg₂ normalsJoin (funext (hs 0)) (funext (hs 1))
+      · exact congrArg₂ normalsJoin (funext (hs 1)) (hsa b hb)
+    rw [joinRelScrews_congr (H := G.induce V₁) hcV₁, hjoins, show Set.range ![normalsJoin pa y₁,
+      normalsJoin y₁ y₂, normalsJoin y₂ pb] = {normalsJoin pa y₁, normalsJoin y₁ y₂,
+        normalsJoin y₂ pb} by simp only [Matrix.range_cons, Matrix.range_empty, Set.union_empty,
+          Set.singleton_union]]
+    refine le_trans ?_ (Int.ofNat_le.mpr hins)
+    rw [hcount₁, show (screwDim 2 : ℤ) = 6 from rfl] at hear₁
+    rw [show (Graph.bodyBarDim 3 : ℤ) = 6 from rfl] at hdefG
+    push_cast at hear₁ ⊢
+    exact le_min (by linarith) (by linarith)
 
 end CombinatorialRigidity.Molecular

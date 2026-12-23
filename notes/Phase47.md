@@ -1,7 +1,7 @@
 # Phase 47 — PENCIL-STEPS: the steps of the pencil induction at `d = 3` from the general ones (work log)
 
 **Status:** in progress, opened 2026-12-23 at the PI's word. A Lean cleanup: no new mathematics, and no main result's statement
-changes. Nine items; items 1 to 5 are done. **Next: item 6, its second commit.** Dispatches run in cloud sessions
+changes. Nine items; items 1 to 6 are done. **Next: item 7.** Dispatches run in cloud sessions
 (`CLOUD.md`), on the branch `cloud/47`. Next phase: LIFT-RANK, then PENCIL-FIGURES (*Decisions*). Summary: ROADMAP §47.
 
 ## Current state
@@ -9,7 +9,7 @@ changes. Nine items; items 1 to 5 are done. **Next: item 6, its second commit.**
 The induction on lifted pictures in dimension three (`Lifted/Coverage.lean`, `Graph.StepApplies.hasLiftedRank`) has one step for each
 case. Except at one and two interior bodies, each step is a theorem in every dimension, `Graph.HasLiftedRankGrade.…` for `m = d − 2`
 heights, applied at `m = 1` through `Graph.hasLiftedRankGrade_one_iff` (`EveryDimension/Carrier.lean`). The steps at one and two interior
-bodies are for dimension three alone (`Lifted/Orbit.lean`), and they stay. `Lifted/` lost three files (`Contract.lean`,
+bodies are for dimension three alone (`Lifted/Orbit.lean`), and they stay. `Lifted/` lost four files (`EarGen.lean`, `Contract.lean`,
 `ContractAdditive.lean`, `FlatRank.lean`); the kernel lemma at an additive set is at the end of `Lifted/ContractCurve.lean`.
 
 The additive set when no chain is usable (`Lifted/CoverageTheoremS.lean`) is found as in the text: a maximal rigid set that avoids one
@@ -24,6 +24,9 @@ polynomials is `MvPolynomial.exists_mem_affineSubspace_eval_ne_zero₂`; `exists
 
 At one and two interior bodies the ends are not assumed to be nonadjacent: `def_2(G[V_1]; a, b) + 2 ≤ def_2(G[V_1])` implies it, by
 `Graph.deficiency_le_deficiencyMerged_add_one_of_adj` (`Deficiency/Cut.lean`). `Graph.StepApplies` and the usable chain keep the clause.
+The steps count with `normalsJoin` and `joinRelScrews`, as the general ones do: `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq` is the rank
+at a chain in these terms, and `Graph.HasLiftedRankGrade.of_earConfigGrade` the end of the steps at two or more interior bodies
+(`EveryDimension/Short.lean`). `earHeight` and `Graph.earHeight_mem_liftingSpace` are in `EveryDimension/EarData.lean`.
 
 Files below are in `CombinatorialRigidity/Molecular/Molecule/Pencil/`.
 
@@ -37,9 +40,9 @@ Files below are in `CombinatorialRigidity/Molecular/Molecule/Pencil/`.
   `lem:pencil-planes-meet` are gone.
 - [x] **5. The two star lemmas on the affine space of placements.** Part (2) of `lem:pencil-chain-placements` and the scaling
   are gone, 158 lines of Lean fewer.
-- [ ] **6. One and two interior bodies** (`Lifted/Orbit.lean`, `Lifted/Lines.lean`), two commits: the hypothesis that `a` and `b` are not adjacent
-  goes from three theorems and their nodes, and `exists_insertion_two` follows from `exists_insertion_gain_grade` (done, 130 lines of Lean fewer); then one
-  lemma for the end of a step (*Group 5*). By hand only.
+- [x] **6. One and two interior bodies.** The hypothesis that `a` and `b` are not adjacent is gone from three theorems and their nodes, the
+  insertion of two bodies follows from `exists_insertion_gain_grade`, and the steps at two, at three, and at four or more interior bodies end by one
+  lemma. Two commits, 130 and 657 lines of Lean fewer; `Lifted/EarGen.lean` is gone.
 - [ ] **7. Nondegenerate realizations** (`nondegenerate.md`, *Findings on the Lean*, and `nondegenerate-reads.md`, last section): without `h3`, without the
   field `connected`, and one lemma for the polynomial `E_Z`.
 - [ ] **8. The file names** in `Lifted/` and `EveryDimension/`, by the table below, which the PI can change. With it, two small findings
@@ -52,35 +55,13 @@ shorter proof turns out not to be shorter, or not to work, is dropped with one l
 
 ## Hand-off / next phase
 
-**The next concrete commit is the second of item 6**, by its hand-off below. The hand-off for item 7 and the table of names for item 8 follow it.
+**The next concrete commit is item 7**, by its hand-off below. The table of names for item 8 follows it.
 
 **Gates**: `lake build` with no warning; `lake lint`; `blueprint/verify.sh`; `blueprint/lint.sh`;
 `python3 scripts/check-docstring-labels.py`; `python3 notes/check-phase-note.py`; `git diff --check`; for the pins of each node that changes, the set
 before and after, compared; `python3 scripts/blueprint-deps.py` before and after, with every new missing edge explained. The statements of
 `Graph.StepApplies` and of `Graph.StepApplies.hasLiftedRank` do not change. No node's text changes unless an item says so. Each changed
 passage of the blueprint gets a line in `notes/pencil-read/unread-by-the-pi.md`, section 8.
-
-**Item 6, after item 5**, two commits with the same gates (Opus). Written on 2026-12-23 from reading; nothing was compiled. The steps stay in dimension three, but use the
-objects of the general steps at `m = 1`: `earConfigGrade`, `normalsJoin`, `joinRelScrews`. The two-body step is the only user of the ear data for one height
-in `Lifted/EarGen.lean`, so those go.
-- *First commit*: done. `exists_insertion_two` is in `EveryDimension/Stars.lean`, for two subspaces of dimension three of `K⁴`, in `⋀[K]^2 (Fin 4 → K)`. The step
-  at two bodies reads it through `ScrewSpace K 2` until the second commit (`hmem`, `hlift` and the `replace hins` in its proof).
-- *Second commit, the end of a step.* One lemma for the end of `Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base` (`EveryDimension/Short.lean`, from `Qs` on) and of the step at
-  two bodies, for every `m` and every chain with `k ≥ 2` interior bodies. Given base data `(q, z₁, la, lb)` for the chain of `G`, with `G[V₁]` at its deficiency rank there; a
-  picture of ear data that is regular for `G`; and one `s` in the ear data with `dim(ρ + Λ) ≥ k + 1 + def(G[V₁]) - def(G)`. Then `G.HasLiftedRankGrade K m`. It is the
-  paragraph "*The lifted picture of `G`*" in the proof of `thm:pencil-chain-two`. Read first what `Graph.exists_earBase_splitOff_grade` returns, and choose the hypotheses so
-  that both callers have them.
-  - *Two bodies*: the base data come from `Graph.exists_oneEar_base` as now, read at one height by `pencilConfigPointGrade_eq_pencilConfigPoint` and `Graph.hasLiftedRankGrade_one_iff`;
-    `exists_earConfigGrade_eq` gives `s` from the two points of the insertion.
-  - *One body*: the count by `card_le_finrank_of_linearIndependent_normalsJoin` (`EveryDimension/Chain.lean`).
-  - *Goes*: in `Lifted/EarGen.lean` all but `earHeight` and `Graph.earHeight_mem_liftingSpace`, which `EveryDimension/EarData.lean` uses (move them there, and the file goes if nothing
-    is left); in `Lifted/Ear.lean` `span_supportExtensor_comp_eq_map_pointJoin`, `finrank_sup_map_screwComplementIso` and `card_le_finrank_of_linearIndependent_pointJoin`; in
-    `Lifted/Lines.lean` what loses its last user (`liftPlane`, `linearIndependent_pointJoin_pair`). `earConfig` is a pin of `def:pencil-chain-placements`, and
-    `Graph.earHeight_mem_liftingSpace` one of `lem:pencil-chain-placements`: say in the pin comment what is left. `span_supportExtensor_eq_top_of_linearIndependent` (`MainComponent/Ear.lean`)
-    has no pin and no caller, and goes too.
-  - *Imports*: `Lifted/Orbit.lean` will need files of `EveryDimension/`. `Lifted/Coverage.lean` imports both, so this makes no cycle by reading; check it first.
-- *Blueprint*: no statement changes in the second commit, only pin comments.
-- *Stop* and report if the second commit does not make the Lean at least 150 lines shorter; the first one can stand alone.
 
 **Item 7**, after item 6 or beside it (it shares no file with it but `pencil-read/unread-by-the-pi.md`), one commit (Opus). From reading; nothing was compiled.
 - *The lifts of the rest are trivial, with two conditions.* `isTrivialLift_of_finrank_baseLiftSpaceTilde_le` (`EveryDimension/EarFree.lean`) without `h3`:
@@ -116,7 +97,7 @@ and the notes that are not history. Then one full build. Rows marked * wait for 
 | `CoverageTheoremS` | `AdditiveSet` | `Contract` | `ContractionRank` |
 | `Cut` | `SubgraphsAndPaths` | `ContractAdditive` | `Contraction` |
 | `Ear` * | `ChainRank` | `Coverage` | `LiftedRank` |
-| `EarGen` * | goes, or `ChainHeights` | `Cut` | `CutVertexAndBridges` |
+| | | `Cut` | `CutVertexAndBridges` |
 | `Flat` | `LiftingPlanes` | `EarData` * | `ChainPlacements` |
 | `GenericBase` | `DistinctPanels` | `EarFree` | `TrivialLifts` |
 | `GoodEar` | `DegreeTwoBody` | `Flat` | `FlatPicture` |

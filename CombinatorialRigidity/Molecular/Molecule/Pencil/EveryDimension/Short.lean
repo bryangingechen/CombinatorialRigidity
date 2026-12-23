@@ -8,7 +8,6 @@ module
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Cut
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.EarData
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Stars
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.EarGen
 public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
 /-!
@@ -22,14 +21,19 @@ bodies (`lem:pencil-chain-suppressed`, the variant `_of_base`).
   interior bodies and relinking `e 1` to `x 0 − x 2` leaves an ear on `V₁` with `k + 2` interior
   bodies.
 * `Graph.exists_earBase_splitOff_grade`: the base data of the steps at three and at four or more
-  interior bodies, with `m` heights (the ear data, the lifting of an ear's heights column by column
-  and the rank congruences at grade `m + 1`), and a height polynomial `Rz q` threaded into the
-  choice of the base.
+  interior bodies, with `m` heights, and a height polynomial `Rz q` threaded into the choice of the
+  base.
 * `joinMotions`, `mem_joinMotions`, `joinRelScrews` and `map_relScrews_ofNormals_eq_joinRelScrews`:
   the motions of a graph at points, in `⋀²`, the relative screws of two vertices (the chapter's
   `ρ`), and their bridge to the hinge framework `ofNormals` through `complementScrew`;
   `joinRelScrews_le_span_of_mem_closedNbhd`: when the closed neighbourhoods of the two vertices
-  meet, their relative screws lie in the span of two joins.
+  meet, their relative screws lie in the span of two joins; `joinRelScrews_congr`: they read the
+  points at the bodies of the graph only.
+* `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq`: the rank at an ear
+  (`lem:block-rank-chain`) with the joins and `joinRelScrews` in place of the hinges and the
+  relative screws, for the steps at every number of interior bodies up to four.
+* `Graph.HasLiftedRankGrade.of_earConfigGrade`: the end of the steps at two, three and four or more
+  interior bodies: base data and one ear datum at which the chain bound holds give the step.
 * `Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base` (`lem:pencil-chain-suppressed`): the step
   factored through `G″`, at grade `m + 1`, given that the suppressed body can be put back (`hins`),
   asked only at the base data of the first stage and for `G[V₁]`'s own `joinRelScrews`. It serves
@@ -199,12 +203,12 @@ theorem splitOff_ear_succAbove {G : Graph α β} {V₁ : Set α} {k : ℕ} {x : 
 
 open Classical in
 /-- **The base data of the steps at three and at four or more interior bodies**, with `m` heights:
-The ear data, the lifting of an ear's heights column by column and the rank congruences are those of
-grade `m + 1`, and a height polynomial is threaded in. Given `Rz`, a polynomial in the heights for
-each admissible picture `q` of `G″` with a non-root among `G″`'s lifting heights (`hRz`), the base
-`z*` is chosen off `Rz q*` too, by two fibre intersections. The conclusion also returns `zs` (the
-height `z₁` agrees with on `V₁`), in `L_{G″}(q)^m` with `eval zs (Rz q) ≠ 0`, and the planes `la`,
-`lb` of `zs` on `G″`'s closed neighbourhoods of `a`, `b`. -/
+the picture `q`, the heights `z₁` on `V₁`, at which `G[V₁]` has the deficiency rank, and the planes
+`la`, `lb`, over which `G″` has it at the ear datum `s₁`. Given `Rz`, a polynomial in the heights
+for each admissible picture `q` of `G″` with a non-root among `G″`'s lifting heights (`hRz`), the
+base `z*` is chosen off `Rz q*` too, by two fibre intersections. The conclusion also returns `zs`
+(the height `z₁` agrees with on `V₁`), in `L_{G″}(q)^m` with `eval zs (Rz q) ≠ 0`, and the planes
+`la`, `lb` of `zs` on `G″`'s closed neighbourhoods of `a`, `b`. -/
 theorem _root_.Graph.exists_earBase_splitOff_grade [Infinite K] [Finite α] {G : Graph α β}
     {V₁ : Set α} {v u w : α} {e₀ : β} {k : ℕ} {y : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
     (hk : 2 ≤ k) (hcover : V(G.splitOff v u w e₀) = V₁ ∪ Set.range y)
@@ -215,7 +219,6 @@ theorem _root_.Graph.exists_earBase_splitOff_grade [Infinite K] [Finite α] {G :
     (hsep : ∀ f p p', (G.splitOff v u w e₀).IsLink f p p' → (∀ i, f ≠ e i) →
       p ∈ V₁ ∧ p' ∈ V₁)
     (hl₀ : (G.splitOff v u w e₀).IsLink e₀ u w)
-    (he₀ : ∀ p p', G.IsLink e₀ p p' → p ∉ V₁ ∨ p' ∉ V₁)
     (hind : (G.splitOff v u w e₀).induce V₁ = G.induce V₁)
     {ends : β → α × α} (hends : Graph.RecordsLinks G ends)
     {xf xl : α} {X : Set α} (hxf : xf ∈ (G.splitOff v u w e₀).closedNbhd a)
@@ -226,7 +229,7 @@ theorem _root_.Graph.exists_earBase_splitOff_grade [Infinite K] [Finite α] {G :
     (hRz : ∀ q, (G.splitOff v u w e₀).IsAdmissiblePicture q →
       ∃ z ∈ (G.splitOff v u w e₀).liftingSpaceGrade q m, MvPolynomial.eval z (Rz q) ≠ 0) :
     ∃ (q : α × Fin 2 → K) (z₁ zs : α × Fin m → K) (la lb : Fin m → Fin 3 → K)
-      (s₁ : (α × Fin 2) ⊕ (α × Fin m) → K) (ρ : Submodule K (ScrewSpace K (m + 1))),
+      (s₁ : (α × Fin 2) ⊕ (α × Fin m) → K),
       MvPolynomial.eval q Pm ≠ 0 ∧ (G.splitOff v u w e₀).IsAdmissiblePicture q ∧
       earPictureGrade V₁ q s₁ = q ∧
       (Module.finrank K ↥(Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)
@@ -239,30 +242,11 @@ theorem _root_.Graph.exists_earBase_splitOff_grade [Infinite K] [Finite α] {G :
         (PanelHingeFramework.ofNormals (k := m + 1) (G.splitOff v u w e₀)
           (Function.update ends e₀ (u, w))
           (earConfigGrade V₁ q z₁ xf xl X la lb s₁)).toBodyHinge.supportExtensor f ≠ 0) ∧
-      (∀ s : (α × Fin 2) ⊕ (α × Fin m) → K,
-        z₁ ∈ (G.induce V₁).liftingSpaceGrade (earPictureGrade V₁ q s) m) ∧
-      (∀ (s : (α × Fin 2) ⊕ (α × Fin m) → K) i, ∀ p ∈ (G.induce V₁).closedNbhd a,
-        z₁ (p, i) = la i ⬝ᵥ pencilPicturePoint (earPictureGrade V₁ q s) p) ∧
-      (∀ (s : (α × Fin 2) ⊕ (α × Fin m) → K) i, ∀ p ∈ (G.induce V₁).closedNbhd b,
-        z₁ (p, i) = lb i ⬝ᵥ pencilPicturePoint (earPictureGrade V₁ q s) p) ∧
-      (∀ s, (⟨G.induce V₁, (PanelHingeFramework.ofNormals (k := m + 1) G ends
-          (earConfigGrade V₁ q z₁ xf xl X la lb s)).toBodyHinge.supportExtensor⟩ :
-            BodyHingeFramework K (m + 1) α β).relScrews a b = ρ) ∧
-      (∀ s, (⟨(G.splitOff v u w e₀).induce V₁, (PanelHingeFramework.ofNormals (k := m + 1)
-          (G.splitOff v u w e₀) (Function.update ends e₀ (u, w))
-          (earConfigGrade V₁ q z₁ xf xl X la lb s)).toBodyHinge.supportExtensor⟩ :
-            BodyHingeFramework K (m + 1) α β).relScrews a b = ρ) ∧
-      (∀ s, (Module.finrank K ↥(Submodule.span K (⟨G.induce V₁,
-          (PanelHingeFramework.ofNormals (k := m + 1) G ends
-            (earConfigGrade V₁ q z₁ xf xl X la lb s)).toBodyHinge.supportExtensor⟩ :
-              BodyHingeFramework K (m + 1) α β).rigidityRows) : ℤ) =
-        screwDim (m + 1) * ((V₁.ncard : ℤ) - 1) - (G.induce V₁).deficiency (m + 2)) ∧
-      (∀ s, (Module.finrank K ↥(Submodule.span K (⟨(G.splitOff v u w e₀).induce V₁,
-          (PanelHingeFramework.ofNormals (k := m + 1) (G.splitOff v u w e₀)
-            (Function.update ends e₀ (u, w))
-            (earConfigGrade V₁ q z₁ xf xl X la lb s)).toBodyHinge.supportExtensor⟩ :
-              BodyHingeFramework K (m + 1) α β).rigidityRows) : ℤ) =
-        screwDim (m + 1) * ((V₁.ncard : ℤ) - 1) - (G.induce V₁).deficiency (m + 2)) ∧
+      z₁ ∈ (G.induce V₁).liftingSpaceGrade q m ∧
+      (Module.finrank K ↥(Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)
+          (G.induce V₁) ends (fun p => pencilConfigPointGrade q z₁ p.1 p.2)
+            ).toBodyHinge.rigidityRows) : ℤ) =
+        screwDim (m + 1) * ((V₁.ncard : ℤ) - 1) - (G.induce V₁).deficiency (m + 2) ∧
       zs ∈ (G.splitOff v u w e₀).liftingSpaceGrade q m ∧ MvPolynomial.eval zs (Rz q) ≠ 0 ∧
       (∀ t ∈ V₁, ∀ i, z₁ (t, i) = zs (t, i)) ∧
       (∀ i, ∀ p ∈ (G.splitOff v u w e₀).closedNbhd a,
@@ -273,11 +257,6 @@ theorem _root_.Graph.exists_earBase_splitOff_grade [Infinite K] [Finite α] {G :
   have hle : G.induce V₁ ≤ H := hind ▸ Graph.induce_le (hcover ▸ Set.subset_union_left)
   set ends'' := Function.update ends e₀ (u, w) with hends''def
   have hends'' : Graph.RecordsLinks H ends'' := hends.update_splitOff hl₀
-  have hendsI := hends.induce V₁
-  have hnot : ∀ f p p', (G.induce V₁).IsLink f p p' → f ≠ e₀ := by
-    rintro f p p' ⟨hf, hp, hp'⟩ rfl
-    rcases he₀ p p' hf with h | h
-    exacts [h hp, h hp']
   -- the picture `q*`, generic for `X₀(G[V₁])` and `X₀(H)`, off `Pm`
   obtain ⟨ends₁, P₁, hends₁, hP₁, hgood₁⟩ := h₁
   obtain ⟨ends₂, P₂, hends₂, hP₂, hgood₂⟩ := h₂
@@ -336,90 +315,23 @@ theorem _root_.Graph.exists_earBase_splitOff_grade [Infinite K] [Finite α] {G :
     change pencilConfigPointGrade (earPictureGrade V₁ q' sstar) (earHeightGrade V₁ z₁ xf xl X la
       lb (earPictureGrade V₁ q' sstar) (fun p => sstar (Sum.inr p))) p.1 p.2 = _
     rw [hpicstar, hzstar]
-  -- what the frameworks along the ear data read on `V₁`
-  have hcV₁ : ∀ s p, p ∈ V₁ → ∀ j, cfg s (p, j) = pencilConfigPointGrade q' z₁ p j :=
-    fun s p hp j => earConfigGrade_of_mem s hp j
-  have hCG : ∀ s f p p', (G.induce V₁).IsLink f p p' →
-      (PanelHingeFramework.ofNormals (k := m + 1) G ends (cfg s)).toBodyHinge.supportExtensor f =
-        (PanelHingeFramework.ofNormals (k := m + 1) G ends
-          (cfg sstar)).toBodyHinge.supportExtensor f := by
-    intro s f p p' hf
-    obtain ⟨-, h1, h2⟩ := hendsI.isLink hf
-    simp only [PanelHingeFramework.toBodyHinge_supportExtensor,
-      PanelHingeFramework.ofNormals_normal, PanelHingeFramework.ofNormals_ends]
-    congr 1 <;> funext j
-    · rw [hcV₁ _ _ h1, hcV₁ _ _ h1]
-    · rw [hcV₁ _ _ h2, hcV₁ _ _ h2]
-  have hC2 : ∀ s f p p', (G.induce V₁).IsLink f p p' →
-      (PanelHingeFramework.ofNormals (k := m + 1) H ends'' (cfg s)).toBodyHinge.supportExtensor
-          f =
-        (PanelHingeFramework.ofNormals (k := m + 1) G ends
-          (cfg s)).toBodyHinge.supportExtensor f := by
-    intro s f p p' hf
-    simp only [PanelHingeFramework.toBodyHinge_supportExtensor,
-      PanelHingeFramework.ofNormals_normal, PanelHingeFramework.ofNormals_ends, hends''def,
-      Function.update_of_ne (hnot f p p' hf)]
-  have hrk₁ : ∀ s, (Module.finrank K ↥(Submodule.span K (⟨G.induce V₁,
-      (PanelHingeFramework.ofNormals (k := m + 1) G ends (cfg s)).toBodyHinge.supportExtensor⟩ :
-        BodyHingeFramework K (m + 1) α β).rigidityRows) : ℤ) =
-        screwDim (m + 1) * ((V₁.ncard : ℤ) - 1) - (G.induce V₁).deficiency (m + 2) := by
-    intro s
-    rw [BodyHingeFramework.finrank_span_rigidityRows_congr (G.induce V₁) (hCG s)]
-    have := PanelHingeFramework.finrank_span_rigidityRows_ofNormals_congr (k := m + 1)
-      (G.induce V₁) hendsI hends₁ (q := cfg sstar)
-      (q' := fun p => pencilConfigPointGrade q' z₁ p.1 p.2)
-      (fun w hw j => hcV₁ sstar w hw j)
-    change (Module.finrank K ↥(Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)
-      (G.induce V₁) ends (cfg sstar)).toBodyHinge.rigidityRows) : ℤ) = _
-    rw [this, hr₁]
-    rfl
-  have hpp : ∀ s : (α × Fin 2) ⊕ (α × Fin m) → K, ∀ p ∈ V₁,
-      pencilPicturePoint (earPictureGrade V₁ q' s) p = pencilPicturePoint q' p := by
-    intro s p hp; funext i
-    fin_cases i <;> simp [pencilPicturePoint, earPictureGrade_of_mem s hp]
-  refine ⟨q', z₁, zs, la, lb, sstar,
-    (⟨G.induce V₁, (PanelHingeFramework.ofNormals (k := m + 1) G ends
-      (cfg sstar)).toBodyHinge.supportExtensor⟩ : BodyHingeFramework K (m + 1) α β).relScrews a b,
-    right_ne_zero_of_mul hq', hadm₂, hpicstar, ?_, ?_, fun s => ?_, fun s i p hp => ?_,
-    fun s i p hp => ?_, fun s => BodyHingeFramework.relScrews_congr (G.induce V₁) (hCG s) a b,
-    fun s => ?_, hrk₁, fun s => ?_, hzs, hzsR, fun t ht i => ?_, fun i p hp => hla i p hp,
-    fun i p hp => hlb i p hp⟩
+  refine ⟨q', z₁, zs, la, lb, sstar, right_ne_zero_of_mul hq', hadm₂, hpicstar, ?_, ?_, hz₁, ?_,
+    hzs, hzsR, fun t ht i => ?_, hla, hlb⟩
   · rw [← hcfgdef, hcfgstar, PanelHingeFramework.finrank_span_rigidityRows_ofNormals_congr
       (k := m + 1) H hends'' hends₂ (fun _ _ _ => rfl)]
     exact hr₂
   · rw [← hcfgdef, hcfgstar]
     exact fun f hf => hadm₂.supportExtensor_ne_zero_grade hends'' zs hf
-  · rw [Graph.mem_liftingSpaceGrade] at hz₁ ⊢
-    intro i
-    rw [Graph.liftingSpace_congr (G := G.induce V₁) (q := earPictureGrade V₁ q' s) (q' := q')
-      (fun w hw i => earPictureGrade_of_mem (m := m) s hw i)]
-    exact hz₁ i
-  · have hpV : p ∈ V₁ := Graph.closedNbhd_subset_vertexSet ha hp
-    have hp'' : p ∈ H.closedNbhd a := by
-      rcases hp with rfl | ⟨f, hf⟩
-      · exact Or.inl rfl
-      · exact Or.inr ⟨f, hf.of_le hle⟩
-    rw [hpp s p hpV, ← hla i p hp'']
-    simp [hz₁def, Graph.liftingRestrict_apply, hpV]
-  · have hpV : p ∈ V₁ := Graph.closedNbhd_subset_vertexSet hb hp
-    have hp'' : p ∈ H.closedNbhd b := by
-      rcases hp with rfl | ⟨f, hf⟩
-      · exact Or.inl rfl
-      · exact Or.inr ⟨f, hf.of_le hle⟩
-    rw [hpp s p hpV, ← hlb i p hp'']
-    simp [hz₁def, Graph.liftingRestrict_apply, hpV]
-  · rw [hind]
-    exact BodyHingeFramework.relScrews_congr (G.induce V₁)
-      (fun f p p' hf => (hC2 s f p p' hf).trans (hCG s f p p' hf)) a b
-  · rw [hind, BodyHingeFramework.finrank_span_rigidityRows_congr (G.induce V₁) (hC2 s)]
-    exact hrk₁ s
+  · rw [PanelHingeFramework.finrank_span_rigidityRows_ofNormals_congr (k := m + 1) (G.induce V₁)
+      (hends.induce V₁) hends₁ (fun _ _ _ => rfl)]
+    exact hr₁
   · simp [hz₁def, Graph.liftingRestrict_apply, ht]
 
 /-! ## The factoring through `G″`, in every dimension -/
 
-/-- **The hinges of `ofNormals` along a family of links are the polar images of the joins**
-(`span_supportExtensor_comp_eq_map_pointJoin` at every grade): the span of the hinges at the labels
-`g i`, linking `u i` to `w i`, is the image under `complementScrew` of the span of the joins
+/-- **The hinges of `ofNormals` along a family of links are the polar images of the joins** (a step
+of `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq`): the span of the hinges at the
+labels `g i`, linking `u i` to `w i`, is the image under `complementScrew` of the span of the joins
 `c (u i, ·) ∧ c (w i, ·)`. Each hinge is the polar image of the join at its recorded ends
 (`panelSupportExtensor`), which is `±` that at `u i, w i` (`span_supportExtensor_ofNormals_eq`,
 `panelSupportExtensor_swap`). -/
@@ -453,8 +365,7 @@ theorem span_supportExtensor_comp_eq_map_normalsJoin {k : ℕ} {H : Graph α β}
       (Set.mem_range_self (f := (PanelHingeFramework.ofNormals (k := k) H ends
         c).toBodyHinge.supportExtensor ∘ g) i)) h1
 
-/-- **`dim(ρ + ι Λ) = dim(ι⁻¹ ρ + Λ)`** for the polarity `ι = complementScrew`
-(`finrank_sup_map_screwComplementIso` at every grade). -/
+/-- **`dim(ρ + ι Λ) = dim(ι⁻¹ ρ + Λ)`** for the polarity `ι = complementScrew`. -/
 theorem finrank_sup_map_complementScrew {k : ℕ} (ρ : Submodule K (ScrewSpace K k))
     (Λ : Submodule K (⋀[K]^2 (Fin (k + 2) → K))) :
     Module.finrank K ↥(ρ ⊔ Λ.map (complementScrew K k).toLinearMap) =
@@ -552,6 +463,159 @@ theorem map_relScrews_ofNormals_eq_joinRelScrews {k : ℕ} {G H : Graph α β} {
       exact Submodule.mem_map_of_mem (hS f u w hf)
     · simp [BodyHingeFramework.screwDiff_apply]
 
+/-- The relative screws of `a, b` in `H` read the points at the bodies of `H` only. -/
+theorem joinRelScrews_congr {k : ℕ} {H : Graph α β} {c c' : α → Fin (k + 2) → K}
+    (h : ∀ t ∈ V(H), c t = c' t) (a b : α) : joinRelScrews H c a b = joinRelScrews H c' a b := by
+  have : joinMotions H c = joinMotions H c' := by
+    ext S
+    simp only [mem_joinMotions]
+    exact forall₄_congr fun f u w hf => by rw [h u hf.left_mem, h w hf.right_mem]
+  rw [joinRelScrews, this, joinRelScrews]
+
+/-- **The rank at a chain, in joins** (`lem:block-rank-chain` and `lem:polarity-join`): for an open
+ear `a − x − b` of `H` on `V₁` with `k` interior bodies and nonzero hinges at the points `c`, the
+rank of `ofNormals H ends c` is that of its restriction to `H[V₁]`, plus
+`(D − 1)(k + 1) + dim(ρ + Λ) − D`, where `ρ` is the space `joinRelScrews` of the relative screws of
+`a, b` in `H[V₁]`, and `Λ` the span of the joins of the ear. It is
+`BodyHingeFramework.finrank_span_rigidityRows_ear_eq`, moved to `⋀²` by `complementScrew`. -/
+theorem PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq [Finite α] {d : ℕ}
+    {H : Graph α β} {ends : β → α × α} (hends : Graph.RecordsLinks H ends) {V₁ : Set α}
+    (hV₁ : V₁ ⊆ V(H)) {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β}
+    (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
+    (hpath : ∀ i : Fin (k + 1),
+      H.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
+    (hsep : ∀ f u w, H.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
+    (c : α × Fin (d + 2) → K) (hC : ∀ i, (PanelHingeFramework.ofNormals (k := d) H ends
+      c).toBodyHinge.supportExtensor (e i) ≠ 0) :
+    (Module.finrank K (Submodule.span K
+        (PanelHingeFramework.ofNormals (k := d) H ends c).toBodyHinge.rigidityRows) : ℤ) =
+      Module.finrank K (Submodule.span K
+        (PanelHingeFramework.ofNormals (k := d) (H.induce V₁) ends c).toBodyHinge.rigidityRows) +
+      ((screwDim d : ℤ) - 1) * (k + 1) +
+      Module.finrank K ↥(joinRelScrews (H.induce V₁) (fun t j => c (t, j)) a b ⊔
+        Submodule.span K (Set.range fun i : Fin (k + 1) => normalsJoin
+          (fun j => c (pathVertex a x b i.castSucc, j)) (fun j => c (pathVertex a x b i.succ, j))))
+      - screwDim d := by
+  have h := BodyHingeFramework.finrank_span_rigidityRows_ear_eq
+    (PanelHingeFramework.ofNormals (k := d) H ends c).toBodyHinge hinj hxV₁ ha hb hab hpath hsep hC
+  rwa [PanelHingeFramework.toBodyHinge_graph, PanelHingeFramework.ofNormals_graph,
+    span_supportExtensor_comp_eq_map_normalsJoin hends c e (fun i => pathVertex a x b i.castSucc)
+      (fun i => pathVertex a x b i.succ) hpath, finrank_sup_map_complementScrew,
+    map_relScrews_ofNormals_eq_joinRelScrews hends
+      (fun f u w hf => hf.of_le (Graph.induce_le hV₁)) c a b] at h
+
+/-! ## The end of a step at a chain -/
+
+/-- **The end of a step at a chain with at least two interior bodies**, in every dimension (the last
+part of the proofs of `lem:pencil-chain-suppressed` and `thm:pencil-chain-two`, "The lifted picture
+of `G`"). Let `a − x − b` be an open ear of `G` on `V₁` with `k ≥ 2` interior bodies, and let
+`(q, z₁)`, `la`, `lb` be base data for it (`def:pencil-chain-placements`), at which `G[V₁]` has the
+deficiency rank (`hrk`), with `q` off a polynomial `Pm` whose non-roots are regular pictures of `G`
+(`hmain`, `Graph.IsMinLiftingPicture`). If some ear datum `s` has
+`dim(ρ + Λ) ≥ k + 1 + def(G[V₁]) − def(G)`, the chain bound `(⋆)`, then the general configuration of
+`G` attains.
+
+Proof. The bound holds off a polynomial in the ear data that is nonzero at `s`
+(`exists_mvPolynomial_le_finrank_sup_span_normalsJoin`), and so does `Pm` at the picture, which is
+`q` at one ear datum. At a common non-root the heights lie in the lifting space of `G`
+(`Graph.earHeightGrade_mem_liftingSpaceGrade`), and `G` has the deficiency rank by
+`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq`. -/
+theorem _root_.Graph.HasLiftedRankGrade.of_earConfigGrade [Infinite K] [Finite α] [Finite β]
+    {G : Graph α β} {V₁ : Set α} {k : ℕ} (hk : 2 ≤ k) {x : Fin k → α} {a b : α}
+    {e : Fin (k + 1) → β} (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
+    (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
+    (hpath : ∀ i : Fin (k + 1),
+      G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
+    (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
+    {ends : β → α × α} (hends : Graph.RecordsLinks G ends) {Pm : MvPolynomial (α × Fin 2) K}
+    (hmain : ∀ q, MvPolynomial.eval q Pm ≠ 0 → G.IsMinLiftingPicture q)
+    {q : α × Fin 2 → K} (hq : MvPolynomial.eval q Pm ≠ 0) {z₁ : α × Fin m → K}
+    (hz₁ : z₁ ∈ (G.induce V₁).liftingSpaceGrade q m) {la lb : Fin m → Fin 3 → K}
+    (hla : ∀ i, ∀ w ∈ (G.induce V₁).closedNbhd a, z₁ (w, i) = la i ⬝ᵥ pencilPicturePoint q w)
+    (hlb : ∀ i, ∀ w ∈ (G.induce V₁).closedNbhd b, z₁ (w, i) = lb i ⬝ᵥ pencilPicturePoint q w)
+    (hrk : (Module.finrank K ↥(Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1)
+        (G.induce V₁) ends (fun p => pencilConfigPointGrade q z₁ p.1 p.2)
+          ).toBodyHinge.rigidityRows) : ℤ) =
+      screwDim (m + 1) * ((V₁.ncard : ℤ) - 1) - (G.induce V₁).deficiency (m + 2))
+    {xf xl : α} (hxf : x ⟨0, by omega⟩ = xf) (hxl : x ⟨k - 1, by omega⟩ = xl)
+    (s : (α × Fin 2) ⊕ (α × Fin m) → K)
+    (hs : (k : ℤ) + 1 + (G.induce V₁).deficiency (m + 2) - G.deficiency (m + 2) ≤
+      Module.finrank K ↥(joinRelScrews (G.induce V₁) (pencilConfigPointGrade q z₁) a b ⊔
+        Submodule.span K (Set.range fun i : Fin (k + 1) => normalsJoin
+          (fun j => earConfigGrade V₁ q z₁ xf xl (Set.range x) la lb s
+            (pathVertex a x b i.castSucc, j))
+          (fun j => earConfigGrade V₁ q z₁ xf xl (Set.range x) la lb s
+            (pathVertex a x b i.succ, j))))) :
+    G.HasLiftedRankGrade K m := by
+  subst hxf hxl
+  have hV₁ : V₁ ⊆ V(G) := hcover ▸ Set.subset_union_left
+  set cfg := earConfigGrade V₁ q z₁ (x ⟨0, by omega⟩) (x ⟨k - 1, by omega⟩) (Set.range x) la lb
+  set P := earPointPolyGrade V₁ q z₁ (x ⟨0, by omega⟩) (x ⟨k - 1, by omega⟩) (Set.range x) la lb
+  have hPc : ∀ s p, MvPolynomial.eval s (P p) = cfg s p :=
+    fun _ _ => eval_earPointPolyGrade ..
+  have hfam : ∀ s, (fun i : Fin (k + 1) => normalsJoin
+      (fun j => MvPolynomial.eval s (P (pathVertex a x b i.castSucc, j)))
+      (fun j => MvPolynomial.eval s (P (pathVertex a x b i.succ, j)))) = fun i => normalsJoin
+        (fun j => cfg s (pathVertex a x b i.castSucc, j))
+        (fun j => cfg s (pathVertex a x b i.succ, j)) := fun s => by simp only [hPc]
+  -- a common non-root `s₀` of the bound and of `Pm` at the picture
+  have hN : ((k : ℤ) + 1 + (G.induce V₁).deficiency (m + 2) - G.deficiency (m + 2)).toNat ≤
+      Module.finrank K ↥(joinRelScrews (G.induce V₁) (pencilConfigPointGrade q z₁) a b ⊔
+        Submodule.span K (Set.range fun i : Fin (k + 1) => normalsJoin
+          (fun j => MvPolynomial.eval s (P (pathVertex a x b i.castSucc, j)))
+          (fun j => MvPolynomial.eval s (P (pathVertex a x b i.succ, j))))) := by
+    rw [hfam]
+    exact Int.toNat_le.mpr hs
+  obtain ⟨Qs, hQs₀, hQs⟩ := exists_mvPolynomial_le_finrank_sup_span_normalsJoin
+    (joinRelScrews (G.induce V₁) (pencilConfigPointGrade q z₁) a b) P
+    (fun i : Fin (k + 1) => pathVertex a x b i.castSucc) (fun i => pathVertex a x b i.succ)
+    hN
+  have hPm₀ : MvPolynomial.eval (Sum.elim q 0 : (α × Fin 2) ⊕ (α × Fin m) → K)
+      (MvPolynomial.bind₁ (earPicturePolyGrade V₁ q) Pm) ≠ 0 := by
+    rw [eval_bind₁_earPicturePolyGrade]
+    convert hq
+    funext p
+    simp [earPictureGrade]
+  have hne0 : ∀ {Q : MvPolynomial ((α × Fin 2) ⊕ (α × Fin m)) K} {s},
+      MvPolynomial.eval s Q ≠ 0 → Q ≠ 0 := fun h hQ => h (by rw [hQ, map_zero])
+  obtain ⟨s₀, hs₀, hs₀m⟩ := MvPolynomial.exists_eval_ne_zero₂ (hne0 hQs₀) (hne0 hPm₀)
+  rw [eval_bind₁_earPicturePolyGrade] at hs₀m
+  have hqmain := hmain _ hs₀m
+  have hbound := hQs s₀ hs₀
+  rw [hfam] at hbound
+  -- the base data at the picture of `s₀`, which is `q` on `V₁`
+  have hpp : ∀ w ∈ V₁,
+      pencilPicturePoint (earPictureGrade V₁ q s₀) w = pencilPicturePoint q w := by
+    intro w hw; funext i
+    fin_cases i <;> simp [pencilPicturePoint, earPictureGrade_of_mem s₀ hw]
+  have hz₁' : z₁ ∈ (G.induce V₁).liftingSpaceGrade (earPictureGrade V₁ q s₀) m :=
+    Graph.mem_liftingSpaceGrade.2 fun i => by
+      rw [Graph.liftingSpace_congr (G := G.induce V₁) (q := earPictureGrade V₁ q s₀) (q' := q)
+        (fun w hw i => earPictureGrade_of_mem s₀ hw i)]
+      exact Graph.mem_liftingSpaceGrade.1 hz₁ i
+  have hz₀ := Graph.earHeightGrade_mem_liftingSpaceGrade hk hcover hinj hxV₁ ha hb hab hpath hsep
+    hqmain.1 hz₁'
+    (fun i w hw => by rw [hpp w (Graph.closedNbhd_subset_vertexSet ha hw)]; exact hla i w hw)
+    (fun i w hw => by rw [hpp w (Graph.closedNbhd_subset_vertexSet hb hw)]; exact hlb i w hw)
+    (fun t => s₀ (Sum.inr t))
+  -- the rank at `s₀`
+  have hear := PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq hends hV₁ hinj hxV₁ ha
+    hb hab hpath hsep (cfg s₀)
+    (fun i => hqmain.1.supportExtensor_ne_zero_grade hends _ (hpath i))
+  have hcV₁ : ∀ w ∈ V₁, ∀ j, cfg s₀ (w, j) = pencilConfigPointGrade q z₁ w j :=
+    fun w hw j => earConfigGrade_of_mem s₀ hw j
+  rw [PanelHingeFramework.finrank_span_rigidityRows_ofNormals_congr (k := m + 1) (G.induce V₁)
+      (hends.induce V₁) (hends.induce V₁) (q := cfg s₀)
+      (q' := fun p => pencilConfigPointGrade q z₁ p.1 p.2) hcV₁, hrk,
+    joinRelScrews_congr (H := G.induce V₁) (fun w hw => funext (hcV₁ w hw))] at hear
+  refine Graph.hasLiftedRankGrade_of_exists ⟨a, hV₁ ha⟩ ends hends hqmain hz₀ (le_of_le_of_eq ?_
+    hear.symm)
+  have hcard : (V(G).ncard : ℤ) = V₁.ncard + k := by
+    rw [hcover]; exact_mod_cast Set.ncard_union_range_of_injective hinj hxV₁
+  rw [hcard]
+  have := (Int.self_le_toNat _).trans (Int.ofNat_le.mpr hbound)
+  linarith
+
 open Classical in
 /-- **The factoring through `G″`, with its insertion hypothesis at the base data only**
 (`lem:pencil-chain-suppressed`).
@@ -612,14 +676,13 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base [Infinite K]
     (h₁ : (G.induce V₁).HasLiftedRankGrade K m)
     (h₂ : (G.splitOff v u w e₀).HasLiftedRankGrade K m) :
     G.HasLiftedRankGrade K m := by
-  have hV : V(G).Nonempty := hG.connected.nonempty
   have : Inhabited α := ⟨a⟩
   have hvV₁ : v ∉ V₁ := by obtain ⟨i, rfl⟩ := hv; exact hxV₁ i
   set G'' := G.splitOff v u w e₀
   have he₀ : ∀ p p', G.IsLink e₀ p p' → p ∉ V₁ ∨ p' ∉ V₁ := fun p p' h => by
     rcases h.eq_and_eq_or_eq_and_eq hl₀ with ⟨-, rfl⟩ | ⟨rfl, -⟩
     exacts [Or.inr hvV₁, Or.inl hvV₁]
-  obtain ⟨-, hind⟩ := induce_splitOff_ear hcover hxV₁ hv hu he₀
+  obtain ⟨hle'', hind⟩ := induce_splitOff_ear hcover hxV₁ hv hu he₀
   -- the first and the last edge of the ear avoid `v`, so they stay links of `G″`
   have hkeep : ∀ f p y, G.IsLink f p y → p ∈ V₁ → v ≠ y → y ∈ G''.closedNbhd p := by
     intro f p y hf hp hvy
@@ -634,42 +697,22 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base [Infinite K]
   have hends : Graph.RecordsLinks G ends := Graph.recordsLinks_endsOf G
   set ends'' := Function.update ends e₀ (u, w)
   have hends'' : Graph.RecordsLinks G'' ends'' := hends.update_splitOff hl₀''
-  obtain ⟨q', z₁, zs, la, lb, sstar, ρM, hqm', hadm₂, hpicstar, hrk₂, hne₂, hz₁s, hlas, hlbs, hρG,
-      hρ2, hrk₁, hrk₁'', hzs, hzsR, hz₁zs, hlaz, hlbz⟩ :=
-    Graph.exists_earBase_splitOff_grade hk hcover'' hinj'' hyV₁ ha hb hab hpath'' hsep'' hl₀'' he₀
+  obtain ⟨q', z₁, zs, la, lb, sstar, hqm', hadm₂, hpicstar, hrk₂, hne₂, hz₁, hrk₁, hzs, hzsR,
+      hz₁zs, hlaz, hlbz⟩ :=
+    Graph.exists_earBase_splitOff_grade hk hcover'' hinj'' hyV₁ ha hb hab hpath'' hsep'' hl₀''
       hind hends (hkeep _ _ _ (hxf ▸ ear_isLink_first hpath (by omega)) ha hvf)
       (hkeep _ _ _ (hxl ▸ (ear_isLink_last hpath (by omega)).symm) hb hvl) hyx h₁ h₂
       (mul_ne_zero hPm hPq) hRz
   rw [map_mul] at hqm'
-  set ρJ := ρM.map (complementScrew K (m + 1)).symm.toLinearMap with hρJ
   -- the insertion hypothesis, a polynomial condition on the ear data
-  -- `ρJ` is `G[V₁]`'s relative screws at the base configuration `(q*, z₁)`
-  have hendsI := hends.induce V₁
-  have hρJ' : ρJ = joinRelScrews (G.induce V₁) (pencilConfigPointGrade q' z₁) a b := by
-    rw [hρJ, ← hρG sstar, ← map_relScrews_ofNormals_eq_joinRelScrews hends
-      (fun f p p' hf => hf.of_le (Graph.induce_le (hcover ▸ Set.subset_union_left)))
-      (fun p => pencilConfigPointGrade q' z₁ p.1 p.2)]
-    congr 1
-    refine BodyHingeFramework.relScrews_congr (G.induce V₁) (fun f p p' hf => ?_) a b
-    obtain ⟨-, h1, h2⟩ := hendsI.isLink hf
-    simp only [PanelHingeFramework.toBodyHinge_supportExtensor,
-      PanelHingeFramework.ofNormals_normal, PanelHingeFramework.ofNormals_ends]
-    congr 1 <;> funext j
-    · exact earConfigGrade_of_mem sstar h1 j
-    · exact earConfigGrade_of_mem sstar h2 j
   obtain ⟨Qx, hQx₀, hQx⟩ := hins q' z₁ zs la lb (right_ne_zero_of_mul hqm') hadm₂ hzs hzsR hz₁zs
     hlaz hlbz
-  rw [← hρJ'] at hQx
+  set ρJ := joinRelScrews (G.induce V₁) (pencilConfigPointGrade q' z₁) a b
   set cfg := earConfigGrade V₁ q' z₁ xf xl (Set.range x) la lb
   set P := earPointPolyGrade V₁ q' z₁ xf xl (Set.range x) la lb
   have hPc : ∀ s p, MvPolynomial.eval s (P p) = cfg s p :=
     eval_earPointPolyGrade V₁ q' z₁ xf xl (Set.range x) la lb
   have hPc' : ∀ s, (fun p => MvPolynomial.eval s (P p)) = cfg s := fun s => funext (hPc s)
-  have hfam : ∀ s {ι : Type} (u' w' : ι → α),
-      (fun i => normalsJoin (fun j => MvPolynomial.eval s (P (u' i, j)))
-        (fun j => MvPolynomial.eval s (P (w' i, j)))) =
-      fun i => normalsJoin (fun j => cfg s (u' i, j)) (fun j => cfg s (w' i, j)) :=
-    fun s _ u' w' => funext fun i => by simp only [hPc]
   -- the rank and admissibility conditions on the ear data of `G″`
   set N'' := ((screwDim (m + 1) : ℤ) * ((V(G'').ncard : ℤ) - 1) - G''.deficiency (m + 2)).toNat
   have hN'' : N'' ≤ Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals
@@ -710,18 +753,21 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base [Infinite K]
     exact_mod_cast Graph.bodyBarDim_add_one_eq_screwDim (m + 1)
   rw [hbb] at hdefG
   -- the ear rank law at `G″`: `dim W ≥ k + f − def(G″)`
-  have hC'' : ∀ i, (PanelHingeFramework.ofNormals (k := m + 1) G'' ends''
-      (cfg sy)).toBodyHinge.supportExtensor (e'' i) ≠ 0 :=
-    fun i => hadmy.supportExtensor_ne_zero_grade hends''
-      (earHeightGrade V₁ z₁ xf xl (Set.range x) la lb (earPictureGrade V₁ q' sy)
-        (fun p => sy (Sum.inr p))) (hpath'' i)
-  have hear'' := BodyHingeFramework.finrank_span_rigidityRows_ear_eq
-    (PanelHingeFramework.ofNormals (k := m + 1) G'' ends'' (cfg sy)).toBodyHinge hinj'' hyV₁ ha hb
-    hab hpath'' hsep'' hC''
-  rw [PanelHingeFramework.toBodyHinge_graph, PanelHingeFramework.ofNormals_graph] at hear''
-  rw [hrk₁'' sy, hρ2 sy, span_supportExtensor_comp_eq_map_normalsJoin hends'' (cfg sy) e''
-    (fun i => pathVertex a y b i.castSucc) (fun i => pathVertex a y b i.succ) hpath'',
-    finrank_sup_map_complementScrew, ← hρJ] at hear''
+  have hear'' := PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq hends''
+    (hcover'' ▸ Set.subset_union_left) hinj'' hyV₁ ha hb hab hpath'' hsep'' (cfg sy)
+    (fun i => hadmy.supportExtensor_ne_zero_grade hends'' _ (hpath'' i))
+  have hcV₁ : ∀ w ∈ V₁, ∀ j, cfg sy (w, j) = pencilConfigPointGrade q' z₁ w j :=
+    fun w hw j => earConfigGrade_of_mem sy hw j
+  have hrk₁'' : ∀ {H : Graph α β} (_ : H = G.induce V₁) (hH : Graph.RecordsLinks H ends''),
+      Module.finrank K (Submodule.span K
+        (PanelHingeFramework.ofNormals (k := m + 1) H ends'' (cfg sy)).toBodyHinge.rigidityRows) =
+      Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1) (G.induce V₁)
+        ends fun p => pencilConfigPointGrade q' z₁ p.1 p.2).toBodyHinge.rigidityRows) := by
+    rintro _ rfl hH
+    exact PanelHingeFramework.finrank_span_rigidityRows_ofNormals_congr (k := m + 1) _ hH
+      (hends.induce V₁) hcV₁
+  rw [hrk₁'' hind (hends''.induce V₁), hrk₁, hind,
+    joinRelScrews_congr (H := G.induce V₁) (fun w hw => funext (hcV₁ w hw))] at hear''
   have hW := (Int.self_le_toNat _).trans (Int.ofNat_le.mpr hrank'')
   rw [hear'', hcard hcover'' hinj'' hyV₁] at hW
   -- put `v` back at `x₂`
@@ -741,53 +787,20 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base [Infinite K]
       · funext i; simp [hst])
     (fun t ht => funext fun j => earConfigGrade_congr (fun i => by simp [hst, ht])
       (fun i => by simp [hst, ht]) j)
-  -- the target `n₀ = k + 2 + f − def(G)` is met at `st`
-  set n₀ := ((k : ℤ) + 2 + f₁ - G.deficiency (m + 2)).toNat
-  have hNt : n₀ ≤ Module.finrank K ↥(ρJ ⊔ Submodule.span K (Set.range fun i : Fin (k + 2) =>
-      normalsJoin (fun j => MvPolynomial.eval st (P (pathVertex a x b i.castSucc, j)))
-        (fun j => MvPolynomial.eval st (P (pathVertex a x b i.succ, j))))) := by
-    rw [hfam]
-    refine le_trans (le_min_iff.mpr ⟨Int.toNat_le.mpr ?_, Int.toNat_le.mpr ?_⟩) hlt
-    · push_cast
-      linarith
-    · push_cast at hdefG ⊢
-      linarith
-  obtain ⟨Qs, hQs₀, hQs⟩ := exists_mvPolynomial_le_finrank_sup_span_normalsJoin ρJ P
-    (fun i : Fin (k + 2) => pathVertex a x b i.castSucc) (fun i => pathVertex a x b i.succ) hNt
-  have hPm'₀ : MvPolynomial.eval sstar (MvPolynomial.bind₁ (earPicturePolyGrade V₁ q') Pm) ≠ 0 := by
-    rw [eval_bind₁_earPicturePolyGrade, hpicstar]; exact left_ne_zero_of_mul hqm'
-  -- the ear data of `G`: a common non-root `s₀`, main for `G`
-  obtain ⟨s₀, hs₀a, hs₀b⟩ := MvPolynomial.exists_eval_ne_zero₂ (hne0 hQs₀) (hne0 hPm'₀)
-  rw [eval_bind₁_earPicturePolyGrade] at hs₀b
-  have hqmain₀ := hmain _ hs₀b
-  have hz₀ : earHeightGrade V₁ z₁ xf xl (Set.range x) la lb (earPictureGrade V₁ q' s₀)
-      (fun t => s₀ (Sum.inr t)) ∈ G.liftingSpaceGrade (earPictureGrade V₁ q' s₀) m := by
-    subst hxf hxl
-    exact Graph.earHeightGrade_mem_liftingSpaceGrade (by omega) hcover hinj hxV₁ ha hb hab hpath
-      hsep hqmain₀.1 (hz₁s s₀) (hlas s₀) (hlbs s₀) _
-  -- the ear rank law at `G`
-  have hC : ∀ i, (PanelHingeFramework.ofNormals (k := m + 1) G ends
-      (cfg s₀)).toBodyHinge.supportExtensor (e i) ≠ 0 :=
-    fun i => hqmain₀.1.supportExtensor_ne_zero_grade hends
-      (earHeightGrade V₁ z₁ xf xl (Set.range x) la lb (earPictureGrade V₁ q' s₀)
-        (fun p => s₀ (Sum.inr p))) (hpath i)
-  have hear := BodyHingeFramework.finrank_span_rigidityRows_ear_eq
-    (PanelHingeFramework.ofNormals (k := m + 1) G ends (cfg s₀)).toBodyHinge hinj hxV₁ ha hb hab
-    hpath hsep hC
-  rw [PanelHingeFramework.toBodyHinge_graph, PanelHingeFramework.ofNormals_graph] at hear
-  rw [hrk₁ s₀, hρG s₀, span_supportExtensor_comp_eq_map_normalsJoin hends (cfg s₀) e
-    (fun i => pathVertex a x b i.castSucc) (fun i => pathVertex a x b i.succ) hpath,
-    finrank_sup_map_complementScrew, ← hρJ] at hear
-  have hspan₀ := hQs s₀ hs₀a
-  rw [hfam] at hspan₀
-  refine Graph.hasLiftedRankGrade_of_exists hV ends hends hqmain₀ hz₀ ?_
-  change _ ≤ (Module.finrank K ↥(Submodule.span K (PanelHingeFramework.ofNormals (k := m + 1) G
-    ends (cfg s₀)).toBodyHinge.rigidityRows) : ℤ)
-  rw [hear, hcard hcover hinj hxV₁]
-  have h₀ : (k : ℤ) + 2 + f₁ - G.deficiency (m + 2) ≤ (n₀ : ℤ) := Int.self_le_toNat _
-  have h₁ := Int.ofNat_le.mpr hspan₀
-  push_cast at h₁ ⊢
-  linarith
+  -- the chain bound for `G` holds at `st`
+  have hz₁a : ∀ (l : Fin m → Fin 3 → K) (t : α), t ∈ V₁ →
+      (∀ i, ∀ p ∈ G''.closedNbhd t, zs (p, i) = l i ⬝ᵥ pencilPicturePoint q' p) →
+      ∀ i, ∀ p ∈ (G.induce V₁).closedNbhd t, z₁ (p, i) = l i ⬝ᵥ pencilPicturePoint q' p := by
+    intro l t ht hl i p hp
+    rw [hz₁zs p (Graph.closedNbhd_subset_vertexSet ht hp)]
+    refine hl i p ?_
+    rcases hp with rfl | ⟨f, hf⟩
+    exacts [Or.inl rfl, Or.inr ⟨f, hf.of_le hle''⟩]
+  refine Graph.HasLiftedRankGrade.of_earConfigGrade (by omega) hcover hinj hxV₁ ha hb hab hpath hsep
+    hends hmain (left_ne_zero_of_mul hqm') hz₁ (hz₁a la a ha hlaz) (hz₁a lb b hb hlbz) hrk₁ hxf hxl
+    st (le_trans ?_ (Int.ofNat_le.mpr hlt))
+  push_cast at hdefG ⊢
+  exact le_min (by linarith) (by linarith)
 
 open Classical in
 /-- The step at four or more interior bodies, at grade `m + 1`, given that the suppressed body `v`

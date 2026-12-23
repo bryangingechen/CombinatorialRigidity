@@ -9,16 +9,15 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Cut
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Flat
 
 /-!
-# Ears: rank, deficiency, heights and hinge spans
+# Ears: rank, deficiency and heights
 
 The lemmas on an ear that the steps of the induction on the general configuration at a cycle and at
 an ear use (`blueprint/src/chapter/pencil-induction.tex`): the rank and the relative screws of a
 path and the rank along an open ear (`lem:block-rank-path`, `lem:relative-screws-path`,
 `lem:block-rank-chain`, of `sec:molecular-rigidity-matrix-blocks`), the deficiency along an ear
 (`lem:deficiency-ear`, `lem:deficiency-ear-merge`, of `sec:molecular-deficiency-rigid`), the heights
-of an ear (`lem:pencil-chain-heights`), four closed polygons with independent joins
-(`lem:pencil-four-polygons`) and the spans of the hinges that the polarity
-(`lem:polarity-join`) gives from spans of joins. The steps at one or two interior bodies are in
+of an ear (`lem:pencil-chain-heights`), and four closed polygons with independent joins
+(`lem:pencil-four-polygons`). The steps at one or two interior bodies are in
 `Lifted/Orbit.lean`; the steps at a cycle and at an open ear with at least three interior bodies
 are theorems with `m` heights (`EveryDimension/Chain.lean`, `EveryDimension/Short.lean`,
 `EveryDimension/ShortThree.lean`).
@@ -71,11 +70,6 @@ lowers the target.
   `linearIndependent_pointJoin_certPentagon` and `linearIndependent_pointJoin_certHexagon`:
   `lem:pencil-four-polygons`, the closed polygons on the points `certPt` have independent
   joins over every field.
-* `card_le_finrank_of_linearIndependent_pointJoin`: independent joins at links bound the span of
-  the hinges there from below, a step of `thm:pencil-chain-one`.
-* `span_supportExtensor_comp_eq_map_pointJoin` and `finrank_sup_map_screwComplementIso`: the span of
-  the hinges at a family of links is the polar image of the span of the joins, so a bound on
-  `dim(ρ + Λ)` is one on a span of joins (steps of `thm:pencil-chain-two`).
 * `induce_splitOff_ear`: splitting off an interior body of an open ear keeps `G[V₁]`.
 -/
 
@@ -1034,109 +1028,5 @@ theorem linearIndependent_pointJoin_certHexagon :
   intro i
   fin_cases i <;> refine Prod.ext ?_ ?_ <;> funext j <;> fin_cases j <;>
     simp [certPt, planarProj_apply, cross_apply, one_add_one_eq_two]
-
-/-! ## Independent joins span the hinges
-
-The polarity (`lem:polarity-join`) moves a span of hinges to a span of joins, for the proofs of
-`thm:pencil-chain-one` and `thm:pencil-chain-two`. The blueprint does this
-once, in the subsection "Chains" of `blueprint/src/chapter/pencil-induction.tex`. -/
-
-/-- **The meet at a link lies on the `ofNormals` hinge there**, in either orientation (a step of
-`card_le_finrank_of_linearIndependent_pointJoin` and of
-`span_supportExtensor_comp_eq_map_pointJoin`): the hinge spans the meet's line
-(`span_supportExtensor_ofNormals_eq`). -/
-theorem panelSupportExtensor_mem_span_ofNormals {G : Graph α β} {ends : β → α × α}
-    (hends : Graph.RecordsLinks G ends)
-    (p : α → Fin 4 → K) {f : β} {u w : α} (hf : G.IsLink f u w) :
-    panelSupportExtensor (p u) (p w) ∈ Submodule.span K
-      {(PanelHingeFramework.ofNormals (k := 2) G ends
-        (fun x => p x.1 x.2)).toBodyHinge.supportExtensor f} := by
-  rw [span_supportExtensor_ofNormals_eq hends _ hf]
-  exact Submodule.mem_span_singleton_self _
-
-/-- **The polarity sends a join to the meet** of the planes with those normals:
-`lem:polarity-join` at `pointJoin`, from `screwComplementIso_mk_extensor`. -/
-theorem screwComplementIso_pointJoin (p p' : Fin 4 → K) :
-    screwComplementIso (pointJoin p p') = panelSupportExtensor p p' := by
-  rw [pointJoin, screwComplementIso_mk_extensor]
-  rfl
-
-/-- **The hinges of `ofNormals` along a family of links are the polar images of the joins** (a step
-of `thm:pencil-chain-two`, which moves
-`ρ + Λ` from hinges to joins): the span of the hinges at the labels `g i`, linking `u i` to `w i`,
-is the image under the polarity of the span of the
-joins `c (u i, ·) ∧ c (w i, ·)`. Each hinge is the meet at its recorded ends, which is `±` the polar
-image of the join at `u i, w i` (`screwComplementIso_pointJoin`, `panelSupportExtensor_swap`). -/
-theorem span_supportExtensor_comp_eq_map_pointJoin {H : Graph α β} {ends : β → α × α}
-    (hends : Graph.RecordsLinks H ends)
-    (c : α × Fin 4 → K) {ι : Type*} (g : ι → β) (u w : ι → α)
-    (hg : ∀ i, H.IsLink (g i) (u i) (w i)) :
-    Submodule.span K (Set.range ((PanelHingeFramework.ofNormals (k := 2) H ends
-        c).toBodyHinge.supportExtensor ∘ g)) =
-      (Submodule.span K (Set.range fun i =>
-        pointJoin (fun j => c (u i, j)) (fun j => c (w i, j)))).map
-          (screwComplementIso (K := K)).toLinearMap := by
-  rw [Submodule.map_span, ← Set.range_comp]
-  refine le_antisymm (Submodule.span_le.mpr ?_) (Submodule.span_le.mpr ?_)
-  · rintro _ ⟨i, rfl⟩
-    have hl := hends.isLink (hg i)
-    have hmem : ∀ v : ScrewSpace K 2, v ∈ Submodule.span K (Set.range
-        ((screwComplementIso (K := K)).toLinearMap ∘ fun i =>
-          pointJoin (fun j => c (u i, j)) (fun j => c (w i, j)))) →
-        -v ∈ Submodule.span K (Set.range
-        ((screwComplementIso (K := K)).toLinearMap ∘ fun i =>
-          pointJoin (fun j => c (u i, j)) (fun j => c (w i, j)))) :=
-      fun v hv => Submodule.neg_mem _ hv
-    have hbase : panelSupportExtensor (fun j => c (u i, j)) (fun j => c (w i, j)) ∈
-        Submodule.span K (Set.range ((screwComplementIso (K := K)).toLinearMap ∘ fun i =>
-          pointJoin (fun j => c (u i, j)) (fun j => c (w i, j)))) :=
-      Submodule.subset_span ⟨i, by simp [screwComplementIso_pointJoin]⟩
-    simp only [Function.comp_apply, PanelHingeFramework.toBodyHinge_supportExtensor,
-      PanelHingeFramework.ofNormals_normal, PanelHingeFramework.ofNormals_ends]
-    rcases (hg i).eq_and_eq_or_eq_and_eq hl with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · rw [← h1, ← h2]; exact hbase
-    · rw [← h1, ← h2, panelSupportExtensor_swap]; exact hmem _ hbase
-  · rintro _ ⟨i, rfl⟩
-    have := panelSupportExtensor_mem_span_ofNormals hends (fun v j => c (v, j)) (hg i)
-    simp only [Function.comp_apply, LinearEquiv.coe_coe, screwComplementIso_pointJoin]
-    exact Submodule.span_mono (by rintro _ rfl; exact ⟨i, rfl⟩) this
-
-/-- **`dim(ρ + ι Λ) = dim(ι⁻¹ ρ + Λ)`** for the polarity `ι = screwComplementIso` (a step of
-`thm:pencil-chain-two`): the companion of
-`span_supportExtensor_comp_eq_map_pointJoin`
-that moves a bound on `ρ + (the hinge span)` to one on a span of joins. -/
-theorem finrank_sup_map_screwComplementIso (ρ Λ : Submodule K (ScrewSpace K 2)) :
-    Module.finrank K ↥(ρ ⊔ Λ.map (screwComplementIso (K := K)).toLinearMap) =
-      Module.finrank K ↥(ρ.map (screwComplementIso (K := K)).symm.toLinearMap ⊔ Λ) := by
-  have hΛ : (Λ.map (screwComplementIso (K := K)).toLinearMap).map
-      (screwComplementIso (K := K)).symm.toLinearMap = Λ := by
-    rw [← Submodule.map_comp]
-    simp
-  rw [← LinearEquiv.finrank_map_eq (screwComplementIso (K := K)).symm, Submodule.map_sup, hΛ]
-
-/-- **Independent joins bound a span of hinges from below** (a step of
-`thm:pencil-chain-one`): a submodule containing the hinges at `m` links with independent
-joins has dimension at least `m`. -/
-theorem card_le_finrank_of_linearIndependent_pointJoin {G : Graph α β} {ends : β → α × α}
-    (hends : Graph.RecordsLinks G ends)
-    (p : α → Fin 4 → K) {ι : Type*} [Fintype ι] (u w : ι → α) (g : ι → β)
-    (hg : ∀ i, G.IsLink (g i) (u i) (w i))
-    (hli : LinearIndependent K (fun i => pointJoin (p (u i)) (p (w i))))
-    (T : Submodule K (ScrewSpace K 2))
-    (hT : ∀ i, (PanelHingeFramework.ofNormals (k := 2) G ends
-        (fun x => p x.1 x.2)).toBodyHinge.supportExtensor (g i) ∈ T) :
-    Fintype.card ι ≤ Module.finrank K T := by
-  have hli' : LinearIndependent K (fun i => panelSupportExtensor (p (u i)) (p (w i))) := by
-    have h := hli.map' (screwComplementIso (K := K)).toLinearMap (LinearEquiv.ker _)
-    have hfun : ((screwComplementIso (K := K)).toLinearMap ∘ fun i => pointJoin (p (u i)) (p (w i)))
-        = fun i => panelSupportExtensor (p (u i)) (p (w i)) := by
-      funext i
-      simp only [Function.comp_apply, LinearEquiv.coe_coe, screwComplementIso_pointJoin]
-    rwa [hfun] at h
-  rw [← finrank_span_eq_card hli']
-  refine Submodule.finrank_mono (Submodule.span_le.mpr ?_)
-  rintro _ ⟨i, rfl⟩
-  have hmem := panelSupportExtensor_mem_span_ofNormals hends p (hg i)
-  exact (Submodule.span_le.mpr (by rintro _ rfl; exact hT i)) hmem
 
 end CombinatorialRigidity.Molecular

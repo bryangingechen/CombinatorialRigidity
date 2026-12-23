@@ -256,6 +256,8 @@ log's list. They were found at the close, in the history of the files.
   - `pencil-cases.tex`: after `def:pencil-usable-chain`, the sentences on the hypotheses of the steps for `k = 2` and `k = 1`;
   - `pencil-theorem.tex`: the end of the item "A chain" in the list of the steps; in `sec:pencil-theorem-induction`, the opening of the part on one
     or two interior bodies, and after the list of usable chains the clause on `k = 2`.
+- Phase 47, item 6, second commit (2026-12-23), one lemma for the end of a step: no passage changed. `def:pencil-chain-placements` has one
+  pin in place of two, and a TeX comment there and one at `lem:pencil-chain-placements` changed.
 
 **Seen in `pencil-nondegenerate.tex` at the close, and not changed.** None is an error.
 
