@@ -1514,8 +1514,7 @@ subsection proves.
 \begin{lemma}[A pendant triangle, or a body of degree two]
   \label{lem:pencil-triangle-or-degree-two}
   % Pins, in order: the statement; the second case (the structure's fields also have the
-  % singleton values and that G[X] is connected, which no proof uses, and which the edge to
-  % lem:cut-edge-decomposition is for); the choice of W_0 and of x.
+  % singleton values and (A) of the proof); the choice of W_0 and of x.
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle,
         Graph.IsPencilGoodEar,
         Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle}
@@ -1548,7 +1547,7 @@ subsection proves.
   \uses{lem:deficiency-sparse, lem:deficiency-add-body,
         lem:deficiency-singleton-bound, lem:deficiency-tight-rigid,
         lem:deficiency-rigid-higher, lem:deficiency-merge-rigid,
-        lem:deficiency-ear-merge, lem:cut-edge-decomposition,
+        lem:deficiency-ear-merge,
         lem:pencil-chain-one-no-planar-rigid, def:pencil-chain}
   Let $W_0$ be a planar-rigid set with as few bodies as possible. Then
   $s(W_0) \le \operatorname{def}_2(G[W_0]) = 0$, and $s(Y) \ge 1$ for
@@ -1806,11 +1805,9 @@ at every $\theta$.
 
 \begin{lemma}[The lifts of the rest of $W_0$ are trivial]
   \label{lem:pencil-rest-lifts-trivial}
-  % Pins, in order: the statement (which has three more conclusions: the points of each closed
-  % neighbourhood of G[X] span three dimensions, those of X span K^4, and the condition of
-  % lem:pencil-lift-degree-two, for which that edge is); the last step, at one realization, whose
-  % hypotheses are (1), (2) and the first of these three, which the proof here does not need;
-  % the lifted picture of G[X].
+  % Pins, in order: the statement (its consequence is the condition of
+  % lem:pencil-lift-degree-two, for which that edge is); the step "The two conditions are
+  % sufficient" with the consequence, at one realization; the lifted picture of G[X].
   \lean{CombinatorialRigidity.Molecular.holdsGenerally_earFree,
         CombinatorialRigidity.Molecular.earFree_of_finrank_baseLiftSpaceTilde_le,
         CombinatorialRigidity.Molecular.exists_earFree_config}

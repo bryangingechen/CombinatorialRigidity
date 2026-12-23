@@ -1,7 +1,7 @@
 # Phase 47 — PENCIL-STEPS: the steps of the pencil induction at `d = 3` from the general ones (work log)
 
 **Status:** in progress, opened 2026-12-23 at the PI's word. A Lean cleanup: no new mathematics, and no main result's statement
-changes. Nine items; items 1 to 6 are done. **Next: item 7.** Dispatches run in cloud sessions
+changes. Nine items; items 1 to 7 are done. **Next: item 8.** Dispatches run in cloud sessions
 (`CLOUD.md`), on the branch `cloud/47`. Next phase: LIFT-RANK, then PENCIL-FIGURES (*Decisions*). Summary: ROADMAP §47.
 
 ## Current state
@@ -28,6 +28,10 @@ The steps count with `normalsJoin` and `joinRelScrews`, as the general ones do. 
 `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq` is the rank at a chain in these terms, and
 `Graph.HasLiftedRankGrade.of_earConfigGrade` is the end of the steps at two or more interior bodies. `earHeight` and `Graph.earHeight_mem_liftingSpace` are in `EveryDimension/EarData.lean`.
 
+For nondegenerate realizations, `isTrivialLift_of_finrank_baseLiftSpaceTilde_le` (`EveryDimension/EarFree.lean`) has the two conditions of the
+text, and `holdsGenerally_earFree` has the two conclusions of its node, `lem:pencil-rest-lifts-trivial`. `Graph.IsPencilGoodEar` has no field `connected`.
+The polynomial `E_Z` of `eq:pencil-put-back` is `exists_putBackPoly` (`EveryDimension/LiftCases.lean`), for the three theorems that put bodies back.
+
 Files below are in `CombinatorialRigidity/Molecular/Molecule/Pencil/`.
 
 ## Checklist
@@ -43,8 +47,8 @@ Files below are in `CombinatorialRigidity/Molecular/Molecule/Pencil/`.
 - [x] **6. One and two interior bodies.** The hypothesis that `a` and `b` are not adjacent is gone from three theorems and their nodes, the
   insertion of two bodies follows from `exists_insertion_gain_grade`, and the steps at two, at three, and at four or more interior bodies end by one
   lemma. Two commits, 130 and 657 lines of Lean fewer; `Lifted/EarGen.lean` is gone.
-- [ ] **7. Nondegenerate realizations** (`nondegenerate.md`, *Findings on the Lean*, and `nondegenerate-reads.md`, last section): without `h3`, without the
-  field `connected`, and one lemma for the polynomial `E_Z`.
+- [x] **7. Nondegenerate realizations.** The lifts of the rest are trivial by two conditions in place of three, the field `connected` is gone, and one
+  lemma gives the polynomial `E_Z`. With two theorems that had no user since item 6, 204 lines of Lean fewer.
 - [ ] **8. The file names** in `Lifted/` and `EveryDimension/`, by the table below, which the PI can change. With it, two small findings
   of Phase 46's close (`notes/pencil-read/unread-by-the-pi.md`, *The findings on the Lean*, the last).
 - [ ] **9. The close.**
@@ -55,32 +59,13 @@ shorter proof turns out not to be shorter, or not to work, is dropped with one l
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 7**, by its hand-off below. The table of names for item 8 follows it.
+**The next concrete commit is item 8**, by the table of names below and the sentence on item 8 in the *Checklist*.
 
 **Gates**: `lake build` with no warning; `lake lint`; `blueprint/verify.sh`; `blueprint/lint.sh`;
 `python3 scripts/check-docstring-labels.py`; `python3 notes/check-phase-note.py`; `git diff --check`; for the pins of each node that changes, the set
 before and after, compared; `python3 scripts/blueprint-deps.py` before and after, with every new missing edge explained. The statements of
 `Graph.StepApplies` and of `Graph.StepApplies.hasLiftedRank` do not change. No node's text changes unless an item says so. Each changed
 passage of the blueprint gets a line in `notes/pencil-read/unread-by-the-pi.md`, section 8.
-
-**Item 7**, after item 6 or beside it (it shares no file with it but `pencil-read/unread-by-the-pi.md`), one commit (Opus). From reading; nothing was compiled.
-- *The lifts of the rest are trivial, with two conditions.* `isTrivialLift_of_finrank_baseLiftSpaceTilde_le` (`EveryDimension/EarFree.lean`) without `h3`:
-  - Take `n_v ≠ 0` orthogonal to the whole subspace `P0 v`, which has dimension at most three, and not only to the points.
-  - `exists_mem_baseLiftSpaceTilde_of_mem_baseLiftSpace` (`EveryDimension/LiftWitness.lean`) also says that the form of the extension at `v` is `lam.2 v` on `P0 v`. Its proof has this (`hψ`).
-  - Then the extension is `Ψ (c, e)`, its form at `v` is `c` plus a multiple of `n_v`, and on `P0 v` it is `c`. The step `heq` and the induction on the span go.
-  - So `h3` goes from `earFree_of_finrank_baseLiftSpaceTilde_le`. The first two conclusions there and in `holdsGenerally_earFree` have no user (`EveryDimension/Generic.lean` and
-    `Nonvacuity.lean` use the last one): they go, with the condition on the triples `sel` in `isZariskiOpen_earFreeCond` and `earFreeCond_of_smul`.
-  - The comment on the pins of `lem:pencil-rest-lifts-trivial` gets shorter. Its text does not change.
-- *The field `connected`* of `Graph.IsPencilGoodEar` (`EveryDimension/GoodEar.lean`) goes, with `Graph.preconnected_of_deficiency_two_lt`; in the blueprint the half of the pin comment of
-  `lem:pencil-triangle-or-degree-two` that names it, and `lem:cut-edge-decomposition` in the `\uses` of its proof, if the report of `scripts/blueprint-deps.py` agrees.
-- *The polynomial `E_Z`* (`eq:pencil-put-back`): one lemma in `EveryDimension/LiftCases.lean` for the three theorems `hasNondegLiftRank_of_pendant`, `hasNondegLiftRank_of_ear` and
-  `hasNondegLiftRank_of_pendantTriangle`. For a nondegenerate realization of `G` with normals `n⁰`, and `V'` that contains every body of degree at least three, there is `E` with its
-  variables at bodies of `V'`, homogeneous in each block, nonzero at the realization, and `E(b, n) ≠ 0` implies `LinearIndepOn K n (G.closedHubNbhd y)` for every `y`.
-  The three copies of `hind₀`, the two `choose` and the first three bullets of `hT1` go. The type of `hT1` need not be written out: give the term to `lift_transfer`.
-- *Two theorems without a user since item 6* go: `BodyHingeFramework.relScrews_congr` (`RigidityMatrix/Bricks.lean`) and
-  `BodyHingeFramework.finrank_span_rigidityRows_congr` (`AlgebraicInduction/Pinning.lean`), with what then has no user, no pin and no mention in a docstring.
-- *Not taken*: `hatt` of `hasNondegLiftRank_of_forall_deficiency_two_ne_zero`. Without it that file would need the whole induction on lifted pictures, and the text keeps the
-  hypothesis for this reason (the paragraph before `lem:pencil-lift-no-planar-rigid`).
 
 **Item 8, the file names** (a proposal; the PI can change any row). The two directories stay, by the PI's answer of 2026-12-22. A name says what the file has in the
 blueprint's words. Where both directories have a file on one subject, it has one name. No declaration is renamed. A script does it, with the
@@ -123,6 +108,8 @@ These keep their names: `Parameters` and `SparseCount` in `Lifted/`; in `EveryDi
 None. Findings on the Lean that are not taken, by the coordinator's reading:
 - *The sum of two stars as a kernel* (`starGrade_sup_starGrade_eq_ker`, part (1) of `lem:pencil-two-stars`): the text counts a basis, and the Lean uses the
   map to `⋀²` of the quotient, with no choice of basis. The Lean's proof has an interest of its own, and stays, with its note.
+- *`hatt` of `hasNondegLiftRank_of_forall_deficiency_two_ne_zero`*: without it that file would need the whole induction on lifted pictures, and
+  the text keeps the hypothesis for this reason (the paragraph before `lem:pencil-lift-no-planar-rigid`).
 - *The explicit polygons* (`certPt` and its theorems, no user but their node): they are over every field, where the general lemma needs four
   elements. They stay (the PI, 45b's close).
 - *The bound on `dim L(q)`* by the text's count: the Lean's lemma has other users, and the note says so.

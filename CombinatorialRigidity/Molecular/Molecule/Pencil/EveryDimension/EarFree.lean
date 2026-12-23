@@ -36,18 +36,18 @@ nonzero polynomial `E_L`, nonzero multiples of the points `b⁰_v(s)` of some `s
 of `G` in dimension three, every lift of `Y = G[X]` is trivial, so the ear's condition holds. Four
 steps:
 
-* The algebra at one realization (`earFree_of_finrank_baseLiftSpaceTilde_le`): (a) closed
-  neighbourhoods of rank three, (b) the points of `X` spanning and (c) `dim L̃ ≤ 4 +` the free
-  coordinates make the trivial lifts and the free coordinates all of `L̃`
+* The algebra at one realization (`earFree_of_finrank_baseLiftSpaceTilde_le`): (1) the points of `X`
+  spanning `K⁴` and (2) `dim L̃ ≤ 4 +` the free coordinates make the trivial lifts and the free
+  coordinates all of `L̃`
   (`liftTildeOfTrivial`, `isTrivialLift_of_finrank_baseLiftSpaceTilde_le`), and a lift of `G − x`
   restricts to one of `Y` (`earLift_of_isTrivialLift`).
 * A configuration of `Y` (`exists_earFree_config`) over a main picture with distinct planes, where
-  (a), (b) (`span_pencilConfigPoint_eq_top`) and (c) hold; the good ear gives its hypotheses
+  (1) (`span_pencilConfigPoint_eq_top`) and (2) hold; the good ear gives its hypotheses
   (`Graph.IsPencilGoodEar.rest`).
 * The configuration in `Γ_L` (`exists_earFree_gammaL`): the plane normals at the hubs, independent
   on each `H_L[v]` (`linearIndepOn_planeNormal_of_subset`), completed by auxiliary vectors
   (`exists_steerPoint_eq_smul`).
-* Into `G`: (a), (b), (c) are open (`isZariskiOpen_earFreeCond`,
+* Into `G`: (1) and (2) are open (`isZariskiOpen_earFreeCond`,
   `isZariskiOpen_finrank_baseLiftSpaceTilde_le`) and unchanged by rescaling (`earFreeCond_of_smul`),
   so they pass from `t₀ ∈ Γ_L` through `E_L` to `Γ(G)` and meet `U(G)`.
 -/
@@ -545,47 +545,32 @@ theorem eq_zero_of_liftTildeOfTrivial_eq_zero {G : Graph α β} {b0 n : α → F
       · exact he.2 v hv i hi
     · simpa [liftTildeOfTrivial, hv] using hc (.inr (v, i))
 
-/-- **Every lift is trivial under the three conditions** (a step of `lem:pencil-rest-lifts-trivial`,
+/-- **Every lift is trivial under the two conditions** (a step of `lem:pencil-rest-lifts-trivial`,
 the algebra at one realization): let the points of every closed neighbourhood of `G` lie in its
-subspace, of dimension at most three, and span at least three dimensions (a); let the points of
-`V(G)` span `K⁴` (b); and let `dim L̃ ≤ 4 +` the free coordinates (c). Then every lift is
-trivial.
+subspace, of dimension at most three; let (1) the points of `V(G)` span `K⁴`, and (2) `dim L̃ ≤ 4 +`
+the free coordinates. Then every lift is trivial.
 
-Proof. By (a) each subspace is the span of the points of its closed neighbourhood, which have a
-nonzero normal `n_v`. By (b) the trivial lifts and the free coordinates, moved along the `n_v`,
-embed in `L̃` (`liftTildeOfTrivial`), in dimension `4 +` the free coordinates, so by (c) they are
-all of `L̃`. A lift extends to a member of `L̃`
-(`exists_mem_baseLiftSpaceTilde_of_mem_baseLiftSpace`), whose maps are then `w ↦ c · b⁰_w`; its form
-at `v` agrees with `c` on the points of the closed neighbourhood, which span the subspace. -/
+Proof. Each subspace has a nonzero normal `n_v`. By (1) the trivial lifts and the free coordinates,
+moved along the `n_v`, embed in `L̃` (`liftTildeOfTrivial`), in dimension `4 +` the free
+coordinates, so by (2) they are all of `L̃`. A lift extends to a member of `L̃`
+(`exists_mem_baseLiftSpaceTilde_of_mem_baseLiftSpace`), whose maps are then `w ↦ c · b⁰_w`. Its form
+at `v` is `c` plus a multiple of `n_v`, which is `c` on the subspace. -/
 theorem isTrivialLift_of_finrank_baseLiftSpaceTilde_le [Finite α] {G : Graph α β}
     {b0 : α → Fin 4 → K} {P0 : α → Submodule K (Fin 4 → K)}
     (hP0 : ∀ v ∈ V(G), ∀ w ∈ G.closedNbhd v, b0 w ∈ P0 v)
     (hP3 : ∀ v ∈ V(G), Module.finrank K (P0 v) ≤ 3)
-    (h3 : ∀ v ∈ V(G), 3 ≤ Module.finrank K (Submodule.span K (b0 '' G.closedNbhd v)))
     (hspan : Submodule.span K (b0 '' V(G)) = ⊤)
     (hdim : Module.finrank K (baseLiftSpaceTilde G b0) ≤
       4 + Module.finrank K (liftFreeCoords (K := K) G)) :
     ∀ lam ∈ baseLiftSpace G b0 P0, IsTrivialLift G b0 P0 lam := by
-  classical
-  have := Fintype.ofFinite α
-  -- the points of each closed neighbourhood span its subspace
-  have hle : ∀ v ∈ V(G), Submodule.span K (b0 '' G.closedNbhd v) ≤ P0 v := fun v hv =>
-    Submodule.span_le.2 (by rintro _ ⟨w, hw, rfl⟩; exact hP0 v hv w hw)
-  have heq : ∀ v ∈ V(G), Submodule.span K (b0 '' G.closedNbhd v) = P0 v := fun v hv =>
-    Submodule.eq_of_le_of_finrank_le (hle v hv) ((hP3 v hv).trans (h3 v hv))
-  -- a nonzero vector orthogonal to each closed neighbourhood
-  have hn : ∀ v, ∃ m : Fin 4 → K, v ∈ V(G) → m ≠ 0 ∧ ∀ w ∈ G.closedNbhd v, m ⬝ᵥ b0 w = 0 := by
-    intro v
-    by_cases hv : v ∈ V(G)
-    · have hfr := finrank_dotPerp (Submodule.span K (b0 '' G.closedNbhd v))
-      have h4 := (Submodule.finrank_mono (hle v hv)).trans (hP3 v hv)
-      obtain ⟨m, hm, hm0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (p :=
-        dotPerp (Submodule.span K (b0 '' G.closedNbhd v))) (fun hbot => by
-          rw [hbot, finrank_bot] at hfr; omega)
-      exact ⟨m, fun _ => ⟨hm0, fun w hw => mem_dotPerp.1 hm _
-        (Submodule.subset_span ⟨w, hw, rfl⟩)⟩⟩
-    · exact ⟨0, fun h => absurd h hv⟩
-  choose n hn using hn
+  -- a nonzero vector orthogonal to each subspace
+  have hn : ∀ v ∈ V(G), ∃ m ∈ dotPerp (P0 v), m ≠ 0 := fun v hv =>
+    Submodule.exists_mem_ne_zero_of_ne_bot fun hbot => by
+      have hfr := finrank_dotPerp (P0 v)
+      have h3 := hP3 v hv
+      rw [hbot, finrank_bot] at hfr
+      omega
+  choose! n hn hn0 using hn
   set F := liftFreeCoords (K := K) G
   set L := baseLiftSpaceTilde G b0
   set Ψ : (Fin 4 → K) × F →ₗ[K] (α ⊕ α × Fin 4 → K) :=
@@ -593,46 +578,28 @@ theorem isTrivialLift_of_finrank_baseLiftSpaceTilde_le [Finite α] {G : Graph α
   have hΨinj : Function.Injective Ψ := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     rintro ⟨c, e⟩ h0
-    have := eq_zero_of_liftTildeOfTrivial_eq_zero hspan (fun v hv => (hn v hv).1) e.2 h0
+    have := eq_zero_of_liftTildeOfTrivial_eq_zero hspan hn0 e.2 h0
     exact Prod.ext this.1 (Subtype.ext this.2)
   have hΨL : LinearMap.range Ψ ≤ L := by
     rintro _ ⟨⟨c, e⟩, rfl⟩
-    exact liftTildeOfTrivial_mem (fun v hv => (hn v hv).2) c e.2
+    exact liftTildeOfTrivial_mem
+      (fun v hv w hw => mem_dotPerp.1 (hn v hv) _ (hP0 v hv w hw)) c e.2
   have hrange : LinearMap.range Ψ = L := by
     refine Submodule.eq_of_le_of_finrank_le hΨL ?_
     rw [LinearMap.finrank_range_of_inj hΨinj, Module.finrank_prod, Module.finrank_fin_fun]
     exact hdim
   intro lam hlam
-  obtain ⟨z, hzL, hz⟩ := exists_mem_baseLiftSpaceTilde_of_mem_baseLiftSpace hP0 hlam
+  obtain ⟨z, hzL, hz, hzf⟩ := exists_mem_baseLiftSpaceTilde_of_mem_baseLiftSpace hP0 hlam
   obtain ⟨⟨c, e⟩, rfl⟩ : z ∈ LinearMap.range Ψ := hrange ▸ hzL
-  have h1 : ∀ w ∈ V(G), lam.1 w = c ⬝ᵥ b0 w := fun w hw => by
-    rw [← hz w]
-    simp [hΨ, liftTildeOfTrivial, e.2.1 w hw]
-  refine ⟨dotProductBilin K K c, fun v hv => ⟨by simpa using h1 v hv, ?_⟩⟩
-  -- the forms agree on the points of the closed neighbourhood, which span the subspace
-  have key : ∀ p ∈ Submodule.span K (b0 '' G.closedNbhd v), ∀ hp : p ∈ P0 v,
-      lam.2 v ⟨p, hp⟩ = c ⬝ᵥ p := by
-    intro p hp
-    induction hp using Submodule.span_induction with
-    | mem y hy =>
-      obtain ⟨w, hw, rfl⟩ := hy
-      intro h
-      rw [← hlam v hv w hw h]
-      exact h1 w (Graph.closedNbhd_subset_vertexSet hv hw)
-    | zero =>
-      intro h
-      rw [dotProduct_zero, show (⟨0, h⟩ : P0 v) = 0 from rfl, map_zero]
-    | add y y' hy hy' h h' =>
-      intro hp
-      have e : (⟨y + y', hp⟩ : P0 v) = ⟨y, hle v hv hy⟩ + ⟨y', hle v hv hy'⟩ := rfl
-      rw [e, map_add, h, h', dotProduct_add]
-    | smul a y hy h =>
-      intro hp
-      have e : (⟨a • y, hp⟩ : P0 v) = a • ⟨y, hle v hv hy⟩ := rfl
-      rw [e, map_smul, h, dotProduct_smul]
-  ext ⟨p, hp⟩
-  rw [key p ((heq v hv).symm ▸ hp) hp]
-  simp
+  refine ⟨dotProductBilin K K c, fun v hv => ⟨?_, LinearMap.ext fun p => ?_⟩⟩
+  · rw [← hz v]
+    simp [hΨ, liftTildeOfTrivial, e.2.1 v hv]
+  · -- the form is `c` plus a multiple of `n_v`, which vanishes on the subspace
+    have key := mem_dotPerp.1 (hn v hv) p p.2
+    rw [← hzf v p]
+    simp only [dotProduct] at key
+    simp [hΨ, liftTildeOfTrivial, hv, add_mul, Finset.sum_add_distrib, mul_assoc,
+      ← Finset.mul_sum, key, dotProduct]
 
 /-- **The ear's condition from the trivial lifts of the rest** (a step of
 `lem:pencil-rest-lifts-trivial`, the consequence): if every lift of `G[X]`, `X ⊆ V(G) \ {x}`, is
@@ -650,54 +617,37 @@ theorem earLift_of_isTrivialLift {G : Graph α β} {X : Set α} {b0 : α → Fin
   rw [(hψ a (by simpa using ha)).2, (hψ b (by simpa using hb)).2]
   rfl
 
-/-- **The rest of the rigid set lifts only trivially, at one realization**
-(`lem:pencil-rest-lifts-trivial`, sub-lemma (1)): at a good ear, with `X = W₀ \ {x}` and `Y = G[X]`,
-let the points of every closed neighbourhood of `G` lie in its subspace, of dimension at most three
-(as at a realization in `U(G)`), and let the points satisfy (a), (b) and (c) for `Y`. Then the
-predicate of `holdsGenerally_earFree` holds there: the closed neighbourhoods of `Y` have rank
-exactly three, the points of `X` span, every lift of `Y` is trivial
-(`isTrivialLift_of_finrank_baseLiftSpaceTilde_le`), and the ear's condition holds
+/-- **The rest of the rigid set lifts only trivially, at one realization** (a step of
+`lem:pencil-rest-lifts-trivial`): at a good ear, with `X = W₀ \ {x}` and `Y = G[X]`, let the points
+of every closed neighbourhood of `G` lie in its subspace, of dimension at most three (as at a
+realization in `U(G)`), and let the points satisfy (1) and (2) for `Y`. Then every lift of `Y` is
+trivial (`isTrivialLift_of_finrank_baseLiftSpaceTilde_le`), and the ear's condition holds
 (`earLift_of_isTrivialLift`; `a, b ∈ X` as `x` is not linked to itself). -/
 theorem earFree_of_finrank_baseLiftSpaceTilde_le [Finite α] {G : Graph α β} (hS : G.Simple)
     {W₀ : Set α} {x a b : α} (hW : G.IsPencilGoodEar W₀ x a b) {b0 : α → Fin 4 → K}
     {P0 : α → Submodule K (Fin 4 → K)}
     (hP0 : ∀ v ∈ V(G), ∀ w ∈ G.closedNbhd v, b0 w ∈ P0 v)
     (hP3 : ∀ v ∈ V(G), Module.finrank K (P0 v) ≤ 3)
-    (h3 : ∀ v ∈ W₀ \ {x},
-      3 ≤ Module.finrank K (Submodule.span K (b0 '' (G.induce (W₀ \ {x})).closedNbhd v)))
     (hspan : Submodule.span K (b0 '' (W₀ \ {x})) = ⊤)
     (hdim : Module.finrank K (baseLiftSpaceTilde (G.induce (W₀ \ {x})) b0) ≤
       4 + Module.finrank K (liftFreeCoords (K := K) (G.induce (W₀ \ {x})))) :
-    ((∀ v ∈ W₀ \ {x},
-        Module.finrank K (Submodule.span K (b0 '' (G.induce (W₀ \ {x})).closedNbhd v)) = 3) ∧
-      Submodule.span K (b0 '' (W₀ \ {x})) = ⊤ ∧
-      (∀ lam ∈ baseLiftSpace (G.induce (W₀ \ {x})) b0 P0,
-        IsTrivialLift (G.induce (W₀ \ {x})) b0 P0 lam)) ∧
+    (∀ lam ∈ baseLiftSpace (G.induce (W₀ \ {x})) b0 P0,
+      IsTrivialLift (G.induce (W₀ \ {x})) b0 P0 lam) ∧
     ∀ lam ∈ baseLiftSpace (G.induce (V(G) \ {x})) b0 P0, ∀ (ha : b0 x ∈ P0 a) (hb : b0 x ∈ P0 b),
       lam.2 a ⟨b0 x, ha⟩ = lam.2 b ⟨b0 x, hb⟩ := by
   have := hS.toLoopless
-  set X := W₀ \ {x} with hX
-  have hXV : X ⊆ V(G) \ {x} := Set.sdiff_subset_sdiff_left hW.subset
-  have hYle : G.induce X ≤ G := Graph.induce_le (hXV.trans Set.sdiff_subset)
-  have hP0Y : ∀ v ∈ V(G.induce X), ∀ w ∈ (G.induce X).closedNbhd v, b0 w ∈ P0 v :=
-    fun v hv w hw => hP0 v (Graph.vertexSet_mono hYle hv) w (Graph.closedNbhd_mono hYle v hw)
-  have hle3 : ∀ v ∈ X,
-      Module.finrank K (Submodule.span K (b0 '' (G.induce X).closedNbhd v)) ≤ 3 := fun v hv =>
-    (Submodule.finrank_mono (Submodule.span_le.2 (by
-      rintro _ ⟨w, hw, rfl⟩; exact hP0Y v (by simpa using hv) w hw))).trans
-      (hP3 v (hXV hv).1)
-  have htriv := isTrivialLift_of_finrank_baseLiftSpaceTilde_le (G := G.induce X) hP0Y
-    (fun v hv => hP3 v (Graph.vertexSet_mono hYle hv)) (fun v hv => h3 v (by simpa using hv))
-    (by simpa using hspan) hdim
-  refine ⟨⟨fun v hv => le_antisymm (hle3 v hv) (h3 v hv), hspan, htriv⟩,
-    earLift_of_isTrivialLift hXV ⟨hW.a_mem, ?_⟩ ⟨hW.b_mem, ?_⟩ htriv⟩
-  · exact fun h => hW.adj_a.ne (h ▸ rfl)
-  · exact fun h => hW.adj_b.ne (h ▸ rfl)
+  have hXV : W₀ \ {x} ⊆ V(G) \ {x} := Set.sdiff_subset_sdiff_left hW.subset
+  have hYle : G.induce (W₀ \ {x}) ≤ G := Graph.induce_le (hXV.trans Set.sdiff_subset)
+  have htriv := isTrivialLift_of_finrank_baseLiftSpaceTilde_le (G := G.induce (W₀ \ {x}))
+    (fun v hv w hw => hP0 v (Graph.vertexSet_mono hYle hv) w (Graph.closedNbhd_mono hYle v hw))
+    (fun v hv => hP3 v (Graph.vertexSet_mono hYle hv)) (by simpa using hspan) hdim
+  exact ⟨htriv, earLift_of_isTrivialLift hXV ⟨hW.a_mem, fun h => hW.adj_a.ne (h ▸ rfl)⟩
+    ⟨hW.b_mem, fun h => hW.adj_b.ne (h ▸ rfl)⟩ htriv⟩
 
 /-! ## `lem:pencil-rest-lifts-trivial`: a configuration of the rest -/
 
 /-- **The points of a configuration span `K⁴` when two planes differ** (a step of
-`lem:pencil-rest-lifts-trivial`, (b) at the configuration of `Y`): a form vanishing on the points
+`lem:pencil-rest-lifts-trivial`, (1) at the configuration of `Y`): a form vanishing on the points
 vanishes on two closed neighbourhoods, so it is a multiple of both plane normals
 (`Graph.IsAdmissiblePicture.exists_smul_eq_interpolant`), which are independent
 (`planeNormal_pair`). -/
@@ -732,9 +682,9 @@ theorem span_pencilConfigPoint_eq_top [Fintype α] {G : Graph α β} {q : α × 
   exact Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le S)
     (by rw [Module.finrank_fin_fun]; omega))
 
-/-- **A configuration of the rest of the rigid set** (`lem:pencil-rest-lifts-trivial`, sub-lemma
-(2), the configuration of `Y`): let `Y` be simple with a body, at least three members in every
-closed neighbourhood, `def₂(Y[Z]) ≠ 0` for every `Z` of at least two bodies and `def₂(Y) = 1`. Some
+/-- **A configuration of the rest of the rigid set** (a step of `lem:pencil-rest-lifts-trivial`,
+the configuration of `Y`): let `Y` be simple with a body, at least three members in every closed
+neighbourhood, `def₂(Y[Z]) ≠ 0` for every `Z` of at least two bodies and `def₂(Y) = 1`. Some
 admissible picture `q`, with the picture points of any three distinct bodies independent, has a
 solution `(z, h)` of the lifting system whose planes differ at any two distinct bodies; its points
 span `K⁴` and `dim L̃ = 4 +` the free coordinates.
@@ -997,7 +947,7 @@ theorem finrank_span_image_of_linearIndepOn {V : Type*} [AddCommGroup V] [Module
   exact finrank_span_set_eq_ncard hr.id_image
 
 /-- **`dim L̃ ≤ N` is Zariski-open** in parameters on which the points are polynomial (a step of
-`lem:pencil-rest-lifts-trivial`, (c)): at each point where it holds, the polynomial of the section
+`lem:pencil-rest-lifts-trivial`, (2)): at each point where it holds, the polynomial of the section
 (`Matrix.exists_mvPolynomial_section_mulVec_eq_zero` on `liftMatrixPoly`, at `z₀ = 0`), composed
 with the points, bounds `dim L̃` by its value there, as in
 `exists_holdsGenerally_finrank_baseLiftSpaceTilde_le`. -/
@@ -1015,47 +965,36 @@ theorem isZariskiOpen_finrank_baseLiftSpaceTilde_le [Finite α] {σ : Type*}
   rw [← baseLiftSpaceTilde_eq_ker, ← baseLiftSpaceTilde_eq_ker] at hle
   exact hle.trans hs₀
 
-/-- **The three conditions are Zariski-open** (a step of `lem:pencil-rest-lifts-trivial`): (a) as
-the independence of a fixed triple `sel v` at every body, (b) as the independence of the points on a
-fixed set `r`, and (c) (`isZariskiOpen_finrank_baseLiftSpaceTilde_le`). -/
+/-- **The two conditions are Zariski-open** (a step of `lem:pencil-rest-lifts-trivial`): (1) as the
+independence of the points on a fixed set `r`, and (2)
+(`isZariskiOpen_finrank_baseLiftSpaceTilde_le`). -/
 theorem isZariskiOpen_earFreeCond [Finite α] {σ : Type*} {P : (σ → K) → α → Fin 4 → K}
-    (hP : ∀ v i, IsPolyFun fun s => P s v i) (G : Graph α β) (sel : α → Fin 3 → α) (r : Set α)
-    (N : ℕ) :
-    IsZariskiOpen {s | (∀ v ∈ V(G), LinearIndependent K fun i => P s (sel v i)) ∧
-      LinearIndepOn K (P s) r ∧ Module.finrank K (baseLiftSpaceTilde G (P s)) ≤ N} :=
-  (isZariskiOpen_forall fun v => isZariskiOpen_imp _ (isZariskiOpen_linearIndependent_univ
-    (fun s i => P s (sel v i)) fun _ _ => hP _ _)).and
-    ((isZariskiOpen_linearIndependent P (fun _ _ => hP _ _) r).and
-      (isZariskiOpen_finrank_baseLiftSpaceTilde_le hP G N))
+    (hP : ∀ v i, IsPolyFun fun s => P s v i) (G : Graph α β) (r : Set α) (N : ℕ) :
+    IsZariskiOpen {s | LinearIndepOn K (P s) r ∧
+      Module.finrank K (baseLiftSpaceTilde G (P s)) ≤ N} :=
+  (isZariskiOpen_linearIndependent P (fun _ _ => hP _ _) r).and
+    (isZariskiOpen_finrank_baseLiftSpaceTilde_le hP G N)
 
-/-- **The three conditions do not change when the points are rescaled** on `V(G)` by nonzero
-scalars (a step of `lem:pencil-rest-lifts-trivial`; `finrank_baseLiftSpaceTilde_smul` for (c)). -/
-theorem earFreeCond_of_smul {G : Graph α β} {sel : α → Fin 3 → α} {r : Set α} {N : ℕ}
-    {B B' : α → Fin 4 → K} (hsel : ∀ v ∈ V(G), ∀ i, sel v i ∈ V(G)) (hr : r ⊆ V(G))
-    (hc : ∀ v ∈ V(G), ∃ c : K, c ≠ 0 ∧ B' v = c • B v)
-    (h : (∀ v ∈ V(G), LinearIndependent K fun i => B (sel v i)) ∧ LinearIndepOn K B r ∧
-      Module.finrank K (baseLiftSpaceTilde G B) ≤ N) :
-    (∀ v ∈ V(G), LinearIndependent K fun i => B' (sel v i)) ∧ LinearIndepOn K B' r ∧
-      Module.finrank K (baseLiftSpaceTilde G B') ≤ N := by
+/-- **The two conditions do not change when the points are rescaled** on `V(G)` by nonzero
+scalars (a step of `lem:pencil-rest-lifts-trivial`; `finrank_baseLiftSpaceTilde_smul` for (2)). -/
+theorem earFreeCond_of_smul {G : Graph α β} {r : Set α} {N : ℕ}
+    {B B' : α → Fin 4 → K} (hr : r ⊆ V(G)) (hc : ∀ v ∈ V(G), ∃ c : K, c ≠ 0 ∧ B' v = c • B v)
+    (h : LinearIndepOn K B r ∧ Module.finrank K (baseLiftSpaceTilde G B) ≤ N) :
+    LinearIndepOn K B' r ∧ Module.finrank K (baseLiftSpaceTilde G B') ≤ N := by
   choose! c hc0 hceq using hc
-  refine ⟨fun v hv => ?_, linearIndepOn_of_forall_smul (fun w hw => ⟨c w, hc0 w (hr hw),
-    hceq w (hr hw)⟩) h.2.1, by rw [finrank_baseLiftSpaceTilde_smul hc0 hceq]; exact h.2.2⟩
-  have := (h.1 v hv).units_smul fun i => Units.mk0 (c (sel v i)) (hc0 _ (hsel v hv i))
-  convert this using 1
-  funext i
-  simp [hceq _ (hsel v hv i), Units.smul_def]
+  exact ⟨linearIndepOn_of_forall_smul (fun w hw => ⟨c w, hc0 w (hr hw), hceq w (hr hw)⟩) h.1,
+    by rw [finrank_baseLiftSpaceTilde_smul hc0 hceq]; exact h.2⟩
 
 /-- **The rest of the rigid set lifts only trivially** (`lem:pencil-rest-lifts-trivial`): let `K` be
 infinite, `G` simple and nondegeneracy-feasible, `W₀`, `x`, `a`, `b` a good ear
 (`Graph.IsPencilGoodEar`), `X = W₀ \ {x}` and `Y = G[X]`. At a general nondegenerate realization of
-`G` in dimension three, at any selectors of `G`, the points of every closed neighbourhood of `Y`
-span three dimensions, the points of `X` span `K⁴`, and every lift of `Y` is trivial; and the ear's
+`G` in dimension three, at any selectors of `G`, every lift of `Y` is trivial; and the ear's
 condition `EarLiftCondition` holds at the same selectors.
 
 Proof. A configuration `(q, z)` of `Y` (`exists_earFree_config`, on `Graph.IsPencilGoodEar.rest`)
-satisfies (a), at the admissible triples `sel v` of `q`, (b), on a set `r ⊆ X` of four bodies with
-independent points (`exists_linearIndepOn_extension`), and (c). Some `t₀` has chart points that are
-nonzero multiples of its points (`exists_earFree_gammaL`), so the three conditions, open
+satisfies (1), on a set `r ⊆ X` of four bodies with independent points
+(`exists_linearIndepOn_extension`), and (2). Some `t₀` has chart points that are
+nonzero multiples of its points (`exists_earFree_gammaL`), so the two conditions, open
 (`isZariskiOpen_earFreeCond`) and unchanged by rescaling (`earFreeCond_of_smul`), hold off the zero
 set of a polynomial on `Γ_L` nonzero at `t₀`. A non-root `t₁` of it and of `E_L`
 (`exists_earExtend_poly`) gives parameters `s₁` of `Γ(G)` at which they hold; so they hold on a
@@ -1069,11 +1008,8 @@ theorem holdsGenerally_earFree [Infinite K] [Finite α] [Finite β] {G : Graph �
     (hHubSel : ∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v))
     (hNbrSel : ∀ v, ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v)) :
     HoldsGenerally (K := K) G hubSel nbrSel (fun b0 P0 =>
-      (∀ v ∈ W₀ \ {x},
-        Module.finrank K (Submodule.span K (b0 '' (G.induce (W₀ \ {x})).closedNbhd v)) = 3) ∧
-      Submodule.span K (b0 '' (W₀ \ {x})) = ⊤ ∧
-      (∀ lam ∈ baseLiftSpace (G.induce (W₀ \ {x})) b0 P0,
-        IsTrivialLift (G.induce (W₀ \ {x})) b0 P0 lam)) ∧
+      ∀ lam ∈ baseLiftSpace (G.induce (W₀ \ {x})) b0 P0,
+        IsTrivialLift (G.induce (W₀ \ {x})) b0 P0 lam) ∧
     EarLiftCondition (K := K) G hubSel nbrSel x a b := by
   classical
   have := Fintype.ofFinite α
@@ -1083,14 +1019,11 @@ theorem holdsGenerally_earFree [Infinite K] [Finite α] [Finite β] {G : Graph �
   have hVY : V(Y) = X := Graph.vertexSet_induce G X
   have hYle : Y ≤ G := Graph.induce_le ((Set.sdiff_subset_sdiff_left hW.subset).trans
     Set.sdiff_subset)
-  -- a configuration of `Y`, its fixed triples and a fixed quadruple
+  -- a configuration of `Y` and a fixed quadruple
   obtain ⟨hYS, hY3, hYdef0, hYdef, hYne⟩ := hW.rest hS
-  obtain ⟨q, y, hy, hadm, hgp, hpd, hspan, hdim⟩ :=
+  obtain ⟨q, y, hy, -, hgp, hpd, hspan, hdim⟩ :=
     exists_earFree_config (K := K) hYS hY3 hYdef0 hYdef hYne
   set bc := pencilConfigPoint q (fun a => y (Sum.inl a)) with hbc
-  choose! sel hsel using hadm.2
-  have hselV : ∀ v ∈ V(Y), ∀ i, sel v i ∈ V(Y) := fun v hv i =>
-    Graph.closedNbhd_subset_vertexSet hv ((hsel v hv).1 i)
   obtain ⟨r, hrX, -, hrspan, hrLI⟩ := exists_linearIndepOn_extension (K := K) (v := bc)
     (s := ∅) (t := V(Y)) (linearIndepOn_empty _ _) (Set.empty_subset _)
   have hr4 : r.ncard = 4 := by
@@ -1099,10 +1032,6 @@ theorem holdsGenerally_earFree [Infinite K] [Finite α] [Finite β] {G : Graph �
       rw [eq_top_iff, ← hspan, Submodule.span_le]; exact hrspan
     rw [htop, finrank_top, Module.finrank_fin_fun] at h; omega
   set N := 4 + Module.finrank K (liftFreeCoords (K := K) Y) with hN
-  have hcond : (∀ v ∈ V(Y), LinearIndependent K fun i => bc (sel v i)) ∧ LinearIndepOn K bc r ∧
-      Module.finrank K (baseLiftSpaceTilde Y bc) ≤ N :=
-    ⟨fun v hv => linearIndependent_pencilConfigPoint_of_linearIndependent_pencilPicturePoint _
-      (hsel v hv).2, hrLI, hdim.le⟩
   -- the configuration in `Γ_L`
   have hHL : ∀ v, ∃ sl : Fin 3 → Option α,
       IsFin3SelectorOf {h | h ∈ Y.closedNbhd v ∧ G.PencilHub h} sl := by
@@ -1114,47 +1043,35 @@ theorem holdsGenerally_earFree [Infinite K] [Finite α] [Finite β] {G : Graph �
     · exact ⟨hh, Or.inr ⟨e, he.of_le hYle⟩⟩
   choose hubSelL hL using hHL
   obtain ⟨t₀, ht₀⟩ := exists_earFree_gammaL hfeas hW (fun v _ => hL v) hy hgp hpd
-  have hcond₀ := earFreeCond_of_smul (B' := steerPoint hubSelL t₀) hselV hrX
-    (fun v hv => ht₀ v hv) hcond
-  obtain ⟨RL, hRL0, hRL⟩ := isZariskiOpen_earFreeCond (isPolyFun_steerPoint hubSelL) Y sel r N
+  have hcond₀ := earFreeCond_of_smul (B' := steerPoint hubSelL t₀) hrX
+    (fun v hv => ht₀ v hv) ⟨hrLI, hdim.le⟩
+  obtain ⟨RL, hRL0, hRL⟩ := isZariskiOpen_earFreeCond (isPolyFun_steerPoint hubSelL) Y r N
     t₀ hcond₀
   -- into `Γ(G)` by `E_L`
   obtain ⟨E, ⟨t', ht'⟩, hE⟩ := exists_earExtend_poly hfeas hW hHubSel (fun v _ => hL v)
   obtain ⟨t₁, ht₁E, ht₁R⟩ := IsZariskiOpen.exists_mem_inter (isZariskiOpen_eval_ne_zero E)
     (isZariskiOpen_eval_ne_zero RL) (show t' ∈ {t | MvPolynomial.eval t E ≠ 0} from ht') hRL0
   obtain ⟨s₁, hs₁⟩ := hE t₁ ht₁E
-  have hcond₁ := earFreeCond_of_smul (B' := steerPoint hubSel s₁) hselV hrX
+  have hcond₁ := earFreeCond_of_smul (B' := steerPoint hubSel s₁) hrX
     (fun v hv => hs₁ v hv) (hRL t₁ ht₁R)
-  have hopen := isZariskiOpen_earFreeCond (isPolyFun_steerPoint (K := K) hubSel) Y sel r N
+  have hopen := isZariskiOpen_earFreeCond (isPolyFun_steerPoint (K := K) hubSel) Y r N
   obtain ⟨s₀, hs₀⟩ := (steerSet_nonempty_iff (K := K) hHubSel hNbrSel).2 hfeas
   obtain ⟨s₂, hs₂U, hs₂C⟩ := IsZariskiOpen.exists_mem_inter
     (isZariskiOpen_steerSet hHubSel hNbrSel) hopen hs₀ hcond₁
   -- the conclusion at a general realization
   have H := HoldsGenerally.of_isZariskiOpen (K := K) (G := G) (hubSel := hubSel) (nbrSel := nbrSel)
-    (p := fun b0 P0 => ((∀ v ∈ X,
-        Module.finrank K (Submodule.span K (b0 '' Y.closedNbhd v)) = 3) ∧
-      Submodule.span K (b0 '' X) = ⊤ ∧
-      (∀ lam ∈ baseLiftSpace Y b0 P0, IsTrivialLift Y b0 P0 lam)) ∧
+    (p := fun b0 P0 => (∀ lam ∈ baseLiftSpace Y b0 P0, IsTrivialLift Y b0 P0 lam) ∧
       ∀ lam ∈ baseLiftSpace (G.induce (V(G) \ {x})) b0 P0, ∀ (ha : b0 x ∈ P0 a) (hb : b0 x ∈ P0 b),
         lam.2 a ⟨b0 x, ha⟩ = lam.2 b ⟨b0 x, hb⟩) hopen hs₂U hs₂C fun s hsU hsC => by
-    obtain ⟨hC1, hC2, hC3⟩ := hsC
     refine earFree_of_finrank_baseLiftSpaceTilde_le hS hW (fun v _ w hw =>
       mem_dotPerp_span_singleton.2 (steerPoint_dotProduct_steerNormal hHubSel hNbrSel s hw))
-      (fun v hv => (finrank_dotPerp_span_singleton_of_ne_zero (hsU.1 v hv).2).le)
-      (fun v hv => ?_) ?_ hC3
-    · have hli := hC1 v hv
-      have h3 := finrank_span_eq_card hli
-      rw [Fintype.card_fin] at h3
-      rw [← h3]
-      refine Submodule.finrank_mono (Submodule.span_mono ?_)
-      rintro _ ⟨i, rfl⟩
-      exact ⟨sel v i, (hsel v hv).1 i, rfl⟩
-    · have h := finrank_span_image_of_linearIndepOn hC2
-      rw [hr4] at h
-      have htop : Submodule.span K (steerPoint hubSel s '' r) = ⊤ :=
-        Submodule.eq_top_of_finrank_eq (by rw [h, Module.finrank_fin_fun])
-      rw [eq_top_iff, ← htop]
-      exact Submodule.span_mono (Set.image_mono hrX)
+      (fun v hv => (finrank_dotPerp_span_singleton_of_ne_zero (hsU.1 v hv).2).le) ?_ hsC.2
+    have h := finrank_span_image_of_linearIndepOn hsC.1
+    rw [hr4] at h
+    have htop : Submodule.span K (steerPoint hubSel s '' r) = ⊤ :=
+      Submodule.eq_top_of_finrank_eq (by rw [h, Module.finrank_fin_fun])
+    rw [eq_top_iff, ← htop]
+    exact Submodule.span_mono (Set.image_mono hrX)
   exact ⟨H.mono fun _ _ h => h.1, H.mono fun _ _ h => h.2⟩
 
 end CombinatorialRigidity.Molecular

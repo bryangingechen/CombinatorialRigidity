@@ -171,17 +171,21 @@ theorem baseLiftSpaceTilde_eq_ker [Fintype α] (G : Graph α β) (b0 : α → Fi
     rw [ite_eq_left ⟨hv, hw⟩] at this
     exact sub_eq_zero.1 this
 
-/-- A lift gives a member of `L̃`: its forms extend to `K⁴` (`LinearMap.exists_extend`). -/
+/-- A lift gives a member of `L̃`: its forms extend to `K⁴` (`LinearMap.exists_extend`). The
+form of the member at `v` is that of the lift on `Π⁰_v`. -/
 theorem exists_mem_baseLiftSpaceTilde_of_mem_baseLiftSpace {G : Graph α β} {b0 : α → Fin 4 → K}
     {P0 : α → Submodule K (Fin 4 → K)} (hP0 : ∀ v ∈ V(G), ∀ w ∈ G.closedNbhd v, b0 w ∈ P0 v)
     {lam : (α → K) × ((v : α) → Module.Dual K (P0 v))} (hlam : lam ∈ baseLiftSpace G b0 P0) :
-    ∃ z ∈ baseLiftSpaceTilde G b0, ∀ w, z (.inl w) = lam.1 w := by
+    ∃ z ∈ baseLiftSpaceTilde G b0, (∀ w, z (.inl w) = lam.1 w) ∧
+      ∀ v (p : P0 v), ∑ i, z (.inr (v, i)) * (p : Fin 4 → K) i = lam.2 v p := by
   choose ψ hψ using fun v => LinearMap.exists_extend (lam.2 v)
-  refine ⟨Sum.elim lam.1 fun q => ψ q.1 (Pi.single q.2 1), fun v hv w hw => ?_, fun w => rfl⟩
-  simp only [Sum.elim_inl, Sum.elim_inr]
-  rw [hlam v hv w hw (hP0 v hv w hw), ← hψ v, LinearMap.comp_apply, Submodule.subtype_apply,
-    LinearMap.pi_apply_eq_sum_univ_single (ψ v) (b0 w)]
-  simp only [smul_eq_mul, mul_comm]
+  have h : ∀ v (p : P0 v), ∑ i, ψ v (Pi.single i 1) * (p : Fin 4 → K) i = lam.2 v p := by
+    intro v p
+    rw [← hψ v, LinearMap.comp_apply, Submodule.subtype_apply,
+      LinearMap.pi_apply_eq_sum_univ_single (ψ v) p]
+    simp only [smul_eq_mul, mul_comm]
+  exact ⟨Sum.elim lam.1 fun q => ψ q.1 (Pi.single q.2 1), fun v hv w hw =>
+    (hlam v hv w hw (hP0 v hv w hw)).trans (h v ⟨b0 w, hP0 v hv w hw⟩).symm, fun _ => rfl, h⟩
 
 /-- A member of `L̃` gives a lift: the forms restricted to `Π⁰_v`. -/
 theorem exists_mem_baseLiftSpace_of_mem_baseLiftSpaceTilde {G : Graph α β} {b0 : α → Fin 4 → K}
@@ -353,7 +357,7 @@ theorem hasNondegLiftRank_of_least [Infinite K] [Finite α] [Finite β] {r : ℕ
   have := Fintype.ofFinite α
   have hP : ∀ v ∈ V(G), ∀ w ∈ G.closedNbhd v, b w ∈ P v := fun v hv w hw =>
     hnd.1.normal_mem_plane_of_mem_closedNbhd hv hw
-  choose z hz hzl using fun i => exists_mem_baseLiftSpaceTilde_of_mem_baseLiftSpace hP (hlam i)
+  choose z hz hzl _ using fun i => exists_mem_baseLiftSpaceTilde_of_mem_baseLiftSpace hP (hlam i)
   set q₀ : α × Fin 4 → K := fun p => b p.1 p.2 with hq₀
   have hz₀ : ∀ i, (liftMatrixPoly (K := K) G).map (MvPolynomial.eval q₀) *ᵥ z i = 0 := fun i => by
     have := hz i

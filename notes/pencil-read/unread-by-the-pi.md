@@ -258,6 +258,9 @@ log's list. They were found at the close, in the history of the files.
     or two interior bodies, and after the list of usable chains the clause on `k = 2`.
 - Phase 47, item 6, second commit (2026-12-23), one lemma for the end of a step: no passage changed. `def:pencil-chain-placements` has one
   pin in place of two, and a TeX comment there and one at `lem:pencil-chain-placements` changed.
+- Phase 47, item 7 (2026-12-23), nondegenerate realizations: no passage changed. In `pencil-nondegenerate.tex`:
+  - `lem:pencil-triangle-or-degree-two`: the TeX comment on its pins, and the `\uses` of its proof, without `lem:cut-edge-decomposition`;
+  - `lem:pencil-rest-lifts-trivial`: the TeX comment on its pins.
 
 **Seen in `pencil-nondegenerate.tex` at the close, and not changed.** None is an error.
 
@@ -282,7 +285,8 @@ left shorter proofs to the coordinator, but for a proof with some interest of it
 - The star lemmas on the affine space of placements, about 100 lines, by hand only (*Group 4*, both commits).
 - "Not adjacent" is implied at one and two interior bodies; a simpler insertion (*Group 5*; `induction-reads.md`, last
   section). Done in Phase 47, item 6.
-- For claim (c): `nondegenerate.md`, *Findings on the Lean*, and `nondegenerate-reads.md`, last section.
+- For claim (c): `nondegenerate.md`, *Findings on the Lean*, and `nondegenerate-reads.md`, last section. In Phase 47, item 7: the condition
+  `h3`, the field `connected`, and one lemma for `E_Z`.
 - In the lifting chapter, statements with pins that nothing uses, and perhaps a term for the graphs "simple, connected,
   every body of degree at least two" (`lifting-reads.md`, *Recorded, not done*). The induction chapters say "graph of the
   induction" since (`def:pencil-induction-graphs`).

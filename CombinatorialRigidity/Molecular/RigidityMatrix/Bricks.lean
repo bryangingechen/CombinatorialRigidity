@@ -691,18 +691,6 @@ infinitesimal motion realizes. Two sides glued at `u` and `v` interact through t
     Submodule K (ScrewSpace K k) :=
   Submodule.map (screwDiff v u) F.infinitesimalMotions
 
-/-- **The relative screws read the supporting extensors only at the links**: two hinge assignments
-on `H` that agree at every link give the same relative screws at every pair of bodies, as they give
-the same motions (`infinitesimalMotions_eq_of_isLink_supportExtensor`). -/
-theorem relScrews_congr (H : Graph α β) {C C' : β → ScrewSpace K k}
-    (h : ∀ f u w, H.IsLink f u w → C f = C' f) (a b : α) :
-    (⟨H, C⟩ : BodyHingeFramework K k α β).relScrews a b =
-      (⟨H, C'⟩ : BodyHingeFramework K k α β).relScrews a b := by
-  have hZ : (⟨H, C⟩ : BodyHingeFramework K k α β).infinitesimalMotions =
-      (⟨H, C'⟩ : BodyHingeFramework K k α β).infinitesimalMotions :=
-    infinitesimalMotions_eq_of_isLink_supportExtensor _ _ rfl fun f u w hf => (h f u w hf).symm
-  rw [relScrews, relScrews, hZ]
-
 /-- **The joint rows** at bodies `u` and `v` that confine the relative screw to `U`
 (`def:relative-screws`): the forms `hingeRow u v r` on screw assignments, for `r` in the annihilator
 `U^⊥ = U.dualAnnihilator` of `U`. A screw assignment `S` is killed by all of them exactly when

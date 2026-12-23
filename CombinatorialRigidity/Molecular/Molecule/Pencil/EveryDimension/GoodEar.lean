@@ -18,8 +18,7 @@ planar-rigid set `W₀` that its proof uses (`Graph.IsPencilGoodEar`). The proof
 * (2): the ends keep two neighbours in `X = W₀ \ {x}` by the triangle step
   (`Graph.exists_eq_triple_of_minimal`, with `a` not adjacent to `b`); `s(X) = 1`
   (`Graph.partitionDef_two_induce_insert_id`); `def₂(G[X]) = 1`
-  (`Graph.deficiency_two_induce_le_one_of_tight`); `G[X]` is connected, as a cut with no edge
-  would add `D = 3` to the deficiency (`Graph.preconnected_of_deficiency_two_lt`).
+  (`Graph.deficiency_two_induce_le_one_of_tight`).
 * (4): `G[X]` is rigid at every `d ≥ 3` (`Graph.deficiency_three_induce_eq_zero_of_tight`,
   `Graph.deficiency_eq_zero_of_deficiency_eq_zero_of_le`), so
   `def_d(G - x) ≤ def_d(G)` (`Graph.deficiencyMerged_eq_deficiency_of_mem`,
@@ -68,7 +67,6 @@ structure _root_.Graph.IsPencilGoodEar (G : Graph α β) (W₀ : Set α) (x a b 
   not_adj : ¬ G.Adj a b
   /-- (2) -/
   three_le : 3 ≤ (W₀ \ {x}).ncard
-  connected : (G.induce (W₀ \ {x})).Connected
   two_le_degree : ∀ v ∈ W₀ \ {x}, 2 ≤ (G.induce (W₀ \ {x})).degree v
   partitionDef_eq : (G.induce (W₀ \ {x})).partitionDef 2 id = 1
   deficiency_eq : (G.induce (W₀ \ {x})).deficiency 2 = 1
@@ -100,36 +98,6 @@ theorem _root_.Graph.ncard_setOf_isLink_le_ncard_adj [Finite α] {G : Graph α �
     have h := h₁.choose_spec.2
     rw [heq] at h
     exact h.unique_edge h₂.choose_spec.2
-
-/-- **A graph of deficiency below `D` is preconnected** (a step of
-`lem:pencil-triangle-or-degree-two` (2)): if `H` is not preconnected, the component `V'` of a body
-is a proper part with no edge across, so `def₂(H) = def₂(H[V']) + def₂(H[V(H) \ V']) + 3 ≥ 3`
-(`Graph.deficiency_eq_of_cutEdges_ncard_le_one`, `Graph.deficiency_nonneg`). -/
-theorem _root_.Graph.preconnected_of_deficiency_two_lt [Finite α] [Finite β] {H : Graph α β}
-    (h : H.deficiency 2 < 3) : H.Preconnected := by
-  by_contra hcon
-  simp only [Graph.Preconnected, not_forall] at hcon
-  obtain ⟨x, y, hx, hy, hxy⟩ := hcon
-  set V' : Set α := {z | H.ConnBetween x z} with hV'def
-  have hxV' : x ∈ V' := Graph.ConnBetween.refl hx
-  have hyV' : y ∉ V' := hxy
-  have hsub : V' ⊆ V(H) := fun z hz => (show H.ConnBetween x z from hz).right_mem
-  have hssub : V' ⊂ V(H) := by
-    refine hsub.ssubset_of_ne fun heq => hyV' ?_
-    rw [heq]; exact hy
-  have hempty : H.cutEdges V' = ∅ := by
-    rw [Set.eq_empty_iff_forall_notMem]
-    rintro e ⟨_, u, v, hlink, huV', hvV'⟩
-    have hxu : H.ConnBetween x u := huV'
-    exact hvV' (hxu.trans hlink.connBetween)
-  have hdec := Graph.deficiency_eq_of_cutEdges_ncard_le_one (n := 2) hssub
-    (by rw [hempty, Set.ncard_empty]; omega)
-  rw [hempty, Set.ncard_empty, Graph.bodyBarDim_two] at hdec
-  have h1 : 0 ≤ (H.induce V').deficiency 2 := Graph.deficiency_nonneg _ 2 ⟨x, hxV'⟩
-  have h2 : 0 ≤ (H.induce (V(H) \ V')).deficiency 2 :=
-    Graph.deficiency_nonneg _ 2 ⟨y, hy, hyV'⟩
-  push_cast at hdec
-  linarith
 
 /-- **A tight set has planar deficiency at most one** (a step of `lem:pencil-triangle-or-degree-two`
 (2)): let `s(Z) ≥ 1` for every `Z ⊆ X` with `|Z| ≥ 2` and `s(X) ≤ 1`. A labeling injective on `X`
@@ -333,7 +301,6 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangl
       hub_b := hb
       not_adj := hnadj
       three_le := hX3
-      connected := ?_
       two_le_degree := ?_
       partitionDef_eq := hpd1
       deficiency_eq := hdef2
@@ -341,8 +308,6 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangl
       deficiency_delete := ?_
       outside := ?_
       hub_of_outside := ?_ }
-  · refine Graph.connected_iff.mpr ⟨⟨a, haX⟩, Graph.preconnected_of_deficiency_two_lt ?_⟩
-    rw [hdef2]; norm_num
   · intro v hv
     have : (G.induce (W₀ \ {y})).Simple := inferInstance
     rw [Graph.degree_eq_ncard_adj]

@@ -661,19 +661,6 @@ theorem infinitesimalMotions_mono_of_graph_le (F F' : BodyHingeFramework K k α 
   rw [hingeConstraint, hext e]
   exact hS e u v (Graph.IsLink.mono hle he)
 
-/-- **The rank depends on the hinges at the edges only**: two hinge assignments on `H` that agree at
-every edge of `H` give row spaces of the same dimension. The motion spaces agree
-(`infinitesimalMotions_eq_of_isLink_span_supportExtensor`), and the row space is the annihilator of
-the motion space (`span_rigidityRows_eq_dualAnnihilator_infinitesimalMotions`). -/
-theorem finrank_span_rigidityRows_congr [Finite α] (H : Graph α β)
-    {C C' : β → ScrewSpace K k} (h : ∀ f u w, H.IsLink f u w → C f = C' f) :
-    Module.finrank K ↥(Submodule.span K (⟨H, C⟩ : BodyHingeFramework K k α β).rigidityRows) =
-      Module.finrank K ↥(Submodule.span K (⟨H, C'⟩ : BodyHingeFramework K k α β).rigidityRows) := by
-  rw [BodyHingeFramework.span_rigidityRows_eq_dualAnnihilator_infinitesimalMotions,
-    BodyHingeFramework.span_rigidityRows_eq_dualAnnihilator_infinitesimalMotions,
-    BodyHingeFramework.infinitesimalMotions_eq_of_isLink_span_supportExtensor
-      ⟨H, C⟩ ⟨H, C'⟩ rfl (fun f u w hf => by simp only; rw [h f u w hf])]
-
 /-- **Deleting edges enlarges the space of motions** (`lem:motions-mono-of-graph-le`): for
 `G' ≤ F.graph`, `Z(G,p) ⊆ Z(G',p)`, where `(G',p) = F.withGraph G'` keeps the hinges of `F`
 (`withGraph_supportExtensor`). This is `infinitesimalMotions_mono_of_graph_le` for `withGraph`. -/

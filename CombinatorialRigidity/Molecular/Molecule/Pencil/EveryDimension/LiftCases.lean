@@ -18,8 +18,8 @@ The nodes `lem:pencil-lift-degree-one`, `lem:pencil-lift-degree-two` and
 bodies. Each is the lift step across a deleted body or two, with (T1) and (T2) the hypotheses (a)
 and (b) of `lem:pencil-lift-smaller-graph`: (T1) a nondegenerate realization of `H` extends
 (`exists_isNondegPencilRealization_forall_restrict` gives a realization of `G` restricting to one of
-`H`; the polynomial `E` is a product of
-minors of the closed hub-neighbourhoods in `G`, and at the ear one of `b_a · n_b`, `b_b · n_a`),
+`H`; the polynomial `E` is `E_Z`, a product of minors of the closed hub-neighbourhoods in `G`
+(`exists_putBackPoly`), and at the ear its product with one of `b_a · n_b`, `b_b · n_a`),
 (T2) the lift maps extend (`lift_transfer`), and the rank is the transferred one plus the deleted
 bodies'.
 
@@ -140,6 +140,40 @@ theorem exists_minorPoly [Finite α] (S : Set α) (j : Fin 2) {x₀ : α × Fin 
         rw [← heval]; exact hx)
     rw [hrow] at this
     exact this
+
+/-- **The polynomial `E_Z`** (`eq:pencil-put-back`), for `V'` that contains every hub of `G`: a
+product of minors of the normals on the closed hub-neighbourhoods in `G`, one for each body. Its
+variables are at bodies of `V'`, it is homogeneous in each block and nonzero at a given
+nondegenerate realization of `G`, and its non-roots have independent normals on every closed
+hub-neighbourhood in `G`. -/
+theorem exists_putBackPoly [Finite α] {G : Graph α β} {F : BodyHingeFramework K 2 α β}
+    {normal point : α → Fin 4 → K} (hnd : IsNondegPencilRealization G F normal point)
+    {V' : Set α} (hV' : ∀ y, G.PencilHub y → y ∈ V') :
+    ∃ E : MvPolynomial (α × Fin 2 × Fin 4) K, (∀ p ∈ E.vars, p.1 ∈ V') ∧
+      (∃ d : α × Fin 2 →₀ ℕ, MvPolynomial.IsWeightedHomogeneous
+        (fun p : α × Fin 2 × Fin 4 => Finsupp.single (p.1, p.2.1) 1) E d) ∧
+      MvPolynomial.eval (bnPoint point normal) E ≠ 0 ∧
+      ∀ b n : α → Fin 4 → K, MvPolynomial.eval (bnPoint b n) E ≠ 0 →
+        ∀ y, LinearIndepOn K n (G.closedHubNbhd y) := by
+  classical
+  have := Fintype.ofFinite α
+  have hind : ∀ y, LinearIndepOn K normal (G.closedHubNbhd y) := fun y => by
+    by_cases hy : y ∈ V(G)
+    · exact hnd.2.2.1 y hy
+    · convert linearIndepOn_empty K normal
+      refine Set.eq_empty_of_forall_notMem ?_
+      rintro w ⟨hw, rfl | ⟨e, he⟩⟩
+      exacts [hy hw.1, hy he.left_mem]
+  choose E hvars hhom h0 hE using fun y =>
+    exists_minorPoly (x₀ := bnPoint point normal) (G.closedHubNbhd y) 1 (hind y)
+  choose d hd using hhom
+  refine ⟨∏ y, E y, fun p hp => ?_, ⟨∑ y, d y,
+    MvPolynomial.IsWeightedHomogeneous.prod _ _ _ fun y _ => hd y⟩, ?_, fun b n hbn y => ?_⟩
+  · obtain ⟨y, -, hy⟩ := Finset.mem_biUnion.1 (MvPolynomial.vars_prod _ hp)
+    exact hV' _ (hvars y p hy).1
+  · rw [map_prod]; exact Finset.prod_ne_zero_iff.2 fun y _ => h0 y
+  · rw [map_prod] at hbn
+    exact hE y (bnPoint b n) (Finset.prod_ne_zero_iff.1 hbn y (Finset.mem_univ _))
 
 /-- A vector outside a subspace of smaller dimension. -/
 theorem exists_mem_notMem_of_finrank_lt {V : Type*} [AddCommGroup V] [Module K V]
@@ -589,23 +623,13 @@ theorem eq_of_adj_of_degree_eq_one (hS : G.Simple) (hv : G.degree v = 1)
   rw [ha] at this
   exact this.trans hu.symm
 
-/-- The closed hub-neighbourhood of a body off `V(G)` is empty. -/
-theorem closedHubNbhd_eq_empty_of_notMem {y : α} (hy : y ∉ V(G)) : G.closedHubNbhd y = ∅ := by
-  ext w
-  simp only [Set.mem_empty_iff_false, iff_false]
-  rintro ⟨hw, rfl | ⟨e, he⟩⟩
-  · exact hy hw.1
-  · exact hy he.left_mem
-
 /-- **`lem:pencil-lift-degree-one`.** -/
 theorem hasNondegLiftRank_of_pendant [Infinite K] [Finite α] [Finite β] (r : ℕ) {G : Graph α β}
     (hS : G.Simple) (hfeas : PencilNondegFeasible K G) {v u : α} (hv : G.degree v = 1)
     (hvu : G.Adj v u) :
     PencilNondegFeasible K (G.induce (V(G) \ {v})) ∧
       (HasNondegLiftRank K r (G.induce (V(G) \ {v})) → HasNondegLiftRank K r G) := by
-  classical
   have := hS
-  have := Fintype.ofFinite α
   have hNv := eq_of_adj_of_degree_eq_one hS hv hvu
   have huv : u ≠ v := hvu.ne.symm
   have hvhub : ¬ G.PencilHub v := fun h => by have := h.2; omega
@@ -618,41 +642,13 @@ theorem hasNondegLiftRank_of_pendant [Infinite K] [Finite α] [Finite β] (r : �
     (steerSet_nonempty_iff hHubSel hNbrSel).2 hfeas
   have : Inhabited α := ⟨u⟩
   have hends := Graph.recordsLinks_endsOf G
-  -- (T1): `E` the minors of the closed hub-neighbourhoods in `G`
-  have hind₀ : ∀ y, LinearIndepOn K (fun w i => bnPoint point₀ normal₀ (w, 1, i))
-      (G.closedHubNbhd y) := fun y => by
-    rw [bnPoint_one]
-    by_cases hy : y ∈ V(G)
-    · exact hndG.2.2.1 y hy
-    · rw [closedHubNbhd_eq_empty_of_notMem hy]; exact linearIndepOn_empty K _
-  choose E hEvars hEhom hE0 hEind using fun y => exists_minorPoly (G.closedHubNbhd y) 1 (hind₀ y)
-  choose dE hdE using hEhom
-  have hT1 : ∃ E : MvPolynomial (α × Fin 2 × Fin 4) K, (∀ p ∈ E.vars, p.1 ∈ V(G) \ {v}) ∧
-      (∃ d : α × Fin 2 →₀ ℕ, MvPolynomial.IsWeightedHomogeneous
-        (fun p : α × Fin 2 × Fin 4 => Finsupp.single (p.1, p.2.1) 1) E d) ∧
-      (∃ (F : BodyHingeFramework K 2 α β) (b n : α → Fin 4 → K),
-        IsNondegPencilPlaneRealization (G.induce (V(G) \ {v})) F b (fun v => dotPerp (K ∙ n v)) ∧
-        MvPolynomial.eval (bnPoint b n) E ≠ 0) ∧
-      ∀ (F : BodyHingeFramework K 2 α β) (b n : α → Fin 4 → K),
-        IsNondegPencilPlaneRealization (G.induce (V(G) \ {v})) F b (fun v => dotPerp (K ∙ n v)) →
-        MvPolynomial.eval (bnPoint b n) E ≠ 0 →
-        ∃ (F' : BodyHingeFramework K 2 α β) (b' : α → Fin 4 → K)
-          (P' : α → Submodule K (Fin 4 → K)), IsNondegPencilPlaneRealization G F' b' P' ∧
-          (∀ v' ∈ V(G) \ {v}, b' v' = b v') ∧ ∀ v' ∈ V(G) \ {v},
-            2 ≤ (G.induce (V(G) \ {v})).degree v' → P' v' = dotPerp (K ∙ n v') := by
-    refine ⟨∏ y, E y, fun p hp => ?_, ⟨∑ y, dE y,
-      MvPolynomial.IsWeightedHomogeneous.prod _ _ _ fun y _ => hdE y⟩,
-      ⟨_, point₀, normal₀, hndH.toPlane, ?_⟩, fun F b n hnd hE => pendant_T1 hS hNv hvu hnd
-        fun y => ?_⟩
-    · obtain ⟨y, -, hy⟩ := Finset.mem_biUnion.1 (MvPolynomial.vars_prod _ hp)
-      have hmem := hEvars y p hy
-      exact ⟨hmem.1.1, fun h => hvhub (h ▸ hmem.1)⟩
-    · rw [map_prod]; exact Finset.prod_ne_zero_iff.2 fun y _ => hE0 y
-    · rw [map_prod] at hE
-      have := hEind y (bnPoint b n) (Finset.prod_ne_zero_iff.1 hE y (Finset.mem_univ _))
-      rwa [bnPoint_one] at this
+  -- (T1)
+  obtain ⟨E, hEvars, hEhom, hE0, hEind⟩ := exists_putBackPoly hndG (V' := V(G) \ {v})
+    fun y hy => ⟨hy.1, fun h => hvhub (h ▸ hy)⟩
   have htr := lift_transfer (K := K) (r := r) (V' := V(G) \ {v}) Set.sdiff_subset
-    ⟨u, hvu.right_mem, huv⟩ hHubSel hNbrSel (hends.induce _) hT1
+    ⟨u, hvu.right_mem, huv⟩ hHubSel hNbrSel (hends.induce _)
+    ⟨E, hEvars, hEhom, ⟨_, point₀, normal₀, hndH.toPlane, hE0⟩, fun _ b n hnd hE =>
+      pendant_T1 hS hNv hvu hnd (hEind b n hE)⟩
     (pendant_T2 hS hNv hvu hHubSel hNbrSel hne) hH
   refine hasNondegLiftRank_of_holdsGenerally hHubSel hNbrSel hends (htr.mono fun s hs h => ?_)
   obtain ⟨-, ⟨lam, hlam, hrk⟩, -⟩ := h
@@ -1058,7 +1054,6 @@ theorem hasNondegLiftRank_of_ear [Infinite K] [Finite α] [Finite β] (r : ℕ) 
         HasNondegLiftRank K r (G.induce (V(G) \ {x})) → HasNondegLiftRank K r G := by
   classical
   have := hS
-  have := Fintype.ofFinite α
   have hax : a ≠ x := hxa.ne.symm
   have hbx : b ≠ x := hxb.ne.symm
   have hxV : x ∈ V(G) := hxa.left_mem
@@ -1081,16 +1076,9 @@ theorem hasNondegLiftRank_of_ear [Infinite K] [Finite α] [Finite β] (r : ℕ) 
     (steerSet_nonempty_iff hHubSel hNbrSel).2 hfeas
   have : Inhabited α := ⟨x⟩
   have hends := Graph.recordsLinks_endsOf G
-  -- (T1): `E` the minors of the closed hub-neighbourhoods in `G`, times one of `b_a · n_b`,
-  -- `b_b · n_a` nonzero at the realization of `G`
-  have hind₀ : ∀ y, LinearIndepOn K (fun w i => bnPoint point₀ normal₀ (w, 1, i))
-      (G.closedHubNbhd y) := fun y => by
-    rw [bnPoint_one]
-    by_cases hy : y ∈ V(G)
-    · exact hndG.2.2.1 y hy
-    · rw [closedHubNbhd_eq_empty_of_notMem hy]; exact linearIndepOn_empty K _
-  choose E hEvars hEhom hE0 hEind using fun y => exists_minorPoly (G.closedHubNbhd y) 1 (hind₀ y)
-  choose dE hdE using hEhom
+  -- (T1): `E_Z` times one of `b_a · n_b`, `b_b · n_a` nonzero at the realization of `G`
+  obtain ⟨E, hEvars, ⟨d, hd⟩, hE0, hEind⟩ := exists_putBackPoly hndG (V' := V(G) \ {x})
+    fun y hy => ⟨hy.1, fun h => hxhub (h ▸ hy)⟩
   have horth₀ := hndG.toPlane.dotProduct_eq_zero
   have hdot₀ : point₀ a ⬝ᵥ normal₀ b ≠ 0 ∨ point₀ b ⬝ᵥ normal₀ a ≠ 0 := by
     by_contra hcon
@@ -1119,47 +1107,27 @@ theorem hasNondegLiftRank_of_ear [Infinite K] [Finite α] [Finite β] (r : ℕ) 
   have hab_mem : ∀ y ∈ ({a, b} : Set α), y ∈ V(G) \ {x} := by
     rintro y (rfl | rfl)
     exacts [⟨hxa.right_mem, hax⟩, ⟨hxb.right_mem, hbx⟩]
-  have hT1 : ∃ E : MvPolynomial (α × Fin 2 × Fin 4) K, (∀ p ∈ E.vars, p.1 ∈ V(G) \ {x}) ∧
-      (∃ d : α × Fin 2 →₀ ℕ, MvPolynomial.IsWeightedHomogeneous
-        (fun p : α × Fin 2 × Fin 4 => Finsupp.single (p.1, p.2.1) 1) E d) ∧
-      (∃ (F : BodyHingeFramework K 2 α β) (b n : α → Fin 4 → K),
-        IsNondegPencilPlaneRealization (G.induce (V(G) \ {x})) F b (fun v => dotPerp (K ∙ n v)) ∧
-        MvPolynomial.eval (bnPoint b n) E ≠ 0) ∧
-      ∀ (F : BodyHingeFramework K 2 α β) (b n : α → Fin 4 → K),
-        IsNondegPencilPlaneRealization (G.induce (V(G) \ {x})) F b (fun v => dotPerp (K ∙ n v)) →
-        MvPolynomial.eval (bnPoint b n) E ≠ 0 →
-        ∃ (F' : BodyHingeFramework K 2 α β) (b' : α → Fin 4 → K)
-          (P' : α → Submodule K (Fin 4 → K)), IsNondegPencilPlaneRealization G F' b' P' ∧
-          (∀ v' ∈ V(G) \ {x}, b' v' = b v') ∧ ∀ v' ∈ V(G) \ {x},
-            2 ≤ (G.induce (V(G) \ {x})).degree v' → P' v' = dotPerp (K ∙ n v') := by
-    refine ⟨(∏ y, E y) * bnDotPoly u₁ w₁, fun p hp => ?_, ⟨(∑ y, dE y) +
-      (Finsupp.single (u₁, 0) 1 + Finsupp.single (w₁, 1) 1),
-      (MvPolynomial.IsWeightedHomogeneous.prod _ _ _ fun y _ => hdE y).mul
-        (isWeightedHomogeneous_bnDotPoly u₁ w₁)⟩,
-      ⟨_, point₀, normal₀, hndH.toPlane, ?_⟩, fun F bv nv hnd hE => ?_⟩
-    · rcases Finset.mem_union.1 (MvPolynomial.vars_mul _ _ hp) with hp | hp
-      · obtain ⟨y, -, hy⟩ := Finset.mem_biUnion.1 (MvPolynomial.vars_prod _ hp)
-        have hmem := hEvars y p hy
-        exact ⟨hmem.1.1, fun h => hxhub (h ▸ hmem.1)⟩
-      · have := mem_support_of_mem_vars_of_isWeightedHomogeneous
-          (fun p : α × Fin 2 × Fin 4 => (p.1, p.2.1)) (isWeightedHomogeneous_bnDotPoly u₁ w₁) hp
-        rw [Finsupp.mem_support_iff, Finsupp.add_apply, Finsupp.single_apply,
-          Finsupp.single_apply] at this
-        split_ifs at this with h1 h2 h2
-        · exact (Prod.mk.inj h1).1 ▸ hab_mem u₁ hu₁
-        · exact (Prod.mk.inj h1).1 ▸ hab_mem u₁ hu₁
-        · exact (Prod.mk.inj h2).1 ▸ hab_mem w₁ hw₁
-        · simp at this
-    · rw [map_mul, map_prod, eval_bnDotPoly]
-      exact mul_ne_zero (Finset.prod_ne_zero_iff.2 fun y _ => hE0 y) hD₀
-    · rw [map_mul, map_prod, eval_bnDotPoly] at hE
-      refine ear_T1 hS hNx hxa hxb hab hxhub ha hb hnd (fun y => ?_)
-        (hD bv nv (right_ne_zero_of_mul hE))
-      have := hEind y (bnPoint bv nv)
-        (Finset.prod_ne_zero_iff.1 (left_ne_zero_of_mul hE) y (Finset.mem_univ _))
-      rwa [bnPoint_one] at this
+  have hvars : ∀ p ∈ (E * bnDotPoly u₁ w₁).vars, p.1 ∈ V(G) \ {x} := fun p hp => by
+    rcases Finset.mem_union.1 (MvPolynomial.vars_mul _ _ hp) with hp | hp
+    · exact hEvars p hp
+    · have := mem_support_of_mem_vars_of_isWeightedHomogeneous
+        (fun p : α × Fin 2 × Fin 4 => (p.1, p.2.1)) (isWeightedHomogeneous_bnDotPoly u₁ w₁) hp
+      rw [Finsupp.mem_support_iff, Finsupp.add_apply, Finsupp.single_apply,
+        Finsupp.single_apply] at this
+      split_ifs at this with h1 h2 h2
+      · exact (Prod.mk.inj h1).1 ▸ hab_mem u₁ hu₁
+      · exact (Prod.mk.inj h1).1 ▸ hab_mem u₁ hu₁
+      · exact (Prod.mk.inj h2).1 ▸ hab_mem w₁ hw₁
+      · simp at this
   have htr := lift_transfer (K := K) (r := r) (V' := V(G) \ {x}) Set.sdiff_subset
-    ⟨a, hxa.right_mem, hax⟩ hHubSel hNbrSel (hends.induce _) hT1
+    ⟨a, hxa.right_mem, hax⟩ hHubSel hNbrSel (hends.induce _)
+    ⟨E * bnDotPoly u₁ w₁, hvars, ⟨_, hd.mul (isWeightedHomogeneous_bnDotPoly u₁ w₁)⟩,
+      ⟨_, point₀, normal₀, hndH.toPlane, by
+        rw [map_mul, eval_bnDotPoly]; exact mul_ne_zero hE0 hD₀⟩,
+      fun _ bv nv hnd hE => by
+        rw [map_mul, eval_bnDotPoly] at hE
+        exact ear_T1 hS hNx hxa hxb hab hxhub ha hb hnd (hEind bv nv (left_ne_zero_of_mul hE))
+          (hD bv nv (right_ne_zero_of_mul hE))⟩
     (ear_T2 hS hNx hxa hxb hab hxhub hHubSel hNbrSel hcond) hH
   refine hasNondegLiftRank_of_holdsGenerally hHubSel hNbrSel hends (htr.mono fun s hs h => ?_)
   obtain ⟨-, ⟨lam, hlam, hrk⟩, -⟩ := h
@@ -1646,9 +1614,7 @@ theorem hasNondegLiftRank_of_pendantTriangle [Infinite K] [Finite α] [Finite β
     (h₂c : G.Adj x₂ c) (hc : 4 ≤ G.degree c) :
     PencilNondegFeasible K (G.induce (V(G) \ {x₁, x₂})) ∧
       (HasNondegLiftRank K r (G.induce (V(G) \ {x₁, x₂})) → HasNondegLiftRank K r G) := by
-  classical
   have := hS
-  have := Fintype.ofFinite α
   have h12 : x₁ ≠ x₂ := h₁₂.ne
   have h1c : x₁ ≠ c := h₁c.ne
   have h2c : x₂ ≠ c := h₂c.ne
@@ -1671,44 +1637,13 @@ theorem hasNondegLiftRank_of_pendantTriangle [Infinite K] [Finite α] [Finite β
     (steerSet_nonempty_iff hHubSel hNbrSel).2 hfeas
   have : Inhabited α := ⟨c⟩
   have hends := Graph.recordsLinks_endsOf G
-  -- (T1): `E` the minors of the closed hub-neighbourhoods in `G`
-  have hind₀ : ∀ y, LinearIndepOn K (fun w i => bnPoint point₀ normal₀ (w, 1, i))
-      (G.closedHubNbhd y) := fun y => by
-    rw [bnPoint_one]
-    by_cases hy : y ∈ V(G)
-    · exact hndG.2.2.1 y hy
-    · rw [closedHubNbhd_eq_empty_of_notMem hy]; exact linearIndepOn_empty K _
-  choose E hEvars hEhom hE0 hEind using fun y => exists_minorPoly (G.closedHubNbhd y) 1 (hind₀ y)
-  choose dE hdE using hEhom
-  have hT1 : ∃ E : MvPolynomial (α × Fin 2 × Fin 4) K, (∀ p ∈ E.vars, p.1 ∈ V(G) \ {x₁, x₂}) ∧
-      (∃ d : α × Fin 2 →₀ ℕ, MvPolynomial.IsWeightedHomogeneous
-        (fun p : α × Fin 2 × Fin 4 => Finsupp.single (p.1, p.2.1) 1) E d) ∧
-      (∃ (F : BodyHingeFramework K 2 α β) (b n : α → Fin 4 → K),
-        IsNondegPencilPlaneRealization (G.induce (V(G) \ {x₁, x₂})) F b
-          (fun v => dotPerp (K ∙ n v)) ∧ MvPolynomial.eval (bnPoint b n) E ≠ 0) ∧
-      ∀ (F : BodyHingeFramework K 2 α β) (b n : α → Fin 4 → K),
-        IsNondegPencilPlaneRealization (G.induce (V(G) \ {x₁, x₂})) F b
-          (fun v => dotPerp (K ∙ n v)) → MvPolynomial.eval (bnPoint b n) E ≠ 0 →
-        ∃ (F' : BodyHingeFramework K 2 α β) (b' : α → Fin 4 → K)
-          (P' : α → Submodule K (Fin 4 → K)), IsNondegPencilPlaneRealization G F' b' P' ∧
-          (∀ v' ∈ V(G) \ {x₁, x₂}, b' v' = b v') ∧ ∀ v' ∈ V(G) \ {x₁, x₂},
-            2 ≤ (G.induce (V(G) \ {x₁, x₂})).degree v' → P' v' = dotPerp (K ∙ n v') := by
-    refine ⟨∏ y, E y, fun p hp => ?_, ⟨∑ y, dE y,
-      MvPolynomial.IsWeightedHomogeneous.prod _ _ _ fun y _ => hdE y⟩,
-      ⟨_, point₀, normal₀, hndH.toPlane, ?_⟩, fun F b n hnd hE =>
-        pendantTri_T1 hS hN₁ hN₂ h₁₂ h₁c h₂c hchub hx₁hub hx₂hub hnd fun y => ?_⟩
-    · obtain ⟨y, -, hy⟩ := Finset.mem_biUnion.1 (MvPolynomial.vars_prod _ hp)
-      have hmem := hEvars y p hy
-      exact ⟨hmem.1.1, fun h => by
-        rcases h with h | h
-        · exact hx₁hub (h ▸ hmem.1)
-        · exact hx₂hub ((Set.mem_singleton_iff.1 h) ▸ hmem.1)⟩
-    · rw [map_prod]; exact Finset.prod_ne_zero_iff.2 fun y _ => hE0 y
-    · rw [map_prod] at hE
-      have := hEind y (bnPoint b n) (Finset.prod_ne_zero_iff.1 hE y (Finset.mem_univ _))
-      rwa [bnPoint_one] at this
+  -- (T1)
+  obtain ⟨E, hEvars, hEhom, hE0, hEind⟩ := exists_putBackPoly hndG (V' := V(G) \ {x₁, x₂})
+    fun y hy => ⟨hy.1, by rintro (rfl | rfl); exacts [hx₁hub hy, hx₂hub hy]⟩
   have htr := lift_transfer (K := K) (r := r) (V' := V(G) \ {x₁, x₂}) Set.sdiff_subset
-    ⟨c, hcV, hcT⟩ hHubSel hNbrSel (hends.induce _) hT1
+    ⟨c, hcV, hcT⟩ hHubSel hNbrSel (hends.induce _)
+    ⟨E, hEvars, hEhom, ⟨_, point₀, normal₀, hndH.toPlane, hE0⟩, fun _ b n hnd hE =>
+      pendantTri_T1 hS hN₁ hN₂ h₁₂ h₁c h₂c hchub hx₁hub hx₂hub hnd (hEind b n hE)⟩
     (pendantTri_T2 hS hN₁ hN₂ h₁₂ h₁c h₂c hHubSel hNbrSel hne) hH
   refine hasNondegLiftRank_of_holdsGenerally hHubSel hNbrSel hends (htr.mono fun s hs h => ?_)
   obtain ⟨-, ⟨lam, hlam, hrk⟩, -⟩ := h
