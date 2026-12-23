@@ -30,9 +30,9 @@ graphs (\cref{sec:space-forms-rank}).
 rigidity is invariant under projective maps was stated by
 Rankine~\cite{rankine1863}. It was proved by
 Liebmann~\cite{liebmann1920}, for frameworks with the least number of
-bars, and by Sauer~\cite{sauer1935a,sauer1935b}. The passage to the sphere
-and to hyperbolic space is due to Pogorelov~\cite{pogorelov1973}, for
-smooth surfaces, and to Volkov~\cite{volkov1974}. We take these
+bars, and by Sauer~\cite{sauer1935a,sauer1935b}. Pogorelov~\cite{pogorelov1973}, for
+smooth surfaces, and Volkov~\cite{volkov1974} passed to the sphere and to
+hyperbolic space. We take these
 attributions from Izmestiev~\cite{izmestiev2009}, who proves both theorems
 for frameworks in every dimension (his Theorems~1 and~2). His proof is by
 statics: it compares the loads and the stresses of the frameworks. Ours is
@@ -530,9 +530,9 @@ motion.
 \begin{proof}
   \leanok
   \uses{lem:projective-motions-form, lem:projective-motions-euclidean}
-  Compose the isomorphism of \cref{lem:projective-motions-euclidean} with
-  the inverse of that of \cref{lem:projective-motions-form}, for
-  $n = d + 1$ and $y = \bar x$.
+  Let $n = d + 1$ and $y = \bar x$. We compose the isomorphism of
+  \cref{lem:projective-motions-euclidean} with the inverse of the one of
+  \cref{lem:projective-motions-form}.
 \end{proof}
 Nothing is assumed of the points. They may coincide, lie in a hyperplane,
 or satisfy $\bar x_v \cdot p \bar x_v = 0$.
@@ -741,7 +741,8 @@ need this in the plane, for Laman's theorem.
 \begin{proof}
   \leanok
   \uses{lem:alternating-iff}
-  Let $y \in K^n$ with $y \notin W$. Then every vector of $K^n$ has the
+  We show that $A y = 0$ for every $y \in K^n$. We may assume that
+  $y \notin W$. Then every vector of $K^n$ has the
   form $x + t y$ with $x \in W$ and $t \in K$. By
   \cref{lem:alternating-iff},
   $(x + t y) \cdot A y = - y \cdot A x + t\, y \cdot A y = 0$. So
@@ -977,6 +978,9 @@ geometries too, and so is the matroid.
 
 \begin{theorem}[The generic rank in the three geometries]
   \label{thm:space-forms-generic-rank}
+  \lean{CombinatorialRigidity.SpaceForms.HasEuclideanPartners.le_finrank_add_genericRank,
+    CombinatorialRigidity.SpaceForms.HasEuclideanPartners.exists_finrank_add_genericRank_eq}
+  \leanok
   \uses{def:genericRank, def:sphere-hyperboloid, def:joint-motions-form}
   Let $V$ be finite, and let $X$ be $S^d$ or $H^d$. For every graph $G$ on
   $V$ and every framework on $V$ in $X$, the space of motions of $G$ has
@@ -984,6 +988,7 @@ geometries too, and so is the matroid.
   which equality holds for every graph $G$ on $V$.
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{thm:space-forms-partners, lem:rigidityMap-ker-joint-motions,
     lem:rigidityMap-rank-at-generic, lem:exists-generic-placement,
     lem:framework-finrank}
@@ -998,6 +1003,8 @@ geometries too, and so is the matroid.
 
 \begin{corollary}[Squares of graphs in $S^3$ and $H^3$]
   \label{cor:space-forms-square}
+  \lean{CombinatorialRigidity.SpaceForms.HasEuclideanPartners.isLeast_finrank_square}
+  \leanok
   \uses{def:square-graph, def:D-deficiency, def:sphere-hyperboloid,
     def:joint-motions-form}
   Let $G$ be a simple graph of minimum degree at least two on a finite,
@@ -1006,6 +1013,7 @@ geometries too, and so is the matroid.
   $6 + \operatorname{def}(\tilde G)$.
 \end{corollary}
 \begin{proof}
+  \leanok
   \uses{thm:space-forms-generic-rank, cor:molecule-rank-formula}
   By \cref{thm:space-forms-generic-rank} the least dimension is
   $3|V| - r_3(G^2)$. By the molecule rank formula

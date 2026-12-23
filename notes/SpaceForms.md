@@ -1,7 +1,7 @@
 # SPACE-FORMS — rigidity on the sphere and in hyperbolic space (planning note)
 
 **Status:** queued by the PI on 2026-12-23 as a long-term project, beside Phase 48. Two parts, each its own phase: **SPACE-JOINTS**
-(joints and bars; open as Phase 49, work log `notes/Phase49.md`) and **SPACE-BODIES** (bodies and hinges, the molecular and pencil theorems; planned when the first has closed).
+(joints and bars; closed 2026-12-23 as Phase 49, all six items below, work log `notes/Phase49.md`) and **SPACE-BODIES** (bodies and hinges, the molecular and pencil theorems; to be planned next).
 
 ## The idea
 

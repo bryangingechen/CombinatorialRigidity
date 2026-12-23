@@ -312,12 +312,13 @@ case. The conjecture of Chen, Cruickshank and Kitson on origami with flat rigid
 faces is another, and so is a form of a question of Tanigawa on panels with
 several bodies at a hinge. Computed examples have shown no exception so far.
 
-Phase 49, in progress beside it, takes frameworks of joints and bars to the
-sphere and to hyperbolic space. Infinitesimal rigidity does not depend on the
-metric: a framework has the same motions, up to isomorphism, in the three
-geometries. So Laman's theorem holds on the sphere and in the hyperbolic plane
-too. These theorems are known (Pogorelov, Volkov, Izmestiev and others); the
-phase puts them into Lean.
+Phase 49 (closed 2026-12-23) took frameworks of joints and bars to the sphere
+`S^d` and to hyperbolic space `H^d`. Infinitesimal rigidity does not depend on
+the metric: a framework in `ℝ^d` and its image in the other geometry have
+isomorphic spaces of motions. So the generic rigidity matroid is the same in
+the three geometries, and Laman's theorem holds on `S²` and in `H²`. These
+theorems are known (Pogorelov, Volkov, Izmestiev and others); new is that they
+are in Lean.
 
 See `ROADMAP.md` for the canonical hand-off doc — directory layout, status,
 mathematical plan, and engineering conventions. `DESIGN.md` carries

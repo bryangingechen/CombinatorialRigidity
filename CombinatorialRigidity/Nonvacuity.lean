@@ -15,6 +15,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Non
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.RealizationTheorem
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Pair
 public import CombinatorialRigidity.PebbleGame.Correctness
+public import CombinatorialRigidity.SpaceForms.Laman
 public import Mathlib.Combinatorics.SimpleGraph.Star
 public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
@@ -39,6 +40,11 @@ consequence of that induction and a lemma beside it.
 * `isGenericallyRigid_two_iff_exists_isLaman_le_witness`: Laman's theorem (Pollaczek-Geiringer,
   Laman) at `K₂`, the smallest graph its hypothesis `2 ≤ |V|` admits. `K₂` is Laman, so it is
   generically rigid in the plane.
+* `jointRigidIn_homogenize_iff_witness`: the transfer of rigid frameworks from the plane to the
+  hyperbolic form, at `K₂`: some two points of the plane, taken as vectors `(x, 1)`, are the joints
+  of a framework that is rigid in the geometry of `diag(1, 1, -1)`.
+* `laman_unitSphere_witness`, `laman_hyperboloid_witness`: Laman's theorem on the sphere and in the
+  hyperbolic plane, at `K₂`, which has a rigid framework there.
 * `linearRigidityMatroid_eq_rigidityMatroid_witness`: on two vertices, a placement at which the
   linear rigidity matroid equals the planar count matroid, and at which the row of `K₂`'s one
   edge is independent.
@@ -167,6 +173,30 @@ its hypothesis `2 ≤ |V|` met with equality. `K₂` is its own Laman spanning s
 theorem isGenericallyRigid_two_iff_exists_isLaman_le_witness :
     (⊤ : SimpleGraph (Fin 2)).IsGenericallyRigid 2 :=
   (isGenericallyRigid_two_iff_exists_isLaman_le (by simp)).mpr ⟨⊤, le_rfl, top_fin_two_isLaman⟩
+
+open SpaceForms Molecular in
+/-- **Rigid frameworks in the plane and in the geometry of a form, at `K₂`**:
+`SpaceForms.jointRigidIn_homogenize_iff` for `p = diag(1, 1, -1)`. `K₂` has a rigid framework in the
+plane, and the vectors `(x a, 1)` of its joints give one that is rigid in the geometry of `p`. -/
+theorem jointRigidIn_homogenize_iff_witness : ∃ x : Fin 2 → Fin 2 → ℝ,
+    JointRigidIn (lorentz 2) (⊤ : SimpleGraph (Fin 2)).Adj fun a => homogenize (x a) :=
+  ((isGenericallyRigid_two_iff_exists_jointRigid _).1
+    isGenericallyRigid_two_iff_exists_isLaman_le_witness).imp fun x hx =>
+      (jointRigidIn_homogenize_iff (transpose_lorentz 2) (isUnit_lorentz 2) x).2 hx
+
+open SpaceForms in
+/-- **Laman's theorem on the sphere, at `K₂`**: `SpaceForms.laman_unitSphere` at the complete graph
+on two vertices, its hypothesis `2 ≤ |V|` met with equality. -/
+theorem laman_unitSphere_witness : ∃ y : Fin 2 → Fin 3 → ℝ, (∀ a, y a ∈ unitSphere 2) ∧
+    JointRigidIn 1 (⊤ : SimpleGraph (Fin 2)).Adj y :=
+  (laman_unitSphere _ (by simp)).2 ⟨⊤, le_rfl, top_fin_two_isLaman⟩
+
+open SpaceForms in
+/-- **Laman's theorem in the hyperbolic plane, at `K₂`**: `SpaceForms.laman_hyperboloid` at the
+complete graph on two vertices, its hypothesis `2 ≤ |V|` met with equality. -/
+theorem laman_hyperboloid_witness : ∃ y : Fin 2 → Fin 3 → ℝ, (∀ a, y a ∈ hyperboloid 2) ∧
+    JointRigidIn (lorentz 2) (⊤ : SimpleGraph (Fin 2)).Adj y :=
+  (laman_hyperboloid _ (by simp)).2 ⟨⊤, le_rfl, top_fin_two_isLaman⟩
 
 /-- **The planar rigidity matroid as a linear matroid, on two vertices**:
 `SimpleGraph.linearRigidityMatroid_eq_rigidityMatroid` at `V = Fin 2`. Its placement `p` makes

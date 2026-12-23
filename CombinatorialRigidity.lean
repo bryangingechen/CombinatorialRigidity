@@ -119,10 +119,11 @@ public import CombinatorialRigidity.PebbleGame.Correctness
 public import CombinatorialRigidity.PebbleGame.Examples
 public import CombinatorialRigidity.PebbleGame.Exec
 public import CombinatorialRigidity.Search.DFS
-public import CombinatorialRigidity.SpaceForms.RigidFields
 public import CombinatorialRigidity.SpaceForms.Distance
-public import CombinatorialRigidity.SpaceForms.Joints
 public import CombinatorialRigidity.SpaceForms.Framework
+public import CombinatorialRigidity.SpaceForms.GenericRank
+public import CombinatorialRigidity.SpaceForms.Joints
 public import CombinatorialRigidity.SpaceForms.Laman
+public import CombinatorialRigidity.SpaceForms.RigidFields
 public import CombinatorialRigidity.SquareGraph
 public import CombinatorialRigidity.TwoCore

@@ -210,7 +210,7 @@ sources:                                                          # [required] l
     author_endorsement: "not-contacted"
     note: >-
       Projective invariance of infinitesimal rigidity and the passage to the sphere and to hyperbolic
-      space, for frameworks of joints and bars (phase 49, in progress). His proof is by statics; the
+      space, for frameworks of joints and bars (phase 49). His proof is by statics; the
       project's is the dual one, by velocities. He credits projective invariance to Rankine (1863),
       Liebmann (1920) and Sauer (1935), and the passage to curved spaces to Pogorelov (1973, for smooth
       surfaces) and Volkov (1974).
@@ -221,7 +221,7 @@ sources:                                                          # [required] l
     type: "article"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Maps on the velocities between Euclidean space, the sphere, hyperbolic space and the exterior of the hyperbolic ball (phase 49, in progress)."
+    note: "Maps on the velocities between Euclidean space, the sphere, hyperbolic space and the exterior of the hyperbolic ball (phase 49)."
 
   - title: "Some matroids from discrete applied geometry"
     authors: ["W. Whiteley"]
@@ -367,9 +367,11 @@ status:
     Graph.hasGradedDistinctPencilRealization_tfae). Phase 47 (closed 2026-12-23) shortened the Lean
     proof: most steps of the induction in dimension three are now the steps in every dimension, taken
     at d = 3, and several other proofs are shorter. The main results' statements are unchanged.
-    Phase 49, in progress, formalizes known theorems on frameworks of joints and bars on the sphere
-    and in hyperbolic space: the motions are those in Euclidean space, up to isomorphism, so Laman's
-    theorem holds there too.
+    Phase 49 (closed 2026-12-23) formalized known theorems on frameworks of joints and bars on the
+    sphere and in hyperbolic space (CombinatorialRigidity.SpaceForms): over any field, the space of
+    motions is that in Euclidean space, up to isomorphism; over the reals, generic rigidity and the
+    generic rank are the same in the three geometries, and Laman's theorem holds on the sphere and in
+    the hyperbolic plane.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]          # only Lean/mathlib standard axioms; no project-specific axioms
@@ -725,6 +727,36 @@ status:
     comparator_config: ""
     literature_dependencies: []
 
+  - declaration: "CombinatorialRigidity.SpaceForms.jointRigidIn_homogenize_iff"
+    file: "CombinatorialRigidity/SpaceForms/Joints.lean"
+    description: >-
+      Infinitesimal rigidity of joints and bars does not depend on the metric (Pogorelov, Volkov;
+      Izmestiev 2009, Theorem 2): over any field K, for any joints x_v in K^d and any invertible
+      symmetric matrix p of order d+1, the framework of the vectors (x_v, 1) is rigid in the geometry of
+      p iff the framework of the x_v is rigid in K^d. Rigid means that every motion of the joints is one
+      of the whole space. The isomorphism of the spaces of motions is
+      CombinatorialRigidity.SpaceForms.jointEquiv.
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+    literature_dependencies: []
+
+  - declaration: "CombinatorialRigidity.SpaceForms.laman_unitSphere"
+    file: "CombinatorialRigidity/SpaceForms/Laman.lean"
+    description: "Laman's theorem on the sphere: a graph on at least two vertices has a rigid framework on S^2 iff it contains a Laman spanning subgraph. Known; it follows from Laman's theorem in the plane and the transfer of frameworks."
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+    literature_dependencies: []
+
+  - declaration: "CombinatorialRigidity.SpaceForms.laman_hyperboloid"
+    file: "CombinatorialRigidity/SpaceForms/Laman.lean"
+    description: "Laman's theorem in the hyperbolic plane: a graph on at least two vertices has a rigid framework in H^2, one sheet of the hyperboloid, iff it contains a Laman spanning subgraph. Known; it follows as on the sphere."
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: ""
+    literature_dependencies: []
+
 # how it was produced. Extra per-entry fields are allowed.
 automation:                                                      # [required]
   methods:                                                       # one entry per distinct phase/run/tool
@@ -822,7 +854,7 @@ review:
   notes: >-
     No external human peer review. Confidence rests on: a fully green CI build on every push
     (Lean compile, blueprint web/PDF, and checkdecls cross-checking every blueprint \lean{...}
-    pointer against the Lean environment); per-result `#print axioms` checks (all twenty-two
+    pointer against the Lean environment); per-result `#print axioms` checks (all twenty-five
     main results use only propext / Classical.choice / Quot.sound); the lakefile's `warn.sorry`
     backstop; and continuous AI-agent review (between-phase cleanup rounds auditing
     Lean/blueprint divergence and long proofs, plus /code-review and friction-review passes),
@@ -830,7 +862,7 @@ review:
 
 # alignment - how source statements map to formal declarations.
 alignment:
-  namespace: "(mixed) SimpleGraph, Graph, CombinatorialRigidity.Molecular, Matroid"
+  namespace: "(mixed) SimpleGraph, Graph, CombinatorialRigidity.Molecular, CombinatorialRigidity.SpaceForms, Matroid"
   statements:
     - source: "Pollaczek-Geiringer 1927, Hauptsatz (pp. 60, 64); Laman 1970, main theorem"
       lean: "SimpleGraph.isGenericallyRigid_two_iff_exists_isLaman_le"
@@ -1072,6 +1104,17 @@ alignment:
         (CombinatorialRigidity.Molecular.GradedPencilNondegFeasible.hub_conditions). Over every
         finite field they are not sufficient, in any dimension d >= 3
         (CombinatorialRigidity.Molecular.exists_pencilHubConditions_not_gradedPencilNondegFeasible).
+
+    - source: "Izmestiev 2009, Theorems 1 and 2 (projective invariance, after Rankine, Liebmann and Sauer; the passage to curved space, after Pogorelov and Volkov)"
+      lean: "CombinatorialRigidity.SpaceForms.jointEquiv, CombinatorialRigidity.SpaceForms.jointRigidIn_homogenize_iff, CombinatorialRigidity.SpaceForms.jointRigidIn_smul_homogenize_iff, CombinatorialRigidity.SpaceForms.JointRigid.of_projective"
+      module: "CombinatorialRigidity/SpaceForms/Joints.lean"
+      status: "proved"
+      note: "Proved by velocities, the dual of Izmestiev's proof by statics, over any field and for any set of joints (phase 49)."
+
+    - source: "Laman's theorem on the sphere and in the hyperbolic plane (known; from Pollaczek-Geiringer 1927 and Laman 1970 by the transfer above)"
+      lean: "CombinatorialRigidity.SpaceForms.laman_unitSphere, CombinatorialRigidity.SpaceForms.laman_hyperboloid"
+      module: "CombinatorialRigidity/SpaceForms/Laman.lean"
+      status: "proved"
 
 # acknowledgements - optional credits for libraries, tools, discussions, etc.
 acknowledgements: >-

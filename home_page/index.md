@@ -226,12 +226,13 @@ its joints are in general position? The pencil realization theorem answers one
 case. The conjecture of Chen, Cruickshank and Kitson on origami with flat rigid
 faces is another, and so is a form of a question of Tanigawa on panels with
 several bodies at a hinge. Computed examples have shown no exception so far.
-Phase 49, in progress beside it, takes frameworks of joints and bars to the
-sphere and to hyperbolic space. Infinitesimal rigidity does not depend on the
-metric: a framework has the same motions, up to isomorphism, in the three
-geometries. So Laman's theorem holds on the sphere and in the hyperbolic plane
-too. These theorems are known (Pogorelov, Volkov, Izmestiev and others); the
-phase puts them into Lean.
+Phase 49 (closed 2026-12-23) took frameworks of joints and bars to the sphere
+$S^d$ and to hyperbolic space $H^d$. Infinitesimal rigidity does not depend on
+the metric: a framework in $\mathbb{R}^d$ and its image in the other geometry have
+isomorphic spaces of motions. So the generic rigidity matroid is the same in
+the three geometries, and Laman's theorem holds on $S^2$ and in $H^2$. These
+theorems are known (Pogorelov, Volkov, Izmestiev and others); new is that they
+are in Lean.
 
 ### How the pencil realization theorem is proved
 
@@ -315,7 +316,7 @@ The table below and `ROADMAP.md` carry the fine-grained status.
 |    46 | which multigraphs have a nondegenerate pencil realization, and which satisfy the claim on distinct points | `Molecular/` | ✓ |
 |    47 | the steps of the pencil proof in dimension three taken from the general ones (Lean only) | `Molecular/` | ✓ |
 |    48 | whether flat rigid bodies cost a framework any rank: a general lift of a general flat picture against the framework in general position | on paper first | in progress |
-|    49 | joints and bars on the sphere and in hyperbolic space, with Laman's theorem there | `SpaceForms/` | in progress |
+|    49 | joints and bars on the sphere and in hyperbolic space, with Laman's theorem there | `SpaceForms/` | ✓ |
 
 See [`ROADMAP.md`](https://github.com/bryangingechen/CombinatorialRigidity/blob/master/ROADMAP.md)
 for the full mathematical and engineering plan,

@@ -65,7 +65,7 @@ plan, and engineering conventions. Read it after `CLAUDE.md`.
 │   ├── GenericRigidityMatroid.lean  Phase 24 — dimension-general generic bar-joint rigidity matroid + rank
 │   ├── SquareGraph.lean  Phase 25 — `SimpleGraph.square` + closed-neighborhood clique lemmas
 │   ├── GeneralPositionPlacement.lean  Phase 25 — order-≤4 general-position placements + generic coexistence
-│   ├── SpaceForms/      Phase 49 (in progress) — joints and bars in `ℝ^d`, on `S^d` and in `H^d`
+│   ├── SpaceForms/      Phase 49 — joints and bars in `ℝ^d`, on `S^d` and in `H^d`
 │   ├── PebbleGame/
 │       ├── Basic.lean       Phase 9 — `PartialOrientation` state + invariants
 │       ├── Algorithm.lean   Phase 9 — `tryReachPebble` / `tryAddEdge` / `runPebbleGame` chain
@@ -195,7 +195,7 @@ to `<path>` here (with Lean sources rehomed under `CombinatorialRigidity/`).
 | 46. Which multigraphs have a nondegenerate pencil realization (post-program) — PENCIL-NONDEG | a characterization by two conditions on the graph, claim (c) restated with them, and which multigraphs satisfy claim (b); `Molecular/Molecule/Pencil/` | ✓ Complete — two conditions on the graph decide it, in every dimension `d ≥ 3` and over every infinite field, and claim (c) is an equivalence with them; the multigraphs that satisfy the conclusion of claim (b) are characterized too (see `notes/Phase46.md`; proof `notes/PencilNondeg.md`) |
 | 47. The steps of the pencil induction in dimension three from the general ones (post-program) — PENCIL-STEPS | a Lean cleanup in `Molecular/Molecule/Pencil/`; no main result's statement | ✓ Complete — most steps in dimension three are the general ones at one height, other proofs of the induction are shorter, and 38 files have new names; no main result's statement changed (see `notes/Phase47.md`) |
 | 48. Does a general lift of a general flat picture have the general rank? (post-program) — LIFT-RANK | a research question on frameworks with flat rigid bodies, on paper first; no Lean planned yet | in progress (see `notes/Phase48.md`; plan `notes/LiftRank.md`) |
-| 49. Joints and bars on the sphere and in hyperbolic space (post-program) — SPACE-JOINTS | `SpaceForms/`, chapter `space-forms.tex` | in progress, beside Phase 48 (see `notes/Phase49.md`; plan `notes/SpaceForms.md`) |
+| 49. Joints and bars on the sphere and in hyperbolic space (post-program) — SPACE-JOINTS | `SpaceForms/`, chapter `space-forms.tex` | ✓ Complete (see `notes/Phase49.md`; plan `notes/SpaceForms.md`) |
 
 The Status table is a **thin index**: each cell is a status marker plus
 at most one short scope clause and a `(see notes/PhaseN.md)` pointer —
@@ -1466,12 +1466,12 @@ verdict to the PI. No formalization is planned before that. Next: PENCIL-FIGURES
 
 ### Phase 49 — Joints and bars on the sphere and in hyperbolic space (SPACE-JOINTS, post-program)
 
-**In progress** (opened 2026-12-23 at the PI's word, beside Phase 48; work log `notes/Phase49.md`, plan `notes/SpaceForms.md`). The first part of
-SPACE-FORMS. Infinitesimal rigidity does not depend on the metric: a framework of joints and bars has the same space of motions in `ℝ^d`, on the sphere
-`S^d` and in hyperbolic space `H^d`, if its joints are the same points of projective space. All of this is known (Izmestiev 2009 sorts out the credit); new is
-only that it is in Lean. The proof goes through a space of motions whose definition has no metric. Targets: the rigid motions of each geometry, from
-distances alone; the isomorphism of the spaces of motions, over any field; generic rigidity in every dimension; Laman's theorem on `S²` and in `H²`; and
-the generic rank with the squares of graphs. Forward mode, chapter `space-forms.tex`, folder `SpaceForms/`. Next: SPACE-BODIES (bodies and hinges), not yet planned.
+**✓ Complete** (opened at the PI's word, beside Phase 48, and closed on 2026-12-23; work log `notes/Phase49.md`, plan `notes/SpaceForms.md`). The
+first part of SPACE-FORMS: known theorems, new in Lean; Izmestiev 2009 sorts out the credit. A framework of joints and bars has the same space of motions in
+`K^d` and in the geometry of any invertible symmetric matrix of order `d + 1`, over any field and at any points, by way of a space of motions whose
+definition has no metric (`SpaceForms.jointEquiv`). The rigid motions of `K^d`, of the sphere and of hyperbolic space are described from distances alone. Over `ℝ`, generic
+rigidity and the generic rank are the same in `ℝ^d`, on `S^d` and in `H^d`; Laman's theorem holds on `S²` and in `H²`; and the least dimension of the motions
+of a square `G²` on `S³` or in `H³` is `6 + def(G̃)`. Next of SPACE-FORMS: SPACE-BODIES (bodies and hinges), not yet planned in detail. Detail → `notes/Phase49.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 
@@ -1510,7 +1510,7 @@ behind it, ahead of ORIGAMI. On 2026-12-22 the PI put PENCIL-NONDEG first and op
 2026-12-23, §46 above, and on 2026-12-22 put a Lean cleanup, **PENCIL-STEPS**, ahead of PENCIL-FIGURES. It also queued
 ORIGAMI and IDENT-PANEL as one phase, **LIFT-RANK**. PENCIL-STEPS opened on 2026-12-23 as Phase 47, closed the same day, §47 above, and the PI
 set the order after it: LIFT-RANK, opened the same day as Phase 48, §48 above, **then PENCIL-FIGURES**, when that closes. The same day the PI
-queued **SPACE-FORMS**, a long-term project that runs beside the others; its first part, SPACE-JOINTS, opened the same day as Phase 49, §49 above.)
+queued **SPACE-FORMS**, a long-term project that runs beside the others; its first part, SPACE-JOINTS, opened as Phase 49 and closed the same day, §49 above.)
 A longer **unqueued**
 idea backlog from the same survey (KT-template subvariety questions,
 e.g. Tanigawa's identified-panel-hinge Problem 1, plus known-math
@@ -1647,8 +1647,8 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
   2026-12-23, as it may need much of the PI's attention.
 - **SPACE-FORMS** — rigidity on the sphere and in hyperbolic space: known theorems, new in Lean. Infinitesimal rigidity does not depend on
   the metric, so the theorems of the library on generic rigidity hold there too. Queued by the PI on 2026-12-23 as a long-term project, beside
-  the other phases and not behind them. First **SPACE-JOINTS** (joints and bars, Laman's theorem on `S²` and `H²`), open as Phase 49, §49 above;
-  then **SPACE-BODIES** (bodies and hinges). Statements, commits, decisions and the credit: `notes/SpaceForms.md`.
+  the other phases and not behind them. First **SPACE-JOINTS** (joints and bars, Laman's theorem on `S²` and `H²`), closed 2026-12-23 as Phase 49, §49 above;
+  next **SPACE-BODIES** (bodies and hinges), to be planned. Statements, commits, decisions and the credit: `notes/SpaceForms.md`.
 - **ORIGAMI** — the planar-blocks / "molecular origami" conjecture
   (Chen–Cruickshank–Kitson, arXiv:2309.06804, §4.3): block-and-hole
   frameworks realized with each block's boundary coplanar (flat rigid
