@@ -32,6 +32,32 @@ Thm 2.15; single-block rank formula: Jordán, Discrete Math.
 **346**(3) (2023), 113268). Happily, pure single-sheet origami is
 the one-hole case (CCK §4.3).
 
+## A study before the open (2026-12-22)
+
+Asked for by the PI ("do some studies first"), done by the session agent. **Computations, not proofs**, in exact arithmetic
+modulo a prime: `notes/scripts/lifts/genlift.py`. It covers IDENT-PANEL too (`notes/IdeaBacklog.md`, Tier A).
+
+- **What `X` is.** Take a *picture*, a point of the plane for each joint, and a *lift*, a height for each joint that is affine on
+  every block. A general lift of a general picture is one choice of a generic point of `X`. A general plane for every block, with
+  each joint on the planes of its blocks, is another. They can differ: over a general picture the only lifts of a cube's six
+  faces are flat, and the cubes lie over special pictures. The phase must say which it means, or prove both.
+- **The conjecture held in every case**: 4,000 face graphs with a general lift and 6,000 with general planes (at most three blocks at
+  a joint), on up to 12 joints. Counted are only the cases where the flat picture has too small a rank, so that something could
+  fail; a control with the flat picture in place of the lift reports every one.
+- **One block or one hole is not needed.** The cases have any numbers of blocks and holes. That limit (*Scope limit*
+  above) is the known combinatorial characterization's. "Coplanar blocks cost no rank" can be stated, and perhaps proved, without it.
+- **Planarity is not needed either**: 4,000 cases with flat bodies on any sets of joints, two of them sharing at most two joints,
+  and any bars.
+- **The same statement for identified panel-hinge frameworks held too** (4,000 cases at `d = 2`, 1,600 at `d = 3`). It is
+  stronger than Tanigawa's Problem 1, which asks for one rigid realization.
+- **So the three questions have one form**: *a general lift of a general flat picture has the rank of the general framework.* For
+  the closed neighbourhoods of a graph, that is the lifted form of the pencil theorem (`pencil-lifting.tex`, `pencil-induction.tex`),
+  proved. This confirms the reading in *A candidate first layer* below.
+- **Recommendation**: open with a research recon on that one statement, before any formalization. First question: which steps of
+  the pencil proof's induction use that the faces are closed neighbourhoods? If a common proof exists, ORIGAMI and IDENT-PANEL
+  are one phase, and the vertex splitting of route 1 and the block-and-hole combinatorics are not prerequisites.
+- **Literature** (searched 2026-12-22): no proof of either conjecture found.
+
 ## Candidate routes (2026-07-23 discussion)
 
 1. **Vertex splitting inside `X`** (primary). CCK Thm 2.15

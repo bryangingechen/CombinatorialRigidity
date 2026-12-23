@@ -15,19 +15,13 @@ Phase 39); IDENT-PANEL is the strongest challenger (see its entry).
 
 ## Tier A — KT-template subvariety questions (likely new mathematics)
 
-- **IDENT-PANEL** — Tanigawa's Problem 1 (*Generic rigidity matroids
-  with Dilworth truncations*, SIAM J. Discrete Math., 2012;
-  arXiv:1010.5699, §5): if a bipartite body/hinge incidence graph
-  satisfies the identified-body-hinge count (Cor. 5.1 there, Tay 1989),
-  is there a rigid **panel**-hinge realization — i.e. KT's theorem with
-  the two-bodies-per-hinge restriction dropped? Explicitly open in the
-  literature, citing KT as the solved 2-body case; unsolved even at
-  `d = 2` (Whiteley's hypergraph-matroid paper, Discrete Comput. Geom.
-  **4** (1989), 75–95, has a partial 2-d result per Tanigawa §5: its
-  Theorem 5.4, the independent case; see *Picture matroid* in Tier B). Closest of all
-  entries to the formalized surface (Phase 35's coplanar panel model +
-  a bipartite carrier), but "open since Tay 1989 even at d = 2"
-  signals real hardness — hence behind PENCIL, whose recon is cheaper.
+- **IDENT-PANEL** — Tanigawa's Problem 1 (arXiv:1010.5699, §5): if a bipartite body/hinge incidence graph satisfies the
+  identified-body-hinge count (Cor. 5.1 there, Tay 1989), is there a rigid **panel**-hinge realization, that is, KT's theorem with
+  any number of bodies at a hinge? At `d = 2` Whiteley 1989 (Thm 5.4) has the independent case, and Lundqvist–Stokes–Öhman
+  2025 (Thm 4.1) every incidence geometry that has a regular proper realization, one with distinct points and lines; not
+  every one has. At `d ≥ 3` no proof was found (2026-12-22). A stronger statement, for a general lift of a general flat picture,
+  held in 5,600 computed cases at `d = 2` and `3`, and ORIGAMI's conjecture has the same form: `notes/Origami.md`,
+  *A study before the open*, which recommends one recon for both.
 - **Symmetric molecular conjecture** — does symmetry-generic
   panel-hinge achieve symmetry-forced body-hinge rank? Posed by
   Schulze–Guest–Fowler (*When is a symmetric body-hinge structure

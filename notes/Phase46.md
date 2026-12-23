@@ -4,8 +4,8 @@
 the theorem was proved on paper (`notes/PencilNondeg.md` §2), and is in Lean in every dimension `d ≥ 3` (items 1 and 2).
 Claim (c) is restated by the two conditions (item 4), at the PI's word. A nondegenerate realization can restrict to every
 subgraph (item 5), and can have different panels at every edge in no triangle, also at the deficiency rank (items 6a, 6b). Over
-a finite field the two conditions are not sufficient (item 7). **Next: item 8, the close.** Dispatches run in cloud sessions
-(`CLOUD.md`), on the branch `cloud/46`.
+a finite field the two conditions are not sufficient (item 7). **Next: item 8, which multigraphs satisfy claim (b)**, added by the
+PI on 2026-12-22; then item 9, the close. Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
 
 ## Current state
 
@@ -61,19 +61,45 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 - [x] **6b. Distinct points and panels at the deficiency rank** (2.8, *Consequence*), and the overview's open question on distinct
   points and panels (its second since item 1) answered in part, `K_{2,3}` included.
 - [x] **7. The finite-field example** (2.6): infinite cannot be dropped from the theorem.
-- [ ] **8. The close.** With it, two findings on the Lean: `PencilNondegFeasible.hub_conditions` proved in one line (below), and
+- [ ] **8. Which multigraphs satisfy claim (b)** (*Hand-off*): those without loops in which the ends of every multiple edge are in a
+  set of bodies whose simple graph has deficiency zero. The overview's first open question, answered.
+- [ ] **9. The close.** With it, two findings on the Lean: `PencilNondegFeasible.hub_conditions` proved in one line (below), and
   the name of `EveryDimension/Feasible.lean`, which is out of date since item 3 (a renaming is the PI's call).
 
 ## Blockers / open questions
 
 - None. Not in scope, for `notes/IdeaBacklog.md` at the close: which multigraphs with (A) and (B) have a nondegenerate realization
-  at the deficiency rank (parallel edges share a hinge); how large a finite field must be for a given graph.
+  at the deficiency rank (parallel edges share a hinge, so (ii) of item 8 is necessary; whether it is sufficient is open, as the degrees
+  of `G` count parallel edges, so that `G` can have more bodies of degree at least three than `G_s`); how large a finite field must be for a given graph.
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 8, the close of the phase, by `PHASE-BOUNDARIES.md` *When this commit closes a phase*.**
+**The next concrete commit is item 8, part 1**, the equivalence of (i) and (ii) below, with its blueprint node. Part 2 adds (iii), in
+the same dispatch if the matroid lemma is at hand. Item 9 is the close, by `PHASE-BOUNDARIES.md` *When this commit closes a phase*.
 
-**Item 8, what the close touches** (read in the source, 2026-12-23).
+**Item 8: claim (b) for multigraphs** (proved by hand by the coordinator, 2026-12-22; not compiled). Let `K` be infinite, `d ≥ 3`, `G` a finite
+multigraph without loops and with a body, and `G_s` its underlying simple graph: the same bodies, one edge for each adjacent pair. The
+following are equivalent.
+- (i) `G` has a pencil realization at the deficiency rank in which adjacent bodies have distinct panels (at `d = 3`, equivalently,
+  distinct points), that is, `HasGradedDistinctPencilRealization` (`EveryDimension/Realization.lean`).
+- (ii) `def_d(G) = def_d(G_s)`.
+- (iii) The two ends of any two parallel edges are in a set `X` of bodies with `def_d(G_s[X]) = 0`.
+
+*Proof of (i) ⇔ (ii).* `D = d(d+1)/2`, `n` the number of bodies. If the panels at `u` and `v` are distinct, they meet in a space of dimension
+`d − 1`, which is the hinge of every edge `uv`. So parallel edges have one hinge, the rows of `G` span what the rows of `G_s` span, and
+the rank is at most `D(n − 1) − def_d(G_s)` (`BodyHingeFramework.finrank_span_rigidityRows_add_deficiency_le`). As
+`def_d(G) ≤ def_d(G_s)`, (i) gives (ii). For the converse, take claim (b) for `G_s` (`Graph.graded_pencil_claims`), and give every edge of
+`G` the hinge of the edge of `G_s` with its ends.
+*Proof of (ii) ⇔ (iii).* `D(n − 1) − def_d(G)` is the rank of `(D − 1)G` in the union of `D` graphic matroids. So (ii) says that each copy
+of a further edge `e = uv` is in the closure of `(D − 1)G_s`, which has `D − 1` copies of `uv`. If it is, a circuit `C` contains it, and
+`C − e` is independent with `D(|V(C)| − 1)` elements, so `X = V(C)` has deficiency zero. If `X` is as in (iii), the edges of
+`(D − 1)G_s[X]` have rank `D(|X| − 1)`, the largest on `X`, so they span every further copy.
+*Checks*: `notes/scripts/natural/parallel_rigid.py`, (ii) ⇔ (iii) at `d = 3` and `4` on 32,685 multigraphs with double edges on at most five
+bodies, no disagreement. Both examples of the overview agree: the triangle with one edge doubled has (iii), two bodies joined by two edges don't.
+*In the text*: a lemma beside `cor:pencil-claims`; in `pencil-theorem.tex`, the paragraph "Parallel edges" gets the answer, and the first open
+question goes. The theorem's claim (b) keeps its statement. If part 2 needs more than about 200 lines, stop after part 1 and say so.
+
+**Item 9, what the close touches** (read in the source, 2026-12-23).
 - *Status*: the ROADMAP row 46 and §46; `README.md`, `home_page/index.md` (its *Project status* and the phase table),
   `blueprint/src/chapter/intro.tex` and `formalization.yaml` (`status.scope`), all of which say "Phase 46, in progress"; `done = true`
   at PENCIL-NONDEG in `.claude/autopilot/queue.toml`; the entry in `notes/IdeaBacklog.md`, with the two questions under *Blockers*.
@@ -96,10 +122,14 @@ after `lem:pencil-nondegenerate-necessary` would go. The two lemmas under it hav
 its three, `a` and `b` adjacent (`exists_isPencilIndexing_pair`) or not (`exists_index_of_not_adj`). Two private lemmas would go, and
 the blueprint's proof of the characterization would be shorter.
 
-After Phase 46: PENCIL-FIGURES, then ORIGAMI, each opened with the PI.
+After Phase 46 (the PI, 2026-12-22, *Decisions*): the Lean cleanup PENCIL-STEPS, while the PI reads; then PENCIL-FIGURES, opened with the PI.
 
 ## Decisions made during this phase
 
+- **Item 8 added, and what comes after the phase (the PI, 2026-12-22).** Asked "1. Should I add this answer to Phase 46 as a small extra item
+  before closing it?" (which multigraphs satisfy claim (b)), "2. Should the Lean cleanup run before PENCIL-FIGURES?" (the steps at `d = 3` from
+  the general ones), and "3. For the phase after that, do you prefer ORIGAMI or IDENT-PANEL, or a short read-only study of each first?", the PI
+  answered: "Yes to 1 and 2, and do some studies first." The studies: `notes/Origami.md`, *A study before the open*.
 - **The wording of claim (c) (the PI, 2026-12-22).** Shown claim (c) as an equivalence, with the first condition "at every body v, at
   most three bodies among v and its neighbours have degree at least three", the PI answered: "Yes, this is approved, assuming there
   isn't a simpler equivalent condition that we're missing." There was one, as the condition says nothing at a body of degree at most

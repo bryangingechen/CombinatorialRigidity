@@ -1564,6 +1564,22 @@ beside its exact-ℚ computation, as a cross-check of field generality, never in
 | `PYTHONHASHSEED=0 python3 notes/scripts/scenes/o3_check.py` | < 1 s | `notes/pencil-scenes/refs-liftings.md`, appendix, and `notes/PencilScenes.md` §4 O3: at θ(2,2,3) the face gradients of the scenes are motions of the bar framework (G, q); image of rank 3 in a 5-dimensional motion space, containing the translations and not the rotation. Written by the 2026-11-11 recon agent, banked with a docstring added |
 | `PYTHONHASHSEED=0 python3 notes/scripts/scenes/lift_cycles.py` | < 1 s | `notes/pencil-scenes/simplify-i.md`, Step 1: at general points of ℚ⁴ on C₄–C₇ and K₂, the dimension of Part C's lift space against the motions of the body-hinge structure in 3-space; C₅ and C₆ are rigid with non-trivial lifts, K₂ flexes with none; seed 7. Written by the 2026-11-11 simplification recon agent, banked with its docstring's run line changed |
 
+### `lifts/` — general lifts of general flat pictures (2026-12-22)
+
+One driver, stdlib-only, importing nothing from the harness, banked with the study of ORIGAMI and IDENT-PANEL
+(`notes/Origami.md`, *A study before the open*). Exact arithmetic over the field of 2147483629 elements at random parameters, not
+ℚ: its docstring says why an accident can only make a rank smaller. `--control` must report every case.
+
+| invocation | ~time | cited by |
+|---|---|---|
+| `python3 notes/scripts/lifts/genlift.py ident2 --cases 4000 --seed 20261222` | 30 s | `notes/Origami.md`, *A study before the open*, and `notes/IdeaBacklog.md`, IDENT-PANEL: identified panel-hinge frameworks at d = 2, no exception |
+| `python3 notes/scripts/lifts/genlift.py ident3 --cases 800 --seed 20261222`, and seed 20261223 | 30 s each | ibid., d = 3, no exception |
+| `python3 notes/scripts/lifts/genlift.py origami --cases 4000 --seed 20261222` | 50 s | ibid., block-and-hole graphs, a general lift of a general picture, no exception |
+| `python3 notes/scripts/lifts/genlift.py planes --cases 3000 --seed 20261222`, and seed 20261223 | 25 s each | ibid., a general plane for every block, no exception |
+| `python3 notes/scripts/lifts/genlift.py free --cases 4000 --seed 20261222` | 40 s | ibid., flat bodies and bars without planarity, no exception |
+| the same with `--cases 100 --seed 1 --control`, for each family | 2 s each | the control: 100 of 100 reported |
+| `python3 notes/scripts/natural/parallel_rigid.py` | 25 s | `notes/Phase46.md`, item 8: claim (b) for multigraphs, the statement on graphs at d = 3 and 4 |
+
 ### `labels/` — the Phase-45b blueprint label rename (2026-11-18)
 
 Not a numerics driver: a one-shot, stdlib-only text rewrite, committed because every script the
