@@ -5,7 +5,7 @@ commit 4, `SpaceForms/Distance.lean`. Plan, statements and credit: `notes/SpaceF
 
 ## Current state
 
-The next step is commit 5 (*Hand-off*). The chapter `blueprint/src/chapter/space-forms.tex` (`sec:space-forms`) has all nodes, with statements and
+The next step is commit 6 (*Hand-off*). The chapter `blueprint/src/chapter/space-forms.tex` (`sec:space-forms`) has all nodes, with statements and
 proofs in full; it is the lemma index. In Lean:
 alternating matrices, in the mirror; the rigid fields of `K^d`.
 
@@ -17,7 +17,7 @@ alternating matrices, in the mirror; the rigid fields of `K^d`.
   and the lemma that `A` is alternating iff `(Matrix.toBilin' A).IsAlt`.
 - [x] **3.** `SpaceForms/RigidFields.lean`: `sec:space-forms-rigid-fields`.
 - [x] **4.** `SpaceForms/Distance.lean`: `sec:space-forms-forms`.
-- [ ] **5.** `SpaceForms/Joints.lean`: `sec:space-forms-frameworks`.
+- [x] **5.** `SpaceForms/Joints.lean`: `sec:space-forms-frameworks`.
 - [ ] **6.** `SpaceForms/Framework.lean`: `sec:space-forms-two-meanings` and `sec:space-forms-generic`.
 - [ ] **7.** `SpaceForms/Laman.lean`: `sec:space-forms-laman`.
 - [ ] **8.** `sec:space-forms-rank`, if short, otherwise a line on why not; the close.
@@ -28,7 +28,7 @@ None.
 
 ## Hand-off / next phase
 
-**Next concrete commit: 5.** `SpaceForms/Joints.lean`, with the nodes of `sec:space-forms-frameworks`.
+**Next concrete commit: 6.** `SpaceForms/Framework.lean`, with the nodes of `sec:space-forms-two-meanings` and `sec:space-forms-generic`.
 After the phase: SPACE-BODIES, not yet planned in detail.
 
 ## Decisions made during this phase

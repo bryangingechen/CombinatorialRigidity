@@ -423,6 +423,8 @@ form.
 
 \begin{definition}[Motions of a framework in $K^d$]
   \label{def:joint-motions}
+  \lean{CombinatorialRigidity.SpaceForms.jointMotions}
+  \leanok
   Let $x_v \in K^d$ for $v \in V$. A \emph{motion} of the framework $(E, x)$
   is a family of velocities $u_v \in K^d$, for $v \in V$, with
   \[
@@ -432,6 +434,8 @@ form.
 
 \begin{definition}[Motions of a framework in the geometry of a form]
   \label{def:joint-motions-form}
+  \lean{CombinatorialRigidity.SpaceForms.jointMotionsIn}
+  \leanok
   Let $p$ be a matrix of order $n$ over $K$, and let $y_v \in K^n$ for
   $v \in V$. A \emph{motion of $(E, y)$ in the geometry of $p$} is a family
   of velocities $u_v \in K^n$, for $v \in V$, with
@@ -449,6 +453,8 @@ order, if its ends are neither equal nor opposite
 
 \begin{definition}[Projective motions]
   \label{def:projective-motions}
+  \lean{CombinatorialRigidity.SpaceForms.projectiveMotions}
+  \leanok
   Let $y_v \in K^n$ for $v \in V$. A \emph{projective motion} of $(E, y)$
   is a family of vectors $w_v \in K^n$, for $v \in V$, with
   \[
@@ -466,6 +472,8 @@ motion.
 
 \begin{lemma}[From the geometry of a form to projective motions]
   \label{lem:projective-motions-form}
+  \lean{CombinatorialRigidity.SpaceForms.jointMotionsInEquiv}
+  \leanok
   \uses{def:joint-motions-form, def:projective-motions}
   Let $p$ be a symmetric invertible matrix of order $n$, and let
   $y_v \in K^n$ for $v \in V$. Then $(u_v) \mapsto (p u_v)$ is a linear
@@ -473,6 +481,7 @@ motion.
   to the space of projective motions of $(E, y)$.
 \end{lemma}
 \begin{proof}
+  \leanok
   Let $w_v = p u_v$. As $p$ is symmetric,
   $w_a \cdot y_b = u_a \cdot p y_b$ and $w_b \cdot y_a = y_a \cdot p u_b$.
   So the conditions on $(u_v)$ are the conditions on $(w_v)$. The inverse
@@ -481,6 +490,8 @@ motion.
 
 \begin{lemma}[From $K^d$ to projective motions]
   \label{lem:projective-motions-euclidean}
+  \lean{CombinatorialRigidity.SpaceForms.jointMotionsEquiv}
+  \leanok
   \uses{def:joint-motions, def:projective-motions, def:homogeneous-coords}
   Let $x_v \in K^d$ for $v \in V$. Then
   $(u_v) \mapsto \bigl((u_v, -u_v \cdot x_v)\bigr)$ is a linear isomorphism
@@ -488,6 +499,7 @@ motion.
   motions of $(E, \bar x)$.
 \end{lemma}
 \begin{proof}
+  \leanok
   Let $w_v = (u_v, s_v)$ with $u_v \in K^d$ and $s_v \in K$. Then
   $w_a \cdot \bar x_b = u_a \cdot x_b + s_a$. So $w_v \cdot \bar x_v = 0$
   holds for each $v$ if and only if $s_v = - u_v \cdot x_v$ for each $v$.
@@ -503,6 +515,9 @@ motion.
 
 \begin{theorem}[Joints and bars in every geometry]
   \label{thm:joints-transfer}
+  \lean{CombinatorialRigidity.SpaceForms.jointEquiv,
+    CombinatorialRigidity.SpaceForms.jointEquiv_apply}
+  \leanok
   \uses{def:joint-motions, def:joint-motions-form, def:homogeneous-coords}
   Let $x_v \in K^d$ for $v \in V$, and let $p$ be a symmetric invertible
   matrix of order $d + 1$. Then
@@ -513,6 +528,7 @@ motion.
   the space of motions of $(E, \bar x)$ in the geometry of $p$.
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{lem:projective-motions-form, lem:projective-motions-euclidean}
   Compose the isomorphism of \cref{lem:projective-motions-euclidean} with
   the inverse of that of \cref{lem:projective-motions-form}, for
@@ -529,6 +545,9 @@ in the three settings.
 
 \begin{definition}[Every motion is a motion of the space]
   \label{def:joint-rigid}
+  \lean{CombinatorialRigidity.SpaceForms.JointRigid,
+    CombinatorialRigidity.SpaceForms.JointRigidIn}
+  \leanok
   \uses{def:joint-motions, def:joint-motions-form, def:rigid-field}
   A framework $(E, x)$ in $K^d$ is \emph{rigid} if for each motion $(u_v)$
   there is a rigid field $f$ of $K^d$ with $u_v = f(x_v)$ for every
@@ -540,6 +559,8 @@ in the three settings.
 
 \begin{definition}[Projectively rigid]
   \label{def:projective-rigid}
+  \lean{CombinatorialRigidity.SpaceForms.ProjectivelyRigid}
+  \leanok
   \uses{def:projective-motions, def:alternating-matrix}
   Let $y_v \in K^n$ for $v \in V$. The framework $(E, y)$ is
   \emph{projectively rigid} if for each projective motion $(w_v)$ there is
@@ -548,6 +569,9 @@ in the three settings.
 
 \begin{lemma}[Rigid and projectively rigid]
   \label{lem:projective-rigid-iff}
+  \lean{CombinatorialRigidity.SpaceForms.projectivelyRigid_iff_jointRigidIn,
+    CombinatorialRigidity.SpaceForms.projectivelyRigid_iff_jointRigid}
+  \leanok
   \uses{def:joint-rigid, def:projective-rigid}
   \begin{enumerate}
     \item Let $p$ be a symmetric invertible matrix of order $n$. Then
@@ -558,6 +582,7 @@ in the three settings.
   \end{enumerate}
 \end{lemma}
 \begin{proof}
+  \leanok
   \uses{lem:projective-motions-form, lem:projective-motions-euclidean,
     lem:tangent-matrix, lem:rigid-field-equiv, lem:alternating-iff}
   (1) Let $M$ and $A = p M$ be matrices. Then $M z \cdot p z = 0$ for every
@@ -578,12 +603,15 @@ in the three settings.
 
 \begin{theorem}[Rigid in one geometry, rigid in every one]
   \label{thm:joints-rigid-transfer}
+  \lean{CombinatorialRigidity.SpaceForms.jointRigidIn_homogenize_iff}
+  \leanok
   \uses{def:joint-rigid, def:homogeneous-coords}
   Let $x_v \in K^d$ for $v \in V$, and let $p$ be a symmetric invertible
   matrix of order $d + 1$. Then $(E, \bar x)$ is rigid in the geometry of
   $p$ if and only if $(E, x)$ is rigid in $K^d$.
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{lem:projective-rigid-iff}
   By \cref{lem:projective-rigid-iff}, each is equivalent to $(E, \bar x)$
   being projectively rigid.
@@ -595,6 +623,11 @@ the space of projective motions, up to isomorphism.
 
 \begin{lemma}[Multiples and linear maps]
   \label{lem:projective-motions-invariance}
+  \lean{CombinatorialRigidity.SpaceForms.projectiveMotionsSMulEquiv,
+    CombinatorialRigidity.SpaceForms.projectiveMotionsMulVecEquiv,
+    CombinatorialRigidity.SpaceForms.ProjectivelyRigid.smul,
+    CombinatorialRigidity.SpaceForms.ProjectivelyRigid.mulVec}
+  \leanok
   \uses{def:projective-motions, def:projective-rigid}
   Let $y_v \in K^n$ for $v \in V$.
   \begin{enumerate}
@@ -609,6 +642,7 @@ the space of projective motions, up to isomorphism.
   \end{enumerate}
 \end{lemma}
 \begin{proof}
+  \leanok
   \uses{lem:alternating-iff}
   (1) The left sides of the conditions for $(c_v w_v)$ and $(c_v y_v)$ are
   those for $(w_v)$ and $(y_v)$, multiplied by $c_v^2$ and by $c_a c_b$. The
@@ -626,6 +660,9 @@ the space of projective motions, up to isomorphism.
 
 \begin{theorem}[Any multiples of the vectors]
   \label{thm:joints-transfer-multiples}
+  \lean{CombinatorialRigidity.SpaceForms.finrank_jointMotionsIn_smul_homogenize,
+    CombinatorialRigidity.SpaceForms.jointRigidIn_smul_homogenize_iff}
+  \leanok
   \uses{def:joint-motions, def:joint-motions-form, def:joint-rigid,
     def:homogeneous-coords}
   Let $x_v \in K^d$ and let $c_v \in K$ be nonzero, for $v \in V$. Let $p$
@@ -636,6 +673,7 @@ the space of projective motions, up to isomorphism.
   $(E, x)$ is rigid in $K^d$.
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{lem:projective-motions-form, lem:projective-motions-euclidean,
     lem:projective-rigid-iff, lem:projective-motions-invariance}
   By \cref{lem:projective-motions-form} and
@@ -657,6 +695,9 @@ infinity.
 
 \begin{theorem}[Projective invariance; Rankine, Liebmann, Sauer]
   \label{thm:joints-projective}
+  \lean{CombinatorialRigidity.SpaceForms.finrank_jointMotions_eq_of_projective,
+    CombinatorialRigidity.SpaceForms.JointRigid.of_projective}
+  \leanok
   \uses{def:joint-motions, def:joint-rigid, def:homogeneous-coords}
   Let $g$ be an invertible matrix of order $d + 1$ over $K$. Let
   $x_v, x'_v \in K^d$ and let $c_v \in K$ be nonzero, with
@@ -665,6 +706,7 @@ infinity.
   rigid, so is $(E, x')$.
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{lem:projective-motions-euclidean, lem:projective-rigid-iff,
     lem:projective-motions-invariance}
   By \cref{lem:projective-motions-invariance}, the spaces of projective
