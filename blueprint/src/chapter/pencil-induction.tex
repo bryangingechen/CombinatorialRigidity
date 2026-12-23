@@ -2554,19 +2554,6 @@ lifting planes (\cref{def:pencil-lifting-planes}).
   $s(z) = \min(d - 2, \dim E)$ wherever it is nonzero.
 \end{proof}
 
-\begin{fmlnote}
-  The proof above extends a family of lifting planes of $G[V_1]$ to one of
-  $G$ by a height, whose values at $x_1$ and $x_2$ are those of $h_a$ and
-  $h_b$. The formalization gives the two new functions directly. Let
-  $\ell_0$, $\ell_1$ and $\ell_2$ be nonzero affine functions that vanish
-  at the ends of the edges $a x_1$, $x_1 x_2$ and $x_2 b$. They are
-  linearly independent, as $q_a$, $q_{x_1}$ and $q_{x_2}$ do not lie on one
-  line, and neither do $q_{x_1}$, $q_{x_2}$ and $q_b$. So
-  $h_b - h_a = c_0 \ell_0 + c_1 \ell_1 + c_2 \ell_2$ for some
-  $c_0, c_1, c_2 \in K$, and the functions $h_a + c_0 \ell_0$ at $x_1$ and
-  $h_a + c_0 \ell_0 + c_1 \ell_1$ at $x_2$ extend the family.
-\end{fmlnote}
-
 If $\dim E \le 2$, then $d + \kappa$ can be larger than six. But then the
 space $\rho$ of the relative screws is small. The next lemma shows this for
 any two bodies of a graph $G$ that are not adjacent and have no common

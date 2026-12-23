@@ -1,7 +1,7 @@
 # Phase 47 — PENCIL-STEPS: the steps of the pencil induction at `d = 3` from the general ones (work log)
 
 **Status:** in progress, opened 2026-12-23 at the PI's word. A Lean cleanup: no new mathematics, and no main result's statement
-changes. Nine items; items 1 to 3 are done. **Next: item 4.** Dispatches run in cloud sessions
+changes. Nine items; items 1 to 4 are done. **Next: item 5.** Dispatches run in cloud sessions
 (`CLOUD.md`), on the branch `cloud/47`. Next phase: LIFT-RANK, then PENCIL-FIGURES (*Decisions*). Summary: ROADMAP §47.
 
 ## Current state
@@ -15,6 +15,9 @@ bodies are for dimension three alone (`Lifted/Orbit.lean`), and they stay. `Lift
 The additive set when no chain is usable (`Lifted/CoverageTheoremS.lean`) is found as in the text: a maximal rigid set that avoids one
 body of degree two (`Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt`), with no split on `def_3(G)`.
 
+Where the planes of the ends meet (`EveryDimension/PlanesMeet.lean`), the differences of the lifting planes of `G[V_1]` are reached by the
+text's height on the chain (`exists_mem_liftingSpace_extend_ear`). `Graph.exists_mvPolynomial_planesMeet` has `[Finite α]` since item 4.
+
 Files below are in `CombinatorialRigidity/Molecular/Molecule/Pencil/`.
 
 ## Checklist
@@ -23,8 +26,8 @@ Files below are in `CombinatorialRigidity/Molecular/Molecule/Pencil/`.
 - [x] **2. The contractions, and equal deficiencies.** The three theorems at `d = 3` are gone, with what they alone used.
 - [x] **3. The additive set by one argument.** The split on `def_3(G)` and the note after `thm:pencil-additive-set` are gone, and the lemma
   on a maximal rigid set is stated for one body.
-- [ ] **4. A height in place of a family of lifting planes.** `exists_mem_liftingPlanes_extend_ear` (`EveryDimension/PlanesMeet.lean`, 143 lines) and
-  `isLink_ear_two` go; the text's height does it, by `Graph.mem_liftingSpace_of_ear`. A note goes (*Group 4, second commit*, 1).
+- [x] **4. A height in place of a family of lifting planes.** The extension of the planes along the ear and the note after
+  `lem:pencil-planes-meet` are gone.
 - [ ] **5. The two star lemmas on the affine space of placements**, about 100 lines fewer, and part (2) of
   `lem:pencil-chain-placements` with its proof in the text (*Group 4*, both commits; second commit, 2). By hand only.
 - [ ] **6. One and two interior bodies** (`Lifted/Orbit.lean`, `Lifted/Lines.lean`): the hypothesis that `a` and `b` are not adjacent is
@@ -44,30 +47,14 @@ shorter proof turns out not to be shorter, or not to work, is dropped with one l
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 4.** The hand-off for item 5 is below; items 6 and 7 get theirs before
-their dispatch, and item 8 its table of names.
+**The next concrete commit is item 5**, by the hand-off below. Items 6 and 7 get theirs before their dispatch, and item 8 its table of
+names.
 
 **Gates**: `lake build` with no warning; `lake lint`; `blueprint/verify.sh`; `blueprint/lint.sh`;
 `python3 scripts/check-docstring-labels.py`; `python3 notes/check-phase-note.py`; `git diff --check`; for the pins of each node that changes, the set
 before and after, compared; `python3 scripts/blueprint-deps.py` before and after, with every new missing edge explained. The statements of
 `Graph.StepApplies` and of `Graph.StepApplies.hasLiftedRank` do not change. No node's text changes unless an item says so. Each changed
 passage of the blueprint gets a line in `notes/pencil-read/unread-by-the-pi.md`, section 8.
-
-**Item 4**, one commit with the gates above. Written on 2026-12-23 from reading the Lean; nothing was compiled. Search each name again before it
-goes, and after the commit search for a declaration that has lost its last user.
-
-**Item 4.** In `EveryDimension/PlanesMeet.lean`, one lemma in place of `exists_mem_liftingPlanes_extend_ear`, with the same hypotheses and `hcover`:
-for `h ∈ (G.induce V₁).liftingPlanes q` there is `z ∈ G.liftingSpace q` with `z w = h v ⬝ᵥ pencilPicturePoint q w` for all `v ∈ V₁` and `w ∈ G.closedNbhd v`.
-- *The height*: `h a ⬝ᵥ pencilPicturePoint q (y 0)` at `y 0`, `h b ⬝ᵥ pencilPicturePoint q (y 1)` at `y 1`, and `(G.induce V₁).liftingPlanesEval q h` elsewhere.
-- *The proof*: first the equation, by `Graph.mem_closedNbhd_induce_of_ear` (`k = 2`) and, inside `G.induce V₁`,
-  `Graph.liftingPlanesEval_apply_of_mem_closedNbhd` (move it before the new lemma). Then `Graph.mem_liftingSpace_of_ear`, with `h v` at `v`.
-- *In* `Graph.exists_mvPolynomial_planesMeet` the step `hlow` takes the heights from it directly, and no longer turns a family of `G` into a height.
-- *Goes*: `exists_mem_liftingPlanes_extend_ear`, `isLink_ear_two`, `eq_zero_of_dotProduct_closedNbhd`. The import of `Lifted/Ear.lean` replaces those of
-  `Lifted/Cut.lean` and `Lifted/Flat.lean`, which it has; `Lifted/Ear.lean` imports nothing of `EveryDimension/PlanesMeet.lean`.
-- *`[Finite α]`*: `Graph.mem_liftingSpace_of_ear` has it, and `Graph.exists_mvPolynomial_planesMeet` does not. Its one caller has it. Add it to the theorem: a multigraph
-  of the text is finite there.
-- *Docstrings*: the header of the file ("but for the extension along the ear" and the sentence after it), and that of the theorem.
-- *Blueprint*, `pencil-induction.tex`: the note after `lem:pencil-planes-meet` goes. The proof in the text does not change.
 
 **Item 5, after item 4**, one commit with the same gates. Written on 2026-12-23 from reading; nothing was compiled. It changes three nodes' statements.
 Now the star lemmas are about vectors, and part (2) of `lem:pencil-chain-placements` scales them to last coordinate one. After it, they are about vectors

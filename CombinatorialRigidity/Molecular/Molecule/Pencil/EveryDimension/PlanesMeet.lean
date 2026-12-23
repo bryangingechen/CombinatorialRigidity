@@ -7,8 +7,7 @@ module
 
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.ConditionLinear
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Stars
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Cut
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Flat
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Ear
 
 /-!
 # Two closed neighbourhoods of an ear meet in a subspace of general dimension
@@ -17,13 +16,13 @@ The node `lem:pencil-planes-meet` of `blueprint/src/chapter/pencil-induction.tex
 `Graph.exists_mvPolynomial_planesMeet`, with the space of differences of lifting planes
 `Graph.liftingPlanesDiff` (`def:pencil-lifting-planes-diff`, the `E` of the chapter).
 
-The proof is the chapter's, but for the extension along the ear. The planes `la`, `lb` of a height
-are read off the three points of an admissible closed neighbourhood by a fixed inverse matrix
-(`exists_inv_of_isAdmissiblePicture`), so the rows `lb i - la i` are linear in `z`. The intersection
-of the two planes has dimension `3 - rank` of those rows (`finrank_inf_range_gradeSigma`); the rows
-lie in the differences of the lifting planes of `G[V₁]`, and each such difference is reached by
-extending along the ear (`exists_mem_liftingPlanes_extend_ear`), where the chapter extends by a
-height. Rank openness (`exists_mvPolynomial_le_finrank_span_of_repr`) gives `R`.
+The proof is the chapter's. The planes `la`, `lb` of a height are read off the three points of an
+admissible closed neighbourhood by a fixed inverse matrix (`exists_inv_of_isAdmissiblePicture`), so
+the rows `lb i - la i` are linear in `z`. The intersection of the two planes has dimension
+`3 - rank` of those rows (`finrank_inf_range_gradeSigma`); the rows lie in the differences of the
+lifting planes of `G[V₁]`, and each such difference is reached by the chapter's height on the ear
+(`exists_mem_liftingSpace_extend_ear`). Rank openness
+(`exists_mvPolynomial_le_finrank_span_of_repr`) gives `R`.
 -/
 
 @[expose] public section
@@ -123,179 +122,6 @@ theorem finrank_inf_range_gradeSigma (la lb : Fin m → Fin 3 → K) :
   simp only [Module.finrank_fin_fun] at hrank
   omega
 
-
-/-- The ear's two interior links and the two ends, read off the path (a step of
-`lem:pencil-planes-meet`). -/
-theorem isLink_ear_two {G : Graph α β} {y : Fin 2 → α} {a b : α} {e : Fin 3 → β}
-    (hpath : ∀ i : Fin 3, G.IsLink (e i) (pathVertex a y b i.castSucc) (pathVertex a y b i.succ)) :
-    G.IsLink (e 0) a (y 0) ∧ G.IsLink (e 1) (y 0) (y 1) ∧ G.IsLink (e 2) (y 1) b := by
-  refine ⟨?_, ?_, ?_⟩
-  · have := hpath 0
-    rwa [pathVertex_eq_of_val_eq_zero a y b (m := (0 : Fin 3).castSucc) rfl,
-      pathVertex_eq_of_val_eq_succ a y b (m := (0 : Fin 3).succ) (i := 0) rfl] at this
-  · have := hpath 1
-    rwa [pathVertex_eq_of_val_eq_succ a y b (m := (1 : Fin 3).castSucc) (i := 0) rfl,
-      pathVertex_eq_of_val_eq_succ a y b (m := (1 : Fin 3).succ) (i := 1) rfl] at this
-  · have := hpath 2
-    rwa [pathVertex_eq_of_val_eq_succ a y b (m := (2 : Fin 3).castSucc) (i := 1) rfl,
-      pathVertex_eq_of_val_eq_last a y b (m := (2 : Fin 3).succ) rfl] at this
-
-
-/-- At a body of an admissible picture, a vector orthogonal to every picture point of the closed
-neighbourhood is zero (a step of `lem:pencil-planes-meet`). -/
-theorem eq_zero_of_dotProduct_closedNbhd {G : Graph α β} {q : α × Fin 2 → K}
-    (hq : G.IsAdmissiblePicture q) {v : α} (hv : v ∈ V(G)) {x : Fin 3 → K}
-    (hx : ∀ w ∈ G.closedNbhd v, x ⬝ᵥ pencilPicturePoint q w = 0) : x = 0 := by
-  obtain ⟨t, N, -, hN⟩ := exists_inv_of_isAdmissiblePicture hq hv
-  have := hN (fun _ => 0) x fun w hw => by rw [hx w hw]
-  rw [this]
-  exact Matrix.mulVec_zero N
-
-/-- **The ear extension** (a step of `lem:pencil-planes-meet`, *The differences for G*): a
-family of lifting planes of `G[V₁]` extends along the open ear `a − y 0 − y 1 − b` to one of `G`
-with the same values at `a` and `b`. The two new planes are `h_a + c₁ ℓ₁` and
-`h_a + c₁ ℓ₁ + c₂ ℓ₂`, where `ℓ₁, ℓ₂, ℓ₃` are the cross products of the picture points of
-consecutive path vertices; they are independent, since the closed neighbourhoods of `y 0` and `y 1`
-hold three independent picture points. -/
-theorem exists_mem_liftingPlanes_extend_ear {G : Graph α β} {V₁ : Set α} {y : Fin 2 → α}
-    {a b : α} {e : Fin 3 → β}
-    (hinj : Function.Injective y) (hyV₁ : ∀ i, y i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
-    (hpath : ∀ i : Fin 3, G.IsLink (e i) (pathVertex a y b i.castSucc) (pathVertex a y b i.succ))
-    (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    {q : α × Fin 2 → K} (hq : G.IsAdmissiblePicture q) {h : α → Fin 3 → K}
-    (hh : h ∈ (G.induce V₁).liftingPlanes q) :
-    ∃ h' ∈ G.liftingPlanes q, h' a = h a ∧ h' b = h b := by
-  classical
-  obtain ⟨l0, l1, l2⟩ := isLink_ear_two hpath
-  have y01 : y 0 ≠ y 1 := fun h => by simpa using hinj h
-  have ay0 : a ≠ y 0 := fun h => hyV₁ 0 (h ▸ ha)
-  have ay1 : a ≠ y 1 := fun h => hyV₁ 1 (h ▸ ha)
-  have by0 : b ≠ y 0 := fun h => hyV₁ 0 (h ▸ hb)
-  have by1 : b ≠ y 1 := fun h => hyV₁ 1 (h ▸ hb)
-  have hy0V : y 0 ∈ V(G) := l0.right_mem
-  have hy1V : y 1 ∈ V(G) := l1.right_mem
-  -- the closed neighbourhoods of the interior bodies
-  have nb : ∀ i, ∀ p ∈ G.closedNbhd (y i), ∀ f, G.IsLink f (y i) p →
-      f = e 0 ∨ f = e 1 ∨ f = e 2 := by
-    intro i p _ f hf
-    by_contra hne
-    push Not at hne
-    exact hyV₁ i (hsep f _ _ hf fun j => by fin_cases j <;> simp [hne]).1
-  have nb0 : ∀ p ∈ G.closedNbhd (y 0), p = y 0 ∨ p = a ∨ p = y 1 := by
-    rintro p (rfl | ⟨f, hf⟩)
-    · exact Or.inl rfl
-    · rcases nb 0 p (Or.inr ⟨f, hf⟩) f hf with rfl | rfl | rfl
-      · rcases hf.eq_and_eq_or_eq_and_eq l0 with ⟨h1, _⟩ | ⟨_, h2⟩
-        · exact absurd h1.symm ay0
-        · exact Or.inr (Or.inl h2)
-      · rcases hf.eq_and_eq_or_eq_and_eq l1 with ⟨_, h2⟩ | ⟨h1, _⟩
-        · exact Or.inr (Or.inr h2)
-        · exact absurd h1 y01
-      · rcases hf.eq_and_eq_or_eq_and_eq l2 with ⟨h1, _⟩ | ⟨h1, _⟩
-        · exact absurd h1 y01
-        · exact absurd h1 by0.symm
-  have nb1 : ∀ p ∈ G.closedNbhd (y 1), p = y 1 ∨ p = y 0 ∨ p = b := by
-    rintro p (rfl | ⟨f, hf⟩)
-    · exact Or.inl rfl
-    · rcases nb 1 p (Or.inr ⟨f, hf⟩) f hf with rfl | rfl | rfl
-      · rcases hf.eq_and_eq_or_eq_and_eq l0 with ⟨h1, _⟩ | ⟨h1, _⟩
-        · exact absurd h1 ay1.symm
-        · exact absurd h1 y01.symm
-      · rcases hf.eq_and_eq_or_eq_and_eq l1 with ⟨h1, _⟩ | ⟨_, h2⟩
-        · exact absurd h1 y01.symm
-        · exact Or.inr (Or.inl h2)
-      · rcases hf.eq_and_eq_or_eq_and_eq l2 with ⟨_, h2⟩ | ⟨h1, _⟩
-        · exact Or.inr (Or.inr h2)
-        · exact absurd h1.symm by1
-  set pt := pencilPicturePoint q with hpt
-  set ℓ₁ : Fin 3 → K := crossProduct (pt a) (pt (y 0)) with hℓ₁
-  set ℓ₂ : Fin 3 → K := crossProduct (pt (y 0)) (pt (y 1)) with hℓ₂
-  set ℓ₃ : Fin 3 → K := crossProduct (pt (y 1)) (pt b) with hℓ₃
-  have c1a : ℓ₁ ⬝ᵥ pt a = 0 := by rw [hℓ₁, dotProduct_comm, dot_self_cross]
-  have c10 : ℓ₁ ⬝ᵥ pt (y 0) = 0 := by rw [hℓ₁, dotProduct_comm, dot_cross_self]
-  have c20 : ℓ₂ ⬝ᵥ pt (y 0) = 0 := by rw [hℓ₂, dotProduct_comm, dot_self_cross]
-  have c21 : ℓ₂ ⬝ᵥ pt (y 1) = 0 := by rw [hℓ₂, dotProduct_comm, dot_cross_self]
-  have c31 : ℓ₃ ⬝ᵥ pt (y 1) = 0 := by rw [hℓ₃, dotProduct_comm, dot_self_cross]
-  have c3b : ℓ₃ ⬝ᵥ pt b = 0 := by rw [hℓ₃, dotProduct_comm, dot_cross_self]
-  have n1 : ℓ₁ ≠ 0 := crossProduct_ne_zero_iff_linearIndependent.mpr
-    (linearIndependent_pencilPicturePoint_pair (hq.1 _ _ _ l0))
-  have n3 : ℓ₃ ≠ 0 := crossProduct_ne_zero_iff_linearIndependent.mpr
-    (linearIndependent_pencilPicturePoint_pair (hq.1 _ _ _ l2))
-  have n2 : ℓ₂ ≠ 0 := crossProduct_ne_zero_iff_linearIndependent.mpr
-    (linearIndependent_pencilPicturePoint_pair (hq.1 _ _ _ l1))
-  -- `ℓ₃` does not vanish at `y 0`, `ℓ₂` does not vanish at `a`
-  have d30 : ℓ₃ ⬝ᵥ pt (y 0) ≠ 0 := fun h0 => n3 <|
-    eq_zero_of_dotProduct_closedNbhd hq hy1V fun w hw => by
-      rcases nb1 w hw with rfl | rfl | rfl <;> assumption
-  have d2a : ℓ₂ ⬝ᵥ pt a ≠ 0 := fun h0 => n2 <|
-    eq_zero_of_dotProduct_closedNbhd hq hy0V fun w hw => by
-      rcases nb0 w hw with rfl | rfl | rfl <;> assumption
-  have hli : LinearIndependent K ![ℓ₁, ℓ₂, ℓ₃] := by
-    rw [Fintype.linearIndependent_iff]
-    intro g hg
-    simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] at hg
-    have e0 := congr_arg (· ⬝ᵥ pt (y 0)) hg
-    simp only [add_dotProduct, smul_dotProduct, c10, c20, smul_eq_mul, mul_zero, zero_add,
-      zero_dotProduct] at e0
-    have g3 : g 2 = 0 := (mul_eq_zero.mp e0).resolve_right d30
-    have ea := congr_arg (· ⬝ᵥ pt a) hg
-    simp only [add_dotProduct, smul_dotProduct, c1a, smul_eq_mul, mul_zero, zero_add, g3,
-      zero_mul, add_zero, zero_dotProduct] at ea
-    have g2 : g 1 = 0 := (mul_eq_zero.mp ea).resolve_right d2a
-    rw [g2, g3, zero_smul, zero_smul, add_zero, add_zero] at hg
-    have g1 : g 0 = 0 := (smul_eq_zero.mp hg).resolve_right n1
-    intro i; fin_cases i <;> assumption
-  have hspan := hli.span_eq_top_of_card_eq_finrank (by simp)
-  have hmem : h b - h a ∈ Submodule.span K (Set.range ![ℓ₁, ℓ₂, ℓ₃]) := by
-    rw [hspan]; trivial
-  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun K).mp hmem
-  simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] at hc
-  set h' : α → Fin 3 → K := fun v =>
-    if v = y 0 then h a + c 0 • ℓ₁ else if v = y 1 then h a + c 0 • ℓ₁ + c 1 • ℓ₂ else h v
-    with hh'
-  have hV₁ : ∀ v ∈ V₁, h' v = h v := fun v hv => by
-    have h0 : v ≠ y 0 := fun h => hyV₁ 0 (h ▸ hv)
-    have h1 : v ≠ y 1 := fun h => hyV₁ 1 (h ▸ hv)
-    simp [hh', h0, h1]
-  have e0 : h' (y 0) = h a + c 0 • ℓ₁ := by simp [hh']
-  have e1 : h' (y 1) = h a + c 0 • ℓ₁ + c 1 • ℓ₂ := by simp [hh', y01.symm]
-  have hbeq : h b = h a + c 0 • ℓ₁ + c 1 • ℓ₂ + c 2 • ℓ₃ := by
-    calc h b = h a + (h b - h a) := by abel
-      _ = _ := by rw [← hc]; abel
-  refine ⟨h', fun f u w hf => ?_, by rw [hV₁ a ha], by rw [hV₁ b hb]⟩
-  have Qs : ∀ u w, ((h' u - h' w) ⬝ᵥ pt u = 0 ∧ (h' u - h' w) ⬝ᵥ pt w = 0) →
-      ((h' w - h' u) ⬝ᵥ pt w = 0 ∧ (h' w - h' u) ⬝ᵥ pt u = 0) := fun u w ⟨h1, h2⟩ => by
-    rw [← neg_sub, neg_dotProduct, neg_dotProduct, h1, h2]; simp
-  by_cases hfe : ∀ i, f ≠ e i
-  · obtain ⟨hu, hw⟩ := hsep f u w hf hfe
-    rw [hV₁ u hu, hV₁ w hw]
-    exact hh f u w (by simpa [Graph.induce_isLink] using ⟨hf, hu, hw⟩)
-  · push Not at hfe
-    obtain ⟨i, rfl⟩ := hfe
-    have hpa : (h' a - h' (y 0)) ⬝ᵥ pt a = 0 ∧ (h' a - h' (y 0)) ⬝ᵥ pt (y 0) = 0 := by
-      rw [hV₁ a ha, e0]
-      simp [smul_dotProduct, c1a, c10]
-    have hp1 : (h' (y 0) - h' (y 1)) ⬝ᵥ pt (y 0) = 0 ∧
-        (h' (y 0) - h' (y 1)) ⬝ᵥ pt (y 1) = 0 := by
-      rw [e0, e1]
-      simp [smul_dotProduct, c20, c21]
-    have hp2 : (h' (y 1) - h' b) ⬝ᵥ pt (y 1) = 0 ∧ (h' (y 1) - h' b) ⬝ᵥ pt b = 0 := by
-      rw [hV₁ b hb, e1, hbeq]
-      simp [smul_dotProduct, c31, c3b]
-    fin_cases i
-    · rcases hf.eq_and_eq_or_eq_and_eq l0 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-      · exact hpa
-      · exact Qs _ _ hpa
-    · rcases hf.eq_and_eq_or_eq_and_eq l1 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-      · exact hp1
-      · exact Qs _ _ hp1
-    · rcases hf.eq_and_eq_or_eq_and_eq l2 with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-      · exact hp2
-      · exact Qs _ _ hp2
-
-
 /-- **A height with prescribed planes at two bodies is a family of lifting planes** (a step of
 `lem:pencil-planes-meet`): a height `z ∈ L(q)` and affine functions `ha`, `hb` agreeing with `z`
 on the closed neighbourhoods of two bodies `a ≠ b` of `G` extend to a family in `F(q)`, as in
@@ -341,14 +167,50 @@ theorem _root_.Graph.liftingPlanesEval_apply_of_mem_closedNbhd {G : Graph α β}
     rw [sub_dotProduct, sub_eq_zero] at this
     simpa [Graph.liftingPlanesEval, hwV] using this
 
+/-- **The height on the ear** (a step of `lem:pencil-planes-meet`, *The differences for G*): for a
+family `h` of lifting planes of `G[V₁]`, some height `z ∈ L(q)` of `G` agrees with `h v` on the
+closed neighbourhood of every body `v ∈ V₁`. It takes the value of `h a` at `y 0`, that of `h b` at
+`y 1`, and `Φ h` elsewhere; it lies in `L(q)` by `Graph.mem_liftingSpace_of_ear`. -/
+theorem exists_mem_liftingSpace_extend_ear [Finite α] {G : Graph α β} {V₁ : Set α}
+    {y : Fin 2 → α} {a b : α} {e : Fin 3 → β} (hcover : V(G) = V₁ ∪ Set.range y)
+    (hinj : Function.Injective y) (hyV₁ : ∀ i, y i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁)
+    (hpath : ∀ i : Fin 3, G.IsLink (e i) (pathVertex a y b i.castSucc) (pathVertex a y b i.succ))
+    (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
+    {q : α × Fin 2 → K} (hq : G.IsAdmissiblePicture q) {h : α → Fin 3 → K}
+    (hh : h ∈ (G.induce V₁).liftingPlanes q) :
+    ∃ z ∈ G.liftingSpace q, ∀ v ∈ V₁, ∀ w ∈ G.closedNbhd v,
+      z w = h v ⬝ᵥ pencilPicturePoint q w := by
+  classical
+  set z : α → K := fun w =>
+    if w = y 0 then h a ⬝ᵥ pencilPicturePoint q w
+    else if w = y 1 then h b ⬝ᵥ pencilPicturePoint q w
+    else (G.induce V₁).liftingPlanesEval q h w with hz
+  have y10 : y 1 ≠ y 0 := fun h => by simpa using hinj h
+  have hne : ∀ w ∈ V₁, ∀ i, w ≠ y i := fun w hw i h => hyV₁ i (h ▸ hw)
+  have heq : ∀ v ∈ V₁, ∀ w ∈ G.closedNbhd v, z w = h v ⬝ᵥ pencilPicturePoint q w := by
+    intro v hv w hw
+    rcases G.mem_closedNbhd_induce_of_ear (k := 2) (by omega) hyV₁ ha hb hpath hsep hv hw with
+      hw | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · have hwV₁ : w ∈ V₁ := (G.induce V₁).closedNbhd_subset_vertexSet hv hw
+      simp only [hz, ite_eq_right (hne w hwV₁ 0), ite_eq_right (hne w hwV₁ 1)]
+      exact Graph.liftingPlanesEval_apply_of_mem_closedNbhd hh hv hw
+    · exact ite_eq_left rfl
+    · exact (ite_eq_right y10).trans (ite_eq_left rfl)
+  refine ⟨z, Graph.mem_liftingSpace_of_ear hcover hinj hyV₁ ha hb hpath hsep hq (fun w hw => ?_)
+    (fun v hv => ⟨h v, heq v hv⟩), heq⟩
+  rw [hcover] at hw
+  have h0 : w ≠ y 0 := fun h => hw (Or.inr ⟨0, h.symm⟩)
+  have h1 : w ≠ y 1 := fun h => hw (Or.inr ⟨1, h.symm⟩)
+  simp only [hz, ite_eq_right h0, ite_eq_right h1]
+  exact ((G.induce V₁).liftingPlanesEval_mem_liftingSpace hh).1 w fun h => hw (Or.inl h)
 
 /-- `lem:pencil-planes-meet`: at an admissible picture of `G`, whose open ear `a − y 0 − y 1 − b`
 on `V₁` has two interior bodies, general heights cut `Π_a ∩ Π_b` to dimension `3 − min(m, r)`, where
 `r` is the dimension of the differences of lifting planes of `G[V₁]`. `R` is rank openness
 (`exists_mvPolynomial_le_finrank_span_of_repr`) for the rows `lb i − la i`, which are linear in `z`
-by `exists_inv_of_isAdmissiblePicture`: they lie in the differences of `G[V₁]`, and the ear
-extension (`exists_mem_liftingPlanes_extend_ear`) reaches `min m r` independent rows. -/
-theorem _root_.Graph.exists_mvPolynomial_planesMeet {G : Graph α β}
+by `exists_inv_of_isAdmissiblePicture`: they lie in the differences of `G[V₁]`, and the heights of
+`exists_mem_liftingSpace_extend_ear` reach `min m r` independent rows. -/
+theorem _root_.Graph.exists_mvPolynomial_planesMeet [Finite α] {G : Graph α β}
     {V₁ : Set α} {y : Fin 2 → α} {a b : α} {e : Fin 3 → β} (hcover : V(G) = V₁ ∪ Set.range y)
     (hinj : Function.Injective y) (hyV₁ : ∀ i, y i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
     (hpath : ∀ i : Fin 3, G.IsLink (e i) (pathVertex a y b i.castSucc) (pathVertex a y b i.succ))
@@ -403,19 +265,13 @@ theorem _root_.Graph.exists_mvPolynomial_planesMeet {G : Graph α β}
       by_cases hi : i.val < min m r
       · simp only [d, hi, dite_true]; exact (B _).2
       · simp only [d, hi, dite_false]; exact E.zero_mem
-    have hex : ∀ i, ∃ h ∈ G.liftingPlanes q, h b - h a = d i := fun i => by
-      obtain ⟨h, hh, hhd⟩ := Graph.mem_liftingPlanesDiff.mp (hd i)
-      obtain ⟨h', hh', h1, h2⟩ := exists_mem_liftingPlanes_extend_ear hinj hyV₁ ha hb hpath hsep hq
-        (fun f u w hf => hh f u w hf)
-      exact ⟨h', hh', by rw [h1, h2, hhd]⟩
-    choose H hH hHd using hex
-    let z0 : α × Fin m → K := fun p => G.liftingPlanesEval q (H p.2) p.1
-    have hz0 : z0 ∈ G.liftingSpaceGrade q m :=
-      Graph.mem_liftingSpaceGrade.2 fun i => G.liftingPlanesEval_mem_liftingSpace (hH i)
+    choose h hh hhd using fun i => Graph.mem_liftingPlanesDiff.mp (hd i)
+    choose z hz hzh using fun i => exists_mem_liftingSpace_extend_ear hcover hinj hyV₁ ha hb hpath
+      hsep hq (hh i)
+    let z0 : α × Fin m → K := fun p => z p.2 p.1
+    have hz0 : z0 ∈ G.liftingSpaceGrade q m := Graph.mem_liftingSpaceGrade.2 hz
     have hFz : ∀ i, F z0 i = d i := fun i => by
-      rw [hF z0 i (H i a) (H i b)
-        (fun p hp => G.liftingPlanesEval_apply_of_mem_closedNbhd (hH i) haV hp)
-        (fun p hp => G.liftingPlanesEval_apply_of_mem_closedNbhd (hH i) hbV hp), hHd]
+      rw [hF z0 i (h i a) (h i b) (hzh i a ha) (hzh i b hb), hhd]
     refine ⟨z0, hz0, ?_⟩
     have hli : LinearIndependent K
         (fun i : Fin (min m r) => (B ⟨i.val, lt_of_lt_of_le i.2 hNr⟩ : Fin 3 → K)) := by
