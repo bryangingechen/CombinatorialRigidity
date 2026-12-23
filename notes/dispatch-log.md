@@ -321,6 +321,19 @@ that adds this paragraph). The third was the coordinator's own (F19, F45): a han
 lemmas had other users, and one had none; a search of each name before the dispatch found it
 (`bb801f5f`). No new finding.
 
+**PENCIL-STEPS (Phase 47), 2026-12-23: no row was written, and this paragraph is the phase's record.**
+Five dispatches in cloud sessions, two at Sonnet and three at Opus, made eight commits (items 1 to 7),
+and a sixth, at Opus, read the text and checked the axioms at the close; the coordinator wrote item 8,
+a rename by a script, and the close itself. None was `BLOCKED`, escalated or killed. Defects that no gate reads, all
+caught on the coordinator's read: a count of interior bodies in one docstring (`fe99c511`), and four
+docstrings that named part (1) of a lemma that had lost its parts (`05aff5a6`). One was the
+coordinator's own (F19): a hand-off dictated a sentence on additive sets that is false at positive
+deficiency, and the worker used it (`662a8802`); since then a prompt says not to use a dictated
+sentence that is not true of the result, and to say so. The read at the close found one false sentence
+in the overview, on how the point of one body is moved, a conclusion of two lemmas that no proof
+used, and a redundant clause in a definition; the coordinator then took these two out (`63921695`,
+`bee9f3e5`).
+
 ## Findings
 
 (Distill recurring lessons here — one entry per lesson, rows cite it.

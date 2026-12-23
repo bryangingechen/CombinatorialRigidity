@@ -831,8 +831,8 @@ chapters rebuilt behind it as six (45b, GROUNDWORK; 45c, MERGE; 45d, RESTRUCTURE
 `notes/Phase46.md`; proof `notes/PencilNondeg.md`) opened 2026-12-22 with the PI and closed 2026-12-23: which multigraphs
 have a nondegenerate pencil realization, by two conditions on the graph, claim (c) as an equivalence with them, and which
 multigraphs satisfy claim (b). Summary: ROADMAP §46.
-**Phase 47** (PENCIL-STEPS, `notes/Phase47.md`) opened 2026-12-23: a Lean cleanup, the steps of the pencil induction at `d = 3`
-from the general ones. In progress. Summary: ROADMAP §47.
+**Phase 47** (PENCIL-STEPS, `notes/Phase47.md`) opened and closed 2026-12-23: a Lean cleanup, the steps of the pencil induction
+at `d = 3` from the general ones, and shorter proofs of others; no main result's statement changed. Summary: ROADMAP §47.
 Still queued, codenamed: **LIFT-RANK** (ORIGAMI, the planar-blocks / molecular-origami conjecture, and IDENT-PANEL as one
 question, `notes/LiftRank.md`, `notes/Origami.md`), the next phase to open; **PENCIL-FIGURES** (figures for the pencil chapters,
 after it, with the PI), planned in `notes/Phase45-design.md` §9.4; **PIN** (a second,

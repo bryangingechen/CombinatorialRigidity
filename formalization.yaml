@@ -342,7 +342,9 @@ status:
     conclusion of the second claim, on distinct points at adjacent bodies: those in which the ends of
     any two parallel edges lie in a set of bodies whose simple graph has deficiency zero
     (Graph.hasDistinctPencilRealization_tfae; in every dimension,
-    Graph.hasGradedDistinctPencilRealization_tfae).
+    Graph.hasGradedDistinctPencilRealization_tfae). Phase 47 (closed 2026-12-23) shortened the Lean
+    proof: most steps of the induction in dimension three are now the steps in every dimension, taken
+    at d = 3, and several other proofs are shorter. The main results' statements are unchanged.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]          # only Lean/mathlib standard axioms; no project-specific axioms

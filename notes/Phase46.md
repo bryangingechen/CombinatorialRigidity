@@ -21,8 +21,8 @@ most two neighbours that are hubs, that is, `|N_{≥3}[v]| ≤ 3` at every body 
 | at a general nondegenerate realization the points of every path of two edges are independent | `holdsGenerally_linearIndepOn_path` | `lem:pencil-path-independent` |
 | so some nondegenerate realization restricts to one of every subgraph | `exists_isNondegPencilRealization_forall_restrict` | `lem:pencil-nondegenerate-restrict` |
 | different panels at every edge in no triangle, equal panels in a triangle | `holdsGenerally_plane_ne`, `IsNondegPencilPlaneRealization.plane_eq_of_triangle` | `lem:pencil-distinct-panels` |
-| distinct points and panels at the deficiency rank, for simple graphs with (A) and no triangle | `exists_hasPencilPanelRealization_distinct` (`Generic.lean`) | `thm:pencil-distinct-points-panels` |
-| claim (b) for multigraphs without loops: iff `def_d(G) = def_d(G_s)`, iff the ends of any two parallel edges lie in a set `X` with `def_d(G_s[X]) = 0` | `Graph.hasGradedDistinctPencilRealization_tfae` (`Generic.lean`) | `thm:pencil-parallel-edges` |
+| distinct points and panels at the deficiency rank, for simple graphs with (A) and no triangle | `exists_hasPencilPanelRealization_distinct` (`NondegenerateRank.lean`) | `thm:pencil-distinct-points-panels` |
+| claim (b) for multigraphs without loops: iff `def_d(G) = def_d(G_s)`, iff the ends of any two parallel edges lie in a set `X` with `def_d(G_s[X]) = 0` | `Graph.hasGradedDistinctPencilRealization_tfae` (`NondegenerateRank.lean`) | `thm:pencil-parallel-edges` |
 
 One main result's statement changed, claim (c), at the PI's word. Of the overview's four open questions two are answered, on nondegenerate
 realizations and on parallel edges, and one in part, on distinct points and panels; two are left. The old proofs of `lem:pencil-nondegenerate-dimensions`, by a projection

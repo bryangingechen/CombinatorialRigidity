@@ -300,9 +300,9 @@ with at least one body does if and only if the two ends of any two parallel
 edges lie in a set of bodies whose simple graph, with one edge between any two
 adjacent bodies of the set, has deficiency zero.
 
-Phase 47, in progress, shortens the Lean proof: its steps in dimension three
-are taken from the steps in every dimension. No main result's statement
-changes.
+Phase 47 (closed 2026-12-23) shortened the Lean proof: most of its steps in
+dimension three are now the steps in every dimension, taken at `d = 3`. No
+main result's statement changed.
 
 See `ROADMAP.md` for the canonical hand-off doc — directory layout, status,
 mathematical plan, and engineering conventions. `DESIGN.md` carries

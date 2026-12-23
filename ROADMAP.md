@@ -192,7 +192,7 @@ to `<path>` here (with Lean sources rehomed under `CombinatorialRigidity/`).
 | 44. The pencil proof against its sources (post-program) — PENCIL-SCENES | the exposition and citations of the three pencil chapters; in `Molecular/Molecule/Pencil/`, one rename, docstrings and the flat split in every dimension; no main result's statement | ✓ Complete — each classical piece of the three pencil chapters cites its source, the road map says what is classical and what is new, and the flat split is proved in every dimension; no main result's statement changed (see `notes/Phase44.md`; plan `notes/PencilScenes.md`) |
 | 45. The pencil proof made readable (post-program) — PENCIL-READ | the exposition of the pencil proof, and in `Molecular/Molecule/Pencil/` names and shorter proofs; no main result's statement (sub-lettered, 45a–45d) | ✓ Complete — one new chapter tells the proof from start to finish, and six chapters behind it give it in full in every dimension, in place of the three earlier ones; no main result's statement changed (see `notes/Phase45d.md`; plan `notes/Phase45-design.md`) |
 | 46. Which multigraphs have a nondegenerate pencil realization (post-program) — PENCIL-NONDEG | a characterization by two conditions on the graph, claim (c) restated with them, and which multigraphs satisfy claim (b); `Molecular/Molecule/Pencil/` | ✓ Complete — two conditions on the graph decide it, in every dimension `d ≥ 3` and over every infinite field, and claim (c) is an equivalence with them; the multigraphs that satisfy the conclusion of claim (b) are characterized too (see `notes/Phase46.md`; proof `notes/PencilNondeg.md`) |
-| 47. The steps of the pencil induction in dimension three from the general ones (post-program) — PENCIL-STEPS | a Lean cleanup in `Molecular/Molecule/Pencil/`; no main result's statement | in progress (see `notes/Phase47.md`) |
+| 47. The steps of the pencil induction in dimension three from the general ones (post-program) — PENCIL-STEPS | a Lean cleanup in `Molecular/Molecule/Pencil/`; no main result's statement | ✓ Complete — most steps in dimension three are the general ones at one height, other proofs of the induction are shorter, and 38 files have new names; no main result's statement changed (see `notes/Phase47.md`) |
 
 The Status table is a **thin index**: each cell is a status marker plus
 at most one short scope clause and a `(see notes/PhaseN.md)` pointer —
@@ -1441,11 +1441,15 @@ in which the ends of any two parallel edges lie in a set of bodies whose simple 
 
 ### Phase 47 — The steps of the pencil induction in dimension three from the general ones (PENCIL-STEPS, post-program)
 
-**In progress** (opened 2026-12-23 at the PI's word; work log `notes/Phase47.md`). A Lean cleanup, run in cloud sessions. The
-induction on lifted pictures in dimension three has a theorem of its own for most of its steps, beside the one in every dimension. The
-phase applies the general theorems in their place and deletes the second ones with the lemmas that only they use, about 500 lines. It then
-shortens some other proofs of the induction, by findings of Phase 45 (the PI, 2026-12-23: the coordinator may approve shorter proofs), and
-renames files in `Pencil/Lifted/` and `Pencil/EveryDimension/`. No main result's statement changes. Next: LIFT-RANK, then PENCIL-FIGURES.
+**✓ Complete** (opened at the PI's word and closed on 2026-12-23; work log `notes/Phase47.md`). A Lean cleanup, run in cloud
+sessions: 2,140 lines of Lean fewer, and no main result's statement changed. The induction on lifted pictures in dimension three
+had a theorem of its own for most of its steps, beside the one in every dimension. Now the cycle, the contractions, the step at
+equal deficiencies and the chains with three or more interior bodies are the general theorems at one height. The steps at one and
+two interior bodies are for dimension three alone, and stay. The PI left shorter proofs to the coordinator, and so other proofs
+changed too: the search for an additive set, the lifting planes along a chain, the star lemmas, the steps at one and two interior
+bodies, which no longer suppose that the ends are not adjacent, and the lifts for nondegenerate realizations. 38 files in
+`Pencil/Lifted/` and `Pencil/EveryDimension/` have names in the words of the blueprint. The lemmas whose statements changed are listed
+for the PI in `notes/pencil-read/unread-by-the-pi.md`, section 8. Next: LIFT-RANK, then PENCIL-FIGURES. Detail → `notes/Phase47.md`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 
@@ -1482,7 +1486,7 @@ as Phase 44, closed 2026-11-13, §44 above. On 2026-11-15 the PI asked for **PEN
 of ORIGAMI, and it opened the same day as Phase 45, closed 2026-12-22, §45 above. On 2026-11-18 the PI queued **PENCIL-FIGURES** and **PENCIL-NONDEG**
 behind it, ahead of ORIGAMI. On 2026-12-22 the PI put PENCIL-NONDEG first and opened it as Phase 46, closed
 2026-12-23, §46 above, and on 2026-12-22 put a Lean cleanup, **PENCIL-STEPS**, ahead of PENCIL-FIGURES. It also queued
-ORIGAMI and IDENT-PANEL as one phase, **LIFT-RANK**. PENCIL-STEPS opened on 2026-12-23 as Phase 47, §47 above, and the PI
+ORIGAMI and IDENT-PANEL as one phase, **LIFT-RANK**. PENCIL-STEPS opened on 2026-12-23 as Phase 47, closed the same day, §47 above, and the PI
 set the order after it: **LIFT-RANK, then PENCIL-FIGURES**, each opened when the one before it closes.)
 A longer **unqueued**
 idea backlog from the same survey (KT-template subvariety questions,
@@ -1605,7 +1609,7 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
   proof `notes/PencilNondeg.md`). **Next:** PENCIL-STEPS (below).
 - **PENCIL-STEPS** — a Lean cleanup: the steps of the pencil induction at `d = 3` proved from the general ones, by one
   application each, and then the file names in `Pencil/Lifted/` and `Pencil/EveryDimension/`. The PI put it ahead of
-  PENCIL-FIGURES on 2026-12-22, to run in cloud sessions while the PI reads. Open since 2026-12-23 as Phase 47 (§47 above; work log
+  PENCIL-FIGURES on 2026-12-22, to run in cloud sessions while the PI reads. Phase 47, opened and closed 2026-12-23 (§47 above; work log
   `notes/Phase47.md`). **Next:** LIFT-RANK (below).
 - **LIFT-RANK** — ORIGAMI and IDENT-PANEL as one question: does a general lift of a general flat picture, flat on every rigid
   body, have the rank of the framework in general position? The lifted form of the pencil theorem is the case of the closed

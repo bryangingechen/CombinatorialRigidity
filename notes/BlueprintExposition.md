@@ -2118,6 +2118,15 @@ an argument changed it became shorter: `lem:pencil-nondegenerate-dimensions`, wi
 start to finish found no false statement and no formalization aside; it changed the openings of two subsections.
 **Result: unchanged, 0 pending / 50 done / 1 closed as superseded** (of 51).
 
+### Phase 47 (PENCIL-STEPS: the steps of the pencil induction at `d = 3` from the general ones, structural edit — no new chapter)
+
+**No new entries — judged at the close (2026-12-23).** The phase has no new mathematics: it replaced Lean proofs by shorter ones, most
+often by the text's own argument. Where the text changed, a statement lost a hypothesis or a conclusion that no proof used
+(`thm:pencil-chain-one`, `thm:pencil-chain-two`, `lem:pencil-insertion-two`, the star lemmas), and its proof became shorter or stayed. The
+close's read of `pencil-induction.tex` from start to finish found no false statement; it added one sentence to the proof of
+`lem:pencil-chain-one-base` and corrected one sentence of the overview.
+**Result: unchanged, 0 pending / 50 done / 1 closed as superseded** (of 51).
+
 ## Retroactive coverage
 
 - **Molecular program (Phases 17–22a): scanned 2026-06-04** — candidates folded
