@@ -961,7 +961,7 @@ theorem holdsGenerally_earFree_witness : ∃ W₀ x a b, (K₂₃).IsPencilGoodE
 /-- **Distinct points and distinct panels at the deficiency rank, at `K_{2,3}`**:
 `exists_hasPencilPanelRealization_distinct` (`thm:pencil-distinct-points-panels`) over `ℝ` at the
 complete bipartite graph `K_{2,3}`, with every hypothesis discharged. `K_{2,3}` is simple
-(`ofSimpleGraph_simple`), its closed hub-neighbourhoods have at most three members, as it is
+(`ofSimpleGraph_simple`), its hubs have at most two neighbours that are hubs, as it is
 nondegeneracy-feasible (`k23_pencilNondegFeasible`), and it is bipartite, so it has no triangle. Its
 deficiency is zero, as its planar deficiency is (`k23_deficiency_two`), so the rank is
 `6 · (5 - 1) = 24`. Its five bodies form a planar-rigid set. -/

@@ -495,7 +495,7 @@ theorem hasNondegLiftRank_of_forall_deficiency_two_ne_zero [Infinite K] [Finite 
   classical
   have := Fintype.ofFinite α
   have : G.Simple := hG.simple
-  obtain ⟨hF1, -⟩ := hfeas.hub_conditions
+  have hF1 := hfeas.ncard_closedHubNbhd_le_three
   obtain ⟨ends, Patt, hends, hPatt0, hPatt⟩ := hatt
   have h3 := hG.three_le_ncard_closedNbhd
   obtain ⟨Pm, hPm0, hPm⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K) hG.simple.toLoopless

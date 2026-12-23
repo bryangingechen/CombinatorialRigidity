@@ -9,7 +9,8 @@ coordinator's. The project's own; the study did no literature search, and no cla
 
 A *hub* is a body of degree at least three, and `A_v = N_{≥3}[v]`. Let `K` be an infinite field, `d ≥ 3`, and `G` a
 finite multigraph without loops. Then `G` has a pencil realization that is nondegenerate in dimension `d` exactly when
-- **(A)** `|A_v| ≤ 3` at every body `v`, and
+- **(A)** `|A_v| ≤ 3` at every body `v`, that is, every body of degree at least three has at most two neighbours of degree at
+  least three, and
 - **(B)** no triangle of `G` contains two hubs.
 
 **Status: proved on paper, and in Lean** (Phase 46: `pencilNondegFeasible_iff` at `d = 3`, item 1;

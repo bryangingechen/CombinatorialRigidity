@@ -353,7 +353,8 @@ theorem exists_earExtend_poly [Infinite K] [Finite α] {G : Graph α β}
         ∀ v ∈ W₀ \ {x}, ∃ c : K, c ≠ 0 ∧ steerPoint hubSel s v = c • steerPoint hubSelL t v := by
   classical
   have := Fintype.ofFinite α
-  obtain ⟨hF1, hF2⟩ := hfeas.hub_conditions
+  have hF1 := hfeas.ncard_closedHubNbhd_le_three
+  have hF2 := hfeas.hub_conditions.2
   set X := W₀ \ {x} with hX
   set H : α → Set α := fun v => {h | h ∈ (G.induce X).closedNbhd v ∧ G.PencilHub h} with hH
   obtain ⟨E, hE, hEt⟩ := exists_earExtend_cond_poly (K := K) (H := H) hL
@@ -949,7 +950,7 @@ theorem exists_earFree_gammaL [Fintype α] [Finite β] {G : Graph α β}
       planeDiff u w y ≠ 0) :
     ∃ t₀ : α × Fin 7 × Fin 4 → K, ∀ v ∈ W₀ \ {x}, ∃ c : K, c ≠ 0 ∧
       steerPoint hubSelL t₀ v = c • pencilConfigPoint q (fun a => y (Sum.inl a)) v := by
-  obtain ⟨hF1, -⟩ := hfeas.hub_conditions
+  have hF1 := hfeas.ncard_closedHubNbhd_le_three
   set X := W₀ \ {x} with hX
   set Y := G.induce X with hY
   set H : α → Set α := fun v => {h | h ∈ Y.closedNbhd v ∧ G.PencilHub h} with hH
@@ -1076,7 +1077,7 @@ theorem holdsGenerally_earFree [Infinite K] [Finite α] [Finite β] {G : Graph �
     EarLiftCondition (K := K) G hubSel nbrSel x a b := by
   classical
   have := Fintype.ofFinite α
-  obtain ⟨hF1, -⟩ := hfeas.hub_conditions
+  have hF1 := hfeas.ncard_closedHubNbhd_le_three
   set X := W₀ \ {x} with hX
   set Y := G.induce X with hY
   have hVY : V(Y) = X := Graph.vertexSet_induce G X

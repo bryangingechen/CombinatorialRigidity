@@ -5,7 +5,7 @@ This chapter proves the third claim of the pencil realization theorem in
 every dimension $d \ge 3$ (\cref{cor:pencil-claims}). Over an infinite
 field, a simple graph has a pencil realization at the deficiency rank that
 is nondegenerate in dimension $d$ exactly when it satisfies two conditions:
-at every body, at most three among the body and its neighbours have degree
+every body of degree at least three has at most two neighbours of degree
 at least three, and no triangle contains two bodies of degree at least
 three. The conditions are necessary for every
 realization that is nondegenerate in dimension $d$
@@ -260,7 +260,9 @@ none.
   Let $K$ be infinite, and let $G$ be a multigraph without loops. Then $G$
   has a nondegenerate realization exactly when
   \begin{enumerate}
-    \item[(A)] $|N_{\ge 3}[v]| \le 3$ at every body $v$, and
+    \item[(A)] every body of degree at least three has at most two
+      neighbours of degree at least three, that is,
+      $|N_{\ge 3}[v]| \le 3$ at every body $v$, and
     \item[(B)] no triangle of $G$ contains two bodies of degree at least
       three.
   \end{enumerate}
@@ -1918,8 +1920,9 @@ cases.
   has a pencil realization that is nondegenerate in dimension $d$
   (\cref{def:pencil-d-nondegenerate}) exactly when it has a nondegenerate
   pencil realization (\cref{def:pencil-nondegenerate}). If $G$ has no
-  loops, it has them exactly when $|N_{\ge 3}[v]| \le 3$ at every body $v$
-  and no triangle of $G$ contains two bodies of degree at least three.
+  loops, it has them exactly when every body of degree at least three has
+  at most two neighbours of degree at least three, and no triangle of $G$
+  contains two bodies of degree at least three.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -2022,10 +2025,10 @@ the proof of the pencil realization theorem in every dimension.
       normals at adjacent bodies (\cref{def:pencil-d-distinct-realization}).
     \item[(c)] If $G$ is simple, it has a pencil realization at the
       deficiency rank that is nondegenerate in dimension $d$
-      (\cref{def:pencil-d-nondegenerate}) if and only if
-      $|N_{\ge 3}[v]| \le 3$ at every body $v$
-      (\cref{def:pencil-closed-nbhd}) and no triangle of $G$ contains two
-      bodies of degree at least three.
+      (\cref{def:pencil-d-nondegenerate}) if and only if every body of
+      degree at least three has at most two neighbours of degree at least
+      three, and no triangle of $G$ contains two bodies of degree at least
+      three.
   \end{enumerate}
 \end{corollary}
 \begin{proof}
@@ -2178,7 +2181,8 @@ For a simple graph this can be joined with the deficiency rank.
   \uses{def:pencil-nondegenerate, def:pencil-deficiency-rank,
         def:pencil-closed-nbhd}
   Let $K$ be infinite and $d = 3$, and let $G$ be a simple graph with at
-  least one body and with $|N_{\ge 3}[v]| \le 3$ at every body $v$.
+  least one body in which every body of degree at least three has at most
+  two neighbours of degree at least three.
   \begin{enumerate}
     \item If no triangle of $G$ contains two bodies of degree at least
       three, then $G$ has a nondegenerate realization at the deficiency rank

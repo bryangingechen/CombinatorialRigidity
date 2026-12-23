@@ -287,6 +287,13 @@ number of edges at it, with a loop counted twice.
   finite multigraphs (\cref{thm:pencil-realization-theorem}).
 \end{fmlnote}
 
+If $G$ has no loops, then $|N_{\ge 3}[v]| \le 3$ at every body $v$ exactly
+when every body of degree at least three has at most two neighbours of
+degree at least three. Indeed, if $v$ has degree at least three, then
+$N_{\ge 3}[v]$ consists of $v$ and these neighbours. If $v$ has degree at
+most two, then $N_{\ge 3}[v]$ is contained in the set of the neighbours of
+$v$, which are at most two.
+
 \begin{lemma}[The incidence at adjacent bodies]
   \label{lem:pencil-adjacent-incidence}
   \lean{CombinatorialRigidity.Molecular.HasPencilPlaneRealization.normal_mem_plane_of_mem_closedNbhd}
@@ -543,9 +550,10 @@ $w \in N[v]$ do not lie on a line when there are three of them.
   \uses{def:pencil-d-nondegenerate, def:pencil-closed-nbhd}
   Let $d \ge 3$, and let $G$ be a multigraph that has a pencil
   realization that is nondegenerate in dimension $d$
-  (\cref{def:pencil-d-nondegenerate}). Then $|N_{\ge 3}[v]| \le 3$ at
-  every body $v$, and no triangle of $G$ contains two bodies of degree
-  at least three.
+  (\cref{def:pencil-d-nondegenerate}). Then every body of degree at least
+  three has at most two neighbours of degree at least three, that is,
+  $|N_{\ge 3}[v]| \le 3$ at every body $v$, and no triangle of $G$ contains
+  two bodies of degree at least three.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -556,6 +564,7 @@ $w \in N[v]$ do not lie on a line when there are three of them.
   two bodies of some $N_{\ge 3}[v]$. If $m$ linearly independent vectors
   lie in $\Pi_w$ for every $w \in T$, then $m \le 4 - |T|$, by (ii).
 
+  By (i), $G$ has no loops, so the two forms of the first condition agree.
   Suppose that some $N_{\ge 3}[v]$ contains a set $T$ of four bodies.
   The nonzero vector $b_v$ lies in $\Pi_w$ for every $w \in T$. So
   $1 \le 4 - 4$, a contradiction.
@@ -989,8 +998,9 @@ the two conditions of claim (c).
   \uses{def:pencil-nondegenerate}
   Let $d = 3$, and let $G$ be a finite multigraph that has a
   nondegenerate pencil realization (\cref{def:pencil-nondegenerate}).
-  Then $|N_{\ge 3}[v]| \le 3$ at every body $v$, and no triangle of $G$
-  contains two bodies of degree at least three.
+  Then every body of degree at least three has at most two neighbours of
+  degree at least three, that is, $|N_{\ge 3}[v]| \le 3$ at every body $v$,
+  and no triangle of $G$ contains two bodies of degree at least three.
 \end{lemma}
 \begin{proof}
   \leanok

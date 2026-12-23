@@ -103,18 +103,20 @@ it has at most three members (`ncard_closedNbhd_le_three_of_not_pencilHub`). -/
 def _root_.Graph.closedNbhd (G : Graph α β) (v : α) : Set α :=
   {w | w = v ∨ ∃ e, G.IsLink e v w}
 
-/-- **The two conditions on the hubs** (claim (c) of `thm:pencil-realization-theorem`): (A) at every
-body, at most three among the body and its neighbours have degree at least three, that is, every
-closed hub-neighbourhood (`Graph.closedHubNbhd`) has at most three members; and (B) no triangle
-contains two bodies of degree at least three. In (B) the triangle is `x, y, z`, three different
-bodies with an edge between every two, and `y` and `z` are its two hubs. A multigraph with a
-nondegenerate pencil realization satisfies them (`PencilNondegFeasible.hub_conditions`, and
-`GradedPencilNondegFeasible.hub_conditions` in every dimension). Over an infinite field they are
-sufficient for a finite multigraph without loops (`pencilNondegFeasible_iff`). The degree is a
-natural number, zero where infinitely many edges meet, so for an infinite multigraph (A) and (B) say
-less. -/
+/-- **The two conditions on the hubs** (claim (c) of `thm:pencil-realization-theorem`): (A) every
+body of degree at least three has at most two neighbours of degree at least three; and (B) no
+triangle contains two bodies of degree at least three. In (B) the triangle is `x, y, z`, three
+different bodies with an edge between every two, and `y` and `z` are its two hubs. For a finite
+multigraph without loops, (A) says that every closed hub-neighbourhood (`Graph.closedHubNbhd`) has
+at most three members, the form that the proofs use
+(`Graph.PencilHubConditions.ncard_closedHubNbhd_le_three`, `Graph.ncard_pencilHub_adj_le_two`). A
+multigraph with a nondegenerate pencil realization satisfies them
+(`PencilNondegFeasible.hub_conditions`, and `GradedPencilNondegFeasible.hub_conditions` in every
+dimension). Over an infinite field they are sufficient for a finite multigraph without loops
+(`pencilNondegFeasible_iff`). The degree is a natural number, zero where infinitely many edges meet,
+so for an infinite multigraph (A) and (B) say less. -/
 def _root_.Graph.PencilHubConditions (G : Graph α β) : Prop :=
-  (∀ v, (G.closedHubNbhd v).ncard ≤ 3) ∧
+  (∀ v, G.PencilHub v → {w | G.PencilHub w ∧ G.Adj v w}.ncard ≤ 2) ∧
   (∀ e₁ e₂ e₃ x y z, x ≠ y → y ≠ z → x ≠ z → G.IsLink e₁ x y → G.IsLink e₂ y z →
     G.IsLink e₃ z x → G.PencilHub y → G.PencilHub z → False)
 
@@ -445,6 +447,46 @@ theorem ncard_closedNbhd_le_three_of_not_pencilHub [Finite β] {G : Graph α β}
     _ ≤ 2 + 1 := Nat.add_le_add_right hNcard 1
     _ = 3 := by norm_num
 
+/-- **The closed hub-neighbourhood of a hub** is the hub and its neighbours that are hubs. -/
+theorem _root_.Graph.closedHubNbhd_eq_insert {G : Graph α β} {v : α} (hv : G.PencilHub v) :
+    G.closedHubNbhd v = insert v {w | G.PencilHub w ∧ G.Adj v w} := by
+  ext w
+  constructor
+  · rintro ⟨hw, rfl | h⟩
+    exacts [Or.inl rfl, Or.inr ⟨hw, h⟩]
+  · rintro (rfl | ⟨hw, h⟩)
+    exacts [⟨hv, Or.inl rfl⟩, ⟨hw, Or.inr h⟩]
+
+/-- **A closed hub-neighbourhood of three members leaves a hub two neighbours that are hubs**: in a
+multigraph without loops the hub is not its own neighbour. With this,
+`PencilNondegFeasible.hub_conditions` gives the first of the two hub conditions. -/
+theorem _root_.Graph.ncard_pencilHub_adj_le_two {G : Graph α β} [G.Loopless] {v : α}
+    (hv : G.PencilHub v) (h : (G.closedHubNbhd v).ncard ≤ 3) :
+    {w | G.PencilHub w ∧ G.Adj v w}.ncard ≤ 2 := by
+  have hnot : v ∉ {w | G.PencilHub w ∧ G.Adj v w} := by
+    rintro ⟨-, e, he⟩
+    exact he.ne rfl
+  rcases Set.finite_or_infinite {w | G.PencilHub w ∧ G.Adj v w} with hfin | hinf
+  · rw [Graph.closedHubNbhd_eq_insert hv, Set.ncard_insert_of_notMem hnot hfin] at h
+    omega
+  · rw [hinf.ncard]
+    omega
+
+/-- **The first hub condition, at every body** (`Graph.PencilHubConditions`): every closed
+hub-neighbourhood has at most three members. At a hub these are the hub and at most two neighbours,
+and a body that is not a hub has at most two neighbours
+(`ncard_closedNbhd_le_three_of_not_pencilHub`). -/
+theorem _root_.Graph.PencilHubConditions.ncard_closedHubNbhd_le_three [Finite α] [Finite β]
+    {G : Graph α β} (h : G.PencilHubConditions) (v : α) : (G.closedHubNbhd v).ncard ≤ 3 := by
+  by_cases hv : G.PencilHub v
+  · have h2 := h.1 v hv
+    have h3 := Set.ncard_insert_le v {w | G.PencilHub w ∧ G.Adj v w}
+    rw [Graph.closedHubNbhd_eq_insert hv]
+    omega
+  · have hsub : G.closedHubNbhd v ⊆ G.closedNbhd v := fun _ hw => hw.2
+    exact (Set.ncard_le_ncard hsub (Set.toFinite _)).trans
+      (ncard_closedNbhd_le_three_of_not_pencilHub hv)
+
 /-! ## Three independent vectors of `K⁴`
 
 Independence on a set `{x, y, z}` of three distinct bodies, read as that of the family
@@ -618,15 +660,12 @@ theorem not_pencilNondegFeasible_of_triangle_two_hubs {G : Graph α β}
     fin_cases i
     exacts [hxV, hyV, hzV]
 
-/-- **Feasibility bounds the hub neighbourhoods** (`lem:pencil-nondegenerate-necessary`): if `G` is
-nondegeneracy-feasible, it satisfies the two hub conditions (`Graph.PencilHubConditions`): every
-closed hub-neighbourhood has at most three members
-(`ncard_closedHubNbhd_le_three_of_isNondegPencilRealization`; it is empty at a body outside `V(G)`),
-and no triangle contains two pencil hubs (`not_pencilNondegFeasible_of_triangle_two_hubs`). -/
-theorem PencilNondegFeasible.hub_conditions [Finite α] {G : Graph α β}
-    (hfeas : PencilNondegFeasible K G) : G.PencilHubConditions := by
-  refine ⟨fun w => ?_, fun e₁ e₂ e₃ x y z hxy hyz hxz h₁ h₂ h₃ hy hz =>
-    not_pencilNondegFeasible_of_triangle_two_hubs hxy hyz hxz h₁ h₂ h₃ hy hz hfeas⟩
+/-- **Feasibility bounds the hub neighbourhoods** (a step of `lem:pencil-nondegenerate-necessary`):
+if `G` is nondegeneracy-feasible, every closed hub-neighbourhood has at most three members
+(`ncard_closedHubNbhd_le_three_of_isNondegPencilRealization`; it is empty at a body outside
+`V(G)`). -/
+theorem PencilNondegFeasible.ncard_closedHubNbhd_le_three [Finite α] {G : Graph α β}
+    (hfeas : PencilNondegFeasible K G) (w : α) : (G.closedHubNbhd w).ncard ≤ 3 := by
   obtain ⟨F, normal, point, hnd⟩ := hfeas
   by_cases hw : w ∈ V(G)
   · exact ncard_closedHubNbhd_le_three_of_isNondegPencilRealization hnd hw
@@ -636,6 +675,20 @@ theorem PencilNondegFeasible.hub_conditions [Finite α] {G : Graph α β}
       · exact hw hxhub.1
       · exact hw hlink.left_mem
     rw [hempty]; simp
+
+/-- **A feasible graph satisfies the two hub conditions** (`lem:pencil-nondegenerate-necessary`): if
+`G` is nondegeneracy-feasible, a hub has at most two neighbours that are hubs, as its closed
+hub-neighbourhood has at most three members (`PencilNondegFeasible.ncard_closedHubNbhd_le_three`)
+and `G` has no loops, and no triangle contains two pencil hubs
+(`not_pencilNondegFeasible_of_triangle_two_hubs`). -/
+theorem PencilNondegFeasible.hub_conditions [Finite α] {G : Graph α β}
+    (hfeas : PencilNondegFeasible K G) : G.PencilHubConditions := by
+  have : G.Loopless := by
+    obtain ⟨F, normal, point, hnd⟩ := hfeas
+    exact ⟨fun e v he => zero_ne_one ((hnd.2.1 e v v he).injective (a₁ := 0) (a₂ := 1) rfl)⟩
+  exact ⟨fun v hv => Graph.ncard_pencilHub_adj_le_two hv (hfeas.ncard_closedHubNbhd_le_three v),
+    fun e₁ e₂ e₃ x y z hxy hyz hxz h₁ h₂ h₃ hy hz =>
+      not_pencilNondegFeasible_of_triangle_two_hubs hxy hyz hxz h₁ h₂ h₃ hy hz hfeas⟩
 
 /-- **Two hubs with three common neighbours** (`lem:pencil-three-common-neighbours`, its first
 part): if `a ≠ b` are pencil hubs of `G` with common neighbours `x, y, z` whose points are linearly

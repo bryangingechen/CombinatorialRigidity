@@ -264,7 +264,8 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_penda
     (∃ y u w : α, G.degree y = 2 ∧ G.degree u = 2 ∧ G.Adj y u ∧ G.Adj y w ∧ G.Adj u w ∧
       4 ≤ G.degree w) := by
   have := hG.simple
-  obtain ⟨hF1, hF2⟩ := hF
+  have hF1 := hF.ncard_closedHubNbhd_le_three
+  have hF2 := hF.2
   -- `W₀`, a minimal planar-rigid set
   obtain ⟨W₀, ⟨hW₀V, hW₀2, hW₀d⟩, hmin⟩ := Set.exists_min_image
     {Y : Set α | Y ⊆ V(G) ∧ 2 ≤ Y.ncard ∧ (G.induce Y).deficiency 2 = 0} Set.ncard

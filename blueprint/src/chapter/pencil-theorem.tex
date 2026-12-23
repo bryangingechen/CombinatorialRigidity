@@ -186,10 +186,9 @@ twice. A pencil realization is \emph{nondegenerate} when
       rank in which adjacent bodies have distinct panels. Equivalently,
       it has one in which adjacent bodies have distinct points.
     \item[(c)] If $G$ is simple, it has a nondegenerate pencil
-      realization of this rank if and only if the following two
-      conditions hold: at every body $v$, at most three bodies among $v$
-      and its neighbours have degree at least three, and no triangle of
-      $G$ contains two bodies of degree at least three.
+      realization of this rank if and only if every body of degree at
+      least three has at most two neighbours of degree at least three, and
+      no triangle of $G$ contains two bodies of degree at least three.
   \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -2690,8 +2689,8 @@ is said in \cref{sec:pencil-theorem-sources}.
 This subsection proves claim~(c) of \cref{thm:pencil-realization-theorem}:
 a simple graph has a nondegenerate pencil realization at the deficiency
 rank exactly when it satisfies two conditions. The first condition is that
-at every body $v$, at most three bodies among $v$ and its neighbours have
-degree at least three. The second is that no triangle contains two bodies
+every body of degree at least three has at most two neighbours of degree
+at least three. The second is that no triangle contains two bodies
 of degree at least three. Nondegeneracy is defined by conditions
 (i)--(iii) of \cref{sec:pencil-theorem-statement}. The proof has three
 steps. The two conditions on the graph are necessary for every
@@ -2762,7 +2761,8 @@ vectors changes no point, panel or hinge, and so it changes neither the
 three conditions nor the rank.
 
 \emph{A parametrization.} Suppose that $|N_{\ge 3}[v]| \le 3$ at every
-body $v$. This is the first condition of claim~(c), so it holds when $G$
+body $v$. This is the first condition of claim~(c), as a body of degree at
+most two has at most two neighbours, so it holds when $G$
 has a nondegenerate realization. For vectors $y_1$, $y_2$ and
 $y_3$ of $K^4$, let $y_1 \times y_2 \times y_3$ be the vector with
 $(y_1 \times y_2 \times y_3) \cdot \nu = \det[y_1, y_2, y_3, \nu]$ for every
@@ -3270,10 +3270,10 @@ two adjacent bodies of degree at least three.
       dimension $d$ of this rank in which adjacent bodies have distinct
       panels.
     \item[(c)] If $G$ is simple, it has a nondegenerate pencil
-      realization in dimension $d$ of this rank if and only if the
-      following two conditions hold: at every body $v$, at most three
-      bodies among $v$ and its neighbours have degree at least three, and
-      no triangle of $G$ contains two bodies of degree at least three.
+      realization in dimension $d$ of this rank if and only if every body
+      of degree at least three has at most two neighbours of degree at
+      least three, and no triangle of $G$ contains two bodies of degree at
+      least three.
   \end{enumerate}
 \end{restatedtheorem}
 
@@ -3916,8 +3916,8 @@ questions about dimension three.
     distinct panels?} Those that are two-edge-connected, have at least four
     bodies and have no planar-rigid set do
     (\cref{sec:pencil-theorem-nondegenerate}). So do those without triangles
-    in which, at every body $v$, at most three bodies among $v$ and its
-    neighbours have degree at least three
+    in which every body of degree at least three has at most two neighbours
+    of degree at least three
     (\cref{thm:pencil-distinct-points-panels}). $K_{2,3}$ is one of these, and
     it has a planar-rigid set. The triangle does not. Each
     of its panels contains its three points, so two different panels put the

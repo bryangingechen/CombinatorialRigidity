@@ -191,6 +191,13 @@ log's list. They were found at the close, in the history of the files.
   - `pencil-nondegenerate.tex`, `sec:pencil-parametrization`: `lem:pencil-finite-field` with its proof, new, and the sentence before it;
   - `pencil-theorem.tex`: in `sec:pencil-theorem-statement`, the last sentence of the paragraph "Claim (c)"; in
     `sec:pencil-theorem-prelim`, the sentence on finite fields in "General position".
+- The first of the two conditions in its simpler form (2026-12-23), wherever it is stated. The PI approved the sentence in claim (c);
+  new beside it:
+  - `pencil-realizations.tex`: the paragraph after the note on `def:pencil-closed-nbhd`, on the two forms; the statements of
+    `lem:pencil-d-nondegenerate-necessary`, with one sentence of its proof, and of `lem:pencil-nondegenerate-necessary`;
+  - `pencil-nondegenerate.tex`: condition (A) of `thm:pencil-nondegenerate-characterization`, and the hypothesis of
+    `thm:pencil-distinct-points-panels`;
+  - `pencil-theorem.tex`, `sec:pencil-theorem-nondegenerate`: the second sentence of "A parametrization".
 
 ## The findings on the Lean
 

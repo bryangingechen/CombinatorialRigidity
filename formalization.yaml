@@ -627,8 +627,8 @@ status:
       satisfies the conditioned pencil pair at n = 3 - a hinge-coplanar realization in which each
       body's hinges also pass through a common point of its panel, attaining rank D(|V|-1) - def(G~),
       with the points of adjacent bodies distinct when the multigraph is simple, and, for a simple
-      graph, a nondegenerate one at that rank if and only if at every body at most three among the
-      body and its neighbours have degree at least three and no triangle contains two bodies of
+      graph, a nondegenerate one at that rank if and only if every body of degree at least
+      three has at most two neighbours of degree at least three and no triangle contains two bodies of
       degree at least three (Graph.PencilHubConditions). It is pencilClaims_of_nonempty at a spanning multigraph, which has a body; since phase 43 that is the case d = 3 of the theorem
       in every dimension, Graph.graded_pencil_claims.
     sorry_count: 0
@@ -661,7 +661,7 @@ status:
       hyperplane) and containing a common (d-3)-flat of it, attaining rank D(|V|-1) - def(G~) with
       D = (d+1 choose 2); one whose normals at the two ends of each edge are linearly independent
       when the multigraph is simple; and, for a simple graph, a nondegenerate one at that rank if and
-      only if at every body at most three among the body and its neighbours have degree at least three
+      only if every body of degree at least three has at most two neighbours of degree at least three
       and no triangle contains two bodies of degree at least three (Graph.PencilHubConditions). Lean's m is d - 2 >= 1. At d = 3 the three claims are
       pencilClaims_of_nonempty's, which is proved so (phase 43). The route has no row of its own: the coverage
       Graph.SimpleConnectedTwoLeDegree.hasLiftedRankGrade (phase 42j: at every simple connected graph of minimum degree

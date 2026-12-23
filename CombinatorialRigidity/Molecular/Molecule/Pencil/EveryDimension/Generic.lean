@@ -303,14 +303,14 @@ theorem exists_isNondegPencilRealization_normal_ne [Infinite K] [Finite α] [Fin
 
 /-- **Distinct points and distinct panels in a triangle-free graph**
 (`thm:pencil-distinct-points-panels`, the second statement): over an infinite field, a finite simple
-graph with a body and no triangle, in which every closed hub-neighbourhood has at most three
-members, has a pencil realization of the deficiency rank in dimension three in which adjacent bodies
+graph with a body and no triangle, in which every hub has at most two neighbours that are hubs, has
+a pencil realization of the deficiency rank in dimension three in which adjacent bodies
 have both distinct points and distinct panels: the points at the two ends of every link are linearly
 independent, and so are the normals. Without triangles, the second hub condition is empty and
 `exists_isNondegPencilRealization_normal_ne` applies to every edge. -/
 theorem exists_hasPencilPanelRealization_distinct [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hS : G.Simple) (hne : V(G).Nonempty)
-    (hA : ∀ v, (G.closedHubNbhd v).ncard ≤ 3)
+    (hA : ∀ v, G.PencilHub v → {w | G.PencilHub w ∧ G.Adj v w}.ncard ≤ 2)
     (htri : ∀ u v w, G.Adj u v → G.Adj u w → ¬ G.Adj v w) :
     ∃ (F : BodyHingeFramework K 2 α β) (normal point : α → Fin 4 → K),
       HasPencilPanelRealization G F normal point ∧

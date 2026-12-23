@@ -1426,8 +1426,8 @@ PENCIL-FIGURES. Next: PENCIL-NONDEG, opened the same day as Phase 46 (§46). Det
 
 **In progress** (opened 2026-12-22 with the PI, who put it ahead of PENCIL-FIGURES; work log `notes/Phase46.md`, theorem
 and proof `notes/PencilNondeg.md`). Claim (c) of the pencil realization theorem supposed that the graph has a nondegenerate
-pencil realization, and two conditions on the graph were known to be necessary for one: (A) at every body, at most three
-among the body and its neighbours have degree at least three; (B) no triangle contains two bodies of degree at least
+pencil realization, and two conditions on the graph were known to be necessary for one: (A) every body of degree at
+least three has at most two neighbours of degree at least three; (B) no triangle contains two bodies of degree at least
 three. A read-only study found a proof on paper that they are sufficient, for every finite multigraph without loops, in
 every dimension `d ≥ 3` and over every infinite field, and the coordinator checked each step. So this is a formalization
 and not research. The phase proves the characterization in Lean, first at `d = 3`; restates claim (c) with the two

@@ -10,8 +10,9 @@ a finite field the two conditions are not sufficient (item 7). **Next: item 8, t
 ## Current state
 
 **Items 1 to 7 are done**, so the theorem is: a finite multigraph without loops has a pencil realization that is
-nondegenerate in dimension `d ≥ 3`, over an infinite field, exactly when (A) `|N_{≥3}[v]| ≤ 3` at every body `v` and (B) no
-triangle contains two bodies of degree at least three. At `d = 3` it is `pencilNondegFeasible_iff`
+nondegenerate in dimension `d ≥ 3`, over an infinite field, exactly when (A) every body of degree at least three has at most two
+neighbours of degree at least three, that is, `|N_{≥3}[v]| ≤ 3` at every body `v`, and (B) no triangle contains two bodies of
+degree at least three. At `d = 3` it is `pencilNondegFeasible_iff`
 (`thm:pencil-nondegenerate-characterization`), and in dimension `d` `gradedPencilNondegFeasible_iff_hub_conditions`
 (`lem:pencil-nondegenerate-dimensions`), both in `EveryDimension/Characterization.lean`. The old proof of the second, by a
 projection to `K⁴`, is deleted. Claim (c) of the pencil realization theorem is now an equivalence: a simple graph has a
@@ -72,9 +73,6 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 
 **The next concrete commit is item 8, the close of the phase, by `PHASE-BOUNDARIES.md` *When this commit closes a phase*.**
 
-**Item 4 waits for the PI**: they agreed to a restatement by the two conditions at the open (*Decisions*), and have not seen its
-form as an equivalence. It goes to GitHub's `master` once they have.
-
 **Item 8, what the close touches** (read in the source, 2026-12-23).
 - *Status*: the ROADMAP row 46 and §46; `README.md`, `home_page/index.md` (its *Project status* and the phase table),
   `blueprint/src/chapter/intro.tex` and `formalization.yaml` (`status.scope`), all of which say "Phase 46, in progress"; `done = true`
@@ -102,6 +100,13 @@ After Phase 46: PENCIL-FIGURES, then ORIGAMI, each opened with the PI.
 
 ## Decisions made during this phase
 
+- **The wording of claim (c) (the PI, 2026-12-22).** Shown claim (c) as an equivalence, with the first condition "at every body v, at
+  most three bodies among v and its neighbours have degree at least three", the PI answered: "Yes, this is approved, assuming there
+  isn't a simpler equivalent condition that we're missing." There was one, as the condition says nothing at a body of degree at most
+  two. Shown "every body of degree at least three has at most two neighbours of degree at least three" in its place, the PI
+  answered: "Yes, this is approved." `Graph.PencilHubConditions` says it so, and the proofs take the bound three from
+  `Graph.PencilHubConditions.ncard_closedHubNbhd_le_three`. Neither condition implies the other: `K_4` without an edge has (A) alone,
+  and a body with three neighbours of degree three, in a tree, has (B) alone.
 - **Item 7, as built** (2026-12-23), in `Characterization.lean`: `exists_pencilHubConditions_not_gradedPencilNondegFeasible`, for every
   grade `k`, as `2 ≤ k` is not used, and `exists_pencilHubConditions_not_pencilNondegFeasible`. `N` is larger than the number of
   subspaces of `K^{k+2}`, not of points. The overview's sentence "We make no claim about finite fields" now excepts this example.
@@ -113,8 +118,6 @@ After Phase 46: PENCIL-FIGURES, then ORIGAMI, each opened with the PI.
   cases, and no dot product is needed: the index map gives the normals too (`exists_steerNormal_eq_smul_pi_single`, of which
   `exists_steerPoint_eq_smul_pi_single` is now a corollary). §2.8's four cases at the path `t, u, v, w` became two, `t` and `w`
   adjacent or not. The second is one lemma, `exists_index_of_not_adj`, used three times, once in the characterization.
-- **Items 6 and 7 in one dispatch** (the coordinator, 2026-12-22), before the PI has answered on item 4: neither reads claim (c) in
-  its new form, so a change of its wording would be a commit on top.
 - **Item 5, as built** (2026-12-22): for every subgraph at once and for multigraphs, by `Graph.exists_isPencilIndexing_path`, shorter
   than §2.7. Deleted: `Lifted/GenericSteer.lean`, `Steer.lean`, and what served the old proof alone in `Engine.lean`, `Reseed.lean`
   and `Chart.lean`.
@@ -122,7 +125,7 @@ After Phase 46: PENCIL-FIGURES, then ORIGAMI, each opened with the PI.
   (A) and (B). No further hypothesis. Part (2) of `thm:pencil-nondegenerate-rank` keeps the old form, as its proof is by feasibility.
 - **Pushing to GitHub's `master` (the PI, 2026-12-22).** Asked whether checked Phase 46 commits other than item 4 may be pushed
   there when CI is green, and whether the `Claude-Session` line may stay in cloud workers' commits, the PI answered: "Yes, to
-  both of your questions in this session." Item 4 waits until the PI has seen its statement.
+  both of your questions in this session." Item 4 waited for the PI's word on its statement (the entry above).
 - **Item 3, as built** (2026-12-22). `exists_forall_mem_of_isZariskiOpen` is kept; `dotPerp_inf` and `finrank_dotPerp_add` went too.
   `dotPerp_top` stays: `Realization.lean` and `EarFree.lean` prove the same fact inline, once each, and could use it.
 - **Item 2, as built** (2026-12-22). The necessity is over any field and with no finiteness, by one count

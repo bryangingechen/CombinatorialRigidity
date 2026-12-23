@@ -28,8 +28,8 @@ the polarity's image (`isNondegPencilPlaneRealization_two_iff`, through
 feasibilities and the two generic realizations agree (`gradedPencilNondegFeasible_two_iff`,
 `hasGradedNondegPencilRealization_two_iff`).
 
-Two conditions on the multigraph are necessary in every dimension and over any field: every closed
-hub-neighbourhood has at most three members, and no triangle contains two hubs
+Two conditions on the multigraph are necessary in every dimension and over any field: every hub has
+at most two neighbours that are hubs, and no triangle contains two hubs
 (`Graph.PencilHubConditions`, `GradedPencilNondegFeasible.hub_conditions`). Over an infinite field
 they are sufficient for a finite multigraph without loops (`Characterization.lean`).
 
@@ -257,29 +257,36 @@ theorem PencilNondegConditions.card_add_card_le {N : ℕ} {G : Graph α β} {b :
   rw [Fintype.card_coe] at hm
   exact (Nat.add_le_add_right hm _).trans (h.2.2 v hv S hS h2)
 
+/-- A nondegeneracy-feasible multigraph has no loops, as the normals at the ends of a link are
+independent (a step of `lem:pencil-nondegenerate-dimensions`). -/
+theorem GradedPencilNondegFeasible.loopless {k : ℕ} {G : Graph α β}
+    (hfeas : GradedPencilNondegFeasible K k G) : G.Loopless := by
+  obtain ⟨F, b, plane, -, hcond⟩ := hfeas
+  exact ⟨fun e v he => zero_ne_one ((hcond.1 e v v he).injective (a₁ := 0) (a₂ := 1) rfl)⟩
+
 /-- **Two necessary conditions, in every dimension** (`lem:pencil-d-nondegenerate-necessary`): if
-`G` is nondegeneracy-feasible in dimension `k + 1`, over any field, every closed hub-neighbourhood
-has at most three members, and no triangle contains two hubs. Both follow from
+`G` is nondegeneracy-feasible in dimension `k + 1`, over any field, a hub has at most two neighbours
+that are hubs, and no triangle contains two hubs. Both follow from
 `PencilNondegConditions.card_add_card_le`, as `Π_w` contains the normals of the closed neighbourhood
-of `w`. For the first, take the normal of `v` and four hubs near `v`. For the second, let `y` and
-`z` be hubs of a triangle `x, y, z`. If `x` is a hub, take the normals of `y` and `z` and the three
-hubs; otherwise take the three normals and the hubs `y` and `z`. -/
+of `w`. For the first, take the normal of `v` and four hubs near `v`: so the closed
+hub-neighbourhood of `v` has at most three members, and `v` is one of them. For the second, let `y`
+and `z` be hubs of a triangle `x, y, z`. If `x` is a hub, take the normals of `y` and `z` and the
+three hubs; otherwise take the three normals and the hubs `y` and `z`. -/
 theorem GradedPencilNondegFeasible.hub_conditions {k : ℕ} {G : Graph α β}
     (hfeas : GradedPencilNondegFeasible K k G) : G.PencilHubConditions := by
   classical
+  have := hfeas.loopless
   obtain ⟨F, b, plane, hreal, hcond⟩ := hfeas
   have hself : ∀ {v}, v ∈ V(G) → b v ∈ plane v := fun h => hreal.2.2.1 _ h
   have hlink : ∀ {v w e}, G.IsLink e v w → b w ∈ plane v := fun h =>
     hreal.normal_mem_plane_of_mem_closedNbhd h.left_mem (Or.inr ⟨_, h⟩)
-  refine ⟨fun v => ?_, fun e₁ e₂ e₃ x y z hxy hyz hxz h₁ h₂ h₃ hy hz => ?_⟩
+  refine ⟨fun v hhub => Graph.ncard_pencilHub_adj_le_two hhub ?_,
+    fun e₁ e₂ e₃ x y z hxy hyz hxz h₁ h₂ h₃ hy hz => ?_⟩
   · by_contra! hlt
     obtain ⟨T, hT, hT4⟩ := Set.exists_subset_card_eq (Nat.succ_le_of_lt hlt)
     lift T to Finset α using Set.finite_of_ncard_ne_zero (by omega)
     rw [Set.ncard_coe_finset] at hT4
-    obtain ⟨w₀, hw₀⟩ : T.Nonempty := Finset.card_pos.1 (by omega)
-    have hv : v ∈ V(G) := by
-      obtain ⟨hhub, rfl | ⟨e, he⟩⟩ := hT hw₀
-      exacts [hhub.1, he.left_mem]
+    have hv : v ∈ V(G) := hhub.1
     have := hcond.card_add_card_le hv hT (by omega) (W := {v})
       (by simpa using LinearIndepOn.singleton (R := K) (hreal.1.2.1 v hv)) (by
         rintro u hu w hw
@@ -317,13 +324,6 @@ theorem GradedPencilNondegFeasible.hub_conditions {k : ℕ} {G : Graph α β}
           exacts [Or.inl rfl, Or.inr ⟨_, h₁⟩, Or.inr ⟨_, h₃.symm⟩]))
         fun u hu w hw => hall u hu w (hsub hw)
       omega
-
-/-- A nondegeneracy-feasible multigraph has no loops, as the normals at the ends of a link are
-independent (a step of `lem:pencil-nondegenerate-dimensions`). -/
-theorem GradedPencilNondegFeasible.loopless {k : ℕ} {G : Graph α β}
-    (hfeas : GradedPencilNondegFeasible K k G) : G.Loopless := by
-  obtain ⟨F, b, plane, -, hcond⟩ := hfeas
-  exact ⟨fun e v he => zero_ne_one ((hcond.1 e v v he).injective (a₁ := 0) (a₂ := 1) rfl)⟩
 
 /-! ## Linear maps -/
 

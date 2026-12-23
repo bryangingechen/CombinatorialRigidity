@@ -34,8 +34,8 @@ of an atom's bonds and the point is the atom's centre.
 > $6(|V(G)| - 1) - \operatorname{def}(\tilde G)$, the rank of a generic
 > body-hinge realization of $G$. If $G$ is simple, the points of adjacent
 > bodies can be chosen distinct. A simple $G$ has a nondegenerate pencil
-> realization of that rank if and only if, at every body, at most three
-> among the body and its neighbours have degree at least three, and no
+> realization of that rank if and only if every body of degree at least
+> three has at most two neighbours of degree at least three, and no
 > triangle contains two bodies of degree at least three.
 
 The question was posed and proved by this project in 2026 (phases 39–40);

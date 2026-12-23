@@ -14,7 +14,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Witness
 `thm:pencil-nondegenerate-characterization` of `blueprint/src/chapter/pencil-nondegenerate.tex`:
 over an infinite field, a finite multigraph without loops has a nondegenerate pencil realization
 exactly when it satisfies the two hub conditions (`Graph.PencilHubConditions`, `Motive.lean`): every
-closed hub-neighbourhood has at most three members, and no triangle contains two hubs. The same
+hub has at most two neighbours that are hubs, and no triangle contains two hubs. The same
 conditions characterize it in every dimension `d ≥ 3` (`lem:pencil-nondegenerate-dimensions`).
 
 By the chart of `EveryDimension/Lift.lean`, the nondegenerate realizations are the points of the
@@ -152,7 +152,8 @@ theorem _root_.Graph.exists_isPencilIndexing_pair [Finite α] [Finite β] {G : G
     [G.Loopless] (hG : G.PencilHubConditions)
     {e : β} {u v : α} (he : G.IsLink e u v) : ∃ f t, G.IsPencilIndexing {u, v} f t := by
   classical
-  obtain ⟨hA, hB⟩ := hG
+  have hA := hG.ncard_closedHubNbhd_le_three
+  have hB := hG.2
   have huv : u ≠ v := he.ne
   set A := G.closedHubNbhd u with hAdef
   set B := G.closedHubNbhd v with hBdef
@@ -393,7 +394,8 @@ theorem _root_.Graph.exists_isPencilIndexing_triple [Finite α] [Finite β] {G :
     (hab : a ≠ b) (hN : G.closedNbhd v = {v, a, b}) :
     ∃ f t, G.IsPencilIndexing {v, a, b} f t := by
   classical
-  obtain ⟨hA, hB⟩ := hG
+  have hA := hG.ncard_closedHubNbhd_le_three
+  have hB := hG.2
   have hva : v ≠ a := ha.ne
   have hvb : v ≠ b := hb.ne
   have hAv : ∀ w ∈ G.closedHubNbhd v, w = a ∨ w = b := by
@@ -470,7 +472,8 @@ theorem _root_.Graph.exists_isPencilIndexing_path [Finite α] [Finite β] {G : G
     {v a b : α} {ea eb : β} (hv : G.PencilHub v) (ha : G.IsLink ea v a) (hb : G.IsLink eb v b)
     (hab : a ≠ b) : ∃ f t, G.IsPencilIndexing {v, a, b} f t := by
   classical
-  obtain ⟨hA, hB⟩ := hG
+  have hA := hG.ncard_closedHubNbhd_le_three
+  have hB := hG.2
   have hva : v ≠ a := ha.ne
   have hvb : v ≠ b := hb.ne
   have hAv2 : (G.closedHubNbhd v \ {v}).ncard ≤ 2 := by
@@ -718,7 +721,7 @@ private theorem exists_isPencilIndexing_closedNbhd [Finite α] [Finite β] {G : 
   rcases closedNbhd_eq_of_not_pencilHub hv with
     h | ⟨a, ⟨e, he⟩, h⟩ | ⟨a, b, ⟨ea, hea⟩, ⟨eb, heb⟩, hab, h⟩
   · rw [h]
-    exact Graph.exists_isPencilIndexing_singleton (hG.1 v)
+    exact Graph.exists_isPencilIndexing_singleton (hG.ncard_closedHubNbhd_le_three v)
   · rw [h]
     exact Graph.exists_isPencilIndexing_pair hG he
   · rw [h]
@@ -726,8 +729,8 @@ private theorem exists_isPencilIndexing_closedNbhd [Finite α] [Finite β] {G : 
 
 /-- **The multigraphs with a nondegenerate pencil realization**
 (`thm:pencil-nondegenerate-characterization`): over an infinite field, a finite multigraph without
-loops is nondegeneracy-feasible exactly when every closed hub-neighbourhood has at most three
-members and no triangle contains two hubs (`Graph.PencilHubConditions`). Necessity is
+loops is nondegeneracy-feasible exactly when every hub has at most two neighbours that are hubs,
+and no triangle contains two hubs (`Graph.PencilHubConditions`). Necessity is
 `PencilNondegFeasible.hub_conditions`. For the converse, `steerSet` is the intersection of finitely
 many Zariski-open sets, one for each condition at a body or an edge, and each is nonempty by the
 index maps above. -/
@@ -735,7 +738,7 @@ theorem pencilNondegFeasible_iff [Infinite K] [Finite α] [Finite β] {G : Graph
     [G.Loopless] :
     PencilNondegFeasible K G ↔ G.PencilHubConditions := by
   refine ⟨PencilNondegFeasible.hub_conditions, fun hG => ?_⟩
-  have hA := hG.1
+  have hA := hG.ncard_closedHubNbhd_le_three
   obtain ⟨hubSel, nbrSel, hHubSel, hNbrSel⟩ :=
     exists_selectors_of_ncard_closedHubNbhd_le_three hA
   refine (steerSet_nonempty_iff hHubSel hNbrSel).1 ?_
@@ -877,28 +880,15 @@ theorem exists_pencilHubConditions_not_gradedPencilNondegFeasible (K : Type*) [F
     omega
   refine ⟨_, _, inferInstance, inferInstance, G, hS, ⟨Sum.inl ⟨0, by omega⟩, Set.mem_univ _⟩,
     ⟨?_, ?_⟩, ?_⟩
-  · rintro (i | ⟨z, hz⟩)
-    · have hsub : G.closedHubNbhd (Sum.inl i) ⊆ {Sum.inl i} := by
+  · rintro (i | z) hv
+    · have hempty : {w | G.PencilHub w ∧ G.Adj (Sum.inl i) w} = ∅ := by
+        rw [Set.eq_empty_iff_forall_notMem]
         rintro (j | w) ⟨h1, h2⟩
-        · rcases h2 with h2 | h2
-          · exact h2
-          · exact ((hadj _ _).1 h2).elim
-        · exact absurd h1 (hnot w)
-      have := Set.ncard_le_ncard hsub (Set.toFinite _)
-      rw [Set.ncard_singleton] at this
+        · exact ((hadj _ _).1 h2).elim
+        · exact hnot w h1
+      rw [hempty, Set.ncard_empty]
       omega
-    · induction z using Sym2.ind with | h a b => ?_
-      have hsub : G.closedHubNbhd (Sum.inr ⟨s(a, b), hz⟩) ⊆ {Sum.inl a, Sum.inl b} := by
-        rintro (j | w) ⟨h1, h2⟩
-        · rcases h2 with h2 | h2
-          · cases h2
-          · rcases Sym2.mem_iff.1 (show j ∈ s(a, b) from (hadj _ _).1 h2) with rfl | rfl <;> simp
-        · exact absurd h1 (hnot w)
-      have h1 := Set.ncard_le_ncard hsub (Set.toFinite _)
-      have h2 := Set.ncard_insert_le (Sum.inl a : Fin N ⊕ {z : Sym2 (Fin N) // ¬ z.IsDiag})
-        {Sum.inl b}
-      rw [Set.ncard_singleton] at h2
-      omega
+    · exact absurd hv (hnot z)
   · rintro - e₂ - - (i | z) (j | w) - - - - h₂ - hy hz
     · exact ((hadj _ _).1 ⟨e₂, h₂⟩).elim
     · exact hnot w hz
@@ -993,7 +983,7 @@ theorem exists_isNondegPencilRealization_forall_restrict [Infinite K] [Finite α
       IsNondegPencilRealization G F normal point ∧
       ∀ H ≤ G, IsNondegPencilRealization H ⟨H, F.supportExtensor⟩ normal point := by
   obtain ⟨hubSel, nbrSel, hHubSel, hNbrSel⟩ :=
-    exists_selectors_of_ncard_closedHubNbhd_le_three hfeas.hub_conditions.1
+    exists_selectors_of_ncard_closedHubNbhd_le_three hfeas.ncard_closedHubNbhd_le_three
   obtain ⟨R, ⟨s, hs, hRs⟩, hR⟩ := holdsGenerally_linearIndepOn_path hfeas hHubSel hNbrSel
   have hpath := hR s hs hRs
   obtain ⟨-, F, hF⟩ := hs
@@ -1055,7 +1045,8 @@ private theorem exists_isNormalIndex_of_hub [Finite α] [Finite β] {G : Graph �
     rintro w (rfl | rfl)
     exacts [h1.symm, h2.symm]
   · have hvt : ¬ G.Adj v t := hnt t hut
-    obtain ⟨f, hfv, hft, hiv, hnv, hit, hnt'⟩ := exists_index_of_not_adj hG.1 htv.symm hvt
+    obtain ⟨f, hfv, hft, hiv, hnv, hit, hnt'⟩ :=
+      exists_index_of_not_adj hG.ncard_closedHubNbhd_le_three htv.symm hvt
     have hut' : u ≠ t := hut.ne
     have hAu : ∀ w ∈ G.closedHubNbhd u, w = v ∨ w = t := fun w hw => by
       have : w ∈ ({u, v, t} : Set α) := hN ▸ hw.2
@@ -1142,7 +1133,8 @@ private theorem exists_isNormalIndex_of_path [Finite α] [Finite β] {G : Graph 
             exact ⟨y, hy, fun h => absurd h hhb⟩
         obtain ⟨z, hz1, hz2⟩ := h2 y (p a)
         exact ⟨z, y, hz1, hz2, hy1, fun h => absurd h hha, hy2⟩
-    · obtain ⟨f, hfa, hfb, hia, hna, hib, hnb⟩ := exists_index_of_not_adj hG.1 hab hadj
+    · obtain ⟨f, hfa, hfb, hia, hna, hib, hnb⟩ :=
+        exists_index_of_not_adj hG.ncard_closedHubNbhd_le_three hab hadj
       refine ⟨f, fun w => if w = a then 1 else 0, ⟨?_, ?_⟩, 0, 1, by decide, by simp,
         by simp [hab.symm], fun _ => hfa, fun _ => hfb⟩
       · rintro x (rfl | rfl) y (rfl | rfl) hxy
@@ -1204,7 +1196,8 @@ private theorem exists_isNormalIndex [Finite α] [Finite β] {G : Graph α β}
       IsNormalIndex G S f t v j := by
   have hne : u ≠ v := huv.ne
   by_cases hu : G.PencilHub u <;> by_cases hv : G.PencilHub v
-  · obtain ⟨f, t, hft⟩ := Graph.exists_isPencilIndexing_singleton (hG.1 u)
+  · obtain ⟨f, t, hft⟩ := Graph.exists_isPencilIndexing_singleton
+      (hG.ncard_closedHubNbhd_le_three u)
     exact ⟨_, f, t, hft, f u, f v,
       fun h => hne ((hft.2 u rfl).1 ⟨hu, Or.inl rfl⟩ ⟨hv, Or.inr huv⟩ h),
       ⟨fun _ => rfl, fun h => absurd hu h⟩, ⟨fun _ => rfl, fun h => absurd hv h⟩⟩

@@ -768,7 +768,7 @@ theorem exists_steer_selectors [Finite α] [Finite β] {G : Graph α β}
     ∃ hubSel nbrSel : α → Fin 3 → Option α,
       (∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v)) ∧
       (∀ v, ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v)) :=
-  exists_selectors_of_ncard_closedHubNbhd_le_three hfeas.hub_conditions.1
+  exists_selectors_of_ncard_closedHubNbhd_le_three hfeas.ncard_closedHubNbhd_le_three
 
 /-- **Lifts restrict to a subgraph** (`lem:pencil-lift-smaller-graph`): for `H = G[V']`, under (T1)
 and (T2), the hypotheses (a) and (b) of the node, if the nondegenerate realizations of `H` lift to

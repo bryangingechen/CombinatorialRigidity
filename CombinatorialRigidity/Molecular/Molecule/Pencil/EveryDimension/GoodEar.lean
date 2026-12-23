@@ -199,7 +199,8 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangl
       4 ≤ G.degree c) ∨
     ∃ W₀ x a b, G.IsPencilGoodEar W₀ x a b := by
   have hGs := hG.simple
-  obtain ⟨hF1, hF2⟩ := id hF
+  have hF1 := hF.ncard_closedHubNbhd_le_three
+  have hF2 := hF.2
   rcases hG.exists_minimalRigid_ear_or_pendantTriangle htec h4 hF hrig with
     ⟨W₀, y, a, b, e₁, e₂, hW₀V, hW₀v, hS, ht2, hy, hy2, haX, hbX, h₁, h₂, hab, ha, hb, hX3, hX1⟩ |
     ⟨y, u, w, hy2, hu2, hyu, hyw, huw, hc⟩
