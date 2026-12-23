@@ -253,12 +253,12 @@ combined with that of a second condition on the heights.
   The formalization states the property of \cref{def:pencil-lifted-rank}
   twice, for $d - 2$ heights, and at $d = 3$ for one height. At $d = 3$ the
   two forms are equivalent (the note after \cref{def:pencil-lifted-picture}).
-  The induction in dimension three is in the second form, in which the height
-  is one function and not a list with one entry. So it uses the steps in this
-  form. At a cycle and at a chain with three or more interior bodies it is
-  derived from the first form, and at a chain with one or two interior bodies
-  it is the only one. At the contraction of a rigid set each form has a proof
-  of its own, and the two proofs have the same argument.
+  The steps are in the first form, and the induction applies them at
+  $d = 3$ through this equivalence. Only the steps at a chain with one or
+  two interior bodies, which are for dimension three alone, are in the
+  second form. At the contraction of a rigid set, and if the deficiencies
+  in dimensions two and three are equal, the formalization still has a
+  second theorem at $d = 3$.
 \end{fmlnote}
 
 \subsection{A cut vertex, and a path of bridges}
@@ -1601,9 +1601,8 @@ $q$, and then at $(q, z)$ for general heights $z$.
 % Source: CERT workbook, S6 (C1) for m <= D and S7 (a) for m > D.
 \begin{theorem}[A cycle]
   \label{thm:pencil-cycle}
-  % Pins, in order: the theorem, for d - 2 heights; the theorem at d = 3, for one height. In both
-  % the cycle is an edge ab and a path from a to b through the other bodies.
-  \lean{Graph.HasLiftedRankGrade.of_cycle, Graph.HasLiftedRank.of_cycle}
+  % In the Lean the cycle is an edge ab and a path from a to b through the other bodies.
+  \lean{Graph.HasLiftedRankGrade.of_cycle}
   \leanok
   \uses{def:pencil-lifted-rank}
   Let $K$ be infinite and $d \ge 3$, and let $G$ be a cycle on $m \ge 3$
@@ -1665,9 +1664,7 @@ $q$, and then at $(q, z)$ for general heights $z$.
 % Source: CERT workbook, S6 (C1) with S2 (a), and S7 (b); S3 for the bodies of V_1 at p_0.
 \begin{theorem}[A chain with at least $D - 1$ interior bodies]
   \label{thm:pencil-chain-long}
-  % Pins, in order: the theorem, for d - 2 heights; the theorem at d = 3, for one height, where
-  % D - 1 = 5.
-  \lean{Graph.HasLiftedRankGrade.of_openEar, Graph.HasLiftedRank.of_openEar}
+  \lean{Graph.HasLiftedRankGrade.of_openEar}
   \leanok
   \uses{def:pencil-lifted-rank, def:pencil-induction-graphs, def:pencil-chain}
   Let $K$ be infinite, let $d \ge 3$ and $D = \binom{d+1}{2}$, and let $G$
@@ -2319,10 +2316,7 @@ $y_1 \vee y_3$.
 
 \begin{theorem}[A chain with four or more interior bodies]
   \label{thm:pencil-chain-four}
-  % Pins, in order: the theorem, for d - 2 heights; the theorem at d = 3 and k = 4, for one
-  % height.
-  \lean{Graph.HasLiftedRankGrade.of_openEar_four,
-        Graph.HasLiftedRank.of_openEar_four}
+  \lean{Graph.HasLiftedRankGrade.of_openEar_four}
   \leanok
   \uses{def:pencil-lifted-rank, def:pencil-induction-graphs, def:pencil-chain,
         def:graph-operations}
@@ -2700,9 +2694,7 @@ neighbour, and we shall use it for the two ends in $G[V_1]$.
 % Source: SHORT-CORE workbook, S31-S33.
 \begin{theorem}[A chain with three interior bodies, in dimensions three to six]
   \label{thm:pencil-chain-three}
-  % Pins, in order: the theorem, for d - 2 heights; the theorem at d = 3, for one height.
-  \lean{Graph.HasLiftedRankGrade.of_openEar_three,
-        Graph.HasLiftedRank.of_openEar_three}
+  \lean{Graph.HasLiftedRankGrade.of_openEar_three}
   \leanok
   \uses{def:pencil-lifted-rank, def:pencil-induction-graphs, def:pencil-chain,
         def:graph-operations}

@@ -46,8 +46,6 @@ bodies (`lem:pencil-chain-suppressed`, the variant `_of_base`).
 * `Graph.HasLiftedRankGrade.of_openEar_four` (`thm:pencil-chain-four`): the factoring, its
   `hins` discharged by `lem:pencil-stars-four`, `lem:pencil-chain-placements` (2) and
   `lem:pencil-insertion`.
-* `Graph.HasLiftedRank.of_openEar_four` (`thm:pencil-chain-four`): the open ear with four
-  interior bodies at `d = 3`, derived from the last at one height (the last section).
 
 Helpers whose homes are other files, moved with the next commit that edits those files
 (`notes/Phase42h.md` *Hand-off*): `span_range_smul_eq` (`notes/FRICTION.md`).
@@ -1181,28 +1179,5 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_four [Infinite K] [Finite α]
       ha hb ρ rfl rfl s fun Y hY => ?_⟩
     obtain rfl : Y = _ := funext fun i => funext (hY i)
     exact hg s hs
-
-/-! ## The case `d = 3`: the open ear with four interior bodies at one height -/
-
-/-- **An open ear with four interior bodies** (`thm:pencil-chain-four` at `d = 3`). Let `G`
-satisfy the standing hypotheses, with an open ear `a − x 0 − x 1 − x 2 − x 3 − b` on `V₁` whose ends
-may be adjacent, and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed, the
-freed label `e 1` relinked to `x 0 − x 2`. If the general configurations of `G[V₁]` and of `G″`
-attain, so does that of `G`.
-
-This is `Graph.HasLiftedRankGrade.of_openEar_four` at one height,
-`m = 1`, `n = 0`, through `Graph.hasLiftedRankGrade_one_iff`. -/
-theorem _root_.Graph.HasLiftedRank.of_openEar_four [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {x : Fin 4 → α} {a b : α}
-    {e : Fin 5 → β} (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
-    (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
-    (hpath : ∀ i : Fin 5,
-      G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
-    (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).HasLiftedRank K)
-    (h₂ : (G.splitOff (x 1) (x 0) (x 2) (e 1)).HasLiftedRank K) : G.HasLiftedRank K :=
-  Graph.hasLiftedRankGrade_one_iff.1 <|
-    Graph.HasLiftedRankGrade.of_openEar_four (n := 0) hG hcover hinj hxV₁ ha hb hab hpath hsep
-      (Graph.hasLiftedRankGrade_one_iff.2 h₁) (Graph.hasLiftedRankGrade_one_iff.2 h₂)
 
 end CombinatorialRigidity.Molecular

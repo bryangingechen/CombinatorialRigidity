@@ -19,9 +19,9 @@ path and the rank along an open ear (`lem:block-rank-path`, `lem:relative-screws
 of an ear (`lem:pencil-chain-heights`), four closed polygons with independent joins
 (`lem:pencil-four-polygons`) and the spans of the hinges that the polarity
 (`lem:polarity-join`) gives from spans of joins. The steps at one or two interior bodies are in
-`Lifted/Orbit.lean`; the cycle and the open ears with at least five, four and three interior
-bodies are derived from their every-dimension forms (`EveryDimension/Chain.lean`,
-`EveryDimension/Short.lean`, `EveryDimension/ShortThree.lean`).
+`Lifted/Orbit.lean`; the steps at a cycle and at an open ear with at least three interior bodies
+are theorems with `m` heights (`EveryDimension/Chain.lean`, `EveryDimension/Short.lean`,
+`EveryDimension/ShortThree.lean`).
 
 An ear on `V₁` is a path `a − x 0 − ⋯ − x (k − 1) − b` with ends `a, b ∈ V₁` and interior bodies
 outside `V₁`, every other edge lying inside `V₁`; it is closed when `a = b`, and open when `a ≠ b`,
@@ -779,10 +779,10 @@ theorem ear_isLink_last {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α
 
 `G.splitOff v u w e₀` for an interior body `v` of an open ear `a − x 0 − ⋯ − x (k − 1) − b` on `V₁`
 keeps `G[V₁]` (`induce_splitOff_ear`, a step of `thm:pencil-chain-two`,
-`thm:pencil-chain-three` and `thm:pencil-chain-four`). The steps at three and at four
-interior bodies themselves are `Graph.HasLiftedRank.of_openEar_three`
-(`EveryDimension/ShortThree.lean`) and `Graph.HasLiftedRank.of_openEar_four`
-(`EveryDimension/Short.lean`), derived from the every-dimension forms. -/
+`thm:pencil-chain-three` and `thm:pencil-chain-four`). The steps at three interior
+bodies and at four or more themselves are `Graph.HasLiftedRankGrade.of_openEar_three`
+(`EveryDimension/ShortThree.lean`) and `Graph.HasLiftedRankGrade.of_openEar_four`
+(`EveryDimension/Short.lean`), with `m` heights. -/
 
 /-- **Splitting off an interior body keeps `G[V₁]`** (a step of
 `thm:pencil-chain-two`, `thm:pencil-chain-three` and

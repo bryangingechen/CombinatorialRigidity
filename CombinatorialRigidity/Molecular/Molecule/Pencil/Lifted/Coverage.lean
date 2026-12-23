@@ -24,7 +24,9 @@ the cycle and the open ear with at least five interior bodies (`EveryDimension/C
 open ears with four interior bodies (`EveryDimension/Short.lean`) and with three
 (`EveryDimension/ShortThree.lean`), and with one or two at non-adjacent ends (`Lifted/Orbit.lean`),
 and the two contractions (`Lifted/Contract.lean`, `Lifted/ContractAdditive.lean`).
-`Graph.StepApplies.hasLiftedRank` applies the step of the constructor. With `P` the property of
+`Graph.StepApplies.hasLiftedRank` applies the step of the constructor; at a cut vertex, a chain of
+bridges, a cycle and an open ear with at least three interior bodies the theorem is one with `m`
+heights, applied at `m = 1` through `Graph.hasLiftedRankGrade_one_iff`. With `P` the property of
 being smaller than `G` (`Graph.FewerBodies`: satisfying the standing hypotheses, with fewer bodies),
 strong induction on the number of bodies gives the attainment at every graph satisfying the standing
 hypotheses once every such graph reduces
@@ -416,16 +418,25 @@ theorem _root_.Graph.StepApplies.hasLiftedRank [Infinite K] [Finite α] [Finite 
       hdisj hxV₁ hxV₂ hinj ha hb hpath hsep (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₁))
       (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₂))
   | cycle hk hcover hinj hxa hxb hab hf hpath honly =>
-    exact Graph.HasLiftedRank.of_cycle hk hcover hinj hxa hxb hab hf hpath honly
+    exact Graph.hasLiftedRankGrade_one_iff.1 <|
+      Graph.HasLiftedRankGrade.of_cycle (m := 1) hk hcover hinj hxa hxb hab hf hpath honly
   | openEar hear hk h₁ =>
-    exact Graph.HasLiftedRank.of_openEar hG hk hear.cover hear.inj hear.notMem hear.left_mem
-      hear.right_mem hear.ne hear.isLink hear.sep (hP _ h₁)
+    exact Graph.hasLiftedRankGrade_one_iff.1 <|
+      Graph.HasLiftedRankGrade.of_openEar (m := 1) hG (by simp [screwDim, Nat.choose]; omega)
+        hear.cover hear.inj hear.notMem hear.left_mem hear.right_mem hear.ne hear.isLink hear.sep
+        (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₁))
   | openEarFour hear h₁ h₂ =>
-    exact Graph.HasLiftedRank.of_openEar_four hG hear.cover hear.inj hear.notMem hear.left_mem
-      hear.right_mem hear.ne hear.isLink hear.sep (hP _ h₁) (hP _ h₂)
+    exact Graph.hasLiftedRankGrade_one_iff.1 <|
+      Graph.HasLiftedRankGrade.of_openEar_four (n := 0) hG hear.cover hear.inj hear.notMem
+        hear.left_mem hear.right_mem hear.ne hear.isLink hear.sep
+        (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₁))
+        (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₂))
   | openEarThree hear h₁ h₂ =>
-    exact Graph.HasLiftedRank.of_openEar_three hG hear.cover hear.inj hear.notMem hear.left_mem
-      hear.right_mem hear.ne hear.isLink hear.sep (hP _ h₁) (hP _ h₂)
+    exact Graph.hasLiftedRankGrade_one_iff.1 <|
+      Graph.HasLiftedRankGrade.of_openEar_three (m := 1) hG le_rfl (by norm_num) hear.cover
+        hear.inj hear.notMem hear.left_mem hear.right_mem hear.ne hear.isLink hear.sep
+        (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₁))
+        (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₂))
   | openEarTwoSplitOff hear hnadj h₁ h₂ hδ₂ =>
     exact Graph.HasLiftedRank.of_openEar_two_of_splitOff hG hear.cover hear.notMem hear.left_mem
       hear.right_mem hear.isLink hear.sep hnadj (hP _ h₁) (hP _ h₂) hδ₂

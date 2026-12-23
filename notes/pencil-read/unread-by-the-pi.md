@@ -219,6 +219,9 @@ log's list. They were found at the close, in the history of the files.
   - `pencil-nondegenerate.tex`, `sec:pencil-parametrization`: in the proof of `thm:pencil-nondegenerate-characterization`,
     condition (iii), the first case, the reason why each set has at most two members.
 
+- Phase 47, item 1 (2026-12-23), the cycle and chains with three or more interior bodies:
+  - `pencil-induction.tex`: the formalization note `fmlnote:pencil-steps-dimension-three`, after its third sentence.
+
 **Seen in `pencil-nondegenerate.tex` at the close, and not changed.** None is an error.
 
 - (A) and (B) have two meanings: the two conditions of `thm:pencil-nondegenerate-characterization`, cited through the chapter,

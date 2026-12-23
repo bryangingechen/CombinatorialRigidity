@@ -15,11 +15,11 @@ public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 # A cycle and a long open ear, in every dimension
 
 The last two nodes of `sec:pencil-cycle-long-chains` (`blueprint/src/chapter/pencil-induction.tex`):
-the cycle and long-ear steps in dimension `m + 2`, the forms with `m` heights of
-`Graph.HasLiftedRank.of_cycle` and `Graph.HasLiftedRank.of_openEar` (derived from them, at the end
-of this file), on closed polygons with independent joins (`EveryDimension/Polygon.lean`). The
-placements follow the CERT workbook (S6 (C1) and S7 (a) for the cycle, S6 (C1) with S2 (a) and S7
-(b) for the ear; the bodies of `V₁` at `p₀` is S3's consumer reading).
+the cycle and long-ear steps in dimension `m + 2`, with `m` heights, on closed polygons with
+independent joins (`EveryDimension/Polygon.lean`). The placements follow the CERT workbook (S6 (C1)
+and S7 (a) for the cycle, S6 (C1) with S2 (a) and S7 (b) for the ear; the bodies of `V₁` at `p₀` is
+S3's consumer reading). The induction at `d = 3` applies the two steps at one height, through
+`Graph.hasLiftedRankGrade_one_iff` (`Lifted/Coverage.lean`).
 
 Each theorem is a certificate lemma (`…_of_certificate`, `…_of_cert`) and a placement. The
 certificate lemma takes any `n` edges with independent joins at any picture and heights, and runs
@@ -38,8 +38,6 @@ isomorphism from the joins to the hinges.
 * `Graph.HasLiftedRankGrade.of_openEar`: `thm:pencil-chain-long`.
 * `Graph.HasLiftedRankGrade.of_cycle_of_certificate`, `Graph.HasLiftedRankGrade.of_openEar_of_cert`:
   the steps at any independent joins.
-* `Graph.HasLiftedRank.of_cycle`, `Graph.HasLiftedRank.of_openEar`: the same two nodes at `d = 3`,
-  derived from the two above at one height (the last section).
 * `Graph.closedNbhd_cycle_subset`: the closed neighbourhoods of the ends of the edge `ab` of a
   cycle have at most three members.
 * `card_le_finrank_of_linearIndependent_normalsJoin`, `three_le_screwDim_succ`: the helpers
@@ -666,46 +664,5 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar [Infinite K] [Finite α] [Fin
       exact_mod_cast Graph.bodyBarDim_add_one_eq_screwDim (m + 1)
     rw [hbb] at hdef
     linarith
-
-/-! ## The case `d = 3`: the cycle and the long chain at one height -/
-
-/-- **A cycle, at `d = 3`** (`thm:pencil-cycle`): over an infinite field, the cycle
-`a − x 0 − ⋯ − x (k − 1) − b − a` on `k + 2 ≥ 3` bodies attains, with no further hypothesis; its
-edges are the path edges `e i` and an edge `f` from `a` to `b`.
-
-This is `Graph.HasLiftedRankGrade.of_cycle` at one height, `m = 1`, through
-`Graph.hasLiftedRankGrade_one_iff`. -/
-theorem _root_.Graph.HasLiftedRank.of_cycle [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} {k : ℕ} {x : Fin k → α} {a b : α} {e : Fin (k + 1) → β} {f : β}
-    (hk : 1 ≤ k) (hcover : V(G) = {a, b} ∪ Set.range x) (hinj : Function.Injective x)
-    (hxa : ∀ i, x i ≠ a) (hxb : ∀ i, x i ≠ b) (hab : a ≠ b) (hf : G.IsLink f a b)
-    (hpath : ∀ i : Fin (k + 1),
-      G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
-    (honly : ∀ g u w, G.IsLink g u w → (∀ i, g ≠ e i) → g = f) :
-    G.HasLiftedRank K :=
-  Graph.hasLiftedRankGrade_one_iff.1 <|
-    Graph.HasLiftedRankGrade.of_cycle (m := 1) hk hcover hinj hxa hxb hab hf hpath honly
-
-/-- **An open ear with at least five interior bodies, at `d = 3`** (`thm:pencil-chain-long`):
-over an infinite field, let `G` satisfy the standing hypotheses, with
-`V(G) = V₁ ∪ {x 0, …, x (k − 1)}`, the interior bodies distinct and outside `V₁`, and let the path
-`a − x 0 − ⋯ − x (k − 1) − b`
-(`a ≠ b` in `V₁`, possibly adjacent) have `k + 1 ≥ 6` edges, every other edge lying inside `V₁`. If
-the general configuration of `G[V₁]` attains, then the general configuration of `G` attains.
-
-This is `Graph.HasLiftedRankGrade.of_openEar` at one height, `m = 1`, through
-`Graph.hasLiftedRankGrade_one_iff`. -/
-theorem _root_.Graph.HasLiftedRank.of_openEar [Infinite K] [Finite α] [Finite β] {G : Graph α β}
-    (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {k : ℕ} {x : Fin k → α} {a b : α}
-      {e : Fin (k + 1) → β}
-    (hk : 5 ≤ k) (hcover : V(G) = V₁ ∪ Set.range x) (hinj : Function.Injective x)
-    (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
-    (hpath : ∀ i : Fin (k + 1),
-      G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
-    (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (h₁ : (G.induce V₁).HasLiftedRank K) : G.HasLiftedRank K :=
-  Graph.hasLiftedRankGrade_one_iff.1 <|
-    Graph.HasLiftedRankGrade.of_openEar (m := 1) hG (by simp [screwDim, Nat.choose]; omega)
-      hcover hinj hxV₁ ha hb hab hpath hsep (Graph.hasLiftedRankGrade_one_iff.2 h₁)
 
 end CombinatorialRigidity.Molecular
