@@ -224,6 +224,10 @@ log's list. They were found at the close, in the history of the files.
 - Phase 47, item 2 (2026-12-23), the contractions and equal deficiencies:
   - `pencil-induction.tex`: the same formalization note again, its last sentence. Otherwise only pins and TeX comments changed,
     there and in `pencil-lifting.tex`.
+- Phase 47, item 3 (2026-12-23), the additive set by one argument:
+  - `pencil-cases.tex`: in `sec:pencil-additive-sets`, the second sentence, which now names the body of degree two that the maximal
+    set avoids, and "additive sets" for "such sets" in the third; the formalization note after `thm:pencil-additive-set` is deleted.
+    Otherwise a TeX comment and a `\uses` changed.
 
 **Seen in `pencil-nondegenerate.tex` at the close, and not changed.** None is an error.
 

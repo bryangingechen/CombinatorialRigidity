@@ -20,7 +20,7 @@ graph `G` *reduces* to a property `P` of graphs (`Graph.StepApplies`) when it me
 conditions of one step of the induction, with `P` at every graph whose attainment that step assumes.
 Each of the eleven constructors is one step: the case of equal deficiencies
 (`EveryDimension/ContractAdditive.lean`), the cut vertex and the chain of bridges
-(`Lifted/Cut.lean`), the cycle and the open ear with at least five interior bodies
+(`EveryDimension/Cut.lean`), the cycle and the open ear with at least five interior bodies
 (`EveryDimension/Chain.lean`), the open ears with four interior bodies (`EveryDimension/Short.lean`)
 and with three (`EveryDimension/ShortThree.lean`), and with one or two at non-adjacent ends
 (`Lifted/Orbit.lean`), and the two contractions (`EveryDimension/ContractAdditive.lean`).

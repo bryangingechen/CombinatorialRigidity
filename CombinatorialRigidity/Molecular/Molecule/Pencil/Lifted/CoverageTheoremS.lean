@@ -21,9 +21,10 @@ cases of the chapter in order (`sec:pencil-first-cases`): a graph that is not 2-
 bodies has singleton value `s(X) ≥ 1`. Its bodies of degree two lie on chains
 (`lem:pencil-maximal-chain-exists`). A usable chain (`def:pencil-usable-chain`) gives an ear step,
 at one interior body by `lem:pencil-chain-one-no-planar-rigid`. If no chain is usable, there is a
-core (`thm:pencil-additive-set`), at which `G` contracts. The lemmas that find cores in every
-dimension find it at `n = 3` (`EveryDimension/TheoremS.lean`, `sec:pencil-additive-sets`), with the
-count of the bodies of degree two (`Lifted/SparseCount.lean`, `lem:pencil-degree-two-count`).
+core (`thm:pencil-additive-set`), at which `G` contracts. It is found by the lemma on a maximal
+rigid set, which holds in every dimension, at `n = 3` (`EveryDimension/TheoremS.lean`,
+`lem:pencil-maximal-rigid-additive`), with the count of the bodies of degree two
+(`Lifted/SparseCount.lean`, `lem:pencil-degree-two-count`).
 
 ## Main results
 
@@ -218,23 +219,18 @@ planar-rigid set. If no chain of `G` is usable, then there are `W ⊊ V(G)` with
 `def₃(G[W]) = 0`, no body outside `W` adjacent to two bodies of `W`, and `r ∈ W`, with
 `def₂(G[W]) + def₂(G/G[W]) ≤ def₂(G)`.
 
-Every core comes from `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt`
-(`lem:pencil-maximal-rigid-additive`) at `n = 3`, directly or through
-`Graph.IsOpenEar.exists_additiveCoreAt_of_deficiency_induce_eq_zero`, or from
-`Graph.SimpleConnectedTwoLeDegree.exists_core_of_deficiency_three_pos`. Suppose there is no core. A
-chain with two interior bodies then has adjacent ends: otherwise, as it is not usable, its ends lie
-in a rigid set inside `V₁` (`Graph.exists_deficiency_three_induce_eq_zero_of_deficiency_two_lt`,
-`lem:deficiency-two-body-chain`), which gives a core avoiding `x 0` (`lem:pencil-chain-additive`). A
-body `x` of degree two and a rigid set avoiding it give a core, with `X₀ = {x}`: a neighbour of `x`
-in a rigid set avoiding `x` has degree at least three, and two of them would make `a − x − b` a
-usable chain (`Graph.deficiencyMerged_eq_deficiency_of_mem`). When `def₃(G) > 0`, every rigid set
-gives a core, with `X₀ = ∅`. If two bodies of degree two are adjacent, their chain has two interior
-bodies, and its `4`-cycle is rigid; when `def₃(G) = 0`, some body of degree two lies off it
-(`lem:pencil-degree-two-count`). Otherwise, when `def₃(G) = 0`, `V(G) \ {x}` contains a rigid set
-for
-every body `x` of degree two (`lem:pencil-degree-two-count`, `lem:deficiency-sparse`), and when
-`def₃(G) > 0`, `Graph.SimpleConnectedTwoLeDegree.exists_core_of_deficiency_three_pos`
-(`lem:pencil-additive-positive-deficiency`) gives a core. -/
+The core comes from `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt`
+(`lem:pencil-maximal-rigid-additive`) at `n = 3`. Suppose there is no core. Then no body `x` of
+degree two lies outside a rigid set `Y` of at least two bodies: a neighbour of `x` in a rigid set
+avoiding `x` has degree at least three, and two of them would make `a − x − b` a usable chain
+(`Graph.deficiencyMerged_eq_deficiency_of_mem`). So it is enough to find `x` and `Y`. If two bodies
+of degree two are adjacent, their chain has two interior bodies. If its ends are not adjacent, then,
+as it is not usable, they lie in a rigid set `Y ⊆ V₁`
+(`Graph.exists_deficiency_three_induce_eq_zero_of_deficiency_two_lt`,
+`lem:deficiency-two-body-chain`), and `x = x 0`. If they are adjacent, `Y` is the rigid `4`-cycle,
+and some body of degree two lies off it (`lem:pencil-degree-two-count`). Otherwise
+`V(G) \ {x}` contains a rigid set for every body `x` of degree two (`lem:pencil-degree-two-count`,
+`lem:deficiency-sparse`). -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_additiveCore {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree)
     (h2c : ∀ v ∈ V(G), (G.induce (V(G) \ {v})).Connected)
@@ -248,45 +244,19 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_additiveCore {G : Graph �
       ∀ u ∉ W, ∀ c₁ ∈ W, ∀ c₂ ∈ W, G.Adj u c₁ → G.Adj u c₂ → c₁ = c₂ := by
   have hD : 3 ≤ Graph.bodyBarDim 3 := by decide
   have hSv := Graph.one_le_partitionDef_induce_id hS
+  have := hG.simple.toLoopless
   by_contra hcore
-  -- a chain with two interior bodies has adjacent ends: otherwise it is usable, or its ends lie
-  -- in a rigid set of `G[V₁]`, which gives a core avoiding `x 0`
-  have hk2 : ∀ (V₁ : Set α) (x : Fin 2 → α) (a b : α) (e : Fin 3 → β),
-      G.IsChain V₁ x a b e → G.Adj a b := by
-    intro V₁ x a b e hC
-    by_contra hnadj
-    have hlt : (G.induce V₁).deficiency 2 < (G.induce V₁).deficiencyMerged 2 a b + 2 :=
-      not_le.mp fun h => hblk _ _ _ _ _ _ hC (Or.inr (Or.inl ⟨rfl, hnadj, h⟩))
-    have hSv' : ∀ X ⊆ V(G.induce V₁), 2 ≤ X.ncard →
-        1 ≤ ((G.induce V₁).induce X).partitionDef 2 id := fun X hX hX2 => by
-      have hX' : X ⊆ V₁ := hX
-      rw [Graph.induce_induce_of_subset G hX']
-      exact hSv X (hX'.trans (hC.cover ▸ Set.subset_union_left)) hX2
-    have hnadj' : ¬ (G.induce V₁).Adj a b := fun ⟨f, hf⟩ => hnadj ⟨f, hf.1⟩
-    obtain ⟨Z, hZ, -, -, hZ3, hZd⟩ :=
-      Graph.exists_deficiency_three_induce_eq_zero_of_deficiency_two_lt hSv' hC.left_mem
-        hC.right_mem hC.ne hnadj' hlt
-    have hZV₁ : Z ⊆ V₁ := hZ
-    rw [Graph.induce_induce_of_subset G hZV₁] at hZd
-    obtain ⟨W, r, -, h⟩ := hC.toIsOpenEar.exists_additiveCoreAt_of_deficiency_induce_eq_zero hG
-      hD hSv le_rfl hZV₁ (by omega) hZd
-    exact hcore ⟨W, r, h⟩
-  -- `X₀ = {x₀}`: a body of degree two and a rigid set avoiding it give a core
+  -- a body of degree two and a rigid set avoiding it give a core
   have hX₀ : ∀ x₀ ∈ V(G), G.degree x₀ = 2 → ∀ Y ⊆ V(G) \ {x₀}, 2 ≤ Y.ncard →
       (G.induce Y).deficiency 3 = 0 → False := by
     intro x₀ hx₀V hx₀2 Y hYx₀ hY2 hYd
-    obtain ⟨W, r, -, h⟩ := hG.exists_additiveCore_of_rigidAt hD hSv (X₀ := {x₀})
-      Set.subsingleton_singleton (Set.singleton_subset_iff.mpr hx₀V) hYx₀ hY2 hYd
-      (fun h => absurd h (Set.singleton_ne_empty x₀))
-      (fun y hy => by rw [Set.mem_singleton_iff.mp hy, hx₀2]) (by
-        rintro y hy W hW hW2 hWd c₁ hc₁ c₂ hc₂ h₁ h₂
-        rw [Set.mem_singleton_iff] at hy
-        subst hy
+    obtain ⟨W, r, -, h⟩ := hG.exists_additiveCore_of_rigidAt hD hSv hx₀V hYx₀ hY2 hYd hx₀2.le (by
+        intro W hW hW2 hWd c₁ hc₁ c₂ hc₂ h₁ h₂
         by_contra hne
         have hWV : W ⊆ V(G) := hW.trans Set.sdiff_subset
-        have hyW : y ∉ W := fun h => (hW h).2 rfl
+        have hyW : x₀ ∉ W := fun h => (hW h).2 rfl
         -- a neighbour of degree two in a rigid set would have degree `≤ 1` there
-        have hhub : ∀ c ∈ W, G.Adj y c → 3 ≤ G.degree c := by
+        have hhub : ∀ c ∈ W, G.Adj x₀ c → 3 ≤ G.degree c := by
           intro c hc hyc
           have h2 := Graph.two_le_degree_of_isKDof_zero (G := G.induce W) (n := 3) (by omega)
             hWd hc hW2
@@ -299,30 +269,23 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_additiveCore {G : Graph �
         have hC₁ := hG.isChain_one hx₀2 he₁.symm he₂ hne (hhub c₁ hc₁ ⟨e₁, he₁⟩)
           (hhub c₂ hc₂ ⟨e₂, he₂⟩)
         apply hblk _ _ _ _ _ _ hC₁ (Or.inr (Or.inr ⟨rfl, ?_⟩))
-        have hWd' : ((G.induce (V(G) \ {y})).induce W).deficiency 3 = 0 := by
+        have hWd' : ((G.induce (V(G) \ {x₀})).induce W).deficiency 3 = 0 := by
           rwa [Graph.induce_induce_of_subset G hW]
         exact Graph.deficiencyMerged_eq_deficiency_of_mem (by omega) hW hWd' hc₁ hc₂)
     exact hcore ⟨W, r, h⟩
-  -- `X₀ = ∅`: when `def₃(G) > 0`, a rigid set gives a core
-  have hempty : G.deficiency 3 ≠ 0 → ∀ Y ⊆ V(G), 2 ≤ Y.ncard →
-      (G.induce Y).deficiency 3 = 0 → False := by
-    intro hrig Y hYV hY2 hYd
-    obtain ⟨W, r, -, h⟩ := hG.exists_additiveCore_of_rigidAt hD hSv (X₀ := ∅)
-      Set.subsingleton_empty (Set.empty_subset _) (by simpa using hYV) hY2 hYd (fun _ => hrig)
-      (by simp) (by simp)
-    exact hcore ⟨W, r, h⟩
+  -- it remains to find the body and the set
   by_cases hadj : ∃ v w, G.degree v = 2 ∧ G.degree w = 2 ∧ G.Adj v w
-  · -- two adjacent bodies of degree two: their chain has two interior bodies and adjacent ends,
-    -- and its `4`-cycle is rigid
+  · -- two adjacent bodies of degree two: their chain has two interior bodies
     obtain ⟨v', w', hv'2, hw'2, hv'w'⟩ := hadj
     obtain ⟨V₁', k', x', a', b', e', hC', hv'x'⟩ := hG.exists_isChain h2c hhub hv'2
     have h2 := hC'.two_le_of_adj hv'x' hv'w' hw'2
     have h3 : k' < 3 := Nat.lt_of_not_le fun h => hblk _ _ _ _ _ _ hC' (Or.inl h)
     obtain rfl : k' = 2 := by omega
-    obtain ⟨hcycV, hcyc2, hcycd⟩ :=
-      hC'.toIsOpenEar.deficiency_three_induce_cycle (hk2 _ _ _ _ _ hC') hSv
-    by_cases hrig : G.deficiency 3 = 0
-    · obtain ⟨x₀, hx₀V, hx₀2, hx₀s⟩ :=
+    have hear := hC'.toIsOpenEar
+    by_cases hab : G.Adj a' b'
+    · -- adjacent ends: the `4`-cycle is rigid, and some body of degree two lies off it
+      obtain ⟨hcycV, hcyc2, hcycd⟩ := hear.deficiency_three_induce_cycle hab hSv
+      obtain ⟨x₀, hx₀V, hx₀2, hx₀s⟩ :=
         hG.exists_degree_eq_two_notMem hSv (s := {x' 0, x' 1})
           ((Set.ncard_pair_le _ _).trans (by norm_num))
       refine hX₀ x₀ hx₀V hx₀2 _ (fun y hy => ⟨hcycV hy, ?_⟩) hcyc2 hcycd
@@ -332,28 +295,39 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_additiveCore {G : Graph �
       · exact hx₀s (Or.inl rfl)
       · exact hx₀s (Or.inr rfl)
       · exact absurd hx₀2 (by have := hC'.three_le_degree_right; omega)
-    · exact hempty hrig _ hcycV hcyc2 hcycd
-  · -- no two bodies of degree two adjacent
+    · -- non-adjacent ends: they lie in a rigid set of `G[V₁]`, which avoids `x 0`
+      have hlt : (G.induce V₁').deficiency 2 < (G.induce V₁').deficiencyMerged 2 a' b' + 2 :=
+        not_le.mp fun h => hblk _ _ _ _ _ _ hC' (Or.inr (Or.inl ⟨rfl, hab, h⟩))
+      have hSv' : ∀ X ⊆ V(G.induce V₁'), 2 ≤ X.ncard →
+          1 ≤ ((G.induce V₁').induce X).partitionDef 2 id := fun X hX hX2 => by
+        have hX' : X ⊆ V₁' := hX
+        rw [Graph.induce_induce_of_subset G hX']
+        exact hSv X (hX'.trans (hear.cover ▸ Set.subset_union_left)) hX2
+      have hab' : ¬ (G.induce V₁').Adj a' b' := fun ⟨f, hf⟩ => hab ⟨f, hf.1⟩
+      obtain ⟨Z, hZ, -, -, hZ3, hZd⟩ :=
+        Graph.exists_deficiency_three_induce_eq_zero_of_deficiency_two_lt hSv' hear.left_mem
+          hear.right_mem hear.ne hab' hlt
+      have hZV₁ : Z ⊆ V₁' := hZ
+      rw [Graph.induce_induce_of_subset G hZV₁] at hZd
+      exact hX₀ (x' 0) (hear.cover ▸ Or.inr ⟨0, rfl⟩) (hear.degree_eq_two 0) Z
+        (fun y hy => ⟨hear.cover ▸ Or.inl (hZV₁ hy),
+          fun h => hear.notMem 0 (Set.mem_singleton_iff.mp h ▸ hZV₁ hy)⟩) (by omega) hZd
+  · -- no two bodies of degree two adjacent: `G − v` contains a rigid set
     push Not at hadj
     have hhubs : ∀ v w, G.degree v = 2 → G.Adj v w → 3 ≤ G.degree w := by
       intro v w hv2' hvw
       have := hG.two_le_degree w hvw.right_mem
       by_contra h3
       exact hadj v w hv2' (by omega) hvw
-    by_cases hrig : G.deficiency 3 = 0
-    · obtain ⟨v, hv, hv2, -⟩ := hG.exists_degree_eq_two_notMem hSv (s := ∅) (by simp)
-      have hval := hG.partitionDef_three_induce_diff_nonpos hhubs hv hv2
-      have hcard : 2 ≤ (V(G) \ {v}).ncard := by
-        have h3 : 3 ≤ V(G).ncard := hG.three_le_ncard_vertexSet
-        rw [Set.ncard_sdiff_singleton_of_mem hv]; omega
-      obtain ⟨Y, hYs, hY2, hYd3⟩ :=
-        Graph.exists_deficiency_induce_eq_zero_of_partitionDef_id_nonpos
-          (G := G) (n := 3) Set.sdiff_subset hcard hval
-      exact hX₀ v hv hv2 Y hYs hY2 hYd3
-    · have hpos : 0 < G.deficiency 3 := by
-        have := Graph.deficiency_nonneg G 3 hG.connected.nonempty
-        omega
-      exact hcore (hG.exists_core_of_deficiency_three_pos le_rfl hSv hhubs hpos)
+    obtain ⟨v, hv, hv2, -⟩ := hG.exists_degree_eq_two_notMem hSv (s := ∅) (by simp)
+    have hval := hG.partitionDef_three_induce_diff_nonpos hhubs hv hv2
+    have hcard : 2 ≤ (V(G) \ {v}).ncard := by
+      have h3 : 3 ≤ V(G).ncard := hG.three_le_ncard_vertexSet
+      rw [Set.ncard_sdiff_singleton_of_mem hv]; omega
+    obtain ⟨Y, hYs, hY2, hYd3⟩ :=
+      Graph.exists_deficiency_induce_eq_zero_of_partitionDef_id_nonpos
+        (G := G) (n := 3) Set.sdiff_subset hcard hval
+    exact hX₀ v hv hv2 Y hYs hY2 hYd3
 
 /-- **The sparse case of the structural coverage** (a step of `thm:pencil-lifted-rank-three`): let
 `G` satisfy the standing hypotheses and be 2-edge-connected, with `G − v` connected for every body

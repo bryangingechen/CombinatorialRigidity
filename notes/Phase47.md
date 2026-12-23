@@ -1,7 +1,7 @@
 # Phase 47 — PENCIL-STEPS: the steps of the pencil induction at `d = 3` from the general ones (work log)
 
 **Status:** in progress, opened 2026-12-23 at the PI's word. A Lean cleanup: no new mathematics, and no main result's statement
-changes. Nine items; items 1 and 2 are done. **Next: items 3 and 4, in one dispatch of two commits.** Dispatches run in cloud sessions
+changes. Nine items; items 1 to 3 are done. **Next: item 4.** Dispatches run in cloud sessions
 (`CLOUD.md`), on the branch `cloud/47`. Next phase: LIFT-RANK, then PENCIL-FIGURES (*Decisions*). Summary: ROADMAP §47.
 
 ## Current state
@@ -12,15 +12,17 @@ heights, applied at `m = 1` through `Graph.hasLiftedRankGrade_one_iff` (`EveryDi
 bodies are for dimension three alone (`Lifted/Orbit.lean`), and they stay. `Lifted/` lost three files (`Contract.lean`,
 `ContractAdditive.lean`, `FlatRank.lean`); the kernel lemma at an additive set is at the end of `Lifted/ContractCurve.lean`.
 
+The additive set when no chain is usable (`Lifted/CoverageTheoremS.lean`) is found as in the text: a maximal rigid set that avoids one
+body of degree two (`Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt`), with no split on `def_3(G)`.
+
 Files below are in `CombinatorialRigidity/Molecular/Molecule/Pencil/`.
 
 ## Checklist
 
 - [x] **1. The cycle, and chains with three or more interior bodies.** The four theorems at `d = 3` are gone.
 - [x] **2. The contractions, and equal deficiencies.** The three theorems at `d = 3` are gone, with what they alone used.
-- [ ] **3. The additive set by one argument.** `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore` (`Lifted/CoverageTheoremS.lean`, 129 lines) follows
-  the text's proof of `thm:pencil-additive-set`, with no split on `def_3(G)`. The note after that theorem goes. The proof compiled on
-  2026-12-22, at 105 lines, but the file is not kept (`induction.md`, *Group 7*).
+- [x] **3. The additive set by one argument.** The split on `def_3(G)` and the note after `thm:pencil-additive-set` are gone, and the lemma
+  on a maximal rigid set is stated for one body.
 - [ ] **4. A height in place of a family of lifting planes.** `exists_mem_liftingPlanes_extend_ear` (`EveryDimension/PlanesMeet.lean`, 143 lines) and
   `isLink_ear_two` go; the text's height does it, by `Graph.mem_liftingSpace_of_ear`. A note goes (*Group 4, second commit*, 1).
 - [ ] **5. The two star lemmas on the affine space of placements**, about 100 lines fewer, and part (2) of
@@ -42,7 +44,7 @@ shorter proof turns out not to be shorter, or not to work, is dropped with one l
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 3, then item 4**, each with its own gates. The hand-off for item 5 is below; items 6 and 7 get theirs before
+**The next concrete commit is item 4.** The hand-off for item 5 is below; items 6 and 7 get theirs before
 their dispatch, and item 8 its table of names.
 
 **Gates**: `lake build` with no warning; `lake lint`; `blueprint/verify.sh`; `blueprint/lint.sh`;
@@ -51,26 +53,8 @@ before and after, compared; `python3 scripts/blueprint-deps.py` before and after
 `Graph.StepApplies` and of `Graph.StepApplies.hasLiftedRank` do not change. No node's text changes unless an item says so. Each changed
 passage of the blueprint gets a line in `notes/pencil-read/unread-by-the-pi.md`, section 8.
 
-**Items 3 and 4**, each one commit with the gates above. Written on 2026-12-23 from reading the Lean; nothing was compiled. Search each name again before it
-goes, and after each commit search for a declaration that has lost its last user.
-
-**Item 3.** `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore` keeps its statement. Its proof becomes the text's, without a split on `G.deficiency 3`:
-- *First* the present `hX₀`: a body `x₀` of degree two and a set `Y` that is rigid at `n = 3` and avoids `x₀` give the set. It never used `def_3(G)`.
-- *Then find `x₀` and `Y`.* If two bodies of degree two are adjacent, their chain has two interior bodies. If its ends are not adjacent, `Y ⊆ V₁` is the set of the
-  present `hk2`, and `x₀ = x' 0`. If they are, `Y` is the 4-cycle, and `x₀` is off it by `exists_degree_eq_two_notMem`, which has no hypothesis on `def_3(G)`.
-  Otherwise the present last case with `hrig` does it for any `x₀` of degree two.
-- *Goes*: `hempty`, both `by_cases hrig`, and the uses of `Graph.IsOpenEar.exists_additiveCoreAt_of_deficiency_induce_eq_zero` and
-  `Graph.SimpleConnectedTwoLeDegree.exists_core_of_deficiency_three_pos`. Both lemmas stay, as `EveryDimension/TheoremS.lean` and `EveryDimension/Chains.lean` use them.
-- *Then* `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt` (`EveryDimension/TheoremS.lean`) has no caller at `X₀ = ∅`. State it for one body `x₀ ∈ V(G)`, as its
-  node does: `X₀`, `hX₀` and `hprop` go, and `hdeg` and the condition on neighbours are for `x₀`. The proof still uses
-  `Graph.partitionDef_induce_id_le_of_maximal_of_three_le_bodyBarDim` at `{x₀}`; that lemma does not change. Its two callers get shorter.
-- *Docstrings*: of the three theorems, and the header of `EveryDimension/TheoremS.lean` ("avoids at most one body"). Also the header of `Lifted/Coverage.lean`: the cut vertex
-  and the chain of bridges are in `EveryDimension/Cut.lean`, not in `Lifted/Cut.lean`.
-- *Blueprint*, `pencil-cases.tex`: the note after `thm:pencil-additive-set` goes; the `\uses` of its proof lose `lem:pencil-chain-additive` and
-  `lem:pencil-additive-positive-deficiency`; the comment on the pin of `lem:pencil-maximal-rigid-additive` goes. The second sentence of
-  `sec:pencil-additive-sets` ("a maximal set that is rigid in dimension `d` is additive if it is not all of `V(G)`") cites that lemma for the case that
-  leaves the Lean. It becomes: "We find it as a maximal set among those that are rigid in dimension $d$ and do not contain a certain body of
-  degree two (\cref{lem:pencil-maximal-rigid-additive})." Read the next sentence after it, and the uses of the lemma in `pencil-theorem.tex` and `deficiency.tex`.
+**Item 4**, one commit with the gates above. Written on 2026-12-23 from reading the Lean; nothing was compiled. Search each name again before it
+goes, and after the commit search for a declaration that has lost its last user.
 
 **Item 4.** In `EveryDimension/PlanesMeet.lean`, one lemma in place of `exists_mem_liftingPlanes_extend_ear`, with the same hypotheses and `hcover`:
 for `h ∈ (G.induce V₁).liftingPlanes q` there is `z ∈ G.liftingSpace q` with `z w = h v ⬝ᵥ pencilPicturePoint q w` for all `v ∈ V₁` and `w ∈ G.closedNbhd v`.

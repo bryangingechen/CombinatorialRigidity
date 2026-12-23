@@ -17,25 +17,26 @@ The lemmas that find a core in every dimension `d = n` (`sec:pencil-additive-set
 with no body outside `W` adjacent to two bodies of `W`, and a body `r ∈ W` with
 `def₂(G[W]) + def₂(G / G[W]) ≤ def₂(G)`: rigidity is read at `D`, additivity in the plane. At
 `n = 3` it is the core of `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore`
-(`thm:pencil-additive-set`, `Lifted/CoverageTheoremS.lean`), whose proof finds it by the
-lemmas here at `n = 3`; they also give the core of
-`Graph.SimpleConnectedTwoLeDegree.exists_chain_or_core` (`thm:pencil-chain-or-additive-set`,
-`EveryDimension/Chains.lean`).
+(`thm:pencil-additive-set`, `Lifted/CoverageTheoremS.lean`), whose proof finds it by
+`Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt` at `n = 3`. The lemmas here also
+give the core of `Graph.SimpleConnectedTwoLeDegree.exists_chain_or_core`
+(`thm:pencil-chain-or-additive-set`, `EveryDimension/Chains.lean`).
 
-A maximal set rigid at `n` that avoids at most one body, of degree at most two, is a core, by the
-core bound at `n` (`lem:deficiency-maximal-rigid-bound`,
-`Molecular/Induction/SparseDeficiency.lean`). It gives the core at an open ear with two or more
-interior bodies whose side holds a set rigid at `n`, which is SHORT-CORE's S52
-(`notes/attacks/short-core/`). The core of a graph with `def₃(G) > 0` and no two bodies of degree
-two adjacent, a set of least singleton value among those rigid at `n`, is ONE-CLASS's lemma
-(`notes/Phase42-design.md` §2.3); it reads the parts of a tight partition at `n = 3`, which are
+A maximal set among those rigid at `n` that avoid a body of degree at most two is a core, if that
+body has at most one neighbour in each of them, by the core bound at `n`
+(`lem:deficiency-maximal-rigid-bound`, `Molecular/Induction/SparseDeficiency.lean`). It gives the
+core at an open ear with two or more interior bodies whose side holds a set rigid at `n`, which is
+SHORT-CORE's S52 (`notes/attacks/short-core/`). The core of a graph with `def₃(G) > 0` and no two
+bodies of degree two adjacent, a set of least singleton value among those rigid at `n`, is
+ONE-CLASS's lemma (`notes/Phase42-design.md` §2.3); it reads the parts of a tight partition at `n =
+3`, which are
 rigid at every `n ≥ 3` (`lem:deficiency-rigid-higher`).
 
 ## Main results
 
 * `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt`:
-  `lem:pencil-maximal-rigid-additive`, a maximal set rigid at `n` that avoids at most one body, of
-  degree at most two, is a core at `n`.
+  `lem:pencil-maximal-rigid-additive`, a maximal set rigid at `n` that avoids a body of degree at
+  most two, with at most one neighbour in each such set, is a core at `n`.
 * `Graph.SimpleConnectedTwoLeDegree.exists_core_of_deficiency_three_pos`:
   `lem:pencil-additive-positive-deficiency`, a core at every `n ≥ 3` when `def₃(G) > 0` and no two
   bodies of degree two are adjacent.
@@ -56,55 +57,50 @@ variable {α β : Type*} [Finite α] [Finite β]
 /-! ## A maximal rigid set is a core -/
 
 /-- **A maximal set rigid at `n` is a core at `n`** (`lem:pencil-maximal-rigid-additive`): let
-`D ≥ 3`, and let `G` satisfy the standing hypotheses and be sparse. Let `X₀` be a set of at most
-one body, each of degree at most two and with at most one neighbour in every set rigid at `n` that
-avoids `X₀`, and let `X₀` be nonempty when `def_n(G) = 0`. Let `Y` be a set of at least two bodies,
-rigid at `n` and avoiding `X₀`. Then a maximal set `W` among those rigid at `n` that contain `Y` and
-avoid `X₀` is a core at `n` that avoids `X₀`, with any `r ∈ W` as the body of the contraction.
+`D ≥ 3`, and let `G` satisfy the standing hypotheses and be sparse. Let `x₀` be a body of degree at
+most two with at most one neighbour in every set rigid at `n` that avoids `x₀`. Let `Y` be a set of
+at least two bodies, rigid at `n` and avoiding `x₀`. Then a maximal set `W` among those rigid at `n`
+that contain `Y` and avoid `x₀` is a core at `n` that avoids `x₀`, with any `r ∈ W` as the body of
+the contraction.
 
-A body outside `W` and `X₀`
-with two neighbours in `W` would enlarge it (`Graph.deficiency_induce_insert_eq_zero`,
-`lem:deficiency-add-body`); then `s(W) ≤ s(X)` for every `X ⊇ W`
-(`Graph.partitionDef_induce_id_le_of_maximal_of_three_le_bodyBarDim`,
+A body other than `x₀` outside `W` with two neighbours in `W` would enlarge it
+(`Graph.deficiency_induce_insert_eq_zero`, `lem:deficiency-add-body`); then `s(W) ≤ s(X)` for every
+`X ⊇ W` (`Graph.partitionDef_induce_id_le_of_maximal_of_three_le_bodyBarDim`,
 `lem:deficiency-maximal-rigid-bound`), and `Graph.deficiency_induce_add_deficiency_rigidContract_le`
 (`lem:deficiency-additive-set`) gives the inequality. -/
 theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree) {n : ℕ} (hD : 3 ≤ Graph.bodyBarDim n)
     (hSv : ∀ X ⊆ V(G), 2 ≤ X.ncard → 1 ≤ (G.induce X).partitionDef 2 id)
-    {X₀ Y : Set α} (hX₀ : X₀.Subsingleton) (hX₀V : X₀ ⊆ V(G)) (hYX₀ : Y ⊆ V(G) \ X₀)
-    (hY2 : 2 ≤ Y.ncard) (hYd : (G.induce Y).deficiency n = 0)
-    (hprop : X₀ = ∅ → G.deficiency n ≠ 0) (hdeg : ∀ x ∈ X₀, G.degree x ≤ 2)
-    (hattX : ∀ x ∈ X₀, ∀ W ⊆ V(G) \ X₀, 2 ≤ W.ncard → (G.induce W).deficiency n = 0 →
-      ∀ c₁ ∈ W, ∀ c₂ ∈ W, G.Adj x c₁ → G.Adj x c₂ → c₁ = c₂) :
-    ∃ W r, W ⊆ V(G) \ X₀ ∧ r ∈ W ∧ W ⊂ V(G) ∧ 2 ≤ W.ncard ∧ (G.induce W).deficiency n = 0 ∧
+    {x₀ : α} {Y : Set α} (hx₀V : x₀ ∈ V(G)) (hYx₀ : Y ⊆ V(G) \ {x₀})
+    (hY2 : 2 ≤ Y.ncard) (hYd : (G.induce Y).deficiency n = 0) (hdeg : G.degree x₀ ≤ 2)
+    (hattx : ∀ W ⊆ V(G) \ {x₀}, 2 ≤ W.ncard → (G.induce W).deficiency n = 0 →
+      ∀ c₁ ∈ W, ∀ c₂ ∈ W, G.Adj x₀ c₁ → G.Adj x₀ c₂ → c₁ = c₂) :
+    ∃ W r, W ⊆ V(G) \ {x₀} ∧ r ∈ W ∧ W ⊂ V(G) ∧ 2 ≤ W.ncard ∧ (G.induce W).deficiency n = 0 ∧
       (G.induce W).deficiency 2 + (G.rigidContract (G.induce W) r).deficiency 2 ≤
         G.deficiency 2 ∧
       ∀ u ∉ W, ∀ c₁ ∈ W, ∀ c₂ ∈ W, G.Adj u c₁ → G.Adj u c₂ → c₁ = c₂ := by
-  obtain ⟨W, hYW, hWU, hWd, hmax⟩ := G.exists_maximal_deficiency_induce_eq_zero n hYX₀ hYd
+  obtain ⟨W, hYW, hWU, hWd, hmax⟩ := G.exists_maximal_deficiency_induce_eq_zero n hYx₀ hYd
   have hWV : W ⊆ V(G) := hWU.trans Set.sdiff_subset
   have hW2 : 2 ≤ W.ncard := hY2.trans (Set.ncard_le_ncard hYW (Set.toFinite _))
   obtain ⟨r, hr⟩ : W.Nonempty := Set.nonempty_of_ncard_ne_zero (by omega)
-  have hWX₀ : Disjoint W X₀ := Set.disjoint_left.mpr fun w hw hwX₀ => (hWU hw).2 hwX₀
-  have hWss : W ⊂ V(G) := by
-    refine hWV.ssubset_of_ne fun hWeq => ?_
-    have hX₀e : X₀ = ∅ := Set.eq_empty_of_forall_notMem fun x hx =>
-      Set.disjoint_left.mp hWX₀ (hWeq ▸ hX₀V hx) hx
-    apply hprop hX₀e
-    rw [← Graph.induce_vertexSet G, ← hWeq]
-    exact hWd
+  have hx₀W : x₀ ∉ W := fun h => (hWU h).2 rfl
+  have hWss : W ⊂ V(G) := hWV.ssubset_of_ne fun hWeq => hx₀W (hWeq ▸ hx₀V)
   have hattW : ∀ u ∉ W, ∀ c₁ ∈ W, ∀ c₂ ∈ W, G.Adj u c₁ → G.Adj u c₂ → c₁ = c₂ := by
     intro u hu c₁ hc₁ c₂ hc₂ h₁ h₂
-    by_cases huX₀ : u ∈ X₀
-    · exact hattX u huX₀ W hWU hW2 hWd c₁ hc₁ c₂ hc₂ h₁ h₂
+    by_cases hux₀ : u = x₀
+    · subst hux₀
+      exact hattx W hWU hW2 hWd c₁ hc₁ c₂ hc₂ h₁ h₂
     by_contra hne
     have hins := Graph.deficiency_induce_insert_eq_zero hD hWd hu hc₁ hc₂ hne h₁ h₂
     have := hmax (insert u W) (Set.subset_insert _ _)
-      (Set.insert_subset ⟨h₁.left_mem, huX₀⟩ hWU) hins
+      (Set.insert_subset ⟨h₁.left_mem, hux₀⟩ hWU) hins
     exact hu (this ▸ Set.mem_insert u W)
   have hmono := Graph.partitionDef_induce_id_le_of_maximal_of_three_le_bodyBarDim hD hSv ⟨r, hr⟩
-    hWX₀ hWd hmax hX₀
-    (fun x hx Y' hxY' => (Graph.ncard_setOf_isLink_le_degree hxY').trans (hdeg x hx))
-    (fun x hx => Graph.ncard_setOf_isLink_le_one hG.simple (hattX x hx W hWU hW2 hWd))
+    (Set.disjoint_singleton_right.mpr hx₀W) hWd hmax Set.subsingleton_singleton
+    (fun x hx Y' hxY' => (Graph.ncard_setOf_isLink_le_degree hxY').trans
+      (Set.mem_singleton_iff.mp hx ▸ hdeg))
+    (fun x hx => Set.mem_singleton_iff.mp hx ▸
+      Graph.ncard_setOf_isLink_le_one hG.simple (hattx W hWU hW2 hWd))
   exact ⟨W, r, hWU, hr, hWss, hW2, hWd,
     Graph.deficiency_induce_add_deficiency_rigidContract_le hSv hWV hr hmono, hattW⟩
 
@@ -242,7 +238,7 @@ The neighbours of `x 0` are `a` and `x 1` (`Graph.IsOpenEar.isLink_interior`), a
 set rigid at `n` that avoids `x 0`: it would have two neighbours there
 (`Graph.two_le_degree_of_isKDof_zero`, `lem:deficiency-zero-connected`), but its other neighbour is
 `x 0`. So `x 0` has at most one neighbour in such a set, and
-`Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt` with `X₀ = {x 0}` gives the core.
+`Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt` at `x 0` gives the core.
 -/
 theorem _root_.Graph.IsOpenEar.exists_additiveCoreAt_of_deficiency_induce_eq_zero {G : Graph α β}
     (hG : G.SimpleConnectedTwoLeDegree) {n : ℕ} (hD : 3 ≤ Graph.bodyBarDim n)
@@ -279,16 +275,12 @@ theorem _root_.Graph.IsOpenEar.exists_additiveCoreAt_of_deficiency_induce_eq_zer
         simp only [Fin.val_succ, hi₁, Fin.val_one', Nat.mod_eq_of_lt (show 1 < k + 1 by omega)]
       rw [h1] at hf
       exact Or.inr (hf.right_unique hl₂)
-  refine hG.exists_additiveCore_of_rigidAt hD hSv (X₀ := {x i₁}) Set.subsingleton_singleton
-    (Set.singleton_subset_iff.mpr (hear.cover ▸ Or.inr ⟨i₁, rfl⟩))
+  refine hG.exists_additiveCore_of_rigidAt hD hSv (x₀ := x i₁) (hear.cover ▸ Or.inr ⟨i₁, rfl⟩)
     (fun y hy => ⟨hV₁ (hYV₁ hy),
       fun h => hear.notMem i₁ (Set.mem_singleton_iff.mp h ▸ hYV₁ hy)⟩) hY2 hYd
-    (fun h => absurd h (Set.singleton_ne_empty _))
-    (fun y hy => by rw [Set.mem_singleton_iff.mp hy, hear.degree_eq_two]) ?_ |>.imp
-      fun W ⟨r, hWX₀, h⟩ => ⟨r, fun hx => (hWX₀ hx).2 rfl, h⟩
-  rintro y hy W hW hW2 hWd c₁ hc₁ c₂ hc₂ h₁ h₂
-  rw [Set.mem_singleton_iff] at hy
-  subst hy
+    (hear.degree_eq_two i₁).le ?_ |>.imp
+      fun W ⟨r, hWx, h⟩ => ⟨r, fun hx => (hWx hx).2 rfl, h⟩
+  rintro W hW hW2 hWd c₁ hc₁ c₂ hc₂ h₁ h₂
   -- `x 1` has at most one neighbour in `W`, so it lies outside the rigid set `W`
   have hx₂W : x i₂ ∉ W := by
     intro hx₂

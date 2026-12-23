@@ -304,12 +304,11 @@ Both graphs have fewer bodies than $G$. So they are smaller than $G$
 
 \subsection{Additive sets}
 \label{sec:pencil-additive-sets}
-When no step at a chain applies, we contract an additive set. In a graph
-without a planar-rigid set, a maximal set that is rigid in dimension $d$ is
-additive if it is not all of $V(G)$
-(\cref{lem:pencil-maximal-rigid-additive}). In this subsection we find such
-sets in two cases: at a chain on $V_1$ with two or more interior bodies,
-when $V_1$ contains a set that is rigid in dimension $d$
+When no step at a chain applies, we contract an additive set. We find it as a
+maximal set among those that are rigid in dimension $d$ and do not contain a
+certain body of degree two (\cref{lem:pencil-maximal-rigid-additive}). In this
+subsection we find additive sets in two cases: at a chain on $V_1$ with two or
+more interior bodies, when $V_1$ contains a set that is rigid in dimension $d$
 (\cref{lem:pencil-chain-additive}), and when no two bodies of degree two are
 adjacent and $\operatorname{def}_3(G) > 0$
 (\cref{lem:pencil-additive-positive-deficiency}).
@@ -361,8 +360,6 @@ body $x$ of degree two.
 
 \begin{lemma}[A maximal rigid set is additive]
   \label{lem:pencil-maximal-rigid-additive}
-  % The pin has a set X_0 of at most one body in place of x. At the empty X_0 it also gives an
-  % additive set when def_d(G) > 0, without a condition on x.
   \lean{Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt}
   \leanok
   \uses{def:pencil-induction-graphs, def:rigid-contraction}
@@ -633,8 +630,7 @@ rigid in dimension three and does not contain all the bodies of degree two.
   \uses{lem:deficiency-sparse, lem:pencil-degree-two-count,
         lem:pencil-maximal-chain-exists, lem:deficiency-two-body-chain,
         lem:deficiency-tight-rigid, lem:deficiency-merge-rigid,
-        lem:deficiency-zero-connected, lem:pencil-maximal-rigid-additive,
-        lem:pencil-chain-additive, lem:pencil-additive-positive-deficiency}
+        lem:deficiency-zero-connected, lem:pencil-maximal-rigid-additive}
   In this proof a rigid set is a set that is rigid in dimension three.
 
   \emph{A body of degree two outside a rigid set.} Let $x$ be a body of
@@ -684,17 +680,6 @@ rigid in dimension three and does not contain all the bodies of degree two.
       (\cref{lem:deficiency-sparse}).
   \end{enumerate}
 \end{proof}
-\begin{fmlnote}
-  The proof above finds the additive set in all three cases by its first
-  paragraph. The formalization does so only in the cases~(2) and~(3), and only
-  when $\operatorname{def}_3(G) = 0$. In case~(1) it applies
-  \cref{lem:pencil-chain-additive}(1). In case~(3) with
-  $\operatorname{def}_3(G) > 0$ it applies
-  \cref{lem:pencil-additive-positive-deficiency}. Both lemmas are also used for
-  \cref{thm:pencil-chain-or-additive-set}. In case~(2) with
-  $\operatorname{def}_3(G) > 0$ it takes a maximal rigid set of $G$, which is
-  not $V(G)$, and no body $x$ is needed.
-\end{fmlnote}
 
 \begin{theorem}[The theorem in dimension three]
   \label{thm:pencil-lifted-rank-three}
