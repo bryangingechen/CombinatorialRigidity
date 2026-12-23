@@ -179,7 +179,7 @@ dispatch), then:
 
 A normal, usually-correct self-redirect in migration phases — four
 consecutive "destructive" slices rightly landed additively in one run
-(enharmonic Phase 17). Verify the stated reason against the source once
+(Phase 17 of a sibling repo). Verify the stated reason against the source once
 (the first occurrence sets the pattern), confirm the deferred obligation
 (legacy retirement, follow-up sub-slice) is recorded in the phase notes
 with a slice pointer, and **fix the drift at the authoritative plan doc

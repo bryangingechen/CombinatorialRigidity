@@ -28,7 +28,7 @@ quality / blueprint sync / notes discipline / commit message.
 | 5 | T1 `exists_isLink_of_isMinimalKDof_card_three`, 2257053 | 1/2/1 | sonnet | normal | clean | ✓✓✓✓✓✓ | 52k tok / 137 tools / 1905s | compact (71-line) idiomatic proof; rank-formula edge count per §1.48(1); blueprint node + hand-off both correct |
 | 6 | T2 `theorem_55_triangle`, b3abd57 | 1/2/1 | sonnet | normal | clean | ✓✓✓✓✓✓ | 141k tok / 84 tools / 786s | 50-line brick reusing the cycle-telescoping infra; good reuse judgment (no Fin m transport) |
 | 7 | T3 `exists_triangle_normals`, b6761d1 | 1/2/1 | sonnet | normal | clean | ✓✓✓✓✓✓ | 118k tok / 313 tools / 6702s | hardest leaf so far (the §38 trap zone): 4 private helpers vs whnf explosion; surfaced + documented a NEW quirk (§42 proof-term mismatch, `let`-bound statement params) with FRICTION entry + quirks-index line — exemplary friction review. Same (1/2/1) profile as #5–6 but 3.5× the wall time: the S/P/B axes don't capture defeq-fragility of the target area |
-| 8 | T4 `hasGenericFullRankRealization_of_triangle` (no commit) | 1/2/1 | sonnet | normal | **machine-crash (external)** | —————— | ~38 min wall, lost | Not a model grade: the machine OOM-crashed under a runaway build cascade in the *sibling enharmonic repo* (its model-experiment row 12), killing this dispatch mid-design — it had read context and was lemma-hunting, zero file writes, zero commits, tree verified clean afterward. S/P/B reconstructed from the crashed coordinator's session log (same profile + rung reasoning as #5–7). Re-dispatch T4 fresh; nothing to recover |
+| 8 | T4 `hasGenericFullRankRealization_of_triangle` (no commit) | 1/2/1 | sonnet | normal | **machine-crash (external)** | —————— | ~38 min wall, lost | Not a model grade: the machine OOM-crashed under a runaway build cascade in the *sibling repo* (its model-experiment row 12), killing this dispatch mid-design — it had read context and was lemma-hunting, zero file writes, zero commits, tree verified clean afterward. S/P/B reconstructed from the crashed coordinator's session log (same profile + rung reasoning as #5–7). Re-dispatch T4 fresh; nothing to recover |
 | 9 | T4 `hasGenericFullRankRealization_of_triangle`, d2c0b06 | 1/2/1 | sonnet | normal | clean | ✓✓✓✓✓✓ | 126k tok / 189 tools / 3481s | fresh re-dispatch of crashed #8. Assembly matches §1.48(1) exactly (T1+T2+T3 consumed as designed); `endsOf` orientation handled by 8-way ± sign dispatch with a clean `units_smul_iff` LI-preservation helper; coordinator re-ran build + lint, both green. Hand-off correctly advanced to G4c-i/ii |
 | 10 | G4c-i `splitOff_isLink_relabel`, c6cc93b | 1/2/1 | sonnet | normal | clean | ✓✓✓✓✓✓ | 161k tok / 189 tools / 2986s | sensibly split G4c into i (graph-side IsLink iff, this commit) and ii (framework transport, next) — good scoping judgment. Coordinator verified the σ/ρ bijection semantics against KT (6.31) and re-ran build + lint green. Exhaustive case analysis is long but each branch is honest; `subst` naming caveat documented in notes |
 | 11 | G4c-ii `hasGenericFullRankRealization_of_splitOff_relabel`, b6a66de | 1/2/1 | sonnet | normal | **design-deviation (caught by coordinator)** | ✓✗✓✓✗✓ | 97k tok / 331 tools / 3778s | Design-deviation caught by coordinator. Mechanically clean but the STATEMENT is the existential→existential transport design §1.49(3) excludes, in the reversed direction (a-split→v-split; producer needs v-split→a-split at fixed seed `q₀∘ρ`) and omits the rigidityRows correspondence G4d-ii consumes. Rubric ✗: marked G4c-ii done + advanced hand-off without flagging the deviation. No consumers yet, proof body salvageable. Coordinator stopped the loop to surface; escalation pair → #12. → Phase 22h close-out (rows 1–55). |
@@ -553,7 +553,7 @@ BLOCKED, zero reverted-for-wrong-math.**
 
 - **haiku** (1 graded): 0/1. The row-3 probe BLOCKED honestly
   (reverted cleanly, mis-concluded its blocker). The haiku zone is
-  otherwise untested here; enharmonic's row-12 fabrication is the
+  otherwise untested here; the sibling repo's row-12 fabrication is the
   cross-repo caution.
 - **sonnet** (16 graded): 12 clean (two of those with one rubric
   blemish), 4 failed/repaired — rows 11 (design-deviation), 17 (the
@@ -600,7 +600,7 @@ discipline) — rows 1, 11, 14, 17, 23, 45, 46 — across every rung
 below fable. The pre-commit-text diff rule (row 46) and the
 postmortem's write-time consumer-fit gate now target exactly this.
 
-- (2026-06-10, cross-repo) Enharmonic's haiku probe (its row 12)
+- (2026-06-10, cross-repo) The sibling repo's haiku probe (its row 12)
   OOM-crashed the shared machine — a lake CLI syntax error cascaded
   into a hallucinated `lake build --update`, a silent
   toolchain/manifest rewrite, concurrent from-source mathlib builds,
@@ -2425,7 +2425,7 @@ executing 15/15 builds mathematically clean.
 - **The haiku cell boundary is sharp: honest-but-incapable on *named tactic routes*.**
   Row 647 (E2e, optimistic 1/1/1): haiku wrote correct signatures, ignored the pinned
   cast+`nlinarith` route for `interval_cases` on unbounded `n`, and BLOCKED honestly
-  (a1's stop-don't-improvise held — no fabrication, cf. the enharmonic row-12 caution).
+  (a1's stop-don't-improvise held — no fabrication, cf. the sibling repo's row-12 caution).
   The sonnet escalation (648) landed the same pinned route in 10 min. Haiku stays
   confined to true-mechanical (doc/restate) 1/1/1s; a written tactic route does not make
   a task haiku-mechanical.

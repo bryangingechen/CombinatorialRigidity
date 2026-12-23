@@ -21,7 +21,7 @@ pointer line here, and **delete the line once it is synced** to the
 siblings. Do not restate amendment content here (that duplication is what
 bloated the main log's header for a month).
 
-**Participating repos:** `autoformaltemplate`, `enharmonic`.
+**Participating repos:** `autoformaltemplate` and a sibling repo.
 
 **Last full sync:** 2026-06-10 evening (template `1e441ae`).
 

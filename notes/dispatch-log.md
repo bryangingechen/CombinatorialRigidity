@@ -17,7 +17,7 @@ row only for an **exception**:
   config, an off-map rung choice) and its outcome.
 
 Provenance: this replaces the per-dispatch model-tier experiment log
-(concluded 2026-07-09 across CombinatorialRigidity + enharmonic, ~890
+(concluded 2026-07-09 across this repo and a sibling, ~890
 rows; the frozen log is `notes/model-experiment-archive.md`, findings
 promoted into the coordinator command's *Dispatch playbook*). The
 experiment's own history showed per-dispatch logging re-bloats — rows

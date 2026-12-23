@@ -116,7 +116,7 @@ agent on this machine and doesn't say so.
 
 Standing guideline, distilled 2026-07 from the concluded two-repo
 model-tier dispatch experiment (~890 rated dispatches across
-CombinatorialRigidity + enharmonic; the frozen log lives in
+this one and a sibling; the frozen log lives in
 `notes/model-experiment-archive.md`, the conclusion pointer in
 `notes/model-experiment.md`). The headline: cheap-rung failures
 concentrate in the **discipline / attestation layer, essentially never
@@ -416,14 +416,14 @@ CLAUDE.md at phase close.
    *Current state* and *Hand-off / next phase*, treat *Current state*
    as authoritative** — that is the one per-slice subagents reliably
    update; the Hand-off copy drifts stale (it lagged by up to two
-   slices in one enharmonic sub-phase). When they disagree, reconcile
+   slices in one sub-phase of the sibling repo). When they disagree, reconcile
    (and collapse the duplicate to a thin pointer so it can't drift
    again). If the next step is **research-shaped** — any of:
    - the hand-off flags recon-before-build;
    - 2+ consecutive leaf commits have fed a hard core not yet built;
    - 3+ consecutive commits are thin wrappers aliasing existing facts;
    - the next step is a **retirement/cleanup slice that 3+ prior
-     slices deferred obligations into** (enharmonic: 8 additive
+     slices deferred obligations into** (the sibling repo: 8 additive
      self-redirects piled a legacy surface into one slice; the recon
      decomposed it into 12 ordered sub-slices and surfaced pin debt
      that builds would have tripped over one at a time);

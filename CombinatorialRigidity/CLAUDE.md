@@ -142,7 +142,7 @@ spending a few commits red, and the to-do list is `notes/PhaseN.md`'s *Layer
 plan*.
 
 Four per-slice gates that `checkdecls` cannot see, the first three precedents
-from the sibling enharmonic repo and the fourth from RECONCILE round 3 (they
+from a sibling repo and the fourth from RECONCILE round 3 (they
 are the author's side of the coordinator's step-4 checks in
 `.claude/commands/coordinate-phase.md`):
 
@@ -259,7 +259,7 @@ lint failure in the edited file (Phase 41a's item 2 paid one, ~5 min).
 A PreToolUse hook (`../.claude/hooks/block-lake-update.sh`, wired in
 `../.claude/settings.json`) blocks `lake update` / `--update` mechanically;
 these rules are the portable layer. (They exist because a subagent in the
-sibling enharmonic repo guessed `lake build --update` as lint syntax on
+sibling repo guessed `lake build --update` as lint syntax on
 2026-06-10, which rewrote `lake-manifest.json` and `lean-toolchain` to
 mathlib master, then piled up concurrent from-source mathlib builds until the
 machine ran out of memory.)

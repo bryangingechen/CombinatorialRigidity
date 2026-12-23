@@ -2,8 +2,8 @@
 
 **Status:** concluded (2026-07-09).
 
-The two-repo model-tier dispatch experiment (CombinatorialRigidity +
-enharmonic, ~890 rated dispatches) is **concluded**. Its findings are
+The two-repo model-tier dispatch experiment (this repo and
+a sibling, ~890 rated dispatches) is **concluded**. Its findings are
 promoted into the standing **Dispatch playbook** section of
 `.claude/commands/coordinate-phase.md` (the S/P/B rating, the rung map,
 the fragility-zone floor, raising-S-as-cost-lever, the verification

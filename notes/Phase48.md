@@ -1,7 +1,7 @@
 # Phase 48 — LIFT-RANK: does a general lift of a general flat picture have the general rank? (work log)
 
 **Status:** in progress, opened 2026-12-23 at the PI's word (`notes/Phase47.md`, *Decisions*). A research phase, on paper first: no Lean is planned
-before a verdict. The first study is done, with several cases proved and no route to the whole. **Next: a second study, on panels at hinges** (*Hand-off*). The question, what is
+before a verdict. The first study is done, with several cases proved and no route to the whole. **Next: the verdict, with the PI** (*Hand-off*). The question, what is
 proved and what is left are in `notes/LiftRank.md`. Next phase: PENCIL-FIGURES. Summary: ROADMAP §48.
 
 ## Current state
@@ -21,21 +21,20 @@ Why the proof of the pencil theorem does not carry over: for joints there is no 
 ## Checklist
 
 - [x] **1. The first study**, read-only. Its report is `study/report.md` on the branch `cloud/48-study` (`6d7dad1b`); what is worth keeping is in `notes/LiftRank.md`, its scripts in `notes/scripts/lifts/`.
-- [ ] **2. The second study**, on panels with any number at a hinge: Tanigawa's Problem 1. The stop rule allows two.
+- [x] **2. The second study**, on panels with any number at a hinge: Tanigawa's Problem 1. The stop rule allows two. Its report is with the PI, and not in this repository.
 - [ ] **3. The verdict to the PI**: whether to go on, and with which case.
 
 What follows is planned after the verdict.
 
 ## Blockers / open questions
 
-- For the PI, not blocking: results of a study are public as soon as it pushes its report, as the notes are.
+- What is public: from 2026-12-23 studies and their reports are kept in a private repository (the PI; `CLOUD.md`, *A read-only study*).
 - For the PI, at item 3: Problem 1 is a known open question, and a proof would follow Katoh and Tanigawa's, so it is a project of its own and not a cleanup.
 
 ## Hand-off / next phase
 
-**The next step is item 2**, one dispatch at Opus in a cloud session, on the branch `cloud/48-study2`, by the rules of `CLOUD.md` for a read-only study. It starts from `notes/LiftRank.md` §2.3:
-first a second reader's check of the proof for two panels at each hinge; then the count in the plane for identified hinges, which reduces the question to general configurations of points and lines; then the case
-`dim V = 4`; then what the induction of Katoh and Tanigawa needs at a panel with two hinges. A claim of the study counts as proved after the coordinator has checked its proof.
+**Next concrete task: item 3**, the verdict, with the PI: whether to go on, and with which case. No dispatch before that.
+A claim of a study counts as proved after the coordinator has checked its proof.
 
 ## Decisions made during this phase
 

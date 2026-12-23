@@ -35,7 +35,7 @@ blueprint/web/
 # rules under .claude/autopilot/ ship too: sessions commit the queue's
 # `done` flags. (A bare `.claude/` ignore kept
 # coordinate-phase.md and the lake-update guard machine-local; the
-# guard's motivating OOM crash is enharmonic 2026-06-10. The `.claude/*`
+# guard's motivating OOM crash is a sibling repo's, 2026-06-10. The `.claude/*`
 # re-exclude silently dropped .claude/agents/ until the leading
 # `!.claude/agents/` was added — template sync 2026-07-09.) Personal
 # overrides go in settings.local.json, which stays ignored. The

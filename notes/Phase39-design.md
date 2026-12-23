@@ -5562,7 +5562,7 @@ theorem deficiency_weldPair_eq_deficiencyMerged [Finite α] (G : Graph α β) (n
 (the last by `le_antisymm` + `ciSup_le` + `le_ciSup_of_le (Finite.bddAbove_range …)` +
 `comp_collapseTo_pair_eq`; all three compiled sorry-free).
 
-The enharmonic merge trap was checked against `Graph.map`'s **body** (mathlib
+The sibling repo's merge trap was checked against `Graph.map`'s **body** (mathlib
 `Combinatorics/Graph/Maps.lean:39`): `V(G.map c) = c '' V(G)` — the merged-away vertex **does not
 survive**, it is not a twin — `E(G.map c) = E(G)`, and edges between identified vertices become
 loops, which `crossingEdges` correctly ignores.

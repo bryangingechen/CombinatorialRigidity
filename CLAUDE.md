@@ -99,7 +99,7 @@ session*, which also carries the Lean-specific working rules).
   against the project's Lean carrier** when the carrier diverges from the
   source's implicit model. Re-derive the proof against the carrier (or fire
   a recon), especially when a carrier or encoding decision is pinned.
-  (Precedents, both in the sibling enharmonic repo: a docstring said a
+  (Precedents, both in a sibling repo: a docstring said a
   merged-away vertex survives "dead" where the definition makes it a
   *twin*, and the claim reached a phase-open chapter and a settled design
   decision, Phases 21/24; a transcribed induction rode from phase-open

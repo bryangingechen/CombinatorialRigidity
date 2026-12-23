@@ -61,8 +61,9 @@ return: the verdict in under 900 characters, and the sha.
   branch appears; then `git fetch origin cloud/<phase>-<study>` and `git show FETCH_HEAD:study/report.md`.
 - *Keep*: what is worth keeping goes into the notes on `master`, after the coordinator has checked it.
 - *Tried* (2026-12-23): 48's first study pushed `cloud/48-study` and nothing else, and its report was complete.
-- *Public*: the branch is as public as the repository. If the PI may want a result held back, ask before the
-  dispatch; the study then pushes nothing, and the PI copies the report from the session's page on claude.ai.
+- *Private* (the PI, 2026-12-23): **a study does not push to this repository**, where every branch is public. It pushes to a
+  private one; which, and how a worker reaches it, is in the untracked `CLAUDE.local.md`. Nothing of a report comes into this
+  repository before the PI has said so. `scripts/cloud-wait.sh` watches `origin` only.
 
 **Never ask for a result in messages before the last one.** Until 2026-12-22 this file asked a study for numbered
 parts with a Bash call between them. The first study sent twelve; `get_run_log` showed the last, and a bare

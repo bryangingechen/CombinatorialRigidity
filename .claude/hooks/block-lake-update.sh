@@ -4,7 +4,7 @@
 # `lake update` or a lake invocation with `--update` — these rewrite
 # lake-manifest.json + lean-toolchain and force a from-source mathlib
 # rebuild (see CombinatorialRigidity/CLAUDE.md *Build discipline*;
-# added after the 2026-06-10 OOM crash in the sibling enharmonic repo).
+# added after the 2026-06-10 OOM crash in a sibling repo).
 #
 # Heredoc bodies and quoted strings are stripped before matching so
 # prose mentions (commit messages, grep patterns, log greps) don't
