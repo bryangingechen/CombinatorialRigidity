@@ -37,18 +37,14 @@ bodies (`lem:pencil-chain-suppressed`, the variant `_of_base`).
 * `Graph.HasLiftedRankGrade.of_openEar_splitOff`: its corollary with `hins` for every `ρ`, `Pq = 1`
   and `Rz = 1`, whose `hins` can be met from four interior bodies on (not at three); the hinges
   become joins through `complementScrew`.
-* `starsCond_of_smul` and `span_joins_succAbove_two`: the stars condition is scale invariant, and
-  the joins of the ear of `G` are those of the ear of `G″` but one, with the two at the body put
-  back, from three interior bodies on (the step at three uses them too).
+* `span_joins_succAbove_two`: the joins of the ear of `G` are those of the ear of `G″` but one,
+  with the two at the body put back, from three interior bodies on (the step at three uses it too).
 * `exists_insertion_earDataGrade`: putting the suppressed body back at the ear data
   (`lem:pencil-insertion`), for an ear of `G″` with `n + 2` interior bodies; the steps at three
   and at four or more interior bodies both call it.
 * `Graph.HasLiftedRankGrade.of_openEar_four` (`thm:pencil-chain-four`): the factoring, its
-  `hins` discharged by `lem:pencil-stars-four`, `lem:pencil-chain-placements` (2) and
-  `lem:pencil-insertion`.
+  `hins` discharged by `lem:pencil-stars-four` and `lem:pencil-insertion`.
 
-Helpers whose homes are other files, moved with the next commit that edits those files
-(`notes/Phase42h.md` *Hand-off*): `span_range_smul_eq` (`notes/FRICTION.md`).
 `complementScrew` is in `AlgebraicInduction/PanelLayer.lean`, beside `panelSupportExtensor`.
 -/
 
@@ -850,58 +846,6 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_splitOff [Infinite K] [Finite
 
 /-! ## The stars condition and the insertion, in path-join form -/
 
-/-- Rescaling the members of a family by nonzero scalars does not change its span. -/
-theorem span_range_smul_eq {ι V : Type*} [AddCommGroup V] [Module K V] (x : ι → V) (d : ι → K)
-    (hd : ∀ i, d i ≠ 0) :
-    Submodule.span K (Set.range fun i => d i • x i) = Submodule.span K (Set.range x) := by
-  refine le_antisymm (Submodule.span_le.mpr ?_) (Submodule.span_le.mpr ?_)
-  · rintro _ ⟨i, rfl⟩
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
-  · rintro _ ⟨i, rfl⟩
-    have : x i = (d i)⁻¹ • (d i • x i) := by rw [smul_smul, inv_mul_cancel₀ (hd i), one_smul]
-    rw [this]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
-
-/-- The stars condition of `lem:pencil-stars-four` and `lem:pencil-stars-three` holds at the
-interior points `Y` if it holds at their nonzero multiples `c i • Y i`, as rescaling changes neither
-the span of the joins nor the stars (the `hC` of `lem:pencil-chain-placements` (2)). -/
-theorem starsCond_of_smul {k n : ℕ} (ρ : Submodule K (⋀[K]^2 (Fin (k + 2) → K)))
-    (pa pb : Fin (k + 2) → K) (Y : Fin (n + 2) → Fin (k + 2) → K) (c : Fin (n + 2) → K)
-    (hc : ∀ i, c i ≠ 0)
-    (h : starGrade (c 0 • Y 0) ⊔ starGrade (c 1 • Y 1) ≤ ρ ⊔ Submodule.span K
-        (Set.range fun i : Fin (n + 3) =>
-          normalsJoin (pathVertex pa (fun i => c i • Y i) pb i.castSucc)
-            (pathVertex pa (fun i => c i • Y i) pb i.succ)) →
-      ρ ⊔ Submodule.span K (Set.range fun i : Fin (n + 3) =>
-          normalsJoin (pathVertex pa (fun i => c i • Y i) pb i.castSucc)
-            (pathVertex pa (fun i => c i • Y i) pb i.succ)) = ⊤) :
-    starGrade (Y 0) ⊔ starGrade (Y 1) ≤ ρ ⊔ Submodule.span K
-        (Set.range fun i : Fin (n + 3) =>
-          normalsJoin (pathVertex pa Y pb i.castSucc) (pathVertex pa Y pb i.succ)) →
-      ρ ⊔ Submodule.span K (Set.range fun i : Fin (n + 3) =>
-          normalsJoin (pathVertex pa Y pb i.castSucc) (pathVertex pa Y pb i.succ)) = ⊤ := by
-  set sc : Fin (n + 4) → K := Fin.snoc (Fin.cons 1 c : Fin (n + 3) → K) 1 with hsc
-  have hsc0 : ∀ i : Fin (n + 4), sc i ≠ 0 := by
-    intro i
-    induction i using Fin.lastCases with
-    | last => simp [hsc]
-    | cast i =>
-      induction i using Fin.cases with
-      | zero => simp [hsc]
-      | succ i => simpa only [hsc, Fin.snoc_castSucc, Fin.cons_succ] using hc i
-  have hspan : Submodule.span K (Set.range fun i : Fin (n + 3) =>
-      normalsJoin (pathVertex pa (fun i => c i • Y i) pb i.castSucc)
-        (pathVertex pa (fun i => c i • Y i) pb i.succ)) =
-      Submodule.span K (Set.range fun i : Fin (n + 3) =>
-        normalsJoin (pathVertex pa Y pb i.castSucc) (pathVertex pa Y pb i.succ)) := by
-    simp only [pathVertex_smul_comp, normalsJoin_smul_left, normalsJoin_smul_right, ← hsc]
-    simp only [smul_smul]
-    exact span_range_smul_eq (fun i : Fin (n + 3) =>
-      normalsJoin (pathVertex pa Y pb i.castSucc) (pathVertex pa Y pb i.succ))
-      (fun i => sc i.succ * sc i.castSucc) (fun i => mul_ne_zero (hsc0 _) (hsc0 _))
-  rw [hspan, starGrade_smul (hc 0), starGrade_smul (hc 1)] at h
-  exact h
-
 /-- The joins of the path through the extra point `P 2`: if `Q` is `P` without its index `2`, the
 joins of `P` span what the joins of `Q` but the one at `1` (`Q 1 ∨ Q 2`, which is `P 1 ∨ P 3`)
 span with `P 1 ∨ P 2` and `P 2 ∨ P 3`. -/
@@ -1095,8 +1039,7 @@ and let `G″ = G.splitOff (x 1) (x 0) (x 2) (e 1)` be `G` with `x 1` suppressed
 configurations of `G[V₁]` and `G″` attain with `m` heights, so does that of `G`. The proof is
 `Graph.HasLiftedRankGrade.of_openEar_splitOff` at `G″` (`splitOff_ear_succAbove`), its `hins`
 discharged by `exists_mvPolynomial_starsFour`, moved to the ear data by
-`exists_mvPolynomial_earDataGrade_of_smul` (`starsCond_of_smul`), and
-`exists_insertion_earDataGrade`. -/
+`exists_mvPolynomial_earDataGrade`, and `exists_insertion_earDataGrade`. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_openEar_four [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hG : G.SimpleConnectedTwoLeDegree) {V₁ : Set α} {n : ℕ} {x : Fin (n + 4) → α}
       {a b : α}
@@ -1145,39 +1088,15 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_four [Infinite K] [Finite α]
     -- the stars-four polynomial, over the planes `Π_a`, `Π_b`
     set pa : Fin (m + 1 + 2) → K := pencilConfigPointGrade q z a with hpa
     set pb : Fin (m + 1 + 2) → K := pencilConfigPointGrade q z b with hpb
-    have hSa : LinearMap.range (gradeSigma la) ≠ ⊥ := by
-      refine (Submodule.ne_bot_iff _).mpr ⟨gradeSigma la ![0, 0, 1], ⟨_, rfl⟩, fun h => ?_⟩
-      have := gradeSigma_injective la (h.trans (map_zero _).symm)
-      simpa using congr_fun this 2
-    obtain ⟨f, hf₀, hf⟩ := exists_mvPolynomial_starsFour (n := n) ρ hSa pa pb
-      (Sb := LinearMap.range (gradeSigma lb))
-    have hv0 : ∀ i : Fin (n + 3), (x ∘ Fin.succAbove 1) i = x 0 → i = 0 := fun i h => by
-      have h' := hinj h
-      rw [Fin.ext_iff, coe_succAbove_one] at h'
-      exact Fin.ext (by simp at h'; split_ifs at h'; omega)
-    have hvl : ∀ i : Fin (n + 3), (x ∘ Fin.succAbove 1) i = x (Fin.last _) → i = Fin.last _ :=
-      fun i h => by
-        have h' := hinj h
-        rw [Fin.ext_iff, coe_succAbove_one] at h'
-        exact Fin.ext (by simp at h' ⊢; split_ifs at h' <;> omega)
-    have hfl : x (Fin.last (n + 3)) ≠ x 0 := hx _ _ (by simp [Fin.ext_iff])
-    obtain ⟨g, ⟨s₀, hs₀⟩, hg⟩ := exists_mvPolynomial_earDataGrade_of_smul (V₁ := V₁) (q₁ := q)
-      (z₁ := z) (xf := x 0) (xl := x (Fin.last _)) (X := Set.range x) (la := la) (lb := lb)
-      (v := x ∘ Fin.succAbove 1) hinj'' (fun i => hxV₁ _)
-      (fun i => Or.inr (Or.inr ⟨_, rfl⟩)) hfl
-      (fun Y => starGrade (Y 0) ⊔ starGrade (Y 1) ≤ ρ ⊔ Submodule.span K
-          (Set.range fun i : Fin (n + 4) =>
-            normalsJoin (pathVertex pa Y pb i.castSucc) (pathVertex pa Y pb i.succ)) →
-        ρ ⊔ Submodule.span K (Set.range fun i : Fin (n + 4) =>
-            normalsJoin (pathVertex pa Y pb i.castSucc) (pathVertex pa Y pb i.succ)) = ⊤)
-      (fun Y c hc h => starsCond_of_smul ρ pa pb Y c hc h) (f := f)
-      (by
-        obtain ⟨Y, hY0, hYl, hYf⟩ := hf₀
-        exact ⟨Y, fun i hi => hv0 i hi ▸ hY0, fun i hi => hvl i hi ▸ hYl, hYf⟩)
-      (fun Y hYa hYb hYf => (hf Y (hYa 0 rfl) (hYb _ rfl) hYf).2)
-    refine ⟨g, fun h => hs₀ (by simp [h]), fun s hs _ => exists_insertion_earDataGrade hinj hxV₁
+    have hS : ∀ l : Fin m → Fin 3 → K,
+        ∃ y ∈ LinearMap.range (gradeSigma l), y (Fin.last (m + 2)) = 1 := fun l =>
+      ⟨_, ⟨![0, 0, 1], rfl⟩, by simp [gradeSigma_apply]⟩
+    obtain ⟨g, hg₀, hg⟩ := exists_mvPolynomial_earDataGrade (V₁ := V₁) (q₁ := q) (z₁ := z)
+      (X := Set.range x) hinj'' (fun i => hxV₁ _) (fun i => ⟨_, rfl⟩) rfl rfl
+      (exists_mvPolynomial_starsFour (n := n) ρ (hS la) (hS lb) pa pb)
+    refine ⟨g, hg₀, fun s hs _ => exists_insertion_earDataGrade hinj hxV₁
       ha hb ρ rfl rfl s fun Y hY => ?_⟩
     obtain rfl : Y = _ := funext fun i => funext (hY i)
-    exact hg s hs
+    exact (hg s hs).2
 
 end CombinatorialRigidity.Molecular

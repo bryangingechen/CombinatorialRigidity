@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Funext
 public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 
 /-!
 # Upstream candidate: a nonzero multivariate polynomial has a non-vanishing point
@@ -25,12 +26,12 @@ that is nonzero at one realization is a *nonzero* `MvPolynomial`, hence non-vani
 `p`; a generic point attains the largest rank. It feeds the matrix specialization lemmas in
 `Mathlib/LinearAlgebra/Matrix/Rank.lean`.
 
-`MvPolynomial.exists_mem_eval_ne_zero₂` is the fibre-wise form, the blueprint's
-`lem:pencil-two-polynomials`: two nonvanishing loci restricted to a submodule still meet,
+`MvPolynomial.exists_mem_affineSubspace_eval_ne_zero₂` is the fibre-wise form, the blueprint's
+`lem:pencil-two-polynomials`: two nonvanishing loci restricted to an affine subspace still meet,
 proved by moving along the line through their two witnesses and invoking `Polynomial.funext` on
-the univariate restriction. The generic-point argument for the set `X₀` of the pencil's main
-component needs it, since the two witnesses `exists_eval_ne_zero₂` would otherwise supply need
-not lie in the same fibre `L(q)`.
+the univariate restriction. `MvPolynomial.exists_mem_eval_ne_zero₂` is its case of a submodule. The
+generic-point argument for the set `X₀` of the pencil's main component needs that case, since the
+two witnesses `exists_eval_ne_zero₂` would otherwise supply need not lie in the same fibre `L(q)`.
 
 Mirror path: `Mathlib/Algebra/MvPolynomial/Funext.lean`. Promotion to mathlib is a copy-paste into
 the upstream `Funext` file, directly below `MvPolynomial.funext`.
@@ -98,25 +99,20 @@ theorem exists_eval_ne_zero₄ {p₁ p₂ p₃ p₄ : MvPolynomial σ R}
     exists_eval_ne_zero_of_forall_ne_zero ![p₁, p₂, p₃, p₄] (by intro i; fin_cases i <;> assumption)
   exact ⟨x, by simpa using hx 0, by simpa using hx 1, by simpa using hx 2, by simpa using hx 3⟩
 
-/-- **Two polynomials each nonvanishing somewhere on a submodule are jointly nonvanishing
-somewhere on it.** Over an infinite integral domain `R`, let `L` be a submodule of `σ → R` and
-`p₁, p₂ : MvPolynomial σ R` two polynomials each nonvanishing at some point of `L`. Then some
+/-- **Two polynomials each nonvanishing somewhere on an affine subspace are jointly nonvanishing
+somewhere on it.** Over an infinite integral domain `R`, let `L` be an affine subspace of `σ → R`
+and `p₁, p₂ : MvPolynomial σ R` two polynomials each nonvanishing at some point of `L`. Then some
 single point of `L` makes both nonvanishing.
 
 This is the fibre-wise form of `exists_eval_ne_zero₂`: the two hypotheses' witnesses `z₁, z₂` need
 not agree, so the common non-root cannot simply be read off `exists_eval_ne_zero₂`'s witness (which
 carries no membership in `L`). Instead, restrict both polynomials to the line
-`t ↦ z₁ + t • (z₂ - z₁)` through the two witnesses — a submodule is closed under it, so every point
-of the line lies in `L` — giving two univariate polynomials (via `MvPolynomial.aeval` of that
-affine-linear substitution) that are each nonzero (evaluating at `t = 0`, `t = 1` recovers the two
-hypotheses). Their product is nonzero, so by `Polynomial.funext` it has a non-root, which is a
-common non-root of both restrictions.
-
-The fibre `L(q)` of the pencil's `X₀` argument (`lem:pencil-two-polynomials`) is such a
-submodule: the generic point of `X₀` intersects the attaining heights with the nondegenerate ones
-inside one fibre, two open conditions that must be shown to meet *inside* `L(q)`, not merely
-somewhere in the ambient space. -/
-theorem exists_mem_eval_ne_zero₂ {L : Submodule R (σ → R)} {p₁ p₂ : MvPolynomial σ R}
+`t ↦ z₁ + t • (z₂ - z₁)` through the two witnesses, which lies in `L`. This gives two univariate
+polynomials (via `MvPolynomial.aeval` of that affine-linear substitution) that are each nonzero
+(evaluating at `t = 0`, `t = 1` recovers the two hypotheses). Their product is nonzero, so by
+`Polynomial.funext` it has a non-root, which is a common non-root of both restrictions. -/
+theorem exists_mem_affineSubspace_eval_ne_zero₂ {L : AffineSubspace R (σ → R)}
+    {p₁ p₂ : MvPolynomial σ R}
     (h₁ : ∃ z ∈ L, MvPolynomial.eval z p₁ ≠ 0) (h₂ : ∃ z ∈ L, MvPolynomial.eval z p₂ ≠ 0) :
     ∃ z ∈ L, MvPolynomial.eval z p₁ ≠ 0 ∧ MvPolynomial.eval z p₂ ≠ 0 := by
   obtain ⟨z₁, hz₁, hp₁⟩ := h₁
@@ -139,8 +135,18 @@ theorem exists_mem_eval_ne_zero₂ {L : Submodule R (σ → R)} {p₁ p₂ : MvP
     push Not at hcon
     exact mul_ne_zero hg₁ hg₂ (Polynomial.funext (by simpa using hcon))
   rw [Polynomial.eval_mul] at ht
-  refine ⟨z₁ + t • (z₂ - z₁), L.add_mem hz₁ (L.smul_mem t (L.sub_mem hz₂ hz₁)), ?_, ?_⟩
+  refine ⟨z₁ + t • (z₂ - z₁),
+    by simpa [add_comm] using L.smul_vsub_vadd_mem t hz₂ hz₁ hz₁, ?_, ?_⟩
   · rw [← hg]; exact left_ne_zero_of_mul ht
   · rw [← hg]; exact right_ne_zero_of_mul ht
+
+/-- `exists_mem_affineSubspace_eval_ne_zero₂` for a submodule. The fibre `L(q)` of the pencil's `X₀`
+argument is one: the generic point of `X₀` intersects the attaining heights with the nondegenerate
+ones inside one fibre, two open conditions that must be shown to meet *inside* `L(q)`, not merely
+somewhere in the ambient space. -/
+theorem exists_mem_eval_ne_zero₂ {L : Submodule R (σ → R)} {p₁ p₂ : MvPolynomial σ R}
+    (h₁ : ∃ z ∈ L, MvPolynomial.eval z p₁ ≠ 0) (h₂ : ∃ z ∈ L, MvPolynomial.eval z p₂ ≠ 0) :
+    ∃ z ∈ L, MvPolynomial.eval z p₁ ≠ 0 ∧ MvPolynomial.eval z p₂ ≠ 0 :=
+  exists_mem_affineSubspace_eval_ne_zero₂ (L := L.toAffineSubspace) h₁ h₂
 
 end MvPolynomial

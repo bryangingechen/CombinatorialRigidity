@@ -230,6 +230,20 @@ log's list. They were found at the close, in the history of the files.
     Otherwise a TeX comment and a `\uses` changed.
 - Phase 47, item 4 (2026-12-23), a height for the lifting planes:
   - `pencil-induction.tex`: the formalization note after `lem:pencil-planes-meet` is deleted. No other passage changed.
+- Phase 47, item 5 (2026-12-23), the star lemmas for vectors with last coordinate one:
+  - `pencil-induction.tex`: `lem:pencil-two-polynomials` is about an affine subspace, no longer only a linear one, and has a new title;
+    the first sentence after its proof;
+  - `pencil-induction.tex`: in `lem:pencil-form-moving-family`, `Y` is a nonempty affine subspace and `w` a direction of it, where both were
+    about a vector space; the last sentences of the proof;
+  - `pencil-induction.tex`: `lem:pencil-stars-four`, where all the vectors `y_i` now have last coordinate one, and `Π_a` and `Π_b` each contain
+    such a vector, in place of `Π_a ≠ 0`; in its proof, "The family", "The polynomial", the first sentence of "Moving `y_3`", and "The contradiction";
+  - `pencil-induction.tex`: `lem:pencil-stars-three`, where `y_1`, `y_3`, `p_a` and `p_b` now have last coordinate one; in its proof, "The
+    polynomial", and the first sentence and the last paragraph of "Moving `y_1` in `Π_a`";
+  - `pencil-induction.tex`: `lem:pencil-chain-placements` has only its part (1), without a number; part (2), on conditions that do not change when a
+    vector is scaled, is deleted with its proof;
+  - `pencil-induction.tex`: the end of the proof of `thm:pencil-chain-four`; in the proof of `thm:pencil-chain-three`, the end of the first case.
+    The two statements are the same;
+  - `pencil-theorem.tex`, `sec:pencil-theorem-induction`: at three interior bodies, the first sentence and the end of the move of `x_1` within `π_a`.
 
 **Seen in `pencil-nondegenerate.tex` at the close, and not changed.** None is an error.
 

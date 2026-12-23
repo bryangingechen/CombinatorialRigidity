@@ -194,13 +194,15 @@ condition is given by a polynomial that is nonzero at some point of the linear
 space $L_G(q)^{d-2}$. A nonzero polynomial in the heights can vanish on this
 space, so it is not enough that the two polynomials are nonzero.
 
-\begin{lemma}[Two polynomials on a linear space]
+\begin{lemma}[Two polynomials on an affine space]
   \label{lem:pencil-two-polynomials}
-  \lean{MvPolynomial.exists_mem_eval_ne_zero₂}
+  % Pins, in order: the lemma; its case of a linear subspace.
+  \lean{MvPolynomial.exists_mem_affineSubspace_eval_ne_zero₂,
+        MvPolynomial.exists_mem_eval_ne_zero₂}
   \leanok
-  Let $K$ be infinite, and let $L$ be a linear subspace of $K^N$. If
-  two polynomials on $K^N$ are each nonzero at some point of $L$, then
-  both are nonzero at one point of $L$.
+  Let $K$ be infinite, and let $L$ be an affine subspace of $K^N$, for
+  example a linear subspace. If two polynomials on $K^N$ are each nonzero at
+  some point of $L$, then both are nonzero at one point of $L$.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -213,7 +215,7 @@ space, so it is not enough that the two polynomials are nonzero.
   $L$, and both polynomials are nonzero there.
 \end{proof}
 
-In geometric terms, two nonempty Zariski-open subsets of a linear space
+In geometric terms, two nonempty Zariski-open subsets of an affine space
 meet. The lemma is the reason why the property of
 \cref{def:pencil-lifted-rank} is about every $z \in L(q)^{d-2}$ with
 $r(z) \neq 0$, and not about one $z$: the polynomial $r$ can then be
@@ -1907,12 +1909,14 @@ polynomially on a point.
   \lean{CombinatorialRigidity.Molecular.exists_mvPolynomial_dual_kernel_curve,
         CombinatorialRigidity.Molecular.exists_mvPolynomial_kernel_curve}
   \leanok
-  Let $K$ be infinite, and let $Y$ and $E$ be finite-dimensional vector
-  spaces over $K$. For $y \in Y$ let $F(y) = (F_i(y))_{i \in I}$ be a finite
-  family of vectors of $E$ whose coordinates are polynomials in $y$. There is
-  a nonzero polynomial $\mu$ on $Y$ with the following property at every
-  $y \in Y$ with $\mu(y) \neq 0$. Let $w \in Y$, and let $F_i'$ and $F_i''$
-  be vectors of $E$ with
+  Let $K$ be infinite, let $Y$ be a nonempty affine subspace of a
+  finite-dimensional vector space over $K$, and let $E$ be a
+  finite-dimensional vector space over $K$. For $y \in Y$ let $F(y) =
+  (F_i(y))_{i \in I}$ be a finite family of vectors of $E$ whose coordinates
+  are polynomials in $y$. There is a nonzero polynomial $\mu$ on $Y$ with
+  the following property at every $y \in Y$ with $\mu(y) \neq 0$. Let $w$ be
+  a direction of $Y$, that is, a difference of two points of $Y$, and let
+  $F_i'$ and $F_i''$ be vectors of $E$ with
   \[
     F_i(y + tw) \;=\; F_i(y) + t\, F_i' + t^2 F_i''
     \qquad (i \in I,\ t \in K).
@@ -1950,7 +1954,8 @@ polynomially on a point.
   independent. They all lie in the range of $\Phi_{y + tw}$, as
   $\varphi_0(F_i(y)) = 0$ for every $i$, and so
   $\Phi_{y + tw}(t^{-1} \varphi_0) = c' + t\, c''$. Hence $\Phi_{y + tw}$ has
-  rank at least $r + 1$, against the choice of $r$.
+  rank at least $r + 1$. As $y + tw \in Y$, this is against the choice of
+  $r$.
 \end{proof}
 
 \begin{lemma}[General points of a chain with four or more interior bodies]
@@ -1960,9 +1965,10 @@ polynomially on a point.
   \uses{def:join, def:pencil-star}
   Let $K$ be infinite, $d \ge 3$ and $k \ge 4$. Let
   $\rho \subseteq \bigwedge^2 K^{d+1}$ and $\Pi_a, \Pi_b \subseteq K^{d+1}$
-  be subspaces with $\Pi_a \neq 0$, and let $p_a, p_b \in K^{d+1}$. For
-  $y = (y_1, y_3, y_4, \dots, y_k)$ with $y_1 \in \Pi_a$,
-  $y_3, \dots, y_{k-1} \in K^{d+1}$ and $y_k \in \Pi_b$, let
+  be subspaces, and let $p_a, p_b \in K^{d+1}$. Suppose that $\Pi_a$ and
+  $\Pi_b$ each contain a vector with last coordinate $1$. For a family
+  $y = (y_1, y_3, y_4, \dots, y_k)$ of vectors of $K^{d+1}$ with last
+  coordinate $1$, such that $y_1 \in \Pi_a$ and $y_k \in \Pi_b$, let
   $\Lambda''(y)$ be the span of the $k$ joins
   \[
     p_a \vee y_1,\quad y_1 \vee y_3,\quad y_i \vee y_{i+1}\
@@ -1978,19 +1984,22 @@ polynomially on a point.
   \leanok
   \uses{lem:pencil-form-moving-family, lem:pencil-two-polynomials,
         lem:pencil-two-stars}
-  \emph{The family.} Let $Y = \Pi_a \times (K^{d+1})^{k-3} \times \Pi_b$ be
-  the space of the families $y$, and let $e_1, \dots, e_{d+1}$ be the
-  standard basis of $K^{d+1}$. Let $F(y)$ be the family that consists of a
-  basis of $\rho$, of the $k$ joins that span $\Lambda''(y)$, and of the joins
-  $y_1 \vee e_l$ and $y_3 \vee e_l$ for $1 \le l \le d + 1$. So the members of
-  $F(y)$ span $\rho + \Lambda''(y) + \operatorname{star}(y_1) +
-  \operatorname{star}(y_3)$, and their coordinates are polynomials in $y$.
+  \emph{The family.} The families $y$ form a nonempty affine space $Y$. Its
+  directions are the families of vectors with last coordinate $0$ of which
+  the first lies in $\Pi_a$ and the last in $\Pi_b$. Let $e_1, \dots,
+  e_{d+1}$ be the standard basis of $K^{d+1}$. Let $F(y)$ be the family that
+  consists of a basis of $\rho$, of the $k$ joins that span $\Lambda''(y)$,
+  and of the joins $y_1 \vee e_l$ and $y_3 \vee e_l$ for $1 \le l \le d +
+  1$. So the members of $F(y)$ span $\rho + \Lambda''(y) +
+  \operatorname{star}(y_1) + \operatorname{star}(y_3)$, and their
+  coordinates are polynomials in $y$.
 
   \emph{The polynomial.} Let $\mu$ be the polynomial of
-  \cref{lem:pencil-form-moving-family} for $F$ on $Y$. Take $c \neq 0$ in
-  $\Pi_a$ and $c' \notin K c$. The family with $y_1 = c$, $y_3 = c'$ and
-  its other vectors zero lies in $Y$, as $k \ge 4$, and $y_1 \vee y_3$ is
-  nonzero there. So one of the coordinates of $y_1 \vee y_3$, a polynomial
+  \cref{lem:pencil-form-moving-family} for $F$ on $Y$. As $k \ge 4$, the
+  vector $y_3$ of a family in $Y$ can be any vector with last coordinate $1$.
+  So some family in $Y$ has $y_3 \neq y_1$. Two different vectors with last
+  coordinate $1$ are linearly independent, so $y_1 \vee y_3$ is nonzero
+  there. So one of the coordinates of $y_1 \vee y_3$, a polynomial
   $\nu$ in $y$, is nonzero at some point of $Y$. Then so is $\mu \nu$
   (\cref{lem:pencil-two-polynomials}). Let $y \in Y$ with
   $\mu(y)\, \nu(y) \neq 0$. Then $y_1 \vee y_3 \neq 0$, so $y_1$ and $y_3$
@@ -2001,10 +2010,10 @@ polynomially on a point.
   Then $\varphi_0$ is zero at every member of $F(y)$, and $y_1$ and $y_3$ lie
   in the radical of $\varphi_0$ (\cref{lem:pencil-two-stars}(2)).
 
-  \emph{Moving $y_3$.} Let $w \in K^{d+1}$. We replace $y_3$ by
-  $y_3 + tw$ for $t \in K$ and keep the other vectors. As $k \ge 4$, the
-  new family lies in $Y$. Of the members of $F(y)$, the join $y_1 \vee y_3$
-  changes by $t\,(y_1 \vee w)$, the join $y_3 \vee y_4$ by
+  \emph{Moving $y_3$.} Let $w \in K^{d+1}$ have last coordinate $0$. We
+  replace $y_3$ by $y_3 + tw$ for $t \in K$ and keep the other vectors. As
+  $k \ge 4$, the new family lies in $Y$. Of the members of $F(y)$, the join
+  $y_1 \vee y_3$ changes by $t\,(y_1 \vee w)$, the join $y_3 \vee y_4$ by
   $t\,(w \vee y_4)$, and the joins $y_3 \vee e_l$ by $t\,(w \vee e_l)$. The
   others do not change. By \cref{lem:pencil-form-moving-family} there is a
   form $\varphi_1$ with
@@ -2023,11 +2032,14 @@ polynomially on a point.
   $\varphi_0(w \vee e_l) = -\varphi_1(y_3 \vee e_l) = 0$ for every $l$. So
   $w$ lies in the radical of $\varphi_0$.
 
-  \emph{The contradiction.} The vector $w = y_4$ has
-  $\varphi_0(w \vee y_4) = 0$, so $y_4$ lies in the radical of
-  $\varphi_0$. Then $\varphi_0(w \vee y_4) = 0$ for every
-  $w \in K^{d+1}$, and so every $w$ lies in the radical. As the joins span
-  $\bigwedge^2 K^{d+1}$, this gives $\varphi_0 = 0$, a contradiction.
+  \emph{The contradiction.} The vector $w = y_4 - y_3$ has last coordinate
+  $0$. As $y_3$ lies in the radical of $\varphi_0$, we have
+  $\varphi_0(w \vee y_4) = \varphi_0(y_4 \vee y_4) = 0$. So $w$ lies in the
+  radical, and then so does $y_4 = y_3 + w$. Hence $\varphi_0(w \vee y_4) =
+  0$ for every $w \in K^{d+1}$, and so every $w$ with last coordinate $0$
+  lies in the radical. Together with $y_3$ these vectors span $K^{d+1}$, so
+  the radical is all of $K^{d+1}$. As the joins span $\bigwedge^2 K^{d+1}$,
+  this gives $\varphi_0 = 0$, a contradiction.
 \end{proof}
 
 \emph{The lifted pictures.} We now fix the lifted points of the bodies of
@@ -2100,32 +2112,22 @@ so is that of a general placement
 
 \begin{lemma}[The lifted pictures of the placements]
   \label{lem:pencil-chain-placements}
-  % Pins, in order: parts (1) and (2); part (1) for one height.
+  % Pins, in order: the lemma; the same for one height.
   \lean{Graph.earHeightGrade_mem_liftingSpaceGrade,
-        CombinatorialRigidity.Molecular.exists_mvPolynomial_earDataGrade_of_smul,
         Graph.earHeight_mem_liftingSpace}
   \leanok
   \uses{def:pencil-chain-placements, def:pencil-lifting-space,
         def:pencil-admissible-picture, lem:pencil-lifted-closed-nbhd}
   Let $d \ge 3$, let $a - x_1 - \cdots - x_k - b$ be a chain of a
   multigraph $G$ on $V_1$ with $k \ge 2$, and fix base data for it
-  (\cref{def:pencil-chain-placements}).
-  \begin{enumerate}
-    \item If the picture $q(y)$ of a placement $y$ is an admissible
-      picture of $G$ (\cref{def:pencil-admissible-picture}), then
-      $z(y) \in L_G(q(y))^{d-2}$.
-    \item Let $K$ be infinite, and let $C$ be a condition on the families
-      $y = (y_1, \dots, y_k)$ of vectors with $y_1 \in \Pi_a$,
-      $y_k \in \Pi_b$ and $y_i \in K^{d+1}$ for $1 < i < k$. Suppose that
-      $C$ does not change when one of the vectors is multiplied by a
-      nonzero scalar, and that it holds off the zero set of a nonzero
-      polynomial in the family. Then $C$ holds for a general placement.
-  \end{enumerate}
+  (\cref{def:pencil-chain-placements}). If the picture $q(y)$ of a placement
+  $y$ is an admissible picture of $G$
+  (\cref{def:pencil-admissible-picture}), then $z(y) \in L_G(q(y))^{d-2}$.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-chain-heights, lem:pencil-two-polynomials}
-  (1) On $\Pi_a$ every coordinate is a linear function of the first, the
+  \uses{lem:pencil-chain-heights}
+  On $\Pi_a$ every coordinate is a linear function of the first, the
   second and the last one. The last coordinate of a lifted point is $1$,
   and the first two are its picture. So at the bodies whose lifted points
   lie in $\Pi_a$, each of the $d - 2$ heights of $z(y)$ agrees with an
@@ -2136,26 +2138,6 @@ so is that of a general placement
   contained in $V_1$, where $(q(y), z(y))$ is $(q_1, z_1)$, and
   $z_1 \in L_{G[V_1]}(q_1)^{d-2}$. So \cref{lem:pencil-chain-heights}(1)
   applies to each height of $z(y)$.
-
-  (2) Let $f$ be the nonzero polynomial in the family. For
-  $\lambda \in K^k$ and a placement $y$ let
-  $h(\lambda, y) = f(\lambda_1 y_1, \dots, \lambda_k y_k)$. This is a
-  polynomial in $\lambda$ and $y$. It is nonzero at some $(\lambda, y)$.
-  Indeed, the last coordinate is a nonzero linear form on $\Pi_a$, on
-  $\Pi_b$ and on $K^{d+1}$. So there is a family at which $f$ is nonzero
-  and all its vectors have a nonzero last coordinate
-  (\cref{lem:pencil-two-polynomials}). Let $\lambda$ be the
-  vector of these last coordinates, and let $y$ be the placement that
-  consists of the vectors divided by them. Then $h(\lambda, y)$ is the
-  value of $f$ at the family.
-
-  Regard $h$ as a polynomial in $\lambda$ whose coefficients are
-  polynomials in $y$. One of the coefficients, $g(y)$, is a nonzero
-  polynomial. Let $y$ be a placement with $g(y) \neq 0$. Then
-  $h(\lambda, y)$ is a nonzero polynomial in $\lambda$, and so is its
-  product with $\lambda_1 \cdots \lambda_k$. So $h(\lambda, y) \neq 0$ for
-  some $\lambda$ with all $\lambda_i$ nonzero, and $C$ holds for the family
-  $(\lambda_i y_i)$. Hence it holds for $y$.
 \end{proof}
 
 \emph{The step from $G''$.} Let $k \ge 3$, and let $(q, z)$ be a lifted
@@ -2276,7 +2258,7 @@ with the gain of one dimension.
 
   So there is a placement $y$ of the chain of $G$ such that $q(y)$ is a
   regular picture of $G$ and $\dim(\rho + \Lambda) \ge n$. Then
-  $z(y) \in L_G(q(y))^{d-2}$ (\cref{lem:pencil-chain-placements}(1)). The graph
+  $z(y) \in L_G(q(y))^{d-2}$ (\cref{lem:pencil-chain-placements}). The graph
   $G[V_1]$ has its deficiency rank at $(q(y), z(y))$, and the chain bound
   holds there. As $q(y)$ is admissible, the joins of the chain are
   nonzero. So $\operatorname{rank}(q(y), z(y))$ is at least the deficiency
@@ -2322,21 +2304,18 @@ $y_1 \vee y_3$.
 \begin{proof}
   \leanok
   \uses{lem:pencil-chain-suppressed, lem:pencil-stars-four,
-        lem:pencil-chain-placements, lem:pencil-insertion}
+        def:pencil-chain-placements, lem:pencil-insertion}
   We apply \cref{lem:pencil-chain-suppressed}. Take the base data of a
-  lifted picture $(q, z)$ of $G''$ with $q$ admissible and
-  $z \in L_{G''}(q)^{d-2}$. Let $\rho$ be the space of the relative screws
-  of $a$ and $b$ in $G[V_1]$ there, and let $p_a$ and $p_b$ be the lifted
-  points of $a$ and $b$. By \cref{lem:pencil-stars-four} the following
-  condition on the families $(y_1, y_3, \dots, y_k)$ of vectors, with
-  $y_1 \in \Pi_a$ and $y_k \in \Pi_b$, holds off the zero set of a nonzero
-  polynomial:
-  $\rho + \Lambda''$ is all of $\bigwedge^2 K^{d+1}$ if it contains
-  $\operatorname{star}(y_1) + \operatorname{star}(y_3)$. When a vector is
-  multiplied by a nonzero scalar, neither $\Lambda''$ nor the stars change.
-  So the condition holds for a general placement of the chain of $G''$
-  (\cref{lem:pencil-chain-placements}(2)). At such a placement there is a vector
-  $x$ as in \cref{eq:pencil-chain-put-back}
+  lifted picture $(q, z)$ of $G''$ with $q$ admissible and $z \in
+  L_{G''}(q)^{d-2}$. Let $\rho$ be the space of the relative screws of $a$
+  and $b$ in $G[V_1]$ there, and let $p_a$ and $p_b$ be the lifted points of
+  $a$ and $b$. The subspaces $\Pi_a$ and $\Pi_b$ contain $p_a$ and $p_b$,
+  which have last coordinate $1$. The families $(y_1, y_3, \dots, y_k)$ of
+  \cref{lem:pencil-stars-four} are the placements of the chain of $G''$
+  (\cref{def:pencil-chain-placements}). So at a general placement $\rho +
+  \Lambda''$ is all of $\bigwedge^2 K^{d+1}$ if it contains
+  $\operatorname{star}(y_1) + \operatorname{star}(y_3)$. At such a placement
+  there is a vector $x$ as in \cref{eq:pencil-chain-put-back}
   (\cref{lem:pencil-insertion}(2)).
 \end{proof}
 
@@ -2381,9 +2360,9 @@ In the first case we need that the radical of a nonzero form cannot be large.
   $\rho \subseteq \bigwedge^2 K^{d+1}$ be a subspace, and let
   $\Pi_a, \Pi_b \subseteq K^{d+1}$ be three-dimensional subspaces with
   $d + \kappa \le 6$, where $\kappa = \dim(\Pi_a \cap \Pi_b)$. Let
-  $p_a \in \Pi_a$ and $p_b \in \Pi_b$. For $y = (y_1, y_3)$ with
-  $y_1 \in \Pi_a$ and $y_3 \in \Pi_b$, let $\Lambda''(y)$ be the span of
-  the three joins
+  $p_a \in \Pi_a$ and $p_b \in \Pi_b$ have last coordinate $1$. For $y =
+  (y_1, y_3)$ with $y_1 \in \Pi_a$ and $y_3 \in \Pi_b$, both with last
+  coordinate $1$, let $\Lambda''(y)$ be the span of the three joins
   \[
     p_a \vee y_1,\quad y_1 \vee y_3,\quad y_3 \vee p_b.
   \]
@@ -2398,28 +2377,30 @@ In the first case we need that the radical of a nonzero form cannot be large.
   \uses{lem:pencil-form-moving-family, lem:pencil-form-radical,
         lem:pencil-two-polynomials, lem:pencil-two-stars}
   \emph{The polynomial.} We begin as in the proof of
-  \cref{lem:pencil-stars-four}, with the space $Y = \Pi_a \times \Pi_b$ of
-  the pairs $y$. Let $F(y)$ be the family that consists of a basis of $\rho$,
-  of the three joins that span $\Lambda''(y)$, and of the joins
-  $y_1 \vee e_l$ and $y_3 \vee e_l$ for $1 \le l \le d + 1$, and let $\mu$ be
-  the polynomial of \cref{lem:pencil-form-moving-family} for $F$ on $Y$. Take
-  $c \neq 0$ in $\Pi_a$ and $c' \in \Pi_b$ outside $K c$, which exists as
-  $\dim \Pi_b = 3$. At $(c, c') \in Y$ the join $y_1 \vee y_3$ is nonzero. So
-  one of its coordinates, a polynomial $\nu$ in $y$, is nonzero at some point
-  of $Y$, and then so is $\mu \nu$
-  (\cref{lem:pencil-two-polynomials}). Let $y \in Y$ with
-  $\mu(y)\, \nu(y) \neq 0$. Then $y_1$ and $y_3$ are linearly independent.
-  Suppose that $\rho + \Lambda''(y)$ contains the two stars and is not all of
-  $\bigwedge^2 K^{d+1}$, and let $\varphi_0$ be a nonzero form that is zero on
-  it. Then $y_1$ and $y_3$ lie in the radical of $\varphi_0$
+  \cref{lem:pencil-stars-four}, with the affine space $Y$ of the pairs $y$,
+  which contains $(p_a, p_b)$. Let $F(y)$ be the family that consists of a
+  basis of $\rho$, of the three joins that span $\Lambda''(y)$, and of the
+  joins $y_1 \vee e_l$ and $y_3 \vee e_l$ for $1 \le l \le d + 1$, and let
+  $\mu$ be the polynomial of \cref{lem:pencil-form-moving-family} for $F$ on
+  $Y$. Take $y_1 = p_a$, and take $y_3 \neq p_a$ in $\Pi_b$ with last
+  coordinate $1$, which exists as $\dim \Pi_b = 3$. These two vectors are
+  linearly independent, as they are different and have last coordinate $1$.
+  So the join $y_1 \vee y_3$ is nonzero at this pair, and one of its
+  coordinates, a polynomial $\nu$ in $y$, is nonzero at some point of $Y$,
+  and then so is $\mu \nu$ (\cref{lem:pencil-two-polynomials}). Let $y \in
+  Y$ with $\mu(y)\, \nu(y) \neq 0$. Then $y_1$ and $y_3$ are linearly
+  independent. Suppose that $\rho + \Lambda''(y)$ contains the two stars and
+  is not all of $\bigwedge^2 K^{d+1}$, and let $\varphi_0$ be a nonzero form
+  that is zero on it. Then $y_1$ and $y_3$ lie in the radical of $\varphi_0$
   (\cref{lem:pencil-two-stars}(2)).
 
-  \emph{Moving $y_1$ in $\Pi_a$.} Let $u \in \Pi_a$. We replace $y_1$ by
-  $y_1 + tu$ for $t \in K$ and keep $y_3$. The new pair lies in $Y$.
-  Of the members of $F(y)$, the join $p_a \vee y_1$ changes by
-  $t\,(p_a \vee u)$, the join $y_1 \vee y_3$ by $t\,(u \vee y_3)$, and the
-  joins $y_1 \vee e_l$ by $t\,(u \vee e_l)$. The others do not change. By
-  \cref{lem:pencil-form-moving-family} there is a form $\varphi_1$ with
+  \emph{Moving $y_1$ in $\Pi_a$.} Let $u \in \Pi_a$ have last coordinate
+  $0$. We replace $y_1$ by $y_1 + tu$ for $t \in K$ and keep $y_3$. The new
+  pair lies in $Y$. Of the members of $F(y)$, the join $p_a \vee y_1$
+  changes by $t\,(p_a \vee u)$, the join $y_1 \vee y_3$ by $t\,(u \vee
+  y_3)$, and the joins $y_1 \vee e_l$ by $t\,(u \vee e_l)$. The others do
+  not change. By \cref{lem:pencil-form-moving-family} there is a form
+  $\varphi_1$ with
   \begin{align*}
     \varphi_1(p_a \vee y_1) &\;=\; -\varphi_0(p_a \vee u), &
     \varphi_1(y_1 \vee y_3) &\;=\; -\varphi_0(u \vee y_3), \\
@@ -2435,9 +2416,13 @@ In the first case we need that the radical of a nonzero form cannot be large.
   $\varphi_0(u \vee e_l) = -\varphi_1(y_1 \vee e_l) = 0$ for every $l$. So
   $u$ lies in the radical of $\varphi_0$.
 
-  The vector $u = p_a$ has $\varphi_0(p_a \vee u) = 0$, so $p_a$ lies in
-  the radical of $\varphi_0$. Then $\varphi_0(p_a \vee u) = 0$ for every
-  $u \in \Pi_a$, and so all of $\Pi_a$ lies in the radical.
+  The vector $u = p_a - y_1$ lies in $\Pi_a$ and has last coordinate $0$. As
+  $y_1$ lies in the radical of $\varphi_0$, we have $\varphi_0(p_a \vee u) =
+  \varphi_0(p_a \vee p_a) = 0$. So $u$ lies in the radical, and then so does
+  $p_a = y_1 + u$. Hence $\varphi_0(p_a \vee u) = 0$ for every $u \in
+  \Pi_a$, and so every $u \in \Pi_a$ with last coordinate $0$ lies in the
+  radical. Together with $y_1$ these vectors span $\Pi_a$, so all of $\Pi_a$
+  lies in the radical.
 
   \emph{Moving $y_3$ in $\Pi_b$.} The chain can be read from $b$ to $a$.
   This exchanges $p_a$, $y_1$ and $\Pi_a$ with $p_b$, $y_3$ and $\Pi_b$,
@@ -2687,7 +2672,7 @@ neighbour, and we shall use it for the two ends in $G[V_1]$.
   \leanok
   \uses{lem:pencil-chain-suppressed, lem:pencil-insertion,
         def:pencil-lifting-planes-diff, lem:pencil-planes-meet,
-        lem:pencil-stars-three, lem:pencil-chain-placements,
+        lem:pencil-stars-three, def:pencil-chain-placements,
         lem:pencil-relative-screws-bound, lem:pencil-two-stars,
         def:pencil-admissible-picture}
   We apply \cref{lem:pencil-chain-suppressed}. Take the base data of a
@@ -2713,12 +2698,10 @@ neighbour, and we shall use it for the two ends in $G[V_1]$.
   \emph{The case $d + \kappa \le 6$.} This holds if $d = 3$, as
   $\kappa \le 3$. It also holds if $\dim E = 3$, as then $\kappa$ is $1$,
   $0$ and $0$ for $d = 4$, $5$ and $6$. The subspaces $\Pi_a$ and $\Pi_b$
-  contain $p_a$ and $p_b$. So \cref{lem:pencil-stars-three} gives the
-  condition on $\rho + \Lambda''$ for all pairs
-  $(y_1, y_3) \in \Pi_a \times \Pi_b$ off the zero set of a nonzero
-  polynomial. When $y_1$ or $y_3$ is multiplied by a nonzero scalar,
-  neither $\Lambda''$ nor the stars change. So the condition holds for a
-  general placement (\cref{lem:pencil-chain-placements}(2)).
+  contain $p_a$ and $p_b$, which have last coordinate $1$. The pairs
+  $(y_1, y_3)$ of \cref{lem:pencil-stars-three} are the placements of the
+  chain of $G''$ (\cref{def:pencil-chain-placements}). So the lemma gives the
+  condition on $\rho + \Lambda''$ at a general placement.
 
   \emph{The case $d \ge 4$ and $\dim E \le 2$.} We first show that
   $\dim \rho \le 2$. Suppose that $a$ and $b$ are not adjacent and have no
@@ -3234,7 +3217,7 @@ join.
 
   So there is a placement whose picture $q^*$ is a regular picture of $G$ and
   at which $\dim(\rho + \Lambda) \ge n$. Its height lies in $L_G(q^*)$
-  (\cref{lem:pencil-chain-placements}(1)). The lifted points at the bodies of
+  (\cref{lem:pencil-chain-placements}). The lifted points at the bodies of
   $V_1$ are those of $(q, z)$, so $G[V_1]$ has its deficiency rank there
   (\cref{lem:pencil-heights-restrict}(2)), and $\rho$ is the same. Hence
   the chain bound holds for $G$ (\cref{eq:pencil-chain-bound}), and $G$ lifts

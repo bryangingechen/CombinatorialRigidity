@@ -32,22 +32,22 @@ open scoped Graph Matrix
 
 variable {K : Type*} [Field K] {α β : Type*} {m : ℕ}
 
-/-- **The third condition at three interior bodies** (a step of `thm:pencil-chain-three`).
-Let the ear of `G″` be `a − x 0 − x 2 − b`, with base data `(q₁, z₁)` and planes `Π_a`, `Π_b` the
-images of `gradeSigma la`, `gradeSigma lb`, and let `pa ∈ Π_a`, `pb ∈ Π_b`. If `2 ≤ m` and
-`dim ρ ≤ 2` (the only use of `2 ≤ m`, for the dimension of the two stars), or `d + κ ≤ 6` with
-`κ = dim (Π_a ∩ Π_b)` (`m + 1 + κ ≤ 5`), then off the zero set of a nonzero polynomial in the ear
-data, the span `W` of `ρ` and the joins `pa ∨ y₁`, `y₁ ∨ y₃`, `y₃ ∨ pb` of the points `y₁`, `y₃` of
-`x 0`, `x 2` is everything whenever it holds both stars. When `2 ≤ m` and `dim ρ ≤ 2` the
-polynomial is the difference of the first coordinates of the pictures of `x 0` and `x 2`, off which
-`y₁`, `y₃` are independent (`not_starGrade_sup_le_of_finrank_le_two`); otherwise it is
-`exists_mvPolynomial_starsThree` moved to the ear data by
-`exists_mvPolynomial_earDataGrade_of_smul`. -/
+/-- **The third condition at three interior bodies** (a step of `thm:pencil-chain-three`). Let the
+ear of `G″` be `a − x 0 − x 2 − b`, with base data `(q₁, z₁)` and planes `Π_a`, `Π_b` the images of
+`gradeSigma la`, `gradeSigma lb`, and let `pa ∈ Π_a`, `pb ∈ Π_b` have last coordinate `1`. If
+`2 ≤ m` and `dim ρ ≤ 2` (the only use of `2 ≤ m`, for the dimension of the two stars), or
+`d + κ ≤ 6` with `κ = dim (Π_a ∩ Π_b)` (`m + 1 + κ ≤ 5`), then off the zero set of a nonzero
+polynomial in the ear data, the span `W` of `ρ` and the joins `pa ∨ y₁`, `y₁ ∨ y₃`, `y₃ ∨ pb` of the
+points `y₁`, `y₃` of `x 0`, `x 2` is everything whenever it holds both stars. When `2 ≤ m` and
+`dim ρ ≤ 2` the polynomial is the difference of the first coordinates of the pictures of `x 0` and
+`x 2`, off which `y₁`, `y₃` are independent (`not_starGrade_sup_le_of_finrank_le_two`); otherwise it
+is `exists_mvPolynomial_starsThree` moved to the ear data by `exists_mvPolynomial_earDataGrade`. -/
 theorem exists_mvPolynomial_earDataGrade_starsCond_three [Infinite K] {V₁ : Set α}
     {q₁ : α × Fin 2 → K} {z₁ : α × Fin m → K} {la lb : Fin m → Fin 3 → K} {x : Fin 3 → α}
     (hinj : Function.Injective x) (hxV₁ : ∀ i, x i ∉ V₁)
     (ρ : Submodule K (⋀[K]^2 (Fin (m + 1 + 2) → K))) {pa pb : Fin (m + 1 + 2) → K}
     (hpa : pa ∈ LinearMap.range (gradeSigma la)) (hpb : pb ∈ LinearMap.range (gradeSigma lb))
+    (hpa1 : pa (Fin.last (m + 2)) = 1) (hpb1 : pb (Fin.last (m + 2)) = 1)
     (hρκ : (2 ≤ m ∧ Module.finrank K ρ ≤ 2) ∨ m + 1 + Module.finrank K
       ↥(LinearMap.range (gradeSigma la) ⊓ LinearMap.range (gradeSigma lb)) ≤ 5) :
     ∃ g : MvPolynomial ((α × Fin 2) ⊕ (α × Fin m)) K, g ≠ 0 ∧ ∀ s, MvPolynomial.eval s g ≠ 0 →
@@ -81,36 +81,15 @@ theorem exists_mvPolynomial_earDataGrade_starsCond_three [Infinite K] {V₁ : Se
         linear_combination e0)).resolve_right hs'
       exact ⟨hc, by simp [hc]⟩
   · -- `d + κ ≤ 6`: stars-three, moved to the ear data
-    obtain ⟨f, hf₀, hf⟩ := exists_mvPolynomial_starsThree (k := m + 1) ρ
-      (finrank_range_gradeSigma la) (finrank_range_gradeSigma lb) hκ hpa hpb
-    have hv0 : ∀ i : Fin 2, (x ∘ Fin.succAbove 1) i = x 0 → i = 0 := by
-      intro i h
-      fin_cases i
-      · rfl
-      · exact absurd (hinj h) (by decide)
-    have hvl : ∀ i : Fin 2, (x ∘ Fin.succAbove 1) i = x 2 → i = 1 := by
-      intro i h
-      fin_cases i
-      · exact absurd (hinj h) (by decide)
-      · rfl
-    obtain ⟨g, ⟨s₀, hs₀⟩, hg⟩ := exists_mvPolynomial_earDataGrade_of_smul (V₁ := V₁) (q₁ := q₁)
-      (z₁ := z₁) (xf := x 0) (xl := x 2) (X := Set.range x) (la := la) (lb := lb)
-      (v := x ∘ Fin.succAbove 1) (hinj.comp (Fin.succAbove_right_injective)) (fun i => hxV₁ _)
-      (fun i => Or.inr (Or.inr ⟨_, rfl⟩)) (hinj.ne (by decide))
-      (fun Y => starGrade (Y 0) ⊔ starGrade (Y 1) ≤ ρ ⊔ Submodule.span K
-          (Set.range fun i : Fin 3 =>
-            normalsJoin (pathVertex pa Y pb i.castSucc) (pathVertex pa Y pb i.succ)) →
-        ρ ⊔ Submodule.span K (Set.range fun i : Fin 3 =>
-            normalsJoin (pathVertex pa Y pb i.castSucc) (pathVertex pa Y pb i.succ)) = ⊤)
-      (fun Y c hc h => starsCond_of_smul ρ pa pb Y c hc h) (f := f)
-      (by
-        obtain ⟨Y, hY0, hY1, hYf⟩ := hf₀
-        exact ⟨Y, fun i hi => hv0 i hi ▸ hY0, fun i hi => hvl i hi ▸ hY1, hYf⟩)
-      (fun Y hYa hYb hYf => (hf Y (hYa 0 rfl) (hYb 1 rfl) hYf).2)
-    refine ⟨g, fun h => hs₀ (by simp [h]), fun s hs Y hY => ?_⟩
+    obtain ⟨g, hg₀, hg⟩ := exists_mvPolynomial_earDataGrade (V₁ := V₁) (q₁ := q₁) (z₁ := z₁)
+      (xf := x 0) (xl := x 2) (X := Set.range x) (v := x ∘ Fin.succAbove 1)
+      (hinj.comp Fin.succAbove_right_injective) (fun i => hxV₁ _) (fun i => ⟨_, rfl⟩) rfl rfl
+      (exists_mvPolynomial_starsThree (k := m + 1) ρ (finrank_range_gradeSigma la)
+        (finrank_range_gradeSigma lb) hκ hpa hpb hpa1 hpb1)
+    refine ⟨g, hg₀, fun s hs Y hY => ?_⟩
     obtain rfl : Y = fun i j => earConfigGrade V₁ q₁ z₁ (x 0) (x 2) (Set.range x) la lb s
         ((x ∘ Fin.succAbove 1) i, j) := funext fun i => funext (hY i)
-    exact hg s hs
+    exact (hg s hs).2
 
 /-- `thm:pencil-chain-three`: let `G` satisfy the standing hypotheses, with an open ear
 `a − x 0 − x 1 − x 2 − b` on `V₁` of three interior bodies, its ends possibly adjacent, and let
@@ -233,7 +212,8 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_three [Infinite K] [Finite α
       rw [hκ]
       omega
   obtain ⟨g', hg'₀, hg'⟩ :=
-    exists_mvPolynomial_earDataGrade_starsCond_three hinj hxV₁ _ hpa hpb hρκ
+    exists_mvPolynomial_earDataGrade_starsCond_three hinj hxV₁ _ hpa hpb
+      (pencilConfigPointGrade_apply_last ..) (pencilConfigPointGrade_apply_last ..) hρκ
   exact ⟨g', hg'₀, fun s hs _ =>
     exists_insertion_earDataGrade hinj hxV₁ ha hb _ rfl rfl s (hg' s hs)⟩
 

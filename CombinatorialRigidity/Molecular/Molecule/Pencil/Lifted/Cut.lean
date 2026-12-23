@@ -371,19 +371,6 @@ theorem pathVertex_add_smul {α : Type*} [AddCommGroup α] [Module K α] {n : �
     | succ i =>
       simp only [pathVertex, Fin.snoc_castSucc, Fin.cons_succ, Pi.add_apply, Pi.smul_apply]
 
-/-- The path sequence of scaled interior bodies is the path sequence scaled, by `1` at the ends and
-`c i` at the body `i`. -/
-theorem pathVertex_smul_comp {V : Type*} [AddCommGroup V] [Module K V] {n : ℕ} (pa pb : V)
-    (Y : Fin n → V) (c : Fin n → K) (j : Fin (n + 2)) :
-    pathVertex pa (fun i => c i • Y i) pb j =
-      (Fin.snoc (Fin.cons 1 c : Fin (n + 1) → K) 1 : Fin (n + 2) → K) j • pathVertex pa Y pb j := by
-  induction j using Fin.lastCases with
-  | last => simp [pathVertex]
-  | cast i =>
-    induction i using Fin.cases with
-    | zero => simp [pathVertex]
-    | succ i => simp only [pathVertex, Fin.snoc_castSucc, Fin.cons_succ]
-
 /-- A function carries the path sequence to the path sequence of the images:
 `f (pathVertex a x b j) = pathVertex (f a) (f ∘ x) (f b) j`. -/
 theorem pathVertex_map {V W : Type*} {n : ℕ} (f : V → W) (a b : V) (x : Fin n → V)

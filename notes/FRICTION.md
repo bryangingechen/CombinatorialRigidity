@@ -606,28 +606,23 @@ occurrence each.
   a `normalsJoin` form of the bound is worth adding at a second caller.)
 - **Status:** resolved in-proof (usage note).
 
-### [mirror-candidate] No `Fin.val_succAbove` or per-member `Submodule.span_range_smul_eq`; three general helpers sit in `Pencil/EveryDimension/Short.lean`
+### [resolved] No `Fin.val_succAbove` in mathlib
 - **Where it bit:** Phase 42h, `Pencil/EveryDimension/Short.lean`: `coe_succAbove_one` and
   `coe_succAbove_two` (the value of `(1 : Fin (n + 3)).succAbove j` and of
   `(2 : Fin (n + 4)).succAbove j`: `j` below the pivot, else `j + 1`), for the index bookkeeping of
-  `pathVertex_comp_succAbove_one` and `span_joins_succAbove_two`; and `span_range_smul_eq`
-  (rescaling each member of a family by a nonzero scalar keeps its span), for `starsCond_of_smul`
-  (and, until 42i's stars-three, `starGrade_smul`).
+  `pathVertex_comp_succAbove_one` and `span_joins_succAbove_two`.
 - **Friction:** mathlib has no value lemma for `Fin.succAbove` at a general pivot (the mirror's
-  `Fin.val_succ_succAbove` takes a pivot `i.succ`; the two are its cases `i = 0, 1`), and only the
-  one-scalar `Submodule.span_smul_eq_of_isUnit` for spans (`lean_loogle` and a grep of mathlib).
-- **Proposed fix:** `Fin.val_succAbove (p : Fin (n + 1)) (j : Fin n) : (p.succAbove j : ℕ) =
-  if (j : ℕ) < p then j else j + 1` in the mirror `Mathlib/Data/Fin/Basic.lean`, the two lemmas
-  its instances, with the next commit that edits the mirror (a declaration there rebuilds
-  `EveryDimension/Polygon.lean` and the `EveryDimension/` files after it). `Submodule.span_range_smul_eq (x : ι → M)
-  (d : ι → R) (hd : ∀ i, IsUnit (d i)) : span R (range fun i => d i • x i) = span R (range x)` in
-  a new mirror `Mathlib/LinearAlgebra/Span/Basic.lean`, beside `span_smul_eq_of_isUnit`, at a
-  cleanup round or with a consumer outside `EveryDimension/Short.lean`. (`starGrade_smul` moved beside
-  `starGrade` in `EveryDimension/Stars.lean` with 42i's stars-three, re-proved by the one-scalar
-  `Submodule.span_smul_eq_of_isUnit`, so `span_range_smul_eq` keeps its one consumer.)
-- **Status:** open (mirror-candidate), the `Fin` half resolved (HOMES task 14): `Fin.val_succAbove`
-  is in the mirror, `coe_succAbove_one` and `coe_succAbove_two` are its instances; the
-  `span_range_smul_eq` half stays (42h's deferral, `notes/Phase42-design.md` §3).
+  `Fin.val_succ_succAbove` takes a pivot `i.succ`; the two are its cases `i = 0, 1`).
+- **Status:** resolved (HOMES task 14): `Fin.val_succAbove` is in the mirror
+  `Mathlib/Data/Fin/Basic.lean`, and the two lemmas are its instances. The other half of this entry, a
+  per-member form of `Submodule.span_smul_eq_of_isUnit`, has no use since Phase 47's item 5: its one
+  consumer, the scaling of the points of a chain, is gone.
+
+### [idiom] Membership in the direction of an `AffineSubspace` given by its carrier: go through a second point
+- **Where it bit:** Phase 47, `mem_direction_placementSpace` (`Pencil/EveryDimension/Stars.lean`).
+- **Fix:** do not compute `L.direction`. For `y ∈ L`, show `w + y ∈ L` from the carrier; then
+  `by simpa using AffineSubspace.vsub_mem_direction h hy` gives `w ∈ L.direction`.
+- **Status:** resolved in-proof (usage note).
 
 ### [idiom] `LinearMap.ker_eq_bot.mp` on a map out of a submodule of `⋀[K]^2` fails to unify the ring
 - **Where it bit:** Phase 42i, `Graph.exists_mvPolynomial_gluedEnds`: with

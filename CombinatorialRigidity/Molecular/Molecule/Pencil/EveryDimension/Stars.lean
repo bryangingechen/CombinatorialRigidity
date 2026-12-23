@@ -31,15 +31,15 @@ set of `x` with `φ (x ∧ u) = 0` for every `u`.
   (2) their annihilator is the forms with `y` and `y'` in their radical.
 * `finrank_add_two_le_of_forall_ιMulti_eq_zero`: `lem:pencil-form-radical`, a nonzero form on
   `⋀² V` whose radical holds `A` has `dim A + 2 ≤ dim V`.
-* `starGrade_smul`: the star of a nonzero multiple is the same, for the scale invariance of the
-  stars condition (`EveryDimension/Short.lean`).
 * `exists_insertion_gain_grade`: `lem:pencil-insertion` (1), putting a body back at `y + t u`
   between `y` and `y'` raises the span by one for some `t ≠ 0` when `y ∨ u` lies outside it.
 * `exists_insertion_of_starGrade_sup`: `lem:pencil-insertion` (2), the insertion between two
   affine points when `W` does not hold both stars, or is everything.
-* `exists_mvPolynomial_dual_kernel_curve`: `lem:pencil-form-moving-family`, its parameters a
-  subspace `L` of `σ → K`. It is `exists_mvPolynomial_kernel_curve`, on the kernel of a matrix with
-  polynomial entries, read on the forms killing a family.
+* `exists_mvPolynomial_dual_kernel_curve`: `lem:pencil-form-moving-family`, its parameters
+  an affine subspace `L` of `σ → K`. It is `exists_mvPolynomial_kernel_curve`, on the kernel of a
+  matrix with polynomial entries, read on the forms killing a family.
+* `placementSpace`: the affine space of the placements of a chain (`def:pencil-chain-placements`),
+  on which the two star lemmas take `lem:pencil-form-moving-family`.
 * `exists_mvPolynomial_starsFour`: `lem:pencil-stars-four`, on the family `starsFamily`, with the
   first-order argument `eq_zero_of_starsFour_firstOrder`. The family, at two interior points, also
   serves `lem:pencil-stars-three` (`EveryDimension/StarsThree.lean`).
@@ -70,15 +70,6 @@ noncomputable def starGrade (y : Fin (k + 2) → K) : Submodule K (⋀[K]^2 (Fin
 /-- A join `y ∨ u` lies in the star of `y`. -/
 theorem normalsJoin_mem_starGrade (y u : Fin (k + 2) → K) : normalsJoin y u ∈ starGrade y :=
   Submodule.subset_span ⟨u, rfl⟩
-
-/-- The star of a point is that of any nonzero multiple: `c • y ∨ u = c • (y ∨ u)`, and a span is
-unchanged by a unit scalar (`Submodule.span_smul_eq_of_isUnit`). -/
-theorem starGrade_smul {c : K} (hc : c ≠ 0) (y : Fin (k + 2) → K) :
-    starGrade (c • y) = starGrade y := by
-  have h : normalsJoin (c • y) = fun u => c • normalsJoin y u :=
-    funext fun u => normalsJoin_smul_left c y u
-  rw [starGrade, starGrade, h, ← Set.smul_set_range]
-  exact Submodule.span_smul_eq_of_isUnit _ _ hc.isUnit
 
 /-- The kernel, from which `lem:pencil-two-stars` (1) follows. For any `y`, `y'`, the sum of their
 stars is the kernel of `⋀²` of the quotient map `K^(k+2) → K^(k+2) ⧸ ⟨y, y'⟩`. The stars lie in it,
@@ -427,21 +418,21 @@ theorem exists_mulVec_add_mulVec_eq_zero [Infinite K] {ι κ : Type*} [Finite ι
   omega
 
 /-- `lem:pencil-form-moving-family` (SHORT-CORE workbook, S6 and S35) for the kernel of a matrix
-`M`, with the parameters a subspace `L` of `σ → K` and the entries polynomials in the coordinates
-`σ`. Over an infinite field,
-some `μ`, nonzero at a point of `L`, has at every `y₀ ∈ L` with `μ y₀ ≠ 0`: the kernel of `M(y₀)`
-has the least dimension over `L`; and for `w ∈ L` with
-`M(y₀ + t w) = M(y₀) + t Mw + t² M₂(t)` for every `t`, every `ξ₀` with `M(y₀) ξ₀ = 0` has `ξ₁` with
-`M(y₀) ξ₁ + Mw ξ₀ = 0`. The generic rank is the greatest rank over `L` (`Nat.findGreatest`), `μ` a
-minor of the rows keeping it (`exists_mvPolynomial_le_finrank_span_of_repr`), and the first-order
-step is `exists_mulVec_add_mulVec_eq_zero`, as the line `y₀ + t w` stays in `L`. -/
+`M`, with the parameters a nonempty affine subspace `L` of `σ → K` and the entries polynomials in
+the coordinates `σ`. Over an infinite field, some `μ`, nonzero at a point of `L`, has at every
+`y₀ ∈ L` with `μ y₀ ≠ 0`: the kernel of `M(y₀)` has the least dimension over `L`; and for `w` in the
+direction of `L` with `M(y₀ + t w) = M(y₀) + t Mw + t² M₂(t)` for every `t`, every `ξ₀` with
+`M(y₀) ξ₀ = 0` has `ξ₁` with `M(y₀) ξ₁ + Mw ξ₀ = 0`. The generic rank is the greatest rank over `L`
+(`Nat.findGreatest`), `μ` a minor of the rows keeping it
+(`exists_mvPolynomial_le_finrank_span_of_repr`), and the first-order step is
+`exists_mulVec_add_mulVec_eq_zero`, as the line `y₀ + t w` stays in `L`. -/
 theorem exists_mvPolynomial_kernel_curve [Infinite K] {σ ι κ : Type*} [Finite ι] [Fintype κ]
-    (L : Submodule K (σ → K)) (M : Matrix ι κ (MvPolynomial σ K)) :
+    {L : AffineSubspace K (σ → K)} (hL : ∃ y, y ∈ L) (M : Matrix ι κ (MvPolynomial σ K)) :
     ∃ μ : MvPolynomial σ K, (∃ y ∈ L, MvPolynomial.eval y μ ≠ 0) ∧
       ∀ y₀ ∈ L, MvPolynomial.eval y₀ μ ≠ 0 →
         (∀ y ∈ L, Module.finrank K (LinearMap.ker (M.map (MvPolynomial.eval y₀)).mulVecLin) ≤
           Module.finrank K (LinearMap.ker (M.map (MvPolynomial.eval y)).mulVecLin)) ∧
-        ∀ w ∈ L, ∀ (Mw : Matrix ι κ K) (M₂ : Matrix ι κ (Polynomial K)),
+        ∀ w ∈ L.direction, ∀ (Mw : Matrix ι κ K) (M₂ : Matrix ι κ (Polynomial K)),
           (∀ t : K, M.map (MvPolynomial.eval (y₀ + t • w)) =
             M.map (MvPolynomial.eval y₀) + t • Mw + t ^ 2 • M₂.map (Polynomial.eval t)) →
           ∀ ξ₀, M.map (MvPolynomial.eval y₀) *ᵥ ξ₀ = 0 →
@@ -455,7 +446,7 @@ theorem exists_mvPolynomial_kernel_curve [Infinite K] {σ ι κ : Type*} [Finite
     (Fintype.card κ) with hn
   have hspec : ∃ y ∈ L, n ≤ (M.map (MvPolynomial.eval y)).rank :=
     Nat.findGreatest_spec (P := fun n => ∃ y ∈ L, n ≤ (M.map (MvPolynomial.eval y)).rank)
-      (Nat.zero_le _) ⟨0, L.zero_mem, Nat.zero_le _⟩
+      (Nat.zero_le _) (hL.imp fun _ hy => ⟨hy, Nat.zero_le _⟩)
   have hmax : ∀ y ∈ L, (M.map (MvPolynomial.eval y)).rank ≤ n := fun y hy =>
     Nat.le_findGreatest (Matrix.rank_le_card_width _) ⟨y, hy, le_rfl⟩
   obtain ⟨ys, hys, hns⟩ := hspec
@@ -472,28 +463,30 @@ theorem exists_mvPolynomial_kernel_curve [Infinite K] {σ ι κ : Type*} [Finite
     omega
   · refine exists_mulVec_add_mulVec_eq_zero _ Mw M₂ (fun t => ?_) hξ₀
     rw [← hcurve t]
-    exact (hmax _ (L.add_mem hy₀ (L.smul_mem t hw))).trans hgen
+    have h := AffineSubspace.vadd_mem_of_mem_direction (L.direction.smul_mem t hw) hy₀
+    exact (hmax _ (by simpa [add_comm] using h)).trans hgen
 
-/-- `lem:pencil-form-moving-family`, the kernel curve read on forms. Let `F y` be a family in
-`E` whose coordinates in a basis `b` are polynomials `c` in `y`. Some `μ`, nonzero at a point of
-`L`, has at every `y₀ ∈ L` with `μ y₀ ≠ 0`, for `w ∈ L` with
-`F (y₀ + t w) = F y₀ + t F₁ + t² F₂` for every `t`: every form `φ₀` killing `F y₀` has a form `φ₁`
-with `φ₁ (F y₀ i) + φ₀ (F₁ i) = 0` for each `i`. A form is the vector `ξ` of its values on `b`, and
-the matrix of coordinates sends `ξ` to its values on the family; `μ` and `φ₁` come from
+/-- `lem:pencil-form-moving-family`, the kernel curve read on forms. Let `F y` be a family in `E`
+whose coordinates in a basis `b` are polynomials `c` in `y`. Some `μ`, nonzero at a point of the
+nonempty affine subspace `L`, has at every `y₀ ∈ L` with `μ y₀ ≠ 0`, for `w` in the direction of `L`
+with `F (y₀ + t w) = F y₀ + t F₁ + t² F₂` for every `t`: every form `φ₀` killing `F y₀` has a form
+`φ₁` with `φ₁ (F y₀ i) + φ₀ (F₁ i) = 0` for each `i`. A form is the vector `ξ` of its values on `b`,
+and the matrix of coordinates sends `ξ` to its values on the family; `μ` and `φ₁` come from
 `exists_mvPolynomial_kernel_curve` for that matrix. -/
 theorem exists_mvPolynomial_dual_kernel_curve [Infinite K] {σ ι κ E : Type*} [Finite ι]
-    [Finite κ] [AddCommGroup E] [Module K E] (b : Module.Basis κ K E) (L : Submodule K (σ → K))
+    [Finite κ] [AddCommGroup E] [Module K E] (b : Module.Basis κ K E)
+    {L : AffineSubspace K (σ → K)} (hL : ∃ y, y ∈ L)
     (F : (σ → K) → ι → E) (c : ι → κ → MvPolynomial σ K)
     (hc : ∀ y i s, b.repr (F y i) s = MvPolynomial.eval y (c i s)) :
     ∃ μ : MvPolynomial σ K, (∃ y ∈ L, MvPolynomial.eval y μ ≠ 0) ∧
-      ∀ y₀ ∈ L, MvPolynomial.eval y₀ μ ≠ 0 → ∀ w ∈ L, ∀ F₁ F₂ : ι → E,
+      ∀ y₀ ∈ L, MvPolynomial.eval y₀ μ ≠ 0 → ∀ w ∈ L.direction, ∀ F₁ F₂ : ι → E,
         (∀ (t : K) i, F (y₀ + t • w) i = F y₀ i + t • F₁ i + t ^ 2 • F₂ i) →
         ∀ φ₀ : Module.Dual K E, (∀ i, φ₀ (F y₀ i) = 0) →
           ∃ φ₁ : Module.Dual K E, ∀ i, φ₁ (F y₀ i) + φ₀ (F₁ i) = 0 := by
   classical
   have : Fintype ι := Fintype.ofFinite ι
   have : Fintype κ := Fintype.ofFinite κ
-  obtain ⟨μ, hμ, hgen⟩ := exists_mvPolynomial_kernel_curve L (Matrix.of c)
+  obtain ⟨μ, hμ, hgen⟩ := exists_mvPolynomial_kernel_curve hL (Matrix.of c)
   refine ⟨μ, hμ, fun y₀ hy₀ hμ₀ w hw F₁ F₂ hcurve φ₀ hφ₀ => ?_⟩
   -- a form `φ` is the vector `s ↦ φ (b s)`, and `φ v = ∑ s, b.repr v s * φ (b s)`
   have hφ : ∀ (φ : Module.Dual K E) v, φ v = ∑ s, b.repr v s * φ (b s) := by
@@ -542,16 +535,27 @@ theorem forall_normalsJoin_eq_zero_of_firstOrder {y u : Fin (k + 2) → K}
     AddHom.coe_mk, LinearMap.zero_apply] at h
   rwa [hW _ (hle (normalsJoin_mem_starGrade y v)), zero_add] at h
 
-/-- The pivot of the first-order argument of `lem:pencil-stars-three` (as at `Y 2` in
-`eq_zero_of_starsFour_firstOrder`). Let `p ∈ S`, and let each `u ∈ S` with `φ₀ (p ∨ u) = 0` lie in
-the radical of `φ₀`. Then all of `S` does: `p` does, as `p ∨ p = 0`, and then `φ₀ (p ∨ u) = 0` for
-every `u`. -/
+/-- The pivot of the first-order argument of `lem:pencil-stars-four` and `lem:pencil-stars-three`.
+Let `p, y ∈ S`, let `y` have last coordinate `1` and lie in the radical of `φ₀`, and let each
+`u ∈ S` with last coordinate `0` and `φ₀ (p ∨ u) = 0` lie there too. Then all of `S` does. First let
+`u ∈ S` with `φ₀ (p ∨ u) = 0`. The hypothesis applies to `u - u_last • y`, and so `u` lies in the
+radical. This holds for `u = p`, as `p ∨ p = 0`, and then `φ₀ (p ∨ u) = 0` for every `u`. -/
 theorem forall_mem_normalsJoin_eq_zero_of_pivot {S : Submodule K (Fin (k + 2) → K)}
-    {p : Fin (k + 2) → K} (hp : p ∈ S) {φ₀ : Module.Dual K (⋀[K]^2 (Fin (k + 2) → K))}
-    (h : ∀ u ∈ S, φ₀ (normalsJoin p u) = 0 → ∀ v, φ₀ (normalsJoin u v) = 0) :
+    {p y : Fin (k + 2) → K} (hp : p ∈ S) (hy : y ∈ S) (hy1 : y (Fin.last (k + 1)) = 1)
+    {φ₀ : Module.Dual K (⋀[K]^2 (Fin (k + 2) → K))} (hrad : ∀ v, φ₀ (normalsJoin y v) = 0)
+    (h : ∀ u ∈ S, u (Fin.last (k + 1)) = 0 → φ₀ (normalsJoin p u) = 0 →
+      ∀ v, φ₀ (normalsJoin u v) = 0) :
     ∀ u ∈ S, ∀ v, φ₀ (normalsJoin u v) = 0 := by
-  have hp' := h p hp (by rw [normalsJoin_self, map_zero])
-  exact fun u hu => h u hu (hp' u)
+  have hsub : ∀ (c : K) u v, φ₀ (normalsJoin (u - c • y) v) = φ₀ (normalsJoin u v) := by
+    intro c u v
+    rw [normalsJoin_sub_left, map_sub, normalsJoin_smul_left, map_smul, hrad, smul_zero, sub_zero]
+  have key : ∀ u ∈ S, φ₀ (normalsJoin p u) = 0 → ∀ v, φ₀ (normalsJoin u v) = 0 :=
+    fun u hu hpu v => by
+      rw [← hsub (u (Fin.last (k + 1)))]
+      refine h _ (S.sub_mem hu (S.smul_mem _ hy)) (by simp [hy1]) ?_ v
+      rw [normalsJoin_swap, map_neg, hsub, normalsJoin_swap, map_neg, neg_neg, hpu]
+  have hp' := key p hp (by rw [normalsJoin_self, map_zero])
+  exact fun u hu => key u hu (hp' u)
 
 /-- The points of the stars family (a step of `lem:pencil-stars-four` and
 `lem:pencil-stars-three`): the path `pa, Y 0, …, Y (n + 1), pb`, then the standard basis
@@ -668,21 +672,24 @@ theorem pathVertex_zero_single {n : ℕ} (w : Fin (k + 2) → K) (idx : Fin (n +
   · have : (idx : ℕ) ≠ 2 := by omega
     simp [this]
 
-/-- The first-order argument of `lem:pencil-stars-four`. Let `W = ρ + J(y)`, `J(y)` the span of
-the joins `J_j` of the path `pa, Y 0, …, Y (n + 2), pb`, hold the stars of `Y 0` and `Y 1`, and let
-`Y 0` lie in the radical of the form `φ₀`. Suppose that for every `w` some form `φ₁` kills `ρ`, has
-`φ₁ J_j + φ₀ J_j' = 0` for each `j`, `J_j'` the coefficient of `t` in `J_j` when `Y 1` moves to
-`Y 1 + t w`, and has `φ₁ (Y 1 ∨ u) + φ₀ (w ∨ u) = 0` for every `u`. Then `φ₀ = 0`. If
-`φ₀ (w ∨ Y 2) = 0`, then `φ₁` kills every `J_j`, as only `Y 0 ∨ Y 1` and `Y 1 ∨ Y 2` move, by
-`Y 0 ∨ w` and `w ∨ Y 2`; so `φ₁` kills `W ∋ Y 1 ∨ u`, and `w` lies in the radical of `φ₀`. At
-`w = Y 2` this puts `Y 2` in the radical, and then every `w`. -/
+/-- The first-order argument of `lem:pencil-stars-four`. Let `W = ρ + J(y)`, `J(y)` the span of the
+joins `J_j` of the path `pa, Y 0, …, Y (n + 2), pb`, hold the stars of `Y 0` and `Y 1`, and let
+`Y 0` and `Y 1` lie in the radical of the form `φ₀`, the last coordinate of `Y 1` being `1`. Suppose
+that for every `w` with last coordinate `0` some form `φ₁` kills `ρ`, has `φ₁ J_j + φ₀ J_j' = 0` for
+each `j`, `J_j'` the coefficient of `t` in `J_j` when `Y 1` moves to `Y 1 + t w`, and has
+`φ₁ (Y 1 ∨ u) + φ₀ (w ∨ u) = 0` for every `u`. Then `φ₀ = 0`. If `φ₀ (w ∨ Y 2) = 0`, then `φ₁` kills
+every `J_j`, as only `Y 0 ∨ Y 1` and `Y 1 ∨ Y 2` move, by `Y 0 ∨ w` and `w ∨ Y 2`; so `φ₁` kills
+`W ∋ Y 1 ∨ u`, and `w` lies in the radical of `φ₀`. By `forall_mem_normalsJoin_eq_zero_of_pivot`,
+with `p = Y 2` and `y = Y 1`, every vector does. -/
 theorem eq_zero_of_starsFour_firstOrder {n : ℕ} (ρ : Submodule K (⋀[K]^2 (Fin (k + 2) → K)))
     (pa pb : Fin (k + 2) → K) (Y : Fin (n + 3) → Fin (k + 2) → K)
     {φ₀ : Module.Dual K (⋀[K]^2 (Fin (k + 2) → K))} (hY0 : ∀ u, φ₀ (normalsJoin (Y 0) u) = 0)
+    (hY1 : ∀ u, φ₀ (normalsJoin (Y 1) u) = 0) (hY1l : Y 1 (Fin.last (k + 1)) = 1)
     (hle : starGrade (Y 0) ⊔ starGrade (Y 1) ≤ ρ ⊔ Submodule.span K
       (Set.range fun j : Fin (n + 4) =>
         normalsJoin (pathVertex pa Y pb j.castSucc) (pathVertex pa Y pb j.succ)))
-    (hfo : ∀ w : Fin (k + 2) → K, ∃ φ₁ : Module.Dual K (⋀[K]^2 (Fin (k + 2) → K)),
+    (hfo : ∀ w : Fin (k + 2) → K, w (Fin.last (k + 1)) = 0 →
+      ∃ φ₁ : Module.Dual K (⋀[K]^2 (Fin (k + 2) → K)),
       (∀ x ∈ ρ, φ₁ x = 0) ∧
       (∀ j : Fin (n + 4),
         φ₁ (normalsJoin (pathVertex pa Y pb j.castSucc) (pathVertex pa Y pb j.succ)) +
@@ -691,10 +698,11 @@ theorem eq_zero_of_starsFour_firstOrder {n : ℕ} (ρ : Submodule K (⋀[K]^2 (F
               (pathVertex 0 (Pi.single 1 w) 0 j.succ)) = 0) ∧
       (∀ u, φ₁ (normalsJoin (Y 1) u) + φ₀ (normalsJoin w u) = 0)) :
     φ₀ = 0 := by
-  have key : ∀ w : Fin (k + 2) → K, φ₀ (normalsJoin w (Y 2)) = 0 →
-      ∀ u, φ₀ (normalsJoin w u) = 0 := by
-    intro w hw2 u
-    obtain ⟨φ₁, h1, h2, h3⟩ := hfo w
+  have key : ∀ w ∈ (⊤ : Submodule K (Fin (k + 2) → K)), w (Fin.last (k + 1)) = 0 →
+      φ₀ (normalsJoin (Y 2) w) = 0 → ∀ u, φ₀ (normalsJoin w u) = 0 := by
+    intro w _ hwl hw u
+    have hw2 : φ₀ (normalsJoin w (Y 2)) = 0 := by rw [normalsJoin_swap, map_neg, hw, neg_zero]
+    obtain ⟨φ₁, h1, h2, h3⟩ := hfo w hwl
     have hJ : ∀ j : Fin (n + 4),
         φ₁ (normalsJoin (pathVertex pa Y pb j.castSucc) (pathVertex pa Y pb j.succ)) = 0 := by
       intro j
@@ -718,30 +726,63 @@ theorem eq_zero_of_starsFour_firstOrder {n : ℕ} (ρ : Submodule K (⋀[K]^2 (F
     have := h3 u
     rw [hW (hle (Submodule.mem_sup_right (normalsJoin_mem_starGrade _ _))), zero_add] at this
     exact this
-  have hY2 := key (Y 2) (by rw [normalsJoin_self, map_zero])
-  exact eq_zero_of_forall_normalsJoin_eq_zero fun w u =>
-    key w (by rw [normalsJoin_swap, map_neg, hY2, neg_zero]) u
+  exact eq_zero_of_forall_normalsJoin_eq_zero fun u =>
+    forall_mem_normalsJoin_eq_zero_of_pivot trivial trivial hY1l hY1 key u trivial
 
-/-- `lem:pencil-stars-four` (SHORT-CORE workbook, S35), for `n + 4` interior bodies, the
-chapter's `k` (here `k` is the grade, `d = k + 1`). The chain `Y 0, Y 1, …, Y (n + 2)` is
-`y₁, y₃, …, y_{n+4}`, with `y₁` in `Sa = Π_a ≠ 0` and the last in `Sb = Π_b`; `J(y)` is the span
-of the `n + 4` joins of the path `pa, y₁, y₃, …, y_{n+4}, pb`, and `W(y) = ρ + J(y)`. Some
-polynomial `f` in the chain, nonzero at a chain with `y₁ ∈ Π_a` and `y_{n+4} ∈ Π_b`, has at every
-such chain with `f ≠ 0`: `y₁`, `y₃` linearly independent, and
-`W(y) = ⋀²` whenever `W(y)` holds both stars. Here `f = μ ν`, with `μ` from
-`exists_mvPolynomial_dual_kernel_curve` for `starsFamily`, and `ν` a coordinate of `y₁ ∨ y₃`
-nonzero at `y₁ = a ≠ 0` in `Π_a`, `y₃ ∉ K a`, the two nonzero together on the chains by
-`MvPolynomial.exists_mem_eval_ne_zero₂`. A nonzero form `φ₀` killing `W(y)` kills both stars, so has
-`y₁` and `y₃` in its radical (`mem_dualAnnihilator_starGrade_sup_starGrade_iff`) and kills the
-family; moving `y₃` along each `w` gives the forms `φ₁` of `eq_zero_of_starsFour_firstOrder`, and
-`φ₀ = 0`. -/
+/-- The affine space of the families `y` of `n + 2` vectors with last coordinate `1`, the first in
+`Sa` and the last in `Sb`. For `Sa = Π_a` and `Sb = Π_b` these are the placements of a chain with
+`n + 2` interior bodies (`def:pencil-chain-placements`). -/
+def placementSpace (n : ℕ) (Sa Sb : Submodule K (Fin (k + 2) → K)) :
+    AffineSubspace K (Fin (n + 2) × Fin (k + 2) → K) where
+  carrier := {y | (∀ i, y (i, Fin.last (k + 1)) = 1) ∧ (fun j => y (0, j)) ∈ Sa ∧
+    (fun j => y (Fin.last (n + 1), j)) ∈ Sb}
+  smul_vsub_vadd_mem' c _ _ _ h₁ h₂ h₃ :=
+    ⟨fun i => by simp [h₁.1, h₂.1, h₃.1],
+      Sa.add_mem (Sa.smul_mem c (Sa.sub_mem h₁.2.1 h₂.2.1)) h₃.2.1,
+      Sb.add_mem (Sb.smul_mem c (Sb.sub_mem h₁.2.2 h₂.2.2)) h₃.2.2⟩
+
+/-- The families of vectors with last coordinate `0`, the first in `Sa`, the last in `Sb`, are
+directions of the space of placements. -/
+theorem mem_direction_placementSpace {n : ℕ} {Sa Sb : Submodule K (Fin (k + 2) → K)}
+    {y : Fin (n + 2) × Fin (k + 2) → K} (hy : y ∈ placementSpace n Sa Sb)
+    {Y' : Fin (n + 2) → Fin (k + 2) → K} (h1 : ∀ i, Y' i (Fin.last (k + 1)) = 0) (ha : Y' 0 ∈ Sa)
+    (hb : Y' (Fin.last (n + 1)) ∈ Sb) :
+    (fun p => Y' p.1 p.2) ∈ (placementSpace n Sa Sb).direction := by
+  have h : (fun p => Y' p.1 p.2) + y ∈ placementSpace n Sa Sb :=
+    ⟨fun i => by simp [h1, hy.1], Sa.add_mem ha hy.2.1, Sb.add_mem hb hy.2.2⟩
+  simpa using AffineSubspace.vsub_mem_direction h hy
+
+/-- Two different vectors with last coordinate `1` are linearly independent. -/
+theorem linearIndependent_pair_of_last_eq_one {y y' : Fin (k + 2) → K}
+    (hy : y (Fin.last (k + 1)) = 1) (hy' : y' (Fin.last (k + 1)) = 1) (hne : y ≠ y') :
+    LinearIndependent K ![y, y'] := by
+  refine (LinearIndependent.pair_iff' fun h => by simp [h] at hy).mpr fun c hc => hne ?_
+  obtain rfl : c = 1 := by simpa [hy, hy'] using congrFun hc (Fin.last (k + 1))
+  simpa using hc
+
+/-- `lem:pencil-stars-four` (SHORT-CORE workbook, S35), for `n + 4` interior bodies, the chapter's
+`k` (here `k` is the grade, `d = k + 1`). The chain `Y 0, Y 1, …, Y (n + 2)` is
+`y₁, y₃, …, y_{n+4}`, of vectors with last coordinate `1`, with `y₁` in `Sa = Π_a` and the last in
+`Sb = Π_b`, which both hold such a vector; `J(y)` is the span of the `n + 4` joins of the path
+`pa, y₁, y₃, …, y_{n+4}, pb`, and `W(y) = ρ + J(y)`. Some polynomial `f` in the chain, nonzero at
+such a chain, has at every such chain with `f ≠ 0`: `y₁`, `y₃` linearly independent, and `W(y) = ⋀²`
+whenever `W(y)` holds both stars. Here `f = μ ν`, with `μ` from
+`exists_mvPolynomial_dual_kernel_curve` for `starsFamily`, and `ν` a coordinate of `y₁ ∨ y₃` nonzero
+where `y₃ ≠ y₁`, the two nonzero together on the chains by
+`MvPolynomial.exists_mem_affineSubspace_eval_ne_zero₂`. A nonzero form `φ₀` killing `W(y)` kills
+both stars, so has `y₁` and `y₃` in its radical (`mem_dualAnnihilator_starGrade_sup_starGrade_iff`)
+and kills the family; moving `y₃` along each `w` with last coordinate `0` gives the forms `φ₁` of
+`eq_zero_of_starsFour_firstOrder`, and `φ₀ = 0`. -/
 theorem exists_mvPolynomial_starsFour [Infinite K] {n : ℕ}
     (ρ : Submodule K (⋀[K]^2 (Fin (k + 2) → K))) {Sa Sb : Submodule K (Fin (k + 2) → K)}
-    (hSa : Sa ≠ ⊥) (pa pb : Fin (k + 2) → K) :
+    (hSa : ∃ a ∈ Sa, a (Fin.last (k + 1)) = 1) (hSb : ∃ b ∈ Sb, b (Fin.last (k + 1)) = 1)
+    (pa pb : Fin (k + 2) → K) :
     ∃ f : MvPolynomial (Fin (n + 3) × Fin (k + 2)) K,
-      (∃ Y : Fin (n + 3) → Fin (k + 2) → K, Y 0 ∈ Sa ∧ Y (Fin.last (n + 2)) ∈ Sb ∧
+      (∃ Y : Fin (n + 3) → Fin (k + 2) → K, (∀ i, Y i (Fin.last (k + 1)) = 1) ∧ Y 0 ∈ Sa ∧
+        Y (Fin.last (n + 2)) ∈ Sb ∧
         MvPolynomial.eval (fun p => Y p.1 p.2) f ≠ 0) ∧
-      ∀ Y : Fin (n + 3) → Fin (k + 2) → K, Y 0 ∈ Sa → Y (Fin.last (n + 2)) ∈ Sb →
+      ∀ Y : Fin (n + 3) → Fin (k + 2) → K, (∀ i, Y i (Fin.last (k + 1)) = 1) → Y 0 ∈ Sa →
+        Y (Fin.last (n + 2)) ∈ Sb →
         MvPolynomial.eval (fun p => Y p.1 p.2) f ≠ 0 →
         LinearIndependent K ![Y 0, Y 1] ∧
         (starGrade (Y 0) ⊔ starGrade (Y 1) ≤ ρ ⊔ Submodule.span K
@@ -755,13 +796,21 @@ theorem exists_mvPolynomial_starsFour [Infinite K] {n : ℕ}
   obtain ⟨bρ, hbρ⟩ : ∃ bρ : Fin (Module.finrank K ρ) → ⋀[K]^2 (Fin (k + 2) → K),
       bρ = fun i => (Module.finBasis K ρ i : ⋀[K]^2 (Fin (k + 2) → K)) := ⟨_, rfl⟩
   obtain ⟨c, hc⟩ := exists_mvPolynomial_repr_starsFamily (n := n + 1) bρ pa pb
-  -- the parameters: the uncurried chain, `Y 0 ∈ Sa`, `Y (n + 2) ∈ Sb`
-  obtain ⟨L, hL⟩ : ∃ L : Submodule K (Fin (n + 3) × Fin (k + 2) → K), ∀ y, y ∈ L ↔
-      (fun j => y (0, j)) ∈ Sa ∧ (fun j => y (Fin.last (n + 2), j)) ∈ Sb :=
-    ⟨Sa.comap (LinearMap.funLeft K K fun j => ((0 : Fin (n + 3)), j)) ⊓
-      Sb.comap (LinearMap.funLeft K K fun j => (Fin.last (n + 2), j)), fun y => Iff.rfl⟩
+  have h01 : (1 : Fin (n + 3)) ≠ 0 := by simp
+  have hl0 : Fin.last (n + 2) ≠ 0 := by simp [Fin.ext_iff]
+  have hl1 : Fin.last (n + 2) ≠ 1 := by simp [Fin.ext_iff]
+  -- a placement with `Y 0 = a` and `Y 1 = a + e₀`
+  obtain ⟨a, haS, ha1⟩ := hSa
+  obtain ⟨b, hbS, hb1⟩ := hSb
+  set u : Fin (k + 2) → K := a + Pi.single 0 1 with hu
+  have hu1 : u (Fin.last (k + 1)) = 1 := by simp [hu, ha1]
+  set Ys : Fin (n + 3) → Fin (k + 2) → K := fun i => if i = 0 then a else if i = 1 then u else b
+    with hYs
+  have hYsL : (fun p => Ys p.1 p.2) ∈ placementSpace (n + 1) Sa Sb :=
+    ⟨fun i => by simp only [hYs]; split_ifs <;> assumption, by simpa [hYs] using haS,
+      by simpa [hYs, hl0, hl1] using hbS⟩
   obtain ⟨μ, hμ, hgen⟩ := exists_mvPolynomial_dual_kernel_curve
-    ((Pi.basisFun K (Fin (k + 2))).exteriorPower 2) L
+    ((Pi.basisFun K (Fin (k + 2))).exteriorPower 2) ⟨_, hYsL⟩
     (fun y => starsFamily bρ pa pb (fun i j => y (i, j))) c (fun y i s => hc _ i s)
   -- the minor: `Y 0 ∨ Y 1` is the path join at `1`
   have hFj1 : ∀ Y : Fin (n + 3) → Fin (k + 2) → K,
@@ -770,38 +819,23 @@ theorem exists_mvPolynomial_starsFour [Infinite K] {n : ℕ}
     simp only [starsFamily, starsEnds, starsPoint, Sum.elim_inr, Sum.elim_inl]
     rw [pathVertex_eq_of_val_eq pa pb Y (i := 0) (by simp),
       pathVertex_eq_of_val_eq pa pb Y (i := 1) (by simp)]
-  obtain ⟨a, haS, ha0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hSa
-  obtain ⟨u, hu⟩ : ∃ u : Fin (k + 2) → K, u ∉ K ∙ a := by
-    by_contra! h
-    have htop : (K ∙ a) = ⊤ := eq_top_iff.mpr fun v _ => h v
-    have h1 := finrank_span_singleton (K := K) ha0
-    rw [htop, finrank_top, Module.finrank_fin_fun] at h1; omega
-  have hau : normalsJoin a u ≠ 0 := by
-    rw [normalsJoin_ne_zero_iff, LinearIndependent.pair_iff' ha0]
-    intro c hc; exact hu (hc ▸ Submodule.smul_mem _ c (Submodule.mem_span_singleton_self a))
+  have hau : normalsJoin a u ≠ 0 := (normalsJoin_ne_zero_iff _ _).mpr
+    (linearIndependent_pair_of_last_eq_one ha1 hu1 (by simp [hu]))
   obtain ⟨s₀, hs₀⟩ : ∃ s₀, ((Pi.basisFun K (Fin (k + 2))).exteriorPower 2).repr
       (normalsJoin a u) s₀ ≠ 0 := by
     by_contra! h
     exact hau (((Pi.basisFun K (Fin (k + 2))).exteriorPower 2).repr.injective
       (by ext s; simp [h]))
-  have hlast0 : (Fin.last (n + 2) : Fin (n + 3)) ≠ 0 := fun h => by
-    simpa using congrArg Fin.val h
-  have hlast1 : (Fin.last (n + 2) : Fin (n + 3)) ≠ 1 := fun h => by
-    have := congrArg Fin.val h; simp at this
-  have h01 : (0 : Fin (n + 3)) ≠ 1 := fun h => by simpa using congrArg Fin.val h
-  set Ys : Fin (n + 3) → Fin (k + 2) → K := fun i => if i = 0 then a else if i = 1 then u else 0
-    with hYs
-  have hYsL : (fun p : Fin (n + 3) × Fin (k + 2) => Ys p.1 p.2) ∈ L := by
-    refine (hL _).2 ⟨by simpa [hYs] using haS, ?_⟩
-    convert Sb.zero_mem using 1; funext j; simp [hYs, hlast0, hlast1]
   have hm₀ : MvPolynomial.eval (fun p : Fin (n + 3) × Fin (k + 2) => Ys p.1 p.2)
       (c (Sum.inr (Sum.inl 1)) s₀) ≠ 0 := by
-    rw [← hc, hFj1]; simpa [hYs, h01.symm] using hs₀
-  obtain ⟨y', hy'L, hy'μ, hy'm⟩ := MvPolynomial.exists_mem_eval_ne_zero₂ hμ ⟨_, hYsL, hm₀⟩
+    rw [← hc, hFj1]; simpa [hYs, h01] using hs₀
+  obtain ⟨y', hy'L, hy'μ, hy'm⟩ :=
+    MvPolynomial.exists_mem_affineSubspace_eval_ne_zero₂ hμ ⟨_, hYsL, hm₀⟩
   refine ⟨μ * c (Sum.inr (Sum.inl 1)) s₀,
-    ⟨fun i j => y' (i, j), ((hL y').1 hy'L).1, ((hL y').1 hy'L).2,
-      by rw [map_mul]; exact mul_ne_zero hy'μ hy'm⟩, fun Y hY0 hYl hf => ?_⟩
-  have hyL : (fun p : Fin (n + 3) × Fin (k + 2) => Y p.1 p.2) ∈ L := (hL _).2 ⟨hY0, hYl⟩
+    ⟨fun i j => y' (i, j), hy'L.1, hy'L.2.1, hy'L.2.2,
+      by rw [map_mul]; exact mul_ne_zero hy'μ hy'm⟩, fun Y hY1 hY0 hYl hf => ?_⟩
+  have hyL : (fun p : Fin (n + 3) × Fin (k + 2) => Y p.1 p.2) ∈ placementSpace (n + 1) Sa Sb :=
+    ⟨hY1, hY0, hYl⟩
   rw [map_mul] at hf
   have hyμ := left_ne_zero_of_mul hf
   have hym := right_ne_zero_of_mul hf
@@ -814,7 +848,8 @@ theorem exists_mvPolynomial_starsFour [Infinite K] {n : ℕ}
   have hφ₀S := mem_dualAnnihilator_starGrade_sup_starGrade_iff.mp
     (Submodule.dualAnnihilator_anti hle hφ₀W)
   have hφ₀W' := (Submodule.mem_dualAnnihilator φ₀).mp hφ₀W
-  refine hφ₀ (eq_zero_of_starsFour_firstOrder ρ pa pb Y (fun u => (hφ₀S u).1) hle fun w => ?_)
+  refine hφ₀ (eq_zero_of_starsFour_firstOrder ρ pa pb Y (fun u => (hφ₀S u).1)
+    (fun u => (hφ₀S u).2) (hY1 1) hle fun w hw => ?_)
   -- the family is killed by `φ₀`
   have hP0 : starsPoint pa pb Y (Sum.inl (0 : Fin (n + 3)).succ.castSucc) = Y 0 := by
     simp only [starsPoint, Sum.elim_inl]; exact pathVertex_succ_castSucc _ _ _ _
@@ -829,11 +864,9 @@ theorem exists_mvPolynomial_starsFour [Infinite K] {n : ℕ}
     · simp only [starsFamily, starsEnds, Sum.elim_inr]
       rw [hP1]; exact (hφ₀S _).2
   -- the direction `Y 1 ↦ Y 1 + t w`
-  have hwL : (fun p : Fin (n + 3) × Fin (k + 2) =>
-      (Pi.single (1 : Fin (n + 3)) w : Fin (n + 3) → Fin (k + 2) → K) p.1 p.2) ∈ L :=
-    (hL _).2 ⟨by convert Sa.zero_mem using 1; funext j; simp [h01],
-      by convert Sb.zero_mem using 1; funext j; simp [hlast1]⟩
-  obtain ⟨φ₁, hφ₁⟩ := hgen _ hyL hyμ _ hwL _ _
+  obtain ⟨φ₁, hφ₁⟩ := hgen _ hyL hyμ _
+    (mem_direction_placementSpace hyL (Y' := Pi.single 1 w)
+      (fun i => by by_cases h : i = 1 <;> simp [h, hw]) (by simp [h01.symm]) (by simp [hl1])) _ _
     (fun t i => starsFamily_add_smul bρ pa pb Y (Pi.single 1 w) t i) φ₀ hF0
   refine ⟨φ₁, fun x hx => ?_, fun j => hφ₁ (Sum.inr (Sum.inl j)), fun v => ?_⟩
   · have hρ : φ₁ ∘ₗ ρ.subtype = 0 := (Module.finBasis K ρ).ext fun i => by

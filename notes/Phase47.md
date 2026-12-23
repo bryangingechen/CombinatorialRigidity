@@ -1,7 +1,7 @@
 # Phase 47 — PENCIL-STEPS: the steps of the pencil induction at `d = 3` from the general ones (work log)
 
 **Status:** in progress, opened 2026-12-23 at the PI's word. A Lean cleanup: no new mathematics, and no main result's statement
-changes. Nine items; items 1 to 4 are done. **Next: item 5.** Dispatches run in cloud sessions
+changes. Nine items; items 1 to 5 are done. **Next: item 6, its first commit.** Dispatches run in cloud sessions
 (`CLOUD.md`), on the branch `cloud/47`. Next phase: LIFT-RANK, then PENCIL-FIGURES (*Decisions*). Summary: ROADMAP §47.
 
 ## Current state
@@ -18,6 +18,10 @@ body of degree two (`Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rig
 Where the planes of the ends meet (`EveryDimension/PlanesMeet.lean`), the differences of the lifting planes of `G[V_1]` are reached by the
 text's height on the chain (`exists_mem_liftingSpace_extend_ear`). `Graph.exists_mvPolynomial_planesMeet` has `[Finite α]` since item 4.
 
+The two star lemmas (`EveryDimension/Stars.lean`, `StarsThree.lean`) are about vectors with last coordinate one, on the affine space
+`placementSpace`, and `exists_mvPolynomial_earDataGrade` (`EveryDimension/EarData.lean`) takes them to the ear data. The lemma on two
+polynomials is `MvPolynomial.exists_mem_affineSubspace_eval_ne_zero₂`; `exists_mem_eval_ne_zero₂` is its case of a submodule, for the other callers.
+
 Files below are in `CombinatorialRigidity/Molecular/Molecule/Pencil/`.
 
 ## Checklist
@@ -28,8 +32,8 @@ Files below are in `CombinatorialRigidity/Molecular/Molecule/Pencil/`.
   on a maximal rigid set is stated for one body.
 - [x] **4. A height in place of a family of lifting planes.** The extension of the planes along the ear and the note after
   `lem:pencil-planes-meet` are gone.
-- [ ] **5. The two star lemmas on the affine space of placements**, about 100 lines fewer, and part (2) of
-  `lem:pencil-chain-placements` with its proof in the text (*Group 4*, both commits; second commit, 2). By hand only.
+- [x] **5. The two star lemmas on the affine space of placements.** Part (2) of `lem:pencil-chain-placements` and the scaling
+  are gone, 158 lines of Lean fewer.
 - [ ] **6. One and two interior bodies** (`Lifted/Orbit.lean`, `Lifted/Lines.lean`), two commits: the hypothesis that `a` and `b` are not adjacent
   goes from three theorems and their nodes, and `exists_insertion_two` follows from `exists_insertion_gain_grade`; then one lemma for the end of a step
   (*Group 5*). By hand only.
@@ -45,41 +49,13 @@ shorter proof turns out not to be shorter, or not to work, is dropped with one l
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 5**, by its hand-off below. The hand-offs for items 6 and 7 and the table of names for item 8 follow it.
+**The next concrete commit is the first of item 6**, by its hand-off below. The hand-off for item 7 and the table of names for item 8 follow it.
 
 **Gates**: `lake build` with no warning; `lake lint`; `blueprint/verify.sh`; `blueprint/lint.sh`;
 `python3 scripts/check-docstring-labels.py`; `python3 notes/check-phase-note.py`; `git diff --check`; for the pins of each node that changes, the set
 before and after, compared; `python3 scripts/blueprint-deps.py` before and after, with every new missing edge explained. The statements of
 `Graph.StepApplies` and of `Graph.StepApplies.hasLiftedRank` do not change. No node's text changes unless an item says so. Each changed
 passage of the blueprint gets a line in `notes/pencil-read/unread-by-the-pi.md`, section 8.
-
-**Item 5, after item 4**, one commit with the same gates. Written on 2026-12-23 from reading; nothing was compiled. It changes three nodes' statements.
-Now the star lemmas are about vectors, and part (2) of `lem:pencil-chain-placements` scales them to last coordinate one. After it, they are about vectors
-with last coordinate one from the start, so the scaling goes.
-- *The argument, four or more.* `φ_0` is zero on `ρ + Λ''`, and `y_1`, `y_3` lie in its radical. Move `y_3` only by `w` with last coordinate zero. The present
-  step says: if `φ_0(w ∨ y_4) = 0`, then `w` lies in the radical. For `w = y_4 - y_3` this holds, as `y_3` lies in the radical. So `y_4` does too. Then
-  every `w` with last coordinate zero lies in the radical, and with `y_3` they span `K^{d+1}`.
-- *Three.* Move `y_1` only by `u ∈ Π_a` with last coordinate zero; if `φ_0(p_a ∨ u) = 0`, then `u` lies in the radical. For `u = p_a - y_1` this holds, as
-  `y_1` lies in the radical. So `p_a` does, then every such `u`, and with `y_1` all of `Π_a`. The same at `b`. This needs last coordinate one
-  at `p_a` and `p_b`: a new hypothesis, which lifted points meet.
-- *The points where the polynomial is not zero.* `y_1 ∈ Π_a` and `y_3` with last coordinate one and `y_3 ≠ y_1` are linearly independent. They exist
-  if the last coordinate is not zero on `Π_a` and on `Π_b` (four or more: in place of `Π_a ≠ 0`); at three `y_3` has a plane to choose from.
-- *Lean, the lemmas under them.* `MvPolynomial.exists_mem_eval_ne_zero₂` (in `Mathlib/Algebra/MvPolynomial/Funext.lean`, 28 lines of source name it), `exists_mvPolynomial_kernel_curve` and
-  `exists_mvPolynomial_dual_kernel_curve` have `L : Submodule`, and use only that `L` has the line through two of its points. State them for an
-  `AffineSubspace`, with `w` in its direction. The other callers of the first keep a form for a `Submodule`, one line from the general one.
-- *Lean, the step to placements, once for both theorems*: `f` in the coordinates of the points `v i`, not zero at some family with last coordinates one and in
-  `Π_a`, `Π_b` where asked, gives `g` in the ear data, not zero somewhere, with `eval s g = eval (the points of s) f`. It is
-  `MvPolynomial.bind₁` of `earPointPolyGrade`; `exists_earConfigGrade_eq` gives the point. It takes the place of
-  `exists_mvPolynomial_earDataGrade_of_smul`. `earConfigGrade_first` and `earConfigGrade_last` say that the points of `s` are such a family.
-- *Goes*: `exists_mvPolynomial_earDataGrade_of_smul` and `eval_map_eval_sumAlgEquiv` (`EveryDimension/EarData.lean`), `starsCond_of_smul` and `span_range_smul_eq`
-  (`EveryDimension/Short.lean`), `starGrade_smul` (`EveryDimension/Stars.lean`), `pathVertex_smul_comp` (`Lifted/Cut.lean`). None has another caller. `notes/FRICTION.md` has an entry
-  that names `span_range_smul_eq`.
-- *Blueprint*, `pencil-induction.tex`: `lem:pencil-two-polynomials` for an affine subspace; `lem:pencil-form-moving-family` with `Y` an affine space and `w` a
-  direction of it; the two star lemmas and their proofs as above; `lem:pencil-chain-placements` keeps part (1) only, without the list, and loses its second pin
-  and the `\uses` of `lem:pencil-two-polynomials`; the end of the proofs of `thm:pencil-chain-four` and `thm:pencil-chain-three` (the sentences on a
-  nonzero scalar go: the families of a star lemma are the placements of the chain of `G''`); each `\cref{lem:pencil-chain-placements}(1)`. The overview
-  in `pencil-theorem.tex` (*"This applies to `u = p_a`"*) must agree with the new proof.
-- *Stop* and report if the Lean gets longer than it was, counted with the lemmas of the third and the fourth point.
 
 **Item 6, after item 5**, two commits with the same gates (Opus). Written on 2026-12-23 from reading; nothing was compiled. The steps stay in dimension three, but use the
 objects of the general steps at `m = 1`: `earConfigGrade`, `normalsJoin`, `joinRelScrews`. The two-body step is the only user of the ear data for one height

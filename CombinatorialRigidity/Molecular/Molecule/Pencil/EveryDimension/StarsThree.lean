@@ -32,28 +32,29 @@ variable {K : Type*} [Field K] {k : ℕ}
 
 /-- `lem:pencil-stars-three` (SHORT-CORE workbook, S32), on forms as
 `exists_mvPolynomial_starsFour`, at `d = k + 1` (here `k` is the grade). `Sa = Π_a` and `Sb = Π_b`
-have dimension `3` and meet in dimension `κ` with `d + κ ≤ 6`, and `pa ∈ Π_a`, `pb ∈ Π_b`. The
-chain `Y 0, Y 1` is `y₁ ∈ Π_a`, `y₃ ∈ Π_b`; `J` is the span of the joins `pa ∨ y₁`, `y₁ ∨ y₃` and
-`y₃ ∨ pb`, and `W = ρ + J`. Some polynomial `f`, nonzero at a pair with `y₁ ∈ Π_a` and
-`y₃ ∈ Π_b`, has at every such pair with `f ≠ 0`: `y₁`, `y₃` linearly independent, and `W = ⋀²`
+have dimension `3` and meet in dimension `κ` with `d + κ ≤ 6`, and `pa ∈ Π_a`, `pb ∈ Π_b` have last
+coordinate `1`. The chain `Y 0, Y 1` is `y₁ ∈ Π_a`, `y₃ ∈ Π_b`, with last coordinate `1`; `J` is the
+span of the joins `pa ∨ y₁`, `y₁ ∨ y₃` and `y₃ ∨ pb`, and `W = ρ + J`. Some polynomial `f`, nonzero
+at such a pair, has at every such pair with `f ≠ 0`: `y₁`, `y₃` linearly independent, and `W = ⋀²`
 whenever `W` holds both stars. Here `f = μ ν`, with `μ` from `exists_mvPolynomial_dual_kernel_curve`
 for `starsFamily` at two interior points and `ν` a coordinate of `y₁ ∨ y₃`. A nonzero form `φ₀`
-killing `W` has `y₁` and `y₃` in its radical. Moving `y₁` along `u ∈ Π_a` gives a form `φ₁` that
-kills `W` once `φ₀ (pa ∨ u) = 0`, and then `u` lies in the radical
-(`forall_normalsJoin_eq_zero_of_firstOrder`): `pa` first, then all of `Π_a`
+killing `W` has `y₁` and `y₃` in its radical. Moving `y₁` along `u ∈ Π_a` with last coordinate `0`
+gives a form `φ₁` that kills `W` once `φ₀ (pa ∨ u) = 0`, and then `u` lies in the radical
+(`forall_normalsJoin_eq_zero_of_firstOrder`), and so does all of `Π_a`
 (`forall_mem_normalsJoin_eq_zero_of_pivot`). Moving `y₃` along `Π_b` does the same for `Π_b`. So
 `Π_a + Π_b`, of dimension `6 - κ`, lies in the radical of `φ₀ ≠ 0`, and `6 - κ + 2 ≤ d + 1`
-(`finrank_add_two_le_of_forall_ιMulti_eq_zero`), against `d + κ ≤ 6`. The source's `κ ≤ 1`,
-`p_a`, `p_b` independent and `d ≥ 4` are not assumed (`notes/Cleanup42.md`, R-13). -/
+(`finrank_add_two_le_of_forall_ιMulti_eq_zero`), against `d + κ ≤ 6`. The source's `κ ≤ 1`, `p_a`,
+`p_b` independent and `d ≥ 4` are not assumed (`notes/Cleanup42.md`, R-13). -/
 theorem exists_mvPolynomial_starsThree [Infinite K]
     (ρ : Submodule K (⋀[K]^2 (Fin (k + 2) → K))) {Sa Sb : Submodule K (Fin (k + 2) → K)}
     (hSa : Module.finrank K Sa = 3) (hSb : Module.finrank K Sb = 3)
     (hdκ : k + Module.finrank K ↥(Sa ⊓ Sb) ≤ 5)
-    {pa pb : Fin (k + 2) → K} (hpa : pa ∈ Sa) (hpb : pb ∈ Sb) :
+    {pa pb : Fin (k + 2) → K} (hpa : pa ∈ Sa) (hpb : pb ∈ Sb)
+    (hpa1 : pa (Fin.last (k + 1)) = 1) (hpb1 : pb (Fin.last (k + 1)) = 1) :
     ∃ f : MvPolynomial (Fin 2 × Fin (k + 2)) K,
-      (∃ Y : Fin 2 → Fin (k + 2) → K, Y 0 ∈ Sa ∧ Y 1 ∈ Sb ∧
+      (∃ Y : Fin 2 → Fin (k + 2) → K, (∀ i, Y i (Fin.last (k + 1)) = 1) ∧ Y 0 ∈ Sa ∧ Y 1 ∈ Sb ∧
         MvPolynomial.eval (fun p => Y p.1 p.2) f ≠ 0) ∧
-      ∀ Y : Fin 2 → Fin (k + 2) → K, Y 0 ∈ Sa → Y 1 ∈ Sb →
+      ∀ Y : Fin 2 → Fin (k + 2) → K, (∀ i, Y i (Fin.last (k + 1)) = 1) → Y 0 ∈ Sa → Y 1 ∈ Sb →
         MvPolynomial.eval (fun p => Y p.1 p.2) f ≠ 0 →
         LinearIndependent K ![Y 0, Y 1] ∧
         (starGrade (Y 0) ⊔ starGrade (Y 1) ≤ ρ ⊔ Submodule.span K
@@ -67,13 +68,21 @@ theorem exists_mvPolynomial_starsThree [Infinite K]
   obtain ⟨bρ, hbρ⟩ : ∃ bρ : Fin (Module.finrank K ρ) → ⋀[K]^2 (Fin (k + 2) → K),
       bρ = fun i => (Module.finBasis K ρ i : ⋀[K]^2 (Fin (k + 2) → K)) := ⟨_, rfl⟩
   obtain ⟨c, hc⟩ := exists_mvPolynomial_repr_starsFamily (n := 0) bρ pa pb
-  -- the parameters: the uncurried pair, `Y 0 ∈ Sa`, `Y 1 ∈ Sb`
-  obtain ⟨L, hL⟩ : ∃ L : Submodule K (Fin 2 × Fin (k + 2) → K), ∀ y, y ∈ L ↔
-      (fun j => y (0, j)) ∈ Sa ∧ (fun j => y (1, j)) ∈ Sb :=
-    ⟨Sa.comap (LinearMap.funLeft K K fun j => ((0 : Fin 2), j)) ⊓
-      Sb.comap (LinearMap.funLeft K K fun j => ((1 : Fin 2), j)), fun y => Iff.rfl⟩
+  -- a placement with `Y 0 = pa` and `Y 1 = u ≠ pa`, which exists as `Sb` is not a line
+  obtain ⟨u, huS, hu1, hu⟩ : ∃ u ∈ Sb, u (Fin.last (k + 1)) = 1 ∧ pa ≠ u := by
+    by_contra! h
+    have hle : Sb ≤ K ∙ pb := fun v hv => by
+      have h1 := h (v - (v (Fin.last (k + 1)) - 1) • pb) (Sb.sub_mem hv (Sb.smul_mem _ hpb))
+        (by simp [hpb1])
+      rw [h pb hpb hpb1, sub_smul, one_smul] at h1
+      exact Submodule.mem_span_singleton.mpr ⟨v (Fin.last (k + 1)), by linear_combination h1⟩
+    have h1 := (Submodule.finrank_mono hle).trans
+      (finrank_span_singleton fun h0 => by simp [h0] at hpb1).le
+    omega
+  have hYsL : (fun p => (![pa, u] : Fin 2 → _) p.1 p.2) ∈ placementSpace 0 Sa Sb :=
+    ⟨fun i => by fin_cases i <;> assumption, hpa, huS⟩
   obtain ⟨μ, hμ, hgen⟩ := exists_mvPolynomial_dual_kernel_curve
-    ((Pi.basisFun K (Fin (k + 2))).exteriorPower 2) L
+    ((Pi.basisFun K (Fin (k + 2))).exteriorPower 2) ⟨_, hYsL⟩
     (fun y => starsFamily bρ pa pb (fun i j => y (i, j))) c (fun y i s => hc _ i s)
   have hP1 : ∀ Y : Fin 2 → Fin (k + 2) → K, pathVertex pa Y pb 1 = Y 0 := fun Y =>
     pathVertex_eq_of_val_eq pa pb Y (i := 0) (by simp)
@@ -84,31 +93,24 @@ theorem exists_mvPolynomial_starsThree [Infinite K]
     intro Y
     simp only [starsFamily, starsEnds, starsPoint, Sum.elim_inr, Sum.elim_inl]
     exact congrArg₂ normalsJoin (hP1 Y) (hP2 Y)
-  -- the minor `ν`: a coordinate of `Y 0 ∨ Y 1`, nonzero at `a ∈ Sa`, `u ∈ Sb ∖ K a`
-  have hSa0 : Sa ≠ ⊥ := fun h => by rw [h, finrank_bot] at hSa; omega
-  obtain ⟨a, haS, ha0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hSa0
-  obtain ⟨u, huS, hu⟩ : ∃ u ∈ Sb, u ∉ K ∙ a := by
-    by_contra! h
-    have h1 := Submodule.finrank_mono (show Sb ≤ K ∙ a from h)
-    rw [hSb, finrank_span_singleton ha0] at h1; omega
-  have hau : normalsJoin a u ≠ 0 := by
-    rw [normalsJoin_ne_zero_iff, LinearIndependent.pair_iff' ha0]
-    intro c hc; exact hu (hc ▸ Submodule.smul_mem _ c (Submodule.mem_span_singleton_self a))
+  -- the minor `ν`: a coordinate of `Y 0 ∨ Y 1`, nonzero at `pa`, `u`
+  have hau : normalsJoin pa u ≠ 0 :=
+    (normalsJoin_ne_zero_iff _ _).mpr (linearIndependent_pair_of_last_eq_one hpa1 hu1 hu)
   obtain ⟨s₀, hs₀⟩ : ∃ s₀, ((Pi.basisFun K (Fin (k + 2))).exteriorPower 2).repr
-      (normalsJoin a u) s₀ ≠ 0 := by
+      (normalsJoin pa u) s₀ ≠ 0 := by
     by_contra! h
     exact hau (((Pi.basisFun K (Fin (k + 2))).exteriorPower 2).repr.injective
       (by ext s; simp [h]))
-  have hYsL : (fun p : Fin 2 × Fin (k + 2) => (![a, u] : Fin 2 → Fin (k + 2) → K) p.1 p.2) ∈ L :=
-    (hL _).2 ⟨haS, huS⟩
-  have hm₀ : MvPolynomial.eval (fun p : Fin 2 × Fin (k + 2) => (![a, u] : Fin 2 → _) p.1 p.2)
+  have hm₀ : MvPolynomial.eval (fun p : Fin 2 × Fin (k + 2) => (![pa, u] : Fin 2 → _) p.1 p.2)
       (c (Sum.inr (Sum.inl 1)) s₀) ≠ 0 := by
     rw [← hc, hFj1]; simpa using hs₀
-  obtain ⟨y', hy'L, hy'μ, hy'm⟩ := MvPolynomial.exists_mem_eval_ne_zero₂ hμ ⟨_, hYsL, hm₀⟩
+  obtain ⟨y', hy'L, hy'μ, hy'm⟩ :=
+    MvPolynomial.exists_mem_affineSubspace_eval_ne_zero₂ hμ ⟨_, hYsL, hm₀⟩
   refine ⟨μ * c (Sum.inr (Sum.inl 1)) s₀,
-    ⟨fun i j => y' (i, j), ((hL y').1 hy'L).1, ((hL y').1 hy'L).2,
-      by rw [map_mul]; exact mul_ne_zero hy'μ hy'm⟩, fun Y hY0 hY1 hf => ?_⟩
-  have hyL : (fun p : Fin 2 × Fin (k + 2) => Y p.1 p.2) ∈ L := (hL _).2 ⟨hY0, hY1⟩
+    ⟨fun i j => y' (i, j), hy'L.1, hy'L.2.1, hy'L.2.2,
+      by rw [map_mul]; exact mul_ne_zero hy'μ hy'm⟩, fun Y hYl hY0 hY1 hf => ?_⟩
+  have hyL : (fun p : Fin 2 × Fin (k + 2) => Y p.1 p.2) ∈ placementSpace 0 Sa Sb :=
+    ⟨hYl, hY0, hY1⟩
   rw [map_mul] at hf
   have hyμ := left_ne_zero_of_mul hf
   have hym := right_ne_zero_of_mul hf
@@ -140,8 +142,8 @@ theorem exists_mvPolynomial_starsThree [Infinite K]
       pathVertex a x b j.succ = ![x 0, x 1, b] j := by
     intro a b x j; fin_cases j <;> rfl
   -- moving the chain along `Y'`: the forms `φ₁` of the dual kernel curve
-  have hstep : ∀ Y' : Fin 2 → Fin (k + 2) → K, Y' 0 ∈ Sa → Y' 1 ∈ Sb →
-      ∃ φ₁ : Module.Dual K (⋀[K]^2 (Fin (k + 2) → K)), (∀ x ∈ ρ, φ₁ x = 0) ∧
+  have hstep : ∀ Y' : Fin 2 → Fin (k + 2) → K, (∀ i, Y' i (Fin.last (k + 1)) = 0) →
+      Y' 0 ∈ Sa → Y' 1 ∈ Sb → ∃ φ₁ : Module.Dual K (⋀[K]^2 (Fin (k + 2) → K)), (∀ x ∈ ρ, φ₁ x = 0) ∧
         (∀ j : Fin 3,
           φ₁ (normalsJoin (pathVertex pa Y pb j.castSucc) (pathVertex pa Y pb j.succ)) +
             φ₀ (normalsJoin (pathVertex 0 Y' 0 j.castSucc) (pathVertex pa Y pb j.succ) +
@@ -150,9 +152,8 @@ theorem exists_mvPolynomial_starsThree [Infinite K]
           φ₀ (normalsJoin (Y' 0) (Pi.single l 1)) = 0) ∧
         (∀ l, φ₁ (normalsJoin (Y 1) (Pi.single l 1)) +
           φ₀ (normalsJoin (Y' 1) (Pi.single l 1)) = 0) := by
-    intro Y' h0 h1
-    have hwL : (fun p : Fin 2 × Fin (k + 2) => Y' p.1 p.2) ∈ L := (hL _).2 ⟨h0, h1⟩
-    obtain ⟨φ₁, hφ₁⟩ := hgen _ hyL hyμ _ hwL _ _
+    intro Y' hl h0 h1
+    obtain ⟨φ₁, hφ₁⟩ := hgen _ hyL hyμ _ (mem_direction_placementSpace hyL hl h0 h1) _ _
       (fun t i => starsFamily_add_smul bρ pa pb Y Y' t i) φ₀ hF0
     have hd0 : starsDir Y' (Sum.inl (0 : Fin (0 + 2)).succ.castSucc) = Y' 0 := by
       simp only [starsDir, Sum.elim_inl]; exact pathVertex_succ_castSucc _ _ _ _
@@ -184,8 +185,10 @@ theorem exists_mvPolynomial_starsThree [Infinite K]
     fin_cases j <;> simpa
   -- `Sa` lies in the radical of `φ₀`: move `Y 0` along `u ∈ Sa`
   have hSa' : ∀ u ∈ Sa, ∀ v, φ₀ (normalsJoin u v) = 0 := by
-    refine forall_mem_normalsJoin_eq_zero_of_pivot hpa fun u hu hpu => ?_
-    obtain ⟨φ₁, hρ1, hJ1, hl0, -⟩ := hstep ![u, 0] hu Sb.zero_mem
+    refine forall_mem_normalsJoin_eq_zero_of_pivot hpa hY0 (hYl 0) (fun u => (hφ₀S u).1)
+      fun u hu hul hpu => ?_
+    obtain ⟨φ₁, hρ1, hJ1, hl0, -⟩ := hstep ![u, 0]
+      (fun i => by fin_cases i <;> simp [hul]) hu Sb.zero_mem
     have hu1 : φ₀ (normalsJoin u (Y 1)) = 0 := by
       rw [normalsJoin_swap, map_neg, (hφ₀S u).2, neg_zero]
     refine forall_normalsJoin_eq_zero_of_firstOrder (le_sup_left.trans hle)
@@ -201,8 +204,10 @@ theorem exists_mvPolynomial_starsThree [Infinite K]
       simpa [normalsJoin_zero_left, normalsJoin_zero_right] using h
   -- `Sb` lies in the radical of `φ₀`: move `Y 1` along `w ∈ Sb`
   have hSb' : ∀ w ∈ Sb, ∀ v, φ₀ (normalsJoin w v) = 0 := by
-    refine forall_mem_normalsJoin_eq_zero_of_pivot hpb fun w hw hpw => ?_
-    obtain ⟨φ₁, hρ1, hJ1, -, hl1⟩ := hstep ![0, w] Sa.zero_mem hw
+    refine forall_mem_normalsJoin_eq_zero_of_pivot hpb hY1 (hYl 1) (fun u => (hφ₀S u).2)
+      fun w hw hwl hpw => ?_
+    obtain ⟨φ₁, hρ1, hJ1, -, hl1⟩ := hstep ![0, w]
+      (fun i => by fin_cases i <;> simp [hwl]) Sa.zero_mem hw
     have hwb : φ₀ (normalsJoin w pb) = 0 := by
       rw [normalsJoin_swap, map_neg, hpw, neg_zero]
     refine forall_normalsJoin_eq_zero_of_firstOrder (le_sup_right.trans hle)

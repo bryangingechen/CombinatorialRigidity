@@ -37,8 +37,8 @@ la)`, `Π_b = range (gradeSigma lb)` of the two ends `xf`, `xl`:
   `exists_earConfigGrade_eq`: the points of the ear data are the placements of
   `def:pencil-chain-placements`: they range independently over the vectors with last coordinate `1`
   of `Π_a`, `Π_b` and the whole space.
-* `exists_mvPolynomial_earDataGrade_of_smul`: `lem:pencil-chain-placements` (2), a scale-invariant
-  condition off the zero set of a polynomial in the points holds off the zero set of one in `s`.
+* `exists_mvPolynomial_earDataGrade`: a condition on the placements off the zero set of a polynomial
+  in the points holds off the zero set of one in `s`.
 * `exists_mvPolynomial_le_finrank_ofNormals_bind_grade`,
   `exists_mvPolynomial_le_finrank_sup_span_normalsJoin`: the rank of a hinge framework and the span
   of a family of joins, bounded below off a polynomial hypersurface along a polynomial
@@ -320,131 +320,43 @@ theorem exists_earConfigGrade_eq {ι : Type*} (v : ι → α) (hv : Function.Inj
   · simp [hs, Function.extend_apply' _ _ _ (by simpa using hw)]
   · simp [hs, Function.extend_apply' _ _ _ (by simpa using hw)]
 
+/-- A condition `C` on the points of the interior bodies `v 0, …, v (n + 1)` that holds at the
+placements of the chain off the zero set of a polynomial `f` in the points, nonzero at a placement,
+holds at the points of the ear data off the zero set of a nonzero polynomial in the ear data: `f`
+with `earPointPolyGrade` substituted. The first body is `xf` and the last is `xl`, so the points of
+ear data are a placement (`earConfigGrade_first`, `earConfigGrade_last`), and every placement comes
+from ear data (`exists_earConfigGrade_eq`). -/
+theorem exists_mvPolynomial_earDataGrade {n : ℕ} {v : Fin (n + 2) → α}
+    (hv : Function.Injective v) (hvV₁ : ∀ i, v i ∉ V₁) (hvX : ∀ i, v i ∈ X) (hxf : v 0 = xf)
+    (hxl : v (Fin.last (n + 1)) = xl) {C : (Fin (n + 2) → Fin (m + 1 + 2) → K) → Prop}
+    (hC : ∃ f : MvPolynomial (Fin (n + 2) × Fin (m + 1 + 2)) K,
+      (∃ Y : Fin (n + 2) → Fin (m + 1 + 2) → K, (∀ i, Y i (Fin.last (m + 2)) = 1) ∧
+        Y 0 ∈ LinearMap.range (gradeSigma la) ∧
+        Y (Fin.last (n + 1)) ∈ LinearMap.range (gradeSigma lb) ∧
+        MvPolynomial.eval (fun p => Y p.1 p.2) f ≠ 0) ∧
+      ∀ Y : Fin (n + 2) → Fin (m + 1 + 2) → K, (∀ i, Y i (Fin.last (m + 2)) = 1) →
+        Y 0 ∈ LinearMap.range (gradeSigma la) →
+        Y (Fin.last (n + 1)) ∈ LinearMap.range (gradeSigma lb) →
+        MvPolynomial.eval (fun p => Y p.1 p.2) f ≠ 0 → C Y) :
+    ∃ g : MvPolynomial ((α × Fin 2) ⊕ (α × Fin m)) K, g ≠ 0 ∧ ∀ s, MvPolynomial.eval s g ≠ 0 →
+      C (fun i j => earConfigGrade V₁ q₁ z₁ xf xl X la lb s (v i, j)) := by
+  subst hxf hxl
+  obtain ⟨f, ⟨Y, hY1, hYa, hYb, hYf⟩, hf⟩ := hC
+  have hfl : v (Fin.last (n + 1)) ≠ v 0 := hv.ne (by simp [Fin.ext_iff])
+  obtain ⟨s, hs, -⟩ := exists_earConfigGrade_eq (V₁ := V₁) (q₁ := q₁) (z₁ := z₁) v hv hvV₁
+    (fun i => Or.inr (Or.inr (hvX i))) hfl Y hY1 (fun i hi => hv hi ▸ hYa)
+    (fun i hi => hv hi ▸ hYb) 0
+  have hg : ∀ s, MvPolynomial.eval s (MvPolynomial.bind₁ (fun p : Fin (n + 2) × Fin (m + 1 + 2) =>
+      earPointPolyGrade V₁ q₁ z₁ (v 0) (v (Fin.last (n + 1))) X la lb (v p.1, p.2)) f) =
+      MvPolynomial.eval (fun p => earConfigGrade V₁ q₁ z₁ (v 0) (v (Fin.last (n + 1))) X la lb s
+        (v p.1, p.2)) f := fun s => by
+    simp only [MvPolynomial.eval_bind₁, eval_earPointPolyGrade]
+  refine ⟨_, fun h => hYf ?_, fun s hs => hf _ (fun i => by simp [earConfigGrade])
+    ⟨_, (earConfigGrade_first s (hvV₁ _)).symm⟩ ⟨_, (earConfigGrade_last s (hvV₁ _) hfl).symm⟩
+    (hg s ▸ hs)⟩
+  simpa only [h, map_zero, hs] using (hg s).symm
+
 end EarDataGradeRange
-
-/-! ## Scale-invariant conditions move to the ear data (`lem:pencil-chain-placements` (2)) -/
-
-/-- Evaluating the scaling variables at `l`, after the other variables at `s` are evaluated
-coefficientwise, is evaluation of the whole polynomial at `Sum.elim l s`. -/
-theorem eval_map_eval_sumAlgEquiv {ι S : Type*} (h : MvPolynomial (ι ⊕ S) K) (l : ι → K)
-    (s : S → K) :
-    MvPolynomial.eval l (MvPolynomial.map (MvPolynomial.eval s)
-      (MvPolynomial.sumAlgEquiv K ι S h)) = MvPolynomial.eval (Sum.elim l s) h := by
-  induction h using MvPolynomial.induction_on with
-  | C a => simp [MvPolynomial.sumAlgEquiv_C_inl]
-  | add p q hp hq => simp [hp, hq]
-  | mul_X p i hp =>
-    rcases i with i | i
-    · simp [hp, MvPolynomial.sumAlgEquiv_X_inl]
-    · simp [hp, MvPolynomial.sumAlgEquiv_X_inr]
-
-section EarDataGradeTransfer
-
-variable {V₁ : Set α} {q₁ : α × Fin 2 → K} {z₁ : α × Fin m → K} {xf xl : α} {X : Set α}
-  {la lb : Fin m → Fin 3 → K}
-
-/-- `lem:pencil-chain-placements` (2): a condition on the points of interior bodies `v i`, unchanged
-when the points are multiplied by nonzero scalars, that holds off the zero set of a polynomial
-nonzero on `Π_a` at `xf`, `Π_b` at `xl` and `K^(m+3)` elsewhere, holds at the points of the ear data
-off the zero set of a nonzero polynomial in the ear data. The proof scales the points by variables
-`λ`, takes `f` of the scaled points as a polynomial in `λ` and `s`, and a nonzero coefficient in `λ`
-is the polynomial in `s`: at its non-roots some `λ` with all entries nonzero keeps `f` nonzero, so
-`C` holds there and, by scale invariance, at the points themselves. -/
-theorem exists_mvPolynomial_earDataGrade_of_smul [Infinite K] {ι : Type*} [Finite ι]
-    (v : ι → α) (hv : Function.Injective v) (hvV₁ : ∀ i, v i ∉ V₁)
-    (hvX : ∀ i, v i = xf ∨ v i = xl ∨ v i ∈ X) (hfl : xl ≠ xf)
-    (C : (ι → Fin (m + 1 + 2) → K) → Prop)
-    (hC : ∀ Y (c : ι → K), (∀ i, c i ≠ 0) → C (fun i => c i • Y i) → C Y)
-    {f : MvPolynomial (ι × Fin (m + 1 + 2)) K}
-    (hf₀ : ∃ Y : ι → Fin (m + 1 + 2) → K, (∀ i, v i = xf → Y i ∈ LinearMap.range (gradeSigma la)) ∧
-      (∀ i, v i = xl → Y i ∈ LinearMap.range (gradeSigma lb)) ∧
-      MvPolynomial.eval (fun p => Y p.1 p.2) f ≠ 0)
-    (hf : ∀ Y : ι → Fin (m + 1 + 2) → K, (∀ i, v i = xf → Y i ∈ LinearMap.range (gradeSigma la)) →
-      (∀ i, v i = xl → Y i ∈ LinearMap.range (gradeSigma lb)) →
-      MvPolynomial.eval (fun p => Y p.1 p.2) f ≠ 0 → C Y) :
-    ∃ g : MvPolynomial ((α × Fin 2) ⊕ (α × Fin m)) K, (∃ s, MvPolynomial.eval s g ≠ 0) ∧
-      ∀ s, MvPolynomial.eval s g ≠ 0 →
-        C (fun i j => earConfigGrade V₁ q₁ z₁ xf xl X la lb s (v i, j)) := by
-  classical
-  have : Fintype ι := Fintype.ofFinite ι
-  -- the families on the planes, a subspace of the coordinates
-  set L : Submodule K (ι × Fin (m + 1 + 2) → K) :=
-    { carrier := {y | ∀ i, (v i = xf → (fun j => y (i, j)) ∈ LinearMap.range (gradeSigma la)) ∧
-        (v i = xl → (fun j => y (i, j)) ∈ LinearMap.range (gradeSigma lb))}
-      add_mem' := fun ha hb i => ⟨fun h => add_mem ((ha i).1 h) ((hb i).1 h),
-        fun h => add_mem ((ha i).2 h) ((hb i).2 h)⟩
-      zero_mem' := fun i => ⟨fun _ => zero_mem _, fun _ => zero_mem _⟩
-      smul_mem' := fun c y hy i => ⟨fun h => Submodule.smul_mem _ c ((hy i).1 h),
-        fun h => Submodule.smul_mem _ c ((hy i).2 h)⟩ } with hL
-  -- the last coordinates do not vanish at some point of `L`
-  set lastProd : MvPolynomial (ι × Fin (m + 1 + 2)) K :=
-    ∏ i, MvPolynomial.X (i, Fin.last (m + 2)) with hlastProd
-  have hlast : ∃ y ∈ L, MvPolynomial.eval y lastProd ≠ 0 := by
-    set Y₀ : ι → Fin (m + 1 + 2) → K := fun i => if v i = xf then gradeSigma la ![0, 0, 1]
-      else if v i = xl then gradeSigma lb ![0, 0, 1] else gradeMk 0 0 0 1 with hY₀
-    refine ⟨fun p => Y₀ p.1 p.2, fun i => ⟨fun h => ⟨![0, 0, 1], by simp [hY₀, h]⟩,
-      fun h => ⟨![0, 0, 1], by simp [hY₀, h, hfl]⟩⟩, ?_⟩
-    rw [hlastProd, map_prod]
-    refine Finset.prod_ne_zero_iff.mpr fun i _ => ?_
-    simp only [MvPolynomial.eval_X, hY₀]
-    split_ifs <;> simp [gradeSigma_apply]
-  obtain ⟨Y₀, hYa₀, hYb₀, hY₀⟩ := hf₀
-  obtain ⟨y', hy'L, hy'f, hy'l⟩ := MvPolynomial.exists_mem_eval_ne_zero₂ (L := L)
-    ⟨fun p => Y₀ p.1 p.2, fun i => ⟨hYa₀ i, hYb₀ i⟩, hY₀⟩ hlast
-  -- the scalars, and the points rescaled to last coordinate `1`
-  set lam : ι → K := fun i => y' (i, Fin.last (m + 2)) with hlam_def
-  have hlam : ∀ i, lam i ≠ 0 := by
-    rw [hlastProd, map_prod] at hy'l
-    intro i
-    simpa using Finset.prod_ne_zero_iff.mp hy'l i (Finset.mem_univ _)
-  set Yh : ι → Fin (m + 1 + 2) → K := fun i j => (lam i)⁻¹ * y' (i, j) with hYh
-  have hYh1 : ∀ i, Yh i (Fin.last (m + 2)) = 1 := fun i => inv_mul_cancel₀ (hlam i)
-  have hYhs : ∀ i, Yh i = (lam i)⁻¹ • fun j => y' (i, j) := fun i => rfl
-  obtain ⟨sstar, hsstar, -⟩ := exists_earConfigGrade_eq (V₁ := V₁) (q₁ := q₁) (z₁ := z₁) v hv
-    hvV₁ hvX hfl Yh hYh1 (fun i h => hYhs i ▸ Submodule.smul_mem _ _ ((hy'L i).1 h))
-    (fun i h => hYhs i ▸ Submodule.smul_mem _ _ ((hy'L i).2 h)) 0
-  -- the polynomial in the scalars and the ear data
-  set h : MvPolynomial (ι ⊕ ((α × Fin 2) ⊕ (α × Fin m))) K := MvPolynomial.bind₁
-    (fun p : ι × Fin (m + 1 + 2) => MvPolynomial.X (Sum.inl p.1) *
-      MvPolynomial.rename Sum.inr (earPointPolyGrade V₁ q₁ z₁ xf xl X la lb (v p.1, p.2))) f
-    with hhdef
-  have hh : ∀ (l : ι → K) s, MvPolynomial.eval (Sum.elim l s) h = MvPolynomial.eval
-      (fun p => l p.1 * earConfigGrade V₁ q₁ z₁ xf xl X la lb s (v p.1, p.2)) f := by
-    intro l s
-    rw [hhdef, MvPolynomial.eval_bind₁]
-    exact congrArg (fun x => MvPolynomial.eval x f) (funext fun p => by
-      simp [MvPolynomial.eval_rename, eval_earPointPolyGrade])
-  have hh0 : MvPolynomial.eval (Sum.elim lam sstar) h ≠ 0 := by
-    rw [hh]
-    refine ne_of_eq_of_ne (congrArg (fun x => MvPolynomial.eval x f) (funext fun p => ?_)) hy'f
-    rw [hsstar, hYh]
-    exact mul_inv_cancel_left₀ (hlam p.1) _
-  set H := MvPolynomial.sumAlgEquiv K ι ((α × Fin 2) ⊕ (α × Fin m)) h with hH
-  have hH0 : H ≠ 0 := fun h0 => hh0 (by rw [← eval_map_eval_sumAlgEquiv, ← hH, h0]; simp)
-  obtain ⟨β, hβ⟩ := MvPolynomial.ne_zero_iff.mp hH0
-  refine ⟨H.coeff β, MvPolynomial.exists_eval_ne_zero hβ, fun s hs => ?_⟩
-  have hHs : MvPolynomial.map (MvPolynomial.eval s) H ≠ 0 := fun h0 => hs (by
-    have := congrArg (fun p => p.coeff β) h0
-    rw [MvPolynomial.coeff_map] at this; simpa using this)
-  have hP : (∏ i, MvPolynomial.X i : MvPolynomial ι K) ≠ 0 :=
-    Finset.prod_ne_zero_iff.mpr fun i _ => MvPolynomial.X_ne_zero i
-  obtain ⟨l, hl1, hl2⟩ := MvPolynomial.exists_eval_ne_zero₂ hHs hP
-  have hl : ∀ i, l i ≠ 0 := by
-    rw [map_prod] at hl2
-    intro i
-    simpa using Finset.prod_ne_zero_iff.mp hl2 i (Finset.mem_univ _)
-  rw [hH, eval_map_eval_sumAlgEquiv, hh] at hl1
-  refine hC _ l hl (hf _ (fun i hi => Submodule.smul_mem _ _ ?_)
-    (fun i hi => Submodule.smul_mem _ _ ?_) hl1)
-  · obtain ⟨w, rfl⟩ : ∃ w, w = v i := ⟨_, rfl⟩
-    have := earConfigGrade_first (V₁ := V₁) (q₁ := q₁) (z₁ := z₁) (xl := xl) (X := X) (la := la)
-      (lb := lb) s (hi ▸ hvV₁ i)
-    rw [hi]; exact ⟨_, this.symm⟩
-  · have := earConfigGrade_last (V₁ := V₁) (q₁ := q₁) (z₁ := z₁) (xf := xf) (X := X) (la := la)
-      (lb := lb) s (hi ▸ hvV₁ i) hfl
-    rw [hi]; exact ⟨_, this.symm⟩
-
-end EarDataGradeTransfer
 
 /-! ## Openness along a polynomial parametrization, in every dimension -/
 
