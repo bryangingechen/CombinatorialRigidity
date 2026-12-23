@@ -28,9 +28,8 @@ body has at most one neighbour in each of them, by the core bound at `n`
 core at an open ear with two or more interior bodies whose side holds a set rigid at `n`, which is
 SHORT-CORE's S52 (`notes/attacks/short-core/`). The core of a graph with `def₃(G) > 0` and no two
 bodies of degree two adjacent, a set of least singleton value among those rigid at `n`, is
-ONE-CLASS's lemma (`notes/Phase42-design.md` §2.3); it reads the parts of a tight partition at `n =
-3`, which are
-rigid at every `n ≥ 3` (`lem:deficiency-rigid-higher`).
+ONE-CLASS's lemma (`notes/Phase42-design.md` §2.3); it reads the parts of a tight partition at
+`n = 3`, which are rigid at every `n ≥ 3` (`lem:deficiency-rigid-higher`).
 
 ## Main results
 
