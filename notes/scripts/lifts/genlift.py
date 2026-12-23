@@ -25,6 +25,15 @@ large by accident, and a case with lift > gen only if `lift` is; each has probab
   python3 notes/scripts/lifts/genlift.py {ident2,ident3,origami,planes,free} --cases N --seed S [--control]
 
 --control replaces the general lift by the flat picture itself, so that every counted case must be reported.
+
+  python3 notes/scripts/lifts/genlift.py {origami,free} --formula --cases N --seed S
+
+--formula checks the formula of notes/LiftRank.md on N cases, not only those with flat > gen. At a picture q and a lift a,
+
+  motions(lift) = (motions of the picture in its plane) + dim {z in V : w(a, z) = 0 for every stress w in the plane},
+
+where V is the space of lifts, the stresses are those of the bars and of all pairs of joints of a body, and w(a, z) is the
+sum of w_uv (a_u - a_v)(z_u - z_v). The left side is computed from the bodies in space, the right side in the plane.
 """
 import argparse
 import random
@@ -32,6 +41,7 @@ from collections import Counter
 from itertools import combinations
 
 P = 2147483629
+FORMULA = False
 
 
 def echelon(rows):
@@ -152,15 +162,20 @@ def body_rows(p, bars, bodies, n):
     return rows, 3 * n + 6 * len(bodies)
 
 
+def lift_rows(xy, bodies, n):
+    return [{v: 1, n + 3 * k: -xy[v][0], n + 3 * k + 1: -xy[v][1], n + 3 * k + 2: -1}
+            for k, b in enumerate(bodies) for v in b]
+
+
 def body_case(n, bars, bodies, kind, rng, planes=False):
     if any(len(set(a) & set(b)) > 2 for i, a in enumerate(bodies) for b in bodies[:i]):
         return None
     r = lambda: rng.randrange(1, P)
     xy = [(r(), r()) for _ in range(n)]
-    rows = [{v: 1, n + 3 * k: -xy[v][0], n + 3 * k + 1: -xy[v][1], n + 3 * k + 2: -1}
-            for k, b in enumerate(bodies) for v in b]
-    z = random_solution(rows, n + 3 * len(bodies), rng)
+    z = random_solution(lift_rows(xy, bodies, n), n + 3 * len(bodies), rng)
     motions = lambda p: nullity(*body_rows(p, bars, bodies, n))
+    if FORMULA:
+        return motions([(*xy[v], z[v]) for v in range(n)]), by_formula(xy, z, bars, bodies, n), len(bodies)
     gen = motions([(r(), r(), r()) for _ in range(n)])
     flat = motions([(*q, 0) for q in xy])
     p = [(*xy[v], z[v]) for v in range(n)]
@@ -175,6 +190,32 @@ def body_case(n, bars, bodies, kind, rng, planes=False):
             p.append(tuple(q[i] * pow(q[3], P - 2, P) % P for i in range(3)))
     lift = motions(p) if flat > gen else gen
     return flat, lift, gen, 6, kind, (n, sorted(bars), bodies)
+
+
+def kernel(rows, n):
+    piv, basis = echelon(rows), []
+    for f in range(n):
+        if f not in piv:
+            x = [0] * n
+            x[f] = 1
+            for c, r in piv.items():
+                x[c] = -r.get(f, 0) % P
+            basis.append(x)
+    return basis
+
+
+def by_formula(xy, a, bars, bodies, n):
+    pairs = sorted({tuple(sorted(e)) for e in bars} | {tuple(sorted(e)) for b in bodies for e in combinations(b, 2)})
+    eq = [{} for _ in range(2 * n)]
+    for k, (u, v) in enumerate(pairs):
+        for i in range(2):
+            x = xy[u][i] - xy[v][i]
+            eq[2 * u + i][k], eq[2 * v + i][k] = x, -x
+    stresses = kernel(eq, len(pairs))
+    lifts = [x[:n] for x in kernel(lift_rows(xy, bodies, n), n + 3 * len(bodies))]
+    pairing = [{j: sum(w[k] * (a[u] - a[v]) * (z[u] - z[v]) for k, (u, v) in enumerate(pairs)) for j, z in enumerate(lifts)}
+               for w in stresses]
+    return 2 * n - (len(pairs) - len(stresses)) + nullity(pairing, len(lifts))
 
 
 def triangulation(n, rng):
@@ -233,11 +274,20 @@ def main():
     ap.add_argument("--cases", type=int, default=300, help="cases with flat > gen")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--control", action="store_true")
+    ap.add_argument("--formula", action="store_true")
     a = ap.parse_args()
     rng = random.Random(a.seed)
     make = {"ident2": lambda: ident_case(2, rng), "ident3": lambda: ident_case(3, rng),
             "origami": lambda: origami_case(rng), "planes": lambda: origami_case(rng, True),
             "free": lambda: free_case(rng)}[a.family]
+    if a.formula:
+        global FORMULA
+        FORMULA, wrong, left = True, 0, a.cases
+        while left:
+            c = make()
+            if c:
+                left, wrong = left - 1, wrong + (c[0] != c[1])
+        return print(f"{a.family}: the formula on {a.cases} cases; disagreements {wrong}")
     seen, bad, tried = Counter(), [], 0
     while sum(seen.values()) < a.cases:
         c = make()

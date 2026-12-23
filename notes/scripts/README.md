@@ -1577,6 +1577,7 @@ One driver, stdlib-only, importing nothing from the harness, banked with the stu
 | `python3 notes/scripts/lifts/genlift.py origami --cases 4000 --seed 20261222` | 50 s | ibid., block-and-hole graphs, a general lift of a general picture, no exception |
 | `python3 notes/scripts/lifts/genlift.py planes --cases 3000 --seed 20261222`, and seed 20261223 | 25 s each | ibid., a general plane for every block, no exception |
 | `python3 notes/scripts/lifts/genlift.py free --cases 4000 --seed 20261222` | 40 s | ibid., flat bodies and bars without planarity, no exception |
+| `python3 notes/scripts/lifts/genlift.py origami --formula --cases 1000 --seed 1`, and `free` | 10 s each | `notes/LiftRank.md` §2: the motions at a lift computed in the plane, no disagreement |
 | the same with `--cases 100 --seed 1 --control`, for each family | 2 s each | the control: 100 of 100 reported |
 | `python3 notes/scripts/natural/parallel_rigid.py` | 25 s | `notes/Phase46.md`, item 8: claim (b) for multigraphs, the statement on graphs at d = 3 and 4 |
 

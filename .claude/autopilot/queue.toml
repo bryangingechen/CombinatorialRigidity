@@ -223,11 +223,11 @@ note = "notes/Phase45-design.md"
 attended = true
 done = false
 
-# Attended, so the driver stops before it. ORIGAMI opens with the PI, and takes its phase number
-# then; afterwards the PI may replace this row with the opened phase's id and set attended = false.
+# In place of ORIGAMI's row since 2026-12-22, when the PI queued it with IDENT-PANEL as one question. Attended, so
+# the driver stops before it. It opens with the PI, and takes its phase number then.
 [[item]]
-id = "ORIGAMI"
-title = "ORIGAMI: planar-blocks block-and-hole rigidity"
-note = "notes/Origami.md"
+id = "LIFT-RANK"
+title = "LIFT-RANK: the rank of a general lift of a general flat picture (ORIGAMI and IDENT-PANEL)"
+note = "notes/LiftRank.md"
 attended = true
 done = false

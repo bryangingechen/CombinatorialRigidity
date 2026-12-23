@@ -1470,7 +1470,8 @@ above. On 2026-11-09 the PI queued **PENCIL-SCENES** ahead of ORIGAMI, and opene
 as Phase 44, closed 2026-11-13, §44 above. On 2026-11-15 the PI asked for **PENCIL-READ**, ahead
 of ORIGAMI, and it opened the same day as Phase 45, closed 2026-12-22, §45 above. On 2026-11-18 the PI queued **PENCIL-FIGURES** and **PENCIL-NONDEG**
 behind it, ahead of ORIGAMI. On 2026-12-22 the PI put PENCIL-NONDEG first and opened it as Phase 46, §46 above, and
-the same day put a Lean cleanup, **PENCIL-STEPS**, ahead of PENCIL-FIGURES, so **the next phase to open is PENCIL-STEPS**.)
+the same day put a Lean cleanup, **PENCIL-STEPS**, ahead of PENCIL-FIGURES, so **the next phase to open is PENCIL-STEPS**. It also queued
+ORIGAMI and IDENT-PANEL as one phase, **LIFT-RANK**, after PENCIL-FIGURES.)
 A longer **unqueued**
 idea backlog from the same survey (KT-template subvariety questions,
 e.g. Tanigawa's identified-panel-hinge Problem 1, plus known-math
@@ -1600,7 +1601,7 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
   the text as Phase 45 left it (candidates: `notes/Phase45-design.md` §9.4; the codename is the
   coordinator's). On 2026-12-21 the PI asked for figures in the lifting chapter too (same place). **Its open takes the
   PI's comments on the text of Phase 45 that the PI had not read at the close**, with the findings on the Lean that wait
-  for the PI: `notes/pencil-read/unread-by-the-pi.md`. Next in the queue, after PENCIL-STEPS; not open. **Next after it:** ORIGAMI's
+  for the PI: `notes/pencil-read/unread-by-the-pi.md`. Next in the queue, after PENCIL-STEPS; not open. **Next after it:** LIFT-RANK's
   open (below), with the PI.
 - **ORIGAMI** — the planar-blocks / "molecular origami" conjecture
   (Chen–Cruickshank–Kitson, arXiv:2309.06804, §4.3): block-and-hole
@@ -1612,7 +1613,11 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
   to Phases 9–11) plus one new subvariety-generic vertex-splitting engine;
   candidate routes + prerequisite ladder in `notes/Origami.md`. A study of 2026-12-22, asked for by the PI, found no exception
   to the conjecture by computer, also with no limit on the blocks and holes, and none to a stronger form of IDENT-PANEL's
-  question (`notes/IdeaBacklog.md`); it recommends one research recon for both.
+  question (`notes/IdeaBacklog.md`). So the PI queued one research phase for both the same day, next.
+- **LIFT-RANK** — ORIGAMI and IDENT-PANEL as one question: does a general lift of a general flat picture, flat on every rigid
+  body, have the rank of the framework in general position? The lifted form of the pencil theorem is the case of the closed
+  neighbourhoods of a graph. Queued by the PI on 2026-12-22, after PENCIL-FIGURES, in place of the two; it starts with a
+  read-only recon. Plan, evidence and a formula for the motions at a lift: `notes/LiftRank.md`.
 - **PIN** — a **second, independent proof** of the 2-d molecular conjecture, formalizing
   Jackson–Jordán's own pin-collinear body-and-pin argument (*Discrete Comput. Geom.* **40**(2)
   (2008) 258–278, doi:10.1007/s00454-008-9100-z). The theorem itself is already proved: Phase 40a

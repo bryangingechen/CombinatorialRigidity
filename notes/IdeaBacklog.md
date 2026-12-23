@@ -11,7 +11,8 @@ compresses to a pointer. Same editing discipline as phase notes
 Ordering within tiers is a rough preference, not a commitment. As of
 2026-07-23 the recommendation on record: none of these jump the
 queued PENCIL → ORIGAMI → PIN order (PENCIL has since opened as
-Phase 39); IDENT-PANEL is the strongest challenger (see its entry).
+Phase 39); IDENT-PANEL, the strongest challenger then, is queued
+with ORIGAMI since 2026-12-22, as LIFT-RANK.
 
 ## Tier A — KT-template subvariety questions (likely new mathematics)
 
@@ -21,7 +22,7 @@ Phase 39); IDENT-PANEL is the strongest challenger (see its entry).
   2025 (Thm 4.1) every incidence geometry that has a regular proper realization, one with distinct points and lines; not
   every one has. At `d ≥ 3` no proof was found (2026-12-22). A stronger statement, for a general lift of a general flat picture,
   held in 5,600 computed cases at `d = 2` and `3`, and ORIGAMI's conjecture has the same form: `notes/Origami.md`,
-  *A study before the open*, which recommends one recon for both.
+  *A study before the open*. Both are queued as one phase since 2026-12-22, LIFT-RANK (`notes/LiftRank.md`).
 - **Symmetric molecular conjecture** — does symmetry-generic
   panel-hinge achieve symmetry-forced body-hinge rank? Posed by
   Schulze–Guest–Fowler (*When is a symmetric body-hinge structure

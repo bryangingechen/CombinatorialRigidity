@@ -1,7 +1,7 @@
 # ORIGAMI — planar-blocks block-and-hole rigidity (planning note)
 
-**Status:** queued (user-queued 2026-07-23); unopened — number minted
-on open. Same editing discipline as phase notes (≤8-line entries,
+**Status:** queued by the user on 2026-07-23; since 2026-12-22 part of LIFT-RANK, by the PI's decision
+(`notes/LiftRank.md`, the plan). This note is its background on origami. Same editing discipline as phase notes (≤8-line entries,
 lift cross-cutting lessons).
 
 ## The question
