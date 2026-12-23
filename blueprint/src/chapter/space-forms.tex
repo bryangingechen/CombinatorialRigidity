@@ -750,6 +750,9 @@ need this in the plane, for Laman's theorem.
 
 \begin{lemma}[Rigid, by the dimension]
   \label{lem:projective-rigid-finrank}
+  \lean{CombinatorialRigidity.SpaceForms.ProjectivelyRigid.finrank_le,
+    CombinatorialRigidity.SpaceForms.projectivelyRigid_of_finrank_le}
+  \leanok
   \uses{def:projective-rigid, def:projective-motions}
   Let $y_v \in K^n$ for $v \in V$.
   \begin{enumerate}
@@ -762,6 +765,7 @@ need this in the plane, for Laman's theorem.
   \end{enumerate}
 \end{lemma}
 \begin{proof}
+  \leanok
   \uses{lem:alternating-iff, lem:alternating-finrank,
     lem:alternating-hyperplane}
   Consider the linear map that sends an alternating matrix $A$ of order $n$
@@ -777,6 +781,10 @@ need this in the plane, for Laman's theorem.
 
 \begin{theorem}[The two meanings of ``rigid'']
   \label{thm:joint-rigid-finrank}
+  \lean{CombinatorialRigidity.SpaceForms.JointRigid.finrank_le,
+    CombinatorialRigidity.SpaceForms.jointRigid_iff_finrank_le,
+    CombinatorialRigidity.SpaceForms.jointRigid_iff_finrank_le_three}
+  \leanok
   \uses{def:joint-rigid, def:joint-motions, def:homogeneous-coords}
   Let $V$ be finite, and let $x_v \in K^d$ for $v \in V$.
   \begin{enumerate}
@@ -788,6 +796,7 @@ need this in the plane, for Laman's theorem.
   \end{enumerate}
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{lem:projective-rigid-finrank, lem:projective-rigid-iff,
     lem:projective-motions-euclidean}
   By \cref{lem:projective-motions-euclidean} and
@@ -819,6 +828,9 @@ motions are those for $p = \ell$.
 
 \begin{lemma}[The kernel of the rigidity map]
   \label{lem:rigidityMap-ker-joint-motions}
+  \lean{CombinatorialRigidity.SpaceForms.kerRigidityMapEquiv,
+    CombinatorialRigidity.SpaceForms.isInfinitesimallyRigid_iff_finrank_jointMotions}
+  \leanok
   \uses{def:rigidityMap, def:joint-motions}
   Let $x$ be a framework on $V$ in $\R^d$. Then $\ker R(G, x)$ is the space
   of motions of $(E(G), x)$. In particular, $x$ is infinitesimally rigid
@@ -826,6 +838,7 @@ motions are those for $p = \ell$.
   motions of $(E(G), x)$ has dimension at most $d(d+1)/2$.
 \end{lemma}
 \begin{proof}
+  \leanok
   \uses{lem:rigidityMap-apply}
   The entry of $R(G, x)(u)$ at an edge $ab$ is
   $(x_a - x_b) \cdot (u_a - u_b)$ (\cref{lem:rigidityMap-apply}).
@@ -833,6 +846,10 @@ motions are those for $p = \ell$.
 
 \begin{theorem}[Frameworks in $\R^d$, on $S^d$ and in $H^d$]
   \label{thm:space-forms-partners}
+  \lean{CombinatorialRigidity.SpaceForms.HasEuclideanPartners,
+    CombinatorialRigidity.SpaceForms.hasEuclideanPartners_unitSphere,
+    CombinatorialRigidity.SpaceForms.hasEuclideanPartners_hyperboloid}
+  \leanok
   \uses{def:sphere-hyperboloid, def:joint-motions, def:joint-motions-form}
   Let $V$ be finite, and let $X$ be $S^d$ or $H^d$. For every framework $y$
   on $V$ in $X$ there is a framework $x$ on $V$ in $\R^d$, and for every
@@ -841,6 +858,7 @@ motions are those for $p = \ell$.
   $X$ and of $(E, x)$ in $\R^d$ have the same dimension.
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{thm:joints-transfer-multiples, lem:projective-motions-form,
     lem:projective-motions-euclidean, lem:projective-motions-invariance}
   \emph{From $\R^d$ to $S^d$.} Let $c_v = (\bar x_v \cdot \bar x_v)^{-1/2}$
@@ -878,6 +896,9 @@ motions are those for $p = \ell$.
 
 \begin{theorem}[Generic rigidity in the three geometries]
   \label{thm:space-forms-generically-rigid}
+  \lean{CombinatorialRigidity.SpaceForms.isGenericallyRigid_iff_unitSphere,
+    CombinatorialRigidity.SpaceForms.isGenericallyRigid_iff_hyperboloid}
+  \leanok
   \uses{def:isGenericallyRigid, def:sphere-hyperboloid,
     def:joint-motions-form}
   Let $G$ be a graph on a finite set $V$. The following are equivalent.
@@ -890,6 +911,7 @@ motions are those for $p = \ell$.
   \end{enumerate}
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{thm:space-forms-partners, lem:rigidityMap-ker-joint-motions}
   By \cref{lem:rigidityMap-ker-joint-motions}, (1) says that the space of
   motions of $G$ at some framework in $\R^d$ has dimension at most

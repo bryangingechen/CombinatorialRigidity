@@ -122,5 +122,6 @@ public import CombinatorialRigidity.Search.DFS
 public import CombinatorialRigidity.SpaceForms.RigidFields
 public import CombinatorialRigidity.SpaceForms.Distance
 public import CombinatorialRigidity.SpaceForms.Joints
+public import CombinatorialRigidity.SpaceForms.Framework
 public import CombinatorialRigidity.SquareGraph
 public import CombinatorialRigidity.TwoCore

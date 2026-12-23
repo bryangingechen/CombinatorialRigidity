@@ -110,6 +110,16 @@ moment you resolve the entry) is what makes the sweep a pure
 to be re-derived by re-reading entries later.
 
 ## Open
+
+### [idiom] A linear equivalence between two subspaces, from a membership `iff`
+- **Where it bit:** Phase 49, `SpaceForms/Joints.lean`: three of the isomorphisms of spaces of motions are the
+  restriction of an equivalence of the whole product `V → K^n`.
+- **Friction:** mathlib has `LinearEquiv.ofSubmodule'` (the domain is a `comap`) and `LinearEquiv.ofSubmodules` (from an
+  equality of a `map`), and not the form with `∀ x, e x ∈ S' ↔ x ∈ S`, which is what a proof has. Written out by hand, each
+  isomorphism is some 25 lines.
+- **Resolution:** `SpaceForms.equivOfMemIff`, two lines from `LinearEquiv.ofEq` and `ofSubmodule'`; the values are by `rfl`.
+  A mirror if another file wants it.
+- **Status:** idiom.
 ### [open] [blueprint] A node pins two declarations that only another chapter's lemma calls
 - **Where it bit:** Phase 45d, item 6's group 5 (`notes/pencil-read/lifting.md`, *Group 5*), when
   `lem:pencil-jj-rescale` was dropped as a node.
