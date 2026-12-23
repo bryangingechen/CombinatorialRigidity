@@ -71,19 +71,47 @@ So the two sides of the question are one formula at two kinds of heights. For he
 If the two ranks are equal, then `w(b, z) = 0` for all heights `b`, as otherwise the rank would grow to first order from `a` towards `b`. For `b` in
 `V(q)` this holds because `a` is general there. So the content is at heights `b` that are not lifts: `w` must be in equilibrium also with `z` as heights.
 
+### 2.1 One flat body
+
+The field is infinite, of characteristic not two. *As pins.* Take the body as the ground: does a framework of `n` free joints, pinned at general points of one plane, have the rank that it has when
+the pins are general points of space? A projective map takes the plane to infinity. A bar from a joint `v` to the pin `p` then says that the velocity
+of `v` is normal to a vector `n_p`, the same for all joints at `p`. We say that the bars are *independent in space*, or *at the plane*, if their
+equations are, for pins of the one kind or the other. At the plane implies in space.
+
+**A smallest example** (2026-12-23). Suppose that some bars are independent in space and not at the plane, with `n` least. Then more bars can be added so that
+there are `3n`, and then every free joint has at least five bars, and at least six free joints have exactly five.
+
+*Proof.* All bars between free joints and to three pins (new ones if need be) have rank `3n` in both cases, as three points are always on a plane. So the given bars extend to `3n` that are
+independent in space, and these are not independent at the plane. Every free joint has at least three bars. Let `v` have three or four, and take it away. The rest `G − v` is
+independent in space, so also at the plane, as `n` is least. With three bars `v` can be put back, at the plane too. With four bars, `G − v` has a one-dimensional space of
+motions in both cases. In space some two neighbours of `v` change their distance in it, as otherwise the four bars at `v` would go to one rigid body and be dependent. So
+`G − v` with a bar at this pair is independent in space, hence at the plane, and the pair changes its distance at the plane too. At most three neighbours are pins, as four bars to pins are dependent, so
+`x_v = Σ w_a a` for unique `w_a` with sum one, over the neighbours `a`. The motion extends to `v` exactly when `Σ_{a<b} w_a w_b ℓ_ab = 0`, for `ℓ_ab = (a − b)·(ȧ − ḃ)`.
+As some `ℓ_ab` is not zero, this fails at a general `x_v`, and the bars are independent at the plane, a contradiction. So `v` has at least five bars. Now let `d_v` be the number of bars at
+`v`. Counting the `3n` bars by their free ends gives `Σ_v (6 − d_v) = ` the number of bars to pins, which is at least six, as the free joints alone have
+six motions. And `6 − d_v ≤ 1`. ∎
+
+**At a joint `v` with five bars** `G − v` has a two-dimensional space `M` of motions. Let `Σ δ_a a = 0`, `Σ δ_a = 0` be the affine dependence of the five neighbours.
+The same computation, now with `w` up to multiples of `δ`, says when the bars at `v` are dependent for every position of `v`. In a smallest example one of these holds at the plane, and neither in space:
+- (i) `Σ δ_a ȧ = 0` and `Σ δ_a (a·ȧ) = 0` for every motion in `M`; or
+- (ii) three neighbours are rigid to each other in `G − v`, so are the other two, `b` and `b′`, and `ℓ_ab′ = κ ℓ_ab` for the three `a` and all motions in `M`, with one constant `κ`.
+
+By the minimality of `n` a set of pairs of neighbours has the same rank on `M` in both cases. So what is left is to exclude (i) and (ii) at the plane from this and from the general position of
+the joints. (i) says that every motion of `G − v` moves the five neighbours by an infinitesimal affine map with one more condition.
+
+*What the necessary condition of §2 says here.* Let `a` and `z` be zero on the body, as adding an affine function to either changes nothing. Then
+`h_p = Σ_v w_vp z_v` is zero at every pin `p`. For an affine function `c`, both `w(c, z)` and, as `a` is general, `w(c′, z)` are zero, where `c′`
+is `c` at the free joints and zero on the body. So `Σ_p h_p c(p) = 0`. With at most three pins in use this gives `h = 0`. With four `h` is a multiple of
+their affine dependence.
+
+*Computed*, with no exception (`notes/scripts/lifts/onebody.py`): 85,000 random graphs with 4 to 16 free joints and 4 to 9 pins, and 37,000 with 8 to 20 free
+joints, `3n` bars and at least five at every free joint (`--five`). Nearly all of the second kind are independent in space, so they are ones where a smallest example could be.
+
 ## 3. The first questions, in order
 
 0. **One flat body**, with any bars and free joints: is the rank of `M(a)` the same at a general lift as at general heights? This is the smallest case
    for which this note has no proof. Look for it in the literature too: a body with its joints on one plane, and in the plane the case of joints on one line.
-   - *As pins.* Take the body as the ground: does a framework of free joints, pinned at general points of one plane, have the rank that it has when
-     the pins are general points of space? A projective map takes the plane to infinity. A bar from a joint `v` to the pin `p` then says that the velocity
-     of `v` is normal to a vector `n_p`, the same for all joints at `p`.
-   - *What is left to show.* Let `a` and `z` be zero on the body, as adding an affine function to either changes nothing. The necessary condition of §2 says that
-     `h_p = Σ_v w_vp z_v` is zero at every pin `p`. For an affine function `c`, both `w(c, z)` and, as `a` is general, `w(c′, z)` are zero, where `c′`
-     is `c` at the free joints and zero on the body. So `Σ_p h_p c(p) = 0`. With at most three pins in use this gives `h = 0`, and the question is trivial there,
-     as three points are always on a plane. With four pins `h` is a multiple of their affine dependence. Is it zero?
-   - *Computed*: no exception in 85,000 random graphs with 4 to 16 free joints and 4 to 9 pins (`notes/scripts/lifts/onebody.py`, with
-     `--cases 60000 --seed 1`, and with `--cases 25000 --seed 2 --free 8 16 --pins 4 9`).
+   §2.1 has a reduction, and what is left.
 1. **Which steps of the pencil proof use that the bodies are closed neighbourhoods?** Read `pencil-lifting.tex` and `pencil-induction.tex` with a
    general family of bodies. The flat split (`lem:pencil-flat-split`) and the formula above should be compared: are they one statement?
 2. **What is the general rank?** For joints in space with rigid bodies on any sets of joints there is no known count (with bars alone it is
