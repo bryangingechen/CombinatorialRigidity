@@ -16,8 +16,8 @@ Discrete Comput. Geom. **45**, Lemma 3.1), the deficiency at a cut of at most on
 Lemma 3.6), the merged deficiency and the value of a partition at a vertex 2-cut, and the
 deficiency at a cut vertex. The blueprint presents the file in `sec:molecular-deficiency`, except
 `partitionDef_map` (`lem:deficiency-additive-set`, in `sec:molecular-induction-inherited`), and
-`ne_of_deficiencyMerged_lt`, a step of the open-ear steps
-(`sec:pencil-chain-one-two`).
+`ne_of_deficiencyMerged_lt` and `deficiency_le_deficiencyMerged_add_one_of_adj`, steps of the
+open-ear steps (`sec:pencil-chain-one-two`).
 
 ## Main definitions
 
@@ -959,9 +959,10 @@ theorem exists_cut_decomposition_of_not_twoEdgeConnected [DecidableEq β] [Finit
 
 `deficiencyMerged G n u v` is the largest value of a partition with `u` and `v` in one part
 (`def:deficiency-merged`), at most the deficiency (`deficiencyMerged_le_deficiency`,
-`lem:deficiency-merge-rigid`), and below it only at two distinct vertices
-(`ne_of_deficiencyMerged_lt`). `partitionDef_map` gives the value of a partition of the image of
-`G` under a map of its vertices (`lem:deficiency-additive-set`).
+`lem:deficiency-merge-rigid`), below it only at two distinct vertices
+(`ne_of_deficiencyMerged_lt`), and at most one below it at two adjacent ones
+(`deficiency_le_deficiencyMerged_add_one_of_adj`). `partitionDef_map` gives the value of a partition
+of the image of `G` under a map of its vertices (`lem:deficiency-additive-set`).
 `partitionDef_split_of_vertexTwoCut` splits the value of a partition at two sets of vertices that
 meet in two vertices, nonadjacent if distinct, and share no crossing edge; the next section takes
 its case of a cut vertex
@@ -1103,6 +1104,41 @@ theorem ne_of_deficiencyMerged_lt [Finite α] {G : Graph α β} {n : ℕ} {u v :
   rintro rfl
   have : Nonempty (α → α) := ⟨id⟩
   exact h.not_ge (ciSup_le fun f => G.partitionDef_le_deficiencyMerged n rfl)
+
+/-- **Merging two adjacent vertices lowers the deficiency by at most one** (a step of
+`lem:pencil-chain-one-base`): if `D ≥ 1` and an edge joins `u` and `v`, then
+`def(G̃) ≤ def(G̃; u, v) + 1`. In a partition of value `def(G̃)`, let `u` and `v` be in different
+parts. Joining these two parts loses `D`, and gains at least `D - 1`, as the edge `uv` no longer
+crosses. So at two adjacent vertices the merged deficiency is not two below the deficiency. -/
+theorem deficiency_le_deficiencyMerged_add_one_of_adj [Finite α] [Finite β] {G : Graph α β}
+    {n : ℕ} (hD : 1 ≤ bodyBarDim n) {u v : α} (h : G.Adj u v) :
+    G.deficiency n ≤ G.deficiencyMerged n u v + 1 := by
+  classical
+  obtain ⟨e, he⟩ := h
+  have : Nonempty (α → α) := ⟨id⟩
+  refine ciSup_le fun f => ?_
+  by_cases hf : f u = f v
+  · linarith [G.partitionDef_le_deficiencyMerged n hf]
+  set g : α → α := fun x => if f x = f v then f u else f x with hg
+  have hle := G.partitionDef_le_deficiencyMerged n (f := g) (u := u) (v := v) (by simp [hg])
+  have hparts : G.numParts f ≤ G.numParts g + 1 := by
+    refine (Set.ncard_le_ncard (t := insert (f v) (g '' V(G))) ?_ (Set.toFinite _)).trans
+      (Set.ncard_insert_le _ _)
+    rintro _ ⟨x, hx, rfl⟩
+    by_cases hxv : f x = f v
+    · exact Or.inl hxv
+    · exact Or.inr ⟨x, hx, by simp [hg, hxv]⟩
+  have hcross : (G.crossingEdges g).ncard + 1 ≤ (G.crossingEdges f).ncard := by
+    have hnot : e ∉ G.crossingEdges g := by
+      rintro ⟨-, x, y, hl, hne⟩
+      rcases he.eq_and_eq_or_eq_and_eq hl with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> simp [hg] at hne
+    rw [← Set.ncard_insert_of_notMem hnot (Set.toFinite _)]
+    refine Set.ncard_le_ncard (Set.insert_subset ⟨he.edge_mem, u, v, he, hf⟩ ?_) (Set.toFinite _)
+    rintro e' ⟨he', x, y, hl, hne⟩
+    exact ⟨he', x, y, hl, fun h' => hne (by simp [hg, h'])⟩
+  rw [partitionDef] at hle ⊢
+  zify at hparts hcross hD
+  nlinarith
 
 /-! ## The deficiency at a cut vertex (`lem:deficiency-cut-vertex`)
 

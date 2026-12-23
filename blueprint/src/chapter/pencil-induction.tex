@@ -2740,8 +2740,8 @@ where $D = 6$, and a lifted picture $(q, z)$ has one height $z$ and the lifted
 points $b_v = (q_v, z_v, 1)$ in $K^4$. In the case analysis we need them in
 this dimension only (\cref{sec:pencil-cases-higher}).
 
-\emph{The condition on the ends.} Write $G_1 = G[V_1]$. In both steps the
-ends $a$ and $b$ of the chain are not adjacent, and we assume
+\emph{The condition on the ends.} Write $G_1 = G[V_1]$. In both steps we
+assume
 \begin{equation}
   \label{eq:pencil-chain-ends}
   \operatorname{def}_2(G_1; a, b) + 2 \;\le\; \operatorname{def}_2(G_1).
@@ -2754,7 +2754,11 @@ have $a$ and $b$ in one part (\cref{def:deficiency-merged}). Let $G_1 + ab$ be
 $G_1$ with an edge $ab$ added. The new edge lowers the value of $P$ by two if
 $a$ and $b$ are in different parts, and does not change it otherwise. So
 \cref{eq:pencil-chain-ends} says that
-$\operatorname{def}_2(G_1 + ab) = \operatorname{def}_2(G_1) - 2$. In the two
+$\operatorname{def}_2(G_1 + ab) = \operatorname{def}_2(G_1) - 2$. It implies
+that $a$ and $b$ are not adjacent. Indeed, if they are adjacent and a partition
+of largest value has them in different parts, then joining these two parts
+loses $3$ and gains at least $2$, so
+$\operatorname{def}_2(G_1; a, b) \ge \operatorname{def}_2(G_1) - 1$. In the two
 steps the dimension of the lifting space at a general picture then also falls
 by two when the edge $ab$ is added (\cref{thm:pencil-lifting-space-dim}).
 
@@ -2878,7 +2882,7 @@ conditions on the picture.
         def:pencil-lifting-space, def:pencil-chain, def:deficiency-merged,
         def:pencil-lifted-picture}
   Let $K$ be infinite, and let $H$ be a simple graph with a chain
-  $a - x_1 - b$ on $V_1$ (\cref{def:pencil-chain}) whose ends are not adjacent.
+  $a - x_1 - b$ on $V_1$ (\cref{def:pencil-chain}).
   Suppose that $H[V_1]$ lifts to full rank in dimension three
   (\cref{def:pencil-lifted-rank}) and that
   $\operatorname{def}_2(H[V_1]; a, b) + 2 \le
@@ -2906,7 +2910,9 @@ conditions on the picture.
         lem:pencil-three-points, lem:pencil-heights-restrict,
         lem:pencil-lifted-closed-nbhd}
   Write $G_1 = H[V_1]$, and let $G_1 + ab$ be $G_1$ with an edge $ab$ added.
-  It is simple, as $a$ and $b$ are not adjacent, and
+  By the hypothesis on $\operatorname{def}_2$, the bodies $a$ and $b$ are not
+  adjacent, as we saw after \cref{eq:pencil-chain-ends}. So $G_1 + ab$ is
+  simple, and
   $\operatorname{def}_2(G_1 + ab) \le \operatorname{def}_2(G_1) - 2$
   (\cref{lem:splitoff-deficiency-merged}, at $D = 3$).
 
@@ -2987,8 +2993,8 @@ of $K^4$.
 \begin{lemma}[The joins of four independent points]
   \label{lem:pencil-tetrahedron}
   % Pins, in order: that the joins are linearly independent; that they span.
-  \lean{CombinatorialRigidity.Molecular.linearIndependent_pointJoin_tetra,
-    CombinatorialRigidity.Molecular.span_pointJoin_tetra_eq_top}
+  \lean{CombinatorialRigidity.Molecular.linearIndependent_normalsJoin_tetra,
+    CombinatorialRigidity.Molecular.span_normalsJoin_tetra_eq_top}
   \leanok
   \uses{def:join, def:extensor, def:screw-space}
   Let $v_1, v_2, v_3, v_4 \in K^4$ be linearly independent. Then the six
@@ -3008,8 +3014,8 @@ of $K^4$.
   \uses{def:pencil-lifted-rank, def:pencil-induction-graphs,
         def:pencil-chain, def:D-deficiency, def:deficiency-merged}
   Let $K$ be infinite. Let $G$ be a simple connected graph of minimum degree
-  at least two, with a chain $a - x_1 - b$ on $V_1$ (\cref{def:pencil-chain})
-  whose ends are not adjacent. Suppose that
+  at least two, with a chain $a - x_1 - b$ on $V_1$ (\cref{def:pencil-chain}).
+  Suppose that
   $\operatorname{def}_3(G[V_1]) \le \operatorname{def}_3(G)$ and that
   \[
     \operatorname{def}_2(G[V_1]; a, b) + 2 \;\le\;
@@ -3060,16 +3066,11 @@ join.
 
 \begin{lemma}[Two bodies in the planes of the ends]
   \label{lem:pencil-insertion-two}
-  % In the pin the subspaces are the graphs of linear functions of the first, the second and the
-  % last coordinate, which is the condition on the coordinates. The proof below does not use it.
-  % The pin's proof moves x_1 or x_2 along a curve of its own in all four cases, and does not use
-  % the pin of lem:pencil-insertion(1), which is for joins in every dimension.
   \lean{CombinatorialRigidity.Molecular.exists_insertion_two}
   \leanok
   \uses{def:join, def:extensor, def:screw-space}
   Let $K$ be infinite. Let $\Pi_a$ and $\Pi_b$ be three-dimensional subspaces
-  of $K^4$, on each of which the first, the second and the last coordinate
-  are linearly independent. Let $p_a \in \Pi_a$, $p_b \in \Pi_b$ and
+  of $K^4$. Let $p_a \in \Pi_a$, $p_b \in \Pi_b$ and
   $y \in \Pi_a \cap \Pi_b$ have last coordinate $1$, with
   $p_a \notin \Pi_b$ and $p_b \notin \Pi_a$. Then for every subspace $\rho$
   of $\bigwedge^2 K^4$ there are $y_1 \in \Pi_a$ and $y_2 \in \Pi_b$ with
@@ -3083,8 +3084,7 @@ join.
 \end{lemma}
 \begin{proof}
   \leanok
-  % lem:pencil-join-flat: the pin's proof computes in these coordinates.
-  \uses{lem:pencil-tetrahedron, lem:pencil-insertion, lem:pencil-join-coordinates}
+  \uses{lem:pencil-tetrahedron, lem:pencil-insertion}
   Let $U = \rho + \operatorname{span}(p_a \vee y,\ y \vee p_b)$. If
   $U = \bigwedge^2 K^4$, take $y_1 = y_2 = y$. Then $y_1 \vee y_2 = 0$, and
   the span on the left is $U$, of dimension six.
@@ -3143,7 +3143,7 @@ join.
         def:pencil-chain, def:graph-operations, def:deficiency-merged}
   Let $K$ be infinite. Let $G$ be a simple connected graph of minimum degree
   at least two, with a chain $a - x_1 - x_2 - b$ on $V_1$
-  (\cref{def:pencil-chain}) whose ends are not adjacent. Suppose that
+  (\cref{def:pencil-chain}). Suppose that
   \[
     \operatorname{def}_2(G[V_1]; a, b) + 2 \;\le\;
     \operatorname{def}_2(G[V_1])
@@ -3166,7 +3166,7 @@ join.
         lem:pencil-one-lifted-picture}
   The graph $G''$ has the same subgraph $G[V_1]$ as $G$ and the chain
   $a - x_1 - b$ on $V_1$. It is simple, as $x_1$ and $b$ are not adjacent in
-  $G$, and $a$ and $b$ are not adjacent in it.
+  $G$.
 
   \emph{A lifted picture of $G''$.} Take the product of two nonzero
   polynomials in the picture of $G$: that of \cref{def:pencil-lifted-rank}

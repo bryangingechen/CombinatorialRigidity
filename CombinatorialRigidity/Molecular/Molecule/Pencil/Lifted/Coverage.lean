@@ -22,7 +22,7 @@ Each of the eleven constructors is one step: the case of equal deficiencies
 (`EveryDimension/ContractAdditive.lean`), the cut vertex and the chain of bridges
 (`EveryDimension/Cut.lean`), the cycle and the open ear with at least five interior bodies
 (`EveryDimension/Chain.lean`), the open ears with four interior bodies (`EveryDimension/Short.lean`)
-and with three (`EveryDimension/ShortThree.lean`), and with one or two at non-adjacent ends
+and with three (`EveryDimension/ShortThree.lean`), and with one or two
 (`Lifted/Orbit.lean`), and the two contractions (`EveryDimension/ContractAdditive.lean`).
 `Graph.StepApplies.hasLiftedRank` applies the step of the constructor; except at one or two interior
 bodies, the theorem is one with `m` heights, applied at `m = 1` through
@@ -438,12 +438,12 @@ theorem _root_.Graph.StepApplies.hasLiftedRank [Infinite K] [Finite α] [Finite 
         hear.inj hear.notMem hear.left_mem hear.right_mem hear.ne hear.isLink hear.sep
         (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₁))
         (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₂))
-  | openEarTwoSplitOff hear hnadj h₁ h₂ hδ₂ =>
+  | openEarTwoSplitOff hear _ h₁ h₂ hδ₂ =>
     exact Graph.HasLiftedRank.of_openEar_two_of_splitOff hG hear.cover hear.notMem hear.left_mem
-      hear.right_mem hear.isLink hear.sep hnadj (hP _ h₁) (hP _ h₂) hδ₂
-  | openEarOne hear hnadj h₁ hdef hδ₂ =>
+      hear.right_mem hear.isLink hear.sep (hP _ h₁) (hP _ h₂) hδ₂
+  | openEarOne hear _ h₁ hdef hδ₂ =>
     exact Graph.HasLiftedRank.of_openEar_one hG hear.cover hear.notMem hear.left_mem hear.right_mem
-      hear.isLink hear.sep hnadj (hP _ h₁) hdef hδ₂
+      hear.isLink hear.sep (hP _ h₁) hdef hδ₂
   | rigidContract htec hr hWss hW2 hdef hatt hc =>
     exact Graph.hasLiftedRankGrade_one_iff.1 <|
       Graph.HasLiftedRankGrade.of_rigidContract (m := 1) hG.simple htec hr hWss hW2 hdef hatt

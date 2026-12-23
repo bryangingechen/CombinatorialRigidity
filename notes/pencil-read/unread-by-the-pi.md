@@ -244,6 +244,18 @@ log's list. They were found at the close, in the history of the files.
   - `pencil-induction.tex`: the end of the proof of `thm:pencil-chain-four`; in the proof of `thm:pencil-chain-three`, the end of the first case.
     The two statements are the same;
   - `pencil-theorem.tex`, `sec:pencil-theorem-induction`: at three interior bodies, the first sentence and the end of the move of `x_1` within `π_a`.
+- Phase 47, item 6, first commit (2026-12-23), one and two interior bodies without the hypothesis that the ends are not adjacent:
+  - `pencil-induction.tex`: `lem:pencil-chain-one-base`, `thm:pencil-chain-one` and `thm:pencil-chain-two` lose the words "whose ends are not
+    adjacent", and nothing else in the statements changes. In "The condition on the ends" of `sec:pencil-chain-one-two`, the first sentence, and
+    a new sentence with the reason why the condition implies it. In the proof of the lemma, the first paragraph; in that of
+    `thm:pencil-chain-two`, the second sentence;
+  - `pencil-induction.tex`: `lem:pencil-insertion-two` is for any two three-dimensional subspaces of `K^4`. It loses the condition that the
+    first, the second and the last coordinate are linearly independent on them, which the proof did not use. The proof is the same;
+  - `deficiency.tex`: in the opening of `sec:molecular-deficiency-chains`, the sentence on the first lemma, and the sentences around the inequality;
+  - `molecular-induction.tex`: the sentence before `lem:splitoff-deficiency-merged`;
+  - `pencil-cases.tex`: after `def:pencil-usable-chain`, the sentences on the hypotheses of the steps for `k = 2` and `k = 1`;
+  - `pencil-theorem.tex`: the end of the item "A chain" in the list of the steps; in `sec:pencil-theorem-induction`, the opening of the part on one
+    or two interior bodies, and after the list of usable chains the clause on `k = 2`.
 
 **Seen in `pencil-nondegenerate.tex` at the close, and not changed.** None is an error.
 
@@ -267,7 +279,7 @@ left shorter proofs to the coordinator, but for a proof with some interest of it
 - The search for an additive set without its split into cases: the shorter proof compiled (`induction.md`, *Group 7*).
 - The star lemmas on the affine space of placements, about 100 lines, by hand only (*Group 4*, both commits).
 - "Not adjacent" is implied at one and two interior bodies; a simpler insertion (*Group 5*; `induction-reads.md`, last
-  section).
+  section). Done in Phase 47, item 6.
 - For claim (c): `nondegenerate.md`, *Findings on the Lean*, and `nondegenerate-reads.md`, last section.
 - In the lifting chapter, statements with pins that nothing uses, and perhaps a term for the graphs "simple, connected,
   every body of degree at least two" (`lifting-reads.md`, *Recorded, not done*). The induction chapters say "graph of the

@@ -15,7 +15,7 @@ The ear data at `d = 3`, one height (`def:pencil-chain-placements`, `sec:pencil-
 *placements* they are): the polynomial family of
 configurations from which the steps at an open ear with three and four interior bodies
 (`thm:pencil-chain-three`, `thm:pencil-chain-four`, `EveryDimension/ShortThree.lean`,
-`EveryDimension/Short.lean`) and at an open ear with two interior bodies at non-adjacent ends
+`EveryDimension/Short.lean`) and at an open ear with two interior bodies
 (`thm:pencil-chain-two`, `Lifted/Orbit.lean`) choose the configuration of
 the ear. The data on `V₁` are fixed first, the base data: a picture `q₁`, heights `z₁`, and planes
 `ha`, `hb` agreeing with `z₁` on the closed neighbourhoods of the ends `a`, `b` in `G[V₁]`. The data

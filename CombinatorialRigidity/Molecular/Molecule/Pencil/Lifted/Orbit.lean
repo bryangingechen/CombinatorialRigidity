@@ -5,24 +5,24 @@ Authors: Bryan Gin-ge Chen
 -/
 module
 
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.EarData
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.EarGen
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Bridge
 
 /-!
-# Open ears with one or two interior bodies at non-adjacent ends
+# Open ears with one or two interior bodies
 
 The steps of the induction on the general configuration at an open ear on `V₁` with one or two
-interior bodies, `a − x 0 − b` or `a − x 0 − x 1 − b`, whose ends `a` and `b` are not adjacent
-(`thm:pencil-chain-one`, `thm:pencil-chain-two`,
-`sec:pencil-chain-one-two`). An
-ear is given as in `Lifted/Ear.lean`. Both steps assume
-`def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`: every partition of `V₁` with `a` and `b` in one part falls at
-least two below the planar deficiency of `G[V₁]`, so `a ≠ b` (`Graph.ne_of_deficiencyMerged_lt`),
-which the steps therefore do not assume. With one interior body the step also assumes
-`def₃(G[V₁]) ≤ def₃(G)`; with two, no bound on `def₃(G)`, but that the general configuration of
-`G₁ = G.splitOff (x 1) (x 0) b (e 1)`, `G` with `x 1` suppressed and the label `e 1` of `x 0 − x 1`
-relinked to `x 0 − b`, attains. The steps follow the scheme of `sec:pencil-induction-statement`
-(`Lifted/Cut.lean`), with the ear rank formula
+interior bodies, `a − x 0 − b` or `a − x 0 − x 1 − b` (`thm:pencil-chain-one`,
+`thm:pencil-chain-two`, `sec:pencil-chain-one-two`). An ear is given as in `Lifted/Ear.lean`. Both
+steps assume `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`: every partition of `V₁` with `a` and `b` in one
+part falls at least two below the planar deficiency of `G[V₁]`. So `a ≠ b`
+(`Graph.ne_of_deficiencyMerged_lt`), and `a` and `b` are not adjacent
+(`Graph.deficiency_le_deficiencyMerged_add_one_of_adj`); the steps therefore assume neither. With
+one interior body the step also assumes `def₃(G[V₁]) ≤ def₃(G)`; with two, no bound on `def₃(G)`,
+but that the general configuration of `G₁ = G.splitOff (x 1) (x 0) b (e 1)`, `G` with `x 1`
+suppressed and the label `e 1` of `x 0 − x 1` relinked to `x 0 − b`, attains. The steps follow the
+scheme of `sec:pencil-induction-statement` (`Lifted/Cut.lean`), with the ear rank formula
 (`BodyHingeFramework.finrank_span_rigidityRows_ear_eq`, `lem:block-rank-chain`) for the count: they
 prove the chain bound `(⋆)` (`blueprint/src/chapter/pencil-induction.tex`, "Chains") at one and at
 two interior bodies, a lower bound on `dim(ρ + Λ)`, where `ρ` is the space of relative screws of `a`
@@ -50,8 +50,8 @@ for any simple graph with such an ear and any polynomial in the picture, so that
 interior bodies can apply it to `G₁`.
 
 With two interior bodies the count is against `G₁`. It has the one-body ear `a − x 0 − b` on `V₁`
-and the same `G[V₁]`, it is simple with `a` and `b` not adjacent, and its deficiency is at most that
-of `G` (`Graph.splitOff_deficiency_le_of_eq_left`, `lem:splitoff-deficiency-reuse`). The base
+and the same `G[V₁]`, it is simple, and its deficiency is at most that of `G`
+(`Graph.splitOff_deficiency_le_of_eq_left`, `lem:splitoff-deficiency-reuse`). The base
 configuration of `G₁`, taken where `G₁` also has its target, puts the point `y` of `x 0` on both end
 planes, with the point of each end off the plane of the other, and the ear rank formula at `G₁`
 gives `dim W`, `W` the span of `ρ` and the two joins of its ear. Placing `x 0` on the plane of `a`
@@ -66,7 +66,7 @@ The heights follow the points through the ear data (`def:pencil-chain-placements
 
 * `Graph.HasLiftedRank.of_openEar_one`: `thm:pencil-chain-one`, if `G` satisfies the
 standing
-  hypotheses, with an open ear `a − x 0 − b` on `V₁` whose ends are not adjacent,
+  hypotheses, with an open ear `a − x 0 − b` on `V₁`,
   `def₃(G[V₁]) ≤ def₃(G)` and `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`, the general configuration of
   `G` attains when that of `G[V₁]` does.
 * `Graph.HasLiftedRank.of_openEar_two_of_splitOff`: `thm:pencil-chain-two`, the same
@@ -79,7 +79,7 @@ standing
 * `exists_incidence`: `lem:pencil-chain-one-incidence`, an incidence meets two open conditions;
   `exists_dotProduct_eq_zero_ne_zero`, a step of it.
 * `splitOff_ear_two` and `splitOff_ear_two_simple`: steps of `thm:pencil-chain-two`,
-  `G₁` has the open ear `a − x 0 − b` on `V₁`, and is simple with non-adjacent ends when `G` is.
+  `G₁` has the open ear `a − x 0 − b` on `V₁`, and is simple when `G` is.
 -/
 
 @[expose] public section
@@ -297,7 +297,7 @@ theorem eval_incidencePoly (a b : α) (u : Fin 3 → K) (x : α ⊕ (α × Fin 3
 
 open Classical in
 /-- **The base configuration of a one-body ear** (`lem:pencil-chain-one-base`). Let `K` be infinite
-and `H` simple, with an open ear `a − x 0 − b` on `V₁` whose ends are not adjacent; let
+and `H` simple, with an open ear `a − x 0 − b` on `V₁`; let
 `G′ = H[V₁]`, let the general configuration of `G′` attain, with `def₂(G′; a, b) + 2 ≤ def₂(G′)`,
 and let `B` be a nonzero polynomial in the picture coordinates whose non-roots are admissible for
 `H`. Then there are a picture `q` with `B(q) ≠ 0` and a polynomial `A` in the coordinates of the
@@ -307,7 +307,8 @@ of each end off the plane of the other, and gives `G′` its target rank `6(|V�
 `(q, z)`.
 
 Proof. `H` with `x 0` suppressed is `G′ + ab`, `G′` with the edge `ab` added
-(`Graph.splitOff_oneEar`), simple as `a` and `b` are not adjacent, with
+(`Graph.splitOff_oneEar`), simple as `a` and `b` are not adjacent
+(`Graph.deficiency_le_deficiencyMerged_add_one_of_adj`), with
 `def₂(G′ + ab) + 2 ≤ def₂(G′)` (`Graph.splitOff_deficiency_add_le_of_deficiencyMerged`,
 `lem:splitoff-deficiency-merged`). At a picture `q′` off `B`, off the polynomial of the attainment
 at `G′` and off that of the theorem on the dimension of the lifting space at `G′ + ab`
@@ -329,7 +330,7 @@ theorem _root_.Graph.exists_oneEar_base [Infinite K] [Fintype α] [Finite β] {H
     (hpath : ∀ i : Fin 2,
       H.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (hsep : ∀ f u w, H.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (hnadj : ¬ H.Adj a b) (h₁ : (H.induce V₁).HasLiftedRank K)
+    (h₁ : (H.induce V₁).HasLiftedRank K)
     (hδ₂ : (H.induce V₁).deficiencyMerged 2 a b + 2 ≤ (H.induce V₁).deficiency 2)
     {B : MvPolynomial (α × Fin 2) K} (hB : B ≠ 0)
     (hBadm : ∀ q, MvPolynomial.eval q B ≠ 0 → H.IsAdmissiblePicture q) :
@@ -367,7 +368,10 @@ theorem _root_.Graph.exists_oneEar_base [Infinite K] [Fintype α] [Finite β] {H
     · exact Or.inl rfl
     · exact Or.inr ⟨f, hle' f _ _ hf⟩
   have hS' : H'.Simple := Graph.splitOff_simple_of_not_adj hS
-    (Graph.ne_of_deficiencyMerged_lt (hδ₂.trans_lt' (by omega))) hnadj
+    (Graph.ne_of_deficiencyMerged_lt (hδ₂.trans_lt' (by omega))) fun ⟨f, hf⟩ => by
+      have hle := Graph.deficiency_le_deficiencyMerged_add_one_of_adj (G := G') (n := 2)
+        (by decide) ⟨f, hf, ha, hb⟩
+      omega
   obtain ⟨PJ, hPJ, hJJ⟩ := Graph.exists_mvPolynomial_finrank_liftingSpace_eq (K := K) hS'
     ⟨a, hVH' ▸ ha⟩ h3'
   -- the base picture `q'`
@@ -571,7 +575,7 @@ theorem _root_.Graph.exists_oneEar_base [Infinite K] [Fintype α] [Finite β] {H
 
 open Classical in
 /-- **An open ear with one interior body** (`thm:pencil-chain-one`). Let `G` satisfy the
-standing hypotheses, with an open ear `a − x 0 − b` on `V₁` whose ends are not adjacent, and let
+standing hypotheses, with an open ear `a − x 0 − b` on `V₁`, and let
 `def₃(G[V₁]) ≤ def₃(G)` and `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`. If the general configuration of
 `G[V₁]` attains, so does that of `G`.
 
@@ -590,7 +594,6 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_one [Infinite K] [Finite α] [Fini
     (hpath : ∀ i : Fin 2,
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (hnadj : ¬ G.Adj a b)
     (h₁ : (G.induce V₁).HasLiftedRank K)
     (hdef : (G.induce V₁).deficiency 3 ≤ G.deficiency 3)
     (hδ₂ : (G.induce V₁).deficiencyMerged 2 a b + 2 ≤ (G.induce V₁).deficiency 2) :
@@ -605,7 +608,7 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_one [Infinite K] [Finite α] [Fini
   obtain ⟨Pm, hPm, hmain⟩ := G.exists_mvPolynomial_isMinLiftingPicture (K := K)
     hG.simple.toLoopless hG.three_le_ncard_closedNbhd
   obtain ⟨q, A, hq, ⟨xk, hxk, hA⟩, hgood⟩ := G.exists_oneEar_base hG.simple hcover hxV₁ ha hb
-    hpath hsep hnadj h₁ hδ₂ hPm (fun q hq => (hmain q hq).1)
+    hpath hsep h₁ hδ₂ hPm (fun q hq => (hmain q hq).1)
   have hqmain := hmain q hq
   set z : α → K := fun w => xk (Sum.inl w) with hzdef
   have hz : z ∈ G.liftingSpace q := by
@@ -717,16 +720,14 @@ theorem splitOff_ear_two {G : Graph α β} {V₁ : Set α} {x : Fin 2 → α} {a
         · exact hw h
     · exact absurd rfl (hfe 1)
 
-/-- **Suppressing the second interior body of a two-body ear keeps the graph simple and the ends not
-adjacent** (a step of `thm:pencil-chain-two`): if `G` is simple and `a` and `b` are
-not
-adjacent in it, the same holds of `G.splitOff (x 1) (x 0) b (e 1)`. -/
+/-- **Suppressing the second interior body of a two-body ear keeps the graph simple** (a step of
+`thm:pencil-chain-two`): if `G` is simple, so is `G.splitOff (x 1) (x 0) b (e 1)`. -/
 theorem splitOff_ear_two_simple {G : Graph α β} (hS : G.Simple) {V₁ : Set α} {x : Fin 2 → α}
     {a b : α} {e : Fin 3 → β} (hxV₁ : ∀ i, x i ∉ V₁) (ha : a ∈ V₁) (hb : b ∈ V₁) (hab : a ≠ b)
     (hpath : ∀ i : Fin 3,
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
-    (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁) (hnadj : ¬ G.Adj a b) :
-    (G.splitOff (x 1) (x 0) b (e 1)).Simple ∧ ¬ (G.splitOff (x 1) (x 0) b (e 1)).Adj a b := by
+    (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁) :
+    (G.splitOff (x 1) (x 0) b (e 1)).Simple := by
   have hax : ∀ i, x i ≠ a := fun i h => hxV₁ i (h ▸ ha)
   have hbx : ∀ i, x i ≠ b := fun i h => hxV₁ i (h ▸ hb)
   have l0 : G.IsLink (e 0) a (x 0) := hpath 0
@@ -744,7 +745,7 @@ theorem splitOff_ear_two_simple {G : Graph α β} (hS : G.Simple) {V₁ : Set α
       · rcases hl.eq_and_eq_or_eq_and_eq l2 with ⟨h, -⟩ | ⟨h, -⟩
         exacts [x01 h, hbx 0 h]
     · exact hxV₁ 0 (hsep f _ _ hl (fun i h => hfe ⟨i, h⟩)).1
-  refine ⟨Graph.splitOff_simple (fun f u w h => ?_) (fun f₁ f₂ u w h₁ h₂ => ?_), ?_⟩
+  refine Graph.splitOff_simple (fun f u w h => ?_) (fun f₁ f₂ u w h₁ h₂ => ?_)
   · rcases h with ⟨-, h, -, -⟩ | ⟨-, -, -, -, -, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩
     · exact h.ne
     · exact hbx 0
@@ -757,25 +758,18 @@ theorem splitOff_ear_two_simple {G : Graph α β} (hS : G.Simple) {V₁ : Set α
     · rcases h₁ with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       exacts [absurd h₂ (hno _ hf₂), absurd h₂.symm (hno _ hf₂)]
     · rfl
-  · rintro ⟨f, hf⟩
-    rcases hf with ⟨-, hf, -, -⟩ | ⟨-, -, -, -, -, ⟨h, -⟩ | ⟨h, -⟩⟩
-    · exact hnadj ⟨f, hf⟩
-    · exact hax 0 h.symm
-    · exact hab h
 
-
-/-! ## Two interior bodies at non-adjacent ends (`thm:pencil-chain-two`) -/
+/-! ## An open ear with two interior bodies (`thm:pencil-chain-two`) -/
 
 open Classical in
-/-- **An open ear with two interior bodies at non-adjacent ends**
-(`thm:pencil-chain-two`). Let `G` satisfy the standing hypotheses, with an open ear
-`a − x 0 − x 1 − b` on `V₁` whose ends are not adjacent, let `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`,
-and let `G₁ = G.splitOff (x 1) (x 0) b (e 1)` be `G` with `x 1` suppressed, the freed label `e 1`
-relinked to `x 0 − b`. If the general configurations of `G[V₁]` and of `G₁` attain, so does that of
-`G`.
+/-- **An open ear with two interior bodies** (`thm:pencil-chain-two`). Let `G` satisfy
+the standing hypotheses, with an open ear `a − x 0 − x 1 − b` on `V₁`, let
+`def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`, and let `G₁ = G.splitOff (x 1) (x 0) b (e 1)` be `G`
+with `x 1` suppressed, the freed label `e 1` relinked to `x 0 − b`. If the general configurations of
+`G[V₁]` and of `G₁` attain, so does that of `G`.
 
-Proof. `G₁` has the open ear `a − x 0 − b` on `V₁` (`splitOff_ear_two`), is simple with `a` and `b`
-not adjacent (`splitOff_ear_two_simple`), and has the same `G[V₁]` (`induce_splitOff_ear`).
+Proof. `G₁` has the open ear `a − x 0 − b` on `V₁` (`splitOff_ear_two`), is simple
+(`splitOff_ear_two_simple`), and has the same `G[V₁]` (`induce_splitOff_ear`).
 `Graph.exists_oneEar_base` at `G₁`, with the product of the polynomial of the attainment at `G₁` and
 the main-picture polynomial of `G`, gives a picture `q`, and a second fibre intersection
 (`MvPolynomial.exists_mem_eval_ne_zero₂`) a solution of the lifting system of `G₁` at `q` at which
@@ -799,7 +793,6 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_two_of_splitOff [Infinite K] [Fini
     (hpath : ∀ i : Fin 3,
       G.IsLink (e i) (pathVertex a x b i.castSucc) (pathVertex a x b i.succ))
     (hsep : ∀ f u w, G.IsLink f u w → (∀ i, f ≠ e i) → u ∈ V₁ ∧ w ∈ V₁)
-    (hnadj : ¬ G.Adj a b)
     (h₁ : (G.induce V₁).HasLiftedRank K)
     (h₂ : (G.splitOff (x 1) (x 0) b (e 1)).HasLiftedRank K)
     (hδ₂ : (G.induce V₁).deficiencyMerged 2 a b + 2 ≤ (G.induce V₁).deficiency 2) :
@@ -820,7 +813,7 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_two_of_splitOff [Infinite K] [Fini
   set G₁ := G.splitOff (x 1) (x 0) b (e 1) with hG₁
   obtain ⟨hcover₁, hinj₁, hxV₁₁, hpath₁, hsep₁⟩ :=
     splitOff_ear_two hcover hinj hxV₁ ha hb hab hpath hsep
-  obtain ⟨hS₁, hnadj₁⟩ := splitOff_ear_two_simple hG.simple hxV₁ ha hb hab hpath hsep hnadj
+  have hS₁ := splitOff_ear_two_simple hG.simple hxV₁ ha hb hab hpath hsep
   have he₁ : ∀ y y', G.IsLink (e 1) y y' → y ∉ V₁ ∨ y' ∉ V₁ := by
     intro y y' h
     rcases h.eq_and_eq_or_eq_and_eq l1 with ⟨rfl, -⟩ | ⟨rfl, -⟩
@@ -834,7 +827,7 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_two_of_splitOff [Infinite K] [Fini
   obtain ⟨ends₂, P₂, hends₂, hP₂, hgood₂⟩ := h₂
   -- the base configuration of the one-body ear of `G₁`
   obtain ⟨q, A, hqB, ⟨xk₀, hxk₀, hA₀⟩, hgood⟩ := G₁.exists_oneEar_base hS₁ hcover₁ hxV₁₁ ha hb
-    hpath₁ hsep₁ hnadj₁ (hind ▸ h₁) (hind ▸ hδ₂) (mul_ne_zero hP₂ hPm)
+    hpath₁ hsep₁ (hind ▸ h₁) (hind ▸ hδ₂) (mul_ne_zero hP₂ hPm)
     (fun q hq => (hgood₂ q (by rw [map_mul] at hq; exact left_ne_zero_of_mul hq)).1)
   rw [map_mul] at hqB
   obtain ⟨hadm₂, R₂, ⟨z₂, hz₂, hR₂⟩, hatt₂⟩ := hgood₂ q (left_ne_zero_of_mul hqB)
@@ -948,24 +941,25 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_two_of_splitOff [Infinite K] [Fini
   have hzb : z b = lb ⬝ᵥ pencilPicturePoint q b := hzlb b (Or.inl rfl)
   have hdiff : ∀ u, planeDiff a b xk ⬝ᵥ u = la ⬝ᵥ u - lb ⬝ᵥ u := by
     intro u; rw [← sub_dotProduct]; rfl
-  obtain ⟨x₁, x₂, hx₁3, hx₁a, hx₂3, hx₂b, hins⟩ := exists_insertion_two ρJ la lb
-    (pa := pa) (y := y) (pb := pb)
-    (by rw [hpa, planarProj_pencilConfigPoint]; exact hza)
-    (by rw [hpb, planarProj_pencilConfigPoint]; exact hzb)
-    (by rw [hy, planarProj_pencilConfigPoint]; exact hzla _ hxa)
-    (by rw [hy, planarProj_pencilConfigPoint]; exact hzlb _ hxb) rfl rfl rfl
-    (by
-      rw [hpa, planarProj_pencilConfigPoint]
-      intro h
-      apply hoa
-      rw [hdiff, ← hza]
-      exact sub_eq_zero.mpr h)
-    (by
-      rw [hpb, planarProj_pencilConfigPoint]
-      intro h
-      apply hob
-      rw [hdiff, ← hzb]
-      exact sub_eq_zero.mpr h.symm)
+  -- the planes of the ends, as subspaces
+  have hmem : ∀ (l : Fin 3 → K) (v : α), pencilConfigPoint q z v ∈
+      LinearMap.range (gradeSigma fun _ : Fin 1 => l) ↔ z v = l ⬝ᵥ pencilPicturePoint q v := by
+    refine fun l v => ⟨?_, fun h => ⟨pencilPicturePoint q v, ?_⟩⟩
+    · rintro ⟨c, hc⟩
+      have h := gradeSigma_eq_of_mem_range (m := 1) ⟨c, hc⟩ rfl
+      exact (congr_fun h 2).symm
+    · funext j; fin_cases j
+      exacts [rfl, rfl, h.symm, rfl]
+  obtain ⟨x₁, hx₁a, x₂, hx₂b, hx₁3, hx₂3, hins⟩ := exists_insertion_two ρJ
+    (finrank_range_gradeSigma fun _ : Fin 1 => la) (finrank_range_gradeSigma fun _ : Fin 1 => lb)
+    (pa := pa) (y := y) (pb := pb) ((hmem la a).2 hza) ((hmem lb b).2 hzb)
+    ((hmem la _).2 (hzla _ hxa)) ((hmem lb _).2 (hzlb _ hxb)) rfl rfl rfl
+    (fun h => hoa (by rw [hdiff, ← hza]; exact sub_eq_zero.mpr ((hmem lb a).1 h)))
+    (fun h => hob (by rw [hdiff, ← hzb]; exact sub_eq_zero.mpr ((hmem la b).1 h).symm))
+  replace hins : min (Module.finrank K
+      ↥(ρJ ⊔ Submodule.span K {pointJoin pa y, pointJoin y pb}) + 1) 6 ≤
+    Module.finrank K ↥(ρJ ⊔ Submodule.span K
+      {pointJoin pa x₁, pointJoin x₁ x₂, pointJoin x₂ pb}) := hins
   -- the ear data of `G` over the base `(q, z|V₁, la, lb)`
   set z₁ := Graph.liftingRestrict V₁ z with hz₁def
   set cfg := earConfig V₁ q z₁ (x 0) (x 1) (Set.range x) la lb with hcfgdef
@@ -984,24 +978,16 @@ theorem _root_.Graph.HasLiftedRank.of_openEar_two_of_splitOff [Infinite K] [Fini
   -- the ear datum with `x 0` at `x₁` and `x 1` at `x₂`
   set sw : (α × Fin 2) ⊕ α → K := Sum.elim (fun p => if p.1 = x 0 then ![x₁ 0, x₁ 1] p.2
     else if p.1 = x 1 then ![x₂ 0, x₂ 1] p.2 else q p) (fun _ => 0) with hsw
+  have hlift : ∀ l c : Fin 3 → K, liftPlane l c = gradeSigma (fun _ : Fin 1 => l) c := by
+    intro l c; funext j; fin_cases j <;> rfl
   have hpt0 : pt sw (x 0) = x₁ := by
     simp only [pt]
-    rw [earConfig_first sw (hxV₁ 0)]
-    funext j
-    fin_cases j
-    · simp [hsw, liftPlane]
-    · simp [hsw, liftPlane]
-    · simp [hsw, liftPlane, hx₁a, planarProj_apply, hx₁3]
-    · simp [liftPlane, hx₁3]
+    rw [earConfig_first sw (hxV₁ 0), hlift]
+    simpa [hsw] using gradeSigma_eq_of_mem_range (m := 1) hx₁a hx₁3
   have hpt1 : pt sw (x 1) = x₂ := by
     simp only [pt]
-    rw [earConfig_last sw (hxV₁ 1) x01.symm]
-    funext j
-    fin_cases j
-    · simp [hsw, liftPlane, x01.symm]
-    · simp [hsw, liftPlane, x01.symm]
-    · simp [hsw, liftPlane, hx₂b, planarProj_apply, hx₂3, x01.symm]
-    · simp [liftPlane, hx₂3]
+    rw [earConfig_last sw (hxV₁ 1) x01.symm, hlift]
+    simpa [hsw, x01.symm] using gradeSigma_eq_of_mem_range (m := 1) hx₂b hx₂3
   have hjoinsG : ∀ s, (fun i : Fin 3 =>
       pointJoin (fun j => MvPolynomial.eval s (P (pathVertex a x b i.castSucc, j)))
         (fun j => MvPolynomial.eval s (P (pathVertex a x b i.succ, j)))) =

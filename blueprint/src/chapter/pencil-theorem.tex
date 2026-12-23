@@ -1633,8 +1633,7 @@ these.
     without the interior bodies, and, when $k$ is two, three or four,
     also the graph with $x_2$ \emph{suppressed}: deleted, with its two
     neighbours joined by an edge. When $k$ is one or two, its hypotheses
-    are also that $a$ and $b$ are not adjacent, and a condition on the
-    deficiencies.
+    include a condition on the deficiencies.
 \end{itemize}
 A case analysis shows that at every simple connected graph whose bodies
 all have degree at least two some step applies, with smaller graphs
@@ -2307,24 +2306,24 @@ every $u \in \pi_a$, and every $u \in \pi_a$ of last coordinate $0$ lies in
 the radical. Together with $p_{x_1}$ these span $\pi_a$, so all of $\pi_a$
 lies in the radical.
 
-With one or two interior bodies the ends must not be adjacent, and a
-condition on the planar deficiency of $G[V_1]$ must hold. For a graph
-$H$ with bodies $a$ and $b$, let $\operatorname{def}_d(H; a, b)$ be the
-largest value of a partition of $V(H)$ that has $a$ and $b$ in one part
-(\cref{def:deficiency-merged}). In both steps the condition is
+With one or two interior bodies a condition on the planar deficiency of
+$G[V_1]$ must hold. For a graph $H$ with bodies $a$ and $b$, let
+$\operatorname{def}_d(H; a, b)$ be the largest value of a partition of
+$V(H)$ that has $a$ and $b$ in one part (\cref{def:deficiency-merged}). In
+both steps the condition is
 \[
   \operatorname{def}_2(G[V_1]; a, b) + 2 \;\le\;
   \operatorname{def}_2(G[V_1]).
 \]
-Adding an edge $ab$ to $G[V_1]$ lowers by two the planar value of each
-partition that separates $a$ and $b$, and does not change the others.
-So the
-condition says that the added edge lowers the planar deficiency by
-two (\cref{lem:splitoff-deficiency-merged}), and at a general
-picture it lowers $\dim L$ by two as well. Hence at a general
-height of $G[V_1]$ the point $p_b$ lies off the panel $\pi_a$ of $a$,
-and $p_a$ off $\pi_b$, since both incidences would make the height one
-of $G[V_1]$ with $ab$ added (\cref{lem:pencil-end-points-planes}).
+It implies that $a$ and $b$ are not adjacent
+(\cref{sec:pencil-chain-one-two}). Adding an edge $ab$ to $G[V_1]$ lowers by
+two the planar value of each partition that separates $a$ and $b$, and does
+not change the others. So the condition says that the added edge lowers the
+planar deficiency by two (\cref{lem:splitoff-deficiency-merged}), and at a
+general picture it lowers $\dim L$ by two as well. Hence at a general height
+of $G[V_1]$ the point $p_b$ lies off the panel $\pi_a$ of $a$, and $p_a$ off
+$\pi_b$, since both incidences would make the height one of $G[V_1]$ with
+$ab$ added (\cref{lem:pencil-end-points-planes}).
 
 With two interior bodies (\cref{thm:pencil-chain-two}) the
 hypotheses of the step also include the proposition at $G''$,
@@ -2446,7 +2445,7 @@ A graph can have maximal chains of several lengths, and one usable chain
 is enough. Once the first five rows fail, the hypotheses of the step hold
 at a usable chain: at $k \ge 3$ the step
 has no hypothesis on the chain beyond its length, at $k = 2$ the
-condition is the step's own, and at
+inequality is the step's own condition, and at
 $k = 1$ this is shown after the table.
 \begin{center}
 \begin{tabular}{p{5.4cm}p{4.0cm}p{3.2cm}}

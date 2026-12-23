@@ -1,7 +1,7 @@
 # Phase 47 — PENCIL-STEPS: the steps of the pencil induction at `d = 3` from the general ones (work log)
 
 **Status:** in progress, opened 2026-12-23 at the PI's word. A Lean cleanup: no new mathematics, and no main result's statement
-changes. Nine items; items 1 to 5 are done. **Next: item 6, its first commit.** Dispatches run in cloud sessions
+changes. Nine items; items 1 to 5 are done. **Next: item 6, its second commit.** Dispatches run in cloud sessions
 (`CLOUD.md`), on the branch `cloud/47`. Next phase: LIFT-RANK, then PENCIL-FIGURES (*Decisions*). Summary: ROADMAP §47.
 
 ## Current state
@@ -22,6 +22,9 @@ The two star lemmas (`EveryDimension/Stars.lean`, `StarsThree.lean`) are about v
 `placementSpace`, and `exists_mvPolynomial_earDataGrade` (`EveryDimension/EarData.lean`) takes them to the ear data. The lemma on two
 polynomials is `MvPolynomial.exists_mem_affineSubspace_eval_ne_zero₂`; `exists_mem_eval_ne_zero₂` is its case of a submodule, for the other callers.
 
+At one and two interior bodies the ends are not assumed to be nonadjacent: `def_2(G[V_1]; a, b) + 2 ≤ def_2(G[V_1])` implies it, by
+`Graph.deficiency_le_deficiencyMerged_add_one_of_adj` (`Deficiency/Cut.lean`). `Graph.StepApplies` and the usable chain keep the clause.
+
 Files below are in `CombinatorialRigidity/Molecular/Molecule/Pencil/`.
 
 ## Checklist
@@ -35,8 +38,8 @@ Files below are in `CombinatorialRigidity/Molecular/Molecule/Pencil/`.
 - [x] **5. The two star lemmas on the affine space of placements.** Part (2) of `lem:pencil-chain-placements` and the scaling
   are gone, 158 lines of Lean fewer.
 - [ ] **6. One and two interior bodies** (`Lifted/Orbit.lean`, `Lifted/Lines.lean`), two commits: the hypothesis that `a` and `b` are not adjacent
-  goes from three theorems and their nodes, and `exists_insertion_two` follows from `exists_insertion_gain_grade`; then one lemma for the end of a step
-  (*Group 5*). By hand only.
+  goes from three theorems and their nodes, and `exists_insertion_two` follows from `exists_insertion_gain_grade` (done, 130 lines of Lean fewer); then one
+  lemma for the end of a step (*Group 5*). By hand only.
 - [ ] **7. Nondegenerate realizations** (`nondegenerate.md`, *Findings on the Lean*, and `nondegenerate-reads.md`, last section): without `h3`, without the
   field `connected`, and one lemma for the polynomial `E_Z`.
 - [ ] **8. The file names** in `Lifted/` and `EveryDimension/`, by the table below, which the PI can change. With it, two small findings
@@ -49,7 +52,7 @@ shorter proof turns out not to be shorter, or not to work, is dropped with one l
 
 ## Hand-off / next phase
 
-**The next concrete commit is the first of item 6**, by its hand-off below. The hand-off for item 7 and the table of names for item 8 follow it.
+**The next concrete commit is the second of item 6**, by its hand-off below. The hand-off for item 7 and the table of names for item 8 follow it.
 
 **Gates**: `lake build` with no warning; `lake lint`; `blueprint/verify.sh`; `blueprint/lint.sh`;
 `python3 scripts/check-docstring-labels.py`; `python3 notes/check-phase-note.py`; `git diff --check`; for the pins of each node that changes, the set
@@ -60,16 +63,8 @@ passage of the blueprint gets a line in `notes/pencil-read/unread-by-the-pi.md`,
 **Item 6, after item 5**, two commits with the same gates (Opus). Written on 2026-12-23 from reading; nothing was compiled. The steps stay in dimension three, but use the
 objects of the general steps at `m = 1`: `earConfigGrade`, `normalsJoin`, `joinRelScrews`. The two-body step is the only user of the ear data for one height
 in `Lifted/EarGen.lean`, so those go.
-- *First commit, the two small ones.*
-  - *The ends are not adjacent.* A lemma beside `Graph.ne_of_deficiencyMerged_lt` (`Deficiency/Cut.lean`): `G.Adj u v → G.deficiency n ≤ G.deficiencyMerged n u v + 1`. At a
-    partition of largest value, joining the parts of `u` and `v` loses `D` and gains at least `D - 1`; if they are one part, the two numbers are equal. So
-    `def_2(G[V_1]; a, b) + 2 ≤ def_2(G[V_1])` implies that `a` and `b` are not adjacent. The hypothesis `hnadj` goes from `Graph.exists_oneEar_base`,
-    `Graph.HasLiftedRank.of_openEar_one` and `Graph.HasLiftedRank.of_openEar_two_of_splitOff`, and the words from their three nodes. `Graph.StepApplies` keeps its two clauses, and
-    `Graph.not_adj_and_deficiencyMerged_two_add_two_le` its statement: `lem:pencil-chain-one-no-planar-rigid` says the first half, and other proofs use it.
-  - *The insertion.* `exists_insertion_two` in `⋀[K]^2 (Fin 4 → K)`, with `normalsJoin`, after `exists_insertion_gain_grade` (`EveryDimension/Stars.lean`), by the text's proof of
-    `lem:pencil-insertion-two`: three cases by that lemma, one computation for the fourth. `exists_insertion_two_aux` goes, and so do the curves. The two pins of
-    `lem:pencil-tetrahedron` for `normalsJoin` too: their proof is already by `exteriorPower.ιMulti_family_linearIndependent_field`. The comment on the pin's proof goes.
-    Until the second commit the step at two bodies reads it through `ScrewSpace K 2`; if that costs more than a few lines, make it one commit.
+- *First commit*: done. `exists_insertion_two` is in `EveryDimension/Stars.lean`, for two subspaces of dimension three of `K⁴`, in `⋀[K]^2 (Fin 4 → K)`. The step
+  at two bodies reads it through `ScrewSpace K 2` until the second commit (`hmem`, `hlift` and the `replace hins` in its proof).
 - *Second commit, the end of a step.* One lemma for the end of `Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base` (`EveryDimension/Short.lean`, from `Qs` on) and of the step at
   two bodies, for every `m` and every chain with `k ≥ 2` interior bodies. Given base data `(q, z₁, la, lb)` for the chain of `G`, with `G[V₁]` at its deficiency rank there; a
   picture of ear data that is regular for `G`; and one `s` in the ear data with `dim(ρ + Λ) ≥ k + 1 + def(G[V₁]) - def(G)`. Then `G.HasLiftedRankGrade K m`. It is the
@@ -84,8 +79,7 @@ in `Lifted/EarGen.lean`, so those go.
     `Graph.earHeight_mem_liftingSpace` one of `lem:pencil-chain-placements`: say in the pin comment what is left. `span_supportExtensor_eq_top_of_linearIndependent` (`MainComponent/Ear.lean`)
     has no pin and no caller, and goes too.
   - *Imports*: `Lifted/Orbit.lean` will need files of `EveryDimension/`. `Lifted/Coverage.lean` imports both, so this makes no cycle by reading; check it first.
-- *Blueprint*, `pencil-induction.tex`: "whose ends are not adjacent" goes from the three nodes, and the paragraph on the condition says that it implies this, with the reason in one
-  sentence. The cases in `pencil-cases.tex` keep their words. No proof changes but for the sentences that use the hypothesis.
+- *Blueprint*: no statement changes in the second commit, only pin comments.
 - *Stop* and report if the second commit does not make the Lean at least 150 lines shorter; the first one can stand alone.
 
 **Item 7**, after item 6 or beside it (it shares no file with it but `pencil-read/unread-by-the-pi.md`), one commit (Opus). From reading; nothing was compiled.

@@ -35,6 +35,8 @@ set of `x` with `φ (x ∧ u) = 0` for every `u`.
   between `y` and `y'` raises the span by one for some `t ≠ 0` when `y ∨ u` lies outside it.
 * `exists_insertion_of_starGrade_sup`: `lem:pencil-insertion` (2), the insertion between two
   affine points when `W` does not hold both stars, or is everything.
+* `exists_insertion_two`: `lem:pencil-insertion-two`, the insertion of two bodies in the planes of
+  the ends, in dimension three.
 * `exists_mvPolynomial_dual_kernel_curve`: `lem:pencil-form-moving-family`, its parameters
   an affine subspace `L` of `σ → K`. It is `exists_mvPolynomial_kernel_curve`, on the kernel of a
   matrix with polynomial entries, read on the forms killing a family.
@@ -305,6 +307,138 @@ theorem exists_insertion_of_starGrade_sup [Infinite K] (R : Submodule K (⋀[K]^
   · obtain ⟨u, hu3, hu⟩ := exists_notMem_normalsJoin_of_not_starGrade_le hy₁ hs1
     obtain ⟨t, -, ht⟩ := exists_insertion_gain_grade R y₁ y₃ u hu
     exact ⟨y₁ + t • u, by simp [hy₁, hu3], (min_le_left _ _).trans ht⟩
+
+/-! ## Two bodies in the planes of the ends (`lem:pencil-insertion-two`) -/
+
+/-- **Two bodies in the planes of the ends** (`lem:pencil-insertion-two`): let `Sa` and `Sb` be
+subspaces of `K⁴` of dimension three, and let `pa ∈ Sa`, `pb ∈ Sb` and `y ∈ Sa ⊓ Sb` have last
+coordinate `1`, with `pa ∉ Sb` and `pb ∉ Sa`. For every `ρ`, some `y₁ ∈ Sa` and `y₂ ∈ Sb` with last
+coordinate `1` have `dim (ρ + span (pa ∨ y₁, y₁ ∨ y₂, y₂ ∨ pb)) ≥ min (dim U + 1) 6`, where
+`U = ρ + span (pa ∨ y, y ∨ pb)`.
+
+Proof. When `U = ⋀² K⁴`, both bodies go to `y`. Otherwise let `u ≠ 0` in `Sa ⊓ Sb` have last
+coordinate `0`. Then `pa, pb, y, u` are independent, so one of `y ∨ u`, `pb ∨ u`, `pa ∨ u`,
+`pa ∨ pb` lies outside `U` (`span_normalsJoin_tetra_eq_top`). For the first three, one body stays at
+`y`, and `exists_insertion_gain_grade` places the other at `y + t u`, `pb + t u` or `pa + t u`. For
+the last, the bodies go to `(1 - t) y + t pa` and `(1 - t) y + t pb` with `t ≠ 0, 1`, and the three
+joins span `pa ∨ y`, `y ∨ pb` and `pa ∨ pb`. -/
+theorem exists_insertion_two [Infinite K] (ρ : Submodule K (⋀[K]^2 (Fin 4 → K)))
+    {Sa Sb : Submodule K (Fin 4 → K)} (hSa : Module.finrank K Sa = 3)
+    (hSb : Module.finrank K Sb = 3) {pa y pb : Fin 4 → K} (hpa : pa ∈ Sa) (hpb : pb ∈ Sb)
+    (hya : y ∈ Sa) (hyb : y ∈ Sb) (hpa3 : pa 3 = 1) (hy3 : y 3 = 1) (hpb3 : pb 3 = 1)
+    (hoa : pa ∉ Sb) (hob : pb ∉ Sa) :
+    ∃ y₁ ∈ Sa, ∃ y₂ ∈ Sb, y₁ 3 = 1 ∧ y₂ 3 = 1 ∧
+      min (Module.finrank K ↥(ρ ⊔ Submodule.span K {normalsJoin pa y, normalsJoin y pb}) + 1) 6 ≤
+        Module.finrank K ↥(ρ ⊔ Submodule.span K
+          {normalsJoin pa y₁, normalsJoin y₁ y₂, normalsJoin y₂ pb}) := by
+  classical
+  set U := ρ ⊔ Submodule.span K {normalsJoin pa y, normalsJoin y pb} with hU
+  have hρU : ρ ≤ U := le_sup_left
+  have hpaU : normalsJoin pa y ∈ U := Submodule.mem_sup_right (Submodule.subset_span (by simp))
+  have hpbU : normalsJoin y pb ∈ U := Submodule.mem_sup_right (Submodule.subset_span (by simp))
+  have hneg : ∀ {W : Submodule K (⋀[K]^2 (Fin 4 → K))} {v w : Fin 4 → K},
+      normalsJoin v w ∈ W → normalsJoin w v ∈ W := fun h => by
+    rw [normalsJoin_swap]; exact Submodule.neg_mem _ h
+  by_cases hUtop : U = ⊤
+  · refine ⟨y, hya, y, hyb, hy3, hy3, (min_le_right _ _).trans ?_⟩
+    calc 6 = Module.finrank K U := by
+          rw [hUtop, finrank_top, finrank_exteriorPower_two_eq_screwDim]; rfl
+      _ ≤ _ := Submodule.finrank_mono (sup_le_sup_left (Submodule.span_mono (by grind)) _)
+  -- a direction `u` of the line of both planes, and the four independent points
+  obtain ⟨u, ⟨hua, hub⟩, hu3, hu0⟩ : ∃ u ∈ Sa ⊓ Sb, u 3 = 0 ∧ u ≠ 0 := by
+    have h1 := Submodule.finrank_sup_add_finrank_inf_eq Sa Sb
+    have h2 := Submodule.finrank_le (Sa ⊔ Sb)
+    rw [Module.finrank_fin_fun] at h2
+    obtain ⟨⟨u, hu⟩, hu', hu0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot
+      (LinearMap.ker_ne_bot_of_finrank_lt
+        (f := (LinearMap.proj 3 : (Fin 4 → K) →ₗ[K] K).domRestrict (Sa ⊓ Sb))
+        (by rw [Module.finrank_self]; omega))
+    exact ⟨u, hu, hu', fun h => hu0 (Subtype.ext h)⟩
+  have hli : LinearIndependent K ![pa, pb, y, u] := by
+    refine linearIndependent_finCons.2 ⟨linearIndependent_finCons.2
+      ⟨LinearIndependent.pair_iff.2 fun s t hst => ?_, fun h => hob ?_⟩, fun h => hoa ?_⟩
+    · have h3 := congr_fun hst 3
+      obtain rfl : s = 0 := by simpa [hy3, hu3] using h3
+      simpa [hu0] using hst
+    · exact Submodule.span_le.2 (by simp [Set.insert_subset_iff, hya, hua]) h
+    · exact Submodule.span_le.2 (by simp [Set.insert_subset_iff, hyb, hub, hpb]) h
+  -- the first three joins, by `exists_insertion_gain_grade`
+  have hgain : ∀ {R : Submodule K (⋀[K]^2 (Fin 4 → K))} {v w : Fin 4 → K} {y₁ y₂ : K → Fin 4 → K},
+      R ⊔ K ∙ normalsJoin v w = U → normalsJoin v u ∉ U →
+      (∀ t, y₁ t ∈ Sa ∧ y₂ t ∈ Sb ∧ y₁ t 3 = 1 ∧ y₂ t 3 = 1 ∧
+        R ⊔ Submodule.span K {normalsJoin v (v + t • u), normalsJoin (v + t • u) w} ≤
+          ρ ⊔ Submodule.span K
+            {normalsJoin pa (y₁ t), normalsJoin (y₁ t) (y₂ t), normalsJoin (y₂ t) pb}) →
+      ∃ y₁ ∈ Sa, ∃ y₂ ∈ Sb, y₁ 3 = 1 ∧ y₂ 3 = 1 ∧ min (Module.finrank K U + 1) 6 ≤
+        Module.finrank K ↥(ρ ⊔ Submodule.span K
+          {normalsJoin pa y₁, normalsJoin y₁ y₂, normalsJoin y₂ pb}) := by
+    intro R v w y₁ y₂ hR hv h
+    obtain ⟨t, -, ht⟩ := exists_insertion_gain_grade R v w u (hR ▸ hv)
+    obtain ⟨h1, h2, h3, h4, hle⟩ := h t
+    exact ⟨_, h1, _, h2, h3, h4,
+      (min_le_left _ _).trans ((hR ▸ ht).trans (Submodule.finrank_mono hle))⟩
+  by_cases h1 : normalsJoin y u ∈ U
+  swap
+  · refine hgain (R := ρ ⊔ K ∙ normalsJoin pa y) (y₁ := fun _ => y) (y₂ := fun t => y + t • u)
+      (w := pb) (by rw [hU, sup_assoc, ← Submodule.span_union]; rfl) h1 fun t =>
+      ⟨hya, Sb.add_mem hyb (Sb.smul_mem t hub), hy3, by simp [hy3, hu3], ?_⟩
+    rw [sup_assoc, ← Submodule.span_union]; rfl
+  by_cases h2 : normalsJoin pb u ∈ U
+  swap
+  · refine hgain (R := ρ ⊔ K ∙ normalsJoin pa y) (y₁ := fun _ => y) (y₂ := fun t => pb + t • u)
+      (w := y) (by
+        rw [hU, normalsJoin_swap y pb, ← Set.neg_singleton, Submodule.span_neg, sup_assoc,
+          ← Submodule.span_union]; rfl) h2 fun t =>
+      ⟨hya, Sb.add_mem hpb (Sb.smul_mem t hub), hy3, by simp [hpb3, hu3], ?_⟩
+    refine sup_le (sup_le le_sup_left ?_) ?_ <;>
+      refine le_sup_of_le_right (Submodule.span_le.2 ?_)
+    · rintro _ rfl; exact Submodule.subset_span (by simp)
+    · rintro _ (rfl | rfl) <;> exact hneg (Submodule.subset_span (by simp))
+  by_cases h3 : normalsJoin pa u ∈ U
+  swap
+  · refine hgain (R := ρ ⊔ K ∙ normalsJoin y pb) (y₁ := fun t => pa + t • u) (y₂ := fun _ => y)
+      (w := y) (by rw [hU, sup_assoc, ← Submodule.span_union, Set.union_comm]; rfl) h3 fun t =>
+      ⟨Sa.add_mem hpa (Sa.smul_mem t hua), hyb, by simp [hpa3, hu3], hy3, ?_⟩
+    rw [sup_assoc, ← Submodule.span_union, Set.union_comm, Set.insert_union]; rfl
+  -- the last one: both bodies on the lines from `y`
+  have h4 : normalsJoin pa pb ∉ U := fun h4 => hUtop <| top_le_iff.1 <|
+    span_normalsJoin_tetra_eq_top hli ▸ Submodule.span_le.2 (by
+      rintro _ ⟨i, rfl⟩
+      fin_cases i
+      exacts [h4, hpaU, h3, hneg hpbU, h2, h1])
+  obtain ⟨t, ht⟩ := Infinite.exists_notMem_finset ({0, 1} : Finset K)
+  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at ht
+  have ht1 : 1 - t ≠ 0 := sub_ne_zero.2 (Ne.symm ht.2)
+  refine ⟨(1 - t) • y + t • pa, Sa.add_mem (Sa.smul_mem _ hya) (Sa.smul_mem _ hpa),
+    (1 - t) • y + t • pb, Sb.add_mem (Sb.smul_mem _ hyb) (Sb.smul_mem _ hpb),
+    by simp [hy3, hpa3], by simp [hy3, hpb3], (min_le_left _ _).trans ?_⟩
+  rw [← Submodule.finrank_sup_span_singleton h4]
+  set T := Submodule.span K {normalsJoin pa ((1 - t) • y + t • pa),
+    normalsJoin ((1 - t) • y + t • pa) ((1 - t) • y + t • pb),
+    normalsJoin ((1 - t) • y + t • pb) pb} with hT
+  have m1 : normalsJoin pa y ∈ T := by
+    refine (T.smul_mem_iff ht1).1 ?_
+    rw [show (1 - t) • normalsJoin pa y = normalsJoin pa ((1 - t) • y + t • pa) by
+      simp [normalsJoin_add_right, normalsJoin_smul_right, normalsJoin_self]]
+    exact Submodule.subset_span (by simp)
+  have m2 : normalsJoin y pb ∈ T := by
+    refine (T.smul_mem_iff ht1).1 ?_
+    rw [show (1 - t) • normalsJoin y pb = normalsJoin ((1 - t) • y + t • pb) pb by
+      simp [normalsJoin_add_left, normalsJoin_smul_left, normalsJoin_self]]
+    exact Submodule.subset_span (by simp)
+  have m3 : normalsJoin pa pb ∈ T := by
+    refine (T.smul_mem_iff (mul_ne_zero ht.1 ht.1)).1 ?_
+    rw [show (t * t) • normalsJoin pa pb =
+        normalsJoin ((1 - t) • y + t • pa) ((1 - t) • y + t • pb) -
+          (t * (1 - t)) • (normalsJoin y pb + normalsJoin pa y) by
+      simp only [normalsJoin_add_left, normalsJoin_smul_left, normalsJoin_add_right,
+        normalsJoin_smul_right, normalsJoin_self]
+      module]
+    exact T.sub_mem (Submodule.subset_span (by simp)) (T.smul_mem _ (T.add_mem m2 m1))
+  refine Submodule.finrank_mono (sup_le (sup_le_sup_left (Submodule.span_le.2 ?_) _)
+    (le_sup_of_le_right ((Submodule.span_singleton_le_iff_mem _ _).2 m3)))
+  rintro _ (rfl | rfl)
+  exacts [m1, m2]
 
 /-! ## A kernel vector to first order along a line (`lem:pencil-form-moving-family`) -/
 

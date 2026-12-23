@@ -1617,7 +1617,7 @@ the set to be contracted (\cref{lem:pencil-maximal-rigid-additive}).
 The two lemmas of this subsection are for the step of the induction on
 lifted pictures that removes a chain (\cref{def:pencil-chain}) with one
 interior body, and for its case analysis at a chain with two. The first
-lemma gives two hypotheses of that step
+lemma gives one of the hypotheses of that step
 (\cref{lem:pencil-chain-one-no-planar-rigid}). The second gives a rigid set
 in the case analysis (\cref{thm:pencil-additive-set}).
 
@@ -1626,14 +1626,14 @@ $a - x_1 - \cdots - x_k - b$ as in \cref{lem:deficiency-ear}, with
 $a \neq b$. Its ends lie in $V_1$, its interior bodies
 $x_1, \dots, x_k$ are the bodies outside $V_1$, and every edge of $G$ off
 the path lies inside $V_1$. The steps that remove a chain with one or
-two interior bodies are proved for a chain whose ends are not adjacent
-and satisfy
+two interior bodies are proved for a chain whose ends satisfy
 \[
   \operatorname{def}_2(G[V_1]; a, b) + 2 \;\le\;
   \operatorname{def}_2(G[V_1]),
 \]
-in the notation of \cref{sec:deficiency-sparse}. With one interior
-body, both conditions hold when $G$ is sparse
+in the notation of \cref{sec:deficiency-sparse}. The inequality implies
+that the ends are not adjacent (\cref{sec:pencil-chain-one-two}). With one
+interior body, it holds when $G$ is sparse
 (\cref{lem:deficiency-one-body-chain}). With two, the inequality need
 not hold. If the ends are not adjacent and it fails, they lie in a rigid
 set of at least three bodies inside $V_1$

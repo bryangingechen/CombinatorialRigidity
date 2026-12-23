@@ -618,6 +618,13 @@ occurrence each.
   per-member form of `Submodule.span_smul_eq_of_isUnit`, has no use since Phase 47's item 5: its one
   consumer, the scaling of the points of a chain, is gone.
 
+### [idiom] `ScrewSpace K 2` and `⋀[K]^2 (Fin 4 → K)` are equal by `rfl`, but `rw`, `linarith` and `convert` keep them apart
+- **Where it bit:** Phase 47, `linearIndependent_pointJoin_pair` (`Lifted/Lines.lean`) from the joins in `⋀²`: `convert`
+  met the two types and failed.
+- **Fix:** prove the statement in one of the two forms first, in a `have` whose type is written out, and close with
+  `exact` (or `:=`), which unfolds. Never let a tactic that matches syntax meet both forms.
+- **Status:** resolved in-proof (usage note).
+
 ### [idiom] Membership in the direction of an `AffineSubspace` given by its carrier: go through a second point
 - **Where it bit:** Phase 47, `mem_direction_placementSpace` (`Pencil/EveryDimension/Stars.lean`).
 - **Fix:** do not compute `L.direction`. For `y ∈ L`, show `w + y ∈ L` from the carrier; then
@@ -1321,7 +1328,7 @@ occurrence each.
   vectors — and for any future small-explicit-witness realization needing hinge independence).
   Both sites are gone: L7c-4 retired in 10i (40-simplify), and the triangle
   (`pencilPair_of_simple_ncard_eq_three`, `linearIndependent_pointJoin_triangle`) in Phase 43b. For
-  joins of independent points, reach for `linearIndependent_pointJoin_tetra` and its corollaries
+  joins of independent points, reach for `linearIndependent_normalsJoin_tetra` and its corollaries
   first; the detector is for wedges no such lemma covers.
 
 ### [idiom] `linearIndependent_fin_cons` is now deprecated (mathlib bump) — use `linearIndependent_finCons`
@@ -3515,7 +3522,8 @@ occurrence each.
 - **Where it bit:** RECONCILE round 3 task 38.25 (`F-315`), `Lifted/Lines.lean`'s
   `exists_insertion_two`: the reversed curve's bound spans `{p_b ∧ x₂, x₂ ∧ x₁, x₁ ∧ p_a}` where
   the goal has `{p_a ∧ x₁, x₁ ∧ x₂, x₂ ∧ p_b}`, and 36 lines (`hL`, `hR`) showed the two spans equal
-  member by member.
+  member by member. (Phase 47 replaced that proof; `exists_insertion_of_starGrade_sup` in
+  `EveryDimension/Stars.lean` still uses the idiom.)
 - **Friction:** mathlib has `Submodule.span_neg` (`span R (-s) = span R s`) but no form for a set
   literal, nor `span (insert (-x) s) = span (insert x s)` (`lean_loogle` finds none). So every
   member must be negated (`pointJoin_swap`), which fixed the orientation of the one join `hc` is
