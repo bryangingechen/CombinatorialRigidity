@@ -1,13 +1,13 @@
 # Phase 49 — SPACE-JOINTS: joints and bars on the sphere and in hyperbolic space (work log)
 
-**Status:** in progress, opened 2026-12-23 at the PI's word, beside Phase 48. Commits 1 to 3 of 8 are done. Next concrete task:
-commit 4, `SpaceForms/Distance.lean`. Plan, statements and credit: `notes/SpaceForms.md`. Summary: ROADMAP §49.
+**Status:** in progress, opened 2026-12-23 at the PI's word, beside Phase 48. Commits 1 to 5 of 8 are done. Next concrete task:
+commit 6, `SpaceForms/Framework.lean`. Plan, statements and credit: `notes/SpaceForms.md`. Summary: ROADMAP §49.
 
 ## Current state
 
 The next step is commit 6 (*Hand-off*). The chapter `blueprint/src/chapter/space-forms.tex` (`sec:space-forms`) has all nodes, with statements and
 proofs in full; it is the lemma index. In Lean:
-alternating matrices, in the mirror; the rigid fields of `K^d`.
+alternating matrices, in the mirror; the rigid fields of `K^d`; the fields that preserve a form; the transfer of motions and of rigidity between the geometries.
 
 ## Checklist (the commits of the plan)
 

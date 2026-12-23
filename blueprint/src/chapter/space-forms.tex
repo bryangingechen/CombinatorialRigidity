@@ -666,11 +666,11 @@ the space of projective motions, up to isomorphism.
   \uses{def:joint-motions, def:joint-motions-form, def:joint-rigid,
     def:homogeneous-coords}
   Let $x_v \in K^d$ and let $c_v \in K$ be nonzero, for $v \in V$. Let $p$
-  be a symmetric invertible matrix of order $d + 1$. Then the space of
-  motions of $(E, (c_v \bar x_v))$ in the geometry of $p$ and the space of
-  motions of $(E, x)$ in $K^d$ have the same dimension, and
+  be a symmetric invertible matrix of order $d + 1$. Then
   $(E, (c_v \bar x_v))$ is rigid in the geometry of $p$ if and only if
-  $(E, x)$ is rigid in $K^d$.
+  $(E, x)$ is rigid in $K^d$. If $V$ is finite, the space of motions of
+  $(E, (c_v \bar x_v))$ in the geometry of $p$ and the space of motions of
+  $(E, x)$ in $K^d$ have the same dimension.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -701,9 +701,9 @@ infinity.
   \uses{def:joint-motions, def:joint-rigid, def:homogeneous-coords}
   Let $g$ be an invertible matrix of order $d + 1$ over $K$. Let
   $x_v, x'_v \in K^d$ and let $c_v \in K$ be nonzero, with
-  $g \bar x_v = c_v \bar x'_v$, for $v \in V$. Then the spaces of motions
-  of $(E, x)$ and $(E, x')$ have the same dimension, and if $(E, x)$ is
-  rigid, so is $(E, x')$.
+  $g \bar x_v = c_v \bar x'_v$, for $v \in V$. If $(E, x)$ is rigid, so
+  is $(E, x')$. If $V$ is finite, the spaces of motions of $(E, x)$ and
+  $(E, x')$ have the same dimension.
 \end{theorem}
 \begin{proof}
   \leanok
