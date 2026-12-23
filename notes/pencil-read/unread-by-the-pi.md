@@ -187,6 +187,10 @@ log's list. They were found at the close, in the history of the files.
     sentences around it; the third sentence of the opening; in `sec:pencil-parametrization`, the last sentence of the first
     formalization note;
   - `pencil-theorem.tex`, `sec:pencil-theorem-sources`: the second open question.
+- Item 7 (2026-12-23), the finite-field example:
+  - `pencil-nondegenerate.tex`, `sec:pencil-parametrization`: `lem:pencil-finite-field` with its proof, new, and the sentence before it;
+  - `pencil-theorem.tex`: in `sec:pencil-theorem-statement`, the last sentence of the paragraph "Claim (c)"; in
+    `sec:pencil-theorem-prelim`, the sentence on finite fields in "General position".
 
 ## The findings on the Lean
 

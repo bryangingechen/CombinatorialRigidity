@@ -3,12 +3,13 @@
 **Status:** in progress, opened 2026-12-22 with the PI, ahead of PENCIL-FIGURES. A Lean formalization, not research:
 the theorem was proved on paper (`notes/PencilNondeg.md` §2), and is in Lean in every dimension `d ≥ 3` (items 1 and 2).
 Claim (c) is restated by the two conditions (item 4), at the PI's word. A nondegenerate realization can restrict to every
-subgraph (item 5), and has different panels at every edge in no triangle (item 6a), also
-at the deficiency rank (item 6b). **Next: item 7, the finite-field example.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
+subgraph (item 5), and can have different panels at every edge in no triangle, also at the deficiency rank (items 6a, 6b). Over
+a finite field the two conditions are not sufficient (item 7). **Next: item 8, the close.** Dispatches run in cloud sessions
+(`CLOUD.md`), on the branch `cloud/46`.
 
 ## Current state
 
-**Items 1 to 6 are done**, so the theorem is: a finite multigraph without loops has a pencil realization that is
+**Items 1 to 7 are done**, so the theorem is: a finite multigraph without loops has a pencil realization that is
 nondegenerate in dimension `d ≥ 3`, over an infinite field, exactly when (A) `|N_{≥3}[v]| ≤ 3` at every body `v` and (B) no
 triangle contains two bodies of degree at least three. At `d = 3` it is `pencilNondegFeasible_iff`
 (`thm:pencil-nondegenerate-characterization`), and in dimension `d` `gradedPencilNondegFeasible_iff_hub_conditions`
@@ -23,7 +24,8 @@ edge in no triangle are different (`holdsGenerally_plane_ne`), and in a triangle
 (`IsNondegPencilPlaneRealization.plane_eq_of_triangle`), both in `lem:pencil-distinct-panels`.
 A simple graph with (A) and (B) has such a realization at the deficiency rank, and one with (A) and no triangle has a pencil
 realization at that rank with distinct points and distinct panels at every edge (`thm:pencil-distinct-points-panels`); `K_{2,3}` is
-the witness. So the overview's second open question is answered in part.
+the witness. So the overview's second open question is answered in part. For every finite field and every `d ≥ 3` some simple graph has (A)
+and (B) and no realization that is nondegenerate in dimension `d` (`lem:pencil-finite-field`), so "infinite" cannot be dropped.
 
 ## Architectural choices made up front
 
@@ -57,7 +59,7 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 - [x] **6a. Distinct panels** (2.8): at a general nondegenerate realization, at every edge in no triangle; equal panels in a triangle.
 - [x] **6b. Distinct points and panels at the deficiency rank** (2.8, *Consequence*), and the overview's open question on distinct
   points and panels (its second since item 1) answered in part, `K_{2,3}` included.
-- [ ] **7. The finite-field example** (2.6): infinite cannot be dropped from the theorem.
+- [x] **7. The finite-field example** (2.6): infinite cannot be dropped from the theorem.
 - [ ] **8. The close.** With it, two findings on the Lean: `PencilNondegFeasible.hub_conditions` proved in one line (below), and
   the name of `EveryDimension/Feasible.lean`, which is out of date since item 3 (a renaming is the PI's call).
 
@@ -68,20 +70,26 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 7: over a finite field the two conditions do not give a nondegenerate realization, in every
-grade `k ≥ 2`, in Lean and in the blueprint, with a sentence in the overview's paragraph "Claim (c)".**
+**The next concrete commit is item 8, the close of the phase, by `PHASE-BOUNDARIES.md` *When this commit closes a phase*.**
 
 **Item 4 waits for the PI**: they agreed to a restatement by the two conditions at the open (*Decisions*), and have not seen its
 form as an equivalence. It goes to GitHub's `master` once they have.
 
-**Item 7 in Lean** (2.6; a draft compiles, for `Characterization.lean`, on `Graph.OfSimpleGraph`, whose body set is all of its type).
-For every finite field `K` and every grade `k ≥ 2` there is a finite simple graph with `Graph.PencilHubConditions` that is not `GradedPencilNondegFeasible K k`. So "infinite" cannot be dropped from the
-characterization, nor from claim (c). The graph is `K_N` with every edge subdivided once, `N ≥ 4`: the `N` old bodies are the hubs, no
-two are adjacent, and every two have a common neighbour `x`. The second condition of `PencilNondegConditions` at `x` gives
-`dim (Π_a ⊓ Π_b) ≤ 2`, so `Π_a ≠ Π_b`, as both have dimension three. So `N` is at most the number of subspaces of `K^{k+2}`, which is
-finite, and a larger `N` is a contradiction. No count of points of a projective space is needed.
+**Item 8, what the close touches** (read in the source, 2026-12-23).
+- *Status*: the ROADMAP row 46 and §46; `README.md`, `home_page/index.md` (its *Project status* and the phase table),
+  `blueprint/src/chapter/intro.tex` and `formalization.yaml` (`status.scope`), all of which say "Phase 46, in progress"; `done = true`
+  at PENCIL-NONDEG in `.claude/autopilot/queue.toml`; the entry in `notes/IdeaBacklog.md`, with the two questions under *Blockers*.
+  `python3 notes/phasenote.py 46 --surfaces` lists the note's own.
+- *`formalization.yaml`*: `status.scope` names `pencilNondegFeasible_iff`, which is not a main result. If it is to be one (the
+  coordinator's or the PI's call), it needs a witness in `Nonvacuity.lean`: `k23_pencilNondegFeasible` proves the left side at
+  `K_{2,3}` by hand, and the theorem would give it from `Graph.PencilHubConditions`. The axioms of the 21 main results are printed again.
+- *The blueprint*: `pencil-nondegenerate.tex` read from start to finish. Look at the last subsection, which has now the panels at an
+  edge, distinct points and panels, and then the examples, and at the overview's paragraph "Claim (c)".
+- *The Lean*: the two findings below, and the name of `EveryDimension/Feasible.lean`. Its importers are `Lift.lean` and
+  `CombinatorialRigidity.lean`, and `notes/FRICTION.md` names it.
+- *The notes*: *Decisions* below to one line each, but not the PI's words; `notes/dispatch-log.md` is the coordinator's.
 
-**A finding on the Lean, for the PI or a later commit**: `PencilNondegFeasible.hub_conditions` (`Motive.lean`), the necessity at
+**A first finding on the Lean, for the PI or a later commit**: `PencilNondegFeasible.hub_conditions` (`Motive.lean`), the necessity at
 `d = 3`, is proved by itself. It would follow in one line from `gradedPencilNondegFeasible_two_iff` and
 `GradedPencilNondegFeasible.hub_conditions`, without `[Finite α]`; all its users are downstream of `Nondegenerate.lean`. The note
 after `lem:pencil-nondegenerate-necessary` would go. The two lemmas under it have other users and stay.
@@ -94,6 +102,9 @@ After Phase 46: PENCIL-FIGURES, then ORIGAMI, each opened with the PI.
 
 ## Decisions made during this phase
 
+- **Item 7, as built** (2026-12-23), in `Characterization.lean`: `exists_pencilHubConditions_not_gradedPencilNondegFeasible`, for every
+  grade `k`, as `2 ≤ k` is not used, and `exists_pencilHubConditions_not_pencilNondegFeasible`. `N` is larger than the number of
+  subspaces of `K^{k+2}`, not of points. The overview's sentence "We make no claim about finite fields" now excepts this example.
 - **Item 6b, as built** (2026-12-23), in `Generic.lean`: `exists_isNondegPencilRealization_normal_ne` and
   `exists_hasPencilPanelRealization_distinct`, stated with the points and normals of `def:pencil-nondegenerate`, as the overview is;
   distinct is linearly independent there. The witness has the rank as a number, `24`.

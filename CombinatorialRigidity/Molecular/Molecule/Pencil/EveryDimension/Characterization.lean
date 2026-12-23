@@ -38,6 +38,9 @@ one (`lem:pencil-distinct-panels`).
   necessity is `GradedPencilNondegFeasible.hub_conditions` (`Nondegenerate.lean`), and the
   sufficiency embeds a realization in dimension three.
 * `gradedPencilNondegFeasible_iff`: nondegeneracy-feasibility does not depend on the dimension.
+* `exists_pencilHubConditions_not_gradedPencilNondegFeasible`: over a finite field the two
+  conditions are not sufficient, in any dimension; at `d = 3`,
+  `exists_pencilHubConditions_not_pencilNondegFeasible`.
 * `holdsGenerally_linearIndepOn_path`: at a general nondegenerate realization the points of every
   path of two edges are independent. The indices are `Graph.exists_isPencilIndexing_path`.
 * `exists_isNondegPencilRealization_forall_restrict`: some nondegenerate realization restricts to a
@@ -811,6 +814,128 @@ theorem gradedPencilNondegFeasible_iff [Infinite K] [Finite α] [Finite β] {k :
   · have h' := (gradedPencilNondegFeasible_two_iff G).2 h
     have := h'.loopless
     exact (gradedPencilNondegFeasible_iff_hub_conditions hk).2 h'.hub_conditions
+
+/-! ## Finite fields -/
+
+/-- **The two hub conditions are not sufficient over a finite field**
+(`lem:pencil-finite-field`): over a finite field `K`, at every grade `k`, some finite simple graph
+with a body satisfies the two hub conditions and has no pencil realization that is nondegenerate in
+dimension `k + 1`. The graph is the complete graph on `N ≥ 4` bodies with every edge subdivided
+once. Its hubs are the `N` old bodies, and no two of them are adjacent. Two of them, `a` and `b`,
+have a common neighbour, where the condition on the subspaces gives `dim (Π_a ⊓ Π_b) ≤ 2`, so that
+`Π_a ≠ Π_b`. So `N` is at most the number of subspaces of `K^{k+2}`. -/
+theorem exists_pencilHubConditions_not_gradedPencilNondegFeasible (K : Type*) [Field K] [Finite K]
+    (k : ℕ) : ∃ (α β : Type) (_ : Finite α) (_ : Finite β) (G : Graph α β),
+      G.Simple ∧ V(G).Nonempty ∧ G.PencilHubConditions ∧ ¬ GradedPencilNondegFeasible K k G := by
+  classical
+  have : Finite (Submodule K (Fin (k + 2) → K)) :=
+    Finite.of_injective _ (SetLike.coe_injective (A := Submodule K (Fin (k + 2) → K)))
+  obtain ⟨N, hN4, hN⟩ : ∃ N, 4 ≤ N ∧ Nat.card (Submodule K (Fin (k + 2) → K)) < N :=
+    ⟨Nat.card (Submodule K (Fin (k + 2) → K)) + 4, by omega, by omega⟩
+  -- The complete graph on `Fin N` with every edge subdivided once.
+  let H : SimpleGraph (Fin N ⊕ {z : Sym2 (Fin N) // ¬ z.IsDiag}) :=
+    { Adj := fun x y => Sum.elim (fun i => Sum.elim (fun _ => False) (fun z => i ∈ z.1) y)
+        (fun z => Sum.elim (fun i => i ∈ z.1) (fun _ => False) y) x
+      symm := ⟨by rintro (i | z) (j | w) h <;> exact h⟩
+      loopless := ⟨by rintro (i | z) h <;> exact h⟩ }
+  let G := Graph.OfSimpleGraph H
+  have hS : G.Simple :=
+    { not_isLoopAt := fun _ _ h => H.irrefl h.1
+      eq_of_isLink := fun _ _ _ _ he hf => he.2.symm.trans hf.2 }
+  have hadj : ∀ x y, G.Adj x y ↔ H.Adj x y := fun x y =>
+    ⟨fun ⟨_, h⟩ => h.1, fun h => ⟨_, h, rfl⟩⟩
+  have hdeg : ∀ x, G.degree x = {y | H.Adj x y}.ncard := fun x => by
+    rw [Graph.degree_eq_ncard_adj]
+    exact congrArg Set.ncard (Set.ext fun y => hadj x y)
+  -- The hubs are the old bodies.
+  have hhub : ∀ i, G.PencilHub (Sum.inl i) := by
+    intro i
+    refine ⟨Set.mem_univ _, ?_⟩
+    rw [hdeg]
+    have hsub : (fun j : {j : Fin N // j ≠ i} => (Sum.inr ⟨s(i, j.1), by simpa using j.2.symm⟩ :
+        Fin N ⊕ {z : Sym2 (Fin N) // ¬ z.IsDiag})) '' Set.univ ⊆ {y | H.Adj (Sum.inl i) y} := by
+      rintro _ ⟨j, -, rfl⟩
+      exact Sym2.mem_mk_left i j.1
+    refine le_trans ?_ (Set.ncard_le_ncard hsub (Set.toFinite _))
+    rw [Set.ncard_image_of_injective _ fun j j' h =>
+        Subtype.ext (Sym2.congr_right.1 (congrArg Subtype.val (Sum.inr_injective h))),
+      Set.ncard_univ, Nat.card_eq_fintype_card]
+    simp
+    omega
+  have hnot : ∀ z, ¬ G.PencilHub (Sum.inr z) := by
+    rintro ⟨z, hz⟩ ⟨-, h⟩
+    rw [hdeg] at h
+    induction z using Sym2.ind with | h a b => ?_
+    have hsub : {y | H.Adj (Sum.inr ⟨s(a, b), hz⟩) y} ⊆ {Sum.inl a, Sum.inl b} := by
+      rintro (i | w) hy
+      · rcases Sym2.mem_iff.1 (show i ∈ s(a, b) from hy) with rfl | rfl <;> simp
+      · exact hy.elim
+    have h1 := Set.ncard_le_ncard hsub (Set.toFinite _)
+    have h2 := Set.ncard_insert_le (Sum.inl a : Fin N ⊕ {z : Sym2 (Fin N) // ¬ z.IsDiag})
+      {Sum.inl b}
+    rw [Set.ncard_singleton] at h2
+    omega
+  refine ⟨_, _, inferInstance, inferInstance, G, hS, ⟨Sum.inl ⟨0, by omega⟩, Set.mem_univ _⟩,
+    ⟨?_, ?_⟩, ?_⟩
+  · rintro (i | ⟨z, hz⟩)
+    · have hsub : G.closedHubNbhd (Sum.inl i) ⊆ {Sum.inl i} := by
+        rintro (j | w) ⟨h1, h2⟩
+        · rcases h2 with h2 | h2
+          · exact h2
+          · exact ((hadj _ _).1 h2).elim
+        · exact absurd h1 (hnot w)
+      have := Set.ncard_le_ncard hsub (Set.toFinite _)
+      rw [Set.ncard_singleton] at this
+      omega
+    · induction z using Sym2.ind with | h a b => ?_
+      have hsub : G.closedHubNbhd (Sum.inr ⟨s(a, b), hz⟩) ⊆ {Sum.inl a, Sum.inl b} := by
+        rintro (j | w) ⟨h1, h2⟩
+        · rcases h2 with h2 | h2
+          · cases h2
+          · rcases Sym2.mem_iff.1 (show j ∈ s(a, b) from (hadj _ _).1 h2) with rfl | rfl <;> simp
+        · exact absurd h1 (hnot w)
+      have h1 := Set.ncard_le_ncard hsub (Set.toFinite _)
+      have h2 := Set.ncard_insert_le (Sum.inl a : Fin N ⊕ {z : Sym2 (Fin N) // ¬ z.IsDiag})
+        {Sum.inl b}
+      rw [Set.ncard_singleton] at h2
+      omega
+  · rintro - e₂ - - (i | z) (j | w) - - - - h₂ - hy hz
+    · exact ((hadj _ _).1 ⟨e₂, h₂⟩).elim
+    · exact hnot w hz
+    · exact hnot z hy
+    · exact hnot z hy
+  · -- The subspaces of the old bodies are different.
+    rintro ⟨F, b, plane, hreal, hcond⟩
+    have hinj : Function.Injective fun i : Fin N => plane (Sum.inl i) := by
+      intro i j hij
+      by_contra hne
+      have hz : ¬ (s(i, j) : Sym2 (Fin N)).IsDiag := by simpa using hne
+      have hx : ∀ l ∈ s(i, j), Sum.inl l ∈ G.closedHubNbhd (Sum.inr ⟨s(i, j), hz⟩) :=
+        fun l hl => ⟨hhub l, Or.inr ((hadj _ _).2 hl)⟩
+      have hcard : ({Sum.inl i, Sum.inl j} :
+          Finset (Fin N ⊕ {z : Sym2 (Fin N) // ¬ z.IsDiag})).card = 2 :=
+        Finset.card_pair fun h => hne (Sum.inl_injective h)
+      have h := hcond.2.2 (Sum.inr ⟨s(i, j), hz⟩) (Set.mem_univ _) {Sum.inl i, Sum.inl j} (by
+        intro w hw
+        obtain rfl | rfl : w = Sum.inl i ∨ w = Sum.inl j := by simpa using hw
+        exacts [hx i (Sym2.mem_mk_left i j), hx j (Sym2.mem_mk_right i j)]) hcard.ge
+      have hij' : plane (Sum.inl i) = plane (Sum.inl j) := hij
+      rw [hcard, Finset.iInf_insert, Finset.iInf_singleton, hij', inf_idem,
+        hreal.2.1 _ (Set.mem_univ _)] at h
+      omega
+    have := Nat.card_le_card_of_injective _ hinj
+    rw [Nat.card_eq_fintype_card, Fintype.card_fin] at this
+    omega
+
+/-- **The two hub conditions are not sufficient over a finite field, in dimension three**
+(`lem:pencil-finite-field`, at `d = 3`), in the form of `pencilNondegFeasible_iff`: so there `K`
+must be infinite. -/
+theorem exists_pencilHubConditions_not_pencilNondegFeasible (K : Type*) [Field K] [Finite K] :
+    ∃ (α β : Type) (_ : Finite α) (_ : Finite β) (G : Graph α β),
+      G.Simple ∧ V(G).Nonempty ∧ G.PencilHubConditions ∧ ¬ PencilNondegFeasible K G := by
+  obtain ⟨α, β, hα, hβ, G, hS, hne, hG, h⟩ :=
+    exists_pencilHubConditions_not_gradedPencilNondegFeasible K 2
+  exact ⟨α, β, hα, hβ, G, hS, hne, hG, fun hf => h ((gradedPencilNondegFeasible_two_iff G).2 hf)⟩
 
 /-! ## Paths and subgraphs -/
 

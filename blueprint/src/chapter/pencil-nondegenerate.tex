@@ -350,6 +350,45 @@ none.
   different basis vectors, and they are linearly independent.
 \end{proof}
 
+The field in this theorem must be infinite, also if $G$ is simple.
+
+\begin{lemma}[Finite fields]
+  \label{lem:pencil-finite-field}
+  % Pins, in order: in dimension d; at d = 3, for def:pencil-nondegenerate.
+  \lean{CombinatorialRigidity.Molecular.exists_pencilHubConditions_not_gradedPencilNondegFeasible,
+        CombinatorialRigidity.Molecular.exists_pencilHubConditions_not_pencilNondegFeasible}
+  \leanok
+  \uses{def:pencil-nondegenerate, def:pencil-d-nondegenerate,
+        def:pencil-closed-nbhd}
+  Let $K$ be a finite field, and let $d \ge 3$. There is a simple graph $G$
+  with at least one body that satisfies conditions (A) and (B) of
+  \cref{thm:pencil-nondegenerate-characterization} and has no pencil
+  realization over $K$ that is nondegenerate in dimension $d$
+  (\cref{def:pencil-d-nondegenerate}). For $d = 3$, there is one that has no
+  nondegenerate realization over $K$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-nondegenerate-three}
+  Let $N \ge 4$ be larger than the number of subspaces of $K^{d+1}$, which is
+  finite. Let $G$ be obtained from the complete graph on $N$ bodies by
+  subdividing every edge once. The $N$ old bodies have degree $N - 1 \ge 3$,
+  and no two of them are adjacent. The new bodies have degree two, and each is
+  adjacent to two old ones. So $N_{\ge 3}[v] = \{v\}$ at an old body $v$, and
+  $|N_{\ge 3}[x]| = 2$ at a new body $x$, which gives~(A). Every edge joins an
+  old body and a new one, so $G$ has no triangle, which gives~(B).
+
+  Suppose that $G$ has a pencil realization that is nondegenerate in dimension
+  $d$, with subspaces $\Pi_v$. Let $a \neq b$ be old bodies, and let $x$ be the
+  new body adjacent to both. Then $a, b \in N_{\ge 3}[x]$, so
+  $\dim(\Pi_a \cap \Pi_b) \le 4 - 2 = 2$ (\cref{def:pencil-d-nondegenerate}).
+  As $\Pi_a$ and $\Pi_b$ have dimension three, $\Pi_a \neq \Pi_b$. So the
+  subspaces of the $N$ old bodies are different, which contradicts the choice
+  of $N$. For $d = 3$ the last statement follows, as $G$ has a nondegenerate
+  realization exactly when it has a pencil realization that is nondegenerate in
+  dimension three (\cref{lem:pencil-nondegenerate-three}).
+\end{proof}
+
 \begin{definition}[A general nondegenerate realization]
   \label{def:pencil-general-nondegenerate}
   \lean{CombinatorialRigidity.Molecular.HoldsGenerally}
