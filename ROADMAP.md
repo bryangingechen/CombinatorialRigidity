@@ -1498,7 +1498,8 @@ of ORIGAMI, and it opened the same day as Phase 45, closed 2026-12-22, §45 abov
 behind it, ahead of ORIGAMI. On 2026-12-22 the PI put PENCIL-NONDEG first and opened it as Phase 46, closed
 2026-12-23, §46 above, and on 2026-12-22 put a Lean cleanup, **PENCIL-STEPS**, ahead of PENCIL-FIGURES. It also queued
 ORIGAMI and IDENT-PANEL as one phase, **LIFT-RANK**. PENCIL-STEPS opened on 2026-12-23 as Phase 47, closed the same day, §47 above, and the PI
-set the order after it: LIFT-RANK, opened the same day as Phase 48, §48 above, **then PENCIL-FIGURES**, when that closes.)
+set the order after it: LIFT-RANK, opened the same day as Phase 48, §48 above, **then PENCIL-FIGURES**, when that closes. The same day the PI
+queued **SPACE-FORMS**, a long-term project that runs beside the others.)
 A longer **unqueued**
 idea backlog from the same survey (KT-template subvariety questions,
 e.g. Tanigawa's identified-panel-hinge Problem 1, plus known-math
@@ -1633,6 +1634,10 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
   PI's comments on the text of Phase 45 that the PI had not read at the close**, with the findings on the Lean that
   Phase 47 leaves: `notes/pencil-read/unread-by-the-pi.md`. Not open: the PI put it after LIFT-RANK on
   2026-12-23, as it may need much of the PI's attention.
+- **SPACE-FORMS** — rigidity on the sphere and in hyperbolic space: known theorems, new in Lean. Infinitesimal rigidity does not depend on
+  the metric, so the theorems of the library on generic rigidity hold there too. Queued by the PI on 2026-12-23 as a long-term project, beside
+  the other phases and not behind them. First **SPACE-JOINTS** (joints and bars, Laman's theorem on `S²` and `H²`), to open next as Phase 49;
+  then **SPACE-BODIES** (bodies and hinges). Statements, commits, decisions and the credit: `notes/SpaceForms.md`.
 - **ORIGAMI** — the planar-blocks / "molecular origami" conjecture
   (Chen–Cruickshank–Kitson, arXiv:2309.06804, §4.3): block-and-hole
   frameworks realized with each block's boundary coplanar (flat rigid
