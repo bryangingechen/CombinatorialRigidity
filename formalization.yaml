@@ -201,6 +201,28 @@ sources:                                                          # [required] l
     author_endorsement: "not-contacted"
     note: "Projective invariance of infinitesimal rigidity (phase 25). Example 4.4 (the flat tetrahedron) is an instance of the correspondence between flat panel structures and liftings that the pencil realization theorem's flat-rank computation proves (phase 40)."
 
+  - title: "Projective background of the infinitesimal rigidity of frameworks"
+    authors: ["I. Izmestiev"]
+    id: "Geom. Dedicata 140 (2009), 183-203"
+    type: "article"
+    location: "Theorems 1 and 2"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Projective invariance of infinitesimal rigidity and the passage to the sphere and to hyperbolic
+      space, for frameworks of joints and bars (phase 49, in progress). His proof is by statics; the
+      project's is the dual one, by velocities. He credits projective invariance to Rankine (1863),
+      Liebmann (1920) and Sauer (1935), and the passage to curved spaces to Pogorelov (1973, for smooth
+      surfaces) and Volkov (1974).
+
+  - title: "Some notes on the equivalence of first-order rigidity in various geometries"
+    authors: ["F. V. Saliola", "W. Whiteley"]
+    id: "arXiv:0709.3354"
+    type: "article"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Maps on the velocities between Euclidean space, the sphere, hyperbolic space and the exterior of the hyperbolic ball (phase 49, in progress)."
+
   - title: "Some matroids from discrete applied geometry"
     authors: ["W. Whiteley"]
     id: "doi:10.1090/conm/197/02540"
@@ -345,6 +367,9 @@ status:
     Graph.hasGradedDistinctPencilRealization_tfae). Phase 47 (closed 2026-12-23) shortened the Lean
     proof: most steps of the induction in dimension three are now the steps in every dimension, taken
     at d = 3, and several other proofs are shorter. The main results' statements are unchanged.
+    Phase 49, in progress, formalizes known theorems on frameworks of joints and bars on the sphere
+    and in hyperbolic space: the motions are those in Euclidean space, up to isomorphism, so Laman's
+    theorem holds there too.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]          # only Lean/mathlib standard axioms; no project-specific axioms

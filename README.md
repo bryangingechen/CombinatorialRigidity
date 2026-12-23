@@ -312,6 +312,13 @@ case. The conjecture of Chen, Cruickshank and Kitson on origami with flat rigid
 faces is another, and so is a form of a question of Tanigawa on panels with
 several bodies at a hinge. Computed examples have shown no exception so far.
 
+Phase 49, in progress beside it, takes frameworks of joints and bars to the
+sphere and to hyperbolic space. Infinitesimal rigidity does not depend on the
+metric: a framework has the same motions, up to isomorphism, in the three
+geometries. So Laman's theorem holds on the sphere and in the hyperbolic plane
+too. These theorems are known (Pogorelov, Volkov, Izmestiev and others); the
+phase puts them into Lean.
+
 See `ROADMAP.md` for the canonical hand-off doc — directory layout, status,
 mathematical plan, and engineering conventions. `DESIGN.md` carries
 cross-cutting design rationale; `TACTICS-GOLF.md` carries idiom / golfing guidance and `TACTICS-QUIRKS.md` covers build-failure rescue.

@@ -1,0 +1,888 @@
+\section{Rigidity on the sphere and in hyperbolic space}
+\label{sec:space-forms}
+
+Infinitesimal rigidity does not depend on the metric. Place the joints of
+a framework at points of $\R^d$, and view these points as points of
+projective space. The same points of projective space are represented by
+vectors of the sphere $S^d$ and, if they lie in the unit ball, by vectors
+of hyperbolic space $H^d$. So one framework of joints and bars exists in
+three geometries, and its spaces of infinitesimal motions in the three
+are isomorphic. In this chapter we prove this, and we deduce that Laman's
+theorem holds on $S^2$ and in $H^2$.
+
+The reason is a space of motions whose definition contains no metric
+(\cref{def:projective-motions}). For joints $y_v \in K^{d+1}$ it consists
+of the families of vectors $w_v \in K^{d+1}$ with $w_v \cdot y_v = 0$ for
+each joint and $w_a \cdot y_b + w_b \cdot y_a = 0$ for each bar. The
+motions in each geometry are mapped onto it by a linear isomorphism.
+
+We first describe the rigid motions of $K^d$
+(\cref{sec:space-forms-rigid-fields}) and those of the sphere and of
+hyperbolic space (\cref{sec:space-forms-forms}). Then we compare the
+motions of frameworks (\cref{sec:space-forms-frameworks}), and we compare
+two meanings of ``rigid'' (\cref{sec:space-forms-two-meanings}). The last
+three subsections are about graphs: generic rigidity
+(\cref{sec:space-forms-generic}), Laman's theorem
+(\cref{sec:space-forms-laman}), and the generic rank with the squares of
+graphs (\cref{sec:space-forms-rank}).
+
+\emph{All theorems of this chapter are known.} That infinitesimal
+rigidity is invariant under projective maps was stated by
+Rankine~\cite{rankine1863}. It was proved by
+Liebmann~\cite{liebmann1920}, for frameworks with the least number of
+bars, and by Sauer~\cite{sauer1935a,sauer1935b}. The passage to the sphere
+and to hyperbolic space is due to Pogorelov~\cite{pogorelov1973}, for
+smooth surfaces, and to Volkov~\cite{volkov1978}. We take these
+attributions from Izmestiev~\cite{izmestiev2009}, who proves both theorems
+for frameworks in every dimension (his Theorems~1 and~2). His proof is by
+statics: it compares the loads and the stresses of the frameworks. Ours is
+the dual proof, by velocities. Saliola and
+Whiteley~\cite{saliolaWhiteley2007} also map velocities to velocities,
+for the sphere, hyperbolic space and the exterior of the hyperbolic ball.
+Izmestiev~\cite{izmestiev2019} is a survey. That Laman's theorem holds on
+$S^2$ and in $H^2$ follows, and is known too.
+
+Throughout, $K$ is a field of any characteristic, $d \in \N$, and
+$x \cdot y = \sum_i x_i y_i$ for vectors $x$, $y$ with coordinates in $K$.
+For $x \in K^d$ we write $\bar x = (x, 1) \in K^{d+1}$, as in
+\cref{def:homogeneous-coords}.
+
+\subsection{Rigid motions of \texorpdfstring{$K^d$}{K\^{}d}}
+\label{sec:space-forms-rigid-fields}
+
+A motion of the whole space gives each point $x$ a velocity $v(x)$. If the
+motion is rigid, no distance changes. The derivative of
+$(x - y) \cdot (x - y)$ is $2\,(x - y) \cdot (v(x) - v(y))$, which leads
+to the following definition.
+
+\begin{definition}[Rigid field]
+  \label{def:rigid-field}
+  A map $v : K^d \to K^d$ is a \emph{rigid field} if
+  $(x - y) \cdot (v(x) - v(y)) = 0$ for all $x, y \in K^d$.
+\end{definition}
+The rigid fields form a linear subspace of the space of all maps
+$K^d \to K^d$. The definition requires neither that $v$ is linear nor that
+it is continuous. We shall see that $v$ is affine, with the following kind
+of matrix as its linear part.
+
+\begin{definition}[Alternating matrix]
+  \label{def:alternating-matrix}
+  A square matrix $A$ over $K$ is \emph{alternating} if $A^\top = -A$ and
+  all diagonal entries of $A$ are zero.
+\end{definition}
+If $2 \ne 0$ in $K$, the condition on the diagonal follows from the other
+one, and the alternating matrices are the skew-symmetric ones.
+
+\begin{lemma}[Alternating matrices and their forms]
+  \label{lem:alternating-iff}
+  \uses{def:alternating-matrix}
+  Let $A$ be a square matrix of order $n$ over $K$. Then $A$ is
+  alternating if and only if $x \cdot A x = 0$ for every $x \in K^n$. In
+  this case $x \cdot A y = - y \cdot A x$ for all $x, y \in K^n$.
+\end{lemma}
+\begin{proof}
+  Let $A$ be alternating. In
+  $x \cdot A y = \sum_{i,j} x_i A_{ij} y_j$ we have $A_{ij} = -A_{ji}$, so
+  $x \cdot A y = - y \cdot A x$. For $y = x$ the terms of $(i,j)$ and
+  $(j,i)$ with $i \ne j$ cancel, and the terms with $i = j$ are zero. So
+  $x \cdot A x = 0$.
+
+  Conversely, let $x \cdot A x = 0$ for every $x$. For $x = e_i$ this says
+  that $A_{ii} = 0$. For $x = e_i + e_j$ it then says that
+  $A_{ij} + A_{ji} = 0$.
+\end{proof}
+
+\begin{lemma}[The dimension of the space of alternating matrices]
+  \label{lem:alternating-finrank}
+  \uses{def:alternating-matrix}
+  The alternating matrices of order $n$ over $K$ form a vector space of
+  dimension $\binom{n}{2}$.
+\end{lemma}
+\begin{proof}
+  An alternating matrix is determined by its entries above the diagonal,
+  and these can be chosen freely. There are $\binom n2$ of them.
+\end{proof}
+
+\begin{theorem}[The rigid fields of $K^d$]
+  \label{thm:rigid-field-iff}
+  \uses{def:rigid-field, def:alternating-matrix}
+  A map $v : K^d \to K^d$ is a rigid field if and only if there are an
+  alternating matrix $\Omega$ of order $d$ and a vector $t \in K^d$ with
+  $v(x) = \Omega x + t$ for every $x \in K^d$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:alternating-iff}
+  If $v(x) = \Omega x + t$, then
+  $(x - y) \cdot (v(x) - v(y)) = (x - y) \cdot \Omega (x - y) = 0$
+  (\cref{lem:alternating-iff}).
+
+  Conversely, let $v$ be a rigid field, and let $t = v(0)$ and
+  $u(x) = v(x) - t$. The condition for the points $x$ and $0$ says that
+  $x \cdot u(x) = 0$. We expand the condition for $x$ and $y$ and use this
+  twice. The result is $x \cdot u(y) = - y \cdot u(x)$ for all $x$, $y$.
+  For $x = e_i$ it says that the $i$-th coordinate of $u(y)$ is
+  $- y \cdot u(e_i)$. So $u(y) = \Omega y$, where $\Omega$ is the matrix
+  with the rows $-u(e_1), \dots, -u(e_d)$. Since $y \cdot \Omega y = 0$ for
+  every $y$, the matrix $\Omega$ is alternating
+  (\cref{lem:alternating-iff}).
+\end{proof}
+
+We now put $\Omega$ and $t$ into one matrix. It is this matrix, of order
+$d + 1$, that the three geometries have in common.
+
+\begin{lemma}[Rigid fields and alternating matrices of order $d + 1$]
+  \label{lem:rigid-field-equiv}
+  \uses{def:rigid-field, def:alternating-matrix, def:homogeneous-coords}
+  For an alternating matrix $A$ of order $d + 1$ and $x \in K^d$, let
+  $v_A(x)$ be the vector of the first $d$ coordinates of $A \bar x$. Then
+  $A \mapsto v_A$ is a linear isomorphism from the space of alternating
+  matrices of order $d + 1$ to the space of rigid fields of $K^d$.
+\end{lemma}
+\begin{proof}
+  \uses{thm:rigid-field-iff}
+  An alternating matrix of order $d + 1$ has the form
+  \[
+    A = \begin{pmatrix} \Omega & t \\ -t^\top & 0 \end{pmatrix}
+  \]
+  with $\Omega$ alternating of order $d$ and $t \in K^d$, and every such
+  $\Omega$ and $t$ occur. Then $v_A(x) = \Omega x + t$. So the map is well
+  defined and surjective (\cref{thm:rigid-field-iff}). It is injective,
+  since $t = v_A(0)$ and $\Omega e_i = v_A(e_i) - v_A(0)$.
+\end{proof}
+
+\begin{corollary}[The dimension of the space of rigid fields]
+  \label{cor:rigid-field-finrank}
+  \uses{def:rigid-field}
+  The rigid fields of $K^d$ form a vector space of dimension
+  $\binom{d+1}{2} = d(d+1)/2$.
+\end{corollary}
+\begin{proof}
+  \uses{lem:rigid-field-equiv, lem:alternating-finrank}
+  Combine \cref{lem:rigid-field-equiv} with
+  \cref{lem:alternating-finrank} for $n = d + 1$.
+\end{proof}
+
+\subsection{Rigid motions of the sphere and of hyperbolic space}
+\label{sec:space-forms-forms}
+
+The two curved geometries are defined in the same way, by a symmetric
+invertible matrix $p$ of order $d + 1$. The points are vectors $x$ on which
+$x \cdot p x$ has a fixed value, and the distance of $x$ and $y$ is a
+function of $x \cdot p y$.
+
+\begin{definition}[Sphere and hyperbolic space]
+  \label{def:sphere-hyperboloid}
+  The \emph{sphere} is $S^d = \{x \in \R^{d+1} : x \cdot x = 1\}$. Let
+  $\ell = \operatorname{diag}(1, \dots, 1, -1)$, of order $d + 1$.
+  \emph{Hyperbolic space} is
+  \[
+    H^d = \{x \in \R^{d+1} : x \cdot \ell x = -1,\ x_{d+1} > 0\}.
+  \]
+\end{definition}
+So $p = 1$ for the sphere and $p = \ell$ for hyperbolic space, of which we
+take one sheet of the hyperboloid. The distance of $x$ and $y$ is
+$\arccos(x \cdot y)$ on $S^d$ and $\operatorname{arcosh}(-x \cdot \ell y)$
+in $H^d$.
+
+\begin{lemma}[When a distance is constant to first order]
+  \label{lem:distance-derivative}
+  \begin{enumerate}
+    \item Let $p$ be a real matrix of order $n$, and let $x(t)$, $y(t)$ be
+      curves in $\R^n$ with derivatives $x'$, $y'$ at $t_0$. Then
+      $x(t) \cdot p\,y(t)$ has the derivative
+      $x' \cdot p\,y(t_0) + x(t_0) \cdot p\,y'$ at $t_0$.
+    \item Let $f$ be a real function with derivative $f'$ at $t_0$. If
+      $-1 < f(t_0) < 1$, then $\arccos f(t)$ has derivative $0$ at $t_0$ if
+      and only if $f' = 0$.
+    \item If instead $f(t_0) > 1$, then $\operatorname{arcosh} f(t)$ has
+      derivative $0$ at $t_0$ if and only if $f' = 0$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  (1) is the product rule. For (2) and (3), the derivatives are
+  $-f' / \sqrt{1 - f(t_0)^2}$ and $f' / \sqrt{f(t_0)^2 - 1}$.
+\end{proof}
+
+So let the points $x$ and $y$ move with velocities $u$ and $u'$, and
+suppose that they are neither equal nor, on the sphere, opposite. Then
+their distance is constant to first order if and only if
+$u \cdot p y + x \cdot p u' = 0$. The points stay on the sphere or on the
+hyperboloid to first order if and only if $u \cdot p x = 0$ and
+$u' \cdot p y = 0$.
+
+\begin{definition}[Field that preserves a form]
+  \label{def:form-field}
+  Let $p$ be a matrix of order $n$ over $K$, and let $X \subseteq K^n$. A
+  family of vectors $v_x \in K^n$, for $x \in X$, \emph{preserves $p$ to
+  first order} if
+  \[
+    v_x \cdot p x = 0
+    \qquad\text{and}\qquad
+    v_x \cdot p y + x \cdot p v_y = 0
+    \qquad\text{for all } x, y \in X.
+  \]
+\end{definition}
+For symmetric $p$ and $y = x$ the second condition says that
+$2\, v_x \cdot p x = 0$. So the first condition follows from it if
+$2 \ne 0$ in $K$. In characteristic two it does not: for $n = 1$ and
+$p = 1$ the family $v_x = x$ on $K$ satisfies only the second one.
+
+\begin{lemma}[The first condition follows]
+  \label{lem:form-field-iff}
+  \uses{def:form-field}
+  Let $2 \ne 0$ in $K$, and let $p$ be symmetric. Then a family
+  $(v_x)_{x \in X}$ preserves $p$ to first order if and only if
+  $v_x \cdot p y + x \cdot p v_y = 0$ for all $x, y \in X$.
+\end{lemma}
+\begin{proof}
+  Take $y = x$. Since $p$ is symmetric, $x \cdot p v_x = v_x \cdot p x$.
+\end{proof}
+
+We shall show that such a family is given by one matrix. The following
+lemma is the linear algebra behind this, and it contains no form.
+
+\begin{lemma}[One alternating matrix]
+  \label{lem:exists-unique-alternating}
+  \uses{def:alternating-matrix}
+  Let $(x_i)_{i \in I}$ be a family of vectors that spans $K^n$, and let
+  $(w_i)_{i \in I}$ be vectors in $K^n$ with $w_i \cdot x_i = 0$ and
+  $w_i \cdot x_j + w_j \cdot x_i = 0$ for all $i, j \in I$. Then there is
+  exactly one alternating matrix $A$ with $w_i = A x_i$ for every
+  $i \in I$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:alternating-iff}
+  Choose $J \subseteq I$ such that $(x_j)_{j \in J}$ is a basis of $K^n$.
+  There is exactly one matrix $A$ with $A x_j = w_j$ for every $j \in J$,
+  so at most one matrix is as required.
+
+  We show that $A$ is alternating. Let $y = \sum_{j \in J} c_j x_j$. In
+  $y \cdot A y = \sum_{i,j \in J} c_i c_j\, x_i \cdot w_j$ the terms with
+  $i = j$ are zero, and the terms of $(i,j)$ and $(j,i)$ cancel for
+  $i \ne j$. So $y \cdot A y = 0$, and $A$ is alternating
+  (\cref{lem:alternating-iff}).
+
+  Now let $i \in I$. For every $j \in J$ we have
+  $x_j \cdot A x_i = - x_i \cdot A x_j = - x_i \cdot w_j
+  = x_j \cdot w_i$. As the $x_j$ span $K^n$, it follows that
+  $A x_i = w_i$.
+\end{proof}
+
+\begin{theorem}[Fields that preserve a form]
+  \label{thm:form-field}
+  \uses{def:form-field, def:alternating-matrix}
+  Let $p$ be a symmetric invertible matrix of order $n$ over $K$, let
+  $X \subseteq K^n$ be a set that spans $K^n$, and let $(v_x)_{x \in X}$
+  preserve $p$ to first order. Then there is exactly one matrix $M$ such
+  that $p M$ is alternating and $v_x = M x$ for every $x \in X$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:exists-unique-alternating}
+  Let $w_x = p v_x$. As $p$ is symmetric,
+  $w_x \cdot y = v_x \cdot p y$ and $w_y \cdot x = x \cdot p v_y$. So
+  $w_x \cdot x = 0$ and $w_x \cdot y + w_y \cdot x = 0$ for all
+  $x, y \in X$. By \cref{lem:exists-unique-alternating} there is exactly
+  one alternating matrix $A$ with $p v_x = A x$ for every $x \in X$. The
+  matrices $M$ of the theorem are those for which $p M$ is this matrix, so
+  $M = p^{-1} A$ is the only one.
+\end{proof}
+Again no linearity and no continuity is assumed. That $X$ is a sphere or a
+hyperboloid is not used either: only the span of $X$ matters.
+
+\begin{lemma}[The field of a matrix]
+  \label{lem:tangent-matrix}
+  \uses{def:alternating-matrix, def:form-field}
+  Let $p$ be a symmetric matrix of order $n$ over $K$, and let $M$ be a
+  matrix of order $n$. Then $p M$ is alternating if and only if
+  $M x \cdot p x = 0$ for every $x \in K^n$. In this case the family
+  $x \mapsto M x$ preserves $p$ to first order, on every
+  $X \subseteq K^n$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:alternating-iff}
+  As $p$ is symmetric, $x \cdot (p M) y = M y \cdot p x$. The first claim
+  is \cref{lem:alternating-iff} for $A = p M$. The second is the last
+  claim of that lemma.
+\end{proof}
+
+\begin{corollary}[The dimension]
+  \label{cor:form-field-finrank}
+  \uses{def:form-field}
+  Let $p$ be a symmetric invertible matrix of order $n$ over $K$, and let
+  $X \subseteq K^n$ span $K^n$. The families $(v_x)_{x \in X}$ that
+  preserve $p$ to first order form a vector space of dimension
+  $\binom n2$.
+\end{corollary}
+\begin{proof}
+  \uses{thm:form-field, lem:tangent-matrix, lem:alternating-finrank}
+  By \cref{thm:form-field} and \cref{lem:tangent-matrix}, the linear map
+  that sends an alternating matrix $A$ to the family
+  $x \mapsto p^{-1} A x$ is an isomorphism onto this space. The dimension
+  is that of \cref{lem:alternating-finrank}.
+\end{proof}
+
+\begin{lemma}[The sphere and hyperbolic space span]
+  \label{lem:sphere-hyperboloid-span}
+  \uses{def:sphere-hyperboloid}
+  Each of $S^d$ and $H^d$ spans $\R^{d+1}$.
+\end{lemma}
+\begin{proof}
+  The unit vectors $e_1, \dots, e_{d+1}$ lie on $S^d$. The vectors
+  $e_{d+1}$ and $\frac34 e_i + \frac54 e_{d+1}$, for $i \le d$, lie in
+  $H^d$, since $\frac{9}{16} - \frac{25}{16} = -1$. They span
+  $\R^{d+1}$.
+\end{proof}
+
+\begin{corollary}[The rigid motions of $S^d$ and $H^d$]
+  \label{cor:sphere-hyperbolic-field}
+  \uses{def:sphere-hyperboloid, def:alternating-matrix}
+  \begin{enumerate}
+    \item Let $v_x \in \R^{d+1}$, for $x \in S^d$, be vectors with
+      $v_x \cdot y + x \cdot v_y = 0$ for all $x, y \in S^d$. Then there is
+      exactly one alternating matrix $\Omega$ with $v_x = \Omega x$ for
+      every $x \in S^d$.
+    \item Let $v_x \in \R^{d+1}$, for $x \in H^d$, be vectors with
+      $v_x \cdot \ell y + x \cdot \ell v_y = 0$ for all $x, y \in H^d$.
+      Then there is exactly one matrix $M$ such that $\ell M$ is
+      alternating and $v_x = M x$ for every $x \in H^d$.
+  \end{enumerate}
+\end{corollary}
+\begin{proof}
+  \uses{thm:form-field, lem:form-field-iff, lem:sphere-hyperboloid-span}
+  Both families preserve the form to first order
+  (\cref{lem:form-field-iff}), and both sets span
+  (\cref{lem:sphere-hyperboloid-span}). So \cref{thm:form-field} applies.
+\end{proof}
+So the rigid motions of $\R^d$, of $S^d$ and of $H^d$ form spaces of the
+same dimension $d(d+1)/2$ (\cref{cor:rigid-field-finrank},
+\cref{cor:form-field-finrank}). Each is a copy of the space of alternating
+matrices of order $d + 1$.
+
+\subsection{Frameworks of joints and bars}
+\label{sec:space-forms-frameworks}
+
+Let $V$ be a set, which may be infinite, and let $E$ be a set of pairs of
+elements of $V$. A framework has a joint for each $v \in V$ and a bar for
+each pair in $E$. We define its motions in $K^d$ and in the geometry of a
+form.
+
+\begin{definition}[Motions of a framework in $K^d$]
+  \label{def:joint-motions}
+  Let $x_v \in K^d$ for $v \in V$. A \emph{motion} of the framework $(E, x)$
+  is a family of velocities $u_v \in K^d$, for $v \in V$, with
+  \[
+    (x_a - x_b) \cdot (u_a - u_b) = 0 \qquad\text{for each bar } ab \in E.
+  \]
+\end{definition}
+
+\begin{definition}[Motions of a framework in the geometry of a form]
+  \label{def:joint-motions-form}
+  Let $p$ be a matrix of order $n$ over $K$, and let $y_v \in K^n$ for
+  $v \in V$. A \emph{motion of $(E, y)$ in the geometry of $p$} is a family
+  of velocities $u_v \in K^n$, for $v \in V$, with
+  \[
+    u_v \cdot p y_v = 0 \quad\text{for each } v \in V,
+    \qquad
+    u_a \cdot p y_b + y_a \cdot p u_b = 0
+    \quad\text{for each bar } ab \in E.
+  \]
+\end{definition}
+On $S^d$ and in $H^d$ the first condition says that $u_v$ is tangent at
+$y_v$. The second says that the length of the bar is constant to first
+order, if its ends are neither equal nor opposite
+(\cref{lem:distance-derivative}).
+
+\begin{definition}[Projective motions]
+  \label{def:projective-motions}
+  Let $y_v \in K^n$ for $v \in V$. A \emph{projective motion} of $(E, y)$
+  is a family of vectors $w_v \in K^n$, for $v \in V$, with
+  \[
+    w_v \cdot y_v = 0 \quad\text{for each } v \in V,
+    \qquad
+    w_a \cdot y_b + w_b \cdot y_a = 0
+    \quad\text{for each bar } ab \in E.
+  \]
+\end{definition}
+Each of the three definitions gives a linear space. No metric occurs in
+the last one. One may think of $w_v$ as a linear functional on $K^n$ that
+is zero at $y_v$. In statics, a force at the joint $y_v$ is a bivector
+$y_v \wedge f$, and $w_v \cdot f$ is the work that this force does in the
+motion.
+
+\begin{lemma}[From the geometry of a form to projective motions]
+  \label{lem:projective-motions-form}
+  \uses{def:joint-motions-form, def:projective-motions}
+  Let $p$ be a symmetric invertible matrix of order $n$, and let
+  $y_v \in K^n$ for $v \in V$. Then $(u_v) \mapsto (p u_v)$ is a linear
+  isomorphism from the space of motions of $(E, y)$ in the geometry of $p$
+  to the space of projective motions of $(E, y)$.
+\end{lemma}
+\begin{proof}
+  Let $w_v = p u_v$. As $p$ is symmetric,
+  $w_a \cdot y_b = u_a \cdot p y_b$ and $w_b \cdot y_a = y_a \cdot p u_b$.
+  So the conditions on $(u_v)$ are the conditions on $(w_v)$. The inverse
+  map is $w_v \mapsto p^{-1} w_v$.
+\end{proof}
+
+\begin{lemma}[From $K^d$ to projective motions]
+  \label{lem:projective-motions-euclidean}
+  \uses{def:joint-motions, def:projective-motions, def:homogeneous-coords}
+  Let $x_v \in K^d$ for $v \in V$. Then
+  $(u_v) \mapsto \bigl((u_v, -u_v \cdot x_v)\bigr)$ is a linear isomorphism
+  from the space of motions of $(E, x)$ in $K^d$ to the space of projective
+  motions of $(E, \bar x)$.
+\end{lemma}
+\begin{proof}
+  Let $w_v = (u_v, s_v)$ with $u_v \in K^d$ and $s_v \in K$. Then
+  $w_a \cdot \bar x_b = u_a \cdot x_b + s_a$. So $w_v \cdot \bar x_v = 0$
+  holds for each $v$ if and only if $s_v = - u_v \cdot x_v$ for each $v$.
+  Suppose that this is so. Then
+  \[
+    w_a \cdot \bar x_b + w_b \cdot \bar x_a
+      = u_a \cdot x_b - u_a \cdot x_a + u_b \cdot x_a - u_b \cdot x_b
+      = - (x_a - x_b) \cdot (u_a - u_b).
+  \]
+  So $(w_v)$ is a projective motion if and only if $(u_v)$ is a motion. The
+  inverse map takes $w_v$ to its first $d$ coordinates.
+\end{proof}
+
+\begin{theorem}[Joints and bars in every geometry]
+  \label{thm:joints-transfer}
+  \uses{def:joint-motions, def:joint-motions-form, def:homogeneous-coords}
+  Let $x_v \in K^d$ for $v \in V$, and let $p$ be a symmetric invertible
+  matrix of order $d + 1$. Then
+  \[
+    (u_v) \;\mapsto\; \bigl(p^{-1} (u_v, -u_v \cdot x_v)\bigr)
+  \]
+  is a linear isomorphism from the space of motions of $(E, x)$ in $K^d$ to
+  the space of motions of $(E, \bar x)$ in the geometry of $p$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:projective-motions-form, lem:projective-motions-euclidean}
+  Compose the isomorphism of \cref{lem:projective-motions-euclidean} with
+  the inverse of that of \cref{lem:projective-motions-form}, for
+  $n = d + 1$ and $y = \bar x$.
+\end{proof}
+Nothing is assumed of the points. They may coincide, lie in a hyperplane,
+or satisfy $\bar x_v \cdot p \bar x_v = 0$.
+
+\medskip
+
+A framework is infinitesimally rigid if each of its motions is the
+restriction of a rigid motion of the whole space. This notion is the same
+in the three settings.
+
+\begin{definition}[Every motion is a motion of the space]
+  \label{def:joint-rigid}
+  \uses{def:joint-motions, def:joint-motions-form, def:rigid-field}
+  A framework $(E, x)$ in $K^d$ is \emph{rigid} if for each motion $(u_v)$
+  there is a rigid field $f$ of $K^d$ with $u_v = f(x_v)$ for every
+  $v \in V$. A framework $(E, y)$ in $K^n$ is \emph{rigid in the geometry of
+  $p$} if for each motion $(u_v)$ in this geometry there is a matrix $M$
+  with $M z \cdot p z = 0$ for every $z \in K^n$ and with $u_v = M y_v$ for
+  every $v \in V$.
+\end{definition}
+
+\begin{definition}[Projectively rigid]
+  \label{def:projective-rigid}
+  \uses{def:projective-motions, def:alternating-matrix}
+  Let $y_v \in K^n$ for $v \in V$. The framework $(E, y)$ is
+  \emph{projectively rigid} if for each projective motion $(w_v)$ there is
+  an alternating matrix $A$ with $w_v = A y_v$ for every $v \in V$.
+\end{definition}
+
+\begin{lemma}[Rigid and projectively rigid]
+  \label{lem:projective-rigid-iff}
+  \uses{def:joint-rigid, def:projective-rigid}
+  \begin{enumerate}
+    \item Let $p$ be a symmetric invertible matrix of order $n$. Then
+      $(E, y)$ is rigid in the geometry of $p$ if and only if it is
+      projectively rigid.
+    \item Let $x_v \in K^d$ for $v \in V$. Then $(E, x)$ is rigid in $K^d$
+      if and only if $(E, \bar x)$ is projectively rigid.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \uses{lem:projective-motions-form, lem:projective-motions-euclidean,
+    lem:tangent-matrix, lem:rigid-field-equiv, lem:alternating-iff}
+  (1) Let $M$ and $A = p M$ be matrices. Then $M z \cdot p z = 0$ for every
+  $z$ if and only if $A$ is alternating (\cref{lem:tangent-matrix}). The
+  isomorphism of \cref{lem:projective-motions-form} takes $(M y_v)$ to
+  $(A y_v)$. So a motion is of the first form if and only if its image is
+  of the second.
+
+  (2) Let $A$ be an alternating matrix of order $d + 1$, and let $f$ be its
+  rigid field, so that $A \bar x = (f(x), s)$ for some $s \in K$. By
+  \cref{lem:alternating-iff},
+  $0 = \bar x \cdot A \bar x = x \cdot f(x) + s$. So
+  $A \bar x = (f(x), -f(x) \cdot x)$, and the isomorphism of
+  \cref{lem:projective-motions-euclidean} takes $(f(x_v))$ to
+  $(A \bar x_v)$. Every rigid field is the field of some $A$
+  (\cref{lem:rigid-field-equiv}).
+\end{proof}
+
+\begin{theorem}[Rigid in one geometry, rigid in every one]
+  \label{thm:joints-rigid-transfer}
+  \uses{def:joint-rigid, def:homogeneous-coords}
+  Let $x_v \in K^d$ for $v \in V$, and let $p$ be a symmetric invertible
+  matrix of order $d + 1$. Then $(E, \bar x)$ is rigid in the geometry of
+  $p$ if and only if $(E, x)$ is rigid in $K^d$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:projective-rigid-iff}
+  By \cref{lem:projective-rigid-iff}, each is equivalent to $(E, \bar x)$
+  being projectively rigid.
+\end{proof}
+
+The vectors $\bar x_v$ do not lie on $S^d$ or $H^d$, but suitable
+multiples of them do. Multiples, and invertible linear maps, do not change
+the space of projective motions, up to isomorphism.
+
+\begin{lemma}[Multiples and linear maps]
+  \label{lem:projective-motions-invariance}
+  \uses{def:projective-motions, def:projective-rigid}
+  Let $y_v \in K^n$ for $v \in V$.
+  \begin{enumerate}
+    \item Let $c_v \in K$ be nonzero for each $v \in V$. Then
+      $(w_v) \mapsto (c_v w_v)$ is a linear isomorphism from the space of
+      projective motions of $(E, y)$ to that of $(E, (c_v y_v))$.
+    \item Let $g$ be an invertible matrix of order $n$. Then
+      $(w_v) \mapsto ((g^{-1})^\top w_v)$ is a linear isomorphism from the
+      space of projective motions of $(E, y)$ to that of $(E, (g y_v))$.
+    \item If $(E, y)$ is projectively rigid, so are $(E, (c_v y_v))$ and
+      $(E, (g y_v))$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \uses{lem:alternating-iff}
+  (1) The left sides of the conditions for $(c_v w_v)$ and $(c_v y_v)$ are
+  those for $(w_v)$ and $(y_v)$, multiplied by $c_v^2$ and by $c_a c_b$. The
+  inverse map is given by the scalars $c_v^{-1}$.
+
+  (2) We have $(g^{-1})^\top w \cdot g y = w \cdot y$ for all $w$ and $y$,
+  so the conditions do not change. The inverse map is given by $g^{-1}$.
+
+  (3) If $w_v = A y_v$, then $c_v w_v = A (c_v y_v)$, and
+  $(g^{-1})^\top w_v = A' (g y_v)$ with $A' = (g^{-1})^\top A\, g^{-1}$.
+  This matrix is alternating, since
+  $z \cdot A' z = g^{-1} z \cdot A (g^{-1} z) = 0$ for every $z$
+  (\cref{lem:alternating-iff}).
+\end{proof}
+
+\begin{theorem}[Any multiples of the vectors]
+  \label{thm:joints-transfer-multiples}
+  \uses{def:joint-motions, def:joint-motions-form, def:joint-rigid,
+    def:homogeneous-coords}
+  Let $x_v \in K^d$ and let $c_v \in K$ be nonzero, for $v \in V$. Let $p$
+  be a symmetric invertible matrix of order $d + 1$. Then the space of
+  motions of $(E, (c_v \bar x_v))$ in the geometry of $p$ and the space of
+  motions of $(E, x)$ in $K^d$ have the same dimension, and
+  $(E, (c_v \bar x_v))$ is rigid in the geometry of $p$ if and only if
+  $(E, x)$ is rigid in $K^d$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:projective-motions-form, lem:projective-motions-euclidean,
+    lem:projective-rigid-iff, lem:projective-motions-invariance}
+  By \cref{lem:projective-motions-form} and
+  \cref{lem:projective-motions-euclidean}, the two spaces are isomorphic to
+  the spaces of projective motions of $(E, (c_v \bar x_v))$ and of
+  $(E, \bar x)$. These are isomorphic
+  (\cref{lem:projective-motions-invariance}(1)). For rigidity, use
+  \cref{lem:projective-rigid-iff} and
+  \cref{lem:projective-motions-invariance}(3), for the scalars $c_v$ and
+  for the scalars $c_v^{-1}$.
+\end{proof}
+
+The same argument gives the projective invariance in $K^d$ itself. A
+projective map of $K^d$ is given by an invertible matrix $g$ of order
+$d + 1$. It takes the point $x$ to the point $x'$ with
+$g \bar x = c\, \bar x'$ for some $c \ne 0$. There is no such point if the
+last coordinate of $g \bar x$ is zero, and then the map takes $x$ to
+infinity.
+
+\begin{theorem}[Projective invariance; Rankine, Liebmann, Sauer]
+  \label{thm:joints-projective}
+  \uses{def:joint-motions, def:joint-rigid, def:homogeneous-coords}
+  Let $g$ be an invertible matrix of order $d + 1$ over $K$. Let
+  $x_v, x'_v \in K^d$ and let $c_v \in K$ be nonzero, with
+  $g \bar x_v = c_v \bar x'_v$, for $v \in V$. Then the spaces of motions
+  of $(E, x)$ and $(E, x')$ have the same dimension, and if $(E, x)$ is
+  rigid, so is $(E, x')$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:projective-motions-euclidean, lem:projective-rigid-iff,
+    lem:projective-motions-invariance}
+  By \cref{lem:projective-motions-invariance}, the spaces of projective
+  motions of $(E, \bar x)$, of $(E, (g \bar x_v)) = (E, (c_v \bar x'_v))$
+  and of $(E, \bar x')$ are isomorphic, and if the first framework is
+  projectively rigid, so is the last. Now use
+  \cref{lem:projective-motions-euclidean} and
+  \cref{lem:projective-rigid-iff}.
+\end{proof}
+For bodies and hinges, the corresponding theorem in projective space is
+\cref{thm:projective-invariance}.
+
+\subsection{Two meanings of ``rigid''}
+\label{sec:space-forms-two-meanings}
+
+In \cref{sec:frameworks} a framework in $\R^d$ is infinitesimally rigid if
+its space of motions has dimension at most $d(d+1)/2$
+(\cref{def:isInfinitesimallyRigid}). In \cref{def:joint-rigid} it is rigid
+if every motion is a motion of the whole space. We show that the second
+implies the first, and that the two agree when the points span enough. We
+need this in the plane, for Laman's theorem.
+
+\begin{lemma}[An alternating matrix that is zero on a hyperplane]
+  \label{lem:alternating-hyperplane}
+  \uses{def:alternating-matrix}
+  Let $A$ be an alternating matrix of order $n$, and let
+  $W \subseteq K^n$ be a linear subspace with $\dim W \ge n - 1$. If
+  $A x = 0$ for every $x \in W$, then $A = 0$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:alternating-iff}
+  Let $y \in K^n$ with $y \notin W$. Then every vector of $K^n$ has the
+  form $x + t y$ with $x \in W$ and $t \in K$. By
+  \cref{lem:alternating-iff},
+  $(x + t y) \cdot A y = - y \cdot A x + t\, y \cdot A y = 0$. So
+  $A y = 0$.
+\end{proof}
+
+\begin{lemma}[Rigid, by the dimension]
+  \label{lem:projective-rigid-finrank}
+  \uses{def:projective-rigid, def:projective-motions}
+  Let $y_v \in K^n$ for $v \in V$.
+  \begin{enumerate}
+    \item If $(E, y)$ is projectively rigid, its space of projective
+      motions has dimension at most $\binom n2$.
+    \item Let $V$ be finite, and let the vectors $y_v$ span a subspace of
+      dimension at least $n - 1$. If the space of projective motions of
+      $(E, y)$ has dimension at most $\binom n2$, then $(E, y)$ is
+      projectively rigid.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \uses{lem:alternating-iff, lem:alternating-finrank,
+    lem:alternating-hyperplane}
+  Consider the linear map that sends an alternating matrix $A$ of order $n$
+  to the family $(A y_v)$. This family is a projective motion, by
+  \cref{lem:alternating-iff}, and $(E, y)$ is projectively rigid if and
+  only if every projective motion is in the image. The alternating matrices
+  form a space of dimension $\binom n2$ (\cref{lem:alternating-finrank}),
+  which gives (1). In (2) the map is injective: if $A y_v = 0$ for every
+  $v$, then $A$ is zero on a subspace of dimension at least $n - 1$, so
+  $A = 0$ (\cref{lem:alternating-hyperplane}). So its image has dimension
+  $\binom n2$, and it is the whole space of projective motions.
+\end{proof}
+
+\begin{theorem}[The two meanings of ``rigid'']
+  \label{thm:joint-rigid-finrank}
+  \uses{def:joint-rigid, def:joint-motions, def:homogeneous-coords}
+  Let $V$ be finite, and let $x_v \in K^d$ for $v \in V$.
+  \begin{enumerate}
+    \item If $(E, x)$ is rigid, its space of motions has dimension at most
+      $d(d+1)/2$.
+    \item The converse holds if the vectors $\bar x_v$ span a subspace of
+      dimension at least $d$.
+    \item The converse holds if $d = 2$ and $|V| \ge 2$.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  \uses{lem:projective-rigid-finrank, lem:projective-rigid-iff,
+    lem:projective-motions-euclidean}
+  By \cref{lem:projective-motions-euclidean} and
+  \cref{lem:projective-rigid-iff}(2), we may consider the projective
+  motions of $(E, \bar x)$. So (1) and (2) are
+  \cref{lem:projective-rigid-finrank} for $n = d + 1$.
+
+  For (3), let the space of motions have dimension at most $3$. If all
+  points $x_v$ are equal, then every family $(u_v)$ is a motion, and the
+  space of motions has dimension $2 |V| \ge 4$, a contradiction. So
+  $x_a \ne x_b$ for some $a, b \in V$. Then $\bar x_a$ and $\bar x_b$ are
+  linearly independent, and (2) applies.
+\end{proof}
+The vectors $\bar x_v$ span a subspace of dimension at least $d$ if and
+only if the points $x_v$ do not all lie in an affine subspace of dimension
+$d - 2$. Without this condition the converse fails. For two joints in
+$\R^3$ without a bar, the space of motions has dimension
+$6 = \binom{4}{2}$, but the joints can move apart.
+
+\subsection{Generic rigidity in the three geometries}
+\label{sec:space-forms-generic}
+
+We now take $K = \R$ and a graph $G$ on a finite set $V$, whose edges are
+the bars. We compare the frameworks in $\R^d$ with those on $S^d$ and in
+$H^d$. A \emph{framework on $S^d$} is a family $y_v \in S^d$, for
+$v \in V$, and its motions are those of \cref{def:joint-motions-form} for
+$p = 1$. A \emph{framework in $H^d$} is a family $y_v \in H^d$, and its
+motions are those for $p = \ell$.
+
+\begin{lemma}[The kernel of the rigidity map]
+  \label{lem:rigidityMap-ker-joint-motions}
+  \uses{def:rigidityMap, def:joint-motions}
+  Let $x$ be a framework on $V$ in $\R^d$. Then $\ker R(G, x)$ is the space
+  of motions of $(E(G), x)$. In particular, $x$ is infinitesimally rigid
+  for $G$ (\cref{def:isInfinitesimallyRigid}) if and only if the space of
+  motions of $(E(G), x)$ has dimension at most $d(d+1)/2$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:rigidityMap-apply}
+  The entry of $R(G, x)(u)$ at an edge $ab$ is
+  $(x_a - x_b) \cdot (u_a - u_b)$ (\cref{lem:rigidityMap-apply}).
+\end{proof}
+
+\begin{theorem}[Frameworks in $\R^d$, on $S^d$ and in $H^d$]
+  \label{thm:space-forms-partners}
+  \uses{def:sphere-hyperboloid, def:joint-motions, def:joint-motions-form}
+  Let $V$ be finite, and let $X$ be $S^d$ or $H^d$. For every framework $y$
+  on $V$ in $X$ there is a framework $x$ on $V$ in $\R^d$, and for every
+  framework $x$ on $V$ in $\R^d$ there is a framework $y$ on $V$ in $X$,
+  such that for every set $E$ of bars the spaces of motions of $(E, y)$ in
+  $X$ and of $(E, x)$ in $\R^d$ have the same dimension.
+\end{theorem}
+\begin{proof}
+  \uses{thm:joints-transfer-multiples, lem:projective-motions-form,
+    lem:projective-motions-euclidean, lem:projective-motions-invariance}
+  \emph{From $\R^d$ to $S^d$.} Let $c_v = (\bar x_v \cdot \bar x_v)^{-1/2}$
+  and $y_v = c_v \bar x_v$. Then $y_v \in S^d$, and
+  \cref{thm:joints-transfer-multiples} applies.
+
+  \emph{From $\R^d$ to $H^d$.} If we multiply all $x_v$ by one number
+  $t \ne 0$, the space of motions of $(E, x)$ does not change. As $V$ is
+  finite, we may therefore assume that $x_v \cdot x_v < 1$ for every $v$.
+  Then $\bar x_v \cdot \ell \bar x_v = x_v \cdot x_v - 1 < 0$. Let
+  $c_v = (1 - x_v \cdot x_v)^{-1/2}$ and $y_v = c_v \bar x_v$. Then
+  $y_v \in H^d$, and \cref{thm:joints-transfer-multiples} applies.
+
+  \emph{From $H^d$ to $\R^d$.} The last coordinate $c_v$ of $y_v$ is
+  positive, so $y_v = c_v \bar x_v$ for some $x_v \in \R^d$. Again
+  \cref{thm:joints-transfer-multiples} applies.
+
+  \emph{From $S^d$ to $\R^d$.} Here the last coordinate of $y_v$ may be
+  zero, so we first apply a linear map. The vectors $y_v$ and $e_{d+1}$ are
+  finitely many nonzero vectors, so there is a linear functional $f$ on
+  $\R^{d+1}$ that is zero at none of them. Let $g$ be the linear map that
+  sends $z$ to $(z_1, \dots, z_d, f(z))$. It is injective: if $g z = 0$,
+  then $z = s\, e_{d+1}$ and $s f(e_{d+1}) = 0$, so $z = 0$. The last
+  coordinate $c_v = f(y_v)$ of $g y_v$ is not zero, so
+  $g y_v = c_v \bar x_v$ for some $x_v \in \R^d$. By
+  \cref{lem:projective-motions-form},
+  \cref{lem:projective-motions-invariance} and
+  \cref{lem:projective-motions-euclidean}, the space of motions of $(E, y)$
+  is isomorphic to the spaces of projective motions of $(E, y)$, of
+  $(E, (c_v \bar x_v))$ and of $(E, \bar x)$, and to the space of motions of
+  $(E, x)$.
+
+  In each case the second framework does not depend on $E$.
+\end{proof}
+
+\begin{theorem}[Generic rigidity in the three geometries]
+  \label{thm:space-forms-generically-rigid}
+  \uses{def:isGenericallyRigid, def:sphere-hyperboloid,
+    def:joint-motions-form}
+  Let $G$ be a graph on a finite set $V$. The following are equivalent.
+  \begin{enumerate}
+    \item $G$ is generically rigid in dimension $d$.
+    \item The space of motions of $G$ at some framework on $S^d$ has
+      dimension at most $d(d+1)/2$.
+    \item The space of motions of $G$ at some framework in $H^d$ has
+      dimension at most $d(d+1)/2$.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  \uses{thm:space-forms-partners, lem:rigidityMap-ker-joint-motions}
+  By \cref{lem:rigidityMap-ker-joint-motions}, (1) says that the space of
+  motions of $G$ at some framework in $\R^d$ has dimension at most
+  $d(d+1)/2$. Now use \cref{thm:space-forms-partners}.
+\end{proof}
+
+\subsection{Laman's theorem on \texorpdfstring{$S^2$ and in $H^2$}{S\^{}2 and in H\^{}2}}
+\label{sec:space-forms-laman}
+
+In the plane Laman's theorem (Pollaczek-Geiringer~\cite{pollaczekGeiringer1927},
+Laman~\cite{laman1970}) characterizes the generically rigid graphs. The
+same graphs are characterized on the sphere and in the hyperbolic plane.
+Here ``rigid'' has the strong meaning of \cref{def:joint-rigid}.
+
+\begin{theorem}[Laman's theorem on $S^2$ and in $H^2$]
+  \label{thm:space-forms-laman}
+  \uses{def:joint-rigid, def:sphere-hyperboloid, def:isLaman}
+  Let $G$ be a graph on a finite set $V$ with $|V| \ge 2$. The following
+  are equivalent.
+  \begin{enumerate}
+    \item $G$ has a rigid framework on $S^2$.
+    \item $G$ has a rigid framework in $H^2$.
+    \item $G$ has a spanning subgraph that is Laman.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  \uses{thm:isGenericallyRigid-two-iff-exists-isLaman-le,
+    thm:space-forms-generically-rigid, thm:joint-rigid-finrank,
+    thm:joints-transfer-multiples, lem:projective-rigid-iff,
+    lem:projective-rigid-finrank, lem:projective-motions-form,
+    lem:rigidityMap-ker-joint-motions, thm:space-forms-partners}
+  By Laman's theorem
+  (\cref{thm:isGenericallyRigid-two-iff-exists-isLaman-le}), (3) says that
+  $G$ is generically rigid in dimension~$2$.
+
+  If $G$ has a rigid framework on $S^2$ or in $H^2$, its space of motions
+  has dimension at most $3$ (\cref{lem:projective-rigid-iff},
+  \cref{lem:projective-rigid-finrank}, \cref{lem:projective-motions-form}).
+  So $G$ is generically rigid in dimension~$2$
+  (\cref{thm:space-forms-generically-rigid}).
+
+  Conversely, let $G$ be generically rigid in dimension~$2$. Then the space
+  of motions of $G$ at some framework $x$ in $\R^2$ has dimension at most
+  $3$ (\cref{lem:rigidityMap-ker-joint-motions}). So $(E(G), x)$ is rigid,
+  since $|V| \ge 2$ (\cref{thm:joint-rigid-finrank}(3)). As in the proof of
+  \cref{thm:space-forms-partners}, there are multiples of the vectors
+  $\bar x_v$ on $S^2$, and, after multiplication of all $x_v$ by one
+  number, in $H^2$. By \cref{thm:joints-transfer-multiples} the frameworks
+  of these multiples are rigid.
+\end{proof}
+
+\subsection{The generic rank, and squares of graphs}
+\label{sec:space-forms-rank}
+
+Generic rigidity is a statement about one value of the rank function
+$r_d$ of the generic rigidity matroid $\mathcal{R}_d(V)$
+(\cref{def:genericRank}). The other values are the same in the three
+geometries too, and so is the matroid.
+
+\begin{theorem}[The generic rank in the three geometries]
+  \label{thm:space-forms-generic-rank}
+  \uses{def:genericRank, def:sphere-hyperboloid, def:joint-motions-form}
+  Let $V$ be finite, and let $X$ be $S^d$ or $H^d$. For every graph $G$ on
+  $V$ and every framework on $V$ in $X$, the space of motions of $G$ has
+  dimension at least $d|V| - r_d(G)$. There is a framework on $V$ in $X$ at
+  which equality holds for every graph $G$ on $V$.
+\end{theorem}
+\begin{proof}
+  \uses{thm:space-forms-partners, lem:rigidityMap-ker-joint-motions,
+    lem:rigidityMap-rank-at-generic, lem:exists-generic-placement,
+    lem:framework-finrank}
+  By \cref{thm:space-forms-partners} we may replace $X$ by $\R^d$. There
+  the space of motions of $G$ at a framework $x$ is $\ker R(G, x)$
+  (\cref{lem:rigidityMap-ker-joint-motions}), and its dimension is $d|V|$
+  minus the rank of $R(G, x)$. This rank is at most $r_d(G)$, and it equals
+  $r_d(G)$ for every $G$ at a placement that is generic for row
+  independence (\cref{lem:rigidityMap-rank-at-generic}). Such a placement
+  exists (\cref{lem:exists-generic-placement}).
+\end{proof}
+
+\begin{corollary}[Squares of graphs in $S^3$ and $H^3$]
+  \label{cor:space-forms-square}
+  \uses{def:square-graph, def:D-deficiency, def:sphere-hyperboloid,
+    def:joint-motions-form}
+  Let $G$ be a simple graph of minimum degree at least two on a finite,
+  nonempty set $V$, and let $X$ be $S^3$ or $H^3$. The least dimension of
+  the space of motions of $G^2$ at a framework on $V$ in $X$ is
+  $6 + \operatorname{def}(\tilde G)$.
+\end{corollary}
+\begin{proof}
+  \uses{thm:space-forms-generic-rank, cor:molecule-rank-formula}
+  By \cref{thm:space-forms-generic-rank} the least dimension is
+  $3|V| - r_3(G^2)$. By the molecule rank formula
+  (\cref{cor:molecule-rank-formula}),
+  $r_3(G^2) = 3|V| - 6 - \operatorname{def}(\tilde G)$.
+\end{proof}
