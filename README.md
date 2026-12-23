@@ -284,11 +284,21 @@ dimensions, and some open questions. Behind it, six chapters give the proof
 in full in every dimension, each result once, in place of the three earlier
 ones. Some of the Lean proofs follow shorter arguments found for the text.
 
-Phase 46, in progress, asks which multigraphs have a nondegenerate pencil
-realization. Two conditions on the graph decide it, which is now proved in
-Lean in every dimension. The theorem's last claim, which had supposed that
-the graph has a nondegenerate realization, is now stated by these
-conditions.
+Phase 46 (closed 2026-12-23) answered two questions that this account had
+left open. The first is which multigraphs have a nondegenerate pencil
+realization. Over every infinite field and in every dimension `d ≥ 3`, a
+finite multigraph without loops has one if and only if every body of degree
+at least three has at most two neighbours of degree at least three, and no
+triangle contains two bodies of degree at least three
+(`pencilNondegFeasible_iff` at `d = 3`,
+`gradedPencilNondegFeasible_iff_hub_conditions` in dimension `d`). So the
+theorem's last claim, which had supposed that the graph has a nondegenerate
+realization, is now stated by these two conditions. The second question is
+which multigraphs with parallel edges satisfy the conclusion of the claim on
+distinct points. A multigraph without loops and with at least one body does
+if and only if the two ends of any two parallel edges lie in a set of bodies
+whose simple graph, with one edge between any two adjacent bodies of the set,
+has deficiency zero.
 
 See `ROADMAP.md` for the canonical hand-off doc — directory layout, status,
 mathematical plan, and engineering conventions. `DESIGN.md` carries

@@ -828,11 +828,13 @@ changed. Summary: ROADMAP §44. **Phase 45** (PENCIL-READ, plan `notes/Phase45-d
 made readable to a rigidity theorist, by a new chapter (45a, PAPER) and then the three pencil
 chapters rebuilt behind it as six (45b, GROUNDWORK; 45c, MERGE; 45d, RESTRUCTURE,
 `notes/Phase45d.md`), no main result's statement changed. Summary: ROADMAP §45. **Phase 46** (PENCIL-NONDEG,
-`notes/Phase46.md`; proof `notes/PencilNondeg.md`) opened 2026-12-22 with the PI, in progress: which multigraphs have a
-nondegenerate pencil realization, two conditions on the graph, and claim (c) restated with them. Summary: ROADMAP §46.
-Still queued, codenamed: **PENCIL-FIGURES** (figures for the pencil chapters, the next phase to open, with the PI),
-planned in `notes/Phase45-design.md` §9.4; **ORIGAMI** (the planar-blocks / molecular-origami
-conjecture, `notes/Origami.md`, after it, with the PI), **PIN** (a second,
+`notes/Phase46.md`; proof `notes/PencilNondeg.md`) opened 2026-12-22 with the PI and closed 2026-12-23: which multigraphs
+have a nondegenerate pencil realization, by two conditions on the graph, claim (c) as an equivalence with them, and which
+multigraphs satisfy claim (b). Summary: ROADMAP §46.
+Still queued, codenamed: **PENCIL-STEPS** (a Lean cleanup of the pencil induction at `d = 3`, the next phase to open, with the
+PI); **PENCIL-FIGURES** (figures for the pencil chapters, after it, with the PI), planned in `notes/Phase45-design.md` §9.4;
+**LIFT-RANK** (ORIGAMI, the planar-blocks / molecular-origami conjecture, and IDENT-PANEL as one question,
+`notes/LiftRank.md`, `notes/Origami.md`), **PIN** (a second,
 independent proof of the 2-d molecular conjecture by Jackson–Jordán 2008's
 pin-collinear route, re-scoped at 40a's close; unplanned), **UPSTREAM** (mathlib upstreaming) and
 **VERSO** (the paused verso-blueprint port).

@@ -47,14 +47,20 @@ with ORIGAMI since 2026-12-22, as LIFT-RANK.
   constraints, a deeper stratum below ORIGAMI's. Only meaningful after
   ORIGAMI.
 
-- **Nondegenerate pencil realizations** — which graphs have one?
-  Queued by the PI on 2026-11-18 as PENCIL-NONDEG, and opened on 2026-12-22 as Phase 46
-  (ROADMAP §46): this entry is a pointer. The two known necessary conditions suffice, by a proof on
-  paper that the phase formalizes (`notes/PencilNondeg.md`).
+- **Nondegenerate pencil realizations** — which graphs have one? Queued by the PI on 2026-11-18 as PENCIL-NONDEG, opened on
+  2026-12-22 as Phase 46 and closed 2026-12-23 (ROADMAP §46): this entry is a pointer. The two known necessary conditions
+  suffice (`thm:pencil-nondegenerate-characterization`; `notes/PencilNondeg.md`).
+- **Two questions Phase 46 leaves** (2026-12-23); neither has a first experiment. *Which multigraphs with the two conditions have a
+  nondegenerate realization at the deficiency rank?* Claim (c) settles the simple graphs. Parallel edges share a hinge, so
+  `def_d(G) = def_d(G_s)` is necessary, as in `thm:pencil-parallel-edges`. Whether it is sufficient is open: the degrees of `G`
+  count parallel edges, so `G` can have more bodies of degree at least three than its simple graph `G_s`. *How large must a finite
+  field be for a given graph with the two conditions to have a nondegenerate realization over it?* Over every finite field some
+  graph has none (`lem:pencil-finite-field`).
 - **Four more questions the pencil theorem leaves**, recorded
   2026-11-18 from PENCIL-READ (`notes/Phase45-design.md` §7, with what
   is known of each). Which multigraphs satisfy claim (b)? (Answered in
-  Phase 46, `thm:pencil-parallel-edges`.) Can claim
+  Phase 46, `thm:pencil-parallel-edges`, and the next in part,
+  `thm:pencil-distinct-points-panels`.) Can claim
   (b) give distinct points and distinct panels together, beyond simple
   two-edge-connected graphs with no planar-rigid set? Is dimension
   three the hardest case? Does the theorem fail over finite fields, or

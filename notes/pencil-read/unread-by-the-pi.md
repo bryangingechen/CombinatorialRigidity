@@ -3,8 +3,8 @@
 Phase 45 closed on 2026-12-22, at the PI's word, before the PI had read all of it (`notes/Phase45d.md`, *Decisions*).
 This is the list of what is not read, in the order of the blueprint, with the labels of today. **PENCIL-FIGURES takes
 the PI's comments on it at its open** (`notes/Phase45-design.md` §9.4), with the findings on the Lean and the two open
-points at the end of this file. **Phase 46 (PENCIL-NONDEG) runs first and changes some of this text**; each of its
-commits adds here what it changed.
+points at the end of this file. **Phase 46 (PENCIL-NONDEG) ran first and changed some of this text**: section 8
+lists what it changed.
 
 **How to use it.** Three chapters are to be read whole; the rest is passages of chapters that the PI has read. The files
 linked here are the accounts of the commits, with every call of a writer. Most were written before the labels were
@@ -210,6 +210,10 @@ log's list. They were found at the close, in the history of the files.
     `lem:pencil-nondegenerate-necessary` is gone, as the Lean now follows the proof;
   - `pencil-nondegenerate.tex`, `sec:pencil-parametrization`: in the proof of `thm:pencil-nondegenerate-characterization`,
     condition (iii) at a body with two neighbours, now in two cases in place of three.
+- Item 9b (2026-12-23), the close:
+  - `pencil-nondegenerate.tex`: the last sentence of the opening of `sec:pencil-parametrization`, new; the second sentence of the
+    opening of `sec:pencil-claim-c-theorem`;
+  - `intro.tex`: the sentences on phase 46.
 
 ## The findings on the Lean
 

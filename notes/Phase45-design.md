@@ -10,7 +10,7 @@ diagnosis at the open (§2), the layers by stable code (§3), the test of the re
 outline and glossary of the new chapter (§5), the simplifications found on the way (§6),
 the open questions (§7), the plan of 45b with its rename table (§8) and the rest of the rebuild,
 MERGE and RESTRUCTURE (§9). **What is still live is §7 and §9.4**, the plan of PENCIL-FIGURES. PENCIL-NONDEG opened first, on
-2026-12-22, as Phase 46 (`notes/Phase46.md`): its question is answered on paper (`notes/PencilNondeg.md`).
+2026-12-22, as Phase 46, and closed 2026-12-23 (`notes/Phase46.md`): its question is answered, in Lean.
 At the close §5.3 to §5.17, §6, §8, §9.2 and §9.3 were shortened to verdicts; their full text is this file at commit
 `58934279`. Labels in §5 to §9 are those of their dates (`notes/pencil-read/item12-labels.md` has the last renames).
 

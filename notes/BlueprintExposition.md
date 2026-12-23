@@ -2105,6 +2105,19 @@ entries, those sections and the git history have each): `lem:case-III-claim-6-11
 `thm:pencil-x0-contract-rigid`, `thm:pencil-x0-generic-attains`, `thm:pencil-x0-splitoff`.
 **Result: unchanged, 0 pending / 50 done / 1 closed as superseded** (of 51).
 
+### Phase 46 (PENCIL-NONDEG: which multigraphs have a nondegenerate pencil realization, structural edit — no new chapter)
+
+**No new entries — judged at the close (2026-12-23).** The source is the project's own proof on paper (`notes/PencilNondeg.md` §2),
+and no node turned out harder than it was scoped. Each new argument is written out in full in its proof: the choice of
+indices for standard basis vectors (`thm:pencil-nondegenerate-characterization`, reused by `lem:pencil-path-independent` and
+`lem:pencil-distinct-panels`), the count in every dimension (`lem:pencil-d-nondegenerate-necessary`), the subdivided complete
+graph (`lem:pencil-finite-field`), the deficiency rank with distinct points and panels (`thm:pencil-distinct-points-panels`), and
+the merging of partitions along sets of deficiency zero (`lem:deficiency-added-edges`), behind `thm:pencil-parallel-edges`. Where
+an argument changed it became shorter: `lem:pencil-nondegenerate-dimensions`, without a projection to `K⁴`, and
+`lem:pencil-nondegenerate-restrict`, without a hypothesis on the neighbours lost. The close's read of `pencil-nondegenerate.tex` from
+start to finish found no false statement and no formalization aside; it changed the openings of two subsections.
+**Result: unchanged, 0 pending / 50 done / 1 closed as superseded** (of 51).
+
 ## Retroactive coverage
 
 - **Molecular program (Phases 17–22a): scanned 2026-06-04** — candidates folded

@@ -204,11 +204,18 @@ working in rigidity theory can follow it, with no change to what the
 theorem says: one new chapter is read from start to finish, with examples
 and figures, and behind it six chapters give the proof in full in every
 dimension, in place of the three earlier ones.
-Phase 46, in progress, asks which multigraphs have a nondegenerate
-pencil realization. Two conditions on the graph decide it, which is now
-proved in Lean in every dimension. The theorem's last claim, which had
-supposed that the graph has a nondegenerate realization, is now stated by
-these conditions.
+Phase 46 (closed 2026-12-23) answered two questions that this account had
+left open. Over every infinite field and in every dimension $d \ge 3$, a
+finite multigraph without loops has a nondegenerate pencil realization if and
+only if it satisfies the two conditions of the theorem above: every body of
+degree at least three has at most two neighbours of degree at least three,
+and no triangle contains two bodies of degree at least three. So the
+theorem's last claim, which had supposed that the graph has a nondegenerate
+realization, is now stated by these conditions. And a multigraph without
+loops and with at least one body satisfies the conclusion of the claim on
+distinct points if and only if the two ends of any two parallel edges lie in
+a set of bodies whose simple graph, with one edge between any two adjacent
+bodies of the set, has deficiency zero.
 
 ### How the pencil realization theorem is proved
 
@@ -289,7 +296,7 @@ The table below and `ROADMAP.md` carry the fine-grained status.
 |    43 | a simpler proof of the pencil realization theorem | `Molecular/` | ✓ |
 |    44 | the proof of the pencil realization theorem set against its sources in scene analysis | blueprint, `Molecular/` | ✓ |
 |    45 | the proof of the pencil realization theorem made readable: one chapter read from start to finish, and the detailed chapters rebuilt behind it | blueprint, `Molecular/` | ✓ |
-|    46 | which multigraphs have a nondegenerate pencil realization | `Molecular/` | in progress |
+|    46 | which multigraphs have a nondegenerate pencil realization, and which satisfy the claim on distinct points | `Molecular/` | ✓ |
 
 See [`ROADMAP.md`](https://github.com/bryangingechen/CombinatorialRigidity/blob/master/ROADMAP.md)
 for the full mathematical and engineering plan,
