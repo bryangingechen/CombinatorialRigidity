@@ -24,7 +24,9 @@ in `Fin 4` (`Graph.IsPencilIndexing`).
 
 By the same choices, the points at a body and at two of its neighbours are independent at a general
 nondegenerate realization (`lem:pencil-path-independent`), so such a realization restricts to every
-subgraph (`lem:pencil-nondegenerate-restrict`).
+subgraph (`lem:pencil-nondegenerate-restrict`). The panels at the two ends of an edge in no triangle
+are different at a general nondegenerate realization, and those of a triangle are equal at every
+one (`lem:pencil-distinct-panels`).
 
 ## Main results
 
@@ -40,6 +42,9 @@ subgraph (`lem:pencil-nondegenerate-restrict`).
   path of two edges are independent. The indices are `Graph.exists_isPencilIndexing_path`.
 * `exists_isNondegPencilRealization_forall_restrict`: some nondegenerate realization restricts to a
   nondegenerate one of every subgraph.
+* `holdsGenerally_plane_ne`: at a general nondegenerate realization the panels of the two ends of
+  every edge in no triangle are different.
+* `IsNondegPencilPlaneRealization.plane_eq_of_triangle`: the bodies of a triangle have one panel.
 -/
 
 @[expose] public section
@@ -315,11 +320,69 @@ private theorem exists_isPencilIndexing_triple_of_hub [Finite α] [Finite β] {G
           (ncard_closedHubNbhd_le_one hd hv hhd) y hy z hz, fun w hw => ?_⟩
       simpa [hcd.symm] using hjd w hw
 
+/-- **The indices at two bodies that are not adjacent** (a step of
+`thm:pencil-nondegenerate-characterization` and of `lem:pencil-distinct-panels`): `a` and `b` get
+the indices `0` and `1`, and all other bodies get `2` and `3`, so that the hubs near `a` have
+different indices, none of them `1`, and those near `b` have different indices, none of them `0`
+(`exists_injOn_injOn_pair`). -/
+private theorem exists_index_of_not_adj [Finite α] [Finite β] {G : Graph α β}
+    (hA : ∀ v, (G.closedHubNbhd v).ncard ≤ 3) {a b : α} (hab : a ≠ b) (hnadj : ¬ G.Adj a b) :
+    ∃ f : α → Fin 4, f a = 0 ∧ f b = 1 ∧
+      Set.InjOn f (G.closedHubNbhd a) ∧ (∀ w ∈ G.closedHubNbhd a, f w ≠ 1) ∧
+      Set.InjOn f (G.closedHubNbhd b) ∧ ∀ w ∈ G.closedHubNbhd b, f w ≠ 0 := by
+  classical
+  have h2 : ∀ c, (G.closedHubNbhd c \ {c}).ncard ≤ 2 := by
+    intro c
+    by_cases hc : G.PencilHub c
+    · have := Set.ncard_sdiff_singleton_add_one
+        (show c ∈ G.closedHubNbhd c from ⟨hc, Or.inl rfl⟩) (Set.toFinite _)
+      have := hA c
+      omega
+    · exact (Set.ncard_le_ncard Set.sdiff_subset (Set.toFinite _)).trans
+        (ncard_closedHubNbhd_le_two hc)
+  obtain ⟨g, hg, hga, hgb⟩ := exists_injOn_injOn_pair (h2 a) (h2 b) (p := 2) (q := 3) (by decide)
+  have hbA : ∀ w ∈ G.closedHubNbhd a, w ≠ b := by
+    rintro w hw rfl
+    exact hw.2.elim (fun h => hab h.symm) hnadj
+  have haB : ∀ w ∈ G.closedHubNbhd b, w ≠ a := by
+    rintro w hw rfl
+    exact hw.2.elim hab fun ⟨e, he⟩ => hnadj ⟨e, he.symm⟩
+  set f : α → Fin 4 := fun w => if w = a then 0 else if w = b then 1 else g w with hf
+  have hfa : f a = 0 := by simp [hf]
+  have hfb : f b = 1 := by simp [hf, hab.symm]
+  have hfg : ∀ w, w ≠ a → w ≠ b → f w = g w := fun w h1 h2 => by simp [hf, h1, h2]
+  refine ⟨f, hfa, hfb, fun y hy z hz hyz => ?_, fun w hw => ?_, fun y hy z hz hyz => ?_,
+    fun w hw => ?_⟩
+  · by_cases h1 : y = a <;> by_cases h2 : z = a
+    · rw [h1, h2]
+    · rw [h1, hfa, hfg z h2 (hbA z hz)] at hyz
+      rcases hg z with h | h <;> simp [h] at hyz
+    · rw [h2, hfa, hfg y h1 (hbA y hy)] at hyz
+      rcases hg y with h | h <;> simp [h] at hyz
+    · rw [hfg y h1 (hbA y hy), hfg z h2 (hbA z hz)] at hyz
+      exact hga ⟨hy, h1⟩ ⟨hz, h2⟩ hyz
+  · by_cases h1 : w = a
+    · simp [h1, hfa]
+    · rw [hfg w h1 (hbA w hw)]
+      rcases hg w with h | h <;> simp [h]
+  · by_cases h1 : y = b <;> by_cases h2 : z = b
+    · rw [h1, h2]
+    · rw [h1, hfb, hfg z (haB z hz) h2] at hyz
+      rcases hg z with h | h <;> simp [h] at hyz
+    · rw [h2, hfb, hfg y (haB y hy) h1] at hyz
+      rcases hg y with h | h <;> simp [h] at hyz
+    · rw [hfg y (haB y hy) h1, hfg z (haB z hz) h2] at hyz
+      exact hgb ⟨hy, h1⟩ ⟨hz, h2⟩ hyz
+  · by_cases h1 : w = b
+    · simp [h1, hfb]
+    · rw [hfg w (haB w hw) h1]
+      rcases hg w with h | h <;> simp [h]
+
 /-- **The indices at a body with two neighbours that is not a hub** (a step of
 `thm:pencil-nondegenerate-characterization`, condition (iii)). If the neighbours `a` and `b` are
 both hubs, they are not adjacent, as no triangle has two hubs; they get the indices `0` and `1`, and
 the other members of their closed hub-neighbourhoods get `2` and `3`
-(`exists_injOn_injOn_pair`). If one of them is no hub, its closed hub-neighbourhood has at most one
+(`exists_index_of_not_adj`). If one of them is no hub, its closed hub-neighbourhood has at most one
 member. -/
 theorem _root_.Graph.exists_isPencilIndexing_triple [Finite α] [Finite β] {G : Graph α β}
     [G.Loopless] (hG : G.PencilHubConditions)
@@ -340,24 +403,8 @@ theorem _root_.Graph.exists_isPencilIndexing_triple [Finite α] [Finite β] {G :
   · -- Both are hubs, so they are not adjacent.
     have hnadj : ∀ e, ¬ G.IsLink e a b := fun e he =>
       hB ea e eb v a b hva hab hvb ha he hb.symm hha hhb
-    have hbA : b ∉ G.closedHubNbhd a := fun h => by
-      rcases h.2 with h | ⟨e, he⟩
-      exacts [hab h.symm, hnadj e he]
-    have haB : a ∉ G.closedHubNbhd b := fun h => by
-      rcases h.2 with h | ⟨e, he⟩
-      exacts [hab h, hnadj e he.symm]
-    have h2 : ∀ {c}, G.PencilHub c → (G.closedHubNbhd c \ {c}).ncard ≤ 2 := by
-      intro c hc
-      have := Set.ncard_sdiff_singleton_add_one
-        (show c ∈ G.closedHubNbhd c from ⟨hc, Or.inl rfl⟩) (Set.toFinite _)
-      have := hA c
-      omega
-    obtain ⟨g, hg, hga, hgb⟩ :=
-      exists_injOn_injOn_pair (h2 hha) (h2 hhb) (p := 2) (q := 3) (by decide)
-    set f : α → Fin 4 := fun w => if w = a then 0 else if w = b then 1 else g w with hf
-    have hfa : f a = 0 := by simp [hf]
-    have hfb : f b = 1 := by simp [hf, hab.symm]
-    have hfg : ∀ w, w ≠ a → w ≠ b → f w = g w := fun w h1 h2 => by simp [hf, h1, h2]
+    obtain ⟨f, hfa, hfb, hia, hna, hib, hnb⟩ :=
+      exists_index_of_not_adj hA hab fun ⟨e, he⟩ => hnadj e he
     refine ⟨f, fun w => if w = a then 1 else if w = b then 0 else 2,
       injOn_triple (by simp [hva, hvb]) (by simp [hva, hvb, hab.symm]) (by simp [hab.symm]), ?_⟩
     rintro x (rfl | rfl | rfl)
@@ -365,34 +412,8 @@ theorem _root_.Graph.exists_isPencilIndexing_triple [Finite α] [Finite β] {G :
       · rcases hAv y hy with rfl | rfl <;> rcases hAv z hz with rfl | rfl <;>
           simp_all
       · rcases hAv w hw with rfl | rfl <;> simp [hva, hvb, hfa, hfb]
-    · have hb' : ∀ {w}, w ∈ G.closedHubNbhd x → w ≠ b := fun hw h => hbA (h ▸ hw)
-      refine ⟨fun y hy z hz hyz => ?_, fun w hw => ?_⟩
-      · by_cases h1 : y = x <;> by_cases h2 : z = x
-        · rw [h1, h2]
-        · rw [h1, hfa, hfg z h2 (hb' hz)] at hyz
-          rcases hg z with h | h <;> simp [h] at hyz
-        · rw [h2, hfa, hfg y h1 (hb' hy)] at hyz
-          rcases hg y with h | h <;> simp [h] at hyz
-        · rw [hfg y h1 (hb' hy), hfg z h2 (hb' hz)] at hyz
-          exact hga ⟨hy, h1⟩ ⟨hz, h2⟩ hyz
-      · by_cases h1 : w = x
-        · simp [h1, hfa]
-        · rw [hfg w h1 (hb' hw)]
-          rcases hg w with h | h <;> simp [h]
-    · have ha' : ∀ {w}, w ∈ G.closedHubNbhd x → w ≠ a := fun hw h => haB (h ▸ hw)
-      refine ⟨fun y hy z hz hyz => ?_, fun w hw => ?_⟩
-      · by_cases h1 : y = x <;> by_cases h2 : z = x
-        · rw [h1, h2]
-        · rw [h1, hfb, hfg z (ha' hz) h2] at hyz
-          rcases hg z with h | h <;> simp [h] at hyz
-        · rw [h2, hfb, hfg y (ha' hy) h1] at hyz
-          rcases hg y with h | h <;> simp [h] at hyz
-        · rw [hfg y (ha' hy) h1, hfg z (ha' hz) h2] at hyz
-          exact hgb ⟨hy, h1⟩ ⟨hz, h2⟩ hyz
-      · by_cases h1 : w = x
-        · simp [h1, hfb, hab.symm]
-        · rw [hfg w (ha' hw) h1]
-          rcases hg w with h | h <;> simp [h, hab.symm]
+    · exact ⟨hia, fun w hw => by simpa using hna w hw⟩
+    · exact ⟨hib, fun w hw => by simpa [hab.symm] using hnb w hw⟩
   · exact exists_isPencilIndexing_triple_of_hub (hA a) hv ha hb hab hAv hha hhb
   · obtain ⟨f, t, h⟩ := exists_isPencilIndexing_triple_of_hub (hA b) hv hb ha hab.symm
       (fun w hw => (hAv w hw).symm) hhb hha
@@ -531,19 +552,31 @@ theorem _root_.Graph.exists_isPencilIndexing_path [Finite α] [Finite β] {G : G
 
 /-! ## The parameters of an index map -/
 
-/-- **The parameters of an index map** (a step of `thm:pencil-nondegenerate-characterization`): the
-normal of a hub `w` is `e_{f w}`, and the auxiliary vectors are standard basis vectors chosen so
-that at every `v ∈ S` the point is a nonzero multiple of `e_{t v}`. If moreover `S` is the closed
-neighbourhood of a body `v₀` that is not a hub, the normal of `v₀` is nonzero. -/
-theorem exists_steerPoint_eq_smul_pi_single {G : Graph α β}
+/-- **A free index**: a map to `Fin 4` misses a value on a set of at most three members. -/
+private theorem exists_forall_ne_of_ncard_le_three [Finite α] {S : Set α} (hS : S.ncard ≤ 3)
+    (t : α → Fin 4) : ∃ d, ∀ w ∈ S, t w ≠ d := by
+  by_contra! h
+  have h1 := Set.ncard_image_le (f := t) (Set.toFinite S)
+  rw [show t '' S = Set.univ from Set.eq_univ_of_forall h, Set.ncard_univ,
+    Nat.card_eq_fintype_card, Fintype.card_fin] at h1
+  omega
+
+/-- **The parameters of an index map, with the normals** (a step of
+`thm:pencil-nondegenerate-characterization` and of `lem:pencil-distinct-panels`): the normal of a
+hub `w` is `e_{f w}`, and the auxiliary vectors are standard basis vectors chosen so that at every
+`v ∈ S` the point is a nonzero multiple of `e_{t v}`, and at every body `v` that is not a hub, with
+its closed neighbourhood in `S`, the normal is a nonzero multiple of `e_{n v}`, if `n v` is not the
+index of a point of that neighbourhood. -/
+theorem exists_steerNormal_eq_smul_pi_single {G : Graph α β}
     {hubSel nbrSel : α → Fin 3 → Option α}
     (hHubSel : ∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v))
     (hNbrSel : ∀ v, ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v))
-    {S : Set α} {f t : α → Fin 4} (hft : G.IsPencilIndexing S f t) :
+    {S : Set α} {f t : α → Fin 4} (hft : G.IsPencilIndexing S f t) (n : α → Fin 4) :
     ∃ s : α × Fin 7 × Fin 4 → K,
       (∀ w, G.PencilHub w → steerNormal hubSel nbrSel G s w = Pi.single (f w) 1) ∧
       (∀ v ∈ S, ∃ c : K, c ≠ 0 ∧ steerPoint hubSel s v = c • Pi.single (t v) 1) ∧
-      ∀ v, ¬ G.PencilHub v → G.closedNbhd v = S → steerNormal hubSel nbrSel G s v ≠ 0 := by
+      ∀ v, ¬ G.PencilHub v → G.closedNbhd v ⊆ S → (∀ w ∈ G.closedNbhd v, t w ≠ n v) →
+        ∃ c : K, c ≠ 0 ∧ steerNormal hubSel nbrSel G s v = c • Pi.single (n v) 1 := by
   classical
   have hσ : ∀ v, ∃ σ : Fin 3 → Fin 4, v ∈ S → Function.Injective σ ∧ (∀ i, σ i ≠ t v) ∧
       ∀ i w, hubSel v i = some w → σ i = f w := by
@@ -554,26 +587,15 @@ theorem exists_steerPoint_eq_smul_pi_single {G : Graph α β}
       exact ⟨σ, fun _ => h⟩
     · exact ⟨fun _ => 0, fun h => absurd h hv⟩
   choose σ hσ using hσ
-  have hτ : ∀ v, ∃ τ : Fin 3 → Fin 4, ¬ G.PencilHub v → G.closedNbhd v = S →
-      Function.Injective τ ∧ ∀ i w, nbrSel v i = some w → τ i = t w := by
+  have hτ : ∀ v, ∃ τ : Fin 3 → Fin 4, ¬ G.PencilHub v → G.closedNbhd v ⊆ S →
+      (∀ w ∈ G.closedNbhd v, t w ≠ n v) →
+      Function.Injective τ ∧ (∀ i, τ i ≠ n v) ∧ ∀ i w, nbrSel v i = some w → τ i = t w := by
     intro v
-    by_cases hv : ¬ G.PencilHub v ∧ G.closedNbhd v = S
-    · have hinj : Set.InjOn t (G.closedNbhd v) := hv.2 ▸ hft.1
-      obtain ⟨d, hd⟩ : ∃ d, ∀ w ∈ G.closedNbhd v, t w ≠ d := by
-        by_contra hcon
-        push Not at hcon
-        obtain ⟨g, hg⟩ : ∃ g : Fin 4 → Fin 3, Function.Injective g := by
-          choose x hx hxt using hcon
-          choose i hi using fun d => (hNbrSel v hv.1).2.1 (x d) (hx d)
-          refine ⟨i, fun d d' h => ?_⟩
-          have h1 := hi d
-          rw [h, hi d'] at h1
-          rw [← hxt d, ← hxt d', Option.some_injective _ h1]
-        simpa using Fintype.card_le_of_injective g hg
-      obtain ⟨τ, h1, -, h3⟩ :=
-        exists_injective_extension_of_isFin3SelectorOf (hNbrSel v hv.1) hd hinj
-      exact ⟨τ, fun _ _ => ⟨h1, h3⟩⟩
-    · exact ⟨fun _ => 0, fun h1 h2 => absurd ⟨h1, h2⟩ hv⟩
+    by_cases hv : ¬ G.PencilHub v ∧ G.closedNbhd v ⊆ S ∧ ∀ w ∈ G.closedNbhd v, t w ≠ n v
+    · obtain ⟨τ, h⟩ := exists_injective_extension_of_isFin3SelectorOf (hNbrSel v hv.1) hv.2.2
+        (hft.1.mono hv.2.1)
+      exact ⟨τ, fun _ _ _ => h⟩
+    · exact ⟨fun _ => 0, fun h1 h2 h3 => absurd ⟨h1, h2, h3⟩ hv⟩
   choose τ hτ using hτ
   let seed : PencilSeed K α :=
     ⟨fun w => Pi.single (f w) 1, fun v i => Pi.single (σ v i) 1, fun v i => Pi.single (τ v i) 1⟩
@@ -586,27 +608,62 @@ theorem exists_steerPoint_eq_smul_pi_single {G : Graph α β}
     rcases h : hubSel v i with _ | w
     · simp [hubSlotNormal, h, seed]
     · simp [hubSlotNormal, h, seed, h3 i w h]
-  refine ⟨seed.toGamma, fun w hw => ?_, fun v hv => ?_, fun v hv hvS => ?_⟩
+  refine ⟨seed.toGamma, fun w hw => ?_, fun v hv => ?_, fun v hv hvS hvn => ?_⟩
   · rw [steerNormal, hs, pencilChartNormal_of_pencilHub _ _ _ hw]
   · rw [steerPoint, hs]
     exact hpt v hv
-  · rw [steerNormal, hs]
-    refine pencilChartNormal_ne_zero_of_not_pencilHub _ hv ?_
-    rw [linearIndependent_nbrSlotPoint_iff]
-    obtain ⟨h1, h3⟩ := hτ v hv hvS
+  · rw [steerNormal, hs, pencilChartNormal_of_not_pencilHub _ _ _ hv]
+    obtain ⟨h1, h2, h3⟩ := hτ v hv hvS hvn
     have hslot : ∀ i, ∃ c : Kˣ, nbrSlotPoint seed hubSel nbrSel v i =
         c • (Pi.single (τ v i) 1 : Fin 4 → K) := by
       intro i
       rcases h : nbrSel v i with _ | w
       · exact ⟨1, by simp [nbrSlotPoint, h, seed]⟩
-      · obtain ⟨c, hc, hcw⟩ := hpt w (hvS ▸ (hNbrSel v hv).1 i w h)
+      · obtain ⟨c, hc, hcw⟩ := hpt w (hvS ((hNbrSel v hv).1 i w h))
         exact ⟨Units.mk0 c hc, by simp only [nbrSlotPoint, h, hcw, h3 i w h]; rfl⟩
     choose c hc using hslot
-    rw [show nbrSlotPoint seed hubSel nbrSel v =
-      c • fun i => (Pi.single (τ v i) 1 : Fin 4 → K) from funext hc]
-    refine LinearIndependent.units_smul ?_ c
-    simpa [Function.comp_def, Pi.basisFun_apply] using
-      (Pi.basisFun K (Fin 4)).linearIndependent.comp _ h1
+    have hind : LinearIndependent K (nbrSlotPoint seed hubSel nbrSel v) := by
+      rw [show nbrSlotPoint seed hubSel nbrSel v =
+        c • fun i => (Pi.single (τ v i) 1 : Fin 4 → K) from funext hc]
+      refine LinearIndependent.units_smul ?_ c
+      simpa [Function.comp_def, Pi.basisFun_apply] using
+        (Pi.basisFun K (Fin 4)).linearIndependent.comp _ h1
+    have horth : ∀ i, (Pi.single (n v) 1 : Fin 4 → K) ⬝ᵥ nbrSlotPoint seed hubSel nbrSel v i = 0 :=
+      fun i => by
+        rw [hc i, single_one_dotProduct]
+        simp [(h2 i).symm]
+    refine exists_smul_cross₃_eq_of_linearIndependent ?_ (by simp) (horth 0) (horth 1) (horth 2)
+    convert hind using 1
+    funext i
+    fin_cases i <;> rfl
+
+/-- **The parameters of an index map** (a step of `thm:pencil-nondegenerate-characterization`), as
+in `exists_steerNormal_eq_smul_pi_single`: at every `v ∈ S` the point is a nonzero multiple of
+`e_{t v}`, and if `S` is the closed neighbourhood of a body `v₀` that is not a hub, the normal of
+`v₀` is nonzero. Such a neighbourhood has at most three members, so an index is free for the
+normal. -/
+theorem exists_steerPoint_eq_smul_pi_single [Finite α] [Finite β] {G : Graph α β}
+    {hubSel nbrSel : α → Fin 3 → Option α}
+    (hHubSel : ∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v))
+    (hNbrSel : ∀ v, ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v))
+    {S : Set α} {f t : α → Fin 4} (hft : G.IsPencilIndexing S f t) :
+    ∃ s : α × Fin 7 × Fin 4 → K,
+      (∀ w, G.PencilHub w → steerNormal hubSel nbrSel G s w = Pi.single (f w) 1) ∧
+      (∀ v ∈ S, ∃ c : K, c ≠ 0 ∧ steerPoint hubSel s v = c • Pi.single (t v) 1) ∧
+      ∀ v, ¬ G.PencilHub v → G.closedNbhd v = S → steerNormal hubSel nbrSel G s v ≠ 0 := by
+  have hn : ∀ v, ∃ d, ¬ G.PencilHub v → ∀ w ∈ G.closedNbhd v, t w ≠ d := by
+    intro v
+    by_cases hv : G.PencilHub v
+    · exact ⟨0, fun h => absurd hv h⟩
+    · obtain ⟨d, hd⟩ :=
+        exists_forall_ne_of_ncard_le_three (ncard_closedNbhd_le_three_of_not_pencilHub hv) t
+      exact ⟨d, fun _ => hd⟩
+  choose n hn using hn
+  obtain ⟨s, h1, h2, h3⟩ := exists_steerNormal_eq_smul_pi_single (K := K) hHubSel hNbrSel hft n
+  refine ⟨s, h1, h2, fun v hv hvS => ?_⟩
+  obtain ⟨c, hc, h⟩ := h3 v hv hvS.subset (hn v hv)
+  rw [h]
+  simpa using hc
 
 /-- **The points of an index map are independent** (a step of
 `thm:pencil-nondegenerate-characterization`): nonzero multiples of different standard basis
@@ -648,6 +705,21 @@ private theorem closedNbhd_eq_of_not_pencilHub [Finite α] [Finite β] {G : Grap
   · obtain ⟨a, b, hab, hS⟩ := Set.ncard_eq_two.1 h
     rw [hS] at hins
     exact Or.inr (Or.inr ⟨a, b, hlink a (hS ▸ Or.inl rfl), hlink b (hS ▸ Or.inr rfl), hab, hins⟩)
+
+/-- **The indices at the closed neighbourhood of a body that is not a hub** (a step of
+`thm:pencil-nondegenerate-characterization`): the lemmas on one body, an edge, and a body with two
+neighbours. -/
+private theorem exists_isPencilIndexing_closedNbhd [Finite α] [Finite β] {G : Graph α β}
+    [G.Loopless] (hG : G.PencilHubConditions) {v : α} (hv : ¬ G.PencilHub v) :
+    ∃ f t, G.IsPencilIndexing (G.closedNbhd v) f t := by
+  rcases closedNbhd_eq_of_not_pencilHub hv with
+    h | ⟨a, ⟨e, he⟩, h⟩ | ⟨a, b, ⟨ea, hea⟩, ⟨eb, heb⟩, hab, h⟩
+  · rw [h]
+    exact Graph.exists_isPencilIndexing_singleton (hG.1 v)
+  · rw [h]
+    exact Graph.exists_isPencilIndexing_pair hG he
+  · rw [h]
+    exact Graph.exists_isPencilIndexing_triple hG hv hea heb hab h
 
 /-- **The multigraphs with a nondegenerate pencil realization**
 (`thm:pencil-nondegenerate-characterization`): over an infinite field, a finite multigraph without
@@ -692,15 +764,7 @@ theorem pencilNondegFeasible_iff [Infinite K] [Finite α] [Finite β] {G : Graph
         simpa using hc
       · by_cases hv : G.PencilHub v
         · exact ⟨0, fun h => absurd hv h⟩
-        obtain ⟨f, t, hft⟩ : ∃ f t, G.IsPencilIndexing (G.closedNbhd v) f t := by
-          rcases closedNbhd_eq_of_not_pencilHub hv with
-            h | ⟨a, ⟨e, he⟩, h⟩ | ⟨a, b, ⟨ea, hea⟩, ⟨eb, heb⟩, hab, h⟩
-          · rw [h]
-            exact Graph.exists_isPencilIndexing_singleton (hA v)
-          · rw [h]
-            exact Graph.exists_isPencilIndexing_pair hG he
-          · rw [h]
-            exact Graph.exists_isPencilIndexing_triple hG hv hea heb hab h
+        obtain ⟨f, t, hft⟩ := exists_isPencilIndexing_closedNbhd hG hv
         obtain ⟨s, -, h2, h3⟩ := exists_steerPoint_eq_smul_pi_single (K := K) hHubSel hNbrSel hft
         exact ⟨s, fun _ => ⟨h3 v hv rfl, linearIndepOn_of_eq_smul_pi_single hft.1 h2⟩⟩
       · by_cases huv : G.Adj u v
@@ -817,5 +881,325 @@ theorem exists_isNondegPencilRealization_forall_restrict [Infinite K] [Finite α
     exact (LinearIndepOn.pair_iff_linearIndependent (he.of_le hle).ne).2
       (hnd.2.1 e v a (he.of_le hle))
   · exact hpath v a b (ha.of_le hle) (hb.of_le hle) hab
+
+/-! ## Distinct panels -/
+
+/-- **The closed neighbourhood of a neighbour that is not a hub** (a step of
+`lem:pencil-distinct-panels`): the two bodies of the edge, and at most one more. -/
+private theorem closedNbhd_eq_of_adj [Finite α] [Finite β] {G : Graph α β} {u v : α}
+    (hu : ¬ G.PencilHub u) (huv : G.Adj u v) (hne : u ≠ v) :
+    G.closedNbhd u = {u, v} ∨ ∃ t, G.Adj u t ∧ t ≠ v ∧ G.closedNbhd u = {u, v, t} := by
+  have hv : v ∈ G.closedNbhd u := Or.inr huv
+  rcases closedNbhd_eq_of_not_pencilHub hu with h | ⟨a, ha, h⟩ | ⟨a, b, ha, hb, hab, h⟩ <;>
+    rw [h] at hv
+  · exact absurd hv.symm hne
+  · obtain rfl : v = a := hv.resolve_left hne.symm
+    exact Or.inl h
+  · rcases hv.resolve_left hne.symm with rfl | rfl
+    · exact Or.inr ⟨b, hb, hab.symm, h⟩
+    · exact Or.inr ⟨a, ha, hab, by rw [h, Set.pair_comm]⟩
+
+/-- **The indices of the two normals at an edge** (a step of `lem:pencil-distinct-panels`): `i` is
+an index of the normal of `x` for the index map `f`, `t` on `S`. At a hub it is `f x`. At another
+body the closed neighbourhood lies in `S`, and `i` is not the index of a point in it. -/
+private def IsNormalIndex (G : Graph α β) (S : Set α) (f t : α → Fin 4) (x : α) (i : Fin 4) :
+    Prop :=
+  (G.PencilHub x → i = f x) ∧
+    (¬ G.PencilHub x → G.closedNbhd x ⊆ S ∧ ∀ w ∈ G.closedNbhd x, t w ≠ i)
+
+/-- **The indices at an edge from a hub `v` to a body `u` that is not a hub** (a step of
+`lem:pencil-distinct-panels`). If `u` has a further neighbour `t`, it is not adjacent to `v`, and
+the points of `v`, `t` and `u` get the indices `1`, `0` and `2`, with `0` for the normal of `v`
+(`exists_index_of_not_adj`); this leaves `3` for the normal of `u`. Otherwise the auxiliary vectors
+of `u` leave a choice for its normal. -/
+private theorem exists_isNormalIndex_of_hub [Finite α] [Finite β] {G : Graph α β}
+    [G.Loopless] (hG : G.PencilHubConditions) {u v : α} (huv : G.Adj u v)
+    (hnt : ∀ w, G.Adj u w → ¬ G.Adj v w) (hu : ¬ G.PencilHub u) (hv : G.PencilHub v) :
+    ∃ S f t, G.IsPencilIndexing S f t ∧ ∃ i j, i ≠ j ∧ IsNormalIndex G S f t u i ∧
+      IsNormalIndex G S f t v j := by
+  classical
+  have hne : u ≠ v := huv.ne
+  rcases closedNbhd_eq_of_adj hu huv hne with hN | ⟨t, hut, htv, hN⟩
+  · obtain ⟨e, he⟩ := huv
+    obtain ⟨f, p, hfp⟩ := Graph.exists_isPencilIndexing_pair hG he
+    obtain ⟨i, h1, h2, h3⟩ : ∃ i, i ≠ p u ∧ i ≠ p v ∧ i ≠ f v :=
+      (by decide : ∀ a b c : Fin 4, ∃ i, i ≠ a ∧ i ≠ b ∧ i ≠ c) _ _ _
+    refine ⟨{u, v}, f, p, hfp, i, f v, h3, ⟨fun h => absurd h hu, fun _ => ⟨hN.subset, ?_⟩⟩,
+      ⟨fun _ => rfl, fun h => absurd hv h⟩⟩
+    rw [hN]
+    rintro w (rfl | rfl)
+    exacts [h1.symm, h2.symm]
+  · have hvt : ¬ G.Adj v t := hnt t hut
+    obtain ⟨f, hfv, hft, hiv, hnv, hit, hnt'⟩ := exists_index_of_not_adj hG.1 htv.symm hvt
+    have hut' : u ≠ t := hut.ne
+    have hAu : ∀ w ∈ G.closedHubNbhd u, w = v ∨ w = t := fun w hw => by
+      have : w ∈ ({u, v, t} : Set α) := hN ▸ hw.2
+      exact this.resolve_left fun h => hu (h ▸ hw.1)
+    refine ⟨{u, v, t}, f, fun w => if w = v then 1 else if w = t then 0 else 2,
+      ⟨injOn_triple (by simp [hne, hut']) (by simp [hne, hut', htv]) (by simp [htv]), ?_⟩, 3, 0,
+      by decide, ⟨fun h => absurd h hu, fun _ => ⟨hN.subset, fun w _ => ?_⟩⟩,
+      ⟨fun _ => hfv.symm, fun h => absurd hv h⟩⟩
+    · rintro x (rfl | rfl | rfl)
+      · refine ⟨fun y hy z hz hyz => ?_, fun w hw => ?_⟩
+        · rcases hAu y hy with rfl | rfl <;> rcases hAu z hz with rfl | rfl <;> simp_all
+        · rcases hAu w hw with rfl | rfl <;> simp [hne, hut', hfv, hft]
+      · exact ⟨hiv, fun w hw => by simpa using hnv w hw⟩
+      · exact ⟨hit, fun w hw => by simpa [htv] using hnt' w hw⟩
+    · dsimp only
+      split_ifs <;> decide
+
+/-- **The indices at an edge from a body `u` of one neighbour to a body `v` that is not a hub** (a
+step of `lem:pencil-distinct-panels`): the closed neighbourhood of `v` has at most three members,
+and the auxiliary vectors of `u` leave two choices for its normal. -/
+private theorem exists_isNormalIndex_of_pendant [Finite α] [Finite β] {G : Graph α β}
+    [G.Loopless] (hG : G.PencilHubConditions) {u v : α} (huv : G.Adj u v)
+    (hu : ¬ G.PencilHub u) (hv : ¬ G.PencilHub v) (hN : G.closedNbhd u = {u, v}) :
+    ∃ S f t, G.IsPencilIndexing S f t ∧ ∃ i j, i ≠ j ∧ IsNormalIndex G S f t u i ∧
+      IsNormalIndex G S f t v j := by
+  obtain ⟨f, p, hfp⟩ := exists_isPencilIndexing_closedNbhd hG hv
+  obtain ⟨j, hj⟩ : ∃ j, ∀ w ∈ G.closedNbhd v, p w ≠ j :=
+    exists_forall_ne_of_ncard_le_three (ncard_closedNbhd_le_three_of_not_pencilHub hv) p
+  obtain ⟨i, h1, h2, h3⟩ : ∃ i, i ≠ p u ∧ i ≠ p v ∧ i ≠ j :=
+    (by decide : ∀ a b c : Fin 4, ∃ i, i ≠ a ∧ i ≠ b ∧ i ≠ c) _ _ _
+  refine ⟨_, f, p, hfp, i, j, h3, ⟨fun h => absurd h hu, fun _ => ⟨?_, ?_⟩⟩,
+    ⟨fun h => absurd h hv, fun _ => ⟨subset_rfl, hj⟩⟩⟩ <;> rw [hN]
+  · rintro w (rfl | rfl)
+    exacts [Or.inr huv.symm, Or.inl rfl]
+  · rintro w (rfl | rfl)
+    exacts [h1.symm, h2.symm]
+
+/-- **The indices at the middle edge of a path** (a step of `lem:pencil-distinct-panels`): let `u`
+and `v` be adjacent bodies that are not hubs, with further neighbours `a` of `u` and `b` of `v`,
+where `a ≠ b`. The four points get different indices, and the normals of `u` and `v` get those of
+`b` and `a`. The indices at `a` and `b` are those of an edge or of two bodies that are not adjacent;
+the only hub near `u` can be `a`, and the only one near `v` can be `b`. -/
+private theorem exists_isNormalIndex_of_path [Finite α] [Finite β] {G : Graph α β}
+    [G.Loopless] (hG : G.PencilHubConditions) {u v a b : α} (huv : G.Adj u v)
+    (hu : ¬ G.PencilHub u) (hv : ¬ G.PencilHub v) (hua : G.Adj u a) (hvb : G.Adj v b)
+    (hav : a ≠ v) (hbu : b ≠ u) (hab : a ≠ b) (hNu : G.closedNbhd u = {u, v, a})
+    (hNv : G.closedNbhd v = {v, u, b}) :
+    ∃ S f t, G.IsPencilIndexing S f t ∧ ∃ i j, i ≠ j ∧ IsNormalIndex G S f t u i ∧
+      IsNormalIndex G S f t v j := by
+  classical
+  have hne : u ≠ v := huv.ne
+  have hau : a ≠ u := hua.ne.symm
+  have hbv : b ≠ v := hvb.ne.symm
+  have hAu : ∀ w ∈ G.closedHubNbhd u, w = a := fun w hw => by
+    have h : w ∈ ({u, v, a} : Set α) := hNu ▸ hw.2
+    rcases h with rfl | rfl | h
+    exacts [absurd hw.1 hu, absurd hw.1 hv, h]
+  have hAv : ∀ w ∈ G.closedHubNbhd v, w = b := fun w hw => by
+    have h : w ∈ ({v, u, b} : Set α) := hNv ▸ hw.2
+    rcases h with rfl | rfl | h
+    exacts [absurd hw.1 hv, absurd hw.1 hu, h]
+  -- The indices at `a` and `b`, with those of their normals different.
+  obtain ⟨f, p, hfp, i, j, hij, hi, hj, hfi, hfj⟩ : ∃ f p, G.IsPencilIndexing {a, b} f p ∧
+      ∃ i j, i ≠ j ∧ i ≠ p a ∧ j ≠ p b ∧ (G.PencilHub a → f a = i) ∧
+        (G.PencilHub b → f b = j) := by
+    by_cases hadj : G.Adj a b
+    · obtain ⟨e, he⟩ := hadj
+      obtain ⟨f, p, hfp⟩ := Graph.exists_isPencilIndexing_pair hG he
+      refine ⟨f, p, hfp, ?_⟩
+      have h2 : ∀ x y : Fin 4, ∃ z, z ≠ x ∧ z ≠ y := by decide
+      have ha := hfp.2 a (Or.inl rfl)
+      have hb := hfp.2 b (Or.inr rfl)
+      by_cases hha : G.PencilHub a
+      · have hpa := ha.2 a ⟨hha, Or.inl rfl⟩
+        by_cases hhb : G.PencilHub b
+        · exact ⟨f a, f b, fun h => hab (ha.1 ⟨hha, Or.inl rfl⟩ ⟨hhb, Or.inr ⟨e, he⟩⟩ h), hpa,
+            hb.2 b ⟨hhb, Or.inl rfl⟩, fun _ => rfl, fun _ => rfl⟩
+        · obtain ⟨z, hz1, hz2⟩ := h2 (f a) (p b)
+          exact ⟨f a, z, hz1.symm, hpa, hz2, fun _ => rfl, fun h => absurd h hhb⟩
+      · obtain ⟨y, hy1, hy2⟩ : ∃ y, y ≠ p b ∧ (G.PencilHub b → f b = y) := by
+          by_cases hhb : G.PencilHub b
+          · exact ⟨f b, hb.2 b ⟨hhb, Or.inl rfl⟩, fun _ => rfl⟩
+          · obtain ⟨y, hy, -⟩ := h2 (p b) (p b)
+            exact ⟨y, hy, fun h => absurd h hhb⟩
+        obtain ⟨z, hz1, hz2⟩ := h2 y (p a)
+        exact ⟨z, y, hz1, hz2, hy1, fun h => absurd h hha, hy2⟩
+    · obtain ⟨f, hfa, hfb, hia, hna, hib, hnb⟩ := exists_index_of_not_adj hG.1 hab hadj
+      refine ⟨f, fun w => if w = a then 1 else 0, ⟨?_, ?_⟩, 0, 1, by decide, by simp,
+        by simp [hab.symm], fun _ => hfa, fun _ => hfb⟩
+      · rintro x (rfl | rfl) y (rfl | rfl) hxy
+        · rfl
+        · simp [hab.symm] at hxy
+        · simp [hab.symm] at hxy
+        · rfl
+      · rintro x (rfl | rfl)
+        exacts [⟨hia, fun w hw => by simpa using hna w hw⟩,
+          ⟨hib, fun w hw => by simpa [hab.symm] using hnb w hw⟩]
+  have hpab : p a ≠ p b := fun h => hab (hfp.1 (Or.inl rfl) (Or.inr rfl) h)
+  -- The two other indices, for the points of `u` and `v`.
+  obtain ⟨k, l, hkl, hka, hkb, hla, hlb, hki, hlj⟩ : ∃ k l, k ≠ l ∧ k ≠ p a ∧ k ≠ p b ∧ l ≠ p a ∧
+      l ≠ p b ∧ k ≠ i ∧ l ≠ j :=
+    (by decide : ∀ x y i j : Fin 4, x ≠ y → i ≠ j → i ≠ x → j ≠ y → ∃ k l, k ≠ l ∧ k ≠ x ∧ k ≠ y ∧
+      l ≠ x ∧ l ≠ y ∧ k ≠ i ∧ l ≠ j) _ _ _ _ hpab hij hi hj
+  set t : α → Fin 4 := fun w => if w = u then k else if w = v then l else p w with ht
+  have htu : t u = k := by simp [ht]
+  have htv : t v = l := by simp [ht, hne.symm]
+  have hta : t a = p a := by simp [ht, hau, hav]
+  have htb : t b = p b := by simp [ht, hbu, hbv]
+  refine ⟨{u, v, a, b}, f, t, ⟨?_, ?_⟩, p b, p a, hpab.symm,
+    ⟨fun h => absurd h hu, fun _ => ⟨?_, ?_⟩⟩, ⟨fun h => absurd h hv, fun _ => ⟨?_, ?_⟩⟩⟩
+  · rintro x (rfl | rfl | rfl | rfl) y (rfl | rfl | rfl | rfl) hxy <;>
+      simp only [htu, htv, hta, htb] at hxy <;>
+      first
+        | rfl
+        | exact absurd hxy ‹_›
+        | exact absurd hxy.symm ‹_›
+  · rintro x (rfl | rfl | rfl | rfl)
+    · refine ⟨fun y hy z hz _ => (hAu y hy).trans (hAu z hz).symm, fun w hw => ?_⟩
+      have h := hAu w hw
+      rw [h, hfi (h ▸ hw.1), htu]
+      exact hki.symm
+    · refine ⟨fun y hy z hz _ => (hAv y hy).trans (hAv z hz).symm, fun w hw => ?_⟩
+      have h := hAv w hw
+      rw [h, hfj (h ▸ hw.1), htv]
+      exact hlj.symm
+    · rw [hta]; exact hfp.2 x (Or.inl rfl)
+    · rw [htb]; exact hfp.2 x (Or.inr rfl)
+  · rw [hNu]
+    rintro w (rfl | rfl | rfl) <;> simp
+  · rw [hNu]
+    rintro w (rfl | rfl | rfl)
+    exacts [htu ▸ hkb, htv ▸ hlb, hta ▸ hpab]
+  · rw [hNv]
+    rintro w (rfl | rfl | rfl) <;> simp
+  · rw [hNv]
+    rintro w (rfl | rfl | rfl)
+    exacts [htv ▸ hla, htu ▸ hka, htb ▸ hpab.symm]
+
+/-- **Different indices for the normals at an edge in no triangle** (a step of
+`lem:pencil-distinct-panels`), by the cases above. If both ends are hubs, they lie in one closed
+hub-neighbourhood. -/
+private theorem exists_isNormalIndex [Finite α] [Finite β] {G : Graph α β}
+    [G.Loopless] (hG : G.PencilHubConditions) {u v : α} (huv : G.Adj u v)
+    (hnt : ∀ w, G.Adj u w → ¬ G.Adj v w) :
+    ∃ S f t, G.IsPencilIndexing S f t ∧ ∃ i j, i ≠ j ∧ IsNormalIndex G S f t u i ∧
+      IsNormalIndex G S f t v j := by
+  have hne : u ≠ v := huv.ne
+  by_cases hu : G.PencilHub u <;> by_cases hv : G.PencilHub v
+  · obtain ⟨f, t, hft⟩ := Graph.exists_isPencilIndexing_singleton (hG.1 u)
+    exact ⟨_, f, t, hft, f u, f v,
+      fun h => hne ((hft.2 u rfl).1 ⟨hu, Or.inl rfl⟩ ⟨hv, Or.inr huv⟩ h),
+      ⟨fun _ => rfl, fun h => absurd hu h⟩, ⟨fun _ => rfl, fun h => absurd hv h⟩⟩
+  · obtain ⟨S, f, t, h, i, j, hij, hi, hj⟩ :=
+      exists_isNormalIndex_of_hub hG huv.symm (fun w h1 h2 => hnt w h2 h1) hv hu
+    exact ⟨S, f, t, h, j, i, hij.symm, hj, hi⟩
+  · exact exists_isNormalIndex_of_hub hG huv hnt hu hv
+  · rcases closedNbhd_eq_of_adj hu huv hne with hNu | ⟨a, hua, hav, hNu⟩
+    · exact exists_isNormalIndex_of_pendant hG huv hu hv hNu
+    rcases closedNbhd_eq_of_adj hv huv.symm hne.symm with hNv | ⟨b, hvb, hbu, hNv⟩
+    · obtain ⟨S, f, t, h, i, j, hij, hi, hj⟩ :=
+        exists_isNormalIndex_of_pendant hG huv.symm hv hu hNv
+      exact ⟨S, f, t, h, j, i, hij.symm, hj, hi⟩
+    exact exists_isNormalIndex_of_path hG huv hu hv hua hvb hav hbu
+      (fun h => hnt a hua (h ▸ hvb)) hNu hNv
+
+/-- **Distinct panels at the edges in no triangle** (`lem:pencil-distinct-panels`): over an infinite
+field, at a general nondegenerate realization of a finite multigraph, the panels of the two ends of
+every edge in no triangle are different. For each edge the independence of the two normals is a
+Zariski-open condition, and it holds at the parameters of an index map at which the normals are
+multiples of different standard basis vectors (`exists_isNormalIndex`). In a triangle the panels are
+equal (`IsNondegPencilPlaneRealization.plane_eq_of_triangle`). -/
+theorem holdsGenerally_plane_ne [Infinite K] [Finite α] [Finite β] {G : Graph α β}
+    (hfeas : PencilNondegFeasible K G) {hubSel nbrSel : α → Fin 3 → Option α}
+    (hHubSel : ∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v))
+    (hNbrSel : ∀ v, ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v)) :
+    HoldsGenerally (K := K) G hubSel nbrSel fun _ P =>
+      ∀ u v, G.Adj u v → (∀ w, G.Adj u w → ¬ G.Adj v w) → P u ≠ P v := by
+  have := ((gradedPencilNondegFeasible_two_iff G).2 hfeas).loopless
+  -- The condition at one edge.
+  let U : α × α → Set (α × Fin 7 × Fin 4 → K) := fun q => {s | G.Adj q.1 q.2 →
+    (∀ w, G.Adj q.1 w → ¬ G.Adj q.2 w) →
+      LinearIndepOn K (steerNormal hubSel nbrSel G s) {q.1, q.2}}
+  have hU : ∀ q, IsZariskiOpen (U q) := fun q => isZariskiOpen_imp _ <| isZariskiOpen_imp _ <|
+    isZariskiOpen_linearIndependent _ (isPolyFun_steerNormal hubSel nbrSel G) _
+  obtain ⟨s, hs⟩ := exists_forall_mem_of_isZariskiOpen
+    (U := fun i : Option (α × α) => i.elim (steerSet G hubSel nbrSel) U) (by
+      rintro (- | q)
+      exacts [isZariskiOpen_steerSet hHubSel hNbrSel, hU q]) (by
+      rintro (- | ⟨u, v⟩)
+      · exact (steerSet_nonempty_iff hHubSel hNbrSel).2 hfeas
+      by_cases h : G.Adj u v ∧ ∀ w, G.Adj u w → ¬ G.Adj v w
+      · classical
+        obtain ⟨S, f, t, hft, i, j, hij, hi, hj⟩ :=
+          exists_isNormalIndex hfeas.hub_conditions h.1 h.2
+        have hne : u ≠ v := h.1.ne
+        set n : α → Fin 4 := fun x => if x = u then i else j with hn
+        have hnu : n u = i := by simp [hn]
+        have hnv : n v = j := by simp [hn, hne.symm]
+        obtain ⟨s, h1, -, h3⟩ := exists_steerNormal_eq_smul_pi_single (K := K) hHubSel hNbrSel hft n
+        have key : ∀ x, IsNormalIndex G S f t x (n x) →
+            ∃ c : K, c ≠ 0 ∧ steerNormal hubSel nbrSel G s x = c • Pi.single (n x) 1 := by
+          intro x hx
+          by_cases hhx : G.PencilHub x
+          · exact ⟨1, one_ne_zero, by rw [h1 x hhx, hx.1 hhx, one_smul]⟩
+          · exact h3 x hhx (hx.2 hhx).1 (hx.2 hhx).2
+        refine ⟨s, fun _ _ => linearIndepOn_of_eq_smul_pi_single (t := n) ?_ ?_⟩
+        · rintro x (rfl | rfl) y (rfl | rfl) hxy
+          · rfl
+          · exact absurd (hnu ▸ hnv ▸ hxy) hij
+          · exact absurd (hnu ▸ hnv ▸ hxy.symm) hij
+          · rfl
+        · rintro x (rfl | rfl)
+          exacts [key x (hnu.symm ▸ hi), key x (hnv.symm ▸ hj)]
+      · exact ⟨0, fun h1 h2 => absurd ⟨h1, h2⟩ h⟩)
+  obtain ⟨R, hR0, hR⟩ := isZariskiOpen_forall hU s fun q => hs (some q)
+  refine ⟨R, ⟨s, hs none, hR0⟩, fun t _ hRt u v huv hnt heq => ?_⟩
+  have hind := (LinearIndepOn.pair_iff _ huv.ne).1 (hR t hRt (u, v) huv hnt)
+  have hspan := congrArg dotPerp heq
+  simp only [dotPerp_dotPerp] at hspan
+  obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.1
+    (hspan ▸ Submodule.mem_span_singleton_self (steerNormal hubSel nbrSel G t u))
+  exact one_ne_zero (hind 1 (-c) (by rw [hc.symm]; simp)).1
+
+/-- **One panel at a triangle** (`lem:pencil-distinct-panels`, the last statement): at every
+nondegenerate realization in dimension three, over any field, the bodies of a triangle have the
+same panel. As no triangle has two hubs, one of its bodies is not a hub, so the three points are
+independent. Each of the three panels contains them, and has dimension three. -/
+theorem IsNondegPencilPlaneRealization.plane_eq_of_triangle {G : Graph α β}
+    {F : BodyHingeFramework K 2 α β} {b : α → Fin 4 → K} {P : α → Submodule K (Fin 4 → K)}
+    (hnd : IsNondegPencilPlaneRealization G F b P) {x y z : α} (hxy : G.Adj x y)
+    (hyz : G.Adj y z) (hxz : G.Adj x z) : P x = P y ∧ P y = P z := by
+  have hfeas : GradedPencilNondegFeasible K 2 G := ⟨F, b, P, hnd⟩
+  have := hfeas.loopless
+  have hxy' : x ≠ y := hxy.ne
+  have hyz' : y ≠ z := hyz.ne
+  have hxz' : x ≠ z := hxz.ne
+  have hB : ¬ G.PencilHub y ∨ ¬ G.PencilHub z := by
+    by_contra! h
+    obtain ⟨e₁, h₁⟩ := hxy
+    obtain ⟨e₂, h₂⟩ := hyz
+    obtain ⟨e₃, h₃⟩ := hxz
+    exact hfeas.hub_conditions.2 e₁ e₂ e₃ x y z hxy' hyz' hxz' h₁ h₂ h₃.symm h.1 h.2
+  have hind : LinearIndepOn K b {x, y, z} := by
+    rcases hB with h | h
+    · refine (hnd.2.2.1 y hyz.left_mem h).mono ?_
+      rintro w (rfl | rfl | rfl)
+      exacts [Or.inr hxy.symm, Or.inl rfl, Or.inr hyz]
+    · refine (hnd.2.2.1 z hyz.right_mem h).mono ?_
+      rintro w (rfl | rfl | rfl)
+      exacts [Or.inr hxz.symm, Or.inr hyz.symm, Or.inl rfl]
+  have hdim : Module.finrank K (Submodule.span K (b '' {x, y, z})) = 3 := by
+    have h : Set.ncard ({x, y, z} : Set α) = 3 :=
+      Set.ncard_eq_three.2 ⟨x, y, z, hxy', hxz', hyz', rfl⟩
+    have := Fintype.ofFinite ({x, y, z} : Set α)
+    rw [Set.image_eq_range, finrank_span_eq_card hind, ← Nat.card_eq_fintype_card, ← h]
+    rfl
+  -- Each of the three panels is the span of the three points.
+  have key : ∀ v ∈ V(G), x ∈ G.closedNbhd v → y ∈ G.closedNbhd v → z ∈ G.closedNbhd v →
+      Submodule.span K (b '' {x, y, z}) = P v := by
+    intro v hv h1 h2 h3
+    refine Submodule.eq_of_le_of_finrank_eq (Submodule.span_le.2 ?_)
+      (hdim.trans (hnd.1.2.1 v hv).symm)
+    rintro _ ⟨w, rfl | rfl | rfl, rfl⟩
+    exacts [hnd.1.normal_mem_plane_of_mem_closedNbhd hv h1,
+      hnd.1.normal_mem_plane_of_mem_closedNbhd hv h2,
+      hnd.1.normal_mem_plane_of_mem_closedNbhd hv h3]
+  have hx := key x hxy.left_mem (Or.inl rfl) (Or.inr hxy) (Or.inr hxz)
+  have hy := key y hyz.left_mem (Or.inr hxy.symm) (Or.inl rfl) (Or.inr hyz)
+  have hz := key z hyz.right_mem (Or.inr hxz.symm) (Or.inr hyz.symm) (Or.inl rfl)
+  exact ⟨hx.symm.trans hy, hy.symm.trans hz⟩
 
 end CombinatorialRigidity.Molecular

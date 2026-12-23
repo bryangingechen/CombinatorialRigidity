@@ -179,6 +179,9 @@ log's list. They were found at the close, in the history of the files.
   - `pencil-nondegenerate.tex`: the third and fourth sentences of `rem:pencil-lift-extends`;
   - `pencil-theorem.tex`: in `sec:pencil-theorem-nondegenerate`, the middle of "Putting bodies back"; in
     `sec:pencil-theorem-sources`, the clause on the restriction in the list of lemmas cited with their reasons only.
+- Item 6a (2026-12-23), the panels at an edge:
+  - `pencil-nondegenerate.tex`, `sec:pencil-claim-c-remarks`: the opening; `lem:pencil-distinct-panels` with its proof, new, and
+    the sentences before it; in the chapter's opening, the sentence on the last subsection.
 
 ## The findings on the Lean
 

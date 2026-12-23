@@ -44,7 +44,8 @@ graph and a body of degree one or a triangle at one body. In the sixth a
 body of degree two is put back into a planar-rigid set, under a condition
 on lifts that the seventh proves. The eighth proves the theorem, and with
 it the three claims in every dimension (\cref{cor:pencil-claims}). The
-last has examples, the comparison at $d = 3$ and remarks. For a reader of
+last compares the panels at an edge, and has examples, the comparison at
+$d = 3$ and remarks. For a reader of
 \cref{sec:pencil-theorem-nondegenerate} the lifts are new, with
 hypothesis~(b) of \cref{lem:pencil-lift-smaller-graph} in each step and the
 seventh subsection.
@@ -2014,12 +2015,116 @@ at the deficiency rank (KT Theorem~5.6~\cite{katohTanigawa2011}).
 \subsection{Dimension three, examples and remarks}
 \label{sec:pencil-claim-c-remarks}
 
-No later proof uses this subsection. Its examples show why lifted pictures
+No later proof uses this subsection. We first show which edges join bodies
+with different panels at a general nondegenerate realization. The examples
+then show why lifted pictures
 do not prove claim (c), and why the body $x$ of
-\cref{lem:pencil-triangle-or-degree-two} is taken in a planar-rigid set. It then
-compares the chapter at $d = 3$ with
+\cref{lem:pencil-triangle-or-degree-two} is taken in a planar-rigid set. The
+rest compares the chapter at $d = 3$ with
 \cref{sec:pencil-theorem-nondegenerate}, and the lifts with Whiteley's
 scenes.
+
+At a nondegenerate realization adjacent bodies have different points, by
+condition~(i). Their panels can be equal.
+
+\begin{lemma}[The panels at an edge]
+  \label{lem:pencil-distinct-panels}
+  % Pins, in order: parts (1) and (2).
+  \lean{CombinatorialRigidity.Molecular.holdsGenerally_plane_ne,
+        CombinatorialRigidity.Molecular.IsNondegPencilPlaneRealization.plane_eq_of_triangle}
+  \leanok
+  \uses{def:pencil-general-nondegenerate, def:pencil-nondegenerate,
+        def:pencil-d-nondegenerate}
+  Let $G$ be a multigraph that has a nondegenerate realization.
+  \begin{enumerate}
+    \item Let $K$ be infinite. At a general nondegenerate realization of
+      $G$, $\pi_u \neq \pi_v$ for every edge $uv$ that is in no triangle of
+      $G$.
+    \item At every nondegenerate realization of $G$, the three bodies of a
+      triangle have the same panel.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-nondegenerate-necessary, lem:pencil-parametrization,
+        lem:pencil-two-polynomials, lem:pencil-mutually-incident,
+        thm:pencil-nondegenerate-characterization}
+  By condition~(i), $G$ has no loops, and it satisfies (A) and (B) of
+  \cref{thm:pencil-nondegenerate-characterization}
+  (\cref{lem:pencil-nondegenerate-necessary}).
+
+  (1) We have $\pi_u \neq \pi_v$ where $n_u$ and $n_v$ are linearly
+  independent, and this is an open condition. So, as in the proof of
+  \cref{lem:pencil-path-independent}, it is enough to find, for each edge
+  $uv$ in no triangle, one $\mu \in \Gamma(G)$ at which $n_u$ and $n_v$ are
+  linearly independent. As in the proof of
+  \cref{thm:pencil-nondegenerate-characterization}, we call a body of degree
+  at least three a hub, write $A_x = N_{\ge 3}[x]$, and give an index $f(w)$
+  to each hub $w$, so that $n_w = e_{f(w)}$. If $f$ is injective on $A_x$ and
+  $j$ is free at $x$, we can make $p_x = \pm e_j$. Now let $x$ be a body
+  that is not a hub, and let the points of $N[x]$ be different basis vectors
+  up to sign. If $\pm e_i$ is none of them, then we can choose the last three
+  auxiliary vectors of $x$ among the basis vectors so that
+  $n_x = \pm e_i$. So we look for $f$ and for free indices such that $n_u$
+  and $n_v$ are different basis vectors up to sign.
+
+  \emph{Both $u$ and $v$ are hubs.} Both lie in $A_u$. We take $f$ injective
+  on $A_u$, which is possible by~(A).
+
+  \emph{Exactly one is a hub,} say $v$. Suppose first that $v$ is the only
+  neighbour of $u$. By the proof of condition~(i) in
+  \cref{thm:pencil-nondegenerate-characterization}, there are a map $f$ and
+  different indices $j$, free at $u$, and $k$, free at $v$. Both are
+  different from $f(v)$, as $v$ lies in $A_u$ and in $A_v$. Let $i$ be the
+  fourth index. Then we can make $n_u = \pm e_i$, and $n_v = e_{f(v)}$.
+
+  Now let $u$ have another neighbour $t$, so that $N[u] = \{u, v, t\}$. As
+  $uv$ is in no triangle, $v$ and $t$ are not adjacent. So $t \notin A_v$
+  and $v \notin A_t$. Each of $A_v \setminus \{v\}$ and
+  $A_t \setminus \{t\}$ has at most two members, by~(A) if the body is a
+  hub, and otherwise as it has at most two neighbours. As in the first case
+  of condition~(iii) in that proof, we give the members of these two sets
+  the indices $3$ and $4$ so that $f$ is injective on each set, and put
+  $f(v) = 1$, and $f(t) = 2$ if $t$ is a hub. Then $2$ is free at $v$ and
+  $1$ at $t$, and $3$ is free at $u$, as $A_u \subseteq \{v, t\}$. The
+  points of $N[u]$ are $\pm e_3$, $\pm e_2$ and $\pm e_1$, so we can make
+  $n_u = \pm e_4$, and $n_v = e_1$.
+
+  \emph{Neither is a hub, and one of them,} say $u$, \emph{has no neighbour
+  but the other.} By the proof of
+  \cref{thm:pencil-nondegenerate-characterization} there are a map $f$ and
+  different indices that are free at the bodies of $N[v]$. As
+  $|N[v]| \le 3$, some index $j$ is not among them, and we can make
+  $n_v = \pm e_j$. The points of $N[u] = \{u, v\}$ use two indices, both
+  different from $j$. Let $i$ be the fourth index. Then we can make
+  $n_u = \pm e_i$.
+
+  \emph{Neither is a hub, and both have another neighbour.} Let
+  $N[u] = \{u, v, a\}$ and $N[v] = \{v, u, b\}$. Then $a \neq b$, as $uv$ is
+  in no triangle. We have $A_u \subseteq \{a\}$ and $A_v \subseteq \{b\}$.
+  We first find a map $f$ and different indices $j$, free at $a$, and $k$,
+  free at $b$, such that $f(a) \neq f(b)$ if $a$ and $b$ are both hubs. If
+  $a$ and $b$ are adjacent, the proof of condition~(i) gives $f$, $j$ and
+  $k$, and if both are hubs, then both lie in $A_a$, where $f$ is injective.
+  If they are not adjacent, we choose $f$ as above for $v$ and $t$, with
+  $f(a) = 1$ if $a$ is a hub, $f(b) = 2$ if $b$ is one, $j = 2$ and $k = 1$.
+
+  Let $l$ and $m$ be the other two indices. We can take $l$ for $u$ and $m$
+  for $v$, unless $a$ is a hub with $f(a) = l$ or $b$ is a hub with
+  $f(b) = m$. We can take $m$ for $u$ and $l$ for $v$, unless $a$ is a hub
+  with $f(a) = m$ or $b$ is a hub with $f(b) = l$. As $f(a) \neq f(b)$ if
+  both are hubs, one of the two choices is possible. Then the points of $a$,
+  $b$, $u$ and $v$ are, up to sign, the four basis vectors. That of $b$ is
+  not a point of $N[u]$, and that of $a$ is not a point of $N[v]$. So we can
+  make $n_u = \pm e_k$ and $n_v = \pm e_j$.
+
+  (2) Let $x$, $y$ and $z$ be the bodies of a triangle. By~(B) one of them
+  has degree at most two, and its closed neighbourhood contains all three.
+  So $p_x$, $p_y$ and $p_z$ are linearly independent, by condition~(iii). By
+  \cref{eq:pencil-incidences} they lie in each of the panels $\pi_x$,
+  $\pi_y$ and $\pi_z$, which have dimension three. So each panel is the
+  span of the three points.
+\end{proof}
 
 \begin{lemma}[Two bodies with three common neighbours]
   \label{lem:pencil-three-common-neighbours}
