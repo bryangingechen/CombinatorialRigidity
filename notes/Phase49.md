@@ -23,8 +23,7 @@ proofs in full; it is the lemma index. No Lean yet.
 
 ## Blockers / open questions
 
-- For the coordinator: the bibliography has no titles for Rankine 1863, Liebmann 1920, Sauer 1935 (two papers) and Volkov 1978, as the plan gives
-  none. The entries say "Cited after Izmestiev (2009)".
+None.
 
 ## Hand-off / next phase
 

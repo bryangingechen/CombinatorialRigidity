@@ -64,8 +64,8 @@ Checked on 2026-12-23. *Read* is what the coordinator has opened; *via* is known
   invariance and the passage to curved space, for frameworks, in every dimension, by statics.
   Our proof is the dual one, by velocities. He sorts out the credit: projective invariance was stated by W. J. M. Rankine, Phil. Mag. (4) 26 (1863), 387–388, and proved
   by H. Liebmann, Münch. Ber. 50 (1920), 197–227 (for the least number of bars), and R. Sauer, Math. Ann. 110 (1935), 464–472, and 111 (1935), 71–82;
-  curved space is due to A. V. Pogorelov (Extrinsic Geometry of Convex Surfaces, AMS 1973, for smooth surfaces) and Yu. A. Volkov, J. Soviet Math. 10 (1978), 444–448
-  (Russian 1974) (all *via* Izmestiev).
+  curved space is due to A. V. Pogorelov (Extrinsic Geometry of Convex Surfaces, AMS 1973, for smooth surfaces) and Yu. A. Volkov, Zap. Nauchn. Sem. LOMI 45 (1974), 63–67,
+  in Russian (all *via* Izmestiev; Volkov's paper also seen on Math-Net).
 - F. V. Saliola, W. Whiteley, Some notes on the equivalence of first-order rigidity in various geometries, arXiv:0709.3354 (2007) (*read*): `S^n`, `H^n` and the exterior
   of the hyperbolic ball, by maps on the velocities.
 - I. Izmestiev, Statics and kinematics of frameworks in Euclidean and non-Euclidean geometry, IRMA Lect. Math. Theor. Phys. 29, EMS 2019, 191–233 (*read*): a survey, Theorems A to C.
