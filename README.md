@@ -320,6 +320,13 @@ the three geometries, and Laman's theorem holds on `S²` and in `H²`. These
 theorems are known (Pogorelov, Volkov, Izmestiev and others); new is that they
 are in Lean.
 
+Phase 50, in progress, does the same for frameworks of bodies and hinges. The
+count for general hinges, the molecular conjecture and the pencil realization
+theorem will be stated by velocities, without screws or extensors, in `K^d`,
+on the sphere and in hyperbolic space. That the molecular theorem holds in
+every such metric was said by Nixon, Schulze and Whiteley, with the reason; new
+is that it is in Lean.
+
 See `ROADMAP.md` for the canonical hand-off doc — directory layout, status,
 mathematical plan, and engineering conventions. `DESIGN.md` carries
 cross-cutting design rationale; `TACTICS-GOLF.md` carries idiom / golfing guidance and `TACTICS-QUIRKS.md` covers build-failure rescue.

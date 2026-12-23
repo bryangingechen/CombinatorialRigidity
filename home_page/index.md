@@ -233,6 +233,12 @@ isomorphic spaces of motions. So the generic rigidity matroid is the same in
 the three geometries, and Laman's theorem holds on $S^2$ and in $H^2$. These
 theorems are known (Pogorelov, Volkov, Izmestiev and others); new is that they
 are in Lean.
+Phase 50, in progress, does the same for frameworks of bodies and hinges. The
+count for general hinges, the molecular conjecture and the pencil realization
+theorem will be stated by velocities, without screws or extensors, in $K^d$,
+on the sphere and in hyperbolic space. That the molecular theorem holds in
+every such metric was said by Nixon, Schulze and Whiteley, with the reason; new
+is that it is in Lean.
 
 ### How the pencil realization theorem is proved
 
@@ -317,6 +323,7 @@ The table below and `ROADMAP.md` carry the fine-grained status.
 |    47 | the steps of the pencil proof in dimension three taken from the general ones (Lean only) | `Molecular/` | ✓ |
 |    48 | whether flat rigid bodies cost a framework any rank: a general lift of a general flat picture against the framework in general position | on paper first | in progress |
 |    49 | joints and bars on the sphere and in hyperbolic space, with Laman's theorem there | `SpaceForms/` | ✓ |
+|    50 | bodies and hinges in Euclidean space, on the sphere and in hyperbolic space, by velocities | `SpaceForms/` | in progress |
 
 See [`ROADMAP.md`](https://github.com/bryangingechen/CombinatorialRigidity/blob/master/ROADMAP.md)
 for the full mathematical and engineering plan,

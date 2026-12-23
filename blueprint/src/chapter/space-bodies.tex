@@ -1,0 +1,558 @@
+\section{Bodies and hinges on the sphere and in hyperbolic space}
+\label{sec:space-bodies}
+
+In a framework of bodies and hinges, each body is rigid, and two bodies
+that share a hinge can only rotate about it. Such frameworks exist in
+$K^d$, on the sphere $S^d$ and in hyperbolic space $H^d$. In this chapter
+we show that the theorems of the earlier chapters hold in all three
+geometries: the count for general hinges, the molecular conjecture, and
+the pencil realization theorem. We state them for velocities. No screw
+and no extensor occurs in the statements.
+
+We first define the motions of a framework in each geometry
+(\cref{sec:space-bodies-definitions}). Then we compare them with a space
+of motions whose definition contains no metric
+(\cref{sec:space-bodies-projective}). It is isomorphic to the space of
+motions in each geometry, and this is the reason for all that follows.
+Next we show that the frameworks of the earlier chapters have the same
+space of motions (\cref{sec:space-bodies-screws}), and that a framework
+can be moved so that its hinges have points in a given geometry
+(\cref{sec:space-bodies-position}). The last subsection has the theorems
+(\cref{sec:space-bodies-theorems}).
+
+\emph{Most of this is known.} Nixon, Schulze and
+Whiteley~\cite[Section~10]{nixonSchulzeWhiteley2021} say that the
+molecular theorem holds in every metric with the same projective
+geometry, and they give the reason, without writing out a proof. The
+theorem on general hinges is due to Tay~\cite{tay1989} and
+Whiteley~\cite{whiteley1988} (\cref{sec:body-hinge-tay}). That the hinges
+of each body can be placed in one hyperplane was conjectured by Tay and
+Whiteley~\cite{tayWhiteley1984}. It was proved by Jackson and
+Jord\'an~\cite{jacksonJordan2008pin} for $d = 2$ and by Katoh and
+Tanigawa~\cite{katohTanigawa2011} for every $d$. The theorem on pencils
+is that of \cref{sec:pencil-theorem}. That the motions of a body are the
+elements of an exterior power, and that the motions about a hinge form a
+line there, is classical; see Crapo and
+Whiteley~\cite{crapoWhiteley1982}.
+
+Throughout, $K$ is a field, $d \in \N$ and $D = \binom{d+1}{2}$. As in
+\cref{sec:space-forms}, $x \cdot y = \sum_i x_i y_i$, and
+$\bar x = (x, 1) \in K^{d+1}$ for $x \in K^d$. A multigraph $G$ is finite
+and may have parallel edges and loops. Its vertices are the bodies, and
+its edges are the hinges.
+
+\subsection{Frameworks and their motions}
+\label{sec:space-bodies-definitions}
+
+We begin with $K^d$. Two bodies in the plane are joined at a point, and
+two bodies in space along a line. In general a hinge has codimension two.
+
+\begin{definition}[Flat of $K^d$]
+  \label{def:flat}
+  A \emph{flat of codimension $k$} of $K^d$ is a nonempty affine subspace
+  of dimension $d - k$.
+\end{definition}
+
+A \emph{framework} on $G$ in $K^d$ has a flat $\ell_e$ of codimension two
+at each edge $e$ of $G$. The velocities of a rigid body are those of a
+rigid field of $K^d$ (\cref{def:rigid-field}). The points of a hinge
+belong to both of its bodies, so they have one velocity.
+
+\begin{definition}[Motions of bodies in $K^d$]
+  \label{def:body-motions}
+  \uses{def:rigid-field}
+  Let $G$ be a multigraph, and let $\ell_e$ be an affine subspace of $K^d$
+  for each edge $e$ of $G$. A \emph{motion} of $(G, \ell)$ is a family of
+  rigid fields $v_a$ of $K^d$, one for each body $a$, such that
+  $v_a(x) = v_b(x)$ for every edge $e$ with ends $a$ and $b$ and every
+  $x \in \ell_e$.
+\end{definition}
+
+On the sphere and in hyperbolic space the definitions are the same, with
+the fields that preserve a form in place of the rigid fields. A flat is
+now the set of points of the geometry in a linear subspace. For instance,
+a hinge on $S^2$ is a pair of opposite points, and a hinge in $H^3$ is a
+line of $H^3$. We describe a flat by its subspace.
+
+\begin{definition}[Flat of a set of vectors]
+  \label{def:flat-in}
+  Let $X \subseteq K^{d+1}$. A \emph{flat of codimension $k$} of $X$ is a
+  linear subspace $H$ of $K^{d+1}$ of dimension $d + 1 - k$ that contains
+  a point of $X$.
+\end{definition}
+
+\begin{definition}[Motions of bodies in the geometry of a form]
+  \label{def:body-motions-form}
+  \uses{def:form-field}
+  Let $p$ be a matrix of order $n$ over $K$, and let $X \subseteq K^n$.
+  Let $G$ be a multigraph, and let $H_e$ be a subspace of $K^n$ for each
+  edge $e$ of $G$. A \emph{motion} of $(G, H)$ on $X$ is a family of
+  fields $v_a$ on $X$ that preserve $p$ to first order, one for each body
+  $a$, such that $v_a(x) = v_b(x)$ for every edge $e$ with ends $a$ and
+  $b$ and every $x \in X \cap H_e$.
+\end{definition}
+For $p = 1$ and $X = S^d$ these are the frameworks on the sphere, and for
+$p = \operatorname{diag}(1, \dots, 1, -1)$ and $X = H^d$ those in
+hyperbolic space (\cref{def:sphere-hyperboloid}).
+
+If all bodies move by one field, the framework moves as a rigid whole.
+
+\begin{definition}[Rigid framework of bodies]
+  \label{def:body-rigid}
+  \uses{def:body-motions, def:body-motions-form}
+  A framework of bodies and hinges, in $K^d$ or in the geometry of a form,
+  is \emph{rigid} if $v_a = v_b$ for every motion $v$ and all bodies $a$
+  and $b$.
+\end{definition}
+
+\begin{lemma}[Rigidity and the dimension]
+  \label{lem:body-rigid-finrank}
+  \uses{def:body-rigid}
+  Let $G$ have at least one body. The space of motions of a framework on
+  $G$ in $K^d$ has dimension at least $D$, with equality if and only if
+  the framework is rigid. The same holds in the geometry of a symmetric
+  invertible matrix $p$ of order $d + 1$, on a set $X$ that spans
+  $K^{d+1}$.
+\end{lemma}
+\begin{proof}
+  \uses{cor:rigid-field-finrank, cor:form-field-finrank}
+  A family with $v_a = v_b$ for all $a$ and $b$ is a motion. As there is a
+  body, these families form a space isomorphic to that of the rigid
+  fields, or of the fields that preserve $p$. Its dimension is $D$
+  (\cref{cor:rigid-field-finrank}, \cref{cor:form-field-finrank}). So the
+  space of motions has dimension at least $D$, with equality if and only
+  if it contains no other family.
+\end{proof}
+
+The theorems are about frameworks with special hinges.
+
+\begin{definition}[Panels and pencils]
+  \label{def:body-panels}
+  \uses{def:flat, def:flat-in}
+  Let a framework on $G$ be given, in $K^d$ or on a set
+  $X \subseteq K^{d+1}$. It \emph{has panels} if each body $a$ has a flat
+  $P_a$ of codimension one, its \emph{panel}, that contains the hinge of
+  every edge at $a$. It \emph{has pencils} if each body $a$ has such a
+  panel $P_a$ and a flat $Q_a \subseteq P_a$ of codimension three that is
+  contained in the hinge of every edge at $a$.
+\end{definition}
+In space, $P_a$ is a plane and $Q_a$ is a point of it, and the hinges of
+$a$ are lines of the plane through the point. The flats $Q_a$ exist only
+for $d \ge 3$. A body without a hinge may have any panel.
+
+\subsection{Motions without a metric}
+\label{sec:space-bodies-projective}
+
+The fields of each geometry are given by the alternating matrices of order
+$d + 1$ (\cref{lem:rigid-field-equiv}, \cref{thm:form-field}). We now
+write the motions of bodies with these matrices. The metric disappears.
+
+\begin{definition}[Projective motions of bodies]
+  \label{def:projective-body-motions}
+  \uses{def:alternating-matrix}
+  Let $G$ be a multigraph, and let $H_e$ be a subspace of $K^n$ for each
+  edge $e$ of $G$. A \emph{projective motion} of $(G, H)$ is a family of
+  alternating matrices $A_a$ of order $n$, one for each body $a$, such
+  that $A_a x = A_b x$ for every edge $e$ with ends $a$ and $b$ and every
+  $x \in H_e$.
+\end{definition}
+
+\begin{theorem}[From a form to projective motions]
+  \label{thm:body-motions-form}
+  \uses{def:body-motions-form, def:projective-body-motions, def:body-rigid}
+  Let $p$ be a symmetric invertible matrix of order $n$ over $K$, and let
+  $X \subseteq K^n$ span $K^n$. Let $H_e$ be spanned by $X \cap H_e$ for
+  every edge $e$ of $G$. For a projective motion $A$ of $(G, H)$ let
+  $v_a(x) = p^{-1} A_a x$. Then $A \mapsto v$ is a linear isomorphism from
+  the space of projective motions of $(G, H)$ to the space of motions of
+  $(G, H)$ on $X$. It takes the families with $A_a = A_b$ for all $a$ and
+  $b$ to those with $v_a = v_b$ for all $a$ and $b$, and no others.
+\end{theorem}
+\begin{proof}
+  \uses{thm:form-field, lem:tangent-matrix}
+  The map that takes an alternating matrix $A$ to the field
+  $x \mapsto p^{-1} A x$ is an isomorphism onto the space of the fields on
+  $X$ that preserve $p$ (\cref{thm:form-field}, \cref{lem:tangent-matrix}).
+  It remains to compare the conditions at an edge $e$ with ends $a$ and
+  $b$. We have $v_a(x) = v_b(x)$ for all $x \in X \cap H_e$ if and only if
+  $A_a x = A_b x$ for all $x \in X \cap H_e$. As $X \cap H_e$ spans $H_e$,
+  this holds if and only if $A_a x = A_b x$ for all $x \in H_e$.
+\end{proof}
+
+\begin{theorem}[From $K^d$ to projective motions]
+  \label{thm:body-motions-euclidean}
+  \uses{def:body-motions, def:projective-body-motions, def:body-rigid}
+  Let $\ell_e$ be an affine subspace of $K^d$ for each edge $e$ of $G$, and
+  let $H_e$ be the span of the vectors $\bar x$ for $x \in \ell_e$. For a
+  projective motion $A$ of $(G, H)$ let $v_a(x)$ be the vector of the
+  first $d$ coordinates of $A_a \bar x$. Then $A \mapsto v$ is a linear
+  isomorphism from the space of projective motions of $(G, H)$ to the
+  space of motions of $(G, \ell)$. It takes the families with $A_a = A_b$
+  for all $a$ and $b$ to those with $v_a = v_b$ for all $a$ and $b$, and
+  no others.
+\end{theorem}
+\begin{proof}
+  \uses{lem:rigid-field-equiv, lem:alternating-iff}
+  At each body the map is the isomorphism of \cref{lem:rigid-field-equiv}.
+  Let $e$ be an edge with ends $a$ and $b$, let $x \in \ell_e$, and let
+  $C = A_a - A_b$. We show that $v_a(x) = v_b(x)$ if and only if
+  $C \bar x = 0$. The first condition says that the first $d$ coordinates
+  of $C \bar x$ are zero. Then $\bar x \cdot C \bar x$ is the last
+  coordinate of $C \bar x$, since that of $\bar x$ is $1$. As $C$ is
+  alternating, $\bar x \cdot C \bar x = 0$ (\cref{lem:alternating-iff}). So
+  $C \bar x = 0$. The converse is clear. Finally, $C \bar x = 0$ for all
+  $x \in \ell_e$ if and only if $C y = 0$ for all $y \in H_e$.
+\end{proof}
+
+So two frameworks in two geometries have isomorphic spaces of motions if
+their hinges span the same subspaces of $K^{d+1}$, that is, if they are
+the same flats of projective space.
+
+\subsection{Screws are alternating matrices}
+\label{sec:space-bodies-screws}
+
+In the earlier chapters the motion of a body is an element $S$ of the
+screw space $\bigwedge^{d-1} K^{d+1}$ (\cref{def:screw-space}), and a hinge
+is an extensor. We now translate this into alternating matrices. The
+\emph{volume} $\operatorname{vol}(w)$ of $w \in \bigwedge^{d+1} K^{d+1}$ is
+the number with
+$\operatorname{vol}(x_1 \vee \dots \vee x_{d+1}) = \det(x_1, \dots, x_{d+1})$.
+
+\begin{definition}[The matrix of a screw]
+  \label{def:screw-matrix}
+  \uses{def:screw-space, def:alternating-matrix}
+  Let $d \ge 1$. The \emph{matrix} of $S \in \bigwedge^{d-1} K^{d+1}$ is
+  the matrix $\Phi(S)$ of order $d + 1$ with
+  $x \cdot \Phi(S)\, y = \operatorname{vol}(x \vee y \vee S)$ for all
+  $x, y \in K^{d+1}$.
+\end{definition}
+The right side is bilinear in $x$ and $y$, and it is zero for $x = y$. So
+$\Phi(S)$ exists and is alternating (\cref{lem:alternating-iff}), and
+$\Phi$ is linear in $S$.
+
+\begin{lemma}[The matrix of a hinge]
+  \label{lem:screw-matrix-kernel}
+  \uses{def:screw-matrix, def:extensor}
+  Let $d \ge 1$, let $z_1, \dots, z_{d-1} \in K^{d+1}$ be linearly
+  independent, and let $C = z_1 \vee \dots \vee z_{d-1}$. The kernel of
+  $\Phi(C)$ is the span of $z_1, \dots, z_{d-1}$. Every alternating matrix
+  $A$ with $A z_i = 0$ for all $i$ is a multiple of $\Phi(C)$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:alternating-iff, lem:alternating-hyperplane}
+  We have
+  $x \cdot \Phi(C)\, y = \det(x, y, z_1, \dots, z_{d-1})$. This is zero for
+  $y = z_i$ and every $x$, so $\Phi(C) z_i = 0$. If $y$ is not in the span
+  of the $z_i$, then $y, z_1, \dots, z_{d-1}$ are independent, and we can
+  complete them to a basis by a vector $x$. Then
+  $x \cdot \Phi(C)\, y \ne 0$, and $y$ is not in the kernel.
+
+  For the second claim, let $x, y, z_1, \dots, z_{d-1}$ be a basis as
+  above. As $x \cdot \Phi(C)\, y \ne 0$, there is $c \in K$ such that
+  $B = A - c\,\Phi(C)$ satisfies $x \cdot B y = 0$. Moreover $B z_i = 0$,
+  so $z_i \cdot B y = - y \cdot B z_i = 0$, and $y \cdot B y = 0$
+  (\cref{lem:alternating-iff}). So $By$ is orthogonal to a basis, and
+  $B y = 0$. Now $B$ is zero on the hyperplane spanned by
+  $y, z_1, \dots, z_{d-1}$. So $B = 0$
+  (\cref{lem:alternating-hyperplane}).
+\end{proof}
+
+\begin{theorem}[Screws and alternating matrices]
+  \label{thm:screw-matrix-equiv}
+  \uses{def:screw-matrix}
+  Let $d \ge 1$. The map $\Phi$ is a linear isomorphism from the screw
+  space $\bigwedge^{d-1} K^{d+1}$ to the space of alternating matrices of
+  order $d + 1$.
+\end{theorem}
+\begin{proof}
+  \uses{lem:screw-matrix-kernel, lem:alternating-finrank, def:screw-space}
+  Both spaces have dimension $\binom{d+1}{2}$ (\cref{def:screw-space},
+  \cref{lem:alternating-finrank}). So it suffices that $\Phi$ is
+  surjective. For $i < j$ let $E_{ij}$ be the alternating matrix with
+  entry $1$ at $(i, j)$, entry $-1$ at $(j, i)$ and zeros elsewhere. These
+  matrices span the space of alternating matrices. And $E_{ij}$ is zero on
+  the $d - 1$ unit vectors other than $e_i$ and $e_j$. So it is a multiple
+  of a matrix $\Phi(C)$ (\cref{lem:screw-matrix-kernel}).
+\end{proof}
+
+\begin{theorem}[The motions of a body-hinge framework]
+  \label{thm:screw-motions-equiv}
+  \uses{def:rigidity-matrix, def:projective-body-motions, def:screw-matrix}
+  Let $d \ge 1$, and let a body-hinge framework on $G$ be given by an
+  extensor $C_e \ne 0$ at each edge $e$ (\cref{def:hinge-constraint}). Let
+  $H_e$ be the kernel of $\Phi(C_e)$. Then
+  $(S_a)_a \mapsto (\Phi(S_a))_a$ is a linear isomorphism from the space of
+  infinitesimal motions of the framework to the space of projective motions
+  of $(G, H)$.
+\end{theorem}
+\begin{proof}
+  \uses{thm:screw-matrix-equiv, lem:screw-matrix-kernel}
+  The map $\Phi$ is an isomorphism at each body
+  (\cref{thm:screw-matrix-equiv}). Let $e$ be an edge with ends $a$ and
+  $b$, and let $C_e = z_1 \vee \dots \vee z_{d-1}$. As $C_e \ne 0$, the
+  vectors $z_i$ are independent, and they span $H_e$
+  (\cref{lem:screw-matrix-kernel}). The matrix $\Phi(S_a - S_b)$ is zero
+  on $H_e$ if and only if it is a multiple of $\Phi(C_e)$, by the same
+  lemma. This holds if and only if $S_a - S_b$ is a multiple of $C_e$,
+  which is the hinge constraint.
+\end{proof}
+
+\subsection{Moving a framework}
+\label{sec:space-bodies-position}
+
+A subspace of $K^{d+1}$ may have no point in a geometry. In $K^d$ it is
+then at infinity, and in $H^d$ it does not meet the hyperboloid. We show
+that a framework can be moved away from such positions.
+
+\begin{lemma}[Linear maps]
+  \label{lem:projective-body-motions-map}
+  \uses{def:projective-body-motions}
+  Let $g$ be an invertible matrix of order $n$ over $K$. The spaces of
+  projective motions of $(G, H)$ and of $(G, gH)$, where
+  $(gH)_e = g(H_e)$, are isomorphic.
+\end{lemma}
+\begin{proof}
+  \uses{lem:alternating-iff}
+  Take $A_a$ to $(g^{-1})^\top A_a\, g^{-1}$. This matrix is alternating,
+  as $x \cdot (g^{-1})^\top A_a\, g^{-1} x = y \cdot A_a y = 0$ for
+  $y = g^{-1} x$ (\cref{lem:alternating-iff}). Its value at $g x$ is
+  $(g^{-1})^\top A_a x$. So the condition at an edge for the new family on
+  $g(H_e)$ is the condition for the old family on $H_e$. The inverse map
+  is given by $g^{-1}$.
+\end{proof}
+
+\begin{lemma}[Moving vectors to finite points]
+  \label{lem:move-vectors}
+  Let $z_1, \dots, z_m$ be nonzero vectors in $K^{d+1}$, where $K$ is an
+  infinite field. There is an invertible matrix $g$ such that the last
+  coordinate of $g z_i$ is not zero, for every $i$.
+\end{lemma}
+\begin{proof}
+  As $K$ is infinite, there is a linear form $f$ on $K^{d+1}$ that is zero
+  at none of the vectors $z_1, \dots, z_m, e_{d+1}$. Let $g$ be the matrix
+  of the map that replaces the last coordinate of a vector $x$ by $f(x)$.
+  If $g x = 0$, then $x$ is a multiple of $e_{d+1}$ and $f(x) = 0$, so
+  $x = 0$. So $g$ is invertible.
+\end{proof}
+
+\begin{lemma}[Moving vectors to points of the sphere or of hyperbolic space]
+  \label{lem:move-vectors-form}
+  \uses{def:sphere-hyperboloid}
+  Let $X$ be $S^d$ or $H^d$, and let $z_1, \dots, z_m$ be nonzero vectors
+  in $\R^{d+1}$. There is an invertible real matrix $g$ such that for every
+  $i$ a multiple of $g z_i$ lies in $X$.
+\end{lemma}
+\begin{proof}
+  \uses{lem:move-vectors}
+  For $S^d$ take $g = 1$. For $H^d$, we may suppose that the last
+  coordinate of each $z_i$ is not zero (\cref{lem:move-vectors}).
+  Multiply the last coordinate of all vectors by one large number $t$.
+  Then $z_i \cdot \ell z_i < 0$ for every $i$, where
+  $\ell = \operatorname{diag}(1, \dots, 1, -1)$. A vector $z$ with
+  $z \cdot \ell z < 0$ has a last coordinate that is not zero, and
+  $\pm z / \sqrt{- z \cdot \ell z}$, with the sign of this coordinate,
+  lies in $H^d$.
+\end{proof}
+
+\begin{lemma}[Subspaces are spanned by their points]
+  \label{lem:span-points}
+  \uses{def:sphere-hyperboloid}
+  Let $X$ be $S^d$ or $H^d$, and let $H$ be a subspace of $\R^{d+1}$ that
+  contains a point of $X$. Then $X \cap H$ spans $H$.
+\end{lemma}
+\begin{proof}
+  Every nonzero vector of $H$ is a multiple of a point of $S^d$ in $H$. For
+  $X = H^d$, let $x \in H^d \cap H$ and $z \in H$. For small
+  $\varepsilon > 0$ the vector $y = x + \varepsilon z$ satisfies
+  $y \cdot \ell y < 0$, so it is a multiple of a point of $H^d$ in $H$. And
+  $z = \varepsilon^{-1} (y - x)$.
+\end{proof}
+
+\begin{lemma}[Flats of $K^d$ and subspaces of $K^{d+1}$]
+  \label{lem:affine-part}
+  \uses{def:flat}
+  \begin{enumerate}
+    \item Let $\ell$ be a flat of $K^d$ of codimension $k$. The span of the
+      vectors $\bar x$ for $x \in \ell$ has dimension $d + 1 - k$.
+    \item Let $H$ be a subspace of $K^{d+1}$ of dimension $d + 1 - k$ that
+      contains a vector whose last coordinate is not zero. Then
+      $\ell = \{x \in K^d : \bar x \in H\}$ is a flat of codimension $k$,
+      and the vectors $\bar x$ for $x \in \ell$ span $H$.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  (1) Let $x_0 \in \ell$, and let $U$ be the direction of $\ell$, a linear
+  subspace of dimension $d - k$. The span of the vectors $\bar x$ consists
+  of the vectors $(u, 0) + t\,\bar x_0$ with $u \in U$ and $t \in K$, and
+  $u$ and $t$ are determined by the vector. So its dimension is
+  $d - k + 1$.
+
+  (2) A multiple of the given vector is $\bar x_0$ for some
+  $x_0 \in K^d$, so $x_0 \in \ell$. The set $\ell$ is an affine subspace.
+  Let $z \in H$ have the last coordinate $s$. If $s \ne 0$, then
+  $s^{-1} z = \bar x$ for some $x \in \ell$. If $s = 0$, then
+  $z + \bar x_0 = \bar x$ for some $x \in \ell$. In both cases $z$ is in
+  the span of the vectors $\bar x$ for $x \in \ell$. So these span $H$, and
+  $\ell$ has dimension $d - k$ by (1).
+\end{proof}
+
+\subsection{The theorems}
+\label{sec:space-bodies-theorems}
+
+We now have all that is needed to translate the theorems of the earlier
+chapters. We first do this without a metric. Recall that
+$\operatorname{def}(\tilde G)$ is the largest value of
+$D\,(|P| - 1) - (D - 1)\,d_G(P)$ over the partitions $P$ of the set of
+bodies, where $d_G(P)$ is the number of edges that join different parts
+(\cref{def:D-deficiency}).
+
+\begin{theorem}[The count without a metric]
+  \label{thm:projective-body-count}
+  \uses{def:projective-body-motions, def:D-deficiency}
+  Let $d \ge 2$, and let $G$ be a multigraph with at least one body.
+  \begin{enumerate}
+    \item Let $H_e$ be a subspace of $K^{d+1}$ of dimension $d - 1$ for
+      each edge $e$. The space of projective motions of $(G, H)$ has
+      dimension at least $D + \operatorname{def}(\tilde G)$.
+    \item Let $K$ be infinite. There are subspaces $H_e$ of dimension
+      $d - 1$ for the edges $e$, and subspaces $Q_a \subseteq P_a$ of
+      dimensions $d - 2$ and $d$ for the bodies $a$, such that
+      $Q_a \subseteq H_e \subseteq P_a$ for every edge $e$ at $a$, and the
+      space of projective motions of $(G, H)$ has dimension
+      $D + \operatorname{def}(\tilde G)$.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  \uses{thm:screw-motions-equiv, lem:screw-matrix-kernel,
+    lem:deficiency-rank-bound, thm:pencil-d-realization-theorem}
+  (1) Let $C_e$ be the extensor of a basis of $H_e$. It is not zero, and
+  $H_e$ is the kernel of $\Phi(C_e)$ (\cref{lem:screw-matrix-kernel}). By
+  \cref{thm:screw-motions-equiv}, the space of projective motions of
+  $(G, H)$ is isomorphic to the space of infinitesimal motions of the
+  body-hinge framework with the extensors $C_e$. The dimension of the
+  latter is at least $D + \operatorname{def}(\tilde G)$
+  (\cref{lem:deficiency-rank-bound}).
+
+  (2) By \cref{thm:pencil-d-realization-theorem}, $G$ has a pencil
+  realization at the deficiency rank: nonzero extensors $C_e$, nonzero
+  vectors $b_a$ and three-dimensional subspaces $\Pi_a$ with
+  $b_a \in \Pi_a$. The rank is
+  $D\,(|V(G)| - 1) - \operatorname{def}(\tilde G)$, so the space of
+  infinitesimal motions has dimension $D + \operatorname{def}(\tilde G)$.
+  Let $H_e$ be the kernel of $\Phi(C_e)$, let $P_a = b_a^\perp$ and
+  $Q_a = \Pi_a^\perp$. Their dimensions are $d - 1$, $d$ and $d - 2$, and
+  $Q_a \subseteq P_a$. By the definition of a pencil realization, the
+  extensor $C_e$ of an edge at $a$ is the extensor of vectors in $P_a$, and
+  of vectors whose span contains $Q_a$. The span of these vectors is $H_e$
+  in both cases (\cref{lem:screw-matrix-kernel}). So
+  $Q_a \subseteq H_e \subseteq P_a$. The claim on the dimension is
+  \cref{thm:screw-motions-equiv}.
+\end{proof}
+
+\begin{theorem}[Bodies and hinges in $K^d$]
+  \label{thm:bodies-euclidean}
+  \uses{def:body-motions, def:flat, def:body-panels, def:D-deficiency}
+  Let $d \ge 2$, and let $G$ be a multigraph with at least one body.
+  \begin{enumerate}
+    \item The space of motions of every framework on $G$ in $K^d$ has
+      dimension at least $D + \operatorname{def}(\tilde G)$.
+    \item If $K$ is infinite, then some framework on $G$ in $K^d$ that has
+      panels has a space of motions of dimension
+      $D + \operatorname{def}(\tilde G)$.
+    \item If $K$ is infinite and $d \ge 3$, then some framework on $G$ in
+      $K^d$ that has pencils has a space of motions of dimension
+      $D + \operatorname{def}(\tilde G)$.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  \uses{thm:projective-body-count, thm:body-motions-euclidean,
+    lem:affine-part, lem:move-vectors, lem:projective-body-motions-map}
+  (1) Let $H_e$ be the span of the vectors $\bar x$ for $x \in \ell_e$. It
+  has dimension $d - 1$ (\cref{lem:affine-part}). The motions of
+  $(G, \ell)$ correspond to the projective motions of $(G, H)$
+  (\cref{thm:body-motions-euclidean}), and
+  \cref{thm:projective-body-count} applies.
+
+  (2) and (3) Take $H_e$, $P_a$ and $Q_a$ from
+  \cref{thm:projective-body-count}. Choose a nonzero vector in each $H_e$,
+  and one in each $P_a$. If $d \ge 3$, choose the latter in $Q_a$. There is
+  an invertible matrix $g$ that takes all these vectors to vectors whose
+  last coordinate is not zero (\cref{lem:move-vectors}). We replace all
+  subspaces by their images under $g$. The dimension of the space of
+  projective motions does not change
+  (\cref{lem:projective-body-motions-map}), nor do the inclusions. Now
+  \cref{lem:affine-part} gives flats of $K^d$ of codimension two for the
+  $H_e$, of codimension one for the $P_a$, and, if $d \ge 3$, of
+  codimension three for the $Q_a$, with the same inclusions. The space of
+  motions of this framework has the dimension of the space of projective
+  motions (\cref{thm:body-motions-euclidean}).
+\end{proof}
+
+\begin{corollary}[The molecular conjecture in $K^d$]
+  \label{cor:molecular-euclidean}
+  \uses{def:body-rigid, def:body-panels, def:flat}
+  Let $K$ be an infinite field, let $d \ge 2$, and let $G$ be a multigraph
+  with at least one body. If some framework on $G$ in $K^d$ is rigid, then
+  some framework on $G$ in $K^d$ that has panels is rigid, and, if
+  $d \ge 3$, some framework on $G$ in $K^d$ that has pencils is rigid.
+\end{corollary}
+\begin{proof}
+  \uses{thm:bodies-euclidean, lem:body-rigid-finrank}
+  The space of motions of a rigid framework has dimension $D$
+  (\cref{lem:body-rigid-finrank}). So
+  $\operatorname{def}(\tilde G) \le 0$ by \cref{thm:bodies-euclidean}. The
+  frameworks of (2) and (3) in that theorem then have a space of motions
+  of dimension at most $D$, and they are rigid.
+\end{proof}
+
+\begin{theorem}[Bodies and hinges on the sphere and in hyperbolic space]
+  \label{thm:bodies-curved}
+  \uses{def:body-motions-form, def:sphere-hyperboloid, def:flat-in,
+    def:body-panels, def:D-deficiency}
+  Let $d \ge 2$, let $X$ be $S^d$ or $H^d$, and let $G$ be a multigraph
+  with at least one body.
+  \begin{enumerate}
+    \item The space of motions of every framework on $G$ in $X$ has
+      dimension at least $D + \operatorname{def}(\tilde G)$.
+    \item Some framework on $G$ in $X$ that has panels has a space of
+      motions of dimension $D + \operatorname{def}(\tilde G)$.
+    \item If $d \ge 3$, then some framework on $G$ in $X$ that has pencils
+      has a space of motions of dimension
+      $D + \operatorname{def}(\tilde G)$.
+  \end{enumerate}
+\end{theorem}
+Here the hinge of an edge is a flat of $X$ of codimension two, and the
+flats $P_a$ and $Q_a$ of \cref{def:body-panels} are flats of $X$ too. So in
+$H^d$ all of them contain points of $H^d$.
+\begin{proof}
+  \uses{thm:projective-body-count, thm:body-motions-form,
+    lem:span-points, lem:move-vectors-form, lem:sphere-hyperboloid-span,
+    lem:projective-body-motions-map}
+  The set $X$ spans $\R^{d+1}$ (\cref{lem:sphere-hyperboloid-span}), and
+  each hinge $H_e$ is spanned by $X \cap H_e$ (\cref{lem:span-points}). So
+  the motions of a framework correspond to the projective motions of
+  $(G, H)$ (\cref{thm:body-motions-form}), and (1) is
+  \cref{thm:projective-body-count}.
+
+  For (2) and (3) we choose nonzero vectors in the subspaces of
+  \cref{thm:projective-body-count} as in the proof of
+  \cref{thm:bodies-euclidean}. There is an invertible matrix $g$ that takes
+  each of them to a multiple of a point of $X$
+  (\cref{lem:move-vectors-form}). The images of the subspaces under $g$ are
+  flats of $X$, with the same inclusions and the same dimension of the space
+  of projective motions (\cref{lem:projective-body-motions-map}).
+\end{proof}
+
+\begin{corollary}[The molecular conjecture on the sphere and in hyperbolic space]
+  \label{cor:molecular-curved}
+  \uses{def:body-rigid, def:body-panels, def:flat-in,
+    def:sphere-hyperboloid}
+  Let $d \ge 2$, let $X$ be $S^d$ or $H^d$, and let $G$ be a multigraph with
+  at least one body. If some framework on $G$ in $X$ is rigid, then some
+  framework on $G$ in $X$ that has panels is rigid, and, if $d \ge 3$, some
+  framework on $G$ in $X$ that has pencils is rigid.
+\end{corollary}
+\begin{proof}
+  \uses{thm:bodies-curved, lem:body-rigid-finrank}
+  As for \cref{cor:molecular-euclidean}, with \cref{thm:bodies-curved}.
+\end{proof}

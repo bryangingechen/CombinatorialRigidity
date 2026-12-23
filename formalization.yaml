@@ -223,6 +223,15 @@ sources:                                                          # [required] l
     author_endorsement: "not-contacted"
     note: "Maps on the velocities between Euclidean space, the sphere, hyperbolic space and the exterior of the hyperbolic ball (phase 49)."
 
+  - title: "Rigidity through a projective lens"
+    authors: ["A. Nixon", "B. Schulze", "W. Whiteley"]
+    id: "Appl. Sci. 11 (2021), 11946"
+    type: "article"
+    location: "Section 10"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Says that the molecular theorem holds in every metric with the same projective geometry, with the reason (phase 50, in progress)."
+
   - title: "Some matroids from discrete applied geometry"
     authors: ["W. Whiteley"]
     id: "doi:10.1090/conm/197/02540"
@@ -372,6 +381,9 @@ status:
     motions is that in Euclidean space, up to isomorphism; over the reals, generic rigidity and the
     generic rank are the same in the three geometries, and Laman's theorem holds on the sphere and in
     the hyperbolic plane.
+    Phase 50, in progress, formalizes the theorems on bodies and hinges (the count for general hinges,
+    the molecular conjecture, the pencil realization theorem) by velocities, in Euclidean space, on
+    the sphere and in hyperbolic space.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]          # only Lean/mathlib standard axioms; no project-specific axioms

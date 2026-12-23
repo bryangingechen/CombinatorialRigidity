@@ -65,7 +65,7 @@ plan, and engineering conventions. Read it after `CLAUDE.md`.
 │   ├── GenericRigidityMatroid.lean  Phase 24 — dimension-general generic bar-joint rigidity matroid + rank
 │   ├── SquareGraph.lean  Phase 25 — `SimpleGraph.square` + closed-neighborhood clique lemmas
 │   ├── GeneralPositionPlacement.lean  Phase 25 — order-≤4 general-position placements + generic coexistence
-│   ├── SpaceForms/      Phase 49 — joints and bars in `ℝ^d`, on `S^d` and in `H^d`
+│   ├── SpaceForms/      Phases 49, 50 (in progress) — joints and bars, bodies and hinges, in `ℝ^d`, on `S^d` and in `H^d`
 │   ├── PebbleGame/
 │       ├── Basic.lean       Phase 9 — `PartialOrientation` state + invariants
 │       ├── Algorithm.lean   Phase 9 — `tryReachPebble` / `tryAddEdge` / `runPebbleGame` chain
@@ -196,6 +196,7 @@ to `<path>` here (with Lean sources rehomed under `CombinatorialRigidity/`).
 | 47. The steps of the pencil induction in dimension three from the general ones (post-program) — PENCIL-STEPS | a Lean cleanup in `Molecular/Molecule/Pencil/`; no main result's statement | ✓ Complete — most steps in dimension three are the general ones at one height, other proofs of the induction are shorter, and 38 files have new names; no main result's statement changed (see `notes/Phase47.md`) |
 | 48. Does a general lift of a general flat picture have the general rank? (post-program) — LIFT-RANK | a research question on frameworks with flat rigid bodies, on paper first; no Lean planned yet | in progress (see `notes/Phase48.md`; plan `notes/LiftRank.md`) |
 | 49. Joints and bars on the sphere and in hyperbolic space (post-program) — SPACE-JOINTS | `SpaceForms/`, chapter `space-forms.tex` | ✓ Complete (see `notes/Phase49.md`; plan `notes/SpaceForms.md`) |
+| 50. Bodies and hinges on the sphere and in hyperbolic space (post-program) — SPACE-BODIES | `SpaceForms/`, chapter `space-bodies.tex` | in progress, beside Phase 48 (see `notes/Phase50.md`; plan `notes/SpaceForms.md`) |
 
 The Status table is a **thin index**: each cell is a status marker plus
 at most one short scope clause and a `(see notes/PhaseN.md)` pointer —
@@ -1471,7 +1472,15 @@ first part of SPACE-FORMS: known theorems, new in Lean; Izmestiev 2009 sorts out
 `K^d` and in the geometry of any invertible symmetric matrix of order `d + 1`, over any field and at any points, by way of a space of motions whose
 definition has no metric (`SpaceForms.jointEquiv`). The rigid motions of `K^d`, of the sphere and of hyperbolic space are described from distances alone. Over `ℝ`, generic
 rigidity and the generic rank are the same in `ℝ^d`, on `S^d` and in `H^d`; Laman's theorem holds on `S²` and in `H²`; and the least dimension of the motions
-of a square `G²` on `S³` or in `H³` is `6 + def(G̃)`. Next of SPACE-FORMS: SPACE-BODIES (bodies and hinges), planned in `notes/SpaceForms.md`. Detail → `notes/Phase49.md`.
+of a square `G²` on `S³` or in `H³` is `6 + def(G̃)`. Next of SPACE-FORMS: SPACE-BODIES, §50 below. Detail → `notes/Phase49.md`.
+
+### Phase 50 — Bodies and hinges on the sphere and in hyperbolic space (SPACE-BODIES, post-program)
+
+**In progress** (opened 2026-12-23, beside Phase 48; work log `notes/Phase50.md`, plan `notes/SpaceForms.md`). The second part of SPACE-FORMS. The library's main
+theorems on bodies and hinges, stated by velocities, affine subspaces and the count alone, in `K^d` for every infinite field, on `S^d` and in `H^d`: every framework has at
+least `D + def(G̃)` motions, some framework with panels has exactly this number, and for `d ≥ 3` some framework with pencils has. So the molecular conjecture holds in the three
+geometries (said, with the reason, by Nixon, Schulze and Whiteley 2021). The proof goes through screws as alternating matrices and a space of motions without a metric. Forward
+mode, chapter `space-bodies.tex`, folder `SpaceForms/`.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 
@@ -1510,7 +1519,7 @@ behind it, ahead of ORIGAMI. On 2026-12-22 the PI put PENCIL-NONDEG first and op
 2026-12-23, §46 above, and on 2026-12-22 put a Lean cleanup, **PENCIL-STEPS**, ahead of PENCIL-FIGURES. It also queued
 ORIGAMI and IDENT-PANEL as one phase, **LIFT-RANK**. PENCIL-STEPS opened on 2026-12-23 as Phase 47, closed the same day, §47 above, and the PI
 set the order after it: LIFT-RANK, opened the same day as Phase 48, §48 above, **then PENCIL-FIGURES**, when that closes. The same day the PI
-queued **SPACE-FORMS**, a long-term project that runs beside the others; its first part, SPACE-JOINTS, opened as Phase 49 and closed the same day, §49 above.)
+queued **SPACE-FORMS**, a long-term project that runs beside the others; its first part, SPACE-JOINTS, opened as Phase 49 and closed the same day, §49 above; its second, SPACE-BODIES, opened then as Phase 50, §50 above.)
 A longer **unqueued**
 idea backlog from the same survey (KT-template subvariety questions,
 e.g. Tanigawa's identified-panel-hinge Problem 1, plus known-math
@@ -1648,7 +1657,7 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
 - **SPACE-FORMS** — rigidity on the sphere and in hyperbolic space: known theorems, new in Lean. Infinitesimal rigidity does not depend on
   the metric, so the theorems of the library on generic rigidity hold there too. Queued by the PI on 2026-12-23 as a long-term project, beside
   the other phases and not behind them. First **SPACE-JOINTS** (joints and bars, Laman's theorem on `S²` and `H²`), closed 2026-12-23 as Phase 49, §49 above;
-  next **SPACE-BODIES** (bodies and hinges: the molecular and pencil theorems by velocities, in `K^d`, on `S^d` and in `H^d`), planned. Statements, commits, decisions and the credit: `notes/SpaceForms.md`.
+  then **SPACE-BODIES** (bodies and hinges: the molecular and pencil theorems by velocities, in `K^d`, on `S^d` and in `H^d`), open as Phase 50, §50 above. Statements, commits, decisions and the credit: `notes/SpaceForms.md`.
 - **ORIGAMI** — the planar-blocks / "molecular origami" conjecture
   (Chen–Cruickshank–Kitson, arXiv:2309.06804, §4.3): block-and-hole
   frameworks realized with each block's boundary coplanar (flat rigid
