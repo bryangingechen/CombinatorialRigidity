@@ -43,9 +43,10 @@ together from two graphs that are disjoint or share one edge, or from one
 graph and a body of degree one or a triangle at one body. In the sixth a
 body of degree two is put back into a planar-rigid set, under a condition
 on lifts that the seventh proves. The eighth proves the theorem, and with
-it the three claims in every dimension (\cref{cor:pencil-claims}). The
-last compares the panels at an edge, and has examples, the comparison at
-$d = 3$ and remarks. For a reader of
+it the three claims in every dimension (\cref{cor:pencil-claims}), and
+says which multigraphs satisfy the conclusion of claim~(b)
+(\cref{thm:pencil-parallel-edges}). The last compares the panels at an
+edge, and has examples, the comparison at $d = 3$ and remarks. For a reader of
 \cref{sec:pencil-theorem-nondegenerate} the lifts are new, with
 hypothesis~(b) of \cref{lem:pencil-lift-smaller-graph} in each step and the
 seventh subsection.
@@ -1905,7 +1906,7 @@ nondegenerate in dimension $d$, and the induction is about those that have
 a nondegenerate realization in dimension three. We first show that they
 are the same graphs, those that satisfy two conditions on the degrees. Then
 we complete the induction, by showing that every graph is in one of its
-cases.
+cases. At the end we extend claim (b) to multigraphs with parallel edges.
 
 \begin{lemma}[Nondegeneracy in dimension $d$ and in dimension three]
   \label{lem:pencil-nondegenerate-dimensions}
@@ -2054,6 +2055,84 @@ realization is a hinge-coplanar realization
 (\cref{rem:pencil-why-flat}). So claim (a) strengthens Katoh and
 Tanigawa's theorem that every multigraph has a hinge-coplanar realization
 at the deficiency rank (KT Theorem~5.6~\cite{katohTanigawa2011}).
+
+Claim (b) is about simple graphs. We now show which multigraphs satisfy its
+conclusion. The two ends of a loop are one body, and a vector is not linearly
+independent of itself. So a multigraph with a loop has no realization with
+linearly independent normals at adjacent bodies, and we exclude loops. The
+\emph{simple graph} $G_s$ of a multigraph $G$ without loops has the bodies of
+$G$ and, for any two bodies that are adjacent in $G$, one of the edges that
+join them.
+
+\begin{theorem}[Claim (b) for multigraphs]
+  \label{thm:pencil-parallel-edges}
+  % Pins, in order: the three equivalent statements; the last sentence. In both, G_s is any
+  % maximal simple subgraph of G.
+  \lean{Graph.hasGradedDistinctPencilRealization_tfae,
+        Graph.hasDistinctPencilRealization_tfae}
+  \leanok
+  \uses{def:pencil-deficiency-rank, def:pencil-d-distinct-realization,
+        def:pencil-distinct-realization, def:D-deficiency}
+  Let $K$ be an infinite field, let $d \ge 3$, let $G$ be a multigraph
+  without loops and with at least one body, and let $G_s$ be its simple
+  graph. The following are equivalent.
+  \begin{enumerate}
+    \item[(i)] $G$ has a pencil realization at the deficiency rank in
+      dimension $d$ (\cref{def:pencil-deficiency-rank}) with linearly
+      independent normals at adjacent bodies
+      (\cref{def:pencil-d-distinct-realization}).
+    \item[(ii)] $\operatorname{def}_d(G) = \operatorname{def}_d(G_s)$.
+    \item[(iii)] The two ends of any two parallel edges of $G$ lie in a set
+      $X$ of bodies with $\operatorname{def}_d(G_s[X]) = 0$.
+  \end{enumerate}
+  At $d = 3$ they are also equivalent to the statement that $G$ has a pencil
+  realization at the deficiency rank with distinct points at adjacent bodies
+  (\cref{def:pencil-distinct-realization}).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:pencil-independent-normals, lem:relative-deficiency-rank-bound,
+        lem:motions-mono-of-graph-le, thm:pencil-d-realization-theorem,
+        lem:deficiency-added-edges, lem:pencil-claims-three}
+  (i) $\Rightarrow$ (ii). Let $(C, b, \Pi)$ be a realization as in (i). The
+  hinge of an edge with ends $u$ and $v$ is $b_u^{\perp} \cap b_v^{\perp}$
+  (\cref{lem:pencil-independent-normals}(2)), so parallel edges have the same
+  hinge, and the hinge constraints at them are the same. Restrict the
+  framework to $G_s$. Every motion of the framework is one of the restriction
+  (\cref{lem:motions-mono-of-graph-le}). The converse holds too, as every edge
+  of $G$ is in $G_s$ or parallel to an edge of $G_s$. So the two have the same
+  rank. The first has rank
+  $t_d(G) = D(|V(G)| - 1) - \operatorname{def}_d(G)$, and the second has rank
+  at most $D(|V(G)| - 1) - \operatorname{def}_d(G_s)$
+  (\cref{lem:relative-deficiency-rank-bound}). So
+  $\operatorname{def}_d(G_s) \le \operatorname{def}_d(G)$. The other
+  inequality holds as $G_s$ is a subgraph of $G$ with the same bodies.
+
+  (ii) $\Rightarrow$ (i). The graph $G_s$ is simple, so it has a realization
+  $(C, b, \Pi)$ at its deficiency rank with linearly independent normals at
+  adjacent bodies (\cref{thm:pencil-d-realization-theorem}). We give each edge
+  of $G$ the hinge of the edge of $G_s$ with the same ends, and keep $b$ and
+  $\Pi$. The conditions on a pencil realization at an edge depend only on its
+  ends and its hinge, so this is a pencil realization of $G$. Its motions are
+  those of $(C, b, \Pi)$, as above. So its rank is $t_d(G_s)$, which is
+  $t_d(G)$ by~(ii).
+
+  (ii) $\Leftrightarrow$ (iii). We apply \cref{lem:deficiency-added-edges}
+  with $H = G_s$. An edge of $G$ that is not in $G_s$ is parallel to an edge
+  of $G_s$, and of two parallel edges of $G$ at least one is not in $G_s$. So
+  (iii) is the condition of the lemma.
+
+  At $d = 3$, a multigraph has a realization as in (i) exactly when it has one
+  at the deficiency rank with distinct points at adjacent bodies
+  (\cref{lem:pencil-claims-three}).
+\end{proof}
+
+In (iii) the deficiency is that of $G_s[X]$, and not that of $G[X]$. Let $G$
+be two bodies joined by two edges. Then $\operatorname{def}_d(G) = 0$, but
+$G_s$ has one edge and $\operatorname{def}_d(G_s) = D - (D - 1) = 1$. So (ii)
+does not hold, and $G$ has no realization as in (i). The triangle with one
+edge doubled satisfies (iii), where $X$ is the set of all three bodies, as the
+triangle has deficiency zero.
 
 \subsection{Dimension three, examples and remarks}
 \label{sec:pencil-claim-c-remarks}

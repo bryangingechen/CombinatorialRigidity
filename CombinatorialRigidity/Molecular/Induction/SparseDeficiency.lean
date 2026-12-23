@@ -63,6 +63,10 @@ Further estimates hold at every `n`, with *rigid at `n`* meaning
   at most one vertex has `s(W) ≤ s(X)` for every `X ⊇ W`.
 * `Graph.IsTightPartition.deficiency_induce_eq_zero` (`lem:deficiency-tight-part`): each part of a
   tight partition has deficiency zero, at every `n`.
+* `Graph.deficiency_eq_iff_forall_exists_deficiency_induce_eq_zero` (`lem:deficiency-added-edges`):
+  `H ≤ G` on the vertices of `G` has the deficiency of `G` exactly when the ends of every further
+  edge lie in a set of deficiency zero in `H`; `Graph.IsSimpleficationOf.deficiency_eq_iff` is the
+  case of parallel edges.
 
 `Graph.deficiencyMerged_le_deficiency` and `Graph.partitionDef_map`, which
 `lem:deficiency-merge-rigid` and `lem:deficiency-additive-set` also pin, are in
@@ -510,6 +514,113 @@ theorem IsTightPartition.deficiency_induce_eq_zero [Finite α] [Finite β] {G : 
   have hle := G.partitionDef_le_deficiency n h
   rw [IsTightPartition] at hf
   linarith
+
+/-! ## Edges that do not change the deficiency (`lem:deficiency-added-edges`) -/
+
+/-- **Edges that do not change the deficiency** (`lem:deficiency-added-edges`): let `D ≥ 2`, and let
+`H ≤ G` have the vertices of `G`. Then `def(G̃) = def(H̃)` exactly when the two ends of every edge
+of `G` that is not in `H` lie in a set `X` with `def(H̃[X]) = 0`. If the deficiencies are equal, no
+further edge crosses a tight partition of `G`, which is then tight in `H`, and its parts have
+deficiency zero (`IsTightPartition.deficiency_induce_eq_zero`). Conversely, merging a tight
+partition of `H` along the set of each further edge in turn (`exists_partitionDef_le_mergeOn`) gives
+one that no further edge crosses, of at least the same value. -/
+theorem deficiency_eq_iff_forall_exists_deficiency_induce_eq_zero [Finite α] [Finite β]
+    {G H : Graph α β} {n : ℕ} (hD : 2 ≤ bodyBarDim n) (hle : H ≤ G) (hV : V(H) = V(G)) :
+    G.deficiency n = H.deficiency n ↔ ∀ e u v, G.IsLink e u v → e ∉ E(H) →
+      ∃ X ⊆ V(G), u ∈ X ∧ v ∈ X ∧ (H.induce X).deficiency n = 0 := by
+  have hD' : (2 : ℤ) ≤ bodyBarDim n := by exact_mod_cast hD
+  have hsub : ∀ f : α → α, H.crossingEdges f ⊆ G.crossingEdges f :=
+    fun f e ⟨he, x, y, hl, hne⟩ => ⟨hle.edgeSet_mono he, x, y, hl.mono hle, hne⟩
+  -- The value of `f` in `H` is its value in `G` plus `D - 1` for each crossing edge not in `H`.
+  have hval : ∀ f : α → α, H.partitionDef n f = G.partitionDef n f + ((bodyBarDim n : ℤ) - 1) *
+      (((G.crossingEdges f).ncard : ℤ) - (H.crossingEdges f).ncard) := by
+    intro f
+    simp only [partitionDef, numParts, hV]
+    ring
+  constructor
+  · intro heq e u v he heH
+    obtain ⟨f, hf⟩ := G.exists_isTightPartition n
+    rw [IsTightPartition] at hf
+    have hbound := H.partitionDef_le_deficiency n f
+    have hcard : (H.crossingEdges f).ncard = (G.crossingEdges f).ncard := by
+      have h1 := Set.ncard_le_ncard (hsub f) (Set.toFinite _)
+      have h2 : ((G.crossingEdges f).ncard : ℤ) ≤ (H.crossingEdges f).ncard := by
+        have := hval f
+        nlinarith
+      exact le_antisymm h1 (by exact_mod_cast h2)
+    have hfH : H.IsTightPartition n f := by
+      rw [IsTightPartition, hval f, hcard, hf, heq]
+      ring
+    have huv : f v = f u := by
+      by_contra hne
+      have heG : e ∈ G.crossingEdges f := ⟨he.edge_mem, u, v, he, fun h => hne h.symm⟩
+      rw [← Set.eq_of_subset_of_ncard_le (hsub f) hcard.ge (Set.toFinite _)] at heG
+      exact heH heG.1
+    exact ⟨{z ∈ V(H) | f z = f u}, fun z hz => hV ▸ hz.1, ⟨hV ▸ he.left_mem, rfl⟩,
+      ⟨hV ▸ he.right_mem, huv⟩, hfH.deficiency_induce_eq_zero (hV ▸ he.left_mem)⟩
+  · intro h
+    refine le_antisymm (deficiency_le_deficiency_of_le_vertexSet_eq (by omega) hle hV) ?_
+    -- Merge along the set of each edge of `T` in turn.
+    have key : ∀ T : Set β, ∃ g : α → α, H.deficiency n ≤ H.partitionDef n g ∧
+        ∀ e ∈ T, ∀ u v, G.IsLink e u v → e ∉ E(H) → g u = g v := by
+      intro T
+      induction T, Set.toFinite T using Set.Finite.induction_on with
+      | empty =>
+        obtain ⟨f, hf⟩ := H.exists_isTightPartition n
+        exact ⟨f, hf.ge, fun e he => absurd he (Set.notMem_empty e)⟩
+      | @insert e T _ _ ih =>
+        obtain ⟨f, hf, hfT⟩ := ih
+        by_cases he : e ∈ E(G) ∧ e ∉ E(H)
+        · obtain ⟨u, v, huv⟩ := exists_isLink_of_mem_edgeSet he.1
+          obtain ⟨X, hXV, huX, hvX, hX⟩ := h e u v huv he.2
+          obtain ⟨g, hfg, hgX, hle'⟩ :=
+            exists_partitionDef_le_mergeOn (by omega) (hV ▸ hXV) hX f ⟨u, huX⟩
+          refine ⟨g, hf.trans hle', ?_⟩
+          rintro e' (rfl | he') x y hxy hn
+          · rcases hxy.eq_and_eq_or_eq_and_eq huv with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+            exacts [hgX _ huX _ hvX, hgX _ hvX _ huX]
+          · exact hfg _ _ (hfT e' he' x y hxy hn)
+        · refine ⟨f, hf, ?_⟩
+          rintro e' (rfl | he') x y hxy hn
+          exacts [absurd ⟨hxy.edge_mem, hn⟩ he, hfT e' he' x y hxy hn]
+    obtain ⟨g, hg, hgE⟩ := key Set.univ
+    have hEq : G.crossingEdges g = H.crossingEdges g := by
+      refine (Set.Subset.antisymm (hsub g) ?_).symm
+      rintro e ⟨-, x, y, hl, hne⟩
+      by_cases heH : e ∈ E(H)
+      · exact ⟨heH, x, y, hl.of_le_of_mem hle heH, hne⟩
+      · exact absurd (hgE e trivial x y hl heH) hne
+    have := hval g
+    rw [hEq, sub_self, mul_zero, add_zero] at this
+    exact hg.trans (this.trans_le (G.partitionDef_le_deficiency n g))
+
+/-- **Parallel edges that do not change the deficiency** (a step of `thm:pencil-parallel-edges`):
+for `D ≥ 2` and a simplification `H` of `G`, `def(G̃) = def(H̃)` exactly when the two ends of any
+two parallel edges of `G` lie in a set `X` with `def(H̃[X]) = 0`. An edge of `G` that is not in `H`
+is a loop, and a single vertex has deficiency zero, or it is parallel to an edge of `H`; and of two
+parallel edges at most one is in `H`. -/
+theorem IsSimpleficationOf.deficiency_eq_iff [Finite α] [Finite β] {G H : Graph α β}
+    {n : ℕ} (hD : 2 ≤ bodyBarDim n) (hH : H.IsSimpleficationOf G) :
+    G.deficiency n = H.deficiency n ↔ ∀ e f u v, e ≠ f → G.IsLink e u v → G.IsLink f u v →
+      ∃ X ⊆ V(G), u ∈ X ∧ v ∈ X ∧ (H.induce X).deficiency n = 0 := by
+  have := hH.simple
+  rw [deficiency_eq_iff_forall_exists_deficiency_induce_eq_zero hD hH.le
+    hH.isSpanningSubgraph.vertexSet_eq]
+  constructor
+  · intro h e f u v hef he hf
+    by_cases heH : e ∈ E(H)
+    · exact h f u v hf fun hfH =>
+        hef ((he.of_le_of_mem hH.le heH).unique_edge (hf.of_le_of_mem hH.le hfH))
+    · exact h e u v he heH
+  · intro h e u v he heH
+    by_cases huv : u = v
+    · subst huv
+      refine ⟨{u}, Set.singleton_subset_iff.2 he.left_mem, rfl, rfl, ?_⟩
+      have : Nonempty (α → α) := ⟨id⟩
+      exact le_antisymm (ciSup_le fun f => (partitionDef_eq_zero_of_forall_eq (v := u) rfl
+        fun w hw => by rw [show w = u from hw]).le) (deficiency_nonneg _ n ⟨u, rfl⟩)
+    · obtain ⟨f, hf⟩ := (hH.adj_iff huv).2 ⟨e, he⟩
+      exact h e f u v (fun h' => heH (h' ▸ hf.edge_mem)) he (hf.mono hH.le)
 
 /-! ## A tight set is rigid (`lem:deficiency-tight-rigid`) -/
 

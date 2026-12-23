@@ -28,6 +28,9 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Red
 * `hasGradedNondegPencilRealization_of_simple` (`thm:pencil-nondegenerate-rank`), and
   `Graph.graded_pencil_claims` (`cor:pencil-claims`): the three conjuncts, the first two being
   `Graph.graded_pencil_realization_theorem`'s (`EveryDimension/Reduction.lean`).
+* `Graph.hasGradedDistinctPencilRealization_tfae` (`thm:pencil-parallel-edges`): which graphs
+  without loops satisfy the conclusion of claim (b), parallel edges allowed; at `d = 3` with
+  distinct points, `Graph.hasDistinctPencilRealization_tfae`.
 * `exists_isNondegPencilRealization_normal_ne` (`thm:pencil-distinct-points-panels`): in dimension
   three, a nondegenerate realization at the deficiency rank with different panels at the ends of
   every edge in no triangle; without triangles, `exists_hasPencilPanelRealization_distinct`.
@@ -219,6 +222,120 @@ theorem _root_.Graph.graded_pencil_claims [Infinite K] [Finite α] [Finite β] {
     fun hS => ⟨fun h => hasGradedNondegPencilRealization_of_simple hm hS hne
         ((gradedPencilNondegFeasible_iff_hub_conditions (by omega)).2 h),
       fun ⟨F, b, plane, hnd, _⟩ => GradedPencilNondegFeasible.hub_conditions ⟨F, b, plane, hnd⟩⟩⟩
+
+/-! ## Parallel edges (`thm:pencil-parallel-edges`)
+
+Claim (b) of `cor:pencil-claims` is about simple graphs. A graph `G` without loops satisfies its
+conclusion exactly when it has the deficiency of its simple graph. The simple graph is any `H` with
+`H.IsSimpleficationOf G`, a maximal simple subgraph of `G`. A loop has no independent normals at its
+ends, and the deficiency does not see it, so loops are excluded. -/
+
+/-- **At independent normals, the deficiency is that of the simple graph**
+(a step of `thm:pencil-parallel-edges`: (i) gives (ii)), over every field and at every `m`: parallel
+edges have one hinge, up to a scalar
+(`HasPencilPlaneRealization.supportExtensor_eq_smul_panelSupportExtensor`), so the restriction to
+`H` has the same motions, and its rank is at most the deficiency rank of `H`
+(`BodyHingeFramework.finrank_span_rigidityRows_add_deficiency_le`). -/
+theorem HasGradedDistinctPencilRealization.deficiency_eq [Finite α] [Finite β] {m : ℕ}
+    {G H : Graph α β} (hne : V(G).Nonempty) (hH : H.IsSimpleficationOf G)
+    (h : HasGradedDistinctPencilRealization K (m + 1) (m + 2) G) :
+    G.deficiency (m + 2) = H.deficiency (m + 2) := by
+  obtain ⟨F, normal, plane, hreal, hind, hrank⟩ := h
+  have hV : V(H) = V(G) := hH.isSpanningSubgraph.vertexSet_eq
+  have hD := Graph.three_le_bodyBarDim_of_two_le (n := m + 2) (by omega)
+  have hFG : F.graph = G := hreal.1.1
+  refine le_antisymm
+    (Graph.deficiency_le_deficiency_of_le_vertexSet_eq (by omega) hH.le hV) ?_
+  have hmot : (F.withGraph H).infinitesimalMotions = F.infinitesimalMotions := by
+    refine F.infinitesimalMotions_withGraph_eq (hFG ▸ hH.le) fun e u v he => ?_
+    rw [hFG] at he
+    obtain ⟨f, hf⟩ := (hH.adj_iff fun huv => by
+      subst huv
+      simpa using (hind e u u he).injective.ne (show (0 : Fin 2) ≠ 1 by decide)).2 ⟨e, he⟩
+    obtain ⟨c, hc, hce⟩ := hreal.supportExtensor_eq_smul_panelSupportExtensor he (hind e u v he)
+    obtain ⟨c', hc', hcf⟩ := hreal.supportExtensor_eq_smul_panelSupportExtensor
+      (hf.mono hH.le) (hind e u v he)
+    refine ⟨f, hf, ?_⟩
+    rw [hce, hcf, Submodule.span_singleton_smul_eq hc.isUnit,
+      Submodule.span_singleton_smul_eq hc'.isUnit]
+  have hub := (F.withGraph H).finrank_span_rigidityRows_add_deficiency_le (n := m + 2)
+    (Graph.bodyBarDim_add_one_eq_screwDim _) (by simpa [hV] using hne)
+    fun e _ _ _ _ => hreal.1.2.2.1 e
+  rw [BodyHingeFramework.span_rigidityRows_eq_of_infinitesimalMotions_eq _ _ hmot, hrank,
+    BodyHingeFramework.withGraph_graph, hV] at hub
+  linarith
+
+/-- **A realization of the simple graph extends to parallel edges** (a step of
+`thm:pencil-parallel-edges`: (ii) gives (i)), over every field: if `G` has no loop and the
+deficiency of its simplification `H`, an adjacent-distinct realization of `H` at the
+deficiency rank gives one of `G`. Each edge of `G` gets the hinge of the edge of `H` with its ends,
+so the motions do not change. -/
+theorem HasGradedDistinctPencilRealization.of_isSimpleficationOf [Finite α] {k n : ℕ}
+    {G H : Graph α β} [G.Loopless] (hH : H.IsSimpleficationOf G)
+    (hdef : G.deficiency n = H.deficiency n)
+    (h : HasGradedDistinctPencilRealization K k n H) :
+    HasGradedDistinctPencilRealization K k n G := by
+  obtain ⟨F, normal, plane, ⟨⟨hFH, hn, hC, hpan⟩, hpl, hmem, hthr⟩, hind, hrank⟩ := h
+  have hV : V(H) = V(G) := hH.isSpanningSubgraph.vertexSet_eq
+  have := hH.simple
+  -- the edge of `H` with the ends of a given edge of `G`
+  have hex : ∀ e, ∃ f, ∀ u v, G.IsLink e u v → H.IsLink f u v := by
+    intro e
+    by_cases he : e ∈ E(G)
+    · obtain ⟨u, v, huv⟩ := Graph.exists_isLink_of_mem_edgeSet he
+      obtain ⟨f, hf⟩ := (hH.adj_iff huv.ne).2 ⟨e, huv⟩
+      refine ⟨f, fun x y hxy => ?_⟩
+      rcases hxy.eq_and_eq_or_eq_and_eq huv with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+      exacts [hf, hf.symm]
+    · exact ⟨e, fun u v h => absurd h.edge_mem he⟩
+  choose φ hφ using hex
+  have hφH : ∀ f u v, H.IsLink f u v → φ f = f := fun f u v hf =>
+    (hφ f u v (hf.mono hH.le)).unique_edge hf
+  set F' : BodyHingeFramework K k α β := ⟨G, fun e => F.supportExtensor (φ e)⟩ with hF'
+  refine ⟨F', normal, plane, ⟨⟨rfl, hV ▸ hn, fun e => hC _, fun e u v he =>
+      hpan _ u v (hφ e u v he)⟩,
+    hV ▸ hpl, hV ▸ hmem, fun e u v he => hthr _ u v (hφ e u v he)⟩,
+    fun e u v he => hind _ u v (hφ e u v he), ?_⟩
+  have hmot : (F'.withGraph H).infinitesimalMotions = F'.infinitesimalMotions :=
+    F'.infinitesimalMotions_withGraph_eq hH.le fun e u v he =>
+      ⟨φ e, hφ e u v he, by simp only [hF', hφH _ u v (hφ e u v he)]⟩
+  have hmot' : F.infinitesimalMotions = (F'.withGraph H).infinitesimalMotions :=
+    BodyHingeFramework.infinitesimalMotions_eq_of_isLink_span_supportExtensor _ _ hFH.symm
+      fun e u v he => by simp only [hF', BodyHingeFramework.withGraph, hφH e u v (hFH ▸ he)]
+  rw [← BodyHingeFramework.span_rigidityRows_eq_of_infinitesimalMotions_eq _ _
+    (hmot'.trans hmot), hrank, hV, hdef]
+
+/-- **Claim (b) for multigraphs** (`thm:pencil-parallel-edges`), in dimension `d = m + 2 ≥ 2`: for a
+graph `G` without loops, with a body, and a simplification `H` of it, these are equivalent: `G` has
+a pencil realization at the deficiency rank with independent normals at the ends of every link; `G`
+and `H` have the same deficiency; the two ends of any two parallel edges of `G` lie in a set `X`
+with `def(H̃[X]) = 0`. The field is infinite only for the realization of `H`
+(`Graph.graded_pencil_realization_theorem`). The deficiency in the third is that of `H.induce X`:
+two bodies joined by two edges have deficiency zero, and their simple graph has deficiency one. -/
+theorem _root_.Graph.hasGradedDistinctPencilRealization_tfae [Infinite K] [Finite α] [Finite β]
+    {m : ℕ} {G H : Graph α β} [G.Loopless] (hne : V(G).Nonempty) (hH : H.IsSimpleficationOf G) :
+    List.TFAE [HasGradedDistinctPencilRealization K (m + 1) (m + 2) G,
+      G.deficiency (m + 2) = H.deficiency (m + 2),
+      ∀ e f u v, e ≠ f → G.IsLink e u v → G.IsLink f u v →
+        ∃ X ⊆ V(G), u ∈ X ∧ v ∈ X ∧ (H.induce X).deficiency (m + 2) = 0] := by
+  have hD := Graph.three_le_bodyBarDim_of_two_le (n := m + 2) (by omega)
+  tfae_have 1 → 2 := fun h => h.deficiency_eq hne hH
+  tfae_have 2 → 1 := fun h => .of_isSimpleficationOf hH h
+    ((Graph.graded_pencil_realization_theorem
+      (hH.isSpanningSubgraph.vertexSet_eq ▸ hne)).2 hH.simple)
+  tfae_have 2 ↔ 3 := hH.deficiency_eq_iff (by omega)
+  tfae_finish
+
+/-- **Claim (b) for multigraphs in dimension three, with distinct points**
+(`thm:pencil-parallel-edges`, the last sentence): `Graph.hasGradedDistinctPencilRealization_tfae` at
+`m = 1`, through the polarity (`hasGradedDistinctPencilRealization_two_iff`). -/
+theorem _root_.Graph.hasDistinctPencilRealization_tfae [Infinite K] [Finite α] [Finite β]
+    {G H : Graph α β} [G.Loopless] (hne : V(G).Nonempty) (hH : H.IsSimpleficationOf G) :
+    List.TFAE [HasDistinctPencilRealization K 3 G, G.deficiency 3 = H.deficiency 3,
+      ∀ e f u v, e ≠ f → G.IsLink e u v → G.IsLink f u v →
+        ∃ X ⊆ V(G), u ∈ X ∧ v ∈ X ∧ (H.induce X).deficiency 3 = 0] := by
+  rw [← hasGradedDistinctPencilRealization_two_iff]
+  exact Graph.hasGradedDistinctPencilRealization_tfae (m := 1) hne hH
 
 /-! ## Distinct points and panels at the deficiency rank -/
 

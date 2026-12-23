@@ -282,14 +282,26 @@ points of its ends. So claim (b) also gives a molecular framework at the
 deficiency rank in which the hinges at each body lie in one plane.
 \Cref{fig:pencil-triangle} shows the two forms at the triangle.
 
-\emph{Parallel edges.} Claim (b) does not extend to all multigraphs.
-Some with parallel edges satisfy it. The triangle with one edge doubled
-has deficiency zero, as the triangle has and an added edge does not
-raise the deficiency. Give both copies of that edge
-the same hinge in either realization of the triangle in
-\cref{sec:pencil-theorem-examples}: the motions do not change, so the
-rank is the deficiency rank twelve. But two bodies
-joined by two edges have deficiency zero, and so deficiency rank six. If
+\emph{Parallel edges.} Claim (b) does not extend to all multigraphs. The
+two ends of a loop are one body, so no multigraph with a loop satisfies its
+conclusion. Let $G$ have no loops, and let $G_s$ be its simple graph, which
+has the bodies of $G$ and one edge between any two that are adjacent in $G$.
+For a set $X$ of bodies, let $G_s[X]$ be the graph with the bodies in $X$
+and the edges of $G_s$ that join two of them. Then $G$ satisfies the
+conclusion of claim (b) exactly when the two ends of any two parallel edges
+lie in a set $X$ of bodies with $\operatorname{def}_3(G_s[X]) = 0$
+(\cref{thm:pencil-parallel-edges}). The reason is that parallel edges have
+the same hinge when adjacent bodies have distinct panels or distinct points.
+So the rank is at most the deficiency rank of $G_s$. The condition on the
+sets $X$ holds exactly when $G$ and $G_s$ have the same deficiency.
+
+The triangle with one edge doubled satisfies the condition, where $X$ is the
+set of its three bodies, as the triangle has deficiency zero. Give both
+copies of the doubled edge the same hinge in either realization of the
+triangle in \cref{sec:pencil-theorem-examples}: the motions do not change, so
+the rank is the deficiency rank twelve. Two bodies joined by two edges do not
+satisfy the condition, as their simple graph has one edge and deficiency one.
+With both edges they have deficiency zero, and so deficiency rank six. If
 the two hinges are the same line, the motions $S$ are those with
 $S_u - S_v$ a multiple of its Pl\"ucker vector, and the rank is five. If
 the two bodies have distinct points, both hinges are the line through
@@ -3907,10 +3919,6 @@ unless every body has degree two (\cref{rem:pencil-parameter-count}).
 \emph{Open questions.} We do not know the answers to the following
 questions about dimension three.
 \begin{itemize}
-  \item \emph{Which multigraphs satisfy the conclusion of claim (b)?} Every
-    simple graph does. The triangle with one edge doubled does, and two
-    bodies joined by two edges do not
-    (\cref{sec:pencil-theorem-statement}).
   \item \emph{Which simple graphs have a pencil realization at the
     deficiency rank in which adjacent bodies have both distinct points and
     distinct panels?} Those that are two-edge-connected, have at least four

@@ -1513,6 +1513,52 @@ parts of a tight partition (\cref{lem:pencil-additive-positive-deficiency}).
   $R$ in $G[Z]$ is at most zero, and $\{Z\}$ attains it.
 \end{proof}
 
+Adding edges to a multigraph does not raise its deficiency. The two lemmas
+above show which added edges leave it unchanged. We use the next lemma where
+$H$ is the simple graph of a multigraph with parallel edges
+(\cref{thm:pencil-parallel-edges}).
+
+\begin{lemma}[Added edges that do not change the deficiency]
+  \label{lem:deficiency-added-edges}
+  \lean{Graph.deficiency_eq_iff_forall_exists_deficiency_induce_eq_zero}
+  \leanok
+  \uses{def:D-deficiency}
+  Let $d \ge 2$, let $G$ be a multigraph with at least one vertex, and let
+  $H$ be a subgraph of $G$ with $V(H) = V(G)$. Then
+  $\operatorname{def}_d(G) = \operatorname{def}_d(H)$ if and only if the
+  two ends of every edge of $G$ that is not in $H$ lie in a set
+  $X \subseteq V(G)$ with $\operatorname{def}_d(H[X]) = 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:exists-tight-partition, lem:deficiency-merge-rigid,
+        lem:deficiency-tight-part}
+  Let $D = \binom{d+1}{2}$, so that $D \ge 3$. The value of a partition $P$
+  of $V(G)$ in $G$ is its value in $H$ less $D - 1$ for each edge of $G$
+  that is not in $H$ and joins two parts of $P$ (\cref{def:D-deficiency}).
+  So $\operatorname{def}_d(G) \le \operatorname{def}_d(H)$.
+
+  Suppose that the deficiencies are equal, and let $P$ have the value
+  $\operatorname{def}_d(G)$ in $G$ (\cref{lem:exists-tight-partition}). Its
+  value in $H$ is at least $\operatorname{def}_d(G) =
+  \operatorname{def}_d(H)$, and so it is equal to
+  $\operatorname{def}_d(H)$. As the two values of $P$ are equal, no edge of
+  $G$ that is not in $H$ joins two parts of $P$. So the two ends of such an
+  edge lie in one part $X$ of $P$, and
+  $\operatorname{def}_d(H[X]) = 0$ (\cref{lem:deficiency-tight-part}).
+
+  Conversely, suppose that the ends of each edge $e$ of $G$ that is not in
+  $H$ lie in a set $X_e$ with $\operatorname{def}_d(H[X_e]) = 0$. Let $P$
+  have the value $\operatorname{def}_d(H)$ in $H$. For each of these edges
+  $e$ in turn, we replace the partition by a coarser one that has $X_e$
+  inside one part and at least the same value in $H$
+  (\cref{lem:deficiency-merge-rigid}). Each set stays inside one part in the
+  later steps. So the last partition has at least the value
+  $\operatorname{def}_d(H)$ in $H$, and no edge of $G$ that is not in $H$
+  joins two of its parts. Its value in $G$ is therefore the same, and
+  $\operatorname{def}_d(G) \ge \operatorname{def}_d(H)$.
+\end{proof}
+
 The fourth group is one lemma. In the case analysis we apply its
 part~(2) with $X_0 = \{x\}$, where $x$ is a body of degree two that is not in
 the set to be contracted (\cref{lem:pencil-maximal-rigid-additive}).

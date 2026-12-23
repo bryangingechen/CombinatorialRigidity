@@ -682,6 +682,20 @@ theorem infinitesimalMotions_le_withGraph_of_le (F : BodyHingeFramework K k α �
     F.infinitesimalMotions ≤ (F.withGraph G').infinitesimalMotions :=
   F.infinitesimalMotions_mono_of_graph_le (F.withGraph G') hle fun _ => rfl
 
+/-- **A subgraph with the same hinge spans has the same motions** (a step of
+`thm:pencil-parallel-edges`): if `H ≤ F.graph`, and every link of `F.graph` has a link of `H` with
+the same ends whose hinge spans the same line, then restricting `F` to `H` does not change the space
+of motions. One inclusion is `infinitesimalMotions_le_withGraph_of_le`. -/
+theorem infinitesimalMotions_withGraph_eq (F : BodyHingeFramework K k α β) {H : Graph α β}
+    (hle : H ≤ F.graph)
+    (h : ∀ e u v, F.graph.IsLink e u v → ∃ f, H.IsLink f u v ∧
+      Submodule.span K {F.supportExtensor f} = Submodule.span K {F.supportExtensor e}) :
+    (F.withGraph H).infinitesimalMotions = F.infinitesimalMotions := by
+  refine le_antisymm (fun S hS e u v he => ?_) (F.infinitesimalMotions_le_withGraph_of_le hle)
+  obtain ⟨f, hf, hspan⟩ := h e u v he
+  rw [hingeConstraint, ← hspan]
+  exact hS f u v hf
+
 /-- **Rigidity on a set passes from a subgraph to the graph** (a step of `lem:case-I-splice-seed`):
 if `G' ≤ F.graph` and every motion of `F.withGraph G'` is constant on `s`, so is every motion of
 `F`, as `Z(G,p) ⊆ Z(G',p)` (`infinitesimalMotions_le_withGraph_of_le`). -/

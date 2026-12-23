@@ -198,6 +198,13 @@ log's list. They were found at the close, in the history of the files.
   - `pencil-nondegenerate.tex`: condition (A) of `thm:pencil-nondegenerate-characterization`, and the hypothesis of
     `thm:pencil-distinct-points-panels`;
   - `pencil-theorem.tex`, `sec:pencil-theorem-nondegenerate`: the second sentence of "A parametrization".
+- Item 8 (2026-12-23), which multigraphs satisfy claim (b):
+  - `deficiency.tex`, `sec:deficiency-sparse`: `lem:deficiency-added-edges` with its proof, new, and the paragraph before it;
+  - `pencil-nondegenerate.tex`, `sec:pencil-claim-c-theorem`: `thm:pencil-parallel-edges` with its proof, new, the paragraph before
+    it and the one after it; the last sentence of the opening; in the chapter's opening, the sentence on the eighth subsection;
+  - `pencil-theorem.tex`, `sec:pencil-theorem-statement`: the paragraph "Parallel edges", now two;
+  - `pencil-theorem.tex`, `sec:pencil-theorem-sources`: the first open question is deleted, as it is answered, so two are left;
+  - `pencil-realizations.tex`: the last sentence of the paragraph after `def:pencil-d-distinct-realization`, new.
 
 ## The findings on the Lean
 

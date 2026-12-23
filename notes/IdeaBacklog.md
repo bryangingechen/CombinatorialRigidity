@@ -53,7 +53,8 @@ with ORIGAMI since 2026-12-22, as LIFT-RANK.
   paper that the phase formalizes (`notes/PencilNondeg.md`).
 - **Four more questions the pencil theorem leaves**, recorded
   2026-11-18 from PENCIL-READ (`notes/Phase45-design.md` §7, with what
-  is known of each). Which multigraphs satisfy claim (b)? Can claim
+  is known of each). Which multigraphs satisfy claim (b)? (Answered in
+  Phase 46, `thm:pencil-parallel-edges`.) Can claim
   (b) give distinct points and distinct panels together, beyond simple
   two-edge-connected graphs with no planar-rigid set? Is dimension
   three the hardest case? Does the theorem fail over finite fields, or
