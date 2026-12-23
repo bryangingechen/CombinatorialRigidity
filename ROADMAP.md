@@ -1458,8 +1458,9 @@ for the PI in `notes/pencil-read/unread-by-the-pi.md`, section 8. Next: LIFT-RAN
 phase. Take joints, bars and rigid bodies in 3-space, the joints of each body on one plane, and all else general: does the framework have the rank
 that it has with its joints in general position? The lifted form of the pencil theorem is the case of the closed neighbourhoods of a graph.
 ORIGAMI (the conjecture of Chen, Cruickshank and Kitson on flat rigid faces) and IDENT-PANEL (a stronger form of Tanigawa's question on panels with
-any number of bodies at a hinge) are two others. 19,600 computed cases have no exception. The phase starts with a read-only study, with a
-verdict: a route to a proof, a proof in one case only, or neither. No formalization is planned before that. Next: PENCIL-FIGURES.
+any number of bodies at a hinge) are two others. No computed case is an exception. The first study found no route to a proof of the whole; proved are
+several cases with one flat body, and panels with at most two at each hinge. A second study, on panels with any number at a hinge, comes before the
+verdict to the PI. No formalization is planned before that. Next: PENCIL-FIGURES.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 

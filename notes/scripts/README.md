@@ -1566,7 +1566,7 @@ beside its exact-ℚ computation, as a cross-check of field generality, never in
 
 ### `lifts/` — general lifts of general flat pictures (2026-12-22)
 
-One driver, stdlib-only, importing nothing from the harness, banked with the study of ORIGAMI and IDENT-PANEL
+Stdlib-only, importing nothing from the harness; the main driver, `genlift.py`, was banked with the study of ORIGAMI and IDENT-PANEL
 (`notes/Origami.md`, *A study before the open*). Exact arithmetic over the field of 2147483629 elements at random parameters, not
 ℚ: its docstring says why an accident can only make a rank smaller. `--control` must report every case.
 
@@ -1581,6 +1581,10 @@ One driver, stdlib-only, importing nothing from the harness, banked with the stu
 | the same with `--general` | 2 s each | ibid.: the same formula at general heights, for the general framework, no disagreement |
 | `python3 notes/scripts/lifts/onebody.py --cases 60000 --seed 1`, and `--cases 25000 --seed 2 --free 8 16 --pins 4 9` | 35 s each | `notes/LiftRank.md` §2.1: a framework pinned at points of one plane, against pins in general position, no difference |
 | the same with `--five --cases 25000 --seed 1 --free 8 12 --pins 4 6`, and `--five --cases 12000 --seed 2 --free 12 20 --pins 4 9` | 35 s each | ibid.: graphs with at least five bars at every free joint, no difference |
+| `python3 notes/scripts/lifts/smallbody.py 8`, and `9 --part i/16` for `i = 0..15` | 2 s; 65 s each | ibid.: every framework with 8 or 9 free joints that a smallest exception could be, 5,340 and 1,537,861, no difference |
+| `python3 notes/scripts/lifts/pieces.py --cases 12000 --seed s --free 8 12`, `s = 1, 2, 3`, and `--free 12 18`, `s = 11, 12, 13`; `--control` | 1 to 2 min each | ibid.: frameworks from `K_{4,6}`, `K_{5,5}`, bananas and others, no difference in 68,022, of which 5,852 could be smallest |
+| `python3 notes/scripts/lifts/forced.py --cases 150 --seed 1` | 1 s | ibid. §2.2: four joints that every lift puts on one plane are rigid to each other, 4,754 of 4,754 |
+| `python3 notes/scripts/lifts/hingeform.py --cases 1000 --seed 1`, and `--cases 3000` with seeds 21 and 22 | 3 s; 8 s each | ibid. §2.3: the formula for panels at hinges, right in 7,000, and no difference of the ranks |
 | the same with `--cases 100 --seed 1 --control`, for each family | 2 s each | the control: 100 of 100 reported |
 | `python3 notes/scripts/natural/parallel_rigid.py` | 25 s | `notes/Phase46.md`, item 8: claim (b) for multigraphs, the statement on graphs at d = 3 and 4 |
 

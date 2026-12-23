@@ -60,7 +60,7 @@ return: the verdict in under 900 characters, and the sha.
 - *Wait and read*: `scripts/cloud-wait.sh cloud/<phase>-<study> <the sha it starts from> <minutes>` ends when the
   branch appears; then `git fetch origin cloud/<phase>-<study>` and `git show FETCH_HEAD:study/report.md`.
 - *Keep*: what is worth keeping goes into the notes on `master`, after the coordinator has checked it.
-- *Not tried yet* (2026-12-22): workers have pushed `cloud/45d`, but none a second branch. Check it at the first use.
+- *Tried* (2026-12-23): 48's first study pushed `cloud/48-study` and nothing else, and its report was complete.
 - *Public*: the branch is as public as the repository. If the PI may want a result held back, ask before the
   dispatch; the study then pushes nothing, and the PI copies the report from the session's page on claude.ai.
 
@@ -146,3 +146,4 @@ dispatch too. A running worker cannot be stopped from here, so the control is at
 | 47's item 6, two commits, 787 lines of Lean fewer (Opus, 39 minutes, 85 turns) | 28% to 37%, not clean | 42% to 43% | this session's review, and workers of another project |
 | 47's item 7, one commit, 204 lines of Lean fewer (Opus, 20 minutes, 36 turns) | 37% to 41%, not clean | 43% to 44% | this session's review |
 | the check at 47's close: the axioms, and a read of one chapter and of every changed passage (Opus, 16 minutes, 36 turns) | 42% to 49%, not clean | 44% to 45% | this session's work, a rename and the close among it |
+| 48's first study, read-only, a report and four scripts (Opus, 21 minutes, 44 turns) | 0% to 10%, not clean | 46% to 47% | a Mythos worker and three Opus workers of another project |
