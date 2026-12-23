@@ -60,6 +60,8 @@ belong to both of its bodies, so they have one velocity.
 
 \begin{definition}[Motions of bodies in $K^d$]
   \label{def:body-motions}
+  \lean{CombinatorialRigidity.SpaceForms.bodyMotions}
+  \leanok
   \uses{def:rigid-field}
   Let $G$ be a multigraph, and let $\ell_e$ be an affine subspace of $K^d$
   for each edge $e$ of $G$. A \emph{motion} of $(G, \ell)$ is a family of
@@ -83,6 +85,8 @@ line of $H^3$. We describe a flat by its subspace.
 
 \begin{definition}[Motions of bodies in the geometry of a form]
   \label{def:body-motions-form}
+  \lean{CombinatorialRigidity.SpaceForms.bodyMotionsIn}
+  \leanok
   \uses{def:form-field}
   Let $p$ be a matrix of order $n$ over $K$, and let $X \subseteq K^n$.
   Let $G$ be a multigraph, and let $H_e$ be a subspace of $K^n$ for each
@@ -99,6 +103,9 @@ If all bodies move by one field, the framework moves as a rigid whole.
 
 \begin{definition}[Rigid framework of bodies]
   \label{def:body-rigid}
+  \lean{CombinatorialRigidity.SpaceForms.BodyRigid,
+    CombinatorialRigidity.SpaceForms.BodyRigidIn}
+  \leanok
   \uses{def:body-motions, def:body-motions-form}
   A framework of bodies and hinges, in $K^d$ or in the geometry of a form,
   is \emph{rigid} if $v_a = v_b$ for every motion $v$ and all bodies $a$
@@ -107,6 +114,11 @@ If all bodies move by one field, the framework moves as a rigid whole.
 
 \begin{lemma}[Rigidity and the dimension]
   \label{lem:body-rigid-finrank}
+  \lean{CombinatorialRigidity.SpaceForms.choose_two_le_finrank_bodyMotions,
+    CombinatorialRigidity.SpaceForms.bodyRigid_iff_finrank_le,
+    CombinatorialRigidity.SpaceForms.choose_two_le_finrank_bodyMotionsIn,
+    CombinatorialRigidity.SpaceForms.bodyRigidIn_iff_finrank_le}
+  \leanok
   \uses{def:body-rigid}
   Let $G$ have at least one body. The space of motions of a framework on
   $G$ in $K^d$ has dimension at least $D$, with equality if and only if
@@ -115,6 +127,7 @@ If all bodies move by one field, the framework moves as a rigid whole.
   $K^{d+1}$.
 \end{lemma}
 \begin{proof}
+  \leanok
   \uses{cor:rigid-field-finrank, cor:form-field-finrank}
   A family with $v_a = v_b$ for all $a$ and $b$ is a motion. As there is a
   body, these families form a space isomorphic to that of the rigid
@@ -161,6 +174,9 @@ write the motions of bodies with these matrices. The metric disappears.
 
 \begin{theorem}[From a form to projective motions]
   \label{thm:body-motions-form}
+  \lean{CombinatorialRigidity.SpaceForms.bodyMotionsInEquiv,
+    CombinatorialRigidity.SpaceForms.bodyMotionsInEquiv_apply_eq_iff}
+  \leanok
   \uses{def:body-motions-form, def:projective-body-motions, def:body-rigid}
   Let $p$ be a symmetric invertible matrix of order $n$ over $K$, and let
   $X \subseteq K^n$ span $K^n$. Let $H_e$ be spanned by $X \cap H_e$ for
@@ -171,6 +187,7 @@ write the motions of bodies with these matrices. The metric disappears.
   $b$ to those with $v_a = v_b$ for all $a$ and $b$, and no others.
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{thm:form-field, lem:tangent-matrix}
   The map that takes an alternating matrix $A$ to the field
   $x \mapsto p^{-1} A x$ is an isomorphism onto the space of the fields on
@@ -183,6 +200,9 @@ write the motions of bodies with these matrices. The metric disappears.
 
 \begin{theorem}[From $K^d$ to projective motions]
   \label{thm:body-motions-euclidean}
+  \lean{CombinatorialRigidity.SpaceForms.bodyMotionsEquiv,
+    CombinatorialRigidity.SpaceForms.bodyMotionsEquiv_apply_eq_iff}
+  \leanok
   \uses{def:body-motions, def:projective-body-motions, def:body-rigid}
   Let $\ell_e$ be an affine subspace of $K^d$ for each edge $e$ of $G$, and
   let $H_e$ be the span of the vectors $\bar x$ for $x \in \ell_e$. For a
@@ -194,6 +214,7 @@ write the motions of bodies with these matrices. The metric disappears.
   no others.
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{lem:rigid-field-equiv, lem:alternating-iff}
   At each body the map is the isomorphism of \cref{lem:rigid-field-equiv}.
   Let $e$ be an edge with ends $a$ and $b$, let $x \in \ell_e$, and let

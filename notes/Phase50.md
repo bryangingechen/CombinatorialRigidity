@@ -1,20 +1,21 @@
 # Phase 50 — SPACE-BODIES: bodies and hinges on the sphere and in hyperbolic space (work log)
 
-**Status:** in progress, opened 2026-12-23, beside Phase 48. Commits 1 to 3 of 8 are done. Next concrete task: commit 4, `SpaceForms/BodyVelocities.lean`.
+**Status:** in progress, opened 2026-12-23, beside Phase 48. Commits 1 to 4 of 8 are done. Next concrete task: commit 5, `SpaceForms/BodyPosition.lean`.
 Plan, statements and credit: `notes/SpaceForms.md`. Summary: ROADMAP §50.
 
 ## Current state
 
-The next step is commit 4 (*Hand-off*). The chapter `blueprint/src/chapter/space-bodies.tex` (`sec:space-bodies`) has all nodes with statements and
+The next step is commit 5 (*Hand-off*). The chapter `blueprint/src/chapter/space-bodies.tex` (`sec:space-bodies`) has all nodes with statements and
 proofs in full; it is the lemma index. Green so far: `Screws.lean`, the isomorphism of screws and alternating matrices (`screwMatrixEquiv`) and the hinge as a kernel;
-`Bodies.lean`, the space of motions without a metric (`projectiveBodyMotions`) and its isomorphism with the library's infinitesimal motions (`screwMotionsEquiv`).
+`Bodies.lean`, the space of motions without a metric (`projectiveBodyMotions`) and its isomorphism with the library's infinitesimal motions (`screwMotionsEquiv`);
+`BodyVelocities.lean`, the motions by velocities (`bodyMotions`, `bodyMotionsIn`), rigidity, and the isomorphisms with the space without a metric.
 
 ## Checklist (the commits of the plan)
 
 - [x] **1.** The phase opened; the chapter, all nodes red.
 - [x] **2.** `SpaceForms/Screws.lean`: `def:screw-matrix`, `lem:screw-matrix-kernel`, `thm:screw-matrix-equiv`.
 - [x] **3.** `SpaceForms/Bodies.lean`: `def:projective-body-motions`, `thm:screw-motions-equiv`.
-- [ ] **4.** `SpaceForms/BodyVelocities.lean`: the nodes of `sec:space-bodies-definitions` but the flats, `thm:body-motions-form`, `thm:body-motions-euclidean`.
+- [x] **4.** `SpaceForms/BodyVelocities.lean`: the nodes of `sec:space-bodies-definitions` but the flats, `thm:body-motions-form`, `thm:body-motions-euclidean`.
 - [ ] **5.** `SpaceForms/BodyPosition.lean`: `def:flat`, `def:flat-in`, `def:body-panels` and `sec:space-bodies-position`.
 - [ ] **6.** `SpaceForms/Molecular.lean`: `thm:projective-body-count`, `thm:bodies-euclidean`, `cor:molecular-euclidean`.
 - [ ] **7.** `thm:bodies-curved`, `cor:molecular-curved`.
@@ -26,8 +27,8 @@ None.
 
 ## Hand-off / next phase
 
-**Next concrete commit: 4.** The motions by velocities, `bodyMotions` in `K^d` and `bodyMotionsIn` in the geometry of a matrix, and their isomorphisms with
-`projectiveBodyMotions`, by `rigidFieldEquiv` and `formFieldsEquiv` at each body.
+**Next concrete commit: 5.** Flats, panels and pencils; linear maps on `projectiveBodyMotions`; moving finitely many vectors to points of `K^d`, `S^d` or `H^d`
+(`exists_isUnit_mulVec_last_ne_zero` of `Framework.lean` is to be stated for every infinite field); subspaces spanned by their points; flats of `K^d` and subspaces.
 
 ## Decisions made during this phase
 
