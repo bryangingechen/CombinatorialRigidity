@@ -198,14 +198,15 @@ theorem exists_eq_smul_homogenize {z : Fin (d + 1) → K} (hz : z (Fin.last d) �
   refine ⟨fun i => (z (Fin.last d))⁻¹ * z i.castSucc, funext fun i => ?_⟩
   cases i using Fin.lastCases <;> simp [mul_inv_cancel_left₀ hz]
 
-/-- Finitely many nonzero vectors can be moved off the hyperplane at infinity by a linear map. -/
-theorem exists_isUnit_mulVec_last_ne_zero [Finite V] {y : V → Fin (d + 1) → ℝ}
-    (hy : ∀ a, y a ≠ 0) : ∃ g : Matrix (Fin (d + 1)) (Fin (d + 1)) ℝ, IsUnit g ∧
+/-- Over an infinite field, finitely many nonzero vectors can be moved off the hyperplane at
+infinity by a linear map. -/
+theorem exists_isUnit_mulVec_last_ne_zero [Infinite K] [Finite V] {y : V → Fin (d + 1) → K}
+    (hy : ∀ a, y a ≠ 0) : ∃ g : Matrix (Fin (d + 1)) (Fin (d + 1)) K, IsUnit g ∧
       ∀ a, (g *ᵥ y a) (Fin.last d) ≠ 0 := by
   -- a functional `f` that is zero at no `y a` and not at `e_{d+1}`
-  obtain ⟨f, hf⟩ := Module.exists_dual_forall_apply_ne_zero (K := ℝ)
+  obtain ⟨f, hf⟩ := Module.exists_dual_forall_apply_ne_zero (K := K)
     (fun o : Option V => o.elim (Pi.single (Fin.last d) 1) y) (by rintro (_ | a) <;> simp [hy])
-  let φ : (Fin (d + 1) → ℝ) →ₗ[ℝ] Fin (d + 1) → ℝ :=
+  let φ : (Fin (d + 1) → K) →ₗ[K] Fin (d + 1) → K :=
     LinearMap.pi (Fin.snoc (fun i => LinearMap.proj i.castSucc) f)
   have h1 : ∀ z (i : Fin d), φ z i.castSucc = z i.castSucc := fun z i => by simp [φ]
   have h2 : ∀ z, φ z (Fin.last d) = f z := fun z => by simp [φ]

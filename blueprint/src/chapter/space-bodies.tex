@@ -49,6 +49,8 @@ two bodies in space along a line. In general a hinge has codimension two.
 
 \begin{definition}[Flat of $K^d$]
   \label{def:flat}
+  \lean{CombinatorialRigidity.SpaceForms.IsFlat}
+  \leanok
   A \emph{flat of codimension $k$} of $K^d$ is a nonempty affine subspace
   of dimension $d - k$.
 \end{definition}
@@ -78,6 +80,8 @@ line of $H^3$. We describe a flat by its subspace.
 
 \begin{definition}[Flat of a set of vectors]
   \label{def:flat-in}
+  \lean{CombinatorialRigidity.SpaceForms.IsFlatIn}
+  \leanok
   Let $X \subseteq K^{d+1}$. A \emph{flat of codimension $k$} of $X$ is a
   linear subspace $H$ of $K^{d+1}$ of dimension $d + 1 - k$ that contains
   a point of $X$.
@@ -141,6 +145,11 @@ The theorems are about frameworks with special hinges.
 
 \begin{definition}[Panels and pencils]
   \label{def:body-panels}
+  \lean{CombinatorialRigidity.SpaceForms.HasPanels,
+    CombinatorialRigidity.SpaceForms.HasPencils,
+    CombinatorialRigidity.SpaceForms.HasPanelsIn,
+    CombinatorialRigidity.SpaceForms.HasPencilsIn}
+  \leanok
   \uses{def:flat, def:flat-in}
   Let a framework on $G$ be given, in $K^d$ or on a set
   $X \subseteq K^{d+1}$. It \emph{has panels} if each body $a$ has a flat
@@ -341,12 +350,15 @@ that a framework can be moved away from such positions.
 
 \begin{lemma}[Linear maps]
   \label{lem:projective-body-motions-map}
+  \lean{CombinatorialRigidity.SpaceForms.projectiveBodyMotionsMapEquiv}
+  \leanok
   \uses{def:projective-body-motions}
   Let $g$ be an invertible matrix of order $n$ over $K$. The spaces of
   projective motions of $(G, H)$ and of $(G, gH)$, where
   $(gH)_e = g(H_e)$, are isomorphic.
 \end{lemma}
 \begin{proof}
+  \leanok
   \uses{lem:alternating-iff}
   Take $A_a$ to $(g^{-1})^\top A_a\, g^{-1}$. This matrix is alternating,
   as $x \cdot (g^{-1})^\top A_a\, g^{-1} x = y \cdot A_a y = 0$ for
@@ -358,11 +370,15 @@ that a framework can be moved away from such positions.
 
 \begin{lemma}[Moving vectors to finite points]
   \label{lem:move-vectors}
+  \lean{CombinatorialRigidity.SpaceForms.exists_isUnit_mulVec_last_ne_zero,
+    CombinatorialRigidity.SpaceForms.isMovable_range_homogenize}
+  \leanok
   Let $z_1, \dots, z_m$ be nonzero vectors in $K^{d+1}$, where $K$ is an
   infinite field. There is an invertible matrix $g$ such that the last
   coordinate of $g z_i$ is not zero, for every $i$.
 \end{lemma}
 \begin{proof}
+  \leanok
   As $K$ is infinite, there is a linear form $f$ on $K^{d+1}$ that is zero
   at none of the vectors $z_1, \dots, z_m, e_{d+1}$. Let $g$ be the matrix
   of the map that replaces the last coordinate of a vector $x$ by $f(x)$.
@@ -372,12 +388,16 @@ that a framework can be moved away from such positions.
 
 \begin{lemma}[Moving vectors to points of the sphere or of hyperbolic space]
   \label{lem:move-vectors-form}
+  \lean{CombinatorialRigidity.SpaceForms.isMovable_unitSphere,
+    CombinatorialRigidity.SpaceForms.isMovable_hyperboloid}
+  \leanok
   \uses{def:sphere-hyperboloid}
   Let $X$ be $S^d$ or $H^d$, and let $z_1, \dots, z_m$ be nonzero vectors
   in $\R^{d+1}$. There is an invertible real matrix $g$ such that for every
   $i$ a multiple of $g z_i$ lies in $X$.
 \end{lemma}
 \begin{proof}
+  \leanok
   \uses{lem:move-vectors}
   For $S^d$ take $g = 1$. For $H^d$, we may suppose that the last
   coordinate of each $z_i$ is not zero (\cref{lem:move-vectors}).
@@ -391,11 +411,15 @@ that a framework can be moved away from such positions.
 
 \begin{lemma}[Subspaces are spanned by their points]
   \label{lem:span-points}
+  \lean{CombinatorialRigidity.SpaceForms.span_unitSphere_inter,
+    CombinatorialRigidity.SpaceForms.span_hyperboloid_inter}
+  \leanok
   \uses{def:sphere-hyperboloid}
   Let $X$ be $S^d$ or $H^d$, and let $H$ be a subspace of $\R^{d+1}$ that
   contains a point of $X$. Then $X \cap H$ spans $H$.
 \end{lemma}
 \begin{proof}
+  \leanok
   Every nonzero vector of $H$ is a multiple of a point of $S^d$ in $H$. For
   $X = H^d$, let $x \in H^d \cap H$ and $z \in H$. For small
   $\varepsilon > 0$ the vector $y = x + \varepsilon z$ satisfies
@@ -405,6 +429,10 @@ that a framework can be moved away from such positions.
 
 \begin{lemma}[Flats of $K^d$ and subspaces of $K^{d+1}$]
   \label{lem:affine-part}
+  \lean{CombinatorialRigidity.SpaceForms.finrank_homogenizeSpan,
+    CombinatorialRigidity.SpaceForms.IsFlatIn.isFlat_affinePart,
+    CombinatorialRigidity.SpaceForms.homogenizeSpan_affinePart}
+  \leanok
   \uses{def:flat}
   \begin{enumerate}
     \item Let $\ell$ be a flat of $K^d$ of codimension $k$. The span of the
@@ -416,6 +444,7 @@ that a framework can be moved away from such positions.
   \end{enumerate}
 \end{lemma}
 \begin{proof}
+  \leanok
   (1) Let $x_0 \in \ell$, and let $U$ be the direction of $\ell$, a linear
   subspace of dimension $d - k$. The span of the vectors $\bar x$ consists
   of the vectors $(u, 0) + t\,\bar x_0$ with $u \in U$ and $t \in K$, and
