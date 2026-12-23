@@ -205,29 +205,31 @@ note = "notes/Phase46.md"
 attended = true
 done = true
 
-# Put ahead of PENCIL-FIGURES by the PI on 2026-12-22: the steps of the pencil induction at d = 3 from the general ones.
-# Attended, so the driver stops before it: the coordinator runs it in cloud sessions (CLOUD.md).
+# Put ahead of PENCIL-FIGURES by the PI on 2026-12-22, and opened at the PI's word on 2026-12-23 as Phase 47: the steps of the
+# pencil induction at d = 3 from the general ones. Attended, so the driver stops before it: the coordinator runs it in cloud
+# sessions (CLOUD.md). Its work log is notes/Phase47.md.
 [[item]]
 id = "PENCIL-STEPS"
-title = "PENCIL-STEPS: the steps of the pencil induction at d = 3 from the general ones"
-note = "notes/pencil-read/unread-by-the-pi.md"
-attended = true
-done = false
-
-# Queued by the PI on 2026-11-18, ahead of ORIGAMI. Attended: it opens with the PI, who settles its
-# scope. Plan: notes/Phase45-design.md section 9.4.
-[[item]]
-id = "PENCIL-FIGURES"
-title = "PENCIL-FIGURES: figures for the chain steps of the pencil proof"
-note = "notes/Phase45-design.md"
+title = "PENCIL-STEPS: the steps of the pencil induction at d = 3 from the general ones (Phase 47)"
+note = "notes/Phase47.md"
 attended = true
 done = false
 
 # In place of ORIGAMI's row since 2026-12-22, when the PI queued it with IDENT-PANEL as one question. Attended, so
-# the driver stops before it. It opens with the PI, and takes its phase number then.
+# the driver stops before it. It opens when PENCIL-STEPS closes, ahead of PENCIL-FIGURES (the PI, 2026-12-23), and takes its
+# phase number then.
 [[item]]
 id = "LIFT-RANK"
 title = "LIFT-RANK: the rank of a general lift of a general flat picture (ORIGAMI and IDENT-PANEL)"
 note = "notes/LiftRank.md"
+attended = true
+done = false
+
+# Queued by the PI on 2026-11-18, ahead of ORIGAMI. Attended: it opens with the PI, who settles its
+# scope. After LIFT-RANK since 2026-12-23, by the PI. Plan: notes/Phase45-design.md section 9.4.
+[[item]]
+id = "PENCIL-FIGURES"
+title = "PENCIL-FIGURES: figures for the chain steps of the pencil proof"
+note = "notes/Phase45-design.md"
 attended = true
 done = false

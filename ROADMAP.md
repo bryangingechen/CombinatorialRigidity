@@ -192,6 +192,7 @@ to `<path>` here (with Lean sources rehomed under `CombinatorialRigidity/`).
 | 44. The pencil proof against its sources (post-program) — PENCIL-SCENES | the exposition and citations of the three pencil chapters; in `Molecular/Molecule/Pencil/`, one rename, docstrings and the flat split in every dimension; no main result's statement | ✓ Complete — each classical piece of the three pencil chapters cites its source, the road map says what is classical and what is new, and the flat split is proved in every dimension; no main result's statement changed (see `notes/Phase44.md`; plan `notes/PencilScenes.md`) |
 | 45. The pencil proof made readable (post-program) — PENCIL-READ | the exposition of the pencil proof, and in `Molecular/Molecule/Pencil/` names and shorter proofs; no main result's statement (sub-lettered, 45a–45d) | ✓ Complete — one new chapter tells the proof from start to finish, and six chapters behind it give it in full in every dimension, in place of the three earlier ones; no main result's statement changed (see `notes/Phase45d.md`; plan `notes/Phase45-design.md`) |
 | 46. Which multigraphs have a nondegenerate pencil realization (post-program) — PENCIL-NONDEG | a characterization by two conditions on the graph, claim (c) restated with them, and which multigraphs satisfy claim (b); `Molecular/Molecule/Pencil/` | ✓ Complete — two conditions on the graph decide it, in every dimension `d ≥ 3` and over every infinite field, and claim (c) is an equivalence with them; the multigraphs that satisfy the conclusion of claim (b) are characterized too (see `notes/Phase46.md`; proof `notes/PencilNondeg.md`) |
+| 47. The steps of the pencil induction in dimension three from the general ones (post-program) — PENCIL-STEPS | a Lean cleanup in `Molecular/Molecule/Pencil/`; no main result's statement | in progress (see `notes/Phase47.md`) |
 
 The Status table is a **thin index**: each cell is a status marker plus
 at most one short scope clause and a `(see notes/PhaseN.md)` pointer —
@@ -1436,8 +1437,14 @@ PI's word. By the PI's choice the phase also proved three consequences: one nond
 adjacent bodies off every triangle can have distinct panels, also at the deficiency rank; and over every finite field the
 conditions are not sufficient. The PI then added which multigraphs satisfy the conclusion of claim (b): those without loops
 in which the ends of any two parallel edges lie in a set of bodies whose simple graph has deficiency zero
-(`thm:pencil-parallel-edges`). Next: PENCIL-STEPS, with the
-PI. Detail → `notes/Phase46.md`.
+(`thm:pencil-parallel-edges`). Next: PENCIL-STEPS, opened the same day as Phase 47 (§47). Detail → `notes/Phase46.md`.
+
+### Phase 47 — The steps of the pencil induction in dimension three from the general ones (PENCIL-STEPS, post-program)
+
+**In progress** (opened 2026-12-23 at the PI's word; work log `notes/Phase47.md`). A Lean cleanup, run in cloud sessions. The
+induction on lifted pictures in dimension three has a theorem of its own for most of its steps, beside the one in every dimension. The
+phase applies the general theorems in their place, deletes the second ones with the lemmas that only they use, about 500 lines, and then
+renames files in `Pencil/Lifted/` and `Pencil/EveryDimension/`. No main result's statement changes. Next: LIFT-RANK, then PENCIL-FIGURES.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
 
@@ -1473,8 +1480,9 @@ above. On 2026-11-09 the PI queued **PENCIL-SCENES** ahead of ORIGAMI, and opene
 as Phase 44, closed 2026-11-13, §44 above. On 2026-11-15 the PI asked for **PENCIL-READ**, ahead
 of ORIGAMI, and it opened the same day as Phase 45, closed 2026-12-22, §45 above. On 2026-11-18 the PI queued **PENCIL-FIGURES** and **PENCIL-NONDEG**
 behind it, ahead of ORIGAMI. On 2026-12-22 the PI put PENCIL-NONDEG first and opened it as Phase 46, closed
-2026-12-23, §46 above, and on 2026-12-22 put a Lean cleanup, **PENCIL-STEPS**, ahead of PENCIL-FIGURES, so **the next phase to open is PENCIL-STEPS**, with the PI. It also queued
-ORIGAMI and IDENT-PANEL as one phase, **LIFT-RANK**, after PENCIL-FIGURES.)
+2026-12-23, §46 above, and on 2026-12-22 put a Lean cleanup, **PENCIL-STEPS**, ahead of PENCIL-FIGURES. It also queued
+ORIGAMI and IDENT-PANEL as one phase, **LIFT-RANK**. PENCIL-STEPS opened on 2026-12-23 as Phase 47, §47 above, and the PI
+set the order after it: **LIFT-RANK, then PENCIL-FIGURES**, each opened when the one before it closes.)
 A longer **unqueued**
 idea backlog from the same survey (KT-template subvariety questions,
 e.g. Tanigawa's identified-panel-hinge Problem 1, plus known-math
@@ -1595,17 +1603,20 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
   same day, first, as the formalization of that proof: Phase 46, closed 2026-12-23 (§46 above; work log `notes/Phase46.md`,
   proof `notes/PencilNondeg.md`). **Next:** PENCIL-STEPS (below).
 - **PENCIL-STEPS** — a Lean cleanup: the steps of the pencil induction at `d = 3` proved from the general ones, by one
-  application each (about 500 lines fewer at the contraction, compiled; the other steps look the same), and then the file
-  names in `Pencil/Lifted/` and `Pencil/EveryDimension/`, which wait for it. The PI put it ahead of PENCIL-FIGURES on
-  2026-12-22, to run in cloud sessions while the PI reads. The next phase to open, with the PI; not open. Plan: `notes/pencil-read/unread-by-the-pi.md`, *The
-  findings on the Lean*. **Next:** PENCIL-FIGURES (below).
+  application each, and then the file names in `Pencil/Lifted/` and `Pencil/EveryDimension/`. The PI put it ahead of
+  PENCIL-FIGURES on 2026-12-22, to run in cloud sessions while the PI reads. Open since 2026-12-23 as Phase 47 (§47 above; work log
+  `notes/Phase47.md`). **Next:** LIFT-RANK (below).
+- **LIFT-RANK** — ORIGAMI and IDENT-PANEL as one question: does a general lift of a general flat picture, flat on every rigid
+  body, have the rank of the framework in general position? The lifted form of the pencil theorem is the case of the closed
+  neighbourhoods of a graph. Queued by the PI on 2026-12-22, in place of the two, and on 2026-12-23 put ahead of
+  PENCIL-FIGURES: it opens when PENCIL-STEPS closes, and starts with a read-only recon. Plan, evidence and a formula for the motions at a lift: `notes/LiftRank.md`. **Next:** PENCIL-FIGURES (below).
 - **PENCIL-FIGURES** — figures for the chain steps of the pencil proof, which the new chapter
   shows only as a graph: queued by the PI on 2026-11-18, ahead of ORIGAMI, to be drawn against
   the text as Phase 45 left it (candidates: `notes/Phase45-design.md` §9.4; the codename is the
   coordinator's). On 2026-12-21 the PI asked for figures in the lifting chapter too (same place). **Its open takes the
   PI's comments on the text of Phase 45 that the PI had not read at the close**, with the findings on the Lean that wait
-  for the PI: `notes/pencil-read/unread-by-the-pi.md`. Next in the queue, after PENCIL-STEPS; not open. **Next after it:** LIFT-RANK's
-  open (below), with the PI.
+  for the PI: `notes/pencil-read/unread-by-the-pi.md`. Not open: the PI put it after LIFT-RANK on
+  2026-12-23, as it may need much of the PI's attention.
 - **ORIGAMI** — the planar-blocks / "molecular origami" conjecture
   (Chen–Cruickshank–Kitson, arXiv:2309.06804, §4.3): block-and-hole
   frameworks realized with each block's boundary coplanar (flat rigid
@@ -1616,11 +1627,7 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
   to Phases 9–11) plus one new subvariety-generic vertex-splitting engine;
   candidate routes + prerequisite ladder in `notes/Origami.md`. A study of 2026-12-22, asked for by the PI, found no exception
   to the conjecture by computer, also with no limit on the blocks and holes, and none to a stronger form of IDENT-PANEL's
-  question (`notes/IdeaBacklog.md`). So the PI queued one research phase for both the same day, next.
-- **LIFT-RANK** — ORIGAMI and IDENT-PANEL as one question: does a general lift of a general flat picture, flat on every rigid
-  body, have the rank of the framework in general position? The lifted form of the pencil theorem is the case of the closed
-  neighbourhoods of a graph. Queued by the PI on 2026-12-22, after PENCIL-FIGURES, in place of the two; it starts with a
-  read-only recon. Plan, evidence and a formula for the motions at a lift: `notes/LiftRank.md`.
+  question (`notes/IdeaBacklog.md`). So the PI queued one research phase for both the same day (LIFT-RANK, above).
 - **PIN** — a **second, independent proof** of the 2-d molecular conjecture, formalizing
   Jackson–Jordán's own pin-collinear body-and-pin argument (*Discrete Comput. Geom.* **40**(2)
   (2008) 258–278, doi:10.1007/s00454-008-9100-z). The theorem itself is already proved: Phase 40a

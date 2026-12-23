@@ -3,8 +3,8 @@
 Phase 45 closed on 2026-12-22, at the PI's word, before the PI had read all of it (`notes/Phase45d.md`, *Decisions*).
 This is the list of what is not read, in the order of the blueprint, with the labels of today. **PENCIL-FIGURES takes
 the PI's comments on it at its open** (`notes/Phase45-design.md` §9.4), with the findings on the Lean and the two open
-points at the end of this file. **Phase 46 (PENCIL-NONDEG) ran first and changed some of this text**: section 8
-lists what it changed.
+points at the end of this file. **Phase 46 (PENCIL-NONDEG) ran first and changed some of this text**, and Phase 47 (PENCIL-STEPS), a
+cleanup of the Lean, changes a little: section 8 lists both. LIFT-RANK comes before PENCIL-FIGURES too (the PI, 2026-12-23).
 
 **How to use it.** Three chapters are to be read whole; the rest is passages of chapters that the PI has read. The files
 linked here are the accounts of the commits, with every call of a writer. Most were written before the labels were
@@ -140,7 +140,7 @@ nine calls: `nondegenerate.md`. The reads, what they changed and four calls: `no
 The items of this section on the three older chapters, and the changes of 2026-12-22 in section 3, were not on the work
 log's list. They were found at the close, in the history of the files.
 
-## 8. Changed by Phase 46
+## 8. Changed by Phases 46 and 47
 
 - Item 1 (2026-12-22), the characterization at `d = 3`:
   - `pencil-nondegenerate.tex`: `thm:pencil-nondegenerate-characterization` with its proof and the two sentences before it,
@@ -231,7 +231,7 @@ log's list. They were found at the close, in the history of the files.
 
 Nothing was changed for these. Each list is short, and says what was compiled and what was only read.
 
-- **The largest: the steps of the induction at `d = 3` follow from the general ones**, each by one application. At the
+- **The largest** (Phase 47, in progress: `notes/Phase47.md`): **the steps of the induction at `d = 3` follow from the general ones**, each by one application. At the
   contraction both theorems compile in that form, and about 500 lines would go (`induction.md`, *Group 2*, *Findings on
   the Lean*). The same holds at a cycle and long chains (*Group 3*), at four or more interior bodies (*Group 4, first
   commit*) and at three (*Group 4, second commit*). The names of the Lean files in `Pencil/Lifted/` and

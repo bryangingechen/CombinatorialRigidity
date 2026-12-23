@@ -1,6 +1,7 @@
 # LIFT-RANK: does a general lift of a general flat picture have the general rank? (planning note)
 
-**Status:** queued by the PI on 2026-12-22, after PENCIL-FIGURES; not open. A research phase, one question in place of two
+**Status:** queued by the PI on 2026-12-22; not open. It opens when PENCIL-STEPS (Phase 47) closes, ahead of PENCIL-FIGURES (the PI,
+2026-12-23, `notes/Phase47.md`, *Decisions*). A research phase, one question in place of two
 queued ones: ORIGAMI (`notes/Origami.md`) and IDENT-PANEL (`notes/IdeaBacklog.md`, Tier A). Editing discipline as for phase notes.
 
 **PI, 2026-12-22:** asked "Shall I queue one research phase for the common statement, in place of separate ORIGAMI and IDENT-PANEL

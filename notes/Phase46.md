@@ -2,8 +2,8 @@
 
 **Status:** ✓ complete, opened 2026-12-22 with the PI and closed 2026-12-23. Two conditions on the graph decide which multigraphs have
 a nondegenerate pencil realization, claim (c) of the pencil realization theorem is stated by them, and which multigraphs satisfy the
-conclusion of claim (b) is answered too. A Lean formalization of proofs on paper (`notes/PencilNondeg.md` §2). Next: PENCIL-STEPS, not
-open, with the PI (*Hand-off*). Summary: ROADMAP §46.
+conclusion of claim (b) is answered too. A Lean formalization of proofs on paper (`notes/PencilNondeg.md` §2). Next: PENCIL-STEPS,
+opened the same day as Phase 47 (`notes/Phase47.md`). Summary: ROADMAP §46.
 
 ## What it delivered
 
@@ -48,10 +48,10 @@ realization at the deficiency rank, and how large a finite field must be for a g
 
 ## Hand-off / next phase
 
-**Next: PENCIL-STEPS, which opens with the PI** and takes its phase number then (`PHASE-BOUNDARIES.md` *When this commit opens a
-phase*): the steps of the pencil induction at `d = 3` proved from the general ones, and then the file names in `Pencil/Lifted/` and
-`Pencil/EveryDimension/`. Plan: `notes/pencil-read/unread-by-the-pi.md`, *The findings on the Lean*. After it PENCIL-FIGURES, with the
-PI, whose open takes the PI's comments on the text that the PI has not read; section 8 of the same file lists what Phase 46 changed there.
+**Next: PENCIL-STEPS, opened 2026-12-23 as Phase 47** (`notes/Phase47.md`): the steps of the pencil induction at `d = 3` proved from the
+general ones, and then the file names in `Pencil/Lifted/` and `Pencil/EveryDimension/`. After it LIFT-RANK, and then PENCIL-FIGURES, with
+the PI, whose open takes the PI's comments on the text that the PI has not read; section 8 of `notes/pencil-read/unread-by-the-pi.md` lists
+what Phase 46 changed there.
 
 ## Decisions made during this phase
 

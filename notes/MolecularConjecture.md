@@ -831,10 +831,11 @@ chapters rebuilt behind it as six (45b, GROUNDWORK; 45c, MERGE; 45d, RESTRUCTURE
 `notes/Phase46.md`; proof `notes/PencilNondeg.md`) opened 2026-12-22 with the PI and closed 2026-12-23: which multigraphs
 have a nondegenerate pencil realization, by two conditions on the graph, claim (c) as an equivalence with them, and which
 multigraphs satisfy claim (b). Summary: ROADMAP §46.
-Still queued, codenamed: **PENCIL-STEPS** (a Lean cleanup of the pencil induction at `d = 3`, the next phase to open, with the
-PI); **PENCIL-FIGURES** (figures for the pencil chapters, after it, with the PI), planned in `notes/Phase45-design.md` §9.4;
-**LIFT-RANK** (ORIGAMI, the planar-blocks / molecular-origami conjecture, and IDENT-PANEL as one question,
-`notes/LiftRank.md`, `notes/Origami.md`), **PIN** (a second,
+**Phase 47** (PENCIL-STEPS, `notes/Phase47.md`) opened 2026-12-23: a Lean cleanup, the steps of the pencil induction at `d = 3`
+from the general ones. In progress. Summary: ROADMAP §47.
+Still queued, codenamed: **LIFT-RANK** (ORIGAMI, the planar-blocks / molecular-origami conjecture, and IDENT-PANEL as one
+question, `notes/LiftRank.md`, `notes/Origami.md`), the next phase to open; **PENCIL-FIGURES** (figures for the pencil chapters,
+after it, with the PI), planned in `notes/Phase45-design.md` §9.4; **PIN** (a second,
 independent proof of the 2-d molecular conjecture by Jackson–Jordán 2008's
 pin-collinear route, re-scoped at 40a's close; unplanned), **UPSTREAM** (mathlib upstreaming) and
 **VERSO** (the paused verso-blueprint port).

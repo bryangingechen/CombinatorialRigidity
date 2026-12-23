@@ -216,6 +216,9 @@ finite multigraph without loops and with at least one body satisfies the
 conclusion of the claim on distinct points if and only if the two ends of any
 two parallel edges lie in a set of bodies whose simple graph, with one edge
 between any two adjacent bodies of the set, has deficiency zero.
+Phase 47, in progress, shortens the Lean proof: its steps in dimension three
+are taken from the steps in every dimension. No main result's statement
+changes.
 
 ### How the pencil realization theorem is proved
 
@@ -297,6 +300,7 @@ The table below and `ROADMAP.md` carry the fine-grained status.
 |    44 | the proof of the pencil realization theorem set against its sources in scene analysis | blueprint, `Molecular/` | ✓ |
 |    45 | the proof of the pencil realization theorem made readable: one chapter read from start to finish, and the detailed chapters rebuilt behind it | blueprint, `Molecular/` | ✓ |
 |    46 | which multigraphs have a nondegenerate pencil realization, and which satisfy the claim on distinct points | `Molecular/` | ✓ |
+|    47 | the steps of the pencil proof in dimension three taken from the general ones (Lean only) | `Molecular/` | in progress |
 
 See [`ROADMAP.md`](https://github.com/bryangingechen/CombinatorialRigidity/blob/master/ROADMAP.md)
 for the full mathematical and engineering plan,
