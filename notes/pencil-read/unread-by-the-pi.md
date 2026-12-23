@@ -271,6 +271,10 @@ log's list. They were found at the close, in the history of the files.
 - Phase 47, after that read (2026-12-23): `lem:pencil-stars-four` and `lem:pencil-stars-three` no longer say that `y_1` and `y_3` are linearly
   independent at a general placement, as no proof uses it. The part of each proof that showed it, a second polynomial, is gone, and
   `lem:pencil-two-polynomials` from the `\uses` of both.
+- Phase 47, in the same way (2026-12-23): `def:pencil-usable-chain` loses "`a` and `b` are not adjacent" in its case `k = 2`, as the inequality beside
+  it implies it, and the sentence after the definition, which says so, is new (`pencil-cases.tex`). In `pencil-theorem.tex`,
+  `sec:pencil-theorem-induction`: the same clause in the list of usable chains, and in the paragraph after the table the sentence on one
+  interior body.
 
 **Seen in `pencil-nondegenerate.tex` at the close, and not changed.** None is an error.
 

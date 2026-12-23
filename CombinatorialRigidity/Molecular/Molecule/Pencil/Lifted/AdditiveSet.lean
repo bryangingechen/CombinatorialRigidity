@@ -54,13 +54,11 @@ namespace CombinatorialRigidity.Molecular
 variable {K : Type*} [Field K] {α β : Type*}
 
 /-- **A usable chain** (`def:pencil-usable-chain`): a chain `a − x 0 − ⋯ − x (k − 1) − b` on `V₁`
-is usable if `k ≥ 3`; or `k = 2`, `a` and `b` are not adjacent and
-`def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`; or `k = 1` and `def₃(G[V₁]; a, b) = def₃(G[V₁])`. The
-predicate reads only `V₁`, `k` and the ends. -/
+is usable if `k ≥ 3`; or `k = 2` and `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])`; or `k = 1` and
+`def₃(G[V₁]; a, b) = def₃(G[V₁])`. The predicate reads only `V₁`, `k` and the ends. -/
 def _root_.Graph.ChainUsable (G : Graph α β) (V₁ : Set α) (k : ℕ) (a b : α) : Prop :=
   3 ≤ k ∨
-  (k = 2 ∧ ¬ G.Adj a b ∧
-    (G.induce V₁).deficiencyMerged 2 a b + 2 ≤ (G.induce V₁).deficiency 2) ∨
+  (k = 2 ∧ (G.induce V₁).deficiencyMerged 2 a b + 2 ≤ (G.induce V₁).deficiency 2) ∨
   (k = 1 ∧ (G.induce V₁).deficiencyMerged 3 a b = (G.induce V₁).deficiency 3)
 
 variable [Finite α] [Finite β]
@@ -181,8 +179,8 @@ the standing hypotheses and be sparse, with `G − v` connected for every body `
 is usable, then `G` reduces to the graphs smaller than it, by the ear clause of its number of
 interior bodies. The graphs `G[V₁]` and, at two to four interior bodies, `G` with `x 1` suppressed
 satisfy the standing hypotheses (`lem:pencil-maximal-chain-smaller-graphs`) and have fewer bodies
-than `G` (`lem:reduction-measure`). At one interior body, sparsity makes `a` and `b` not adjacent,
-with `def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])` (`lem:deficiency-one-body-chain`), and
+than `G` (`lem:reduction-measure`). At one interior body, sparsity gives
+`def₂(G[V₁]; a, b) + 2 ≤ def₂(G[V₁])` (`lem:deficiency-one-body-chain`), and
 `def₃(G[V₁]; a, b) = def₃(G[V₁])` gives `def₃(G[V₁]) ≤ def₃(G)`
 (`Graph.IsOpenEar.deficiency_induce_le`). -/
 theorem _root_.Graph.IsChain.stepApplies_of_chainUsable {G : Graph α β}
@@ -195,7 +193,7 @@ theorem _root_.Graph.IsChain.stepApplies_of_chainUsable {G : Graph α β}
   have h₁ : G.FewerBodies (G.induce V₁) :=
     ⟨hC.simpleConnectedTwoLeDegree_induce hG h2c, hear.ncard_lt hC.one_le⟩
   have hxV : ∀ i, x i ∈ V(G) := fun i => hear.cover ▸ Set.mem_union_right _ ⟨i, rfl⟩
-  rcases hu with hk | ⟨rfl, hnadj, hδ₂⟩ | ⟨rfl, hδ⟩
+  rcases hu with hk | ⟨rfl, hδ₂⟩ | ⟨rfl, hδ⟩
   · rcases Nat.lt_or_ge k 5 with hk5 | hk5
     · obtain rfl | rfl : k = 3 ∨ k = 4 := by omega
       · exact .openEarThree hear h₁
@@ -205,11 +203,11 @@ theorem _root_.Graph.IsChain.stepApplies_of_chainUsable {G : Graph α β}
           ⟨hear.simpleConnectedTwoLeDegree_splitOff_four hG, Graph.splitOff_vertexSet_ncard_lt
             (hxV 1)⟩
     · exact .openEar hear hk5 h₁
-  · exact .openEarTwoSplitOff hear hnadj h₁
+  · exact .openEarTwoSplitOff hear h₁
       ⟨hear.simpleConnectedTwoLeDegree_splitOff_orbit hG, Graph.splitOff_vertexSet_ncard_lt (hxV 1)⟩
         hδ₂
-  · obtain ⟨hnadj, hδ₂⟩ := hear.not_adj_and_two_le_pairDelta_two hSv
-    exact .openEarOne hear hnadj h₁ (hear.deficiency_induce_le hδ) hδ₂
+  · exact .openEarOne hear h₁ (hear.deficiency_induce_le hδ)
+      (hear.not_adj_and_two_le_pairDelta_two hSv).2
 
 /-! ## A core when no chain is usable, and the structural coverage -/
 
@@ -297,7 +295,7 @@ theorem _root_.Graph.SimpleConnectedTwoLeDegree.exists_additiveCore {G : Graph �
       · exact absurd hx₀2 (by have := hC'.three_le_degree_right; omega)
     · -- non-adjacent ends: they lie in a rigid set of `G[V₁]`, which avoids `x 0`
       have hlt : (G.induce V₁').deficiency 2 < (G.induce V₁').deficiencyMerged 2 a' b' + 2 :=
-        not_le.mp fun h => hblk _ _ _ _ _ _ hC' (Or.inr (Or.inl ⟨rfl, hab, h⟩))
+        not_le.mp fun h => hblk _ _ _ _ _ _ hC' (Or.inr (Or.inl ⟨rfl, h⟩))
       have hSv' : ∀ X ⊆ V(G.induce V₁'), 2 ≤ X.ncard →
           1 ≤ ((G.induce V₁').induce X).partitionDef 2 id := fun X hX hX2 => by
         have hX' : X ⊆ V₁' := hX

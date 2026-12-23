@@ -379,11 +379,11 @@ inductive _root_.Graph.StepApplies (P : Graph α β → Prop) (G : Graph α β) 
       (hear : G.IsOpenEar V₁ x a b e) (h₁ : P (G.induce V₁))
       (h₂ : P (G.splitOff (x 1) (x 0) (x 2) (e 1)))
   | openEarTwoSplitOff {V₁ : Set α} {x : Fin 2 → α} {a b : α} {e : Fin 3 → β}
-      (hear : G.IsOpenEar V₁ x a b e) (hnadj : ¬ G.Adj a b) (h₁ : P (G.induce V₁))
+      (hear : G.IsOpenEar V₁ x a b e) (h₁ : P (G.induce V₁))
       (h₂ : P (G.splitOff (x 1) (x 0) b (e 1)))
       (hδ₂ : (G.induce V₁).deficiencyMerged 2 a b + 2 ≤ (G.induce V₁).deficiency 2)
   | openEarOne {V₁ : Set α} {x : Fin 1 → α} {a b : α} {e : Fin 2 → β}
-      (hear : G.IsOpenEar V₁ x a b e) (hnadj : ¬ G.Adj a b) (h₁ : P (G.induce V₁))
+      (hear : G.IsOpenEar V₁ x a b e) (h₁ : P (G.induce V₁))
       (hdef : (G.induce V₁).deficiency 3 ≤ G.deficiency 3)
       (hδ₂ : (G.induce V₁).deficiencyMerged 2 a b + 2 ≤ (G.induce V₁).deficiency 2)
   | rigidContract (htec : G.TwoEdgeConnected) {W : Set α} {r : α} (hr : r ∈ W)
@@ -438,10 +438,10 @@ theorem _root_.Graph.StepApplies.hasLiftedRank [Infinite K] [Finite α] [Finite 
         hear.inj hear.notMem hear.left_mem hear.right_mem hear.ne hear.isLink hear.sep
         (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₁))
         (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₂))
-  | openEarTwoSplitOff hear _ h₁ h₂ hδ₂ =>
+  | openEarTwoSplitOff hear h₁ h₂ hδ₂ =>
     exact Graph.HasLiftedRank.of_openEar_two_of_splitOff hG hear.cover hear.notMem hear.left_mem
       hear.right_mem hear.isLink hear.sep (hP _ h₁) (hP _ h₂) hδ₂
-  | openEarOne hear _ h₁ hdef hδ₂ =>
+  | openEarOne hear h₁ hdef hδ₂ =>
     exact Graph.HasLiftedRank.of_openEar_one hG hear.cover hear.notMem hear.left_mem hear.right_mem
       hear.isLink hear.sep (hP _ h₁) hdef hδ₂
   | rigidContract htec hr hWss hW2 hdef hatt hc =>
