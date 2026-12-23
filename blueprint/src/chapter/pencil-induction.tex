@@ -256,9 +256,7 @@ combined with that of a second condition on the heights.
   The steps are in the first form, and the induction applies them at
   $d = 3$ through this equivalence. Only the steps at a chain with one or
   two interior bodies, which are for dimension three alone, are in the
-  second form. At the contraction of a rigid set, and if the deficiencies
-  in dimensions two and three are equal, the formalization still has a
-  second theorem at $d = 3$.
+  second form.
 \end{fmlnote}
 
 \subsection{A cut vertex, and a path of bridges}
@@ -880,10 +878,8 @@ the step holds over every infinite field.
 
 \begin{lemma}[The rank of the contracted subgraph along the curve]
   \label{lem:pencil-contract-magnified-rank}
-  % Pins, in order: the lemma; the lemma at d = 3, for one height and the lifted point at d = 3,
-  % which the contraction at d = 3 calls. In both the heights are those of vectors (z, h).
-  \lean{Graph.finrank_span_rigidityRows_induce_contractHeightGrade_eq,
-        Graph.finrank_span_rigidityRows_induce_contractHeight_eq}
+  % In the Lean the heights are those of vectors (z, h).
+  \lean{Graph.finrank_span_rigidityRows_induce_contractHeightGrade_eq}
   \leanok
   \uses{def:pencil-contract-lifting-system, def:pencil-lifted-picture}
   Let $d \ge 3$, let $(q, z)$ be a lifted picture of a multigraph $G$ in
@@ -915,10 +911,7 @@ the step holds over every infinite field.
 
 \begin{theorem}[Contraction at an additive set]
   \label{thm:pencil-contract-additive}
-  % Pins, in order: the theorem; the theorem at d = 3, for one height and the property at d = 3
-  % (fmlnote:pencil-steps-dimension-three).
-  \lean{Graph.HasLiftedRankGrade.of_additiveContract,
-        Graph.HasLiftedRank.of_additiveContract}
+  \lean{Graph.HasLiftedRankGrade.of_additiveContract}
   \leanok
   \uses{def:pencil-lifted-rank, def:cut-edges-2ec,
         def:rigid-contraction, def:D-deficiency}
@@ -1079,10 +1072,7 @@ When $W$ is planar-rigid, it is enough that $G/W$ lifts to full rank.
 
 \begin{corollary}[Contraction at a planar-rigid set]
   \label{cor:pencil-contract-planar-rigid}
-  % Pins, in order: the corollary; the corollary at d = 3, for one height and the property at
-  % d = 3 (fmlnote:pencil-steps-dimension-three).
-  \lean{Graph.HasLiftedRankGrade.of_rigidContract,
-        Graph.HasLiftedRank.of_rigidContract}
+  \lean{Graph.HasLiftedRankGrade.of_rigidContract}
   \leanok
   \uses{def:pencil-lifted-rank, def:cut-edges-2ec,
         def:rigid-contraction, def:D-deficiency}

@@ -1,24 +1,23 @@
 # Phase 47 — PENCIL-STEPS: the steps of the pencil induction at `d = 3` from the general ones (work log)
 
 **Status:** in progress, opened 2026-12-23 at the PI's word. A Lean cleanup: no new mathematics, and no main result's statement
-changes. Nine items; item 1 is done. **Next: item 2.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch
+changes. Nine items; items 1 and 2 are done. **Next: the coordinator writes the hand-off for item 3, the additive set.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch
 `cloud/47`. Next phase: LIFT-RANK, then PENCIL-FIGURES (*Decisions*). Summary: ROADMAP §47.
 
 ## Current state
 
 The induction on lifted pictures in dimension three (`Lifted/Coverage.lean`, `Graph.StepApplies.hasLiftedRank`) has one step for each
-case. Most steps have a theorem in every dimension, `Graph.HasLiftedRankGrade.…` for `m = d − 2` heights, and a second one at `d = 3`,
-`Graph.HasLiftedRank.…` for one height. The two properties agree at one height (`Graph.hasLiftedRankGrade_one_iff`,
-`EveryDimension/Carrier.lean`). The cut vertex and the path of bridges use the general theorem since Phase 45d, and the cycle and the
-chains with three or more interior bodies since item 1; the contractions and equal deficiencies do not yet.
-Only the steps at one and two interior bodies are for dimension three alone (`Lifted/Orbit.lean`), and they stay.
+case. Except at one and two interior bodies, each step is a theorem in every dimension, `Graph.HasLiftedRankGrade.…` for `m = d − 2`
+heights, applied at `m = 1` through `Graph.hasLiftedRankGrade_one_iff` (`EveryDimension/Carrier.lean`). The steps at one and two interior
+bodies are for dimension three alone (`Lifted/Orbit.lean`), and they stay. `Lifted/` lost three files (`Contract.lean`,
+`ContractAdditive.lean`, `FlatRank.lean`); the kernel lemma at an additive set is at the end of `Lifted/ContractCurve.lean`.
 
 Files below are in `CombinatorialRigidity/Molecular/Molecule/Pencil/`.
 
 ## Checklist
 
 - [x] **1. The cycle, and chains with three or more interior bodies.** The four theorems at `d = 3` are gone.
-- [ ] **2. The contractions, and equal deficiencies.** The three theorems at `d = 3` go, with what they alone use.
+- [x] **2. The contractions, and equal deficiencies.** The three theorems at `d = 3` are gone, with what they alone used.
 - [ ] **3. The additive set by one argument.** `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore` (`Lifted/CoverageTheoremS.lean`, 129 lines) follows
   the text's proof of `thm:pencil-additive-set`, with no split on `def_3(G)`. The note after that theorem goes. The proof compiled on
   2026-12-22, at 105 lines, but the file is not kept (`induction.md`, *Group 7*).
@@ -43,50 +42,14 @@ shorter proof turns out not to be shorter, or not to work, is dropped with one l
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 2**, with its own gates. The list comes from a search of each name in the source on
-2026-12-23 (comments not counted). Nothing on it was compiled in this phase; that the two contractions compile in this form was checked
-in a scratch file on 2026-12-22 (`notes/pencil-read/induction.md`, *Group 2*). Search each name again before it goes.
-
-**The form of each case**, as `cutVertex` and `bridgePath` have it in `Graph.StepApplies.hasLiftedRank`:
-`Graph.hasLiftedRankGrade_one_iff.1 <| Graph.HasLiftedRankGrade.of_… (m := 1) …`, with `Graph.hasLiftedRankGrade_one_iff.2 (hP _ h)` for
-each graph whose rank the step assumes.
-
-**Item 2.** The cases `flat`, `rigidContract` and `additiveContract`. `Lifted/Coverage.lean` then imports `EveryDimension/ContractAdditive.lean` in place
-of `Lifted/Contract.lean`; that makes no cycle, by the import lines.
-- *Go, with their pins*: `Graph.HasLiftedRank.of_additiveContract` (`Lifted/ContractAdditive.lean`), `Graph.HasLiftedRank.of_rigidContract`
-  (`Lifted/Contract.lean`), `Graph.hasLiftedRank_of_deficiency_two_eq_three` (`Lifted/Bridge.lean`).
-- *Go, as nothing else uses them*: `Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_two_eq_zero` (`Lifted/Contract.lean`, which is then empty and
-  goes); `Graph.finrank_span_rigidityRows_induce_contractHeight_eq`, `contractConfigPoly` and `eval_contractConfigPoly` (`Lifted/ContractCurve.lean`);
-  `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv` and `Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts`
-  (`Lifted/Configuration.lean`); `Graph.hasLiftedRank_of_finrank_liftingSpace_le` (`Lifted/FlatRank.lean`).
-- *Goes too*: `Graph.finrank_span_rigidityRows_ofNormals_flat`, the last theorem of `Lifted/FlatRank.lean`. It has no user, and it is the case
-  `m = 1` of the first pin of its node, `thm:pencil-flat-rank`. The file goes, and `Lifted/Bridge.lean` imports what it needs itself.
-- *Stays*: `Graph.finrank_ker_contractLiftingMatrix_zero_eq_and_map_eq` (`Lifted/ContractAdditive.lean`), which the general step uses. It moves to the end of
-  `Lifted/ContractCurve.lean`, and `Lifted/ContractAdditive.lean` goes, if its proof needs nothing of `Lifted/Bridge.lean`; if it does, the file stays
-  with this one lemma, and its header says so.
-- *After the deletions*, search again for a declaration that has lost its last user. None is expected beyond this list.
-- *Docstrings that name them*: `EveryDimension/ContractAdditive.lean` (header, and the theorem's "the form with `m` heights of …": it must now say what
-  the theorem states and how the proof goes by itself), `EveryDimension/Contract.lean`, `Lifted/Coverage.lean`, `Lifted/Bridge.lean`, and
-  `Molecular/AlgebraicInduction/Coupling.lean` near line 187. The account of the proof in the header of `Lifted/ContractAdditive.lean`, with the citation of
-  Katoh and Tanigawa's contraction case, moves to the general file, for `m` heights.
-- *Blueprint*: the second pins, with their comments, of `lem:pencil-contract-magnified-rank`, `thm:pencil-contract-additive` and
-  `cor:pencil-contract-planar-rigid` (`pencil-induction.tex`), and of `lem:pencil-rank-collineation`, `lem:pencil-rank-scale-shift`,
-  `thm:pencil-flat-rank`, `cor:pencil-flat-lifted-rank` and `cor:pencil-equal-deficiencies` (`pencil-lifting.tex`). A comment in
-  `thm:pencil-flat-rank` counts the pins of `cor:pencil-flat-lifted-rank` ("the third pin"), and one fewer comes before it.
-- *Outside*: `CombinatorialRigidity.lean` (the imports), and the files that `git grep` finds for each deleted file and name; closed notes keep them.
-
-**The note** `fmlnote:pencil-steps-dimension-three`, after item 2. The first three sentences stay, and the rest becomes
-(the text there now is this, with one more sentence, on the contraction and equal deficiencies, which item 2 takes out):
-
-    The steps are in the first form, and the induction applies them at
-    $d = 3$ through this equivalence. Only the steps at a chain with one or
-    two interior bodies, which are for dimension three alone, are in the
-    second form.
+**The next step is the coordinator's hand-off for item 3**, the additive set, written here before its dispatch; items 4 to 7 get theirs
+in the same way. The table of file names is item 8, after them. (The dispatch of items 1 and 2 calls it "item 3", its number before items
+3 to 7 were added.) No build dispatch is ready.
 
 **Gates**: `lake build` with no warning; `lake lint`; `blueprint/verify.sh`; `blueprint/lint.sh`;
 `python3 scripts/check-docstring-labels.py`; `python3 notes/check-phase-note.py`; `git diff --check`; for the pins of each node that changes, the set
 before and after, compared; `python3 scripts/blueprint-deps.py` before and after, with every new missing edge explained. The statements of
-`Graph.StepApplies` and of `Graph.StepApplies.hasLiftedRank` do not change. No node's text changes but the note's. Each changed
+`Graph.StepApplies` and of `Graph.StepApplies.hasLiftedRank` do not change. No node's text changes unless an item says so. Each changed
 passage of the blueprint gets a line in `notes/pencil-read/unread-by-the-pi.md`, section 8.
 
 **After the phase**: LIFT-RANK opens, by the PI's word below, with a read-only study (`notes/LiftRank.md` §3).

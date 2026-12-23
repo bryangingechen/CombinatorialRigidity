@@ -183,9 +183,9 @@ the rank of the rows of `G ＼ E(G[W])` with the columns of `W` deleted is at mo
 the three frameworks having the same hinges. The rows of `G[W]` lie in the kernel of the deletion
 (`hingeRow_comp_extProj_eq_zero`), both row spaces lie in that of `G`, and rank–nullity for the
 deletion on the row space of `G` (`Submodule.finrank_add_finrank_map_le_of_le_ker`) gives the bound.
-Its users are the two contraction steps of the induction on lifted pictures,
-`Graph.HasLiftedRank.of_additiveContract` and `Graph.HasLiftedRankGrade.of_additiveContract`, at
-the supporting extensors of a panel-hinge framework. -/
+Its user is the contraction step of the induction on lifted pictures,
+`Graph.HasLiftedRankGrade.of_additiveContract`, at the supporting extensors of a panel-hinge
+framework. -/
 theorem BodyHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le [Finite α]
     (G : Graph α β) (W : Set α) (supp : β → ScrewSpace K k) :
     Module.finrank K (Submodule.span K

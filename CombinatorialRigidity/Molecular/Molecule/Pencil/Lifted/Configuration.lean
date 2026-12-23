@@ -25,10 +25,7 @@ of its ends; with a fixed nonzero hinge off `E(G)`, it is the framework `F_p` of
 `lem:pencil-lifted-points-lines` (`pencilConfigFramework`), whose rank is the rank of the
 configuration. Over an admissible picture and a height in `L(q)`, `F_p` with the plane normals and
 the configuration points is a pencil realization with adjacent points independent
-(`lem:pencil-lifted-points-realization`). An invertible linear map of `K⁴` applied to the points
-keeps the rank (`lem:pencil-rank-collineation` at `d = 3`), and so do scaling the heights and
-adding a globally affine height (`lem:pencil-rank-scale-shift` at `d = 3`). Over an admissible
-picture, a height lies in
+(`lem:pencil-lifted-points-realization`). Over an admissible picture, a height lies in
 `L(q)` exactly when the points of every closed neighbourhood lie in a plane, and if the heights
 there are `a x + b y + c`, every nonzero vector orthogonal to these points is a multiple of
 `(a, b, -1, c)` (`lem:pencil-lifted-closed-nbhd` at `d = 3`). Conversely, a pencil realization with
@@ -71,10 +68,6 @@ hinge welds its bodies (its hinge-row block is every functional).
   `lem:pencil-lifted-points-realization`.
 * `not_isNondeg_pencilConfigPoint_of_two_hubs_three_common`: the configuration form of
   `lem:pencil-three-common-neighbours`.
-* `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`:
-  `lem:pencil-rank-collineation` at `d = 3`.
-* `Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts`:
-  `lem:pencil-rank-scale-shift` at `d = 3`.
 * `Graph.IsAdmissiblePicture.mem_liftingSpace_iff_coplanar` and
   `Graph.IsAdmissiblePicture.exists_smul_eq_interpolant`: `lem:pencil-lifted-closed-nbhd` at
   `d = 3`.
@@ -420,7 +413,7 @@ theorem not_isNondeg_pencilConfigPoint_of_two_hubs_three_common
   convert hLI using 1
   funext i; fin_cases i <;> rfl
 
-/-! ## Collineations, and scaling and affine shifts of the heights, keep the rank -/
+/-! ## A collineation is a change of screw coordinates -/
 
 /-- **A collineation of the points is a change of screw coordinates of the point-join framework** (a
 step of `lem:pencil-lifted-lose-nothing`): applying an invertible linear map `g` of `K⁴` to every
@@ -440,50 +433,6 @@ theorem pointJoinFramework_comp_eq_mapExtensor (G : Graph α β) (ends : β → 
     congr 2
     funext i; fin_cases i <;> rfl
   exact congrArg (BodyHingeFramework.mk (k := 2) G) hsupp
-
-/-- **An invertible linear map of the normals preserves the rank, at `d = 3`**
-(`lem:pencil-rank-collineation`, at `d = 3`): if the panel normals `p'` are the images of `p`
-under one invertible linear map `g` of `K⁴` at every body of `G`, the panel-hinge
-frameworks with normals `p` and with normals `p'` have the same row rank. This is
-`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade`, the form in every
-dimension, at `k = 2`. Scaling the heights and adding a globally affine height is the case of
-`Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts` below. -/
-theorem PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv {G : Graph α β}
-    {ends : β → α × α} (hends : Graph.RecordsLinks G ends)
-    (g : (Fin 4 → K) ≃ₗ[K] (Fin 4 → K)) {p p' : α → Fin 4 → K}
-    (hp : ∀ w ∈ V(G), p' w = g (p w)) :
-    Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) G ends
-        (fun x => p' x.1 x.2)).toBodyHinge.rigidityRows)
-      = Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) G ends
-        (fun x => p x.1 x.2)).toBodyHinge.rigidityRows) :=
-  PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade (k := 2) hends g hp
-
-/-- **Scaling the height and adding a globally affine height keep the rank, at `d = 3`**
-(`lem:pencil-rank-scale-shift`, at `d = 3`): for `t ≠ 0` and `a ∈ Aff(q)` (`Graph.affineLifts`),
-the configurations `(q, z)` and `(q, t • z + a)` have the same row rank at `ofNormals` of their
-points. This is `Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts`,
-the form in every dimension, at one height (`m = 1`), read through
-`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_one`. -/
-theorem _root_.Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts {G : Graph α β}
-    {ends : β → α × α} (hends : Graph.RecordsLinks G ends)
-    (q : α × Fin 2 → K) (z : α → K) {t : K} (ht : t ≠ 0) {a : α → K}
-    (ha : a ∈ G.affineLifts q) :
-    Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) G ends
-        (fun p => pencilConfigPoint q (t • z + a) p.1 p.2)).toBodyHinge.rigidityRows)
-      = Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) G ends
-        (fun p => pencilConfigPoint q z p.1 p.2)).toBodyHinge.rigidityRows) := by
-  have h := Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts
-    (m := 1) hends q (fun p => z p.1) (LinearEquiv.smulOfNeZero K (Fin 1 → K) t ht)
-    (a := fun _ => a) (fun _ => ha)
-  rw [PanelHingeFramework.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_one hends,
-    PanelHingeFramework.finrank_span_rigidityRows_ofNormals_pencilConfigPointGrade_one hends] at h
-  have he : (fun v => (LinearEquiv.smulOfNeZero K (Fin 1 → K) t ht)
-      (fun j => z ((v, (0 : Fin 1)).1, j).1) (v, (0 : Fin 1)).2 + a (v, (0 : Fin 1)).1) =
-        t • z + a := by
-    funext v
-    simp
-  rw [he] at h
-  exact h
 
 /-! ## Coplanarity is linear in the heights (`lem:pencil-lifted-closed-nbhd` at `d = 3`) -/
 

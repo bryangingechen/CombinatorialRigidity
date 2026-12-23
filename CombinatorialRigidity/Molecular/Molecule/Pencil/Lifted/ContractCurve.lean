@@ -6,18 +6,19 @@ Authors: Bryan Gin-ge Chen
 module
 
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Cut
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Flat
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Configuration
 
 /-!
 # The contraction curve and the rescaled lifting system
 
 The lemmas of `sec:pencil-contraction` (`blueprint/src/chapter/pencil-induction.tex`) that the step
-at an additive core (`thm:pencil-contract-additive`; at `d = 3`
-`Lifted/ContractAdditive.lean`, for `m` heights `EveryDimension/ContractAdditive.lean`) uses, with
+at an additive core (`thm:pencil-contract-additive`, `EveryDimension/ContractAdditive.lean`) uses,
+with
 the standing hypotheses at the core and at the contraction, which the structural coverage also uses
 (`sec:pencil-cases-three`). The step reads Katoh and Tanigawa's contraction case (KT 2011 §6.2,
 Lemma 6.3) on configurations; the step at a core of planar deficiency zero
-(`cor:pencil-contract-planar-rigid`, `Lifted/Contract.lean`) is its corollary.
+(`cor:pencil-contract-planar-rigid`) is its corollary.
 
 Let `r ∈ W`, let `H = G[W]` be the core, and let `G/H = G.rigidContract (G.induce W) r` be the
 contraction of `H` to `r` (`def:rigid-contraction`): it keeps every edge of `G` not inside `W`, with
@@ -31,7 +32,8 @@ system `M(t)` are a height `z_w` and a coefficient vector `h_v ∈ K³` at each 
 `(x_w, y_w, 1)` at every `t` (`Graph.contractWeightAt_of_mem`), and they are the rows of the lifting
 system of `H` at `q`. The entries of `M(t)` are polynomials in `t` (`Graph.contractWeight`), and so
 are the curve and the configurations of a family of unknowns polynomial in `t`
-(`contractPicturePoly`, `contractConfigPoly`), along which the step reads its polynomials.
+(`contractPicturePoly`; `contractConfigPolyGrade`, `EveryDimension/ContractAdditive.lean`), along
+which the step reads its polynomials.
 
 The step needs the kernel of `M(t)` not to jump at `t = 0`. The heights of the solutions of `M(t)`
 lie in the lifting space `L_G(q(t))`, and at `t ≠ 0` fill it (`lem:pencil-contract-lifting-kernel`).
@@ -39,9 +41,10 @@ At `t = 0` the kernel is bounded through the core heights of its solutions, whic
 and through the limit map into `L_{G/H}(q)` (`lem:pencil-contract-kernel-bound`), and every height
 of `G/H` vanishing at `r` agrees off `W` with the heights of a solution of `M(0)`
 (`lem:pencil-contract-limit`). Along the curve the core has its rank over `q`, by a collineation of
-`K⁴` (`lem:pencil-contract-magnified-rank`), and near the collapsed placement, where every core
-body has the normal of `r`, the rows of the edges outside the core, with the columns of `W` deleted,
-keep the rank of `G/H` (`lem:pencil-contract-degenerate-rank`).
+`K^(m+3)` (`lem:pencil-contract-magnified-rank`, `EveryDimension/Contract.lean`), and near the
+collapsed placement, where every core body has the normal of `r`, the rows of the edges outside the
+core, with the columns of `W` deleted, keep the rank of `G/H`
+(`lem:pencil-contract-degenerate-rank`).
 
 The hypothesis `hatt` of the lemmas at the contraction says that no body outside `W` is adjacent to
 two bodies of `W`. For a simple `G` it is equivalent to the simplicity of `G/H`; one direction is
@@ -58,8 +61,7 @@ two bodies of `W`. For a simple `G` it is equivalent to the simplicity of `G/H`;
   solution of `M(t)`.
 * `contractLimitMap`: the limit map from the unknowns of `M(0)` to heights of `G/H`.
 * `contractCoreRestrict`: the map `ρ` from the unknowns of `M(t)` to their core heights.
-* `contractPicturePoly` and `contractConfigPoly`: the curve and its configurations as polynomials in
-  `t`.
+* `contractPicturePoly`: the curve as polynomials in `t`.
 
 ## Main results
 
@@ -68,9 +70,6 @@ two bodies of `W`. For a simple `G` it is equivalent to the simplicity of `G/H`;
   at `t ≠ 0` every height of `L_G(q(t))` is the heights of a solution; so
   `dim L_G(q(t)) ≤ dim ker M(t)` at `t ≠ 0`
   (`Graph.finrank_liftingSpace_le_finrank_ker_contractLiftingMatrix`).
-* `Graph.finrank_span_rigidityRows_induce_contractHeight_eq`:
-  `lem:pencil-contract-magnified-rank` at `d = 3`, at `t ≠ 0` the rank of `H` at `(q(t), z(t))` is
-  its rank at `(q, z)`.
 * `Graph.liftingRestrict_mem_liftingSpace_induce_of_contract` and
   `Graph.finrank_ker_contractLiftingMatrix_zero_add_three_le`: `lem:pencil-contract-kernel-bound`,
   `ρ` maps the solutions of `M(t)` into `L_H(q)` at every `t`, and
@@ -80,6 +79,9 @@ two bodies of `W`. For a simple `G` it is equivalent to the simplicity of `G/H`;
 * `Graph.exists_mem_ker_contractLiftingMatrix_zero`: `lem:pencil-contract-limit`, given `hatt`,
   every height of `L_{G/H}(q)` vanishing at `r` agrees off `W` with the heights of a solution of
   `M(0)`.
+* `Graph.finrank_ker_contractLiftingMatrix_zero_eq_and_map_eq`:
+  `lem:pencil-contract-additive-kernel`, at an additive core `dim ker M(0) = 3 + def₂(G)`, and the
+  core heights of its solutions are all of `L_H(q)`.
 * `PanelHingeFramework.exists_rankPolynomial_rigidContract_induce_proj`:
   `lem:pencil-contract-degenerate-rank`, if `G/H` has rank at least `N` at some normals with every
   hinge nonzero, a polynomial in the normals of `G`, nonzero at the collapsed placement, off whose
@@ -93,10 +95,7 @@ two bodies of `W`. For a simple `G` it is equivalent to the simplicity of `G/H`;
   hypotheses.
 
 The file also uses the lifting system with weights `Graph.weightedLiftingMatrix`
-(`Lifted/Carrier.lean`), the collineation lemma
-`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`
-(`lem:pencil-rank-collineation` at `d = 3`, `Lifted/Configuration.lean`) and the rank
-polynomial
+(`Lifted/Carrier.lean`) and the rank polynomial
 `PanelHingeFramework.exists_rankPolynomial_of_rigidOn_linking_set_proj_eval`
 (`lem:rank-polynomial-proj-eval`, `AlgebraicInduction/CaseI.lean`).
 -/
@@ -331,48 +330,6 @@ theorem _root_.Graph.finrank_liftingSpace_le_finrank_ker_contractLiftingMatrix [
     obtain ⟨x, hx, rfl⟩ := Graph.exists_contractHeight_eq ht hz
     exact ⟨x, hx, rfl⟩
   exact (Submodule.finrank_mono hle).trans (Submodule.finrank_map_le _ _)
-
-/-! ## The core's rank along the curve, by a collineation (`lem:pencil-contract-magnified-rank`)
--/
-
-/-- **The core's rank along the curve is its rank over the fixed picture**
-(`lem:pencil-contract-magnified-rank` at `d = 3`): at `t ≠ 0`, the configuration of `H = G[W]` at
-`(q(t), z(t))` is the image of the configuration at `(q, z)`, with `z` the core heights of the
-unknowns before the scaling by `t`, under the collineation
-`(x, y, ζ, w) ↦ (t x + (1 − t) x_r w, t y + (1 − t) y_r w, t ζ, w)` of `K⁴`, so
-`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`
-(`lem:pencil-rank-collineation` at `d = 3`) gives the same rank at both. -/
-theorem _root_.Graph.finrank_span_rigidityRows_induce_contractHeight_eq {G : Graph α β}
-    {W : Set α} {r : α} (q : α × Fin 2 → K) {t : K} (ht : t ≠ 0) (x : α ⊕ (α × Fin 3) → K)
-    {ends : β → α × α}
-    (hends : Graph.RecordsLinks (G.induce W) ends) :
-    Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) (G.induce W) ends
-        (fun p => pencilConfigPoint (contractPicture W r q t) (contractHeight W t x) p.1 p.2)
-          ).toBodyHinge.rigidityRows)
-      = Module.finrank K (Submodule.span K (PanelHingeFramework.ofNormals (k := 2) (G.induce W)
-        ends (fun p => pencilConfigPoint q (fun w => x (Sum.inl w)) p.1 p.2)
-          ).toBodyHinge.rigidityRows) := by
-  let f : (Fin 4 → K) →ₗ[K] (Fin 4 → K) :=
-    { toFun := fun b => ![t * b 0 + (1 - t) * q (r, 0) * b 3,
-        t * b 1 + (1 - t) * q (r, 1) * b 3, t * b 2, b 3]
-      map_add' := fun b c => by funext i; fin_cases i <;> simp <;> ring
-      map_smul' := fun c b => by funext i; fin_cases i <;> simp <;> ring }
-  let f' : (Fin 4 → K) →ₗ[K] (Fin 4 → K) :=
-    { toFun := fun b => ![t⁻¹ * (b 0 - (1 - t) * q (r, 0) * b 3),
-        t⁻¹ * (b 1 - (1 - t) * q (r, 1) * b 3), t⁻¹ * b 2, b 3]
-      map_add' := fun b c => by funext i; fin_cases i <;> simp <;> ring
-      map_smul' := fun c b => by funext i; fin_cases i <;> simp <;> ring }
-  let g : (Fin 4 → K) ≃ₗ[K] (Fin 4 → K) := LinearEquiv.ofLinearMap f f'
-    (LinearMap.ext fun b => funext fun i => by
-      fin_cases i <;> simp [f, f'] <;> field_simp <;> ring)
-    (LinearMap.ext fun b => funext fun i => by
-      fin_cases i <;> simp [f, f'] <;> field_simp)
-  refine PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv hends g
-    (p := pencilConfigPoint q (fun w => x (Sum.inl w))) fun w hw => ?_
-  have hwW : w ∈ W := hw
-  funext i
-  fin_cases i <;> simp [g, f, pencilConfigPoint, contractPicture, contractHeight_apply, hwW] <;>
-    ring
 
 /-! ## Three independent picture points determine a plane -/
 
@@ -1024,9 +981,7 @@ theorem PanelHingeFramework.exists_rankPolynomial_rigidContract_induce_proj [Fin
 (`lem:pencil-rigid-set-induction-graph`): if `G` is simple, `W ⊆ V(G)` has at least two bodies and
 `G[W]` has deficiency zero at some `n` with `bodyBarDim n ≥ 1`, then `G[W]` is simple, connected,
 and of minimum degree at least two (`Graph.connected_of_isKDof_zero`,
-`Graph.two_le_degree_of_isKDof_zero`). Its case `n = 2` is
-`Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_two_eq_zero` (`Lifted/Contract.lean`).
--/
+`Graph.two_le_degree_of_isKDof_zero`). -/
 theorem _root_.Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero [Finite α] [Finite β]
     {G : Graph α β} (hS : G.Simple) {W : Set α} (hW : W ⊆ V(G)) (hW2 : 2 ≤ W.ncard) {n : ℕ}
     (hn : 1 ≤ Graph.bodyBarDim n) (hdef : (G.induce W).deficiency n = 0) :
@@ -1297,28 +1252,82 @@ theorem eval_contractPicturePoly (W : Set α) (r : α) (q : α × Fin 2 → K) (
   split_ifs <;> simp
   ring
 
-open Classical in
-/-- **The configurations along the curve as polynomials in `t`** (a step of
-`thm:pencil-contract-additive`): the polynomial curve, and the heights `contractHeight` of a
-family `Z` of unknowns of `M(t)` polynomial in `t`. Its value at `t` is the configuration at
-`(q(t), z(t))` (`eval_contractConfigPoly`). -/
-noncomputable def contractConfigPoly (W : Set α) (r : α) (q : α × Fin 2 → K)
-    (Z : α ⊕ (α × Fin 3) → MvPolynomial Unit K) : α × Fin 4 → MvPolynomial Unit K :=
-  fun p => ![contractPicturePoly W r q (p.1, 0), contractPicturePoly W r q (p.1, 1),
-    if p.1 ∈ W then MvPolynomial.X () * Z (Sum.inl p.1) else Z (Sum.inl p.1), 1] p.2
+/-! ## The kernel at the end of the curve, at an additive core -/
 
-/-- Evaluating the polynomial configuration at `t` gives the configuration point at
-`(q(t), z(t))`. -/
-theorem eval_contractConfigPoly (W : Set α) (r : α) (q : α × Fin 2 → K)
-    (Z : α ⊕ (α × Fin 3) → MvPolynomial Unit K) (t : K) :
-    (fun p => MvPolynomial.eval (fun _ => t) (contractConfigPoly W r q Z p)) =
-      fun p => pencilConfigPoint (contractPicture W r q t)
-        (contractHeight W t (fun c => MvPolynomial.eval (fun _ => t) (Z c))) p.1 p.2 := by
-  funext ⟨w, i⟩
-  fin_cases i
-  · simp [contractConfigPoly, pencilConfigPoint, eval_contractPicturePoly]
-  · simp [contractConfigPoly, pencilConfigPoint, eval_contractPicturePoly]
-  · by_cases hw : w ∈ W <;> simp [contractConfigPoly, pencilConfigPoint, contractHeight_apply, hw]
-  · simp [contractConfigPoly, pencilConfigPoint]
+/-- **The kernel at the end of the curve, at an additive core**
+(`lem:pencil-contract-additive-kernel`): one height, planar. If `q` is admissible for `G`, for
+`H = G.induce W` and for `G/H` (`hqG`, `hqH`, `hqc`), the lifting spaces of `H` and of `G/H` at `q`
+have dimension `3 + deficiency 2` (`hdimH`, `hdimc`), and the planar deficiencies add up (`hadd`),
+then the kernel of `M(0)` has dimension `3 + deficiency 2 G`, and its restriction to the core is
+onto `H`'s lifting space. The lower bound is the semicontinuity of the kernel along `t`; the upper
+bound is `Graph.finrank_ker_contractLiftingMatrix_zero_add_three_le`. It is the kernel step of
+`Graph.HasLiftedRankGrade.of_additiveContract` (`EveryDimension/ContractAdditive.lean`). -/
+theorem _root_.Graph.finrank_ker_contractLiftingMatrix_zero_eq_and_map_eq [Infinite K]
+    [Fintype α] [Finite β] {G : Graph α β} {W : Set α} {r : α} (hr : r ∈ W) (hW : W ⊆ V(G))
+    (hadd : (G.induce W).deficiency 2 + (G.rigidContract (G.induce W) r).deficiency 2 ≤
+      G.deficiency 2)
+    {q : α × Fin 2 → K} (hqG : G.IsAdmissiblePicture q)
+    (hqH : (G.induce W).IsAdmissiblePicture q)
+    (hqc : (G.rigidContract (G.induce W) r).IsAdmissiblePicture q)
+    (hdimH : (Module.finrank K ((G.induce W).liftingSpace q) : ℤ) = 3 + (G.induce W).deficiency 2)
+    (hdimc : (Module.finrank K ((G.rigidContract (G.induce W) r).liftingSpace q) : ℤ) =
+      3 + (G.rigidContract (G.induce W) r).deficiency 2) :
+    (Module.finrank K (LinearMap.ker ((G.contractLiftingMatrix K W r q).map
+        (MvPolynomial.eval (fun _ => (0 : K)))).mulVecLin) : ℤ) = 3 + G.deficiency 2 ∧
+      (LinearMap.ker ((G.contractLiftingMatrix K W r q).map
+        (MvPolynomial.eval (fun _ => (0 : K)))).mulVecLin).map (contractCoreRestrict W) =
+        (G.induce W).liftingSpace q := by
+  classical
+  have hV : V(G).Nonempty := ⟨r, hW hr⟩
+  set L := LinearMap.ker ((G.contractLiftingMatrix K W r q).map
+    (MvPolynomial.eval (fun _ => (0 : K)))).mulVecLin with hL
+  -- admissibility of `G` near `q`, read along the curve
+  obtain ⟨A, hA, hAadm⟩ := hqG.exists_mvPolynomial
+  have hevP : ∀ (P : MvPolynomial (α × Fin 2) K) (t : K),
+      MvPolynomial.eval (fun _ => t) (MvPolynomial.bind₁ (contractPicturePoly W r q) P) =
+        MvPolynomial.eval (contractPicture W r q t) P := by
+    intro P t
+    have hf : (fun i => MvPolynomial.eval (fun _ => t) (contractPicturePoly W r q i)) =
+        contractPicture W r q t := funext (eval_contractPicturePoly W r q t)
+    rw [MvPolynomial.eval_bind₁, hf]
+  have hAC : MvPolynomial.bind₁ (contractPicturePoly W r q) A ≠ 0 := fun h => by
+    have := hevP A 1
+    rw [h, map_zero, contractPicture_one] at this
+    exact hA this.symm
+  have hX : (MvPolynomial.X () : MvPolynomial Unit K) ≠ 0 := MvPolynomial.X_ne_zero ()
+  -- the lower bound: `dim ker M(0) ≥ 3 + def₂(G)` (semicontinuity along `t`)
+  obtain ⟨D₀, -, hD₀₀, -, hD₀rank, -⟩ :=
+    Matrix.exists_mvPolynomial_section_mulVec_eq_zero (G.contractLiftingMatrix K W r q)
+      (q₀ := fun _ => (0 : K)) (z₀ := 0) (Matrix.mulVec_zero _)
+  have hD₀ne : D₀ ≠ 0 := fun h => hD₀₀ (by rw [h, map_zero])
+  have hlow0 : 3 + G.deficiency 2 ≤ (Module.finrank K L : ℤ) := by
+    obtain ⟨s, hs⟩ := MvPolynomial.exists_eval_ne_zero (mul_ne_zero (mul_ne_zero hD₀ne hX) hAC)
+    set t : K := s () with htdef
+    have hst : s = fun _ => t := funext fun u => by cases u; rfl
+    rw [hst] at hs
+    simp only [map_mul, MvPolynomial.eval_X] at hs
+    rw [hevP] at hs
+    have hqt := hAadm _ (right_ne_zero_of_mul hs)
+    have ht : t ≠ 0 := right_ne_zero_of_mul (left_ne_zero_of_mul hs)
+    have h1 := hD₀rank (fun _ => t) (left_ne_zero_of_mul (left_ne_zero_of_mul hs))
+    have h2 := Graph.finrank_liftingSpace_le_finrank_ker_contractLiftingMatrix
+      (G := G) (W := W) (r := r) (q := q) ht
+    have h3 := Graph.three_add_deficiency_le_finrank_liftingSpace hqt hV
+    have : Module.finrank K (G.liftingSpace (contractPicture W r q t)) ≤ Module.finrank K L :=
+      h2.trans h1
+    have := Nat.cast_le (α := ℤ).mpr this
+    linarith
+  -- the upper bound (`lem:pencil-contract-kernel-bound`)
+  have hK3 := Graph.finrank_ker_contractLiftingMatrix_zero_add_three_le hr hW hqH hqc
+  have hmapLe : L.map (contractCoreRestrict W) ≤ (G.induce W).liftingSpace q := by
+    rintro _ ⟨x, hx, rfl⟩
+    exact Graph.liftingRestrict_mem_liftingSpace_induce_of_contract hW hx
+  have hmapfin := Nat.cast_le (α := ℤ).mpr (Submodule.finrank_mono hmapLe)
+  have hK3' := Nat.cast_le (α := ℤ).mpr hK3
+  push_cast at hK3'
+  refine ⟨le_antisymm (by linarith) hlow0, Submodule.eq_of_le_of_finrank_le hmapLe ?_⟩
+  have h' : (Module.finrank K ((G.induce W).liftingSpace q) : ℤ) ≤
+      Module.finrank K (L.map (contractCoreRestrict W)) := by linarith
+  exact_mod_cast h'
 
 end CombinatorialRigidity.Molecular

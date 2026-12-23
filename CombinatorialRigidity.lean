@@ -93,14 +93,11 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Cut
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Ear
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.EarGen
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.ContractCurve
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Contract
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.ContractAdditive
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Coverage
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.CoverageChain
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.CoverageCut
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.CoverageTheoremS
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Flat
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.FlatRank
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.GenericBase
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.GoodEar
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Lines

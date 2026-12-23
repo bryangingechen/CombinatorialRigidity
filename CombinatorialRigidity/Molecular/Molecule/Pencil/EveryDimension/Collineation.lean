@@ -14,8 +14,6 @@ public import CombinatorialRigidity.Molecular.MeetHyperplanes
 `lem:pencil-rank-collineation` (`blueprint/src/chapter/pencil-lifting.tex`,
 `sec:pencil-lifted-linear-maps`), at the grade `k` of the screw space `ScrewSpace K k`, in dimension
 `d = k + 1`, as the directory `Pencil/EveryDimension/` states its results.
-`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`
-(`Lifted/Configuration.lean`) states the lemma at `k = 2`, as this file's lemma.
 
 The hinge `panelSupportExtensor x y` is the complement isomorphism `*` of the join `x ∨ y`, and
 `⋀² g` takes `x ∨ y` to `g x ∨ g y`. So for an invertible linear map `g` of `K^(k+2)`, the one
@@ -45,8 +43,7 @@ invertible linear map `g` of `K^(k+2)` at every body of `G`, the panel-hinge fra
 space takes the hinge at the normals `x` and `y` to the hinge at `g x` and `g y`
 (`exteriorPower_map_normalsJoin`), so it takes the hinge at every link of the first framework to
 that of the second, and an automorphism keeps the rank
-(`BodyHingeFramework.finrank_span_rigidityRows_mapExtensor`). The form at `k = 2` is
-`PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv`. -/
+(`BodyHingeFramework.finrank_span_rigidityRows_mapExtensor`). -/
 theorem PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade
     {G : Graph α β} {ends : β → α × α}
     (hends : Graph.RecordsLinks G ends)

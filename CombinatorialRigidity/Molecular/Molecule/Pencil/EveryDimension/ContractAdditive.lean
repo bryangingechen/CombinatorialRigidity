@@ -8,7 +8,7 @@ module
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Contract
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Cut
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Flat
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.ContractAdditive
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Bridge
 public import CombinatorialRigidity.Molecular.Induction.SparseDeficiency
 public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
@@ -19,18 +19,23 @@ The lemmas of `sec:pencil-contraction` (`blueprint/src/chapter/pencil-induction.
 step in dimension `m + 2` that contracts a core `H = G.induce W` whose planar deficiencies add up
 (`Graph.HasLiftedRankGrade.of_additiveContract`, `thm:pencil-contract-additive`), and its
 corollary for a core of planar deficiency zero (`Graph.HasLiftedRankGrade.of_rigidContract`,
-`cor:pencil-contract-planar-rigid`). Both are the forms with `m` heights of
-`Graph.HasLiftedRank.of_additiveContract` (`Lifted/ContractAdditive.lean`).
+`cor:pencil-contract-planar-rigid`). Both read Katoh and Tanigawa's contraction case (KT 2011 §6.2,
+Lemma 6.3), which contracts any proper rigid subgraph whose contraction is simple, on
+configurations, with `m` heights.
 
-The proof follows the `d = 3` one: pick one picture `q` attaining the three graphs `G`, `H`, `G/H`
-at once, move along the polynomial curve `contractPicture W r q t` to `t = 0`, take at `t = 0` one
-solution of the matrix `M(0)` per height (the kernel lemma below), lift each to a polynomial
-section in `t`, and read the rank at a generic `t` off the core and the surviving rows.
+Let `W ⊊ V(G)` with `|W| ≥ 2` induce a core `H` with `def_(m+2)(H) = 0`, let `r ∈ W`, and let `G/H`
+be the contraction of `H` to `r`. Let no body outside `W` be adjacent to two bodies of `W`, and let
+`def₂(H) + def₂(G/H) ≤ def₂(G)`. The step at an additive core takes one picture `q` for the three
+graphs `G`, `H` and `G/H`, and finds its heights along the contraction curve `q(t)`, with the
+rescaled lifting system `M(t)` of `Lifted/ContractCurve.lean`. At `t = 0` the kernel lemma there
+gives `dim ker M(0) = 3 + def₂(G)`, with core heights all of `L_H(q)`. So the attainment at `H`,
+read on the core heights, and the degenerate-rank condition at `G/H` are two nonzero conditions on a
+tuple of `m` solutions of `M(0)`, one for each height, and some tuple meets both. A polynomial
+section in `t` goes through each member of it, and at a generic `t` the rank is read off the core
+and the surviving rows.
 
 ## Main results
 
-* `Graph.finrank_ker_contractLiftingMatrix_zero_eq_and_map_eq`:
-  `lem:pencil-contract-additive-kernel`.
 * `contractConfigPolyGrade` and `eval_contractConfigPolyGrade`: the configurations along the
   curve, as polynomials in `t`, for `m` heights (`thm:pencil-contract-additive`).
 * `Graph.HasLiftedRankGrade.of_additiveContract`: `thm:pencil-contract-additive`.
@@ -56,7 +61,7 @@ open Classical in
 /-- **The configurations along the curve as polynomials in `t`, in every dimension**: the
 polynomial curve, and the heights `contractHeight` of `m` families `Z i` of unknowns of `M(t)`,
 polynomial in `t`. Its value at `t` is the configuration at `(q(t), z(t))`
-(`eval_contractConfigPolyGrade`); with one height it is `contractConfigPoly`. -/
+(`eval_contractConfigPolyGrade`). -/
 noncomputable def contractConfigPolyGrade (W : Set α) (r : α) (q : α × Fin 2 → K)
     (Z : Fin m → α ⊕ (α × Fin 3) → MvPolynomial Unit K) :
     α × Fin (m + 1 + 2) → MvPolynomial Unit K :=
@@ -81,12 +86,41 @@ theorem eval_contractConfigPolyGrade (W : Set α) (r : α) (q : α × Fin 2 → 
 
 /-! ## Contraction at an additive core, in every dimension (`thm:pencil-contract-additive`) -/
 
-/-- **Contraction at an additive core, in every dimension** (`thm:pencil-contract-additive`):
-the form with `m` heights of `Graph.HasLiftedRank.of_additiveContract`, with `deficiency 3` replaced
-by `deficiency (m + 2)` and `HasLiftedRank` by `HasLiftedRankGrade K m`. Let `G` be simple and
-2-edge-connected. If the core `G.induce W` has `(m + 2)`-deficiency zero and its planar deficiency
-adds to that of `G/H` without exceeding that of `G`, then `G` attains whenever `G.induce W` and
-`G/H` do. As there, `G` satisfies the standing hypotheses, having more bodies than `W`. -/
+/-- **Contraction at an additive core, in every dimension** (`thm:pencil-contract-additive`; after
+Katoh and Tanigawa's contraction case, KT 2011 §6.2, Lemma 6.3): over an infinite field, let `G` be
+simple and 2-edge-connected, let `W ⊊ V(G)` with `|W| ≥ 2` and `def_(m+2)(G[W]) = 0`, such that no
+body outside `W` is adjacent to two bodies of `W` (`hatt`), and let `G/H` be the contraction of
+`H = G[W]` to `r ∈ W`. If `def₂(H) + def₂(G/H) ≤ def₂(G)` and the general configurations of `H` and
+of `G/H` attain with `m` heights, then the general configuration of `G` does.
+
+Proof. `G` has more bodies than `W`, so at least three, and it satisfies the standing hypotheses:
+2-edge-connectivity makes it connected and of minimum degree at least two. `H` satisfies them too
+(`Graph.simpleConnectedTwoLeDegree_induce_of_deficiency_eq_zero` at `n = m + 2`), `G/H` is simple
+with at least three members in every closed neighbourhood (`Graph.rigidContract_induce_simple`,
+`Graph.three_le_ncard_closedNbhd_rigidContract`), and `def_(m+2)(G/H) = def_(m+2)(G)`
+(`Graph.rigidContract_deficiency_eq`). One picture `q` is taken off the zero sets of the polynomials
+of the attainment and of the theorem on the dimension of the lifting space
+(`Graph.exists_mvPolynomial_finrank_liftingSpace_eq`) at `H` and at `G/H`, and of the main-picture
+polynomial of `G`; and attaining heights `z'` of `G/H` that vanish at `r`, by an affine shift
+(`Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts`). At `t = 0`,
+`dim ker M(0) = 3 + def₂(G)`, and the core heights of the solutions of `M(0)` are all of `L_H(q)`
+(`Graph.finrank_ker_contractLiftingMatrix_zero_eq_and_map_eq`). So the polynomial of the attainment
+at `H`, read on the core heights of `m` solutions, is nonzero somewhere on `ker M(0)^m`. So is the
+polynomial that `PanelHingeFramework.exists_rankPolynomial_rigidContract_induce_proj` gives at
+`(q, z')`, read at the configuration at `t = 0`: it is nonzero at solutions that agree with `z'` off
+`W` (`Graph.exists_mem_ker_contractLiftingMatrix_zero`), whose configuration is the collapsed
+placement of `(q, z')`. Both are nonzero at some `x₀ ∈ ker M(0)^m`
+(`MvPolynomial.exists_mem_eval_ne_zero₂`). A polynomial section through each member of `x₀` solves
+`M(t)` off the zero set of its polynomial when the kernel does not jump, as at every `t ≠ 0` where
+`q(t)` is a main picture of `G`. At such a `t` where both conditions hold along the sections, the
+heights `z(t)` lie in `L_G(q(t))` (`Graph.contractHeight_mem_liftingSpace`), `H` has rank
+`D(|W| − 1)`, read over `q` (`Graph.finrank_span_rigidityRows_induce_contractHeightGrade_eq`), and
+the rows of the other edges, with the columns of `W` deleted, have rank at least
+`D(|V(G/H)| − 1) − def_(m+2)(G/H)`. The block-triangular rank bound
+(`BodyHingeFramework.finrank_span_rigidityRows_induce_add_map_extProj_le`) gives `G` rank at least
+the sum, which is `D(|V(G)| − 1) − def_(m+2)(G)` as `|V(G/H)| = |V(G)| − |W| + 1`
+(`Graph.rigidContract_vertexSet_ncard`), and `Graph.hasLiftedRankGrade_of_exists` concludes.
+Here `D = screwDim (m + 1)`. -/
 theorem _root_.Graph.HasLiftedRankGrade.of_additiveContract [Infinite K] [Finite α] [Finite β]
     {G : Graph α β} (hS : G.Simple) (htec : G.TwoEdgeConnected) {W : Set α} {r : α}
     (hr : r ∈ W) (hWss : W ⊂ V(G)) (hW2 : 2 ≤ W.ncard)

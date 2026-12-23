@@ -22,8 +22,8 @@ also the motion space of the panel-hinge framework in the plane with normals `(x
 partition bound gives `dim L(q) ≥ 3 + def₂(G)` (`lem:pencil-lifting-space-deficiency`).
 
 The flat rank reads the rank of a flat configuration `(q, 0)`, with all heights zero, off this
-plane framework: in every dimension in `EveryDimension/Flat.lean` (`thm:pencil-flat-rank`), and in
-dimension three, with its corollaries, in `Lifted/FlatRank.lean` (pinned there too).
+plane framework, in every dimension, with its corollaries, in `EveryDimension/Flat.lean`
+(`thm:pencil-flat-rank`).
 The flat split (`lem:pencil-flat-split`, `EveryDimension/GluedEnds.lean`) reads the motions of a
 flat configuration as lifting planes. Families range over all of `α`, unconstrained off `V(G)`: each
 body off `V(G)` adds `3` to `dim F(q)` and to the dimension of the motions of the plane framework,

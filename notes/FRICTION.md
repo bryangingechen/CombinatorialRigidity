@@ -699,10 +699,8 @@ occurrence each.
   `pencilConfigPointGrade_eq_pencilPicturePoint`, reproved in 9 lines, as `EveryDimension/ZeroHeights.lean`
   is outside `GluedEnds.lean`'s import closure. With all heights zero the case split closes at once
   (`gradeEmbed_apply_eq_zero` then `simp` at a height). A seventh duplication between the two
-  layers, beside `notes/pencil-scenes/simplify-ii.md`'s six. Since slice 3b,
-  `EveryDimension/ZeroHeights.lean` is in `GluedEnds.lean`'s closure, but only through `Bridge` and
-  `Lifted/FlatRank.lean`; the lemma stays, as reproving it from
-  `pencilConfigPointGrade_padHeights` saves a few lines.
+  layers, beside `notes/pencil-scenes/simplify-ii.md`'s six. Phase 47 deleted the files that put
+  `EveryDimension/ZeroHeights.lean` in `GluedEnds.lean`'s closure after slice 3b; it is outside again.
 - **Status:** idiom.
 ### [idiom] `module` does not see `normalsJoin`'s antisymmetry: orient the joins first
 - **Where it bit:** Phase 44 slice 3a, `gradePiSection_crossProduct` (`Pencil/EveryDimension/GluedEnds.lean`,

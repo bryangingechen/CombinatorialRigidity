@@ -221,6 +221,9 @@ log's list. They were found at the close, in the history of the files.
 
 - Phase 47, item 1 (2026-12-23), the cycle and chains with three or more interior bodies:
   - `pencil-induction.tex`: the formalization note `fmlnote:pencil-steps-dimension-three`, after its third sentence.
+- Phase 47, item 2 (2026-12-23), the contractions and equal deficiencies:
+  - `pencil-induction.tex`: the same formalization note again, its last sentence. Otherwise only pins and TeX comments changed,
+    there and in `pencil-lifting.tex`.
 
 **Seen in `pencil-nondegenerate.tex` at the close, and not changed.** None is an error.
 

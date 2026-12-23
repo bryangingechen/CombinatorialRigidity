@@ -13,8 +13,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.ContractCur
 
 `lem:pencil-contract-magnified-rank` (`blueprint/src/chapter/pencil-induction.tex`): the rank of
 the core `H = G[W]` at the configuration `(q(t), z(t))` with `m` heights is its rank at `(q, z)`,
-the form at grade `m + 1` of `Graph.finrank_span_rigidityRows_induce_contractHeight_eq`
-(`Lifted/ContractCurve.lean`).
+at grade `m + 1` of the screw space.
 
 ## Main results
 

@@ -823,9 +823,7 @@ injective if $g$ is.
 
 \begin{lemma}[An invertible linear map of the normals]
   \label{lem:pencil-rank-collineation}
-  % Pins, in order: the lemma; the lemma at d = 3, which the proofs at d = 3 call.
-  \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade,
-        CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv}
+  \lean{CombinatorialRigidity.Molecular.PanelHingeFramework.finrank_span_rigidityRows_ofNormals_linearEquiv_grade}
   \leanok
   \uses{def:panel-hinge-framework, def:rigidity-matrix}
   Let $d \ge 2$, let $g$ be an invertible linear map of $K^{d+1}$, and let
@@ -862,10 +860,7 @@ one for a homothety (\cref{lem:pencil-contract-magnified-rank}).
 
 \begin{lemma}[Changes of the heights that preserve the rank]
   \label{lem:pencil-rank-scale-shift}
-  % Pins, in order: the lemma; the lemma at d = 3, for one height and a nonzero scalar t, which
-  % the proofs at d = 3 call.
-  \lean{Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts,
-        Graph.finrank_span_rigidityRows_ofNormals_smul_add_affineLifts}
+  \lean{Graph.finrank_span_rigidityRows_ofNormals_heights_linearEquiv_add_affineLifts}
   \leanok
   \uses{def:pencil-lifted-picture, def:pencil-lifting-space}
   Let $d \ge 2$, and let $(q, z)$ be a lifted picture of a multigraph
@@ -1487,12 +1482,10 @@ The rank of the flat lifted picture is the \emph{flat rank}.
 
 \begin{theorem}[The flat rank]
   \label{thm:pencil-flat-rank}
-  % Pins, in order: the rank; the rank at d = 3, for the lifted point at d = 3 (the formalization
-  % note after def:pencil-lifted-picture); the bound.
-  % The case of equality is the third pin of cor:pencil-flat-lifted-rank, which is for the
+  % Pins, in order: the rank; the bound.
+  % The case of equality is the second pin of cor:pencil-flat-lifted-rank, which is for the
   % deficiency in every dimension.
   \lean{Graph.finrank_span_rigidityRows_ofNormals_flat_grade,
-        Graph.finrank_span_rigidityRows_ofNormals_flat,
         Graph.finrank_span_rigidityRows_ofNormals_flat_le_grade}
   \leanok
   \uses{def:pencil-lifted-picture, def:pencil-lifting-space,
@@ -1538,14 +1531,11 @@ lifted picture of \cref{lem:pencil-one-lifted-picture}.
 
 \begin{corollary}[When the flat lifted picture has the deficiency rank]
   \label{cor:pencil-flat-lifted-rank}
-  % Pins, in order: the last statement; the last statement at d = 3, for one height and the
-  % property at d = 3 (the formalization note after def:pencil-lifted-picture), which the proof
-  % of the case of equal deficiencies at d = 3 calls; the first equivalence, for the deficiency
-  % in every dimension.
+  % Pins, in order: the last statement; the first equivalence, for the deficiency in every
+  % dimension.
   % Formalized and not pinned: the second equivalence
   % (Graph.finrank_liftingSpace_eq_three_add_deficiency_iff).
   \lean{Graph.hasLiftedRankGrade_of_finrank_liftingSpace_le,
-        Graph.hasLiftedRank_of_finrank_liftingSpace_le,
         Graph.finrank_span_rigidityRows_ofNormals_flat_eq_iff_grade}
   \leanok
   \uses{def:pencil-lifted-picture, def:pencil-lifted-rank,
@@ -1899,11 +1889,8 @@ rank, and with it the general one.
 
 \begin{corollary}[Equal deficiencies]
   \label{cor:pencil-equal-deficiencies}
-  % Pins, in order: the corollary, with |N[v]| >= 3 at every body for the degrees; the corollary
-  % at d = 3, for one height and the property at d = 3 (the formalization note after
-  % def:pencil-lifted-picture), which the steps of the induction at d = 3 call.
-  \lean{Graph.hasLiftedRankGrade_of_deficiency_two_eq,
-        Graph.hasLiftedRank_of_deficiency_two_eq_three}
+  % In the Lean, |N[v]| >= 3 at every body stands for the degrees.
+  \lean{Graph.hasLiftedRankGrade_of_deficiency_two_eq}
   \leanok
   \uses{def:pencil-lifted-rank, def:D-deficiency}
   Let $K$ be infinite and $d \ge 2$, and let $G$ be a simple connected

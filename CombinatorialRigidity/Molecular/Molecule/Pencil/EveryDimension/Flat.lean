@@ -23,14 +23,13 @@ normals `(x_v, y_v, 1)`, `3|V(G)| − dim L(q)`
 is `D(|V(G)| − 1) + 3 − dim L(q)` (`thm:pencil-flat-rank`). With `dim L(q) ≥ 3 + def₂(G)`
 (`Graph.three_add_deficiency_le_finrank_liftingSpace`), `def_(m+2)(G) ≤ def₂(G)`
 (`Graph.Connected.deficiency_le_deficiency_of_le`) and the one-witness lemma
-(`Graph.hasLiftedRankGrade_of_exists`), the corollaries are those of dimension three
-(`Lifted/FlatRank.lean`) with `def_(m+2)` in place of `def₃`.
+(`Graph.hasLiftedRankGrade_of_exists`), an admissible picture of a connected graph with
+`dim L(q) ≤ 3 + def_(m+2)(G)` is a regular picture whose flat configuration has rank at least
+`D(|V(G)| − 1) − def_(m+2)(G)`, and the general configuration of `G` attains.
 
-The file sits before `Lifted/Bridge.lean`: the flat rank at `d = 3`
-(`Lifted/FlatRank.lean`, pinned at `thm:pencil-flat-rank` too) is this one at one height,
-and `Bridge` uses it. The corollary that needs `Bridge`, the theorem on the dimension of the
-lifting space (`cor:pencil-equal-deficiencies`, `Graph.hasLiftedRankGrade_of_deficiency_two_eq`), is
-in `EveryDimension/ContractAdditive.lean`, its first user.
+The corollary that needs the theorem on the dimension of the lifting space (`Lifted/Bridge.lean`),
+`cor:pencil-equal-deficiencies` (`Graph.hasLiftedRankGrade_of_deficiency_two_eq`), is in
+`EveryDimension/ContractAdditive.lean`, its first user.
 
 ## Main results
 

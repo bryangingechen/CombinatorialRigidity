@@ -1069,8 +1069,9 @@ at the open (`notes/Phase40-design.md` §4 *Genericity*): dominance,
   both to the line through their witnesses
   (`MvPolynomial.exists_mem_eval_ne_zero₂`).
 - The contraction's limits run along a polynomial curve in `t`: the
-  picture `q(t)` and its configuration (`contractPicturePoly`,
-  `contractConfigPoly`, `ContractCurve.lean`).
+  picture `q(t)` (`contractPicturePoly`, `ContractCurve.lean`) and its
+  configuration (`contractConfigPolyGrade`,
+  `EveryDimension/ContractAdditive.lean`).
 - **ORBIT, the worked case (2026-09-26).** (MC-46)'s proof of the
   open-ear cell `k = 2`, `a ≁ b`, `δ₂ ≥ 2`, with (MC-138)'s orbit table,
   counts dimensions of incidence varieties and orbits, which has no

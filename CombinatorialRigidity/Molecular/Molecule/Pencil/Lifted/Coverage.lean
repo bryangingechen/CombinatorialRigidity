@@ -9,7 +9,7 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Orbit
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Chain
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Short
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.ShortThree
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Contract
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.ContractAdditive
 
 /-!
 # One step of the induction, and the induction on the number of bodies
@@ -19,14 +19,14 @@ The induction on the number of bodies that gives the attainment of the general c
 graph `G` *reduces* to a property `P` of graphs (`Graph.StepApplies`) when it meets the further
 conditions of one step of the induction, with `P` at every graph whose attainment that step assumes.
 Each of the eleven constructors is one step: the case of equal deficiencies
-(`Lifted/Bridge.lean`), the cut vertex and the chain of bridges (`Lifted/Cut.lean`),
-the cycle and the open ear with at least five interior bodies (`EveryDimension/Chain.lean`), the
-open ears with four interior bodies (`EveryDimension/Short.lean`) and with three
-(`EveryDimension/ShortThree.lean`), and with one or two at non-adjacent ends (`Lifted/Orbit.lean`),
-and the two contractions (`Lifted/Contract.lean`, `Lifted/ContractAdditive.lean`).
-`Graph.StepApplies.hasLiftedRank` applies the step of the constructor; at a cut vertex, a chain of
-bridges, a cycle and an open ear with at least three interior bodies the theorem is one with `m`
-heights, applied at `m = 1` through `Graph.hasLiftedRankGrade_one_iff`. With `P` the property of
+(`EveryDimension/ContractAdditive.lean`), the cut vertex and the chain of bridges
+(`Lifted/Cut.lean`), the cycle and the open ear with at least five interior bodies
+(`EveryDimension/Chain.lean`), the open ears with four interior bodies (`EveryDimension/Short.lean`)
+and with three (`EveryDimension/ShortThree.lean`), and with one or two at non-adjacent ends
+(`Lifted/Orbit.lean`), and the two contractions (`EveryDimension/ContractAdditive.lean`).
+`Graph.StepApplies.hasLiftedRank` applies the step of the constructor; except at one or two interior
+bodies, the theorem is one with `m` heights, applied at `m = 1` through
+`Graph.hasLiftedRankGrade_one_iff`. With `P` the property of
 being smaller than `G` (`Graph.FewerBodies`: satisfying the standing hypotheses, with fewer bodies),
 strong induction on the number of bodies gives the attainment at every graph satisfying the standing
 hypotheses once every such graph reduces
@@ -407,8 +407,9 @@ theorem _root_.Graph.StepApplies.hasLiftedRank [Infinite K] [Finite α] [Finite 
       by
   cases h with
   | flat hdef =>
-    exact Graph.hasLiftedRank_of_deficiency_two_eq_three hG.connected hG.simple
-      hG.three_le_ncard_closedNbhd hdef
+    exact Graph.hasLiftedRankGrade_one_iff.1 <|
+      Graph.hasLiftedRankGrade_of_deficiency_two_eq (m := 1) hG.connected hG.simple
+        hG.three_le_ncard_closedNbhd hdef
   | cutVertex hcover hoverlap hsep h₁ h₂ =>
     exact Graph.hasLiftedRankGrade_one_iff.1 <| Graph.HasLiftedRankGrade.of_cutVertex hG hcover
       hoverlap hsep (Graph.hasLiftedRankGrade_one_iff.2 (hP _ h₁))
@@ -444,10 +445,14 @@ theorem _root_.Graph.StepApplies.hasLiftedRank [Infinite K] [Finite α] [Finite 
     exact Graph.HasLiftedRank.of_openEar_one hG hear.cover hear.notMem hear.left_mem hear.right_mem
       hear.isLink hear.sep hnadj (hP _ h₁) hdef hδ₂
   | rigidContract htec hr hWss hW2 hdef hatt hc =>
-    exact Graph.HasLiftedRank.of_rigidContract hG.simple htec hr hWss hW2 hdef hatt (hP _ hc)
+    exact Graph.hasLiftedRankGrade_one_iff.1 <|
+      Graph.HasLiftedRankGrade.of_rigidContract (m := 1) hG.simple htec hr hWss hW2 hdef hatt
+        (Graph.hasLiftedRankGrade_one_iff.2 (hP _ hc))
   | additiveContract htec hr hWss hW2 hdef3 hadd hatt hH hc =>
-    exact Graph.HasLiftedRank.of_additiveContract hG.simple htec hr hWss hW2 hdef3 hadd hatt
-      (hP _ hH) (hP _ hc)
+    exact Graph.hasLiftedRankGrade_one_iff.1 <|
+      Graph.HasLiftedRankGrade.of_additiveContract (m := 1) hG.simple htec hr hWss hW2 hdef3 hadd
+        hatt (Graph.hasLiftedRankGrade_one_iff.2 (hP _ hH))
+        (Graph.hasLiftedRankGrade_one_iff.2 (hP _ hc))
 
 /-- **`G'` is smaller than `G`** (`def:pencil-induction-graphs`, its last sentence): it is simple
 and connected, of minimum degree at least two, and has fewer bodies than `G`. -/

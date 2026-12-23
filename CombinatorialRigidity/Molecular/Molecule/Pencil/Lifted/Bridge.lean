@@ -5,7 +5,7 @@ Authors: Bryan Gin-ge Chen
 -/
 module
 
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.FlatRank
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Flat
 
 /-!
 # The dimension of the lifting space
@@ -15,8 +15,8 @@ be simple, with at least three members in every closed neighbourhood. The theore
 of the lifting space (`thm:pencil-lifting-space-dim`) says that at a general picture the bound
 `dim L(q) ≥ 3 + def₂(G)` of `lem:pencil-lifting-space-deficiency` is an equality; over the reals it
 is Jackson and Jordán's theorem on pin-collinear body-and-pin frameworks, as the section explains.
-With the flat rank it settles the case of equal deficiencies (`cor:pencil-equal-deficiencies`, here
-at `d = 3`; in every dimension, `EveryDimension/ContractAdditive.lean`), and the contraction and ear
+With the flat rank it settles the case of equal deficiencies (`cor:pencil-equal-deficiencies`,
+`EveryDimension/ContractAdditive.lean`), and the contraction and ear
 steps use it at the smaller graphs they compare with `G`.
 
 The proof draws the equality from the planar case of KT Theorem 5.6 (`thm:theorem-55-6-rows` at
@@ -48,7 +48,6 @@ its polynomial with its other conditions on the picture.
   `Graph.IsMinLiftingPicture.finrank_liftingSpace_eq` and
   `Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq`: `thm:pencil-lifting-space-dim`, at a
   general picture, at every regular picture and at one picture.
-* `Graph.hasLiftedRank_of_deficiency_two_eq_three`: `cor:pencil-equal-deficiencies`, at `d = 3`.
 -/
 
 @[expose] public section
@@ -267,20 +266,5 @@ theorem _root_.Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq [Infinit
   obtain ⟨P, hP₀, hP⟩ := Graph.exists_mvPolynomial_finrank_liftingSpace_eq (K := K) hSimple hV h3
   obtain ⟨q, hq⟩ := MvPolynomial.exists_eval_ne_zero hP₀
   exact ⟨q, hP q hq⟩
-
-/-- **Equal deficiencies, at `d = 3`** (`cor:pencil-equal-deficiencies`, its second pin):
-over an infinite field, if `G` is connected and simple, with at least three members in every closed
-neighbourhood, and `def₂(G) = def₃(G)`, then the general configuration of `G` attains. The theorem
-on the dimension of the lifting space gives a regular picture with
-`dim L(q) = 3 + def₂(G) = 3 + def₃(G)` (`Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq`),
-and `Graph.hasLiftedRank_of_finrank_liftingSpace_le` (`cor:pencil-flat-lifted-rank`, at `d = 3`)
-applies. -/
-theorem _root_.Graph.hasLiftedRank_of_deficiency_two_eq_three [Infinite K] [Finite α] [Finite β]
-    {G : Graph α β} (hG : G.Connected) (hSimple : G.Simple)
-    (h3 : ∀ v ∈ V(G), 3 ≤ (G.closedNbhd v).ncard) (hdef : G.deficiency 2 = G.deficiency 3) :
-    G.HasLiftedRank K := by
-  obtain ⟨q, hq, hdim⟩ := Graph.exists_isMinLiftingPicture_finrank_liftingSpace_eq (K := K) hSimple
-    hG.nonempty h3
-  exact Graph.hasLiftedRank_of_finrank_liftingSpace_le hG hq.1 (by rw [hdim, hdef])
 
 end CombinatorialRigidity.Molecular

@@ -70,10 +70,6 @@ abbrev screwDim (k : ℕ) : ℕ := (k + 2).choose 2
 two translations plus one planar rotation. -/
 lemma screwDim_one : screwDim 1 = 3 := rfl
 
-/-- `screwDim 2 = 6`: the screw dimension of `d = 3`-dimensional (spatial) body-hinge rigidity,
-three translations plus three spatial rotations. -/
-lemma screwDim_two : screwDim 2 = 6 := rfl
-
 /-- **The screw space** (`def:screw-space`): `ScrewSpace K k` is the degree-`k` piece
 `⋀[K]^k (Fin (k+2) → K)` of the exterior algebra of `K^(k+2)`, of dimension `D = screwDim k`
 (`screwSpace_finrank`). A screw center, the value of a screw assignment at a body, lies in it, and
