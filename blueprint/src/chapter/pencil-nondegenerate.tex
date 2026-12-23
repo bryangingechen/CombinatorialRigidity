@@ -132,8 +132,9 @@ are multiplied by nonzero scalars.
   realizations in dimension $d$ are given by normals too, and are
   obtained from $(p, \pi)$ by adding coordinates to these. So the
   formalization has one definition for both.
-  \Cref{lem:pencil-nondegenerate-restrict} and
-  \cref{lem:pencil-lifted-picture-nondegenerate} are about dimension three only,
+  \Cref{lem:pencil-nondegenerate-restrict},
+  \cref{lem:pencil-lifted-picture-nondegenerate} and
+  \cref{thm:pencil-distinct-points-panels} are about dimension three only,
   and are stated for \cref{def:pencil-nondegenerate}.
 \end{fmlnote}
 
@@ -2016,8 +2017,8 @@ at the deficiency rank (KT Theorem~5.6~\cite{katohTanigawa2011}).
 \label{sec:pencil-claim-c-remarks}
 
 No later proof uses this subsection. We first show which edges join bodies
-with different panels at a general nondegenerate realization. The examples
-then show why lifted pictures
+with different panels at a general nondegenerate realization, and that these
+realizations can have the deficiency rank. The examples then show why lifted pictures
 do not prove claim (c), and why the body $x$ of
 \cref{lem:pencil-triangle-or-degree-two} is taken in a planar-rigid set. The
 rest compares the chapter at $d = 3$ with
@@ -2125,6 +2126,62 @@ condition~(i). Their panels can be equal.
   $\pi_y$ and $\pi_z$, which have dimension three. So each panel is the
   span of the three points.
 \end{proof}
+
+For a simple graph this can be joined with the deficiency rank.
+
+\begin{theorem}[Distinct points and panels at the deficiency rank]
+  \label{thm:pencil-distinct-points-panels}
+  % Pins, in order: parts (1) and (2). In both, distinct panels are independent normals, and in
+  % (2) distinct points are independent points.
+  \lean{CombinatorialRigidity.Molecular.exists_isNondegPencilRealization_normal_ne,
+        CombinatorialRigidity.Molecular.exists_hasPencilPanelRealization_distinct}
+  \leanok
+  \uses{def:pencil-nondegenerate, def:pencil-deficiency-rank,
+        def:pencil-closed-nbhd}
+  Let $K$ be infinite and $d = 3$, and let $G$ be a simple graph with at
+  least one body and with $|N_{\ge 3}[v]| \le 3$ at every body $v$.
+  \begin{enumerate}
+    \item If no triangle of $G$ contains two bodies of degree at least
+      three, then $G$ has a nondegenerate realization at the deficiency rank
+      in which $\pi_u \neq \pi_v$ for every edge $uv$ that is in no triangle
+      of $G$.
+    \item If $G$ has no triangle, then $G$ has a pencil realization at the
+      deficiency rank in which adjacent bodies have both distinct points and
+      distinct panels.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  \leanok
+  % lem:pencil-nondegenerate-three: the Lean obtains the realization in the form of
+  % def:pencil-d-nondegenerate and takes its polar.
+  \uses{thm:pencil-nondegenerate-characterization,
+        thm:pencil-nondegenerate-rank, lem:pencil-distinct-panels,
+        def:pencil-nondegenerate-lifted-rank, lem:pencil-lift-realization,
+        lem:pencil-parametrization, lem:pencil-two-polynomials,
+        lem:pencil-nondegenerate-three}
+  (1) By \cref{thm:pencil-nondegenerate-characterization}, $G$ has a
+  nondegenerate realization. So its nondegenerate realizations lift to full
+  rank in dimension three (\cref{thm:pencil-nondegenerate-rank}(1)). At
+  $d = 3$ a family of $d - 3$ lifts is empty, and this says that some
+  polynomial $Q$ in the points $p_v$, homogeneous in each, is nonzero at some
+  nondegenerate realization of $G$, and that every nondegenerate realization
+  with $Q(p) \neq 0$ has the deficiency rank
+  (\cref{def:pencil-nondegenerate-lifted-rank},
+  \cref{lem:pencil-lift-realization}). The condition $Q(p) \neq 0$ is open,
+  and it does not change when the points are multiplied by nonzero scalars.
+  So a general nondegenerate realization of $G$ has the deficiency rank. A
+  general one also has different panels at every edge in no triangle
+  (\cref{lem:pencil-distinct-panels}(1)), and the two properties hold together
+  at a general one.
+
+  (2) The condition in~(1) on the triangles holds, and every edge is in no
+  triangle. So the realization of~(1) has distinct panels at adjacent bodies,
+  and it has distinct points there by condition~(i).
+\end{proof}
+
+The graph $K_{2,3}$ has no triangle and only two bodies of degree three, so
+part~(2) applies to it. The realization of $K_{2,3}$ in
+\cref{sec:pencil-theorem-examples} is an example.
 
 \begin{lemma}[Two bodies with three common neighbours]
   \label{lem:pencil-three-common-neighbours}

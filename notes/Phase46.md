@@ -3,12 +3,12 @@
 **Status:** in progress, opened 2026-12-22 with the PI, ahead of PENCIL-FIGURES. A Lean formalization, not research:
 the theorem was proved on paper (`notes/PencilNondeg.md` §2), and is in Lean in every dimension `d ≥ 3` (items 1 and 2).
 Claim (c) is restated by the two conditions (item 4), at the PI's word. A nondegenerate realization can restrict to every
-subgraph (item 5), and has different panels at every edge in no triangle (item 6a). **Next: item 6b, the same at the deficiency
-rank.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
+subgraph (item 5), and has different panels at every edge in no triangle (item 6a), also
+at the deficiency rank (item 6b). **Next: item 7, the finite-field example.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
 
 ## Current state
 
-**Items 1 to 5 and 6a are done**, so the theorem is: a finite multigraph without loops has a pencil realization that is
+**Items 1 to 6 are done**, so the theorem is: a finite multigraph without loops has a pencil realization that is
 nondegenerate in dimension `d ≥ 3`, over an infinite field, exactly when (A) `|N_{≥3}[v]| ≤ 3` at every body `v` and (B) no
 triangle contains two bodies of degree at least three. At `d = 3` it is `pencilNondegFeasible_iff`
 (`thm:pencil-nondegenerate-characterization`), and in dimension `d` `gradedPencilNondegFeasible_iff_hub_conditions`
@@ -21,6 +21,9 @@ restricts to a nondegenerate one of every subgraph at once (`exists_isNondegPenc
 `lem:pencil-nondegenerate-restrict`). The old proof of the second is deleted. At a general one the panels of the two ends of every
 edge in no triangle are different (`holdsGenerally_plane_ne`), and in a triangle the three panels are equal at every one
 (`IsNondegPencilPlaneRealization.plane_eq_of_triangle`), both in `lem:pencil-distinct-panels`.
+A simple graph with (A) and (B) has such a realization at the deficiency rank, and one with (A) and no triangle has a pencil
+realization at that rank with distinct points and distinct panels at every edge (`thm:pencil-distinct-points-panels`); `K_{2,3}` is
+the witness. So the overview's second open question is answered in part.
 
 ## Architectural choices made up front
 
@@ -52,7 +55,7 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 - [x] **5. Paths and subgraphs** (2.7): the points of a path of two edges are independent at a general nondegenerate realization;
   `lem:pencil-nondegenerate-restrict` without its hypothesis on the neighbours lost, and its three uses in `LiftCases.lean`.
 - [x] **6a. Distinct panels** (2.8): at a general nondegenerate realization, at every edge in no triangle; equal panels in a triangle.
-- [ ] **6b. Distinct points and panels at the deficiency rank** (2.8, *Consequence*), and the overview's open question on distinct
+- [x] **6b. Distinct points and panels at the deficiency rank** (2.8, *Consequence*), and the overview's open question on distinct
   points and panels (its second since item 1) answered in part, `K_{2,3}` included.
 - [ ] **7. The finite-field example** (2.6): infinite cannot be dropped from the theorem.
 - [ ] **8. The close.** With it, two findings on the Lean: `PencilNondegFeasible.hub_conditions` proved in one line (below), and
@@ -65,21 +68,14 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 6b: a nondegenerate realization at the deficiency rank with distinct panels at every edge in no
-triangle, its corollary for triangle-free graphs, the witness at `K_{2,3}`, and the overview's open question answered in part.**
+**The next concrete commit is item 7: over a finite field the two conditions do not give a nondegenerate realization, in every
+grade `k ≥ 2`, in Lean and in the blueprint, with a sentence in the overview's paragraph "Claim (c)".**
 
 **Item 4 waits for the PI**: they agreed to a restatement by the two conditions at the open (*Decisions*), and have not seen its
 form as an equivalence. It goes to GitHub's `master` once they have.
 
-**Item 6b in Lean** (read in the source; a draft compiles). `hasNondegLiftRank_of_simple` at `r = 0` gives a polynomial `Q` in the
-points (`HasNondegLiftRank`). It is nonzero at one nondegenerate realization, so at a general one: `exists_mem_steerSet_of_isNondeg` puts
-that realization in the chart up to scalars, and `eval_smul_ne_zero_of_isWeightedHomogeneous` (`LiftWitness.lean`) allows for them.
-`HoldsGenerally.and` joins this with `holdsGenerally_plane_ne`. The lift at `r = 0` has the panels of the realization
-(`map_liftProj_liftSubspace`). Its place is `Generic.lean`, and that of the witness `Nonvacuity.lean`, by `k23_degree` and
-`k23_pencilNondegFeasible`. In the blueprint: after `lem:pencil-distinct-panels`, and the second open question of `pencil-theorem.tex`.
-
-**Item 7 in Lean**, after item 6b (2.6; a draft compiles). For every finite field `K` and every grade `k ≥ 2` there is a finite simple
-graph with `Graph.PencilHubConditions` that is not `GradedPencilNondegFeasible K k`. So "infinite" cannot be dropped from the
+**Item 7 in Lean** (2.6; a draft compiles, for `Characterization.lean`, on `Graph.OfSimpleGraph`, whose body set is all of its type).
+For every finite field `K` and every grade `k ≥ 2` there is a finite simple graph with `Graph.PencilHubConditions` that is not `GradedPencilNondegFeasible K k`. So "infinite" cannot be dropped from the
 characterization, nor from claim (c). The graph is `K_N` with every edge subdivided once, `N ≥ 4`: the `N` old bodies are the hubs, no
 two are adjacent, and every two have a common neighbour `x`. The second condition of `PencilNondegConditions` at `x` gives
 `dim (Π_a ⊓ Π_b) ≤ 2`, so `Π_a ≠ Π_b`, as both have dimension three. So `N` is at most the number of subspaces of `K^{k+2}`, which is
@@ -98,6 +94,9 @@ After Phase 46: PENCIL-FIGURES, then ORIGAMI, each opened with the PI.
 
 ## Decisions made during this phase
 
+- **Item 6b, as built** (2026-12-23), in `Generic.lean`: `exists_isNondegPencilRealization_normal_ne` and
+  `exists_hasPencilPanelRealization_distinct`, stated with the points and normals of `def:pencil-nondegenerate`, as the overview is;
+  distinct is linearly independent there. The witness has the rank as a number, `24`.
 - **Item 6a, as built** (2026-12-23). For multigraphs: the proof does not use `G.Simple`, as it uses of a body that is not a hub
   only that it has at most two neighbours. The condition at an edge is that the two normals are independent, one shape for all
   cases, and no dot product is needed: the index map gives the normals too (`exists_steerNormal_eq_smul_pi_single`, of which

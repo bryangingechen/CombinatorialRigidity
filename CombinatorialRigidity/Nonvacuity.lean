@@ -30,8 +30,9 @@ input (for an `iff`, the side the theorem derives there). Each is the closed dec
 `_witness` (`tay_witness`'s, whose name already ends so, is `tay_witness_nonvacuous`).
 `molecular_conjecture_witness` (`Molecular/AlgebraicInduction/Nonvacuity.lean`) is the one for
 `molecular_conjecture`. One theorem, `holdsGenerally_earFree_witness`, applies instead a lemma of
-a main result's induction, named after it in the same way, and one,
-`exists_liftedPicture_witness`, a lemma beside that induction.
+a main result's induction, named after it in the same way. Two more,
+`exists_hasPencilPanelRealization_distinct_witness` and `exists_liftedPicture_witness`, apply a
+consequence of that induction and a lemma beside it.
 
 ## The witnesses
 
@@ -112,6 +113,10 @@ a main result's induction, named after it in the same way, and one,
   condition `holdsGenerally_earFree` gives at a simple, nondegeneracy-feasible graph. The complete
   bipartite graph `K_{2,3}`, two bodies of degree three each linked to the three of degree two, is
   such a graph, and it has a good ear, at which the ear's condition holds.
+* `exists_hasPencilPanelRealization_distinct_witness`: distinct points and distinct panels at the
+  deficiency rank, also at `K_{2,3}` and also not a main result. `K_{2,3}` has no triangle and only
+  two bodies of degree three, so it has a pencil realization of its deficiency rank, `24`, in which
+  adjacent bodies have both distinct points and distinct panels.
 * `exists_liftedPicture_witness`: the lemma that lifted pictures lose nothing
   (`HasPencilPanelRealization.exists_liftedPicture`), also at `K_{2,3}` and also not a main
   result. The flat configuration over an admissible picture of `K_{2,3}` is a pencil realization
@@ -952,6 +957,32 @@ theorem holdsGenerally_earFree_witness : ∃ W₀ x a b, (K₂₃).IsPencilGoodE
   obtain ⟨hubSel, nbrSel, hH, hN⟩ := exists_steer_selectors (K := ℝ) k23_pencilNondegFeasible
   exact ⟨W₀, x, a, b, hW, hubSel, nbrSel,
     (holdsGenerally_earFree (ofSimpleGraph_simple _) k23_pencilNondegFeasible hW hH hN).2⟩
+
+/-- **Distinct points and distinct panels at the deficiency rank, at `K_{2,3}`**:
+`exists_hasPencilPanelRealization_distinct` (`thm:pencil-distinct-points-panels`) over `ℝ` at the
+complete bipartite graph `K_{2,3}`, with every hypothesis discharged. `K_{2,3}` is simple
+(`ofSimpleGraph_simple`), its closed hub-neighbourhoods have at most three members, as it is
+nondegeneracy-feasible (`k23_pencilNondegFeasible`), and it is bipartite, so it has no triangle. Its
+deficiency is zero, as its planar deficiency is (`k23_deficiency_two`), so the rank is
+`6 · (5 - 1) = 24`. Its five bodies form a planar-rigid set. -/
+theorem exists_hasPencilPanelRealization_distinct_witness :
+    ∃ (F : BodyHingeFramework ℝ 2 (Fin 2 ⊕ Fin 3) _) (normal point : Fin 2 ⊕ Fin 3 → Fin 4 → ℝ),
+      HasPencilPanelRealization (K₂₃) F normal point ∧
+      (∀ e u v, (K₂₃).IsLink e u v → LinearIndependent ℝ ![point u, point v] ∧
+        LinearIndependent ℝ ![normal u, normal v]) ∧
+      Module.finrank ℝ (Submodule.span ℝ F.rigidityRows) = 24 := by
+  obtain ⟨F, normal, point, hF, hdist, hrank⟩ := exists_hasPencilPanelRealization_distinct
+    (K := ℝ) (ofSimpleGraph_simple _) ⟨Sum.inl 0, by simp⟩
+    k23_pencilNondegFeasible.hub_conditions.1 (by
+      rintro (i | i) (j | j) (l | l) ⟨_, h₁, -⟩ ⟨_, h₂, -⟩ ⟨_, h₃, -⟩ <;> simp at h₁ h₂ h₃)
+  refine ⟨F, normal, point, hF, hdist, ?_⟩
+  have h3 : (K₂₃).deficiency 3 = 0 :=
+    le_antisymm (k23_deficiency_two ▸ (k23_simpleConnectedTwoLeDegree.connected
+      ).deficiency_three_le_deficiency_two) (Graph.deficiency_nonneg _ _ ⟨Sum.inl 0, by simp⟩)
+  have hV : V(K₂₃).ncard = 5 := by simp [Set.ncard_univ]
+  rw [h3, hV] at hrank
+  norm_num [screwDim, Nat.choose] at hrank
+  exact_mod_cast hrank
 
 /-- **Lifted pictures lose nothing, at `K_{2,3}`**:
 `HasPencilPanelRealization.exists_liftedPicture` (`lem:pencil-lifted-lose-nothing`) over `ℝ` at the

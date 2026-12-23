@@ -28,6 +28,9 @@ public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Red
 * `hasGradedNondegPencilRealization_of_simple` (`thm:pencil-nondegenerate-rank`), and
   `Graph.graded_pencil_claims` (`cor:pencil-claims`): the three conjuncts, the first two being
   `Graph.graded_pencil_realization_theorem`'s (`EveryDimension/Reduction.lean`).
+* `exists_isNondegPencilRealization_normal_ne` (`thm:pencil-distinct-points-panels`): in dimension
+  three, a nondegenerate realization at the deficiency rank with different panels at the ends of
+  every edge in no triangle; without triangles, `exists_hasPencilPanelRealization_distinct`.
 -/
 
 @[expose] public section
@@ -216,5 +219,109 @@ theorem _root_.Graph.graded_pencil_claims [Infinite K] [Finite α] [Finite β] {
     fun hS => ⟨fun h => hasGradedNondegPencilRealization_of_simple hm hS hne
         ((gradedPencilNondegFeasible_iff_hub_conditions (by omega)).2 h),
       fun ⟨F, b, plane, hnd, _⟩ => GradedPencilNondegFeasible.hub_conditions ⟨F, b, plane, hnd⟩⟩⟩
+
+/-! ## Distinct points and panels at the deficiency rank -/
+
+/-- **The polynomial of the lifted rank at a general nondegenerate realization** (a step of
+`thm:pencil-distinct-points-panels`): a polynomial in the normals `b⁰_v`, `v ∈ V(G)`, homogeneous in
+each and nonzero at one nondegenerate realization, is nonzero at a general one, as every
+nondegenerate realization is in the chart up to scalars (`exists_mem_steerSet_of_isNondeg`). -/
+theorem holdsGenerally_eval_ne_zero {G : Graph α β} {hubSel nbrSel : α → Fin 3 → Option α}
+    (hHubSel : ∀ v, IsFin3SelectorOf (G.closedHubNbhd v) (hubSel v))
+    (hNbrSel : ∀ v, ¬ G.PencilHub v → IsFin3SelectorOf (G.closedNbhd v) (nbrSel v))
+    {Q : MvPolynomial (α × Fin 4) K} (hvars : ∀ p ∈ Q.vars, p.1 ∈ V(G)) {d : α →₀ ℕ}
+    (hhom : MvPolynomial.IsWeightedHomogeneous (fun p : α × Fin 4 => Finsupp.single p.1 1) Q d)
+    {F : BodyHingeFramework K 2 α β} {b : α → Fin 4 → K} {P : α → Submodule K (Fin 4 → K)}
+    (hnd : IsNondegPencilPlaneRealization G F b P)
+    (hQ : MvPolynomial.eval (fun p => b p.1 p.2) Q ≠ 0) :
+    HoldsGenerally (K := K) G hubSel nbrSel fun b _ =>
+      MvPolynomial.eval (fun p => b p.1 p.2) Q ≠ 0 := by
+  classical
+  obtain ⟨R, hR⟩ := IsPolyFun.comp Q (f := fun (s : α × Fin 7 × Fin 4 → K) (p : α × Fin 4) =>
+    steerPoint hubSel s p.1 p.2) fun p => isPolyFun_steerPoint hubSel p.1 p.2
+  obtain ⟨s, hs, hpt, -⟩ := exists_mem_steerSet_of_isNondeg hHubSel hNbrSel hnd
+  choose! c hc hceq using hpt
+  refine ⟨R, ⟨s, hs, ?_⟩, fun s _ hRs => (hR s).trans_ne hRs⟩
+  have h := eval_smul_ne_zero_of_isWeightedHomogeneous (Prod.fst : α × Fin 4 → α) hhom hQ
+    (c := fun v => if v ∈ V(G) then c v else 1) fun v => by
+      by_cases hv : v ∈ V(G)
+      · simpa only [ite_eq_left hv] using hc v hv
+      · simp [hv]
+  rw [← hR]
+  dsimp only
+  rw [show MvPolynomial.eval (fun p : α × Fin 4 => steerPoint hubSel s p.1 p.2) Q =
+      MvPolynomial.eval (fun p => (if p.1 ∈ V(G) then c p.1 else 1) * b p.1 p.2) Q from
+    eval_congr_vars fun p hp => by
+      have hv := hvars p hp
+      simp only [ite_eq_left hv, hceq p.1 hv, Pi.smul_apply, smul_eq_mul]]
+  exact h
+
+/-- **A nondegenerate realization at the deficiency rank with distinct panels**
+(`thm:pencil-distinct-points-panels`, the first statement): over an infinite field, a finite simple
+graph with a body that satisfies the two hub conditions (`Graph.PencilHubConditions`) has a
+nondegenerate pencil realization in dimension three, of the deficiency rank, in which the panels of
+the two ends of every edge in no triangle are different, that is, their normals are linearly
+independent. The deficiency rank (`hasNondegLiftRank_of_simple` at `r = 0`) and the distinct panels
+(`holdsGenerally_plane_ne`) each hold at a general nondegenerate realization. -/
+theorem exists_isNondegPencilRealization_normal_ne [Infinite K] [Finite α] [Finite β]
+    {G : Graph α β} (hS : G.Simple) (hne : V(G).Nonempty) (hG : G.PencilHubConditions) :
+    ∃ (F : BodyHingeFramework K 2 α β) (normal point : α → Fin 4 → K),
+      IsNondegPencilRealization G F normal point ∧
+      (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ)
+        = screwDim 2 * ((V(G).ncard : ℤ) - 1) - G.deficiency 3 ∧
+      ∀ u v, G.Adj u v → (∀ w, G.Adj u w → ¬ G.Adj v w) →
+        LinearIndependent K ![normal u, normal v] := by
+  have := hS.toLoopless
+  have hfeas : PencilNondegFeasible K G := pencilNondegFeasible_iff.2 hG
+  obtain ⟨hubSel, nbrSel, hHubSel, hNbrSel⟩ := exists_steer_selectors hfeas
+  obtain ⟨ends, hlinks, Q, hvars, ⟨d, hhom⟩, ⟨F₀, b₀, P₀, hnd₀, hQ₀⟩, hmain⟩ :=
+    hasNondegLiftRank_of_simple 0 hS hne hfeas
+  obtain ⟨R, ⟨s, hs, hRs⟩, hR⟩ := HoldsGenerally.and hHubSel hNbrSel
+    (holdsGenerally_eval_ne_zero hHubSel hNbrSel hvars hhom hnd₀ hQ₀)
+    (holdsGenerally_plane_ne hfeas hHubSel hNbrSel)
+  obtain ⟨hQs, hplane⟩ := hR s hs hRs
+  obtain ⟨-, F, hF⟩ := hs
+  obtain ⟨lam, hlam, hrank⟩ := hmain F _ _ hF hQs
+  -- The realization at grade `2` with no added coordinate, and its normals.
+  have hnd := hF.lift hlam hlinks
+  obtain ⟨n, hn⟩ := hnd.1.exists_dotPerp
+  have hreal := hnd.1.congr_plane hn
+  have hnd' := (isNondegPencilPlaneRealization_two_iff hreal).1 ⟨hreal, hnd.2.congr_plane hn⟩
+  refine ⟨_, n, _, hnd', ?_, fun u v huv hnt => ?_⟩
+  · rw [BodyHingeFramework.finrank_span_rigidityRows_mapExtensor,
+      PanelHingeFramework.span_rigidityRows_toPatchedBodyHinge]
+    exact hrank
+  · have hn0 : ∀ w ∈ V(G), n w ≠ 0 := hnd'.1.1.2.1
+    refine (LinearIndependent.pair_iff' (hn0 u huv.left_mem)).2 fun a ha => hplane u v huv hnt ?_
+    have ha0 : a ≠ 0 := by
+      rintro rfl
+      exact hn0 v huv.right_mem (by rw [← ha, zero_smul])
+    have h : liftSubspace lam u = liftSubspace lam v := by
+      rw [hn u huv.left_mem, hn v huv.right_mem, ← ha, Submodule.span_singleton_smul_eq ha0.isUnit]
+    exact (map_liftProj_liftSubspace lam u).symm.trans
+      ((congrArg _ h).trans (map_liftProj_liftSubspace lam v))
+
+/-- **Distinct points and distinct panels in a triangle-free graph**
+(`thm:pencil-distinct-points-panels`, the second statement): over an infinite field, a finite simple
+graph with a body and no triangle, in which every closed hub-neighbourhood has at most three
+members, has a pencil realization of the deficiency rank in dimension three in which adjacent bodies
+have both distinct points and distinct panels: the points at the two ends of every link are linearly
+independent, and so are the normals. Without triangles, the second hub condition is empty and
+`exists_isNondegPencilRealization_normal_ne` applies to every edge. -/
+theorem exists_hasPencilPanelRealization_distinct [Infinite K] [Finite α] [Finite β]
+    {G : Graph α β} (hS : G.Simple) (hne : V(G).Nonempty)
+    (hA : ∀ v, (G.closedHubNbhd v).ncard ≤ 3)
+    (htri : ∀ u v w, G.Adj u v → G.Adj u w → ¬ G.Adj v w) :
+    ∃ (F : BodyHingeFramework K 2 α β) (normal point : α → Fin 4 → K),
+      HasPencilPanelRealization G F normal point ∧
+      (∀ e u v, G.IsLink e u v → LinearIndependent K ![point u, point v] ∧
+        LinearIndependent K ![normal u, normal v]) ∧
+      (Module.finrank K (Submodule.span K F.rigidityRows) : ℤ)
+        = screwDim 2 * ((V(G).ncard : ℤ) - 1) - G.deficiency 3 := by
+  obtain ⟨F, normal, point, hnd, hrank, hdist⟩ := exists_isNondegPencilRealization_normal_ne
+    (K := K) hS hne ⟨hA, fun e₁ e₂ e₃ x y z _ _ _ h₁ h₂ h₃ _ _ =>
+      htri x y z ⟨e₁, h₁⟩ ⟨e₃, h₃.symm⟩ ⟨e₂, h₂⟩⟩
+  exact ⟨F, normal, point, hnd.1, fun e u v he => ⟨hnd.2.1 e u v he,
+    hdist u v ⟨e, he⟩ fun w => htri u v w ⟨e, he⟩⟩, hrank⟩
 
 end CombinatorialRigidity.Molecular

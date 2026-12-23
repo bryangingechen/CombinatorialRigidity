@@ -182,6 +182,11 @@ log's list. They were found at the close, in the history of the files.
 - Item 6a (2026-12-23), the panels at an edge:
   - `pencil-nondegenerate.tex`, `sec:pencil-claim-c-remarks`: the opening; `lem:pencil-distinct-panels` with its proof, new, and
     the sentences before it; in the chapter's opening, the sentence on the last subsection.
+- Item 6b (2026-12-23), distinct points and panels at the deficiency rank:
+  - `pencil-nondegenerate.tex`, `sec:pencil-claim-c-remarks`: `thm:pencil-distinct-points-panels` with its proof, new, and the
+    sentences around it; the third sentence of the opening; in `sec:pencil-parametrization`, the last sentence of the first
+    formalization note;
+  - `pencil-theorem.tex`, `sec:pencil-theorem-sources`: the second open question.
 
 ## The findings on the Lean
 
