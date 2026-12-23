@@ -114,6 +114,9 @@ The first worker, the same day (Sonnet, 33 turns, 36 minutes, three commits): `s
 `checkdecls` among them, took 9 minutes where nearly every module of the pencil proof rebuilds, and 3 for the deletions in
 six files. CI on the branch takes 9 to 12 minutes, so the coordinator has it for one commit before the next is pushed.
 
+**One `lake` at a time on the VM too.** `scripts/blueprint-deps.py` runs `lake` itself. The first worker of Phase 47 started it
+beside its first `lake build`, which then failed on a missing `.olean`; the second build cost 10 minutes. So the audit waits for the build.
+
 ## Usage
 
 Workers, this session and every other session on the account draw on the same limits, and other sessions may
@@ -137,3 +140,4 @@ dispatch too. A running worker cannot be stopped from here, so the control is at
 | 46's items 6 and 7, three commits, 700 lines of Lean and three nodes (Opus, 28 minutes) | 58% to 70%, not clean | 22% to 24% | this session's checks and a commit of its own, and another project |
 | 46's item 8, one commit, two theorems and two nodes (Opus, 18 minutes, 40 turns) | 2% to 10%, not clean | 29% to 30% | this session's checks, and two other sessions |
 | 46's items 9a and 9b, two commits, the last Lean changes and the close (Opus, 21 minutes, 78 turns) | 14% to 31%, not clean (24% when 9a was pushed) | 30% to 32% | this session's review, and two other sessions |
+| 47's items 1 and 2, two commits, 728 lines of Lean fewer (Sonnet, 41 minutes, 53 turns) | 0% to 11%, not clean | 38% to 40% | this session's reading, and three or four workers of another project |

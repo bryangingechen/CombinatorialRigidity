@@ -2047,7 +2047,7 @@ erroring. (Phase 23b CHAIN-3 OD-8: `set b := Pi.basisFun ℝ (Fin (d+1))` folded
   first, `rw [← hX, hX']`. Conversely, a library `rw` whose LHS head is `e`'s head constant does not
   fire on the folded `X s` (a let-bound fvar head, so kabstract has no candidate) though `exact`
   accepts it by defeq; rewrite through a local restatement against `X`. (Phase 40h B6
-  `Graph.exists_earBase_splitOff_grade` and `Graph.HasLiftedRankGrade.of_openEar_splitOff`,
+  `Graph.exists_earBase_splitOff_grade` and `Graph.HasLiftedRankGrade.of_openEar_splitOff_of_base`,
   `set cfg := earConfigGrade …`.)
 
 The general rule: after a `set`/`subst`/`simp only [eqn] at *` that touches the context, re-read
