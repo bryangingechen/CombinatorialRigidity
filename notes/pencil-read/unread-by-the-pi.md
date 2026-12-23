@@ -268,6 +268,9 @@ log's list. They were found at the close, in the history of the files.
   - `pencil-induction.tex`, `thm:pencil-chain-two`: only the TeX comment on its pin, which named the wrong formalization note;
   - `pencil-theorem.tex`, `sec:pencil-theorem-every-dimension`, before `lem:pencil-stars-four` is cited: at four or more interior bodies, only
     the point of `x_3` is moved, where the sentence said one point after another.
+- Phase 47, after that read (2026-12-23): `lem:pencil-stars-four` and `lem:pencil-stars-three` no longer say that `y_1` and `y_3` are linearly
+  independent at a general placement, as no proof uses it. The part of each proof that showed it, a second polynomial, is gone, and
+  `lem:pencil-two-polynomials` from the `\uses` of both.
 
 **Seen in `pencil-nondegenerate.tex` at the close, and not changed.** None is an error.
 

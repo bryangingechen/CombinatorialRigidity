@@ -1110,6 +1110,6 @@ theorem _root_.Graph.HasLiftedRankGrade.of_openEar_four [Infinite K] [Finite α]
     refine ⟨g, hg₀, fun s hs _ => exists_insertion_earDataGrade hinj hxV₁
       ha hb ρ rfl rfl s fun Y hY => ?_⟩
     obtain rfl : Y = _ := funext fun i => funext (hY i)
-    exact (hg s hs).2
+    exact hg s hs
 
 end CombinatorialRigidity.Molecular

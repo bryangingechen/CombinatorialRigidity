@@ -69,17 +69,9 @@ theorem exists_mvPolynomial_earDataGrade_starsCond_three [Infinite K] {V₁ : Se
       have h0 : ∀ i, Y i 0 = s (Sum.inl ((x ∘ Fin.succAbove 1) i, 0)) := fun i => by
         rw [hY]; simp [earConfigGrade, earPictureGrade, hxV₁]
       have hl : ∀ i, Y i (Fin.last (m + 2)) = 1 := fun i => by rw [hY]; simp [earConfigGrade]
-      have hs' : s (Sum.inl (x 0, 0)) - s (Sum.inl (x 2, 0)) ≠ 0 := by simpa using hs
-      rw [LinearIndependent.pair_iff]
-      intro c d hcd
-      have e0 := congr_fun hcd 0
-      have el := congr_fun hcd (Fin.last (m + 2))
-      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, h0, hl] at e0 el
-      change c * s (Sum.inl (x 0, 0)) + d * s (Sum.inl (x 2, 0)) = 0 at e0
-      obtain rfl : d = -c := by linear_combination el
-      have hc := (mul_eq_zero.mp (show c * (s (Sum.inl (x 0, 0)) - s (Sum.inl (x 2, 0))) = 0 by
-        linear_combination e0)).resolve_right hs'
-      exact ⟨hc, by simp [hc]⟩
+      have hs' : s (Sum.inl (x 0, 0)) ≠ s (Sum.inl (x 2, 0)) := by simpa [sub_eq_zero] using hs
+      exact linearIndependent_pair_of_last_eq_one (hl 0) (hl 1) fun h =>
+        hs' ((h0 0).symm.trans ((congrFun h 0).trans (h0 1)))
   · -- `d + κ ≤ 6`: stars-three, moved to the ear data
     obtain ⟨g, hg₀, hg⟩ := exists_mvPolynomial_earDataGrade (V₁ := V₁) (q₁ := q₁) (z₁ := z₁)
       (xf := x 0) (xl := x 2) (X := Set.range x) (v := x ∘ Fin.succAbove 1)
@@ -89,7 +81,7 @@ theorem exists_mvPolynomial_earDataGrade_starsCond_three [Infinite K] {V₁ : Se
     refine ⟨g, hg₀, fun s hs Y hY => ?_⟩
     obtain rfl : Y = fun i j => earConfigGrade V₁ q₁ z₁ (x 0) (x 2) (Set.range x) la lb s
         ((x ∘ Fin.succAbove 1) i, j) := funext fun i => funext (hY i)
-    exact (hg s hs).2
+    exact hg s hs
 
 /-- `thm:pencil-chain-three`: let `G` satisfy the standing hypotheses, with an open ear
 `a − x 0 − x 1 − x 2 − b` on `V₁` of three interior bodies, its ends possibly adjacent, and let

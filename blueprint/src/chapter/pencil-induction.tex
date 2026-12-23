@@ -1975,15 +1975,13 @@ polynomially on a point.
     (3 \le i \le k - 1),\quad y_k \vee p_b.
   \]
   There is a nonzero polynomial in $y$ such that wherever it does not
-  vanish, $y_1$ and $y_3$ are linearly independent, and
-  $\rho + \Lambda''(y)$ is all of $\bigwedge^2 K^{d+1}$ if it contains
-  $\operatorname{star}(y_1) + \operatorname{star}(y_3)$
+  vanish, $\rho + \Lambda''(y)$ is all of $\bigwedge^2 K^{d+1}$ if it
+  contains $\operatorname{star}(y_1) + \operatorname{star}(y_3)$
   (\cref{def:pencil-star}).
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:pencil-form-moving-family, lem:pencil-two-polynomials,
-        lem:pencil-two-stars}
+  \uses{lem:pencil-form-moving-family, lem:pencil-two-stars}
   \emph{The family.} The families $y$ form a nonempty affine space $Y$. Its
   directions are the families of vectors with last coordinate $0$ of which
   the first lies in $\Pi_a$ and the last in $\Pi_b$. Let $e_1, \dots,
@@ -1995,20 +1993,12 @@ polynomially on a point.
   coordinates are polynomials in $y$.
 
   \emph{The polynomial.} Let $\mu$ be the polynomial of
-  \cref{lem:pencil-form-moving-family} for $F$ on $Y$. As $k \ge 4$, the
-  vector $y_3$ of a family in $Y$ can be any vector with last coordinate $1$.
-  So some family in $Y$ has $y_3 \neq y_1$. Two different vectors with last
-  coordinate $1$ are linearly independent, so $y_1 \vee y_3$ is nonzero
-  there. So one of the coordinates of $y_1 \vee y_3$, a polynomial
-  $\nu$ in $y$, is nonzero at some point of $Y$. Then so is $\mu \nu$
-  (\cref{lem:pencil-two-polynomials}). Let $y \in Y$ with
-  $\mu(y)\, \nu(y) \neq 0$. Then $y_1 \vee y_3 \neq 0$, so $y_1$ and $y_3$
-  are linearly independent.
-
-  Suppose that $\rho + \Lambda''(y)$ contains the two stars and is not all of
-  $\bigwedge^2 K^{d+1}$. Let $\varphi_0$ be a nonzero form that is zero on it.
-  Then $\varphi_0$ is zero at every member of $F(y)$, and $y_1$ and $y_3$ lie
-  in the radical of $\varphi_0$ (\cref{lem:pencil-two-stars}(2)).
+  \cref{lem:pencil-form-moving-family} for $F$ on $Y$, and let $y \in Y$
+  with $\mu(y) \neq 0$. Suppose that $\rho + \Lambda''(y)$ contains the two
+  stars and is not all of $\bigwedge^2 K^{d+1}$. Let $\varphi_0$ be a
+  nonzero form that is zero on it. Then $\varphi_0$ is zero at every member
+  of $F(y)$, and $y_1$ and $y_3$ lie in the radical of $\varphi_0$
+  (\cref{lem:pencil-two-stars}(2)).
 
   \emph{Moving $y_3$.} Let $w \in K^{d+1}$ have last coordinate $0$. We
   replace $y_3$ by $y_3 + tw$ for $t \in K$ and keep the other vectors. As
@@ -2365,31 +2355,24 @@ In the first case we need that the radical of a nonzero form cannot be large.
     p_a \vee y_1,\quad y_1 \vee y_3,\quad y_3 \vee p_b.
   \]
   There is a nonzero polynomial in $y$ such that wherever it does not
-  vanish, $y_1$ and $y_3$ are linearly independent, and
-  $\rho + \Lambda''(y)$ is all of $\bigwedge^2 K^{d+1}$ if it contains
-  $\operatorname{star}(y_1) + \operatorname{star}(y_3)$
+  vanish, $\rho + \Lambda''(y)$ is all of $\bigwedge^2 K^{d+1}$ if it
+  contains $\operatorname{star}(y_1) + \operatorname{star}(y_3)$
   (\cref{def:pencil-star}).
 \end{lemma}
 \begin{proof}
   \leanok
   \uses{lem:pencil-form-moving-family, lem:pencil-form-radical,
-        lem:pencil-two-polynomials, lem:pencil-two-stars}
+        lem:pencil-two-stars}
   \emph{The polynomial.} We begin as in the proof of
   \cref{lem:pencil-stars-four}, with the affine space $Y$ of the pairs $y$,
   which contains $(p_a, p_b)$. Let $F(y)$ be the family that consists of a
   basis of $\rho$, of the three joins that span $\Lambda''(y)$, and of the
   joins $y_1 \vee e_l$ and $y_3 \vee e_l$ for $1 \le l \le d + 1$, and let
   $\mu$ be the polynomial of \cref{lem:pencil-form-moving-family} for $F$ on
-  $Y$. Take $y_1 = p_a$, and take $y_3 \neq p_a$ in $\Pi_b$ with last
-  coordinate $1$, which exists as $\dim \Pi_b = 3$. These two vectors are
-  linearly independent, as they are different and have last coordinate $1$.
-  So the join $y_1 \vee y_3$ is nonzero at this pair, and one of its
-  coordinates, a polynomial $\nu$ in $y$, is nonzero at some point of $Y$,
-  and then so is $\mu \nu$ (\cref{lem:pencil-two-polynomials}). Let $y \in
-  Y$ with $\mu(y)\, \nu(y) \neq 0$. Then $y_1$ and $y_3$ are linearly
-  independent. Suppose that $\rho + \Lambda''(y)$ contains the two stars and
-  is not all of $\bigwedge^2 K^{d+1}$, and let $\varphi_0$ be a nonzero form
-  that is zero on it. Then $y_1$ and $y_3$ lie in the radical of $\varphi_0$
+  $Y$. Let $y \in Y$ with $\mu(y) \neq 0$. Suppose that $\rho +
+  \Lambda''(y)$ contains the two stars and is not all of $\bigwedge^2
+  K^{d+1}$, and let $\varphi_0$ be a nonzero form that is zero on it. Then
+  $y_1$ and $y_3$ lie in the radical of $\varphi_0$
   (\cref{lem:pencil-two-stars}(2)).
 
   \emph{Moving $y_1$ in $\Pi_a$.} Let $u \in \Pi_a$ have last coordinate
