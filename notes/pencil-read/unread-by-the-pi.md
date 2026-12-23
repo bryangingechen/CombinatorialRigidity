@@ -262,6 +262,12 @@ log's list. They were found at the close, in the history of the files.
   - `lem:pencil-triangle-or-degree-two`: the TeX comment on its pins, and the `\uses` of its proof, without `lem:cut-edge-decomposition`;
   - `lem:pencil-rest-lifts-trivial`: the TeX comment on its pins.
 - Phase 47, item 8 (2026-12-23), the names of the Lean files: no passage changed, only the paths in TeX comments.
+- Phase 47, the read at the close (2026-12-23):
+  - `pencil-induction.tex`, `lem:pencil-chain-one-base`: in the last paragraph of the proof, a new sentence, that `h_a` and `h_b` are also the
+    affine functions of the restriction `z'`;
+  - `pencil-induction.tex`, `thm:pencil-chain-two`: only the TeX comment on its pin, which named the wrong formalization note;
+  - `pencil-theorem.tex`, `sec:pencil-theorem-every-dimension`, before `lem:pencil-stars-four` is cited: at four or more interior bodies, only
+    the point of `x_3` is moved, where the sentence said one point after another.
 
 **Seen in `pencil-nondegenerate.tex` at the close, and not changed.** None is an error.
 

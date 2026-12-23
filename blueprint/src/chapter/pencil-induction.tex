@@ -2962,7 +2962,8 @@ conditions on the picture.
   $G_1$ has its deficiency rank at $(q, z)$
   (\cref{lem:pencil-heights-restrict}(2)), which is (1). Let $h_a$ and
   $h_b$ be the affine functions with which $z$ agrees on the closed
-  neighbourhoods of $a$ and of $b$ in $H$. A vector of $K^4$ with last
+  neighbourhoods of $a$ and of $b$ in $H$. They are also those of $z'$, so
+  $\delta_{z'} = h_a - h_b$. A vector of $K^4$ with last
   coordinate $1$ lies in $\Pi_a$ if and only if its third coordinate is the
   value of $h_a$ at the first two (\cref{lem:pencil-lifted-closed-nbhd}). So
   the lifted point of $b$ lies in $\Pi_a$ if and only if $h_a(q_b) = z_b$,
@@ -3134,7 +3135,7 @@ join.
 \begin{theorem}[A chain with two interior bodies]
   \label{thm:pencil-chain-two}
   % In the pin the new edge x_1 b of G'' has the label of the deleted edge x_1 x_2 (the note
-  % after lem:pencil-chain-suppressed).
+  % after lem:pencil-maximal-chain-smaller-graphs).
   \lean{Graph.HasLiftedRank.of_openEar_two_of_splitOff}
   \leanok
   \uses{def:pencil-lifted-rank, def:pencil-induction-graphs,
