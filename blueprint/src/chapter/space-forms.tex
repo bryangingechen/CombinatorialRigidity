@@ -928,6 +928,9 @@ Here ``rigid'' has the strong meaning of \cref{def:joint-rigid}.
 
 \begin{theorem}[Laman's theorem on $S^2$ and in $H^2$]
   \label{thm:space-forms-laman}
+  \lean{CombinatorialRigidity.SpaceForms.laman_unitSphere,
+    CombinatorialRigidity.SpaceForms.laman_hyperboloid}
+  \leanok
   \uses{def:joint-rigid, def:sphere-hyperboloid, def:isLaman}
   Let $G$ be a graph on a finite set $V$ with $|V| \ge 2$. The following
   are equivalent.
@@ -938,6 +941,7 @@ Here ``rigid'' has the strong meaning of \cref{def:joint-rigid}.
   \end{enumerate}
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{thm:isGenericallyRigid-two-iff-exists-isLaman-le,
     thm:space-forms-generically-rigid, thm:joint-rigid-finrank,
     thm:joints-transfer-multiples, lem:projective-rigid-iff,
