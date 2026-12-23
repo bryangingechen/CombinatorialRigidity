@@ -5,7 +5,7 @@ the theorem was proved on paper (`notes/PencilNondeg.md` §2), and is in Lean in
 Claim (c) is restated by the two conditions (item 4), at the PI's word. A nondegenerate realization can restrict to every
 subgraph (item 5), and can have different panels at every edge in no triangle, also at the deficiency rank (items 6a, 6b). Over
 a finite field the two conditions are not sufficient (item 7). Which multigraphs satisfy claim (b), added by the PI on 2026-12-22,
-is answered (item 8). **Next: item 9, the close.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
+is answered (item 8). **Next: item 9a, the last changes to the Lean, then 9b, the close.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch `cloud/46`.
 
 ## Current state
 
@@ -67,8 +67,9 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 - [x] **7. The finite-field example** (2.6): infinite cannot be dropped from the theorem.
 - [x] **8. Which multigraphs satisfy claim (b)**: those without loops in which the ends of every multiple edge are in a
   set of bodies whose simple graph has deficiency zero. The overview's first open question, answered.
-- [ ] **9. The close.** With it, two findings on the Lean: `PencilNondegFeasible.hub_conditions` proved in one line (below), and
-  the name of `EveryDimension/Feasible.lean`, which is out of date since item 3 (a renaming is the PI's call).
+- [ ] **9a. The last changes to the Lean** (*Hand-off*): `EveryDimension/Feasible.lean` renamed, the necessity at `d = 3` from the
+  one in dimension `d`, the index lemma in two cases, and `pencilNondegFeasible_iff` a main result, with its witness.
+- [ ] **9b. The close.**
 
 ## Blockers / open questions
 
@@ -79,36 +80,51 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 9, the close**, by `PHASE-BOUNDARIES.md` *When this commit closes a phase*. Items 1 to 8 are
-done, and nothing is left of item 8.
+**The next concrete commit is item 9a**, then 9b, the close, by `PHASE-BOUNDARIES.md` *When this commit closes a phase*. The
+choices in them are settled (*Decisions*, the PI on the close). Read in the source on 2026-12-23; nothing below was compiled.
 
-**Item 9, what the close touches** (read in the source, 2026-12-23).
+**Item 9a, the Lean.** No statement of a main result changes.
+- *The rename*: `EveryDimension/Feasible.lean` becomes `EveryDimension/ZariskiOpen.lean`, as polynomial functions and Zariski-open sets
+  are what it has since item 3. Importers: `Lift.lean` and `CombinatorialRigidity.lean`; `notes/FRICTION.md` and this note name it. Its
+  one other lemma, `exists_hasPencilPlaneRealization`, goes to `Realization.lean`, after
+  `PanelHingeFramework.hasPencilPlaneRealization_toPatchedBodyHinge`, from which it follows.
+- *The necessity at `d = 3`*: `PencilNondegFeasible.hub_conditions` moves from `Motive.lean` to `EveryDimension/Nondegenerate.lean`, in one line
+  from `gradedPencilNondegFeasible_two_iff` and `GradedPencilNondegFeasible.hub_conditions`, without `[Finite α]`; all its users are
+  downstream. `not_pencilNondegFeasible_of_triangle_two_hubs` then has no user and no pin, and goes (this note said until 2026-12-23
+  that it has others). `PencilNondegFeasible.ncard_closedHubNbhd_le_three` has other users and stays. Then what those two proofs alone
+  used, by a search of each name. In the blueprint the note after `lem:pencil-nondegenerate-necessary` goes, and the edge of its
+  proof to `lem:pencil-mutually-incident`.
+- *The index lemma*: `Graph.exists_isPencilIndexing_triple` in two cases in place of three. If `a` and `b` are not adjacent,
+  `exists_index_of_not_adj` gives `f`, and the free indices are `1` at `a`, `0` at `b` and `2` at `v`, hubs or not. If they are adjacent,
+  `Graph.exists_isPencilIndexing_pair` gives `f` and two different indices, free at `a` and at `b`; by (B) at most one of the two is a
+  hub, so the hubs near `v` have at most one index, and a fourth is free at `v`. `exists_isPencilIndexing_triple_of_hub` and
+  `ncard_closedHubNbhd_le_one` go; `injOn_triple` has other users. The proof of `thm:pencil-nondegenerate-characterization`,
+  condition (iii), follows.
+- *The main result*: `pencilNondegFeasible_iff` joins `main_results` and `alignment` of `formalization.yaml`, the 22nd ("all twenty-one" is
+  there once). Its witness in `Nonvacuity.lean`, `pencilNondegFeasible_iff_witness`, says that `K_{2,3}` is nondegeneracy-feasible, by the
+  theorem from the two conditions, and takes the place of `k23_pencilNondegFeasible`, which builds a realization by hand.
+
+**Item 9b, what the close touches.**
 - *Status*: the ROADMAP row 46 and §46; `README.md`, `home_page/index.md` (its *Project status* and the phase table),
-  `blueprint/src/chapter/intro.tex` and `formalization.yaml` (`status.scope`), all of which say "Phase 46, in progress"; `done = true`
-  at PENCIL-NONDEG in `.claude/autopilot/queue.toml`; the entry in `notes/IdeaBacklog.md`, with the two questions under *Blockers*.
+  `blueprint/src/chapter/intro.tex` and `formalization.yaml` (`status.scope`), all of which say "Phase 46, in progress", and none of which
+  has item 8; `done = true` at PENCIL-NONDEG in `.claude/autopilot/queue.toml`; the entry in `notes/IdeaBacklog.md`, with the two questions
+  under *Blockers*. In `alignment`, the note on `Graph.graded_pencil_claims` still has claim (c) as it was before item 4.
   `python3 notes/phasenote.py 46 --surfaces` lists the note's own.
-- *`formalization.yaml`*: `status.scope` names `pencilNondegFeasible_iff`, which is not a main result. If it is to be one (the
-  coordinator's or the PI's call), it needs a witness in `Nonvacuity.lean`: `k23_pencilNondegFeasible` proves the left side at
-  `K_{2,3}` by hand, and the theorem would give it from `Graph.PencilHubConditions`. The axioms of the 21 main results are printed again.
-- *The blueprint*: `pencil-nondegenerate.tex` read from start to finish. Look at the last subsection, which has now the panels at an
-  edge, distinct points and panels, and then the examples, and at the overview's paragraph "Claim (c)".
-- *The Lean*: the two findings below, and the name of `EveryDimension/Feasible.lean`. Its importers are `Lift.lean` and
-  `CombinatorialRigidity.lean`, and `notes/FRICTION.md` names it.
-- *The notes*: *Decisions* below to one line each, but not the PI's words; `notes/dispatch-log.md` is the coordinator's.
-
-**A first finding on the Lean, for the PI or a later commit**: `PencilNondegFeasible.hub_conditions` (`Motive.lean`), the necessity at
-`d = 3`, is proved by itself. It would follow in one line from `gradedPencilNondegFeasible_two_iff` and
-`GradedPencilNondegFeasible.hub_conditions`, without `[Finite α]`; all its users are downstream of `Nondegenerate.lean`. The note
-after `lem:pencil-nondegenerate-necessary` would go. The two lemmas under it have other users and stay.
-
-**A second finding on the Lean** (by hand only, not compiled): `Graph.exists_isPencilIndexing_triple` could have two cases in place of
-its three, `a` and `b` adjacent (`exists_isPencilIndexing_pair`) or not (`exists_index_of_not_adj`). Two private lemmas would go, and
-the blueprint's proof of the characterization would be shorter.
+- *The axioms* of the 22 main results, by the harness in `PHASE-BOUNDARIES.md`.
+- *The blueprint*: `pencil-nondegenerate.tex` read from start to finish. Look at the last two subsections, which have grown by four
+  results, and at the overview's paragraphs "Parallel edges" and "Claim (c)".
+- *The notes*: *Decisions* below to one line each, but not the PI's words; `notes/BlueprintExposition.md` has no entry for Phase 46;
+  `notes/dispatch-log.md` is the coordinator's.
 
 After Phase 46 (the PI, 2026-12-22, *Decisions*): the Lean cleanup PENCIL-STEPS, while the PI reads; then PENCIL-FIGURES, opened with the PI.
 
 ## Decisions made during this phase
 
+- **The close (the PI, 2026-12-22).** Asked "May I push checked Phase 46 commits to GitHub's `master` when CI is green?", the PI answered:
+  "Yes". Asked "Should I dispatch item 9, the close of the phase, once item 8 has landed?", with two choices named, "whether to rename
+  `EveryDimension/Feasible.lean`, whose name is out of date" and "whether `pencilNondegFeasible_iff` becomes a main result in
+  `formalization.yaml`", the PI answered: "Yes, and please go with your recommendations for those items." The recommendations: both, as
+  item 9a has them.
 - **Item 8 added, and what comes after the phase (the PI, 2026-12-22).** Asked "1. Should I add this answer to Phase 46 as a small extra item
   before closing it?" (which multigraphs satisfy claim (b)), "2. Should the Lean cleanup run before PENCIL-FIGURES?" (the steps at `d = 3` from
   the general ones), and "3. For the phase after that, do you prefer ORIGAMI or IDENT-PANEL, or a short read-only study of each first?", the PI
