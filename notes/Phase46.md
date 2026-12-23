@@ -74,8 +74,9 @@ One commit each. The proofs are in `notes/PencilNondeg.md`, by section.
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 8, part 1**, the equivalence of (i) and (ii) below, with its blueprint node. Part 2 adds (iii), in
-the same dispatch if the matroid lemma is at hand. Item 9 is the close, by `PHASE-BOUNDARIES.md` *When this commit closes a phase*.
+**The next concrete commit is item 8**, in one commit: the lemma on the deficiency (1), and the theorem that uses it (2). If (2)
+does not compile in the time, land (1) alone with its node, and say what is left. Item 9 is the close, by `PHASE-BOUNDARIES.md`
+*When this commit closes a phase*.
 
 **Item 8: claim (b) for multigraphs** (proved by hand by the coordinator, 2026-12-22; not compiled). Let `K` be infinite, `d ≥ 3`, `G` a finite
 multigraph without loops and with a body, and `G_s` its underlying simple graph: the same bodies, one edge for each adjacent pair. The
@@ -85,19 +86,34 @@ following are equivalent.
 - (ii) `def_d(G) = def_d(G_s)`.
 - (iii) The two ends of any two parallel edges are in a set `X` of bodies with `def_d(G_s[X]) = 0`.
 
-*Proof of (i) ⇔ (ii).* `D = d(d+1)/2`, `n` the number of bodies. If the panels at `u` and `v` are distinct, they meet in a space of dimension
+*(1), the deficiency.* Let `H ≤ G` have the bodies of `G`, and let `D ≥ 2`. Then `def(G) = def(H)` if and only if the two ends of every edge
+of `G` that is not in `H` are in a set `X` of bodies with `def(H[X]) = 0`. At `H = G_s` it is (ii) ⇔ (iii). *Proof*, by partitions, with
+no matroid. The value of a partition in `G` is its value in `H` less `D − 1` for each edge not in `H` that crosses it. If the deficiencies are
+equal, let `P` attain `def(G)`. Its value in `H` is at least `def(G) = def(H)`, so `P` attains `def(H)` too, and no further edge crosses it:
+the ends of each are in one part `X`, and `def(H[X]) = 0`, as `X` is a part of a tight partition. Conversely, let `P` attain `def(H)`. Merge
+along the set `X` of each further edge in turn. The value in `H` does not go down, and the parts only grow, so at the end no
+further edge crosses the partition, and its value in `G` is `def(H)`. So `def(G) ≥ def(H)`, and `≤` holds as `H ≤ G`.
+*In Lean*: a theorem in `Induction/SparseDeficiency.lean`, after `IsTightPartition.deficiency_induce_eq_zero`, which gives `def(H[X]) = 0`;
+`exists_partitionDef_le_mergeOn` is one merging step, and its first clause (`f u = f w → g u = g w`) keeps the earlier sets in one
+part, so the induction is on a finite set of edges; `exists_isTightPartition`, `partitionDef_le_deficiency`, and
+`deficiency_le_deficiency_of_le_vertexSet_eq` for `≤`. In the blueprint a lemma after `lem:deficiency-tight-part` (`deficiency.tex`).
+
+*(2), (i) ⇔ (ii).* `D = d(d+1)/2`, `n` the number of bodies. If the panels at `u` and `v` are distinct, they meet in a space of dimension
 `d − 1`, which is the hinge of every edge `uv`. So parallel edges have one hinge, the rows of `G` span what the rows of `G_s` span, and
-the rank is at most `D(n − 1) − def_d(G_s)` (`BodyHingeFramework.finrank_span_rigidityRows_add_deficiency_le`). As
-`def_d(G) ≤ def_d(G_s)`, (i) gives (ii). For the converse, take claim (b) for `G_s` (`Graph.graded_pencil_claims`), and give every edge of
-`G` the hinge of the edge of `G_s` with its ends.
-*Proof of (ii) ⇔ (iii).* `D(n − 1) − def_d(G)` is the rank of `(D − 1)G` in the union of `D` graphic matroids. So (ii) says that each copy
-of a further edge `e = uv` is in the closure of `(D − 1)G_s`, which has `D − 1` copies of `uv`. If it is, a circuit `C` contains it, and
-`C − e` is independent with `D(|V(C)| − 1)` elements, so `X = V(C)` has deficiency zero. If `X` is as in (iii), the edges of
-`(D − 1)G_s[X]` have rank `D(|X| − 1)`, the largest on `X`, so they span every further copy.
+the rank is at most `D(n − 1) − def_d(G_s)`. As `def_d(G) ≤ def_d(G_s)`, (i) gives (ii). For the converse, take claim (b) for `G_s`, and give
+every edge of `G` the hinge of the edge of `G_s` with its ends.
+*In Lean*: in `EveryDimension/Generic.lean`, after `Graph.graded_pencil_claims`. `G_s` is any `H` with `H.IsSimpleficationOf G`
+(the `Matroid` package, `Graph/Simple.lean`: `.simple`, `.le`, `.isSpanningSubgraph`, `.adj_iff`; `Graph.simplify φ` is one,
+`simplify_isSimpleficationOf`). The upper bound is `BodyHingeFramework.finrank_span_rigidityRows_add_deficiency_le`
+(`AlgebraicInduction/GenericityDevice.lean`), and claim (b) for `H` is the second conjunct of `Graph.graded_pencil_realization_theorem`,
+which holds from `d = 2` on, so the theorem may too. A framework's rows depend on its hinges only through their spans
+(`infinitesimalMotions_eq_of_isLink_span_supportExtensor`, used in `finrank_span_rigidityRows_congr`, `AlgebraicInduction/Pinning.lean`).
+Loops: (i) excludes them, as a normal is not independent of itself, and (ii) does not see them, so the theorem has `[G.Loopless]`.
+
 *Checks*: `notes/scripts/natural/parallel_rigid.py`, (ii) ⇔ (iii) at `d = 3` and `4` on 32,685 multigraphs with double edges on at most five
 bodies, no disagreement. Both examples of the overview agree: the triangle with one edge doubled has (iii), two bodies joined by two edges don't.
-*In the text*: a lemma beside `cor:pencil-claims`; in `pencil-theorem.tex`, the paragraph "Parallel edges" gets the answer, and the first open
-question goes. The theorem's claim (b) keeps its statement. If part 2 needs more than about 200 lines, stop after part 1 and say so.
+*In the text*: a theorem beside `cor:pencil-claims`, with (i), (ii) and (iii). In `pencil-theorem.tex`, the paragraph "Parallel edges" gets
+the answer, and the first open question goes. The theorem's claim (b) keeps its statement.
 
 **Item 9, what the close touches** (read in the source, 2026-12-23).
 - *Status*: the ROADMAP row 46 and §46; `README.md`, `home_page/index.md` (its *Project status* and the phase table),
