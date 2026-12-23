@@ -192,6 +192,10 @@ function of $x \cdot p y$.
 
 \begin{definition}[Sphere and hyperbolic space]
   \label{def:sphere-hyperboloid}
+  \lean{CombinatorialRigidity.SpaceForms.unitSphere,
+    CombinatorialRigidity.SpaceForms.lorentz,
+    CombinatorialRigidity.SpaceForms.hyperboloid}
+  \leanok
   The \emph{sphere} is $S^d = \{x \in \R^{d+1} : x \cdot x = 1\}$. Let
   $\ell = \operatorname{diag}(1, \dots, 1, -1)$, of order $d + 1$.
   \emph{Hyperbolic space} is
@@ -206,6 +210,10 @@ in $H^d$.
 
 \begin{lemma}[When a distance is constant to first order]
   \label{lem:distance-derivative}
+  \lean{CombinatorialRigidity.SpaceForms.hasDerivAt_dotProduct_mulVec,
+    CombinatorialRigidity.SpaceForms.hasDerivAt_arccos_iff,
+    CombinatorialRigidity.SpaceForms.hasDerivAt_arcosh_iff}
+  \leanok
   \begin{enumerate}
     \item Let $p$ be a real matrix of order $n$, and let $x(t)$, $y(t)$ be
       curves in $\R^n$ with derivatives $x'$, $y'$ at $t_0$. Then
@@ -219,6 +227,7 @@ in $H^d$.
   \end{enumerate}
 \end{lemma}
 \begin{proof}
+  \leanok
   (1) is the product rule. For (2) and (3), the derivatives are
   $-f' / \sqrt{1 - f(t_0)^2}$ and $f' / \sqrt{f(t_0)^2 - 1}$.
 \end{proof}
@@ -232,6 +241,8 @@ $u' \cdot p y = 0$.
 
 \begin{definition}[Field that preserves a form]
   \label{def:form-field}
+  \lean{CombinatorialRigidity.SpaceForms.formFields}
+  \leanok
   Let $p$ be a matrix of order $n$ over $K$, and let $X \subseteq K^n$. A
   family of vectors $v_x \in K^n$, for $x \in X$, \emph{preserves $p$ to
   first order} if
@@ -249,12 +260,15 @@ $p = 1$ the family $v_x = x$ on $K$ satisfies only the second one.
 
 \begin{lemma}[The first condition follows]
   \label{lem:form-field-iff}
+  \lean{CombinatorialRigidity.SpaceForms.mem_formFields_iff}
+  \leanok
   \uses{def:form-field}
   Let $2 \ne 0$ in $K$, and let $p$ be symmetric. Then a family
   $(v_x)_{x \in X}$ preserves $p$ to first order if and only if
   $v_x \cdot p y + x \cdot p v_y = 0$ for all $x, y \in X$.
 \end{lemma}
 \begin{proof}
+  \leanok
   Take $y = x$. Since $p$ is symmetric, $x \cdot p v_x = v_x \cdot p x$.
 \end{proof}
 
@@ -293,6 +307,8 @@ lemma is the linear algebra behind this, and it contains no form.
 
 \begin{theorem}[Fields that preserve a form]
   \label{thm:form-field}
+  \lean{CombinatorialRigidity.SpaceForms.existsUnique_of_mem_formFields}
+  \leanok
   \uses{def:form-field, def:alternating-matrix}
   Let $p$ be a symmetric invertible matrix of order $n$ over $K$, let
   $X \subseteq K^n$ be a set that spans $K^n$, and let $(v_x)_{x \in X}$
@@ -300,6 +316,7 @@ lemma is the linear algebra behind this, and it contains no form.
   that $p M$ is alternating and $v_x = M x$ for every $x \in X$.
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{lem:exists-unique-alternating}
   Let $w_x = p v_x$. As $p$ is symmetric,
   $w_x \cdot y = v_x \cdot p y$ and $w_y \cdot x = x \cdot p v_y$. So
@@ -314,6 +331,9 @@ hyperboloid is not used either: only the span of $X$ matters.
 
 \begin{lemma}[The field of a matrix]
   \label{lem:tangent-matrix}
+  \lean{CombinatorialRigidity.SpaceForms.mul_mem_alternating_iff,
+    CombinatorialRigidity.SpaceForms.mulVec_mem_formFields}
+  \leanok
   \uses{def:alternating-matrix, def:form-field}
   Let $p$ be a symmetric matrix of order $n$ over $K$, and let $M$ be a
   matrix of order $n$. Then $p M$ is alternating if and only if
@@ -322,6 +342,7 @@ hyperboloid is not used either: only the span of $X$ matters.
   $X \subseteq K^n$.
 \end{lemma}
 \begin{proof}
+  \leanok
   \uses{lem:alternating-iff}
   As $p$ is symmetric, $x \cdot (p M) y = M y \cdot p x$. The first claim
   is \cref{lem:alternating-iff} for $A = p M$. The second is the last
@@ -330,6 +351,8 @@ hyperboloid is not used either: only the span of $X$ matters.
 
 \begin{corollary}[The dimension]
   \label{cor:form-field-finrank}
+  \lean{CombinatorialRigidity.SpaceForms.finrank_formFields}
+  \leanok
   \uses{def:form-field}
   Let $p$ be a symmetric invertible matrix of order $n$ over $K$, and let
   $X \subseteq K^n$ span $K^n$. The families $(v_x)_{x \in X}$ that
@@ -337,6 +360,7 @@ hyperboloid is not used either: only the span of $X$ matters.
   $\binom n2$.
 \end{corollary}
 \begin{proof}
+  \leanok
   \uses{thm:form-field, lem:tangent-matrix, lem:alternating-finrank}
   By \cref{thm:form-field} and \cref{lem:tangent-matrix}, the linear map
   that sends an alternating matrix $A$ to the family
@@ -346,10 +370,14 @@ hyperboloid is not used either: only the span of $X$ matters.
 
 \begin{lemma}[The sphere and hyperbolic space span]
   \label{lem:sphere-hyperboloid-span}
+  \lean{CombinatorialRigidity.SpaceForms.span_unitSphere,
+    CombinatorialRigidity.SpaceForms.span_hyperboloid}
+  \leanok
   \uses{def:sphere-hyperboloid}
   Each of $S^d$ and $H^d$ spans $\R^{d+1}$.
 \end{lemma}
 \begin{proof}
+  \leanok
   The unit vectors $e_1, \dots, e_{d+1}$ lie on $S^d$. The vectors
   $e_{d+1}$ and $\frac34 e_i + \frac54 e_{d+1}$, for $i \le d$, lie in
   $H^d$, since $\frac{9}{16} - \frac{25}{16} = -1$. They span
@@ -358,6 +386,9 @@ hyperboloid is not used either: only the span of $X$ matters.
 
 \begin{corollary}[The rigid motions of $S^d$ and $H^d$]
   \label{cor:sphere-hyperbolic-field}
+  \lean{CombinatorialRigidity.SpaceForms.sphere_field,
+    CombinatorialRigidity.SpaceForms.hyperbolic_field}
+  \leanok
   \uses{def:sphere-hyperboloid, def:alternating-matrix}
   \begin{enumerate}
     \item Let $v_x \in \R^{d+1}$, for $x \in S^d$, be vectors with
@@ -371,6 +402,7 @@ hyperboloid is not used either: only the span of $X$ matters.
   \end{enumerate}
 \end{corollary}
 \begin{proof}
+  \leanok
   \uses{thm:form-field, lem:form-field-iff, lem:sphere-hyperboloid-span}
   Both families preserve the form to first order
   (\cref{lem:form-field-iff}), and both sets span
