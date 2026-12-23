@@ -229,7 +229,9 @@ log's list. They were found at the close, in the history of the files.
 
 ## The findings on the Lean
 
-Nothing was changed for these. Each list is short, and says what was compiled and what was only read.
+Nothing was changed for these in Phase 45. Each list is short, and says what was compiled and what was only read. On 2026-12-23 the PI
+left shorter proofs to the coordinator, but for a proof with some interest of its own: Phase 47 takes most of the list, and its note
+(`notes/Phase47.md`, *Checklist* and *Blockers*) says which, and which not.
 
 - **The largest** (Phase 47, in progress: `notes/Phase47.md`): **the steps of the induction at `d = 3` follow from the general ones**, each by one application. At the
   contraction both theorems compile in that form, and about 500 lines would go (`induction.md`, *Group 2*, *Findings on

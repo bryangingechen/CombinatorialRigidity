@@ -1,7 +1,7 @@
 # Phase 47 — PENCIL-STEPS: the steps of the pencil induction at `d = 3` from the general ones (work log)
 
 **Status:** in progress, opened 2026-12-23 at the PI's word. A Lean cleanup: no new mathematics, and no main result's statement
-changes. **Next: items 1 and 2, in one dispatch of two commits.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch
+changes. Nine items. **Next: items 1 and 2, in one dispatch of two commits.** Dispatches run in cloud sessions (`CLOUD.md`), on the branch
 `cloud/47`. Next phase: LIFT-RANK, then PENCIL-FIGURES (*Decisions*). Summary: ROADMAP §47.
 
 ## Current state
@@ -18,9 +18,27 @@ Files below are in `CombinatorialRigidity/Molecular/Molecule/Pencil/`.
 
 - [ ] **1. The cycle, and chains with three or more interior bodies.** The four theorems at `d = 3` go.
 - [ ] **2. The contractions, and equal deficiencies.** The three theorems at `d = 3` go, with what they alone use.
-- [ ] **3. The file names** in `Lifted/` and `EveryDimension/`, by a table that the coordinator writes here after item 2 and the PI can
+- [ ] **3. The additive set by one argument.** `Graph.SimpleConnectedTwoLeDegree.exists_additiveCore` (`Lifted/CoverageTheoremS.lean`, 129 lines) follows
+  the text's proof of `thm:pencil-additive-set`, with no split on `def_3(G)`. The note after that theorem goes. The proof compiled on
+  2026-12-22, at 105 lines, but the file is not kept (`induction.md`, *Group 7*).
+- [ ] **4. A height in place of a family of lifting planes.** `exists_mem_liftingPlanes_extend_ear` (`EveryDimension/PlanesMeet.lean`, 143 lines) and
+  `isLink_ear_two` go; the text's height does it, by `Graph.mem_liftingSpace_of_ear`. A note goes (*Group 4, second commit*, 1).
+- [ ] **5. The two star lemmas on the affine space of placements**, about 100 lines fewer, and part (2) of
+  `lem:pencil-chain-placements` with its proof in the text (*Group 4*, both commits; second commit, 2). By hand only.
+- [ ] **6. One and two interior bodies** (`Lifted/Orbit.lean`, `Lifted/Lines.lean`): the hypothesis that `a` and `b` are not adjacent is
+  implied, and goes from three theorems and their nodes; `exists_insertion_two` by `exists_insertion_gain_grade`; the step at one body by joins, as
+  at two (*Group 5*). By hand only.
+- [ ] **7. Nondegenerate realizations** (`nondegenerate.md`, *Findings on the Lean*, and `nondegenerate-reads.md`, last section): the hypothesis `h3` of
+  `earFree_of_finrank_baseLiftSpaceTilde_le`, with the note on it; the field `connected` of `Graph.IsPencilGoodEar`, with
+  `Graph.preconnected_of_deficiency_two_lt`; `hatt` of `hasNondegLiftRank_of_forall_deficiency_two_ne_zero`; one lemma for the three proofs that
+  build `E_Z`. By reading only.
+- [ ] **8. The file names** in `Lifted/` and `EveryDimension/`, by a table that the coordinator writes here before it and the PI can
   change. With it, two small findings of Phase 46's close (`notes/pencil-read/unread-by-the-pi.md`, *The findings on the Lean*, the last).
-- [ ] **4. The close.**
+- [ ] **9. The close.**
+
+Items 3 to 7 were added on 2026-12-23, by the PI's rule on shorter proofs (*Decisions*). The accounts named are in `notes/pencil-read/`; without a
+file name, `induction.md`. Each item gets its hand-off here before its dispatch, with the labels and names of that day. An item whose
+shorter proof turns out not to be shorter, or not to work, is dropped with one line that says so.
 
 ## Hand-off / next phase
 
@@ -86,8 +104,13 @@ passage of the blueprint gets a line in `notes/pencil-read/unread-by-the-pi.md`,
 
 ## Blockers / open questions
 
-None. The other findings on the Lean in `notes/pencil-read/unread-by-the-pi.md` wait for the PI at PENCIL-FIGURES, as planned: some change the
-statement of a node, and most were not compiled.
+None. Findings on the Lean that are not taken, by the coordinator's reading:
+- *The sum of two stars as a kernel* (`starGrade_sup_starGrade_eq_ker`, part (1) of `lem:pencil-two-stars`): the text counts a basis, and the Lean uses the
+  map to `⋀²` of the quotient, with no choice of basis. The Lean's proof has an interest of its own, and stays, with its note.
+- *The explicit polygons* (`certPt` and its theorems, no user but their node): they are over every field, where the general lemma needs four
+  elements. They stay (the PI, 45b's close).
+- *The bound on `dim L(q)`* by the text's count: the Lean's lemma has other users, and the note says so.
+- *Nodes with pins that no proof uses*, and `S` for motions: for the PI at PENCIL-FIGURES, as they are about the text.
 
 ## Decisions made during this phase
 
@@ -96,5 +119,9 @@ statement of a node, and most were not compiled.
   before PENCIL-FIGURES, since that one might require a lot of my attention."
 - **Pushing to GitHub's `master` (the PI, 2026-12-23).** Asked "may I push checked commits to `master` when CI is green, for Phase 47 and the two
   phases after it?" (LIFT-RANK and PENCIL-FIGURES), the PI answered: "Yes, you have my permission to push to master when CI is green."
+- **Shorter proofs (the PI, 2026-12-23).** Told that some of the findings on the Lean could be done in this phase if the PI approved a short
+  list, the PI answered: "OK, so shorter proofs and other similar improvements to the Lean / math can be approved by you. I would only
+  bring the question to me if you judge that the proof that's being replaced has some independent mathematical interest." The coordinator's
+  reading: this covers hypotheses that a lemma does not need, and not the statement of a main result.
 - **The theorems at `d = 3` go, and are not kept as corollaries** (the coordinator). Each has one caller, and the node's first pin has its statement.
 - **Equal deficiencies are in item 2** (the coordinator). The plan of 2026-12-22 did not name that step; it has the same two forms.

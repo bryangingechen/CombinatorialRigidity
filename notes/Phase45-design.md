@@ -703,7 +703,7 @@ contained. 2,866 Lean lines deleted and 374 added. The 21 main results printed t
 Working codenames, the coordinator's; the PI may rename them.
 
 - **PENCIL-FIGURES.** **Its open takes the PI's comments on the text of Phase 45 that the PI had not read at the
-  close**, with the findings on the Lean that wait for the PI and two open points: the list is
+  close**, with two open points and the findings on the Lean that Phase 47 leaves: the list is
   `notes/pencil-read/unread-by-the-pi.md`. Its own subject:
   figures for the chain steps, drawn against section 6 as RESTRUCTURE leaves
   it. Candidates: the line through `y₁` and `y₃` with the lines through either point; the two end

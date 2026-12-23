@@ -1443,7 +1443,8 @@ in which the ends of any two parallel edges lie in a set of bodies whose simple 
 
 **In progress** (opened 2026-12-23 at the PI's word; work log `notes/Phase47.md`). A Lean cleanup, run in cloud sessions. The
 induction on lifted pictures in dimension three has a theorem of its own for most of its steps, beside the one in every dimension. The
-phase applies the general theorems in their place, deletes the second ones with the lemmas that only they use, about 500 lines, and then
+phase applies the general theorems in their place and deletes the second ones with the lemmas that only they use, about 500 lines. It then
+shortens some other proofs of the induction, by findings of Phase 45 (the PI, 2026-12-23: the coordinator may approve shorter proofs), and
 renames files in `Pencil/Lifted/` and `Pencil/EveryDimension/`. No main result's statement changes. Next: LIFT-RANK, then PENCIL-FIGURES.
 
 ### Queued post-program phases (codenamed; numbers assigned on open)
@@ -1614,8 +1615,8 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
   shows only as a graph: queued by the PI on 2026-11-18, ahead of ORIGAMI, to be drawn against
   the text as Phase 45 left it (candidates: `notes/Phase45-design.md` §9.4; the codename is the
   coordinator's). On 2026-12-21 the PI asked for figures in the lifting chapter too (same place). **Its open takes the
-  PI's comments on the text of Phase 45 that the PI had not read at the close**, with the findings on the Lean that wait
-  for the PI: `notes/pencil-read/unread-by-the-pi.md`. Not open: the PI put it after LIFT-RANK on
+  PI's comments on the text of Phase 45 that the PI had not read at the close**, with the findings on the Lean that
+  Phase 47 leaves: `notes/pencil-read/unread-by-the-pi.md`. Not open: the PI put it after LIFT-RANK on
   2026-12-23, as it may need much of the PI's attention.
 - **ORIGAMI** — the planar-blocks / "molecular origami" conjecture
   (Chen–Cruickshank–Kitson, arXiv:2309.06804, §4.3): block-and-hole
