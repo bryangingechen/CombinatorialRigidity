@@ -295,10 +295,10 @@ triangle contains two bodies of degree at least three
 theorem's last claim, which had supposed that the graph has a nondegenerate
 realization, is now stated by these two conditions. The second question is
 which multigraphs with parallel edges satisfy the conclusion of the claim on
-distinct points. A multigraph without loops and with at least one body does
-if and only if the two ends of any two parallel edges lie in a set of bodies
-whose simple graph, with one edge between any two adjacent bodies of the set,
-has deficiency zero.
+distinct points. Over an infinite field, a finite multigraph without loops and
+with at least one body does if and only if the two ends of any two parallel
+edges lie in a set of bodies whose simple graph, with one edge between any two
+adjacent bodies of the set, has deficiency zero.
 
 See `ROADMAP.md` for the canonical hand-off doc — directory layout, status,
 mathematical plan, and engineering conventions. `DESIGN.md` carries

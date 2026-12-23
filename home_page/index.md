@@ -211,11 +211,11 @@ only if it satisfies the two conditions of the theorem above: every body of
 degree at least three has at most two neighbours of degree at least three,
 and no triangle contains two bodies of degree at least three. So the
 theorem's last claim, which had supposed that the graph has a nondegenerate
-realization, is now stated by these conditions. And a multigraph without
-loops and with at least one body satisfies the conclusion of the claim on
-distinct points if and only if the two ends of any two parallel edges lie in
-a set of bodies whose simple graph, with one edge between any two adjacent
-bodies of the set, has deficiency zero.
+realization, is now stated by these conditions. And over an infinite field, a
+finite multigraph without loops and with at least one body satisfies the
+conclusion of the claim on distinct points if and only if the two ends of any
+two parallel edges lie in a set of bodies whose simple graph, with one edge
+between any two adjacent bodies of the set, has deficiency zero.
 
 ### How the pencil realization theorem is proved
 

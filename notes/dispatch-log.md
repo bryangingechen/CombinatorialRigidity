@@ -311,6 +311,16 @@ the PI chose the rebuild. 3 deviations, all clean: a read-only audit beside a bu
 resumed for four returns, and Opus on a Sonnet-mapped text slice. 1 study in the cloud whose report
 could not be read (F63).
 
+**PENCIL-NONDEG (Phase 46), 2026-12-22 → 23: no row was written, and this paragraph is the phase's
+record.** Six dispatches, all at Opus in cloud sessions, made eleven commits (items 1 to 9b; four of
+the six made two or three each, as `CLOUD.md` allows). None was `BLOCKED`, escalated or killed, and no
+worker's commit corrects another's. Three defects that no gate reads, all caught on the coordinator's
+read. Two are the same: a sentence of `intro.tex` on a theorem left out a hypothesis (F44), "simple" in
+item 4's (corrected in `27af630b`), and "infinite" and "finite" in the close's (corrected in the commit
+that adds this paragraph). The third was the coordinator's own (F19, F45): a hand-off said that two
+lemmas had other users, and one had none; a search of each name before the dispatch found it
+(`bb801f5f`). No new finding.
+
 ## Findings
 
 (Distill recurring lessons here — one entry per lesson, rows cite it.

@@ -214,6 +214,18 @@ log's list. They were found at the close, in the history of the files.
   - `pencil-nondegenerate.tex`: the last sentence of the opening of `sec:pencil-parametrization`, new; the second sentence of the
     opening of `sec:pencil-claim-c-theorem`;
   - `intro.tex`: the sentences on phase 46.
+- After the close (2026-12-23), from the coordinator's review:
+  - `intro.tex`: the sentence on nondegenerate realizations in phase 46 says that the field is infinite and the multigraph finite;
+  - `pencil-nondegenerate.tex`, `sec:pencil-parametrization`: in the proof of `thm:pencil-nondegenerate-characterization`,
+    condition (iii), the first case, the reason why each set has at most two members.
+
+**Seen in `pencil-nondegenerate.tex` at the close, and not changed.** None is an error.
+
+- (A) and (B) have two meanings: the two conditions of `thm:pencil-nondegenerate-characterization`, cited through the chapter,
+  and two steps in the proof of `lem:pencil-triangle-or-degree-two`.
+- The last subsection argues twice that a general nondegenerate realization has the deficiency rank at `d = 3`: in the proof of
+  `thm:pencil-distinct-points-panels`(1), and in the paragraph "Dimension three".
+- The chapter's opening says "planar-rigid" before the paragraph "Throughout" defines it.
 
 ## The findings on the Lean
 
@@ -232,6 +244,11 @@ Nothing was changed for these. Each list is short, and says what was compiled an
 - In the lifting chapter, statements with pins that nothing uses, and perhaps a term for the graphs "simple, connected,
   every body of degree at least two" (`lifting-reads.md`, *Recorded, not done*). The induction chapters say "graph of the
   induction" since (`def:pencil-induction-graphs`).
+- Two small ones from Phase 46's close, read only. The comments in `Lifted/GoodEar.lean` say (A) and (B) in both of the
+  meanings in section 8: the lemma's at `Graph.exists_eq_triple_of_minimal`, as in `EveryDimension/GoodEar.lean`, and the
+  theorem's in the proof of
+  `Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle`. And `Nonvacuity.lean` has
+  `pencilNondegFeasible_iff_witness.hub_conditions` twice, where `k23_pencilHubConditions` is the same fact.
 
 ## Two open points
 

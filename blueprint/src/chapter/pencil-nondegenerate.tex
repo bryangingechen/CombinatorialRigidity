@@ -332,13 +332,14 @@ none.
   \begin{itemize}
     \item \emph{The bodies $a$ and $b$ are not adjacent.} Then
       $b \notin A_a$ and $a \notin A_b$. The sets $A_a \setminus \{a\}$
-      and $A_b \setminus \{b\}$ have at most two members each. We give
-      their members the indices $3$ and $4$ so that $f$ is injective on
-      each set. If the sets are disjoint, this is clear. If they share a
-      body, we give it the index $3$ and all others the index $4$. We put
-      $f(a) = 1$ if $a$ is a hub, and $f(b) = 2$ if $b$ is a hub. Then
-      $f$ is injective on $A_v$, $A_a$ and $A_b$. The index $2$ is free at
-      $a$, the index $1$ at $b$ and the index $3$ at $v$.
+      and $A_b \setminus \{b\}$ have at most two members each, by~(A) if
+      the body is a hub, and otherwise as it has at most two neighbours.
+      We give their members the indices $3$ and $4$ so that $f$ is
+      injective on each set. If the sets are disjoint, this is clear. If
+      they share a body, we give it the index $3$ and all others the index
+      $4$. We put $f(a) = 1$ if $a$ is a hub, and $f(b) = 2$ if $b$ is a
+      hub. Then $f$ is injective on $A_v$, $A_a$ and $A_b$. The index $2$
+      is free at $a$, the index $1$ at $b$ and the index $3$ at $v$.
     \item \emph{They are adjacent.} We take $f$ as in condition~(i) at
       the edge $ab$, with different indices $j$, free at $a$, and $k$,
       free at $b$. The bodies $v$, $a$ and $b$ form a triangle, so at most

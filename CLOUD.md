@@ -135,3 +135,5 @@ dispatch too. A running worker cannot be stopped from here, so the control is at
 | 46's items 2 and 3, two commits (Opus, 21 minutes, 49 turns) | at most 38% at the end, start not noted | 19% at the end | this session's checks |
 | 46's items 4 and 5, two commits, 900 lines of Lean fewer (Opus, 30 minutes, 91 turns) | 44% to 58%, not clean | 20% to 22% | this session's checks, and two other projects |
 | 46's items 6 and 7, three commits, 700 lines of Lean and three nodes (Opus, 28 minutes) | 58% to 70%, not clean | 22% to 24% | this session's checks and a commit of its own, and another project |
+| 46's item 8, one commit, two theorems and two nodes (Opus, 18 minutes, 40 turns) | 2% to 10%, not clean | 29% to 30% | this session's checks, and two other sessions |
+| 46's items 9a and 9b, two commits, the last Lean changes and the close (Opus, 21 minutes, 78 turns) | 14% to 31%, not clean (24% when 9a was pushed) | 30% to 32% | this session's review, and two other sessions |
