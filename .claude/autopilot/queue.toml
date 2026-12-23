@@ -216,12 +216,12 @@ attended = true
 done = true
 
 # In place of ORIGAMI's row since 2026-12-22, when the PI queued it with IDENT-PANEL as one question. Attended, so
-# the driver stops before it. It opens when PENCIL-STEPS closes, ahead of PENCIL-FIGURES (the PI, 2026-12-23), and takes its
-# phase number then.
+# the driver stops before it. Opened on 2026-12-23 as Phase 48, ahead of PENCIL-FIGURES, by the PI's word: the work log is
+# notes/Phase48.md, and the plan notes/LiftRank.md.
 [[item]]
 id = "LIFT-RANK"
-title = "LIFT-RANK: the rank of a general lift of a general flat picture (ORIGAMI and IDENT-PANEL)"
-note = "notes/LiftRank.md"
+title = "LIFT-RANK: the rank of a general lift of a general flat picture (ORIGAMI and IDENT-PANEL) (Phase 48)"
+note = "notes/Phase48.md"
 attended = true
 done = false
 

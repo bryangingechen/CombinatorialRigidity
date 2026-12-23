@@ -304,6 +304,14 @@ Phase 47 (closed 2026-12-23) shortened the Lean proof: most of its steps in
 dimension three are now the steps in every dimension, taken at `d = 3`. No
 main result's statement changed.
 
+Phase 48, in progress, asks a question that the theorem suggests. Take joints,
+bars and rigid bodies in space, with the joints of each body on one plane, and
+let everything else be general. Does this framework have the same rank as when
+its joints are in general position? The pencil realization theorem answers one
+case. The conjecture of Chen, Cruickshank and Kitson on origami with flat rigid
+faces is another, and so is a form of a question of Tanigawa on panels with
+several bodies at a hinge. Computed examples have shown no exception so far.
+
 See `ROADMAP.md` for the canonical hand-off doc — directory layout, status,
 mathematical plan, and engineering conventions. `DESIGN.md` carries
 cross-cutting design rationale; `TACTICS-GOLF.md` carries idiom / golfing guidance and `TACTICS-QUIRKS.md` covers build-failure rescue.

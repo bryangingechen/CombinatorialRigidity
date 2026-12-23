@@ -1578,6 +1578,8 @@ One driver, stdlib-only, importing nothing from the harness, banked with the stu
 | `python3 notes/scripts/lifts/genlift.py planes --cases 3000 --seed 20261222`, and seed 20261223 | 25 s each | ibid., a general plane for every block, no exception |
 | `python3 notes/scripts/lifts/genlift.py free --cases 4000 --seed 20261222` | 40 s | ibid., flat bodies and bars without planarity, no exception |
 | `python3 notes/scripts/lifts/genlift.py origami --formula --cases 1000 --seed 1`, and `free` | 10 s each | `notes/LiftRank.md` §2: the motions at a lift computed in the plane, no disagreement |
+| the same with `--general` | 2 s each | ibid.: the same formula at general heights, for the general framework, no disagreement |
+| `python3 notes/scripts/lifts/onebody.py --cases 60000 --seed 1`, and `--cases 25000 --seed 2 --free 8 16 --pins 4 9` | 35 s each | `notes/LiftRank.md` §3, question 0: a framework pinned at points of one plane, against pins in general position, no difference |
 | the same with `--cases 100 --seed 1 --control`, for each family | 2 s each | the control: 100 of 100 reported |
 | `python3 notes/scripts/natural/parallel_rigid.py` | 25 s | `notes/Phase46.md`, item 8: claim (b) for multigraphs, the statement on graphs at d = 3 and 4 |
 

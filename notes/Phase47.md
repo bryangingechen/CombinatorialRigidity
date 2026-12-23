@@ -63,7 +63,7 @@ None. Findings on the Lean that are not taken, by the coordinator's reading:
 
 ## Hand-off / next phase
 
-**Next: LIFT-RANK** (`notes/LiftRank.md`), by the PI's word below: a read-only study first, on the first questions of its §3, with a verdict.
+**Next: LIFT-RANK, opened the same day as Phase 48** (`notes/Phase48.md`), by the PI's word below: a read-only study first, on the first questions of its §3, with a verdict.
 After it PENCIL-FIGURES, with the PI, whose open takes the PI's comments on the text that the PI has not read
 (`notes/pencil-read/unread-by-the-pi.md`).
 

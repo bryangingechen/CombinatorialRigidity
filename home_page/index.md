@@ -219,6 +219,13 @@ between any two adjacent bodies of the set, has deficiency zero.
 Phase 47 (closed 2026-12-23) shortened the Lean proof: most of its steps in
 dimension three are now the steps in every dimension, taken at $d = 3$. No
 main result's statement changed.
+Phase 48, in progress, asks a question that the theorem suggests. Take joints,
+bars and rigid bodies in space, with the joints of each body on one plane, and
+let everything else be general. Does this framework have the same rank as when
+its joints are in general position? The pencil realization theorem answers one
+case. The conjecture of Chen, Cruickshank and Kitson on origami with flat rigid
+faces is another, and so is a form of a question of Tanigawa on panels with
+several bodies at a hinge. Computed examples have shown no exception so far.
 
 ### How the pencil realization theorem is proved
 
@@ -301,6 +308,7 @@ The table below and `ROADMAP.md` carry the fine-grained status.
 |    45 | the proof of the pencil realization theorem made readable: one chapter read from start to finish, and the detailed chapters rebuilt behind it | blueprint, `Molecular/` | ✓ |
 |    46 | which multigraphs have a nondegenerate pencil realization, and which satisfy the claim on distinct points | `Molecular/` | ✓ |
 |    47 | the steps of the pencil proof in dimension three taken from the general ones (Lean only) | `Molecular/` | ✓ |
+|    48 | whether flat rigid bodies cost a framework any rank: a general lift of a general flat picture against the framework in general position | on paper first | in progress |
 
 See [`ROADMAP.md`](https://github.com/bryangingechen/CombinatorialRigidity/blob/master/ROADMAP.md)
 for the full mathematical and engineering plan,

@@ -34,6 +34,10 @@ large by accident, and a case with lift > gen only if `lift` is; each has probab
 
 where V is the space of lifts, the stresses are those of the bars and of all pairs of joints of a body, and w(a, z) is the
 sum of w_uv (a_u - a_v)(z_u - z_v). The left side is computed from the bodies in space, the right side in the plane.
+
+  python3 notes/scripts/lifts/genlift.py {origami,free} --formula --general --cases N --seed S
+
+--general takes general heights a in place of a lift, so that the left side is `gen`. V stays the space of lifts.
 """
 import argparse
 import random
@@ -41,7 +45,7 @@ from collections import Counter
 from itertools import combinations
 
 P = 2147483629
-FORMULA = False
+FORMULA = GENERAL = False
 
 
 def echelon(rows):
@@ -175,6 +179,7 @@ def body_case(n, bars, bodies, kind, rng, planes=False):
     z = random_solution(lift_rows(xy, bodies, n), n + 3 * len(bodies), rng)
     motions = lambda p: nullity(*body_rows(p, bars, bodies, n))
     if FORMULA:
+        z = [r() for _ in range(n)] if GENERAL else z
         return motions([(*xy[v], z[v]) for v in range(n)]), by_formula(xy, z, bars, bodies, n), len(bodies)
     gen = motions([(r(), r(), r()) for _ in range(n)])
     flat = motions([(*q, 0) for q in xy])
@@ -275,19 +280,20 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--control", action="store_true")
     ap.add_argument("--formula", action="store_true")
+    ap.add_argument("--general", action="store_true", help="with --formula: general heights in place of a lift")
     a = ap.parse_args()
     rng = random.Random(a.seed)
     make = {"ident2": lambda: ident_case(2, rng), "ident3": lambda: ident_case(3, rng),
             "origami": lambda: origami_case(rng), "planes": lambda: origami_case(rng, True),
             "free": lambda: free_case(rng)}[a.family]
     if a.formula:
-        global FORMULA
-        FORMULA, wrong, left = True, 0, a.cases
+        global FORMULA, GENERAL
+        FORMULA, GENERAL, wrong, left = True, a.general, 0, a.cases
         while left:
             c = make()
             if c:
                 left, wrong = left - 1, wrong + (c[0] != c[1])
-        return print(f"{a.family}: the formula on {a.cases} cases; disagreements {wrong}")
+        return print(f"{a.family}: the formula on {a.cases} cases{', general heights' if a.general else ''}; disagreements {wrong}")
     seen, bad, tried = Counter(), [], 0
     while sum(seen.values()) < a.cases:
         c = make()

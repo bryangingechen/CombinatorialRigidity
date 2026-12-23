@@ -1,7 +1,7 @@
 # LIFT-RANK: does a general lift of a general flat picture have the general rank? (planning note)
 
-**Status:** queued by the PI on 2026-12-22; not open. It opens when PENCIL-STEPS (Phase 47) closes, ahead of PENCIL-FIGURES (the PI,
-2026-12-23, `notes/Phase47.md`, *Decisions*). A research phase, one question in place of two
+**Status:** open since 2026-12-23 as Phase 48 (work log `notes/Phase48.md`), by the PI's word (`notes/Phase47.md`, *Decisions*). Queued by the PI on
+2026-12-22. This note has the question, what is proved, and the plan. A research phase, one question in place of two
 queued ones: ORIGAMI (`notes/Origami.md`) and IDENT-PANEL (`notes/IdeaBacklog.md`, Tier A). Editing discipline as for phase notes.
 
 **PI, 2026-12-22:** asked "Shall I queue one research phase for the common statement, in place of separate ORIGAMI and IDENT-PANEL
@@ -49,12 +49,41 @@ the same form at two arguments. We have not looked for it in the literature.
 
 *Check*: `python3 notes/scripts/lifts/genlift.py {origami,free} --formula --cases 1000 --seed 1`, no disagreement.
 
-So the question is about one linear system of quadratic forms, `S(q)` on `V(q)`: **is the rank of `z ↦ (w ↦ w(a, z))` at a general `a`
-as large as the count allows?** Flat lifts are in the kernel for every `a`, as a stress is in equilibrium. A stress of one body alone gives the
-zero form. Scaling `a` changes nothing, so a small lift is as good as a large one.
+Flat lifts are in the kernel for every `a`, as a stress is in equilibrium. A stress of one body alone gives the
+zero form on `V(q)`. Scaling `a` changes nothing, so a small lift is as good as a large one.
+
+**The same formula holds for the general framework** (2026-12-23). Let `a` be general heights, not affine on the bodies. The joints are then in general
+position in space, and the formula gives the motions of that framework, with the same `S(q)` and the same `V(q)`.
+
+*Proof.* The joints of a body are in general position, so its rigidity is the equations at all its pairs. A motion is thus a pair `(u, z)` that satisfies the
+equations at every bar and every such pair, and for a given `z` a solution `u` exists exactly when `w(a, z) = 0` for every `w ∈ S(q)`. It is left to
+show that such a `z` is in `V(q)`. Take one body, and the stresses `w` of its own pairs. The heights `z` on the body with `w(a, z) = 0` for all of
+these form a space of dimension `6 − 3 = 3`, as the body with its pairs has the six motions of a rigid body in space and three in the plane. It contains the affine
+heights, so it is the space of affine heights. ∎
+
+*Check*: the same command with `--general`, no disagreement.
+
+So the two sides of the question are one formula at two kinds of heights. For heights `a` let `M(a)` be the bilinear form `(w, z) ↦ w(a, z)` on
+`S(q) × V(q)`. **The question: is the rank of `M(a)` for a general `a` in `V(q)` the same as for general heights `a`?** It cannot be larger. `S(q)` and
+`V(q)` are both spaces of the plane, with known counts, and no count in space is needed to compare the two ranks.
+
+*A necessary condition.* Let `a` be general in `V(q)`, and take `w` with `w(a, ·) = 0` on `V(q)` and `z` in `V(q)` with `w'(a, z) = 0` for every `w' ∈ S(q)`.
+If the two ranks are equal, then `w(b, z) = 0` for all heights `b`, as otherwise the rank would grow to first order from `a` towards `b`. For `b` in
+`V(q)` this holds because `a` is general there. So the content is at heights `b` that are not lifts: `w` must be in equilibrium also with `z` as heights.
 
 ## 3. The first questions, in order
 
+0. **One flat body**, with any bars and free joints: is the rank of `M(a)` the same at a general lift as at general heights? This is the smallest case
+   for which this note has no proof. Look for it in the literature too: a body with its joints on one plane, and in the plane the case of joints on one line.
+   - *As pins.* Take the body as the ground: does a framework of free joints, pinned at general points of one plane, have the rank that it has when
+     the pins are general points of space? A projective map takes the plane to infinity. A bar from a joint `v` to the pin `p` then says that the velocity
+     of `v` is normal to a vector `n_p`, the same for all joints at `p`.
+   - *What is left to show.* Let `a` and `z` be zero on the body, as adding an affine function to either changes nothing. The necessary condition of §2 says that
+     `h_p = Σ_v w_vp z_v` is zero at every pin `p`. For an affine function `c`, both `w(c, z)` and, as `a` is general, `w(c′, z)` are zero, where `c′`
+     is `c` at the free joints and zero on the body. So `Σ_p h_p c(p) = 0`. With at most three pins in use this gives `h = 0`, and the question is trivial there,
+     as three points are always on a plane. With four pins `h` is a multiple of their affine dependence. Is it zero?
+   - *Computed*: no exception in 85,000 random graphs with 4 to 16 free joints and 4 to 9 pins (`notes/scripts/lifts/onebody.py`, with
+     `--cases 60000 --seed 1`, and with `--cases 25000 --seed 2 --free 8 16 --pins 4 9`).
 1. **Which steps of the pencil proof use that the bodies are closed neighbourhoods?** Read `pencil-lifting.tex` and `pencil-induction.tex` with a
    general family of bodies. The flat split (`lem:pencil-flat-split`) and the formula above should be compared: are they one statement?
 2. **What is the general rank?** For joints in space with rigid bodies on any sets of joints there is no known count (with bars alone it is
@@ -65,5 +94,5 @@ zero form. Scaling `a` changes nothing, so a small lift is as good as a large on
 4. **Larger and special cases by computer**: 12 to 30 joints; bodies that share three or more joints; pictures that are not general but have more lifts,
    as a cube's.
 
-**Stop rule**: a recon of one or two sessions on questions 1 to 3, read-only, with a verdict: a route to a proof, a proof for identified hinges
+**Stop rule**: a recon of one or two sessions on questions 0 to 3, read-only, with a verdict: a route to a proof, a proof for identified hinges
 only, or neither. No formalization is planned before that.

@@ -833,9 +833,10 @@ have a nondegenerate pencil realization, by two conditions on the graph, claim (
 multigraphs satisfy claim (b). Summary: ROADMAP §46.
 **Phase 47** (PENCIL-STEPS, `notes/Phase47.md`) opened and closed 2026-12-23: a Lean cleanup, the steps of the pencil induction
 at `d = 3` from the general ones, and shorter proofs of others; no main result's statement changed. Summary: ROADMAP §47.
-Still queued, codenamed: **LIFT-RANK** (ORIGAMI, the planar-blocks / molecular-origami conjecture, and IDENT-PANEL as one
-question, `notes/LiftRank.md`, `notes/Origami.md`), the next phase to open; **PENCIL-FIGURES** (figures for the pencil chapters,
-after it, with the PI), planned in `notes/Phase45-design.md` §9.4; **PIN** (a second,
+**Phase 48** (LIFT-RANK, `notes/Phase48.md`; plan `notes/LiftRank.md`) opened 2026-12-23: a research phase, ORIGAMI (the planar-blocks /
+molecular-origami conjecture, `notes/Origami.md`) and IDENT-PANEL as one question. In progress. Summary: ROADMAP §48.
+Still queued, codenamed: **PENCIL-FIGURES** (figures for the pencil chapters,
+the next phase to open, with the PI), planned in `notes/Phase45-design.md` §9.4; **PIN** (a second,
 independent proof of the 2-d molecular conjecture by Jackson–Jordán 2008's
 pin-collinear route, re-scoped at 40a's close; unplanned), **UPSTREAM** (mathlib upstreaming) and
 **VERSO** (the paused verso-blueprint port).

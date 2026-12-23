@@ -193,6 +193,7 @@ to `<path>` here (with Lean sources rehomed under `CombinatorialRigidity/`).
 | 45. The pencil proof made readable (post-program) — PENCIL-READ | the exposition of the pencil proof, and in `Molecular/Molecule/Pencil/` names and shorter proofs; no main result's statement (sub-lettered, 45a–45d) | ✓ Complete — one new chapter tells the proof from start to finish, and six chapters behind it give it in full in every dimension, in place of the three earlier ones; no main result's statement changed (see `notes/Phase45d.md`; plan `notes/Phase45-design.md`) |
 | 46. Which multigraphs have a nondegenerate pencil realization (post-program) — PENCIL-NONDEG | a characterization by two conditions on the graph, claim (c) restated with them, and which multigraphs satisfy claim (b); `Molecular/Molecule/Pencil/` | ✓ Complete — two conditions on the graph decide it, in every dimension `d ≥ 3` and over every infinite field, and claim (c) is an equivalence with them; the multigraphs that satisfy the conclusion of claim (b) are characterized too (see `notes/Phase46.md`; proof `notes/PencilNondeg.md`) |
 | 47. The steps of the pencil induction in dimension three from the general ones (post-program) — PENCIL-STEPS | a Lean cleanup in `Molecular/Molecule/Pencil/`; no main result's statement | ✓ Complete — most steps in dimension three are the general ones at one height, other proofs of the induction are shorter, and 38 files have new names; no main result's statement changed (see `notes/Phase47.md`) |
+| 48. Does a general lift of a general flat picture have the general rank? (post-program) — LIFT-RANK | a research question on frameworks with flat rigid bodies, on paper first; no Lean planned yet | in progress (see `notes/Phase48.md`; plan `notes/LiftRank.md`) |
 
 The Status table is a **thin index**: each cell is a status marker plus
 at most one short scope clause and a `(see notes/PhaseN.md)` pointer —
@@ -1451,6 +1452,15 @@ bodies, which no longer suppose that the ends are not adjacent, and the lifts fo
 `Pencil/Lifted/` and `Pencil/EveryDimension/` have names in the words of the blueprint. The lemmas whose statements changed are listed
 for the PI in `notes/pencil-read/unread-by-the-pi.md`, section 8. Next: LIFT-RANK, then PENCIL-FIGURES. Detail → `notes/Phase47.md`.
 
+### Phase 48 — Does a general lift of a general flat picture have the general rank? (LIFT-RANK, post-program)
+
+**In progress** (opened 2026-12-23 at the PI's word; work log `notes/Phase48.md`, plan and what is proved `notes/LiftRank.md`). A research
+phase. Take joints, bars and rigid bodies in 3-space, the joints of each body on one plane, and all else general: does the framework have the rank
+that it has with its joints in general position? The lifted form of the pencil theorem is the case of the closed neighbourhoods of a graph.
+ORIGAMI (the conjecture of Chen, Cruickshank and Kitson on flat rigid faces) and IDENT-PANEL (a stronger form of Tanigawa's question on panels with
+any number of bodies at a hinge) are two others. 19,600 computed cases have no exception. The phase starts with a read-only study, with a
+verdict: a route to a proof, a proof in one case only, or neither. No formalization is planned before that. Next: PENCIL-FIGURES.
+
 ### Queued post-program phases (codenamed; numbers assigned on open)
 
 Beyond Phase 35 the remaining deferred work is queued under stable codenames;
@@ -1487,7 +1497,7 @@ of ORIGAMI, and it opened the same day as Phase 45, closed 2026-12-22, §45 abov
 behind it, ahead of ORIGAMI. On 2026-12-22 the PI put PENCIL-NONDEG first and opened it as Phase 46, closed
 2026-12-23, §46 above, and on 2026-12-22 put a Lean cleanup, **PENCIL-STEPS**, ahead of PENCIL-FIGURES. It also queued
 ORIGAMI and IDENT-PANEL as one phase, **LIFT-RANK**. PENCIL-STEPS opened on 2026-12-23 as Phase 47, closed the same day, §47 above, and the PI
-set the order after it: **LIFT-RANK, then PENCIL-FIGURES**, each opened when the one before it closes.)
+set the order after it: LIFT-RANK, opened the same day as Phase 48, §48 above, **then PENCIL-FIGURES**, when that closes.)
 A longer **unqueued**
 idea backlog from the same survey (KT-template subvariety questions,
 e.g. Tanigawa's identified-panel-hinge Problem 1, plus known-math
@@ -1614,7 +1624,7 @@ research note of its own, `notes/Strata.md`, which holds PENCIL-D's evidence.
 - **LIFT-RANK** — ORIGAMI and IDENT-PANEL as one question: does a general lift of a general flat picture, flat on every rigid
   body, have the rank of the framework in general position? The lifted form of the pencil theorem is the case of the closed
   neighbourhoods of a graph. Queued by the PI on 2026-12-22, in place of the two, and on 2026-12-23 put ahead of
-  PENCIL-FIGURES: it opens when PENCIL-STEPS closes, and starts with a read-only recon. Plan, evidence and a formula for the motions at a lift: `notes/LiftRank.md`. **Next:** PENCIL-FIGURES (below).
+  PENCIL-FIGURES. Open since 2026-12-23 as Phase 48 (§48 above; work log `notes/Phase48.md`); it starts with a read-only recon. Plan, evidence and a formula for the motions at a lift: `notes/LiftRank.md`. **Next:** PENCIL-FIGURES (below).
 - **PENCIL-FIGURES** — figures for the chain steps of the pencil proof, which the new chapter
   shows only as a graph: queued by the PI on 2026-11-18, ahead of ORIGAMI, to be drawn against
   the text as Phase 45 left it (candidates: `notes/Phase45-design.md` §9.4; the codename is the
