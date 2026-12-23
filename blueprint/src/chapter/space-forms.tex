@@ -57,6 +57,8 @@ to the following definition.
 
 \begin{definition}[Rigid field]
   \label{def:rigid-field}
+  \lean{CombinatorialRigidity.SpaceForms.rigidFields}
+  \leanok
   A map $v : K^d \to K^d$ is a \emph{rigid field} if
   $(x - y) \cdot (v(x) - v(y)) = 0$ for all $x, y \in K^d$.
 \end{definition}
@@ -114,12 +116,15 @@ one, and the alternating matrices are the skew-symmetric ones.
 
 \begin{theorem}[The rigid fields of $K^d$]
   \label{thm:rigid-field-iff}
+  \lean{CombinatorialRigidity.SpaceForms.mem_rigidFields_iff}
+  \leanok
   \uses{def:rigid-field, def:alternating-matrix}
   A map $v : K^d \to K^d$ is a rigid field if and only if there are an
   alternating matrix $\Omega$ of order $d$ and a vector $t \in K^d$ with
   $v(x) = \Omega x + t$ for every $x \in K^d$.
 \end{theorem}
 \begin{proof}
+  \leanok
   \uses{lem:alternating-iff}
   If $v(x) = \Omega x + t$, then
   $(x - y) \cdot (v(x) - v(y)) = (x - y) \cdot \Omega (x - y) = 0$
@@ -141,6 +146,8 @@ $d + 1$, that the three geometries have in common.
 
 \begin{lemma}[Rigid fields and alternating matrices of order $d + 1$]
   \label{lem:rigid-field-equiv}
+  \lean{CombinatorialRigidity.SpaceForms.rigidFieldEquiv}
+  \leanok
   \uses{def:rigid-field, def:alternating-matrix, def:homogeneous-coords}
   For an alternating matrix $A$ of order $d + 1$ and $x \in K^d$, let
   $v_A(x)$ be the vector of the first $d$ coordinates of $A \bar x$. Then
@@ -148,6 +155,7 @@ $d + 1$, that the three geometries have in common.
   matrices of order $d + 1$ to the space of rigid fields of $K^d$.
 \end{lemma}
 \begin{proof}
+  \leanok
   \uses{thm:rigid-field-iff}
   An alternating matrix of order $d + 1$ has the form
   \[
@@ -161,11 +169,14 @@ $d + 1$, that the three geometries have in common.
 
 \begin{corollary}[The dimension of the space of rigid fields]
   \label{cor:rigid-field-finrank}
+  \lean{CombinatorialRigidity.SpaceForms.finrank_rigidFields}
+  \leanok
   \uses{def:rigid-field}
   The rigid fields of $K^d$ form a vector space of dimension
   $\binom{d+1}{2} = d(d+1)/2$.
 \end{corollary}
 \begin{proof}
+  \leanok
   \uses{lem:rigid-field-equiv, lem:alternating-finrank}
   Combine \cref{lem:rigid-field-equiv} with
   \cref{lem:alternating-finrank} for $n = d + 1$.
