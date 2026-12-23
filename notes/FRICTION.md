@@ -3862,6 +3862,18 @@ limitations. Worth a once-over so future agents don't re-litigate.
 
 ## Mirrored
 
+### [mirrored] `Matrix.alternating` — alternating matrices, as a submodule
+- **Where it bit:** Phase 49, commit 2: the rigid motions of `K^d`, of the sphere and of hyperbolic space are
+  spaces of alternating matrices (`sec:space-forms`).
+- **Friction:** mathlib has alternating bilinear forms (`LinearMap.BilinForm.IsAlt`) and skew-adjoint
+  matrices, and not the matrices with `Aᵀ = -A` and zeros on the diagonal, nor their dimension.
+- **Resolution:** a new mirror file with the submodule, `mem_alternating_iff_isAlt`,
+  `finrank_alternating_fin` (for `Fin m` only), `existsUnique_mem_alternating` and
+  `eq_zero_of_mem_alternating`. The proof that a form is alternating if its values on a basis are goes
+  through its matrix in the basis (`LinearMap.BilinForm.dotProduct_toMatrix_mulVec`).
+- **Status:** mirrored.
+- **Mirror file:** `Mathlib/LinearAlgebra/Matrix/Alternating.lean` (new upstream too).
+
 ### [mirrored] `Set.Finite.ncard_eq_finsum_ncard_image` — a finite set counted by the fibres of a map
 - **Where it bit:** Phase 45d item 29, the identity in the proof of
   `lem:deficiency-singleton-bound` (`Graph.partitionDef_eq_partitionDef_id_sub_finsum`,

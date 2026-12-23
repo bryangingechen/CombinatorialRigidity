@@ -11,6 +11,7 @@ public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 public import Mathlib.LinearAlgebra.ExteriorPower.Basis
 public import CombinatorialRigidity.Mathlib.Data.Finset.Insert
 public import CombinatorialRigidity.Mathlib.Data.Finset.Sort
+public import CombinatorialRigidity.Molecular.Homogenize
 
 /-!
 # Grassmann–Cayley extensors and KT Lemma 2.1 (`sec:molecular`)
@@ -22,8 +23,8 @@ subspace (`sec:molecular-extensor`); and the independence of the `(d − 1)`-ext
 conjecture*, Discrete Comput. Geom. **45**, §2.1, pp. 651–652), and Barnabei, Brini and Rota (1985)
 for the algebra. Nothing here uses an inner product, an order or a hypothesis on the characteristic,
 so `K` is any field; Katoh and Tanigawa work over `ℝ`. A point of `K^d` is a vector `Fin d → K`, its
-homogeneous coordinate vector is `Fin.snoc p 1 : Fin (d+1) → K`, and the extensors lie in mathlib's
-exterior algebra `ExteriorAlgebra K (Fin (d+1) → K)`. The file proves:
+homogeneous coordinate vector is `Fin.snoc p 1 : Fin (d+1) → K` (`Homogenize.lean`), and the
+extensors lie in mathlib's exterior algebra `ExteriorAlgebra K (Fin (d+1) → K)`. The file proves:
 
 * `p₁, …, pₖ` are affinely independent iff `p̄₁, …, p̄ₖ` are linearly independent, and `d + 1`
   points of `K^d` are iff the matrix of their homogeneous coordinate vectors has nonzero determinant
@@ -49,21 +50,6 @@ namespace CombinatorialRigidity.Molecular
 open scoped Matrix
 
 variable {K : Type*} [Field K] {d : ℕ}
-
-/-- **Homogeneous coordinates** (`def:homogeneous-coords`): the homogeneous coordinate vector
-`p̄ = (p, 1) ∈ K^(d+1)` of a point `p ∈ K^d`, obtained by appending the coordinate `1`. -/
-def homogenize (p : Fin d → K) : Fin (d + 1) → K :=
-  Fin.snoc p 1
-
-@[simp]
-theorem homogenize_castSucc (p : Fin d → K) (i : Fin d) :
-    homogenize p i.castSucc = p i := by
-  simp [homogenize]
-
-@[simp]
-theorem homogenize_last (p : Fin d → K) :
-    homogenize p (Fin.last d) = 1 := by
-  simp [homogenize]
 
 /-- **Affine independence in homogeneous coordinates** (`lem:affine-indep-iff`): a family
 `p : ι → K^d` of points is affinely independent iff the family `homogenize ∘ p` is linearly

@@ -67,6 +67,8 @@ of matrix as its linear part.
 
 \begin{definition}[Alternating matrix]
   \label{def:alternating-matrix}
+  \lean{Matrix.alternating}
+  \leanok
   A square matrix $A$ over $K$ is \emph{alternating} if $A^\top = -A$ and
   all diagonal entries of $A$ are zero.
 \end{definition}
@@ -75,12 +77,16 @@ one, and the alternating matrices are the skew-symmetric ones.
 
 \begin{lemma}[Alternating matrices and their forms]
   \label{lem:alternating-iff}
+  \lean{Matrix.mem_alternating_iff_forall_dotProduct,
+    Matrix.dotProduct_mulVec_comm_of_mem_alternating}
+  \leanok
   \uses{def:alternating-matrix}
   Let $A$ be a square matrix of order $n$ over $K$. Then $A$ is
   alternating if and only if $x \cdot A x = 0$ for every $x \in K^n$. In
   this case $x \cdot A y = - y \cdot A x$ for all $x, y \in K^n$.
 \end{lemma}
 \begin{proof}
+  \leanok
   Let $A$ be alternating. In
   $x \cdot A y = \sum_{i,j} x_i A_{ij} y_j$ we have $A_{ij} = -A_{ji}$, so
   $x \cdot A y = - y \cdot A x$. For $y = x$ the terms of $(i,j)$ and
@@ -94,11 +100,14 @@ one, and the alternating matrices are the skew-symmetric ones.
 
 \begin{lemma}[The dimension of the space of alternating matrices]
   \label{lem:alternating-finrank}
+  \lean{Matrix.finrank_alternating_fin}
+  \leanok
   \uses{def:alternating-matrix}
   The alternating matrices of order $n$ over $K$ form a vector space of
   dimension $\binom{n}{2}$.
 \end{lemma}
 \begin{proof}
+  \leanok
   An alternating matrix is determined by its entries above the diagonal,
   and these can be chosen freely. There are $\binom n2$ of them.
 \end{proof}
@@ -243,6 +252,8 @@ lemma is the linear algebra behind this, and it contains no form.
 
 \begin{lemma}[One alternating matrix]
   \label{lem:exists-unique-alternating}
+  \lean{Matrix.existsUnique_mem_alternating}
+  \leanok
   \uses{def:alternating-matrix}
   Let $(x_i)_{i \in I}$ be a family of vectors that spans $K^n$, and let
   $(w_i)_{i \in I}$ be vectors in $K^n$ with $w_i \cdot x_i = 0$ and
@@ -251,6 +262,7 @@ lemma is the linear algebra behind this, and it contains no form.
   $i \in I$.
 \end{lemma}
 \begin{proof}
+  \leanok
   \uses{lem:alternating-iff}
   Choose $J \subseteq I$ such that $(x_j)_{j \in J}$ is a basis of $K^n$.
   There is exactly one matrix $A$ with $A x_j = w_j$ for every $j \in J$,
@@ -634,12 +646,15 @@ need this in the plane, for Laman's theorem.
 
 \begin{lemma}[An alternating matrix that is zero on a hyperplane]
   \label{lem:alternating-hyperplane}
+  \lean{Matrix.eq_zero_of_mem_alternating}
+  \leanok
   \uses{def:alternating-matrix}
   Let $A$ be an alternating matrix of order $n$, and let
   $W \subseteq K^n$ be a linear subspace with $\dim W \ge n - 1$. If
   $A x = 0$ for every $x \in W$, then $A = 0$.
 \end{lemma}
 \begin{proof}
+  \leanok
   \uses{lem:alternating-iff}
   Let $y \in K^n$ with $y \notin W$. Then every vector of $K^n$ has the
   form $x + t y$ with $x \in W$ and $t \in K$. By
