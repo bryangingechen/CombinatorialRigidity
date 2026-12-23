@@ -314,7 +314,7 @@ left shorter proofs to the coordinator, but for a proof with some interest of it
 
 ## Two open points
 
-From the work log's *Blockers*, not scheduled.
+From the work log's *Blockers*, not scheduled. The PI, 2026-12-23: both wait until PENCIL-FIGURES opens.
 
 - **`S` for motions** (the PI, 2026-12-08, at 6.7 of `item21-for-the-pi.md`): "S standing for motions might be confusing
   someday given that we also care about spaces of stresses in this area, but we can dea with
