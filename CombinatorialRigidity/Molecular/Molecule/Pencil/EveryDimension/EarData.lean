@@ -31,7 +31,7 @@ la)`, `Π_b = range (gradeSigma lb)` of the two ends `xf`, `xl`:
   polynomials in `s`.
 * `Graph.earHeightGrade_mem_liftingSpaceGrade`, `eval_earPointPolyGrade`, `earConfigGrade_of_mem`,
   `eval_bind₁_earPicturePolyGrade`: the heights are lifting heights of `G`
-  (`lem:pencil-chain-placements` (1)), the points are polynomial in `s` and those of the base data
+  (`lem:pencil-chain-placements`), the points are polynomial in `s` and those of the base data
   on `V₁`, and a polynomial in the picture is one in `s`.
 * `earConfigGrade_first`, `earConfigGrade_last`, `earConfigGrade_of_mem_X`,
   `exists_earConfigGrade_eq`: the points of the ear data are the placements of
@@ -237,7 +237,7 @@ theorem earConfigGrade_congr {s s' : (α × Fin 2) ⊕ (α × Fin m) → K} {w :
 end EarDataGradeFacts
 
 open Classical in
-/-- `lem:pencil-chain-placements` (1): over base data on `V₁` for an open ear `a - x - b` of `G`
+/-- `lem:pencil-chain-placements`: over base data on `V₁` for an open ear `a - x - b` of `G`
 (`2 ≤ k` interior bodies, `a ≠ b` in `V₁`), at a picture `q` admissible for `G` the heights `z(s)`
 of any ear data lie in the grade lifting space of `G`: height by height,
 `Graph.earHeight_mem_liftingSpace`. -/

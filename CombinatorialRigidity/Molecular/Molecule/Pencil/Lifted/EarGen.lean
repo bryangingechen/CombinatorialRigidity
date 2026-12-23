@@ -48,7 +48,7 @@ the height as an existential.
 * `eval_earPointPoly`, `earConfig_of_mem` and `Graph.earHeight_mem_liftingSpace`:
   the configuration points of ear data are polynomial in `s`, on `V₁` they are those of the base
   data, and at a picture admissible for `G` the height of ear data is a height of `G`
-  (`lem:pencil-chain-placements` (1)).
+  (`lem:pencil-chain-placements`).
 * `earConfig_first` and `earConfig_last`: the points of the first and last interior bodies lie on
   the planes `la`, `lb`.
 * `eval_bind₁_earPicturePoly`: a polynomial in the picture becomes one in the ear data.
@@ -185,7 +185,7 @@ theorem earConfig_last (s : (α × Fin 2) ⊕ α → K) (hw : xl ∉ V₁) (hfl 
 end EarDataFacts
 
 open Classical in
-/-- **The heights of ear data are lifting heights** (`lem:pencil-chain-placements` (1)): at a
+/-- **The heights of ear data are lifting heights** (`lem:pencil-chain-placements`): at a
 picture admissible for `G`, the base heights `z₁ ∈ L_{G[V₁]}(q)`, continued by planes `la`, `lb`
 agreeing with `z₁` on the closed neighbourhoods of `a`, `b` in `G[V₁]` to the first and last
 interior bodies and freely in the middle, form a height of `G`. This is
