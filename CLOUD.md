@@ -144,3 +144,4 @@ dispatch too. A running worker cannot be stopped from here, so the control is at
 | 47's items 3 and 4, two commits, 178 lines of Lean fewer (Sonnet, 20 minutes, 38 turns) | 11% to 17%, not clean | 40% to 41% | this session's review, and an Opus worker of another project |
 | 47's item 5, one commit, 158 lines of Lean fewer and five nodes restated (Opus, 25 minutes, 47 turns) | 18% to 25%, not clean | 41% to 42% | this session's review, and four Opus workers of another project |
 | 47's item 6, two commits, 787 lines of Lean fewer (Opus, 39 minutes, 85 turns) | 28% to 37%, not clean | 42% to 43% | this session's review, and workers of another project |
+| 47's item 7, one commit, 204 lines of Lean fewer (Opus, 20 minutes, 36 turns) | 37% to 41%, not clean | 43% to 44% | this session's review |

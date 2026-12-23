@@ -261,6 +261,7 @@ log's list. They were found at the close, in the history of the files.
 - Phase 47, item 7 (2026-12-23), nondegenerate realizations: no passage changed. In `pencil-nondegenerate.tex`:
   - `lem:pencil-triangle-or-degree-two`: the TeX comment on its pins, and the `\uses` of its proof, without `lem:cut-edge-decomposition`;
   - `lem:pencil-rest-lifts-trivial`: the TeX comment on its pins.
+- Phase 47, item 8 (2026-12-23), the names of the Lean files: no passage changed, only the paths in TeX comments.
 
 **Seen in `pencil-nondegenerate.tex` at the close, and not changed.** None is an error.
 
@@ -276,24 +277,26 @@ Nothing was changed for these in Phase 45. Each list is short, and says what was
 left shorter proofs to the coordinator, but for a proof with some interest of its own: Phase 47 takes most of the list, and its note
 (`notes/Phase47.md`, *Checklist* and *Blockers*) says which, and which not.
 
-- **The largest** (Phase 47, in progress: `notes/Phase47.md`): **the steps of the induction at `d = 3` follow from the general ones**, each by one application. At the
+- **The largest** (done in Phase 47, items 1, 2 and 6): **the steps of the induction at `d = 3` follow from the general ones**, each by one application. At the
   contraction both theorems compile in that form, and about 500 lines would go (`induction.md`, *Group 2*, *Findings on
   the Lean*). The same holds at a cycle and long chains (*Group 3*), at four or more interior bodies (*Group 4, first
   commit*) and at three (*Group 4, second commit*). The names of the Lean files in `Pencil/Lifted/` and
-  `Pencil/EveryDimension/` wait for this (`item12-labels.md`, Q3).
+  `Pencil/EveryDimension/` waited for this (`item12-labels.md`, Q3), and changed in item 8.
 - The search for an additive set without its split into cases: the shorter proof compiled (`induction.md`, *Group 7*).
+  Done in Phase 47, item 3.
 - The star lemmas on the affine space of placements, about 100 lines, by hand only (*Group 4*, both commits).
+  Done in Phase 47, item 5.
 - "Not adjacent" is implied at one and two interior bodies; a simpler insertion (*Group 5*; `induction-reads.md`, last
   section). Done in Phase 47, item 6.
-- For claim (c): `nondegenerate.md`, *Findings on the Lean*, and `nondegenerate-reads.md`, last section. In Phase 47, item 7: the condition
+- For claim (c): `nondegenerate.md`, *Findings on the Lean*, and `nondegenerate-reads.md`, last section. Done in Phase 47, item 7: the condition
   `h3`, the field `connected`, and one lemma for `E_Z`.
 - In the lifting chapter, statements with pins that nothing uses, and perhaps a term for the graphs "simple, connected,
   every body of degree at least two" (`lifting-reads.md`, *Recorded, not done*). The induction chapters say "graph of the
   induction" since (`def:pencil-induction-graphs`).
-- Two small ones from Phase 46's close, read only. The comments in `Lifted/GoodEar.lean` say (A) and (B) in both of the
-  meanings in section 8: the lemma's at `Graph.exists_eq_triple_of_minimal`, as in `EveryDimension/GoodEar.lean`, and the
+- Two small ones from Phase 46's close, done in Phase 47, item 8. The comments in `Lifted/DegreeTwoBody.lean` said (A) and (B) in both of the
+  meanings in section 8: the lemma's at `Graph.exists_eq_triple_of_minimal`, as in `EveryDimension/DegreeTwoBody.lean`, and the
   theorem's in the proof of
-  `Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle`. And `Nonvacuity.lean` has
+  `Graph.SimpleConnectedTwoLeDegree.exists_minimalRigid_ear_or_pendantTriangle`. And `Nonvacuity.lean` had
   `pencilNondegFeasible_iff_witness.hub_conditions` twice, where `k23_pencilHubConditions` is the same fact.
 
 ## Two open points

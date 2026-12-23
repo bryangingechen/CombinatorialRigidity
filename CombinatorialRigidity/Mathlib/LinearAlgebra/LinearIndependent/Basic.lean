@@ -67,7 +67,7 @@ others is the candidate vector `r̂`, with the redundant index's coefficient pin
 per-index unit `w i` keeps it independent on `s`. Immediate from the mathlib lemma applied
 to the restricted family `s.restrict v`, since `LinearIndepOn` unfolds to exactly that. The
 rigidity project uses it to transport independence along a pointwise nonzero rescaling
-(`linearIndepOn_of_forall_smul`, `Molecular/Molecule/Pencil/Lifted/GenericBase.lean`).
+(`linearIndepOn_of_forall_smul`, `Molecular/Molecule/Pencil/Lifted/DistinctPanels.lean`).
 
 `LinearIndependent.pair_map` completes mathlib's `pair_iff`/`pair_symm_iff`/`pair_iff'` family
 with the missing functoriality step: an injective linear map carries an independent *pair* to an

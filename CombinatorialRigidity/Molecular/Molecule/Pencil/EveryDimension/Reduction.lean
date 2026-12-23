@@ -5,8 +5,8 @@ Authors: Bryan Gin-ge Chen
 -/
 module
 
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Arms
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Coverage
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.ReductionCases
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.LiftedRank
 
 /-!
 # The reduction over loopless multigraphs, in every dimension
@@ -20,12 +20,12 @@ that assembles it in every dimension (`sec:pencil-reduction`,
 (`HasGradedPencilRealization`), and an adjacent-distinct one (`HasGradedDistinctPencilRealization`)
 when it is simple. The reduction realizes the loopless multigraph `G ＼ L`, for `L` the set of loops
 of `G`, and the loops get their hinges once, at the end. The lemma on loops and the cases on at
-most two bodies, at a cut edge and at parallel edges are from `EveryDimension/Arms.lean`; the case
-of a simple two-edge-connected multigraph is an adjacent-distinct realization of the whole
+most two bodies, at a cut edge and at parallel edges are from `EveryDimension/ReductionCases.lean`;
+the case of a simple two-edge-connected multigraph is an adjacent-distinct realization of the whole
 multigraph (`Graph.hasGradedDistinctPencilRealization_of_twoEdgeConnected`,
-`EveryDimension/Coverage.lean`), which takes no induction hypothesis. At `d = 3` the theorem gives
+`EveryDimension/LiftedRank.lean`), which takes no induction hypothesis. At `d = 3` the theorem gives
 the first two conjuncts of the conditioned pair, through `Graph.graded_pencil_claims`
-(`pencilClaims_of_nonempty`, `Lifted/Statements.lean`).
+(`pencilClaims_of_nonempty`, `Lifted/RealizationTheorem.lean`).
 
 ## Main results
 

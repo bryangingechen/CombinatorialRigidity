@@ -5,7 +5,7 @@ Authors: Bryan Gin-ge Chen
 -/
 module
 
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.CoverageCut
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.SmallerGraphs
 public import CombinatorialRigidity.Molecular.Induction.SparseDeficiency
 
 /-!

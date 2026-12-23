@@ -1061,7 +1061,7 @@ at the open (`notes/Phase40-design.md` §4 *Genericity*): dominance,
 (MC-18)(b); the two-scale and flat limits in contraction, (MC-37),
 (MC-66), (MC-69); semicontinuity at chord points. As landed:
 - "The general point of `X₀` attains" is `Graph.HasLiftedRank`
-  (`Carrier.lean`): a nonzero polynomial on pictures and, over each
+  (`Lifted/LiftingSpace.lean`): a nonzero polynomial on pictures and, over each
   picture off its zero set, a polynomial nonzero somewhere on the fibre
   `L(q)`, off whose zero set the rank is the target. The component `X₀`
   itself, (MC-2)'s vector bundle and its irreducible closure, is never
@@ -1069,9 +1069,9 @@ at the open (`notes/Phase40-design.md` §4 *Genericity*): dominance,
   both to the line through their witnesses
   (`MvPolynomial.exists_mem_eval_ne_zero₂`).
 - The contraction's limits run along a polynomial curve in `t`: the
-  picture `q(t)` (`contractPicturePoly`, `ContractCurve.lean`) and its
+  picture `q(t)` (`contractPicturePoly`, `ContractionCurve.lean`) and its
   configuration (`contractConfigPolyGrade`,
-  `EveryDimension/ContractAdditive.lean`).
+  `EveryDimension/Contraction.lean`).
 - **ORBIT, the worked case (2026-09-26).** (MC-46)'s proof of the
   open-ear cell `k = 2`, `a ≁ b`, `δ₂ ≥ 2`, with (MC-138)'s orbit table,
   counts dimensions of incidence varieties and orbits, which has no
@@ -1083,7 +1083,7 @@ at the open (`notes/Phase40-design.md` §4 *Genericity*): dominance,
   posed: a refined degeneration link, (MC-173), by two curve families,
   and a parametrized incidence, (MC-174), in place of (MC-18)(b)'s
   divisibility argument for dominance. (MC-174) landed as
-  `exists_incidence` (`Orbit.lean`): a linear map of rank at least two
+  `exists_incidence` (`ShortChains.lean`): a linear map of rank at least two
   on a subspace, a polynomial nonzero somewhere on it and a nonzero
   polynomial on `K²` meet at a common point. No orbit is computed
   anywhere on the route, and the new argument went through the workbook

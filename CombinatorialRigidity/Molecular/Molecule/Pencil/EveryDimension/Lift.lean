@@ -6,8 +6,8 @@ Authors: Bryan Gin-ge Chen
 module
 
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.ZariskiOpen
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Collineation
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Carrier
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.LinearMapsOfNormals
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.LiftedPicture
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 
 /-!

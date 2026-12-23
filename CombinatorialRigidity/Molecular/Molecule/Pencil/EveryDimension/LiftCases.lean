@@ -7,7 +7,7 @@ module
 
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Characterization
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.LiftSmall
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Ear
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.ChainRank
 
 /-!
 # The pendant, the ear and the pendant triangle

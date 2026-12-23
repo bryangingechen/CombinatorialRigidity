@@ -11,8 +11,8 @@ public import CombinatorialRigidity.JacobsTheorem
 public import CombinatorialRigidity.LamanTheorem
 public import CombinatorialRigidity.Molecular.GenericLift.HingeGeneric
 public import CombinatorialRigidity.Molecular.GenericLift.PanelGeneric
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Generic
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Statements
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.NondegenerateRank
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.RealizationTheorem
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.Pair
 public import CombinatorialRigidity.PebbleGame.Correctness
 public import Mathlib.Combinatorics.SimpleGraph.Star
@@ -843,15 +843,14 @@ private theorem k23_not_adj_of_degree_two {x₁ x₂ : Fin 2 ⊕ Fin 3} (h₁ : 
 `Graph.SimpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle`,
 `lem:pencil-triangle-or-degree-two`): it satisfies the standing hypotheses
 (`k23_simpleConnectedTwoLeDegree`), it is two-edge-connected as a `0`-dof-graph
-(`Graph.twoEdgeConnected_of_isKDof_zero`), it has five bodies, its closed hub-neighbourhoods and
-triangles meet the conditions of a nondegeneracy-feasible graph
-(`PencilNondegFeasible.hub_conditions`), and its own body set is planar-rigid
-(`k23_deficiency_two`). The other outcome, a pendant triangle, asks two adjacent bodies of degree
-two, which `K_{2,3}` lacks (`k23_not_adj_of_degree_two`). -/
+(`Graph.twoEdgeConnected_of_isKDof_zero`), it has five bodies, it satisfies the two hub conditions
+(`k23_pencilHubConditions`), and its own body set is planar-rigid (`k23_deficiency_two`). The other
+outcome, a pendant triangle, asks two adjacent bodies of degree two, which `K_{2,3}` lacks
+(`k23_not_adj_of_degree_two`). -/
 private theorem k23_exists_goodEar : ∃ W₀ x a b, (K₂₃).IsPencilGoodEar W₀ x a b := by
   rcases k23_simpleConnectedTwoLeDegree.exists_goodEar_or_pendantTriangle
     (Graph.twoEdgeConnected_of_isKDof_zero (n := 2) (by decide) k23_deficiency_two) (by simp)
-    pencilNondegFeasible_iff_witness.hub_conditions
+    k23_pencilHubConditions
     ⟨_, subset_rfl, by simp, by rw [Graph.induce_vertexSet]; exact k23_deficiency_two⟩ with
     ⟨x₁, x₂, c, h₁, h₂, h₁₂, -⟩ | h
   · exact absurd h₁₂ (k23_not_adj_of_degree_two h₁ h₂)
@@ -878,10 +877,10 @@ theorem holdsGenerally_earFree_witness : ∃ W₀ x a b, (K₂₃).IsPencilGoodE
 /-- **Distinct points and distinct panels at the deficiency rank, at `K_{2,3}`**:
 `exists_hasPencilPanelRealization_distinct` (`thm:pencil-distinct-points-panels`) over `ℝ` at the
 complete bipartite graph `K_{2,3}`, with every hypothesis discharged. `K_{2,3}` is simple
-(`ofSimpleGraph_simple`), its hubs have at most two neighbours that are hubs, as it is
-nondegeneracy-feasible (`pencilNondegFeasible_iff_witness`), and it is bipartite, so it has no
-triangle. Its deficiency is zero, as its planar deficiency is (`k23_deficiency_two`), so the rank is
-`6 · (5 - 1) = 24`. Its five bodies form a planar-rigid set. -/
+(`ofSimpleGraph_simple`), its hubs have at most two neighbours that are hubs
+(`k23_pencilHubConditions`), and it is bipartite, so it has no triangle. Its deficiency is zero, as
+its planar deficiency is (`k23_deficiency_two`), so the rank is `6 · (5 - 1) = 24`. Its five bodies
+form a planar-rigid set. -/
 theorem exists_hasPencilPanelRealization_distinct_witness :
     ∃ (F : BodyHingeFramework ℝ 2 (Fin 2 ⊕ Fin 3) _) (normal point : Fin 2 ⊕ Fin 3 → Fin 4 → ℝ),
       HasPencilPanelRealization (K₂₃) F normal point ∧
@@ -890,7 +889,7 @@ theorem exists_hasPencilPanelRealization_distinct_witness :
       Module.finrank ℝ (Submodule.span ℝ F.rigidityRows) = 24 := by
   obtain ⟨F, normal, point, hF, hdist, hrank⟩ := exists_hasPencilPanelRealization_distinct
     (K := ℝ) (ofSimpleGraph_simple _) ⟨Sum.inl 0, by simp⟩
-    pencilNondegFeasible_iff_witness.hub_conditions.1 (by
+    k23_pencilHubConditions.1 (by
       rintro (i | i) (j | j) (l | l) ⟨_, h₁, -⟩ ⟨_, h₂, -⟩ ⟨_, h₃, -⟩ <;> simp at h₁ h₂ h₃)
   refine ⟨F, normal, point, hF, hdist, ?_⟩
   have h3 : (K₂₃).deficiency 3 = 0 :=

@@ -143,8 +143,8 @@ theorem _root_.Graph.mem_closedNbhd_comm {G : Graph α β} {v w : α} (h : w ∈
 neighbourhood** (`def:pencil-induction-graphs`): its neighbours, which in a simple graph are as
 many as
 its degree, and itself, which is none of them, as `G` has no loops. From it
-`Graph.SimpleConnectedTwoLeDegree.three_le_ncard_closedNbhd` (`Lifted/Cut.lean`) gives the
-bound of the standing hypotheses. -/
+`Graph.SimpleConnectedTwoLeDegree.three_le_ncard_closedNbhd` (`Lifted/SubgraphsAndPaths.lean`) gives
+the bound of the standing hypotheses. -/
 theorem _root_.Graph.three_le_ncard_closedNbhd [Finite α] {G : Graph α β} (hS : G.Simple)
     {v : α} (hdeg : 2 ≤ G.degree v) : 3 ≤ (G.closedNbhd v).ncard := by
   have hnot : v ∉ N(G, v) := fun h => by

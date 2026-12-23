@@ -5,9 +5,9 @@ Authors: Bryan Gin-ge Chen
 -/
 module
 
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.ConditionLinear
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.SpanOfClosedNbhd
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Stars
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Ear
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.ChainRank
 
 /-!
 # Two closed neighbourhoods of an ear meet in a subspace of general dimension

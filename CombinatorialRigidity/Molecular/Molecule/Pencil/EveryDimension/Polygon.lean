@@ -7,7 +7,7 @@ module
 
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Embedding
 public import CombinatorialRigidity.Mathlib.Data.Fin.Basic
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Carrier
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.LiftedPicture
 
 /-!
 # Closed polygons with independent joins, in every dimension

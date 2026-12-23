@@ -17,7 +17,7 @@ and `Matrix.isUnit_iff_isUnit_det`; over a field the fused determinant form
 here. The combinatorial-rigidity project uses it in `Molecular/Molecule/Pencil/`
 (`cross₃_ne_zero_iff_linearIndependent` in `Chart.lean`) and in its `Lifted/`
 (`Graph.IsAdmissiblePicture.exists_mvPolynomial` and `Graph.exists_isAdmissiblePicture` in
-`Carrier.lean`, `exists_det_poly` in `GenericBase.lean`, and `Configuration.lean`).
+`LiftingSpace.lean`, `exists_det_poly` in `DistinctPanels.lean`, and `LiftedPicture.lean`).
 
 `LinearIndependent.eq_zero_of_forall_dotProduct_eq_zero` is the kernel form of
 `Matrix.mulVec_injective_iff_isUnit`: a vector with dot product zero against the `n` independent

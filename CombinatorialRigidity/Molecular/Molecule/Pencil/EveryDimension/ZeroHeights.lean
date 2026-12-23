@@ -5,9 +5,9 @@ Authors: Bryan Gin-ge Chen
 -/
 module
 
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Carrier
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.LiftedPicture
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Embedding
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Witness
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.OneLiftedPicture
 
 /-!
 # Zero heights

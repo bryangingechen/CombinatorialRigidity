@@ -494,7 +494,7 @@ theorem exists_eq_panelSupportExtensor_of_ne_zero {k : ℕ} {C : ScrewSpace K k}
 read at whatever bodies `ends` names, and may be zero, while `HasCoplanarPanelRealization` asks
 for a nonzero hinge at every label. So the framework of part (1) is `toPatchedBodyHinge`, which
 keeps the panel hinges at the edges and puts a fixed nonzero one elsewhere, as
-`pencilConfigFramework` does at grade `2` (`Pencil/Lifted/Configuration.lean`); it has the
+`pencilConfigFramework` does at grade `2` (`Pencil/Lifted/LiftedPicture.lean`); it has the
 rows of the panel-hinge framework (`span_rigidityRows_toPatchedBodyHinge`). -/
 
 namespace PanelHingeFramework

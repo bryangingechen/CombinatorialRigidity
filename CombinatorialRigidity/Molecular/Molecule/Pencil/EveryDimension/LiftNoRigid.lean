@@ -7,7 +7,7 @@ module
 
 public import CombinatorialRigidity.Mathlib.LinearAlgebra.Pi
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.LiftCutEdge
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.GenericBase
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.DistinctPanels
 
 /-!
 # Lifts of full rank without a planar-rigid set
@@ -18,7 +18,7 @@ general configuration attains in dimension `d = r + 3`, has nondegenerate realiz
 full rank in dimension `d` (`hasNondegLiftRank_of_forall_deficiency_two_ne_zero`).
 
 A nondegenerate configuration `(q, z⁰)` over a general picture is the realization `r*` in dimension
-three (`isNondeg_pencilConfig_of_planeDiff`, `Lifted/GenericBase.lean`): its first height
+three (`isNondeg_pencilConfig_of_planeDiff`, `Lifted/DistinctPanels.lean`): its first height
 `z⁰` has the planes of any two distinct bodies distinct (`exists_planeDiff_ne_zero_poly`), and the
 other heights of an attaining `z` are a lift of it
 (`mem_liftMaps_pencilConfigPoint_iff`, `liftNormal_pencilConfigPoint`). `dim L̃` is least at `r*`

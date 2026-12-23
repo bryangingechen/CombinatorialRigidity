@@ -34,8 +34,7 @@ copy-paste. See `DESIGN.md` "Mirror directory".
   `Fin k`, adds `k` to the cardinality: `(s ∪ range z).ncard = s.ncard + k`. Fuses
   `Set.ncard_union_eq`, the disjointness of `s` and `range z`, `Set.ncard_range_of_injective`
   and `Nat.card_fin`. The combinatorial-rigidity project uses it to count the bodies of an ear
-  or of a chain of bridges in `Molecular/Molecule/Pencil/Lifted/` (`Cut.lean`,
-  `Ear.lean`, `Orbit.lean`).
+  or of a path of bridges in `Molecular/Molecule/Pencil/`.
 * `Set.ncard_range_le` — `(range f).ncard ≤ Nat.card ι` for `[Finite ι]`. Fuses
   `Nat.card_coe_set_eq` and `Finite.card_range_le`.
 * `Set.ncard_eq_ncard_preimage_inl_add_ncard_preimage_inr` — a finite set of a sum type has

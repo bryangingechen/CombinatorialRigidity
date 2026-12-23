@@ -5,7 +5,7 @@ Authors: Bryan Gin-ge Chen
 -/
 module
 
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Bridge
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.LiftingSpaceDimension
 
 /-!
 # How many parameters the pencil realizations have

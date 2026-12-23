@@ -1215,7 +1215,7 @@ configuration space attains the generic rank, discharged the two statements Phas
 carries (`X0Dist`, `X0Gen`, as the theorems `x0Dist`, `x0Gen`), and so **proved the pencil realization theorem outright over every infinite
 field**: `pencil_realization_theorem` (every spanning multigraph, `pencil_realization_theorem_of_X0 x0Dist x0Gen`) and
 the stronger `pencilClaims_of_nonempty` (every multigraph with at least one body), in
-`Molecule/Pencil/Lifted/Statements.lean`, with the new chapter `main-component.tex`. The
+`Molecule/Pencil/Lifted/RealizationTheorem.lean`, with the new chapter `main-component.tex`. The
 layers, by stable code: **SPINE2** (40a) weakened the landed Theorem 5.5/5.6 chain, the generic-lift
 rank theorems and the molecular conjecture in place from `n ≥ 3` to `n ≥ 2`, so the planar case,
 Jackson–Jordán's pin-collinear theorem (*Discrete Comput. Geom.* **40**(2) (2008) 258–278), is proved
@@ -1286,7 +1286,7 @@ panel theorem (KT Theorem 5.6) among them. `d = 2` (Jackson–Jordán's pin-coll
 `d = 3` (Phase 40) were formalized; the phase **proved the pencil realization theorem in every
 dimension `d ≥ 3` over every infinite field**, apparently new mathematics (no literature result was
 found), first on paper and then in Lean: `Graph.graded_pencil_claims`
-(`Pencil/EveryDimension/Generic.lean`, `cor:pencil-claims`) gives every multigraph with a body a
+(`Pencil/EveryDimension/NondegenerateRank.lean`, `cor:pencil-claims`) gives every multigraph with a body a
 pencil realization at the deficiency rank in dimension `d`, an adjacent-distinct one when it is
 simple, and a generic one when it is simple and nondegeneracy-feasible, Phase 40's three conjuncts
 at `d = 3`. By stable code: **PD-RECON** (42a) found most of Phase 40's induction and Phase 39's

@@ -7,7 +7,7 @@ module
 
 public import CombinatorialRigidity.Mathlib.LinearAlgebra.Pi
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Lift
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Arms
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.ReductionCases
 public import CombinatorialRigidity.Molecular.AlgebraicInduction.DeficiencyBound
 
 /-!

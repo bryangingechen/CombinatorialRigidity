@@ -449,7 +449,7 @@ chain for exactly the fact mathlib already states directly:
 (`@[simp]`, `Mathlib.Data.Set.Card`). Reach for it (or its `.symm`)
 first; `simpa using h` also fires since it's tagged `@[simp]`. Cost:
 40-cleanup B5 found four two-step chains doing exactly this
-(`Lifted/Flat.lean`, `Pencil/Motive.lean`, `Pencil/Witness.lean`).
+(`Lifted/LiftingPlanes.lean`, `Pencil/Motive.lean`, `Pencil/Witness.lean`).
 
 ### A `Set` of a polynomial's roots — use `Polynomial.finite_setOfPred_isRoot`, not `.roots.toFinset`
 
@@ -461,7 +461,7 @@ the `Multiset.mem_toFinset` / `Polynomial.mem_roots hp` unfold pair
 from the membership step — `Set.mem_ofPred_eq` (or nothing at all)
 is enough once the target is stated over `{x | p.IsRoot x}` instead of
 `↑p.roots.toFinset`. Two sites, same shape, in 40-cleanup B5
-(`Lifted/Bridge.lean` and a file since deleted; Phase 43c deleted both sites).
+(`Lifted/LiftingSpaceDimension.lean` and a file since deleted; Phase 43c deleted both sites).
 
 ---
 
@@ -1566,7 +1566,7 @@ contragredient of `g` (the `h` with `g x ⬝ᵥ h y = x ⬝ᵥ y`, packaged as a
 `Matrix.toLinearEquiv' ((toMatrix' g)⁻¹ᵀ)`; get its `Invertible` instance via
 `Matrix.invertibleOfIsUnitDet` + the field fact `isUnit_iff_ne_zero` (no `IsUnit.ring_inverse`
 lemma). All from `exists_reposition_planes` (`Pencil/EveryDimension/TwoPencil.lean`) and
-`exists_contragredient_linearEquiv` (`Pencil/EveryDimension/Arms.lean`); first met in Phase 39 W3-L4, in a
+`exists_contragredient_linearEquiv` (`Pencil/EveryDimension/ReductionCases.lean`); first met in Phase 39 W3-L4, in a
 `K⁴` form of the first that Phase 45d deleted with its node's second statement.
 
 ## 24. Need a conjunction hypothesis both destructured *and* passed whole to a sibling lemma — use `.1`/`.2.1`/… projections, not `obtain`
@@ -1590,7 +1590,7 @@ G.crossingEdges f` itself, not just its pieces): `rintro e ⟨heG, x, y, hlink, 
 `rcases`/`obtain` clear a bare local hypothesis, so `obtain ⟨heG, x, y, hlink, hxy⟩ := id he`
 destructures while leaving `he` untouched for reuse (`Graph.deficiency_induce_le_of_ear_of_merge`
 and `Graph.splitOff_deficiency_le_of_eq_left`, `Induction/SplitOffDeficiency.lean` /
-`Lifted/Ear.lean`, Phase 40h B2).
+`Lifted/ChainRank.lean`, Phase 40h B2).
 
 ## 25. "Injective near `q₀`, with a polynomial inverse" — left-multiply by a left inverse at `q₀`, not a nonzero minor
 
@@ -1668,7 +1668,7 @@ mechanism runs in reverse to **fold** a raw expression back into a named `def`: 
 `exists_eq_ciSup_of_finite` produces `hf : G.partitionDef n f = ⨆ f : {f // f u = f v},
 G.partitionDef n f.1`, `rw [← Graph.deficiencyMerged] at hf` recognizes the `iSup` as
 `deficiencyMerged`'s own body and folds it, no `change`/`show` needed. (Phase 40-cleanup B6b,
-`Lifted/{Contract,ContractAdditive,ContractCurve,Configuration,CoverageCut}.lean`,
+`Lifted/{ContractionCurve,LiftedPicture,SmallerGraphs}.lean`,
 `Induction/SparseDeficiency.lean`.)
 
 **A genuine keep: a bundled morphism's `{ toFun := …, map_add' := ⋯, … }` structure literal,
@@ -1683,7 +1683,7 @@ literal `LinearMap.mk` pattern), and even when a `simp only [hφ, LinearMap.comp
 value inside an opaque auto-generated field proof to abstract it uniformly. `change`/`show` sidesteps
 both failure modes by asking the kernel for defeq directly, without either the
 coercion-syntax mismatch or the dependent-motive walk. Keep the `change`, reason **coe-defeq**;
-don't spend a second round trying another simp set. (Phase 40-cleanup B6b, `Flat.lean` 544,
+don't spend a second round trying another simp set. (Phase 40-cleanup B6b, `Lifted/LiftingPlanes.lean`,
 and two sites in a since-deleted file — all three ScrewSpace/`LinearMap`-carrier terms.)
 
 **`simp only [F]` can over-reduce a piecewise `let`/`set` whose branches compare the bound
@@ -1696,7 +1696,7 @@ chain can no longer match (`ite_eq_left rfl` expects `if ?a = ?a then … else �
 … else …`) — a real elaboration failure, confirmed via `lean_diagnostic_messages`, not a `lean_goal`
 display artifact. `dsimp only [F]` unfolds `F` the same way without invoking any simp-proc, leaving
 the literal `if w = c₁ then …` pattern intact for the `rw` chain that follows. (Phase 40-cleanup
-B6c, `Ear.lean`'s `earExtend_mem_liftingSpace`, the piecewise `let z := fun w => if w ∈ V₁ then …
+B6c, `Lifted/ChainRank.lean`'s `earExtend_mem_liftingSpace`, the piecewise `let z := fun w => if w ∈ V₁ then …
 else if w = x ⟨0, …⟩ then … else if w = x ⟨k - 1, …⟩ then … else if w ∈ Set.range x then … else 0`.)
 
 ## 28. A set equality consumed only by a monotone conclusion — prove the one inclusion

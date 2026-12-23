@@ -115,7 +115,7 @@ to be re-derived by re-reading entries later.
   `lem:pencil-jj-rescale` was dropped as a node.
 - **Friction:** `lem:panel-hinge-dual-molecular` (`molecule-modelling.tex`, seven pins) pins
   `PanelHingeFramework.supportExtensor_ofNormals_smul` and `…infinitesimalMotions_ofNormals_smul`
-  for its part (2). Both are declared in `Pencil/Lifted/Bridge.lean`, and nothing outside
+  for its part (2). Both are declared in `Pencil/Lifted/LiftingSpaceDimension.lean`, and nothing outside
   that file calls them: the second calls the first, and the proof of `lem:pencil-planar-framework-general` calls
   the first and, through the rank form, the second. With the dropped node gone, that lemma's pin
   reached the duality lemma through them, a missing edge of `scripts/blueprint-deps.py`, so
@@ -173,7 +173,7 @@ to be re-derived by re-reading entries later.
 - **Status:** mirror-candidate.
 
 ### [mirror-candidate] The rank after two bodies are identified sits with its one caller
-- **Where it bit:** Phase 45d item 17, `Molecule/Pencil/EveryDimension/Arms.lean`
+- **Where it bit:** Phase 45d item 17, `Molecule/Pencil/EveryDimension/ReductionCases.lean`
   (`BodyHingeFramework.finrank_span_rigidityRows_eq_add_of_identify`).
 - **Friction:** the lemma is about any two body-hinge frameworks `F`, `Fc` on the same bodies: if
   the motions of `F` are those of `Fc` with `S b = S a`, and `b` is free in `Fc`, the rows of `F`
@@ -349,16 +349,16 @@ slot*). No date is set: a question for a cleanup round's open, or a session with
 - **Where it bit:** Phase 45c item 15, the two contraction theorems
   (`Graph.HasLiftedRank.of_additiveContract`, `Graph.HasLiftedRankGrade.of_additiveContract`), which
   now take `G.Simple` and build `G.SimpleConnectedTwoLeDegree` in the proof; the same five-line
-  structure literal is in `Graph.HasLiftedRankGrade.of_twoEdgeConnected` (`EveryDimension/Coverage.lean`) and
-  the proof in `EveryDimension/Generic.lean`.
+  structure literal is in `Graph.HasLiftedRankGrade.of_twoEdgeConnected` (`EveryDimension/LiftedRank.lean`) and
+  the proof in `EveryDimension/NondegenerateRank.lean`.
 - **Friction:** no lemma packages `Graph.preconnected_of_twoEdgeConnected` and
   `Graph.two_le_degree_of_twoEdgeConnected` into the standing hypotheses.
 - **Proposed fix:** `Graph.SimpleConnectedTwoLeDegree.of_twoEdgeConnected (hS : G.Simple)
-  (htec : G.TwoEdgeConnected) (hV : 2 ≤ V(G).ncard)` in `Lifted/Cut.lean`, beside the
+  (htec : G.TwoEdgeConnected) (hV : 2 ≤ V(G).ncard)` in `Lifted/SubgraphsAndPaths.lean`, beside the
   structure, and the four sites rewritten to it (left out of item 15 to keep the edit to the
   declarations it named).
 - **Status:** resolved (Phase 45d, S18): `Graph.SimpleConnectedTwoLeDegree.of_twoEdgeConnected` in
-  `Lifted/Cut.lean`, at the four sites; it asks `2 ≤ V(G).ncard`, which is all
+  `Lifted/SubgraphsAndPaths.lean`, at the four sites; it asks `2 ≤ V(G).ncard`, which is all
   `two_le_degree_of_twoEdgeConnected` needs.
 ### [idiom] 45d item 14 (b): `rw [hz.1 w hw]` cannot see `z w` under `↑⟨z, hz⟩ w`, and `if_pos`/`if_neg` are deprecated
 
@@ -438,7 +438,7 @@ occurrence each.
 - **Status:** idiom. **Lifted to:** TACTICS-QUIRKS *Symptom index* (2).
 
 ### [idiom] 42m build 6b: a `pair_iff` applied to a `![…]` lemma inline times out, and four small traps
-- **Where it bit:** Phase 42m, `Pencil/EveryDimension/EarFree.lean` (`span_pencilConfigPoint_eq_top`,
+- **Where it bit:** Phase 42m, `Pencil/EveryDimension/TrivialLifts.lean` (`span_pencilConfigPoint_eq_top`,
   `isTrivialLift_of_finrank_baseLiftSpaceTilde_le`, `holdsGenerally_earFree`).
 - **Friction:** (1) `(LinearIndependent.pair_iff.1 (planeNormal_pair hne)) c₁ (-c₂) (by …)` hit
   *"(deterministic) timeout at `whnf`"* at the argument, as build 3's pair-flip did: bind
@@ -458,7 +458,7 @@ occurrence each.
   pair-flip, its second occurrence).
 
 ### [idiom] 42m build 6: a helper's `if h ∈ X` under `open Classical` does not meet a caller's `X := W₀ \ {x}`, and three small traps
-- **Where it bit:** Phase 42m, `Pencil/EveryDimension/EarFree.lean` (`exists_linearIndepOn_of_finrank`,
+- **Where it bit:** Phase 42m, `Pencil/EveryDimension/TrivialLifts.lean` (`exists_linearIndepOn_of_finrank`,
   called from `exists_earExtend_poly`).
 - **Friction:** (1) the helper stated `fun h => if h ∈ X then m h else …` under `open Classical in`;
   the caller's `classical` with `set X := W₀ \ {x}` synthesized `h ∈ W₀ \ {x}`'s sdiff instance,
@@ -546,8 +546,8 @@ occurrence each.
   `EveryDimension/Realization.lean`). `dotPerp_inf` and `finrank_dotPerp_add` are since deleted, with the
   proof they served (Phase 46 item 3).
 
-### [mirror-candidate] 42k build 2: the one-edge count and the two-body edge lemma sit in `Pencil/EveryDimension/Arms.lean`
-- **Where it bit:** Phase 42k, build 2 (`lem:pencil-reduction-two-bodies`), `Pencil/EveryDimension/Arms.lean`:
+### [mirror-candidate] 42k build 2: the one-edge count and the two-body edge lemma sit in `Pencil/EveryDimension/ReductionCases.lean`
+- **Where it bit:** Phase 42k, build 2 (`lem:pencil-reduction-two-bodies`), `Pencil/EveryDimension/ReductionCases.lean`:
   `finrank_span_rigidityRows_of_single_edge` (a framework on two bodies and one edge with a
   nonzero hinge has rank `D − 1`, its target) is about `BodyHingeFramework` rows and the
   deficiency, beside `BodyHingeFramework.finrank_span_rigidityRows_add_deficiency_le`
@@ -566,9 +566,9 @@ occurrence each.
 - **Status:** mirror-candidate (retagged from `open` at HOMES task 10, which moved the count,
   unchanged at `m + 1`, beside `finrank_span_rigidityRows_add_deficiency_le` in
   `GenericityDevice.lean`; the round moves lemmas as they are, so no form at `k`). The graph lemma
-  stays in `EveryDimension/Arms.lean`, its own bar unmet (`notes/Phase42-homes.md` *Scope*).
+  stays in `EveryDimension/ReductionCases.lean`, its own bar unmet (`notes/Phase42-homes.md` *Scope*).
 
-### [idiom] Three snags transcribing 42k's base and cut cases to `EveryDimension/Arms.lean`
+### [idiom] Three snags transcribing 42k's base and cut cases to `EveryDimension/ReductionCases.lean`
 - **Where it bit:** Phase 42k's recon spike of the base and cut cases (build 2).
 - **Friction:** (1) the glue's goal `finrank K ↥((fun v => if v ∈ V₁ then plane₁ v else plane₂ v)
   v) = 3`: `simp only [h, ↓reduceIte]` reports `h` unused and `split_ifs` leaves the `if`, as the
@@ -594,7 +594,7 @@ occurrence each.
 - **Status:** idiom.
 
 ### [idiom] `simp` turns `(0 : Fin 3).castSucc` into `0` before a lemma stated at `j.castSucc` can fire
-- **Where it bit:** Phase 42i, `Pencil/EveryDimension/StarsThree.lean` (`exists_mvPolynomial_starsThree`),
+- **Where it bit:** Phase 42i, `Pencil/EveryDimension/StarsThreeBodies.lean` (`exists_mvPolynomial_starsThree`),
   reading the three joins of the path `pa, Y 0, Y 1, pb` at `j = 0, 1, 2`.
 - **Friction:** the local `hpvL : pathVertex a x b j.castSucc = ![a, x 0, x 1] j` (and `hpvR` at
   `j.succ`, each `fin_cases j <;> rfl`) did nothing inside `simpa [hpvL, hpvR, …] using h 0`: simp
@@ -607,7 +607,7 @@ occurrence each.
 - **Status:** resolved in-proof (usage note).
 
 ### [resolved] No `Fin.val_succAbove` in mathlib
-- **Where it bit:** Phase 42h, `Pencil/EveryDimension/Short.lean`: `coe_succAbove_one` and
+- **Where it bit:** Phase 42h, `Pencil/EveryDimension/ChainStep.lean`: `coe_succAbove_one` and
   `coe_succAbove_two` (the value of `(1 : Fin (n + 3)).succAbove j` and of
   `(2 : Fin (n + 4)).succAbove j`: `j` below the pivot, else `j + 1`), for the index bookkeeping of
   `pathVertex_comp_succAbove_one` and `span_joins_succAbove_two`.
@@ -653,7 +653,7 @@ occurrence each.
 
 ### [idiom] `Set.nonempty_of_ncard_ne_zero (by omega)` against `V(G.induce Y).Nonempty` needs `(s := Y)`
 - **Where it bit:** Phase 42d, COUNT-B: `Graph.SimpleConnectedTwoLeDegree.exists_additiveCoreAt`
-  (`Pencil/EveryDimension/TheoremS.lean`; deleted with Theorem S in every dimension, Phase 43c slice B, the
+  (`Pencil/EveryDimension/AdditiveSet.lean`; deleted with Theorem S in every dimension, Phase 43c slice B, the
   idiom standing), passing `Y.Nonempty` to `Graph.deficiency_eq_zero_of_deficiency_eq_zero_of_le`
   at `G.induce Y`.
 - **Friction:** the expected type `V(G.induce Y).Nonempty` assigns `s := V(G.induce Y)`, so the
@@ -664,7 +664,7 @@ occurrence each.
 
 ### [idiom] `(1 : Fin (k + 1)).val` at a variable `k` needs `Fin.val_one'` and `Nat.mod_eq_of_lt`
 - **Where it bit:** Phase 42d, COUNT-B: `Graph.IsOpenEar.exists_additiveCoreAt_of_partitionDef_nonpos`
-  (`Pencil/EveryDimension/TheoremS.lean`), `(⟨0, _⟩ : Fin k).succ = 1` with `hk : 2 ≤ k`.
+  (`Pencil/EveryDimension/AdditiveSet.lean`), `(⟨0, _⟩ : Fin k).succ = 1` with `hk : 2 ≤ k`.
 - **Friction:** `Fin.ext (by simp; omega)` leaves `1 % (k + 1)` for omega's atom; the
   `pathVertex_eq_of_val_eq_succ` goals of the same proof closed by `simp; omega`.
 - **Fix:** `ext; simp only [Fin.val_succ, Fin.val_one', Nat.mod_eq_of_lt (show 1 < k + 1 by omega)]`.
@@ -696,16 +696,16 @@ occurrence each.
   `fun w => 0` left by `simp [padHeights, hi]` closes with `← Pi.zero_def` in the simp set.
 - **Proposed fix:** none for one consumer; a value-bound `gradeEmbed_apply_of_lt`
   (`gradeEmbed h x j = x ⟨j, _⟩` for `↑j < k' + 1`) would shorten a second.
-- **Recurred:** Phase 44 slice 3a, `pencilConfigPointGrade_flat` (`Pencil/EveryDimension/GluedEnds.lean`):
+- **Recurred:** Phase 44 slice 3a, `pencilConfigPointGrade_flat` (`Pencil/EveryDimension/RelativeScrews.lean`):
   the case `m' = 0` of `pencilConfigPointGrade_padHeights` with
   `pencilConfigPointGrade_eq_pencilPicturePoint`, reproved in 9 lines, as `EveryDimension/ZeroHeights.lean`
-  is outside `GluedEnds.lean`'s import closure. With all heights zero the case split closes at once
+  is outside `RelativeScrews.lean`'s import closure. With all heights zero the case split closes at once
   (`gradeEmbed_apply_eq_zero` then `simp` at a height). A seventh duplication between the two
   layers, beside `notes/pencil-scenes/simplify-ii.md`'s six. Phase 47 deleted the files that put
-  `EveryDimension/ZeroHeights.lean` in `GluedEnds.lean`'s closure after slice 3b; it is outside again.
+  `EveryDimension/ZeroHeights.lean` in `RelativeScrews.lean`'s closure after slice 3b; it is outside again.
 - **Status:** idiom.
 ### [idiom] `module` does not see `normalsJoin`'s antisymmetry: orient the joins first
-- **Where it bit:** Phase 44 slice 3a, `gradePiSection_crossProduct` (`Pencil/EveryDimension/GluedEnds.lean`,
+- **Where it bit:** Phase 44 slice 3a, `gradePiSection_crossProduct` (`Pencil/EveryDimension/RelativeScrews.lean`,
   `lem:pencil-flat-split`): `σ (a ×₃ b) = ι a ∨ ι b`, expanded on the standard basis.
 - **Friction:** after `normalsJoin_add_left`/`_right`, `_smul_left`/`_right` and `normalsJoin_self`
   the two sides hold `normalsJoin (ι e₁) (ι e₀)` and `normalsJoin (ι e₀) (ι e₁)` as distinct atoms,
@@ -1021,7 +1021,7 @@ occurrence each.
 - **Status:** idiom.
 
 ### [idiom] Two elaboration traps applying a lemma whose conclusion only the goal fixes
-- **Where it bit:** RECONCILE round 3, task 38.23 (`Lifted/Carrier.lean`, `Ear.lean`).
+- **Where it bit:** RECONCILE round 3, task 38.23 (`Lifted/LiftingSpace.lean`, `ChainRank.lean`).
   (1) `exact congr_fun (hli.eq_zero_of_forall_dotProduct_eq_zero fun j => ?_) i` against
   `↑⟨x, hx⟩ (Sum.inr (v, i)) = ↑0 (Sum.inr (v, i))` unified `?f i` with the whole left side, not
   `?f` with `fun i => x (Sum.inr (v, i))`. (2) `have h :=
@@ -1036,7 +1036,7 @@ occurrence each.
 
 ### [idiom] A hypothesis that alone fixes a lemma's implicits cannot be `(by omega)`; and a new helper's proof can reach nodes its callers' nodes do not use
 - **Where it bit:** RECONCILE round 3, task 38.26 (`Graph.ne_of_deficiencyMerged_lt`,
-  `Deficiency.lean`, at four callers in `Lifted/Orbit.lean` and `SplitOff.lean`, since deleted, Phase 43c slice C).
+  `Deficiency.lean`, at four callers in `Lifted/ShortChains.lean` and `SplitOff.lean`, since deleted, Phase 43c slice C).
   (1) `Graph.ne_of_deficiencyMerged_lt (by omega)` against `a ≠ b`: `G` and `n` occur only in the
   hypothesis `G.deficiencyMerged n a b < G.deficiency n`, so `omega` ran on metavariable atoms and
   failed. (2) The first proof, through a tight partition (`Graph.exists_isTightPartition`), made
@@ -1079,7 +1079,7 @@ occurrence each.
 - **Status:** idiom.
 
 ### [mirror-candidate] No lemma that a ring hom commutes with `crossProduct`
-- **Where it bit:** Phase 40g build 2, `eval_joinPicturePoly` (`Lifted/Flat.lean`): the
+- **Where it bit:** Phase 40g build 2, `eval_joinPicturePoly` (`Lifted/LiftingPlanes.lean`): the
   flat coordinates of a join, as polynomials, evaluate to the join's coordinates.
 - **Friction:** a local `eval_crossProduct` (`fin_cases j <;> simp [cross_apply]`); loogle finds no
   `map_crossProduct` / `RingHom.map_cross`.
@@ -1123,7 +1123,7 @@ occurrence each.
 - **Status:** idiom.
 
 ### [mirror-candidate] Mathlib's `Graph` has no edge-relabelling map — `Graph.embedEdges` is project-local
-- **Where it bit:** Phase 40d BRIDGE (`Molecule/Pencil/Lifted/Bridge.lean`, which no longer
+- **Where it bit:** Phase 40d BRIDGE (`Molecule/Pencil/Lifted/LiftingSpaceDimension.lean`, which no longer
   relabels since 2026-12-21). The forms of KT Theorem 5.6 that assume nothing of the labels relabel the
   edges into `β ⊕ Fin N` to reach the fresh-label supply (`AlgebraicInduction/Theorem55.lean`). `Mathlib/Combinatorics/Graph/Maps.lean` maps vertices
   (`Graph.map`) but not edge labels, so the construction was written from the structure fields.
@@ -3445,7 +3445,7 @@ occurrence each.
 - **Status:** idiom.
 
 ### [idiom] A `private` declaration still collides with a public one of the same name in the same namespace from an imported file
-- **Where it bit:** Phase 40c FLAT, `Molecule/Pencil/Lifted/Flat.lean`: a private `stdBiv` (the field-general standard basis bivector) against `Molecule/ScrewVelocity.lean`'s public, `ℝ`-only `stdBiv`, both in `CombinatorialRigidity.Molecular`.
+- **Where it bit:** Phase 40c FLAT, `Molecule/Pencil/Lifted/LiftingPlanes.lean`: a private `stdBiv` (the field-general standard basis bivector) against `Molecule/ScrewVelocity.lean`'s public, `ℝ`-only `stdBiv`, both in `CombinatorialRigidity.Molecular`.
 - **Friction:** `private` does not make the name local; the declaration fails as already declared.
 - **Resolution:** a distinct name (`flatStdBiv`). Before naming a helper in a namespace as crowded as `CombinatorialRigidity.Molecular`, grep the import closure for the bare name.
 - **Status:** idiom.
@@ -3519,7 +3519,7 @@ occurrence each.
 - **Status:** idiom.
 
 ### [idiom] A span with every join reversed: negate the set literal element by element, then `Submodule.span_neg`
-- **Where it bit:** RECONCILE round 3 task 38.25 (`F-315`), `Lifted/Lines.lean`'s
+- **Where it bit:** RECONCILE round 3 task 38.25 (`F-315`), `Lifted/Tetrahedron.lean`'s
   `exists_insertion_two`: the reversed curve's bound spans `{p_b ∧ x₂, x₂ ∧ x₁, x₁ ∧ p_a}` where
   the goal has `{p_a ∧ x₁, x₁ ∧ x₂, x₂ ∧ p_b}`, and 36 lines (`hL`, `hR`) showed the two spans equal
   member by member. (Phase 47 replaced that proof; `exists_insertion_of_starGrade_sup` in
@@ -3550,7 +3550,7 @@ occurrence each.
 - **Status:** idiom.
 
 ### [idiom] A linear functional on `Fin n → K` as a dot product: `LinearMap.pi_apply_eq_sum_univ`
-- **Where it bit:** Phase 45b slice 5, `Lifted/Configuration.lean`'s
+- **Where it bit:** Phase 45b slice 5, `Lifted/LiftedPicture.lean`'s
   `HasPencilPanelRealization.exists_liftedPicture`: the normal of a panel after a linear
   equivalence `g` of the points is the vector `n` with `n ⬝ᵥ y = normal v ⬝ᵥ g.symm y`, the
   inverse transpose of `g` at `normal v`, and the tree has no transpose of a `LinearEquiv` of
@@ -3905,8 +3905,8 @@ limitations. Worth a once-over so future agents don't re-litigate.
 - **Where it bit:** RECONCILE round 3, task 38.24 (`F-316`): the bodies of an ear or of a chain of
   bridges, `|V₁ ∪ range x| = |V₁| + k` for an injective `x : Fin k → α` off `V₁`, written out (5 to
   7 lines) in `Graph.HasLiftedRank.of_openEar_splitOff` (`MainComponent/Short.lean`),
-  `Graph.HasLiftedRank.of_openEar_of_cert` (`Ear.lean`), `Graph.HasLiftedRank.of_openEar_one` and twice in
-  `Graph.HasLiftedRank.of_openEar_two_of_splitOff` (`Orbit.lean`), `Graph.HasLiftedRank.of_splitOff`
+  `Graph.HasLiftedRank.of_openEar_of_cert` (`ChainRank.lean`), `Graph.HasLiftedRank.of_openEar_one` and twice in
+  `Graph.HasLiftedRank.of_openEar_two_of_splitOff` (`ShortChains.lean`), `Graph.HasLiftedRank.of_splitOff`
   (`SplitOff.lean`, since deleted, Phase 43c slice C) and `Graph.HasLiftedRank.of_bridgePath` (`Cut.lean`,
   since deleted, Phase 45d).
 - **Friction:** four rewrites (`Set.ncard_union_eq`, `Set.ncard_range_of_injective`,
@@ -3919,18 +3919,18 @@ limitations. Worth a once-over so future agents don't re-litigate.
 
 ### [mirrored] `LinearIndependent.eq_zero_of_forall_dotProduct_eq_zero` — a vector orthogonal to `n` independent vectors of `Kⁿ` is zero
 - **Where it bit:** RECONCILE round 3, task 38.23 (`F-309`, `F-310`): `Graph.finrank_affineLifts`,
-  `Graph.finrank_ker_liftingMatrix` (`Lifted/Carrier.lean`),
-  `Graph.IsAdmissiblePicture.mem_liftingSpace_of_coplanar` (`Configuration.lean`) and
-  `Graph.finrank_liftingPlanes` (`Flat.lean`) each wrote it out through the unit matrix of three
+  `Graph.finrank_ker_liftingMatrix` (`Lifted/LiftingSpace.lean`),
+  `Graph.IsAdmissiblePicture.mem_liftingSpace_of_coplanar` (`LiftedPicture.lean`) and
+  `Graph.finrank_liftingPlanes` (`LiftingPlanes.lean`) each wrote it out through the unit matrix of three
   independent picture points (~10 lines each).
 - **Friction:** mathlib has `Matrix.linearIndependent_row_iff_isUnit` and
   `Matrix.mulVec_injective_iff_isUnit`, but no lemma in terms of `LinearIndependent` and `⬝ᵥ`
   (`lean_loogle` finds none naming both).
 - **Resolution:** mirrored over a field, for a family `v : m → m → K` of any finite index type, the
   four sites calling it. Three more copies (`F-328`): `eq_zero_of_dotProduct_pencilPicturePoint`
-  (`ContractCurve.lean`), since deleted, its caller calling the mirror (task 38.25); the `horth` of
+  (`ContractionCurve.lean`), since deleted, its caller calling the mirror (task 38.25); the `horth` of
   `Graph.planeDiff_eq_zero_of_splitOff` (since deleted, Phase 43c slice C) and
-  `eq_zero_of_dotProduct_triple` (`GenericBase.lean`, kept for its two calls with three separate facts) now call it (tasks 38.26, 38.27).
+  `eq_zero_of_dotProduct_triple` (`DistinctPanels.lean`, kept for its two calls with three separate facts) now call it (tasks 38.26, 38.27).
 - **Status:** mirrored.
 - **Mirror file:** `Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean`.
 
@@ -3948,7 +3948,7 @@ limitations. Worth a once-over so future agents don't re-litigate.
 
 ### [mirrored] `Matrix.exists_mvPolynomial_section_mulVec_eq_zero` — a polynomial section of a kernel family, and upper semicontinuity of its kernel dimension
 - **Where it bit:** Phase 40b CARRIER C1b (`Graph.hasLiftedRank_of_exists`,
-  `Pencil/Lifted/Carrier.lean`): transporting a point `z₀ ∈ L(q₀)` of the lifting space to
+  `Pencil/Lifted/LiftingSpace.lean`): transporting a point `z₀ ∈ L(q₀)` of the lifting space to
   nearby pictures as a *polynomial* in the picture, which the rank polynomial can then be composed
   with.
 - **Friction:** mathlib has nothing for "a matrix of `MvPolynomial`s; a kernel vector at `q₀`
@@ -3996,7 +3996,7 @@ limitations. Worth a once-over so future agents don't re-litigate.
   `linearIndependent_rows_iff_isUnit`. Not mirrored yet — two call sites so far (both in
   `cross₃_ne_zero_iff_linearIndependent`); mirror if a third consumer needs it.
 - **Status:** mirrored (2026-09-26, Phase 40b C1b) at the third consumer,
-  `Graph.IsAdmissiblePicture.exists_mvPolynomial` (`Pencil/Lifted/Carrier.lean`), as
+  `Graph.IsAdmissiblePicture.exists_mvPolynomial` (`Pencil/Lifted/LiftingSpace.lean`), as
   `Matrix.linearIndependent_rows_iff_det_ne_zero`. The two original sites in
   `cross₃_ne_zero_iff_linearIndependent` (`Pencil/Chart.lean`) were switched in RECONCILE round 3
   (task 38.20), `Chart.lean` importing the mirror. There, `….mp h` with `h : LinearIndependent K
@@ -5998,7 +5998,7 @@ limitations. Worth a once-over so future agents don't re-litigate.
   an implicit type-parameter stuck).
 
 ### [idiom] `simp` can't rewrite a set inside `Module.finrank K ↥(span …)`; a `(by simp)` argument whose implicit index is pinned only by the `rw` target; toolchain renames
-- **Where it bit:** Phase 40e (CUTBRIDGE) build 2, `Molecule/Pencil/Lifted/Cut.lean` — the
+- **Where it bit:** Phase 40e (CUTBRIDGE) build 2, `Molecule/Pencil/Lifted/SubgraphsAndPaths.lean` — the
   path telescopes `Graph.deficiency_induce_union_range_of_bridgePath` and
   `BodyHingeFramework.add_le_finrank_span_rigidityRows_induce_union_range_of_bridgePath`, and
   `Graph.HasLiftedRank.of_bridgePath` (since deleted, Phase 45d).
@@ -6072,7 +6072,7 @@ limitations. Worth a once-over so future agents don't re-litigate.
 - **Status:** resolved in-proof (one `lake lean` cycle).
 
 ### [idiom] Configuration points at every grade: `rfl` between the ranks at `k := 1 + 1` and `k := 2` times out; the simp-normal height index is `i.castSucc.succ.succ`
-- **Where it bit:** Phase 42b, `Pencil/EveryDimension/Carrier.lean` (`def:pencil-lifted-picture`).
+- **Where it bit:** Phase 42b, `Pencil/EveryDimension/LiftedPicture.lean` (`def:pencil-lifted-picture`).
 - **Friction 1:** the row ranks of `ofNormals (k := 1 + 1)` at `pencilConfigPointGrade q z` and of
   `ofNormals (k := 2)` at `pencilConfigPoint q (fun v => z (v, 0))` are definitionally equal, but
   `rfl` hit *"(deterministic) timeout at `isDefEq`"* (200k heartbeats), and `simp only` with the

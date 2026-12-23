@@ -1,34 +1,34 @@
 # Phase 47 — PENCIL-STEPS: the steps of the pencil induction at `d = 3` from the general ones (work log)
 
 **Status:** in progress, opened 2026-12-23 at the PI's word. A Lean cleanup: no new mathematics, and no main result's statement
-changes. Nine items; items 1 to 7 are done. **Next: item 8.** Dispatches run in cloud sessions
+changes. Nine items; items 1 to 8 are done. **Next: item 9, the close.** Dispatches run in cloud sessions
 (`CLOUD.md`), on the branch `cloud/47`. Next phase: LIFT-RANK, then PENCIL-FIGURES (*Decisions*). Summary: ROADMAP §47.
 
 ## Current state
 
-The induction on lifted pictures in dimension three (`Lifted/Coverage.lean`, `Graph.StepApplies.hasLiftedRank`) has one step for each
+The induction on lifted pictures in dimension three (`Lifted/Steps.lean`, `Graph.StepApplies.hasLiftedRank`) has one step for each
 case. Except at one and two interior bodies, each step is a theorem in every dimension, `Graph.HasLiftedRankGrade.…` for `m = d − 2`
-heights, applied at `m = 1` through `Graph.hasLiftedRankGrade_one_iff` (`EveryDimension/Carrier.lean`). The steps at one and two interior
-bodies are for dimension three alone (`Lifted/Orbit.lean`), and they stay. `Lifted/` lost four files (`EarGen.lean`, `Contract.lean`,
-`ContractAdditive.lean`, `FlatRank.lean`); the kernel lemma at an additive set is at the end of `Lifted/ContractCurve.lean`.
+heights, applied at `m = 1` through `Graph.hasLiftedRankGrade_one_iff` (`EveryDimension/LiftedPicture.lean`). The steps at one and two interior
+bodies are for dimension three alone (`Lifted/ShortChains.lean`), and they stay. `Lifted/` lost four files (`EarGen.lean`, `Contract.lean`,
+`ContractAdditive.lean`, `FlatRank.lean`); the kernel lemma at an additive set is at the end of `Lifted/ContractionCurve.lean`.
 
-The additive set when no chain is usable (`Lifted/CoverageTheoremS.lean`) is found as in the text: a maximal rigid set that avoids one
+The additive set when no chain is usable (`Lifted/AdditiveSet.lean`) is found as in the text: a maximal rigid set that avoids one
 body of degree two (`Graph.SimpleConnectedTwoLeDegree.exists_additiveCore_of_rigidAt`), with no split on `def_3(G)`.
 
 Where the planes of the ends meet (`EveryDimension/PlanesMeet.lean`), the differences of the lifting planes of `G[V_1]` are reached by the
 text's height on the chain (`exists_mem_liftingSpace_extend_ear`). `Graph.exists_mvPolynomial_planesMeet` has `[Finite α]` since item 4.
 
 The two star lemmas (`EveryDimension/Stars.lean`, `StarsThree.lean`) are about vectors with last coordinate one, on the affine space
-`placementSpace`, and `exists_mvPolynomial_earDataGrade` (`EveryDimension/EarData.lean`) takes them to the ear data. The lemma on two
+`placementSpace`, and `exists_mvPolynomial_earDataGrade` (`EveryDimension/ChainPlacements.lean`) takes them to the ear data. The lemma on two
 polynomials is `MvPolynomial.exists_mem_affineSubspace_eval_ne_zero₂`; `exists_mem_eval_ne_zero₂` is its case of a submodule, for the other callers.
 
 At one and two interior bodies the ends are not assumed to be nonadjacent: `def_2(G[V_1]; a, b) + 2 ≤ def_2(G[V_1])` implies it, by
 `Graph.deficiency_le_deficiencyMerged_add_one_of_adj` (`Deficiency/Cut.lean`). `Graph.StepApplies` and the usable chain keep the clause.
-The steps count with `normalsJoin` and `joinRelScrews`, as the general ones do. In `EveryDimension/Short.lean`,
+The steps count with `normalsJoin` and `joinRelScrews`, as the general ones do. In `EveryDimension/ChainStep.lean`,
 `PanelHingeFramework.finrank_span_rigidityRows_ofNormals_ear_eq` is the rank at a chain in these terms, and
-`Graph.HasLiftedRankGrade.of_earConfigGrade` is the end of the steps at two or more interior bodies. `earHeight` and `Graph.earHeight_mem_liftingSpace` are in `EveryDimension/EarData.lean`.
+`Graph.HasLiftedRankGrade.of_earConfigGrade` is the end of the steps at two or more interior bodies. `earHeight` and `Graph.earHeight_mem_liftingSpace` are in `EveryDimension/ChainPlacements.lean`.
 
-For nondegenerate realizations, `isTrivialLift_of_finrank_baseLiftSpaceTilde_le` (`EveryDimension/EarFree.lean`) has the two conditions of the
+For nondegenerate realizations, `isTrivialLift_of_finrank_baseLiftSpaceTilde_le` (`EveryDimension/TrivialLifts.lean`) has the two conditions of the
 text, and `holdsGenerally_earFree` has the two conclusions of its node, `lem:pencil-rest-lifts-trivial`. `Graph.IsPencilGoodEar` has no field `connected`.
 The polynomial `E_Z` of `eq:pencil-put-back` is `exists_putBackPoly` (`EveryDimension/LiftCases.lean`), for the three theorems that put bodies back.
 
@@ -49,8 +49,8 @@ Files below are in `CombinatorialRigidity/Molecular/Molecule/Pencil/`.
   lemma. Two commits, 130 and 657 lines of Lean fewer; `Lifted/EarGen.lean` is gone.
 - [x] **7. Nondegenerate realizations.** The lifts of the rest are trivial by two conditions in place of three, the field `connected` is gone, and one
   lemma gives the polynomial `E_Z`. With two theorems that had no user since item 6, 204 lines of Lean fewer.
-- [ ] **8. The file names** in `Lifted/` and `EveryDimension/`, by the table below, which the PI can change. With it, two small findings
-  of Phase 46's close (`notes/pencil-read/unread-by-the-pi.md`, *The findings on the Lean*, the last).
+- [x] **8. The file names** in `Lifted/` and `EveryDimension/`: 38 files renamed, no declaration. The table of old and new names is in
+  `notes/scripts/labels/rename_pencil_files_47.py`, which did it. Two small findings of Phase 46's close went with it.
 - [ ] **9. The close.**
 
 Items 3 to 7 were added on 2026-12-23, by the PI's rule on shorter proofs (*Decisions*). The accounts named are in `notes/pencil-read/`; without a
@@ -59,7 +59,9 @@ shorter proof turns out not to be shorter, or not to work, is dropped with one l
 
 ## Hand-off / next phase
 
-**The next concrete commit is item 8**, by the table of names below and the sentence on item 8 in the *Checklist*.
+**The next concrete commit is item 9, the close**: `PHASE-BOUNDARIES.md` *When this commit closes a phase*. No statement of a main result has
+changed, so for `formalization.yaml` only the paths and the axioms are to check. Also: whether the `[resolved]` entry of `notes/FRICTION.md` goes to
+the archive; and the list for the PI of the statements that changed (`notes/pencil-read/unread-by-the-pi.md`, section 8, items 5 and 6).
 
 **Gates**: `lake build` with no warning; `lake lint`; `blueprint/verify.sh`; `blueprint/lint.sh`;
 `python3 scripts/check-docstring-labels.py`; `python3 notes/check-phase-note.py`; `git diff --check`; for the pins of each node that changes, the set
@@ -67,39 +69,9 @@ before and after, compared; `python3 scripts/blueprint-deps.py` before and after
 `Graph.StepApplies` and of `Graph.StepApplies.hasLiftedRank` do not change. No node's text changes unless an item says so. Each changed
 passage of the blueprint gets a line in `notes/pencil-read/unread-by-the-pi.md`, section 8.
 
-**Item 8, the file names** (a proposal; the PI can change any row). The two directories stay, by the PI's answer of 2026-12-22. A name says what the file has in the
-blueprint's words. Where both directories have a file on one subject, it has one name. No declaration is renamed. A script does it, with the
-table in it: `git mv`, the imports, `CombinatorialRigidity.lean`, `formalization.yaml`, and the paths in docstrings, the blueprint's comments, `ROADMAP.md`, `DESIGN.md`, the `TACTICS` files
-and the notes that are not history. Then one full build. The rows of `Lines` and `Short` were changed after item 6: the first file has the tetrahedron and one small
-lemma, and the second has what the steps at two or more interior bodies share, with the step at four or more.
-
-| `Lifted/` now | new | `EveryDimension/` now | new |
-|---|---|---|---|
-| `Bridge` | `LiftingSpaceDimension` | `Arms` | `ReductionCases` |
-| `Carrier` | `LiftingSpace` | `Carrier` | `LiftedPicture` |
-| `Configuration` | `LiftedPicture` | `Chain` | `LongChain` |
-| `ContractCurve` | `ContractionCurve` | `Chains` | `ChainEdgeCount` |
-| `Coverage` | `Steps` | `Collineation` | `LinearMapsOfNormals` |
-| `CoverageChain` | `Chains` | `ConditionLinear` | `SpanOfClosedNbhd` |
-| `CoverageCut` | `SmallerGraphs` | `Configuration` | `LiftedRealization` |
-| `CoverageTheoremS` | `AdditiveSet` | `Contract` | `ContractionRank` |
-| `Cut` | `SubgraphsAndPaths` | `ContractAdditive` | `Contraction` |
-| `Ear` | `ChainRank` | `Coverage` | `LiftedRank` |
-| | | `Cut` | `CutVertexAndBridges` |
-| `Flat` | `LiftingPlanes` | `EarData` | `ChainPlacements` |
-| `GenericBase` | `DistinctPanels` | `EarFree` | `TrivialLifts` |
-| `GoodEar` | `DegreeTwoBody` | `Flat` | `FlatPicture` |
-| `Lines` | `Tetrahedron` | `Generic` | `NondegenerateRank` |
-| `Orbit` | `ShortChains` | `GluedEnds` | `RelativeScrews` |
-| `Statements` | `Theorem` | `GoodEar` | `DegreeTwoBody` |
-| | | `Short` | `ChainStep` |
-| | | `ShortThree` | `ThreeInteriorBodies` |
-| | | `StarsThree` | `StarsThreeBodies` |
-| | | `TheoremS` | `AdditiveSet` |
-| | | `Witness` | `OneLiftedPicture` |
-
-These keep their names: `Parameters` and `SparseCount` in `Lifted/`; in `EveryDimension/` `Characterization`, `Embedding`, `JoinIndependence`, `Lift` and the five `Lift…` files,
-`Nondegenerate`, `PlanesMeet`, `Polygon`, `Realization`, `Reduction`, `Stars`, `TwoPencil`, `ZariskiOpen`, `ZeroHeights`.
+**The file names** are a proposal of the coordinator's: the PI can change any of them, and the script does it again with another table. The two directories
+stay, by the PI's answer of 2026-12-22. A name says what the file has in the blueprint's words, and where both directories have a file on one subject,
+it has one name (`AdditiveSet`, `DegreeTwoBody`, `LiftedPicture`).
 
 **After the phase**: LIFT-RANK opens, by the PI's word below, with a read-only study (`notes/LiftRank.md` §3).
 

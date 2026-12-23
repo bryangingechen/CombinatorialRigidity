@@ -6,8 +6,8 @@ Authors: Bryan Gin-ge Chen
 module
 
 public import CombinatorialRigidity.Molecular.Molecule.Pencil.EveryDimension.Polygon
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Lines
-public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Cut
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.Tetrahedron
+public import CombinatorialRigidity.Molecular.Molecule.Pencil.Lifted.SubgraphsAndPaths
 
 /-!
 # Two stars, the insertion and the kernel curve, in every dimension
@@ -44,10 +44,10 @@ set of `x` with `φ (x ∧ u) = 0` for every `u`.
   on which the two star lemmas take `lem:pencil-form-moving-family`.
 * `exists_mvPolynomial_starsFour`: `lem:pencil-stars-four`, on the family `starsFamily`, with the
   first-order argument `eq_zero_of_starsFour_firstOrder`. The family, at two interior points, also
-  serves `lem:pencil-stars-three` (`EveryDimension/StarsThree.lean`).
+  serves `lem:pencil-stars-three` (`EveryDimension/StarsThreeBodies.lean`).
 * `not_starGrade_sup_le_of_finrank_le_two`: a step of `thm:pencil-chain-three`
-  (`EveryDimension/ShortThree.lean`). At independent points, `ρ` of dimension at most `2` and the
-  three joins of the ear do not span both stars once `d ≥ 4`.
+  (`EveryDimension/ThreeInteriorBodies.lean`). At independent points, `ρ` of dimension at most `2`
+  and the three joins of the ear do not span both stars once `d ≥ 4`.
 
 Helpers whose homes are other files, moved with the next commit that edits those files
 (`notes/Phase42h.md` *Hand-off*): `pathVertex_zero_single` may stay. The `normalsJoin`
